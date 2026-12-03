@@ -22,8 +22,6 @@ type TestToken = {
 const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
 const GAME_ZOOM = 18;
 const SPAWN_RADIUS_METERS = 50;
-const TOKEN_SPAWN_RADIUS_METERS = 35;
-const TOKEN_VISIBILITY_RADIUS_METERS = 40;
 const TEST_TOKEN_COUNT = 8;
 
 setWorkerUrl(workerUrl);
@@ -34,8 +32,8 @@ function createRandomTokens(center: Coordinates): TestToken[] {
   const longitude = (center.longitude * Math.PI) / 180;
 
   return Array.from({ length: TEST_TOKEN_COUNT }, (_, index) => {
-    const angularDistance =
-      (Math.sqrt(Math.random()) * TOKEN_SPAWN_RADIUS_METERS) / earthRadius;
+    const distanceMeters = Math.sqrt(Math.random()) * SPAWN_RADIUS_METERS;
+    const angularDistance = distanceMeters / earthRadius;
     const bearing = Math.random() * Math.PI * 2;
     const targetLatitude = Math.asin(
       Math.sin(latitude) * Math.cos(angularDistance) +
@@ -151,7 +149,7 @@ export default function App() {
     () =>
       position
         ? tokens.filter(
-            (token) => getDistanceInMeters(position, token) <= TOKEN_VISIBILITY_RADIUS_METERS,
+            (token) => getDistanceInMeters(position, token) <= SPAWN_RADIUS_METERS,
           )
         : [],
     [position, tokens],
