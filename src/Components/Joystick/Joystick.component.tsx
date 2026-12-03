@@ -1,4 +1,5 @@
 import { useRef, useState, type FC, type PointerEvent as ReactPointerEvent } from 'react';
+import './Joystick.style.css';
 
 const JOYSTICK_MAX_OFFSET = 34;
 

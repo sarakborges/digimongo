@@ -1,0 +1,113 @@
+.loading-screen {
+  position: absolute;
+  z-index: 1000;
+  isolation: isolate;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  overflow: hidden;
+  color: #f4f7fb;
+  background: #101a2b;
+  opacity: 1;
+  transition: opacity 700ms ease;
+  will-change: opacity;
+}
+
+.loading-screen--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-screen::before {
+  position: absolute;
+  z-index: -1;
+  top: 8%;
+  left: 50%;
+  width: min(92vw, 680px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(240 84 36 / 38%) 0%,
+    rgb(8 117 201 / 22%) 42%,
+    transparent 72%
+  );
+  content: "";
+  pointer-events: none;
+  transform: translateX(-50%) scale(0.72);
+  animation: loading-glow 1.25s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.loading-screen__content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(100%, 340px);
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.loading-screen__spinner {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgb(244 247 251 / 18%);
+  border-top-color: var(--digimon-orange);
+  border-radius: 50%;
+  animation: loading-spin 0.9s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.loading-screen h1 {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.loading-screen p {
+  max-width: 300px;
+  margin: 0;
+  color: #aab8ca;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.loading-screen__retry {
+  min-height: 46px;
+  margin-top: 5px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--digimon-navy);
+  background: var(--digimon-yellow);
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.loading-screen__retry:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loading-glow {
+  from {
+    opacity: 0.2;
+    transform: translateX(-50%) scale(0.72);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.2);
+  }
+}

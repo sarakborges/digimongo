@@ -1,4 +1,5 @@
 import type { FC, TransitionEvent } from 'react';
+import './LoadingScreen.style.css';
 
 type LoadingScreenProps = {
   error: string;

@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import './MapAttribution.style.css';
 
 export const MapAttribution: FC = () => (
   <div className="map-attribution" aria-label="Créditos do mapa">
