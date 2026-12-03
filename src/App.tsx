@@ -116,6 +116,20 @@ function createRadiusPolygon(center: Coordinates, radius: number) {
   };
 }
 
+function createPlayerMarker(map: MapLibreMap, position: Coordinates): Marker {
+  const markerElement = document.createElement('div');
+  markerElement.className = 'player-marker';
+  markerElement.innerHTML =
+    '<span class="player-marker__pulse"></span><span class="player-marker__core"></span>';
+
+  return new Marker({
+    element: markerElement,
+    anchor: 'center',
+  })
+    .setLngLat([position.longitude, position.latitude])
+    .addTo(map);
+}
+
 export default function App() {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -126,8 +140,10 @@ export default function App() {
   const [mapReady, setMapReady] = useState(false);
   const [position, setPosition] = useState<Coordinates | null>(null);
   const [tokens, setTokens] = useState<TestToken[]>([]);
-  const [watching, setWatching] = useState(false);
+  const [watching, setWatching] = useState(true);
   const [error, setError] = useState('');
+
+  const hasInitialPosition = position !== null;
 
   const nearbyTokens = useMemo(
     () =>
@@ -140,12 +156,18 @@ export default function App() {
   );
 
   useEffect(() => {
-    if (!mapContainerRef.current) return;
+    if (!hasInitialPosition || !position || !mapContainerRef.current) return;
+
+    const initialPosition = position;
+    const coordinates: [number, number] = [
+      initialPosition.longitude,
+      initialPosition.latitude,
+    ];
 
     const map = new MapLibreMap({
       container: mapContainerRef.current,
       style: MAP_STYLE_URL,
-      center: [-51.2177, -30.0346],
+      center: coordinates,
       zoom: GAME_ZOOM,
       interactive: false,
       attributionControl: false,
@@ -163,10 +185,7 @@ export default function App() {
 
       map.addSource('player-range', {
         type: 'geojson',
-        data: {
-          type: 'FeatureCollection',
-          features: [],
-        },
+        data: createRadiusPolygon(initialPosition, SPAWN_RADIUS_METERS),
       });
 
       map.addLayer({
@@ -190,6 +209,8 @@ export default function App() {
         },
       });
 
+      playerMarkerRef.current = createPlayerMarker(map, initialPosition);
+      hasCenteredOnPlayerRef.current = true;
       setMapReady(true);
     });
 
@@ -207,7 +228,7 @@ export default function App() {
       hasCenteredOnPlayerRef.current = false;
       setMapReady(false);
     };
-  }, []);
+  }, [hasInitialPosition]);
 
   useEffect(() => {
     if (!watching) return;
@@ -263,29 +284,18 @@ export default function App() {
     radiusSource?.setData(createRadiusPolygon(position, SPAWN_RADIUS_METERS));
 
     if (!playerMarkerRef.current) {
-      const markerElement = document.createElement('div');
-      markerElement.className = 'player-marker';
-      markerElement.innerHTML =
-        '<span class="player-marker__pulse"></span><span class="player-marker__core"></span>';
-
-      playerMarkerRef.current = new Marker({
-        element: markerElement,
-        anchor: 'center',
-      })
-        .setLngLat(coordinates)
-        .addTo(map);
+      playerMarkerRef.current = createPlayerMarker(map, position);
     } else {
       playerMarkerRef.current.setLngLat(coordinates);
     }
 
-    const cameraOptions = {
+    map.easeTo({
       center: coordinates,
       zoom: GAME_ZOOM,
       duration: hasCenteredOnPlayerRef.current ? 350 : 800,
       essential: true,
-    };
+    });
 
-    map.easeTo(cameraOptions);
     hasCenteredOnPlayerRef.current = true;
   }, [mapReady, position]);
 
@@ -322,6 +332,11 @@ export default function App() {
     }
   }, [mapReady, nearbyTokens, position]);
 
+  function retryLocation() {
+    setError('');
+    setWatching(true);
+  }
+
   function toggleLocation() {
     setError('');
     setWatching((current) => !current);
@@ -329,54 +344,80 @@ export default function App() {
 
   return (
     <main className="game">
-      <div
-        ref={mapContainerRef}
-        className="game__map"
-        aria-label="Mapa da região do jogador"
-      />
+      {position && (
+        <div
+          ref={mapContainerRef}
+          className="game__map"
+          aria-label="Mapa da região do jogador"
+        />
+      )}
 
-      <header className="hud">
-        <div className="hud__brand">
-          <span className="hud__symbol">D</span>
-          <div>
-            <strong>DIGIMONGO</strong>
-            <span>Digital World Explorer</span>
-          </div>
-        </div>
-        <div className="hud__status">
-          <span
-            className={
-              watching && position ? 'status-dot status-dot--active' : 'status-dot'
-            }
-          />
-          {watching && position ? 'GPS ativo' : 'GPS desligado'}
-        </div>
-      </header>
+      {mapReady ? (
+        <>
+          <header className="hud">
+            <div className="hud__brand">
+              <span className="hud__symbol">D</span>
+              <div>
+                <strong>DIGIMONGO</strong>
+                <span>Digital World Explorer</span>
+              </div>
+            </div>
+            <div className="hud__status">
+              <span
+                className={
+                  watching && position ? 'status-dot status-dot--active' : 'status-dot'
+                }
+              />
+              {watching && position ? 'GPS ativo' : 'GPS pausado'}
+            </div>
+          </header>
 
-      <section className="location-panel">
-        {error && (
-          <p className="location-panel__error" role="alert">
-            {error}
-          </p>
-        )}
-        {position ? (
-          <div className="location-panel__coordinates">
-            <strong>Você está no mapa</strong>
-            <span>
-              {nearbyTokens.length} tokens no raio de {SPAWN_RADIUS_METERS} m
+          <section className="location-panel">
+            {error && (
+              <p className="location-panel__error" role="alert">
+                {error}
+              </p>
+            )}
+            <div className="location-panel__coordinates">
+              <strong>Você está no mapa</strong>
+              <span>
+                {nearbyTokens.length} tokens no raio de {SPAWN_RADIUS_METERS} m
+              </span>
+            </div>
+            <button className="location-button" type="button" onClick={toggleLocation}>
+              <span aria-hidden="true">{watching ? 'Ⅱ' : '⌖'}</span>
+              {watching ? 'Pausar GPS' : 'Retomar GPS'}
+            </button>
+          </section>
+        </>
+      ) : (
+        <section className="loading-screen" role="status" aria-live="polite">
+          <div className="loading-screen__content">
+            <span className="loading-screen__symbol" aria-hidden="true">
+              D
             </span>
+            {error ? (
+              <>
+                <h1>Não foi possível localizar você</h1>
+                <p>{error}</p>
+                <button
+                  className="loading-screen__retry"
+                  type="button"
+                  onClick={retryLocation}
+                >
+                  Tentar novamente
+                </button>
+              </>
+            ) : (
+              <>
+                <span className="loading-screen__spinner" aria-hidden="true" />
+                <h1>Localizando jogador...</h1>
+                <p>Estamos obtendo sua posição GPS para preparar o mapa.</p>
+              </>
+            )}
           </div>
-        ) : (
-          <div className="location-panel__coordinates">
-            <strong>Pronto para explorar?</strong>
-            <span>Ative o GPS para aparecer no mapa.</span>
-          </div>
-        )}
-        <button className="location-button" type="button" onClick={toggleLocation}>
-          <span aria-hidden="true">{watching ? 'Ⅱ' : '⌖'}</span>
-          {watching ? 'Parar GPS' : 'Usar minha localização'}
-        </button>
-      </section>
+        </section>
+      )}
     </main>
   );
 }
