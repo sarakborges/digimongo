@@ -393,7 +393,7 @@ export default function App() {
       tokenImage.onload = () => {
         if (mapDisposed) return;
 
-        const spriteSize = 102;
+        const spriteSize = 153;
         const canvas = document.createElement('canvas');
         canvas.width = spriteSize;
         canvas.height = spriteSize;
@@ -412,7 +412,7 @@ export default function App() {
         map.addImage(
           'digimon-token-art',
           context.getImageData(0, 0, spriteSize, spriteSize),
-          { pixelRatio: 2 },
+          { pixelRatio: 3 },
         );
 
         map.addLayer({
