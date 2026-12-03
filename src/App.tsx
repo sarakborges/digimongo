@@ -131,6 +131,62 @@ function createPointCollection(
   };
 }
 
+type MapPaintOverride = {
+  layerId: string;
+  property: 'background-color' | 'fill-color' | 'fill-outline-color' | 'line-color';
+  color: string;
+};
+
+function applyMapPalette(map: MapLibreMap) {
+  const palette: MapPaintOverride[] = [
+    { layerId: 'background', property: 'background-color', color: '#f7f0df' },
+    { layerId: 'park', property: 'fill-color', color: '#d8e7c4' },
+    { layerId: 'water', property: 'fill-color', color: '#a8d5e8' },
+    { layerId: 'waterway', property: 'line-color', color: '#82bfdc' },
+    { layerId: 'landcover_ice_shelf', property: 'fill-color', color: '#fffaf0' },
+    { layerId: 'landcover_glacier', property: 'fill-color', color: '#fffaf0' },
+    { layerId: 'landuse_residential', property: 'fill-color', color: '#f0e3c7' },
+    { layerId: 'landcover_wood', property: 'fill-color', color: '#c6dcb4' },
+    { layerId: 'building', property: 'fill-color', color: '#e6cfa7' },
+    { layerId: 'building', property: 'fill-outline-color', color: '#d2b88f' },
+    { layerId: 'aeroway-taxiway', property: 'line-color', color: '#d8bd91' },
+    { layerId: 'aeroway-runway-casing', property: 'line-color', color: '#d8bd91' },
+    { layerId: 'aeroway-area', property: 'fill-color', color: '#ecdfc3' },
+    { layerId: 'aeroway-runway', property: 'line-color', color: '#f8ebcf' },
+    { layerId: 'road_area_pier', property: 'fill-color', color: '#e9d9b8' },
+    { layerId: 'road_pier', property: 'line-color', color: '#d5bd93' },
+    { layerId: 'highway_path', property: 'line-color', color: '#c3a775' },
+    { layerId: 'highway_minor', property: 'line-color', color: '#f8e7c4' },
+    { layerId: 'highway_major_casing', property: 'line-color', color: '#d7b477' },
+    { layerId: 'highway_major_inner', property: 'line-color', color: '#fff4da' },
+    { layerId: 'highway_major_subtle', property: 'line-color', color: '#e4cca0' },
+    { layerId: 'highway_motorway_casing', property: 'line-color', color: '#c78c55' },
+    { layerId: 'highway_motorway_inner', property: 'line-color', color: '#f2d3a4' },
+    { layerId: 'highway_motorway_subtle', property: 'line-color', color: '#e9c99a' },
+    { layerId: 'highway_motorway_bridge_casing', property: 'line-color', color: '#c78c55' },
+    { layerId: 'highway_motorway_bridge_inner', property: 'line-color', color: '#f2d3a4' },
+    { layerId: 'railway_transit', property: 'line-color', color: '#aa8cb8' },
+    { layerId: 'railway_transit_dashline', property: 'line-color', color: '#ead9ef' },
+    { layerId: 'railway_service', property: 'line-color', color: '#aa8cb8' },
+    { layerId: 'railway_service_dashline', property: 'line-color', color: '#ead9ef' },
+    { layerId: 'railway', property: 'line-color', color: '#aa8cb8' },
+    { layerId: 'railway_dashline', property: 'line-color', color: '#ead9ef' },
+    { layerId: 'boundary_2', property: 'line-color', color: '#c9b995' },
+    { layerId: 'boundary_3', property: 'line-color', color: '#c9b995' },
+    { layerId: 'boundary_disputed', property: 'line-color', color: '#c9b995' },
+  ];
+
+  for (const override of palette) {
+    if (map.getLayer(override.layerId)) {
+      map.setPaintProperty(
+        override.layerId,
+        override.property,
+        override.color,
+      );
+    }
+  }
+}
+
 function isInsideCircle(
   first: [number, number],
   second: [number, number],
@@ -228,6 +284,8 @@ export default function App() {
           map.setLayoutProperty(layer.id, 'visibility', 'none');
         }
       }
+
+      applyMapPalette(map);
 
       map.addSource('player-range', {
         type: 'geojson',
