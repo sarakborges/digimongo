@@ -104,6 +104,7 @@ function offsetCoordinates(
         (180 / Math.PI),
   };
 }
+
 function createRadiusPolygon(center: Coordinates, radius: number) {
   const earthRadius = 6_371_008.8;
   const angularDistance = radius / earthRadius;
@@ -272,7 +273,6 @@ export default function App() {
   const joystickPointerIdRef = useRef<number | null>(null);
   const tokenGenerationRef = useRef(0);
   const gpsAttemptRef = useRef<number | null>(null);
-  const hasCenteredOnPlayerRef = useRef(false);
 
   const [mapReady, setMapReady] = useState(false);
   const [loadingFinished, setLoadingFinished] = useState(false);
@@ -488,8 +488,7 @@ export default function App() {
       });
 
       const finishMapSetup = () => {
-        hasCenteredOnPlayerRef.current = true;
-        setMapReady(true);
+          setMapReady(true);
       };
 
       const tokenImage = new Image();
@@ -598,7 +597,6 @@ export default function App() {
       mapDisposed = true;
       map.remove();
       mapRef.current = null;
-      hasCenteredOnPlayerRef.current = false;
       setMapReady(false);
     };
   }, [hasInitialPosition]);
@@ -682,6 +680,7 @@ export default function App() {
       ...newTokens,
     ]);
   }, [nearbyTokens.length, position, tokens.length]);
+
   useEffect(() => {
     const map = mapRef.current;
 
@@ -732,6 +731,7 @@ export default function App() {
       cancelAnimationFrame(animationFrame);
     };
   }, [mapReady]);
+
   function updateJoystick(event: ReactPointerEvent<HTMLDivElement>) {
     const bounds = event.currentTarget.getBoundingClientRect();
     const centerX = bounds.left + bounds.width / 2;
@@ -807,7 +807,9 @@ export default function App() {
           <span className="joystick__guide" aria-hidden="true" />
           <span
             className="joystick__stick"
-            style={{ transform: `translate(calc(-50% + ${joystickOffset.x}px), calc(-50% + ${joystickOffset.y}px))` }}
+            style={{
+              transform: `translate(calc(-50% + ${joystickOffset.x}px), calc(-50% + ${joystickOffset.y}px))`,
+            }}
             aria-hidden="true"
           />
         </div>
