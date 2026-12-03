@@ -17,6 +17,10 @@ npm run dev
 
 Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada para permitir o acesso ao GPS.
 
+## Pesquisa de referência
+
+- [Sistema de mapa, alcance e spawns do Pokémon GO](docs/research/pokemon-go-spawn-system.md) — pesquisa técnica e decisões propostas para a futura camada de Digimon.
+
 ## O que existe nesta primeira versão
 
 - Mapa de ruas em tela cheia com OpenStreetMap.
