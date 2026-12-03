@@ -2,7 +2,7 @@
 
 **Data da pesquisa:** 2026-12-03  
 **Objetivo:** documentar o comportamento observado do Pokémon GO como referência para a futura camada geográfica do Digimongo.  
-**Escopo atual do Digimongo:** mapa, GPS e marcador do jogador. Este documento é uma especificação de pesquisa; ainda não implementa spawns.
+**Escopo atual do Digimongo:** mapa, GPS, marcador do jogador e protótipo local de tokens de teste. O protótipo ainda não implementa spawns persistentes ou sincronizados.
 
 ## 1. Resumo executivo
 
@@ -222,5 +222,20 @@ Antes de implementar aparições:
 - [A Comprehensive Guide to S2 Cells and Pokémon GO — Pokémon GO Hub](https://pokemongohub.net/post/featured/comprehensive-guide-to-s2--cells-pokemon-go/) — usos comunitariamente observados das células S2.
 - [S2 cells and Pokémon GO — Pokémon GO Hub](https://pokemongohub.net/post/wiki/s2-cells-pokemon-go/) — níveis S2 e granularidade.
 - [Referência ilustrada de células e alcances — みんポケ](https://9db.jp/pokego/data/3362) — valores de 50 m e 630 m.
+
+
+## 11. Protótipo front-end atual
+
+A primeira simulação de encontros foi adicionada ao Digimongo para validar a apresentação espacial sem backend:
+
+- Ao receber a primeira posição válida do GPS, o cliente gera oito tokens de teste em posições aleatórias dentro de um disco de 50 m.
+- A distribuição radial usa `sqrt(random)`, evitando concentrar os tokens no centro.
+- As coordenadas são calculadas geodesicamente e permanecem fixas durante a sessão.
+- O círculo visual de 50 m acompanha o jogador; tokens fora do raio atual deixam de ser renderizados.
+- O zoom fica fixo em 18 e o mapa não aceita gestos de pan, zoom, rotação ou atalhos. A câmera acompanha apenas atualizações do GPS.
+- Os tokens são somente marcadores visuais: não há captura, persistência, backend, cronograma de spawn ou compartilhamento entre jogadores.
+- Recarregar a página cria outro conjunto aleatório. Os tokens ainda são centrados na primeira posição GPS da sessão; não há geração de novos pontos conforme o jogador explora outras regiões.
+
+Esse protótipo valida círculo, coordenadas, densidade visual e acompanhamento da câmera. A próxima evolução deve substituir a geração por sessão por pontos de spawn persistentes e indexados geograficamente, conforme a arquitetura proposta neste documento.
 
 **Regra de leitura:** informações oficiais descrevem o comportamento documentado pela Niantic. Valores de S2, pontos de spawn, intervalos e distâncias não publicados oficialmente são referências comunitárias sujeitas a mudanças. Nenhum parâmetro comunitário deve ser tratado como contrato permanente do Pokémon GO.
