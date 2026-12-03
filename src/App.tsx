@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import dorimonTokenUrl from './dorimon.webp';
 import {
   Map as MapLibreMap,
@@ -23,6 +23,8 @@ const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
 const GAME_ZOOM = 18;
 const SPAWN_RADIUS_METERS = 50;
 const TEST_TOKEN_COUNT = 8;
+const PLAYER_MOVE_SPEED_METERS_PER_SECOND = 3;
+const JOYSTICK_MAX_OFFSET = 34;
 
 setWorkerUrl(workerUrl);
 
@@ -79,6 +81,23 @@ function getDistanceInMeters(
   );
 }
 
+function offsetCoordinates(
+  origin: Coordinates,
+  eastMeters: number,
+  northMeters: number,
+): Coordinates {
+  const earthRadius = 6_371_008.8;
+  const latitudeRadians = (origin.latitude * Math.PI) / 180;
+
+  return {
+    ...origin,
+    latitude: origin.latitude + (northMeters / earthRadius) * (180 / Math.PI),
+    longitude:
+      origin.longitude +
+      (eastMeters / (earthRadius * Math.cos(latitudeRadians))) *
+        (180 / Math.PI),
+  };
+}
 function createRadiusPolygon(center: Coordinates, radius: number) {
   const earthRadius = 6_371_008.8;
   const angularDistance = radius / earthRadius;
@@ -243,6 +262,8 @@ export default function App() {
   const mapRef = useRef<MapLibreMap | null>(null);
   const positionRef = useRef<Coordinates | null>(null);
   const tokensRef = useRef<TestToken[]>([]);
+  const joystickInputRef = useRef({ x: 0, y: 0 });
+  const joystickPointerIdRef = useRef<number | null>(null);
   const hasCenteredOnPlayerRef = useRef(false);
 
   const [mapReady, setMapReady] = useState(false);
@@ -251,6 +272,8 @@ export default function App() {
   const [tokens, setTokens] = useState<TestToken[]>([]);
   const [locationAttempt, setLocationAttempt] = useState(0);
   const [error, setError] = useState('');
+  const [joystickOffset, setJoystickOffset] = useState({ x: 0, y: 0 });
+  const [joystickActive, setJoystickActive] = useState(false);
 
   const hasInitialPosition = position !== null;
 
@@ -578,26 +601,20 @@ export default function App() {
       return;
     }
 
-    let watchId: number | null = null;
-
-    watchId = navigator.geolocation.watchPosition(
+    navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
-        const nextPosition = {
+        const startingPosition = {
           latitude: coords.latitude,
           longitude: coords.longitude,
           accuracy: coords.accuracy,
         };
 
-        positionRef.current = nextPosition;
-        setPosition(nextPosition);
-        setTokens((currentTokens) =>
-          currentTokens.length > 0 ? currentTokens : createRandomTokens(nextPosition),
-        );
+        positionRef.current = startingPosition;
+        setPosition(startingPosition);
+        setTokens(createRandomTokens(startingPosition));
         setError('');
       },
       (geoError) => {
-        if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-
         const messages: Record<number, string> = {
           1: 'Permissão de localização negada. Libere o acesso nas configurações do navegador.',
           2: 'Não foi possível determinar sua localização.',
@@ -612,10 +629,6 @@ export default function App() {
         timeout: 20000,
       },
     );
-
-    return () => {
-      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-    };
   }, [locationAttempt]);
 
   useEffect(() => {
@@ -623,7 +636,6 @@ export default function App() {
 
     if (!map || !mapReady || !position) return;
 
-    const coordinates: [number, number] = [position.longitude, position.latitude];
     const radiusSource = map.getSource('player-range') as GeoJSONSource | undefined;
     const playerSource = map.getSource('player-position') as GeoJSONSource | undefined;
 
@@ -631,15 +643,6 @@ export default function App() {
     playerSource?.setData(
       createPointCollection([{ id: 'player', ...position }]),
     );
-
-    map.easeTo({
-      center: coordinates,
-      zoom: GAME_ZOOM,
-      duration: hasCenteredOnPlayerRef.current ? 350 : 800,
-      essential: true,
-    });
-
-    hasCenteredOnPlayerRef.current = true;
   }, [mapReady, position]);
 
   useEffect(() => {
@@ -654,6 +657,102 @@ export default function App() {
     tokenSource?.setData(createPointCollection(nearbyTokens));
   }, [mapReady, nearbyTokens, position]);
 
+  useEffect(() => {
+    const map = mapRef.current;
+
+    if (!map || !mapReady) return;
+
+    let animationFrame = 0;
+    let previousFrameTime = 0;
+    let stateSyncElapsed = 0;
+
+    const movePlayer = (timestamp: number) => {
+      if (previousFrameTime === 0) previousFrameTime = timestamp;
+      const deltaSeconds = Math.min((timestamp - previousFrameTime) / 1000, 0.05);
+      previousFrameTime = timestamp;
+
+      const input = joystickInputRef.current;
+      if (Math.abs(input.x) > 0.01 || Math.abs(input.y) > 0.01) {
+        const currentPosition = positionRef.current;
+
+        if (currentPosition) {
+          const nextPosition = offsetCoordinates(
+            currentPosition,
+            input.x * PLAYER_MOVE_SPEED_METERS_PER_SECOND * deltaSeconds,
+            -input.y * PLAYER_MOVE_SPEED_METERS_PER_SECOND * deltaSeconds,
+          );
+
+          positionRef.current = nextPosition;
+          map.jumpTo({
+            center: [nextPosition.longitude, nextPosition.latitude],
+            zoom: GAME_ZOOM,
+          });
+
+          stateSyncElapsed += deltaSeconds;
+          if (stateSyncElapsed >= 0.05) {
+            setPosition(nextPosition);
+            stateSyncElapsed = 0;
+          }
+        }
+      } else {
+        stateSyncElapsed = 0;
+      }
+
+      animationFrame = requestAnimationFrame(movePlayer);
+    };
+
+    animationFrame = requestAnimationFrame(movePlayer);
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+    };
+  }, [mapReady]);
+  function updateJoystick(event: ReactPointerEvent<HTMLDivElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const centerX = bounds.left + bounds.width / 2;
+    const centerY = bounds.top + bounds.height / 2;
+    const deltaX = event.clientX - centerX;
+    const deltaY = event.clientY - centerY;
+    const distance = Math.hypot(deltaX, deltaY);
+    const scale = distance > JOYSTICK_MAX_OFFSET
+      ? JOYSTICK_MAX_OFFSET / distance
+      : 1;
+    const x = deltaX * scale;
+    const y = deltaY * scale;
+
+    if (Math.hypot(x, y) < 4) {
+      joystickInputRef.current = { x: 0, y: 0 };
+      setJoystickOffset({ x: 0, y: 0 });
+      return;
+    }
+
+    joystickInputRef.current = {
+      x: x / JOYSTICK_MAX_OFFSET,
+      y: y / JOYSTICK_MAX_OFFSET,
+    };
+    setJoystickOffset({ x, y });
+  }
+
+  function handleJoystickPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    event.preventDefault();
+    joystickPointerIdRef.current = event.pointerId;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setJoystickActive(true);
+    updateJoystick(event);
+  }
+
+  function handleJoystickPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
+    if (joystickPointerIdRef.current !== event.pointerId) return;
+    updateJoystick(event);
+  }
+
+  function releaseJoystick(event: ReactPointerEvent<HTMLDivElement>) {
+    if (joystickPointerIdRef.current !== event.pointerId) return;
+    joystickPointerIdRef.current = null;
+    joystickInputRef.current = { x: 0, y: 0 };
+    setJoystickOffset({ x: 0, y: 0 });
+    setJoystickActive(false);
+  }
   function retryLocation() {
     setError('');
     setLocationAttempt((current) => current + 1);
@@ -667,6 +766,26 @@ export default function App() {
           className={`game__map ${mapReady ? 'game__map--visible' : ''}`}
           aria-label="Mapa da região do jogador"
         />
+      )}
+
+      {mapReady && (
+        <div
+          className={`joystick ${joystickActive ? 'joystick--active' : ''}`}
+          onPointerDown={handleJoystickPointerDown}
+          onPointerMove={handleJoystickPointerMove}
+          onPointerUp={releaseJoystick}
+          onPointerCancel={releaseJoystick}
+          onLostPointerCapture={releaseJoystick}
+          role="group"
+          aria-label="Joystick de movimento"
+        >
+          <span className="joystick__guide" aria-hidden="true" />
+          <span
+            className="joystick__stick"
+            style={{ transform: `translate(calc(-50% + ${joystickOffset.x}px), calc(-50% + ${joystickOffset.y}px))` }}
+            aria-hidden="true"
+          />
+        </div>
       )}
 
       {mapReady && (
