@@ -140,10 +140,10 @@ type MapPaintOverride = {
 function applyMapPalette(map: MapLibreMap) {
   const palette: MapPaintOverride[] = [
     // Deep digital-world base.
-    { layerId: 'background', property: 'background-color', color: '#071426' },
-    { layerId: 'landuse_residential', property: 'fill-color', color: '#10213b' },
-    { layerId: 'building', property: 'fill-color', color: '#172d4d' },
-    { layerId: 'building', property: 'fill-outline-color', color: '#285078' },
+    { layerId: 'background', property: 'background-color', color: '#030814' },
+    { layerId: 'landuse_residential', property: 'fill-color', color: '#09172c' },
+    { layerId: 'building', property: 'fill-color', color: '#365f8d' },
+    { layerId: 'building', property: 'fill-outline-color', color: '#72a9df' },
 
     // Biomes and natural areas.
     { layerId: 'park', property: 'fill-color', color: '#103d48' },
