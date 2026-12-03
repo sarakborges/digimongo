@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AttributionControl,
   Map as MapLibreMap,
@@ -28,20 +28,29 @@ const TEST_TOKEN_COUNT = 8;
 setWorkerUrl(workerUrl);
 
 function createRandomTokens(center: Coordinates): TestToken[] {
-  const latitudeRadians = (center.latitude * Math.PI) / 180;
+  const earthRadius = 6_371_008.8;
+  const latitude = (center.latitude * Math.PI) / 180;
+  const longitude = (center.longitude * Math.PI) / 180;
 
   return Array.from({ length: TEST_TOKEN_COUNT }, (_, index) => {
-    const distance = Math.sqrt(Math.random()) * SPAWN_RADIUS_METERS;
+    const angularDistance =
+      (Math.sqrt(Math.random()) * SPAWN_RADIUS_METERS) / earthRadius;
     const bearing = Math.random() * Math.PI * 2;
-    const northOffset = Math.cos(bearing) * distance;
-    const eastOffset = Math.sin(bearing) * distance;
+    const targetLatitude = Math.asin(
+      Math.sin(latitude) * Math.cos(angularDistance) +
+        Math.cos(latitude) * Math.sin(angularDistance) * Math.cos(bearing),
+    );
+    const targetLongitude =
+      longitude +
+      Math.atan2(
+        Math.sin(bearing) * Math.sin(angularDistance) * Math.cos(latitude),
+        Math.cos(angularDistance) - Math.sin(latitude) * Math.sin(targetLatitude),
+      );
 
     return {
       id: `test-token-${index + 1}`,
-      latitude: center.latitude + northOffset / 111_320,
-      longitude:
-        center.longitude +
-        eastOffset / (111_320 * Math.max(Math.cos(latitudeRadians), 0.01)),
+      latitude: (targetLatitude * 180) / Math.PI,
+      longitude: (targetLongitude * 180) / Math.PI,
     };
   });
 }
@@ -62,7 +71,13 @@ function getDistanceInMeters(
       Math.cos(secondLatitude) *
       Math.sin(longitudeDelta / 2) ** 2;
 
-  return 2 * earthRadius * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
+  const safeHaversine = Math.min(1, Math.max(0, haversine));
+
+  return (
+    2 *
+    earthRadius *
+    Math.atan2(Math.sqrt(safeHaversine), Math.sqrt(1 - safeHaversine))
+  );
 }
 
 function createRadiusPolygon(center: Coordinates, radius: number) {
@@ -114,11 +129,15 @@ export default function App() {
   const [watching, setWatching] = useState(false);
   const [error, setError] = useState('');
 
-  const nearbyTokens = position
-    ? tokens.filter(
-        (token) => getDistanceInMeters(position, token) <= SPAWN_RADIUS_METERS,
-      )
-    : [];
+  const nearbyTokens = useMemo(
+    () =>
+      position
+        ? tokens.filter(
+            (token) => getDistanceInMeters(position, token) <= SPAWN_RADIUS_METERS,
+          )
+        : [],
+    [position, tokens],
+  );
 
   useEffect(() => {
     if (!mapContainerRef.current) return;
