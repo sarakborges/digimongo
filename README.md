@@ -25,13 +25,13 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 
 - Mapa vetorial em tela cheia com MapLibre GL e OpenFreeMap.
 - Estilo visual do mapa inspirado no Mundo Digital: bairros índigo, edifícios violeta, parques esmeralda, água azul-cobalto, avenidas ciano, rodovias coral/laranja, infraestrutura âmbar e trilhos magenta.
-- Solicitação automática de permissão GPS ao abrir o jogo, com tela de carregamento até localizar e posicionar o jogador.
-- Acompanhamento da posição do dispositivo via `watchPosition`.
-- Marcador visual do jogador e acompanhamento automático por GPS, com zoom de jogo fixo em 18.
+- Solicitação de uma única posição GPS ao abrir o jogo; essa coordenada é somente o ponto inicial da sessão.
+- Movimento do personagem controlado por joystick virtual, com suporte a toque e mouse.
+- O personagem se move pelo mapa a uma velocidade máxima de 3 m/s, enquanto a câmera acompanha seu deslocamento e mantém o zoom 18.
 - Mapa criado somente após a primeira coordenada GPS válida e exibido após o marcador do jogador ser adicionado.
 - Rótulos, nomes de ruas e ícones de pontos de interesse removidos do mapa base.
 - Interações manuais de arrastar, zoom e rotação do mapa desativadas.
-- Círculo visual de 50 m acompanhando a posição GPS.
+- Círculo de alcance de 50 m acompanhando a posição virtual do personagem.
 - Oito tokens de teste gerados aleatoriamente em uma área circular de 50 m ao redor do primeiro GPS válido, apenas no front-end.
 - Tokens de Digimon renderizados como símbolos do MapLibre usando a imagem original `src/dorimon.webp` em resolução nativa, com proporção 2× no MapLibre e coordenadas alinhadas à projeção do mapa.
 - Interface adaptada para celular e desktop.
