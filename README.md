@@ -32,7 +32,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 - Rótulos, nomes de ruas e ícones de pontos de interesse removidos do mapa base.
 - Interações manuais de arrastar, zoom e rotação do mapa desativadas.
 - Círculo de alcance de 50 m acompanhando a posição virtual do personagem.
-- Oito tokens de teste gerados aleatoriamente em uma área circular de 50 m ao redor do primeiro GPS válido, apenas no front-end.
+- Oito tokens de teste gerados em uma área circular de 50 m ao redor do personagem; novos lotes surgem quando restam menos de quatro tokens próximos.
 - Tokens de Digimon renderizados como símbolos do MapLibre usando a imagem original `src/dorimon.webp` em resolução nativa, com proporção 2× no MapLibre e coordenadas alinhadas à projeção do mapa.
 - Interface adaptada para celular e desktop.
 
@@ -40,4 +40,4 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 
 O mapa utiliza o estilo Positron do [OpenFreeMap](https://openfreemap.org/), com dados do OpenMapTiles e OpenStreetMap. Os créditos são exibidos no próprio mapa. O estilo é vetorial e permite ocultar as camadas de rótulos e ícones sem remover ruas, construções, parques ou cursos d'água.
 
-A localização e os tokens de teste são processados no navegador e não são enviados a um servidor nesta versão. Os tokens ficam fixos nas coordenadas geradas durante a sessão, distribuídos em uma área circular de até 50 m do primeiro GPS, e só aparecem enquanto estiverem dentro do raio atual de 50 m; atualizar a página gera um novo conjunto.
+A posição GPS é lida uma única vez ao iniciar a sessão e serve apenas como ponto de partida. A movimentação posterior é inteiramente virtual e acontece pelo joystick. A posição e os tokens de teste são processados no navegador e não são enviados a um servidor nesta versão. Cada token fica fixo nas coordenadas geradas; novos lotes são criados ao explorar quando restam menos de quatro tokens dentro do raio atual de 50 m.
