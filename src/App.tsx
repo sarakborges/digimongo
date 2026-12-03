@@ -139,41 +139,52 @@ type MapPaintOverride = {
 
 function applyMapPalette(map: MapLibreMap) {
   const palette: MapPaintOverride[] = [
-    { layerId: 'background', property: 'background-color', color: '#f7f0df' },
-    { layerId: 'park', property: 'fill-color', color: '#d8e7c4' },
-    { layerId: 'water', property: 'fill-color', color: '#a8d5e8' },
-    { layerId: 'waterway', property: 'line-color', color: '#82bfdc' },
-    { layerId: 'landcover_ice_shelf', property: 'fill-color', color: '#fffaf0' },
-    { layerId: 'landcover_glacier', property: 'fill-color', color: '#fffaf0' },
-    { layerId: 'landuse_residential', property: 'fill-color', color: '#f0e3c7' },
-    { layerId: 'landcover_wood', property: 'fill-color', color: '#c6dcb4' },
-    { layerId: 'building', property: 'fill-color', color: '#e6cfa7' },
-    { layerId: 'building', property: 'fill-outline-color', color: '#d2b88f' },
-    { layerId: 'aeroway-taxiway', property: 'line-color', color: '#d8bd91' },
-    { layerId: 'aeroway-runway-casing', property: 'line-color', color: '#d8bd91' },
-    { layerId: 'aeroway-area', property: 'fill-color', color: '#ecdfc3' },
-    { layerId: 'aeroway-runway', property: 'line-color', color: '#f8ebcf' },
-    { layerId: 'road_area_pier', property: 'fill-color', color: '#e9d9b8' },
-    { layerId: 'road_pier', property: 'line-color', color: '#d5bd93' },
-    { layerId: 'highway_path', property: 'line-color', color: '#c3a775' },
-    { layerId: 'highway_minor', property: 'line-color', color: '#f8e7c4' },
-    { layerId: 'highway_major_casing', property: 'line-color', color: '#d7b477' },
-    { layerId: 'highway_major_inner', property: 'line-color', color: '#fff4da' },
-    { layerId: 'highway_major_subtle', property: 'line-color', color: '#e4cca0' },
-    { layerId: 'highway_motorway_casing', property: 'line-color', color: '#c78c55' },
-    { layerId: 'highway_motorway_inner', property: 'line-color', color: '#f2d3a4' },
-    { layerId: 'highway_motorway_subtle', property: 'line-color', color: '#e9c99a' },
-    { layerId: 'highway_motorway_bridge_casing', property: 'line-color', color: '#c78c55' },
-    { layerId: 'highway_motorway_bridge_inner', property: 'line-color', color: '#f2d3a4' },
-    { layerId: 'railway_transit', property: 'line-color', color: '#aa8cb8' },
-    { layerId: 'railway_transit_dashline', property: 'line-color', color: '#ead9ef' },
-    { layerId: 'railway_service', property: 'line-color', color: '#aa8cb8' },
-    { layerId: 'railway_service_dashline', property: 'line-color', color: '#ead9ef' },
-    { layerId: 'railway', property: 'line-color', color: '#aa8cb8' },
-    { layerId: 'railway_dashline', property: 'line-color', color: '#ead9ef' },
-    { layerId: 'boundary_2', property: 'line-color', color: '#c9b995' },
-    { layerId: 'boundary_3', property: 'line-color', color: '#c9b995' },
-    { layerId: 'boundary_disputed', property: 'line-color', color: '#c9b995' },
+    // Deep digital-world base.
+    { layerId: 'background', property: 'background-color', color: '#071426' },
+    { layerId: 'landuse_residential', property: 'fill-color', color: '#10213b' },
+    { layerId: 'building', property: 'fill-color', color: '#172d4d' },
+    { layerId: 'building', property: 'fill-outline-color', color: '#285078' },
+
+    // Biomes and natural areas.
+    { layerId: 'park', property: 'fill-color', color: '#103d48' },
+    { layerId: 'landcover_wood', property: 'fill-color', color: '#14515a' },
+    { layerId: 'landcover_ice_shelf', property: 'fill-color', color: '#29486b' },
+    { layerId: 'landcover_glacier', property: 'fill-color', color: '#29486b' },
+
+    // Water as a saturated digital blue.
+    { layerId: 'water', property: 'fill-color', color: '#123b70' },
+    { layerId: 'waterway', property: 'line-color', color: '#00c9f2' },
+
+    // Roads: cool blue for local streets, luminous cyan for main routes.
+    { layerId: 'highway_path', property: 'line-color', color: '#28617c' },
+    { layerId: 'highway_minor', property: 'line-color', color: '#245079' },
+    { layerId: 'highway_major_casing', property: 'line-color', color: '#087eae' },
+    { layerId: 'highway_major_inner', property: 'line-color', color: '#36d9f5' },
+    { layerId: 'highway_major_subtle', property: 'line-color', color: '#1c6a91' },
+    { layerId: 'highway_motorway_casing', property: 'line-color', color: '#5443a7' },
+    { layerId: 'highway_motorway_inner', property: 'line-color', color: '#268cff' },
+    { layerId: 'highway_motorway_subtle', property: 'line-color', color: '#3a478e' },
+    { layerId: 'highway_motorway_bridge_casing', property: 'line-color', color: '#5443a7' },
+    { layerId: 'highway_motorway_bridge_inner', property: 'line-color', color: '#268cff' },
+
+    // Infrastructure and transit.
+    { layerId: 'aeroway-taxiway', property: 'line-color', color: '#416c9a' },
+    { layerId: 'aeroway-runway-casing', property: 'line-color', color: '#416c9a' },
+    { layerId: 'aeroway-area', property: 'fill-color', color: '#1b3156' },
+    { layerId: 'aeroway-runway', property: 'line-color', color: '#5c8fc1' },
+    { layerId: 'road_area_pier', property: 'fill-color', color: '#1a4566' },
+    { layerId: 'road_pier', property: 'line-color', color: '#36b9dd' },
+    { layerId: 'railway_transit', property: 'line-color', color: '#a76cff' },
+    { layerId: 'railway_transit_dashline', property: 'line-color', color: '#382d70' },
+    { layerId: 'railway_service', property: 'line-color', color: '#a76cff' },
+    { layerId: 'railway_service_dashline', property: 'line-color', color: '#382d70' },
+    { layerId: 'railway', property: 'line-color', color: '#c16dff' },
+    { layerId: 'railway_dashline', property: 'line-color', color: '#49317e' },
+
+    // Administrative boundaries stay understated.
+    { layerId: 'boundary_2', property: 'line-color', color: '#345579' },
+    { layerId: 'boundary_3', property: 'line-color', color: '#345579' },
+    { layerId: 'boundary_disputed', property: 'line-color', color: '#694c9a' },
   ];
 
   for (const override of palette) {
