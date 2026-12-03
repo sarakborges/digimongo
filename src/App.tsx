@@ -34,7 +34,7 @@ const JOYSTICK_MAX_OFFSET = 34;
 
 setWorkerUrl(workerUrl);
 
-function createRandomTokens(center: Coordinates): TestToken[] {
+function createRandomTokens(center: Coordinates, generation = 0): TestToken[] {
   const earthRadius = 6_371_008.8;
   const latitude = (center.latitude * Math.PI) / 180;
   const longitude = (center.longitude * Math.PI) / 180;
@@ -55,7 +55,7 @@ function createRandomTokens(center: Coordinates): TestToken[] {
       );
 
     return {
-      id: `test-token-${index + 1}`,
+      id: `test-token-${generation}-${index + 1}`,
       latitude: (targetLatitude * 180) / Math.PI,
       longitude: (targetLongitude * 180) / Math.PI,
     };
@@ -270,6 +270,7 @@ export default function App() {
   const tokensRef = useRef<TestToken[]>([]);
   const joystickInputRef = useRef({ x: 0, y: 0 });
   const joystickPointerIdRef = useRef<number | null>(null);
+  const tokenGenerationRef = useRef(0);
   const gpsAttemptRef = useRef<number | null>(null);
   const hasCenteredOnPlayerRef = useRef(false);
 
@@ -621,7 +622,8 @@ export default function App() {
 
         positionRef.current = startingPosition;
         setPosition(startingPosition);
-        setTokens(createRandomTokens(startingPosition));
+        tokenGenerationRef.current = 0;
+        setTokens(createRandomTokens(startingPosition, tokenGenerationRef.current));
         setError('');
       },
       (geoError) => {
@@ -667,6 +669,19 @@ export default function App() {
     tokenSource?.setData(createPointCollection(nearbyTokens));
   }, [mapReady, nearbyTokens, position]);
 
+  useEffect(() => {
+    if (!position || tokens.length === 0 || nearbyTokens.length >= 4) return;
+
+    tokenGenerationRef.current += 1;
+    const newTokens = createRandomTokens(position, tokenGenerationRef.current);
+
+    setTokens((currentTokens) => [
+      ...currentTokens.filter(
+        (token) => getDistanceInMeters(position, token) <= SPAWN_RADIUS_METERS * 2,
+      ),
+      ...newTokens,
+    ]);
+  }, [nearbyTokens.length, position, tokens.length]);
   useEffect(() => {
     const map = mapRef.current;
 
