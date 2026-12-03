@@ -24,7 +24,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 ## O que existe nesta primeira versão
 
 - Mapa vetorial em tela cheia com MapLibre GL e OpenFreeMap.
-- Estilo visual do mapa inspirado no Mundo Digital: base azul-marinho, construções em índigo, vias ciano/azul elétrico, vegetação teal e trilhos violeta.
+- Estilo visual do mapa inspirado no Mundo Digital: bairros índigo, edifícios violeta, parques esmeralda, água azul-cobalto, avenidas ciano, rodovias coral/laranja, infraestrutura âmbar e trilhos magenta.
 - Solicitação automática de permissão GPS ao abrir o jogo, com tela de carregamento até localizar e posicionar o jogador.
 - Acompanhamento da posição do dispositivo via `watchPosition`.
 - Marcador visual do jogador e acompanhamento automático por GPS, com zoom de jogo fixo em 18.
