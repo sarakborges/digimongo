@@ -32,6 +32,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 - Interações manuais de arrastar, zoom e rotação do mapa desativadas.
 - Círculo visual de 50 m acompanhando a posição GPS.
 - Oito tokens de teste gerados aleatoriamente em uma área circular de 50 m ao redor do primeiro GPS válido, apenas no front-end.
+- Tokens de Digimon renderizados como símbolos do MapLibre usando a arte `src/dorimon.webp`, mantendo as coordenadas alinhadas à projeção do mapa.
 - Interface adaptada para celular e desktop.
 
 ## Créditos do mapa
