@@ -1,4 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import dorimonTokenUrl from './dorimon.webp';
 import {
   Map as MapLibreMap,
@@ -264,6 +270,7 @@ export default function App() {
   const tokensRef = useRef<TestToken[]>([]);
   const joystickInputRef = useRef({ x: 0, y: 0 });
   const joystickPointerIdRef = useRef<number | null>(null);
+  const gpsAttemptRef = useRef<number | null>(null);
   const hasCenteredOnPlayerRef = useRef(false);
 
   const [mapReady, setMapReady] = useState(false);
@@ -596,6 +603,9 @@ export default function App() {
   }, [hasInitialPosition]);
 
   useEffect(() => {
+    if (gpsAttemptRef.current === locationAttempt) return;
+    gpsAttemptRef.current = locationAttempt;
+
     if (!('geolocation' in navigator)) {
       setError('Este navegador não oferece suporte à localização.');
       return;
@@ -714,9 +724,8 @@ export default function App() {
     const deltaX = event.clientX - centerX;
     const deltaY = event.clientY - centerY;
     const distance = Math.hypot(deltaX, deltaY);
-    const scale = distance > JOYSTICK_MAX_OFFSET
-      ? JOYSTICK_MAX_OFFSET / distance
-      : 1;
+    const scale =
+      distance > JOYSTICK_MAX_OFFSET ? JOYSTICK_MAX_OFFSET / distance : 1;
     const x = deltaX * scale;
     const y = deltaY * scale;
 
@@ -753,6 +762,7 @@ export default function App() {
     setJoystickOffset({ x: 0, y: 0 });
     setJoystickActive(false);
   }
+
   function retryLocation() {
     setError('');
     setLocationAttempt((current) => current + 1);
