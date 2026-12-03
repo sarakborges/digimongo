@@ -31,11 +31,11 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 - Rótulos, nomes de ruas e ícones de pontos de interesse removidos do mapa base.
 - Interações manuais de arrastar, zoom e rotação do mapa desativadas.
 - Círculo visual de 50 m acompanhando a posição GPS.
-- Oito tokens de teste gerados aleatoriamente em até 35 m do primeiro GPS válido, apenas no front-end.
+- Oito tokens de teste gerados aleatoriamente em uma área circular de 50 m ao redor do primeiro GPS válido, apenas no front-end.
 - Interface adaptada para celular e desktop.
 
 ## Créditos do mapa
 
 O mapa utiliza o estilo Positron do [OpenFreeMap](https://openfreemap.org/), com dados do OpenMapTiles e OpenStreetMap. Os créditos são exibidos no próprio mapa. O estilo é vetorial e permite ocultar as camadas de rótulos e ícones sem remover ruas, construções, parques ou cursos d'água.
 
-A localização e os tokens de teste são processados no navegador e não são enviados a um servidor nesta versão. Os tokens ficam fixos nas coordenadas geradas durante a sessão, nascem em até 35 m do primeiro GPS e só aparecem enquanto estiverem a até 40 m da posição atual, mantendo uma margem interna em relação ao círculo de 50 m; atualizar a página gera um novo conjunto.
+A localização e os tokens de teste são processados no navegador e não são enviados a um servidor nesta versão. Os tokens ficam fixos nas coordenadas geradas durante a sessão, distribuídos em uma área circular de até 50 m do primeiro GPS, e só aparecem enquanto estiverem dentro do raio atual de 50 m; atualizar a página gera um novo conjunto.
