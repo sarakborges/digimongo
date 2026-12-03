@@ -41,3 +41,16 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 O mapa utiliza o estilo Positron do [OpenFreeMap](https://openfreemap.org/), com dados do OpenMapTiles e OpenStreetMap. Os créditos são exibidos no próprio mapa. O estilo é vetorial e permite ocultar as camadas de rótulos e ícones sem remover ruas, construções, parques ou cursos d'água.
 
 A posição GPS é lida uma única vez ao iniciar a sessão e serve apenas como ponto de partida. A movimentação posterior é inteiramente virtual e acontece pelo joystick. A posição e os tokens de teste são processados no navegador e não são enviados a um servidor nesta versão. Cada token fica fixo nas coordenadas geradas; novos lotes são criados ao explorar quando restam menos de quatro tokens dentro do raio atual de 50 m.
+
+## Arquitetura do código
+
+A aplicação segue uma separação por responsabilidade, inspirada na organização do projeto Into the Digital World:
+
+- `Components/Main`: composição da experiência e ponto de entrada do jogo.
+- `Components/DesignSystem`: componentes visuais reutilizáveis e independentes de uma tela específica.
+- `Components/<Component>`: componentes de interface com seus estilos colocados junto ao componente.
+- `Constants` e `Types`: configurações e contratos de domínio compartilhados.
+- `Helpers/Geo` e `Helpers/Map`: operações geográficas e utilitários de apresentação/interação do mapa.
+- `Helpers/Systems`: hooks que coordenam ciclos de vida e estado de cada sistema, como localização, movimento, mapa e spawns.
+
+O componente principal deve apenas conectar os sistemas e compor a interface. Regras de domínio, efeitos externos e detalhes de apresentação ficam nas respectivas camadas.

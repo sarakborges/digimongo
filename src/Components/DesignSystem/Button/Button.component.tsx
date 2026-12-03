@@ -1,18 +1,15 @@
 import type { ButtonHTMLAttributes, FC } from 'react';
 import './Button.style.css';
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary';
-};
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement>;
 
 export const Button: FC<ButtonProps> = ({
   children,
   className,
-  variant = 'primary',
   ...rest
 }) => (
   <button
-    className={['button', `button--${variant}`, className].filter(Boolean).join(' ')}
+    className={['button', className].filter(Boolean).join(' ')}
     {...rest}
   >
     {children}

@@ -9,10 +9,8 @@
   cursor: pointer;
 }
 
-.button--primary {
   color: var(--digimon-navy);
   background: var(--digimon-yellow);
-}
 
 .button:focus-visible {
   outline: 3px solid #fff;
