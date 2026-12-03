@@ -3,6 +3,7 @@ import {
   AttributionControl,
   Map as MapLibreMap,
   Marker,
+  type GeoJSONSource,
   setWorkerUrl,
 } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
@@ -13,18 +14,111 @@ type Coordinates = {
   accuracy: number;
 };
 
+type TestToken = {
+  id: string;
+  latitude: number;
+  longitude: number;
+};
+
 const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
+const GAME_ZOOM = 18;
+const SPAWN_RADIUS_METERS = 50;
+const TEST_TOKEN_COUNT = 8;
 
 setWorkerUrl(workerUrl);
+
+function createRandomTokens(center: Coordinates): TestToken[] {
+  const latitudeRadians = (center.latitude * Math.PI) / 180;
+
+  return Array.from({ length: TEST_TOKEN_COUNT }, (_, index) => {
+    const distance = Math.sqrt(Math.random()) * SPAWN_RADIUS_METERS;
+    const bearing = Math.random() * Math.PI * 2;
+    const northOffset = Math.cos(bearing) * distance;
+    const eastOffset = Math.sin(bearing) * distance;
+
+    return {
+      id: `test-token-${index + 1}`,
+      latitude: center.latitude + northOffset / 111_320,
+      longitude:
+        center.longitude +
+        eastOffset / (111_320 * Math.max(Math.cos(latitudeRadians), 0.01)),
+    };
+  });
+}
+
+function getDistanceInMeters(
+  first: Pick<Coordinates, 'latitude' | 'longitude'>,
+  second: Pick<Coordinates, 'latitude' | 'longitude'>,
+): number {
+  const earthRadius = 6_371_008.8;
+  const latitudeDelta = ((second.latitude - first.latitude) * Math.PI) / 180;
+  const longitudeDelta = ((second.longitude - first.longitude) * Math.PI) / 180;
+  const firstLatitude = (first.latitude * Math.PI) / 180;
+  const secondLatitude = (second.latitude * Math.PI) / 180;
+
+  const haversine =
+    Math.sin(latitudeDelta / 2) ** 2 +
+    Math.cos(firstLatitude) *
+      Math.cos(secondLatitude) *
+      Math.sin(longitudeDelta / 2) ** 2;
+
+  return 2 * earthRadius * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
+}
+
+function createRadiusPolygon(center: Coordinates, radius: number) {
+  const earthRadius = 6_371_008.8;
+  const angularDistance = radius / earthRadius;
+  const latitude = (center.latitude * Math.PI) / 180;
+  const longitude = (center.longitude * Math.PI) / 180;
+  const coordinates: [number, number][] = [];
+
+  for (let step = 0; step <= 64; step += 1) {
+    const bearing = (step / 64) * Math.PI * 2;
+    const targetLatitude = Math.asin(
+      Math.sin(latitude) * Math.cos(angularDistance) +
+        Math.cos(latitude) * Math.sin(angularDistance) * Math.cos(bearing),
+    );
+    const targetLongitude =
+      longitude +
+      Math.atan2(
+        Math.sin(bearing) * Math.sin(angularDistance) * Math.cos(latitude),
+        Math.cos(angularDistance) - Math.sin(latitude) * Math.sin(targetLatitude),
+      );
+
+    coordinates.push([
+      (targetLongitude * 180) / Math.PI,
+      (targetLatitude * 180) / Math.PI,
+    ]);
+  }
+
+  return {
+    type: 'Feature' as const,
+    properties: {},
+    geometry: {
+      type: 'Polygon' as const,
+      coordinates: [coordinates],
+    },
+  };
+}
 
 export default function App() {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const playerMarkerRef = useRef<Marker | null>(null);
+  const tokenMarkersRef = useRef<Map<string, Marker>>(new Map());
+  const hasCenteredOnPlayerRef = useRef(false);
 
+  const [mapReady, setMapReady] = useState(false);
   const [position, setPosition] = useState<Coordinates | null>(null);
+  const [tokens, setTokens] = useState<TestToken[]>([]);
   const [watching, setWatching] = useState(false);
   const [error, setError] = useState('');
+
+  const nearbyTokens = position
+    ? tokens.filter(
+        (token) => getDistanceInMeters(position, token) <= SPAWN_RADIUS_METERS,
+      )
+    : [];
 
   useEffect(() => {
     if (!mapContainerRef.current) return;
@@ -33,26 +127,66 @@ export default function App() {
       container: mapContainerRef.current,
       style: MAP_STYLE_URL,
       center: [-51.2177, -30.0346],
-      zoom: 16,
+      zoom: GAME_ZOOM,
+      interactive: false,
       attributionControl: false,
     });
 
     mapRef.current = map;
     map.addControl(new AttributionControl({ compact: true }), 'bottom-left');
 
-    map.once('style.load', () => {
+    map.once('load', () => {
       for (const layer of map.getStyle().layers ?? []) {
         if (layer.type === 'symbol') {
           map.setLayoutProperty(layer.id, 'visibility', 'none');
         }
       }
+
+      map.addSource('player-range', {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: [],
+        },
+      });
+
+      map.addLayer({
+        id: 'player-range-fill',
+        type: 'fill',
+        source: 'player-range',
+        paint: {
+          'fill-color': '#52a9d5',
+          'fill-opacity': 0.12,
+        },
+      });
+
+      map.addLayer({
+        id: 'player-range-outline',
+        type: 'line',
+        source: 'player-range',
+        paint: {
+          'line-color': '#328fc4',
+          'line-width': 1.5,
+          'line-opacity': 0.75,
+        },
+      });
+
+      setMapReady(true);
     });
 
     return () => {
       playerMarkerRef.current?.remove();
       playerMarkerRef.current = null;
+
+      for (const marker of tokenMarkersRef.current.values()) {
+        marker.remove();
+      }
+      tokenMarkersRef.current.clear();
+
       map.remove();
       mapRef.current = null;
+      hasCenteredOnPlayerRef.current = false;
+      setMapReady(false);
     };
   }, []);
 
@@ -67,11 +201,16 @@ export default function App() {
 
     const watchId = navigator.geolocation.watchPosition(
       ({ coords }) => {
-        setPosition({
+        const nextPosition = {
           latitude: coords.latitude,
           longitude: coords.longitude,
           accuracy: coords.accuracy,
-        });
+        };
+
+        setPosition(nextPosition);
+        setTokens((currentTokens) =>
+          currentTokens.length > 0 ? currentTokens : createRandomTokens(nextPosition),
+        );
         setError('');
       },
       (geoError) => {
@@ -97,9 +236,12 @@ export default function App() {
   useEffect(() => {
     const map = mapRef.current;
 
-    if (!map || !position) return;
+    if (!map || !mapReady || !position) return;
 
     const coordinates: [number, number] = [position.longitude, position.latitude];
+    const radiusSource = map.getSource('player-range') as GeoJSONSource | undefined;
+
+    radiusSource?.setData(createRadiusPolygon(position, SPAWN_RADIUS_METERS));
 
     if (!playerMarkerRef.current) {
       const markerElement = document.createElement('div');
@@ -117,28 +259,53 @@ export default function App() {
       playerMarkerRef.current.setLngLat(coordinates);
     }
 
-    map.flyTo({
-      center: [position.longitude, position.latitude],
-      zoom: Math.max(map.getZoom(), 17),
-      duration: 800,
-    });
-  }, [position]);
+    const cameraOptions = {
+      center: coordinates,
+      zoom: GAME_ZOOM,
+      duration: hasCenteredOnPlayerRef.current ? 350 : 800,
+      essential: true,
+    };
+
+    map.easeTo(cameraOptions);
+    hasCenteredOnPlayerRef.current = true;
+  }, [mapReady, position]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+
+    if (!map || !mapReady || !position) return;
+
+    const visibleTokenIds = new Set(nearbyTokens.map((token) => token.id));
+
+    for (const [tokenId, marker] of tokenMarkersRef.current) {
+      if (!visibleTokenIds.has(tokenId)) {
+        marker.remove();
+        tokenMarkersRef.current.delete(tokenId);
+      }
+    }
+
+    for (const token of nearbyTokens) {
+      if (tokenMarkersRef.current.has(token.id)) continue;
+
+      const markerElement = document.createElement('div');
+      markerElement.className = 'spawn-token';
+      markerElement.setAttribute('role', 'img');
+      markerElement.setAttribute('aria-label', 'Token de teste');
+
+      const marker = new Marker({
+        element: markerElement,
+        anchor: 'center',
+      })
+        .setLngLat([token.longitude, token.latitude])
+        .addTo(map);
+
+      tokenMarkersRef.current.set(token.id, marker);
+    }
+  }, [mapReady, nearbyTokens, position]);
 
   function toggleLocation() {
     setError('');
     setWatching((current) => !current);
-  }
-
-  function recenter() {
-    const map = mapRef.current;
-
-    if (!map || !position) return;
-
-    map.flyTo({
-      center: [position.longitude, position.latitude],
-      zoom: Math.max(map.getZoom(), 17),
-      duration: 600,
-    });
   }
 
   return (
@@ -176,7 +343,9 @@ export default function App() {
         {position ? (
           <div className="location-panel__coordinates">
             <strong>Você está no mapa</strong>
-            <span>Precisão aproximada: {Math.round(position.accuracy)} m</span>
+            <span>
+              {nearbyTokens.length} tokens no raio de {SPAWN_RADIUS_METERS} m
+            </span>
           </div>
         ) : (
           <div className="location-panel__coordinates">
@@ -189,17 +358,6 @@ export default function App() {
           {watching ? 'Parar GPS' : 'Usar minha localização'}
         </button>
       </section>
-
-      {position && (
-        <button
-          className="recenter-button"
-          type="button"
-          onClick={recenter}
-          aria-label="Centralizar no jogador"
-        >
-          ⌖
-        </button>
-      )}
     </main>
   );
 }
