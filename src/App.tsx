@@ -99,6 +99,8 @@ export default function App() {
 
     if (!map || !position) return;
 
+    const coordinates: [number, number] = [position.longitude, position.latitude];
+
     if (!playerMarkerRef.current) {
       const markerElement = document.createElement('div');
       markerElement.className = 'player-marker';
@@ -108,10 +110,12 @@ export default function App() {
       playerMarkerRef.current = new Marker({
         element: markerElement,
         anchor: 'center',
-      }).addTo(map);
+      })
+        .setLngLat(coordinates)
+        .addTo(map);
+    } else {
+      playerMarkerRef.current.setLngLat(coordinates);
     }
-
-    playerMarkerRef.current.setLngLat([position.longitude, position.latitude]);
 
     map.flyTo({
       center: [position.longitude, position.latitude],
