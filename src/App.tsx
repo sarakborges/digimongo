@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import dorimonTokenUrl from './dorimon.webp';
+import dorimonTokenUrl from './dorimon-token.svg';
 import {
   Map as MapLibreMap,
   type GeoJSONSource,
@@ -159,7 +159,7 @@ function getMarkerHit(
   for (const token of tokens) {
     const tokenPoint = map.project([token.longitude, token.latitude]);
 
-    if (isInsideCircle([tokenPoint.x, tokenPoint.y], point, 20)) {
+    if (isInsideCircle([tokenPoint.x, tokenPoint.y], point, 26)) {
       return 'token';
     }
   }
@@ -418,7 +418,7 @@ export default function App() {
             source: 'spawn-tokens',
             layout: {
               'icon-image': 'digimon-token-art',
-              'icon-size': 0.038,
+              'icon-size': 0.2,
               'icon-anchor': 'center',
               'icon-allow-overlap': true,
               'icon-ignore-placement': true,
