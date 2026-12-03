@@ -24,7 +24,7 @@ function FollowPlayer({ position }: { position: Coordinates | null }) {
         duration: 0.8,
       });
     }
-  }, [map]);
+  }, [map, position]);
 
   return null;
 }
@@ -168,7 +168,7 @@ function MapControls() {
 
     window.addEventListener('digimongo:recenter', handleRecenter);
     return () => window.removeEventListener('digimongo:recenter', handleRecenter);
-  }, [map, position]);
+  }, [map]);
 
   return null;
 }
