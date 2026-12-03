@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import type { GeoJSONSource } from 'maplibre-gl';
-import { createPointCollection, createRadiusPolygon } from './Helpers/Geo/Geo.helpers';
-import type { Coordinates, TestToken } from './Types';
+import { useRef, useState } from 'react';
+import type { TestToken } from './Types';
+import { usePlayerMapPosition } from './Helpers/Systems/Map/usePlayerMapPosition.hook';
 import { useGameMap } from './Helpers/Systems/Map/useGameMap.hook';
 import { usePlayerMovement } from './Helpers/Systems/Player/usePlayerMovement.hook';
 import { usePlayerLocation } from './Helpers/Systems/Player/usePlayerLocation.hook';
@@ -23,20 +22,8 @@ export default function App() {
   });
   usePlayerMovement({ mapRef, mapReady, positionRef, setPosition, joystickInputRef });
   useSpawnTokens({ position, mapRef, mapReady, tokensRef });
-
-  useEffect(() => {
-    const map = mapRef.current;
-
-    if (!map || !mapReady || !position) return;
-
-    const radiusSource = map.getSource('player-range') as GeoJSONSource | undefined;
-    const playerSource = map.getSource('player-position') as GeoJSONSource | undefined;
-
-    radiusSource?.setData(createRadiusPolygon(position, SPAWN_RADIUS_METERS));
-    playerSource?.setData(
-      createPointCollection([{ id: 'player', ...position }]),
-    );
-  }, [mapReady, position]);  return (
+  usePlayerMapPosition({ position, mapRef, mapReady });
+  return (
     <main className="game">
       {position && (
         <div
