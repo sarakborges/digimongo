@@ -5,7 +5,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { GAME_ZOOM, MAP_STYLE_URL, SPAWN_RADIUS_METERS } from '../../../Constants/Game.constants';
 import { createPointCollection, createRadiusPolygon, getDistanceInMeters } from '../../Geo/Geo.helpers';
 import { applyMapPalette } from '../../Map/MapStyle.helper';
-import { getMarkerHit } from '../../Map/MapInteraction.helper';
+import { getMarkerHit, isInsideCircle } from '../../Map/MapInteraction.helper';
 import type { Coordinates, TestToken } from '../../../Types';
 
 setWorkerUrl(workerUrl);

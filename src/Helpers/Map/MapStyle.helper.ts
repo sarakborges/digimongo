@@ -6,12 +6,6 @@ type MapPaintOverride = {
   color: string;
 };
 
-type MapPaintOverride = {
-  layerId: string;
-  property: 'background-color' | 'fill-color' | 'fill-outline-color' | 'line-color';
-  color: string;
-};
-
 export function applyMapPalette(map: MapLibreMap) {
   const palette: MapPaintOverride[] = [
     // Digital terrain: near-black indigo with clearly separated city blocks.
