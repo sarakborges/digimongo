@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Map as MapLibreMap,
-  Marker,
   type GeoJSONSource,
   setWorkerUrl,
 } from 'maplibre-gl';
@@ -115,25 +114,25 @@ function createRadiusPolygon(center: Coordinates, radius: number) {
   };
 }
 
-function createPlayerMarker(map: MapLibreMap, position: Coordinates): Marker {
-  const markerElement = document.createElement('div');
-  markerElement.className = 'player-marker';
-  markerElement.innerHTML =
-    '<span class="player-marker__pulse"></span><span class="player-marker__core"></span>';
-
-  return new Marker({
-    element: markerElement,
-    anchor: 'center',
-  })
-    .setLngLat([position.longitude, position.latitude])
-    .addTo(map);
+function createPointCollection(
+  points: Array<Pick<TestToken, 'id' | 'latitude' | 'longitude'>>,
+) {
+  return {
+    type: 'FeatureCollection' as const,
+    features: points.map((point) => ({
+      type: 'Feature' as const,
+      properties: { id: point.id },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [point.longitude, point.latitude] as [number, number],
+      },
+    })),
+  };
 }
 
 export default function App() {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
-  const playerMarkerRef = useRef<Marker | null>(null);
-  const tokenMarkersRef = useRef<Map<string, Marker>>(new Map());
   const hasCenteredOnPlayerRef = useRef(false);
 
   const [mapReady, setMapReady] = useState(false);
@@ -208,20 +207,125 @@ export default function App() {
         },
       });
 
-      playerMarkerRef.current = createPlayerMarker(map, initialPosition);
+      map.addSource('player-position', {
+        type: 'geojson',
+        data: createPointCollection([{ id: 'player', ...initialPosition }]),
+      });
+
+      map.addSource('spawn-tokens', {
+        type: 'geojson',
+        data: createPointCollection([]),
+      });
+
+      map.addLayer({
+        id: 'spawn-token-glow',
+        type: 'circle',
+        source: 'spawn-tokens',
+        paint: {
+          'circle-radius': 12,
+          'circle-color': '#0875c9',
+          'circle-opacity': 0.28,
+          'circle-blur': 0.65,
+        },
+      });
+
+      map.addLayer({
+        id: 'spawn-token-outline',
+        type: 'circle',
+        source: 'spawn-tokens',
+        paint: {
+          'circle-radius': 9,
+          'circle-color': '#081a35',
+          'circle-stroke-color': '#0875c9',
+          'circle-stroke-width': 1.5,
+        },
+      });
+
+      map.addLayer({
+        id: 'spawn-token-body',
+        type: 'circle',
+        source: 'spawn-tokens',
+        paint: {
+          'circle-radius': 7,
+          'circle-color': '#ffe34a',
+          'circle-stroke-color': '#081a35',
+          'circle-stroke-width': 1,
+        },
+      });
+
+      map.addLayer({
+        id: 'spawn-token-core',
+        type: 'circle',
+        source: 'spawn-tokens',
+        paint: {
+          'circle-radius': 4,
+          'circle-color': '#f05424',
+        },
+      });
+
+      map.addLayer({
+        id: 'spawn-token-highlight',
+        type: 'circle',
+        source: 'spawn-tokens',
+        paint: {
+          'circle-radius': 1.6,
+          'circle-color': '#ffffff',
+          'circle-translate': [-1.8, -1.8],
+          'circle-translate-anchor': 'viewport',
+        },
+      });
+
+      map.addLayer({
+        id: 'player-position-glow',
+        type: 'circle',
+        source: 'player-position',
+        paint: {
+          'circle-radius': 18,
+          'circle-color': '#0875c9',
+          'circle-opacity': 0.22,
+          'circle-blur': 0.7,
+        },
+      });
+
+      map.addLayer({
+        id: 'player-position-outline',
+        type: 'circle',
+        source: 'player-position',
+        paint: {
+          'circle-radius': 11,
+          'circle-color': '#081a35',
+          'circle-stroke-color': '#0875c9',
+          'circle-stroke-width': 2.5,
+        },
+      });
+
+      map.addLayer({
+        id: 'player-position-body',
+        type: 'circle',
+        source: 'player-position',
+        paint: {
+          'circle-radius': 8,
+          'circle-color': '#ffe34a',
+          'circle-stroke-color': '#081a35',
+          'circle-stroke-width': 1.5,
+        },
+      });
+
+      map.addLayer({
+        id: 'player-position-core',
+        type: 'circle',
+        source: 'player-position',
+        paint: {
+          'circle-radius': 4.5,
+          'circle-color': '#f05424',
+        },
+      });
+
       hasCenteredOnPlayerRef.current = true;
       setMapReady(true);
     });
 
     return () => {
-      playerMarkerRef.current?.remove();
-      playerMarkerRef.current = null;
-
-      for (const marker of tokenMarkersRef.current.values()) {
-        marker.remove();
-      }
-      tokenMarkersRef.current.clear();
-
       map.remove();
       mapRef.current = null;
       hasCenteredOnPlayerRef.current = false;
@@ -281,14 +385,12 @@ export default function App() {
 
     const coordinates: [number, number] = [position.longitude, position.latitude];
     const radiusSource = map.getSource('player-range') as GeoJSONSource | undefined;
+    const playerSource = map.getSource('player-position') as GeoJSONSource | undefined;
 
     radiusSource?.setData(createRadiusPolygon(position, SPAWN_RADIUS_METERS));
-
-    if (!playerMarkerRef.current) {
-      playerMarkerRef.current = createPlayerMarker(map, position);
-    } else {
-      playerMarkerRef.current.setLngLat(coordinates);
-    }
+    playerSource?.setData(
+      createPointCollection([{ id: 'player', ...position }]),
+    );
 
     map.easeTo({
       center: coordinates,
@@ -305,32 +407,9 @@ export default function App() {
 
     if (!map || !mapReady || !position) return;
 
-    const visibleTokenIds = new Set(nearbyTokens.map((token) => token.id));
+    const tokenSource = map.getSource('spawn-tokens') as GeoJSONSource | undefined;
 
-    for (const [tokenId, marker] of tokenMarkersRef.current) {
-      if (!visibleTokenIds.has(tokenId)) {
-        marker.remove();
-        tokenMarkersRef.current.delete(tokenId);
-      }
-    }
-
-    for (const token of nearbyTokens) {
-      if (tokenMarkersRef.current.has(token.id)) continue;
-
-      const markerElement = document.createElement('div');
-      markerElement.className = 'spawn-token';
-      markerElement.setAttribute('role', 'img');
-      markerElement.setAttribute('aria-label', 'Token de teste');
-
-      const marker = new Marker({
-        element: markerElement,
-        anchor: 'center',
-      })
-        .setLngLat([token.longitude, token.latitude])
-        .addTo(map);
-
-      tokenMarkersRef.current.set(token.id, marker);
-    }
+    tokenSource?.setData(createPointCollection(nearbyTokens));
   }, [mapReady, nearbyTokens, position]);
 
   function retryLocation() {
