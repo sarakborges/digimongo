@@ -40,17 +40,40 @@ button {
 .loading-screen {
   position: absolute;
   z-index: 1000;
+  isolation: isolate;
   inset: 0;
   display: grid;
   place-items: center;
   padding: 28px;
+  overflow: hidden;
   color: #f4f7fb;
-  background:
-    radial-gradient(circle at 50% 38%, rgb(39 66 96 / 72%), transparent 42%),
-    #101a2b;
+  background: #101a2b;
+}
+
+.loading-screen::before {
+  position: absolute;
+  z-index: -1;
+  top: 8%;
+  left: 50%;
+  width: min(78vw, 600px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(65 133 161 / 34%) 0%,
+    rgb(39 66 96 / 16%) 42%,
+    transparent 70%
+  );
+  content: "";
+  pointer-events: none;
+  transform: translateX(-50%) scale(0.82);
+  animation: loading-glow 3.8s ease-in-out infinite alternate;
+  will-change: transform, opacity;
 }
 
 .loading-screen__content {
+  position: relative;
+  z-index: 1;
   display: grid;
   width: min(100%, 340px);
   justify-items: center;
@@ -73,12 +96,15 @@ button {
 }
 
 .loading-screen__spinner {
+  display: block;
   width: 30px;
   height: 30px;
   border: 3px solid rgb(244 247 251 / 18%);
   border-top-color: #8de1c0;
   border-radius: 50%;
-  animation: loading-spin 0.85s linear infinite;
+  animation: loading-spin 0.9s linear infinite;
+  transform-origin: center;
+  will-change: transform;
 }
 
 .loading-screen h1 {
@@ -116,6 +142,18 @@ button {
 @keyframes loading-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes loading-glow {
+  from {
+    opacity: 0.48;
+    transform: translateX(-50%) scale(0.82);
+  }
+
+  to {
+    opacity: 0.9;
+    transform: translateX(-50%) scale(1.08);
   }
 }
 
@@ -394,8 +432,15 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .player-marker__pulse,
-  .loading-screen__spinner {
+  .player-marker__pulse {
     animation: none;
+  }
+
+  .loading-screen__spinner {
+    animation-duration: 2.4s;
+  }
+
+  .loading-screen::before {
+    animation-duration: 8s;
   }
 }
