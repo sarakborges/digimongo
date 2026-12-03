@@ -130,9 +130,36 @@ function createPointCollection(
   };
 }
 
+function getMarkerHit(
+  map: MapLibreMap,
+  point: [number, number],
+): 'player' | 'token' | null {
+  const features = map.queryRenderedFeatures(point, {
+    layers: ['player-position-outline', 'spawn-token-outline'],
+  });
+
+  const hit = features.find((feature) => {
+    if (feature.geometry.type !== 'Point') return false;
+
+    const [longitude, latitude] = feature.geometry.coordinates;
+    const markerPoint = map.project([longitude, latitude]);
+    const isPlayer = feature.layer.id === 'player-position-outline';
+    const hitRadius = isPlayer ? 11 : 9;
+    const deltaX = markerPoint.x - point[0];
+    const deltaY = markerPoint.y - point[1];
+
+    return deltaX * deltaX + deltaY * deltaY <= hitRadius * hitRadius;
+  });
+
+  if (!hit) return null;
+
+  return hit.layer.id === 'player-position-outline' ? 'player' : 'token';
+}
+
 export default function App() {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
+  const positionRef = useRef<Coordinates | null>(null);
   const hasCenteredOnPlayerRef = useRef(false);
 
   const [mapReady, setMapReady] = useState(false);
@@ -329,35 +356,44 @@ export default function App() {
         },
       });
 
-      const playerHitLayers = [
-        'player-position-glow',
-        'player-position-outline',
-        'player-position-body',
-        'player-position-core',
-      ];
-      const tokenHitLayers = [
-        'spawn-token-glow',
-        'spawn-token-outline',
-        'spawn-token-body',
-        'spawn-token-core',
-        'spawn-token-highlight',
-      ];
-      const interactiveLayers = [...playerHitLayers, ...tokenHitLayers];
+      map.on('click', (event) => {
+        const currentPosition = positionRef.current;
+        const clickCoordinates = {
+          latitude: event.lngLat.lat,
+          longitude: event.lngLat.lng,
+        };
 
-      map.on('click', interactiveLayers, (event) => {
-        const clickedPlayer = event.features?.some((feature) =>
-          playerHitLayers.includes(feature.layer.id),
-        );
+        if (
+          !currentPosition ||
+          getDistanceInMeters(currentPosition, clickCoordinates) > SPAWN_RADIUS_METERS
+        ) {
+          return;
+        }
 
-        window.alert(clickedPlayer ? 'hi yourself' : 'omg a digimon!!!');
+        const markerHit = getMarkerHit(map, [event.point.x, event.point.y]);
+
+        if (markerHit === 'player') {
+          window.alert('hi yourself');
+        } else if (markerHit === 'token') {
+          window.alert('omg a digimon!!!');
+        }
       });
 
       map.on('mousemove', (event) => {
-        const hitFeatures = map.queryRenderedFeatures(event.point, {
-          layers: interactiveLayers,
-        });
+        const currentPosition = positionRef.current;
+        const pointerCoordinates = {
+          latitude: event.lngLat.lat,
+          longitude: event.lngLat.lng,
+        };
+        const isInsideSpawnRadius =
+          currentPosition !== null &&
+          getDistanceInMeters(currentPosition, pointerCoordinates) <= SPAWN_RADIUS_METERS;
 
-        map.getCanvas().style.cursor = hitFeatures.length > 0 ? 'pointer' : '';
+        const markerHit = isInsideSpawnRadius
+          ? getMarkerHit(map, [event.point.x, event.point.y])
+          : null;
+
+        map.getCanvas().style.cursor = markerHit ? 'pointer' : '';
       });
 
       hasCenteredOnPlayerRef.current = true;
@@ -388,6 +424,7 @@ export default function App() {
           accuracy: coords.accuracy,
         };
 
+        positionRef.current = nextPosition;
         setPosition(nextPosition);
         setTokens((currentTokens) =>
           currentTokens.length > 0 ? currentTokens : createRandomTokens(nextPosition),
