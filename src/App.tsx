@@ -22,6 +22,8 @@ type TestToken = {
 const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
 const GAME_ZOOM = 18;
 const SPAWN_RADIUS_METERS = 50;
+const TOKEN_SPAWN_RADIUS_METERS = 35;
+const TOKEN_VISIBILITY_RADIUS_METERS = 40;
 const TEST_TOKEN_COUNT = 8;
 
 setWorkerUrl(workerUrl);
@@ -33,7 +35,7 @@ function createRandomTokens(center: Coordinates): TestToken[] {
 
   return Array.from({ length: TEST_TOKEN_COUNT }, (_, index) => {
     const angularDistance =
-      (Math.sqrt(Math.random()) * SPAWN_RADIUS_METERS) / earthRadius;
+      (Math.sqrt(Math.random()) * TOKEN_SPAWN_RADIUS_METERS) / earthRadius;
     const bearing = Math.random() * Math.PI * 2;
     const targetLatitude = Math.asin(
       Math.sin(latitude) * Math.cos(angularDistance) +
@@ -149,7 +151,7 @@ export default function App() {
     () =>
       position
         ? tokens.filter(
-            (token) => getDistanceInMeters(position, token) <= SPAWN_RADIUS_METERS,
+            (token) => getDistanceInMeters(position, token) <= TOKEN_VISIBILITY_RADIUS_METERS,
           )
         : [],
     [position, tokens],
@@ -192,8 +194,8 @@ export default function App() {
         type: 'fill',
         source: 'player-range',
         paint: {
-          'fill-color': '#52a9d5',
-          'fill-opacity': 0.12,
+          'fill-color': '#38c9ee',
+          'fill-opacity': 0.2,
         },
       });
 
@@ -202,9 +204,9 @@ export default function App() {
         type: 'line',
         source: 'player-range',
         paint: {
-          'line-color': '#328fc4',
-          'line-width': 1.5,
-          'line-opacity': 0.75,
+          'line-color': '#635bff',
+          'line-width': 2.5,
+          'line-opacity': 0.95,
         },
       });
 
