@@ -6,6 +6,9 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import dorimonTokenUrl from './dorimon.webp';
+import { GAME_ZOOM, JOYSTICK_MAX_OFFSET, PLAYER_MOVE_SPEED_METERS_PER_SECOND, SPAWN_RADIUS_METERS } from './Constants/Game.constants';
+import { createPointCollection, createRadiusPolygon, createRandomTokens, getDistanceInMeters, offsetCoordinates } from './Helpers/Geo/Geo.helpers';
+import type { Coordinates, TestToken } from './Types';
 import {
   Map as MapLibreMap,
   type GeoJSONSource,
@@ -13,149 +16,7 @@ import {
 } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 
-type Coordinates = {
-  latitude: number;
-  longitude: number;
-  accuracy: number;
-};
-
-type TestToken = {
-  id: string;
-  latitude: number;
-  longitude: number;
-};
-
-const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
-const GAME_ZOOM = 18;
-const SPAWN_RADIUS_METERS = 50;
-const TEST_TOKEN_COUNT = 8;
-const PLAYER_MOVE_SPEED_METERS_PER_SECOND = 3;
-const JOYSTICK_MAX_OFFSET = 34;
-
 setWorkerUrl(workerUrl);
-
-function createRandomTokens(center: Coordinates, generation = 0): TestToken[] {
-  const earthRadius = 6_371_008.8;
-  const latitude = (center.latitude * Math.PI) / 180;
-  const longitude = (center.longitude * Math.PI) / 180;
-
-  return Array.from({ length: TEST_TOKEN_COUNT }, (_, index) => {
-    const distanceMeters = Math.sqrt(Math.random()) * SPAWN_RADIUS_METERS;
-    const angularDistance = distanceMeters / earthRadius;
-    const bearing = Math.random() * Math.PI * 2;
-    const targetLatitude = Math.asin(
-      Math.sin(latitude) * Math.cos(angularDistance) +
-        Math.cos(latitude) * Math.sin(angularDistance) * Math.cos(bearing),
-    );
-    const targetLongitude =
-      longitude +
-      Math.atan2(
-        Math.sin(bearing) * Math.sin(angularDistance) * Math.cos(latitude),
-        Math.cos(angularDistance) - Math.sin(latitude) * Math.sin(targetLatitude),
-      );
-
-    return {
-      id: `test-token-${generation}-${index + 1}`,
-      latitude: (targetLatitude * 180) / Math.PI,
-      longitude: (targetLongitude * 180) / Math.PI,
-    };
-  });
-}
-
-function getDistanceInMeters(
-  first: Pick<Coordinates, 'latitude' | 'longitude'>,
-  second: Pick<Coordinates, 'latitude' | 'longitude'>,
-): number {
-  const earthRadius = 6_371_008.8;
-  const latitudeDelta = ((second.latitude - first.latitude) * Math.PI) / 180;
-  const longitudeDelta = ((second.longitude - first.longitude) * Math.PI) / 180;
-  const firstLatitude = (first.latitude * Math.PI) / 180;
-  const secondLatitude = (second.latitude * Math.PI) / 180;
-
-  const haversine =
-    Math.sin(latitudeDelta / 2) ** 2 +
-    Math.cos(firstLatitude) *
-      Math.cos(secondLatitude) *
-      Math.sin(longitudeDelta / 2) ** 2;
-
-  const safeHaversine = Math.min(1, Math.max(0, haversine));
-
-  return (
-    2 *
-    earthRadius *
-    Math.atan2(Math.sqrt(safeHaversine), Math.sqrt(1 - safeHaversine))
-  );
-}
-
-function offsetCoordinates(
-  origin: Coordinates,
-  eastMeters: number,
-  northMeters: number,
-): Coordinates {
-  const earthRadius = 6_371_008.8;
-  const latitudeRadians = (origin.latitude * Math.PI) / 180;
-
-  return {
-    ...origin,
-    latitude: origin.latitude + (northMeters / earthRadius) * (180 / Math.PI),
-    longitude:
-      origin.longitude +
-      (eastMeters / (earthRadius * Math.cos(latitudeRadians))) *
-        (180 / Math.PI),
-  };
-}
-
-function createRadiusPolygon(center: Coordinates, radius: number) {
-  const earthRadius = 6_371_008.8;
-  const angularDistance = radius / earthRadius;
-  const latitude = (center.latitude * Math.PI) / 180;
-  const longitude = (center.longitude * Math.PI) / 180;
-  const coordinates: [number, number][] = [];
-
-  for (let step = 0; step <= 64; step += 1) {
-    const bearing = (step / 64) * Math.PI * 2;
-    const targetLatitude = Math.asin(
-      Math.sin(latitude) * Math.cos(angularDistance) +
-        Math.cos(latitude) * Math.sin(angularDistance) * Math.cos(bearing),
-    );
-    const targetLongitude =
-      longitude +
-      Math.atan2(
-        Math.sin(bearing) * Math.sin(angularDistance) * Math.cos(latitude),
-        Math.cos(angularDistance) - Math.sin(latitude) * Math.sin(targetLatitude),
-      );
-
-    coordinates.push([
-      (targetLongitude * 180) / Math.PI,
-      (targetLatitude * 180) / Math.PI,
-    ]);
-  }
-
-  return {
-    type: 'Feature' as const,
-    properties: {},
-    geometry: {
-      type: 'Polygon' as const,
-      coordinates: [coordinates],
-    },
-  };
-}
-
-function createPointCollection(
-  points: Array<Pick<TestToken, 'id' | 'latitude' | 'longitude'>>,
-) {
-  return {
-    type: 'FeatureCollection' as const,
-    features: points.map((point) => ({
-      type: 'Feature' as const,
-      properties: { id: point.id },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [point.longitude, point.latitude] as [number, number],
-      },
-    })),
-  };
-}
 
 type MapPaintOverride = {
   layerId: string;
