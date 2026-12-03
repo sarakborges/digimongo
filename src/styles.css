@@ -48,6 +48,8 @@ button {
   height: 100%;
   font: inherit;
   overflow: hidden;
+  touch-action: none;
+  user-select: none;
 }
 
 .maplibregl-canvas {
@@ -220,6 +222,30 @@ button {
   height: 34px;
   border: 0;
   background: transparent;
+  pointer-events: none;
+}
+
+.spawn-token {
+  position: relative;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff 0 7%, #d7c7ff 8% 24%, #9778e8 45%, #6347bd 100%);
+  box-shadow: 0 2px 8px rgb(40 25 85 / 42%), 0 0 0 3px rgb(119 91 207 / 20%);
+  pointer-events: none;
+}
+
+.spawn-token::after {
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 50%;
+  background: #f8f5ff;
+  box-shadow: 0 0 5px rgb(255 255 255 / 80%);
+  content: "";
 }
 
 .player-marker__pulse,
