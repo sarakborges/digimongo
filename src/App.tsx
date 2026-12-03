@@ -192,8 +192,8 @@ export default function App() {
         type: 'fill',
         source: 'player-range',
         paint: {
-          'fill-color': '#38c9ee',
-          'fill-opacity': 0.2,
+          'fill-color': '#ffb000',
+          'fill-opacity': 0.18,
         },
       });
 
@@ -202,7 +202,7 @@ export default function App() {
         type: 'line',
         source: 'player-range',
         paint: {
-          'line-color': '#635bff',
+          'line-color': '#0875c9',
           'line-width': 2.5,
           'line-opacity': 0.95,
         },
