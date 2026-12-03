@@ -24,9 +24,10 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 ## O que existe nesta primeira versão
 
 - Mapa vetorial em tela cheia com MapLibre GL e OpenFreeMap.
-- Solicitação explícita de permissão para acessar a localização.
+- Solicitação automática de permissão GPS ao abrir o jogo, com tela de carregamento até localizar e posicionar o jogador.
 - Acompanhamento da posição do dispositivo via `watchPosition`.
 - Marcador visual do jogador e acompanhamento automático por GPS, com zoom de jogo fixo em 18.
+- Mapa criado somente após a primeira coordenada GPS válida e exibido após o marcador do jogador ser adicionado.
 - Rótulos, nomes de ruas e ícones de pontos de interesse removidos do mapa base.
 - Interações manuais de arrastar, zoom e rotação do mapa desativadas.
 - Círculo visual de 50 m acompanhando a posição GPS.
