@@ -1,10 +1,8 @@
 import { useRef, useState } from 'react';
 import type { TestToken } from '../../Types';
-import { usePlayerMapPosition } from '../../Helpers/Systems/Map/usePlayerMapPosition.hook';
-import { useGameMap } from '../../Helpers/Systems/Map/useGameMap.hook';
-import { usePlayerMovement } from '../../Helpers/Systems/Player/usePlayerMovement.hook';
-import { usePlayerLocation } from '../../Helpers/Systems/Player/usePlayerLocation.hook';
-import { useSpawnTokens } from '../../Helpers/Systems/Spawns/useSpawnTokens.hook';
+import { useGameMap, usePlayerMapPosition } from '../../Helpers/Systems/Map';
+import { usePlayerLocation, usePlayerMovement } from '../../Helpers/Systems/Player';
+import { useSpawnTokens } from '../../Helpers/Systems/Spawns';
 import { Joystick } from '../Joystick';
 import { LoadingScreen } from '../LoadingScreen';
 import { MapAttribution } from '../MapAttribution';
