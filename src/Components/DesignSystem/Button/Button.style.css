@@ -6,11 +6,10 @@
   font: inherit;
   font-size: 14px;
   font-weight: 750;
-  cursor: pointer;
-}
-
   color: var(--digimon-navy);
   background: var(--digimon-yellow);
+  cursor: pointer;
+}
 
 .button:focus-visible {
   outline: 3px solid #fff;
