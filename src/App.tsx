@@ -126,11 +126,13 @@ export default function App() {
   }
 
   function recenter() {
-    if (!position) return;
+    const map = mapRef.current;
 
-    mapRef.current?.flyTo({
+    if (!map || !position) return;
+
+    map.flyTo({
       center: [position.longitude, position.latitude],
-      zoom: Math.max(mapRef.current.getZoom(), 17),
+      zoom: Math.max(map.getZoom(), 17),
       duration: 600,
     });
   }
