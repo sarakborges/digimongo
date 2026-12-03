@@ -411,34 +411,64 @@ export default function App() {
         hasCenteredOnPlayerRef.current = true;
         setMapReady(true);
       };
+
       const tokenImage = new Image();
       tokenImage.decoding = 'async';
       tokenImage.onload = () => {
         if (mapDisposed) return;
+
         const canvas = document.createElement('canvas');
         canvas.width = 256;
         canvas.height = 256;
+
         const context = canvas.getContext('2d');
-        if (!context) { finishMapSetup(); return; }
+
+        if (!context) {
+          finishMapSetup();
+          return;
+        }
+
         context.imageSmoothingEnabled = true;
         context.imageSmoothingQuality = 'high';
-        context.drawImage(tokenImage, 0, 0, 256, 256);
-        map.addImage('digimon-token-art', context.getImageData(0, 0, 256, 256));
-        map.addLayer({ id: 'spawn-token-art', type: 'symbol', source: 'spawn-tokens', layout: {
-          'icon-image': 'digimon-token-art',
-          'icon-size': 0.2,
-          'icon-anchor': 'center',
-          'icon-allow-overlap': true,
-          'icon-ignore-placement': true,
-          'icon-padding': 0,
-          'icon-rotation-alignment': 'viewport',
-          'icon-pitch-alignment': 'viewport'
-        }});
-        for (const layerId of ['spawn-token-fallback-outline', 'spawn-token-fallback-body', 'spawn-token-fallback-core']) map.setLayoutProperty(layerId, 'visibility', 'none');
+        context.drawImage(tokenImage, 0, 0, canvas.width, canvas.height);
+
+        map.addImage(
+          'digimon-token-art',
+          context.getImageData(0, 0, canvas.width, canvas.height),
+        );
+
+        map.addLayer({
+          id: 'spawn-token-art',
+          type: 'symbol',
+          source: 'spawn-tokens',
+          layout: {
+            'icon-image': 'digimon-token-art',
+            'icon-size': 0.2,
+            'icon-anchor': 'center',
+            'icon-allow-overlap': true,
+            'icon-ignore-placement': true,
+            'icon-padding': 0,
+            'icon-rotation-alignment': 'viewport',
+            'icon-pitch-alignment': 'viewport',
+          },
+        });
+
+        for (const layerId of [
+          'spawn-token-fallback-outline',
+          'spawn-token-fallback-body',
+          'spawn-token-fallback-core',
+        ]) {
+          map.setLayoutProperty(layerId, 'visibility', 'none');
+        }
+
         finishMapSetup();
       };
+
       tokenImage.onerror = (imageError) => {
-        if (!mapDisposed) { console.error('Could not load Digimon art.', imageError); finishMapSetup(); }
+        if (mapDisposed) return;
+
+        console.error('Could not load Digimon art.', imageError);
+        finishMapSetup();
       };
       tokenImage.src = dorimonTokenUrl;
     return () => {
