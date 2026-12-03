@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import dorimonTokenUrl from './dorimon-token.svg';
+import dorimonTokenUrl from './dorimon.webp';
 import {
   Map as MapLibreMap,
   type GeoJSONSource,
@@ -417,25 +417,7 @@ export default function App() {
       tokenImage.onload = () => {
         if (mapDisposed) return;
 
-        const canvas = document.createElement('canvas');
-        canvas.width = 256;
-        canvas.height = 256;
-
-        const context = canvas.getContext('2d');
-
-        if (!context) {
-          finishMapSetup();
-          return;
-        }
-
-        context.imageSmoothingEnabled = true;
-        context.imageSmoothingQuality = 'high';
-        context.drawImage(tokenImage, 0, 0, canvas.width, canvas.height);
-
-        map.addImage(
-          'digimon-token-art',
-          context.getImageData(0, 0, canvas.width, canvas.height),
-        );
+        map.addImage('digimon-token-art', tokenImage, { pixelRatio: 2 });
 
         map.addLayer({
           id: 'spawn-token-art',
@@ -443,7 +425,7 @@ export default function App() {
           source: 'spawn-tokens',
           layout: {
             'icon-image': 'digimon-token-art',
-            'icon-size': 0.2,
+            'icon-size': 0.08,
             'icon-anchor': 'center',
             'icon-allow-overlap': true,
             'icon-ignore-placement': true,
@@ -553,6 +535,8 @@ export default function App() {
   }, [mapReady, position]);
 
   useEffect(() => {
+    tokensRef.current = nearbyTokens;
+
     const map = mapRef.current;
 
     if (!map || !mapReady || !position) return;
