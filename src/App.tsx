@@ -1,6 +1,11 @@
-import { useEffect, useState } from 'react';
-import { MapContainer, Marker, TileLayer, useMap } from 'react-leaflet';
-import L from 'leaflet';
+import { useEffect, useRef, useState } from 'react';
+import {
+  AttributionControl,
+  Map as MapLibreMap,
+  Marker,
+  setWorkerUrl,
+} from 'maplibre-gl';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 
 type Coordinates = {
   latitude: number;
@@ -8,32 +13,48 @@ type Coordinates = {
   accuracy: number;
 };
 
-const playerIcon = L.divIcon({
-  className: 'player-marker',
-  html: '<span class="player-marker__pulse"></span><span class="player-marker__core"></span>',
-  iconSize: [34, 34],
-  iconAnchor: [17, 17],
-});
+const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
 
-function FollowPlayer({ position }: { position: Coordinates | null }) {
-  const map = useMap();
-
-  useEffect(() => {
-    if (position) {
-      map.flyTo([position.latitude, position.longitude], Math.max(map.getZoom(), 17), {
-        duration: 0.8,
-      });
-    }
-  }, [map, position]);
-
-  return null;
-}
+setWorkerUrl(workerUrl);
 
 export default function App() {
+  const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const playerMarkerRef = useRef<Marker | null>(null);
+
   const [position, setPosition] = useState<Coordinates | null>(null);
   const [watching, setWatching] = useState(false);
   const [error, setError] = useState('');
-  const [accuracy, setAccuracy] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!mapContainerRef.current) return;
+
+    const map = new MapLibreMap({
+      container: mapContainerRef.current,
+      style: MAP_STYLE_URL,
+      center: [-51.2177, -30.0346],
+      zoom: 16,
+      attributionControl: false,
+    });
+
+    mapRef.current = map;
+    map.addControl(new AttributionControl({ compact: true }), 'bottom-left');
+
+    map.once('style.load', () => {
+      for (const layer of map.getStyle().layers ?? []) {
+        if (layer.type === 'symbol') {
+          map.setLayoutProperty(layer.id, 'visibility', 'none');
+        }
+      }
+    });
+
+    return () => {
+      playerMarkerRef.current?.remove();
+      playerMarkerRef.current = null;
+      map.remove();
+      mapRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     if (!watching) return;
@@ -51,7 +72,6 @@ export default function App() {
           longitude: coords.longitude,
           accuracy: coords.accuracy,
         });
-        setAccuracy(coords.accuracy);
         setError('');
       },
       (geoError) => {
@@ -60,6 +80,7 @@ export default function App() {
           2: 'Não foi possível determinar sua localização.',
           3: 'A localização demorou demais para responder. Tente novamente.',
         };
+
         setError(messages[geoError.code] ?? 'Ocorreu um erro ao obter sua localização.');
         setWatching(false);
       },
@@ -73,43 +94,54 @@ export default function App() {
     return () => navigator.geolocation.clearWatch(watchId);
   }, [watching]);
 
+  useEffect(() => {
+    const map = mapRef.current;
+
+    if (!map || !position) return;
+
+    if (!playerMarkerRef.current) {
+      const markerElement = document.createElement('div');
+      markerElement.className = 'player-marker';
+      markerElement.innerHTML =
+        '<span class="player-marker__pulse"></span><span class="player-marker__core"></span>';
+
+      playerMarkerRef.current = new Marker({
+        element: markerElement,
+        anchor: 'center',
+      }).addTo(map);
+    }
+
+    playerMarkerRef.current.setLngLat([position.longitude, position.latitude]);
+
+    map.flyTo({
+      center: [position.longitude, position.latitude],
+      zoom: Math.max(map.getZoom(), 17),
+      duration: 800,
+    });
+  }, [position]);
+
   function toggleLocation() {
     setError('');
     setWatching((current) => !current);
   }
 
   function recenter() {
-    if (position) {
-      window.dispatchEvent(
-        new CustomEvent('digimongo:recenter', {
-          detail: [position.latitude, position.longitude],
-        }),
-      );
-    }
+    if (!position) return;
+
+    mapRef.current?.flyTo({
+      center: [position.longitude, position.latitude],
+      zoom: Math.max(mapRef.current.getZoom(), 17),
+      duration: 600,
+    });
   }
 
   return (
     <main className="game">
-      <MapContainer
-        center={[-30.0346, -51.2177]}
-        zoom={16}
-        zoomControl={false}
+      <div
+        ref={mapContainerRef}
         className="game__map"
-      >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-        {position && (
-          <Marker
-            position={[position.latitude, position.longitude]}
-            icon={playerIcon}
-            keyboard={false}
-          />
-        )}
-        <FollowPlayer position={position} />
-        <MapControls />
-      </MapContainer>
+        aria-label="Mapa da região do jogador"
+      />
 
       <header className="hud">
         <div className="hud__brand">
@@ -120,17 +152,25 @@ export default function App() {
           </div>
         </div>
         <div className="hud__status">
-          <span className={watching && position ? 'status-dot status-dot--active' : 'status-dot'} />
+          <span
+            className={
+              watching && position ? 'status-dot status-dot--active' : 'status-dot'
+            }
+          />
           {watching && position ? 'GPS ativo' : 'GPS desligado'}
         </div>
       </header>
 
       <section className="location-panel">
-        {error && <p className="location-panel__error" role="alert">{error}</p>}
+        {error && (
+          <p className="location-panel__error" role="alert">
+            {error}
+          </p>
+        )}
         {position ? (
           <div className="location-panel__coordinates">
             <strong>Você está no mapa</strong>
-            <span>Precisão aproximada: {Math.round(accuracy ?? position.accuracy)} m</span>
+            <span>Precisão aproximada: {Math.round(position.accuracy)} m</span>
           </div>
         ) : (
           <div className="location-panel__coordinates">
@@ -138,37 +178,22 @@ export default function App() {
             <span>Ative o GPS para aparecer no mapa.</span>
           </div>
         )}
-        <button
-          className="location-button"
-          type="button"
-          onClick={toggleLocation}
-        >
+        <button className="location-button" type="button" onClick={toggleLocation}>
           <span aria-hidden="true">{watching ? 'Ⅱ' : '⌖'}</span>
           {watching ? 'Parar GPS' : 'Usar minha localização'}
         </button>
       </section>
 
       {position && (
-        <button className="recenter-button" type="button" onClick={recenter} aria-label="Centralizar no jogador">
+        <button
+          className="recenter-button"
+          type="button"
+          onClick={recenter}
+          aria-label="Centralizar no jogador"
+        >
           ⌖
         </button>
       )}
     </main>
   );
-}
-
-function MapControls() {
-  const map = useMap();
-
-  useEffect(() => {
-    const handleRecenter = (event: Event) => {
-      const coordinates = (event as CustomEvent<[number, number]>).detail;
-      map.flyTo(coordinates, Math.max(map.getZoom(), 17), { duration: 0.6 });
-    };
-
-    window.addEventListener('digimongo:recenter', handleRecenter);
-    return () => window.removeEventListener('digimongo:recenter', handleRecenter);
-  }, [map]);
-
-  return null;
 }
