@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import dorimonTokenUrl from './dorimon.webp';
 import {
   Map as MapLibreMap,
   type GeoJSONSource,
@@ -130,36 +131,47 @@ function createPointCollection(
   };
 }
 
+function isInsideCircle(
+  first: [number, number],
+  second: [number, number],
+  radius: number,
+): boolean {
+  const deltaX = first[0] - second[0];
+  const deltaY = first[1] - second[1];
+
+  return deltaX * deltaX + deltaY * deltaY <= radius * radius;
+}
+
 function getMarkerHit(
   map: MapLibreMap,
   point: [number, number],
+  position: Coordinates | null,
+  tokens: TestToken[],
 ): 'player' | 'token' | null {
-  const features = map.queryRenderedFeatures(point, {
-    layers: ['player-position-outline', 'spawn-token-outline'],
-  });
+  if (!position) return null;
 
-  const hit = features.find((feature) => {
-    if (feature.geometry.type !== 'Point') return false;
+  const playerPoint = map.project([position.longitude, position.latitude]);
 
-    const [longitude, latitude] = feature.geometry.coordinates;
-    const markerPoint = map.project([longitude, latitude]);
-    const isPlayer = feature.layer.id === 'player-position-outline';
-    const hitRadius = isPlayer ? 11 : 9;
-    const deltaX = markerPoint.x - point[0];
-    const deltaY = markerPoint.y - point[1];
+  if (isInsideCircle([playerPoint.x, playerPoint.y], point, 12)) {
+    return 'player';
+  }
 
-    return deltaX * deltaX + deltaY * deltaY <= hitRadius * hitRadius;
-  });
+  for (const token of tokens) {
+    const tokenPoint = map.project([token.longitude, token.latitude]);
 
-  if (!hit) return null;
+    if (isInsideCircle([tokenPoint.x, tokenPoint.y], point, 20)) {
+      return 'token';
+    }
+  }
 
-  return hit.layer.id === 'player-position-outline' ? 'player' : 'token';
+  return null;
 }
 
 export default function App() {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const positionRef = useRef<Coordinates | null>(null);
+  const tokensRef = useRef<TestToken[]>([]);
   const hasCenteredOnPlayerRef = useRef(false);
 
   const [mapReady, setMapReady] = useState(false);
@@ -208,6 +220,7 @@ export default function App() {
     });
 
     mapRef.current = map;
+    let mapDisposed = false;
 
     map.once('load', () => {
       for (const layer of map.getStyle().layers ?? []) {
@@ -265,7 +278,7 @@ export default function App() {
       });
 
       map.addLayer({
-        id: 'spawn-token-outline',
+        id: 'spawn-token-fallback-outline',
         type: 'circle',
         source: 'spawn-tokens',
         paint: {
@@ -277,7 +290,7 @@ export default function App() {
       });
 
       map.addLayer({
-        id: 'spawn-token-body',
+        id: 'spawn-token-fallback-body',
         type: 'circle',
         source: 'spawn-tokens',
         paint: {
@@ -289,24 +302,12 @@ export default function App() {
       });
 
       map.addLayer({
-        id: 'spawn-token-core',
+        id: 'spawn-token-fallback-core',
         type: 'circle',
         source: 'spawn-tokens',
         paint: {
           'circle-radius': 4,
           'circle-color': '#f05424',
-        },
-      });
-
-      map.addLayer({
-        id: 'spawn-token-highlight',
-        type: 'circle',
-        source: 'spawn-tokens',
-        paint: {
-          'circle-radius': 1.6,
-          'circle-color': '#ffffff',
-          'circle-translate': [-1.8, -1.8],
-          'circle-translate-anchor': 'viewport',
         },
       });
 
@@ -370,7 +371,12 @@ export default function App() {
           return;
         }
 
-        const markerHit = getMarkerHit(map, [event.point.x, event.point.y]);
+        const markerHit = getMarkerHit(
+          map,
+          [event.point.x, event.point.y],
+          currentPosition,
+          tokensRef.current,
+        );
 
         if (markerHit === 'player') {
           window.alert('hi yourself');
@@ -390,17 +396,60 @@ export default function App() {
           getDistanceInMeters(currentPosition, pointerCoordinates) <= SPAWN_RADIUS_METERS;
 
         const markerHit = isInsideSpawnRadius
-          ? getMarkerHit(map, [event.point.x, event.point.y])
+          ? getMarkerHit(
+              map,
+              [event.point.x, event.point.y],
+              currentPosition,
+              tokensRef.current,
+            )
           : null;
 
         map.getCanvas().style.cursor = markerHit ? 'pointer' : '';
       });
 
-      hasCenteredOnPlayerRef.current = true;
-      setMapReady(true);
+      map.loadImage(dorimonTokenUrl)
+        .then((image) => {
+          if (mapDisposed) return;
+
+          map.addImage('digimon-token-art', image.data);
+          map.addLayer({
+            id: 'spawn-token-art',
+            type: 'symbol',
+            source: 'spawn-tokens',
+            layout: {
+              'icon-image': 'digimon-token-art',
+              'icon-size': 0.038,
+              'icon-anchor': 'center',
+              'icon-allow-overlap': true,
+              'icon-ignore-placement': true,
+              'icon-padding': 0,
+              'icon-rotation-alignment': 'viewport',
+              'icon-pitch-alignment': 'viewport',
+            },
+          });
+
+          for (const layerId of [
+            'spawn-token-fallback-outline',
+            'spawn-token-fallback-body',
+            'spawn-token-fallback-core',
+          ]) {
+            map.setLayoutProperty(layerId, 'visibility', 'none');
+          }
+
+          hasCenteredOnPlayerRef.current = true;
+          setMapReady(true);
+        })
+        .catch((imageError: unknown) => {
+          if (mapDisposed) return;
+
+          console.error('Não foi possível carregar a arte do Digimon.', imageError);
+          hasCenteredOnPlayerRef.current = true;
+          setMapReady(true);
+        });
     });
 
     return () => {
+      mapDisposed = true;
       map.remove();
       mapRef.current = null;
       hasCenteredOnPlayerRef.current = false;
