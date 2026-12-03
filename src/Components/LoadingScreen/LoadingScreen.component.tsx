@@ -1,4 +1,4 @@
-import type { TransitionEvent } from 'react';
+import type { FC, TransitionEvent } from 'react';
 
 type LoadingScreenProps = {
   error: string;
@@ -7,7 +7,7 @@ type LoadingScreenProps = {
   onFinished: () => void;
 };
 
-export const LoadingScreen: React.FC<LoadingScreenProps> = ({
+export const LoadingScreen: FC<LoadingScreenProps> = ({
   error,
   mapReady,
   onRetry,

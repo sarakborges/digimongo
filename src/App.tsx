@@ -5,10 +5,11 @@ import {
   useState,
 } from 'react';
 import dorimonTokenUrl from './dorimon.webp';
-import { GAME_ZOOM, JOYSTICK_MAX_OFFSET, MAP_STYLE_URL, PLAYER_MOVE_SPEED_METERS_PER_SECOND, SPAWN_RADIUS_METERS } from './Constants/Game.constants';
+import { GAME_ZOOM, MAP_STYLE_URL, PLAYER_MOVE_SPEED_METERS_PER_SECOND, SPAWN_RADIUS_METERS } from './Constants/Game.constants';
 import { createPointCollection, createRadiusPolygon, createRandomTokens, getDistanceInMeters, offsetCoordinates } from './Helpers/Geo/Geo.helpers';
 import type { Coordinates, TestToken } from './Types';
 import { applyMapPalette } from './Helpers/Map/MapStyle.helper';
+import { getMarkerHit, isInsideCircle } from './Helpers/Map/MapInteraction.helper';
 import { Joystick } from './Components/Joystick';
 import { LoadingScreen } from './Components/LoadingScreen';
 import { MapAttribution } from './Components/MapAttribution';
@@ -20,42 +21,6 @@ import {
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 
 setWorkerUrl(workerUrl);
-
-function isInsideCircle(
-  first: [number, number],
-  second: [number, number],
-  radius: number,
-): boolean {
-  const deltaX = first[0] - second[0];
-  const deltaY = first[1] - second[1];
-
-  return deltaX * deltaX + deltaY * deltaY <= radius * radius;
-}
-
-function getMarkerHit(
-  map: MapLibreMap,
-  point: [number, number],
-  position: Coordinates | null,
-  tokens: TestToken[],
-): 'player' | 'token' | null {
-  if (!position) return null;
-
-  const playerPoint = map.project([position.longitude, position.latitude]);
-
-  if (isInsideCircle([playerPoint.x, playerPoint.y], point, 12)) {
-    return 'player';
-  }
-
-  for (const token of tokens) {
-    const tokenPoint = map.project([token.longitude, token.latitude]);
-
-    if (isInsideCircle([tokenPoint.x, tokenPoint.y], point, 26)) {
-      return 'token';
-    }
-  }
-
-  return null;
-}
 
 export default function App() {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);

@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useRef, useState, type FC, type PointerEvent as ReactPointerEvent } from 'react';
 
 const JOYSTICK_MAX_OFFSET = 34;
 
@@ -6,7 +6,7 @@ type JoystickProps = {
   onInputChange: (input: { x: number; y: number }) => void;
 };
 
-export const Joystick: React.FC<JoystickProps> = ({ onInputChange }) => {
+export const Joystick: FC<JoystickProps> = ({ onInputChange }) => {
   const pointerIdRef = useRef<number | null>(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [active, setActive] = useState(false);

@@ -1,0 +1,38 @@
+import { Map as MapLibreMap } from 'maplibre-gl';
+import type { Coordinates, TestToken } from '../../Types';
+
+function isInsideCircle(
+  first: [number, number],
+  second: [number, number],
+  radius: number,
+): boolean {
+  const deltaX = first[0] - second[0];
+  const deltaY = first[1] - second[1];
+
+  return deltaX * deltaX + deltaY * deltaY <= radius * radius;
+}
+
+function getMarkerHit(
+  map: MapLibreMap,
+  point: [number, number],
+  position: Coordinates | null,
+  tokens: TestToken[],
+): 'player' | 'token' | null {
+  if (!position) return null;
+
+  const playerPoint = map.project([position.longitude, position.latitude]);
+
+  if (isInsideCircle([playerPoint.x, playerPoint.y], point, 12)) {
+    return 'player';
+  }
+
+  for (const token of tokens) {
+    const tokenPoint = map.project([token.longitude, token.latitude]);
+
+    if (isInsideCircle([tokenPoint.x, tokenPoint.y], point, 26)) {
+      return 'token';
+    }
+  }
+
+  return null;
+}
