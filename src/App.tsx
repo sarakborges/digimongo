@@ -335,6 +335,10 @@ export default function App() {
         },
       });
 
+      map.on('click', 'player-position-outline', () => {
+        window.alert('hi yourself');
+      });
+
       map.addLayer({
         id: 'player-position-body',
         type: 'circle',
@@ -355,34 +359,6 @@ export default function App() {
           'circle-radius': 4.5,
           'circle-color': '#f05424',
         },
-      });
-
-      map.on('click', (event) => {
-        const currentPosition = positionRef.current;
-        const clickCoordinates = {
-          latitude: event.lngLat.lat,
-          longitude: event.lngLat.lng,
-        };
-
-        if (
-          !currentPosition ||
-          getDistanceInMeters(currentPosition, clickCoordinates) > SPAWN_RADIUS_METERS
-        ) {
-          return;
-        }
-
-        const markerHit = getMarkerHit(
-          map,
-          [event.point.x, event.point.y],
-          currentPosition,
-          tokensRef.current,
-        );
-
-        if (markerHit === 'player') {
-          window.alert('hi yourself');
-        } else if (markerHit === 'token') {
-          window.alert('omg a digimon!!!');
-        }
       });
 
       map.on('mousemove', (event) => {
@@ -417,7 +393,27 @@ export default function App() {
       tokenImage.onload = () => {
         if (mapDisposed) return;
 
-        map.addImage('digimon-token-art', tokenImage, { pixelRatio: 2 });
+        const spriteSize = 102;
+        const canvas = document.createElement('canvas');
+        canvas.width = spriteSize;
+        canvas.height = spriteSize;
+
+        const context = canvas.getContext('2d');
+
+        if (!context) {
+          finishMapSetup();
+          return;
+        }
+
+        context.imageSmoothingEnabled = true;
+        context.imageSmoothingQuality = 'high';
+        context.drawImage(tokenImage, 0, 0, spriteSize, spriteSize);
+
+        map.addImage(
+          'digimon-token-art',
+          context.getImageData(0, 0, spriteSize, spriteSize),
+          { pixelRatio: 2 },
+        );
 
         map.addLayer({
           id: 'spawn-token-art',
@@ -425,7 +421,7 @@ export default function App() {
           source: 'spawn-tokens',
           layout: {
             'icon-image': 'digimon-token-art',
-            'icon-size': 0.08,
+            'icon-size': 1,
             'icon-anchor': 'center',
             'icon-allow-overlap': true,
             'icon-ignore-placement': true,
@@ -433,6 +429,45 @@ export default function App() {
             'icon-rotation-alignment': 'viewport',
             'icon-pitch-alignment': 'viewport',
           },
+        });
+
+        map.on('click', 'spawn-token-art', (event) => {
+          const currentPosition = positionRef.current;
+          const feature = event.features?.find(
+            (item) => item.geometry.type === 'Point',
+          );
+
+          if (!currentPosition || !feature || feature.geometry.type !== 'Point') {
+            return;
+          }
+
+          const [longitude, latitude] = feature.geometry.coordinates;
+          const markerPoint = map.project([longitude, latitude]);
+          const clickPoint: [number, number] = [event.point.x, event.point.y];
+
+          if (
+            !isInsideCircle(
+              [markerPoint.x, markerPoint.y],
+              clickPoint,
+              26,
+            )
+          ) {
+            return;
+          }
+
+          const clickCoordinates = {
+            latitude: event.lngLat.lat,
+            longitude: event.lngLat.lng,
+          };
+
+          if (
+            getDistanceInMeters(currentPosition, clickCoordinates) >
+            SPAWN_RADIUS_METERS
+          ) {
+            return;
+          }
+
+          window.alert('omg a digimon!!!');
         });
 
         for (const layerId of [
