@@ -168,7 +168,15 @@ export default function App() {
       style: MAP_STYLE_URL,
       center: coordinates,
       zoom: GAME_ZOOM,
-      interactive: false,
+      interactive: true,
+      dragPan: false,
+      scrollZoom: false,
+      boxZoom: false,
+      dragRotate: false,
+      keyboard: false,
+      doubleClickZoom: false,
+      touchZoomRotate: false,
+      touchPitch: false,
       attributionControl: false,
     });
 
@@ -319,6 +327,37 @@ export default function App() {
           'circle-radius': 4.5,
           'circle-color': '#f05424',
         },
+      });
+
+      const playerHitLayers = [
+        'player-position-glow',
+        'player-position-outline',
+        'player-position-body',
+        'player-position-core',
+      ];
+      const tokenHitLayers = [
+        'spawn-token-glow',
+        'spawn-token-outline',
+        'spawn-token-body',
+        'spawn-token-core',
+        'spawn-token-highlight',
+      ];
+      const interactiveLayers = [...playerHitLayers, ...tokenHitLayers];
+
+      map.on('click', interactiveLayers, (event) => {
+        const clickedPlayer = event.features?.some((feature) =>
+          playerHitLayers.includes(feature.layer.id),
+        );
+
+        window.alert(clickedPlayer ? 'hi yourself' : 'omg a digimon!!!');
+      });
+
+      map.on('mousemove', (event) => {
+        const hitFeatures = map.queryRenderedFeatures(event.point, {
+          layers: interactiveLayers,
+        });
+
+        map.getCanvas().style.cursor = hitFeatures.length > 0 ? 'pointer' : '';
       });
 
       hasCenteredOnPlayerRef.current = true;
