@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Coordinates } from '../../../Types';
 
-type UsePlayerLocationProps = {
-  onPositionFound: (position: Coordinates) => void;
-};
-
-export function usePlayerLocation({ onPositionFound }: UsePlayerLocationProps) {
+export function usePlayerLocation() {
   const positionRef = useRef<Coordinates | null>(null);
   const gpsAttemptRef = useRef<number | null>(null);
   const [position, setPosition] = useState<Coordinates | null>(null);
@@ -31,7 +27,6 @@ export function usePlayerLocation({ onPositionFound }: UsePlayerLocationProps) {
 
         positionRef.current = startingPosition;
         setPosition(startingPosition);
-        onPositionFound(startingPosition);
         setError('');
       },
       (geoError) => {
@@ -49,7 +44,7 @@ export function usePlayerLocation({ onPositionFound }: UsePlayerLocationProps) {
         timeout: 20000,
       },
     );
-  }, [locationAttempt, onPositionFound]);
+  }, [locationAttempt]);
 
   function retryLocation() {
     setError('');
