@@ -396,11 +396,6 @@ export default function App() {
               </>
             )}
 
-            <p className="loading-screen__attribution">
-              Mapa: <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a>
-              {' · '}
-              Dados: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>
-            </p>
           </div>
         </section>
       )}
