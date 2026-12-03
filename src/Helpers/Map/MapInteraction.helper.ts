@@ -1,7 +1,7 @@
-import { Map as MapLibreMap } from 'maplibre-gl';
+import type { Map as MapLibreMap } from 'maplibre-gl';
 import type { Coordinates, TestToken } from '../../Types';
 
-function isInsideCircle(
+export function isInsideCircle(
   first: [number, number],
   second: [number, number],
   radius: number,
@@ -12,7 +12,7 @@ function isInsideCircle(
   return deltaX * deltaX + deltaY * deltaY <= radius * radius;
 }
 
-function getMarkerHit(
+export function getMarkerHit(
   map: MapLibreMap,
   point: [number, number],
   position: Coordinates | null,

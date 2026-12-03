@@ -1,4 +1,4 @@
-import { Map as MapLibreMap } from 'maplibre-gl';
+import type { Map as MapLibreMap } from 'maplibre-gl';
 
 type MapPaintOverride = {
   layerId: string;
@@ -12,7 +12,7 @@ type MapPaintOverride = {
   color: string;
 };
 
-function applyMapPalette(map: MapLibreMap) {
+export function applyMapPalette(map: MapLibreMap) {
   const palette: MapPaintOverride[] = [
     // Digital terrain: near-black indigo with clearly separated city blocks.
     { layerId: 'background', property: 'background-color', color: '#050817' },

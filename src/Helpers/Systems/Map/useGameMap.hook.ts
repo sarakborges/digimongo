@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import dorimonTokenUrl from '../../../dorimon.webp';
 import { Map as MapLibreMap, setWorkerUrl } from 'maplibre-gl';
-import type { GeoJSONSource } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { GAME_ZOOM, MAP_STYLE_URL, SPAWN_RADIUS_METERS } from '../../../Constants/Game.constants';
 import { createPointCollection, createRadiusPolygon, getDistanceInMeters } from '../../Geo/Geo.helpers';
@@ -17,16 +16,16 @@ type UseGameMapProps = {
   tokensRef: MutableRefObject<TestToken[]>;
 };
 
-export function useGameMap({ initialPosition, positionRef, tokensRef }: UseGameMapProps) {
+export function useGameMap({ initialPosition: playerPosition, positionRef, tokensRef }: UseGameMapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const [mapReady, setMapReady] = useState(false);
-  const hasInitialPosition = initialPosition !== null;
+  const hasInitialPosition = playerPosition !== null;
 
   useEffect(() => {
-    if (!hasInitialPosition || !position || !mapContainerRef.current) return;
+    if (!hasInitialPosition || !playerPosition || !mapContainerRef.current) return;
 
-    const initialPosition = position;
+    const initialPosition = playerPosition;
     const coordinates: [number, number] = [
       initialPosition.longitude,
       initialPosition.latitude,

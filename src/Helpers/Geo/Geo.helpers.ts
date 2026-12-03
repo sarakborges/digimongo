@@ -1,7 +1,7 @@
 import { SPAWN_RADIUS_METERS, TEST_TOKEN_COUNT } from '../../Constants/Game.constants';
 import type { Coordinates, TestToken } from '../../Types';
 
-function createRandomTokens(center: Coordinates, generation = 0): TestToken[] {
+export function createRandomTokens(center: Coordinates, generation = 0): TestToken[] {
   const earthRadius = 6_371_008.8;
   const latitude = (center.latitude * Math.PI) / 180;
   const longitude = (center.longitude * Math.PI) / 180;
@@ -29,7 +29,7 @@ function createRandomTokens(center: Coordinates, generation = 0): TestToken[] {
   });
 }
 
-function getDistanceInMeters(
+export function getDistanceInMeters(
   first: Pick<Coordinates, 'latitude' | 'longitude'>,
   second: Pick<Coordinates, 'latitude' | 'longitude'>,
 ): number {
@@ -54,7 +54,7 @@ function getDistanceInMeters(
   );
 }
 
-function offsetCoordinates(
+export function offsetCoordinates(
   origin: Coordinates,
   eastMeters: number,
   northMeters: number,
@@ -72,7 +72,7 @@ function offsetCoordinates(
   };
 }
 
-function createRadiusPolygon(center: Coordinates, radius: number) {
+export function createRadiusPolygon(center: Coordinates, radius: number) {
   const earthRadius = 6_371_008.8;
   const angularDistance = radius / earthRadius;
   const latitude = (center.latitude * Math.PI) / 180;
@@ -108,7 +108,7 @@ function createRadiusPolygon(center: Coordinates, radius: number) {
   };
 }
 
-function createPointCollection(
+export function createPointCollection(
   points: Array<Pick<TestToken, 'id' | 'latitude' | 'longitude'>>,
 ) {
   return {

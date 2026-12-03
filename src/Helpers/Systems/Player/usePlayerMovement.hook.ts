@@ -1,5 +1,5 @@
 import { useEffect, type Dispatch, type MutableRefObject, type SetStateAction } from 'react';
-import { Map as MapLibreMap } from 'maplibre-gl';
+import type { Map as MapLibreMap } from 'maplibre-gl';
 import { GAME_ZOOM, PLAYER_MOVE_SPEED_METERS_PER_SECOND } from '../../../Constants/Game.constants';
 import { offsetCoordinates } from '../../Geo/Geo.helpers';
 import type { Coordinates } from '../../../Types';
