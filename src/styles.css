@@ -36,6 +36,89 @@ button {
   background: #dce6e2;
 }
 
+
+.loading-screen {
+  position: absolute;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  color: #f4f7fb;
+  background:
+    radial-gradient(circle at 50% 38%, rgb(39 66 96 / 72%), transparent 42%),
+    #101a2b;
+}
+
+.loading-screen__content {
+  display: grid;
+  width: min(100%, 340px);
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.loading-screen__symbol {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  border: 1px solid rgb(141 225 192 / 40%);
+  border-radius: 18px;
+  color: #101a2b;
+  background: #8de1c0;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 22%);
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.loading-screen__spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgb(244 247 251 / 18%);
+  border-top-color: #8de1c0;
+  border-radius: 50%;
+  animation: loading-spin 0.85s linear infinite;
+}
+
+.loading-screen h1 {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.loading-screen p {
+  max-width: 300px;
+  margin: 0;
+  color: #aab8ca;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.loading-screen__retry {
+  min-height: 46px;
+  margin-top: 5px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 12px;
+  color: #10251f;
+  background: #8de1c0;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.loading-screen__retry:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .game__map {
   position: absolute;
   inset: 0;
@@ -311,7 +394,8 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .player-marker__pulse {
+  .player-marker__pulse,
+  .loading-screen__spinner {
     animation: none;
   }
 }
