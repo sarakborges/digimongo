@@ -24,7 +24,7 @@ function FollowPlayer({ position }: { position: Coordinates | null }) {
         duration: 0.8,
       });
     }
-  }, [map, position]);
+  }, [map]);
 
   return null;
 }
@@ -108,7 +108,7 @@ export default function App() {
           />
         )}
         <FollowPlayer position={position} />
-        <MapControls position={position} />
+        <MapControls />
       </MapContainer>
 
       <header className="hud">
@@ -157,7 +157,7 @@ export default function App() {
   );
 }
 
-function MapControls({ position }: { position: Coordinates | null }) {
+function MapControls() {
   const map = useMap();
 
   useEffect(() => {
