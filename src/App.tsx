@@ -471,6 +471,8 @@ export default function App() {
         finishMapSetup();
       };
       tokenImage.src = dorimonTokenUrl;
+    });
+
     return () => {
       mapDisposed = true;
       map.remove();
