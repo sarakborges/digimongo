@@ -139,52 +139,56 @@ type MapPaintOverride = {
 
 function applyMapPalette(map: MapLibreMap) {
   const palette: MapPaintOverride[] = [
-    // Deep digital-world base.
-    { layerId: 'background', property: 'background-color', color: '#030814' },
-    { layerId: 'landuse_residential', property: 'fill-color', color: '#09172c' },
-    { layerId: 'building', property: 'fill-color', color: '#365f8d' },
-    { layerId: 'building', property: 'fill-outline-color', color: '#72a9df' },
+    // Digital terrain: near-black indigo with clearly separated city blocks.
+    { layerId: 'background', property: 'background-color', color: '#050817' },
+    { layerId: 'landuse_residential', property: 'fill-color', color: '#17132f' },
+    { layerId: 'building', property: 'fill-color', color: '#44346f' },
+    { layerId: 'building', property: 'fill-outline-color', color: '#9474d5' },
 
-    // Biomes and natural areas.
-    { layerId: 'park', property: 'fill-color', color: '#103d48' },
-    { layerId: 'landcover_wood', property: 'fill-color', color: '#14515a' },
-    { layerId: 'landcover_ice_shelf', property: 'fill-color', color: '#29486b' },
-    { layerId: 'landcover_glacier', property: 'fill-color', color: '#29486b' },
+    // Biomes: emerald and turquoise rather than more blue-grey.
+    { layerId: 'park', property: 'fill-color', color: '#075443' },
+    { layerId: 'landcover_wood', property: 'fill-color', color: '#0c765f' },
+    { layerId: 'landcover_ice_shelf', property: 'fill-color', color: '#28658c' },
+    { layerId: 'landcover_glacier', property: 'fill-color', color: '#28658c' },
 
-    // Water as a saturated digital blue.
-    { layerId: 'water', property: 'fill-color', color: '#123b70' },
-    { layerId: 'waterway', property: 'line-color', color: '#00c9f2' },
+    // Water: saturated cobalt with cyan waterways.
+    { layerId: 'water', property: 'fill-color', color: '#074b91' },
+    { layerId: 'waterway', property: 'line-color', color: '#20e0dc' },
 
-    // Roads: cool blue for local streets, luminous cyan for main routes.
-    { layerId: 'highway_path', property: 'line-color', color: '#28617c' },
-    { layerId: 'highway_minor', property: 'line-color', color: '#245079' },
-    { layerId: 'highway_major_casing', property: 'line-color', color: '#087eae' },
-    { layerId: 'highway_major_inner', property: 'line-color', color: '#36d9f5' },
-    { layerId: 'highway_major_subtle', property: 'line-color', color: '#1c6a91' },
-    { layerId: 'highway_motorway_casing', property: 'line-color', color: '#5443a7' },
-    { layerId: 'highway_motorway_inner', property: 'line-color', color: '#268cff' },
-    { layerId: 'highway_motorway_subtle', property: 'line-color', color: '#3a478e' },
-    { layerId: 'highway_motorway_bridge_casing', property: 'line-color', color: '#5443a7' },
-    { layerId: 'highway_motorway_bridge_inner', property: 'line-color', color: '#268cff' },
+    // Local paths in teal; main avenues in bright cyan.
+    { layerId: 'highway_path', property: 'line-color', color: '#239b9b' },
+    { layerId: 'highway_minor', property: 'line-color', color: '#28748f' },
+    { layerId: 'highway_major_casing', property: 'line-color', color: '#8c4bd1' },
+    { layerId: 'highway_major_inner', property: 'line-color', color: '#32e4ee' },
+    { layerId: 'highway_major_subtle', property: 'line-color', color: '#5a459f' },
 
-    // Infrastructure and transit.
-    { layerId: 'aeroway-taxiway', property: 'line-color', color: '#416c9a' },
-    { layerId: 'aeroway-runway-casing', property: 'line-color', color: '#416c9a' },
-    { layerId: 'aeroway-area', property: 'fill-color', color: '#1b3156' },
-    { layerId: 'aeroway-runway', property: 'line-color', color: '#5c8fc1' },
-    { layerId: 'road_area_pier', property: 'fill-color', color: '#1a4566' },
-    { layerId: 'road_pier', property: 'line-color', color: '#36b9dd' },
-    { layerId: 'railway_transit', property: 'line-color', color: '#a76cff' },
-    { layerId: 'railway_transit_dashline', property: 'line-color', color: '#382d70' },
-    { layerId: 'railway_service', property: 'line-color', color: '#a76cff' },
-    { layerId: 'railway_service_dashline', property: 'line-color', color: '#382d70' },
-    { layerId: 'railway', property: 'line-color', color: '#c16dff' },
-    { layerId: 'railway_dashline', property: 'line-color', color: '#49317e' },
+    // Motorways in coral/orange, clearly distinct from local roads.
+    { layerId: 'highway_motorway_casing', property: 'line-color', color: '#a63f83' },
+    { layerId: 'highway_motorway_inner', property: 'line-color', color: '#ff9362' },
+    { layerId: 'highway_motorway_subtle', property: 'line-color', color: '#713b86' },
+    { layerId: 'highway_motorway_bridge_casing', property: 'line-color', color: '#a63f83' },
+    { layerId: 'highway_motorway_bridge_inner', property: 'line-color', color: '#ff9362' },
 
-    // Administrative boundaries stay understated.
-    { layerId: 'boundary_2', property: 'line-color', color: '#345579' },
-    { layerId: 'boundary_3', property: 'line-color', color: '#345579' },
-    { layerId: 'boundary_disputed', property: 'line-color', color: '#694c9a' },
+    // Airfields and piers use amber tones.
+    { layerId: 'aeroway-taxiway', property: 'line-color', color: '#c58b49' },
+    { layerId: 'aeroway-runway-casing', property: 'line-color', color: '#c58b49' },
+    { layerId: 'aeroway-area', property: 'fill-color', color: '#39274e' },
+    { layerId: 'aeroway-runway', property: 'line-color', color: '#ffd16a' },
+    { layerId: 'road_area_pier', property: 'fill-color', color: '#5a3a68' },
+    { layerId: 'road_pier', property: 'line-color', color: '#efb65e' },
+
+    // Railways use a clear magenta/violet signal.
+    { layerId: 'railway_transit', property: 'line-color', color: '#e66bff' },
+    { layerId: 'railway_transit_dashline', property: 'line-color', color: '#693c91' },
+    { layerId: 'railway_service', property: 'line-color', color: '#c66aff' },
+    { layerId: 'railway_service_dashline', property: 'line-color', color: '#593a82' },
+    { layerId: 'railway', property: 'line-color', color: '#ff6fcf' },
+    { layerId: 'railway_dashline', property: 'line-color', color: '#713d99' },
+
+    // Boundaries remain subdued so the play area stays prominent.
+    { layerId: 'boundary_2', property: 'line-color', color: '#6c568a' },
+    { layerId: 'boundary_3', property: 'line-color', color: '#594a78' },
+    { layerId: 'boundary_disputed', property: 'line-color', color: '#a24a8b' },
   ];
 
   for (const override of palette) {
