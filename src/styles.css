@@ -189,64 +189,6 @@ button {
   outline-offset: 3px;
 }
 
-.player-marker {
-  position: relative;
-  width: 34px;
-  height: 34px;
-  border: 0;
-  background: transparent;
-  pointer-events: none;
-}
-
-.spawn-token {
-  position: relative;
-  display: grid;
-  width: 25px;
-  height: 25px;
-  place-items: center;
-  border: 2px solid var(--digimon-navy);
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #fff 0 7%, var(--digimon-yellow) 8% 24%, var(--digimon-gold) 48%, var(--digimon-orange) 100%);
-  box-shadow: 0 2px 10px rgb(8 26 53 / 48%), 0 0 0 3px rgb(8 117 201 / 72%), 0 0 14px rgb(255 176 0 / 42%);
-  pointer-events: none;
-}
-
-.spawn-token::after {
-  width: 7px;
-  height: 7px;
-  border: 1px solid rgb(255 255 255 / 90%);
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 7px rgb(255 255 255 / 95%);
-  content: "";
-}
-
-.player-marker__pulse,
-.player-marker__core {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: block;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.player-marker__pulse {
-  width: 34px;
-  height: 34px;
-  border: 2px solid var(--digimon-blue);
-  background: rgb(255 176 0 / 22%);
-  animation: player-pulse 2s ease-out infinite;
-}
-
-.player-marker__core {
-  width: 15px;
-  height: 15px;
-  border: 3px solid #fff;
-  background: var(--digimon-orange);
-  box-shadow: 0 0 12px rgb(8 117 201 / 72%), 0 1px 7px rgb(0 0 0 / 45%);
-}
-
 @keyframes loading-spin {
   to {
     transform: rotate(360deg);
@@ -265,23 +207,9 @@ button {
   }
 }
 
-@keyframes player-pulse {
-  0% {
-    opacity: 0.85;
-    transform: translate(-50%, -50%) scale(0.7);
-  }
 
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.6);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .player-marker__pulse {
-    animation: none;
-  }
-
   .loading-screen,
   .game__map {
     transition-duration: 350ms;
