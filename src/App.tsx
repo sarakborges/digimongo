@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AttributionControl,
   Map as MapLibreMap,
   Marker,
   type GeoJSONSource,
@@ -138,9 +137,10 @@ export default function App() {
   const hasCenteredOnPlayerRef = useRef(false);
 
   const [mapReady, setMapReady] = useState(false);
+  const [loadingFinished, setLoadingFinished] = useState(false);
   const [position, setPosition] = useState<Coordinates | null>(null);
   const [tokens, setTokens] = useState<TestToken[]>([]);
-  const [watching, setWatching] = useState(true);
+  const [locationAttempt, setLocationAttempt] = useState(0);
   const [error, setError] = useState('');
 
   const hasInitialPosition = position !== null;
@@ -174,7 +174,6 @@ export default function App() {
     });
 
     mapRef.current = map;
-    map.addControl(new AttributionControl({ compact: true }), 'bottom-left');
 
     map.once('load', () => {
       for (const layer of map.getStyle().layers ?? []) {
@@ -231,15 +230,14 @@ export default function App() {
   }, [hasInitialPosition]);
 
   useEffect(() => {
-    if (!watching) return;
-
     if (!('geolocation' in navigator)) {
       setError('Este navegador não oferece suporte à localização.');
-      setWatching(false);
       return;
     }
 
-    const watchId = navigator.geolocation.watchPosition(
+    let watchId: number | null = null;
+
+    watchId = navigator.geolocation.watchPosition(
       ({ coords }) => {
         const nextPosition = {
           latitude: coords.latitude,
@@ -254,6 +252,8 @@ export default function App() {
         setError('');
       },
       (geoError) => {
+        if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+
         const messages: Record<number, string> = {
           1: 'Permissão de localização negada. Libere o acesso nas configurações do navegador.',
           2: 'Não foi possível determinar sua localização.',
@@ -261,7 +261,6 @@ export default function App() {
         };
 
         setError(messages[geoError.code] ?? 'Ocorreu um erro ao obter sua localização.');
-        setWatching(false);
       },
       {
         enableHighAccuracy: true,
@@ -270,8 +269,10 @@ export default function App() {
       },
     );
 
-    return () => navigator.geolocation.clearWatch(watchId);
-  }, [watching]);
+    return () => {
+      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+    };
+  }, [locationAttempt]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -334,12 +335,7 @@ export default function App() {
 
   function retryLocation() {
     setError('');
-    setWatching(true);
-  }
-
-  function toggleLocation() {
-    setError('');
-    setWatching((current) => !current);
+    setLocationAttempt((current) => current + 1);
   }
 
   return (
@@ -347,55 +343,39 @@ export default function App() {
       {position && (
         <div
           ref={mapContainerRef}
-          className="game__map"
+          className={`game__map ${mapReady ? 'game__map--visible' : ''}`}
           aria-label="Mapa da região do jogador"
         />
       )}
 
-      {mapReady ? (
-        <>
-          <header className="hud">
-            <div className="hud__brand">
-              <span className="hud__symbol">D</span>
-              <div>
-                <strong>DIGIMONGO</strong>
-                <span>Digital World Explorer</span>
-              </div>
-            </div>
-            <div className="hud__status">
-              <span
-                className={
-                  watching && position ? 'status-dot status-dot--active' : 'status-dot'
-                }
-              />
-              {watching && position ? 'GPS ativo' : 'GPS pausado'}
-            </div>
-          </header>
+      {mapReady && (
+        <div className="map-attribution" aria-label="Créditos do mapa">
+          <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">
+            © OpenMapTiles
+          </a>
+          {' · '}
+          <a
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noreferrer"
+          >
+            OpenStreetMap contributors
+          </a>
+        </div>
+      )}
 
-          <section className="location-panel">
-            {error && (
-              <p className="location-panel__error" role="alert">
-                {error}
-              </p>
-            )}
-            <div className="location-panel__coordinates">
-              <strong>Você está no mapa</strong>
-              <span>
-                {nearbyTokens.length} tokens no raio de {SPAWN_RADIUS_METERS} m
-              </span>
-            </div>
-            <button className="location-button" type="button" onClick={toggleLocation}>
-              <span aria-hidden="true">{watching ? 'Ⅱ' : '⌖'}</span>
-              {watching ? 'Pausar GPS' : 'Retomar GPS'}
-            </button>
-          </section>
-        </>
-      ) : (
-        <section className="loading-screen" role="status" aria-live="polite">
+      {!loadingFinished && (
+        <section
+          className={`loading-screen ${mapReady ? 'loading-screen--leaving' : ''}`}
+          role="status"
+          aria-live="polite"
+          onTransitionEnd={(event) => {
+            if (event.propertyName === 'opacity' && mapReady) {
+              setLoadingFinished(true);
+            }
+          }}
+        >
           <div className="loading-screen__content">
-            <span className="loading-screen__symbol" aria-hidden="true">
-              D
-            </span>
             {error ? (
               <>
                 <h1>Não foi possível localizar você</h1>
@@ -415,6 +395,12 @@ export default function App() {
                 <p>Estamos obtendo sua posição GPS para preparar o mapa.</p>
               </>
             )}
+
+            <p className="loading-screen__attribution">
+              Mapa: <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a>
+              {' · '}
+              Dados: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>
+            </p>
           </div>
         </section>
       )}
