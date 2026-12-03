@@ -3,13 +3,15 @@ import {
   useMemo,
   useRef,
   useState,
-  type PointerEvent as ReactPointerEvent,
 } from 'react';
 import dorimonTokenUrl from './dorimon.webp';
 import { GAME_ZOOM, JOYSTICK_MAX_OFFSET, MAP_STYLE_URL, PLAYER_MOVE_SPEED_METERS_PER_SECOND, SPAWN_RADIUS_METERS } from './Constants/Game.constants';
 import { createPointCollection, createRadiusPolygon, createRandomTokens, getDistanceInMeters, offsetCoordinates } from './Helpers/Geo/Geo.helpers';
 import type { Coordinates, TestToken } from './Types';
 import { applyMapPalette } from './Helpers/Map/MapStyle.helper';
+import { Joystick } from './Components/Joystick';
+import { LoadingScreen } from './Components/LoadingScreen';
+import { MapAttribution } from './Components/MapAttribution';
 import {
   Map as MapLibreMap,
   type GeoJSONSource,
@@ -61,7 +63,6 @@ export default function App() {
   const positionRef = useRef<Coordinates | null>(null);
   const tokensRef = useRef<TestToken[]>([]);
   const joystickInputRef = useRef({ x: 0, y: 0 });
-  const joystickPointerIdRef = useRef<number | null>(null);
   const tokenGenerationRef = useRef(0);
   const gpsAttemptRef = useRef<number | null>(null);
 
@@ -71,8 +72,6 @@ export default function App() {
   const [tokens, setTokens] = useState<TestToken[]>([]);
   const [locationAttempt, setLocationAttempt] = useState(0);
   const [error, setError] = useState('');
-  const [joystickOffset, setJoystickOffset] = useState({ x: 0, y: 0 });
-  const [joystickActive, setJoystickActive] = useState(false);
 
   const hasInitialPosition = position !== null;
 
@@ -523,52 +522,6 @@ export default function App() {
     };
   }, [mapReady]);
 
-  function updateJoystick(event: ReactPointerEvent<HTMLDivElement>) {
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const centerX = bounds.left + bounds.width / 2;
-    const centerY = bounds.top + bounds.height / 2;
-    const deltaX = event.clientX - centerX;
-    const deltaY = event.clientY - centerY;
-    const distance = Math.hypot(deltaX, deltaY);
-    const scale =
-      distance > JOYSTICK_MAX_OFFSET ? JOYSTICK_MAX_OFFSET / distance : 1;
-    const x = deltaX * scale;
-    const y = deltaY * scale;
-
-    if (Math.hypot(x, y) < 4) {
-      joystickInputRef.current = { x: 0, y: 0 };
-      setJoystickOffset({ x: 0, y: 0 });
-      return;
-    }
-
-    joystickInputRef.current = {
-      x: x / JOYSTICK_MAX_OFFSET,
-      y: y / JOYSTICK_MAX_OFFSET,
-    };
-    setJoystickOffset({ x, y });
-  }
-
-  function handleJoystickPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
-    event.preventDefault();
-    joystickPointerIdRef.current = event.pointerId;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setJoystickActive(true);
-    updateJoystick(event);
-  }
-
-  function handleJoystickPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
-    if (joystickPointerIdRef.current !== event.pointerId) return;
-    updateJoystick(event);
-  }
-
-  function releaseJoystick(event: ReactPointerEvent<HTMLDivElement>) {
-    if (joystickPointerIdRef.current !== event.pointerId) return;
-    joystickPointerIdRef.current = null;
-    joystickInputRef.current = { x: 0, y: 0 };
-    setJoystickOffset({ x: 0, y: 0 });
-    setJoystickActive(false);
-  }
-
   function retryLocation() {
     setError('');
     setLocationAttempt((current) => current + 1);
@@ -585,77 +538,22 @@ export default function App() {
       )}
 
       {mapReady && (
-        <div
-          className={`joystick ${joystickActive ? 'joystick--active' : ''}`}
-          onPointerDown={handleJoystickPointerDown}
-          onPointerMove={handleJoystickPointerMove}
-          onPointerUp={releaseJoystick}
-          onPointerCancel={releaseJoystick}
-          onLostPointerCapture={releaseJoystick}
-          role="group"
-          aria-label="Joystick de movimento"
-        >
-          <span className="joystick__guide" aria-hidden="true" />
-          <span
-            className="joystick__stick"
-            style={{
-              transform: `translate(calc(-50% + ${joystickOffset.x}px), calc(-50% + ${joystickOffset.y}px))`,
-            }}
-            aria-hidden="true"
-          />
-        </div>
+        <Joystick
+          onInputChange={(input) => {
+            joystickInputRef.current = input;
+          }}
+        />
       )}
 
-      {mapReady && (
-        <div className="map-attribution" aria-label="Créditos do mapa">
-          <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">
-            © OpenMapTiles
-          </a>
-          {' · '}
-          <a
-            href="https://www.openstreetmap.org/copyright"
-            target="_blank"
-            rel="noreferrer"
-          >
-            OpenStreetMap contributors
-          </a>
-        </div>
-      )}
+      {mapReady && <MapAttribution />}
 
       {!loadingFinished && (
-        <section
-          className={`loading-screen ${mapReady ? 'loading-screen--leaving' : ''}`}
-          role="status"
-          aria-live="polite"
-          onTransitionEnd={(event) => {
-            if (event.propertyName === 'opacity' && mapReady) {
-              setLoadingFinished(true);
-            }
-          }}
-        >
-          <div className="loading-screen__content">
-            {error ? (
-              <>
-                <h1>Não foi possível localizar você</h1>
-                <p>{error}</p>
-                <button
-                  className="loading-screen__retry"
-                  type="button"
-                  onClick={retryLocation}
-                >
-                  Tentar novamente
-                </button>
-              </>
-            ) : (
-              <>
-                <span className="loading-screen__spinner" aria-hidden="true" />
-                <h1>Localizando jogador...</h1>
-                <p>Estamos obtendo sua posição GPS para preparar o mapa.</p>
-              </>
-            )}
-
-          </div>
-        </section>
+        <LoadingScreen
+          error={error}
+          mapReady={mapReady}
+          onRetry={retryLocation}
+          onFinished={() => setLoadingFinished(true)}
+        />
       )}
     </main>
   );
