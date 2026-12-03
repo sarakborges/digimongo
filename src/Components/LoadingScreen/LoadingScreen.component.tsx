@@ -1,5 +1,6 @@
 import type { FC, TransitionEvent } from 'react';
 import './LoadingScreen.style.css';
+import { Button } from '../DesignSystem/Button';
 
 type LoadingScreenProps = {
   error: string;
@@ -30,9 +31,9 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
           <>
             <h1>Não foi possível localizar você</h1>
             <p>{error}</p>
-            <button className="loading-screen__retry" type="button" onClick={onRetry}>
+            <Button type="button" onClick={onRetry}>
               Tentar novamente
-            </button>
+            </Button>
           </>
         ) : (
           <>

@@ -76,24 +76,6 @@
   line-height: 1.55;
 }
 
-.loading-screen__retry {
-  min-height: 46px;
-  margin-top: 5px;
-  padding: 0 22px;
-  border: 0;
-  border-radius: 12px;
-  color: var(--digimon-navy);
-  background: var(--digimon-yellow);
-  font-size: 14px;
-  font-weight: 750;
-  cursor: pointer;
-}
-
-.loading-screen__retry:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
-}
-
 @keyframes loading-spin {
   to {
     transform: rotate(360deg);
