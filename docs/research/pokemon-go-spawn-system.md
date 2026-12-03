@@ -228,10 +228,10 @@ Antes de implementar aparições:
 
 A primeira simulação de encontros foi adicionada ao Digimongo para validar a apresentação espacial sem backend:
 
-- Ao receber a primeira posição válida do GPS, o cliente gera oito tokens de teste em posições aleatórias dentro de um disco de 50 m.
+- Ao receber a primeira posição válida do GPS, o cliente gera oito tokens de teste em posições aleatórias a até 35 m do jogador.
 - A distribuição radial usa `sqrt(random)`, evitando concentrar os tokens no centro.
 - As coordenadas são calculadas geodesicamente e permanecem fixas durante a sessão.
-- O círculo visual de 50 m acompanha o jogador; tokens fora do raio atual deixam de ser renderizados.
+- O círculo visual de 50 m acompanha o jogador; tokens só são renderizados enquanto estiverem a até 40 m da posição atual, preservando uma margem interna de 10 m.
 - O zoom fica fixo em 18 e o mapa não aceita gestos de pan, zoom, rotação ou atalhos. A câmera acompanha apenas atualizações do GPS.
 - Os tokens são somente marcadores visuais: não há captura, persistência, backend, cronograma de spawn ou compartilhamento entre jogadores.
 - Recarregar a página cria outro conjunto aleatório. Os tokens ainda são centrados na primeira posição GPS da sessão; não há geração de novos pontos conforme o jogador explora outras regiões.
