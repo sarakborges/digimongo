@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import dorimonTokenUrl from '../../../dorimon.webp';
 import { Map as MapLibreMap, setWorkerUrl } from 'maplibre-gl';
 import type { GeoJSONSource } from 'maplibre-gl';
@@ -13,8 +13,8 @@ setWorkerUrl(workerUrl);
 
 type UseGameMapProps = {
   initialPosition: Coordinates | null;
-  positionRef: React.MutableRefObject<Coordinates | null>;
-  tokensRef: React.MutableRefObject<TestToken[]>;
+  positionRef: MutableRefObject<Coordinates | null>;
+  tokensRef: MutableRefObject<TestToken[]>;
 };
 
 export function useGameMap({ initialPosition, positionRef, tokensRef }: UseGameMapProps) {
