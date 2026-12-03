@@ -23,14 +23,15 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 
 ## O que existe nesta primeira versão
 
-- Mapa de ruas em tela cheia com OpenStreetMap.
+- Mapa vetorial em tela cheia com MapLibre GL e OpenFreeMap.
 - Solicitação explícita de permissão para acessar a localização.
 - Acompanhamento da posição do dispositivo via `watchPosition`.
 - Marcador visual do jogador e centralização automática no mapa.
+- Rótulos, nomes de ruas e ícones de pontos de interesse removidos do mapa base.
 - Interface adaptada para celular e desktop.
 
 ## Créditos do mapa
 
-Os dados cartográficos são fornecidos por © OpenStreetMap contributors. Consulte a [política de uso dos tiles](https://operations.osmfoundation.org/policies/tiles/) antes de publicar ou aumentar o tráfego da aplicação.
+O mapa utiliza o estilo Positron do [OpenFreeMap](https://openfreemap.org/), com dados do OpenMapTiles e OpenStreetMap. Os créditos são exibidos no próprio mapa. O estilo é vetorial e permite ocultar as camadas de rótulos e ícones sem remover ruas, construções, parques ou cursos d'água.
 
 A localização é processada no navegador e não é enviada a um servidor nesta versão.
