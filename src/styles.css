@@ -145,7 +145,7 @@ button {
   width: 34px;
   height: 34px;
   border: 3px solid rgb(244 247 251 / 18%);
-  border-top-color: #8de1c0;
+  border-top-color: #54e5ff;
   border-radius: 50%;
   animation: loading-spin 0.9s linear infinite;
   transform-origin: center;
@@ -183,8 +183,8 @@ button {
   padding: 0 22px;
   border: 0;
   border-radius: 12px;
-  color: #10251f;
-  background: #8de1c0;
+  color: #10172f;
+  background: #54e5ff;
   font-size: 14px;
   font-weight: 750;
   cursor: pointer;
@@ -212,8 +212,8 @@ button {
   place-items: center;
   border: 2px solid #fff;
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #fff 0 7%, #d7c7ff 8% 24%, #9778e8 45%, #6347bd 100%);
-  box-shadow: 0 2px 8px rgb(40 25 85 / 42%), 0 0 0 3px rgb(119 91 207 / 20%);
+  background: radial-gradient(circle at 34% 28%, #fff 0 7%, #b8f7ff 8% 24%, #47c9f5 42%, #6755e8 74%, #382a91 100%);
+  box-shadow: 0 2px 10px rgb(32 34 112 / 48%), 0 0 0 4px rgb(84 229 255 / 24%), 0 0 14px rgb(92 85 255 / 42%);
   pointer-events: none;
 }
 
@@ -222,8 +222,8 @@ button {
   height: 7px;
   border: 1px solid rgb(255 255 255 / 90%);
   border-radius: 50%;
-  background: #f8f5ff;
-  box-shadow: 0 0 5px rgb(255 255 255 / 80%);
+  background: #fff;
+  box-shadow: 0 0 7px rgb(255 255 255 / 95%);
   content: "";
 }
 
@@ -240,8 +240,8 @@ button {
 .player-marker__pulse {
   width: 34px;
   height: 34px;
-  border: 2px solid #168f72;
-  background: rgb(77 210 165 / 22%);
+  border: 2px solid #8d7aff;
+  background: rgb(84 229 255 / 24%);
   animation: player-pulse 2s ease-out infinite;
 }
 
@@ -249,8 +249,8 @@ button {
   width: 15px;
   height: 15px;
   border: 3px solid #fff;
-  background: #168f72;
-  box-shadow: 0 1px 7px rgb(0 0 0 / 45%);
+  background: #27d7f2;
+  box-shadow: 0 0 12px rgb(39 215 242 / 75%), 0 1px 7px rgb(0 0 0 / 45%);
 }
 
 @keyframes loading-spin {
