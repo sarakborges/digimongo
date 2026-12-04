@@ -55,6 +55,7 @@ Cada Pokémon possui seu próprio nível, independente do nível atual do Treina
 - O custo é pago em Poeira Estelar e doce específico da família evolutiva do Pokémon.
 - Os custos podem aumentar conforme o Pokémon fica mais forte.
 - Para os níveis acima de 40, é necessário Doce GG (Candy XL), além de Poeira Estelar.
+- Como referência de custo, um Pokémon normal do nível 40 ao 50 exige 20 Power Ups, 250.000 de Poeira Estelar e 296 Doces GG. Os custos podem variar para Pokémon com condições especiais, como Lucky, Shadow ou Purified.
 
 O nível individual não é o CP: dois Pokémon da mesma espécie e com CP semelhante podem ter níveis e IVs diferentes.
 
@@ -135,7 +136,7 @@ HP = max(
 | floor | Arredondamento para baixo. |
 | max(10, ...) | Garante o CP e HP mínimos de 10. |
 
-Os valores de CPM são dados internos do jogo, extraídos do Game Master e publicados por ferramentas comunitárias. Eles não são uma constante única: cada nível tem seu próprio multiplicador.
+Os valores de CPM são dados internos do jogo, extraídos do Game Master e publicados por ferramentas comunitárias. Eles não são uma constante única: cada nível tem seu próprio multiplicador. Para um meio-nível, a ferramenta de referência calcula o CPM pela raiz quadrada da média dos quadrados dos CPMs dos dois níveis inteiros adjacentes: `sqrt((CPM(n)^2 + CPM(n+1)^2) / 2)`. Uma implementação deve usar uma tabela de CPM versionada ou essa regra aplicada aos valores corretos do Game Master, não uma progressão linear inventada.
 
 Como o CPM aparece elevado ao quadrado na fórmula do CP, o crescimento do CP não é linear em relação ao nível. O incremento de CP também não é igual para todas as espécies ou indivíduos.
 
