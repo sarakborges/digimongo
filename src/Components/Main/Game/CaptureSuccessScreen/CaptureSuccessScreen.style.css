@@ -1,0 +1,155 @@
+.capture-success-screen {
+  pointer-events: auto;
+  position: absolute;
+  z-index: 1300;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: max(28px, env(safe-area-inset-top)) 24px
+    max(28px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  color: #f4f7fb;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgb(8 117 201 / 25%), transparent 48%),
+    linear-gradient(160deg, #101e39 0%, #081329 55%, #040916 100%);
+  isolation: isolate;
+}
+
+.capture-success-screen::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  opacity: 0.2;
+  background-image:
+    linear-gradient(rgb(64 191 235 / 14%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(64 191 235 / 14%) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent);
+  pointer-events: none;
+}
+
+.capture-success-screen-content {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(100%, 350px);
+  text-align: center;
+  animation: capture-success-enter 320ms ease-out both;
+}
+
+.capture-success-screen-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(58vw, 220px);
+  aspect-ratio: 1;
+  margin-block: 8px;
+  border: 1px solid rgb(83 203 240 / 28%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgb(8 117 201 / 22%), transparent 68%),
+    rgb(3 10 25 / 34%);
+  box-shadow:
+    0 0 36px rgb(8 117 201 / 18%),
+    inset 0 0 32px rgb(54 220 233 / 8%);
+}
+
+.capture-success-screen-visual::before,
+.capture-success-screen-visual::after {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgb(83 203 240 / 18%);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.capture-success-screen-visual::after {
+  inset: -8%;
+  border-color: rgb(255 227 74 / 14%);
+}
+
+.capture-success-screen-orbit {
+  position: absolute;
+  inset: -16%;
+  border: 1px dashed rgb(83 203 240 / 18%);
+  border-radius: 50%;
+  animation: capture-success-orbit 18s linear infinite;
+  pointer-events: none;
+}
+
+.capture-success-screen-visual img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px rgb(60 220 235 / 48%));
+  user-select: none;
+}
+
+.capture-success-screen-result {
+  margin: 0;
+  color: #ffe34a;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-shadow: 0 0 18px rgb(255 227 74 / 22%);
+}
+
+.capture-success-screen-name {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(28px, 8vw, 34px);
+  font-weight: 850;
+  line-height: 1;
+  text-shadow: 0 0 18px rgb(54 220 233 / 24%);
+}
+
+.capture-success-screen-cp {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 0;
+  color: #ffe34a;
+  font-size: 22px;
+  font-weight: 850;
+}
+
+.capture-success-screen-cp span {
+  color: #b7c8de;
+  font-size: inherit;
+  letter-spacing: 0.08em;
+}
+
+.capture-success-screen-button {
+  width: min(100%, 280px);
+  margin-top: 8px;
+}
+
+@keyframes capture-success-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes capture-success-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capture-success-screen-content,
+  .capture-success-screen-orbit {
+    animation-duration: 0.01ms;
+  }
+}

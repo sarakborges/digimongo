@@ -1,0 +1,91 @@
+.welcome-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: max(28px, env(safe-area-inset-top)) 28px
+    max(28px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  color: #f4f7fb;
+  background:
+    radial-gradient(ellipse at 50% 34%, rgb(8 117 201 / 28%), transparent 48%),
+    linear-gradient(155deg, #101d37 0%, #080f24 58%, #050817 100%);
+}
+
+.welcome-screen::before,
+.welcome-screen::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+}
+
+.welcome-screen::before {
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgb(74 178 242 / 22%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(74 178 242 / 22%) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+}
+
+.welcome-screen::after {
+  inset: auto 12% 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #36dce9, transparent);
+  box-shadow: 0 0 28px 8px rgb(54 220 233 / 18%);
+}
+
+.welcome-screen-atmosphere {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  width: min(76vw, 360px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(84 210 241 / 18%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 24px rgb(84 210 241 / 3%),
+    0 0 0 52px rgb(84 210 241 / 2%),
+    inset 0 0 48px rgb(8 117 201 / 12%);
+  transform: translateX(-50%);
+}
+
+.welcome-screen-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  width: min(100%, 420px);
+  gap: 24px;
+  text-align: center;
+}
+
+.welcome-screen-title {
+  max-width: 380px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(30px, 9vw, 46px);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-shadow:
+    0 3px 0 #0875c9,
+    0 0 28px rgb(54 220 233 / 30%);
+}
+
+.welcome-screen-create-account {
+  width: min(100%, 280px);
+  min-height: 52px;
+  border-radius: 8px;
+  letter-spacing: 0.055em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-screen *,
+  .welcome-screen *::before,
+  .welcome-screen *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

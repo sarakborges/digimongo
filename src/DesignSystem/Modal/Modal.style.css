@@ -1,0 +1,60 @@
+.modal {
+  position: absolute;
+  z-index: 1100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: max(20px, env(safe-area-inset-top)) 20px
+    max(20px, env(safe-area-inset-bottom));
+  background: rgb(2 7 18 / 76%);
+  backdrop-filter: blur(8px);
+}
+
+.modal-dialog {
+  width: min(100%, 380px);
+  padding: 26px;
+  border: 1px solid rgb(110 177 235 / 32%);
+  border-radius: 18px;
+  color: #f4f7fb;
+  background: linear-gradient(145deg, rgb(17 39 73 / 98%), rgb(5 13 31 / 98%));
+  box-shadow:
+    0 24px 70px rgb(0 0 0 / 45%),
+    inset 0 1px rgb(255 255 255 / 8%);
+}
+
+.modal {
+  animation: modal-overlay-enter 180ms ease-out both;
+}
+
+.modal-dialog {
+  animation: modal-dialog-enter 220ms ease-out both;
+}
+
+@keyframes modal-overlay-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal,
+  .modal-dialog {
+    animation-duration: 0.01ms;
+  }
+}

@@ -17,6 +17,11 @@ npm run dev
 
 Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada para permitir o acesso ao GPS.
 
+## Documentação de gameplay
+
+- [Fluxo de primeiro acesso e criação de perfil](docs/gameplay/onboarding.md) — tela de boas-vindas, diálogo inicial, coleta do nome e persistência local.
+- [Encontro e captura de Digimons](docs/gameplay/digimon-capture.md) — minigame, movimentação, tempo limite, parâmetros por espécie e aquisição para a coleção.
+
 ## Pesquisa de referência
 
 - [Sistema de mapa, alcance e spawns do Pokémon GO](docs/research/pokemon-go-spawn-system.md) — pesquisa técnica e decisões propostas para a futura camada de Digimon.
@@ -32,8 +37,13 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 - Rótulos, nomes de ruas e ícones de pontos de interesse removidos do mapa base.
 - Interações manuais de arrastar, zoom e rotação do mapa desativadas.
 - Círculo de alcance de 50 m acompanhando a posição virtual do personagem.
-- Oito tokens de teste gerados em uma área circular de 50 m ao redor do personagem; novos lotes surgem quando restam menos de quatro tokens próximos.
-- Tokens de Digimon renderizados como símbolos do MapLibre usando a imagem original `src/dorimon.webp` em resolução nativa, com proporção 2× no MapLibre e coordenadas alinhadas à projeção do mapa.
+- Onboarding de primeiro acesso com criação local de perfil; o nome do jogador é salvo em `digimongo_profile`.
+- Carregamento da localização iniciado somente depois da existência de um perfil válido.
+- Oito encontros de teste de Dorimon gerados em uma área circular de 50 m ao redor do personagem; novos lotes surgem quando restam menos de quatro encontros próximos.
+- Encontros de Digimon renderizados como símbolos do MapLibre usando a imagem original `src/dorimon.webp` em resolução nativa.
+- Minigame de captura por pressão contínua sobre a hitbox, com barra de progresso, limite de tempo individual e suporte a mouse/toque.
+- Configuração do minigame por espécie, incluindo movimento estacionário, linear ou irregular.
+- Aquisições salvas em `digimongo_collection` no `localStorage`; os encontros de teste ainda são regenerados ao recarregar.
 - Interface adaptada para celular e desktop.
 
 ## Créditos do mapa
@@ -41,3 +51,16 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 O mapa utiliza o estilo Positron do [OpenFreeMap](https://openfreemap.org/), com dados do OpenMapTiles e OpenStreetMap. Os créditos são exibidos no próprio mapa. O estilo é vetorial e permite ocultar as camadas de rótulos e ícones sem remover ruas, construções, parques ou cursos d'água.
 
 A posição GPS é lida uma única vez ao iniciar a sessão e serve apenas como ponto de partida. A movimentação posterior é inteiramente virtual e acontece pelo joystick. A posição e os tokens de teste são processados no navegador e não são enviados a um servidor nesta versão. Cada token fica fixo nas coordenadas geradas; novos lotes são criados ao explorar quando restam menos de quatro tokens dentro do raio atual de 50 m.
+
+## Arquitetura do código
+
+A aplicação segue uma separação por responsabilidade, inspirada na organização do projeto Into the Digital World:
+
+- `Components/Main`: composição da experiência e ponto de entrada do jogo.
+- `Components/DesignSystem`: componentes visuais reutilizáveis e independentes de uma tela específica.
+- `Components/<Component>`: componentes de interface com seus estilos colocados junto ao componente.
+- `Constants` e `Types`: configurações e contratos de domínio compartilhados.
+- `Helpers/Geo` e `Helpers/Map`: operações geográficas e utilitários de apresentação/interação do mapa.
+- `Helpers/Systems`: hooks que coordenam ciclos de vida e estado de cada sistema, como localização, movimento, mapa e spawns.
+
+O componente principal deve apenas conectar os sistemas e compor a interface. Regras de domínio, efeitos externos e detalhes de apresentação ficam nas respectivas camadas.
