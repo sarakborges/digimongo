@@ -5,9 +5,10 @@ import {
   type PointerEvent as ReactPointerEvent
 } from 'react'
 
-import type { DigimonCaptureSettings, DigimonMovementPattern } from '../../../Types'
+import type { DigimonCaptureSettings } from '../../../Types'
 
 import { getRandomBetween } from './getRandomBetween.helper'
+import { getMovementFrequency } from './getMovementFrequency.helper'
 
 type CaptureStatus = 'active' | 'success' | 'failed'
 
@@ -46,20 +47,6 @@ const MIXED_DIRECTIONS = [
   { x: -DIAGONAL_COMPONENT, y: DIAGONAL_COMPONENT },
   { x: DIAGONAL_COMPONENT, y: DIAGONAL_COMPONENT }
 ]
-
-function getMovementFrequency(pattern: DigimonMovementPattern, frequency?: number) {
-  const defaults: Record<DigimonMovementPattern, number> = {
-    stationary: 1.5,
-    horizontal: 1.5,
-    vertical: 1.5,
-    diagonal: 1.5,
-    mixed: 1.25,
-    chaotic: 0.55,
-    unpredictable: 1.8
-  }
-
-  return Math.max(0.2, frequency ?? defaults[pattern])
-}
 
 export function useCaptureMinigame(settings: DigimonCaptureSettings) {
   const arenaRef = useRef<HTMLDivElement | null>(null)
@@ -235,10 +222,12 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     }
 
     function updateMovementBehavior(currentElapsed: number) {
-      if (
-        currentElapsed < motion.nextBehaviorChange ||
-        !['mixed', 'chaotic', 'unpredictable'].includes(settings.movementPattern)
-      ) {
+      const hasDynamicTrajectory =
+        settings.movementPattern === 'mixed' ||
+        settings.movementPattern === 'chaotic' ||
+        settings.movementPattern === 'unpredictable'
+
+      if (currentElapsed < motion.nextBehaviorChange || !hasDynamicTrajectory) {
         return
       }
 
@@ -339,9 +328,11 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
         return
       }
 
-      const shortestTravelAxis = Math.min(
-        motion.maximumX - motion.minimumX || Infinity,
-        motion.maximumY - motion.minimumY || Infinity
+      const availableTravelWidth = motion.maximumX - motion.minimumX
+      const availableTravelHeight = motion.maximumY - motion.minimumY
+      const shortestTravelAxis = Math.max(
+        1,
+        Math.min(availableTravelWidth, availableTravelHeight)
       )
       const speed = (shortestTravelAxis * motion.speed) / 100
 

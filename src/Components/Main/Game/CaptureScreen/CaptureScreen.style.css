@@ -55,7 +55,7 @@
 
 .capture-screen-cp {
   color: rgb(255 255 255 / 82%);
-  font-size: inherit;
+  font-size: clamp(18px, 5vw, 25px);
   font-weight: 550;
   white-space: nowrap;
 }
