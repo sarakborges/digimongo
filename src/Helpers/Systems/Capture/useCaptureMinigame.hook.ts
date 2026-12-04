@@ -79,6 +79,21 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
   const [status, setStatus] = useState<CaptureStatus>('active')
 
   useEffect(() => {
+    if (!feedback) {
+      return
+    }
+
+    const feedbackId = feedback.id
+    const timeout = window.setTimeout(() => {
+      setFeedback((currentFeedback) =>
+        currentFeedback?.id === feedbackId ? null : currentFeedback
+      )
+    }, 580)
+
+    return () => window.clearTimeout(timeout)
+  }, [feedback])
+
+  useEffect(() => {
     const arena = arenaRef.current
 
     if (!arena) {

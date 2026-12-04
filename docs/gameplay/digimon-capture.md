@@ -308,9 +308,10 @@ O jogador não adquire o Digimon naquela tentativa.
 
 Comportamento definido para a primeira versão:
 
-- O Digimon executa um fade-out para representar a fuga.
-- Enquanto o Digimon desaparece, o painel de resultado entra com um crossfade; a mensagem e o botão também surgem com um deslocamento vertical sutil.
-- A mensagem **THE DIGIMON RAN AWAY** e a ação **RETURN TO MAP** ficam agrupadas no centro, com espaçamento compacto.
+- O Digimon executa um fade-out contínuo de 760 ms para representar a fuga.
+- Depois que o sprite termina de desaparecer, o painel de resultado entra com fade-in; a mensagem e o botão também surgem com um deslocamento vertical sutil.
+- A mensagem **IT RAN AWAY!** e a ação **RETURN TO MAP** ficam agrupadas no centro, com espaçamento compacto.
+- O texto complementar é **The Digimon fled before you could capture its data.**
 - A ação **RETURN TO MAP** fecha a tentativa.
 - O encontro permanece disponível no mapa, permitindo uma nova tentativa.
 - Não há penalidade adicional além de perder a tentativa atual.
@@ -368,7 +369,9 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] A arena aparece acima da barra de progresso e das duas linhas de dica.
 - [ ] O preenchimento da barra é animado de forma perceptível após cada acerto.
 - [ ] O espaço entre o cabeçalho e a arena é menor que o espaço entre a arena e o bloco de progresso/dicas.
-- [ ] O padding inferior é de pelo menos 84 px, respeitando também a safe area.
+- [ ] Os paddings superior e inferior são de pelo menos 84 px, respeitando também as safe areas.
+- [ ] O jogo ocupa as dimensões reais do viewport dinâmico (`dvw`/`dvh`), sem aplicar escala CSS ao canvas do mapa.
+- [ ] O MapLibre recalcula o tamanho do canvas quando o viewport muda, preservando a resolução em dispositivos com proporções diferentes.
 - [ ] O botão de desistência permanece ancorado na posição original do canto superior esquerdo da tela, independente do posicionamento do nome.
 - [ ] Mouse e touchscreen registram cliques/toques individuais.
 - [ ] Cada clique/toque dentro da hitbox conta exatamente um acerto.
@@ -381,10 +384,11 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] A interface não exibe contagem de erros nem indicador ou percentual de risco de fuga.
 - [ ] A dica apresenta uma segunda linha avisando que erros podem ocasionar fuga.
 - [ ] Cliques/toques válidos respeitam um intervalo mínimo de 400 ms; entradas antecipadas são ignoradas sem contar como erro.
-- [ ] Cada acerto provoca um flash ciano visível; cada erro provoca um flash vermelho visível.
+- [ ] Cada acerto provoca um flash ciano com fade suave e remoção automática; cada erro provoca um flash vermelho com o mesmo comportamento.
+- [ ] A barra de progresso anima o `transform` por transição CSS a cada acerto.
 - [ ] A tela de sucesso só substitui a captura depois que o flash e a animação da barra terminarem.
 - [ ] O ícone de desistência representa um personagem fugindo, permanece no canto superior esquerdo e usa posicionamento absoluto.
-- [ ] Quando o Digimon foge, ele executa a animação de saída antes da tela de resultado surgir com fade.
+- [ ] Quando o Digimon foge, ele executa um fade-out de 760 ms; somente depois o painel e a mensagem de resultado surgem com fade-in.
 - [ ] Não existe cronômetro nem limite de tempo para a captura.
 - [ ] Um botão de ícone à esquerda do nome permite desistir e retornar ao mapa sem registrar fuga.
 - [ ] O padrão estacionário mantém o Digimon parado.

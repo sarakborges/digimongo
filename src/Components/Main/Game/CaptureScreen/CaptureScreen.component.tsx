@@ -23,8 +23,6 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   onExit
 }) => {
   const successHandledRef = useRef(false)
-  const progressFillRef = useRef<HTMLDivElement | null>(null)
-  const feedbackRef = useRef<HTMLDivElement | null>(null)
   const [failureTransitionComplete, setFailureTransitionComplete] =
     useState(false)
   const {
@@ -37,77 +35,16 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   } = useCaptureMinigame(species.capture)
 
   useEffect(() => {
-    const progressFill = progressFillRef.current
-
-    if (!progressFill) {
+    if (status !== 'failed') {
       return
     }
 
-    const nextProgress = progress / 100
-    const previousProgress = Number(progressFill.dataset.progress ?? 0)
+    const timeout = window.setTimeout(() => {
+      setFailureTransitionComplete(true)
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 800)
 
-    if (nextProgress === previousProgress) {
-      return
-    }
-
-    progressFill.dataset.progress = String(nextProgress)
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      progressFill.style.transform = `scaleX(${nextProgress})`
-      return
-    }
-
-    const animation = progressFill.animate(
-      [
-        { transform: `scaleX(${previousProgress})` },
-        { transform: `scaleX(${nextProgress})` }
-      ],
-      {
-        duration: 360,
-        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-        fill: 'forwards'
-      }
-    )
-
-    animation.onfinish = () => {
-      progressFill.style.transform = `scaleX(${nextProgress})`
-      animation.cancel()
-    }
-
-    return () => {
-      animation.cancel()
-    }
-  }, [progress])
-
-  useEffect(() => {
-    const feedbackElement = feedbackRef.current
-
-    if (!feedback || !feedbackElement) {
-      return
-    }
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return
-    }
-
-    const animation = feedbackElement.animate(
-      [
-        { opacity: 0 },
-        { opacity: 1, offset: 0.18 },
-        { opacity: 1, offset: 0.42 },
-        { opacity: 0 }
-      ],
-      {
-        duration: 320,
-        easing: 'ease-out',
-        fill: 'forwards'
-      }
-    )
-
-    return () => {
-      animation.cancel()
-    }
-  }, [feedback])
+    return () => window.clearTimeout(timeout)
+  }, [status])
 
   useEffect(() => {
     if (status !== 'success' || successHandledRef.current) {
@@ -147,7 +84,6 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
 
       {feedback && (
         <div
-          ref={feedbackRef}
           key={feedback.id}
           className={`capture-screen-feedback capture-screen-feedback-${feedback.type}`}
           aria-hidden="true"
@@ -170,11 +106,6 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
             width: `${species.capture.hitboxWidth}px`,
             height: `${species.capture.hitboxHeight}px`
           }}
-          onAnimationEnd={(event) => {
-            if (event.animationName === 'capture-digimon-run-away') {
-              setFailureTransitionComplete(true)
-            }
-          }}
           aria-hidden="true"
         >
           <img src={species.image} alt="" draggable={false} />
@@ -193,9 +124,8 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           aria-valuenow={Math.round(progress)}
         >
           <div
-            ref={progressFillRef}
             className="capture-screen-progress-value"
-            data-progress="0"
+            style={{ transform: `scaleX(${progress / 100})` }}
           />
         </div>
 
@@ -207,8 +137,8 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       {status === 'failed' && failureTransitionComplete && (
         <div className="capture-screen-result capture-screen-result-failed">
           <div className="capture-screen-failure-message">
-            <h2>THE DIGIMON RAN AWAY</h2>
-            <p>It got away before you could capture it.</p>
+            <h2>It ran away!</h2>
+            <p>The Digimon fled before you could capture its data.</p>
           </div>
 
           <Button type="button" onClick={onExit}>
