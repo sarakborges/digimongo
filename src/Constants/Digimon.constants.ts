@@ -1,11 +1,9 @@
 import type { DigimonSpecies } from '../Types'
 
-import dorimonImage from '../dorimon.webp'
-
 export const DORIMON_SPECIES: DigimonSpecies = {
   id: 'dorimon',
   name: 'Dorimon',
-  image: dorimonImage,
+  image: '/digimons/dorimon.webp',
   baseCp: 10,
   capture: {
     captureRate: 18,

@@ -33,29 +33,49 @@ Regras:
 - Usar named exports; evitar exports default para componentes.
 - Extrair componentes menores quando tiverem responsabilidade própria, reutilização real ou complexidade visual independente.
 - Não criar abstrações genéricas prematuramente nem concentrar telas inteiras em um único componente.
-- Componentes de `DesignSystem` devem ser independentes de regras específicas de gameplay.
+- Os componentes de `src/DesignSystem` devem ser independentes de regras específicas de gameplay.
 - Componentes de tela coordenam apresentação e callbacks; regras de domínio ficam fora deles.
 
 ### Sistemas, helpers e domínio
 
-Organizar código por responsabilidade:
+Organizar código por responsabilidade, seguindo a separação usada no Into the Digital World:
 
 ```text
-Helpers/
-  Systems/
-    SystemName/
-      useSystemFeature.hook.ts
+src/
+  Assets/
+    main.css
+    reset.css
+    vars.css
+  Components/
+    Global/
+    Main/
+      Game/
+      Onboarding/
+  DesignSystem/
+    Button/
+    Input/
+  Helpers/
+    Systems/
+      SystemName/
+        useSystemFeature.hook.ts
+        index.ts
+    DomainName/
+      helperName.helper.ts
+      anotherHelper.helper.ts
       index.ts
-  DomainName/
-    DomainName.helpers.ts
-    index.ts
-Constants/
-  DomainName.constants.ts
-Types/
-  DomainName.type.ts
+  Constants/
+  Types/
+public/
+  digimons/
 ```
 
+- `DesignSystem` fica diretamente em `src/DesignSystem`, fora de `Components`.
+- `Components/Global` é reservado exclusivamente a componentes de interface realmente compartilhados por áreas distintas. Não é uma pasta genérica para componentes que não se encaixam em outro lugar.
+- Componentes de uma área ficam agrupados no contexto correspondente, como `Components/Main/Game` e `Components/Main/Onboarding`. Componentes auxiliares de uma área ficam dentro dela.
+- CSS global e tokens ficam em `src/Assets`; estilos específicos permanecem ao lado dos componentes.
+- Imagens estáticas servidas sem import ficam em `public/<categoria>`, organizadas por finalidade, como `public/digimons`.
 - Hooks de React ficam em `Helpers/Systems/<System>` e seguem o padrão `use<Name>.hook.ts`.
+- Cada função helper deve ter seu próprio arquivo `<name>.helper.ts`; não agrupar várias funções independentes em um único arquivo por domínio.
 - Funções puras e utilitários sem estado ficam em `Helpers/<Domain>`.
 - Configurações imutáveis ficam em `Constants`.
 - Tipos compartilhados ficam em `Types`, com nomes explícitos e sufixo `.type.ts`.
@@ -126,6 +146,8 @@ Os imports devem manter os grupos visualmente separados por uma linha em branco.
 ## 4. Estilos e interface
 
 - Manter estilos junto ao componente que os utiliza.
+- Manter estilos globais, reset e variáveis em `src/Assets`.
+- Manter imagens estáticas em `public`, separadas por categoria; não deixar arquivos de imagem soltos dentro de `src`.
 - Reutilizar tokens e variáveis CSS existentes antes de criar valores duplicados.
 - Priorizar layouts responsivos para touchscreen e desktop.
 - Respeitar safe areas em dispositivos móveis.

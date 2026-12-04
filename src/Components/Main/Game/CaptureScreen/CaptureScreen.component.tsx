@@ -1,10 +1,10 @@
 import { useEffect, useRef, type FC } from 'react'
 
-import type { DigimonEncounter, DigimonSpecies } from '../../Types'
+import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
 
-import { useCaptureMinigame } from '../../Helpers/Systems/Capture'
+import { useCaptureMinigame } from '../../../../Helpers/Systems/Capture'
 
-import { Button } from '../DesignSystem/Button'
+import { Button } from '../../../../DesignSystem/Button'
 
 import './CaptureScreen.style.css'
 

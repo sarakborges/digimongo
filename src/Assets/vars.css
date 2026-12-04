@@ -1,0 +1,16 @@
+:root {
+  --digimon-yellow: #ffe34a;
+  --digimon-gold: #ffb000;
+  --digimon-orange: #f05424;
+  --digimon-blue: #0875c9;
+  --digimon-navy: #081a35;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #f4f7fb;
+  background: #08111d;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}

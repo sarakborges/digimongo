@@ -1,6 +1,6 @@
 import { useEffect, type FC } from 'react'
 
-import type { CapturedDigimon } from '../../Types'
+import type { CapturedDigimon } from '../../../../Types'
 
 import './CaptureNotification.style.css'
 

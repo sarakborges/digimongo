@@ -1,20 +1,22 @@
 import { useCallback, useRef, useState } from 'react'
 
-import type { CapturedDigimon, DigimonEncounter } from '../../Types'
+import type { CapturedDigimon, DigimonEncounter } from '../../../Types'
 
-import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
-import { usePlayerCollection } from '../../Helpers/Systems/Collection'
-import { useGameMap, usePlayerMapPosition } from '../../Helpers/Systems/Map'
-import { usePlayerLocation, usePlayerMovement } from '../../Helpers/Systems/Player'
-import { usePlayerProfile } from '../../Helpers/Systems/Profile'
-import { useSpawnTokens } from '../../Helpers/Systems/Spawns'
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+import { usePlayerCollection } from '../../../Helpers/Systems/Collection'
+import { useGameMap, usePlayerMapPosition } from '../../../Helpers/Systems/Map'
+import { usePlayerLocation, usePlayerMovement } from '../../../Helpers/Systems/Player'
+import { usePlayerProfile } from '../../../Helpers/Systems/Profile'
+import { useSpawnTokens } from '../../../Helpers/Systems/Spawns'
 
-import { CaptureNotification } from '../CaptureNotification'
-import { CaptureScreen } from '../CaptureScreen'
-import { Joystick } from '../Joystick'
-import { LoadingScreen } from '../LoadingScreen'
-import { MapAttribution } from '../MapAttribution'
+import { CaptureNotification } from './CaptureNotification'
+import { CaptureScreen } from './CaptureScreen'
+import { Joystick } from './Joystick'
+import { LoadingScreen } from './LoadingScreen'
+import { MapAttribution } from './MapAttribution'
 import { Onboarding } from '../Onboarding'
+
+import './Game.style.css'
 
 export function Game() {
   const tokensRef = useRef<DigimonEncounter[]>([])

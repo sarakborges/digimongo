@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 
-import { Button } from '../DesignSystem/Button'
+import { Button } from '../../../../DesignSystem/Button'
 
 import './IntroductionDialog.style.css'
 

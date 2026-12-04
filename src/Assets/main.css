@@ -1,0 +1,6 @@
+@import url('./vars.css');
+@import url('./reset.css');
+
+body {
+  background: #08111d;
+}

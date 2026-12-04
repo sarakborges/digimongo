@@ -1,8 +1,8 @@
 import { useState, type FC, type FormEvent } from 'react'
 
-import { Button } from '../DesignSystem/Button'
-import { Input } from '../DesignSystem/Input'
-import { Modal } from '../DesignSystem/Modal'
+import { Button } from '../../../../DesignSystem/Button'
+import { Input } from '../../../../DesignSystem/Input'
+import { Modal } from '../../../../DesignSystem/Modal'
 
 import './PlayerNameModal.style.css'
 

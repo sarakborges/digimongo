@@ -1,8 +1,8 @@
 import { useState, type FC } from 'react'
 
-import { IntroductionDialog } from '../IntroductionDialog'
-import { PlayerNameModal } from '../PlayerNameModal'
-import { WelcomeScreen } from '../WelcomeScreen'
+import { IntroductionDialog } from './IntroductionDialog'
+import { PlayerNameModal } from './PlayerNameModal'
+import { WelcomeScreen } from './WelcomeScreen'
 
 import './Onboarding.style.css'
 

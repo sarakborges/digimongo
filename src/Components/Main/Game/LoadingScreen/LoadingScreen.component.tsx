@@ -1,6 +1,6 @@
 import type { FC, TransitionEvent } from 'react'
 
-import { Button } from '../DesignSystem/Button'
+import { Button } from '../../../../DesignSystem/Button'
 
 import './LoadingScreen.style.css'
 
