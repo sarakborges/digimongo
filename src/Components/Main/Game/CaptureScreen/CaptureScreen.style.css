@@ -103,13 +103,6 @@
   gap: 10px;
 }
 
-.capture-screen-progress-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
 .capture-screen-progress-title {
   margin: 0;
   color: #a9bdd5;
@@ -224,8 +217,8 @@
 }
 
 .capture-screen-feedback-error {
-  background: rgb(240 84 36 / 34%);
-  box-shadow: inset 0 0 120px rgb(240 84 36 / 30%);
+  background: rgb(239 68 68 / 34%);
+  box-shadow: inset 0 0 120px rgb(239 68 68 / 30%);
   animation: capture-screen-feedback-flash 340ms ease-out forwards;
 }
 
