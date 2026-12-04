@@ -47,7 +47,7 @@ button {
   background: #050817;
 }
 
-.game__map {
+.game-map {
   position: absolute;
   z-index: 0;
   inset: 0;
@@ -79,7 +79,7 @@ button {
     transition-duration: 350ms;
   }
 
-  .loading-screen__spinner {
+  .loading-screen-spinner {
     animation-duration: 1.5s;
   }
 
