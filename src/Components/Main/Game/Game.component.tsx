@@ -9,7 +9,7 @@ import { usePlayerLocation, usePlayerMovement } from '../../../Helpers/Systems/P
 import { usePlayerProfile } from '../../../Helpers/Systems/Profile'
 import { useSpawnTokens } from '../../../Helpers/Systems/Spawns'
 
-import { CaptureNotification } from './CaptureNotification'
+import { CaptureSuccessScreen } from './CaptureSuccessScreen'
 import { CaptureScreen } from './CaptureScreen'
 import { Joystick } from './Joystick'
 import { LoadingScreen } from './LoadingScreen'
@@ -77,12 +77,15 @@ export function Game() {
     setSelectedEncounter(null)
   }, [])
 
-  const handleNotificationDismiss = useCallback(() => {
+  const handleSuccessReturn = useCallback(() => {
     setLastCapturedDigimon(null)
   }, [])
 
   const selectedSpecies = selectedEncounter
     ? DIGIMON_SPECIES[selectedEncounter.speciesId]
+    : null
+  const capturedSpecies = lastCapturedDigimon
+    ? DIGIMON_SPECIES[lastCapturedDigimon.speciesId]
     : null
 
   return (
@@ -99,7 +102,7 @@ export function Game() {
             />
           )}
 
-          {mapReady && !selectedEncounter && (
+          {mapReady && !selectedEncounter && !lastCapturedDigimon && (
             <Joystick
               onInputChange={(input) => {
                 joystickInputRef.current = input
@@ -127,12 +130,13 @@ export function Game() {
             />
           )}
 
-          {lastCapturedDigimon && (
-            <CaptureNotification
+          {lastCapturedDigimon && capturedSpecies && (
+            <CaptureSuccessScreen
               digimon={lastCapturedDigimon}
+              species={capturedSpecies}
               collectionCount={collection.length}
               persisted={capturePersisted}
-              onDismiss={handleNotificationDismiss}
+              onReturnToMap={handleSuccessReturn}
             />
           )}
         </>

@@ -208,8 +208,14 @@
   text-align: center;
 }
 
+.capture-screen-success .capture-screen-target {
+  visibility: hidden;
+  opacity: 0;
+}
+
 .capture-screen-result-success {
   background: transparent;
+  pointer-events: none;
 }
 
 .capture-screen-result-success::before {
@@ -217,7 +223,7 @@
   inset: 0;
   content: '';
   background: #fff;
-  animation: capture-white-flash 450ms ease-out forwards;
+  animation: capture-white-flash 520ms ease-out forwards;
   pointer-events: none;
 }
 
@@ -227,6 +233,10 @@
   }
 
   12% {
+    opacity: 1;
+  }
+
+  28% {
     opacity: 1;
   }
 

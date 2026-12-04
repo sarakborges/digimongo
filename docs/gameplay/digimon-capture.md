@@ -45,16 +45,16 @@ Barra chega a 100%?
       ao   Flash branco
     minigame   |
                v
-          Volta ao mapa
-               |
-               v
        Digimon desaparece
                |
                v
-       DATA CAUGHT! / similar
+   Tela de captura bem sucedida
                |
                v
-       Digimon entra na coleção
+   DATA CAUGHT! + RETURN TO MAP
+               |
+               v
+      Jogador retorna ao mapa
 ```
 
 ## 3. Entrada no minigame
@@ -230,10 +230,11 @@ Quando a barra atingir 100% antes do fim do tempo:
 
 1. A captura é marcada como bem-sucedida.
 2. Um brilho/flash branco é exibido na tela.
-3. O minigame é encerrado e ocorre a transição de volta ao mapa.
-4. O Digimon capturado não aparece mais naquele encontro no mapa.
-5. Uma mensagem de confirmação é apresentada.
-6. O Digimon é adicionado à coleção do jogador.
+3. O sprite do Digimon desaparece durante o flash branco.
+4. A captura é substituída por uma tela de sucesso em tela cheia.
+5. A tela apresenta a confirmação, o Digimon adquirido e a ação **RETURN TO MAP**.
+6. O encontro capturado é removido do mapa e o Digimon é adicionado à coleção.
+7. O mapa só volta a ficar acessível depois que o jogador seleciona **RETURN TO MAP**.
 
 ### Mensagem de confirmação
 
@@ -352,9 +353,11 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] O padrão estacionário mantém o Digimon parado.
 - [ ] O padrão linear inverte a direção nas extremidades, sem atravessar a borda.
 - [ ] O padrão irregular varia velocidade/pausas e também respeita as extremidades.
-- [ ] O sucesso executa o flash branco e retorna ao mapa.
-- [ ] Depois do sucesso, o encontro capturado deixa de aparecer para o jogador.
-- [ ] A confirmação de sucesso é exibida.
+- [ ] O sucesso faz o Digimon desaparecer e executa um flash branco em tela cheia.
+- [ ] Após o flash, é exibida a tela de captura bem-sucedida, sem retorno automático ao mapa.
+- [ ] A tela de sucesso apresenta a confirmação e o botão **RETURN TO MAP**.
+- [ ] O mapa só é exibido novamente após o jogador acionar **RETURN TO MAP**.
+- [ ] O encontro capturado deixa de aparecer no mapa.
 - [ ] O Digimon adquirido passa a fazer parte da coleção do jogador.
 - [ ] Os parâmetros podem ser configurados por espécie sem lógica exclusiva no minigame.
 
