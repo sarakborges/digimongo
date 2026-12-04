@@ -1,12 +1,14 @@
 .game {
-  position: relative;
-  width: min(100vw, 56.25vh);
-  width: min(100vw, 56.25dvh);
-  height: 100vh;
-  height: 100dvh;
-  margin-inline: auto;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 360px;
+  height: 640px;
   overflow: hidden;
   background: #050817;
+  transform: translate(-50%, -50%)
+    scale(min(tan(atan2(100dvw, 360px)), tan(atan2(100dvh, 640px))));
+  transform-origin: center;
 }
 
 .game-map {
