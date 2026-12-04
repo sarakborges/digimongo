@@ -17,6 +17,11 @@ npm run dev
 
 Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada para permitir o acesso ao GPS.
 
+## Documentação de gameplay
+
+- [Fluxo de primeiro acesso e criação de perfil](docs/gameplay/onboarding.md) — tela de boas-vindas, diálogo inicial, coleta do nome e persistência local.
+- [Encontro e captura de Digimons](docs/gameplay/digimon-capture.md) — minigame, movimentação, tempo limite, parâmetros por espécie e aquisição para a coleção.
+
 ## Pesquisa de referência
 
 - [Sistema de mapa, alcance e spawns do Pokémon GO](docs/research/pokemon-go-spawn-system.md) — pesquisa técnica e decisões propostas para a futura camada de Digimon.
