@@ -373,7 +373,6 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] Em desktop, a aplicação usa uma grade de três colunas `1fr 360px 1fr`; a área central possui 360 × 640 px (limitada pela altura disponível), com mapa e UI sobrepostos dentro dela.
 - [ ] A UI usa um canvas-base vertical de 360 × 640 px, escalado proporcionalmente para caber na área central sem escalar o mapa.
 - [ ] O mapa ocupa a área central em resolução nativa, sem pixelização causada por `transform: scale()`.
-- [ ] Em telas de até 767 px de largura, a grade muda para uma coluna e a área central ocupa a viewport inteira; a UI continua escalada proporcionalmente enquanto o mapa permanece em tamanho nativo.
 - [ ] O MapLibre recalcula o tamanho do canvas quando as dimensões da área central mudam.
 - [ ] O botão de desistência permanece ancorado na posição original do canto superior esquerdo da tela, independente do posicionamento do nome.
 - [ ] Mouse e touchscreen registram cliques/toques individuais.
