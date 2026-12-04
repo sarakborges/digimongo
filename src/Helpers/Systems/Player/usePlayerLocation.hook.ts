@@ -1,20 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
-import type { Coordinates } from '../../../Types';
+import { useEffect, useRef, useState } from 'react'
 
-export function usePlayerLocation() {
-  const positionRef = useRef<Coordinates | null>(null);
-  const gpsAttemptRef = useRef<number | null>(null);
-  const [position, setPosition] = useState<Coordinates | null>(null);
-  const [locationAttempt, setLocationAttempt] = useState(0);
-  const [error, setError] = useState('');
+import type { Coordinates } from '../../../Types'
+
+export function usePlayerLocation(enabled = true) {
+  const positionRef = useRef<Coordinates | null>(null)
+  const gpsAttemptRef = useRef<number | null>(null)
+  const [position, setPosition] = useState<Coordinates | null>(null)
+  const [locationAttempt, setLocationAttempt] = useState(0)
+  const [error, setError] = useState('')
 
   useEffect(() => {
-    if (gpsAttemptRef.current === locationAttempt) return;
-    gpsAttemptRef.current = locationAttempt;
+    if (!enabled || gpsAttemptRef.current === locationAttempt) {
+      return
+    }
+
+    gpsAttemptRef.current = locationAttempt
 
     if (!('geolocation' in navigator)) {
-      setError('Este navegador não oferece suporte à localização.');
-      return;
+      setError('Este navegador não oferece suporte à localização.')
+      return
     }
 
     navigator.geolocation.getCurrentPosition(
@@ -22,34 +26,34 @@ export function usePlayerLocation() {
         const startingPosition = {
           latitude: coords.latitude,
           longitude: coords.longitude,
-          accuracy: coords.accuracy,
-        };
+          accuracy: coords.accuracy
+        }
 
-        positionRef.current = startingPosition;
-        setPosition(startingPosition);
-        setError('');
+        positionRef.current = startingPosition
+        setPosition(startingPosition)
+        setError('')
       },
       (geoError) => {
         const messages: Record<number, string> = {
           1: 'Permissão de localização negada. Libere o acesso nas configurações do navegador.',
           2: 'Não foi possível determinar sua localização.',
-          3: 'A localização demorou demais para responder. Tente novamente.',
-        };
+          3: 'A localização demorou demais para responder. Tente novamente.'
+        }
 
-        setError(messages[geoError.code] ?? 'Ocorreu um erro ao obter sua localização.');
+        setError(messages[geoError.code] ?? 'Ocorreu um erro ao obter sua localização.')
       },
       {
         enableHighAccuracy: true,
         maximumAge: 1000,
-        timeout: 20000,
-      },
-    );
-  }, [locationAttempt]);
+        timeout: 20000
+      }
+    )
+  }, [enabled, locationAttempt])
 
   function retryLocation() {
-    setError('');
-    setLocationAttempt((current) => current + 1);
+    setError('')
+    setLocationAttempt((current) => current + 1)
   }
 
-  return { position, setPosition, positionRef, error, retryLocation };
+  return { position, setPosition, positionRef, error, retryLocation }
 }

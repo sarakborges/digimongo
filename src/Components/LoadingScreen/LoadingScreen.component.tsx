@@ -1,22 +1,26 @@
-import type { FC, TransitionEvent } from 'react';
-import './LoadingScreen.style.css';
-import { Button } from '../DesignSystem/Button';
+import type { FC, TransitionEvent } from 'react'
+
+import { Button } from '../DesignSystem/Button'
+
+import './LoadingScreen.style.css'
 
 type LoadingScreenProps = {
-  error: string;
-  mapReady: boolean;
-  onRetry: () => void;
-  onFinished: () => void;
-};
+  error: string
+  mapReady: boolean
+  onRetry: () => void
+  onFinished: () => void
+}
 
 export const LoadingScreen: FC<LoadingScreenProps> = ({
   error,
   mapReady,
   onRetry,
-  onFinished,
+  onFinished
 }) => {
   function handleTransitionEnd(event: TransitionEvent<HTMLElement>) {
-    if (event.propertyName === 'opacity' && mapReady) onFinished();
+    if (event.propertyName === 'opacity' && mapReady) {
+      onFinished()
+    }
   }
 
   return (
@@ -29,20 +33,20 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
       <div className="loading-screen__content">
         {error ? (
           <>
-            <h1>Não foi possível localizar você</h1>
+            <h1>Location unavailable</h1>
             <p>{error}</p>
             <Button type="button" onClick={onRetry}>
-              Tentar novamente
+              Try again
             </Button>
           </>
         ) : (
           <>
             <span className="loading-screen__spinner" aria-hidden="true" />
-            <h1>Localizando jogador...</h1>
-            <p>Estamos obtendo sua posição GPS para preparar o mapa.</p>
+            <h1>Fetching your location</h1>
+            <p>Finding your starting point in the Digital World.</p>
           </>
         )}
       </div>
     </section>
-  );
-};
+  )
+}
