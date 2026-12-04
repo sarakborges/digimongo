@@ -11,7 +11,7 @@ export function Modal({ label, children }: ModalProps) {
   return (
     <div className="modal" role="presentation">
       <section
-        className="modal__dialog"
+        className="modal-dialog"
         role="dialog"
         aria-modal="true"
         aria-label={label}

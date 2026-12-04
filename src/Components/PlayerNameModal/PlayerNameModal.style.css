@@ -3,7 +3,7 @@
   gap: 22px;
 }
 
-.player-name-modal__title {
+.player-name-modal-title {
   margin: 0;
   color: #fff;
   font-size: 21px;
@@ -11,14 +11,14 @@
   line-height: 1.2;
 }
 
-.player-name-modal__error {
+.player-name-modal-error {
   margin: -10px 0 0;
   color: #ff9b8e;
   font-size: 12px;
   line-height: 1.45;
 }
 
-.player-name-modal__submit {
+.player-name-modal-submit {
   width: 100%;
   min-height: 48px;
   border-radius: 8px;

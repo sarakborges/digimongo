@@ -10,13 +10,13 @@ type InputProps = {
 export function Input({ id, label, className, ...rest }: InputProps) {
   return (
     <div className="input-field">
-      <label className="input-field__label" htmlFor={id}>
+      <label className="input-field-label" htmlFor={id}>
         {label}
       </label>
 
       <input
         id={id}
-        className={['input-field__control', className].filter(Boolean).join(' ')}
+        className={['input-field-control', className].filter(Boolean).join(' ')}
         {...rest}
       />
     </div>

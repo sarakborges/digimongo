@@ -28,7 +28,7 @@ export const PlayerNameModal: FC<PlayerNameModalProps> = ({ error, onSubmit }) =
   return (
     <Modal label="Create your player profile">
       <form className="player-name-modal" onSubmit={handleSubmit}>
-        <h2 className="player-name-modal__title">What should we call you?</h2>
+        <h2 className="player-name-modal-title">What should we call you?</h2>
 
         <Input
           id="player-name"
@@ -43,14 +43,14 @@ export const PlayerNameModal: FC<PlayerNameModalProps> = ({ error, onSubmit }) =
         />
 
         {error && (
-          <p className="player-name-modal__error" role="alert">
+          <p className="player-name-modal-error" role="alert">
             {error}
           </p>
         )}
 
         <Button
           type="submit"
-          className="player-name-modal__submit"
+          className="player-name-modal-submit"
           disabled={!normalizedName}
         >
           CONTINUE
