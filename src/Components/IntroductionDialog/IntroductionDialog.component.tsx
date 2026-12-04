@@ -10,18 +10,18 @@ type IntroductionDialogProps = {
 
 export const IntroductionDialog: FC<IntroductionDialogProps> = ({ onContinue }) => (
   <section className="introduction-dialog">
-    <div className="introduction-dialog__environment" aria-hidden="true">
-      <span className="introduction-dialog__signal introduction-dialog__signal--first" />
-      <span className="introduction-dialog__signal introduction-dialog__signal--second" />
-      <span className="introduction-dialog__signal introduction-dialog__signal--third" />
+    <div className="introduction-dialog-environment" aria-hidden="true">
+      <span className="introduction-dialog-signal introduction-dialog-signal-first" />
+      <span className="introduction-dialog-signal introduction-dialog-signal-second" />
+      <span className="introduction-dialog-signal introduction-dialog-signal-third" />
     </div>
 
-    <div className="introduction-dialog__panel">
-      <p className="introduction-dialog__text">DIALOG IN PROGRESS</p>
+    <div className="introduction-dialog-panel">
+      <p className="introduction-dialog-text">DIALOG IN PROGRESS</p>
 
       <Button
         type="button"
-        className="introduction-dialog__continue"
+        className="introduction-dialog-continue"
         onClick={onContinue}
       >
         CONTINUE

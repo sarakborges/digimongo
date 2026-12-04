@@ -29,15 +29,15 @@
   pointer-events: none;
 }
 
-.introduction-dialog__environment {
+.introduction-dialog-environment {
   position: absolute;
   inset: 10% 8% 30%;
   overflow: hidden;
   pointer-events: none;
 }
 
-.introduction-dialog__environment::before,
-.introduction-dialog__environment::after {
+.introduction-dialog-environment::before,
+.introduction-dialog-environment::after {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -49,13 +49,13 @@
   transform: translate(-50%, -50%);
 }
 
-.introduction-dialog__environment::after {
+.introduction-dialog-environment::after {
   width: min(58vw, 250px);
   border-color: rgb(255 227 74 / 18%);
   box-shadow: 0 0 36px rgb(8 117 201 / 18%);
 }
 
-.introduction-dialog__signal {
+.introduction-dialog-signal {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -66,24 +66,24 @@
   box-shadow: 0 0 18px 5px rgb(54 220 233 / 50%);
 }
 
-.introduction-dialog__signal--first {
+.introduction-dialog-signal-first {
   transform: translate(-110px, -54px);
 }
 
-.introduction-dialog__signal--second {
+.introduction-dialog-signal-second {
   width: 4px;
   height: 4px;
   background: #ffe34a;
   transform: translate(92px, 38px);
 }
 
-.introduction-dialog__signal--third {
+.introduction-dialog-signal-third {
   width: 5px;
   height: 5px;
   transform: translate(12px, -126px);
 }
 
-.introduction-dialog__panel {
+.introduction-dialog-panel {
   position: relative;
   z-index: 1;
   display: grid;
@@ -101,7 +101,7 @@
   );
 }
 
-.introduction-dialog__text {
+.introduction-dialog-text {
   margin: 0;
   color: #f4f7fb;
   font-size: 15px;
@@ -110,7 +110,7 @@
   text-shadow: 0 2px 8px rgb(0 0 0 / 70%);
 }
 
-.introduction-dialog__continue.button {
+.introduction-dialog-continue.button {
   justify-self: end;
   min-height: 44px;
   padding: 8px 4px 8px 18px;
@@ -122,12 +122,12 @@
   letter-spacing: 0.12em;
 }
 
-.introduction-dialog__continue.button:hover {
+.introduction-dialog-continue.button:hover {
   color: #fff;
   background: transparent;
 }
 
-.introduction-dialog__continue.button:focus-visible {
+.introduction-dialog-continue.button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }

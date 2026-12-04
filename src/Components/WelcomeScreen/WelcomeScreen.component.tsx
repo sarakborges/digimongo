@@ -10,14 +10,14 @@ type WelcomeScreenProps = {
 
 export const WelcomeScreen: FC<WelcomeScreenProps> = ({ onCreateAccount }) => (
   <section className="welcome-screen">
-    <div className="welcome-screen__atmosphere" aria-hidden="true" />
+    <div className="welcome-screen-atmosphere" aria-hidden="true" />
 
-    <div className="welcome-screen__content">
-      <h1 className="welcome-screen__title">WELCOME TO DIGIMON GO!</h1>
+    <div className="welcome-screen-content">
+      <h1 className="welcome-screen-title">WELCOME TO DIGIMON GO!</h1>
 
       <Button
         type="button"
-        className="welcome-screen__create-account"
+        className="welcome-screen-create-account"
         onClick={onCreateAccount}
       >
         CREATE NEW ACCOUNT

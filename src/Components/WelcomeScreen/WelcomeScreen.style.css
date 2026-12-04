@@ -36,7 +36,7 @@
   box-shadow: 0 0 28px 8px rgb(54 220 233 / 18%);
 }
 
-.welcome-screen__atmosphere {
+.welcome-screen-atmosphere {
   position: absolute;
   top: 18%;
   left: 50%;
@@ -51,7 +51,7 @@
   transform: translateX(-50%);
 }
 
-.welcome-screen__content {
+.welcome-screen-content {
   position: relative;
   z-index: 1;
   display: grid;
@@ -61,7 +61,7 @@
   text-align: center;
 }
 
-.welcome-screen__title {
+.welcome-screen-title {
   max-width: 380px;
   margin: 0;
   color: #fff;
@@ -74,7 +74,7 @@
     0 0 28px rgb(54 220 233 / 30%);
 }
 
-.welcome-screen__create-account {
+.welcome-screen-create-account {
   width: min(100%, 280px);
   min-height: 52px;
   border-radius: 8px;
