@@ -1,0 +1,237 @@
+# Fluxo de primeiro acesso e criação de perfil
+
+**Status:** especificação funcional da primeira versão  
+**Escopo:** onboarding local, sem autenticação ou backend
+
+## 1. Objetivo
+
+Definir a experiência apresentada quando o jogador abre o Digimongo pela primeira vez, coleta seu nome e segue para o carregamento da localização.
+
+Nesta primeira versão, a criação de conta é apenas a criação de um perfil local no navegador. Não há cadastro remoto, senha, autenticação ou sincronização entre dispositivos.
+
+O perfil será salvo em `localStorage`, usando a chave `digimongo_profile`. Esse registro servirá como base para futuras informações do jogador.
+
+## 2. Fluxo geral
+
+O fluxo depende da existência de um perfil válido no armazenamento local.
+
+```text
+Abertura do jogo
+       |
+       v
+Existe um perfil válido em localStorage?
+       |
+   +---+---+
+   |       |
+  Não     Sim
+   |       |
+   v       v
+Welcome   Fetching your location
+   |
+   v
+Create new account
+   |
+   v
+Tela de diálogo
+   |
+   v
+Continue
+   |
+   v
+Modal de nome
+   |
+   v
+Salvar digimongo_profile
+   |
+   v
+Fetching your location
+```
+
+### 2.1 Primeiro acesso
+
+Quando o jogo não encontrar um perfil válido, deve apresentar a tela de boas-vindas.
+
+1. O jogador seleciona **Create new account**.
+2. O jogo faz a transição para a tela de diálogo.
+3. A tela apresenta o texto **DIALOG IN PROGRESS** e a ação **CONTINUE**.
+4. Ao selecionar **CONTINUE**, abre-se o modal de nome.
+5. O jogador informa seu nome e confirma.
+6. O jogo salva o perfil em `localStorage`.
+7. Somente depois da gravação bem-sucedida, o jogo apresenta **Fetching your location** e inicia o fluxo de localização.
+
+### 2.2 Próximas aberturas
+
+Quando `digimongo_profile` já contiver um perfil válido, o jogo não deve reapresentar Welcome, Create new account, diálogo ou modal de nome.
+
+O fluxo deve seguir diretamente para **Fetching your location**.
+
+## 3. Tela de boas-vindas
+
+A tela de boas-vindas é o ponto de entrada para jogadores sem perfil salvo.
+
+### Conteúdo
+
+- Título: **WELCOME TO DIGIMON GO!**
+- Ação principal: **CREATE NEW ACCOUNT**
+
+### Comportamento
+
+- É exibida somente quando não existe um perfil local válido.
+- Selecionar **CREATE NEW ACCOUNT** inicia a transição para a tela de diálogo.
+- A ação não cria imediatamente o perfil; a criação só acontece depois que o nome for informado e salvo.
+
+## 4. Tela de diálogo
+
+A tela de diálogo funciona como uma breve introdução antes da coleta do nome.
+
+### Referência visual
+
+A composição deve se inspirar nas telas de diálogo de missões do Professor em Pokémon GO, usando a imagem fornecida como referência de direção visual:
+
+[Referência — Pokémon GO: Genetic Mastery, Step 1](https://storage.ghost.io/c/8d/80/8d800d5e-1ad8-4bcc-9fab-90c909a44a39/content/images/2026/07/pokemon-go-genetic-mastery-step-1.webp)
+
+A referência orienta o estilo geral da apresentação e da interação. Não é uma instrução para copiar assets, personagens ou identidade visual de Pokémon GO.
+
+### Conteúdo da primeira versão
+
+- Texto único: **DIALOG IN PROGRESS**
+- Ação textual: **CONTINUE**
+
+Não haverá múltiplas falas, escolhas, ramificações ou sequência de diálogos nesta etapa.
+
+### Comportamento visual e interação
+
+- A tela deve seguir a linguagem visual das telas de diálogo/quest da referência.
+- **CONTINUE** deve parecer uma ação textual, não um botão convencional com grande fundo ou contorno.
+- A ação deve ficar na parte inferior da tela.
+- Não usar **SKIP**: a ação desta etapa é **CONTINUE**.
+- Selecionar **CONTINUE** abre o modal de nome.
+
+## 5. Modal de nome do jogador
+
+O modal coleta a única informação necessária para criar o perfil inicial.
+
+### Conteúdo e ordem
+
+1. Um texto solicitando o nome do jogador.
+2. Um campo de texto para digitação.
+3. Um botão para confirmar e salvar.
+
+O texto exato da solicitação e o rótulo final do botão ainda podem ser definidos durante a implementação visual.
+
+### Validação
+
+- O campo deve ser obrigatório.
+- Espaços no início e no fim devem ser removidos antes de salvar.
+- Um valor vazio, inclusive composto somente por espaços, não pode ser salvo.
+- Não há, nesta especificação, uma decisão final sobre limite máximo de caracteres.
+
+### Confirmação
+
+Ao confirmar um nome válido:
+
+1. Normalizar o valor removendo espaços externos.
+2. Criar o objeto de perfil.
+3. Serializar o objeto como JSON.
+4. Salvar o JSON em `localStorage` com a chave `digimongo_profile`.
+5. Após confirmar a gravação, fechar o modal e avançar para **Fetching your location**.
+
+Se a gravação falhar, o jogo não deve avançar para a localização como se o perfil tivesse sido salvo. O modal deve continuar disponível e apresentar um erro compreensível.
+
+## 6. Persistência local
+
+### Chave
+
+```text
+digimongo_profile
+```
+
+### Estrutura inicial
+
+O valor armazenado deve ser uma string JSON representando um objeto:
+
+```json
+{
+  "name": "Nome do jogador"
+}
+```
+
+Exemplo de gravação:
+
+```ts
+const profile = {
+  name: playerName.trim(),
+};
+
+localStorage.setItem("digimongo_profile", JSON.stringify(profile));
+```
+
+### Por que armazenar um objeto
+
+Embora o perfil tenha somente o nome nesta primeira versão, armazená-lo como objeto deixa espaço para acrescentar futuramente outras propriedades do jogador sem alterar o formato básico do armazenamento.
+
+A chave `digimongo_profile` deve continuar sendo a entrada principal do perfil local. Novos dados poderão ser adicionados ao objeto conforme os sistemas forem implementados.
+
+### Leitura e validação na inicialização
+
+Ao iniciar:
+
+1. Ler `digimongo_profile`.
+2. Se a chave não existir, tratar como primeiro acesso.
+3. Se existir, tentar interpretar o JSON.
+4. Considerar o perfil válido quando o valor for um objeto com `name` preenchido após normalização.
+5. Se o JSON estiver inválido ou o nome estiver ausente/vazio, não considerar o perfil válido e apresentar a tela de boas-vindas.
+
+A leitura inválida não deve levar o jogo diretamente ao carregamento da localização.
+
+## 7. Tela de carregamento da localização
+
+A tela **FETCHING YOUR LOCATION** é a etapa imediatamente posterior à existência de um perfil válido.
+
+### Quando deve aparecer
+
+- Depois que um novo perfil tiver sido gravado com sucesso; ou
+- Na inicialização de uma sessão futura, quando um perfil válido já estiver salvo.
+
+### Comportamento
+
+- Exibir o estado de carregamento com o texto **FETCHING YOUR LOCATION**.
+- Iniciar o fluxo de obtenção da localização já utilizado pelo jogo.
+- Não exibir esta tela antes de existir um perfil válido.
+- A conclusão ou falha da obtenção de localização pertence ao fluxo de localização do jogo e não altera o perfil salvo.
+
+## 8. Estados e transições
+
+| Estado | Condição de entrada | Próxima ação |
+| --- | --- | --- |
+| `BOOT` | Abertura do jogo | Verificar `digimongo_profile`. |
+| `WELCOME` | Perfil ausente ou inválido | **CREATE NEW ACCOUNT** leva a `DIALOG`. |
+| `DIALOG` | Jogador iniciou criação de perfil | **CONTINUE** abre `NAME_MODAL`. |
+| `NAME_MODAL` | Modal aberto | Nome válido confirmado leva a `FETCHING_LOCATION` após salvar. |
+| `FETCHING_LOCATION` | Perfil válido já existe | Iniciar a obtenção da localização. |
+
+A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorrer uma transição prematura para `FETCHING_LOCATION`.
+
+## 9. Critérios de aceite
+
+- [ ] Uma instalação sem `digimongo_profile` abre em **WELCOME TO DIGIMON GO!**.
+- [ ] A tela inicial apresenta **CREATE NEW ACCOUNT**.
+- [ ] Selecionar essa ação abre a tela de diálogo.
+- [ ] A tela de diálogo apresenta somente **DIALOG IN PROGRESS** e **CONTINUE**.
+- [ ] **CONTINUE** aparece na parte inferior e tem tratamento visual de ação textual.
+- [ ] Selecionar **CONTINUE** abre o modal de nome.
+- [ ] O modal apresenta texto, input e botão nessa ordem.
+- [ ] Não é possível salvar um nome vazio ou composto somente por espaços.
+- [ ] O nome é salvo em `localStorage` na chave `digimongo_profile`, como propriedade `name` de um objeto JSON.
+- [ ] **FETCHING YOUR LOCATION** só aparece depois de existir um perfil válido.
+- [ ] Em aberturas futuras, um perfil válido pula as telas de onboarding e segue para **FETCHING YOUR LOCATION**.
+- [ ] Um valor ausente ou inválido no armazenamento não é tratado como perfil válido.
+
+## 10. Fora do escopo desta versão
+
+- Cadastro em servidor, autenticação, senha ou e-mail.
+- Múltiplos perfis no mesmo navegador.
+- Sincronização entre dispositivos.
+- Edição ou exclusão do perfil.
+- Outros campos além do nome.
+- Conteúdo narrativo definitivo para o diálogo.
