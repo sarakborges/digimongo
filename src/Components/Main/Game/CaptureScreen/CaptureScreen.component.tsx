@@ -23,6 +23,9 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   onExit
 }) => {
   const successHandledRef = useRef(false)
+  const resultRef = useRef<HTMLDivElement | null>(null)
+  const failureMessageRef = useRef<HTMLDivElement | null>(null)
+  const failureActionRef = useRef<HTMLDivElement | null>(null)
   const [failureTransitionComplete, setFailureTransitionComplete] =
     useState(false)
   const {
@@ -39,12 +42,116 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       return
     }
 
-    const timeout = window.setTimeout(() => {
-      setFailureTransitionComplete(true)
-    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 800)
+    const target = targetRef.current
 
-    return () => window.clearTimeout(timeout)
-  }, [status])
+    if (!target) {
+      setFailureTransitionComplete(true)
+      return
+    }
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+    let effectActive = true
+
+    const escapeAnimation = target.animate(
+      [
+        {
+          opacity: 1,
+          transform: 'translate(-50%, -50%) scale(1)'
+        },
+        {
+          opacity: 0,
+          transform:
+            'translate(calc(-50% + 44px), calc(-50% - 24px)) scale(0.78)'
+        }
+      ],
+      {
+        duration: reducedMotion ? 320 : 760,
+        easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+        fill: 'forwards'
+      }
+    )
+
+    escapeAnimation.finished
+      .then(() => {
+        if (effectActive) {
+          setFailureTransitionComplete(true)
+        }
+      })
+      .catch(() => {
+        // The animation is cancelled only when this screen unmounts.
+      })
+
+    return () => {
+      effectActive = false
+      escapeAnimation.cancel()
+    }
+  }, [status, targetRef])
+
+  useEffect(() => {
+    if (!failureTransitionComplete) {
+      return
+    }
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+    const duration = reducedMotion ? 260 : 560
+    const animations: Animation[] = []
+
+    const result = resultRef.current
+    const message = failureMessageRef.current
+    const action = failureActionRef.current
+
+    if (result) {
+      animations.push(
+        result.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration,
+          easing: 'ease-out',
+          fill: 'both'
+        })
+      )
+    }
+
+    if (message) {
+      animations.push(
+        message.animate(
+          [
+            { opacity: 0, transform: 'translateY(14px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ],
+          {
+            duration: duration * 0.85,
+            delay: duration * 0.08,
+            easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+            fill: 'both'
+          }
+        )
+      )
+    }
+
+    if (action) {
+      animations.push(
+        action.animate(
+          [
+            { opacity: 0, transform: 'translateY(14px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ],
+          {
+            duration: duration * 0.85,
+            delay: duration * 0.2,
+            easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+            fill: 'both'
+          }
+        )
+      )
+    }
+
+    return () => {
+      animations.forEach((animation) => animation.cancel())
+    }
+  }, [failureTransitionComplete])
 
   useEffect(() => {
     if (status !== 'success' || successHandledRef.current) {
@@ -125,7 +232,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
         >
           <div
             className="capture-screen-progress-value"
-            style={{ transform: `scaleX(${progress / 100})` }}
+            style={{ width: `${progress}%` }}
           />
         </div>
 
@@ -134,16 +241,25 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           <span>Missed clicks may cause it to flee.</span>
         </p>
       </div>
+
       {status === 'failed' && failureTransitionComplete && (
-        <div className="capture-screen-result capture-screen-result-failed">
-          <div className="capture-screen-failure-message">
+        <div
+          ref={resultRef}
+          className="capture-screen-result capture-screen-result-failed"
+        >
+          <div
+            ref={failureMessageRef}
+            className="capture-screen-failure-message"
+          >
             <h2>It ran away!</h2>
             <p>The Digimon fled before you could capture its data.</p>
           </div>
 
-          <Button type="button" onClick={onExit}>
-            RETURN TO MAP
-          </Button>
+          <div ref={failureActionRef}>
+            <Button type="button" onClick={onExit}>
+              RETURN TO MAP
+            </Button>
+          </div>
         </div>
       )}
     </section>

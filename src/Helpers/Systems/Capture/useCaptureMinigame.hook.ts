@@ -88,7 +88,7 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
       setFeedback((currentFeedback) =>
         currentFeedback?.id === feedbackId ? null : currentFeedback
       )
-    }, 580)
+    }, 500)
 
     return () => window.clearTimeout(timeout)
   }, [feedback])
