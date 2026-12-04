@@ -52,22 +52,17 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     >
       <header className="capture-screen-header">
         <div className="capture-screen-identity">
-          <p className="capture-screen-eyebrow">WILD DATA SIGNATURE</p>
           <h1 className="capture-screen-name">{encounter.name}</h1>
+          <span className="capture-screen-cp">(CP {encounter.cp})</span>
         </div>
 
-        <p className="capture-screen-cp">
-          <span>CP</span>
-          {encounter.cp}
-        </p>
-      </header>
-
-      <div className="capture-screen-status">
         <div className="capture-screen-timer">
           <span>TIME LEFT</span>
           <strong>{formattedTime}s</strong>
         </div>
+      </header>
 
+      <div className="capture-screen-status">
         <div
           className="capture-screen-progress"
           role="progressbar"
@@ -113,9 +108,8 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       {status === 'failed' && (
         <div className="capture-screen-result capture-screen-result-failed">
           <div className="capture-screen-failure-message">
-            <p className="capture-screen-eyebrow">SYNCHRONIZATION LOST</p>
-            <h2>TIME&apos;S UP</h2>
-            <p>The Digimon data remains unstable. Try again.</p>
+            <h2>THE DIGIMON RAN AWAY</h2>
+            <p>It escaped before you could capture it.</p>
           </div>
 
           <Button type="button" onClick={onExit}>

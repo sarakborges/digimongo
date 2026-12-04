@@ -289,7 +289,8 @@ O resultado funcional definido nesta etapa é que o jogador não adquire o Digim
 
 Comportamento definido para a primeira versão:
 
-- A tela apresenta **TIME'S UP** e informa que a sincronização foi perdida.
+- O Digimon executa um fade-out para representar a fuga.
+- A tela apresenta **THE DIGIMON RAN AWAY**.
 - A ação **RETURN TO MAP** fecha a tentativa.
 - O encontro permanece disponível no mapa, permitindo uma nova tentativa.
 - Não há penalidade adicional além de perder a tentativa atual.
