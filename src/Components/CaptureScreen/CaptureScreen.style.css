@@ -238,6 +238,7 @@
 @media (prefers-reduced-motion: reduce) {
   .capture-screen__progress-value,
   .capture-screen__result--success,
+  .capture-screen__result--success::before,
   .capture-screen__target {
     transition-duration: 0.01ms;
     animation-duration: 0.01ms;

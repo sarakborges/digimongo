@@ -8,6 +8,7 @@ import {
 } from 'react'
 
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+
 import type { Coordinates, DigimonEncounter } from '../../../Types'
 
 import { SPAWN_RADIUS_METERS } from '../../../Constants/Game.constants'
