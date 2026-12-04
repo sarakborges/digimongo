@@ -1,0 +1,337 @@
+# Encontro e captura de Digimons
+
+**Status:** especificação funcional para a primeira versão  
+**Escopo:** encontro no mapa, minigame de captura e aquisição para a coleção
+
+## 1. Objetivo
+
+Definir a primeira mecânica de captura do Digimongo.
+
+A captura não utiliza Pokébolas, itens ou combate. O jogador seleciona um Digimon encontrado no mapa e participa de um minigame no qual precisa manter o ponteiro ou o toque sobre a hitbox do Digimon enquanto uma barra de progresso é preenchida.
+
+A mecânica deve ser simples na primeira versão, mas configurável por espécie para permitir diferenças de dificuldade sem criar um minigame exclusivo para cada Digimon.
+
+## 2. Ciclo principal
+
+```text
+Digimon aparece no mapa
+        |
+        v
+Jogador seleciona o Digimon
+        |
+        v
+Abre a tela de captura
+        |
+        v
+Minigame começa
+        |
+        +-------------------------------+
+        |                               |
+        v                               v
+Ponteiro pressionado              Tempo limite chega
+sobre a hitbox?                   a zero?
+        |                               |
+        v                               v
+Barra progride                    Captura falha
+        |
+        v
+Barra chega a 100%?
+        |
+   +----+----+
+   |         |
+  Não       Sim
+   |         |
+   +-- volta  v
+      ao   Flash branco
+    minigame   |
+               v
+          Volta ao mapa
+               |
+               v
+       Digimon desaparece
+               |
+               v
+       DATA CAUGHT! / similar
+               |
+               v
+       Digimon entra na coleção
+```
+
+## 3. Entrada no minigame
+
+1. Digimons aparecem no mapa como entidades selecionáveis.
+2. O jogador toca ou clica em um Digimon.
+3. A tela de captura é aberta.
+4. A interface apresenta, inicialmente:
+   - Nome do Digimon.
+   - CP (Combat Power).
+   - Sprite ou representação visual do Digimon.
+   - Barra de progresso da captura.
+   - Tempo restante.
+5. O Digimon começa seu padrão de movimento conforme a configuração da espécie.
+
+Não é necessário apresentar outros atributos nesta primeira versão.
+
+## 4. Mecânica de captura
+
+### 4.1 Objetivo
+
+O jogador deve manter o mouse pressionado ou o dedo em contato com a tela enquanto o ponteiro estiver dentro da hitbox do Digimon.
+
+A barra progride enquanto as duas condições forem verdadeiras:
+
+- O botão do mouse ou contato de toque está ativo.
+- A posição atual do ponteiro/toque está dentro da hitbox do Digimon.
+
+O progresso é interrompido quando o jogador solta o botão ou quando o ponteiro/toque deixa a hitbox.
+
+**Comportamento proposto para o progresso:** ao interromper a interação, a barra permanece no valor atual; ela não volta a zero nem diminui. O jogador pode voltar a pressionar sobre o Digimon e continuar de onde parou.
+
+### 4.2 Barra de progresso
+
+- O progresso vai de 0% a 100%.
+- A barra aumenta de acordo com a taxa configurada para a espécie.
+- A taxa é aplicada somente enquanto a interação válida estiver ativa.
+- Ao alcançar 100%, a captura é concluída imediatamente, desde que o tempo limite ainda não tenha expirado.
+
+### 4.3 Controles
+
+A mecânica deve funcionar com:
+
+- Mouse: pressionar e manter o botão principal.
+- Touchscreen: tocar e manter o dedo sobre o Digimon.
+
+A hitbox deve acompanhar o Digimon durante todo o movimento. A interação não deve depender de acertar pixels visíveis do sprite; seu tamanho é configurável e pode ser ligeiramente maior que a arte para manter a captura utilizável em telas pequenas.
+
+## 5. Tempo limite
+
+Cada Digimon possui seu próprio tempo máximo para completar a captura.
+
+- O cronômetro começa quando o minigame é iniciado.
+- O tempo restante deve ficar visível durante o minigame.
+- Se a barra atingir 100% antes do fim do tempo, a captura é bem-sucedida.
+- Se o tempo chegar a zero antes da conclusão, a tentativa falha.
+
+O limite é definido por espécie, permitindo que Digimons mais simples tenham janelas maiores e Digimons mais difíceis tenham janelas menores.
+
+**Regra recomendada:** o cronômetro continua avançando mesmo quando o jogador não está pressionando o Digimon. O limite representa o tempo total disponível para concluir o encontro, não apenas o tempo de interação válida.
+
+## 6. Movimentação do Digimon
+
+O Digimon se movimenta horizontalmente dentro de uma área delimitada da tela.
+
+### 6.1 Limites da área
+
+- O Digimon começa no lado direito da área de movimento.
+- A direção inicial é da direita para a esquerda.
+- Ao atingir uma das extremidades, inverte a direção e retorna.
+- O Digimon não atravessa a borda nem reaparece do outro lado da tela.
+- O movimento e a hitbox devem permanecer dentro da área delimitada.
+
+Os limites devem considerar o tamanho visual e a hitbox do Digimon, evitando que parte da entidade fique fora da área útil.
+
+### 6.2 Padrões de movimento
+
+Cada espécie utiliza um dos seguintes padrões:
+
+#### Estacionário
+
+O Digimon permanece parado durante todo o minigame.
+
+É adequado para Digimons muito fracos ou encontros introdutórios. Na prática, não exige deslocamento horizontal.
+
+#### Linear
+
+- Deslocamento horizontal em velocidade constante.
+- A direção é invertida ao chegar a cada extremidade.
+- Não há pausas ou mudanças aleatórias de velocidade.
+- O movimento começa da direita para a esquerda.
+
+É o padrão mais previsível.
+
+#### Irregular
+
+O Digimon continua respeitando os limites da área, mas seu deslocamento varia ao longo do minigame.
+
+Variações possíveis:
+
+- Acelerar ou desacelerar.
+- Fazer pausas.
+- Retomar o movimento.
+- Alterar a frequência das mudanças de comportamento.
+- Inverter a direção ao atingir uma extremidade.
+
+A irregularidade deve respeitar os limites definidos para a espécie. Não deve produzir movimentos impossíveis de acompanhar ou teletransportes entre posições.
+
+## 7. Configuração individual por espécie
+
+As características de captura devem ficar em dados/configuração, não espalhadas por condições específicas no código de cada espécie.
+
+| Propriedade | Descrição |
+| --- | --- |
+| `capture_rate` | Taxa de preenchimento da barra, em pontos percentuais por segundo de interação válida. |
+| `capture_time_limit` | Tempo máximo para concluir a captura, em segundos. |
+| `movement_pattern` | Padrão: `stationary`, `linear` ou `irregular`. |
+| `movement_speed` | Velocidade de deslocamento horizontal. |
+| `movement_speed_range` | Faixa mínima/máxima de velocidade, quando o padrão for irregular. |
+| `movement_frequency` | Frequência de alteração de velocidade ou comportamento no padrão irregular. |
+| `movement_pause_duration` | Duração ou faixa de duração das pausas no padrão irregular. |
+| `hitbox_size` | Dimensões da área interativa em torno do Digimon. |
+
+Parâmetros que não se aplicam ao padrão escolhido podem ser omitidos ou ignorados.
+
+### 7.1 Perfis ilustrativos
+
+A tabela abaixo exemplifica como os parâmetros podem produzir dificuldades diferentes. Os valores são provisórios e não representam balanceamento definitivo.
+
+| Digimon | Padrão | Taxa de captura | Tempo limite | Comportamento |
+| --- | --- | ---: | ---: | --- |
+| Botamon | Estacionário | Alta | Longo | Permanece parado. |
+| Koromon | Linear | Alta | Longo | Deslocamento lento. |
+| Agumon | Linear | Média | Médio | Velocidade constante moderada. |
+| Gabumon | Irregular | Média | Médio | Varia velocidade e faz pausas curtas. |
+| Devimon | Irregular | Baixa | Curto | Variações frequentes e deslocamento rápido. |
+
+Os valores definitivos devem ser ajustados por testes de jogabilidade.
+
+### 7.2 Dificuldade como combinação de fatores
+
+A dificuldade não deve ser determinada por um único atributo.
+
+Ela resulta da combinação de:
+
+1. **Taxa de captura:** quanto tempo de interação válida é necessário para preencher a barra.
+2. **Movimentação:** o esforço necessário para manter o ponteiro sobre a hitbox.
+3. **Tempo limite:** a janela total disponível para completar a barra.
+
+Esses fatores devem ser independentes. Por exemplo, um Digimon pode se movimentar rapidamente, mas ter uma taxa de captura alta; outro pode permanecer parado, mas exigir mais tempo de interação.
+
+O CP é exibido na interface, mas não deve determinar automaticamente a dificuldade sem uma regra de balanceamento específica.
+
+## 8. Resultado de sucesso
+
+Quando a barra atingir 100% antes do fim do tempo:
+
+1. A captura é marcada como bem-sucedida.
+2. Um brilho/flash branco é exibido na tela.
+3. O minigame é encerrado e ocorre a transição de volta ao mapa.
+4. O Digimon capturado não aparece mais naquele encontro no mapa.
+5. Uma mensagem de confirmação é apresentada.
+6. O Digimon é adicionado à coleção do jogador.
+
+### Mensagem de confirmação
+
+Texto de referência:
+
+```text
+DATA CAUGHT!
+```
+
+A redação final pode ser refinada, mas a confirmação deve comunicar claramente que o Digimon foi adquirido.
+
+### Aquisição
+
+A captura bem-sucedida deve criar ou registrar uma instância pertencente ao jogador na coleção.
+
+No mínimo, a instância deve preservar a espécie e o CP apresentados no encontro. A estrutura deve permitir adicionar outros atributos individuais futuramente.
+
+## 9. Resultado de falha
+
+A tentativa falha quando o cronômetro chega a zero antes de a barra atingir 100%.
+
+O resultado funcional definido nesta etapa é que o jogador não adquire o Digimon naquela tentativa.
+
+Ainda precisam ser decididos:
+
+- Qual animação ou mensagem será apresentada na falha.
+- Se o jogador poderá tentar novamente imediatamente.
+- Se o encontro continuará disponível no mapa após a falha.
+- Se haverá alguma penalidade além de perder a tentativa.
+
+Essas decisões não devem ser presumidas durante a implementação.
+
+## 10. Estrutura lógica sugerida
+
+A implementação deve manter responsabilidades separadas:
+
+### Encontro no mapa
+
+Responsável pela entidade encontrada, pela seleção do Digimon e pela disponibilidade daquele encontro no mapa.
+
+### Minigame de captura
+
+Responsável por:
+
+- Exibir nome e CP.
+- Controlar o cronômetro.
+- Atualizar o padrão de movimento.
+- Manter a hitbox sincronizada com o Digimon.
+- Detectar a interação por mouse e toque.
+- Atualizar a barra de progresso.
+- Determinar sucesso ou falha.
+
+### Configuração de captura
+
+Responsável por fornecer os parâmetros específicos da espécie, sem acoplar o minigame a espécies concretas.
+
+### Coleção
+
+Responsável por receber a instância adquirida após o sucesso e disponibilizá-la na coleção do jogador.
+
+O minigame não deve gerenciar diretamente regras futuras de batalha, composição ou evolução.
+
+## 11. Estados do minigame
+
+| Estado | Descrição |
+| --- | --- |
+| `INTRO` | Tela de captura aberta e dados do Digimon apresentados. |
+| `ACTIVE` | Movimento, cronômetro, hitbox e interação habilitados. |
+| `SUCCESS` | Barra completa; executar flash e transição de sucesso. |
+| `FAILED` | Tempo esgotado antes da conclusão. |
+
+A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execução do minigame: depois do resultado, a barra e o cronômetro não podem continuar sendo atualizados.
+
+## 12. Critérios de aceite
+
+- [ ] Selecionar um Digimon no mapa abre a tela de captura correspondente.
+- [ ] A tela apresenta nome, CP, Digimon, barra de progresso e tempo restante.
+- [ ] Mouse e touchscreen conseguem iniciar e manter a interação.
+- [ ] A barra só progride com o ponteiro/toque pressionado dentro da hitbox.
+- [ ] A hitbox acompanha o Digimon durante o movimento.
+- [ ] Soltar ou sair da hitbox interrompe o progresso.
+- [ ] O progresso pode ser retomado sem reiniciar a barra, conforme a regra proposta.
+- [ ] O cronômetro usa o limite definido para a espécie.
+- [ ] O cronômetro continua avançando durante toda a tentativa.
+- [ ] A tentativa falha quando o tempo acaba antes de a barra completar.
+- [ ] A tentativa tem sucesso quando a barra chega a 100% antes do limite.
+- [ ] O padrão estacionário mantém o Digimon parado.
+- [ ] O padrão linear inverte a direção nas extremidades, sem atravessar a borda.
+- [ ] O padrão irregular varia velocidade/pausas e também respeita as extremidades.
+- [ ] O sucesso executa o flash branco e retorna ao mapa.
+- [ ] Depois do sucesso, o encontro capturado deixa de aparecer para o jogador.
+- [ ] A confirmação de sucesso é exibida.
+- [ ] O Digimon adquirido passa a fazer parte da coleção do jogador.
+- [ ] Os parâmetros podem ser configurados por espécie sem lógica exclusiva no minigame.
+
+## 13. Compatibilidade com sistemas futuros
+
+A captura inicial deve ser uma porta de entrada para a coleção, não a definição de todo o sistema de dados de Digimon.
+
+Em etapas futuras, o jogo poderá acrescentar:
+
+- Batalhas contra Digimons selvagens.
+- Coleta de dados durante análises e batalhas.
+- Dados relacionados a atributos, habilidades e comportamento.
+- Composição de novos Digimons a partir dos dados coletados.
+
+Esses sistemas devem poder evoluir sem exigir a substituição da mecânica básica de encontro e captura descrita aqui.
+
+## 14. Fora do escopo desta versão
+
+- Pokébolas, dispositivos consumíveis ou outros itens de captura.
+- Combate como pré-requisito para adquirir um Digimon.
+- Minigames diferentes por espécie.
+- Composição de Digimons.
+- Genética, herança de atributos ou evolução.
+- Regras definitivas de falha, repetição e penalidade.
+- Sincronização de encontros e coleções entre jogadores.
