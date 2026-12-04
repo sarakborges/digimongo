@@ -6,7 +6,8 @@ export const DORIMON_SPECIES: DigimonSpecies = {
   image: '/digimons/dorimon.webp',
   baseCp: 10,
   capture: {
-    captureRate: 18,
+    clicksRequired: 5,
+    missEscapeChance: 0.1,
     timeLimit: 30,
     movementPattern: 'stationary',
     movementSpeed: 0,

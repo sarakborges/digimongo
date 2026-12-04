@@ -87,14 +87,27 @@
   gap: 10px;
 }
 
+.capture-screen-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
 
-.capture-screen-progress-title {
+.capture-screen-progress-title,
+.capture-screen-click-count {
   margin: 0;
   color: #a9bdd5;
   font-size: 10px;
   font-weight: 750;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.capture-screen-click-count {
+  color: #e4faff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .capture-screen-progress {
@@ -111,7 +124,7 @@
   border-radius: inherit;
   background: linear-gradient(90deg, #0875c9 0%, #36dce9 70%, #c9fbff 100%);
   box-shadow: 0 0 14px rgb(54 220 233 / 65%);
-  transition: width 70ms linear;
+  transition: width 180ms ease-out;
 }
 
 .capture-screen-instruction {
@@ -179,12 +192,12 @@
   touch-action: none;
   user-select: none;
   transform: translate(-50%, -50%);
+  pointer-events: none;
   -webkit-tap-highlight-color: transparent;
 }
 
 .capture-screen-failed .capture-screen-target {
   animation: capture-digimon-run-away 720ms ease-in forwards;
-  pointer-events: none;
 }
 
 .capture-screen-target img {
@@ -195,11 +208,6 @@
   filter: drop-shadow(0 0 14px rgb(60 220 235 / 42%));
   pointer-events: none;
   user-select: none;
-}
-
-.capture-screen-target:focus-visible {
-  outline: 2px solid #ffe34a;
-  outline-offset: 2px;
 }
 
 .capture-screen-result {

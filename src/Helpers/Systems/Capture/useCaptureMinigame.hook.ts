@@ -12,12 +12,6 @@ import { getMovementFrequency } from './getMovementFrequency.helper'
 
 type CaptureStatus = 'active' | 'success' | 'failed'
 
-type PointerPosition = {
-  pointerId: number
-  clientX: number
-  clientY: number
-}
-
 type MotionState = {
   x: number
   y: number
@@ -50,10 +44,12 @@ const MIXED_DIRECTIONS = [
 
 export function useCaptureMinigame(settings: DigimonCaptureSettings) {
   const arenaRef = useRef<HTMLDivElement | null>(null)
-  const targetRef = useRef<HTMLButtonElement | null>(null)
-  const pointerRef = useRef<PointerPosition | null>(null)
+  const targetRef = useRef<HTMLDivElement | null>(null)
   const statusRef = useRef<CaptureStatus>('active')
   const progressRef = useRef(0)
+  const successfulClicksRef = useRef(0)
+  const requiredClicks = Math.max(1, Math.floor(settings.clicksRequired))
+  const missEscapeChance = Math.min(1, Math.max(0, settings.missEscapeChance))
   const motionRef = useRef<MotionState>({
     x: 0,
     y: 0,
@@ -72,6 +68,7 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
   })
 
   const [progress, setProgress] = useState(0)
+  const [successfulClicks, setSuccessfulClicks] = useState(0)
   const [timeRemaining, setTimeRemaining] = useState(settings.timeLimit)
   const [status, setStatus] = useState<CaptureStatus>('active')
 
@@ -85,7 +82,6 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     const motion = motionRef.current
     let elapsed = 0
     let previousFrameTime = performance.now()
-    let lastProgressUpdate = 0
     let lastTimerUpdate = 0
     let animationFrame = 0
 
@@ -302,10 +298,8 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
       motion.velocityX += (directionX - motion.velocityX) * steering
       motion.velocityY += (directionY - motion.velocityY) * steering
 
-      const velocityLength = Math.hypot(
-        motion.velocityX,
-        motion.velocityY
-      ) || 1
+      const velocityLength =
+        Math.hypot(motion.velocityX, motion.velocityY) || 1
 
       motion.velocityX /= velocityLength
       motion.velocityY /= velocityLength
@@ -363,7 +357,6 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
 
       const deltaSeconds = Math.max(0, (timestamp - previousFrameTime) / 1000)
       const movementDelta = Math.min(deltaSeconds, 0.05)
-      const previousElapsed = elapsed
 
       previousFrameTime = timestamp
       elapsed += deltaSeconds
@@ -371,47 +364,13 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
       updateMovementBehavior(elapsed)
       updateDigimonPosition(movementDelta)
 
-      const bounds = targetRef.current?.getBoundingClientRect()
-      const pointer = pointerRef.current
-      const isPointerInsideTarget =
-        pointer !== null &&
-        bounds !== undefined &&
-        pointer.clientX >= bounds.left &&
-        pointer.clientX <= bounds.right &&
-        pointer.clientY >= bounds.top &&
-        pointer.clientY <= bounds.bottom
-
-      const availableProgressTime = Math.min(
-        deltaSeconds,
-        Math.max(0, settings.timeLimit - previousElapsed)
-      )
-
-      if (isPointerInsideTarget) {
-        progressRef.current += settings.captureRate * availableProgressTime
-      }
-
       const nextTimeRemaining = Math.max(0, settings.timeLimit - elapsed)
-
-      if (progressRef.current >= 100) {
-        progressRef.current = 100
-        statusRef.current = 'success'
-        setProgress(100)
-        setTimeRemaining(nextTimeRemaining)
-        setStatus('success')
-        return
-      }
 
       if (elapsed >= settings.timeLimit) {
         statusRef.current = 'failed'
-        setProgress(progressRef.current)
         setTimeRemaining(0)
         setStatus('failed')
         return
-      }
-
-      if (timestamp - lastProgressUpdate >= 50) {
-        setProgress(progressRef.current)
-        lastProgressUpdate = timestamp
       }
 
       if (timestamp - lastTimerUpdate >= 100) {
@@ -430,36 +389,48 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     }
   }, [settings])
 
-  function handlePointerDown(event: ReactPointerEvent<HTMLButtonElement>) {
-    if (statusRef.current !== 'active' || pointerRef.current) {
+  function handleArenaPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    if (
+      statusRef.current !== 'active' ||
+      !event.isPrimary ||
+      event.button !== 0
+    ) {
       return
     }
 
     event.preventDefault()
-    event.currentTarget.setPointerCapture(event.pointerId)
 
-    pointerRef.current = {
-      pointerId: event.pointerId,
-      clientX: event.clientX,
-      clientY: event.clientY
-    }
-  }
+    const targetBounds = targetRef.current?.getBoundingClientRect()
 
-  function handlePointerMove(event: ReactPointerEvent<HTMLButtonElement>) {
-    if (pointerRef.current?.pointerId !== event.pointerId) {
+    if (
+      targetBounds &&
+      event.clientX >= targetBounds.left &&
+      event.clientX <= targetBounds.right &&
+      event.clientY >= targetBounds.top &&
+      event.clientY <= targetBounds.bottom
+    ) {
+      const nextSuccessfulClicks = successfulClicksRef.current + 1
+
+      successfulClicksRef.current = nextSuccessfulClicks
+      progressRef.current = Math.min(
+        100,
+        (nextSuccessfulClicks / requiredClicks) * 100
+      )
+
+      setSuccessfulClicks(nextSuccessfulClicks)
+      setProgress(progressRef.current)
+
+      if (nextSuccessfulClicks >= requiredClicks) {
+        statusRef.current = 'success'
+        setStatus('success')
+      }
+
       return
     }
 
-    pointerRef.current = {
-      pointerId: event.pointerId,
-      clientX: event.clientX,
-      clientY: event.clientY
-    }
-  }
-
-  function handlePointerEnd(event: ReactPointerEvent<HTMLButtonElement>) {
-    if (pointerRef.current?.pointerId === event.pointerId) {
-      pointerRef.current = null
+    if (Math.random() < missEscapeChance) {
+      statusRef.current = 'failed'
+      setStatus('failed')
     }
   }
 
@@ -467,10 +438,9 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     arenaRef,
     targetRef,
     progress,
+    successfulClicks,
     timeRemaining,
     status,
-    handlePointerDown,
-    handlePointerMove,
-    handlePointerEnd
+    handleArenaPointerDown
   }
 }

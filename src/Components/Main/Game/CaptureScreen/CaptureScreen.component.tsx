@@ -26,11 +26,10 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     arenaRef,
     targetRef,
     progress,
+    successfulClicks,
     timeRemaining,
     status,
-    handlePointerDown,
-    handlePointerMove,
-    handlePointerEnd
+    handleArenaPointerDown
   } = useCaptureMinigame(species.capture)
 
   useEffect(() => {
@@ -63,9 +62,12 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       </header>
 
       <div className="capture-screen-status">
-        <p className="capture-screen-progress-title">
-          CAPTURE PROGRESS
-        </p>
+        <div className="capture-screen-progress-heading">
+          <p className="capture-screen-progress-title">CAPTURE PROGRESS</p>
+          <span className="capture-screen-click-count">
+            {successfulClicks} / {species.capture.clicksRequired} CLICKS
+          </span>
+        </div>
 
         <div
           className="capture-screen-progress"
@@ -82,38 +84,37 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
         </div>
 
         <p className="capture-screen-instruction">
-          Hold your finger or mouse on the Digimon to capture its data.
+          Click or tap the Digimon to capture its data.
         </p>
       </div>
 
-      <div ref={arenaRef} className="capture-screen-arena">
+      <div
+        ref={arenaRef}
+        className="capture-screen-arena"
+        role="group"
+        aria-label="Capture arena. Click or tap the Digimon. A missed click may let it escape."
+        onPointerDown={handleArenaPointerDown}
+      >
         <div className="capture-screen-arena-grid" aria-hidden="true" />
 
-        <button
+        <div
           ref={targetRef}
-          type="button"
           className="capture-screen-target"
           style={{
             width: `${species.capture.hitboxWidth}px`,
             height: `${species.capture.hitboxHeight}px`
           }}
-          aria-label={`Hold to capture ${encounter.name}`}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerEnd}
-          onPointerCancel={handlePointerEnd}
-          onLostPointerCapture={handlePointerEnd}
-          disabled={status !== 'active'}
+          aria-hidden="true"
         >
-          <img src={species.image} alt={species.name} draggable={false} />
-        </button>
+          <img src={species.image} alt="" draggable={false} />
+        </div>
       </div>
 
       {status === 'failed' && (
         <div className="capture-screen-result capture-screen-result-failed">
           <div className="capture-screen-failure-message">
             <h2>THE DIGIMON RAN AWAY</h2>
-            <p>It escaped before you could capture it.</p>
+            <p>It got away before you could capture it.</p>
           </div>
 
           <Button type="button" onClick={onExit}>
