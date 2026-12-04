@@ -1,7 +1,7 @@
 .joystick {
   position: absolute;
   z-index: 30;
-  bottom: max(20px, calc(env(safe-area-inset-bottom) + 20px));
+  top: max(20px, calc(env(safe-area-inset-top) + 20px));
   left: max(20px, calc(env(safe-area-inset-left) + 20px));
   width: 112px;
   height: 112px;

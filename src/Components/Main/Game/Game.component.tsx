@@ -29,6 +29,8 @@ export function Game() {
     useState<CapturedDigimon | null>(null)
   const [captureTransitionVisible, setCaptureTransitionVisible] =
     useState(false)
+  const [screenTransitionVisible, setScreenTransitionVisible] =
+    useState(false)
 
   const { profile, saveProfile } = usePlayerProfile()
   const { addDigimon } = usePlayerCollection()
@@ -37,6 +39,7 @@ export function Game() {
 
   const handleEncounterSelect = useCallback((encounter: DigimonEncounter) => {
     setSelectedEncounter(encounter)
+    setScreenTransitionVisible(true)
   }, [])
 
   const { mapContainerRef, mapRef, mapReady } = useGameMap({
@@ -86,12 +89,26 @@ export function Game() {
     return () => window.clearTimeout(timeout)
   }, [captureTransitionVisible])
 
+  useEffect(() => {
+    if (!screenTransitionVisible) {
+      return
+    }
+
+    const timeout = window.setTimeout(() => {
+      setScreenTransitionVisible(false)
+    }, 760)
+
+    return () => window.clearTimeout(timeout)
+  }, [screenTransitionVisible])
+
   const handleCaptureExit = useCallback(() => {
     setSelectedEncounter(null)
+    setScreenTransitionVisible(true)
   }, [])
 
   const handleSuccessReturn = useCallback(() => {
     setLastCapturedDigimon(null)
+    setScreenTransitionVisible(true)
   }, [])
 
   const selectedSpecies = selectedEncounter
@@ -153,6 +170,10 @@ export function Game() {
 
           {captureTransitionVisible && (
             <div className="game-capture-transition" aria-hidden="true" />
+          )}
+
+          {screenTransitionVisible && (
+            <div className="game-screen-transition" aria-hidden="true" />
           )}
         </>
       )}

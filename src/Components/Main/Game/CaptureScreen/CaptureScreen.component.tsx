@@ -63,6 +63,10 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       </header>
 
       <div className="capture-screen-status">
+        <p className="capture-screen-progress-title">
+          SYNCHRONIZATION PROGRESS
+        </p>
+
         <div
           className="capture-screen-progress"
           role="progressbar"

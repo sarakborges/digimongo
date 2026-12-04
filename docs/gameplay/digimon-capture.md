@@ -237,6 +237,7 @@ Quando a barra atingir 100% antes do fim do tempo:
 2. Um brilho/flash branco é exibido na tela.
 3. O sprite do Digimon desaparece durante o flash branco.
 4. A captura é substituída por uma tela de sucesso em tela cheia.
+
 5. A tela apresenta a confirmação, o Digimon adquirido e a ação **RETURN TO MAP**.
 6. O encontro capturado é removido do mapa e o Digimon é adicionado à coleção.
 7. O mapa só volta a ficar acessível depois que o jogador seleciona **RETURN TO MAP**.
@@ -346,7 +347,9 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 ## 12. Critérios de aceite
 
 - [ ] Selecionar um Digimon no mapa abre a tela de captura correspondente.
-- [ ] A tela apresenta nome, CP, Digimon, barra de progresso e tempo restante.
+- [ ] A entrada na tela de captura usa a mesma transição de fade da abertura do mapa.
+- [ ] Retornar da captura (por fuga ou sucesso) usa a mesma transição de fade antes de mostrar o mapa.
+- [ ] A tela apresenta nome e CP agrupados à esquerda, tempo à direita e o título **SYNCHRONIZATION PROGRESS** acima da barra.
 - [ ] Mouse e touchscreen conseguem iniciar e manter a interação.
 - [ ] A barra só progride com o ponteiro/toque pressionado dentro da hitbox.
 - [ ] A hitbox acompanha o Digimon durante o movimento.
