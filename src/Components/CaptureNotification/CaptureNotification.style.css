@@ -21,20 +21,20 @@
   backdrop-filter: blur(10px);
 }
 
-.capture-notification__title {
+.capture-notification-title {
   color: #ffe34a;
   font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.12em;
 }
 
-.capture-notification__name {
+.capture-notification-name {
   color: #fff;
   font-size: 17px;
   font-weight: 750;
 }
 
-.capture-notification__collection {
+.capture-notification-collection {
   color: #aebfd5;
   font-size: 11px;
 }

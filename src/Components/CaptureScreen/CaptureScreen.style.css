@@ -29,19 +29,19 @@
   pointer-events: none;
 }
 
-.capture-screen__header {
+.capture-screen-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
 }
 
-.capture-screen__identity {
+.capture-screen-identity {
   display: grid;
   gap: 5px;
 }
 
-.capture-screen__eyebrow {
+.capture-screen-eyebrow {
   margin: 0;
   color: #74dce9;
   font-size: 10px;
@@ -49,7 +49,7 @@
   letter-spacing: 0.17em;
 }
 
-.capture-screen__name {
+.capture-screen-name {
   margin: 0;
   color: #fff;
   font-size: 27px;
@@ -58,7 +58,7 @@
   text-shadow: 0 0 18px rgb(54 220 233 / 24%);
 }
 
-.capture-screen__cp {
+.capture-screen-cp {
   display: flex;
   align-items: baseline;
   gap: 7px;
@@ -68,37 +68,37 @@
   font-weight: 850;
 }
 
-.capture-screen__cp span {
+.capture-screen-cp span {
   color: #b7c8de;
   font-size: 11px;
   letter-spacing: 0.12em;
 }
 
-.capture-screen__status {
+.capture-screen-status {
   display: grid;
   gap: 10px;
 }
 
-.capture-screen__timer {
+.capture-screen-timer {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
 }
 
-.capture-screen__timer span {
+.capture-screen-timer span {
   color: #a9bdd5;
   font-size: 10px;
   font-weight: 750;
   letter-spacing: 0.16em;
 }
 
-.capture-screen__timer strong {
+.capture-screen-timer strong {
   color: #ffe34a;
   font-size: 20px;
   font-variant-numeric: tabular-nums;
 }
 
-.capture-screen__progress {
+.capture-screen-progress {
   height: 13px;
   overflow: hidden;
   border: 1px solid rgb(99 203 229 / 50%);
@@ -107,7 +107,7 @@
   box-shadow: inset 0 2px 5px rgb(0 0 0 / 35%);
 }
 
-.capture-screen__progress-value {
+.capture-screen-progress-value {
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #0875c9 0%, #36dce9 70%, #c9fbff 100%);
@@ -115,7 +115,7 @@
   transition: width 70ms linear;
 }
 
-.capture-screen__instruction {
+.capture-screen-instruction {
   margin: 0;
   color: #b8c7dc;
   font-size: 12px;
@@ -123,7 +123,7 @@
   text-align: center;
 }
 
-.capture-screen__arena {
+.capture-screen-arena {
   position: relative;
   flex: 1;
   min-height: 210px;
@@ -136,8 +136,8 @@
   touch-action: none;
 }
 
-.capture-screen__arena::before,
-.capture-screen__arena::after {
+.capture-screen-arena::before,
+.capture-screen-arena::after {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -150,12 +150,12 @@
   pointer-events: none;
 }
 
-.capture-screen__arena::after {
+.capture-screen-arena::after {
   width: 42%;
   border-color: rgb(255 227 74 / 12%);
 }
 
-.capture-screen__arena-grid {
+.capture-screen-arena-grid {
   position: absolute;
   inset: 0;
   opacity: 0.22;
@@ -167,7 +167,7 @@
   pointer-events: none;
 }
 
-.capture-screen__target {
+.capture-screen-target {
   position: absolute;
   top: 50%;
   display: grid;
@@ -183,7 +183,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.capture-screen__target img {
+.capture-screen-target img {
   display: block;
   width: 82%;
   height: 82%;
@@ -193,12 +193,12 @@
   user-select: none;
 }
 
-.capture-screen__target:focus-visible {
+.capture-screen-target:focus-visible {
   outline: 2px solid #ffe34a;
   outline-offset: 2px;
 }
 
-.capture-screen__result {
+.capture-screen-result {
   position: absolute;
   z-index: 3;
   inset: 0;
@@ -208,11 +208,11 @@
   text-align: center;
 }
 
-.capture-screen__result--success {
+.capture-screen-result-success {
   background: transparent;
 }
 
-.capture-screen__result--success::before {
+.capture-screen-result-success::before {
   position: absolute;
   inset: 0;
   content: '';
@@ -236,10 +236,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .capture-screen__progress-value,
-  .capture-screen__result--success,
-  .capture-screen__result--success::before,
-  .capture-screen__target {
+  .capture-screen-progress-value,
+  .capture-screen-result-success,
+  .capture-screen-result-success::before,
+  .capture-screen-target {
     transition-duration: 0.01ms;
     animation-duration: 0.01ms;
   }

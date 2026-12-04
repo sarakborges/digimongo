@@ -25,9 +25,9 @@ export const CaptureNotification: FC<CaptureNotificationProps> = ({
 
   return (
     <aside className="capture-notification" role="status" aria-live="polite">
-      <strong className="capture-notification__title">DATA CAUGHT!</strong>
-      <span className="capture-notification__name">{digimon.name}</span>
-      <span className="capture-notification__collection">
+      <strong className="capture-notification-title">DATA CAUGHT!</strong>
+      <span className="capture-notification-name">{digimon.name}</span>
+      <span className="capture-notification-collection">
         {persisted
           ? `Saved to collection · ${collectionCount}`
           : 'Saved for this session only'}

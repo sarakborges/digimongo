@@ -54,26 +54,26 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       className={`capture-screen capture-screen--${status}`}
       aria-label={`Capture ${encounter.name}`}
     >
-      <header className="capture-screen__header">
-        <div className="capture-screen__identity">
-          <p className="capture-screen__eyebrow">WILD DATA SIGNATURE</p>
-          <h1 className="capture-screen__name">{encounter.name}</h1>
+      <header className="capture-screen-header">
+        <div className="capture-screen-identity">
+          <p className="capture-screen-eyebrow">WILD DATA SIGNATURE</p>
+          <h1 className="capture-screen-name">{encounter.name}</h1>
         </div>
 
-        <p className="capture-screen__cp">
+        <p className="capture-screen-cp">
           <span>CP</span>
           {encounter.cp}
         </p>
       </header>
 
-      <div className="capture-screen__status">
-        <div className="capture-screen__timer">
+      <div className="capture-screen-status">
+        <div className="capture-screen-timer">
           <span>TIME LEFT</span>
           <strong>{formattedTime}s</strong>
         </div>
 
         <div
-          className="capture-screen__progress"
+          className="capture-screen-progress"
           role="progressbar"
           aria-label="Capture synchronization"
           aria-valuemin={0}
@@ -81,23 +81,23 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           aria-valuenow={Math.round(progress)}
         >
           <div
-            className="capture-screen__progress-value"
+            className="capture-screen-progress-value"
             style={{ width: `${progress}%` }}
           />
         </div>
 
-        <p className="capture-screen__instruction">
+        <p className="capture-screen-instruction">
           Hold your finger or mouse on the Digimon to capture its data.
         </p>
       </div>
 
-      <div ref={arenaRef} className="capture-screen__arena">
-        <div className="capture-screen__arena-grid" aria-hidden="true" />
+      <div ref={arenaRef} className="capture-screen-arena">
+        <div className="capture-screen-arena-grid" aria-hidden="true" />
 
         <button
           ref={targetRef}
           type="button"
-          className="capture-screen__target"
+          className="capture-screen-target"
           style={{
             width: `${species.capture.hitboxWidth}px`,
             height: `${species.capture.hitboxHeight}px`
@@ -116,15 +116,15 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
 
       {status === 'success' && (
         <div
-          className="capture-screen__result capture-screen__result--success"
+          className="capture-screen-result capture-screen-result-success"
           aria-hidden="true"
         />
       )}
 
       {status === 'failed' && (
-        <div className="capture-screen__result capture-screen__result--failed">
-          <div className="capture-screen__failure-message">
-            <p className="capture-screen__eyebrow">SYNCHRONIZATION LOST</p>
+        <div className="capture-screen-result capture-screen-result-failed">
+          <div className="capture-screen-failure-message">
+            <p className="capture-screen-eyebrow">SYNCHRONIZATION LOST</p>
             <h2>TIME&apos;S UP</h2>
             <p>The Digimon data remains unstable. Try again.</p>
           </div>
