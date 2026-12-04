@@ -1,0 +1,178 @@
+# AGENTS.md — Diretrizes obrigatórias de desenvolvimento
+
+Este arquivo deve ser lido integralmente antes de qualquer tarefa que altere código, estilos, configuração ou estrutura do Digimongo. As instruções se aplicam a toda a aplicação e devem ser mantidas nas próximas sessões de desenvolvimento.
+
+Antes de implementar uma funcionalidade:
+1. Ler este arquivo.
+2. Ler a documentação de gameplay e arquitetura diretamente relacionada à tarefa.
+3. Inspecionar os componentes, hooks, tipos e helpers existentes que serão afetados.
+4. Confirmar a branch de trabalho. Não desenvolver diretamente em `main`, não fazer merge, rebase, force-push ou deploy sem solicitação explícita.
+5. Implementar em unidades pequenas, coerentes e verificáveis.
+
+## 1. Referência arquitetural
+
+A organização e a nomenclatura devem se inspirar no projeto **Into the Digital World**, adaptadas ao stack e às necessidades do Digimongo. Reutilizar seus padrões de clareza e separação de responsabilidades; não copiar sistemas ou abstrações sem necessidade.
+
+### Componentes
+
+Cada componente de interface deve ter seu próprio diretório:
+
+```text
+Components/
+  ComponentName/
+    ComponentName.component.tsx
+    ComponentName.style.css
+    index.ts
+```
+
+Regras:
+- Usar PascalCase no nome do componente, diretório e arquivo.
+- O arquivo principal deve terminar em `.component.tsx`.
+- Os estilos devem ficar ao lado do componente em `.style.css`.
+- O arquivo `index.ts` deve expor a API pública do diretório.
+- Usar named exports; evitar exports default para componentes.
+- Extrair componentes menores quando tiverem responsabilidade própria, reutilização real ou complexidade visual independente.
+- Não criar abstrações genéricas prematuramente nem concentrar telas inteiras em um único componente.
+- Componentes de `DesignSystem` devem ser independentes de regras específicas de gameplay.
+- Componentes de tela coordenam apresentação e callbacks; regras de domínio ficam fora deles.
+
+### Sistemas, helpers e domínio
+
+Organizar código por responsabilidade:
+
+```text
+Helpers/
+  Systems/
+    SystemName/
+      useSystemFeature.hook.ts
+      index.ts
+  DomainName/
+    DomainName.helpers.ts
+    index.ts
+Constants/
+  DomainName.constants.ts
+Types/
+  DomainName.type.ts
+```
+
+- Hooks de React ficam em `Helpers/Systems/<System>` e seguem o padrão `use<Name>.hook.ts`.
+- Funções puras e utilitários sem estado ficam em `Helpers/<Domain>`.
+- Configurações imutáveis ficam em `Constants`.
+- Tipos compartilhados ficam em `Types`, com nomes explícitos e sufixo `.type.ts`.
+- Não colocar regras de gameplay dentro de componentes de apresentação.
+- Não acessar APIs externas, armazenamento ou DOM em helpers que deveriam ser funções puras.
+- Manter uma única fonte de verdade para cada estado. Não duplicar estado derivável.
+
+## 2. Convenções de nomenclatura
+
+- Componentes e tipos: `PascalCase`.
+- Funções, variáveis, props e hooks: `camelCase`.
+- Constantes globais: `SCREAMING_SNAKE_CASE`.
+- Arquivos de componente: `ComponentName.component.tsx`.
+- Arquivos de hook: `useFeatureName.hook.ts`.
+- Arquivos de estilo: `ComponentName.style.css`.
+- Classes CSS: nomes semânticos, em kebab-case e escopados pelo componente.
+
+Seguir o padrão de classes usado no Into the Digital World:
+
+```css
+.component-name {}
+.component-name__header {}
+.component-name__title {}
+.component-name--active {}
+.component-name__button--disabled {}
+```
+
+Regras para classes:
+- A classe raiz identifica o componente.
+- Elementos internos usam `__` seguido de um nome semântico.
+- Modificadores de estado ou variante usam `--`.
+- Não usar nomes vagos como `.wrapper`, `.container`, `.content` ou `.active` sem prefixo do componente.
+- Não depender de seletores globais para estilizar componentes.
+- Não usar IDs como mecanismo de estilização.
+- Não criar classes para elementos que não precisem de estilo ou identificação própria.
+
+## 3. Formatação e organização do código
+
+Prettier é obrigatório. A configuração do Digimongo deve seguir o estilo utilizado no Into the Digital World:
+
+- 2 espaços de indentação.
+- Sem ponto e vírgula.
+- Aspas simples em JavaScript/TypeScript.
+- Sem vírgula final.
+- Imports ordenados e separados em grupos.
+- Uma linha em branco entre grupos de imports.
+- Uma linha em branco entre blocos lógicos distintos.
+- JSX organizado em blocos por responsabilidade, sem espaçamento excessivo entre elementos relacionados.
+- Não compactar componentes inteiros em uma única expressão quando isso prejudicar a leitura.
+- Não reformatar manualmente contra o resultado do Prettier.
+
+Ordem dos imports:
+1. React e APIs do React.
+2. Dependências externas.
+3. Tipos compartilhados.
+4. Constantes.
+5. Helpers e sistemas.
+6. Componentes internos.
+7. Arquivo de estilo, sempre por último.
+
+Os imports devem manter os grupos visualmente separados por uma linha em branco. Não introduzir aliases de caminho sem configurar e documentar o suporte no TypeScript e no Vite.
+
+## 4. Estilos e interface
+
+- Manter estilos junto ao componente que os utiliza.
+- Reutilizar tokens e variáveis CSS existentes antes de criar valores duplicados.
+- Priorizar layouts responsivos para touchscreen e desktop.
+- Respeitar safe areas em dispositivos móveis.
+- Usar estados de foco visíveis e semântica acessível.
+- Interações de mouse e toque devem funcionar por Pointer Events quando aplicável.
+- Animações devem ter cleanup e respeitar `prefers-reduced-motion`.
+- Valores dinâmicos de apresentação podem usar CSS custom properties; não espalhar estilos inline estáticos.
+- Não adicionar dependências visuais ou bibliotecas sem necessidade demonstrável.
+
+## 5. React e TypeScript
+
+- Manter TypeScript em modo strict; não introduzir `any` para contornar contratos.
+- Definir tipos explícitos para props e contratos de domínio.
+- Preferir componentes pequenos com props claras.
+- Usar hooks para ciclo de vida, sincronização com APIs do navegador e coordenação de sistemas.
+- Não executar efeitos colaterais durante render.
+- Limpar timers, listeners, observers e animações no cleanup.
+- Tratar erros de armazenamento e APIs do navegador sem deixar a interface em estado inconsistente.
+- Não depender de valores de estado obsoletos dentro de callbacks ou animações.
+- Evitar efeitos redundantes e atualizações de estado deriváveis.
+
+## 6. Qualidade e validação
+
+Ao concluir cada unidade de trabalho:
+1. Executar Prettier em todos os arquivos alterados.
+2. Executar `npm run format:check`.
+3. Executar `npm run build`.
+4. Executar lint e testes quando existirem scripts correspondentes.
+5. Revisar imports, exports, nomes de classes, acessibilidade e cleanup de efeitos.
+6. Informar exatamente o que foi alterado e quais verificações foram executadas.
+
+Não afirmar que build, lint ou testes passaram sem executá-los. Se o ambiente disponível não permitir a execução, declarar a limitação e fazer revisão estática do código.
+
+## 7. Escopo, commits e comunicação
+
+- Trabalhar na branch de desenvolvimento já estabelecida; não mudar para `main` por conveniência.
+- Não fazer merge, rebase, force-push, alterar base de PR ou deploy sem solicitação explícita.
+- Dividir alterações por responsabilidade e produzir commits pequenos, com mensagens descritivas.
+- Não misturar refatorações não relacionadas à tarefa.
+- Atualizar a documentação quando o comportamento ou contrato do sistema mudar.
+- Reportar checkpoints objetivos: arquivos alterados, comportamento entregue, verificações executadas e pendências/bloqueios.
+- Se uma etapa estiver bloqueada, explicar o motivo e não repetir tentativas sem mudança de abordagem.
+
+## 8. Documentação funcional obrigatória
+
+Antes de alterar onboarding, ler:
+- `docs/gameplay/onboarding.md`
+
+Antes de alterar encontros, captura ou coleção, ler:
+- `docs/gameplay/digimon-capture.md`
+
+Antes de alterar mapa, GPS ou spawns, ler:
+- `docs/research/pokemon-go-spawn-system.md`
+
+Quando uma alteração cruzar mais de um domínio, ler todos os documentos aplicáveis. A implementação deve respeitar as decisões documentadas; divergências devem ser registradas no documento antes ou junto da alteração.
