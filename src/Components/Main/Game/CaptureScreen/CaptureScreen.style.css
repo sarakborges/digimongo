@@ -208,47 +208,8 @@
   text-align: center;
 }
 
-.capture-screen-success .capture-screen-target {
-  visibility: hidden;
-  opacity: 0;
-}
-
-.capture-screen-result-success {
-  background: transparent;
-  pointer-events: none;
-}
-
-.capture-screen-result-success::before {
-  position: absolute;
-  inset: 0;
-  content: '';
-  background: #fff;
-  animation: capture-white-flash 520ms ease-out forwards;
-  pointer-events: none;
-}
-
-@keyframes capture-white-flash {
-  0% {
-    opacity: 0;
-  }
-
-  12% {
-    opacity: 1;
-  }
-
-  28% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .capture-screen-progress-value,
-  .capture-screen-result-success,
-  .capture-screen-result-success::before,
   .capture-screen-target {
     transition-duration: 0.01ms;
     animation-duration: 0.01ms;

@@ -49,3 +49,37 @@
     animation-duration: 2.2s;
   }
 }
+
+.game-capture-transition {
+  position: absolute;
+  z-index: 1400;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  animation: game-capture-flash 680ms ease-out forwards;
+}
+
+@keyframes game-capture-flash {
+  0% {
+    opacity: 0;
+  }
+
+  13% {
+    opacity: 1;
+  }
+
+  38% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-capture-transition {
+    animation-duration: 0.01ms;
+  }
+}

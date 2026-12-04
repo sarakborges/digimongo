@@ -40,11 +40,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
 
     successHandledRef.current = true
 
-    const timeout = window.setTimeout(() => {
-      onSuccess(encounter)
-    }, 520)
-
-    return () => window.clearTimeout(timeout)
+    onSuccess(encounter)
   }, [encounter, onSuccess, status])
 
   const formattedTime = Math.ceil(timeRemaining).toString().padStart(2, '0')
@@ -113,13 +109,6 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           <img src={species.image} alt={species.name} draggable={false} />
         </button>
       </div>
-
-      {status === 'success' && (
-        <div
-          className="capture-screen-result capture-screen-result-success"
-          aria-hidden="true"
-        />
-      )}
 
       {status === 'failed' && (
         <div className="capture-screen-result capture-screen-result-failed">

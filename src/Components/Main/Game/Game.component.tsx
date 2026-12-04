@@ -28,6 +28,8 @@ export function Game() {
   const [lastCapturedDigimon, setLastCapturedDigimon] =
     useState<CapturedDigimon | null>(null)
   const [capturePersisted, setCapturePersisted] = useState(true)
+  const [captureTransitionVisible, setCaptureTransitionVisible] =
+    useState(false)
 
   const { profile, saveProfile } = usePlayerProfile()
   const { collection, addDigimon } = usePlayerCollection()
@@ -69,6 +71,7 @@ export function Game() {
       setLastCapturedDigimon(result.digimon)
       setCapturePersisted(result.persisted)
       setSelectedEncounter(null)
+      setCaptureTransitionVisible(true)
     },
     [addDigimon, removeEncounter]
   )
@@ -137,6 +140,14 @@ export function Game() {
               collectionCount={collection.length}
               persisted={capturePersisted}
               onReturnToMap={handleSuccessReturn}
+            />
+          )}
+
+          {captureTransitionVisible && (
+            <div
+              className="game-capture-transition"
+              aria-hidden="true"
+              onAnimationEnd={() => setCaptureTransitionVisible(false)}
             />
           )}
         </>
