@@ -1,2 +1,3 @@
-export { getMarkerHit, isInsideCircle } from './MapInteraction.helper';
-export { applyMapPalette } from './MapStyle.helper';
+export { getMarkerHit } from './getMarkerHit.helper'
+export { isInsideCircle } from './isInsideCircle.helper'
+export { applyMapPalette } from './MapStyle.helper'

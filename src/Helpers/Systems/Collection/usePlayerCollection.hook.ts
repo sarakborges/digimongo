@@ -2,10 +2,8 @@ import { useCallback, useRef, useState } from 'react'
 
 import type { CapturedDigimon, DigimonEncounter } from '../../../Types'
 
-import {
-  readPlayerCollection,
-  writePlayerCollection
-} from './Collection.helpers'
+import { readPlayerCollection } from './readPlayerCollection.helper'
+import { writePlayerCollection } from './writePlayerCollection.helper'
 
 type AddDigimonResult = {
   digimon: CapturedDigimon

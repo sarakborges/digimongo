@@ -7,6 +7,8 @@ import {
 
 import type { DigimonCaptureSettings } from '../../../Types'
 
+import { getRandomBetween } from './getRandomBetween.helper'
+
 type CaptureStatus = 'active' | 'success' | 'failed'
 
 type PointerPosition = {
@@ -24,10 +26,6 @@ type MotionState = {
   minimumPosition: number
   maximumPosition: number
   initialized: boolean
-}
-
-function getRandomBetween(minimum: number, maximum: number) {
-  return minimum + Math.random() * (maximum - minimum)
 }
 
 export function useCaptureMinigame(settings: DigimonCaptureSettings) {
