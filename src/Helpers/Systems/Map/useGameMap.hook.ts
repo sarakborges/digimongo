@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type MutableRefObject } from 'react'
 
-import dorimonTokenUrl from '../../../dorimon.webp'
 import { Map as MapLibreMap, setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
@@ -15,9 +14,8 @@ import {
   createPointCollection,
   createRadiusPolygon,
   getDistanceInMeters
-} from '../../Geo/Geo.helpers'
-import { applyMapPalette } from '../../Map/MapStyle.helper'
-import { getMarkerHit, isInsideCircle } from '../../Map/MapInteraction.helper'
+} from '../../Geo'
+import { applyMapPalette, getMarkerHit, isInsideCircle } from '../../Map'
 
 setWorkerUrl(workerUrl)
 
@@ -349,7 +347,7 @@ export function useGameMap({
         console.error('Could not load Digimon art.', imageError)
         finishMapSetup()
       }
-      tokenImage.src = dorimonTokenUrl
+      tokenImage.src = '/digimons/dorimon.webp'
     })
 
     return () => {

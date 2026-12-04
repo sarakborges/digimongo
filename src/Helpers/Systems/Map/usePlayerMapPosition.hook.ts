@@ -1,7 +1,7 @@
 import { useEffect, type MutableRefObject } from 'react';
 import type { Map as MapLibreMap, GeoJSONSource } from 'maplibre-gl';
 import { SPAWN_RADIUS_METERS } from '../../../Constants/Game.constants';
-import { createPointCollection, createRadiusPolygon } from '../../Geo/Geo.helpers';
+import { createPointCollection, createRadiusPolygon } from '../../Geo';
 import type { Coordinates } from '../../../Types';
 
 type UsePlayerMapPositionProps = {

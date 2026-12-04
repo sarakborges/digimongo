@@ -16,7 +16,7 @@ import {
   createPointCollection,
   createRandomEncounters,
   getDistanceInMeters
-} from '../../Geo/Geo.helpers'
+} from '../../Geo'
 
 type UseSpawnTokensProps = {
   position: Coordinates | null
