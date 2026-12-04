@@ -64,13 +64,13 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
 
       <div className="capture-screen-status">
         <p className="capture-screen-progress-title">
-          SYNCHRONIZATION PROGRESS
+          CAPTURE PROGRESS
         </p>
 
         <div
           className="capture-screen-progress"
           role="progressbar"
-          aria-label="Capture synchronization"
+          aria-label="Capture progress"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(progress)}

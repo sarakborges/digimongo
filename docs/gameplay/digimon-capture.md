@@ -89,6 +89,8 @@ O progresso é interrompido quando o jogador solta o botão ou quando o ponteiro
 
 ### 4.2 Barra de progresso
 
+A terminologia da interface deve ser consistente: a mecânica é chamada de **capture** em toda a experiência. O título da barra é **CAPTURE PROGRESS**; não usar “synchronization” como nome alternativo para o mesmo processo.
+
 - O progresso vai de 0% a 100%.
 - A barra aumenta de acordo com a taxa configurada para a espécie.
 - A taxa é aplicada somente enquanto a interação válida estiver ativa.
@@ -350,7 +352,7 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] Selecionar um Digimon no mapa abre a tela de captura correspondente.
 - [ ] A entrada na tela de captura usa a mesma transição de fade da abertura do mapa.
 - [ ] Retornar da captura (por fuga ou sucesso) usa a mesma transição de fade antes de mostrar o mapa.
-- [ ] A tela apresenta nome e CP agrupados à esquerda, tempo à direita e o título **SYNCHRONIZATION PROGRESS** acima da barra.
+- [ ] A tela apresenta nome e CP agrupados à esquerda, tempo à direita e o título **CAPTURE PROGRESS** acima da barra.
 - [ ] Mouse e touchscreen conseguem iniciar e manter a interação.
 - [ ] A barra só progride com o ponteiro/toque pressionado dentro da hitbox.
 - [ ] A hitbox acompanha o Digimon durante o movimento.
