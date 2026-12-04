@@ -73,24 +73,29 @@ Types/
 - Arquivos de estilo: `ComponentName.style.css`.
 - Classes CSS: nomes semânticos, em kebab-case e escopados pelo componente.
 
-Seguir o padrão de classes usado no Into the Digital World:
+Seguir o padrão de classes usado no Into the Digital World: nomes planos, semânticos e em kebab-case, com o nome do componente como prefixo. O projeto não utiliza a sintaxe BEM.
+
+Exemplos do padrão real:
 
 ```css
-.component-name {}
-.component-name__header {}
-.component-name__title {}
-.component-name--active {}
-.component-name__button--disabled {}
+.dialog {}
+.dialog-speaker {}
+.dialog-text {}
+.dialog-internal-text {}
+.dialog-hidden {}
+.start-screen-options {}
+.insert-player-name {}
 ```
 
 Regras para classes:
-- A classe raiz identifica o componente.
-- Elementos internos usam `__` seguido de um nome semântico.
-- Modificadores de estado ou variante usam `--`.
-- Não usar nomes vagos como `.wrapper`, `.container`, `.content` ou `.active` sem prefixo do componente.
+- Usar uma classe raiz para identificar o componente e nomes compostos por hífen para as partes internas e estados, como `.dialog-speaker` e `.dialog-hidden`.
+- Não usar delimitadores BEM `__` ou `--` em novas classes.
+- Manter os nomes semânticos e específicos do componente; não usar nomes vagos como `.wrapper`, `.container`, `.content` ou `.active` sem contexto.
+- Usar nesting dos estilos quando isso melhorar a leitura; no CSS atual, manter seletores explícitos e próximos ao componente.
 - Não depender de seletores globais para estilizar componentes.
 - Não usar IDs como mecanismo de estilização.
 - Não criar classes para elementos que não precisem de estilo ou identificação própria.
+- Ao alterar código legado, preservar classes existentes que não façam parte do escopo; renomeá-las apenas quando a migração estiver incluída na tarefa.
 
 ## 3. Formatação e organização do código
 
