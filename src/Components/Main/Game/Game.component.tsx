@@ -9,8 +9,8 @@ import { usePlayerLocation, usePlayerMovement } from '../../../Helpers/Systems/P
 import { usePlayerProfile } from '../../../Helpers/Systems/Profile'
 import { useSpawnTokens } from '../../../Helpers/Systems/Spawns'
 
-import { CaptureSuccessScreen } from './CaptureSuccessScreen'
 import { CaptureScreen } from './CaptureScreen'
+import { CaptureSuccessScreen } from './CaptureSuccessScreen'
 import { Joystick } from './Joystick'
 import { LoadingScreen } from './LoadingScreen'
 import { MapAttribution } from './MapAttribution'
