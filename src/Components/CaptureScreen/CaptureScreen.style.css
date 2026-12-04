@@ -217,14 +217,8 @@
   inset: 0;
   content: '';
   background: #fff;
-  animation: capture-white-flash 420ms ease-out forwards;
+  animation: capture-white-flash 450ms ease-out forwards;
   pointer-events: none;
-}
-
-.capture-screen__result--success strong {
-  position: relative;
-  z-index: 1;
-  animation: capture-success-message 850ms ease-out forwards;
 }
 
 @keyframes capture-white-flash {
@@ -233,24 +227,6 @@
   }
 
   12% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes capture-success-message {
-  0% {
-    opacity: 0;
-  }
-
-  16% {
-    opacity: 1;
-  }
-
-  82% {
     opacity: 1;
   }
 

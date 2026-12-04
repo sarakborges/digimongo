@@ -1,6 +1,6 @@
-import dorimonImage from '../dorimon.webp'
-
 import type { DigimonSpecies } from '../Types'
+
+import dorimonImage from '../dorimon.webp'
 
 export const DORIMON_SPECIES: DigimonSpecies = {
   id: 'dorimon',

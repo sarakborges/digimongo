@@ -6,12 +6,16 @@ import {
   useState,
   type MutableRefObject
 } from 'react'
+
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+import type { Coordinates, DigimonEncounter } from '../../../Types'
 
 import { SPAWN_RADIUS_METERS } from '../../../Constants/Game.constants'
-import { createPointCollection, createRandomEncounters, getDistanceInMeters } from '../../Geo/Geo.helpers'
-
-import type { Coordinates, DigimonEncounter } from '../../../Types'
+import {
+  createPointCollection,
+  createRandomEncounters,
+  getDistanceInMeters
+} from '../../Geo/Geo.helpers'
 
 type UseSpawnTokensProps = {
   position: Coordinates | null
@@ -32,7 +36,8 @@ export function useSpawnTokens({
     () =>
       position
         ? tokens.filter(
-            (token) => getDistanceInMeters(position, token) <= SPAWN_RADIUS_METERS
+            (token) =>
+              getDistanceInMeters(position, token) <= SPAWN_RADIUS_METERS
           )
         : [],
     [position, tokens]
@@ -50,11 +55,13 @@ export function useSpawnTokens({
   useEffect(() => {
     tokensRef.current = nearbyTokens
     const map = mapRef.current
+
     if (!map || !mapReady || !position) {
       return
     }
 
     const tokenSource = map.getSource('spawn-tokens') as GeoJSONSource | undefined
+
     tokenSource?.setData(createPointCollection(nearbyTokens))
   }, [mapReady, nearbyTokens, position, tokensRef, mapRef])
 
@@ -64,7 +71,10 @@ export function useSpawnTokens({
     }
 
     tokenGenerationRef.current += 1
-    const newTokens = createRandomEncounters(position, tokenGenerationRef.current)
+    const newTokens = createRandomEncounters(
+      position,
+      tokenGenerationRef.current
+    )
 
     setTokens((currentTokens) => [
       ...currentTokens.filter(

@@ -1,7 +1,10 @@
-import { SPAWN_RADIUS_METERS, TEST_TOKEN_COUNT } from '../../Constants/Game.constants'
-import { DORIMON_SPECIES } from '../../Constants/Digimon.constants'
-
 import type { Coordinates, DigimonEncounter } from '../../Types'
+
+import { DORIMON_SPECIES } from '../../Constants/Digimon.constants'
+import {
+  SPAWN_RADIUS_METERS,
+  TEST_TOKEN_COUNT
+} from '../../Constants/Game.constants'
 
 export function createRandomEncounters(
   center: Coordinates,

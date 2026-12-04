@@ -42,7 +42,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
 
     const timeout = window.setTimeout(() => {
       onSuccess(encounter)
-    }, 850)
+    }, 520)
 
     return () => window.clearTimeout(timeout)
   }, [encounter, onSuccess, status])
@@ -117,11 +117,8 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       {status === 'success' && (
         <div
           className="capture-screen__result capture-screen__result--success"
-          role="status"
-          aria-live="assertive"
-        >
-          <strong>DATA CAUGHT!</strong>
-        </div>
+          aria-hidden="true"
+        />
       )}
 
       {status === 'failed' && (
