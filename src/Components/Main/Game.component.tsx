@@ -92,7 +92,7 @@ export function Game() {
           {position && (
             <div
               ref={mapContainerRef}
-              className={`game__map ${mapReady ? 'game__map--visible' : ''}`}
+              className={`game-map ${mapReady ? 'game-map-visible' : ''}`}
               aria-label="Mapa da região do jogador"
             />
           )}

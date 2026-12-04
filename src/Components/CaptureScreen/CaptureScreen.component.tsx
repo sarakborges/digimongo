@@ -51,7 +51,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
 
   return (
     <section
-      className={`capture-screen capture-screen--${status}`}
+      className={`capture-screen capture-screen-${status}`}
       aria-label={`Capture ${encounter.name}`}
     >
       <header className="capture-screen-header">

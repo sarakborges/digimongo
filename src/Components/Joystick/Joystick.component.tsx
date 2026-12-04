@@ -54,7 +54,7 @@ export const Joystick: FC<JoystickProps> = ({ onInputChange }) => {
 
   return (
     <div
-      className={`joystick ${active ? 'joystick--active' : ''}`}
+      className={`joystick ${active ? 'joystick-active' : ''}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={releasePointer}
@@ -63,9 +63,9 @@ export const Joystick: FC<JoystickProps> = ({ onInputChange }) => {
       role="group"
       aria-label="Joystick de movimento"
     >
-      <span className="joystick__guide" aria-hidden="true" />
+      <span className="joystick-guide" aria-hidden="true" />
       <span
-        className="joystick__stick"
+        className="joystick-stick"
         style={{ transform: `translate(calc(-50% + ${offset.x}px), calc(-50% + ${offset.y}px))` }}
         aria-hidden="true"
       />

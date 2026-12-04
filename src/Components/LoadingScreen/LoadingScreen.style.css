@@ -14,7 +14,7 @@
   will-change: opacity;
 }
 
-.loading-screen--leaving {
+.loading-screen-leaving {
   opacity: 0;
   pointer-events: none;
 }
@@ -40,7 +40,7 @@
   will-change: transform, opacity;
 }
 
-.loading-screen__content {
+.loading-screen-content {
   position: relative;
   z-index: 1;
   display: grid;
@@ -50,7 +50,7 @@
   text-align: center;
 }
 
-.loading-screen__spinner {
+.loading-screen-spinner {
   display: block;
   width: 34px;
   height: 34px;

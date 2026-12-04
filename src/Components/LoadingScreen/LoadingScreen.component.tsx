@@ -25,12 +25,12 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
 
   return (
     <section
-      className={`loading-screen ${mapReady ? 'loading-screen--leaving' : ''}`}
+      className={`loading-screen ${mapReady ? 'loading-screen-leaving' : ''}`}
       role="status"
       aria-live="polite"
       onTransitionEnd={handleTransitionEnd}
     >
-      <div className="loading-screen__content">
+      <div className="loading-screen-content">
         {error ? (
           <>
             <h1>Location unavailable</h1>
@@ -41,7 +41,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
           </>
         ) : (
           <>
-            <span className="loading-screen__spinner" aria-hidden="true" />
+            <span className="loading-screen-spinner" aria-hidden="true" />
             <h1>Fetching your location</h1>
             <p>Finding your starting point in the Digital World.</p>
           </>

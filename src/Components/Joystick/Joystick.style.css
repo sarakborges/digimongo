@@ -29,7 +29,7 @@
   pointer-events: none;
 }
 
-.joystick__guide {
+.joystick-guide {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -42,7 +42,7 @@
   pointer-events: none;
 }
 
-.joystick__stick {
+.joystick-stick {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -61,7 +61,7 @@
   pointer-events: none;
 }
 
-.joystick--active {
+.joystick-active {
   border-color: rgb(86 241 244 / 88%);
   cursor: grabbing;
   box-shadow:
@@ -70,6 +70,6 @@
     0 0 0 4px rgb(5 8 23 / 35%);
 }
 
-.joystick--active .joystick__stick {
+.joystick-active .joystick-stick {
   transition: none;
 }
