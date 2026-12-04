@@ -57,17 +57,8 @@
   display: grid;
   justify-items: center;
   width: min(100%, 420px);
-  gap: 16px;
+  gap: 24px;
   text-align: center;
-}
-
-.welcome-screen__eyebrow {
-  margin: 0;
-  color: #6fe5ef;
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
 }
 
 .welcome-screen__title {
@@ -81,13 +72,6 @@
   text-shadow:
     0 3px 0 #0875c9,
     0 0 28px rgb(54 220 233 / 30%);
-}
-
-.welcome-screen__description {
-  margin: 0 0 18px;
-  color: #b8c7dc;
-  font-size: 14px;
-  line-height: 1.5;
 }
 
 .welcome-screen__create-account {

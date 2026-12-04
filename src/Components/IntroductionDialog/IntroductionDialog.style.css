@@ -12,6 +12,7 @@
   background:
     radial-gradient(ellipse at 50% 30%, rgb(8 117 201 / 25%), transparent 44%),
     linear-gradient(160deg, #142744 0%, #08152c 55%, #050817 100%);
+  animation: introduction-dialog-enter 380ms ease-out both;
 }
 
 .introduction-dialog::before {
@@ -129,6 +130,18 @@
 .introduction-dialog__continue.button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
+}
+
+@keyframes introduction-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
