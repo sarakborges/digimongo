@@ -296,7 +296,8 @@ O resultado funcional definido nesta etapa é que o jogador não adquire o Digim
 Comportamento definido para a primeira versão:
 
 - O Digimon executa um fade-out para representar a fuga.
-- A tela apresenta **THE DIGIMON RAN AWAY**.
+- Enquanto o Digimon desaparece, o painel de resultado entra com um crossfade; a mensagem e o botão também surgem com um deslocamento vertical sutil.
+- A mensagem **THE DIGIMON RAN AWAY** e a ação **RETURN TO MAP** ficam agrupadas no centro, com espaçamento compacto.
 - A ação **RETURN TO MAP** fecha a tentativa.
 - O encontro permanece disponível no mapa, permitindo uma nova tentativa.
 - Não há penalidade adicional além de perder a tentativa atual.
@@ -358,6 +359,8 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] O cronômetro usa o limite definido para a espécie.
 - [ ] O cronômetro continua avançando durante toda a tentativa.
 - [ ] A tentativa falha quando o tempo acaba antes de a barra completar.
+- [ ] O resultado de fuga entra em crossfade enquanto o Digimon desaparece, sem aparecer abruptamente.
+- [ ] A mensagem de fuga e o botão **RETURN TO MAP** permanecem agrupados no centro, sem distribuição excessiva pelo espaço vertical.
 - [ ] A tentativa tem sucesso quando a barra chega a 100% antes do limite.
 - [ ] O padrão estacionário mantém o Digimon parado.
 - [ ] O padrão horizontal percorre o eixo X e reflete nas bordas laterais.
