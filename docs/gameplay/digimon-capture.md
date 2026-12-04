@@ -118,50 +118,55 @@ O limite é definido por espécie, permitindo que Digimons mais simples tenham j
 
 ## 6. Movimentação do Digimon
 
-O Digimon se movimenta horizontalmente dentro de uma área delimitada da tela.
+O Digimon se movimenta em duas dimensões dentro da área delimitada da tela. A hitbox acompanha a posição horizontal e vertical do sprite.
 
 ### 6.1 Limites da área
 
-- O Digimon começa no lado direito da área de movimento.
-- A direção inicial é da direita para a esquerda.
-- Ao atingir uma das extremidades, inverte a direção e retorna.
-- O Digimon não atravessa a borda nem reaparece do outro lado da tela.
-- O movimento e a hitbox devem permanecer dentro da área delimitada.
-
-Os limites devem considerar o tamanho visual e a hitbox do Digimon, evitando que parte da entidade fique fora da área útil.
+- A área útil considera a largura e a altura da hitbox.
+- O Digimon não pode atravessar os limites nem desaparecer pelas bordas durante uma tentativa ativa.
+- Nos padrões com direção contínua, a direção é refletida ao alcançar uma borda.
+- A posição é recalculada quando a área muda de tamanho, mantendo o Digimon dentro dos limites.
+- Nenhum padrão pode teletransportar o sprite entre posições.
 
 ### 6.2 Padrões de movimento
 
-Cada espécie utiliza um dos seguintes padrões:
+Cada espécie utiliza um padrão configurado independentemente:
 
-#### Estacionário
+#### Estacionário (`stationary`)
 
-O Digimon permanece parado durante todo o minigame.
+O Digimon permanece no centro da área durante todo o minigame.
 
-É adequado para Digimons muito fracos ou encontros introdutórios. Na prática, não exige deslocamento horizontal.
+#### Horizontal (`horizontal`)
 
-#### Linear
+O Digimon se desloca da direita para a esquerda e retorna ao atingir as bordas laterais. Não altera sua posição vertical.
 
-- Deslocamento horizontal em velocidade constante.
-- A direção é invertida ao chegar a cada extremidade.
-- Não há pausas ou mudanças aleatórias de velocidade.
-- O movimento começa da direita para a esquerda.
+#### Vertical (`vertical`)
 
-É o padrão mais previsível.
+O Digimon se desloca entre as bordas superior e inferior. Não altera sua posição horizontal.
 
-#### Irregular
+#### Diagonal (`diagonal`)
 
-O Digimon continua respeitando os limites da área, mas seu deslocamento varia ao longo do minigame.
+O Digimon se desloca diagonalmente. Cada eixo reflete sua direção de forma independente ao alcançar uma das bordas.
 
-Variações possíveis:
+#### Misto (`mixed`)
 
-- Acelerar ou desacelerar.
-- Fazer pausas.
-- Retomar o movimento.
-- Alterar a frequência das mudanças de comportamento.
-- Inverter a direção ao atingir uma extremidade.
+O Digimon alterna entre direções horizontais, verticais e diagonais. A direção é escolhida novamente em intervalos configuráveis.
 
-A irregularidade deve respeitar os limites definidos para a espécie. Não deve produzir movimentos impossíveis de acompanhar ou teletransportes entre posições.
+#### Caótico (`chaotic`)
+
+O Digimon recebe uma direção aleatória em intervalos curtos, com mudanças abruptas de trajetória. A velocidade também pode variar.
+
+#### Imprevisível (`unpredictable`)
+
+O Digimon escolhe pontos aleatórios dentro da área e se desloca em direção a eles. A trajetória muda suavemente e um novo destino pode ser escolhido antes de alcançar o anterior.
+
+### 6.3 Velocidade, pausas e limites
+
+- Todos os padrões móveis usam a menor dimensão de percurso disponível como referência de velocidade, mantendo o comportamento proporcional em telas de formatos diferentes.
+- A velocidade e sua faixa são expressas como porcentagem dessa dimensão percorrida por segundo.
+- Padrões misto, caótico e imprevisível podem variar a velocidade e incluir pausas.
+- As pausas são limitadas pela faixa configurada para a espécie.
+- Redimensionar a tela não deve deslocar o sprite para fora da área nem dessincronizar a hitbox.
 
 ## 7. Configuração individual por espécie
 
@@ -171,11 +176,11 @@ As características de captura devem ficar em dados/configuração, não espalha
 | --- | --- |
 | `capture_rate` | Taxa de preenchimento da barra, em pontos percentuais por segundo de interação válida. |
 | `capture_time_limit` | Tempo máximo para concluir a captura, em segundos. |
-| `movement_pattern` | Padrão: `stationary`, `linear` ou `irregular`. |
-| `movement_speed` | Percentual da largura útil do percurso percorrido por segundo. |
-| `movement_speed_range` | Faixa mínima/máxima desse percentual, quando o padrão for irregular. |
-| `movement_frequency` | Intervalo, em segundos, entre decisões de comportamento no padrão irregular. |
-| `movement_pause_duration` | Faixa mínima/máxima da duração das pausas, em segundos. |
+| `movement_pattern` | Padrão: `stationary`, `horizontal`, `vertical`, `diagonal`, `mixed`, `chaotic` ou `unpredictable`. |
+| `movement_speed` | Percentual da menor dimensão de percurso útil percorrida por segundo. |
+| `movement_speed_range` | Faixa mínima/máxima desse percentual, usada pelos padrões dinâmicos. |
+| `movement_frequency` | Intervalo, em segundos, entre mudanças de direção ou destino nos padrões dinâmicos. |
+| `movement_pause_duration` | Faixa mínima/máxima da duração das pausas, em segundos, nos padrões dinâmicos. |
 | `hitbox_size` | Dimensões da área interativa em pixels CSS. |
 
 Parâmetros que não se aplicam ao padrão escolhido podem ser omitidos ou ignorados.
@@ -198,15 +203,15 @@ A primeira espécie configurada para validar o ciclo é **Dorimon**:
 
 Com interação contínua, a barra de Dorimon leva aproximadamente 5,6 segundos para completar. Esse é apenas um valor de protótipo, não um balanceamento final.
 
-A implementação já suporta os padrões estacionário, linear e irregular; a inclusão de outras espécies e seus parâmetros depende dos respectivos dados e assets.
+A implementação suporta os padrões estacionário, horizontal, vertical, diagonal, misto, caótico e imprevisível. Cada espécie pode combinar seu padrão com velocidade, faixa de variação, frequência de mudança e pausas próprias.
 
 | Digimon | Padrão | Taxa de captura | Tempo limite | Comportamento |
 | --- | --- | ---: | ---: | --- |
 | Botamon | Estacionário | Alta | Longo | Permanece parado. |
-| Koromon | Linear | Alta | Longo | Deslocamento lento. |
-| Agumon | Linear | Média | Médio | Velocidade constante moderada. |
-| Gabumon | Irregular | Média | Médio | Varia velocidade e faz pausas curtas. |
-| Devimon | Irregular | Baixa | Curto | Variações frequentes e deslocamento rápido. |
+| Koromon | Horizontal | Alta | Longo | Deslocamento lateral lento. |
+| Agumon | Diagonal | Média | Médio | Deslocamento constante em diagonal. |
+| Gabumon | Misto | Média | Médio | Alterna eixos e faz pausas curtas. |
+| Devimon | Caótico | Baixa | Curto | Mudanças frequentes de direção e velocidade. |
 
 Os valores definitivos devem ser ajustados por testes de jogabilidade.
 
@@ -352,8 +357,13 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] A tentativa falha quando o tempo acaba antes de a barra completar.
 - [ ] A tentativa tem sucesso quando a barra chega a 100% antes do limite.
 - [ ] O padrão estacionário mantém o Digimon parado.
-- [ ] O padrão linear inverte a direção nas extremidades, sem atravessar a borda.
-- [ ] O padrão irregular varia velocidade/pausas e também respeita as extremidades.
+- [ ] O padrão horizontal percorre o eixo X e reflete nas bordas laterais.
+- [ ] O padrão vertical percorre o eixo Y e reflete nas bordas superior e inferior.
+- [ ] O padrão diagonal percorre os dois eixos e reflete em cada borda.
+- [ ] O padrão misto alterna entre trajetórias horizontais, verticais e diagonais.
+- [ ] O padrão caótico altera direções e velocidades em intervalos curtos.
+- [ ] O padrão imprevisível persegue destinos aleatórios sem teletransportar o Digimon.
+- [ ] Todos os padrões respeitam os limites em X e Y e mantêm a hitbox alinhada ao sprite.
 - [ ] O sucesso faz o Digimon desaparecer e executa um flash branco em tela cheia.
 - [ ] Após o flash, é exibida a tela de captura bem-sucedida, sem retorno automático ao mapa.
 - [ ] A tela de sucesso apresenta a confirmação e o botão **RETURN TO MAP**.

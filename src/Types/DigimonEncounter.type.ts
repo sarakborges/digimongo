@@ -1,4 +1,11 @@
-export type DigimonMovementPattern = 'stationary' | 'linear' | 'irregular'
+export type DigimonMovementPattern =
+  | 'stationary'
+  | 'horizontal'
+  | 'vertical'
+  | 'diagonal'
+  | 'mixed'
+  | 'chaotic'
+  | 'unpredictable'
 
 export type DigimonMovementRange = {
   min: number
