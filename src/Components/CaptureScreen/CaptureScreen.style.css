@@ -209,60 +209,53 @@
 }
 
 .capture-screen__result--success {
-  background: rgb(255 255 255 / 92%);
-  animation: capture-flash 850ms ease-out forwards;
+  background: transparent;
+}
+
+.capture-screen__result--success::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: #fff;
+  animation: capture-white-flash 420ms ease-out forwards;
+  pointer-events: none;
 }
 
 .capture-screen__result--success strong {
-  color: #081a35;
-  font-size: clamp(28px, 9vw, 44px);
-  font-weight: 950;
-  letter-spacing: -0.04em;
-  text-shadow: 0 2px 0 rgb(8 117 201 / 16%);
+  position: relative;
+  z-index: 1;
+  animation: capture-success-message 850ms ease-out forwards;
 }
 
-.capture-screen__result--failed {
-  align-content: center;
-  gap: 24px;
-  background: rgb(3 9 23 / 90%);
-  backdrop-filter: blur(10px);
-}
-
-.capture-screen__failure-message {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-}
-
-.capture-screen__failure-message h2 {
-  margin: 0;
-  font-size: 32px;
-}
-
-.capture-screen__failure-message > p:last-child {
-  max-width: 260px;
-  margin: 0;
-  color: #afbed2;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.capture-screen--success .capture-screen__target {
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-
-@keyframes capture-flash {
+@keyframes capture-white-flash {
   0% {
     opacity: 0;
   }
 
-  22% {
+  12% {
     opacity: 1;
   }
 
   100% {
+    opacity: 0;
+  }
+}
+
+@keyframes capture-success-message {
+  0% {
+    opacity: 0;
+  }
+
+  16% {
     opacity: 1;
+  }
+
+  82% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
   }
 }
 

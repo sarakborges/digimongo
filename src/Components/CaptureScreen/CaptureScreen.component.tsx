@@ -1,10 +1,10 @@
 import { useEffect, useRef, type FC } from 'react'
 
-import { Button } from '../DesignSystem/Button'
+import type { DigimonEncounter, DigimonSpecies } from '../../Types'
 
 import { useCaptureMinigame } from '../../Helpers/Systems/Capture'
 
-import type { DigimonEncounter, DigimonSpecies } from '../../Types'
+import { Button } from '../DesignSystem/Button'
 
 import './CaptureScreen.style.css'
 
@@ -25,7 +25,6 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   const {
     arenaRef,
     targetRef,
-    position,
     progress,
     timeRemaining,
     status,
@@ -100,7 +99,6 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           type="button"
           className="capture-screen__target"
           style={{
-            left: `${position}px`,
             width: `${species.capture.hitboxWidth}px`,
             height: `${species.capture.hitboxHeight}px`
           }}

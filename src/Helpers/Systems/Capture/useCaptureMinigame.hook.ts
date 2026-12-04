@@ -47,7 +47,6 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     initialized: false
   })
 
-  const [position, setPosition] = useState(0)
   const [progress, setProgress] = useState(0)
   const [timeRemaining, setTimeRemaining] = useState(settings.timeLimit)
   const [status, setStatus] = useState<CaptureStatus>('active')
@@ -67,6 +66,7 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     let animationFrame = 0
 
     function updateMovementBounds() {
+      const target = targetRef.current
       const halfHitbox = settings.hitboxWidth / 2
       const arenaWidth = arena.clientWidth
       const travelWidth = Math.max(0, arenaWidth - settings.hitboxWidth)
@@ -87,7 +87,9 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
         )
       }
 
-      setPosition(motion.position)
+      if (target) {
+        target.style.left = `${motion.position}px`
+      }
     }
 
     updateMovementBounds()
@@ -111,14 +113,8 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
 
       if (pauseRange && Math.random() < 0.28) {
         motion.pauseRemaining = getRandomBetween(pauseRange.min, pauseRange.max)
-      } else {
-        if (speedRange) {
-          motion.speed = getRandomBetween(speedRange.min, speedRange.max)
-        }
-
-        if (Math.random() < 0.24) {
-          motion.direction = motion.direction === -1 ? 1 : -1
-        }
+      } else if (speedRange) {
+        motion.speed = getRandomBetween(speedRange.min, speedRange.max)
       }
 
       motion.nextBehaviorChange = currentElapsed + frequency
@@ -159,7 +155,9 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
           }
         }
 
-        setPosition(motion.position)
+        if (targetRef.current) {
+          targetRef.current.style.left = `${motion.position}px`
+        }
       }
 
       const bounds = targetRef.current?.getBoundingClientRect()
@@ -257,7 +255,6 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
   return {
     arenaRef,
     targetRef,
-    position,
     progress,
     timeRemaining,
     status,
