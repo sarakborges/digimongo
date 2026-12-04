@@ -43,7 +43,9 @@ export function useGameMap({
   }, [onEncounterSelect])
 
   useEffect(() => {
-    if (!hasInitialPosition || !playerPosition || !mapContainerRef.current) {
+    const mapContainer = mapContainerRef.current
+
+    if (!hasInitialPosition || !playerPosition || !mapContainer) {
       return
     }
 
@@ -54,7 +56,7 @@ export function useGameMap({
     ]
 
     const map = new MapLibreMap({
-      container: mapContainerRef.current,
+      container: mapContainer,
       style: MAP_STYLE_URL,
       center: coordinates,
       zoom: GAME_ZOOM,
@@ -72,6 +74,13 @@ export function useGameMap({
 
     mapRef.current = map
     let mapDisposed = false
+
+    const resizeObserver =
+      typeof ResizeObserver === 'undefined'
+        ? null
+        : new ResizeObserver(() => map.resize())
+
+    resizeObserver?.observe(mapContainer)
 
     map.once('load', () => {
       for (const layer of map.getStyle().layers ?? []) {
@@ -352,6 +361,7 @@ export function useGameMap({
 
     return () => {
       mapDisposed = true
+      resizeObserver?.disconnect()
       map.remove()
       mapRef.current = null
       setMapReady(false)
