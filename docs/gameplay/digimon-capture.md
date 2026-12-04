@@ -67,7 +67,7 @@ Quantidade de acertos atingida?
       Jogador retorna ao mapa
 ```
 
-O Digimon também pode fugir quando um erro dispara o risco acumulado de 100%. O jogador pode desistir manualmente pela ação de fechar no cabeçalho.
+O Digimon também pode fugir quando um erro dispara o risco acumulado de 100%. O jogador pode desistir manualmente pelo botão com ícone de personagem correndo no cabeçalho.
 
 ## 3. Entrada no minigame
 
@@ -77,7 +77,7 @@ O Digimon também pode fugir quando um erro dispara o risco acumulado de 100%. O
 4. A interface apresenta:
    - Nome do Digimon e CP.
    - Sprite ou representação visual do Digimon.
-   - Barra de progresso e quantidade de acertos necessários.
+   - Barra de progresso, sem contador de cliques/acertos.
    - Uma dica em duas linhas: instrução de captura e aviso de que erros podem ocasionar fuga.
    - Ícone para desistir da captura e retornar ao mapa.
 5. O Digimon começa seu padrão de movimento conforme a configuração da espécie.
@@ -101,7 +101,7 @@ A terminologia da interface deve ser consistente: a mecânica é chamada de **ca
 
 - O progresso vai de 0% a 100%.
 - Cada clique/toque correto acrescenta um acerto.
-- A barra representa a proporção entre acertos realizados e a quantidade necessária configurada para a espécie.
+- A barra representa a proporção de cliques corretos em relação ao total configurado para a espécie, sem exibir contagem de cliques/acertos.
 - Ao atingir a quantidade necessária, a captura é concluída imediatamente.
 
 ### 4.3 Controles
@@ -127,7 +127,7 @@ A probabilidade interna de fuga aumenta progressivamente a cada clique/toque for
 
 Exemplo de Dorimon com incremento de 10 pontos percentuais: 10%, 20%, 30%... até 100% no décimo erro. O Digimon pode fugir antes, caso um dos sorteios anteriores seja bem-sucedido.
 
-O jogador pode desistir a qualquer momento pelo ícone de fechar no cabeçalho. Desistir encerra a tentativa e retorna ao mapa sem registrar fuga ou captura.
+O jogador pode desistir a qualquer momento pelo ícone de personagem correndo no cabeçalho. Desistir encerra a tentativa e retorna ao mapa sem registrar fuga ou captura.
 
 ## 6. Movimentação do Digimon
 
@@ -315,7 +315,7 @@ Comportamento definido para a primeira versão:
 - O encontro permanece disponível no mapa, permitindo uma nova tentativa.
 - Não há penalidade adicional além de perder a tentativa atual.
 
-A desistência voluntária não exibe a mensagem de fuga: o ícone de fechar retorna diretamente ao mapa.
+A desistência voluntária não exibe a mensagem de fuga: o botão com ícone de personagem correndo retorna diretamente ao mapa.
 
 ## 10. Estrutura lógica sugerida
 
@@ -365,18 +365,22 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] A entrada na tela de captura usa a mesma transição de fade da abertura do mapa.
 - [ ] Retornar da captura (por fuga ou sucesso) usa a mesma transição de fade antes de mostrar o mapa.
 - [ ] O nome do Digimon e o CP ficam centralizados no cabeçalho, com o ícone de desistência alinhado à esquerda.
-- [ ] O título **CAPTURE PROGRESS** aparece acima da barra, e o preenchimento possui animação fluida.
+- [ ] A arena aparece acima da barra de progresso e das duas linhas de dica.
+- [ ] O preenchimento da barra é animado de forma perceptível após cada acerto.
+- [ ] Há mais espaçamento vertical entre o cabeçalho, a arena e o bloco de progresso/dicas, com padding maior no topo e na base.
 - [ ] Mouse e touchscreen registram cliques/toques individuais.
 - [ ] Cada clique/toque dentro da hitbox conta exatamente um acerto.
 - [ ] Manter o botão pressionado não gera acertos adicionais.
 - [ ] A barra avança proporcionalmente à quantidade de acertos exigida para a espécie.
-- [ ] A interface exibe a quantidade de acertos realizados e necessários.
+- [ ] A interface não exibe contador de cliques/acertos.
 - [ ] Cada clique/toque fora da hitbox aumenta o risco aplicado ao próximo erro.
 - [ ] A chance de fuga aumenta progressivamente e chega a 100% conforme o incremento configurado.
 - [ ] Um erro que não provoca fuga mantém o progresso atual.
 - [ ] A interface não exibe contagem de erros nem indicador ou percentual de risco de fuga.
 - [ ] A dica apresenta uma segunda linha avisando que erros podem ocasionar fuga.
 - [ ] Cliques/toques válidos respeitam um intervalo mínimo de 400 ms; entradas antecipadas são ignoradas sem contar como erro.
+- [ ] Cada acerto provoca um flash breve em ciano; cada erro provoca um flash breve em vermelho.
+- [ ] O ícone de desistência representa um personagem fugindo, permanece no canto superior esquerdo e usa posicionamento absoluto.
 - [ ] Quando o Digimon foge, ele executa a animação de saída antes da tela de resultado surgir com fade.
 - [ ] Não existe cronômetro nem limite de tempo para a captura.
 - [ ] Um botão de ícone à esquerda do nome permite desistir e retornar ao mapa sem registrar fuga.

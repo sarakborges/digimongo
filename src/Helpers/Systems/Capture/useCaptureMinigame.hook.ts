@@ -11,6 +11,7 @@ import { getRandomBetween } from './getRandomBetween.helper'
 import { getMovementFrequency } from './getMovementFrequency.helper'
 
 type CaptureStatus = 'active' | 'success' | 'failed'
+type CaptureFeedback = { id: number; type: 'success' | 'error' }
 
 type MotionState = {
   x: number
@@ -47,7 +48,6 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
   const arenaRef = useRef<HTMLDivElement | null>(null)
   const targetRef = useRef<HTMLDivElement | null>(null)
   const statusRef = useRef<CaptureStatus>('active')
-  const progressRef = useRef(0)
   const successfulClicksRef = useRef(0)
   const requiredClicks = Math.max(1, Math.floor(settings.clicksRequired))
   const missEscapeChanceIncrease = Math.min(
@@ -73,8 +73,9 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     initialized: false
   })
 
+  const feedbackIdRef = useRef(0)
   const [progress, setProgress] = useState(0)
-  const [successfulClicks, setSuccessfulClicks] = useState(0)
+  const [feedback, setFeedback] = useState<CaptureFeedback | null>(null)
   const [status, setStatus] = useState<CaptureStatus>('active')
 
   useEffect(() => {
@@ -379,6 +380,11 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     }
   }, [settings])
 
+  function triggerFeedback(type: CaptureFeedback['type']) {
+    feedbackIdRef.current += 1
+    setFeedback({ id: feedbackIdRef.current, type })
+  }
+
   function handleArenaPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
     if (
       statusRef.current !== 'active' ||
@@ -411,15 +417,14 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
       event.clientY <= targetBounds.bottom
     ) {
       const nextSuccessfulClicks = successfulClicksRef.current + 1
-
-      successfulClicksRef.current = nextSuccessfulClicks
-      progressRef.current = Math.min(
+      const nextProgress = Math.min(
         100,
         (nextSuccessfulClicks / requiredClicks) * 100
       )
 
-      setSuccessfulClicks(nextSuccessfulClicks)
-      setProgress(progressRef.current)
+      successfulClicksRef.current = nextSuccessfulClicks
+      setProgress(nextProgress)
+      triggerFeedback('success')
 
       if (nextSuccessfulClicks >= requiredClicks) {
         statusRef.current = 'success'
@@ -435,6 +440,7 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
       nextMissedClicks * missEscapeChanceIncrease
     )
     missedClicksRef.current = nextMissedClicks
+    triggerFeedback('error')
 
     if (currentEscapeChance >= 1 || Math.random() < currentEscapeChance) {
       statusRef.current = 'failed'
@@ -446,7 +452,7 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     arenaRef,
     targetRef,
     progress,
-    successfulClicks,
+    feedback,
     status,
     handleArenaPointerDown
   }

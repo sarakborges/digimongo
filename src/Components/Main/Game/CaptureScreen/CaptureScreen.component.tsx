@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FC } from 'react'
-import { FiX } from 'react-icons/fi'
+import { FaPersonRunning } from 'react-icons/fa6'
 
 import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
 
@@ -29,7 +29,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     arenaRef,
     targetRef,
     progress,
-    successfulClicks,
+    feedback,
     status,
     handleArenaPointerDown
   } = useCaptureMinigame(species.capture)
@@ -41,7 +41,11 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
 
     successHandledRef.current = true
 
-    onSuccess(encounter)
+    const timeout = window.setTimeout(() => {
+      onSuccess(encounter)
+    }, 360)
+
+    return () => window.clearTimeout(timeout)
   }, [encounter, onSuccess, status])
 
   return (
@@ -54,10 +58,10 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           type="button"
           className="capture-screen-abandon"
           aria-label="Abandon capture and return to map"
-          title="Abandon capture"
+          title="Run away and abandon capture"
           onClick={onExit}
         >
-          <FiX aria-hidden="true" />
+          <FaPersonRunning aria-hidden="true" />
         </Button>
 
         <div className="capture-screen-identity">
@@ -66,33 +70,13 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
         </div>
       </header>
 
-      <div className="capture-screen-status">
-        <div className="capture-screen-progress-heading">
-          <p className="capture-screen-progress-title">CAPTURE PROGRESS</p>
-          <span className="capture-screen-click-count">
-            {successfulClicks} / {species.capture.clicksRequired} CLICKS
-          </span>
-        </div>
-
+      {feedback && (
         <div
-          className="capture-screen-progress"
-          role="progressbar"
-          aria-label="Capture progress"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(progress)}
-        >
-          <div
-            className="capture-screen-progress-value"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-
-        <p className="capture-screen-instruction">
-          <span>Click or tap the Digimon to capture its data.</span>
-          <span>Missed clicks may cause it to flee.</span>
-        </p>
-      </div>
+          key={feedback.id}
+          className={`capture-screen-feedback capture-screen-feedback-${feedback.type}`}
+          aria-hidden="true"
+        />
+      )}
 
       <div
         ref={arenaRef}
@@ -121,6 +105,28 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
         </div>
       </div>
 
+      <div className="capture-screen-status">
+        <p className="capture-screen-progress-title">CAPTURE PROGRESS</p>
+
+        <div
+          className="capture-screen-progress"
+          role="progressbar"
+          aria-label="Capture progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress)}
+        >
+          <div
+            className="capture-screen-progress-value"
+            style={{ transform: `scaleX(${progress / 100})` }}
+          />
+        </div>
+
+        <p className="capture-screen-instruction">
+          <span>Click or tap the Digimon to capture its data.</span>
+          <span>Missed clicks may cause it to flee.</span>
+        </p>
+      </div>
       {status === 'failed' && failureTransitionComplete && (
         <div className="capture-screen-result capture-screen-result-failed">
           <div className="capture-screen-failure-message">
