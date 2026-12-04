@@ -1,4 +1,5 @@
 .joystick {
+  pointer-events: auto;
   position: absolute;
   z-index: 30;
   top: max(20px, calc(env(safe-area-inset-top) + 20px));

@@ -1,4 +1,5 @@
 .capture-success-screen {
+  pointer-events: auto;
   position: absolute;
   z-index: 1300;
   inset: 0;

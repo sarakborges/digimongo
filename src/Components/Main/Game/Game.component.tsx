@@ -120,19 +120,20 @@ export function Game() {
 
   return (
     <main className="game">
-      {!profile ? (
-        <Onboarding onProfileCreated={saveProfile} />
-      ) : (
-        <>
-          {position && (
-            <div
-              ref={mapContainerRef}
-              className={`game-map ${mapReady ? 'game-map-visible' : ''}`}
-              aria-label="Mapa da região do jogador"
-            />
-          )}
+      {profile && position && (
+        <div
+          ref={mapContainerRef}
+          className={`game-map ${mapReady ? 'game-map-visible' : ''}`}
+          aria-label="Mapa da região do jogador"
+        />
+      )}
 
-          {mapReady && !selectedEncounter && !lastCapturedDigimon && (
+      <div className="game-canvas">
+        {!profile ? (
+          <Onboarding onProfileCreated={saveProfile} />
+        ) : (
+          <>
+            {mapReady && !selectedEncounter && !lastCapturedDigimon && (
             <Joystick
               onInputChange={(input) => {
                 joystickInputRef.current = input
@@ -172,15 +173,16 @@ export function Game() {
             <div className="game-capture-transition" aria-hidden="true" />
           )}
 
-          {screenTransitionVisible && (
-            <div
-              className="game-screen-transition"
-              aria-hidden="true"
-              onAnimationEnd={() => setScreenTransitionVisible(false)}
-            />
-          )}
-        </>
-      )}
+            {screenTransitionVisible && (
+              <div
+                className="game-screen-transition"
+                aria-hidden="true"
+                onAnimationEnd={() => setScreenTransitionVisible(false)}
+              />
+            )}
+          </>
+        )}
+      </div>
     </main>
   )
 }
