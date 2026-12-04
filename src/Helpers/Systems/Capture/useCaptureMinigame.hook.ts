@@ -49,7 +49,11 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
   const progressRef = useRef(0)
   const successfulClicksRef = useRef(0)
   const requiredClicks = Math.max(1, Math.floor(settings.clicksRequired))
-  const missEscapeChance = Math.min(1, Math.max(0, settings.missEscapeChance))
+  const missEscapeChanceIncrease = Math.min(
+    1,
+    Math.max(0, settings.missEscapeChanceIncrease)
+  )
+  const missedClicksRef = useRef(0)
   const motionRef = useRef<MotionState>({
     x: 0,
     y: 0,
@@ -69,7 +73,8 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
 
   const [progress, setProgress] = useState(0)
   const [successfulClicks, setSuccessfulClicks] = useState(0)
-  const [timeRemaining, setTimeRemaining] = useState(settings.timeLimit)
+  const [missedClicks, setMissedClicks] = useState(0)
+  const [escapeChance, setEscapeChance] = useState(missEscapeChanceIncrease)
   const [status, setStatus] = useState<CaptureStatus>('active')
 
   useEffect(() => {
@@ -82,7 +87,6 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     const motion = motionRef.current
     let elapsed = 0
     let previousFrameTime = performance.now()
-    let lastTimerUpdate = 0
     let animationFrame = 0
 
     const movementFrequency = getMovementFrequency(
@@ -364,20 +368,6 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
       updateMovementBehavior(elapsed)
       updateDigimonPosition(movementDelta)
 
-      const nextTimeRemaining = Math.max(0, settings.timeLimit - elapsed)
-
-      if (elapsed >= settings.timeLimit) {
-        statusRef.current = 'failed'
-        setTimeRemaining(0)
-        setStatus('failed')
-        return
-      }
-
-      if (timestamp - lastTimerUpdate >= 100) {
-        setTimeRemaining(nextTimeRemaining)
-        lastTimerUpdate = timestamp
-      }
-
       animationFrame = requestAnimationFrame(animate)
     }
 
@@ -428,7 +418,21 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
       return
     }
 
-    if (Math.random() < missEscapeChance) {
+    const nextMissedClicks = missedClicksRef.current + 1
+    const currentEscapeChance = Math.min(
+      1,
+      nextMissedClicks * missEscapeChanceIncrease
+    )
+    const nextEscapeChance = Math.min(
+      1,
+      (nextMissedClicks + 1) * missEscapeChanceIncrease
+    )
+
+    missedClicksRef.current = nextMissedClicks
+    setMissedClicks(nextMissedClicks)
+    setEscapeChance(nextEscapeChance)
+
+    if (currentEscapeChance >= 1 || Math.random() < currentEscapeChance) {
       statusRef.current = 'failed'
       setStatus('failed')
     }
@@ -439,7 +443,8 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     targetRef,
     progress,
     successfulClicks,
-    timeRemaining,
+    missedClicks,
+    escapeChance,
     status,
     handleArenaPointerDown
   }

@@ -14,8 +14,7 @@ export type DigimonMovementRange = {
 
 export type DigimonCaptureSettings = {
   clicksRequired: number
-  missEscapeChance: number
-  timeLimit: number
+  missEscapeChanceIncrease: number
   movementPattern: DigimonMovementPattern
   movementSpeed: number
   movementSpeedRange?: DigimonMovementRange

@@ -7,7 +7,7 @@
 
 Definir a primeira mecânica de captura do Digimongo.
 
-A captura não utiliza Pokébolas, itens ou combate. O jogador seleciona um Digimon encontrado no mapa e participa de um minigame no qual precisa manter o ponteiro ou o toque sobre a hitbox do Digimon enquanto uma barra de progresso é preenchida.
+A captura não utiliza Pokébolas, itens ou combate. O jogador seleciona um Digimon encontrado no mapa e participa de um minigame no qual precisa acertar uma quantidade configurada de cliques ou toques sobre a hitbox do Digimon. Cada acerto avança a barra; cada erro aumenta progressivamente o risco de fuga.
 
 A mecânica deve ser simples na primeira versão, mas configurável por espécie para permitir diferenças de dificuldade sem criar um minigame exclusivo para cada Digimon.
 
@@ -25,17 +25,27 @@ Abre a tela de captura
         v
 Minigame começa
         |
-        +-------------------------------+
-        |                               |
-        v                               v
-Ponteiro pressionado              Tempo limite chega
-sobre a hitbox?                   a zero?
-        |                               |
-        v                               v
-Barra progride                    Captura falha
+        v
+Jogador clica ou toca na arena
         |
         v
-Barra chega a 100%?
+Clique dentro da hitbox?
+        |
+   +----+----+
+   |         |
+  Sim       Não
+   |         |
+   v         v
++1 acerto   +1 erro
+   |         |
+   v         v
+Barra      Chance progressiva
+avança     de fuga aumenta
+   |         |
+   +----+----+
+        |
+        v
+Quantidade de acertos atingida?
         |
    +----+----+
    |         |
@@ -57,66 +67,66 @@ Barra chega a 100%?
       Jogador retorna ao mapa
 ```
 
+O Digimon também pode fugir quando um erro dispara o risco acumulado de 100%. O jogador pode desistir manualmente pela ação de fechar no cabeçalho.
+
 ## 3. Entrada no minigame
 
 1. Digimons aparecem no mapa como entidades selecionáveis.
 2. O jogador toca ou clica em um Digimon.
 3. A tela de captura é aberta.
-4. A interface apresenta, inicialmente:
-   - Nome do Digimon.
-   - CP (Combat Power).
+4. A interface apresenta:
+   - Nome do Digimon e CP.
    - Sprite ou representação visual do Digimon.
-   - Barra de progresso da captura.
-   - Tempo restante.
+   - Barra de progresso e quantidade de acertos necessários.
+   - Quantidade de erros e chance atual de fuga.
+   - Ícone para desistir da captura e retornar ao mapa.
 5. O Digimon começa seu padrão de movimento conforme a configuração da espécie.
-
-Não é necessário apresentar outros atributos nesta primeira versão.
 
 ## 4. Mecânica de captura
 
 ### 4.1 Objetivo
 
-O jogador deve manter o mouse pressionado ou o dedo em contato com a tela enquanto o ponteiro estiver dentro da hitbox do Digimon.
+O jogador deve clicar ou tocar uma vez sobre o Digimon. Não é necessário manter o botão pressionado.
 
-A barra progride enquanto as duas condições forem verdadeiras:
-
-- O botão do mouse ou contato de toque está ativo.
-- A posição atual do ponteiro/toque está dentro da hitbox do Digimon.
-
-O progresso é interrompido quando o jogador solta o botão ou quando o ponteiro/toque deixa a hitbox.
-
-**Comportamento proposto para o progresso:** ao interromper a interação, a barra permanece no valor atual; ela não volta a zero nem diminui. O jogador pode voltar a pressionar sobre o Digimon e continuar de onde parou.
+- Um clique/toque dentro da hitbox conta como um acerto.
+- Um clique/toque fora da hitbox conta como erro.
+- Cada erro aumenta a chance de fuga para o próximo erro.
+- Se o Digimon não fugir, o erro não altera a quantidade de acertos nem a barra de progresso.
+- Manter o ponteiro pressionado não gera acertos adicionais; cada acerto exige um novo clique ou toque.
 
 ### 4.2 Barra de progresso
 
 A terminologia da interface deve ser consistente: a mecânica é chamada de **capture** em toda a experiência. O título da barra é **CAPTURE PROGRESS**; não usar “synchronization” como nome alternativo para o mesmo processo.
 
 - O progresso vai de 0% a 100%.
-- A barra aumenta de acordo com a taxa configurada para a espécie.
-- A taxa é aplicada somente enquanto a interação válida estiver ativa.
-- Ao alcançar 100%, a captura é concluída imediatamente, desde que o tempo limite ainda não tenha expirado.
+- Cada clique/toque correto acrescenta um acerto.
+- A barra representa a proporção entre acertos realizados e a quantidade necessária configurada para a espécie.
+- Ao atingir a quantidade necessária, a captura é concluída imediatamente.
 
 ### 4.3 Controles
 
 A mecânica deve funcionar com:
 
-- Mouse: pressionar e manter o botão principal.
-- Touchscreen: tocar e manter o dedo sobre o Digimon.
+- Mouse: clicar uma vez com o botão principal.
+- Touchscreen: tocar uma vez na tela.
 
-A hitbox deve acompanhar o Digimon durante todo o movimento. A interação não deve depender de acertar pixels visíveis do sprite; seu tamanho é configurável e pode ser ligeiramente maior que a arte para manter a captura utilizável em telas pequenas.
+A arena registra cliques/toques dentro e fora da hitbox. A hitbox acompanha o Digimon durante todo o movimento e pode ser ligeiramente maior que a arte para manter a captura utilizável em telas pequenas.
 
-## 5. Tempo limite
+## 5. Risco de fuga
 
-Cada Digimon possui seu próprio tempo máximo para completar a captura.
+O risco de fuga aumenta progressivamente a cada clique/toque fora da hitbox.
 
-- O cronômetro começa quando o minigame é iniciado.
-- O tempo restante deve ficar visível durante o minigame.
-- Se a barra atingir 100% antes do fim do tempo, a captura é bem-sucedida.
-- Se o tempo chegar a zero antes da conclusão, a tentativa falha.
+- O primeiro erro utiliza o incremento configurado pela espécie.
+- Cada erro subsequente soma novamente esse incremento à chance do próximo erro.
+- A chance é limitada a 100%.
+- Após cada erro, é realizado um sorteio com a chance acumulada daquele erro.
+- Se o sorteio falhar, a tentativa continua, mas o próximo erro terá uma chance maior.
+- Ao atingir 100%, a fuga é garantida.
+- A interface informa o total de erros e a chance aplicada ao próximo erro.
 
-O limite é definido por espécie, permitindo que Digimons mais simples tenham janelas maiores e Digimons mais difíceis tenham janelas menores.
+Exemplo de Dorimon com incremento de 10 pontos percentuais: 10%, 20%, 30%... até 100% no décimo erro. O Digimon pode fugir antes, caso um dos sorteios anteriores seja bem-sucedido.
 
-**Regra recomendada:** o cronômetro continua avançando mesmo quando o jogador não está pressionando o Digimon. O limite representa o tempo total disponível para concluir o encontro, não apenas o tempo de interação válida.
+O jogador pode desistir a qualquer momento pelo ícone de fechar no cabeçalho. Desistir encerra a tentativa e retorna ao mapa sem registrar fuga ou captura.
 
 ## 6. Movimentação do Digimon
 
@@ -176,16 +186,16 @@ As características de captura devem ficar em dados/configuração, não espalha
 
 | Propriedade | Descrição |
 | --- | --- |
-| `capture_rate` | Taxa de preenchimento da barra, em pontos percentuais por segundo de interação válida. |
-| `capture_time_limit` | Tempo máximo para concluir a captura, em segundos. |
-| `movement_pattern` | Padrão: `stationary`, `horizontal`, `vertical`, `diagonal`, `mixed`, `chaotic` ou `unpredictable`. |
-| `movement_speed` | Percentual da menor dimensão de percurso útil percorrida por segundo. |
-| `movement_speed_range` | Faixa mínima/máxima desse percentual, usada pelos padrões dinâmicos. |
-| `movement_frequency` | Intervalo, em segundos, entre mudanças de direção ou destino nos padrões dinâmicos. |
-| `movement_pause_duration` | Faixa mínima/máxima da duração das pausas, em segundos, nos padrões dinâmicos. |
-| `hitbox_size` | Dimensões da área interativa em pixels CSS. |
+| `clicksRequired` | Quantidade de acertos necessários para concluir a captura. Deve ser um inteiro positivo. |
+| `missEscapeChanceIncrease` | Incremento da chance de fuga por erro, entre 0 e 1. A chance aplicada em cada erro é o total de erros acumulados multiplicado pelo incremento, limitada a 100%. |
+| `movementPattern` | Padrão: `stationary`, `horizontal`, `vertical`, `diagonal`, `mixed`, `chaotic` ou `unpredictable`. |
+| `movementSpeed` | Percentual da menor dimensão de percurso útil percorrida por segundo. |
+| `movementSpeedRange` | Faixa mínima/máxima desse percentual, usada pelos padrões dinâmicos. |
+| `movementFrequency` | Intervalo, em segundos, entre mudanças de direção ou destino nos padrões dinâmicos. |
+| `movementPauseDuration` | Faixa mínima/máxima da duração das pausas, em segundos, nos padrões dinâmicos. |
+| `hitboxWidth` / `hitboxHeight` | Dimensões da área interativa em pixels CSS. |
 
-Parâmetros que não se aplicam ao padrão escolhido podem ser omitidos ou ignorados.
+Todos os parâmetros de captura são independentes por espécie. Não existe cronômetro ou limite de tempo para a tentativa.
 
 ### 7.1 Perfis ilustrativos
 
@@ -198,22 +208,22 @@ A primeira espécie configurada para validar o ciclo é **Dorimon**:
 | Propriedade | Valor inicial |
 | --- | ---: |
 | CP | 10 |
-| Taxa de captura | 18 pontos percentuais por segundo |
-| Tempo limite | 30 segundos |
+| Acertos necessários | 5 cliques corretos |
+| Incremento da chance de fuga por erro | 10 pontos percentuais |
 | Padrão de movimento | Estacionário |
 | Hitbox | 164 × 164 px |
 
-Com interação contínua, a barra de Dorimon leva aproximadamente 5,6 segundos para completar. Esse é apenas um valor de protótipo, não um balanceamento final.
+Dorimon exige 5 cliques corretos para completar a barra. Cada erro aumenta em 10 pontos percentuais a chance aplicada ao erro seguinte: 10% no primeiro, 20% no segundo e assim por diante, até 100% no décimo erro.
 
 A implementação suporta os padrões estacionário, horizontal, vertical, diagonal, misto, caótico e imprevisível. Cada espécie pode combinar seu padrão com velocidade, faixa de variação, frequência de mudança e pausas próprias.
 
-| Digimon | Padrão | Taxa de captura | Tempo limite | Comportamento |
-| --- | --- | ---: | ---: | --- |
-| Botamon | Estacionário | Alta | Longo | Permanece parado. |
-| Koromon | Horizontal | Alta | Longo | Deslocamento lateral lento. |
-| Agumon | Diagonal | Média | Médio | Deslocamento constante em diagonal. |
-| Gabumon | Misto | Média | Médio | Alterna eixos e faz pausas curtas. |
-| Devimon | Caótico | Baixa | Curto | Mudanças frequentes de direção e velocidade. |
+| Digimon | Padrão | Acertos necessários | Comportamento |
+| --- | --- | ---: | --- |
+| Botamon | Estacionário | 3 | Permanece parado. |
+| Koromon | Horizontal | 4 | Deslocamento lateral lento. |
+| Agumon | Diagonal | 5 | Deslocamento constante em diagonal. |
+| Gabumon | Misto | 6 | Alterna eixos e faz pausas curtas. |
+| Devimon | Caótico | 8 | Mudanças frequentes de direção e velocidade. |
 
 Os valores definitivos devem ser ajustados por testes de jogabilidade.
 
@@ -223,17 +233,17 @@ A dificuldade não deve ser determinada por um único atributo.
 
 Ela resulta da combinação de:
 
-1. **Taxa de captura:** quanto tempo de interação válida é necessário para preencher a barra.
-2. **Movimentação:** o esforço necessário para manter o ponteiro sobre a hitbox.
-3. **Tempo limite:** a janela total disponível para completar a barra.
+1. **Quantidade de acertos:** quantos cliques corretos são necessários para preencher a barra.
+2. **Movimentação:** o esforço necessário para acertar a hitbox enquanto o Digimon se move.
+3. **Risco de fuga:** chance acumulada a cada erro.
 
-Esses fatores devem ser independentes. Por exemplo, um Digimon pode se movimentar rapidamente, mas ter uma taxa de captura alta; outro pode permanecer parado, mas exigir mais tempo de interação.
+Esses fatores devem ser independentes. Um Digimon pode exigir muitos acertos, mas se movimentar pouco; outro pode exigir poucos acertos, mas ter movimentação difícil e incremento de risco mais alto.
 
 O CP é exibido na interface, mas não deve determinar automaticamente a dificuldade sem uma regra de balanceamento específica.
 
 ## 8. Resultado de sucesso
 
-Quando a barra atingir 100% antes do fim do tempo:
+Quando a barra atingir 100%:
 
 1. A captura é marcada como bem-sucedida.
 2. Um brilho/flash branco é exibido na tela.
@@ -291,9 +301,9 @@ A persistência é local ao navegador e não representa sincronização com serv
 
 ## 9. Resultado de falha
 
-A tentativa falha quando o cronômetro chega a zero antes de a barra atingir 100%.
+A tentativa falha quando um erro dispara a chance progressiva de fuga.
 
-O resultado funcional definido nesta etapa é que o jogador não adquire o Digimon naquela tentativa.
+O jogador não adquire o Digimon naquela tentativa.
 
 Comportamento definido para a primeira versão:
 
@@ -304,7 +314,7 @@ Comportamento definido para a primeira versão:
 - O encontro permanece disponível no mapa, permitindo uma nova tentativa.
 - Não há penalidade adicional além de perder a tentativa atual.
 
-Não há consumo de itens nem alteração dos dados do encontro por causa de uma falha.
+A desistência voluntária não exibe a mensagem de fuga: o ícone de fechar retorna diretamente ao mapa.
 
 ## 10. Estrutura lógica sugerida
 
@@ -319,12 +329,13 @@ Responsável pela entidade encontrada, pela seleção do Digimon e pela disponib
 Responsável por:
 
 - Exibir nome e CP.
-- Controlar o cronômetro.
 - Atualizar o padrão de movimento.
 - Manter a hitbox sincronizada com o Digimon.
-- Detectar a interação por mouse e toque.
-- Atualizar a barra de progresso.
-- Determinar sucesso ou falha.
+- Detectar cliques e toques individuais dentro ou fora da hitbox.
+- Contabilizar acertos e atualizar a barra de progresso.
+- Aumentar a chance de fuga a cada erro.
+- Determinar sucesso ou fuga.
+- Permitir desistir e retornar ao mapa.
 
 ### Configuração de captura
 
@@ -341,29 +352,30 @@ O minigame não deve gerenciar diretamente regras futuras de batalha, composiç�
 | Estado | Descrição |
 | --- | --- |
 | `INTRO` | Tela de captura aberta e dados do Digimon apresentados. |
-| `ACTIVE` | Movimento, cronômetro, hitbox e interação habilitados. |
+| `ACTIVE` | Movimento, hitbox e interação habilitados. |
 | `SUCCESS` | Barra completa; executar flash e transição de sucesso. |
-| `FAILED` | Tempo esgotado antes da conclusão. |
+| `FAILED` | Um erro disparou a chance progressiva de fuga. |
 
-A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execução do minigame: depois do resultado, a barra e o cronômetro não podem continuar sendo atualizados.
+A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execução do minigame: depois do resultado, a barra e os contadores de acerto/erro não podem continuar sendo atualizados.
 
 ## 12. Critérios de aceite
 
 - [ ] Selecionar um Digimon no mapa abre a tela de captura correspondente.
 - [ ] A entrada na tela de captura usa a mesma transição de fade da abertura do mapa.
 - [ ] Retornar da captura (por fuga ou sucesso) usa a mesma transição de fade antes de mostrar o mapa.
-- [ ] A tela apresenta nome e CP agrupados à esquerda, tempo à direita e o título **CAPTURE PROGRESS** acima da barra.
-- [ ] Mouse e touchscreen conseguem iniciar e manter a interação.
-- [ ] A barra só progride com o ponteiro/toque pressionado dentro da hitbox.
-- [ ] A hitbox acompanha o Digimon durante o movimento.
-- [ ] Soltar ou sair da hitbox interrompe o progresso.
-- [ ] O progresso pode ser retomado sem reiniciar a barra, conforme a regra proposta.
-- [ ] O cronômetro usa o limite definido para a espécie.
-- [ ] O cronômetro continua avançando durante toda a tentativa.
-- [ ] A tentativa falha quando o tempo acaba antes de a barra completar.
-- [ ] O resultado de fuga entra em crossfade enquanto o Digimon desaparece, sem aparecer abruptamente.
-- [ ] A mensagem de fuga e o botão **RETURN TO MAP** permanecem agrupados no centro, sem distribuição excessiva pelo espaço vertical.
-- [ ] A tentativa tem sucesso quando a barra chega a 100% antes do limite.
+- [ ] O nome do Digimon e o CP ficam centralizados no cabeçalho, com o ícone de desistência alinhado à esquerda.
+- [ ] O título **CAPTURE PROGRESS** aparece acima da barra.
+- [ ] Mouse e touchscreen registram cliques/toques individuais.
+- [ ] Cada clique/toque dentro da hitbox conta exatamente um acerto.
+- [ ] Manter o botão pressionado não gera acertos adicionais.
+- [ ] A barra avança proporcionalmente à quantidade de acertos exigida para a espécie.
+- [ ] A interface exibe a quantidade de acertos realizados e necessários.
+- [ ] Cada clique/toque fora da hitbox aumenta o risco aplicado ao próximo erro.
+- [ ] A chance de fuga aumenta progressivamente e chega a 100% conforme o incremento configurado.
+- [ ] Um erro que não provoca fuga mantém o progresso atual.
+- [ ] A interface exibe a quantidade de erros e a chance que será aplicada ao próximo erro.
+- [ ] Não existe cronômetro nem limite de tempo para a captura.
+- [ ] Um botão de ícone à esquerda do nome permite desistir e retornar ao mapa sem registrar fuga.
 - [ ] O padrão estacionário mantém o Digimon parado.
 - [ ] O padrão horizontal percorre o eixo X e reflete nas bordas laterais.
 - [ ] O padrão vertical percorre o eixo Y e reflete nas bordas superior e inferior.

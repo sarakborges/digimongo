@@ -1,4 +1,5 @@
 import { useEffect, useRef, type FC } from 'react'
+import { FiX } from 'react-icons/fi'
 
 import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
 
@@ -27,7 +28,8 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     targetRef,
     progress,
     successfulClicks,
-    timeRemaining,
+    missedClicks,
+    escapeChance,
     status,
     handleArenaPointerDown
   } = useCaptureMinigame(species.capture)
@@ -42,22 +44,25 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     onSuccess(encounter)
   }, [encounter, onSuccess, status])
 
-  const formattedTime = Math.ceil(timeRemaining).toString().padStart(2, '0')
-
   return (
     <section
       className={`capture-screen capture-screen-${status}`}
       aria-label={`Capture ${encounter.name}`}
     >
       <header className="capture-screen-header">
+        <Button
+          type="button"
+          className="capture-screen-abandon"
+          aria-label="Abandon capture and return to map"
+          title="Abandon capture"
+          onClick={onExit}
+        >
+          <FiX aria-hidden="true" />
+        </Button>
+
         <div className="capture-screen-identity">
           <h1 className="capture-screen-name">{encounter.name}</h1>
           <span className="capture-screen-cp">(CP {encounter.cp})</span>
-        </div>
-
-        <div className="capture-screen-timer">
-          <span>TIME LEFT</span>
-          <strong>{formattedTime}s</strong>
         </div>
       </header>
 
@@ -67,6 +72,11 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           <span className="capture-screen-click-count">
             {successfulClicks} / {species.capture.clicksRequired} CLICKS
           </span>
+        </div>
+
+        <div className="capture-screen-risk">
+          <span>MISSES {missedClicks}</span>
+          <span>ESCAPE RISK {Math.round(escapeChance * 100)}%</span>
         </div>
 
         <div

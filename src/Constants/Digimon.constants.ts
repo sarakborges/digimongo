@@ -7,8 +7,7 @@ export const DORIMON_SPECIES: DigimonSpecies = {
   baseCp: 10,
   capture: {
     clicksRequired: 5,
-    missEscapeChance: 0.1,
-    timeLimit: 30,
+    missEscapeChanceIncrease: 0.1,
     movementPattern: 'stationary',
     movementSpeed: 0,
     hitboxWidth: 164,

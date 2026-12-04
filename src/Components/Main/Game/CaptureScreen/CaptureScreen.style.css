@@ -30,18 +30,23 @@
 }
 
 .capture-screen-header {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
+  gap: 8px;
+  min-height: 40px;
 }
 
 .capture-screen-identity {
   display: flex;
+  grid-column: 2;
   align-items: baseline;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
   min-width: 0;
+  text-align: center;
 }
 
 .capture-screen-name {
@@ -53,33 +58,43 @@
   text-shadow: 0 0 18px rgb(54 220 233 / 24%);
 }
 
+.capture-screen-abandon {
+  display: grid;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  place-items: center;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 1px solid rgb(169 189 213 / 35%);
+  border-radius: 50%;
+  color: #f4f7fb;
+  background: rgb(255 255 255 / 6%);
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.capture-screen-abandon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.capture-screen-abandon:hover {
+  border-color: rgb(255 255 255 / 65%);
+  background: rgb(255 255 255 / 14%);
+}
+
+.capture-screen-abandon:focus-visible {
+  outline: 2px solid #ffe34a;
+  outline-offset: 3px;
+}
+
 .capture-screen-cp {
   color: rgb(255 255 255 / 82%);
   font-size: clamp(18px, 5vw, 25px);
   font-weight: 550;
   white-space: nowrap;
-}
-
-.capture-screen-timer {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: baseline;
-  justify-content: flex-end;
-  gap: 8px;
-  white-space: nowrap;
-}
-
-.capture-screen-timer span {
-  color: #a9bdd5;
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 0.12em;
-}
-
-.capture-screen-timer strong {
-  color: #ffe34a;
-  font-size: 20px;
-  font-variant-numeric: tabular-nums;
 }
 
 .capture-screen-status {
@@ -108,6 +123,17 @@
   color: #e4faff;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.capture-screen-risk {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  color: #a9bdd5;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
 }
 
 .capture-screen-progress {
@@ -290,7 +316,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .capture-screen-progress-value {
+  .capture-screen-progress-value,
+  .capture-screen-abandon {
     transition-duration: 0.01ms;
   }
 
