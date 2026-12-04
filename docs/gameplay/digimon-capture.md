@@ -101,7 +101,7 @@ A terminologia da interface deve ser consistente: a mecânica é chamada de **ca
 
 - O progresso vai de 0% a 100%.
 - Cada clique/toque correto acrescenta um acerto.
-- A barra representa a proporção de cliques corretos em relação ao total configurado para a espécie, sem exibir contagem de cliques/acertos.
+- A barra representa a proporção de cliques corretos em relação ao total configurado para a espécie, sem exibir contagem de cliques/acertos. O preenchimento deve animar explicitamente a cada acerto.
 - Ao atingir a quantidade necessária, a captura é concluída imediatamente.
 
 ### 4.3 Controles
@@ -367,7 +367,9 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] O nome do Digimon e o CP ficam centralizados no cabeçalho, com o ícone de desistência alinhado à esquerda.
 - [ ] A arena aparece acima da barra de progresso e das duas linhas de dica.
 - [ ] O preenchimento da barra é animado de forma perceptível após cada acerto.
-- [ ] Há mais espaçamento vertical entre o cabeçalho, a arena e o bloco de progresso/dicas, com padding maior no topo e na base.
+- [ ] O espaço entre o cabeçalho e a arena é menor que o espaço entre a arena e o bloco de progresso/dicas.
+- [ ] O padding inferior é de pelo menos 84 px, respeitando também a safe area.
+- [ ] O botão de desistência permanece ancorado na posição original do canto superior esquerdo da tela, independente do posicionamento do nome.
 - [ ] Mouse e touchscreen registram cliques/toques individuais.
 - [ ] Cada clique/toque dentro da hitbox conta exatamente um acerto.
 - [ ] Manter o botão pressionado não gera acertos adicionais.
@@ -379,7 +381,8 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] A interface não exibe contagem de erros nem indicador ou percentual de risco de fuga.
 - [ ] A dica apresenta uma segunda linha avisando que erros podem ocasionar fuga.
 - [ ] Cliques/toques válidos respeitam um intervalo mínimo de 400 ms; entradas antecipadas são ignoradas sem contar como erro.
-- [ ] Cada acerto provoca um flash breve em ciano; cada erro provoca um flash breve em vermelho.
+- [ ] Cada acerto provoca um flash ciano visível; cada erro provoca um flash vermelho visível.
+- [ ] A tela de sucesso só substitui a captura depois que o flash e a animação da barra terminarem.
 - [ ] O ícone de desistência representa um personagem fugindo, permanece no canto superior esquerdo e usa posicionamento absoluto.
 - [ ] Quando o Digimon foge, ele executa a animação de saída antes da tela de resultado surgir com fade.
 - [ ] Não existe cronômetro nem limite de tempo para a captura.

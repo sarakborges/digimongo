@@ -23,6 +23,8 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   onExit
 }) => {
   const successHandledRef = useRef(false)
+  const progressFillRef = useRef<HTMLDivElement | null>(null)
+  const feedbackRef = useRef<HTMLDivElement | null>(null)
   const [failureTransitionComplete, setFailureTransitionComplete] =
     useState(false)
   const {
@@ -35,6 +37,79 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   } = useCaptureMinigame(species.capture)
 
   useEffect(() => {
+    const progressFill = progressFillRef.current
+
+    if (!progressFill) {
+      return
+    }
+
+    const nextProgress = progress / 100
+    const previousProgress = Number(progressFill.dataset.progress ?? 0)
+
+    if (nextProgress === previousProgress) {
+      return
+    }
+
+    progressFill.dataset.progress = String(nextProgress)
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      progressFill.style.transform = `scaleX(${nextProgress})`
+      return
+    }
+
+    const animation = progressFill.animate(
+      [
+        { transform: `scaleX(${previousProgress})` },
+        { transform: `scaleX(${nextProgress})` }
+      ],
+      {
+        duration: 360,
+        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        fill: 'forwards'
+      }
+    )
+
+    animation.onfinish = () => {
+      progressFill.style.transform = `scaleX(${nextProgress})`
+      animation.cancel()
+    }
+
+    return () => {
+      animation.cancel()
+    }
+  }, [progress])
+
+  useEffect(() => {
+    const feedbackElement = feedbackRef.current
+
+    if (!feedback || !feedbackElement) {
+      return
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+
+    const animation = feedbackElement.animate(
+      [
+        { opacity: 0 },
+        { opacity: 1, offset: 0.18 },
+        { opacity: 1, offset: 0.42 },
+        { opacity: 0 }
+      ],
+      {
+        duration: 320,
+        easing: 'ease-out',
+        fill: 'forwards'
+      }
+    )
+
+    return () => {
+      animation.cancel()
+    }
+  }, [feedback])
+
+  useEffect(() => {
     if (status !== 'success' || successHandledRef.current) {
       return
     }
@@ -43,7 +118,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
 
     const timeout = window.setTimeout(() => {
       onSuccess(encounter)
-    }, 360)
+    }, 850)
 
     return () => window.clearTimeout(timeout)
   }, [encounter, onSuccess, status])
@@ -72,6 +147,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
 
       {feedback && (
         <div
+          ref={feedbackRef}
           key={feedback.id}
           className={`capture-screen-feedback capture-screen-feedback-${feedback.type}`}
           aria-hidden="true"
@@ -117,8 +193,9 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           aria-valuenow={Math.round(progress)}
         >
           <div
+            ref={progressFillRef}
             className="capture-screen-progress-value"
-            style={{ transform: `scaleX(${progress / 100})` }}
+            data-progress="0"
           />
         </div>
 
