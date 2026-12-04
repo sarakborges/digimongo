@@ -57,22 +57,16 @@
   background: #fff;
   opacity: 1;
   pointer-events: none;
-  animation: game-capture-flash 680ms ease-out forwards;
+  animation: game-capture-flash 760ms ease-out forwards;
 }
 
 @keyframes game-capture-flash {
   0%,
-  32% {
+  34% {
     opacity: 1;
   }
 
   100% {
     opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .game-capture-transition {
-    animation-duration: 0.01ms;
   }
 }

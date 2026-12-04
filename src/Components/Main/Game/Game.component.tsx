@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { CapturedDigimon, DigimonEncounter } from '../../../Types'
 
@@ -27,12 +27,11 @@ export function Game() {
     useState<DigimonEncounter | null>(null)
   const [lastCapturedDigimon, setLastCapturedDigimon] =
     useState<CapturedDigimon | null>(null)
-  const [capturePersisted, setCapturePersisted] = useState(true)
   const [captureTransitionVisible, setCaptureTransitionVisible] =
     useState(false)
 
   const { profile, saveProfile } = usePlayerProfile()
-  const { collection, addDigimon } = usePlayerCollection()
+  const { addDigimon } = usePlayerCollection()
   const { position, setPosition, positionRef, error, retryLocation } =
     usePlayerLocation(profile !== null)
 
@@ -69,12 +68,23 @@ export function Game() {
 
       removeEncounter(encounter.id)
       setLastCapturedDigimon(result.digimon)
-      setCapturePersisted(result.persisted)
       setSelectedEncounter(null)
       setCaptureTransitionVisible(true)
     },
     [addDigimon, removeEncounter]
   )
+
+  useEffect(() => {
+    if (!captureTransitionVisible) {
+      return
+    }
+
+    const timeout = window.setTimeout(() => {
+      setCaptureTransitionVisible(false)
+    }, 760)
+
+    return () => window.clearTimeout(timeout)
+  }, [captureTransitionVisible])
 
   const handleCaptureExit = useCallback(() => {
     setSelectedEncounter(null)
@@ -137,18 +147,12 @@ export function Game() {
             <CaptureSuccessScreen
               digimon={lastCapturedDigimon}
               species={capturedSpecies}
-              collectionCount={collection.length}
-              persisted={capturePersisted}
               onReturnToMap={handleSuccessReturn}
             />
           )}
 
           {captureTransitionVisible && (
-            <div
-              className="game-capture-transition"
-              aria-hidden="true"
-              onAnimationEnd={() => setCaptureTransitionVisible(false)}
-            />
+            <div className="game-capture-transition" aria-hidden="true" />
           )}
         </>
       )}

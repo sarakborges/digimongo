@@ -37,14 +37,6 @@
   animation: capture-success-enter 320ms ease-out both;
 }
 
-.capture-success-screen-eyebrow {
-  margin: 0;
-  color: #74dce9;
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 0.2em;
-}
-
 .capture-success-screen-visual {
   position: relative;
   display: grid;
@@ -127,15 +119,8 @@
 
 .capture-success-screen-cp span {
   color: #b7c8de;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-}
-
-.capture-success-screen-collection {
-  margin: 0 0 8px;
-  color: #b8c7dc;
-  font-size: 12px;
-  line-height: 1.45;
+  font-size: inherit;
+  letter-spacing: 0.08em;
 }
 
 .capture-success-screen-button {

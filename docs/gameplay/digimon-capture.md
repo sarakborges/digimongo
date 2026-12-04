@@ -379,7 +379,7 @@ Esses sistemas devem poder evoluir sem exigir a substituição da mecânica bás
 - Os encontros do mapa ainda são gerados localmente como tokens de teste e não possuem persistência global.
 - Ao recarregar o jogo, os encontros de teste são regenerados; portanto, um encontro já capturado pode ser representado novamente em outra sessão.
 - A coleção do jogador é persistida localmente, mas não há conta remota ou sincronização entre dispositivos.
-- A interface de coleção ainda não foi implementada; a confirmação mostra a contagem atual de Digimons adquiridos.
+- A interface de coleção ainda não foi implementada; a tela de sucesso identifica o Digimon capturado, sem exibir contagem ou mensagem adicional de coleção.
 
 ## 15. Fora do escopo desta versão
 

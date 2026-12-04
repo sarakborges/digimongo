@@ -9,16 +9,12 @@ import './CaptureSuccessScreen.style.css'
 type CaptureSuccessScreenProps = {
   digimon: CapturedDigimon
   species: DigimonSpecies
-  collectionCount: number
-  persisted: boolean
   onReturnToMap: () => void
 }
 
 export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   digimon,
   species,
-  collectionCount,
-  persisted,
   onReturnToMap
 }) => (
   <section
@@ -28,8 +24,6 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
     aria-labelledby="capture-success-screen-title"
   >
     <div className="capture-success-screen-content">
-      <p className="capture-success-screen-eyebrow">CAPTURE COMPLETE</p>
-
       <div className="capture-success-screen-visual">
         <div className="capture-success-screen-orbit" aria-hidden="true" />
         <img src={species.image} alt={species.name} draggable={false} />
@@ -47,12 +41,6 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
       <p className="capture-success-screen-cp">
         <span>CP</span>
         {digimon.cp}
-      </p>
-
-      <p className="capture-success-screen-collection">
-        {persisted
-          ? `Added to your collection · ${collectionCount}`
-          : 'Added for this session only'}
       </p>
 
       <Button
