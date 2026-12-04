@@ -74,11 +74,6 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           </span>
         </div>
 
-        <div className="capture-screen-risk">
-          <span>MISSES {missedClicks}</span>
-          <span>ESCAPE RISK {Math.round(escapeChance * 100)}%</span>
-        </div>
-
         <div
           className="capture-screen-progress"
           role="progressbar"
