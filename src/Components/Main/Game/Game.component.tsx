@@ -120,68 +120,70 @@ export function Game() {
 
   return (
     <main className="game">
-      {profile && position && (
-        <div
-          ref={mapContainerRef}
-          className={`game-map ${mapReady ? 'game-map-visible' : ''}`}
-          aria-label="Mapa da região do jogador"
-        />
-      )}
-
-      <div className="game-canvas">
-        {!profile ? (
-          <Onboarding onProfileCreated={saveProfile} />
-        ) : (
-          <>
-            {mapReady && !selectedEncounter && !lastCapturedDigimon && (
-              <Joystick
-                onInputChange={(input) => {
-                  joystickInputRef.current = input
-                }}
-              />
-            )}
-
-            {mapReady && <MapAttribution />}
-
-            {!loadingFinished && (
-              <LoadingScreen
-                error={error}
-                mapReady={mapReady}
-                onRetry={retryLocation}
-                onFinished={() => setLoadingFinished(true)}
-              />
-            )}
-
-            {selectedEncounter && selectedSpecies && (
-              <CaptureScreen
-                encounter={selectedEncounter}
-                species={selectedSpecies}
-                onSuccess={handleCaptureSuccess}
-                onExit={handleCaptureExit}
-              />
-            )}
-
-            {lastCapturedDigimon && capturedSpecies && (
-              <CaptureSuccessScreen
-                digimon={lastCapturedDigimon}
-                species={capturedSpecies}
-                onReturnToMap={handleSuccessReturn}
-              />
-            )}
-
-            {captureTransitionVisible && (
-              <div className="game-capture-transition" aria-hidden="true" />
-            )}
-
-            {screenTransitionVisible && (
-              <div
-                className="game-screen-transition"
-                aria-hidden="true"
-                onAnimationEnd={() => setScreenTransitionVisible(false)}
-              />
-            )}
-          </>
+      <div className="game-stage">
+        {profile && position && (
+          <div
+            ref={mapContainerRef}
+            className={`game-map ${mapReady ? 'game-map-visible' : ''}`}
+            aria-label="Mapa da região do jogador"
+          />
         )}
+
+        <div className="game-canvas">
+          {!profile ? (
+            <Onboarding onProfileCreated={saveProfile} />
+          ) : (
+            <>
+              {mapReady && !selectedEncounter && !lastCapturedDigimon && (
+                <Joystick
+                  onInputChange={(input) => {
+                    joystickInputRef.current = input
+                  }}
+                />
+              )}
+
+              {mapReady && <MapAttribution />}
+
+              {!loadingFinished && (
+                <LoadingScreen
+                  error={error}
+                  mapReady={mapReady}
+                  onRetry={retryLocation}
+                  onFinished={() => setLoadingFinished(true)}
+                />
+              )}
+
+              {selectedEncounter && selectedSpecies && (
+                <CaptureScreen
+                  encounter={selectedEncounter}
+                  species={selectedSpecies}
+                  onSuccess={handleCaptureSuccess}
+                  onExit={handleCaptureExit}
+                />
+              )}
+
+              {lastCapturedDigimon && capturedSpecies && (
+                <CaptureSuccessScreen
+                  digimon={lastCapturedDigimon}
+                  species={capturedSpecies}
+                  onReturnToMap={handleSuccessReturn}
+                />
+              )}
+
+              {captureTransitionVisible && (
+                <div className="game-capture-transition" aria-hidden="true" />
+              )}
+
+              {screenTransitionVisible && (
+                <div
+                  className="game-screen-transition"
+                  aria-hidden="true"
+                  onAnimationEnd={() => setScreenTransitionVisible(false)}
+                />
+              )}
+            </>
+          )}
+        </div>
       </div>
     </main>
   )

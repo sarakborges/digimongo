@@ -1,8 +1,22 @@
 .game {
   position: fixed;
   inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
   width: 100dvw;
   height: 100dvh;
+  overflow: hidden;
+  background: #050817;
+}
+
+.game-stage {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  width: 360px;
+  height: min(640px, 100dvh);
   overflow: hidden;
   background: #050817;
 }
@@ -30,7 +44,7 @@
   overflow: hidden;
   background: transparent;
   transform: translate(-50%, -50%)
-    scale(min(tan(atan2(100dvw, 360px)), tan(atan2(100dvh, 640px))));
+    scale(min(1, tan(atan2(100dvh, 640px))));
   transform-origin: center;
   pointer-events: none;
 }
@@ -46,6 +60,24 @@
 
 .maplibregl-canvas {
   outline: none;
+}
+
+@media (max-width: 767px) {
+  .game {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game-stage {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100dvw;
+    height: 100dvh;
+  }
+
+  .game-canvas {
+    transform: translate(-50%, -50%)
+      scale(min(tan(atan2(100dvw, 360px)), tan(atan2(100dvh, 640px))));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
