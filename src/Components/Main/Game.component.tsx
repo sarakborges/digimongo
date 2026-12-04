@@ -3,8 +3,8 @@ import { useCallback, useRef, useState } from 'react'
 import type { CapturedDigimon, DigimonEncounter } from '../../Types'
 
 import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
-import { useGameMap, usePlayerMapPosition } from '../../Helpers/Systems/Map'
 import { usePlayerCollection } from '../../Helpers/Systems/Collection'
+import { useGameMap, usePlayerMapPosition } from '../../Helpers/Systems/Map'
 import { usePlayerLocation, usePlayerMovement } from '../../Helpers/Systems/Player'
 import { usePlayerProfile } from '../../Helpers/Systems/Profile'
 import { useSpawnTokens } from '../../Helpers/Systems/Spawns'
@@ -50,7 +50,13 @@ export function Game() {
     tokensRef
   })
 
-  usePlayerMovement({ mapRef, mapReady, positionRef, setPosition, joystickInputRef })
+  usePlayerMovement({
+    mapRef,
+    mapReady,
+    positionRef,
+    setPosition,
+    joystickInputRef
+  })
   usePlayerMapPosition({ position, mapRef, mapReady })
 
   const handleCaptureSuccess = useCallback(

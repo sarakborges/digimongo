@@ -172,17 +172,33 @@ As características de captura devem ficar em dados/configuração, não espalha
 | `capture_rate` | Taxa de preenchimento da barra, em pontos percentuais por segundo de interação válida. |
 | `capture_time_limit` | Tempo máximo para concluir a captura, em segundos. |
 | `movement_pattern` | Padrão: `stationary`, `linear` ou `irregular`. |
-| `movement_speed` | Velocidade de deslocamento horizontal. |
-| `movement_speed_range` | Faixa mínima/máxima de velocidade, quando o padrão for irregular. |
-| `movement_frequency` | Frequência de alteração de velocidade ou comportamento no padrão irregular. |
-| `movement_pause_duration` | Duração ou faixa de duração das pausas no padrão irregular. |
-| `hitbox_size` | Dimensões da área interativa em torno do Digimon. |
+| `movement_speed` | Percentual da largura útil do percurso percorrido por segundo. |
+| `movement_speed_range` | Faixa mínima/máxima desse percentual, quando o padrão for irregular. |
+| `movement_frequency` | Intervalo, em segundos, entre decisões de comportamento no padrão irregular. |
+| `movement_pause_duration` | Faixa mínima/máxima da duração das pausas, em segundos. |
+| `hitbox_size` | Dimensões da área interativa em pixels CSS. |
 
 Parâmetros que não se aplicam ao padrão escolhido podem ser omitidos ou ignorados.
 
 ### 7.1 Perfis ilustrativos
 
 A tabela abaixo exemplifica como os parâmetros podem produzir dificuldades diferentes. Os valores são provisórios e não representam balanceamento definitivo.
+
+### 7.2 Configuração implementada no protótipo
+
+A primeira espécie configurada para validar o ciclo é **Dorimon**:
+
+| Propriedade | Valor inicial |
+| --- | ---: |
+| CP | 10 |
+| Taxa de captura | 18 pontos percentuais por segundo |
+| Tempo limite | 30 segundos |
+| Padrão de movimento | Estacionário |
+| Hitbox | 164 × 164 px |
+
+Com interação contínua, a barra de Dorimon leva aproximadamente 5,6 segundos para completar. Esse é apenas um valor de protótipo, não um balanceamento final.
+
+A implementação já suporta os padrões estacionário, linear e irregular; a inclusão de outras espécies e seus parâmetros depende dos respectivos dados e assets.
 
 | Digimon | Padrão | Taxa de captura | Tempo limite | Comportamento |
 | --- | --- | ---: | ---: | --- |
@@ -194,7 +210,7 @@ A tabela abaixo exemplifica como os parâmetros podem produzir dificuldades dife
 
 Os valores definitivos devem ser ajustados por testes de jogabilidade.
 
-### 7.2 Dificuldade como combinação de fatores
+### 7.3 Dificuldade como combinação de fatores
 
 A dificuldade não deve ser determinada por um único atributo.
 
@@ -231,9 +247,38 @@ A redação final pode ser refinada, mas a confirmação deve comunicar claramen
 
 ### Aquisição
 
-A captura bem-sucedida deve criar ou registrar uma instância pertencente ao jogador na coleção.
+A captura bem-sucedida cria uma instância pertencente ao jogador na coleção.
 
-No mínimo, a instância deve preservar a espécie e o CP apresentados no encontro. A estrutura deve permitir adicionar outros atributos individuais futuramente.
+A instância preserva, no mínimo:
+- Identificador único da instância.
+- Identificador da espécie.
+- Nome apresentado no encontro.
+- CP apresentado no encontro.
+- Data/hora da aquisição.
+
+A estrutura deve permitir adicionar outros atributos individuais futuramente.
+
+### Persistência local da coleção
+
+A coleção é salva separadamente do perfil, usando a chave `digimongo_collection` no `localStorage`. O valor é um array JSON de instâncias adquiridas.
+
+Exemplo:
+
+```json
+[
+  {
+    "id": "encounter-id-1733333333333",
+    "speciesId": "dorimon",
+    "name": "Dorimon",
+    "cp": 10,
+    "capturedAt": 1733333333333
+  }
+]
+```
+
+Se o navegador não permitir a gravação, a instância continua disponível na sessão atual, mas não sobreviverá ao recarregamento. A confirmação deve informar quando a aquisição ficou salva apenas para a sessão.
+
+A persistência é local ao navegador e não representa sincronização com servidor ou entre dispositivos.
 
 ## 9. Resultado de falha
 
@@ -241,14 +286,14 @@ A tentativa falha quando o cronômetro chega a zero antes de a barra atingir 100
 
 O resultado funcional definido nesta etapa é que o jogador não adquire o Digimon naquela tentativa.
 
-Ainda precisam ser decididos:
+Comportamento definido para a primeira versão:
 
-- Qual animação ou mensagem será apresentada na falha.
-- Se o jogador poderá tentar novamente imediatamente.
-- Se o encontro continuará disponível no mapa após a falha.
-- Se haverá alguma penalidade além de perder a tentativa.
+- A tela apresenta **TIME'S UP** e informa que a sincronização foi perdida.
+- A ação **RETURN TO MAP** fecha a tentativa.
+- O encontro permanece disponível no mapa, permitindo uma nova tentativa.
+- Não há penalidade adicional além de perder a tentativa atual.
 
-Essas decisões não devem ser presumidas durante a implementação.
+Não há consumo de itens nem alteração dos dados do encontro por causa de uma falha.
 
 ## 10. Estrutura lógica sugerida
 
@@ -326,7 +371,14 @@ Em etapas futuras, o jogo poderá acrescentar:
 
 Esses sistemas devem poder evoluir sem exigir a substituição da mecânica básica de encontro e captura descrita aqui.
 
-## 14. Fora do escopo desta versão
+## 14. Limitações conhecidas do protótipo
+
+- Os encontros do mapa ainda são gerados localmente como tokens de teste e não possuem persistência global.
+- Ao recarregar o jogo, os encontros de teste são regenerados; portanto, um encontro já capturado pode ser representado novamente em outra sessão.
+- A coleção do jogador é persistida localmente, mas não há conta remota ou sincronização entre dispositivos.
+- A interface de coleção ainda não foi implementada; a confirmação mostra a contagem atual de Digimons adquiridos.
+
+## 15. Fora do escopo desta versão
 
 - Pokébolas, dispositivos consumíveis ou outros itens de captura.
 - Combate como pré-requisito para adquirir um Digimon.

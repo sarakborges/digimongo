@@ -37,8 +37,13 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 - Rótulos, nomes de ruas e ícones de pontos de interesse removidos do mapa base.
 - Interações manuais de arrastar, zoom e rotação do mapa desativadas.
 - Círculo de alcance de 50 m acompanhando a posição virtual do personagem.
-- Oito tokens de teste gerados em uma área circular de 50 m ao redor do personagem; novos lotes surgem quando restam menos de quatro tokens próximos.
-- Tokens de Digimon renderizados como símbolos do MapLibre usando a imagem original `src/dorimon.webp` em resolução nativa, com proporção 2× no MapLibre e coordenadas alinhadas à projeção do mapa.
+- Onboarding de primeiro acesso com criação local de perfil; o nome do jogador é salvo em `digimongo_profile`.
+- Carregamento da localização iniciado somente depois da existência de um perfil válido.
+- Oito encontros de teste de Dorimon gerados em uma área circular de 50 m ao redor do personagem; novos lotes surgem quando restam menos de quatro encontros próximos.
+- Encontros de Digimon renderizados como símbolos do MapLibre usando a imagem original `src/dorimon.webp` em resolução nativa.
+- Minigame de captura por pressão contínua sobre a hitbox, com barra de progresso, limite de tempo individual e suporte a mouse/toque.
+- Configuração do minigame por espécie, incluindo movimento estacionário, linear ou irregular.
+- Aquisições salvas em `digimongo_collection` no `localStorage`; os encontros de teste ainda são regenerados ao recarregar.
 - Interface adaptada para celular e desktop.
 
 ## Créditos do mapa
