@@ -1,5 +1,3 @@
-export type TestToken = {
-  id: string;
-  latitude: number;
-  longitude: number;
-};
+import type { DigimonEncounter } from './DigimonEncounter.type'
+
+export type TestToken = DigimonEncounter
