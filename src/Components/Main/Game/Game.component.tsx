@@ -134,44 +134,44 @@ export function Game() {
         ) : (
           <>
             {mapReady && !selectedEncounter && !lastCapturedDigimon && (
-            <Joystick
-              onInputChange={(input) => {
-                joystickInputRef.current = input
-              }}
-            />
-          )}
+              <Joystick
+                onInputChange={(input) => {
+                  joystickInputRef.current = input
+                }}
+              />
+            )}
 
-          {mapReady && <MapAttribution />}
+            {mapReady && <MapAttribution />}
 
-          {!loadingFinished && (
-            <LoadingScreen
-              error={error}
-              mapReady={mapReady}
-              onRetry={retryLocation}
-              onFinished={() => setLoadingFinished(true)}
-            />
-          )}
+            {!loadingFinished && (
+              <LoadingScreen
+                error={error}
+                mapReady={mapReady}
+                onRetry={retryLocation}
+                onFinished={() => setLoadingFinished(true)}
+              />
+            )}
 
-          {selectedEncounter && selectedSpecies && (
-            <CaptureScreen
-              encounter={selectedEncounter}
-              species={selectedSpecies}
-              onSuccess={handleCaptureSuccess}
-              onExit={handleCaptureExit}
-            />
-          )}
+            {selectedEncounter && selectedSpecies && (
+              <CaptureScreen
+                encounter={selectedEncounter}
+                species={selectedSpecies}
+                onSuccess={handleCaptureSuccess}
+                onExit={handleCaptureExit}
+              />
+            )}
 
-          {lastCapturedDigimon && capturedSpecies && (
-            <CaptureSuccessScreen
-              digimon={lastCapturedDigimon}
-              species={capturedSpecies}
-              onReturnToMap={handleSuccessReturn}
-            />
-          )}
+            {lastCapturedDigimon && capturedSpecies && (
+              <CaptureSuccessScreen
+                digimon={lastCapturedDigimon}
+                species={capturedSpecies}
+                onReturnToMap={handleSuccessReturn}
+              />
+            )}
 
-          {captureTransitionVisible && (
-            <div className="game-capture-transition" aria-hidden="true" />
-          )}
+            {captureTransitionVisible && (
+              <div className="game-capture-transition" aria-hidden="true" />
+            )}
 
             {screenTransitionVisible && (
               <div

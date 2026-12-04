@@ -322,19 +322,11 @@
   }
 
   .capture-screen-progress-value {
-    transition-duration: 0.01ms;
+    transition-duration: 260ms;
   }
 
   .capture-screen-progress-value::after {
     animation: none;
-  }
-
-  .capture-screen-feedback {
-    animation-duration: 180ms;
-  }
-
-  .capture-screen-progress-value {
-    transition-duration: 260ms;
   }
 
   .capture-screen-feedback {
