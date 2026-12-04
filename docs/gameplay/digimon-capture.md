@@ -7,7 +7,7 @@
 
 Definir a primeira mecânica de captura do Digimongo.
 
-A captura não utiliza Pokébolas, itens ou combate. O jogador seleciona um Digimon encontrado no mapa e participa de um minigame no qual precisa acertar uma quantidade configurada de cliques ou toques sobre a hitbox do Digimon. Cada acerto avança a barra; cada erro aumenta progressivamente o risco de fuga.
+A captura não utiliza Pokébolas, itens ou combate. O jogador seleciona um Digimon encontrado no mapa e participa de um minigame no qual precisa acertar uma quantidade configurada de cliques ou toques sobre a hitbox do Digimon. Cada acerto avança a barra; cada erro aumenta progressivamente a probabilidade interna de fuga.
 
 A mecânica deve ser simples na primeira versão, mas configurável por espécie para permitir diferenças de dificuldade sem criar um minigame exclusivo para cada Digimon.
 
@@ -78,7 +78,7 @@ O Digimon também pode fugir quando um erro dispara o risco acumulado de 100%. O
    - Nome do Digimon e CP.
    - Sprite ou representação visual do Digimon.
    - Barra de progresso e quantidade de acertos necessários.
-   - Quantidade de erros e chance atual de fuga.
+   - Uma dica em duas linhas: instrução de captura e aviso de que erros podem ocasionar fuga.
    - Ícone para desistir da captura e retornar ao mapa.
 5. O Digimon começa seu padrão de movimento conforme a configuração da espécie.
 
@@ -93,6 +93,7 @@ O jogador deve clicar ou tocar uma vez sobre o Digimon. Não é necessário mant
 - Cada erro aumenta a chance de fuga para o próximo erro.
 - Se o Digimon não fugir, o erro não altera a quantidade de acertos nem a barra de progresso.
 - Manter o ponteiro pressionado não gera acertos adicionais; cada acerto exige um novo clique ou toque.
+- Cada clique/toque válido na arena respeita um intervalo mínimo de 400 ms; entradas durante esse intervalo são ignoradas e não contam como erros.
 
 ### 4.2 Barra de progresso
 
@@ -114,7 +115,7 @@ A arena registra cliques/toques dentro e fora da hitbox. A hitbox acompanha o Di
 
 ## 5. Risco de fuga
 
-O risco de fuga aumenta progressivamente a cada clique/toque fora da hitbox.
+A probabilidade interna de fuga aumenta progressivamente a cada clique/toque fora da hitbox; esse risco não é exibido como número ou indicador na interface.
 
 - O primeiro erro utiliza o incremento configurado pela espécie.
 - Cada erro subsequente soma novamente esse incremento à chance do próximo erro.
@@ -122,7 +123,7 @@ O risco de fuga aumenta progressivamente a cada clique/toque fora da hitbox.
 - Após cada erro, é realizado um sorteio com a chance acumulada daquele erro.
 - Se o sorteio falhar, a tentativa continua, mas o próximo erro terá uma chance maior.
 - Ao atingir 100%, a fuga é garantida.
-- A interface informa o total de erros e a chance aplicada ao próximo erro.
+- A interface não exibe contagem de erros nem percentual ou indicador de risco de fuga.
 
 Exemplo de Dorimon com incremento de 10 pontos percentuais: 10%, 20%, 30%... até 100% no décimo erro. O Digimon pode fugir antes, caso um dos sorteios anteriores seja bem-sucedido.
 
@@ -235,7 +236,7 @@ Ela resulta da combinação de:
 
 1. **Quantidade de acertos:** quantos cliques corretos são necessários para preencher a barra.
 2. **Movimentação:** o esforço necessário para acertar a hitbox enquanto o Digimon se move.
-3. **Risco de fuga:** chance acumulada a cada erro.
+3. **Risco de fuga:** probabilidade interna acumulada a cada erro, sem indicador numérico na interface.
 
 Esses fatores devem ser independentes. Um Digimon pode exigir muitos acertos, mas se movimentar pouco; outro pode exigir poucos acertos, mas ter movimentação difícil e incremento de risco mais alto.
 
@@ -356,7 +357,7 @@ O minigame não deve gerenciar diretamente regras futuras de batalha, composiç�
 | `SUCCESS` | Barra completa; executar flash e transição de sucesso. |
 | `FAILED` | Um erro disparou a chance progressiva de fuga. |
 
-A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execução do minigame: depois do resultado, a barra e os contadores de acerto/erro não podem continuar sendo atualizados.
+A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execução do minigame: depois do resultado, a barra e os acertos não podem continuar sendo atualizados. A fuga só apresenta o painel de resultado depois da animação de saída do Digimon.
 
 ## 12. Critérios de aceite
 
@@ -364,7 +365,7 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] A entrada na tela de captura usa a mesma transição de fade da abertura do mapa.
 - [ ] Retornar da captura (por fuga ou sucesso) usa a mesma transição de fade antes de mostrar o mapa.
 - [ ] O nome do Digimon e o CP ficam centralizados no cabeçalho, com o ícone de desistência alinhado à esquerda.
-- [ ] O título **CAPTURE PROGRESS** aparece acima da barra.
+- [ ] O título **CAPTURE PROGRESS** aparece acima da barra, e o preenchimento possui animação fluida.
 - [ ] Mouse e touchscreen registram cliques/toques individuais.
 - [ ] Cada clique/toque dentro da hitbox conta exatamente um acerto.
 - [ ] Manter o botão pressionado não gera acertos adicionais.
@@ -373,7 +374,10 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] Cada clique/toque fora da hitbox aumenta o risco aplicado ao próximo erro.
 - [ ] A chance de fuga aumenta progressivamente e chega a 100% conforme o incremento configurado.
 - [ ] Um erro que não provoca fuga mantém o progresso atual.
-- [ ] A interface exibe a quantidade de erros e a chance que será aplicada ao próximo erro.
+- [ ] A interface não exibe contagem de erros nem indicador ou percentual de risco de fuga.
+- [ ] A dica apresenta uma segunda linha avisando que erros podem ocasionar fuga.
+- [ ] Cliques/toques válidos respeitam um intervalo mínimo de 400 ms; entradas antecipadas são ignoradas sem contar como erro.
+- [ ] Quando o Digimon foge, ele executa a animação de saída antes da tela de resultado surgir com fade.
 - [ ] Não existe cronômetro nem limite de tempo para a captura.
 - [ ] Um botão de ícone à esquerda do nome permite desistir e retornar ao mapa sem registrar fuga.
 - [ ] O padrão estacionário mantém o Digimon parado.

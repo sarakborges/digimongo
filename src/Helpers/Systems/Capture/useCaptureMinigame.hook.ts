@@ -29,6 +29,7 @@ type MotionState = {
   initialized: boolean
 }
 
+const CLICK_INTERVAL_MS = 400
 const DIAGONAL_COMPONENT = Math.SQRT1_2
 
 const MIXED_DIRECTIONS = [
@@ -54,6 +55,7 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     Math.max(0, settings.missEscapeChanceIncrease)
   )
   const missedClicksRef = useRef(0)
+  const lastClickAtRef = useRef<number | null>(null)
   const motionRef = useRef<MotionState>({
     x: 0,
     y: 0,
@@ -73,8 +75,6 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
 
   const [progress, setProgress] = useState(0)
   const [successfulClicks, setSuccessfulClicks] = useState(0)
-  const [missedClicks, setMissedClicks] = useState(0)
-  const [escapeChance, setEscapeChance] = useState(missEscapeChanceIncrease)
   const [status, setStatus] = useState<CaptureStatus>('active')
 
   useEffect(() => {
@@ -390,6 +390,17 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
 
     event.preventDefault()
 
+    const now = performance.now()
+
+    if (
+      lastClickAtRef.current !== null &&
+      now - lastClickAtRef.current < CLICK_INTERVAL_MS
+    ) {
+      return
+    }
+
+    lastClickAtRef.current = now
+
     const targetBounds = targetRef.current?.getBoundingClientRect()
 
     if (
@@ -423,14 +434,7 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
       1,
       nextMissedClicks * missEscapeChanceIncrease
     )
-    const nextEscapeChance = Math.min(
-      1,
-      (nextMissedClicks + 1) * missEscapeChanceIncrease
-    )
-
     missedClicksRef.current = nextMissedClicks
-    setMissedClicks(nextMissedClicks)
-    setEscapeChance(nextEscapeChance)
 
     if (currentEscapeChance >= 1 || Math.random() < currentEscapeChance) {
       statusRef.current = 'failed'
@@ -443,8 +447,6 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     targetRef,
     progress,
     successfulClicks,
-    missedClicks,
-    escapeChance,
     status,
     handleArenaPointerDown
   }

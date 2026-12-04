@@ -1,4 +1,4 @@
-import { useEffect, useRef, type FC } from 'react'
+import { useEffect, useRef, useState, type FC } from 'react'
 import { FiX } from 'react-icons/fi'
 
 import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
@@ -23,13 +23,13 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   onExit
 }) => {
   const successHandledRef = useRef(false)
+  const [failureTransitionComplete, setFailureTransitionComplete] =
+    useState(false)
   const {
     arenaRef,
     targetRef,
     progress,
     successfulClicks,
-    missedClicks,
-    escapeChance,
     status,
     handleArenaPointerDown
   } = useCaptureMinigame(species.capture)
@@ -94,7 +94,8 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
         </div>
 
         <p className="capture-screen-instruction">
-          Click or tap the Digimon to capture its data.
+          <span>Click or tap the Digimon to capture its data.</span>
+          <span>Missed clicks may cause it to flee.</span>
         </p>
       </div>
 
@@ -114,13 +115,18 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
             width: `${species.capture.hitboxWidth}px`,
             height: `${species.capture.hitboxHeight}px`
           }}
+          onAnimationEnd={(event) => {
+            if (event.animationName === 'capture-digimon-run-away') {
+              setFailureTransitionComplete(true)
+            }
+          }}
           aria-hidden="true"
         >
           <img src={species.image} alt="" draggable={false} />
         </div>
       </div>
 
-      {status === 'failed' && (
+      {status === 'failed' && failureTransitionComplete && (
         <div className="capture-screen-result capture-screen-result-failed">
           <div className="capture-screen-failure-message">
             <h2>THE DIGIMON RAN AWAY</h2>
