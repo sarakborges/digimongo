@@ -7,7 +7,7 @@
   place-items: center;
   padding: max(28px, env(safe-area-inset-top)) 24px
     max(28px, env(safe-area-inset-bottom));
-  overflow-y: auto;
+  overflow: hidden;
   color: #f4f7fb;
   background:
     radial-gradient(ellipse at 50% 35%, rgb(8 117 201 / 25%), transparent 48%),
