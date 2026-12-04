@@ -7,12 +7,14 @@ import './CaptureNotification.style.css'
 type CaptureNotificationProps = {
   digimon: CapturedDigimon
   collectionCount: number
+  persisted: boolean
   onDismiss: () => void
 }
 
 export const CaptureNotification: FC<CaptureNotificationProps> = ({
   digimon,
   collectionCount,
+  persisted,
   onDismiss
 }) => {
   useEffect(() => {
@@ -26,7 +28,9 @@ export const CaptureNotification: FC<CaptureNotificationProps> = ({
       <strong className="capture-notification__title">DATA CAUGHT!</strong>
       <span className="capture-notification__name">{digimon.name}</span>
       <span className="capture-notification__collection">
-        Added to collection · {collectionCount}
+        {persisted
+          ? `Saved to collection · ${collectionCount}`
+          : 'Saved for this session only'}
       </span>
     </aside>
   )

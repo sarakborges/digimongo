@@ -1,12 +1,12 @@
 import { useCallback, useRef, useState } from 'react'
 
-import type { DigimonEncounter, CapturedDigimon } from '../../Types'
+import type { CapturedDigimon, DigimonEncounter } from '../../Types'
 
 import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
 import { useGameMap, usePlayerMapPosition } from '../../Helpers/Systems/Map'
+import { usePlayerCollection } from '../../Helpers/Systems/Collection'
 import { usePlayerLocation, usePlayerMovement } from '../../Helpers/Systems/Player'
 import { usePlayerProfile } from '../../Helpers/Systems/Profile'
-import { usePlayerCollection } from '../../Helpers/Systems/Collection'
 import { useSpawnTokens } from '../../Helpers/Systems/Spawns'
 
 import { CaptureNotification } from '../CaptureNotification'
@@ -25,6 +25,7 @@ export function Game() {
     useState<DigimonEncounter | null>(null)
   const [lastCapturedDigimon, setLastCapturedDigimon] =
     useState<CapturedDigimon | null>(null)
+  const [capturePersisted, setCapturePersisted] = useState(true)
 
   const { profile, saveProfile } = usePlayerProfile()
   const { collection, addDigimon } = usePlayerCollection()
@@ -54,10 +55,11 @@ export function Game() {
 
   const handleCaptureSuccess = useCallback(
     (encounter: DigimonEncounter) => {
-      const capturedDigimon = addDigimon(encounter)
+      const result = addDigimon(encounter)
 
       removeEncounter(encounter.id)
-      setLastCapturedDigimon(capturedDigimon)
+      setLastCapturedDigimon(result.digimon)
+      setCapturePersisted(result.persisted)
       setSelectedEncounter(null)
     },
     [addDigimon, removeEncounter]
@@ -121,6 +123,7 @@ export function Game() {
             <CaptureNotification
               digimon={lastCapturedDigimon}
               collectionCount={collection.length}
+              persisted={capturePersisted}
               onDismiss={handleNotificationDismiss}
             />
           )}

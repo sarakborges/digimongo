@@ -1,26 +1,45 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 
 import type { CapturedDigimon, DigimonEncounter } from '../../../Types'
 
+import {
+  readPlayerCollection,
+  writePlayerCollection
+} from './Collection.helpers'
+
+type AddDigimonResult = {
+  digimon: CapturedDigimon
+  persisted: boolean
+}
+
 export function usePlayerCollection() {
-  const [collection, setCollection] = useState<CapturedDigimon[]>([])
+  const [collection, setCollection] = useState<CapturedDigimon[]>(
+    readPlayerCollection
+  )
+  const collectionRef = useRef(collection)
 
-  const addDigimon = useCallback((encounter: DigimonEncounter) => {
-    const capturedDigimon: CapturedDigimon = {
-      id: `${encounter.id}-${Date.now()}`,
-      speciesId: encounter.speciesId,
-      name: encounter.name,
-      cp: encounter.cp,
-      capturedAt: Date.now()
-    }
+  const addDigimon = useCallback(
+    (encounter: DigimonEncounter): AddDigimonResult => {
+      const capturedAt = Date.now()
+      const capturedDigimon: CapturedDigimon = {
+        id: `${encounter.id}-${capturedAt}`,
+        speciesId: encounter.speciesId,
+        name: encounter.name,
+        cp: encounter.cp,
+        capturedAt
+      }
+      const nextCollection = [...collectionRef.current, capturedDigimon]
 
-    setCollection((currentCollection) => [
-      ...currentCollection,
-      capturedDigimon
-    ])
+      collectionRef.current = nextCollection
+      setCollection(nextCollection)
 
-    return capturedDigimon
-  }, [])
+      return {
+        digimon: capturedDigimon,
+        persisted: writePlayerCollection(nextCollection)
+      }
+    },
+    []
+  )
 
   return { collection, addDigimon }
 }
