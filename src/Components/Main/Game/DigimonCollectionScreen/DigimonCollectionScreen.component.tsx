@@ -243,17 +243,17 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           </div>
         ) : (
           <div className="digimon-collection-screen-empty">
-            <FaDragon aria-hidden="true" />
             {collection.length === 0 ? (
               <>
+                <FaDragon aria-hidden="true" />
                 <h2>NO DIGIMONS YET</h2>
                 <p>Explore the map and capture your first Digimon.</p>
               </>
             ) : (
-              <>
+              <div className="digimon-collection-screen-empty-no-results">
                 <h2>NO RESULTS</h2>
                 <p>No captured Digimon matches this search.</p>
-              </>
+              </div>
             )}
           </div>
         )}
