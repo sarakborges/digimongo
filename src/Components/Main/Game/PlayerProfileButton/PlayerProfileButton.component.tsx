@@ -1,8 +1,8 @@
 import type { FC } from 'react'
 import { FaUser } from 'react-icons/fa6'
 
-import { getPlayerExperienceProgress } from '../../../../Helpers/Progression/getPlayerExperienceProgress.helper'
 import { getTexts } from '../../../../Helpers/Language'
+import { getPlayerExperienceProgress } from '../../../../Helpers/Progression/getPlayerExperienceProgress.helper'
 
 import './PlayerProfileButton.style.css'
 
@@ -18,7 +18,10 @@ export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
   const progress = getPlayerExperienceProgress(experience)
 
   return (
-    <section className="player-profile-button" aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}>
+    <section
+      className="player-profile-button"
+      aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+    >
       <button
         className="player-profile-button-avatar"
         type="button"
@@ -28,7 +31,9 @@ export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
         <FaUser aria-hidden="true" />
       </button>
       <span className="player-profile-button-level">
-        {getTexts('GAME_PLAYER_LEVEL', { '{{LEVEL}}': String(progress.level) })}
+        {getTexts('GAME_PLAYER_LEVEL', {
+          '{{LEVEL}}': String(progress.level)
+        })}
       </span>
       <div
         className="player-profile-button-progress"
