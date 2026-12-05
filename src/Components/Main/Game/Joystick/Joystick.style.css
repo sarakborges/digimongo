@@ -8,8 +8,8 @@
   height: 56px;
   border: 0;
   border-radius: 50%;
-  background: rgb(var(--color-joystick-surface-rgb) / 78%);
-  box-shadow: 0 5px 16px rgb(var(--color-black-rgb) / 28%), 0 0 18px rgb(var(--color-cyan-rgb) / 10%);
+  background: color-mix(in srgb, var(--palette-navy) 78%, transparent);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--palette-navy) 28%, transparent), 0 0 18px color-mix(in srgb, var(--palette-cyan) 10%, transparent);
   touch-action: none;
   user-select: none;
   cursor: grab;
@@ -23,8 +23,8 @@
   height: 21px;
   border: 0;
   border-radius: 50%;
-  background: var(--digimon-yellow);
-  box-shadow: 0 2px 8px rgb(var(--color-black-rgb) / 38%);
+  background: var(--palette-yellow);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--palette-navy) 38%, transparent);
   transform: translate(-50%, -50%);
   transition: transform 110ms ease-out;
   will-change: transform;
@@ -32,7 +32,7 @@
 }
 
 .joystick-active {
-  box-shadow: 0 5px 16px rgb(var(--color-black-rgb) / 28%), 0 0 18px rgb(var(--digimon-yellow-rgb) / 18%);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--palette-navy) 28%, transparent), 0 0 18px color-mix(in srgb, var(--palette-yellow) 18%, transparent);
   cursor: grabbing;
 }
 

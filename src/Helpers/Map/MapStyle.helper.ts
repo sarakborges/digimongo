@@ -17,191 +17,191 @@ export function applyMapPalette(
     {
       layerId: 'background',
       property: 'background-color',
-      colorToken: '--color-game-background'
+      colorToken: '--palette-navy'
     },
     {
       layerId: 'landuse_residential',
       property: 'fill-color',
-      colorToken: '--map-residential'
+      colorToken: '--palette-violet'
     },
     {
       layerId: 'building',
       property: 'fill-color',
-      colorToken: '--map-building'
+      colorToken: '--palette-violet'
     },
     {
       layerId: 'building',
       property: 'fill-outline-color',
-      colorToken: '--map-building-outline'
+      colorToken: '--palette-cyan'
     },
 
     // Biomes: emerald and turquoise rather than more blue-grey.
     {
       layerId: 'park',
       property: 'fill-color',
-      colorToken: '--map-park'
+      colorToken: '--palette-green'
     },
     {
       layerId: 'landcover_wood',
       property: 'fill-color',
-      colorToken: '--map-woodland'
+      colorToken: '--palette-green'
     },
     {
       layerId: 'landcover_ice_shelf',
       property: 'fill-color',
-      colorToken: '--map-ice'
+      colorToken: '--palette-blue'
     },
     {
       layerId: 'landcover_glacier',
       property: 'fill-color',
-      colorToken: '--map-ice'
+      colorToken: '--palette-blue'
     },
 
     // Water: saturated cobalt with cyan waterways.
     {
       layerId: 'water',
       property: 'fill-color',
-      colorToken: '--map-water'
+      colorToken: '--palette-blue'
     },
     {
       layerId: 'waterway',
       property: 'line-color',
-      colorToken: '--map-waterway'
+      colorToken: '--palette-cyan'
     },
 
     // Local paths in teal; main avenues in bright cyan.
     {
       layerId: 'highway_path',
       property: 'line-color',
-      colorToken: '--map-path'
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'highway_minor',
       property: 'line-color',
-      colorToken: '--map-minor-road'
+      colorToken: '--palette-blue'
     },
     {
       layerId: 'highway_major_casing',
       property: 'line-color',
-      colorToken: '--map-major-casing'
+      colorToken: '--palette-violet'
     },
     {
       layerId: 'highway_major_inner',
       property: 'line-color',
-      colorToken: '--map-major-inner'
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'highway_major_subtle',
       property: 'line-color',
-      colorToken: '--map-major-subtle'
+      colorToken: '--palette-violet'
     },
 
     // Motorways in coral/orange, clearly distinct from local roads.
     {
       layerId: 'highway_motorway_casing',
       property: 'line-color',
-      colorToken: '--map-motorway-casing'
+      colorToken: '--palette-magenta'
     },
     {
       layerId: 'highway_motorway_inner',
       property: 'line-color',
-      colorToken: '--map-motorway-inner'
+      colorToken: '--palette-orange'
     },
     {
       layerId: 'highway_motorway_subtle',
       property: 'line-color',
-      colorToken: '--map-motorway-subtle'
+      colorToken: '--palette-violet'
     },
     {
       layerId: 'highway_motorway_bridge_casing',
       property: 'line-color',
-      colorToken: '--map-motorway-casing'
+      colorToken: '--palette-magenta'
     },
     {
       layerId: 'highway_motorway_bridge_inner',
       property: 'line-color',
-      colorToken: '--map-motorway-inner'
+      colorToken: '--palette-orange'
     },
 
     // Airfields and piers use amber tones.
     {
       layerId: 'aeroway-taxiway',
       property: 'line-color',
-      colorToken: '--map-aeroway-taxiway'
+      colorToken: '--palette-yellow'
     },
     {
       layerId: 'aeroway-runway-casing',
       property: 'line-color',
-      colorToken: '--map-aeroway-taxiway'
+      colorToken: '--palette-yellow'
     },
     {
       layerId: 'aeroway-area',
       property: 'fill-color',
-      colorToken: '--map-aeroway-area'
+      colorToken: '--palette-violet'
     },
     {
       layerId: 'aeroway-runway',
       property: 'line-color',
-      colorToken: '--map-aeroway-runway'
+      colorToken: '--palette-yellow'
     },
     {
       layerId: 'road_area_pier',
       property: 'fill-color',
-      colorToken: '--map-pier-area'
+      colorToken: '--palette-violet'
     },
     {
       layerId: 'road_pier',
       property: 'line-color',
-      colorToken: '--map-pier'
+      colorToken: '--palette-yellow'
     },
 
     // Railways use a clear magenta/violet signal.
     {
       layerId: 'railway_transit',
       property: 'line-color',
-      colorToken: '--map-railway-transit'
+      colorToken: '--palette-magenta'
     },
     {
       layerId: 'railway_transit_dashline',
       property: 'line-color',
-      colorToken: '--map-railway-transit-dash'
+      colorToken: '--palette-violet'
     },
     {
       layerId: 'railway_service',
       property: 'line-color',
-      colorToken: '--map-railway-service'
+      colorToken: '--palette-magenta'
     },
     {
       layerId: 'railway_service_dashline',
       property: 'line-color',
-      colorToken: '--map-railway-service-dash'
+      colorToken: '--palette-violet'
     },
     {
       layerId: 'railway',
       property: 'line-color',
-      colorToken: '--map-railway'
+      colorToken: '--palette-magenta'
     },
     {
       layerId: 'railway_dashline',
       property: 'line-color',
-      colorToken: '--map-railway-dash'
+      colorToken: '--palette-violet'
     },
 
     // Boundaries remain subdued so the play area stays prominent.
     {
       layerId: 'boundary_2',
       property: 'line-color',
-      colorToken: '--map-boundary-secondary'
+      colorToken: '--palette-violet'
     },
     {
       layerId: 'boundary_3',
       property: 'line-color',
-      colorToken: '--map-boundary-tertiary'
+      colorToken: '--palette-violet'
     },
     {
       layerId: 'boundary_disputed',
       property: 'line-color',
-      colorToken: '--map-boundary-disputed'
+      colorToken: '--palette-magenta'
     }
   ]
 

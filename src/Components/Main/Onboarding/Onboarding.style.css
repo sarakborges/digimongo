@@ -4,14 +4,14 @@
   z-index: 900;
   inset: 0;
   overflow: hidden;
-  background: var(--color-game-background);
+  background: var(--palette-navy);
 }
 
 .onboarding-transition {
   position: absolute;
   z-index: 1300;
   inset: 0;
-  background: var(--color-overlay-background);
+  background: color-mix(in srgb, var(--palette-blue) 18%, var(--palette-navy));
   opacity: 1;
   pointer-events: auto;
   animation: onboarding-transition-fade 480ms ease-out forwards;

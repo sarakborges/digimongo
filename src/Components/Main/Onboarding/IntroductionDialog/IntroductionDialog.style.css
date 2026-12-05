@@ -8,10 +8,10 @@
     max(18px, env(safe-area-inset-bottom))
     max(20px, env(safe-area-inset-left));
   overflow: hidden;
-  color: var(--color-white);
+  color: var(--palette-white);
   background:
-    radial-gradient(ellipse at 50% 50%, rgb(var(--digimon-blue-rgb) / 25%), transparent 44%),
-    linear-gradient(160deg, var(--color-onboarding-background-start) 0%, var(--color-onboarding-background-middle) 55%, var(--color-game-background) 100%);
+    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--palette-blue) 25%, transparent), transparent 44%),
+    linear-gradient(160deg, color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)) 0%, color-mix(in srgb, var(--palette-blue) 10%, var(--palette-navy)) 55%, var(--palette-navy) 100%);
   animation: introduction-dialog-enter 420ms ease-out both;
 }
 
@@ -20,11 +20,11 @@
   inset: 0;
   content: '';
   background:
-    linear-gradient(transparent 68%, rgb(var(--color-onboarding-shade-rgb) / 92%) 100%),
+    linear-gradient(transparent 68%, color-mix(in srgb, var(--palette-navy) 92%, transparent) 100%),
     repeating-linear-gradient(
       0deg,
       transparent 0 5px,
-      rgb(var(--color-cyan-muted-rgb) / 3%) 6px
+      color-mix(in srgb, var(--palette-cyan) 3%, transparent) 6px
     );
   pointer-events: none;
 }
@@ -43,7 +43,7 @@
   left: 50%;
   width: min(76vw, 330px);
   aspect-ratio: 1;
-  border: 1px solid rgb(var(--color-cyan-accent-rgb) / 24%);
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 24%, transparent);
   border-radius: 50%;
   content: '';
   transform: translate(-50%, -50%);
@@ -51,8 +51,8 @@
 
 .introduction-dialog-environment::after {
   width: min(58vw, 250px);
-  border-color: rgb(var(--digimon-yellow-rgb) / 18%);
-  box-shadow: 0 0 36px rgb(var(--digimon-blue-rgb) / 18%);
+  border-color: color-mix(in srgb, var(--palette-yellow) 18%, transparent);
+  box-shadow: 0 0 36px color-mix(in srgb, var(--palette-blue) 18%, transparent);
 }
 
 .introduction-dialog-signal {
@@ -62,8 +62,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--color-cyan-signal);
-  box-shadow: 0 0 18px 5px rgb(var(--color-cyan-rgb) / 50%);
+  background: var(--palette-cyan);
+  box-shadow: 0 0 18px 5px color-mix(in srgb, var(--palette-cyan) 50%, transparent);
 }
 
 .introduction-dialog-signal-first {
@@ -73,7 +73,7 @@
 .introduction-dialog-signal-second {
   width: 4px;
   height: 4px;
-  background: var(--digimon-yellow);
+  background: var(--palette-yellow);
   transform: translate(92px, 38px);
 }
 
@@ -95,19 +95,19 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgb(var(--color-onboarding-panel-rgb) / 76%) 12%,
-    rgb(var(--color-onboarding-panel-rgb) / 76%) 88%,
+    color-mix(in srgb, var(--palette-navy) 76%, transparent) 12%,
+    color-mix(in srgb, var(--palette-navy) 76%, transparent) 88%,
     transparent
   );
 }
 
 .introduction-dialog-text {
   margin: 0;
-  color: var(--color-text-primary);
+  color: var(--palette-white);
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  text-shadow: 0 2px 8px rgb(var(--color-black-rgb) / 70%);
+  text-shadow: 0 2px 8px color-mix(in srgb, var(--palette-navy) 70%, transparent);
 }
 
 .introduction-dialog-continue.button {
@@ -115,7 +115,7 @@
   min-height: 44px;
   padding: 8px 4px 8px 18px;
   border-radius: 0;
-  color: var(--color-white);
+  color: var(--palette-white);
   background: transparent;
   box-shadow: none;
   font-size: 13px;
@@ -123,12 +123,12 @@
 }
 
 .introduction-dialog-continue.button:hover {
-  color: var(--color-white);
+  color: var(--palette-white);
   background: transparent;
 }
 
 .introduction-dialog-continue.button:focus-visible {
-  outline: 2px solid var(--color-white);
+  outline: 2px solid var(--palette-white);
   outline-offset: 2px;
 }
 

@@ -24,6 +24,11 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 - [Progressão do jogador e dos Digimons](docs/gameplay/digimon-progression.md) — XP, níveis individuais, atributos, IVs, cálculo de CP/HP, Codes, Power Up e Hyper Training futuro.
 - [Menu, coleção e detalhes dos Digimons](docs/gameplay/digimon-collection.md) — navegação principal, grade de capturados, pesquisa, atributos da espécie e IVs na tela de detalhes.
 
+## Documentação de arquitetura
+
+- [Localização de textos](docs/localization.md) — catálogos por idioma, uso de `getTexts` e formatação por localidade.
+- [Paleta de cores](docs/color-palette.md) — cores-base compartilhadas entre interface e mapa.
+
 ## Pesquisa de referência
 
 - [Sistema de mapa, alcance e spawns do Pokémon GO](docs/research/pokemon-go-spawn-system.md) — pesquisa técnica e decisões propostas para a futura camada de Digimon.
@@ -32,7 +37,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 ## O que existe nesta primeira versão
 
 - Mapa vetorial em tela cheia com MapLibre GL e OpenFreeMap.
-- Estilo visual do mapa inspirado no Mundo Digital: bairros índigo, edifícios violeta, parques esmeralda, água azul-cobalto, avenidas ciano, rodovias coral/laranja, infraestrutura âmbar e trilhos magenta.
+- Estilo visual do mapa inspirado no Mundo Digital, usando a mesma paleta compartilhada de 10 cores-base da interface.
 - Solicitação de uma única posição GPS ao abrir o jogo; essa coordenada é somente o ponto inicial da sessão.
 - Movimento do personagem controlado por joystick virtual, com suporte a toque e mouse.
 - O personagem se move pelo mapa a uma velocidade máxima de 3 m/s, enquanto a câmera acompanha seu deslocamento e mantém o zoom 18.

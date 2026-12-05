@@ -1,123 +1,20 @@
 :root {
-  /* Digimon brand palette */
-  --digimon-yellow: #dfa620;
-  --digimon-yellow-rgb: 223 166 32;
-  --digimon-gold: #ffb000;
-  --digimon-gold-rgb: 255 176 0;
-  --digimon-orange: #f05424;
-  --digimon-orange-rgb: 240 84 36;
-  --digimon-blue: #0875c9;
-  --digimon-blue-rgb: 8 117 201;
-  --digimon-navy: #081a35;
-  --digimon-navy-rgb: 8 26 53;
-
-  /* Core text and neutral colors */
-  --color-white: #fff;
-  --color-white-rgb: 255 255 255;
-  --color-black: #000;
-  --color-black-rgb: 0 0 0;
-  --color-text-primary: #f4f7fb;
-  --color-text-primary-rgb: 244 247 251;
-  --color-text-secondary: #b8c7dc;
-  --color-text-muted: #93abc6;
-  --color-text-subtle: #8da8c5;
-  --color-text-muted-light: #91a9c5;
-  --color-text-placeholder: #8298b2;
-  --color-text-cool: #a9bdd5;
-  --color-text-soft: #aab8ca;
-  --color-text-light: #d6e5f3;
-  --color-text-heading: #e8f2fb;
-  --color-text-field-label: #d7e4f5;
-  --color-text-field-placeholder: #8295ae;
-  --color-map-attribution: #54616b;
-  --color-map-attribution-link: #334453;
-
-  /* Feedback, highlights and supporting accents */
-  --color-cyan: #36dce9;
-  --color-cyan-rgb: 54 220 233;
-  --color-cyan-soft: #70dce9;
-  --color-cyan-signal: #6fe5ef;
-  --color-highlight-warm: #fff8c2;
-  --color-feedback-error: #ff9b8e;
-  --color-feedback-error-strong: #ef4444;
-  --color-feedback-error-rgb: 239 68 68;
-
-  /* Application and screen surfaces */
-  --color-app-background: #08111d;
-  --color-game-background: #050817;
-  --color-overlay-background: #101a2b;
-  --color-screen-background-start: #101e39;
-  --color-screen-background-middle: #081329;
-  --color-screen-background-end: #040916;
-  --color-onboarding-background-start: #142744;
-  --color-onboarding-background-middle: #08152c;
-  --color-welcome-background-start: #101d37;
-  --color-welcome-background-middle: #080f24;
-  --color-capture-arena-start: #272314;
-  --color-capture-arena-end: #080e1b;
-  --color-decompose-background: #301a27;
-  --color-decompose-background-hover: #48212b;
-
-  /* Translucent color channels used by gradients, borders and shadows */
-  --color-cyan-grid-rgb: 64 191 235;
-  --color-cyan-muted-rgb: 83 203 240;
-  --color-cyan-art-rgb: 60 220 235;
-  --color-cyan-circuit-rgb: 74 178 242;
-  --color-cyan-orbit-rgb: 84 210 241;
-  --color-cyan-accent-rgb: 74 213 240;
-  --color-depth-rgb: 1 8 23;
-  --color-capture-arena-amber-rgb: 39 35 20;
-  --color-capture-arena-dark-rgb: 8 14 27;
-  --color-search-surface-rgb: 3 13 30;
-  --color-search-focus-surface-rgb: 5 21 43;
-  --color-capture-failure-surface-rgb: 3 10 23;
-  --color-hero-surface-rgb: 3 10 25;
-  --color-onboarding-shade-rgb: 3 8 20;
-  --color-onboarding-panel-rgb: 4 12 29;
-  --color-joystick-surface-rgb: 5 17 37;
-  --color-input-surface-rgb: 5 15 34;
-  --color-modal-backdrop-rgb: 2 7 18;
-  --color-modal-surface-start-rgb: 17 39 73;
-  --color-modal-surface-end-rgb: 5 13 31;
-  --color-stats-surface-start-rgb: 14 38 68;
-  --color-stats-surface-end-rgb: 4 15 32;
-
-  /* MapLibre palette */
-  --map-residential: #17132f;
-  --map-building: #44346f;
-  --map-building-outline: #9474d5;
-  --map-park: #075443;
-  --map-woodland: #0c765f;
-  --map-ice: #28658c;
-  --map-water: #074b91;
-  --map-waterway: #20e0dc;
-  --map-path: #239b9b;
-  --map-minor-road: #28748f;
-  --map-major-casing: #8c4bd1;
-  --map-major-inner: #32e4ee;
-  --map-major-subtle: #5a459f;
-  --map-motorway-casing: #a63f83;
-  --map-motorway-inner: #ff9362;
-  --map-motorway-subtle: #713b86;
-  --map-aeroway-taxiway: #c58b49;
-  --map-aeroway-area: #39274e;
-  --map-aeroway-runway: #ffd16a;
-  --map-pier-area: #5a3a68;
-  --map-pier: #efb65e;
-  --map-railway-transit: #e66bff;
-  --map-railway-transit-dash: #693c91;
-  --map-railway-service: #c66aff;
-  --map-railway-service-dash: #593a82;
-  --map-railway: #ff6fcf;
-  --map-railway-dash: #713d99;
-  --map-boundary-secondary: #6c568a;
-  --map-boundary-tertiary: #594a78;
-  --map-boundary-disputed: #a24a8b;
+  /* Shared application palette */
+  --palette-navy: #081a35;
+  --palette-blue: #0875c9;
+  --palette-cyan: #36dce9;
+  --palette-yellow: #dfa620;
+  --palette-orange: #f05424;
+  --palette-violet: #44346f;
+  --palette-green: #0c765f;
+  --palette-magenta: #e66bff;
+  --palette-white: #fff;
+  --palette-red: #ef4444;
 
   --font-family: 'Asap', sans-serif;
   font-family: var(--font-family);
-  color: var(--color-text-primary);
-  background: var(--color-app-background);
+  color: var(--palette-white);
+  background: var(--palette-navy);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

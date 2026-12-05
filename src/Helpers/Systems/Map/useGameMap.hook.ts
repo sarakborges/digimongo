@@ -106,7 +106,7 @@ export function useGameMap({
         type: 'fill',
         source: 'player-range',
         paint: {
-          'fill-color': resolveColorToken('--digimon-blue'),
+          'fill-color': resolveColorToken('--palette-blue'),
           'fill-opacity': 0.24
         }
       })
@@ -183,7 +183,7 @@ export function useGameMap({
         source: 'spawn-tokens',
         paint: {
           'circle-radius': 12,
-          'circle-color': resolveColorToken('--digimon-blue'),
+          'circle-color': resolveColorToken('--palette-blue'),
           'circle-opacity': 0.28,
           'circle-blur': 0.65
         }
@@ -195,8 +195,8 @@ export function useGameMap({
         source: 'spawn-tokens',
         paint: {
           'circle-radius': 9,
-          'circle-color': resolveColorToken('--digimon-navy'),
-          'circle-stroke-color': resolveColorToken('--digimon-blue'),
+          'circle-color': resolveColorToken('--palette-navy'),
+          'circle-stroke-color': resolveColorToken('--palette-blue'),
           'circle-stroke-width': 1.5
         }
       })
@@ -207,8 +207,8 @@ export function useGameMap({
         source: 'spawn-tokens',
         paint: {
           'circle-radius': 7,
-          'circle-color': resolveColorToken('--digimon-yellow'),
-          'circle-stroke-color': resolveColorToken('--digimon-navy'),
+          'circle-color': resolveColorToken('--palette-yellow'),
+          'circle-stroke-color': resolveColorToken('--palette-navy'),
           'circle-stroke-width': 1
         }
       })
@@ -219,7 +219,7 @@ export function useGameMap({
         source: 'spawn-tokens',
         paint: {
           'circle-radius': 4,
-          'circle-color': resolveColorToken('--digimon-orange')
+          'circle-color': resolveColorToken('--palette-orange')
         }
       })
 
@@ -229,7 +229,7 @@ export function useGameMap({
         source: 'player-position',
         paint: {
           'circle-radius': 18,
-          'circle-color': resolveColorToken('--digimon-blue'),
+          'circle-color': resolveColorToken('--palette-blue'),
           'circle-opacity': 0.22,
           'circle-blur': 0.7
         }
@@ -241,8 +241,8 @@ export function useGameMap({
         source: 'player-position',
         paint: {
           'circle-radius': 11,
-          'circle-color': resolveColorToken('--digimon-navy'),
-          'circle-stroke-color': resolveColorToken('--digimon-blue'),
+          'circle-color': resolveColorToken('--palette-navy'),
+          'circle-stroke-color': resolveColorToken('--palette-blue'),
           'circle-stroke-width': 2.5
         }
       })
@@ -253,8 +253,8 @@ export function useGameMap({
         source: 'player-position',
         paint: {
           'circle-radius': 8,
-          'circle-color': resolveColorToken('--digimon-yellow'),
-          'circle-stroke-color': resolveColorToken('--digimon-navy'),
+          'circle-color': resolveColorToken('--palette-yellow'),
+          'circle-stroke-color': resolveColorToken('--palette-navy'),
           'circle-stroke-width': 1.5
         }
       })
@@ -265,7 +265,7 @@ export function useGameMap({
         source: 'player-position',
         paint: {
           'circle-radius': 4.5,
-          'circle-color': resolveColorToken('--digimon-orange')
+          'circle-color': resolveColorToken('--palette-orange')
         }
       })
 

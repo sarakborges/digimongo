@@ -8,8 +8,8 @@
   place-items: center;
   padding: 28px;
   overflow: hidden;
-  color: var(--color-text-primary);
-  background: var(--color-overlay-background);
+  color: var(--palette-white);
+  background: color-mix(in srgb, var(--palette-blue) 18%, var(--palette-navy));
   opacity: 1;
   transition: opacity 700ms ease;
   will-change: opacity;
@@ -56,8 +56,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgb(var(--digimon-yellow-rgb) / 38%) 0%,
-    rgb(var(--digimon-blue-rgb) / 22%) 42%,
+    color-mix(in srgb, var(--palette-yellow) 38%, transparent) 0%,
+    color-mix(in srgb, var(--palette-blue) 22%, transparent) 42%,
     transparent 72%
   );
   content: '';
@@ -81,8 +81,8 @@
   display: block;
   width: 34px;
   height: 34px;
-  border: 3px solid rgb(var(--color-text-primary-rgb) / 18%);
-  border-top-color: var(--digimon-yellow);
+  border: 3px solid color-mix(in srgb, var(--palette-white) 18%, transparent);
+  border-top-color: var(--palette-yellow);
   border-radius: 50%;
   animation: loading-spin 0.9s linear infinite;
   transform-origin: center;
@@ -99,7 +99,7 @@
 .loading-screen p {
   max-width: 300px;
   margin: 0;
-  color: var(--color-text-soft);
+  color: color-mix(in srgb, var(--palette-white) 72%, transparent);
   font-size: 13px;
   line-height: 1.55;
 }
