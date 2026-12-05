@@ -1,5 +1,8 @@
 export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron'
 export const GAME_ZOOM = 17
+export const MAP_PITCH = 55
+export const MAP_MAX_PITCH = 60
+export const MAP_PLAYER_SCREEN_OFFSET = 0.24
 export const SPAWN_RADIUS_METERS = 50
 export const TEST_TOKEN_COUNT = 8
 export const PLAYER_MOVE_SPEED_METERS_PER_SECOND = 100
