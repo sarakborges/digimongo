@@ -149,7 +149,7 @@ async function main() {
 
       completedTiles += 1
       process.stdout.write(
-        `Imported tile ${completedTiles}/${TILE_ROWS * TILE_COLUMNS} — ${features.size} POIs\\n`
+        `Imported tile ${completedTiles}/${TILE_ROWS * TILE_COLUMNS} — ${features.size} POIs\n`
       )
       await sleep(REQUEST_DELAY_MS)
     }
@@ -171,8 +171,8 @@ async function main() {
   }
 
   await mkdir(dirname(OUTPUT_PATH), { recursive: true })
-  await writeFile(OUTPUT_PATH, `${JSON.stringify(collection)}\\n`)
-  process.stdout.write(`Saved ${collection.features.length} POIs to ${OUTPUT_PATH}\\n`)
+  await writeFile(OUTPUT_PATH, `${JSON.stringify(collection)}\n`)
+  process.stdout.write(`Saved ${collection.features.length} POIs to ${OUTPUT_PATH}\n`)
 }
 
 main().catch((error) => {
