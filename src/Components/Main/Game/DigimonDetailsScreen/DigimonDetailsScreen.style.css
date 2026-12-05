@@ -55,9 +55,9 @@
 .digimon-details-screen-cp-arc {
   position: absolute;
   z-index: 2;
-  top: 139px;
+  top: 143px;
   left: 50%;
-  width: min(calc(58vw + 16px), 220px);
+  width: min(calc(58vw + 8px), 212px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: conic-gradient(
@@ -68,13 +68,13 @@
   filter: drop-shadow(0 0 8px rgb(8 117 201 / 22%));
   -webkit-mask: radial-gradient(
     farthest-side,
-    transparent calc(100% - 5px),
-    #000 calc(100% - 4px)
+    transparent calc(100% - 7px),
+    #000 calc(100% - 6px)
   );
   mask: radial-gradient(
     farthest-side,
-    transparent calc(100% - 5px),
-    #000 calc(100% - 4px)
+    transparent calc(100% - 7px),
+    #000 calc(100% - 6px)
   );
   transform: translateX(-50%);
   pointer-events: none;
