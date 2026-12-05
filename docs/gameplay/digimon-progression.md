@@ -126,15 +126,20 @@ Os valores de recompensa não devem ficar hardcoded na tela de captura. Devem pe
 
 Os IVs são gerados na captura, mas não serão necessariamente imutáveis para sempre. Está prevista uma mecânica futura de **Hyper Training**, baseada no Pokémon GO.
 
-A intenção é preservar o funcionamento do treinamento:
-- Selecionar uma instância específica da coleção.
-- Escolher Attack, Defense e/ou Stamina para treinar.
-- Definir quanto cada atributo individual deve aumentar, respeitando o limite 15.
-- Executar tarefas específicas relacionadas ao atributo escolhido.
-- Cada tarefa concluída concede +1 ponto ao IV correspondente.
-- O avanço do treinamento altera os atributos efetivos e exige recalcular CP e HP.
+A intenção é reproduzir o funcionamento do Hyper Training do Pokémon GO, sem reaproveitar necessariamente seu item ou sua forma de obtenção:
 
-No Pokémon GO atual, o Hyper Training é iniciado por uma Bottle Cap. O jogador escolhe quais atributos treinar e progride por tarefas associadas a cada atributo. O sistema exige um vínculo mínimo de companheiro, restringe Pokémon inelegíveis e estabelece um prazo máximo de um ano para concluir o treinamento. Esses detalhes são a referência funcional para a futura implementação.
+- Selecionar uma instância específica da coleção.
+- Exigir um nível mínimo de vínculo equivalente a Good Buddy. O Digimon também precisa estar associado ao jogador durante o progresso das tarefas; como o Digimongo ainda não definiu um sistema de companheirismo, essa representação fica para o design futuro.
+- Escolher Attack, Defense e/ou Stamina para treinar e definir o valor-alvo de cada atributo, respeitando o limite 15.
+- A quantidade de tarefas de cada atributo corresponde à quantidade de pontos que se deseja adicionar.
+- Cada tarefa concluída concede +1 ponto ao IV correspondente. Só pode haver uma tarefa ativa por atributo de cada vez.
+- As tarefas devem refletir o atributo treinado: batalhas para Attack; interação, exploração e captura para Defense; exploração junto do Digimon para Stamina.
+- Os valores-alvo podem ser ajustados durante o treinamento, mas nunca abaixo do IV atual. Pontos já concedidos por tarefas concluídas não podem ser desfeitos.
+- O treinamento deve ter um prazo máximo de 365 dias após ser iniciado.
+- Digimons com todos os IVs no máximo não precisam ser elegíveis. As restrições específicas de elegibilidade devem acompanhar as regras equivalentes do Pokémon GO, adaptadas às condições que existirem no Digimongo.
+- O aumento dos IVs efetivos exige recalcular CP e HP.
+
+No Pokémon GO atual, Silver Bottle Caps iniciam treinamento de um atributo, enquanto Gold Bottle Caps permitem selecionar múltiplos atributos. O Digimongo deverá preservar a diferença funcional entre treinamento de um ou vários atributos caso a mecânica use um item ou serviço equivalente, mas não usará Bottle Caps nem copiará a forma de obtenção desses itens.
 
 ### 6.1 Início do treinamento no Digimongo
 
