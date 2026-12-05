@@ -271,7 +271,6 @@ export function applyMapPalette(
     )
   }
 
-  
 
   for (const override of palette) {
     if (map.getLayer(override.layerId)) {
