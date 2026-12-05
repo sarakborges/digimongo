@@ -106,7 +106,7 @@ export function Game() {
 
     const timeout = window.setTimeout(() => {
       setScreenTransitionVisible(false)
-    }, 900)
+    }, 650)
 
     return () => window.clearTimeout(timeout)
   }, [screenTransitionVisible])
