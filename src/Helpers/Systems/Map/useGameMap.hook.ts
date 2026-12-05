@@ -88,14 +88,21 @@ export function useGameMap({
     mapRef.current = map
 
     const canvas = map.getCanvas()
-    let pointerStart: { id: number; x: number; y: number; lastX: number } | null =
-      null
+    let pointerStart: {
+      id: number
+      x: number
+      y: number
+      lastX: number
+    } | null = null
     let isHorizontalRotation = false
     let suppressNextTokenClick = false
     let clickSuppressionTimeout: ReturnType<typeof setTimeout> | null = null
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) {
+      if (
+        !event.isPrimary ||
+        (event.pointerType === 'mouse' && event.button !== 0)
+      ) {
         return
       }
 
