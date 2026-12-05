@@ -34,6 +34,9 @@
 .digimon-details-screen-scroll {
   flex: 1;
   min-height: 0;
+  margin-right: -18px;
+  padding-right: 18px;
+  padding-bottom: 76px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: rgb(83 203 240 / 42%) transparent;
@@ -51,15 +54,15 @@
 
 .digimon-details-screen-cp-arc {
   position: absolute;
-  top: 20px;
+  top: 45px;
   left: 50%;
-  width: min(78%, 258px);
-  height: 94px;
+  width: min(58vw, 204px);
+  height: 102px;
+  box-sizing: border-box;
   border: 2px solid rgb(83 203 240 / 34%);
   border-bottom: 0;
-  border-radius: 160px 160px 0 0;
-  background: radial-gradient(ellipse at 50% 100%, rgb(8 117 201 / 18%), transparent 68%);
-  box-shadow: 0 -8px 24px rgb(8 117 201 / 10%);
+  border-radius: 102px 102px 0 0;
+  background: transparent;
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -121,6 +124,14 @@
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.04em;
+}
+
+.digimon-details-screen-level {
+  margin-top: 6px;
+  color: #a9bdd5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
 }
 
 .digimon-details-screen-attribute {
@@ -194,13 +205,6 @@
   font-size: 11px;
   font-weight: 850;
   letter-spacing: 0.13em;
-}
-
-.digimon-details-screen-ivs > header span {
-  color: var(--digimon-yellow);
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 0.1em;
 }
 
 .digimon-details-screen-iv-list {
@@ -283,4 +287,13 @@
     animation-name: digimon-details-screen-enter-reduced;
     animation-duration: 350ms;
   }
+}
+
+.button.digimon-details-screen-decompose {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
+  min-width: 210px;
+  transform: translateX(-50%);
 }

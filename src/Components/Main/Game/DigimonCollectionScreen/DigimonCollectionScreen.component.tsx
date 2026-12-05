@@ -125,32 +125,17 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   }, [collection, searchTerm, sortDirection, sortMethod, speciesById])
 
   const sortLabel = getSortLabel(sortMethod)
-  const sortDirectionLabel =
-    sortMethod === 'recent'
-      ? sortDirection === 'descending'
-        ? 'Newest first'
-        : 'Oldest first'
-      : sortMethod === 'name'
-        ? sortDirection === 'ascending'
-          ? 'A–Z'
-          : 'Z–A'
-        : sortDirection === 'descending'
-          ? 'Highest CP first'
-          : 'Lowest CP first'
-
   const handleSortMethodChange = (method: CollectionSortMethod) => {
-    if (method !== sortMethod) {
-      setSortMethod(method)
-      setSortDirection(method === 'name' ? 'ascending' : 'descending')
+    if (method === sortMethod) {
+      setSortDirection((current) =>
+        current === 'ascending' ? 'descending' : 'ascending'
+      )
+      return
     }
 
+    setSortMethod(method)
+    setSortDirection(method === 'name' ? 'ascending' : 'descending')
     setSortMenuOpen(false)
-  }
-
-  const handleSortDirectionToggle = () => {
-    setSortDirection((current) =>
-      current === 'ascending' ? 'descending' : 'ascending'
-    )
   }
 
   return (
@@ -266,8 +251,6 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
             role="menu"
             aria-label="Sort Digimon collection"
           >
-            <p className="digimon-collection-screen-sort-title">SORT BY</p>
-
             <button
               type="button"
               role="menuitemradio"
@@ -280,8 +263,11 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               </span>
               <span>Recent</span>
               {sortMethod === 'recent' && (
-                <span className="digimon-collection-screen-sort-selected">
-                  ✓
+                <span
+                  className="digimon-collection-screen-sort-selected"
+                  aria-label={sortDirection}
+                >
+                  {sortDirection === 'ascending' ? '↑' : '↓'}
                 </span>
               )}
             </button>
@@ -298,8 +284,11 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               </span>
               <span>Name</span>
               {sortMethod === 'name' && (
-                <span className="digimon-collection-screen-sort-selected">
-                  ✓
+                <span
+                  className="digimon-collection-screen-sort-selected"
+                  aria-label={sortDirection}
+                >
+                  {sortDirection === 'ascending' ? '↑' : '↓'}
                 </span>
               )}
             </button>
@@ -316,25 +305,13 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               </span>
               <span>CP</span>
               {sortMethod === 'cp' && (
-                <span className="digimon-collection-screen-sort-selected">
-                  ✓
+                <span
+                  className="digimon-collection-screen-sort-selected"
+                  aria-label={sortDirection}
+                >
+                  {sortDirection === 'ascending' ? '↑' : '↓'}
                 </span>
               )}
-            </button>
-
-            <button
-              type="button"
-              className="digimon-collection-screen-sort-direction"
-              aria-label={
-                'Change sort direction. Current order: ' + sortDirectionLabel
-              }
-              onClick={handleSortDirectionToggle}
-            >
-              <span>ORDER</span>
-              <strong>{sortDirectionLabel}</strong>
-              <span aria-hidden="true">
-                {sortDirection === 'ascending' ? '↑' : '↓'}
-              </span>
             </button>
           </div>
         )}
@@ -346,7 +323,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
             'Open sorting options. Current method: ' +
             sortLabel +
             '. ' +
-            sortDirectionLabel
+            (sortDirection === 'ascending' ? 'Ascending' : 'Descending')
           }
           aria-haspopup="menu"
           aria-controls="digimon-collection-sort-menu"

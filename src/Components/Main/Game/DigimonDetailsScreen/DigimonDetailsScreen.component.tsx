@@ -11,12 +11,14 @@ type DigimonDetailsScreenProps = {
   digimon: CapturedDigimon
   species?: DigimonSpecies
   onBack: () => void
+  onDecompose: () => void
 }
 
 export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   digimon,
   species,
-  onBack
+  onBack,
+  onDecompose
 }) => {
   const attackIV = digimon.ivs?.attack || 0
   const defenseIV = digimon.ivs?.defense || 0
@@ -25,6 +27,12 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     species?.attribute === 'None'
       ? 'NO ATTRIBUTE'
       : species?.attribute ?? 'UNKNOWN'
+  const levelLabel =
+    digimon.level === undefined
+      ? '—'
+      : Number.isInteger(digimon.level)
+        ? digimon.level.toString()
+        : digimon.level.toFixed(1)
   const capturedDate = new Date(digimon.capturedAt).toLocaleDateString(
     'en-US',
     {
@@ -79,6 +87,8 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
             </span>
           </h1>
 
+          <span className="digimon-details-screen-level">LV. {levelLabel}</span>
+
           <div className="digimon-details-screen-attribute">
             <span>ATTRIBUTE</span>
             <strong>{attribute}</strong>
@@ -96,7 +106,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         >
           <header>
             <h2 id="digimon-details-screen-ivs-title">STATS</h2>
-            <span>IV</span>
           </header>
 
           <div className="digimon-details-screen-iv-list">
@@ -125,6 +134,15 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           </div>
         </section>
       </div>
+
+      <Button
+        type="button"
+        className="digimon-details-screen-decompose"
+        aria-label={'Decompose ' + digimon.name}
+        onClick={onDecompose}
+      >
+        DECOMPOSE DIGIMON
+      </Button>
     </section>
   )
 }

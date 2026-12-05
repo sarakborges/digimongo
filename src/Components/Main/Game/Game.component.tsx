@@ -43,7 +43,7 @@ export function Game() {
     useState(false)
 
   const { profile, saveProfile } = usePlayerProfile()
-  const { collection, addDigimon } = usePlayerCollection()
+  const { collection, addDigimon, removeDigimon } = usePlayerCollection()
   const { position, setPosition, positionRef, error, retryLocation } =
     usePlayerLocation(profile !== null)
 
@@ -171,6 +171,17 @@ export function Game() {
     ? DIGIMON_SPECIES[selectedCapturedDigimon.speciesId]
     : undefined
 
+  const handleDecomposeDigimon = useCallback(() => {
+    if (!selectedCapturedDigimon) {
+      return
+    }
+
+    removeDigimon(selectedCapturedDigimon.id)
+    setSelectedCapturedDigimonId(null)
+    setActiveGameScreen('collection')
+    setScreenTransitionVisible(true)
+  }, [removeDigimon, selectedCapturedDigimon])
+
   return (
     <main className="game">
       <div className="game-stage">
@@ -257,6 +268,7 @@ export function Game() {
                   digimon={selectedCapturedDigimon}
                   species={selectedCapturedSpecies}
                   onBack={handleBackToCollection}
+                  onDecompose={handleDecomposeDigimon}
                 />
               )}
 

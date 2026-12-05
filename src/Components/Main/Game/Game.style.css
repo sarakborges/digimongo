@@ -145,7 +145,7 @@
   border: 1px solid rgb(169 189 213 / 35%);
   border-radius: 50%;
   color: #f4f7fb;
-  background: rgb(255 255 255 / 6%);
+  background: #081a35;
   cursor: pointer;
   transition:
     border-color 160ms ease,
@@ -160,7 +160,7 @@
 
 .button.game-control-button:hover {
   border-color: rgb(193 250 255 / 72%);
-  background: rgb(54 220 233 / 12%);
+  background: #102d4d;
   box-shadow: 0 0 14px rgb(54 220 233 / 12%);
 }
 

@@ -102,7 +102,7 @@ A opção `DIGIMONS` abre uma tela de coleção contendo todas as instâncias sa
 - O sprite da coleção é 25% menor que a dimensão anterior.
 - O CP usa a classe compartilhada `game-cp`, evitando padrões diferentes entre telas.
 - A ordem inicial é captura mais recente primeiro (`capturedAt` descendente).
-- O botão no canto inferior direito abre a ordenação Recent, Name ou CP; seu ícone representa o método atual e permite alternar direção crescente/decrescente. Ele reutiliza o mesmo estilo circular dos controles de voltar/fechar.
+- O botão no canto inferior direito abre a ordenação Recent, Name ou CP; seu ícone representa o método atual e a seta no canto indica a direção. A lista não possui título nem card. Clicar no método já selecionado inverte a direção; não existe controle separado de direção. O botão reutiliza o estilo circular dos controles de voltar/fechar.
 - A barra de rolagem fica na margem externa, afastada da última coluna.
 - Usar `id` da instância como chave; nunca usar `speciesId` como chave, pois várias instâncias da mesma espécie podem existir.
 - A rolagem acontece dentro da tela da coleção, não no documento ou na página inteira.
@@ -155,9 +155,9 @@ Exemplo: o Dorimon atualmente cadastrado é classificado como **Free**, conforme
 
 Uma variante com atributo próprio deve apontar para a definição correspondente. Não deduzir o atributo pelo nome, estágio ou campo/família.
 
-### 6.3 IVs visíveis
+### 6.3 Level e IVs visíveis
 
-Exibir três valores diretamente na seção `STATS` da tela de detalhes:
+Exibir o level individual junto ao CP e três valores diretamente na seção `STATS` da tela de detalhes:
 
 | Indicador | Campo | Escala |
 | --- | --- | --- |
@@ -169,7 +169,7 @@ Exibir três valores diretamente na seção `STATS` da tela de detalhes:
 - Os três IVs aparecem juntos, sem exigir taps adicionais.
 - O componente deve tolerar instâncias antigas ou Digimons que ainda não possuam `ivs`.
 - Quando o campo não existir, exibir zero usando exatamente o fallback no ponto de leitura: `digimon.ivs?.attack || 0`, `digimon.ivs?.defense || 0` e `digimon.ivs?.stamina || 0`.
-- Não gerar, sortear, persistir ou alterar IVs nesta tarefa. Apenas exibir os valores existentes e usar zero como fallback visual.
+- Novos tokens recebem level aleatório entre 1 e 30, em passos de 0,5, e IVs independentes entre 0 e 15. Os valores são definidos na geração do token, permanecem iguais ao sair e reabrir sua captura e são persistidos na coleção após uma captura bem-sucedida.
 - A estrutura de dados deve tipar `ivs` como opcional para manter compatibilidade com registros já salvos em `localStorage`.
 
 ### 6.4 Informações não disponíveis
@@ -177,12 +177,11 @@ Exibir três valores diretamente na seção `STATS` da tela de detalhes:
 Não inventar informações só para preencher espaços da tela de Pokémon GO.
 
 Na implementação atual, não exibir:
-- HP, enquanto não existir nível individual e cálculo de HP integrado aos dados da instância.
-- Nível individual, enquanto ele não for persistido.
+- HP, enquanto não existir cálculo de HP integrado aos dados da instância.
 - Peso, altura, gênero ou local de captura, porque esses dados não existem no contrato atual.
 - Tipo/taxonomia, ataques, habilidades, favorito, Power Up, digivolução ou transferência como ações funcionais.
 
-Esses elementos podem entrar quando os respectivos sistemas e dados forem especificados e implementados.
+O botão flutuante `DECOMPOSE DIGIMON` remove apenas a instância selecionada da coleção local e retorna à listagem. Não concede recursos ou recompensas.
 
 ### 6.5 Navegação
 
@@ -199,7 +198,7 @@ A implementação precisa:
 
 - Expor a coleção já carregada pelo hook à navegação.
 - Continuar usando a instância capturada, com `id`, para abrir os detalhes.
-- Adicionar ao tipo `CapturedDigimon` um campo opcional `ivs` com `attack`, `defense` e `stamina` opcionais.
+- Adicionar ao tipo `CapturedDigimon` os campos opcionais `level` e `ivs` com `attack`, `defense` e `stamina` opcionais, preservando compatibilidade com instâncias antigas.
 - Adicionar ao tipo `DigimonSpecies` o atributo da espécie/variante.
 - Validar IVs presentes ao ler registros persistidos, sem rejeitar registros antigos nos quais `ivs` não existe.
 - Preservar nomes, CP, ID e data de captura existentes.
@@ -260,8 +259,8 @@ Incluído:
 - Preservação de compatibilidade dos registros locais atuais.
 
 Não incluído:
-- Implementação de Power Up, XP, níveis ou cálculo dinâmico de CP/HP.
-- Geração ou reroll de IVs.
+- Implementação de Power Up, XP, HP ou edição de level/IVs.
+- Geração manual ou reroll de IVs depois que o token já foi criado.
 - Hyper Training.
 - Favoritos, renomeação, transferência, tags e filtros avançados.
 - Inventário de Codes.
@@ -290,10 +289,12 @@ Não incluído:
 - [ ] Os detalhes apresentam o CP ao lado do nome, sprite, atributo e data de captura centralizada abaixo do atributo.
 - [ ] O atributo vem da definição da espécie/variante, não de uma lista de tipos.
 - [ ] Dorimon aparece com atributo `Free`.
-- [ ] Attack, Defense e Stamina IV aparecem na própria tela de detalhes.
-- [ ] IVs ausentes aparecem como 0 por meio de `digimon.ivs?.{attribute} || 0`.
+- [ ] Level individual aparece na tela de detalhes; Attack, Defense e Stamina aparecem na seção `STATS`, sem selo `IV` separado.
+- [ ] IVs ausentes em registros antigos aparecem como 0 por meio de `digimon.ivs?.{attribute} || 0`.
+- [ ] Level e IVs são definidos na criação do token, não ao abrir a captura, e permanecem iguais se o jogador sair e voltar à captura.
 - [ ] Nenhum modal ou clique adicional é necessário para consultar IVs.
-- [ ] Registros antigos sem `ivs` continuam carregando da coleção.
+- [ ] Registros antigos sem `level` ou `ivs` continuam carregando da coleção.
+- [ ] `DECOMPOSE DIGIMON` remove a instância selecionada e retorna à listagem.
 - [ ] Voltar dos detalhes retorna à coleção e mantém o contexto de pesquisa/rolagem quando possível.
 - [ ] Abrir e fechar as telas não altera posição do jogador, mapa ou joystick.
 - [ ] Mapa, menu, coleção, detalhes, captura, sucesso, onboarding, modal e carregamento possuem transições de entrada/saída apropriadas.
@@ -303,7 +304,7 @@ Não incluído:
 
 ## 12. Estado de implementação
 
-**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. A busca é limpável; a grade não usa cards individuais; o CP da coleção usa `CP N`; nos detalhes, CP fica ao lado do nome e a data fica centralizada abaixo do atributo; os IVs aparecem em `STATS`; os botões de abrir menu, ordenar e voltar/fechar compartilham o mesmo estilo circular; os botões de voltar/fechar usam `top: 20px` e `left: 20px`.
+**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. O CP aparece na listagem e ao lado do nome nos detalhes; level e IVs aleatórios são gerados no mapa e persistidos na captura; `STATS` não exibe selo `IV`; a listagem pode decompor uma instância; o menu de ordenação não possui título nem card e a direção é invertida ao clicar no método ativo; as barras de rolagem internas ficam alinhadas à margem da tela.
 
 
 ### Nota sobre o padrão de CP
