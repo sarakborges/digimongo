@@ -62,7 +62,6 @@
   border: 0;
   border-radius: 16px;
   color: #fff;
-  text-shadow: 0 1px 3px rgb(8 26 53 / 92%), 0 0 8px rgb(8 26 53 / 58%);
   background-color: var(--digimon-yellow);
   box-shadow:
     0 8px 22px rgb(0 0 0 / 24%),
@@ -77,7 +76,7 @@
 }
 
 .main-menu-screen-option:hover {
-  color: var(--digimon-navy);
+  color: #fff;
   background-color: var(--digimon-gold);
   box-shadow:
     0 10px 26px rgb(0 0 0 / 28%),
