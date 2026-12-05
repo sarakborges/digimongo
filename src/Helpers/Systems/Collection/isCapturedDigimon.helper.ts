@@ -21,6 +21,14 @@ export function isCapturedDigimon(value: unknown): value is CapturedDigimon {
   }
 
   if (
+    'nickname' in value &&
+    value.nickname !== undefined &&
+    (typeof value.nickname !== 'string' || value.nickname.length > 24)
+  ) {
+    return false
+  }
+
+  if (
     'city' in value &&
     value.city !== undefined &&
     typeof value.city !== 'string'
