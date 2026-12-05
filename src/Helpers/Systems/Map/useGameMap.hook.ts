@@ -102,38 +102,8 @@ export function useGameMap({
         type: 'fill',
         source: 'player-range',
         paint: {
-          'fill-color': '#051125',
-          'fill-opacity': 0.1
-        }
-      })
-
-      map.addLayer({
-        id: 'player-range-shadow',
-        type: 'line',
-        source: 'player-range',
-        layout: {
-          'line-join': 'round'
-        },
-        paint: {
-          'line-color': '#020814',
-          'line-width': 12,
-          'line-opacity': 0.28,
-          'line-blur': 5
-        }
-      })
-
-      map.addLayer({
-        id: 'player-range-outline',
-        type: 'line',
-        source: 'player-range',
-        layout: {
-          'line-join': 'round'
-        },
-        paint: {
-          'line-color': '#74e2f5',
-          'line-width': 1.5,
-          'line-opacity': 0.42,
-          'line-blur': 0.6
+          'fill-color': '#0875c9',
+          'fill-opacity': 0.18
         }
       })
 
@@ -149,9 +119,9 @@ export function useGameMap({
         }
 
         if (timestamp - lastRangeFrame >= 33) {
-          const animationDuration = prefersReducedMotion ? 4200 : 3000
-          const expansionDuration = prefersReducedMotion ? 3200 : 2200
-          const pulseDuration = prefersReducedMotion ? 0 : 350
+          const animationDuration = prefersReducedMotion ? 2600 : 1800
+          const expansionDuration = prefersReducedMotion ? 1800 : 1200
+          const pulseDuration = prefersReducedMotion ? 0 : 180
           const fadeDuration = animationDuration - expansionDuration - pulseDuration
           const elapsed = (timestamp - rangeAnimationStartedAt) % animationDuration
           const expansionProgress = Math.min(elapsed / expansionDuration, 1)
@@ -180,29 +150,9 @@ export function useGameMap({
             )
           )
           map.setPaintProperty(
-            'player-range-shadow',
-            'line-width',
-            12 + pulseIntensity * 2
-          )
-          map.setPaintProperty(
-            'player-range-shadow',
-            'line-opacity',
-            (0.28 + pulseIntensity * 0.08) * rangeOpacity
-          )
-          map.setPaintProperty(
-            'player-range-outline',
-            'line-width',
-            1.5 + pulseIntensity * 0.5
-          )
-          map.setPaintProperty(
-            'player-range-outline',
-            'line-opacity',
-            (0.42 + pulseIntensity * 0.12) * rangeOpacity
-          )
-          map.setPaintProperty(
             'player-range-fill',
             'fill-opacity',
-            0.1 * rangeOpacity
+            (0.18 + pulseIntensity * 0.06) * rangeOpacity
           )
 
           lastRangeFrame = timestamp
