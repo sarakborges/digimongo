@@ -33,6 +33,35 @@ import { Button } from '../../../../DesignSystem/Button'
 
 import './DigimonDetailsScreen.style.css'
 
+const attributeTextKeys: Record<DigimonAttribute, TextKey> = {
+  Data: 'DIGIMON_ATTRIBUTE_DATA',
+  Vaccine: 'DIGIMON_ATTRIBUTE_VACCINE',
+  Virus: 'DIGIMON_ATTRIBUTE_VIRUS',
+  Free: 'DIGIMON_ATTRIBUTE_FREE',
+  Variable: 'DIGIMON_ATTRIBUTE_VARIABLE',
+  Unknown: 'DIGIMON_ATTRIBUTE_UNKNOWN',
+  None: 'DIGIMON_ATTRIBUTE_NONE'
+}
+
+const attributeImagePaths: Partial<Record<DigimonAttribute, string>> = {
+  Data: '/attributes/da.webp',
+  None: '/attributes/na.webp',
+  Vaccine: '/attributes/va.webp',
+  Virus: '/attributes/vi.webp'
+}
+
+const fieldImagePaths: Record<string, string> = {
+  'Dark Area': '/fields/da.webp',
+  "Dragon's Roar": '/fields/dr.webp',
+  'Deep Savers': '/fields/ds.webp',
+  'Jungle Troopers': '/fields/jt.webp',
+  'Metal Empire': '/fields/me.webp',
+  'Nightmare Soldiers': '/fields/nso.webp',
+  'Nature Spirits': '/fields/nsp.webp',
+  'Virus Busters': '/fields/vb.webp',
+  'Wind Guardians': '/fields/wg.webp'
+}
+
 const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   digimon,
   species,
