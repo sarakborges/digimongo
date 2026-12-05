@@ -9,7 +9,13 @@ import {
   FaXmark
 } from 'react-icons/fa6'
 
-import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import type {
+  CapturedDigimon,
+  DigimonCollectionSort,
+  DigimonCollectionSortDirection,
+  DigimonCollectionSortMethod,
+  DigimonSpecies
+} from '../../../../Types'
 
 import { getDigimonCp } from '../../../../Helpers/Digimon'
 
@@ -17,18 +23,17 @@ import { Button } from '../../../../DesignSystem/Button'
 
 import './DigimonCollectionScreen.style.css'
 
-type CollectionSortMethod = 'recent' | 'name' | 'cp'
-type SortDirection = 'ascending' | 'descending'
-
 type DigimonCollectionScreenProps = {
   collection: CapturedDigimon[]
   speciesById: Record<string, DigimonSpecies>
   hidden?: boolean
+  sortPreferences?: DigimonCollectionSort
   onBack: () => void
   onSelect: (digimon: CapturedDigimon) => void
+  onSortPreferencesChange: (preferences: DigimonCollectionSort) => void
 }
 
-const getSortLabel = (method: CollectionSortMethod) => {
+const getSortLabel = (method: DigimonCollectionSortMethod) => {
   switch (method) {
     case 'recent':
       return 'Recent'
@@ -43,13 +48,19 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   collection,
   speciesById,
   hidden = false,
+  sortPreferences,
   onBack,
-  onSelect
+  onSelect,
+  onSortPreferencesChange
 }) => {
   const [searchTerm, setSearchTerm] = useState('')
-  const [sortMethod, setSortMethod] = useState<CollectionSortMethod>('recent')
+  const [sortMethod, setSortMethod] = useState<DigimonCollectionSortMethod>(
+    sortPreferences?.method ?? 'recent'
+  )
   const [sortDirection, setSortDirection] =
-    useState<SortDirection>('descending')
+    useState<DigimonCollectionSortDirection>(
+      sortPreferences?.direction ?? 'descending'
+    )
   const [sortMenuOpen, setSortMenuOpen] = useState(false)
   const sortMenuRef = useRef<HTMLDivElement | null>(null)
 
@@ -135,16 +146,18 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   }, [collection, searchTerm, sortDirection, sortMethod, speciesById])
 
   const sortLabel = getSortLabel(sortMethod)
-  const handleSortMethodChange = (method: CollectionSortMethod) => {
+  const handleSortMethodChange = (method: DigimonCollectionSortMethod) => {
+    let direction: DigimonCollectionSortDirection
+
     if (method === sortMethod) {
-      setSortDirection((current) =>
-        current === 'ascending' ? 'descending' : 'ascending'
-      )
-      return
+      direction = sortDirection === 'ascending' ? 'descending' : 'ascending'
+    } else {
+      direction = method === 'name' ? 'ascending' : 'descending'
     }
 
     setSortMethod(method)
-    setSortDirection(method === 'name' ? 'ascending' : 'descending')
+    setSortDirection(direction)
+    onSortPreferencesChange({ method, direction })
   }
 
   return (
