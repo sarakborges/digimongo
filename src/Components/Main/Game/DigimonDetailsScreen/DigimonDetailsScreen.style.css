@@ -34,7 +34,7 @@
   margin-right: -18px;
   padding-top: max(18px, calc(env(safe-area-inset-top) + 10px));
   padding-right: 18px;
-  padding-bottom: 76px;
+  padding-bottom: 18px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: color-mix(in srgb, var(--palette-cyan) 42%, transparent) transparent;
@@ -163,49 +163,27 @@
 }
 
 .digimon-details-screen-caught {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 18px 32px;
-  margin: 2px 0 18px;
-  padding: 0;
-  text-align: center;
-}
-
-.digimon-details-screen-caught-fact {
-  display: grid;
-  justify-items: center;
-  gap: 5px;
-}
-
-.digimon-details-screen-caught span {
-  color: color-mix(in srgb, var(--palette-white) 70%, transparent);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-}
-
-.digimon-details-screen-caught strong {
+  margin: 2px 0 0;
+  overflow: hidden;
   color: color-mix(in srgb, var(--palette-white) 88%, transparent);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .digimon-details-screen-ivs,
 .digimon-details-screen-attacks {
   display: grid;
   gap: 14px;
-  margin-bottom: 18px;
+  margin-bottom: 40px;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-}
-
-.digimon-details-screen-ivs {
-  margin-bottom: 40px;
 }
 
 .digimon-details-screen-ivs > header {

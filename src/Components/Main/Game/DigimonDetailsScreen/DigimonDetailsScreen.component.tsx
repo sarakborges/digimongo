@@ -76,12 +76,14 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     : undefined
   const levelProgress =
     (Math.min(Math.max(digimon.level ?? 0, 0), 50) / 50) * 100
-  const capturedDate = new Date(digimon.capturedAt).toLocaleDateString(
+  const capturedTime = new Date(digimon.capturedAt).toLocaleString(
     getTextLocale(),
     {
       year: 'numeric',
       month: 'short',
-      day: 'numeric'
+      day: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit'
     }
   )
   const ivs = [
@@ -305,21 +307,12 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           </div>
         </section>
 
-        <section
-          className="digimon-details-screen-caught"
-          aria-label={getTexts('GAME_DETAILS_CAUGHT_LABEL')}
-        >
-          <div className="digimon-details-screen-caught-fact">
-            <span>{getTexts('GAME_DETAILS_CAUGHT_LABEL')}</span>
-            <strong>{capturedDate}</strong>
-          </div>
-          {digimon.city && (
-            <div className="digimon-details-screen-caught-fact">
-              <span>{getTexts('GAME_DETAILS_FOUND_IN_LABEL')}</span>
-              <strong>{digimon.city}</strong>
-            </div>
-          )}
-        </section>
+        <p className="digimon-details-screen-caught">
+          {getTexts('GAME_DETAILS_CAUGHT_AT_LABEL', {
+            '{{PLACE}}': digimon.city ?? getTexts('GAME_DETAILS_UNKNOWN_PLACE_LABEL'),
+            '{{TIME}}': capturedTime
+          })}
+        </p>
       </div>
 
       <Button
