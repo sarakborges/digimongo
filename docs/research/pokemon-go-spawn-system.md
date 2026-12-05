@@ -231,9 +231,9 @@ A primeira simulação de encontros foi adicionada ao Digimongo para validar a a
 - Ao receber a primeira posição válida do GPS, o cliente gera oito tokens de teste em uma área circular de até 50 m ao redor do jogador.
 - A distribuição radial usa `distância = sqrt(random) × 50 m` e um ângulo uniforme de 0° a 360°, preenchendo o disco de 50 m sem gerar pontos em uma área quadrada.
 - As coordenadas são calculadas geodesicamente e permanecem fixas durante a sessão.
-- O círculo visual de 50 m acompanha o jogador; tokens só são renderizados enquanto estiverem dentro do mesmo raio de 50 m da posição atual.
-- O zoom fica fixo em 18 e o mapa não aceita gestos de pan, zoom, rotação ou atalhos. A câmera acompanha apenas atualizações do GPS.
-- Os tokens são somente marcadores visuais: não há captura, persistência, backend, cronograma de spawn ou compartilhamento entre jogadores.
+- O círculo visual de alcance cresce continuamente de 0 a 50 m, pulsa brevemente no limite e reinicia a expansão; seu centro acompanha a posição atual do jogador. Tokens só são renderizados enquanto estiverem dentro do mesmo raio de 50 m da posição atual.
+- O zoom fica fixo em 17 e o mapa não aceita gestos de pan, zoom, rotação ou atalhos. A câmera acompanha apenas atualizações do GPS.
+- Cada token também recebe level, três IVs e CP calculado uma única vez ao ser criado; os valores permanecem estáveis enquanto o token existir na sessão do mapa e são copiados para a coleção quando capturados. Ainda não há persistência de tokens após recarregar a página, backend, cronograma de spawn ou compartilhamento entre jogadores.
 - Recarregar a página cria outro conjunto aleatório. Os tokens ainda são centrados na primeira posição GPS da sessão; não há geração de novos pontos conforme o jogador explora outras regiões.
 
 Esse protótipo valida círculo, coordenadas, densidade visual e acompanhamento da câmera. A próxima evolução deve substituir a geração por sessão por pontos de spawn persistentes e indexados geograficamente, conforme a arquitetura proposta neste documento.

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MutableRefObject } from 'react'
 
-import { Map as MapLibreMap, setWorkerUrl } from 'maplibre-gl'
+import { Map as MapLibreMap, setWorkerUrl, type GeoJSONSource } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
 import type { Coordinates, DigimonEncounter } from '../../../Types'
@@ -74,6 +74,7 @@ export function useGameMap({
 
     mapRef.current = map
     let mapDisposed = false
+    let rangeAnimationFrame = 0
 
     const resizeObserver =
       typeof ResizeObserver === 'undefined'
@@ -93,7 +94,7 @@ export function useGameMap({
 
       map.addSource('player-range', {
         type: 'geojson',
-        data: createRadiusPolygon(initialPosition, SPAWN_RADIUS_METERS)
+        data: createRadiusPolygon(initialPosition, 0.1)
       })
 
       map.addLayer({
@@ -101,8 +102,8 @@ export function useGameMap({
         type: 'fill',
         source: 'player-range',
         paint: {
-          'fill-color': '#ffb000',
-          'fill-opacity': 0.18
+          'fill-color': '#e8f7ff',
+          'fill-opacity': 0.035
         }
       })
 
@@ -111,11 +112,64 @@ export function useGameMap({
         type: 'line',
         source: 'player-range',
         paint: {
-          'line-color': '#0875c9',
-          'line-width': 2.5,
-          'line-opacity': 0.95
+          'line-color': '#e8f7ff',
+          'line-width': 2,
+          'line-opacity': 0.72
         }
       })
+
+      let lastRangeFrame = 0
+      const rangeAnimationStartedAt = performance.now()
+
+      const animatePlayerRange = (timestamp: number) => {
+        if (mapDisposed) {
+          return
+        }
+
+        if (timestamp - lastRangeFrame >= 33) {
+          const animationDuration = 2500
+          const expansionDuration = 2200
+          const pulseDuration = animationDuration - expansionDuration
+          const elapsed = (timestamp - rangeAnimationStartedAt) % animationDuration
+          const expansionProgress = Math.min(elapsed / expansionDuration, 1)
+          const pulseProgress =
+            elapsed > expansionDuration
+              ? (elapsed - expansionDuration) / pulseDuration
+              : 0
+          const currentPosition = positionRef.current ?? initialPosition
+          const rangeSource = map.getSource('player-range') as
+            | GeoJSONSource
+            | undefined
+
+          rangeSource?.setData(
+            createRadiusPolygon(
+              currentPosition,
+              Math.max(0.1, SPAWN_RADIUS_METERS * expansionProgress)
+            )
+          )
+          map.setPaintProperty(
+            'player-range-outline',
+            'line-width',
+            2 + pulseProgress * 1.5
+          )
+          map.setPaintProperty(
+            'player-range-outline',
+            'line-opacity',
+            0.72 + pulseProgress * 0.28
+          )
+          map.setPaintProperty(
+            'player-range-fill',
+            'fill-opacity',
+            0.035 + pulseProgress * 0.025
+          )
+
+          lastRangeFrame = timestamp
+        }
+
+        rangeAnimationFrame = requestAnimationFrame(animatePlayerRange)
+      }
+
+      rangeAnimationFrame = requestAnimationFrame(animatePlayerRange)
 
       map.addSource('player-position', {
         type: 'geojson',
@@ -361,6 +415,7 @@ export function useGameMap({
 
     return () => {
       mapDisposed = true
+      cancelAnimationFrame(rangeAnimationFrame)
       resizeObserver?.disconnect()
       map.remove()
       mapRef.current = null

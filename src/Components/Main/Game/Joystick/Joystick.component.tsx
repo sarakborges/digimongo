@@ -7,7 +7,7 @@ import {
 
 import './Joystick.style.css'
 
-const JOYSTICK_MAX_OFFSET = 34
+const JOYSTICK_MAX_OFFSET = 17
 
 type JoystickProps = {
   onInputChange: (input: { x: number; y: number }) => void
