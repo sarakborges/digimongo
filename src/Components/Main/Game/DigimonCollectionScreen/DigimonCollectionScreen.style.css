@@ -213,7 +213,7 @@
 }
 
 .digimon-collection-entry:hover {
-  color: var(--digimon-yellow);
+  color: #fff;
   background-color: transparent;
 }
 
