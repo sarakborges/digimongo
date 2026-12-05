@@ -49,7 +49,7 @@
 .loading-screen::before {
   position: absolute;
   z-index: -1;
-  top: 8%;
+  top: 50%;
   left: 50%;
   width: min(92vw, 680px);
   aspect-ratio: 1;
@@ -62,7 +62,7 @@
   );
   content: '';
   pointer-events: none;
-  transform: translateX(-50%) scale(0.72);
+  transform: translate(-50%, -50%) scale(0.72);
   animation: loading-glow 1.25s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
@@ -113,12 +113,12 @@
 @keyframes loading-glow {
   from {
     opacity: 0.2;
-    transform: translateX(-50%) scale(0.72);
+    transform: translate(-50%, -50%) scale(0.72);
   }
 
   to {
     opacity: 1;
-    transform: translateX(-50%) scale(1.2);
+    transform: translate(-50%, -50%) scale(1.2);
   }
 }
 

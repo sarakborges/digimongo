@@ -182,13 +182,20 @@ export function Game() {
     setScreenTransitionVisible(true)
   }, [removeDigimon, selectedCapturedDigimon])
 
+  const isMapActive =
+    mapReady &&
+    loadingFinished &&
+    activeGameScreen === 'map' &&
+    !selectedEncounter &&
+    !lastCapturedDigimon
+
   return (
     <main className="game">
       <div className="game-stage">
         {profile && position && (
           <div
             ref={mapContainerRef}
-            className={`game-map ${mapReady ? 'game-map-visible' : ''}`}
+            className={`game-map ${isMapActive ? 'game-map-visible' : ''}`}
             aria-label="Mapa da região do jogador"
           />
         )}
@@ -198,10 +205,7 @@ export function Game() {
             <Onboarding onProfileCreated={saveProfile} />
           ) : (
             <>
-              {mapReady &&
-                activeGameScreen === 'map' &&
-                !selectedEncounter &&
-                !lastCapturedDigimon && (
+              {isMapActive && (
                 <Joystick
                   onInputChange={(input) => {
                     joystickInputRef.current = input
@@ -209,7 +213,7 @@ export function Game() {
                 />
               )}
 
-              {mapReady && <MapAttribution />}
+              {isMapActive && <MapAttribution />}
 
               {!loadingFinished && (
                 <LoadingScreen
@@ -220,13 +224,9 @@ export function Game() {
                 />
               )}
 
-              {mapReady &&
-                loadingFinished &&
-                activeGameScreen === 'map' &&
-                !selectedEncounter &&
-                !lastCapturedDigimon && (
-                  <MainMenuButton onClick={handleOpenMenu} />
-                )}
+              {isMapActive && (
+                <MainMenuButton onClick={handleOpenMenu} />
+              )}
 
               {selectedEncounter && selectedSpecies && (
                 <CaptureScreen

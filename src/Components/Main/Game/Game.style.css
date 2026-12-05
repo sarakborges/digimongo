@@ -27,11 +27,13 @@
   inset: 0;
   background: #050817;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 700ms ease;
 }
 
 .game-map-visible {
   opacity: 1;
+  pointer-events: auto;
 }
 
 .game-canvas {
@@ -142,13 +144,13 @@
   min-height: 38px;
   height: 38px;
   padding: 0;
-  border: 1px solid rgb(169 189 213 / 35%);
+  border: 0;
   border-radius: 50%;
   color: #f4f7fb;
   background: #081a35;
+  box-shadow: 0 5px 16px rgb(0 0 0 / 28%);
   cursor: pointer;
   transition:
-    border-color 160ms ease,
     background 160ms ease,
     box-shadow 160ms ease;
 }
@@ -159,7 +161,6 @@
 }
 
 .button.game-control-button:hover {
-  border-color: rgb(193 250 255 / 72%);
   background: #102d4d;
   box-shadow: 0 0 14px rgb(54 220 233 / 12%);
 }
