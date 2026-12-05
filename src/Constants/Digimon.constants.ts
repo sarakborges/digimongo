@@ -3,6 +3,7 @@ import type { DigimonSpecies } from '../Types'
 export const DORIMON_SPECIES: DigimonSpecies = {
   id: 'dorimon',
   name: 'Dorimon',
+  attribute: 'Free',
   image: '/digimons/dorimon.webp',
   baseCp: 10,
   capture: {
