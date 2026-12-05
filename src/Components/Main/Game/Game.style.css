@@ -119,7 +119,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .game-screen-transition {
+  .game-screen-transition,
+  .game-capture-transition {
     animation-duration: 350ms;
   }
 }
