@@ -75,12 +75,12 @@ export function useGameMap({
       bearing: 0,
       interactive: true,
       dragPan: false,
-      scrollZoom: false,
+      scrollZoom: true,
       boxZoom: false,
-      dragRotate: false,
+      dragRotate: true,
       keyboard: false,
       doubleClickZoom: false,
-      touchZoomRotate: false,
+      touchZoomRotate: true,
       touchPitch: false,
       attributionControl: false
     })
