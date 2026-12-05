@@ -3,11 +3,11 @@ import { useState } from 'react'
 import type {
   DigimonCollectionSort,
   DigimonTrainingCost,
-  PlayerProfile,
+  PlayerProfile
 } from '../../../Types'
 
 import {
-  PLAYER_XP_PER_CAPTURE,
+  PLAYER_XP_PER_CAPTURE
 } from '../../../Constants/PlayerProgression.constants'
 
 import { readPlayerProfile } from './readPlayerProfile.helper'
