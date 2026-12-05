@@ -191,55 +191,24 @@ Logo, o CP pode mudar por causas diferentes. O valor exibido não deve ser trata
 
 Fonte oficial: [Central de Ajuda — Powering Up Pokémon](https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1121-powering-up-pokemon/).
 
-## 7. O que essa referência significa para o Digimongo
+## 7. Aplicação ao Digimongo
 
-A documentação atual de captura do Digimongo define CP como um dado exibido no encontro e salvo na instância capturada. O Dorimon de teste possui CP inicial 10. Ainda não existe ali um contrato de nível individual, IVs ou fórmula de crescimento de CP.
+As decisões de design derivadas desta pesquisa foram registradas em [Progressão do jogador e dos Digimons](../gameplay/digimon-progression.md).
 
-A referência do Pokémon GO permite identificar as responsabilidades que precisarão existir caso o Digimongo adote uma progressão semelhante.
+Diretrizes já definidas:
 
-### 7.1 Separar as duas progressões
+- O nível máximo individual do Digimon será 50, com Power Ups em incrementos de 0,5.
+- Os atributos Attack, Defense e Stamina, os IVs de 0 a 15 e a fórmula de CP/HP seguirão o modelo matemático do Pokémon GO.
+- Não haverá bônus equivalente a Best Buddy.
+- Os IVs serão definidos na captura. Hyper Training ficará para uma etapa futura.
+- Data substituirá os doces como recurso de fortalecimento. Capturas bem-sucedidas concederão o Digimon e diferentes tipos de Data, incluindo Data específica da espécie.
+- A progressão de XP do jogador seguirá de perto o modelo do Pokémon GO.
 
-Não misturar o nível do jogador com o nível individual do Digimon.
+Os detalhes ainda não fechados — como curva exata de XP, distribuição dos IVs, economia e tipos de Data, custos de Power Up e forma de iniciar Hyper Training — estão listados no documento de gameplay.
 
-- **Nível do jogador:** progressão geral da conta, com PE e desbloqueios próprios.
-- **Nível do Digimon:** progressão de cada instância capturada, com crescimento individual.
-- O nível do jogador pode impor limites de fortalecimento, mas não deve ser usado como substituto do nível de cada Digimon.
+A fórmula de CP não determina automaticamente a dificuldade da captura. A dificuldade continua sendo configurada pelos parâmetros próprios da espécie descritos em [Encontro e captura de Digimons](../gameplay/digimon-capture.md).
 
-### 7.2 CP como valor derivado
-
-Caso o Digimongo adote cálculo dinâmico, o CP deve ser derivado de dados consistentes:
-
-1. Atributos-base da espécie e forma atual.
-2. Atributos individuais da instância, caso exista uma mecânica equivalente a IV.
-3. Nível individual da instância.
-4. Uma curva/multiplicador de crescimento definida pelo jogo.
-
-O cálculo deve acontecer em um helper puro, não em componentes de interface. Os atributos-base devem pertencer aos dados de espécie; os atributos individuais e o nível devem pertencer à instância capturada.
-
-Não é necessário copiar os nomes ou a fórmula de Pokémon GO literalmente. O CP do Digimongo deve refletir os atributos e o balanceamento próprios do jogo. A fórmula de Pokémon GO é uma referência técnica, não uma decisão de design já aprovada.
-
-### 7.3 Evolução equivalente
-
-Se a digivolução mudar a forma de um Digimon, a mudança deve ser tratada como alteração dos atributos-base da forma resultante. O nível individual e os atributos próprios da instância são conceitos diferentes e não devem ser confundidos com a nova forma.
-
-### 7.4 Captura e dificuldade
-
-O CP não precisa determinar automaticamente a dificuldade da captura. A documentação de captura já define que a dificuldade decorre dos parâmetros de captura da espécie, como quantidade de acertos, movimentação e risco de fuga. Uma relação entre CP e dificuldade exigiria uma regra de balanceamento explícita.
-
-### 7.5 Decisões ainda não tomadas
-
-Antes da implementação, será necessário decidir:
-
-- Curva e limite de nível do jogador.
-- Curva e limite de nível individual do Digimon.
-- Como o jogador ganha experiência.
-- Qual ação ou recurso fortalece cada Digimon.
-- Se haverá atributos individuais equivalentes a IVs e como poderão evoluir.
-- Fórmula e escala de CP próprias do Digimongo.
-- Como digivolução, formas alternativas e atributos-base interagem com CP.
-- Se há limites de fortalecimento condicionados ao nível do jogador.
-
-**Estado atual:** pesquisa e referência documentadas. Nenhuma regra de progressão ou fórmula de CP foi implementada ou aprovada para o Digimongo.
+**Estado atual:** pesquisa de referência concluída e decisões iniciais de design registradas. Nenhuma implementação de progressão, Data ou Hyper Training foi realizada nesta etapa.
 
 ## 8. Fontes
 
