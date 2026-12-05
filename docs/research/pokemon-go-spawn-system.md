@@ -247,16 +247,23 @@ Esse protótipo valida círculo, coordenadas, densidade visual e acompanhamento 
 
 ### 11.1 Perspectiva da câmera inspirada no Pokémon GO
 
-A câmera do mapa usa perspectiva inclinada para aproximar a leitura espacial do Pokémon GO, sem alterar o sistema de coordenadas ou as regras de alcance:
+A câmera do mapa usa perspectiva inclinada para aproximar a leitura espacial do
+Pokémon GO, sem alterar o sistema de coordenadas ou as regras de alcance:
 
 - Inclinação inicial de 55°, limitada a 60°.
-- Orientação fixa para o norte (bearing 0°), evitando rotação automática que prejudique a orientação geográfica.
-- O centro visual da câmera recebe um deslocamento vertical de 24% da altura do mapa. Assim, o jogador aparece abaixo do centro da tela e há mais área visível à frente.
+- Orientação fixa para o norte (bearing 0°), evitando rotação automática que
+  prejudique a orientação geográfica.
+- O centro visual da câmera recebe um deslocamento vertical de 24% da altura do
+  mapa. Assim, o jogador aparece abaixo do centro da tela e há mais área visível
+  à frente.
 - A câmera mantém o zoom de gameplay e acompanha a posição do jogador.
-- Edifícios usam extrusão 3D a partir das propriedades de altura do OpenFreeMap, com altura mínima de fallback para construções sem metadados.
+- Edifícios usam extrusão 3D a partir das propriedades de altura do OpenFreeMap,
+  com altura mínima de fallback para construções sem metadados.
 - O deslocamento da câmera é recalculado quando o contêiner muda de tamanho.
 
-A extrusão depende de os tiles do OpenFreeMap fornecerem a camada vetorial `building` e seus atributos de altura. Áreas sem esses dados continuam sendo exibidas como polígonos planos. O estilo e a paleta digital existentes permanecem preservados.
-
+A extrusão depende de os tiles do OpenFreeMap fornecerem a camada vetorial
+`building` e seus atributos de altura. Áreas sem esses dados continuam sendo
+exibidas como polígonos planos. O estilo e a paleta digital existentes permanecem
+preservados.
 
 **Regra de leitura:** informações oficiais descrevem o comportamento documentado pela Niantic. Valores de S2, pontos de spawn, intervalos e distâncias não publicados oficialmente são referências comunitárias sujeitas a mudanças. Nenhum parâmetro comunitário deve ser tratado como contrato permanente do Pokémon GO.
