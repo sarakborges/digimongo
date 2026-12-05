@@ -102,18 +102,18 @@ CP e HP precisam ser recalculados sempre que uma entrada do cálculo mudar, incl
 
 A regra de persistência do nível e dos IVs durante digivolução ainda precisa ser definida.
 
-## 5. Captura e recompensa de materiais
+## 5. Captura e recompensa de Codes
 
 Uma captura bem-sucedida concede duas recompensas independentes:
 
 1. **O Digimon capturado:** uma nova instância é adicionada à coleção do jogador.
 2. **Codes:** o jogador recebe recursos de espécie, de atributo e de campo/família, de acordo com a configuração daquele Digimon.
 
-A recompensa não substitui a aquisição do Digimon. O jogador sempre recebe a instância capturada e os materiais definidos para aquela captura.
+A recompensa não substitui a aquisição do Digimon. O jogador sempre recebe a instância capturada e os Codes definidos para aquela captura.
 
-### 5.1 Categorias de materiais
+### 5.1 Categorias de Codes
 
-Cada recompensa pode combinar três categorias:
+Cada recompensa pode combinar três categorias de Code:
 
 | Categoria | Origem | Regra |
 | --- | --- | --- |
