@@ -13,10 +13,15 @@ type PhotonResponse = {
 
 const CITY_LOOKUP_CACHE = new Map<string, Promise<string | undefined>>()
 
+type ReverseGeocodeCoordinates = Pick<Coordinates, 'latitude' | 'longitude'>
+
 export function reverseGeocodeCity(
-  coordinates: Coordinates
+  coordinates: ReverseGeocodeCoordinates
 ): Promise<string | undefined> {
-  const cacheKey = coordinates.latitude.toFixed(2) + ':' + coordinates.longitude.toFixed(2)
+  const cacheKey = [
+    coordinates.latitude.toFixed(2),
+    coordinates.longitude.toFixed(2)
+  ].join(':')
   const cachedLookup = CITY_LOOKUP_CACHE.get(cacheKey)
 
   if (cachedLookup) {
@@ -31,7 +36,9 @@ export function reverseGeocodeCity(
     layer: 'city'
   })
 
-  const lookup = fetch('https://photon.komoot.io/reverse?' + parameters.toString())
+  const lookup = fetch(
+    'https://photon.komoot.io/reverse?' + parameters.toString()
+  )
     .then(async (response) => {
       if (!response.ok) {
         return undefined
