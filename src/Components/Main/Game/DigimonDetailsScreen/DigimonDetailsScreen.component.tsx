@@ -1,31 +1,30 @@
 import {
-  useRef,
-  useState,
-  type AnimationEvent as ReactAnimationEvent,
   type CSSProperties,
   type FC,
+  type AnimationEvent as ReactAnimationEvent,
   type PointerEvent as ReactPointerEvent,
-  type TransitionEvent as ReactTransitionEvent
+  type TransitionEvent as ReactTransitionEvent,
+  useRef,
+  useState
 } from 'react'
-import { FaArrowLeft, FaDragon, FaStar, FaTrashCan } from 'react-icons/fa6'
 
+import { Button } from '../../../../DesignSystem/Button'
 import type {
   CapturedDigimon,
   DigimonAttribute,
   DigimonSpecies
 } from '../../../../Types'
+import { FaArrowLeft, FaDragon, FaStar, FaTrashCan } from 'react-icons/fa6'
 
 import {
   getDigimonAppraisalStars,
   getDigimonCp
 } from '../../../../Helpers/Digimon'
 import {
+  type TextKey,
   getTextLocale,
-  getTexts,
-  type TextKey
+  getTexts
 } from '../../../../Helpers/Language'
-
-import { Button } from '../../../../DesignSystem/Button'
 
 import './DigimonDetailsScreen.style.css'
 
@@ -113,10 +112,8 @@ const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
     getTextLocale(),
     {
       year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: '2-digit'
+      month: 'long',
+      day: '2-digit'
     }
   )
   const ivs = [
@@ -284,16 +281,28 @@ const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
       >
         <div className="digimon-details-screen-attack-list">
           <div className="digimon-details-screen-attack-header" role="row">
-            <span className="digimon-details-screen-card-title" role="columnheader">
+            <span
+              className="digimon-details-screen-card-title"
+              role="columnheader"
+            >
               {getTexts('DIGIMON_ATTACK_COLUMN_ATTACK')}
             </span>
-            <span className="digimon-details-screen-card-title" role="columnheader">
+            <span
+              className="digimon-details-screen-card-title"
+              role="columnheader"
+            >
               {getTexts('DIGIMON_ATTACK_COLUMN_ELEMENT')}
             </span>
-            <span className="digimon-details-screen-card-title" role="columnheader">
+            <span
+              className="digimon-details-screen-card-title"
+              role="columnheader"
+            >
               {getTexts('DIGIMON_ATTACK_COLUMN_DAMAGE')}
             </span>
-            <span className="digimon-details-screen-card-title" role="columnheader">
+            <span
+              className="digimon-details-screen-card-title"
+              role="columnheader"
+            >
               {getTexts('DIGIMON_ATTACK_COLUMN_COOLDOWN')}
             </span>
           </div>
@@ -411,16 +420,12 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     const deltaX = event.clientX - dragStart.x
     const deltaY = event.clientY - dragStart.y
 
-    if (
-      Math.abs(deltaX) < 10 ||
-      Math.abs(deltaX) < Math.abs(deltaY) * 1.15
-    ) {
+    if (Math.abs(deltaX) < 10 || Math.abs(deltaX) < Math.abs(deltaY) * 1.15) {
       return
     }
 
     const direction: SwipeDirection = deltaX < 0 ? 1 : -1
-    const canNavigate =
-      direction === -1 ? canNavigatePrevious : canNavigateNext
+    const canNavigate = direction === -1 ? canNavigatePrevious : canNavigateNext
 
     if (!canNavigate) {
       return
@@ -449,10 +454,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     const deltaX = event.clientX - dragStart.x
     const deltaY = event.clientY - dragStart.y
 
-    if (
-      Math.abs(deltaX) < 70 ||
-      Math.abs(deltaX) < Math.abs(deltaY) * 1.25
-    ) {
+    if (Math.abs(deltaX) < 70 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) {
       setPageTurn((current) =>
         current?.status === 'dragging'
           ? { ...current, status: 'returning' }
@@ -462,8 +464,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     }
 
     const direction: SwipeDirection = deltaX < 0 ? 1 : -1
-    const canNavigate =
-      direction === -1 ? canNavigatePrevious : canNavigateNext
+    const canNavigate = direction === -1 ? canNavigatePrevious : canNavigateNext
 
     if (!canNavigate) {
       setPageTurn((current) =>
@@ -476,10 +477,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
 
     const progress = Math.max(
       pageTurn?.direction === direction ? pageTurn.progress : 0,
-      Math.min(
-        Math.abs(deltaX) / Math.max(dragStart.width, 1),
-        0.82
-      )
+      Math.min(Math.abs(deltaX) / Math.max(dragStart.width, 1), 0.82)
     )
 
     setPageTurn({
@@ -522,9 +520,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       return
     }
 
-    setPageTurn((current) =>
-      current?.status === 'returning' ? null : current
-    )
+    setPageTurn((current) => (current?.status === 'returning' ? null : current))
   }
 
   const pageTurnAngle = pageTurn
