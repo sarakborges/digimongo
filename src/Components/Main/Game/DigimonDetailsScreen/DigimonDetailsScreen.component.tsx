@@ -12,6 +12,11 @@ import { Button } from '../../../../DesignSystem/Button'
 import type {
   CapturedDigimon,
   DigimonAttribute,
+  DigimonDetailsScreenPageProps,
+  DigimonDetailsScreenPageTurnState,
+  DigimonDetailsScreenPageTurnStyle,
+  DigimonDetailsScreenProps,
+  DigimonDetailsScreenSwipeDirection,
   DigimonSpecies
 } from '../../../../Types'
 import { FaArrowLeft, FaDragon, FaStar, FaTrashCan } from 'react-icons/fa6'
@@ -55,39 +60,6 @@ const fieldImagePaths: Record<string, string> = {
   'Nature Spirits': '/fields/nsp.webp',
   'Virus Busters': '/fields/vb.webp',
   'Wind Guardians': '/fields/wg.webp'
-}
-
-type SwipeDirection = -1 | 1
-
-type PageTurnState = {
-  direction: SwipeDirection
-  progress: number
-  status: 'dragging' | 'turning' | 'returning'
-}
-
-type PageTurnStyle = CSSProperties & {
-  '--page-turn-start-angle'?: string
-  '--page-turn-shadow': string
-}
-
-type DigimonDetailsScreenPageProps = {
-  digimon: CapturedDigimon
-  species?: DigimonSpecies
-  idSuffix: string
-}
-
-type DigimonDetailsScreenProps = {
-  digimon: CapturedDigimon
-  species?: DigimonSpecies
-  previousDigimon?: CapturedDigimon
-  previousSpecies?: DigimonSpecies
-  nextDigimon?: CapturedDigimon
-  nextSpecies?: DigimonSpecies
-  onBack: () => void
-  onDecompose: () => void
-  onNavigate: (direction: SwipeDirection) => void
-  canNavigatePrevious: boolean
-  canNavigateNext: boolean
 }
 
 const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
@@ -375,7 +347,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     width: number
     pointerId: number
   } | null>(null)
-  const [pageTurn, setPageTurn] = useState<PageTurnState | null>(null)
+  const [pageTurn, setPageTurn] = useState<DigimonDetailsScreenPageTurnState | null>(null)
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
     if (pageTurn !== null) {
@@ -424,7 +396,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       return
     }
 
-    const direction: SwipeDirection = deltaX < 0 ? 1 : -1
+    const direction: DigimonDetailsScreenSwipeDirection = deltaX < 0 ? 1 : -1
     const canNavigate = direction === -1 ? canNavigatePrevious : canNavigateNext
 
     if (!canNavigate) {
@@ -463,7 +435,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       return
     }
 
-    const direction: SwipeDirection = deltaX < 0 ? 1 : -1
+    const direction: DigimonDetailsScreenSwipeDirection = deltaX < 0 ? 1 : -1
     const canNavigate = direction === -1 ? canNavigatePrevious : canNavigateNext
 
     if (!canNavigate) {
@@ -526,7 +498,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   const pageTurnAngle = pageTurn
     ? (pageTurn.direction === 1 ? -1 : 1) * pageTurn.progress * 180
     : 0
-  const currentPageStyle: PageTurnStyle = {
+  const currentPageStyle: DigimonDetailsScreenPageTurnStyle = {
     '--page-turn-shadow':
       pageTurn?.status === 'dragging' ? String(pageTurn.progress) : '0'
   }
