@@ -21,6 +21,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 
 - [Fluxo de primeiro acesso e criação de perfil](docs/gameplay/onboarding.md) — tela de boas-vindas, diálogo inicial, coleta do nome e persistência local.
 - [Encontro e captura de Digimons](docs/gameplay/digimon-capture.md) — minigame, movimentação, tempo limite, parâmetros por espécie e aquisição para a coleção.
+- [Progressão do jogador e dos Digimons](docs/gameplay/digimon-progression.md) — XP, níveis individuais, atributos, IVs, cálculo de CP/HP, Data, Power Up e Hyper Training futuro.
 
 ## Pesquisa de referência
 
