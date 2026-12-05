@@ -125,9 +125,15 @@
   letter-spacing: 0.08em;
 }
 
-.capture-success-screen-button {
+.capture-success-screen-actions {
+  display: grid;
+  gap: 10px;
   width: min(100%, 280px);
   margin-top: 8px;
+}
+
+.capture-success-screen-button {
+  width: 100%;
 }
 
 @keyframes capture-success-enter {
