@@ -67,6 +67,9 @@ export function useGameMap({
       style: MAP_STYLE_URL,
       center: coordinates,
       zoom: GAME_ZOOM,
+      pitch: MAP_PITCH,
+      maxPitch: MAP_MAX_PITCH,
+      bearing: 0,
       interactive: true,
       dragPan: false,
       scrollZoom: false,
@@ -80,13 +83,26 @@ export function useGameMap({
     })
 
     mapRef.current = map
+    const updateCameraPadding = () => {
+      map.setPadding({
+        top: mapContainer.clientHeight * MAP_PLAYER_SCREEN_OFFSET,
+        bottom: 0,
+        left: 0,
+        right: 0
+      })
+    }
+    updateCameraPadding()
+
     let mapDisposed = false
     let rangeAnimationFrame = 0
 
     const resizeObserver =
       typeof ResizeObserver === 'undefined'
         ? null
-        : new ResizeObserver(() => map.resize())
+        : new ResizeObserver(() => {
+            map.resize()
+            updateCameraPadding()
+          })
 
     resizeObserver?.observe(mapContainer)
 
@@ -98,6 +114,33 @@ export function useGameMap({
       }
 
       applyMapPalette(map, resolveColorToken)
+
+      if (map.getSource('openmaptiles') && !map.getLayer('buildings-3d')) {
+        map.addLayer({
+          id: 'buildings-3d',
+          type: 'fill-extrusion',
+          source: 'openmaptiles',
+          'source-layer': 'building',
+          minzoom: 15,
+          paint: {
+            'fill-extrusion-color': resolveColorToken('--palette-cyan'),
+            'fill-extrusion-height': [
+              'coalesce',
+              ['get', 'render_height'],
+              ['get', 'height'],
+              8
+            ],
+            'fill-extrusion-base': [
+              'coalesce',
+              ['get', 'render_min_height'],
+              ['get', 'min_height'],
+              0
+            ],
+            'fill-extrusion-opacity': 0.9,
+            'fill-extrusion-vertical-gradient': true
+          }
+        })
+      }
 
       map.addSource('player-range', {
         type: 'geojson',
