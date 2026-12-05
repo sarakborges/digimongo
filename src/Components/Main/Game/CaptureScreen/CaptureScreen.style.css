@@ -131,9 +131,17 @@
   border: 0;
   border-radius: 18px;
   background:
-    radial-gradient(ellipse at 50% 50%, rgb(8 117 201 / 20%), transparent 58%),
-    linear-gradient(180deg, rgb(4 12 28 / 35%), rgb(3 8 20 / 72%));
-  box-shadow: 0 8px 24px rgb(0 0 0 / 18%), inset 0 0 24px rgb(54 220 233 / 5%);
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgb(124 58 237 / 30%),
+      transparent 64%
+    ),
+    linear-gradient(180deg, rgb(26 19 54 / 94%), rgb(10 9 27 / 98%));
+  box-shadow:
+    0 10px 28px rgb(0 0 0 / 28%),
+    0 0 26px rgb(139 92 246 / 16%),
+    inset 0 0 36px rgb(139 92 246 / 12%),
+    inset 0 1px rgb(196 181 253 / 8%);
   touch-action: none;
 }
 
@@ -144,7 +152,7 @@
   left: 50%;
   width: 62%;
   aspect-ratio: 1;
-  border: 1px solid rgb(83 203 240 / 18%);
+  border: 1px solid rgb(196 181 253 / 28%);
   border-radius: 50%;
   content: '';
   transform: translate(-50%, -50%);
@@ -153,7 +161,7 @@
 
 .capture-screen-arena::after {
   width: 42%;
-  border-color: rgb(255 227 74 / 12%);
+  border-color: rgb(167 139 250 / 30%);
 }
 
 .capture-screen-arena-grid {
@@ -163,7 +171,7 @@
   background: repeating-linear-gradient(
     0deg,
     transparent 0 35px,
-    rgb(77 189 231 / 12%) 36px
+    rgb(167 139 250 / 15%) 36px
   );
   pointer-events: none;
 }
@@ -177,8 +185,8 @@
 }
 
 .capture-screen-feedback-success {
-  background: rgb(54 220 233 / 34%);
-  box-shadow: inset 0 0 120px rgb(54 220 233 / 30%);
+  background: rgb(167 139 250 / 34%);
+  box-shadow: inset 0 0 120px rgb(139 92 246 / 34%);
 }
 
 .capture-screen-feedback-error {
@@ -194,7 +202,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(8 117 201 / 13%), transparent 70%);
+  background: radial-gradient(circle, rgb(168 85 247 / 18%), transparent 70%);
   cursor: crosshair;
   touch-action: none;
   user-select: none;
@@ -209,7 +217,7 @@
   width: 82%;
   height: 82%;
   object-fit: contain;
-  filter: drop-shadow(0 0 14px rgb(60 220 235 / 42%));
+  filter: drop-shadow(0 0 16px rgb(167 139 250 / 56%));
   pointer-events: none;
   user-select: none;
 }
