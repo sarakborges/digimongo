@@ -77,7 +77,7 @@ export function useGameMap({
       dragPan: false,
       scrollZoom: true,
       boxZoom: false,
-      dragRotate: true,
+      dragRotate: false,
       keyboard: false,
       doubleClickZoom: false,
       touchZoomRotate: true,
@@ -86,6 +86,73 @@ export function useGameMap({
     })
 
     mapRef.current = map
+
+    const canvas = map.getCanvas()
+    let pointerStart: { id: number; x: number; y: number; lastX: number } | null =
+      null
+    let isHorizontalRotation = false
+    let suppressNextTokenClick = false
+    let clickSuppressionTimeout: ReturnType<typeof setTimeout> | null = null
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) {
+        return
+      }
+
+      pointerStart = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        lastX: event.clientX
+      }
+      isHorizontalRotation = false
+    }
+
+    const handlePointerMove = (event: PointerEvent) => {
+      if (!pointerStart || pointerStart.id !== event.pointerId) {
+        return
+      }
+
+      const deltaX = event.clientX - pointerStart.lastX
+      const totalX = event.clientX - pointerStart.x
+      const totalY = event.clientY - pointerStart.y
+
+      if (!isHorizontalRotation) {
+        if (Math.abs(totalX) < 6 || Math.abs(totalX) <= Math.abs(totalY)) {
+          return
+        }
+
+        isHorizontalRotation = true
+        suppressNextTokenClick = true
+      }
+
+      map.setBearing(map.getBearing() + deltaX * 0.5)
+      pointerStart.lastX = event.clientX
+      event.preventDefault()
+    }
+
+    const handlePointerEnd = (event: PointerEvent) => {
+      if (!pointerStart || pointerStart.id !== event.pointerId) {
+        return
+      }
+
+      pointerStart = null
+
+      if (clickSuppressionTimeout !== null) {
+        clearTimeout(clickSuppressionTimeout)
+      }
+
+      clickSuppressionTimeout = setTimeout(() => {
+        suppressNextTokenClick = false
+        clickSuppressionTimeout = null
+      }, 300)
+    }
+
+    canvas.addEventListener('pointerdown', handlePointerDown)
+    canvas.addEventListener('pointermove', handlePointerMove)
+    canvas.addEventListener('pointerup', handlePointerEnd)
+    canvas.addEventListener('pointercancel', handlePointerEnd)
+
     const updateCameraPadding = () => {
       map.setPadding({
         top: mapContainer.clientHeight * MAP_PLAYER_SCREEN_OFFSET,
@@ -392,6 +459,11 @@ export function useGameMap({
         })
 
         map.on('click', 'spawn-token-art', (event) => {
+          if (suppressNextTokenClick) {
+            suppressNextTokenClick = false
+            return
+          }
+
           const currentPosition = positionRef.current
           const feature = event.features?.find(
             (item) => item.geometry.type === 'Point'
@@ -467,6 +539,13 @@ export function useGameMap({
     return () => {
       mapDisposed = true
       cancelAnimationFrame(rangeAnimationFrame)
+      canvas.removeEventListener('pointerdown', handlePointerDown)
+      canvas.removeEventListener('pointermove', handlePointerMove)
+      canvas.removeEventListener('pointerup', handlePointerEnd)
+      canvas.removeEventListener('pointercancel', handlePointerEnd)
+      if (clickSuppressionTimeout !== null) {
+        clearTimeout(clickSuppressionTimeout)
+      }
       resizeObserver?.disconnect()
       map.remove()
       mapRef.current = null
