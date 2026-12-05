@@ -278,6 +278,17 @@ A instância preserva, no mínimo:
 
 A estrutura deve permitir adicionar outros atributos individuais futuramente.
 
+### Recompensa da captura: Data
+
+Além de adicionar a instância capturada à coleção, uma captura bem-sucedida também concede Data ao jogador.
+
+- Cada captura pode conceder diferentes categorias de Data.
+- A recompensa inclui Data específica da espécie capturada.
+- A recompensa de Data não substitui o Digimon: o jogador recebe ambos.
+- Tipos, quantidades e probabilidades ainda serão definidos na especificação de progressão.
+
+A regra de recompensa deve permanecer separada da apresentação da tela de sucesso e da persistência da coleção. Consulte [Progressão do jogador e dos Digimons](digimon-progression.md) para o contrato de Data e fortalecimento.
+
 ### Persistência local da coleção
 
 A coleção é salva separadamente do perfil, usando a chave `digimongo_collection` no `localStorage`. O valor é um array JSON de instâncias adquiridas.
