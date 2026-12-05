@@ -2,8 +2,8 @@ import type { PlayerProfile } from '../../../Types'
 
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
 
-export function writePlayerProfile(name: string): PlayerProfile {
-  const normalizedName = name.trim()
+export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
+  const normalizedName = profile.name.trim()
 
   if (!normalizedName) {
     throw new Error('A player name is required.')
@@ -13,9 +13,15 @@ export function writePlayerProfile(name: string): PlayerProfile {
     throw new Error('Local storage is not available.')
   }
 
-  const profile = { name: normalizedName }
+  const savedProfile: PlayerProfile = {
+    ...profile,
+    name: normalizedName
+  }
 
-  window.localStorage.setItem(PLAYER_PROFILE_STORAGE_KEY, JSON.stringify(profile))
+  window.localStorage.setItem(
+    PLAYER_PROFILE_STORAGE_KEY,
+    JSON.stringify(savedProfile)
+  )
 
-  return profile
+  return savedProfile
 }
