@@ -16,6 +16,7 @@
     radial-gradient(ellipse at 50% 42%, rgb(8 117 201 / 22%), transparent 48%),
     linear-gradient(160deg, #101e39 0%, #081329 55%, #040916 100%);
   isolation: isolate;
+  animation: capture-screen-enter 420ms ease-out both;
 }
 
 .capture-screen::before {
@@ -316,9 +317,36 @@
   }
 }
 
+@keyframes capture-screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes capture-screen-enter-reduced {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .capture-screen {
+    animation-name: capture-screen-enter-reduced;
+    animation-duration: 350ms;
+  }
+
   .capture-screen-abandon {
-    transition-duration: 0.01ms;
+    transition-duration: 160ms;
   }
 
   .capture-screen-progress-value {
