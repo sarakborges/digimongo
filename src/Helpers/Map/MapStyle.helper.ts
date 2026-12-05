@@ -13,7 +13,6 @@ export function applyMapPalette(
   resolveColorToken: ResolveColorToken
 ) {
   const palette: MapPaintOverride[] = [
-    // Digital terrain: near-black indigo with clearly separated city blocks.
     {
       layerId: 'background',
       property: 'background-color',
@@ -27,7 +26,7 @@ export function applyMapPalette(
     {
       layerId: 'building',
       property: 'fill-color',
-      colorToken: '--palette-violet'
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'building',
@@ -35,7 +34,6 @@ export function applyMapPalette(
       colorToken: '--palette-cyan'
     },
 
-    // Biomes: emerald and turquoise rather than more blue-grey.
     {
       layerId: 'park',
       property: 'fill-color',
@@ -57,7 +55,6 @@ export function applyMapPalette(
       colorToken: '--palette-blue'
     },
 
-    // Water: saturated cobalt with cyan waterways.
     {
       layerId: 'water',
       property: 'fill-color',
@@ -69,61 +66,58 @@ export function applyMapPalette(
       colorToken: '--palette-cyan'
     },
 
-    // Local paths in teal; main avenues in bright cyan.
+    // Streets share one lilac tone, regardless of road class.
     {
       layerId: 'highway_path',
       property: 'line-color',
-      colorToken: '--palette-cyan'
+      colorToken: '--palette-lilac'
     },
     {
       layerId: 'highway_minor',
       property: 'line-color',
-      colorToken: '--palette-blue'
+      colorToken: '--palette-lilac'
     },
     {
       layerId: 'highway_major_casing',
       property: 'line-color',
-      colorToken: '--palette-violet'
+      colorToken: '--palette-lilac'
     },
     {
       layerId: 'highway_major_inner',
       property: 'line-color',
-      colorToken: '--palette-cyan'
+      colorToken: '--palette-lilac'
     },
     {
       layerId: 'highway_major_subtle',
       property: 'line-color',
-      colorToken: '--palette-violet'
+      colorToken: '--palette-lilac'
     },
-
-    // Motorways in coral/orange, clearly distinct from local roads.
     {
       layerId: 'highway_motorway_casing',
       property: 'line-color',
-      colorToken: '--palette-magenta'
+      colorToken: '--palette-lilac'
     },
     {
       layerId: 'highway_motorway_inner',
       property: 'line-color',
-      colorToken: '--palette-orange'
+      colorToken: '--palette-lilac'
     },
     {
       layerId: 'highway_motorway_subtle',
       property: 'line-color',
-      colorToken: '--palette-violet'
+      colorToken: '--palette-lilac'
     },
     {
       layerId: 'highway_motorway_bridge_casing',
       property: 'line-color',
-      colorToken: '--palette-magenta'
+      colorToken: '--palette-lilac'
     },
     {
       layerId: 'highway_motorway_bridge_inner',
       property: 'line-color',
-      colorToken: '--palette-orange'
+      colorToken: '--palette-lilac'
     },
 
-    // Airfields and piers use amber tones.
     {
       layerId: 'aeroway-taxiway',
       property: 'line-color',
@@ -155,7 +149,6 @@ export function applyMapPalette(
       colorToken: '--palette-yellow'
     },
 
-    // Railways use a clear magenta/violet signal.
     {
       layerId: 'railway_transit',
       property: 'line-color',
@@ -187,7 +180,6 @@ export function applyMapPalette(
       colorToken: '--palette-violet'
     },
 
-    // Boundaries remain subdued so the play area stays prominent.
     {
       layerId: 'boundary_2',
       property: 'line-color',

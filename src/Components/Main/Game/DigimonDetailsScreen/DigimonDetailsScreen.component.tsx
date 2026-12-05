@@ -1,13 +1,21 @@
 import type { CSSProperties, FC } from 'react'
 import { FaArrowLeft, FaDragon, FaStar, FaTrashCan } from 'react-icons/fa6'
 
-import type { CapturedDigimon, DigimonAttribute, DigimonSpecies } from '../../../../Types'
+import type {
+  CapturedDigimon,
+  DigimonAttribute,
+  DigimonSpecies
+} from '../../../../Types'
 
 import {
   getDigimonAppraisalStars,
   getDigimonCp
 } from '../../../../Helpers/Digimon'
-import { getTextLocale, getTexts, type TextKey } from '../../../../Helpers/Language'
+import {
+  getTextLocale,
+  getTexts,
+  type TextKey
+} from '../../../../Helpers/Language'
 
 import { Button } from '../../../../DesignSystem/Button'
 
@@ -21,6 +29,25 @@ const attributeTextKeys: Record<DigimonAttribute, TextKey> = {
   Variable: 'DIGIMON_ATTRIBUTE_VARIABLE',
   Unknown: 'DIGIMON_ATTRIBUTE_UNKNOWN',
   None: 'DIGIMON_ATTRIBUTE_NONE'
+}
+
+const attributeImagePaths: Partial<Record<DigimonAttribute, string>> = {
+  Data: '/attributes/da.webp',
+  None: '/attributes/na.webp',
+  Vaccine: '/attributes/va.webp',
+  Virus: '/attributes/vi.webp'
+}
+
+const fieldImagePaths: Record<string, string> = {
+  "Dark Area": '/fields/da.webp',
+  "Dragon's Roar": '/fields/dr.webp',
+  'Deep Savers': '/fields/ds.webp',
+  'Jungle Troopers': '/fields/jt.webp',
+  'Metal Empire': '/fields/me.webp',
+  'Nightmare Soldiers': '/fields/nso.webp',
+  'Nature Spirits': '/fields/nsp.webp',
+  'Virus Busters': '/fields/vb.webp',
+  'Wind Guardians': '/fields/wg.webp'
 }
 
 type DigimonDetailsScreenProps = {
@@ -44,6 +71,9 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   const attribute = species
     ? getTexts(attributeTextKeys[species.attribute])
     : getTexts('DIGIMON_ATTRIBUTE_UNKNOWN')
+  const attributeImage = species
+    ? attributeImagePaths[species.attribute]
+    : undefined
   const levelProgress =
     (Math.min(Math.max(digimon.level ?? 0, 0), 50) / 50) * 100
   const capturedDate = new Date(digimon.capturedAt).toLocaleDateString(
@@ -69,6 +99,12 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       attack: digimon.chargedAttack
     }
   ]
+  const classificationLabel = [
+    attribute && `${getTexts('GAME_DETAILS_ATTRIBUTE_LABEL')}: ${attribute}`,
+    ...(species?.fields.map(
+      (field) => `${getTexts('DIGIMON_FIELDS_LABEL')}: ${field}`
+    ) ?? [])
+  ].join('; ')
 
   return (
     <section
@@ -89,6 +125,10 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
 
       <div className="digimon-details-screen-scroll">
         <section className="digimon-details-screen-hero">
+          <p className="game-cp digimon-details-screen-cp">
+            {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
+          </p>
+
           <div
             className="digimon-details-screen-cp-arc"
             style={
@@ -115,22 +155,45 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
             <span className="digimon-details-screen-name-label">
               {digimon.name}
             </span>
-            <span className="game-cp digimon-details-screen-cp">
-              {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
-            </span>
           </h1>
 
-          <div className="digimon-details-screen-attribute">
-            <span>{getTexts('GAME_DETAILS_ATTRIBUTE_LABEL')}</span>
-            <strong>{attribute}</strong>
-          </div>
+          <div
+            className="digimon-details-screen-classifications"
+            role="group"
+            aria-label={classificationLabel}
+          >
+            {attributeImage && (
+              <img
+                src={attributeImage}
+                alt={attribute}
+                title={attribute}
+                draggable={false}
+              />
+            )}
 
-          {species && species.fields.length > 0 && (
-            <section className="digimon-details-screen-fields">
-              <span>{getTexts('DIGIMON_FIELDS_LABEL')}</span>
-              <strong>{species.fields.join(' · ')}</strong>
-            </section>
-          )}
+            {attributeImage && (species?.fields.length ?? 0) > 0 && (
+              <span
+                className="digimon-details-screen-classification-divider"
+                aria-hidden="true"
+              />
+            )}
+
+            <div className="digimon-details-screen-fields">
+              {species?.fields.map((field) => {
+                const image = fieldImagePaths[field]
+
+                return image ? (
+                  <img
+                    key={field}
+                    src={image}
+                    alt={field}
+                    title={field}
+                    draggable={false}
+                  />
+                ) : null
+              })}
+            </div>
+          </div>
 
           <section className="digimon-details-screen-caught">
             <span>{getTexts('GAME_DETAILS_CAUGHT_LABEL')}</span>
@@ -139,46 +202,15 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         </section>
 
         <section
-          className="digimon-details-screen-attacks"
-          aria-labelledby="digimon-details-screen-attacks-title"
-        >
-          <h2 id="digimon-details-screen-attacks-title">
-            {getTexts('DIGIMON_ATTACKS_LABEL')}
-          </h2>
-          <div className="digimon-details-screen-attack-list">
-            {attacks.map(({ label, attack }) => (
-              <article className="digimon-details-screen-attack" key={label}>
-                <div className="digimon-details-screen-attack-heading">
-                  <span>{label}</span>
-                  <strong>{attack?.name ?? getTexts('DIGIMON_ATTACK_UNAVAILABLE')}</strong>
-                </div>
-                {attack && (
-                  <div className="digimon-details-screen-attack-meta">
-                    <span>{attack.element}</span>
-                    <span>
-                      {getTexts('DIGIMON_ATTACK_DAMAGE', {
-                        '{{VALUE}}': String(attack.damage)
-                      })}
-                    </span>
-                    <span>
-                      {getTexts('DIGIMON_ATTACK_COOLDOWN', {
-                        '{{VALUE}}': String(attack.cooldown)
-                      })}
-                    </span>
-                  </div>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section
           className="digimon-details-screen-ivs"
-          aria-labelledby="digimon-details-screen-ivs-title"
+          aria-labelledby="digimon-details-screen-evaluation-title"
         >
           <header>
-            <h2 id="digimon-details-screen-ivs-title">
-              {getTexts('GAME_DETAILS_STATS_LABEL')}
+            <h2
+              id="digimon-details-screen-evaluation-title"
+              className="digimon-details-screen-card-title"
+            >
+              {getTexts('DIGIMON_EVALUATION_LABEL')}
             </h2>
             <div
               className="digimon-details-screen-appraisal"
@@ -230,6 +262,43 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
                   <span />
                 </div>
               </div>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="digimon-details-screen-attacks"
+          aria-label={getTexts('DIGIMON_ATTACKS_LABEL')}
+        >
+          <div className="digimon-details-screen-attack-list">
+            {attacks.map(({ label, attack }) => (
+              <article
+                className="digimon-details-screen-attack"
+                key={label}
+                aria-label={
+                  attack
+                    ? `${label}: ${attack.name}, ${attack.element}, ${getTexts(
+                        'DIGIMON_ATTACK_DAMAGE',
+                        { '{{VALUE}}': String(attack.damage) }
+                      )}, ${getTexts('DIGIMON_ATTACK_COOLDOWN', {
+                        '{{VALUE}}': String(attack.cooldown)
+                      })}`
+                    : `${label}: ${getTexts('DIGIMON_ATTACK_UNAVAILABLE')}`
+                }
+              >
+                <strong className="digimon-details-screen-attack-name">
+                  {attack?.name ?? getTexts('DIGIMON_ATTACK_UNAVAILABLE')}
+                </strong>
+                <span className="digimon-details-screen-attack-element">
+                  {attack?.element ?? '—'}
+                </span>
+                <span className="digimon-details-screen-attack-damage">
+                  {attack?.damage ?? '—'}
+                </span>
+                <span className="digimon-details-screen-attack-cooldown">
+                  {attack ? `${attack.cooldown}s` : '—'}
+                </span>
+              </article>
             ))}
           </div>
         </section>
