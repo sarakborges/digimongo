@@ -1,247 +1,161 @@
-# Pesquisa: mapa, alcance e spawns do Pokémon GO
+# Referência de mapa e spawns do Pokémon GO
 
-**Data da pesquisa:** 2026-12-03  
-**Objetivo:** documentar o comportamento observado do Pokémon GO como referência para a futura camada geográfica do Digimongo.  
-**Escopo atual do Digimongo:** mapa, GPS, marcador do jogador e protótipo local de tokens de teste. O protótipo ainda não implementa spawns persistentes ou sincronizados.
+**Data da pesquisa:** 2026-12-03
 
-## 1. Resumo executivo
+## Objetivo
 
-Pokémon GO não parece criar Pokémon aleatoriamente em volta de cada jogador. O modelo observado pela comunidade é baseado em **pontos de spawn geográficos persistentes**, com encontros controlados pelo servidor e apresentados aos jogadores que exploram aquela região.
+Registrar referências públicas do Pokémon GO para orientar a evolução
+geográfica do Digimongo. Os dados abaixo distinguem documentação oficial de
+observações comunitárias.
 
-O cliente combina pelo menos três elementos independentes:
+## Mapa e alcance
 
-1. **Mapa geográfico:** ruas, parques, água e outros elementos do mundo real.
-2. **Jogador e raios de interação:** a posição GPS do avatar e círculos usados para indicar alcance.
-3. **Entidades do jogo:** Pokémon selvagens com posições, horários de aparecimento e expiração próprios.
+O mapa do Pokémon GO apresenta separadamente:
 
-A recomendação para o Digimongo é reproduzir essa separação. Os Digimon devem pertencer ao mundo do jogo, e não à sessão individual do jogador.
+- A posição do jogador e o ambiente geográfico.
+- O círculo de aparição de Pokémon selvagens.
+- O círculo de interação com PokéStops e Ginásios.
 
-## 2. Distâncias: o que cada número significa
+A Niantic documenta 80 m como distância-base de interação com PokéStops e
+Ginásios. O raio de aparição de Pokémon não é publicado oficialmente. A
+comunidade usa 50 m como referência associada às células S2 de nível 20.
+Uma entrevista de 2023 menciona um círculo de 70 m em contexto de um bug de
+desaparecimento; esse valor não deve ser tratado como regra universal atual.
 
-É importante não tratar todos os raios como uma única distância.
+Fontes:
 
-| Distância | Uso                                                                                                                                             | Grau de confiança                                                                                        |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| **50 m**  | Referência comunitária para a área de células S2 de nível 20 que intersectam o círculo de Pokémon selvagens ao redor do jogador.                | Pesquisa comunitária; não é um número publicado pela Niantic.                                            |
-| **70 m**  | Em uma entrevista de 2023, o diretor do jogo mencionou o “círculo grande” de 70 m ao explicar um bug no qual Pokémon desapareciam ao sair dele. | Declaração contextual de 2023; não deve ser tratada como raio atual universal de captura ou de consulta. |
-| **80 m**  | Raio-base oficial de interação com PokéStops e Ginásios.                                                                                        | Confirmado pela Niantic.                                                                                 |
-| **630 m** | Distância comunitariamente observada para carregar/exibir células S2 de nível 16 com PokéStops e Ginásios no mapa.                              | Referência de engenharia reversa/comunidade, não especificação oficial.                                  |
+- [Map View — Pokémon GO Help Center](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/84-map-view/?l=en&p=web)
+- [Atualização oficial sobre os 80 m](https://pokemongo.com/pt-BR/news/sep-taskforce-update)
+- [Entrevista com Michael Steranka (2023)](https://pokemongohub.net/post/interview/michael-steranka-from-niantic-talks-about-pokemon-spawn-radius-and-other-issues/)
+- [Referência comunitária de distâncias](https://9db.jp/pokego/data/3362)
 
-### Interpretação correta
+## Pontos de spawn
 
-- A página oficial de ajuda identifica visualmente um círculo branco como a área em que Pokémon selvagens aparecem durante a exploração.
-- A mesma página diferencia o círculo rosa, que representa a distância de interação com PokéStops e Ginásios.
-- A documentação oficial consultada confirma 80 m como distância-base de interação com PokéStops e Ginásios.
-- A documentação oficial consultada **não informa em metros o raio do círculo de aparição de Pokémon**. Os 50 m são uma referência derivada de observações comunitárias sobre células S2 de nível 20.
-- Os 70 m da entrevista de 2023 são contexto sobre um comportamento de desaparecimento e não devem substituir automaticamente a referência de 50 m.
+Pesquisas comunitárias descrevem pontos de spawn como localizações
+geográficas persistentes. Os encontros são controlados pelo servidor, possuem
+janelas de aparição e podem ser compartilhados entre jogadores que visitam a
+mesma região.
 
-Fontes: [Map View — Pokémon GO Help Center](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/84-map-view/?l=en&p=web), [comunicado oficial sobre os 80 m](https://pokemongo.com/pt-BR/news/sep-taskforce-update), [entrevista com Michael Steranka (2023)](https://pokemongohub.net/post/interview/michael-steranka-from-niantic-talks-about-pokemon-spawn-radius-and-other-issues/), [referência comunitária sobre células e distâncias](https://9db.jp/pokego/data/3362).
+Esses detalhes são observações comunitárias e históricas, não uma
+especificação pública da Niantic. Eventos, temporadas e alterações no servidor
+podem mudar o comportamento.
 
-## 3. Pontos de spawn
+Fontes:
 
-A pesquisa comunitária descreve os **Spawn Points** como localizações geográficas persistentes que podem gerar encontros selvagens.
+- [Researching Pokémon GO Spawn Mechanics](https://pokemongohub.net/post/research/researching-pokemon-go-spawn-mechanics/)
+- [How Pokémon GO Spawn Points Work](https://pokemongohub.net/post/guide/pokemon-go-spawn-points-guide/)
 
-Características observadas:
+## Células geográficas
 
-- O ponto de spawn pertence ao mapa, não a um jogador específico.
-- Encontros são coordenados pelo servidor.
-- O ponto possui horários ou janelas de aparecimento.
-- O encontro fica visível por um intervalo e depois desaparece.
-- Jogadores que visitam a mesma região durante a mesma janela podem encontrar o encontro associado àquele ponto.
+A comunidade identificou usos de diferentes níveis de células S2:
 
-Uma pesquisa publicada pelo Pokémon GO Hub em 2020 descreve pontos que geram encontros em minutos fixos de cada hora e documenta diferentes janelas de visibilidade (15, 30, 45 ou 60 minutos, incluindo intervalos em que um encontro pode ficar oculto).
+- **L16:** cobertura de elementos do mapa, como PokéStops e Ginásios.
+- **L17:** restrições de distribuição de PokéStops.
+- **L20:** localização de pontos de spawn.
 
-**Limitação:** esses detalhes vêm de pesquisa comunitária e análise de dados do aplicativo, não de uma especificação pública da Niantic. São observações históricas; não presumir que todos os spawns atuais obedeçam aos mesmos intervalos ou durações. Eventos, temporadas e mudanças do servidor podem alterar o comportamento.
+Esses usos são referências de engenharia reversa e podem mudar. O nível da
+célula define a granularidade espacial; o raio define a área ao redor do
+jogador. Uma área circular pode intersectar células cujo centro esteja fora
+do círculo.
 
-Fontes: [Researching Pokémon GO Spawn Mechanics](https://pokemongohub.net/post/research/researching-pokemon-go-spawn-mechanics/), [How Pokémon GO Spawn Points Work](https://pokemongohub.net/post/guide/pokemon-go-spawn-points-guide/).
+Fontes:
 
-## 4. Células geográficas S2
+- [Guia de células S2 e Pokémon GO](https://pokemongohub.net/post/featured/comprehensive-guide-to-s2--cells-pokemon-go/)
+- [S2 Cells and Pokémon GO](https://pokemongohub.net/post/wiki/s2-cells-pokemon-go/)
 
-A comunidade identificou usos de diferentes níveis de células S2 no Pokémon GO. Para esta pesquisa, os níveis de maior interesse são:
+## Biomas, clima e Nearby
 
-| Nível S2 | Uso observado                                                       |
-| -------- | ------------------------------------------------------------------- |
-| **L16**  | Cobertura/consulta de elementos do mapa, como PokéStops e Ginásios. |
-| **L17**  | Restrições de distribuição de PokéStops.                            |
-| **L20**  | Localização de pontos de spawn de Pokémon.                          |
+A Niantic informa que o ambiente influencia as espécies encontradas. Florestas
+tendem a apresentar Pokémon de grama e inseto; ambientes aquáticos, Pokémon de
+água; e montanhas, Pokémon terrestres. O clima, temporadas e eventos também
+alteram os encontros.
 
-O mapeamento comunitário associa os pontos de spawn ao centro de células S2 L20. Também descreve a área de Pokémon selvagens por meio das células L20 que intersectam o círculo de referência de 50 m.
+O menu Nearby é uma interface de descoberta separada da renderização de todos
+os encontros no mapa. Ele pode inspirar um radar futuro, mas não é necessário
+para a primeira versão de spawns.
 
-Isso é útil para entender como um jogo pode dividir o planeta em regiões pesquisáveis sem fazer uma busca global a cada movimento do jogador.
+Fonte:
 
-**Não confundir:**
+- [How do I find specific Pokémon?](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/2345-how-do-i-find-specific-pokemon/?pgo_client=iOS)
 
-- O nível da célula define a granularidade espacial.
-- O raio define uma área ao redor do jogador.
-- A cobertura de uma área por células pode incluir células que apenas intersectam o círculo, mesmo quando o centro da célula está fora dele.
+## Arquitetura recomendada para o Digimongo
 
-Fontes: [A Comprehensive Guide to S2 Cells and Pokémon GO](https://pokemongohub.net/post/featured/comprehensive-guide-to-s2--cells-pokemon-go/), [S2 Cells and Pokémon GO](https://pokemongohub.net/post/wiki/s2-cells-pokemon-go/), [referência ilustrada de alcance e células](https://9db.jp/pokego/data/3362).
+Separar três responsabilidades:
 
-## 5. Biomas, clima e eventos
+- **Mundo:** base cartográfica, habitats e pontos de spawn persistentes.
+- **Jogador:** posição GPS, filtragem de ruído e consulta de encontros próximos.
+- **Encontro:** espécie, coordenadas, início, expiração e disponibilidade.
 
-A Niantic confirma que o ambiente influencia os Pokémon encontrados. A documentação oficial cita, por exemplo:
+Um modelo conceitual pode conter:
 
-- Florestas: tendência a Pokémon de grama e inseto.
-- Praias e ambientes aquáticos: tendência a Pokémon de água.
-- Montanhas: tendência a Pokémon terrestres.
-- Chuva: aumenta a frequência de Pokémon de água, elétricos e insetos.
+- `SpawnPoint`: localização, habitat, perfil de spawn e estado habilitado.
+- `SpawnInstance`: ponto associado, espécie, início, expiração e estado.
+- `SpawnProfile`: pool de espécies, probabilidades e regras ambientais.
 
-Temporadas e eventos também podem alterar quais espécies aparecem, inclusive fora de seus ambientes habituais.
+O servidor deve manter ou calcular os encontros ativos. O cliente consulta
+somente a região relevante, calcula a distância geodésica e renderiza os
+encontros dentro do alcance. A posição de cada encontro deve ser fixa e
+compartilhada, não gerada novamente a cada atualização do GPS.
 
-O Digimongo pode usar dados geográficos abertos como sinal para seus próprios habitats, mas não deve presumir que reproduzir tags do OpenStreetMap reproduzirá exatamente os biomas internos do Pokémon GO.
-
-Fonte: [How do I find specific Pokémon? — Pokémon GO Help Center](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/2345-how-do-i-find-specific-pokemon/?pgo_client=iOS).
-
-## 6. O menu Nearby não é o sistema de spawn
-
-O menu **Nearby** é uma interface de descoberta separada da renderização de todos os encontros selvagens no mapa.
-
-A ajuda oficial informa que Pokémon mostrados na seção de Pokémon selvagens do Nearby podem ser encontrados perto de PokéStops da região. O jogador pode selecionar um deles e visualizar a PokéStop associada no mapa.
-
-Para o Digimongo, isso pode inspirar um radar/lista de Digimon próximos no futuro, mas não é necessário para a primeira versão de spawns no mapa.
-
-Fonte: [How do I find specific Pokémon? — Pokémon GO Help Center](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/2345-how-do-i-find-specific-pokemon/?pgo_client=iOS).
-
-## 7. Arquitetura recomendada para o Digimongo
-
-### 7.1 Separar mundo, jogador e encontros
-
-**Mundo**
-
-- Base cartográfica do OpenStreetMap.
-- Dados de habitat/ambiente derivados de fontes geográficas.
-- Pontos de spawn persistentes, independentes dos jogadores.
-
-**Jogador**
-
-- Posição recebida pela Geolocation API.
-- Atualizações de posição tratadas com tolerância a ruído do GPS.
-- Consulta dos encontros próximos à posição atual.
-
-**Encontro**
-
-- ID do ponto de spawn.
-- Espécie de Digimon.
-- Coordenadas do encontro.
-- Início e expiração.
-- Estado de disponibilidade.
-- Regra de seleção/seed, quando aplicável.
-
-### 7.2 Modelo de dados conceitual
-
-`SpawnPoint`
-
-- `id`
-- `latitude`
-- `longitude`
-- `habitat` ou conjunto de tags ambientais
-- `spawnProfileId`
-- `enabled`
-
-`SpawnInstance`
-
-- `id`
-- `spawnPointId`
-- `digimonId`
-- `startsAt`
-- `expiresAt`
-- `seed` ou identificador da seleção global
-- `status`
-
-`SpawnProfile`
-
-- pool de espécies possíveis
-- pesos/probabilidades
-- regras por habitat
-- regras por horário
-- modificadores de clima/evento
-
-Os nomes são conceituais; não exigem criar essas tabelas agora.
-
-### 7.3 Ciclo de consulta
-
-1. O servidor mantém ou calcula os encontros ativos em pontos de spawn.
-2. O cliente envia a posição atual e, futuramente, a cobertura geográfica relevante.
-3. O servidor encontra pontos em células próximas e devolve apenas encontros dentro da área de pré-busca.
-4. O cliente calcula a distância geodésica e decide o que renderizar e o que pode ser selecionado.
-5. Encontros expiram de acordo com o horário do servidor, não com timers individuais do navegador.
-
-A posição dos encontros deve ser fixa e compartilhada entre jogadores. Não gerar novas coordenadas aleatórias a cada atualização do GPS.
-
-### 7.4 S2 ou outra indexação espacial
-
-Para aproximar a organização observada no Pokémon GO, S2 é uma opção coerente. A primeira versão pode usar células S2 L20 para granularidade dos pontos de spawn e consultar células que intersectam a área de interesse.
-
-A implementação deve encapsular a indexação espacial atrás de uma interface, para permitir trocar a biblioteca ou estratégia sem alterar as regras de spawn.
-
-Não carregar todos os pontos do mundo no navegador. Consultar somente a região relevante e manter uma pequena margem de pré-busca para evitar lacunas durante a movimentação.
-
-## 8. Parâmetros iniciais propostos
-
-Os valores abaixo são **decisões de produto para um protótipo**, não uma afirmação de que o Pokémon GO usa esses mesmos parâmetros.
-
-| Parâmetro                           | Ponto de partida | Observação                                                                               |
-| ----------------------------------- | ---------------: | ---------------------------------------------------------------------------------------- |
-| Raio de exibição/seleção de Digimon |             50 m | Inspirado na referência comunitária de 50 m; validar em testes.                          |
-| Raio de pré-busca                   |            150 m | Margem técnica para consultar encontros antes de entrarem na área visível.               |
-| Histerese de saída                  |             55 m | Evita piscar quando o GPS oscila na borda de 50 m. É uma decisão nossa.                  |
-| Atualização mínima por deslocamento |             15 m | Evita pedir nova consulta a cada pequena oscilação de GPS.                               |
-| Duração inicial de um encontro      |           30 min | Valor de protótipo configurável; não representa uma regra universal atual do Pokémon GO. |
-| Estado dos encontros                |    Compartilhado | Todos os jogadores consultam o mesmo estado global do encontro.                          |
-
-Os raios de exibição, pré-busca e histerese devem permanecer separados. **Pré-busca não significa que o jogador já pode interagir** com o Digimon.
-
-O cliente também não deve presumir que `watchPosition` entrega posições exatamente a cada N segundos: a frequência depende do dispositivo, navegador, permissões e condições de GPS. Filtrar atualizações por deslocamento e tempo é uma responsabilidade da aplicação.
-
-## 9. Decisões para a próxima etapa
-
-Antes de implementar aparições:
-
-1. Manter a base cartográfica e o GPS independentes da camada de Digimon.
-2. Definir uma estratégia de indexação espacial (S2 é a referência preferencial).
-3. Definir como os pontos de spawn serão criados e persistidos.
-4. Definir uma agenda global de encontros, com hora de início e expiração.
-5. Definir como habitats derivados de geografia influenciam os pools de Digimon.
-6. Só então conectar a consulta de proximidade e a renderização dos sprites.
-
-### Fora do escopo desta etapa
-
-- Captura de Digimon.
-- PokéStops/Ginásios equivalentes.
-- Radar/Nearby.
-- Itens, inventário, progressão e batalhas.
-- Backend de produção e sincronização multiplayer.
-
-## 10. Fontes e qualidade da evidência
-
-### Fontes oficiais da Niantic
-
-- [Map View — Pokémon GO Help Center](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/84-map-view/?l=en&p=web) — diferencia o círculo de aparição de Pokémon e o círculo de interação com PokéStops/Ginásios.
-- [O que ficamos sabendo — atualização da força-tarefa](https://pokemongo.com/pt-BR/news/sep-taskforce-update) — confirma 80 m como raio-base de interação com PokéStops e Ginásios.
-- [How do I find specific Pokémon?](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/2345-how-do-i-find-specific-pokemon/?pgo_client=iOS) — biomas, clima, temporadas e Nearby.
-- [Finding & Catching Wild Pokémon](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/102-finding-catching-wild-pokemon/?hl=en+i&p=web) — aparição no mapa e influência do ambiente.
-
-### Pesquisa comunitária / observação técnica
-
-- [Researching Pokémon GO Spawn Mechanics — Pokémon GO Hub](https://pokemongohub.net/post/research/researching-pokemon-go-spawn-mechanics/) — horários, janelas de visibilidade e observações sobre pontos de spawn (pesquisa de 2020).
-- [How Pokémon GO Spawn Points Work — Pokémon GO Hub](https://pokemongohub.net/post/guide/pokemon-go-spawn-points-guide/) — modelo histórico de pontos de spawn.
-- [Michael Steranka on Pokémon Spawn Radius — Pokémon GO Hub](https://pokemongohub.net/post/interview/michael-steranka-from-niantic-talks-about-pokemon-spawn-radius-and-other-issues/) — contexto dos 70 m em entrevista de 2023.
-- [A Comprehensive Guide to S2 Cells and Pokémon GO — Pokémon GO Hub](https://pokemongohub.net/post/featured/comprehensive-guide-to-s2--cells-pokemon-go/) — usos comunitariamente observados das células S2.
-- [S2 cells and Pokémon GO — Pokémon GO Hub](https://pokemongohub.net/post/wiki/s2-cells-pokemon-go/) — níveis S2 e granularidade.
-- [Referência ilustrada de células e alcances — みんポケ](https://9db.jp/pokego/data/3362) — valores de 50 m e 630 m.
-
-## 11. Protótipo front-end atual
-
-A primeira simulação de encontros foi adicionada ao Digimongo para validar a apresentação espacial sem backend:
-
-- Ao receber a primeira posição válida do GPS, o cliente gera oito tokens de teste em uma área circular de até 50 m ao redor do jogador.
-- A distribuição radial usa `distância = sqrt(random) × 50 m` e um ângulo uniforme de 0° a 360°, preenchendo o disco de 50 m sem gerar pontos em uma área quadrada.
-- As coordenadas são calculadas geodesicamente e permanecem fixas durante a sessão.
-- O círculo visual de alcance é uma área azul translúcida preenchida, sem borda, halo ou camada de linha. Expande de 0 a 50 m em aproximadamente 1,2 s no movimento normal, pulsa brevemente no limite, faz fade out e reinicia a expansão; seu centro acompanha a posição atual do jogador. Tokens só são renderizados enquanto estiverem dentro do mesmo raio de 50 m da posição atual.
-- O zoom fica fixo em 17 e o mapa não aceita gestos de pan, zoom, rotação ou atalhos. A câmera acompanha apenas atualizações do GPS.
-- Cada token também recebe level e três IVs ao ser criado; esses valores permanecem estáveis enquanto o token existir na sessão do mapa e são copiados para a coleção quando capturados. O CP é sempre derivado dos atributos-base da espécie, level e IVs quando exibido, nunca armazenado. Ainda não há persistência de tokens após recarregar a página, backend, cronograma de spawn ou compartilhamento entre jogadores.
-- Recarregar a página cria outro conjunto aleatório. Os tokens ainda são centrados na primeira posição GPS da sessão; não há geração de novos pontos conforme o jogador explora outras regiões.
-
-Esse protótipo valida círculo, coordenadas, densidade visual e acompanhamento da câmera. A próxima evolução deve substituir a geração por sessão por pontos de spawn persistentes e indexados geograficamente, conforme a arquitetura proposta neste documento.
-
-**Regra de leitura:** informações oficiais descrevem o comportamento documentado pela Niantic. Valores de S2, pontos de spawn, intervalos e distâncias não publicados oficialmente são referências comunitárias sujeitas a mudanças. Nenhum parâmetro comunitário deve ser tratado como contrato permanente do Pokémon GO.
+S2 é uma opção para indexação espacial. A implementação deve encapsular a
+biblioteca atrás de uma interface para permitir trocar a estratégia sem
+reescrever as regras de spawn.
+
+## Parâmetros iniciais de protótipo
+
+Estes valores são decisões de produto para testes, não parâmetros confirmados
+do Pokémon GO:
+
+- Alcance de exibição e seleção: 50 m.
+- Raio de pré-busca: 150 m.
+- Histerese de saída: 55 m.
+- Deslocamento mínimo para nova consulta: 15 m.
+- Duração inicial de encontro: 30 minutos.
+- Estado de encontro: compartilhado entre jogadores.
+
+Pré-busca não significa que o jogador já pode interagir com o Digimon. A
+frequência de `watchPosition` depende do dispositivo, navegador, permissões e
+condições de GPS; a aplicação deve filtrar atualizações por deslocamento e
+tempo.
+
+## Protótipo atual do Digimongo
+
+- O cliente gera oito tokens de teste em um disco de até 50 m ao redor da
+  primeira posição GPS válida.
+- A distribuição radial usa `sqrt(random) * 50 m` e ângulo uniforme.
+- As coordenadas permanecem fixas durante a sessão.
+- O círculo visual de alcance acompanha o jogador, expande até 50 m, pulsa e
+  desaparece antes de reiniciar.
+- Tokens só aparecem e podem ser selecionados dentro do raio de 50 m.
+- Cada token recebe level e IVs ao ser criado. Esses valores permanecem
+  estáveis enquanto o token existir na sessão.
+- O CP é derivado dos atributos-base, level e IVs; não é armazenado.
+- Ainda não há persistência, backend, agenda global de spawn ou sincronização
+  entre jogadores.
+
+## Perspectiva e controles da câmera
+
+A câmera usa perspectiva inclinada para aproximar a leitura espacial do
+Pokémon GO, sem alterar coordenadas ou regras de alcance:
+
+- Inclinação inicial de 55°, limitada a 60°.
+- Orientação inicial para o norte.
+- Jogador posicionado abaixo do centro visual, com deslocamento vertical de
+  24% da altura do mapa.
+- Edifícios com extrusão 3D baseada nos atributos de altura do OpenFreeMap.
+- Zoom por scroll do mouse e pinch com dois dedos.
+- Rotação por arrasto horizontal com o botão esquerdo do mouse ou um dedo.
+- Arrasto vertical não gira o mapa. Pan livre e atalhos de teclado permanecem
+  desativados.
+
+A extrusão depende da presença da camada vetorial `building` e dos atributos
+de altura nos tiles. Áreas sem esses dados continuam planas. A paleta digital
+existente é preservada.
+
+## Limitações e próximos passos
+
+A geração atual é apenas um protótipo local. A evolução para spawns reais exige
+pontos persistentes, indexação geográfica, agenda global de encontros e
+sincronização no servidor. Os valores comunitários citados nesta pesquisa
+devem ser tratados como referências sujeitas a mudanças, não como contratos
+permanentes do Pokémon GO.

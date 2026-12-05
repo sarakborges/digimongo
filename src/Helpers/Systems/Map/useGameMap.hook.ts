@@ -16,6 +16,9 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
 import {
   GAME_ZOOM,
+  MAP_MAX_PITCH,
+  MAP_PITCH,
+  MAP_PLAYER_SCREEN_OFFSET,
   MAP_STYLE_URL,
   SPAWN_RADIUS_METERS
 } from '../../../Constants/Game.constants'
@@ -67,26 +70,116 @@ export function useGameMap({
       style: MAP_STYLE_URL,
       center: coordinates,
       zoom: GAME_ZOOM,
+      pitch: MAP_PITCH,
+      maxPitch: MAP_MAX_PITCH,
+      bearing: 0,
       interactive: true,
       dragPan: false,
-      scrollZoom: false,
+      scrollZoom: true,
       boxZoom: false,
       dragRotate: false,
       keyboard: false,
       doubleClickZoom: false,
-      touchZoomRotate: false,
+      touchZoomRotate: true,
       touchPitch: false,
       attributionControl: false
     })
 
     mapRef.current = map
+
+    const canvas = map.getCanvas()
+    let pointerStart: {
+      id: number
+      x: number
+      y: number
+      lastX: number
+    } | null = null
+    let isHorizontalRotation = false
+    let suppressNextTokenClick = false
+    let clickSuppressionTimeout: ReturnType<typeof setTimeout> | null = null
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        !event.isPrimary ||
+        (event.pointerType === 'mouse' && event.button !== 0)
+      ) {
+        return
+      }
+
+      pointerStart = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        lastX: event.clientX
+      }
+      isHorizontalRotation = false
+    }
+
+    const handlePointerMove = (event: PointerEvent) => {
+      if (!pointerStart || pointerStart.id !== event.pointerId) {
+        return
+      }
+
+      const deltaX = event.clientX - pointerStart.lastX
+      const totalX = event.clientX - pointerStart.x
+      const totalY = event.clientY - pointerStart.y
+
+      if (!isHorizontalRotation) {
+        if (Math.abs(totalX) < 6 || Math.abs(totalX) <= Math.abs(totalY)) {
+          return
+        }
+
+        isHorizontalRotation = true
+        suppressNextTokenClick = true
+      }
+
+      map.setBearing(map.getBearing() + deltaX * 0.5)
+      pointerStart.lastX = event.clientX
+      event.preventDefault()
+    }
+
+    const handlePointerEnd = (event: PointerEvent) => {
+      if (!pointerStart || pointerStart.id !== event.pointerId) {
+        return
+      }
+
+      pointerStart = null
+
+      if (clickSuppressionTimeout !== null) {
+        clearTimeout(clickSuppressionTimeout)
+      }
+
+      clickSuppressionTimeout = setTimeout(() => {
+        suppressNextTokenClick = false
+        clickSuppressionTimeout = null
+      }, 300)
+    }
+
+    canvas.addEventListener('pointerdown', handlePointerDown)
+    canvas.addEventListener('pointermove', handlePointerMove)
+    canvas.addEventListener('pointerup', handlePointerEnd)
+    canvas.addEventListener('pointercancel', handlePointerEnd)
+
+    const updateCameraPadding = () => {
+      map.setPadding({
+        top: mapContainer.clientHeight * MAP_PLAYER_SCREEN_OFFSET,
+        bottom: 0,
+        left: 0,
+        right: 0
+      })
+    }
+    updateCameraPadding()
+
     let mapDisposed = false
     let rangeAnimationFrame = 0
 
     const resizeObserver =
       typeof ResizeObserver === 'undefined'
         ? null
-        : new ResizeObserver(() => map.resize())
+        : new ResizeObserver(() => {
+            map.resize()
+            updateCameraPadding()
+          })
 
     resizeObserver?.observe(mapContainer)
 
@@ -98,6 +191,33 @@ export function useGameMap({
       }
 
       applyMapPalette(map, resolveColorToken)
+
+      if (map.getSource('openmaptiles') && !map.getLayer('buildings-3d')) {
+        map.addLayer({
+          id: 'buildings-3d',
+          type: 'fill-extrusion',
+          source: 'openmaptiles',
+          'source-layer': 'building',
+          minzoom: 15,
+          paint: {
+            'fill-extrusion-color': resolveColorToken('--palette-cyan'),
+            'fill-extrusion-height': [
+              'coalesce',
+              ['get', 'render_height'],
+              ['get', 'height'],
+              8
+            ],
+            'fill-extrusion-base': [
+              'coalesce',
+              ['get', 'render_min_height'],
+              ['get', 'min_height'],
+              0
+            ],
+            'fill-extrusion-opacity': 0.9,
+            'fill-extrusion-vertical-gradient': true
+          }
+        })
+      }
 
       map.addSource('player-range', {
         type: 'geojson',
@@ -346,6 +466,11 @@ export function useGameMap({
         })
 
         map.on('click', 'spawn-token-art', (event) => {
+          if (suppressNextTokenClick) {
+            suppressNextTokenClick = false
+            return
+          }
+
           const currentPosition = positionRef.current
           const feature = event.features?.find(
             (item) => item.geometry.type === 'Point'
@@ -421,6 +546,13 @@ export function useGameMap({
     return () => {
       mapDisposed = true
       cancelAnimationFrame(rangeAnimationFrame)
+      canvas.removeEventListener('pointerdown', handlePointerDown)
+      canvas.removeEventListener('pointermove', handlePointerMove)
+      canvas.removeEventListener('pointerup', handlePointerEnd)
+      canvas.removeEventListener('pointercancel', handlePointerEnd)
+      if (clickSuppressionTimeout !== null) {
+        clearTimeout(clickSuppressionTimeout)
+      }
       resizeObserver?.disconnect()
       map.remove()
       mapRef.current = null
