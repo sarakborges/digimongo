@@ -1,4 +1,5 @@
 .main-menu-button {
+  pointer-events: auto;
   position: absolute;
   z-index: 40;
   bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
