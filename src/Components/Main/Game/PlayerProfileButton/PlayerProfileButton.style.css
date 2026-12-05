@@ -10,7 +10,8 @@
   column-gap: 8px;
   width: 180px;
   color: var(--palette-white);
-  text-shadow: 0 1px 4px color-mix(in srgb, var(--palette-navy) 90%, transparent);
+  text-shadow: 0 1px 4px
+    color-mix(in srgb, var(--palette-navy) 90%, transparent);
   pointer-events: none;
 }
 
@@ -26,7 +27,8 @@
   border-radius: 50%;
   color: var(--palette-white);
   background: var(--palette-yellow);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--palette-navy) 55%, transparent);
+  box-shadow: 0 4px 14px
+    color-mix(in srgb, var(--palette-navy) 55%, transparent);
   pointer-events: auto;
 }
 
