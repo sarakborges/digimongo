@@ -1,17 +1,23 @@
-import type { ButtonHTMLAttributes, FC } from 'react';
-import './Button.style.css';
+import type { ButtonHTMLAttributes, FC } from 'react'
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement>;
+import './Button.style.css'
+
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: 'primary' | 'secondary'
+}
 
 export const Button: FC<ButtonProps> = ({
   children,
   className,
+  variant = 'primary',
   ...rest
 }) => (
   <button
-    className={['button', className].filter(Boolean).join(' ')}
+    className={['button', variant === 'secondary' && 'button-secondary', className]
+      .filter(Boolean)
+      .join(' ')}
     {...rest}
   >
     {children}
   </button>
-);
+)
