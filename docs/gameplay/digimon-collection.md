@@ -1,0 +1,288 @@
+# Menu, coleção e detalhes dos Digimons
+
+**Status:** especificação funcional aprovada para implementação.  
+**Data:** 2026-12-04  
+**Escopo:** botão principal do menu, navegação até a coleção de Digimons capturados e tela de detalhes de uma instância.
+
+## 1. Objetivo
+
+Criar uma experiência para consultar os Digimons que o jogador capturou, inspirada na navegação e na apresentação da coleção do Pokémon GO, adaptada à identidade visual digital do Digimongo.
+
+O fluxo será:
+
+```text
+Mapa
+ |
+ | Botão central do rodapé
+ v
+Menu principal
+ |
+ | Opção "Digimons"
+ v
+Coleção de Digimons
+ |
+ | Selecionar um Digimon
+ v
+Detalhes do Digimon
+```
+
+A implementação deve reutilizar a coleção local existente. Não criar uma segunda fonte de dados nem alterar a mecânica de captura para introduzir esta navegação.
+
+## 2. Referência visual e princípios
+
+Usar Pokémon GO como referência principal para:
+
+- Botão principal de menu centralizado no rodapé.
+- Acesso da coleção por uma opção explícita do menu.
+- Listagem em grade, com CP, imagem e nome de cada criatura.
+- Tela individual com CP em destaque, ilustração central e informações organizadas abaixo.
+
+A página de resumo oficial do Pokémon GO descreve a hierarquia de CP, favorito, imagem, nome, HP, tipo, peso, altura, recursos e ações de fortalecimento/evolução. O Digimongo deve adaptar a hierarquia, não inventar dados ou ações que ainda não existem.
+
+Referência oficial: [Pokémon GO Help Center — Viewing a Pokémon Summary](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/2391-viewing-a-pokemon-summary/).
+
+### 2.1 Identidade visual do Digimongo
+
+- Manter a identidade visual digital já aplicada ao mapa, às telas de captura e à tela de sucesso: fundo navy, gradientes azuis, detalhes ciano e amarelo, linhas e efeitos discretos.
+- Reutilizar o canvas de jogo de 360 × 640 px e seu escalonamento já existente.
+- A coleção e os detalhes ocupam o canvas do jogo; não redimensionar o mapa nem mudar a grade externa de três colunas.
+- Usar ilustrações existentes em `public/digimons`; não usar imagens de Pokémon nem buscar novos sprites nesta tarefa.
+- As telas devem ter hierarquia clara, rolagem interna quando necessário e respeitar safe areas.
+- Usar transições suaves de entrada/saída. Respeitar `prefers-reduced-motion`.
+
+## 3. Botão principal do menu
+
+No mapa, exibir um botão circular centralizado horizontalmente no rodapé do canvas do jogo.
+
+- Ícone: menu hambúrguer (`FaBars`), indicando que abre a navegação principal.
+- O botão deve ter aparência consistente com os controles circulares do Digimongo, com contraste suficiente sobre o mapa.
+- Deve ficar acima do mapa, mas não cobrir o joystick nem os elementos essenciais de gameplay.
+- Deve respeitar a safe area inferior.
+- Deve possuir nome acessível, por exemplo, `Open main menu`.
+- O botão só aparece no estado de mapa livre. Não aparece durante onboarding, carregamento, captura, sucesso de captura, menu, coleção ou detalhes.
+
+Ao acionar o botão, abrir a tela do menu principal.
+
+## 4. Menu principal
+
+O menu pode ser uma tela organizada dentro do canvas, em vez de reproduzir literalmente o menu circular do Pokémon GO.
+
+- Mostrar título `MENU`.
+- Mostrar uma opção de navegação: **DIGIMONS**.
+- Usar um ícone de criatura (`FaDragon`) ou uma representação visual equivalente para identificar a coleção.
+- A opção deve ser uma área clicável grande, com ícone, título e affordance de navegação.
+- Um botão de fechar/voltar retorna ao mapa.
+- Não exibir opções futuras, atalhos desabilitados, itens, loja, Pokédex ou configurações nesta etapa.
+
+O menu não deve pausar, desmontar ou reinicializar o mapa; ele apenas coloca uma tela de navegação sobre a experiência existente.
+
+## 5. Coleção de Digimons
+
+A opção `DIGIMONS` abre uma tela de coleção contendo todas as instâncias salvas em `digimongo_collection`.
+
+### 5.1 Cabeçalho e pesquisa
+
+- Título: `DIGIMONS`.
+- Mostrar a quantidade total de instâncias capturadas.
+- Incluir um campo de pesquisa no estilo da coleção do Pokémon GO.
+- A pesquisa filtra pelo nome apresentado e pelo nome da espécie, sem diferenciar maiúsculas/minúsculas.
+- Não criar filtros por atributo, campo, raridade, tags ou estágio nesta primeira versão.
+- O botão de voltar retorna ao menu principal.
+
+### 5.2 Grade
+
+- Exibir os Digimons em grade de **três colunas**, inspirada na listagem do Pokémon GO.
+- Cada cartão mostra, nesta ordem visual:
+  1. CP em destaque.
+  2. Sprite do Digimon.
+  3. Nome apresentado na instância.
+- O cartão inteiro é clicável e abre os detalhes daquela instância específica.
+- A ordem inicial é captura mais recente primeiro (`capturedAt` descendente).
+- Usar `id` da instância como chave; nunca usar `speciesId` como chave, pois várias instâncias da mesma espécie podem existir.
+- A rolagem acontece dentro da tela da coleção, não no documento ou na página inteira.
+
+### 5.3 Estado vazio
+
+Quando não existir nenhum Digimon capturado, não mostrar uma grade vazia.
+
+Exibir uma mensagem clara, por exemplo:
+
+```text
+NO DIGIMONS YET
+Explore the map and capture your first Digimon.
+```
+
+Quando a pesquisa não encontrar resultados, mostrar um estado vazio específico para a busca e manter o termo pesquisado.
+
+## 6. Detalhes do Digimon
+
+Ao selecionar uma instância da coleção, abrir sua tela individual. A estrutura deve se inspirar quase integralmente na hierarquia da tela de detalhes do Pokémon GO, adaptando conteúdo e identidade visual.
+
+### 6.1 Hierarquia visual
+
+1. Cabeçalho com botão de voltar para a coleção.
+2. CP em destaque na parte superior, centralizado e integrado a um arco/medidor visual inspirado no arco de CP do Pokémon GO.
+3. Ilustração do Digimon em tamanho grande, centralizada.
+4. Nome da instância.
+5. Atributo da espécie/variante, exibido no lugar onde Pokémon GO apresenta os tipos de Pokémon.
+6. Seção de IVs imediatamente visível na própria tela, sem exigir abrir avaliação, modal ou submenu.
+7. Data da captura, formatada para leitura humana.
+
+O CP deve ser o dado numérico de maior destaque. A ilustração deve manter sua proporção original com `object-fit: contain`.
+
+### 6.2 Atributo da espécie
+
+Mostrar o atributo da espécie/variante, não os tipos/taxonomia do Digimon.
+
+Atributos previstos:
+- `Data`
+- `Vaccine`
+- `Virus`
+- `Free`
+- `Variable`
+- `Unknown`
+- `None`, apenas quando a fonte de dados indicar explicitamente ausência de atributo.
+
+O atributo deve ser um campo explícito da definição da espécie/variante e deve ser exibido com a etiqueta `ATTRIBUTE`.
+
+Exemplo: o Dorimon atualmente cadastrado é classificado como **Free**, conforme [Digimon Database — Dorimon](https://www.digimondb.com/digimon/dorimon). Não classificar Dorimon como Data apenas por semelhança de nome com DORUmon.
+
+Uma variante com atributo próprio deve apontar para a definição correspondente. Não deduzir o atributo pelo nome, estágio ou campo/família.
+
+### 6.3 IVs visíveis
+
+Exibir três valores diretamente na tela de detalhes:
+
+| Indicador | Campo | Escala |
+| --- | --- | --- |
+| ATTACK | `ivs.attack` | 0–15 |
+| DEFENSE | `ivs.defense` | 0–15 |
+| STAMINA | `ivs.stamina` | 0–15 |
+
+- Mostrar o valor numérico e uma barra visual de 0 a 15 para cada atributo.
+- Os três IVs aparecem juntos, sem exigir taps adicionais.
+- O componente deve tolerar instâncias antigas ou Digimons que ainda não possuam `ivs`.
+- Quando o campo não existir, exibir zero usando exatamente o fallback no ponto de leitura: `digimon.ivs?.attack || 0`, `digimon.ivs?.defense || 0` e `digimon.ivs?.stamina || 0`.
+- Não gerar, sortear, persistir ou alterar IVs nesta tarefa. Apenas exibir os valores existentes e usar zero como fallback visual.
+- A estrutura de dados deve tipar `ivs` como opcional para manter compatibilidade com registros já salvos em `localStorage`.
+
+### 6.4 Informações não disponíveis
+
+Não inventar informações só para preencher espaços da tela de Pokémon GO.
+
+Na implementação atual, não exibir:
+- HP, enquanto não existir nível individual e cálculo de HP integrado aos dados da instância.
+- Nível individual, enquanto ele não for persistido.
+- Peso, altura, gênero ou local de captura, porque esses dados não existem no contrato atual.
+- Tipo/taxonomia, ataques, habilidades, favorito, Power Up, digivolução ou transferência como ações funcionais.
+
+Esses elementos podem entrar quando os respectivos sistemas e dados forem especificados e implementados.
+
+### 6.5 Navegação
+
+- O botão de voltar retorna à coleção, preservando a pesquisa e a posição de rolagem quando possível.
+- Selecionar outro cartão abre os detalhes da outra instância.
+- Não criar modal adicional de avaliação: os IVs já ficam visíveis.
+- Não exibir o botão do menu principal no rodapé durante os detalhes.
+
+## 7. Contrato de dados e compatibilidade
+
+A fonte de verdade continua sendo `usePlayerCollection`, que lê e grava `digimongo_collection`.
+
+A implementação precisa:
+
+- Expor a coleção já carregada pelo hook à navegação.
+- Continuar usando a instância capturada, com `id`, para abrir os detalhes.
+- Adicionar ao tipo `CapturedDigimon` um campo opcional `ivs` com `attack`, `defense` e `stamina` opcionais.
+- Adicionar ao tipo `DigimonSpecies` o atributo da espécie/variante.
+- Validar IVs presentes ao ler registros persistidos, sem rejeitar registros antigos nos quais `ivs` não existe.
+- Preservar nomes, CP, ID e data de captura existentes.
+- Não mudar o formato/chave do armazenamento nem perder registros existentes.
+
+A definição de espécie atualmente disponível é Dorimon; seu atributo é `Free`. Para espécies ainda não cadastradas, o componente deve possuir um fallback visual seguro para a imagem, mas não inventar um atributo.
+
+## 8. Arquitetura e responsabilidades
+
+Seguir a arquitetura do Digimongo, criando cada componente em seu próprio diretório:
+
+```text
+src/Components/Main/Game/
+  MainMenuButton/
+  MainMenuScreen/
+  DigimonCollectionScreen/
+  DigimonDetailsScreen/
+```
+
+Os componentes devem ser pequenos, com estilos colocados ao lado deles e `index.ts` como entrada pública.
+
+Responsabilidades:
+
+- `Game`: manter o estado de navegação entre mapa, menu, coleção e detalhes; fornecer a coleção e as ações de navegação.
+- `MainMenuButton`: apresentar o botão circular no rodapé e comunicar sua ação.
+- `MainMenuScreen`: apresentar as opções disponíveis e navegar para a coleção.
+- `DigimonCollectionScreen`: pesquisa, contagem, ordenação e grade de instâncias capturadas.
+- `DigimonDetailsScreen`: exibir os dados da instância e do cadastro da espécie.
+- `CapturedDigimon`: persistir dados individuais opcionais como IVs.
+- `DigimonSpecies`: manter o atributo da espécie/variante.
+- `Collection` system: manter leitura e gravação da coleção; não duplicar armazenamento dentro dos componentes.
+
+Não mover regras de domínio para CSS ou componentes visuais. Não instalar bibliotecas novas.
+
+## 9. Transições e interação
+
+- A abertura do menu e a navegação entre menu, coleção e detalhes devem usar transições de tela discretas e consistentes com o restante do jogo.
+- A transição não deve reinicializar o mapa nem a posição virtual do jogador.
+- Enquanto menu, coleção ou detalhes estiverem abertos, joystick e botão principal do menu ficam ocultos e não recebem input.
+- Fechamento pelo botão de voltar deve retornar ao nível anterior do fluxo, não sempre ao mapa.
+- Usar botões semânticos, labels acessíveis, foco visível e suporte a teclado.
+- Respeitar `prefers-reduced-motion`.
+
+## 10. Escopo e exclusões
+
+Incluído:
+- Botão centralizado de menu no rodapé.
+- Menu com a única opção `DIGIMONS`.
+- Coleção persistida existente, apresentada em grade e com pesquisa.
+- Tela de detalhes por instância.
+- Exibição do atributo da espécie/variante.
+- Exibição direta dos três IVs, com fallback 0 para valores ausentes.
+- Preservação de compatibilidade dos registros locais atuais.
+
+Não incluído:
+- Implementação de Power Up, XP, níveis ou cálculo dinâmico de CP/HP.
+- Geração ou reroll de IVs.
+- Hyper Training.
+- Favoritos, renomeação, transferência, tags, filtros avançados ou ordenação selecionável.
+- Inventário de Codes.
+- Digivolução, batalhas, ataques ou habilidades.
+- Migração para backend ou sincronização entre dispositivos.
+
+## 11. Critérios de aceite
+
+- [ ] O botão de menu aparece centralizado no rodapé apenas no mapa livre.
+- [ ] O botão usa um ícone de menu claro, tem estado de foco e nome acessível.
+- [ ] O botão abre uma tela de menu com apenas a opção `DIGIMONS`.
+- [ ] Fechar o menu retorna ao mapa sem reinicializá-lo.
+- [ ] `DIGIMONS` abre a coleção lida de `digimongo_collection`.
+- [ ] A coleção mostra quantidade total, pesquisa e grade de três colunas.
+- [ ] Cada cartão mostra CP, sprite e nome.
+- [ ] A coleção lista múltiplas instâncias da mesma espécie sem colisão de chave.
+- [ ] A ordem padrão é captura mais recente primeiro.
+- [ ] Pesquisa por nome funciona sem diferenciar maiúsculas/minúsculas.
+- [ ] A tela apresenta estado vazio quando a coleção está vazia ou a pesquisa não encontra resultados.
+- [ ] Selecionar um cartão abre os detalhes da instância correta.
+- [ ] Os detalhes apresentam CP, sprite, nome, atributo e data de captura.
+- [ ] O atributo vem da definição da espécie/variante, não de uma lista de tipos.
+- [ ] Dorimon aparece com atributo `Free`.
+- [ ] Attack, Defense e Stamina IV aparecem na própria tela de detalhes.
+- [ ] IVs ausentes aparecem como 0 por meio de `digimon.ivs?.{attribute} || 0`.
+- [ ] Nenhum modal ou clique adicional é necessário para consultar IVs.
+- [ ] Registros antigos sem `ivs` continuam carregando da coleção.
+- [ ] Voltar dos detalhes retorna à coleção e mantém o contexto de pesquisa/rolagem quando possível.
+- [ ] Abrir e fechar as telas não altera posição do jogador, mapa ou joystick.
+- [ ] Nenhuma ação sem suporte (favoritar, Power Up, digivolver, transferir) é apresentada como funcional.
+- [ ] Build e `npm run format:check` passam.
+
+## 12. Estado de implementação
+
+**Estado atual:** especificação documentada. Nenhum componente ou comportamento de coleção foi implementado por este documento.
