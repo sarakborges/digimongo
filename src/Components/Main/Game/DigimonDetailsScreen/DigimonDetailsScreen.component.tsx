@@ -3,6 +3,8 @@ import { FaArrowLeft, FaDragon } from 'react-icons/fa6'
 
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 
+import { Button } from '../../../../DesignSystem/Button'
+
 import './DigimonDetailsScreen.style.css'
 
 type DigimonDetailsScreenProps = {
@@ -40,30 +42,27 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   return (
     <section
       className="digimon-details-screen"
-      aria-label={`${digimon.name} details`}
+      aria-label={digimon.name + ' details'}
     >
-      <header className="digimon-details-screen-header">
-        <button
-          type="button"
-          className="digimon-details-screen-back"
-          aria-label="Back to Digimon collection"
-          onClick={onBack}
-        >
-          <FaArrowLeft aria-hidden="true" />
-        </button>
+      <Button
+        type="button"
+        className="game-back-button"
+        aria-label="Back to Digimon collection"
+        title="Back to collection"
+        onClick={onBack}
+      >
+        <FaArrowLeft aria-hidden="true" />
+      </Button>
 
+      <header className="digimon-details-screen-header">
         <span>DIGIMON DATA</span>
-        <span className="digimon-details-screen-header-spacer" />
       </header>
 
       <div className="digimon-details-screen-scroll">
         <section className="digimon-details-screen-hero">
           <div className="digimon-details-screen-cp-arc" aria-hidden="true" />
 
-          <div className="digimon-details-screen-cp">
-            <span>CP</span>
-            <strong>{digimon.cp}</strong>
-          </div>
+          <span className="game-cp">(CP {digimon.cp})</span>
 
           <div className="digimon-details-screen-visual">
             {species ? (
@@ -105,14 +104,12 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
                 <div
                   className="digimon-details-screen-iv-track"
                   role="progressbar"
-                  aria-label={`${iv.name} IV`}
+                  aria-label={iv.name + ' IV'}
                   aria-valuemin={0}
                   aria-valuemax={15}
                   aria-valuenow={iv.value}
                 >
-                  <span
-                    style={{ width: `${(iv.value / 15) * 100}%` }}
-                  />
+                  <span style={{ width: (iv.value / 15) * 100 + '%' }} />
                 </div>
               </div>
             ))}

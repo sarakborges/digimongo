@@ -1,9 +1,22 @@
-import { useMemo, useState, type FC } from 'react'
-import { FaArrowLeft, FaDragon, FaMagnifyingGlass } from 'react-icons/fa6'
+import { useEffect, useMemo, useRef, useState, type FC } from 'react'
+import {
+  FaArrowDownAZ,
+  FaArrowLeft,
+  FaBolt,
+  FaClock,
+  FaDragon,
+  FaMagnifyingGlass,
+  FaXmark
+} from 'react-icons/fa6'
 
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 
+import { Button } from '../../../../DesignSystem/Button'
+
 import './DigimonCollectionScreen.style.css'
+
+type CollectionSortMethod = 'recent' | 'name' | 'cp'
+type SortDirection = 'ascending' | 'descending'
 
 type DigimonCollectionScreenProps = {
   collection: CapturedDigimon[]
@@ -11,6 +24,17 @@ type DigimonCollectionScreenProps = {
   hidden?: boolean
   onBack: () => void
   onSelect: (digimon: CapturedDigimon) => void
+}
+
+const getSortLabel = (method: CollectionSortMethod) => {
+  switch (method) {
+    case 'recent':
+      return 'Recent'
+    case 'name':
+      return 'Name'
+    case 'cp':
+      return 'CP'
+  }
 }
 
 export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
@@ -21,12 +45,46 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   onSelect
 }) => {
   const [searchTerm, setSearchTerm] = useState('')
+  const [sortMethod, setSortMethod] = useState<CollectionSortMethod>('recent')
+  const [sortDirection, setSortDirection] =
+    useState<SortDirection>('descending')
+  const [sortMenuOpen, setSortMenuOpen] = useState(false)
+  const sortMenuRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if (!sortMenuOpen) {
+      return
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!(event.target instanceof Node)) {
+        return
+      }
+
+      if (!sortMenuRef.current?.contains(event.target)) {
+        setSortMenuOpen(false)
+      }
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSortMenuOpen(false)
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [sortMenuOpen])
 
   const visibleDigimons = useMemo(() => {
     const normalizedSearch = searchTerm.trim().toLocaleLowerCase()
 
-    return [...collection]
-      .sort((left, right) => right.capturedAt - left.capturedAt)
+    return collection
       .filter((digimon) => {
         if (!normalizedSearch) {
           return true
@@ -40,7 +98,60 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           speciesName.toLocaleLowerCase().includes(normalizedSearch)
         )
       })
-  }, [collection, searchTerm, speciesById])
+      .sort((left, right) => {
+        let comparison = 0
+
+        switch (sortMethod) {
+          case 'recent':
+            comparison = left.capturedAt - right.capturedAt
+            break
+          case 'name':
+            comparison = left.name.localeCompare(right.name, undefined, {
+              numeric: true,
+              sensitivity: 'base'
+            })
+            break
+          case 'cp':
+            comparison = left.cp - right.cp
+            break
+        }
+
+        if (comparison === 0 && sortMethod !== 'recent') {
+          return right.capturedAt - left.capturedAt
+        }
+
+        return sortDirection === 'ascending' ? comparison : -comparison
+      })
+  }, [collection, searchTerm, sortDirection, sortMethod, speciesById])
+
+  const sortLabel = getSortLabel(sortMethod)
+  const sortDirectionLabel =
+    sortMethod === 'recent'
+      ? sortDirection === 'descending'
+        ? 'Newest first'
+        : 'Oldest first'
+      : sortMethod === 'name'
+        ? sortDirection === 'ascending'
+          ? 'A–Z'
+          : 'Z–A'
+        : sortDirection === 'descending'
+          ? 'Highest CP first'
+          : 'Lowest CP first'
+
+  const handleSortMethodChange = (method: CollectionSortMethod) => {
+    if (method !== sortMethod) {
+      setSortMethod(method)
+      setSortDirection(method === 'name' ? 'ascending' : 'descending')
+    }
+
+    setSortMenuOpen(false)
+  }
+
+  const handleSortDirectionToggle = () => {
+    setSortDirection((current) =>
+      current === 'ascending' ? 'descending' : 'ascending'
+    )
+  }
 
   return (
     <section
@@ -53,34 +164,45 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       aria-label="Captured Digimons"
       aria-hidden={hidden}
     >
-      <header className="digimon-collection-screen-header">
-        <button
-          type="button"
-          className="digimon-collection-screen-back"
-          aria-label="Back to menu"
-          onClick={onBack}
-        >
-          <FaArrowLeft aria-hidden="true" />
-        </button>
+      <Button
+        type="button"
+        className="game-back-button"
+        aria-label="Back to menu"
+        title="Back to menu"
+        onClick={onBack}
+      >
+        <FaArrowLeft aria-hidden="true" />
+      </Button>
 
+      <header className="digimon-collection-screen-header">
         <div className="digimon-collection-screen-heading">
           <h1>DIGIMONS</h1>
           <span>{collection.length.toLocaleString()} CAPTURED</span>
         </div>
-
-        <span className="digimon-collection-screen-header-spacer" />
       </header>
 
-      <label className="digimon-collection-screen-search">
+      <div className="digimon-collection-screen-search">
         <FaMagnifyingGlass aria-hidden="true" />
         <input
           type="search"
           value={searchTerm}
           placeholder="Search Digimons"
           aria-label="Search captured Digimons"
+          autoComplete="off"
           onChange={(event) => setSearchTerm(event.target.value)}
         />
-      </label>
+        {searchTerm && (
+          <button
+            type="button"
+            className="digimon-collection-screen-search-clear"
+            aria-label="Clear search"
+            title="Clear search"
+            onClick={() => setSearchTerm('')}
+          >
+            <FaXmark aria-hidden="true" />
+          </button>
+        )}
+      </div>
 
       <div className="digimon-collection-screen-results">
         {visibleDigimons.length > 0 ? (
@@ -92,16 +214,13 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                 <button
                   key={digimon.id}
                   type="button"
-                  className="digimon-collection-card"
-                  aria-label={`${digimon.name}, CP ${digimon.cp}`}
+                  className="digimon-collection-entry"
+                  aria-label={digimon.name + ', CP ' + digimon.cp}
                   onClick={() => onSelect(digimon)}
                 >
-                  <span className="digimon-collection-card-cp">
-                    <span>CP</span>
-                    {digimon.cp}
-                  </span>
+                  <span className="game-cp">(CP {digimon.cp})</span>
 
-                  <span className="digimon-collection-card-visual">
+                  <span className="digimon-collection-entry-visual">
                     {species ? (
                       <img
                         src={species.image}
@@ -114,7 +233,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                     )}
                   </span>
 
-                  <span className="digimon-collection-card-name">
+                  <span className="digimon-collection-entry-name">
                     {digimon.name}
                   </span>
                 </button>
@@ -137,6 +256,118 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
             )}
           </div>
         )}
+      </div>
+
+      <div className="digimon-collection-screen-sort" ref={sortMenuRef}>
+        {sortMenuOpen && (
+          <div
+            className="digimon-collection-screen-sort-menu"
+            id="digimon-collection-sort-menu"
+            role="menu"
+            aria-label="Sort Digimon collection"
+          >
+            <p className="digimon-collection-screen-sort-title">SORT BY</p>
+
+            <button
+              type="button"
+              role="menuitemradio"
+              aria-checked={sortMethod === 'recent'}
+              className="digimon-collection-screen-sort-option"
+              onClick={() => handleSortMethodChange('recent')}
+            >
+              <span className="digimon-collection-screen-sort-option-icon">
+                <FaClock aria-hidden="true" />
+              </span>
+              <span>Recent</span>
+              {sortMethod === 'recent' && (
+                <span className="digimon-collection-screen-sort-selected">
+                  ✓
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              role="menuitemradio"
+              aria-checked={sortMethod === 'name'}
+              className="digimon-collection-screen-sort-option"
+              onClick={() => handleSortMethodChange('name')}
+            >
+              <span className="digimon-collection-screen-sort-option-icon">
+                <FaArrowDownAZ aria-hidden="true" />
+              </span>
+              <span>Name</span>
+              {sortMethod === 'name' && (
+                <span className="digimon-collection-screen-sort-selected">
+                  ✓
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              role="menuitemradio"
+              aria-checked={sortMethod === 'cp'}
+              className="digimon-collection-screen-sort-option"
+              onClick={() => handleSortMethodChange('cp')}
+            >
+              <span className="digimon-collection-screen-sort-option-icon">
+                <FaBolt aria-hidden="true" />
+              </span>
+              <span>CP</span>
+              {sortMethod === 'cp' && (
+                <span className="digimon-collection-screen-sort-selected">
+                  ✓
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              className="digimon-collection-screen-sort-direction"
+              aria-label={
+                'Change sort direction. Current order: ' + sortDirectionLabel
+              }
+              onClick={handleSortDirectionToggle}
+            >
+              <span>ORDER</span>
+              <strong>{sortDirectionLabel}</strong>
+              <span aria-hidden="true">
+                {sortDirection === 'ascending' ? '↑' : '↓'}
+              </span>
+            </button>
+          </div>
+        )}
+
+        <Button
+          type="button"
+          className="digimon-collection-screen-sort-trigger"
+          aria-label={
+            'Open sorting options. Current method: ' +
+            sortLabel +
+            '. ' +
+            sortDirectionLabel
+          }
+          aria-haspopup="menu"
+          aria-controls="digimon-collection-sort-menu"
+          aria-expanded={sortMenuOpen}
+          title={'Sort by ' + sortLabel}
+          onClick={() => setSortMenuOpen((current) => !current)}
+        >
+          {sortMethod === 'recent' ? (
+            <FaClock aria-hidden="true" />
+          ) : sortMethod === 'name' ? (
+            <FaArrowDownAZ aria-hidden="true" />
+          ) : (
+            <FaBolt aria-hidden="true" />
+          )}
+          <span
+            className="digimon-collection-screen-sort-trigger-direction"
+            aria-hidden="true"
+          >
+            {sortDirection === 'ascending' ? '↑' : '↓'}
+          </span>
+        </Button>
       </div>
     </section>
   )

@@ -61,46 +61,6 @@
   text-shadow: 0 0 18px rgb(54 220 233 / 24%);
 }
 
-.capture-screen-abandon {
-  position: absolute;
-  top: max(26px, calc(env(safe-area-inset-top) + 2px));
-  left: clamp(18px, 5vw, 32px);
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  min-height: 36px;
-  padding: 0;
-  border: 1px solid rgb(169 189 213 / 35%);
-  border-radius: 50%;
-  color: #f4f7fb;
-  background: rgb(255 255 255 / 6%);
-  cursor: pointer;
-  transition: background 160ms ease, border-color 160ms ease;
-}
-
-.capture-screen-abandon svg {
-  width: 18px;
-  height: 18px;
-}
-
-.capture-screen-abandon:hover {
-  border-color: rgb(255 255 255 / 65%);
-  background: rgb(255 255 255 / 14%);
-}
-
-.capture-screen-abandon:focus-visible {
-  outline: 2px solid #ffe34a;
-  outline-offset: 3px;
-}
-
-.capture-screen-cp {
-  color: rgb(255 255 255 / 82%);
-  font-size: clamp(18px, 5vw, 25px);
-  font-weight: 550;
-  white-space: nowrap;
-}
-
 .capture-screen-status {
   display: grid;
   gap: 10px;
@@ -343,10 +303,6 @@
   .capture-screen {
     animation-name: capture-screen-enter-reduced;
     animation-duration: 350ms;
-  }
-
-  .capture-screen-abandon {
-    transition-duration: 160ms;
   }
 
   .capture-screen-progress-value {

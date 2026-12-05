@@ -124,3 +124,52 @@
     animation-duration: 350ms;
   }
 }
+
+
+/* One CP presentation pattern shared by every game screen. */
+.game-cp {
+  color: rgb(255 255 255 / 82%);
+  font-size: clamp(18px, 5vw, 25px);
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Shared navigation control used by capture, menu, collection and details. */
+.button.game-back-button {
+  position: absolute;
+  z-index: 8;
+  top: max(26px, calc(env(safe-area-inset-top) + 2px));
+  left: clamp(18px, 5vw, 32px);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  min-height: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgb(169 189 213 / 35%);
+  border-radius: 50%;
+  color: #f4f7fb;
+  background: rgb(255 255 255 / 6%);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.button.game-back-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.button.game-back-button:hover {
+  border-color: rgb(193 250 255 / 72%);
+  background: rgb(54 220 233 / 12%);
+  box-shadow: 0 0 14px rgb(54 220 233 / 12%);
+}
+
+.button.game-back-button:focus-visible {
+  outline: 2px solid #ffe34a;
+  outline-offset: 3px;
+}

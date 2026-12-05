@@ -172,20 +172,20 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       className={`capture-screen capture-screen-${status}`}
       aria-label={`Capture ${encounter.name}`}
     >
-      <header className="capture-screen-header">
-        <Button
-          type="button"
-          className="capture-screen-abandon"
-          aria-label="Abandon capture and return to map"
-          title="Run away and abandon capture"
-          onClick={onExit}
-        >
-          <FaPersonRunning aria-hidden="true" />
-        </Button>
+      <Button
+        type="button"
+        className="game-back-button"
+        aria-label="Abandon capture and return to map"
+        title="Run away and abandon capture"
+        onClick={onExit}
+      >
+        <FaPersonRunning aria-hidden="true" />
+      </Button>
 
+      <header className="capture-screen-header">
         <div className="capture-screen-identity">
           <h1 className="capture-screen-name">{encounter.name}</h1>
-          <span className="capture-screen-cp">(CP {encounter.cp})</span>
+          <span className="game-cp">(CP {encounter.cp})</span>
         </div>
       </header>
 

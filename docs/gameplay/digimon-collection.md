@@ -34,7 +34,8 @@ Usar Pokémon GO como referência principal para:
 
 - Botão principal de menu centralizado no rodapé.
 - Acesso da coleção por uma opção explícita do menu.
-- Listagem em grade, com CP, imagem e nome de cada criatura.
+- Listagem em grade, sem cards individuais, com CP, imagem e nome de cada criatura.
+- Ordenação por captura recente, nome ou CP, com direção crescente e decrescente.
 - Tela individual com CP em destaque, ilustração central e informações organizadas abaixo.
 
 A página de resumo oficial do Pokémon GO descreve a hierarquia de CP, favorito, imagem, nome, HP, tipo, peso, altura, recursos e ações de fortalecimento/evolução. O Digimongo deve adaptar a hierarquia, não inventar dados ou ações que ainda não existem.
@@ -69,8 +70,8 @@ O menu pode ser uma tela organizada dentro do canvas, em vez de reproduzir liter
 
 - Mostrar título `MENU`.
 - Mostrar uma opção de navegação: **DIGIMONS**.
-- Usar um ícone de criatura (`FaDragon`) ou uma representação visual equivalente para identificar a coleção.
-- A opção deve ser uma área clicável grande, com ícone, título e affordance de navegação.
+- As opções do menu do jogador devem ser apresentadas apenas com texto, sem ícones decorativos.
+- A opção deve ser uma área clicável grande, com título e descrição.
 - Um botão de fechar/voltar retorna ao mapa.
 - Não exibir opções futuras, atalhos desabilitados, itens, loja, Pokédex ou configurações nesta etapa.
 
@@ -85,19 +86,24 @@ A opção `DIGIMONS` abre uma tela de coleção contendo todas as instâncias sa
 - Título: `DIGIMONS`.
 - Mostrar a quantidade total de instâncias capturadas.
 - Incluir um campo de pesquisa no estilo da coleção do Pokémon GO.
+- Exibir um botão X para limpar o texto da busca.
 - A pesquisa filtra pelo nome apresentado e pelo nome da espécie, sem diferenciar maiúsculas/minúsculas.
 - Não criar filtros por atributo, campo, raridade, tags ou estágio nesta primeira versão.
 - O botão de voltar retorna ao menu principal.
 
 ### 5.2 Grade
 
-- Exibir os Digimons em grade de **três colunas**, inspirada na listagem do Pokémon GO.
-- Cada cartão mostra, nesta ordem visual:
+- Exibir os Digimons em grade de **três colunas**, inspirada na listagem do Pokémon GO, sem card individual.
+- Cada entrada clicável mostra, nesta ordem visual:
   1. CP em destaque.
   2. Sprite do Digimon.
   3. Nome apresentado na instância.
-- O cartão inteiro é clicável e abre os detalhes daquela instância específica.
+- A entrada inteira é clicável e abre os detalhes daquela instância específica.
+- O sprite da coleção é 25% menor que a dimensão anterior.
+- O CP usa a classe compartilhada `game-cp`, evitando padrões diferentes entre telas.
 - A ordem inicial é captura mais recente primeiro (`capturedAt` descendente).
+- O botão no canto inferior direito abre a ordenação Recent, Name ou CP; seu ícone representa o método atual e permite alternar direção crescente/decrescente.
+- A barra de rolagem fica na margem externa, afastada da última coluna.
 - Usar `id` da instância como chave; nunca usar `speciesId` como chave, pois várias instâncias da mesma espécie podem existir.
 - A rolagem acontece dentro da tela da coleção, não no documento ou na página inteira.
 
@@ -220,7 +226,9 @@ Responsabilidades:
 - `Game`: manter o estado de navegação entre mapa, menu, coleção e detalhes; fornecer a coleção e as ações de navegação.
 - `MainMenuButton`: apresentar o botão circular no rodapé e comunicar sua ação.
 - `MainMenuScreen`: apresentar as opções disponíveis e navegar para a coleção.
-- `DigimonCollectionScreen`: pesquisa, contagem, ordenação e grade de instâncias capturadas.
+- `DigimonCollectionScreen`: pesquisa limpável, contagem, ordenação e grade sem cards de instâncias capturadas.
+- `game-cp`: apresentação textual única do CP.
+- `game-back-button`: posicionamento absoluto e efeitos compartilhados dos botões de voltar, fechar e desistir.
 - `DigimonDetailsScreen`: exibir os dados da instância e do cadastro da espécie.
 - `CapturedDigimon`: persistir dados individuais opcionais como IVs.
 - `DigimonSpecies`: manter o atributo da espécie/variante.
@@ -255,7 +263,7 @@ Não incluído:
 - Implementação de Power Up, XP, níveis ou cálculo dinâmico de CP/HP.
 - Geração ou reroll de IVs.
 - Hyper Training.
-- Favoritos, renomeação, transferência, tags, filtros avançados ou ordenação selecionável.
+- Favoritos, renomeação, transferência, tags e filtros avançados.
 - Inventário de Codes.
 - Digivolução, batalhas, ataques ou habilidades.
 - Migração para backend ou sincronização entre dispositivos.
@@ -267,10 +275,15 @@ Não incluído:
 - [ ] O botão abre uma tela de menu com apenas a opção `DIGIMONS`.
 - [ ] Fechar o menu retorna ao mapa sem reinicializá-lo.
 - [ ] `DIGIMONS` abre a coleção lida de `digimongo_collection`.
-- [ ] A coleção mostra quantidade total, pesquisa e grade de três colunas.
-- [ ] Cada cartão mostra CP, sprite e nome.
+- [ ] A coleção mostra quantidade total, busca com botão X para limpar e grade de três colunas.
+- [ ] Cada entrada sem card mostra CP, sprite 25% menor e nome.
 - [ ] A coleção lista múltiplas instâncias da mesma espécie sem colisão de chave.
-- [ ] A ordem padrão é captura mais recente primeiro.
+- [ ] A ordenação inclui Recent, Name e CP, com direção crescente e decrescente.
+- [ ] O ícone do botão de ordenação corresponde ao método selecionado.
+- [ ] A barra de rolagem fica na margem externa, separada das criaturas.
+- [ ] A apresentação de CP é compartilhada entre captura, coleção e detalhes.
+- [ ] Voltar/fechar e desistir ficam absolutos no canto superior esquerdo e compartilham os mesmos efeitos.
+- [ ] As opções do menu do jogador não exibem ícones.
 - [ ] Pesquisa por nome funciona sem diferenciar maiúsculas/minúsculas.
 - [ ] A tela apresenta estado vazio quando a coleção está vazia ou a pesquisa não encontra resultados.
 - [ ] Selecionar um cartão abre os detalhes da instância correta.
@@ -290,4 +303,9 @@ Não incluído:
 
 ## 12. Estado de implementação
 
-**Estado atual:** especificação documentada. Nenhum componente ou comportamento de coleção foi implementado por este documento.
+**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. A busca é limpável; a grade não usa cards individuais; o menu do jogador não usa ícones nas opções; os controles de navegação são compartilhados e ancorados no canto superior esquerdo.
+
+
+### Nota sobre o padrão de CP
+
+A branch atual ainda não contém uma tela ou componente de batalha. Para evitar introduzir um padrão visual sem referência disponível, o CP foi extraído para a classe compartilhada `game-cp`, reutilizando o formato textual `(CP N)` já usado na captura. A futura tela de batalha deverá reutilizar esse mesmo padrão.

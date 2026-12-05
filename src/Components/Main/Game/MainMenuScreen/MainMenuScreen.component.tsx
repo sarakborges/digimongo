@@ -1,5 +1,5 @@
 import type { FC } from 'react'
-import { FaArrowLeft, FaChevronRight, FaDragon } from 'react-icons/fa6'
+import { FaArrowLeft } from 'react-icons/fa6'
 
 import { Button } from '../../../../DesignSystem/Button'
 
@@ -14,17 +14,18 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onClose,
   onOpenDigimons
 }) => (
-  <section className="main-menu-screen" aria-label="Main menu">
-    <header className="main-menu-screen-header">
-      <Button
-        type="button"
-        className="main-menu-screen-back"
-        aria-label="Close menu and return to map"
-        onClick={onClose}
-      >
-        <FaArrowLeft aria-hidden="true" />
-      </Button>
+  <section className="main-menu-screen" aria-label="Player options">
+    <Button
+      type="button"
+      className="game-back-button"
+      aria-label="Close menu and return to map"
+      title="Close menu"
+      onClick={onClose}
+    >
+      <FaArrowLeft aria-hidden="true" />
+    </Button>
 
+    <header className="main-menu-screen-header">
       <h1 className="main-menu-screen-title">MENU</h1>
     </header>
 
@@ -34,19 +35,10 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
         className="main-menu-screen-option"
         onClick={onOpenDigimons}
       >
-        <span className="main-menu-screen-option-icon">
-          <FaDragon aria-hidden="true" />
-        </span>
-
         <span className="main-menu-screen-option-copy">
           <strong>DIGIMONS</strong>
           <span>View your captured Digimons</span>
         </span>
-
-        <FaChevronRight
-          className="main-menu-screen-option-chevron"
-          aria-hidden="true"
-        />
       </button>
     </div>
   </section>

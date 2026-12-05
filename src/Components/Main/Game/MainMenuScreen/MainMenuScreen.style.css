@@ -33,42 +33,13 @@
 }
 
 .main-menu-screen-header {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  display: flex;
   align-items: center;
+  justify-content: center;
   min-height: 42px;
 }
 
-.main-menu-screen-back {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  min-height: 38px;
-  padding: 0;
-  border: 1px solid rgb(169 189 213 / 35%);
-  border-radius: 50%;
-  color: #f4f7fb;
-  background: rgb(255 255 255 / 6%);
-}
-
-.main-menu-screen-back svg {
-  width: 16px;
-  height: 16px;
-}
-
-.main-menu-screen-back:hover {
-  border-color: rgb(193 250 255 / 72%);
-  background: rgb(54 220 233 / 12%);
-}
-
-.main-menu-screen-back:focus-visible,
-.main-menu-screen-option:focus-visible {
-  outline: 2px solid #ffe34a;
-  outline-offset: 3px;
-}
-
 .main-menu-screen-title {
-  grid-column: 2;
   margin: 0;
   color: #fff;
   font-size: 18px;
@@ -83,13 +54,11 @@
 }
 
 .main-menu-screen-option {
-  display: grid;
-  grid-template-columns: 54px minmax(0, 1fr) 18px;
+  display: flex;
   align-items: center;
-  gap: 14px;
   width: 100%;
-  min-height: 82px;
-  padding: 14px;
+  min-height: 70px;
+  padding: 16px 18px;
   border: 1px solid rgb(83 203 240 / 26%);
   border-radius: 16px;
   color: #f4f7fb;
@@ -111,20 +80,9 @@
     linear-gradient(120deg, rgb(18 60 100 / 92%), rgb(6 24 49 / 96%));
 }
 
-.main-menu-screen-option-icon {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border: 1px solid rgb(83 203 240 / 30%);
-  border-radius: 14px;
-  color: #ffe34a;
-  background: rgb(8 117 201 / 18%);
-}
-
-.main-menu-screen-option-icon svg {
-  width: 26px;
-  height: 26px;
+.main-menu-screen-option:focus-visible {
+  outline: 2px solid #ffe34a;
+  outline-offset: 3px;
 }
 
 .main-menu-screen-option-copy {
@@ -144,12 +102,6 @@
   color: #a9bdd5;
   font-size: 11px;
   line-height: 1.35;
-}
-
-.main-menu-screen-option-chevron {
-  width: 14px;
-  height: 14px;
-  color: #70dce9;
 }
 
 @keyframes main-menu-screen-enter {
@@ -180,8 +132,7 @@
     animation-duration: 350ms;
   }
 
-  .main-menu-screen-option,
-  .main-menu-screen-back {
+  .main-menu-screen-option {
     transition-duration: 160ms;
   }
 }
