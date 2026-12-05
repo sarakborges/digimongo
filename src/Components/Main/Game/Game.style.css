@@ -146,15 +146,17 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  color: #f4f7fb;
-  background: #081a35;
+  color: var(--digimon-navy);
+  background: var(--digimon-yellow);
   box-shadow:
-    0 6px 20px rgb(0 0 0 / 48%),
-    0 0 12px rgb(54 220 233 / 14%);
+    0 6px 20px rgb(0 0 0 / 42%),
+    0 0 14px rgb(255 227 74 / 22%);
   cursor: pointer;
   transition:
-    background 160ms ease,
-    box-shadow 160ms ease;
+    color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 
 .button.game-control-button svg {
@@ -163,10 +165,14 @@
 }
 
 .button.game-control-button:hover {
-  background: #102d4d;
+  background: var(--digimon-gold);
   box-shadow:
-    0 6px 20px rgb(0 0 0 / 48%),
-    0 0 16px rgb(54 220 233 / 24%);
+    0 6px 20px rgb(0 0 0 / 46%),
+    0 0 18px rgb(255 176 0 / 34%);
+}
+
+.button.game-control-button:active {
+  transform: scale(0.94);
 }
 
 .button.game-control-button:focus-visible {
