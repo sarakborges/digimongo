@@ -16,6 +16,9 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
 import {
   GAME_ZOOM,
+  MAP_MAX_PITCH,
+  MAP_PITCH,
+  MAP_PLAYER_SCREEN_OFFSET,
   MAP_STYLE_URL,
   SPAWN_RADIUS_METERS
 } from '../../../Constants/Game.constants'
