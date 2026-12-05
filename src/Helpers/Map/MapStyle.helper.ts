@@ -59,7 +59,7 @@ export function applyMapPalette(
     {
       layerId: 'building',
       property: 'fill-outline-color',
-      colorToken: '--palette-cyan',
+      colorToken: '--palette-cyan-dark',
       colorMix: mapCyan
     },
 
