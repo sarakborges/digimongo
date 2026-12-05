@@ -102,7 +102,7 @@ export function useGameMap({
         type: 'fill',
         source: 'player-range',
         paint: {
-          'fill-color': '#e8f7ff',
+          'fill-color': '#0875c9',
           'fill-opacity': 0.035
         }
       })
@@ -141,6 +141,9 @@ export function useGameMap({
         }
       })
 
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
       let lastRangeFrame = 0
       const rangeAnimationStartedAt = performance.now()
 
@@ -150,9 +153,9 @@ export function useGameMap({
         }
 
         if (timestamp - lastRangeFrame >= 33) {
-          const animationDuration = 3000
-          const expansionDuration = 2200
-          const pulseDuration = 350
+          const animationDuration = prefersReducedMotion ? 4200 : 3000
+          const expansionDuration = prefersReducedMotion ? 3200 : 2200
+          const pulseDuration = prefersReducedMotion ? 0 : 350
           const fadeDuration = animationDuration - expansionDuration - pulseDuration
           const elapsed = (timestamp - rangeAnimationStartedAt) % animationDuration
           const expansionProgress = Math.min(elapsed / expansionDuration, 1)
