@@ -1,5 +1,5 @@
 import type { CSSProperties, FC } from 'react'
-import { FaArrowLeft, FaDragon } from 'react-icons/fa6'
+import { FaArrowLeft, FaDragon, FaTrashCan } from 'react-icons/fa6'
 
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 
@@ -126,13 +126,18 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
 
                 <div
                   className="digimon-details-screen-iv-track"
+                  style={
+                    {
+                      '--iv-progress': (iv.value / 15) * 100 + '%'
+                    } as CSSProperties
+                  }
                   role="progressbar"
                   aria-label={iv.name + ' IV'}
                   aria-valuemin={0}
                   aria-valuemax={15}
                   aria-valuenow={iv.value}
                 >
-                  <span style={{ width: (iv.value / 15) * 100 + '%' }} />
+                  <span />
                 </div>
               </div>
             ))}
@@ -142,11 +147,12 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
 
       <Button
         type="button"
-        className="digimon-details-screen-decompose"
+        className="game-control-button digimon-details-screen-decompose"
         aria-label={'Decompose ' + digimon.name}
+        title="Decompose Digimon"
         onClick={onDecompose}
       >
-        DECOMPOSE DIGIMON
+        <FaTrashCan aria-hidden="true" />
       </Button>
     </section>
   )

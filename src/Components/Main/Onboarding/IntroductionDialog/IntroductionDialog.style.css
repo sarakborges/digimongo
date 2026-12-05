@@ -10,7 +10,7 @@
   overflow: hidden;
   color: #fff;
   background:
-    radial-gradient(ellipse at 50% 30%, rgb(8 117 201 / 25%), transparent 44%),
+    radial-gradient(ellipse at 50% 50%, rgb(8 117 201 / 25%), transparent 44%),
     linear-gradient(160deg, #142744 0%, #08152c 55%, #050817 100%);
   animation: introduction-dialog-enter 420ms ease-out both;
 }
@@ -91,7 +91,7 @@
   width: min(100%, 480px);
   margin-inline: auto;
   padding: 24px 22px 10px;
-  border-top: 1px solid rgb(117 210 239 / 42%);
+  border-top: 0;
   background: linear-gradient(
     90deg,
     transparent,

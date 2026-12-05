@@ -13,7 +13,7 @@
   overflow: hidden;
   color: #f4f7fb;
   background:
-    radial-gradient(ellipse at 50% 32%, rgb(8 117 201 / 28%), transparent 54%),
+    radial-gradient(ellipse at 50% 50%, rgb(8 117 201 / 28%), transparent 54%),
     linear-gradient(160deg, #101e39 0%, #081329 58%, #040916 100%);
   isolation: isolate;
   animation: main-menu-screen-enter 420ms ease-out both;
@@ -59,7 +59,7 @@
   width: 100%;
   min-height: 70px;
   padding: 16px 18px;
-  border: 1px solid rgb(83 203 240 / 26%);
+  border: 0;
   border-radius: 16px;
   color: #f4f7fb;
   background:
@@ -69,15 +69,13 @@
     0 8px 22px rgb(0 0 0 / 20%);
   cursor: pointer;
   text-align: left;
-  transition:
-    border-color 160ms ease,
-    background 160ms ease;
+  transition: background 160ms ease, box-shadow 160ms ease;
 }
 
 .main-menu-screen-option:hover {
-  border-color: rgb(83 203 240 / 68%);
   background:
     linear-gradient(120deg, rgb(18 60 100 / 92%), rgb(6 24 49 / 96%));
+  box-shadow: 0 10px 26px rgb(0 0 0 / 24%);
 }
 
 .main-menu-screen-option:focus-visible {

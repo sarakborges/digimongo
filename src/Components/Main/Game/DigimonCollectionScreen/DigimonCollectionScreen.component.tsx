@@ -145,7 +145,6 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
 
     setSortMethod(method)
     setSortDirection(method === 'name' ? 'ascending' : 'descending')
-    setSortMenuOpen(false)
   }
 
   return (

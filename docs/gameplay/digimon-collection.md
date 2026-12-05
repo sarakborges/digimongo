@@ -102,7 +102,7 @@ A opção `DIGIMONS` abre uma tela de coleção contendo todas as instâncias sa
 - O sprite da coleção é 25% menor que a dimensão anterior.
 - O CP usa a classe compartilhada `game-cp`, evitando padrões diferentes entre telas.
 - A ordem inicial é captura mais recente primeiro (`capturedAt` descendente).
-- O botão no canto inferior direito abre a ordenação Recent, Name ou CP; seu ícone representa o método atual e a seta no canto indica a direção. A lista não possui título nem card. Clicar no método já selecionado inverte a direção; não existe controle separado de direção. O botão reutiliza o estilo circular dos controles de voltar/fechar.
+- O botão no canto inferior direito abre a ordenação Recent, Name ou CP; seu ícone representa o método atual e a seta no canto indica a direção. Cada opção tem fundo próprio, sem borda. A lista não possui título nem card. Clicar no método já selecionado inverte a direção; não existe controle separado de direção. Selecionar um método mantém o menu aberto.
 - A barra de rolagem fica na margem externa, afastada da última coluna.
 - Usar `id` da instância como chave; nunca usar `speciesId` como chave, pois várias instâncias da mesma espécie podem existir.
 - A rolagem acontece dentro da tela da coleção, não no documento ou na página inteira.
@@ -181,7 +181,7 @@ Na implementação atual, não exibir:
 - Peso, altura, gênero ou local de captura, porque esses dados não existem no contrato atual.
 - Tipo/taxonomia, ataques, habilidades, favorito, Power Up, digivolução ou transferência como ações funcionais.
 
-O botão flutuante `DECOMPOSE DIGIMON` remove apenas a instância selecionada da coleção local e retorna à listagem. Não concede recursos ou recompensas.
+O botão flutuante com ícone de lixeira, no canto inferior direito, remove apenas a instância selecionada da coleção local e retorna à listagem. Não concede recursos ou recompensas.
 
 ### 6.5 Navegação
 
@@ -290,7 +290,7 @@ Não incluído:
 - [ ] Os detalhes apresentam o CP ao lado do nome, sprite, atributo e data de captura centralizada abaixo do atributo.
 - [ ] O atributo vem da definição da espécie/variante, não de uma lista de tipos.
 - [ ] Dorimon aparece com atributo `Free`.
-- [ ] Level individual não é exibido textualmente nos detalhes; o arco circular de CP tem diâmetro ligeiramente maior que o círculo da ilustração, sobrepõe sua borda e preenche-se proporcionalmente ao level. Attack, Defense e Stamina aparecem na seção `STATS`, sem selo `IV` separado.
+- [ ] Level individual não é exibido textualmente nos detalhes; o arco circular de CP tem diâmetro ligeiramente maior que o círculo da ilustração, sobrepõe sua borda e preenche-se proporcionalmente ao level. Attack, Defense e Stamina aparecem na seção `STATS`, sem selo `IV` separado; o gradiente mantém a mesma escala de 0% a 100%, revelando apenas a porção correspondente ao IV.
 - [ ] IVs ausentes em registros antigos aparecem como 0 por meio de `digimon.ivs?.{attribute} || 0`.
 - [ ] Level e IVs são definidos na criação do token, não ao abrir a captura, e permanecem iguais se o jogador sair e voltar à captura.
 - [ ] Nenhum modal ou clique adicional é necessário para consultar IVs.
@@ -305,7 +305,7 @@ Não incluído:
 
 ## 12. Estado de implementação
 
-**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. O CP é derivado dos atributos-base, level e IVs em cada tela, sem ser armazenado no encontro ou na coleção; o level alimenta o arco de CP, mas não aparece como texto nos detalhes; level e IVs aleatórios são gerados no mapa e persistidos na captura; `STATS` não exibe selo `IV`; a listagem pode decompor uma instância; o menu de ordenação não possui título nem card e a direção é invertida ao clicar no método ativo; as barras de rolagem internas ficam alinhadas à margem da tela.
+**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. O CP é derivado dos atributos-base, level e IVs em cada tela, sem ser armazenado no encontro ou na coleção; o level alimenta o arco de CP, mas não aparece como texto nos detalhes; as barras de atributos revelam um gradiente de escala fixa; decompor usa um controle flutuante de lixeira; o menu de ordenação permanece aberto ao selecionar opções; as barras de rolagem internas ficam alinhadas à margem da tela.
 
 
 ### Nota sobre o padrão de CP

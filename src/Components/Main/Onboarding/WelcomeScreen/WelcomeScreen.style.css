@@ -9,7 +9,7 @@
   overflow: hidden;
   color: #f4f7fb;
   background:
-    radial-gradient(ellipse at 50% 34%, rgb(8 117 201 / 28%), transparent 48%),
+    radial-gradient(ellipse at 50% 50%, rgb(8 117 201 / 28%), transparent 48%),
     linear-gradient(155deg, #101d37 0%, #080f24 58%, #050817 100%);
 }
 

@@ -13,7 +13,7 @@
   overflow: hidden;
   color: #f4f7fb;
   background:
-    radial-gradient(ellipse at 50% 30%, rgb(8 117 201 / 24%), transparent 54%),
+    radial-gradient(ellipse at 50% 50%, rgb(8 117 201 / 24%), transparent 54%),
     linear-gradient(160deg, #101e39 0%, #081329 58%, #040916 100%);
   isolation: isolate;
   animation: digimon-collection-screen-enter 420ms ease-out both;
@@ -73,7 +73,7 @@
   gap: 10px;
   min-height: 42px;
   padding: 0 10px 0 13px;
-  border: 1px solid rgb(83 203 240 / 26%);
+  border: 0;
   border-radius: 12px;
   color: #8da8c5;
   background: rgb(3 13 30 / 62%);
@@ -106,7 +106,6 @@
 }
 
 .digimon-collection-screen-search:focus-within {
-  border-color: rgb(83 203 240 / 68%);
   box-shadow: 0 0 0 2px rgb(54 220 233 / 10%);
 }
 
@@ -262,7 +261,7 @@
   bottom: calc(100% + 10px);
   display: grid;
   width: min(102px, calc(100vw - 44px));
-  gap: 7px;
+  gap: 3px;
   padding: 0;
 }
 
@@ -272,7 +271,7 @@
   gap: 7px;
   min-height: 36px;
   padding: 0 7px;
-  border: 1px solid rgb(83 203 240 / 26%);
+  border: 0;
   border-radius: 10px;
   color: #d9e6f3;
   background: linear-gradient(145deg, #102744, #081a35);
@@ -286,7 +285,6 @@
 .digimon-collection-screen-sort-option:hover,
 .digimon-collection-screen-sort-option[aria-checked='true'] {
   color: #ffe34a;
-  border-color: rgb(83 203 240 / 58%);
   background: linear-gradient(145deg, #163a5c, #0a2140);
 }
 
