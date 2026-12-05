@@ -349,3 +349,82 @@
   background: color-mix(in srgb, var(--palette-orange) 28%, var(--palette-navy));
   box-shadow: 0 5px 16px color-mix(in srgb, var(--palette-navy) 28%, transparent), 0 0 18px color-mix(in srgb, var(--palette-orange) 18%, transparent);
 }
+
+.digimon-details-screen-fields {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 10px;
+  color: color-mix(in srgb, var(--palette-white) 82%, transparent);
+  font-size: 10px;
+}
+
+.digimon-details-screen-fields span,
+.digimon-details-screen-attacks > h2 {
+  color: color-mix(in srgb, var(--palette-white) 68%, transparent);
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+}
+
+.digimon-details-screen-fields strong {
+  color: var(--palette-cyan);
+  font-size: 10px;
+}
+
+.digimon-details-screen-attacks {
+  display: grid;
+  gap: 11px;
+  margin-bottom: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--palette-blue) 92%, transparent), color-mix(in srgb, var(--palette-navy) 94%, transparent));
+  box-shadow:
+    0 8px 22px color-mix(in srgb, var(--palette-navy) 24%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--palette-cyan) 5%, transparent),
+    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
+}
+
+.digimon-details-screen-attacks > h2 {
+  margin: 0;
+}
+
+.digimon-details-screen-attack-list {
+  display: grid;
+  gap: 12px;
+}
+
+.digimon-details-screen-attack {
+  display: grid;
+  gap: 6px;
+}
+
+.digimon-details-screen-attack-heading,
+.digimon-details-screen-attack-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.digimon-details-screen-attack-heading > span {
+  color: color-mix(in srgb, var(--palette-white) 68%, transparent);
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+}
+
+.digimon-details-screen-attack-heading > strong {
+  color: var(--palette-white);
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.digimon-details-screen-attack-meta {
+  color: color-mix(in srgb, var(--palette-white) 78%, transparent);
+  font-size: 9px;
+  font-weight: 650;
+}

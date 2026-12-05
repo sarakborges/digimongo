@@ -59,6 +59,16 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     { name: getTexts('DIGIMON_STAT_DEFENSE'), value: defenseIV },
     { name: getTexts('DIGIMON_STAT_STAMINA'), value: staminaIV }
   ]
+  const attacks = [
+    {
+      label: getTexts('DIGIMON_ATTACK_FAST'),
+      attack: digimon.fastAttack
+    },
+    {
+      label: getTexts('DIGIMON_ATTACK_CHARGED'),
+      attack: digimon.chargedAttack
+    }
+  ]
 
   return (
     <section
@@ -115,10 +125,51 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
             <strong>{attribute}</strong>
           </div>
 
+          {species && species.fields.length > 0 && (
+            <section className="digimon-details-screen-fields">
+              <span>{getTexts('DIGIMON_FIELDS_LABEL')}</span>
+              <strong>{species.fields.join(' · ')}</strong>
+            </section>
+          )}
+
           <section className="digimon-details-screen-caught">
             <span>{getTexts('GAME_DETAILS_CAUGHT_LABEL')}</span>
             <strong>{capturedDate}</strong>
           </section>
+        </section>
+
+        <section
+          className="digimon-details-screen-attacks"
+          aria-labelledby="digimon-details-screen-attacks-title"
+        >
+          <h2 id="digimon-details-screen-attacks-title">
+            {getTexts('DIGIMON_ATTACKS_LABEL')}
+          </h2>
+          <div className="digimon-details-screen-attack-list">
+            {attacks.map(({ label, attack }) => (
+              <article className="digimon-details-screen-attack" key={label}>
+                <div className="digimon-details-screen-attack-heading">
+                  <span>{label}</span>
+                  <strong>{attack?.name ?? getTexts('DIGIMON_ATTACK_UNAVAILABLE')}</strong>
+                </div>
+                {attack && (
+                  <div className="digimon-details-screen-attack-meta">
+                    <span>{attack.element}</span>
+                    <span>
+                      {getTexts('DIGIMON_ATTACK_DAMAGE', {
+                        '{{VALUE}}': String(attack.damage)
+                      })}
+                    </span>
+                    <span>
+                      {getTexts('DIGIMON_ATTACK_COOLDOWN', {
+                        '{{VALUE}}': String(attack.cooldown)
+                      })}
+                    </span>
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
         </section>
 
         <section

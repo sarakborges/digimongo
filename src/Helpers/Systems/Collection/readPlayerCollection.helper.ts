@@ -27,14 +27,31 @@ export function readPlayerCollection(): CapturedDigimon[] {
 
     const collection = parsedCollection
       .filter(isCapturedDigimon)
-      .map(({ id, speciesId, name, capturedAt, level, ivs }) => ({
-        id,
-        speciesId,
-        name,
-        capturedAt,
-        ...(level === undefined ? {} : { level }),
-        ...(ivs === undefined ? {} : { ivs: { ...ivs } })
-      }))
+      .map(
+        ({
+          id,
+          speciesId,
+          name,
+          capturedAt,
+          level,
+          ivs,
+          fastAttack,
+          chargedAttack
+        }) => ({
+          id,
+          speciesId,
+          name,
+          capturedAt,
+          ...(level === undefined ? {} : { level }),
+          ...(ivs === undefined ? {} : { ivs: { ...ivs } }),
+          ...(fastAttack === undefined
+            ? {}
+            : { fastAttack: { ...fastAttack } }),
+          ...(chargedAttack === undefined
+            ? {}
+            : { chargedAttack: { ...chargedAttack } })
+        })
+      )
 
     const hasStoredCp = parsedCollection.some(
       (digimon) =>

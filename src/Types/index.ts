@@ -1,5 +1,11 @@
 export type { DigimonAttribute } from './DigimonAttribute.type'
 export type {
+  DigimonAttack,
+  DigimonAttackSelection,
+  DigimonAttackType
+} from './DigimonAttack.type'
+export type { DigimonElement } from './DigimonElement.type'
+export type {
   CapturedDigimon,
   DigimonBaseStats,
   DigimonCaptureSettings,

@@ -1,5 +1,6 @@
 import type { CapturedDigimon } from '../../../Types'
 
+import { isDigimonAttack } from './isDigimonAttack.helper'
 import { isDigimonIVs } from './isDigimonIVs.helper'
 
 export function isCapturedDigimon(value: unknown): value is CapturedDigimon {
@@ -17,6 +18,22 @@ export function isCapturedDigimon(value: unknown): value is CapturedDigimon {
   }
 
   if ('ivs' in value && value.ivs !== undefined && !isDigimonIVs(value.ivs)) {
+    return false
+  }
+
+  if (
+    'fastAttack' in value &&
+    value.fastAttack !== undefined &&
+    !isDigimonAttack(value.fastAttack)
+  ) {
+    return false
+  }
+
+  if (
+    'chargedAttack' in value &&
+    value.chargedAttack !== undefined &&
+    !isDigimonAttack(value.chargedAttack)
+  ) {
     return false
   }
 
