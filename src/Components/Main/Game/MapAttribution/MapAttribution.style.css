@@ -16,6 +16,6 @@
 }
 
 .map-attribution a {
-  color: var(--color-white);
+  color: var(--palette-white);
   text-decoration: none;
 }
