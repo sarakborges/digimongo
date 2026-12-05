@@ -182,12 +182,12 @@ Os valores abaixo são **decisões de produto para um protótipo**, não uma afi
 
 | Parâmetro                           | Ponto de partida | Observação                                                                               |
 | ----------------------------------- | ---------------: | ---------------------------------------------------------------------------------------- |
-| Raio de exibição/seleção de Digimon |             50 m | Inspirado na referência comunitária de 50 m; validar em testes.                          |
-| Raio de pré-busca                   |            150 m | Margem técnica para consultar encontros antes de entrarem na área visível.               |
-| Histerese de saída                  |             55 m | Evita piscar quando o GPS oscila na borda de 50 m. É uma decisão nossa.                  |
-| Atualização mínima por deslocamento |             15 m | Evita pedir nova consulta a cada pequena oscilação de GPS.                               |
-| Duração inicial de um encontro      |           30 min | Valor de protótipo configurável; não representa uma regra universal atual do Pokémon GO. |
-| Estado dos encontros                |    Compartilhado | Todos os jogadores consultam o mesmo estado global do encontro.                          |
+| Raio de exibição/seleção de Digimon | 50 m             | Inspirado na referência comunitária de 50 m; validar em testes.                          |
+| Raio de pré-busca                   | 150 m            | Margem técnica para consultar encontros antes de entrarem na área visível.               |
+| Histerese de saída                  | 55 m             | Evita piscar quando o GPS oscila na borda de 50 m. É uma decisão nossa.                  |
+| Atualização mínima por deslocamento | 15 m             | Evita pedir nova consulta a cada pequena oscilação de GPS.                               |
+| Duração inicial de um encontro      | 30 min           | Valor de protótipo configurável; não representa uma regra universal atual do Pokémon GO. |
+| Estado dos encontros                | Compartilhado    | Todos os jogadores consultam o mesmo estado global do encontro.                          |
 
 Os raios de exibição, pré-busca e histerese devem permanecer separados. **Pré-busca não significa que o jogador já pode interagir** com o Digimon.
 
@@ -238,7 +238,7 @@ A primeira simulação de encontros foi adicionada ao Digimongo para validar a a
 - A distribuição radial usa `distância = sqrt(random) × 50 m` e um ângulo uniforme de 0° a 360°, preenchendo o disco de 50 m sem gerar pontos em uma área quadrada.
 - As coordenadas são calculadas geodesicamente e permanecem fixas durante a sessão.
 - O círculo visual de alcance é uma área azul translúcida preenchida, sem borda, halo ou camada de linha. Expande de 0 a 50 m em aproximadamente 1,2 s no movimento normal, pulsa brevemente no limite, faz fade out e reinicia a expansão; seu centro acompanha a posição atual do jogador. Tokens só são renderizados enquanto estiverem dentro do mesmo raio de 50 m da posição atual.
-- O zoom fica fixo em 17 e o mapa não aceita gestos de pan, zoom, rotação ou atalhos. A câmera acompanha apenas atualizações do GPS.
+- O zoom inicial permanece em 17. Scroll e pinch alteram o zoom; arrasto horizontal altera a rotação. Pan livre e atalhos de teclado permanecem desativados. A câmera acompanha atualizações do GPS.
 - Cada token também recebe level e três IVs ao ser criado; esses valores permanecem estáveis enquanto o token existir na sessão do mapa e são copiados para a coleção quando capturados. O CP é sempre derivado dos atributos-base da espécie, level e IVs quando exibido, nunca armazenado. Ainda não há persistência de tokens após recarregar a página, backend, cronograma de spawn ou compartilhamento entre jogadores.
 - Recarregar a página cria outro conjunto aleatório. Os tokens ainda são centrados na primeira posição GPS da sessão; não há geração de novos pontos conforme o jogador explora outras regiões.
 
