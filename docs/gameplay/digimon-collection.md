@@ -102,6 +102,7 @@ A opção `DIGIMONS` abre uma tela de coleção contendo todas as instâncias sa
 - O sprite da coleção é 25% menor que a dimensão anterior.
 - O CP usa a classe compartilhada `game-cp`, evitando padrões diferentes entre telas.
 - A ordem inicial é captura mais recente primeiro (`capturedAt` descendente).
+- A preferência atual de ordenação (método e direção) é salva em `digimonCollectionSort` dentro do perfil local `digimongo_profile`. Ao abrir a coleção, restaurar essa preferência; perfis antigos sem o campo usam Recent/descending.
 - O botão no canto inferior direito abre a ordenação Recent, Name ou CP; seu ícone representa o método atual e a seta no canto indica a direção. Cada opção tem fundo próprio, sem borda. A lista não possui título nem card. Clicar no método já selecionado inverte a direção; não existe controle separado de direção. Selecionar um método mantém o menu aberto.
 - A barra de rolagem fica na margem externa, afastada da última coluna.
 - Usar `id` da instância como chave; nunca usar `speciesId` como chave, pois várias instâncias da mesma espécie podem existir.
@@ -194,6 +195,8 @@ O botão flutuante com ícone de lixeira, no canto inferior direito, remove apen
 
 A fonte de verdade continua sendo `usePlayerCollection`, que lê e grava `digimongo_collection`.
 
+A preferência de ordenação da interface pertence ao perfil local (`digimongo_profile.digimonCollectionSort`), não aos registros individuais da coleção. Persistir o método (`recent`, `name` ou `cp`) e a direção (`ascending` ou `descending`) juntos, sem substituir o nome do jogador ou outros campos do perfil.
+
 A implementação precisa:
 
 - Expor a coleção já carregada pelo hook à navegação.
@@ -279,6 +282,7 @@ Não incluído:
 - [ ] Cada entrada sem card mostra CP, sprite 25% menor e nome.
 - [ ] A coleção lista múltiplas instâncias da mesma espécie sem colisão de chave.
 - [ ] A ordenação inclui Recent, Name e CP, com direção crescente e decrescente.
+- [ ] Método e direção da ordenação são salvos no perfil e restaurados ao reabrir a coleção ou recarregar o jogo; perfis antigos sem preferência usam Recent/descending.
 - [ ] O ícone do botão de ordenação corresponde ao método selecionado.
 - [ ] A barra de rolagem fica na margem externa, separada das criaturas.
 - [ ] A apresentação de CP é compartilhada entre captura, coleção e detalhes.
@@ -305,7 +309,7 @@ Não incluído:
 
 ## 12. Estado de implementação
 
-**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. O CP é derivado dos atributos-base, level e IVs em cada tela, sem ser armazenado no encontro ou na coleção; o level alimenta o arco de CP, mas não aparece como texto nos detalhes; as barras de atributos revelam um gradiente de escala fixa; decompor usa um controle flutuante de lixeira; o menu de ordenação permanece aberto ao selecionar opções; as barras de rolagem internas ficam alinhadas à margem da tela.
+**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. O CP é derivado dos atributos-base, level e IVs em cada tela, sem ser armazenado no encontro ou na coleção; o level alimenta o arco de CP, mas não aparece como texto nos detalhes; as barras de atributos revelam um gradiente de escala fixa; decompor usa um controle flutuante de lixeira; o menu de ordenação permanece aberto ao selecionar opções; método e direção de ordenação são persistidos no perfil; as barras de rolagem internas ficam alinhadas à margem da tela.
 
 
 ### Nota sobre o padrão de CP
