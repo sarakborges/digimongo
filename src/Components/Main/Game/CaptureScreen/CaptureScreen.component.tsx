@@ -174,7 +174,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     >
       <Button
         type="button"
-        className="game-back-button"
+        className="game-control-button game-back-button"
         aria-label="Abandon capture and return to map"
         title="Run away and abandon capture"
         onClick={onExit}

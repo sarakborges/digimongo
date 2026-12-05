@@ -166,7 +166,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
     >
       <Button
         type="button"
-        className="game-back-button"
+        className="game-control-button game-back-button"
         aria-label="Back to menu"
         title="Back to menu"
         onClick={onBack}

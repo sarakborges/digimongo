@@ -17,7 +17,7 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   <section className="main-menu-screen" aria-label="Player options">
     <Button
       type="button"
-      className="game-back-button"
+      className="game-control-button game-back-button"
       aria-label="Close menu and return to map"
       title="Close menu"
       onClick={onClose}
