@@ -1,3 +1,5 @@
+import type { DigimonAttribute } from './DigimonAttribute.type'
+
 export type DigimonMovementPattern =
   | 'stationary'
   | 'horizontal'
@@ -28,6 +30,7 @@ export type DigimonSpecies = {
   id: string
   name: string
   image: string
+  attribute: DigimonAttribute
   baseCp: number
   capture: DigimonCaptureSettings
 }
@@ -41,10 +44,17 @@ export type DigimonEncounter = {
   longitude: number
 }
 
+export type DigimonIVs = {
+  attack?: number
+  defense?: number
+  stamina?: number
+}
+
 export type CapturedDigimon = {
   id: string
   speciesId: string
   name: string
   cp: number
   capturedAt: number
+  ivs?: DigimonIVs
 }
