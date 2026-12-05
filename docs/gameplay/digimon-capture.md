@@ -61,7 +61,7 @@ Quantidade de acertos atingida?
    Tela de captura bem sucedida
                |
                v
-   DATA CAUGHT! + RETURN TO MAP
+   DATA CAUGHT! + VIEW DIGIMON + RETURN TO MAP
                |
                v
       Jogador retorna ao mapa
@@ -250,7 +250,7 @@ Quando a barra atingir 100%:
 3. O sprite do Digimon desaparece durante o flash branco.
 4. A captura é substituída por uma tela de sucesso em tela cheia.
 
-5. A tela apresenta a confirmação, o Digimon adquirido e a ação **RETURN TO MAP**.
+5. A tela apresenta a confirmação, o Digimon adquirido e duas ações empilhadas: **VIEW DIGIMON** acima e **RETURN TO MAP** abaixo.\n6. **VIEW DIGIMON** abre diretamente os detalhes da instância recém-capturada.\n7. **RETURN TO MAP** retorna ao mapa e utiliza o estilo secundário do sistema de botões.
 6. O encontro capturado é removido do mapa e o Digimon é adicionado à coleção.
 7. O mapa só volta a ficar acessível depois que o jogador seleciona **RETURN TO MAP**.
 
