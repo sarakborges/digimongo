@@ -188,11 +188,10 @@ O botão flutuante com ícone de lixeira, no canto inferior direito, remove apen
 
 - O botão de voltar retorna à coleção, preservando a pesquisa e a posição de rolagem quando possível.
 - Selecionar outro cartão abre os detalhes da outra instância.
-- A navegação horizontal entre detalhes funciona como uma página física virando, não como um simples deslocamento lateral.
-- A tela mantém montadas a página do Digimon anterior, a página atual e a página do próximo Digimon, conforme os itens adjacentes existentes na coleção filtrada e ordenada.
-- Arrastar para a esquerda vira a página atual e revela o próximo Digimon; arrastar para a direita revela o anterior. Soltar antes do limiar retorna a página à posição original.
-- A página revelada passa a ser a atual ao concluir a animação. Os vizinhos são recalculados a partir da ordenação e da pesquisa atuais.
-- Nos extremos da coleção não há página adicional naquele sentido e a navegação não ultrapassa os limites.
+- A tela mantém carregadas as instâncias anterior e próxima, além da instância atual, de acordo com a coleção filtrada e ordenada.
+- Arrastar para a esquerda desloca o conteúdo atual e revela o próximo Digimon; arrastar para a direita revela o anterior.
+- O conteúdo acompanha o movimento horizontal do ponteiro durante o arrasto. Ao soltar após o limite de navegação, o item vizinho desliza até ocupar a tela; abaixo do limite, o conteúdo retorna à posição original.
+- Os vizinhos são recalculados a partir da ordenação e da pesquisa atuais. A navegação não ultrapassa os limites da coleção.
 - Não criar modal adicional de avaliação: os IVs já ficam visíveis.
 - Não exibir o botão do menu principal no rodapé durante os detalhes.
 
@@ -296,7 +295,7 @@ Não incluído:
 - [ ] Pesquisa por nome funciona sem diferenciar maiúsculas/minúsculas.
 - [ ] A tela apresenta estado vazio quando a coleção está vazia ou a pesquisa não encontra resultados.
 - [ ] Selecionar um cartão abre os detalhes da instância correta.
-- [ ] Os detalhes mantêm carregadas as páginas anterior e próxima e usam virada de página 3D ao arrastar horizontalmente, respeitando a ordenação, a pesquisa e os limites da coleção.
+- [ ] Os detalhes mantêm carregados o item anterior, o atual e o próximo; o arrasto acompanha o movimento horizontal e desliza para o vizinho, respeitando a ordenação, a pesquisa e os limites da coleção.
 - [ ] Os detalhes apresentam o CP ao lado do nome, sprite, atributo e data de captura centralizada abaixo do atributo.
 - [ ] O atributo vem da definição da espécie/variante, não de uma lista de tipos.
 - [ ] Dorimon aparece com atributo `Free`.
@@ -315,7 +314,7 @@ Não incluído:
 
 ## 12. Estado de implementação
 
-**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. A tela de detalhes mantém as instâncias anterior e próxima montadas e usa virada de página 3D na navegação horizontal. O CP é derivado dos atributos-base, level e IVs em cada tela, sem ser armazenado no encontro ou na coleção; o level alimenta o arco de CP, mas não aparece como texto nos detalhes; as barras de atributos revelam um gradiente de escala fixa; decompor usa um controle flutuante de lixeira; o menu de ordenação permanece aberto ao selecionar opções; método e direção de ordenação são persistidos no perfil; as barras de rolagem internas ficam alinhadas à margem da tela.
+**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. A tela de detalhes mantém as instâncias anterior e próxima montadas e usa deslocamento horizontal contínuo na navegação por carousel. O CP é derivado dos atributos-base, level e IVs em cada tela, sem ser armazenado no encontro ou na coleção; o level alimenta o arco de CP, mas não aparece como texto nos detalhes; as barras de atributos revelam um gradiente de escala fixa; decompor usa um controle flutuante de lixeira; o menu de ordenação permanece aberto ao selecionar opções; método e direção de ordenação são persistidos no perfil; as barras de rolagem internas ficam alinhadas à margem da tela.
 
 
 ### Nota sobre o padrão de CP

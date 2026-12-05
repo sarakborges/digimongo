@@ -1,18 +1,18 @@
-import type { CSSProperties } from 'react'
-
 import type { CapturedDigimon, DigimonSpecies } from './DigimonEncounter.type'
 
 export type DigimonDetailsScreenSwipeDirection = -1 | 1
 
-export type DigimonDetailsScreenPageTurnState = {
-  direction: DigimonDetailsScreenSwipeDirection
-  progress: number
-  status: 'dragging' | 'turning' | 'returning'
+export type DigimonDetailsScreenCarouselState = {
+  offsetX: number
+  direction: DigimonDetailsScreenSwipeDirection | null
+  status: 'dragging' | 'settling'
 }
 
-export type DigimonDetailsScreenPageTurnStyle = CSSProperties & {
-  '--page-turn-start-angle'?: string
-  '--page-turn-shadow': string
+export type DigimonDetailsScreenDragStart = {
+  x: number
+  y: number
+  width: number
+  pointerId: number
 }
 
 export type DigimonDetailsScreenPageProps = {

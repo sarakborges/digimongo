@@ -1,66 +1,37 @@
 import {
   type CSSProperties,
   type FC,
-  type AnimationEvent as ReactAnimationEvent,
   type PointerEvent as ReactPointerEvent,
   type TransitionEvent as ReactTransitionEvent,
   useRef,
   useState
 } from 'react'
+import { FaArrowLeft, FaDragon, FaStar, FaTrashCan } from 'react-icons/fa6'
 
-import { Button } from '../../../../DesignSystem/Button'
 import type {
   CapturedDigimon,
   DigimonAttribute,
+  DigimonDetailsScreenCarouselState,
+  DigimonDetailsScreenDragStart,
   DigimonDetailsScreenPageProps,
-  DigimonDetailsScreenPageTurnState,
-  DigimonDetailsScreenPageTurnStyle,
   DigimonDetailsScreenProps,
   DigimonDetailsScreenSwipeDirection,
   DigimonSpecies
 } from '../../../../Types'
-import { FaArrowLeft, FaDragon, FaStar, FaTrashCan } from 'react-icons/fa6'
 
 import {
   getDigimonAppraisalStars,
   getDigimonCp
 } from '../../../../Helpers/Digimon'
 import {
-  type TextKey,
   getTextLocale,
-  getTexts
+  getTexts,
+  type TextKey
 } from '../../../../Helpers/Language'
 
+import { Button } from '../../../../DesignSystem/Button'
+
 import './DigimonDetailsScreen.style.css'
-
-const attributeTextKeys: Record<DigimonAttribute, TextKey> = {
-  Data: 'DIGIMON_ATTRIBUTE_DATA',
-  Vaccine: 'DIGIMON_ATTRIBUTE_VACCINE',
-  Virus: 'DIGIMON_ATTRIBUTE_VIRUS',
-  Free: 'DIGIMON_ATTRIBUTE_FREE',
-  Variable: 'DIGIMON_ATTRIBUTE_VARIABLE',
-  Unknown: 'DIGIMON_ATTRIBUTE_UNKNOWN',
-  None: 'DIGIMON_ATTRIBUTE_NONE'
-}
-
-const attributeImagePaths: Partial<Record<DigimonAttribute, string>> = {
-  Data: '/attributes/da.webp',
-  None: '/attributes/na.webp',
-  Vaccine: '/attributes/va.webp',
-  Virus: '/attributes/vi.webp'
-}
-
-const fieldImagePaths: Record<string, string> = {
-  'Dark Area': '/fields/da.webp',
-  "Dragon's Roar": '/fields/dr.webp',
-  'Deep Savers': '/fields/ds.webp',
-  'Jungle Troopers': '/fields/jt.webp',
-  'Metal Empire': '/fields/me.webp',
-  'Nightmare Soldiers': '/fields/nso.webp',
-  'Nature Spirits': '/fields/nsp.webp',
-  'Virus Busters': '/fields/vb.webp',
-  'Wind Guardians': '/fields/wg.webp'
-}
 
 const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   digimon,
@@ -341,16 +312,12 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   canNavigatePrevious,
   canNavigateNext
 }) => {
-  const dragStartRef = useRef<{
-    x: number
-    y: number
-    width: number
-    pointerId: number
-  } | null>(null)
-  const [pageTurn, setPageTurn] = useState<DigimonDetailsScreenPageTurnState | null>(null)
+  const dragStartRef = useRef<DigimonDetailsScreenDragStart | null>(null)
+  const [carouselState, setCarouselState] =
+    useState<DigimonDetailsScreenCarouselState | null>(null)
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
-    if (pageTurn !== null) {
+    if (carouselState !== null) {
       return
     }
 
@@ -380,37 +347,28 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   const handlePointerMove = (event: ReactPointerEvent<HTMLElement>) => {
     const dragStart = dragStartRef.current
 
-    if (
-      !dragStart ||
-      dragStart.pointerId !== event.pointerId ||
-      pageTurn?.status === 'turning' ||
-      pageTurn?.status === 'returning'
-    ) {
+    if (!dragStart || dragStart.pointerId !== event.pointerId) {
       return
     }
 
     const deltaX = event.clientX - dragStart.x
     const deltaY = event.clientY - dragStart.y
 
-    if (Math.abs(deltaX) < 10 || Math.abs(deltaX) < Math.abs(deltaY) * 1.15) {
+    if (
+      Math.abs(deltaX) < 10 ||
+      Math.abs(deltaX) < Math.abs(deltaY) * 1.15
+    ) {
       return
     }
 
-    const direction: DigimonDetailsScreenSwipeDirection = deltaX < 0 ? 1 : -1
-    const canNavigate = direction === -1 ? canNavigatePrevious : canNavigateNext
+    const direction: DigimonDetailsScreenSwipeDirection =
+      deltaX < 0 ? 1 : -1
+    const canNavigate =
+      direction === 1 ? canNavigateNext : canNavigatePrevious
 
-    if (!canNavigate) {
-      return
-    }
-
-    const progress = Math.min(
-      Math.abs(deltaX) / Math.max(dragStart.width, 1),
-      0.82
-    )
-
-    setPageTurn({
-      direction,
-      progress,
+    setCarouselState({
+      offsetX: canNavigate ? deltaX : deltaX * 0.15,
+      direction: null,
       status: 'dragging'
     })
   }
@@ -425,134 +383,76 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
 
     const deltaX = event.clientX - dragStart.x
     const deltaY = event.clientY - dragStart.y
+    const isHorizontalSwipe =
+      Math.abs(deltaX) >= 70 &&
+      Math.abs(deltaX) >= Math.abs(deltaY) * 1.25
+    const direction: DigimonDetailsScreenSwipeDirection =
+      deltaX < 0 ? 1 : -1
+    const canNavigate =
+      direction === 1 ? canNavigateNext : canNavigatePrevious
 
-    if (Math.abs(deltaX) < 70 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) {
-      setPageTurn((current) =>
-        current?.status === 'dragging'
-          ? { ...current, status: 'returning' }
-          : current
-      )
+    if (isHorizontalSwipe && canNavigate) {
+      setCarouselState({
+        offsetX: direction === 1 ? -dragStart.width : dragStart.width,
+        direction,
+        status: 'settling'
+      })
       return
     }
 
-    const direction: DigimonDetailsScreenSwipeDirection = deltaX < 0 ? 1 : -1
-    const canNavigate = direction === -1 ? canNavigatePrevious : canNavigateNext
-
-    if (!canNavigate) {
-      setPageTurn((current) =>
-        current?.status === 'dragging'
-          ? { ...current, status: 'returning' }
-          : current
-      )
-      return
+    if (carouselState?.status === 'dragging') {
+      setCarouselState({
+        ...carouselState,
+        offsetX: 0,
+        direction: null,
+        status: 'settling'
+      })
     }
-
-    const progress = Math.max(
-      pageTurn?.direction === direction ? pageTurn.progress : 0,
-      Math.min(Math.abs(deltaX) / Math.max(dragStart.width, 1), 0.82)
-    )
-
-    setPageTurn({
-      direction,
-      progress,
-      status: 'turning'
-    })
   }
 
   const handlePointerCancel = () => {
     dragStartRef.current = null
-    setPageTurn((current) =>
+
+    setCarouselState((current) =>
       current?.status === 'dragging'
-        ? { ...current, status: 'returning' }
+        ? {
+            ...current,
+            offsetX: 0,
+            direction: null,
+            status: 'settling'
+          }
         : current
     )
   }
 
-  const handlePageAnimationEnd = (
-    event: ReactAnimationEvent<HTMLDivElement>
-  ) => {
-    if (
-      event.target !== event.currentTarget ||
-      pageTurn?.status !== 'turning'
-    ) {
-      return
-    }
-
-    onNavigate(pageTurn.direction)
-    setPageTurn(null)
-  }
-
-  const handlePageTransitionEnd = (
+  const handleCarouselTransitionEnd = (
     event: ReactTransitionEvent<HTMLDivElement>
   ) => {
     if (
       event.target !== event.currentTarget ||
-      event.propertyName !== 'transform'
+      event.propertyName !== 'transform' ||
+      carouselState?.status !== 'settling'
     ) {
       return
     }
 
-    setPageTurn((current) => (current?.status === 'returning' ? null : current))
-  }
-
-  const pageTurnAngle = pageTurn
-    ? (pageTurn.direction === 1 ? -1 : 1) * pageTurn.progress * 180
-    : 0
-  const currentPageStyle: DigimonDetailsScreenPageTurnStyle = {
-    '--page-turn-shadow':
-      pageTurn?.status === 'dragging' ? String(pageTurn.progress) : '0'
-  }
-
-  if (pageTurn) {
-    currentPageStyle.transformOrigin =
-      pageTurn.direction === 1 ? 'left center' : 'right center'
-    currentPageStyle['--page-turn-start-angle'] = pageTurnAngle + 'deg'
-
-    if (pageTurn.status === 'dragging') {
-      currentPageStyle.transform = 'rotateY(' + pageTurnAngle + 'deg)'
+    if (carouselState.direction !== null) {
+      onNavigate(carouselState.direction)
     }
 
-    if (pageTurn.status === 'returning') {
-      currentPageStyle.transform = 'rotateY(0deg)'
-    }
+    setCarouselState(null)
   }
 
-  const currentPageClassName = [
-    'digimon-details-screen-page',
-    'digimon-details-screen-page-current',
-    pageTurn?.status === 'dragging'
+  const carouselOffset = carouselState?.offsetX ?? 0
+  const carouselPageStyle: CSSProperties = {
+    transform: 'translate3d(' + carouselOffset + 'px, 0, 0)'
+  }
+  const carouselPageInteractionClass =
+    carouselState?.status === 'dragging'
       ? 'digimon-details-screen-page-dragging'
-      : '',
-    pageTurn?.status === 'returning'
-      ? 'digimon-details-screen-page-returning'
-      : '',
-    pageTurn?.status === 'turning' && pageTurn.direction === 1
-      ? 'digimon-details-screen-page-turn-next'
-      : '',
-    pageTurn?.status === 'turning' && pageTurn.direction === -1
-      ? 'digimon-details-screen-page-turn-previous'
-      : ''
-  ]
-    .filter(Boolean)
-    .join(' ')
-  const previousPageClassName = [
-    'digimon-details-screen-page',
-    'digimon-details-screen-page-previous',
-    pageTurn?.direction === -1
-      ? 'digimon-details-screen-page-underlay-active'
-      : ''
-  ]
-    .filter(Boolean)
-    .join(' ')
-  const nextPageClassName = [
-    'digimon-details-screen-page',
-    'digimon-details-screen-page-next',
-    pageTurn?.direction === 1
-      ? 'digimon-details-screen-page-underlay-active'
-      : ''
-  ]
-    .filter(Boolean)
-    .join(' ')
+      : carouselState?.status === 'settling'
+        ? 'digimon-details-screen-page-settling'
+        : ''
 
   return (
     <section
@@ -566,8 +466,16 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       })}
     >
       {previousDigimon && (
-        <div className={previousPageClassName} aria-hidden="true">
+        <div
+          className={
+            'digimon-details-screen-page digimon-details-screen-page-previous ' +
+            carouselPageInteractionClass
+          }
+          style={carouselPageStyle}
+          aria-hidden="true"
+        >
           <DigimonDetailsScreenPage
+            key={previousDigimon.id}
             digimon={previousDigimon}
             species={previousSpecies}
             idSuffix="previous"
@@ -575,28 +483,39 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         </div>
       )}
 
+      <div
+        className={
+          'digimon-details-screen-page digimon-details-screen-page-current ' +
+          carouselPageInteractionClass
+        }
+        style={carouselPageStyle}
+        onTransitionEnd={handleCarouselTransitionEnd}
+      >
+        <DigimonDetailsScreenPage
+          key={digimon.id}
+          digimon={digimon}
+          species={species}
+          idSuffix="current"
+        />
+      </div>
+
       {nextDigimon && (
-        <div className={nextPageClassName} aria-hidden="true">
+        <div
+          className={
+            'digimon-details-screen-page digimon-details-screen-page-next ' +
+            carouselPageInteractionClass
+          }
+          style={carouselPageStyle}
+          aria-hidden="true"
+        >
           <DigimonDetailsScreenPage
+            key={nextDigimon.id}
             digimon={nextDigimon}
             species={nextSpecies}
             idSuffix="next"
           />
         </div>
       )}
-
-      <div
-        className={currentPageClassName}
-        style={currentPageStyle}
-        onAnimationEnd={handlePageAnimationEnd}
-        onTransitionEnd={handlePageTransitionEnd}
-      >
-        <DigimonDetailsScreenPage
-          digimon={digimon}
-          species={species}
-          idSuffix="current"
-        />
-      </div>
 
       <Button
         type="button"
