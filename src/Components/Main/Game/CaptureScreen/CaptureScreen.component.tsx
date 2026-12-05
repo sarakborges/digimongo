@@ -4,7 +4,6 @@ import { FaPersonRunning } from 'react-icons/fa6'
 import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
 
 import { getDigimonCp } from '../../../../Helpers/Digimon'
-
 import { useCaptureMinigame } from '../../../../Helpers/Systems/Capture'
 
 import { Button } from '../../../../DesignSystem/Button'
