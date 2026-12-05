@@ -227,6 +227,28 @@ export function applyMapPalette(
     }
   ]
 
+  // Plaza areas are pedestrian polygons; line paths are intentionally excluded.
+  if (map.getSource('openmaptiles') && !map.getLayer('plaza')) {
+    map.addLayer(
+      {
+        id: 'plaza',
+        type: 'fill',
+        source: 'openmaptiles',
+        'source-layer': 'transportation',
+        filter: [
+          'all',
+          ['==', ['geometry-type'], 'Polygon'],
+          ['==', ['get', 'class'], 'path'],
+          ['==', ['get', 'subclass'], 'pedestrian']
+        ],
+        paint: {
+          'fill-color': resolveColorToken('--palette-green')
+        }
+      },
+      'water'
+    )
+  }
+
   for (const override of palette) {
     if (map.getLayer(override.layerId)) {
       const color = resolveColorToken(override.colorToken)
