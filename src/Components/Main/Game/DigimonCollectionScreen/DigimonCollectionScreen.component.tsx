@@ -1,5 +1,5 @@
 import { useMemo, useState, type FC } from 'react'
-import { FaArrowLeft, FaDragon, FaSearch } from 'react-icons/fa6'
+import { FaArrowLeft, FaDragon, FaMagnifyingGlass } from 'react-icons/fa6'
 
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 
@@ -72,7 +72,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       </header>
 
       <label className="digimon-collection-screen-search">
-        <FaSearch aria-hidden="true" />
+        <FaMagnifyingGlass aria-hidden="true" />
         <input
           type="search"
           value={searchTerm}
