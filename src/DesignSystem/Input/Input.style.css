@@ -19,12 +19,16 @@
   border-radius: 10px;
   outline: none;
   color: #f4f7fb;
+  caret-color: var(--digimon-yellow);
   background: rgb(5 15 34 / 82%);
   box-shadow:
     0 4px 12px rgb(0 0 0 / 22%),
     inset 0 1px rgb(255 255 255 / 3%);
   font: inherit;
-  transition: box-shadow 160ms ease;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    caret-color 180ms ease;
 }
 
 .input-field-control::placeholder {
@@ -32,8 +36,10 @@
 }
 
 .input-field-control:focus-visible {
+  background-color: rgb(8 26 53 / 96%);
   box-shadow:
-    0 0 0 3px rgb(8 117 201 / 24%),
+    0 0 0 3px rgb(255 227 74 / 32%),
+    0 0 16px rgb(255 227 74 / 12%),
     0 4px 12px rgb(0 0 0 / 22%),
     inset 0 1px rgb(255 255 255 / 3%);
 }
