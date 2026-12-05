@@ -1,3 +1,4 @@
+export { getDigimonDisplayName } from './getDigimonDisplayName.helper'
 export { calculateDigimonCp } from './calculateDigimonCp.helper'
 export { createRandomDigimonStats } from './createRandomDigimonStats.helper'
 export { getCombatPowerMultiplier } from './getCombatPowerMultiplier.helper'

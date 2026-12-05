@@ -8,6 +8,7 @@ import {
 } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { Input } from '../../../../DesignSystem/Input'
 import type {
   DigimonAttribute,
   DigimonDetailsScreenCarouselState,
@@ -17,11 +18,20 @@ import type {
   DigimonDetailsScreenSwipeDirection
 } from '../../../../Types'
 import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
-import { FaArrowLeft, FaDragon, FaStar, FaTrashCan } from 'react-icons/fa6'
+import {
+  FaArrowLeft,
+  FaCheck,
+  FaDragon,
+  FaPencil,
+  FaStar,
+  FaTrashCan,
+  FaXmark
+} from 'react-icons/fa6'
 
 import {
   getDigimonAppraisalStars,
-  getDigimonCp
+  getDigimonCp,
+  getDigimonDisplayName
 } from '../../../../Helpers/Digimon'
 import {
   type TextKey,
@@ -66,8 +76,12 @@ const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   idSuffix,
   digitalEnergy,
   speciesCodes,
-  onTrain
+  onTrain,
+  onRename
 }) => {
+  const [isEditingNickname, setIsEditingNickname] = useState(false)
+  const [nicknameDraft, setNicknameDraft] = useState(digimon.nickname ?? '')
+  const displayName = getDigimonDisplayName(digimon, species)
   const attackIV = digimon.ivs?.attack || 0
   const defenseIV = digimon.ivs?.defense || 0
   const staminaIV = digimon.ivs?.stamina || 0
@@ -138,11 +152,69 @@ const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
           )}
         </div>
 
-        <h1 className="digimon-details-screen-name">
-          <span className="digimon-details-screen-name-label">
-            {digimon.name}
-          </span>
-        </h1>
+        <div className="digimon-details-screen-name-row">
+          {isEditingNickname ? (
+            <form
+              className="digimon-details-screen-nickname-form"
+              onSubmit={(event) => {
+                event.preventDefault()
+                onRename?.(digimon.id, nicknameDraft)
+                setIsEditingNickname(false)
+              }}
+            >
+              <Input
+                id={'digimon-nickname-' + idSuffix}
+                label={getTexts('GAME_DETAILS_NICKNAME_LABEL')}
+                value={nicknameDraft}
+                maxLength={24}
+                autoComplete="off"
+                autoFocus
+                onChange={(event) => setNicknameDraft(event.target.value)}
+              />
+              <Button
+                type="submit"
+                className="digimon-details-screen-nickname-action"
+                aria-label={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
+                title={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
+              >
+                <FaCheck aria-hidden="true" />
+              </Button>
+              <Button
+                type="button"
+                className="digimon-details-screen-nickname-action"
+                aria-label={getTexts('GAME_DETAILS_CANCEL_NICKNAME_LABEL')}
+                title={getTexts('GAME_DETAILS_CANCEL_NICKNAME_LABEL')}
+                onClick={() => {
+                  setNicknameDraft(digimon.nickname ?? '')
+                  setIsEditingNickname(false)
+                }}
+              >
+                <FaXmark aria-hidden="true" />
+              </Button>
+            </form>
+          ) : (
+            <h1 className="digimon-details-screen-name">
+              <span className="digimon-details-screen-name-label">
+                {displayName}
+              </span>
+              {onRename && (
+                <Button
+                  type="button"
+                  className="digimon-details-screen-nickname-edit"
+                  aria-label={getTexts('GAME_DETAILS_RENAME_LABEL', {
+                    '{{NAME}}': displayName
+                  })}
+                  title={getTexts('GAME_DETAILS_RENAME_LABEL', {
+                    '{{NAME}}': displayName
+                  })}
+                  onClick={() => setIsEditingNickname(true)}
+                >
+                  <FaPencil aria-hidden="true" />
+                </Button>
+              )}
+            </h1>
+          )}
+        </div>
 
         <div
           className="digimon-details-screen-classifications"
@@ -351,7 +423,8 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   onNavigate,
   onTrain,
   canNavigatePrevious,
-  canNavigateNext
+  canNavigateNext,
+  onRename
 }) => {
   const dragStartRef = useRef<DigimonDetailsScreenDragStart | null>(null)
   const [carouselState, setCarouselState] =
@@ -495,7 +568,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
       aria-label={getTexts('GAME_DETAILS_SCREEN_LABEL', {
-        '{{NAME}}': digimon.name
+        '{{NAME}}': getDigimonDisplayName(digimon, species)
       })}
     >
       {previousDigimon && (
@@ -535,6 +608,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           digitalEnergy={digitalEnergy}
           speciesCodes={speciesCodes}
           onTrain={onTrain}
+          onRename={onRename}
         />
       </div>
 
@@ -573,7 +647,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         type="button"
         className="game-control-button digimon-details-screen-decompose"
         aria-label={getTexts('GAME_DETAILS_DECOMPOSE_LABEL', {
-          '{{NAME}}': digimon.name
+          '{{NAME}}': getDigimonDisplayName(digimon, species)
         })}
         title={getTexts('GAME_DETAILS_DECOMPOSE_TITLE')}
         onClick={onDecompose}

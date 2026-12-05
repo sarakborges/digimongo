@@ -137,7 +137,12 @@ Ao selecionar uma instância da coleção, abrir sua tela individual. A estrutur
 8. Seção `TRAINING`, imediatamente abaixo de Evaluation e acima de Attacks, exibindo Digital Energy, Species Code da espécie, custo do próximo Power Up e previsão de CP.
 9. Seção `ATTACKS` com os ataques fast e charged da instância.
 
-O CP deve permanecer legível e visualmente associado ao nome da instância. A ilustração deve manter sua proporção original com `object-fit: contain`.
+O CP deve permanecer legível e visualmente associado ao nome apresentado. A ilustração deve manter sua proporção original com `object-fit: contain`.
+
+- O nome exibido é o apelido individual, quando definido; caso contrário, é o nome da espécie.
+- Um ícone de lápis ao lado do nome abre a edição inline do apelido. Salvar um valor vazio remove o apelido e restaura o nome da espécie.
+- O apelido pertence à instância capturada, é persistido em `nickname` dentro de `digimongo_collection` e não altera o cadastro da espécie.
+- A busca da coleção considera o apelido e o nome da espécie; a ordenação por nome considera o nome exibido.
 
 ### 6.2 Atributo da espécie
 
@@ -213,7 +218,8 @@ A implementação precisa:
 
 - Expor a coleção já carregada pelo hook à navegação.
 - Continuar usando a instância capturada, com `id`, para abrir os detalhes.
-- Adicionar ao tipo `CapturedDigimon` os campos opcionais `level` e `ivs` com `attack`, `defense` e `stamina` opcionais, preservando compatibilidade com instâncias antigas.
+- Adicionar ao tipo `CapturedDigimon` os campos opcionais `nickname`, `level` e `ivs` com `attack`, `defense` e `stamina` opcionais, preservando compatibilidade com instâncias antigas.
+- Validar e preservar `nickname` ao carregar a coleção; registros antigos sem apelido continuam exibindo o nome da espécie.
 - Adicionar ao tipo `DigimonSpecies` o atributo da espécie/variante.
 - Validar IVs presentes ao ler registros persistidos, sem rejeitar registros antigos nos quais `ivs` não existe.
 - Preservar nome, ID, data de captura, level e IVs existentes. O CP não é persistido; qualquer campo `cp` de registros antigos é descartado na leitura.
@@ -284,7 +290,7 @@ Não incluído:
 - XP e progressão de nível do jogador.
 - HP e Hyper Training.
 - Geração manual ou reroll de IVs depois que o token já foi criado.
-- Favoritos, renomeação, transferência, tags e filtros avançados.
+- Favoritos, transferência, tags e filtros avançados.
 - Codes de atributo e de campo/família como custo do Power Up.
 - Digivolução, batalhas e habilidades.
 - Migração para backend ou sincronização entre dispositivos.
@@ -329,6 +335,8 @@ Não incluído:
 - [ ] Cada captura concede 100 Digital Energy e 1 Species Code; os valores são persistidos no perfil.
 - [ ] Power Up consome os dois recursos, persiste o novo level e respeita o limite 50.
 - [ ] Power Up fica desabilitado quando falta qualquer um dos recursos ou o Digimon já está no level máximo.
+- [ ] O ícone de lápis permite definir, editar e limpar o apelido de uma instância.
+- [ ] O apelido persiste após recarregar a aplicação e substitui o nome da espécie na coleção e nos detalhes; sem apelido, o nome da espécie é exibido.
 - [ ] Nenhuma ação sem suporte (favoritar, digivolver, transferir) é apresentada como funcional.
 - [ ] Build e `npm run format:check` passam.
 

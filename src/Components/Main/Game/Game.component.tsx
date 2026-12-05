@@ -63,8 +63,13 @@ export function Game() {
     addCaptureRewards,
     spendTrainingResources
   } = usePlayerProfile()
-  const { collection, addDigimon, removeDigimon, updateDigimonLevel } =
-    usePlayerCollection()
+  const {
+    collection,
+    addDigimon,
+    removeDigimon,
+    updateDigimonLevel,
+    updateDigimonNickname
+  } = usePlayerCollection()
 
   const handleVisibleCollectionIdsChange = useCallback((ids: string[]) => {
     setVisibleCollectionIds((currentIds) =>
@@ -245,6 +250,13 @@ export function Game() {
     ? collection.find((digimon) => digimon.id === nextCapturedDigimonId)
     : undefined
 
+  const handleRenameDigimon = useCallback(
+    (digimonId: string, nickname: string) => {
+      updateDigimonNickname(digimonId, nickname)
+    },
+    [updateDigimonNickname]
+  )
+
   const handleTrainSelectedDigimon = useCallback(() => {
     if (!selectedCapturedDigimon) {
       return
@@ -401,6 +413,7 @@ export function Game() {
                   digitalEnergy={profile?.digitalEnergy ?? 0}
                   speciesCodes={profile?.speciesCodes ?? {}}
                   onTrain={handleTrainSelectedDigimon}
+                  onRename={handleRenameDigimon}
                   onBack={handleBackToCollection}
                   onDecompose={handleDecomposeDigimon}
                   onNavigate={handleNavigateCapturedDigimon}

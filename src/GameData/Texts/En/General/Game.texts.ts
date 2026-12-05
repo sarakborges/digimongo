@@ -71,6 +71,10 @@ export const GAME_COLLECTION_SORT_BUTTON_TITLE = 'Sort by {{METHOD}}'
 
 // Digimon details
 export const GAME_DETAILS_SCREEN_LABEL = '{{NAME}} details'
+export const GAME_DETAILS_NICKNAME_LABEL = 'Nickname'
+export const GAME_DETAILS_RENAME_LABEL = 'Rename {{NAME}}'
+export const GAME_DETAILS_SAVE_NICKNAME_LABEL = 'Save nickname'
+export const GAME_DETAILS_CANCEL_NICKNAME_LABEL = 'Cancel nickname editing'
 export const GAME_DETAILS_BACK_LABEL = 'Back to Digimon collection'
 export const GAME_DETAILS_ATTRIBUTE_LABEL = 'ATTRIBUTE'
 export const GAME_DETAILS_CAUGHT_LABEL = 'CAUGHT'

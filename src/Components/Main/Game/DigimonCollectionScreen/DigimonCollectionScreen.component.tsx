@@ -18,7 +18,10 @@ import {
   FaXmark
 } from 'react-icons/fa6'
 
-import { getDigimonCp } from '../../../../Helpers/Digimon'
+import {
+  getDigimonCp,
+  getDigimonDisplayName
+} from '../../../../Helpers/Digimon'
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
 import './DigimonCollectionScreen.style.css'
@@ -107,10 +110,12 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           return true
         }
 
-        const speciesName = speciesById[digimon.speciesId]?.name ?? digimon.name
+        const species = speciesById[digimon.speciesId]
+        const displayName = getDigimonDisplayName(digimon, species)
+        const speciesName = species?.name ?? digimon.name
 
         return (
-          digimon.name
+          displayName
             .toLocaleLowerCase(getTextLocale())
             .includes(normalizedSearch) ||
           speciesName
@@ -126,10 +131,14 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
             comparison = left.capturedAt - right.capturedAt
             break
           case 'name':
-            comparison = left.name.localeCompare(right.name, getTextLocale(), {
-              numeric: true,
-              sensitivity: 'base'
-            })
+            comparison = getDigimonDisplayName(
+              left,
+              speciesById[left.speciesId]
+            ).localeCompare(
+              getDigimonDisplayName(right, speciesById[right.speciesId]),
+              getTextLocale(),
+              { numeric: true, sensitivity: 'base' }
+            )
             break
           case 'cp': {
             const leftCp = getDigimonCp(speciesById[left.speciesId], left)
@@ -236,6 +245,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
             {visibleDigimons.map((digimon) => {
               const species = speciesById[digimon.speciesId]
               const cp = getDigimonCp(species, digimon)
+              const displayName = getDigimonDisplayName(digimon, species)
 
               return (
                 <button
@@ -245,10 +255,10 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                   aria-label={
                     cp === null
                       ? getTexts('GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL', {
-                          '{{NAME}}': digimon.name
+                          '{{NAME}}': displayName
                         })
                       : getTexts('GAME_COLLECTION_ENTRY_CP_LABEL', {
-                          '{{NAME}}': digimon.name,
+                          '{{NAME}}': displayName,
                           '{{CP}}': String(cp)
                         })
                   }
@@ -272,7 +282,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                   </span>
 
                   <span className="digimon-collection-entry-name">
-                    {digimon.name}
+                    {displayName}
                   </span>
                 </button>
               )

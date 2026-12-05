@@ -22,6 +22,7 @@ export type DigimonDetailsScreenPageProps = {
   digitalEnergy: number
   speciesCodes: Record<string, number>
   onTrain: () => void
+  onRename?: (digimonId: string, nickname: string) => void
 }
 
 export type DigimonDetailsScreenProps = {
@@ -37,6 +38,7 @@ export type DigimonDetailsScreenProps = {
   onDecompose: () => void
   onNavigate: (direction: DigimonDetailsScreenSwipeDirection) => void
   onTrain: () => void
+  onRename: (digimonId: string, nickname: string) => void
   canNavigatePrevious: boolean
   canNavigateNext: boolean
 }

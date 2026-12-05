@@ -68,6 +68,7 @@ export type CapturedDigimon = {
   id: string
   speciesId: string
   name: string
+  nickname?: string
   capturedAt: number
   level?: number
   ivs?: DigimonIVs
