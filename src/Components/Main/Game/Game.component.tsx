@@ -42,7 +42,8 @@ export function Game() {
   const [screenTransitionVisible, setScreenTransitionVisible] =
     useState(false)
 
-  const { profile, saveProfile } = usePlayerProfile()
+  const { profile, saveProfile, saveDigimonCollectionSort } =
+    usePlayerProfile()
   const { collection, addDigimon, removeDigimon } = usePlayerCollection()
   const { position, setPosition, positionRef, error, retryLocation } =
     usePlayerLocation(profile !== null)
@@ -258,8 +259,10 @@ export function Game() {
                   collection={collection}
                   speciesById={DIGIMON_SPECIES}
                   hidden={activeGameScreen === 'details'}
+                  sortPreferences={profile.digimonCollectionSort}
                   onBack={handleBackToMenu}
                   onSelect={handleOpenDigimonDetails}
+                  onSortPreferencesChange={saveDigimonCollectionSort}
                 />
               )}
 
