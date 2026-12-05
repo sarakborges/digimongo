@@ -1,4 +1,4 @@
-import { useState, type FC } from 'react'
+import { useState, type FC, type AnimationEvent } from 'react'
 
 import { IntroductionDialog } from './IntroductionDialog'
 import { PlayerNameModal } from './PlayerNameModal'
@@ -16,27 +16,69 @@ export const Onboarding: FC<OnboardingProps> = ({ onProfileCreated }) => {
   const [stage, setStage] = useState<OnboardingStage>('welcome')
   const [nameModalVisible, setNameModalVisible] = useState(false)
   const [profileError, setProfileError] = useState('')
+  const [screenTransitionVisible, setScreenTransitionVisible] = useState(false)
+  const [pendingProfileName, setPendingProfileName] = useState<string | null>(
+    null
+  )
+
+  function handleCreateAccount() {
+    setStage('dialog')
+    setScreenTransitionVisible(true)
+  }
+
+  function handleContinueIntroduction() {
+    setNameModalVisible(true)
+    setScreenTransitionVisible(true)
+  }
 
   function handleProfileSubmit(name: string) {
+    setProfileError('')
+    setPendingProfileName(name)
+    setScreenTransitionVisible(true)
+  }
+
+  function handleScreenTransitionEnd(
+    event: AnimationEvent<HTMLDivElement>
+  ) {
+    if (event.target !== event.currentTarget) {
+      return
+    }
+
+    setScreenTransitionVisible(false)
+
+    if (pendingProfileName === null) {
+      return
+    }
+
     try {
-      onProfileCreated(name)
+      onProfileCreated(pendingProfileName)
       setProfileError('')
       setNameModalVisible(false)
     } catch {
       setProfileError('Your profile could not be saved. Please try again.')
+    } finally {
+      setPendingProfileName(null)
     }
   }
 
   return (
     <section className="onboarding">
       {stage === 'welcome' ? (
-        <WelcomeScreen onCreateAccount={() => setStage('dialog')} />
+        <WelcomeScreen onCreateAccount={handleCreateAccount} />
       ) : (
-        <IntroductionDialog onContinue={() => setNameModalVisible(true)} />
+        <IntroductionDialog onContinue={handleContinueIntroduction} />
       )}
 
       {nameModalVisible && (
         <PlayerNameModal error={profileError} onSubmit={handleProfileSubmit} />
+      )}
+
+      {screenTransitionVisible && (
+        <div
+          className="onboarding-transition"
+          aria-hidden="true"
+          onAnimationEnd={handleScreenTransitionEnd}
+        />
       )}
     </section>
   )
