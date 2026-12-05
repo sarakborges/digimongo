@@ -10,7 +10,9 @@ export function isDigimonCollectionSort(
   const sort = value as Record<string, unknown>
 
   return (
-    (sort.method === 'recent' || sort.method === 'name' || sort.method === 'cp') &&
+    (sort.method === 'recent' ||
+      sort.method === 'name' ||
+      sort.method === 'cp') &&
     (sort.direction === 'ascending' || sort.direction === 'descending')
   )
 }
