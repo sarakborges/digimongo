@@ -42,6 +42,7 @@ export function readPlayerCollection(): CapturedDigimon[] {
           id,
           speciesId,
           name,
+          ...(nickname === undefined ? {} : { nickname }),
           capturedAt,
           ...(level === undefined ? {} : { level }),
           ...(ivs === undefined ? {} : { ivs: { ...ivs } }),
