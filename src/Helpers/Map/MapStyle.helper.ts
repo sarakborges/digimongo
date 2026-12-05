@@ -287,7 +287,7 @@ export function applyMapPalette(
           'fill-color': resolveColorToken('--palette-navy')
         }
       },
-      'water'
+      'building'
     )
   }
 
