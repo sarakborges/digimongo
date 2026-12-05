@@ -116,7 +116,7 @@
   text-shadow: 0 0 18px rgb(54 220 233 / 22%);
 }
 
-.digimon-details-screen-cp {
+.digimon-details-screen-name .digimon-details-screen-cp {
   color: var(--digimon-yellow);
   font-size: 14px;
   font-weight: 800;
