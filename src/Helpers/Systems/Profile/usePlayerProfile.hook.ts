@@ -7,7 +7,7 @@ import type {
 } from '../../../Types'
 
 import {
-  PLAYER_XP_PER_CAPTURE
+  PLAYER_XP_PER_CAPTURE,
 } from '../../../Constants/PlayerProgression.constants'
 
 import { readPlayerProfile } from './readPlayerProfile.helper'
