@@ -227,6 +227,27 @@ export function applyMapPalette(
     }
   ]
 
+  // Grass, gardens and other green spaces are landcover polygons.
+  if (map.getSource('openmaptiles') && !map.getLayer('landcover_grass')) {
+    map.addLayer(
+      {
+        id: 'landcover_grass',
+        type: 'fill',
+        source: 'openmaptiles',
+        'source-layer': 'landcover',
+        filter: [
+          'all',
+          ['==', ['geometry-type'], 'Polygon'],
+          ['==', ['get', 'class'], 'grass']
+        ],
+        paint: {
+          'fill-color': resolveColorToken('--palette-green')
+        }
+      },
+      'water'
+    )
+  }
+
   // Plaza areas are pedestrian polygons; line paths are intentionally excluded.
   if (map.getSource('openmaptiles') && !map.getLayer('plaza')) {
     map.addLayer(
