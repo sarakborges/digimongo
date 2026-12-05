@@ -108,13 +108,36 @@ export function useGameMap({
       })
 
       map.addLayer({
+        id: 'player-range-glow',
+        type: 'line',
+        source: 'player-range',
+        paint: {
+          'line-color': '#0875c9',
+          'line-width': 12,
+          'line-opacity': 0.18,
+          'line-blur': 4
+        }
+      })
+
+      map.addLayer({
+        id: 'player-range-base',
+        type: 'line',
+        source: 'player-range',
+        paint: {
+          'line-color': '#081a35',
+          'line-width': 5,
+          'line-opacity': 0.88
+        }
+      })
+
+      map.addLayer({
         id: 'player-range-outline',
         type: 'line',
         source: 'player-range',
         paint: {
-          'line-color': '#e8f7ff',
-          'line-width': 2,
-          'line-opacity': 0.72
+          'line-color': '#0875c9',
+          'line-width': 2.5,
+          'line-opacity': 0.9
         }
       })
 
@@ -127,15 +150,25 @@ export function useGameMap({
         }
 
         if (timestamp - lastRangeFrame >= 33) {
-          const animationDuration = 2500
+          const animationDuration = 3000
           const expansionDuration = 2200
-          const pulseDuration = animationDuration - expansionDuration
+          const pulseDuration = 350
+          const fadeDuration = animationDuration - expansionDuration - pulseDuration
           const elapsed = (timestamp - rangeAnimationStartedAt) % animationDuration
           const expansionProgress = Math.min(elapsed / expansionDuration, 1)
+          const pulseStarted = elapsed >= expansionDuration
+          const fadeStarted = elapsed >= expansionDuration + pulseDuration
           const pulseProgress =
-            elapsed > expansionDuration
+            pulseStarted && !fadeStarted
               ? (elapsed - expansionDuration) / pulseDuration
               : 0
+          const pulseIntensity = Math.sin(pulseProgress * Math.PI)
+          const fadeProgress = fadeStarted
+            ? (elapsed - expansionDuration - pulseDuration) / fadeDuration
+            : 0
+          const easedFadeProgress =
+            fadeProgress * fadeProgress * (3 - 2 * fadeProgress)
+          const rangeOpacity = 1 - easedFadeProgress
           const currentPosition = positionRef.current ?? initialPosition
           const rangeSource = map.getSource('player-range') as
             | GeoJSONSource
@@ -148,19 +181,34 @@ export function useGameMap({
             )
           )
           map.setPaintProperty(
+            'player-range-glow',
+            'line-width',
+            12 + pulseIntensity * 3
+          )
+          map.setPaintProperty(
+            'player-range-glow',
+            'line-opacity',
+            (0.18 + pulseIntensity * 0.12) * rangeOpacity
+          )
+          map.setPaintProperty(
+            'player-range-base',
+            'line-opacity',
+            0.88 * rangeOpacity
+          )
+          map.setPaintProperty(
             'player-range-outline',
             'line-width',
-            2 + pulseProgress * 1.5
+            2.5 + pulseIntensity * 1.5
           )
           map.setPaintProperty(
             'player-range-outline',
             'line-opacity',
-            0.72 + pulseProgress * 0.28
+            (0.9 + pulseIntensity * 0.1) * rangeOpacity
           )
           map.setPaintProperty(
             'player-range-fill',
             'fill-opacity',
-            0.035 + pulseProgress * 0.025
+            0.045 * rangeOpacity
           )
 
           lastRangeFrame = timestamp
