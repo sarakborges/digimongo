@@ -201,10 +201,10 @@ Diretrizes já definidas:
 - Os atributos Attack, Defense e Stamina, os IVs de 0 a 15 e a fórmula de CP/HP seguirão o modelo matemático do Pokémon GO.
 - Não haverá bônus equivalente a Best Buddy.
 - Os IVs serão definidos na captura. Hyper Training ficará para uma etapa futura.
-- Data substituirá os doces como recurso de fortalecimento. Capturas bem-sucedidas concederão o Digimon e diferentes tipos de Data, incluindo Data específica da espécie.
+- Codes substituirão os doces como recurso de fortalecimento. Capturas bem-sucedidas concederão o Digimon e Codes de espécie, atributo e campo/família.
 - A progressão de XP do jogador seguirá de perto o modelo do Pokémon GO.
 
-Os detalhes ainda não fechados — como curva exata de XP, distribuição dos IVs, economia e tipos de Data, custos de Power Up e forma de iniciar Hyper Training — estão listados no documento de gameplay.
+Os detalhes ainda não fechados — como curva exata de XP, distribuição dos IVs, economia e categorias de Codes, custos de Power Up e forma de iniciar Hyper Training — estão listados no documento de gameplay.
 
 A fórmula de CP não determina automaticamente a dificuldade da captura. A dificuldade continua sendo configurada pelos parâmetros próprios da espécie descritos em [Encontro e captura de Digimons](../gameplay/digimon-capture.md).
 
