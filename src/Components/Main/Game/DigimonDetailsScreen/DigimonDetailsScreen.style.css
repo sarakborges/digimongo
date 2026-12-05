@@ -379,7 +379,6 @@
   align-items: center;
   gap: 8px;
   padding-bottom: 7px;
-  border-bottom: 1px solid color-mix(in srgb, var(--palette-white) 18%, transparent);
 }
 
 .digimon-details-screen-attack-header > span {
@@ -399,7 +398,6 @@
 
 .digimon-details-screen-attack + .digimon-details-screen-attack {
   padding-top: 10px;
-  border-top: 1px solid color-mix(in srgb, var(--palette-white) 12%, transparent);
 }
 
 .digimon-details-screen-attack > * {
