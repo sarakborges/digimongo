@@ -147,7 +147,7 @@
   border: 0;
   border-radius: 50%;
   color: var(--digimon-navy);
-  background: var(--digimon-yellow);
+  background-color: var(--digimon-yellow);
   box-shadow:
     0 6px 20px rgb(0 0 0 / 42%),
     0 0 14px rgb(255 227 74 / 22%);
@@ -165,7 +165,7 @@
 }
 
 .button.game-control-button:hover {
-  background: var(--digimon-gold);
+  background-color: var(--digimon-gold);
   box-shadow:
     0 6px 20px rgb(0 0 0 / 46%),
     0 0 18px rgb(255 176 0 / 34%);
