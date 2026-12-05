@@ -9,14 +9,12 @@ import {
 import { FaArrowLeft, FaDragon, FaStar, FaTrashCan } from 'react-icons/fa6'
 
 import type {
-  CapturedDigimon,
   DigimonAttribute,
   DigimonDetailsScreenCarouselState,
   DigimonDetailsScreenDragStart,
   DigimonDetailsScreenPageProps,
   DigimonDetailsScreenProps,
-  DigimonDetailsScreenSwipeDirection,
-  DigimonSpecies
+  DigimonDetailsScreenSwipeDirection
 } from '../../../../Types'
 
 import {
