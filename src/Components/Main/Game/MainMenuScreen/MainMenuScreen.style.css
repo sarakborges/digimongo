@@ -61,25 +61,34 @@
   padding: 16px 18px;
   border: 0;
   border-radius: 16px;
-  color: #f4f7fb;
-  background:
-    linear-gradient(120deg, rgb(15 44 79 / 88%), rgb(5 17 37 / 92%));
+  color: var(--digimon-navy);
+  background-color: var(--digimon-yellow);
   box-shadow:
-    inset 0 0 20px rgb(54 220 233 / 5%),
-    0 8px 22px rgb(0 0 0 / 20%);
+    0 8px 22px rgb(0 0 0 / 24%),
+    0 0 16px rgb(255 227 74 / 16%);
   cursor: pointer;
   text-align: left;
-  transition: background 160ms ease, box-shadow 160ms ease;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 
 .main-menu-screen-option:hover {
-  background:
-    linear-gradient(120deg, rgb(18 60 100 / 92%), rgb(6 24 49 / 96%));
-  box-shadow: 0 10px 26px rgb(0 0 0 / 24%);
+  color: var(--digimon-navy);
+  background-color: var(--digimon-gold);
+  box-shadow:
+    0 10px 26px rgb(0 0 0 / 28%),
+    0 0 20px rgb(255 176 0 / 30%);
+}
+
+.main-menu-screen-option:active {
+  transform: scale(0.98);
 }
 
 .main-menu-screen-option:focus-visible {
-  outline: 2px solid #ffe34a;
+  outline: 2px solid #fff;
   outline-offset: 3px;
 }
 
@@ -90,14 +99,14 @@
 }
 
 .main-menu-screen-option-copy strong {
-  color: #fff;
+  color: var(--digimon-navy);
   font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.08em;
 }
 
 .main-menu-screen-option-copy span {
-  color: #a9bdd5;
+  color: rgb(8 26 53 / 76%);
   font-size: 11px;
   line-height: 1.35;
 }
