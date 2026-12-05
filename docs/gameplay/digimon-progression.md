@@ -1,6 +1,6 @@
 # Progressão do jogador e dos Digimons
 
-**Status:** decisões de design registradas em 2026-12-04.  
+**Status:** atualizado em 2026-12-05.  
 **Escopo:** níveis, XP, atributos, CP, Digital Energy, Codes, Power Up e diretrizes para Hyper Training futuro.
 
 Este documento registra as decisões atuais para a progressão do Digimongo. A pesquisa de referência do Pokémon GO está em [pokemon-go-levels-and-cp.md](../research/pokemon-go-levels-and-cp.md).
@@ -130,12 +130,13 @@ A distribuição entre Attack, Defense e Stamina não altera a classificação q
 
 ## 5. Captura e recompensa de Codes
 
-Uma captura bem-sucedida concede duas recompensas independentes:
+Uma captura bem-sucedida concede três recompensas independentes:
 
 1. **O Digimon capturado:** uma nova instância é adicionada à coleção do jogador.
-2. **Codes:** o jogador recebe recursos de espécie, de atributo e de campo/família, de acordo com a configuração daquele Digimon.
+2. **Digital Energy:** 100 unidades são adicionadas ao saldo global do perfil.
+3. **Codes:** o jogador recebe 1 Species Code e, quando configurado para a espécie/variante, Codes de atributo e de campo/família.
 
-A recompensa não substitui a aquisição do Digimon. O jogador sempre recebe a instância capturada e os Codes definidos para aquela captura.
+Os recursos são adicionais à aquisição do Digimon. O perfil mantém Digital Energy separadamente do inventário de Codes.
 
 ### 5.1 Categorias de Codes
 
@@ -169,7 +170,7 @@ Os exemplos usam Dorumon com atributo Data e Agumon com atributo Vaccine. Os doi
 - Cada categoria de atributo e de campo listada na configuração concede uma quantidade aleatória dentro do intervalo inclusivo definido.
 - Uma categoria não configurada para aquele Digimon não é concedida.
 - A regra de recompensa pertence ao domínio de captura/recompensas, não à tela de sucesso.
-- Os resultados devem ser calculados uma vez por captura e persistidos junto ao inventário; reabrir a tela de sucesso não pode gerar Codes adicionais.
+- Os resultados devem ser calculados uma vez por captura e persistidos no perfil; reabrir a tela de sucesso não pode gerar Digital Energy ou Codes adicionais.
 - A captura fracassada ou cancelada não concede Digimon nem Codes.
 - No balanceamento inicial, Power Up consome apenas Digital Energy e Species Code. Codes de atributo e de campo/família não são custos de treinamento.
 
