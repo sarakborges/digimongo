@@ -1,7 +1,7 @@
 # Progressão do jogador e dos Digimons
 
 **Status:** decisões de design registradas em 2026-12-04.  
-**Escopo:** níveis, XP, atributos, CP, fortalecimento por Codes e diretrizes para Hyper Training futuro.
+**Escopo:** níveis, XP, atributos, CP, Digital Energy, Codes, Power Up e diretrizes para Hyper Training futuro.
 
 Este documento registra as decisões atuais para a progressão do Digimongo. A pesquisa de referência do Pokémon GO está em [pokemon-go-levels-and-cp.md](../research/pokemon-go-levels-and-cp.md).
 
@@ -257,4 +257,4 @@ A futura implementação deverá preservar os limites de domínio:
 
 Componentes de interface não devem conter fórmulas, tabelas de CPM, tabelas de custo ou regras de recompensa.
 
-**Estado atual:** level inicial e IVs aleatórios são gerados uma vez ao criar cada token no mapa; o CP é calculado a partir dos atributos-base, IVs e CPM do level sempre que é exibido. A captura persiste apenas level e IVs na coleção. Power Up, XP, HP exibido e inventário de Codes continuam fora desta implementação.
+**Estado atual:** level inicial e IVs aleatórios são gerados uma vez ao criar cada token no mapa; o CP é calculado a partir dos atributos-base, IVs e CPM do level sempre que é exibido. A captura persiste level e IVs na coleção e concede 100 Digital Energy e 1 Species Code ao perfil do jogador. Power Up consome os dois recursos e aumenta 0,5 nível até o máximo 50. XP do jogador, HP exibido e Hyper Training continuam fora desta implementação.
