@@ -1,4 +1,4 @@
-import { useState, type FC, type AnimationEvent } from 'react'
+import { useState, type AnimationEvent, type FC } from 'react'
 
 import { IntroductionDialog } from './IntroductionDialog'
 import { PlayerNameModal } from './PlayerNameModal'
@@ -37,9 +37,7 @@ export const Onboarding: FC<OnboardingProps> = ({ onProfileCreated }) => {
     setScreenTransitionVisible(true)
   }
 
-  function handleScreenTransitionEnd(
-    event: AnimationEvent<HTMLDivElement>
-  ) {
+  function handleScreenTransitionEnd(event: AnimationEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget) {
       return
     }
