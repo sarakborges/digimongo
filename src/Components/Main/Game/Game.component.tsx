@@ -222,6 +222,9 @@ export function Game() {
   const selectedSpecies = selectedEncounter
     ? DIGIMON_SPECIES[selectedEncounter.speciesId]
     : null
+  const capturedSpecies = lastCapturedDigimon
+    ? DIGIMON_SPECIES[lastCapturedDigimon.speciesId]
+    : null
   const selectedCapturedDigimon = selectedCapturedDigimonId
     ? collection.find((digimon) => digimon.id === selectedCapturedDigimonId)
     : undefined
@@ -368,9 +371,10 @@ export function Game() {
                 />
               )}
 
-              {lastCapturedDigimon && (
+              {lastCapturedDigimon && capturedSpecies && (
                 <CaptureSuccessScreen
                   digimon={lastCapturedDigimon}
+                  species={capturedSpecies}
                   rewards={lastCaptureRewards}
                   onViewDigimon={handleViewCapturedDigimon}
                   onReturnToMap={handleSuccessReturn}
