@@ -3,22 +3,35 @@
   position: absolute;
   z-index: 1150;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 0 18px 0;
   overflow: hidden;
   color: var(--palette-white);
   background:
     radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--palette-blue) 26%, transparent), transparent 52%),
     linear-gradient(160deg, color-mix(in srgb, var(--palette-violet) 30%, var(--palette-navy)) 0%, color-mix(in srgb, var(--palette-blue) 16%, var(--palette-navy)) 58%, var(--palette-navy) 100%);
   isolation: isolate;
+  perspective: 1500px;
+  perspective-origin: 50% 50%;
   touch-action: pan-y;
   animation: digimon-details-screen-enter 420ms ease-out both;
 }
 
-.digimon-details-screen::before {
+.digimon-details-screen-page {
   position: absolute;
-  z-index: -1;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--palette-blue) 26%, transparent), transparent 52%),
+    linear-gradient(160deg, color-mix(in srgb, var(--palette-violet) 30%, var(--palette-navy)) 0%, color-mix(in srgb, var(--palette-blue) 16%, var(--palette-navy)) 58%, var(--palette-navy) 100%);
+  isolation: isolate;
+  transform-style: preserve-3d;
+}
+
+.digimon-details-screen-page::before {
+  position: absolute;
+  z-index: 0;
   inset: 0;
   background-image:
     linear-gradient(color-mix(in srgb, var(--palette-cyan) 10%, transparent) 1px, transparent 1px),
@@ -29,17 +42,78 @@
   pointer-events: none;
 }
 
+.digimon-details-screen-page::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--palette-navy) 30%, transparent),
+    transparent 24%,
+    transparent 76%,
+    color-mix(in srgb, var(--palette-navy) 30%, transparent)
+  );
+  content: '';
+  opacity: var(--page-turn-shadow);
+  pointer-events: none;
+}
+
+.digimon-details-screen-page-previous,
+.digimon-details-screen-page-next {
+  z-index: 1;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.digimon-details-screen-page-underlay-active {
+  visibility: visible;
+}
+
+.digimon-details-screen-page-current {
+  z-index: 3;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.digimon-details-screen-page-dragging {
+  transition: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.digimon-details-screen-page-returning {
+  transition:
+    transform 210ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 210ms ease-out;
+}
+
+.digimon-details-screen-page-turn-next {
+  animation: digimon-details-screen-turn-next 540ms cubic-bezier(0.42, 0, 0.2, 1) both;
+  will-change: transform;
+}
+
+.digimon-details-screen-page-turn-previous {
+  animation: digimon-details-screen-turn-previous 540ms cubic-bezier(0.42, 0, 0.2, 1) both;
+  will-change: transform;
+}
+
+.digimon-details-screen-page-turn-next::after,
+.digimon-details-screen-page-turn-previous::after {
+  animation: digimon-details-screen-page-shadow 540ms ease-out both;
+}
+
 .digimon-details-screen-scroll {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-height: 0;
   margin-right: -18px;
-  padding-top: max(18px, calc(env(safe-area-inset-top) + 10px));
-  padding-right: 18px;
-  padding-bottom: 18px;
+  padding: 18px 18px 18px 18px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: color-mix(in srgb, var(--palette-cyan) 42%, transparent) transparent;
   scrollbar-width: thin;
+  touch-action: pan-y;
 }
 
 .digimon-details-screen-hero {
@@ -55,7 +129,7 @@
   position: relative;
   z-index: 3;
   margin: 0;
-  font-size: clamp(25px, 7vw, 32px);
+  font-size: 32px;
   font-weight: 900;
   line-height: 1.05;
 }
@@ -65,7 +139,7 @@
   z-index: 2;
   top: 52px;
   left: 50%;
-  width: min(calc(58vw + 8px), 212px);
+  width: 212px;
   aspect-ratio: 1;
   border-radius: 50%;
   background: conic-gradient(
@@ -76,13 +150,13 @@
   filter: drop-shadow(0 0 8px color-mix(in srgb, var(--palette-blue) 22%, transparent));
   -webkit-mask: radial-gradient(
     farthest-side,
-    transparent calc(100% - 7px),
-    var(--palette-navy) calc(100% - 6px)
+    transparent 93%,
+    var(--palette-navy) 94%
   );
   mask: radial-gradient(
     farthest-side,
-    transparent calc(100% - 7px),
-    var(--palette-navy) calc(100% - 6px)
+    transparent 93%,
+    var(--palette-navy) 94%
   );
   transform: translateX(-50%) rotate(-90deg);
   pointer-events: none;
@@ -94,8 +168,8 @@
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: min(58vw, 204px);
-  height: min(58vw, 204px);
+  width: 204px;
+  height: 204px;
   margin-top: 21px;
   box-sizing: border-box;
   border: 0;
@@ -130,7 +204,7 @@
 
 .digimon-details-screen-name-label {
   color: var(--palette-white);
-  font-size: clamp(25px, 7vw, 32px);
+  font-size: 32px;
   font-weight: 900;
   text-shadow: 0 0 18px color-mix(in srgb, var(--palette-cyan) 22%, transparent);
 }
@@ -140,7 +214,10 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 2px;
+  padding: 6px 16px;
+  background: var(--palette-navy);
+  border-radius: 32px;
 }
 
 .digimon-details-screen-classifications > img,
@@ -292,7 +369,7 @@
 .digimon-details-screen-attack-header,
 .digimon-details-screen-attack {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-columns: 87px 67px 66px 80px;
   align-items: center;
   gap: 8px;
   min-width: 0;
@@ -356,6 +433,40 @@
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes digimon-details-screen-turn-next {
+  from {
+    transform: rotateY(var(--page-turn-start-angle));
+  }
+
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes digimon-details-screen-turn-previous {
+  from {
+    transform: rotateY(var(--page-turn-start-angle));
+  }
+
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes digimon-details-screen-page-shadow {
+  0% {
+    opacity: 0;
+  }
+
+  42% {
+    opacity: 0.62;
+  }
+
+  100% {
+    opacity: 0.1;
+  }
+}
+
 @keyframes digimon-details-screen-enter {
   from {
     opacity: 0;
@@ -383,13 +494,31 @@
     animation-name: digimon-details-screen-enter-reduced;
     animation-duration: 350ms;
   }
+
+  .digimon-details-screen-page-turn-next,
+  .digimon-details-screen-page-turn-previous {
+    animation-duration: 350ms;
+  }
+
+  .digimon-details-screen-page-turn-next::after,
+  .digimon-details-screen-page-turn-previous::after {
+    animation-duration: 350ms;
+  }
+
+  .digimon-details-screen-page-returning {
+    transition-duration: 350ms;
+  }
 }
 
-.button.game-control-button.digimon-details-screen-decompose {
+.button.game-control-button.digimon-details-screen > .game-control-button {
+  z-index: 5;
+}
+
+.digimon-details-screen-decompose {
   position: absolute;
   z-index: 5;
-  right: max(18px, calc(env(safe-area-inset-right) + 12px));
-  bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+  right: 18px;
+  bottom: 18px;
   width: 48px;
   min-height: 48px;
   height: 48px;

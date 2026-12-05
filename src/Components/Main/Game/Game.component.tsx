@@ -197,6 +197,22 @@ export function Game() {
     selectedCapturedDigimonId ?? ''
   )
 
+  const previousCapturedDigimonId =
+    selectedCapturedDigimonIndex > 0
+      ? visibleCollectionIds[selectedCapturedDigimonIndex - 1]
+      : null
+  const nextCapturedDigimonId =
+    selectedCapturedDigimonIndex >= 0 &&
+    selectedCapturedDigimonIndex < visibleCollectionIds.length - 1
+      ? visibleCollectionIds[selectedCapturedDigimonIndex + 1]
+      : null
+  const previousCapturedDigimon = previousCapturedDigimonId
+    ? collection.find((digimon) => digimon.id === previousCapturedDigimonId)
+    : undefined
+  const nextCapturedDigimon = nextCapturedDigimonId
+    ? collection.find((digimon) => digimon.id === nextCapturedDigimonId)
+    : undefined
+
   const handleNavigateCapturedDigimon = useCallback(
     (direction: -1 | 1) => {
       if (selectedCapturedDigimonIndex < 0) {
@@ -311,9 +327,20 @@ export function Game() {
 
               {activeGameScreen === 'details' && selectedCapturedDigimon && (
                 <DigimonDetailsScreen
-                  key={selectedCapturedDigimon.id}
                   digimon={selectedCapturedDigimon}
                   species={selectedCapturedSpecies}
+                  previousDigimon={previousCapturedDigimon}
+                  previousSpecies={
+                    previousCapturedDigimon
+                      ? DIGIMON_SPECIES[previousCapturedDigimon.speciesId]
+                      : undefined
+                  }
+                  nextDigimon={nextCapturedDigimon}
+                  nextSpecies={
+                    nextCapturedDigimon
+                      ? DIGIMON_SPECIES[nextCapturedDigimon.speciesId]
+                      : undefined
+                  }
                   onBack={handleBackToCollection}
                   onDecompose={handleDecomposeDigimon}
                   onNavigate={handleNavigateCapturedDigimon}
