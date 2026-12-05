@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import type { CapturedDigimon } from '../../../../Types'
+import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -10,6 +10,7 @@ import './CaptureSuccessScreen.style.css'
 
 type CaptureSuccessScreenProps = {
   digimon: CapturedDigimon
+  species: DigimonSpecies
   rewards: { digitalEnergy: number; speciesCode: number }
   onViewDigimon: () => void
   onReturnToMap: () => void
@@ -17,6 +18,7 @@ type CaptureSuccessScreenProps = {
 
 export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   digimon,
+  species,
   rewards,
   onViewDigimon,
   onReturnToMap
@@ -58,7 +60,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
               <FaMicrochip aria-hidden="true" />
               {getTexts('GAME_CAPTURE_REWARD_SPECIES_CODE', {
                 '{{COUNT}}': String(rewards.speciesCode),
-                '{{NAME}}': digimon.name.toUpperCase()
+                '{{NAME}}': species.name.toUpperCase()
               })}
             </p>
           )}
