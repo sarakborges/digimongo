@@ -166,6 +166,18 @@ export function Game() {
     setScreenTransitionVisible(true)
   }, [])
 
+  const handleViewCapturedDigimon = useCallback(() => {
+    if (!lastCapturedDigimon) {
+      return
+    }
+
+    setSelectedCapturedDigimonId(lastCapturedDigimon.id)
+    setLastCapturedDigimon(null)
+    setLastCaptureRewards({ digitalEnergy: 0, speciesCode: 0 })
+    setActiveGameScreen('details')
+    setScreenTransitionVisible(true)
+  }, [lastCapturedDigimon])
+
   const handleSuccessReturn = useCallback(() => {
     setLastCapturedDigimon(null)
     setLastCaptureRewards({ digitalEnergy: 0, speciesCode: 0 })
@@ -361,6 +373,7 @@ export function Game() {
                   digimon={lastCapturedDigimon}
                   species={capturedSpecies}
                   rewards={lastCaptureRewards}
+                  onViewDigimon={handleViewCapturedDigimon}
                   onReturnToMap={handleSuccessReturn}
                 />
               )}
