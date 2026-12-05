@@ -278,16 +278,19 @@ A instância preserva, no mínimo:
 
 A estrutura deve permitir adicionar outros atributos individuais futuramente.
 
-### Recompensa da captura: Data
+### Recompensa da captura: Digimon e materiais
 
-Além de adicionar a instância capturada à coleção, uma captura bem-sucedida também concede Data ao jogador.
+Além de adicionar a instância capturada à coleção, uma captura bem-sucedida também concede materiais ao jogador.
 
-- Cada captura pode conceder diferentes categorias de Data.
-- A recompensa inclui Data específica da espécie capturada.
-- A recompensa de Data não substitui o Digimon: o jogador recebe ambos.
-- Tipos, quantidades e probabilidades ainda serão definidos na especificação de progressão.
+- Sempre concede exatamente 1 material específico da espécie capturada.
+- Pode conceder materiais do atributo da forma/variante capturada, em quantidade definida por um intervalo específico do Digimon.
+- Pode conceder materiais de campo/família, também com quantidade definida por Digimon.
+- Os materiais são recompensas adicionais; não substituem a aquisição do Digimon.
+- O nome geral dos materiais ainda é provisório. Não usar "Chips" nem assumir "Data" como nome genérico definitivo.
 
-A regra de recompensa deve permanecer separada da apresentação da tela de sucesso e da persistência da coleção. Consulte [Progressão do jogador e dos Digimons](digimon-progression.md) para o contrato de Data e fortalecimento.
+As quantidades e categorias devem ser lidas da configuração de recompensa da espécie/forma. A tela de sucesso apenas apresenta os resultados já calculados; não sorteia recompensas. Uma captura fracassada ou cancelada não concede recompensas.
+
+Consulte [Progressão do jogador e dos Digimons](digimon-progression.md) para os exemplos de Dorumon e Agumon, a taxonomia de materiais e as decisões de nomenclatura.
 
 ### Persistência local da coleção
 
