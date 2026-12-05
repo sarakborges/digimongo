@@ -256,7 +256,14 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           </div>
         ) : (
           <div
-            className={`digimon-collection-screen-empty${collection.length > 0 ? ' digimon-collection-screen-empty-no-results' : ''}`}
+            className={[
+              'digimon-collection-screen-empty',
+              collection.length > 0
+                ? 'digimon-collection-screen-empty-no-results'
+                : ''
+            ]
+              .filter(Boolean)
+              .join(' ')}
           >
             {collection.length === 0 ? (
               <>
