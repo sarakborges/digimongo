@@ -1,5 +1,7 @@
 import type { CapturedDigimon } from '../../../Types'
 
+import { isDigimonIVs } from './isDigimonIVs.helper'
+
 export function isCapturedDigimon(value: unknown): value is CapturedDigimon {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -12,6 +14,10 @@ export function isCapturedDigimon(value: unknown): value is CapturedDigimon {
     !('cp' in value) ||
     !('capturedAt' in value)
   ) {
+    return false
+  }
+
+  if ('ivs' in value && value.ivs !== undefined && !isDigimonIVs(value.ivs)) {
     return false
   }
 
