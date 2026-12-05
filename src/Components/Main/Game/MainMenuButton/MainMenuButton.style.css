@@ -1,4 +1,5 @@
 .main-menu-button {
+  animation: main-menu-button-enter 360ms ease-out both;
   pointer-events: auto;
   position: absolute;
   z-index: 40;
@@ -45,8 +46,32 @@
   outline-offset: 4px;
 }
 
+@keyframes main-menu-button-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes main-menu-button-enter-reduced {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .main-menu-button {
-    transition-duration: 0.01ms;
+    animation-name: main-menu-button-enter-reduced;
+    animation-duration: 350ms;
+    transition-duration: 160ms;
   }
 }
