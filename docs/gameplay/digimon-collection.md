@@ -230,12 +230,15 @@ Não mover regras de domínio para CSS ou componentes visuais. Não instalar bib
 
 ## 9. Transições e interação
 
-- A abertura do menu e a navegação entre menu, coleção e detalhes devem usar transições de tela discretas e consistentes com o restante do jogo.
+- A abertura do menu e a navegação entre mapa, menu, coleção e detalhes devem usar uma transição de tela com fade, além da animação de entrada da tela de destino.
+- A transição de navegação usa aproximadamente 480 ms no modo normal. As telas de destino usam animações de entrada de aproximadamente 420 ms.
+- As etapas do onboarding e a abertura/fechamento do modal de criação de perfil também devem ter transições. A confirmação do perfil aguarda a transição antes de trocar para o jogo.
 - A transição não deve reinicializar o mapa nem a posição virtual do jogador.
 - Enquanto menu, coleção ou detalhes estiverem abertos, joystick e botão principal do menu ficam ocultos e não recebem input.
 - Fechamento pelo botão de voltar deve retornar ao nível anterior do fluxo, não sempre ao mapa.
 - Usar botões semânticos, labels acessíveis, foco visível e suporte a teclado.
-- Respeitar `prefers-reduced-motion`.
+- Respeitar `prefers-reduced-motion`: manter fades perceptíveis de aproximadamente 350 ms e reduzir ou desativar movimentos decorativos contínuos.
+- Não usar durações de `0.01ms` ou equivalentes nas transições de tela. A preferência de movimento reduzido não deve tornar a navegação instantânea.
 
 ## 10. Escopo e exclusões
 
@@ -280,6 +283,8 @@ Não incluído:
 - [ ] Registros antigos sem `ivs` continuam carregando da coleção.
 - [ ] Voltar dos detalhes retorna à coleção e mantém o contexto de pesquisa/rolagem quando possível.
 - [ ] Abrir e fechar as telas não altera posição do jogador, mapa ou joystick.
+- [ ] Mapa, menu, coleção, detalhes, captura, sucesso, onboarding, modal e carregamento possuem transições de entrada/saída apropriadas.
+- [ ] `prefers-reduced-motion` mantém fades perceptíveis; nenhuma regra reduz transições de tela para `0.01ms`.
 - [ ] Nenhuma ação sem suporte (favoritar, Power Up, digivolver, transferir) é apresentada como funcional.
 - [ ] Build e `npm run format:check` passam.
 
