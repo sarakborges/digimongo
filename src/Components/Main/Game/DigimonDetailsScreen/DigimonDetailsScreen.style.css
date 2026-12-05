@@ -97,7 +97,7 @@
   flex: 0 0 auto;
   width: min(58vw, 204px);
   height: min(58vw, 204px);
-  margin-top: 8px;
+  margin-top: 21px;
   box-sizing: border-box;
   border: 0;
   border-radius: 50%;
@@ -260,10 +260,9 @@
 }
 
 .digimon-details-screen-iv-heading > span {
-  color: color-mix(in srgb, var(--palette-white) 74%, transparent);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  color: var(--palette-white);
+  font-size: 11px;
+  font-weight: 850;
 }
 
 .digimon-details-screen-iv-heading strong {
@@ -327,17 +326,17 @@
 .digimon-details-screen-attack-header > span {
   min-width: 0;
   overflow: hidden;
-  color: color-mix(in srgb, var(--palette-white) 62%, transparent);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
   text-overflow: ellipsis;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
-.digimon-details-screen-attack-header > span:nth-child(n + 3) {
+.digimon-details-screen-attack-header > span:nth-child(3),
+.digimon-details-screen-attack-damage {
+  text-align: center;
+}
+
+.digimon-details-screen-attack-header > span:nth-child(4),
+.digimon-details-screen-attack-cooldown {
   text-align: right;
 }
 
