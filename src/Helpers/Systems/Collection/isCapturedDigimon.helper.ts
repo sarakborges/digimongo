@@ -22,6 +22,14 @@ export function isCapturedDigimon(value: unknown): value is CapturedDigimon {
   }
 
   if (
+    'city' in value &&
+    value.city !== undefined &&
+    typeof value.city !== 'string'
+  ) {
+    return false
+  }
+
+  if (
     'fastAttack' in value &&
     value.fastAttack !== undefined &&
     !isDigimonAttack(value.fastAttack)

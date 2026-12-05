@@ -58,6 +58,7 @@ export type DigimonEncounter = DigimonAttackSelection & {
   ivs: DigimonIVs
   latitude: number
   longitude: number
+  city?: string
 }
 
 export type CapturedDigimon = {
@@ -69,4 +70,5 @@ export type CapturedDigimon = {
   ivs?: DigimonIVs
   fastAttack?: DigimonAttack
   chargedAttack?: DigimonAttack
+  city?: string
 }

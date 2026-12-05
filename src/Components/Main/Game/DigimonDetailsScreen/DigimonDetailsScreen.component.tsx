@@ -195,10 +195,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
             </div>
           </div>
 
-          <section className="digimon-details-screen-caught">
-            <span>{getTexts('GAME_DETAILS_CAUGHT_LABEL')}</span>
-            <strong>{capturedDate}</strong>
-          </section>
         </section>
 
         <section
@@ -307,6 +303,22 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
               </article>
             ))}
           </div>
+        </section>
+
+        <section
+          className="digimon-details-screen-caught"
+          aria-label={getTexts('GAME_DETAILS_CAUGHT_LABEL')}
+        >
+          <div className="digimon-details-screen-caught-fact">
+            <span>{getTexts('GAME_DETAILS_CAUGHT_LABEL')}</span>
+            <strong>{capturedDate}</strong>
+          </div>
+          {digimon.city && (
+            <div className="digimon-details-screen-caught-fact">
+              <span>{getTexts('GAME_DETAILS_FOUND_IN_LABEL')}</span>
+              <strong>{digimon.city}</strong>
+            </div>
+          )}
         </section>
       </div>
 

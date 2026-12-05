@@ -36,7 +36,8 @@ export function readPlayerCollection(): CapturedDigimon[] {
           level,
           ivs,
           fastAttack,
-          chargedAttack
+          chargedAttack,
+          city
         }) => ({
           id,
           speciesId,
@@ -49,7 +50,8 @@ export function readPlayerCollection(): CapturedDigimon[] {
             : { fastAttack: { ...fastAttack } }),
           ...(chargedAttack === undefined
             ? {}
-            : { chargedAttack: { ...chargedAttack } })
+            : { chargedAttack: { ...chargedAttack } }),
+          ...(city === undefined ? {} : { city })
         })
       )
 

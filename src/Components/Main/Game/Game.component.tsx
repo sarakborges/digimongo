@@ -5,6 +5,7 @@ import type { CapturedDigimon, DigimonEncounter } from '../../../Types'
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 
 import { getTexts } from '../../../Helpers/Language'
+import { reverseGeocodeCity } from '../../../Helpers/Geo'
 import { usePlayerCollection } from '../../../Helpers/Systems/Collection'
 import { useGameMap, usePlayerMapPosition } from '../../../Helpers/Systems/Map'
 import { usePlayerLocation, usePlayerMovement } from '../../../Helpers/Systems/Player'
@@ -79,8 +80,12 @@ export function Game() {
   usePlayerMapPosition({ position, mapRef, mapReady })
 
   const handleCaptureSuccess = useCallback(
-    (encounter: DigimonEncounter) => {
-      const result = addDigimon(encounter)
+    async (encounter: DigimonEncounter) => {
+      const city = encounter.city ?? await reverseGeocodeCity(encounter)
+      const result = addDigimon({
+        ...encounter,
+        ...(city ? { city } : {})
+      })
 
       removeEncounter(encounter.id)
       setLastCapturedDigimon(result.digimon)

@@ -27,7 +27,8 @@ export function usePlayerCollection() {
         level: encounter.level,
         ivs: { ...encounter.ivs },
         fastAttack: { ...encounter.fastAttack },
-        chargedAttack: { ...encounter.chargedAttack }
+        chargedAttack: { ...encounter.chargedAttack },
+        ...(encounter.city ? { city: encounter.city } : {})
       }
       const nextCollection = [...collectionRef.current, capturedDigimon]
 

@@ -5,10 +5,7 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding:
-    max(18px, calc(env(safe-area-inset-top) + 10px))
-    18px
-    0;
+  padding: 0 18px 0;
   overflow: hidden;
   color: var(--palette-white);
   background:
@@ -35,6 +32,7 @@
   flex: 1;
   min-height: 0;
   margin-right: -18px;
+  padding-top: max(18px, calc(env(safe-area-inset-top) + 10px));
   padding-right: 18px;
   padding-bottom: 76px;
   overflow-y: auto;
@@ -125,7 +123,7 @@
 }
 
 .digimon-details-screen-name {
-  margin: 13px 0 0;
+  margin: 20px 0 0;
   line-height: 1.05;
 }
 
@@ -165,12 +163,20 @@
 }
 
 .digimon-details-screen-caught {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 32px;
+  margin: 2px 0 18px;
+  padding: 0;
+  text-align: center;
+}
+
+.digimon-details-screen-caught-fact {
   display: grid;
   justify-items: center;
   gap: 5px;
-  margin-top: 12px;
-  padding: 0 3px 6px;
-  text-align: center;
 }
 
 .digimon-details-screen-caught span {
@@ -196,6 +202,10 @@
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+}
+
+.digimon-details-screen-ivs {
+  margin-bottom: 40px;
 }
 
 .digimon-details-screen-ivs > header {
