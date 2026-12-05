@@ -12,6 +12,7 @@
     radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--palette-blue) 26%, transparent), transparent 52%),
     linear-gradient(160deg, color-mix(in srgb, var(--palette-violet) 30%, var(--palette-navy)) 0%, color-mix(in srgb, var(--palette-blue) 16%, var(--palette-navy)) 58%, var(--palette-navy) 100%);
   isolation: isolate;
+  touch-action: pan-y;
   animation: digimon-details-screen-enter 420ms ease-out both;
 }
 

@@ -31,6 +31,7 @@ type DigimonCollectionScreenProps = {
   sortPreferences?: DigimonCollectionSort
   onBack: () => void
   onSelect: (digimon: CapturedDigimon) => void
+  onVisibleDigimonIdsChange: (ids: string[]) => void
   onSortPreferencesChange: (preferences: DigimonCollectionSort) => void
 }
 
@@ -52,6 +53,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   sortPreferences,
   onBack,
   onSelect,
+  onVisibleDigimonIdsChange,
   onSortPreferencesChange
 }) => {
   const [searchTerm, setSearchTerm] = useState('')
@@ -145,6 +147,10 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         return sortDirection === 'ascending' ? comparison : -comparison
       })
   }, [collection, searchTerm, sortDirection, sortMethod, speciesById])
+
+  useEffect(() => {
+    onVisibleDigimonIdsChange(visibleDigimons.map((digimon) => digimon.id))
+  }, [onVisibleDigimonIdsChange, visibleDigimons])
 
   const sortLabel = getSortLabel(sortMethod)
   const sortDirectionLabel =

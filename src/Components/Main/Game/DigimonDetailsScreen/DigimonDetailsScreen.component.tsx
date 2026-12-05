@@ -1,4 +1,9 @@
-import type { CSSProperties, FC } from 'react'
+import {
+  useRef,
+  type CSSProperties,
+  type FC,
+  type PointerEvent as ReactPointerEvent
+} from 'react'
 import { FaArrowLeft, FaDragon, FaStar, FaTrashCan } from 'react-icons/fa6'
 
 import type {
@@ -55,14 +60,76 @@ type DigimonDetailsScreenProps = {
   species?: DigimonSpecies
   onBack: () => void
   onDecompose: () => void
+  onNavigate: (direction: -1 | 1) => void
+  canNavigatePrevious: boolean
+  canNavigateNext: boolean
 }
 
 export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   digimon,
   species,
   onBack,
-  onDecompose
+  onDecompose,
+  onNavigate,
+  canNavigatePrevious,
+  canNavigateNext
 }) => {
+  const dragStartRef = useRef<{
+    x: number
+    y: number
+    pointerId: number
+  } | null>(null)
+
+  const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) {
+      return
+    }
+
+    if (
+      event.target instanceof Element &&
+      event.target.closest(
+        'button, a, input, textarea, select, [role="button"]'
+      )
+    ) {
+      return
+    }
+
+    dragStartRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      pointerId: event.pointerId
+    }
+  }
+
+  const handlePointerUp = (event: ReactPointerEvent<HTMLElement>) => {
+    const dragStart = dragStartRef.current
+    dragStartRef.current = null
+
+    if (!dragStart || dragStart.pointerId !== event.pointerId) {
+      return
+    }
+
+    const deltaX = event.clientX - dragStart.x
+    const deltaY = event.clientY - dragStart.y
+
+    if (Math.abs(deltaX) < 70 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) {
+      return
+    }
+
+    const direction = deltaX < 0 ? 1 : -1
+
+    if (
+      (direction === -1 && canNavigatePrevious) ||
+      (direction === 1 && canNavigateNext)
+    ) {
+      onNavigate(direction)
+    }
+  }
+
+  const handlePointerCancel = () => {
+    dragStartRef.current = null
+  }
+
   const attackIV = digimon.ivs?.attack || 0
   const defenseIV = digimon.ivs?.defense || 0
   const staminaIV = digimon.ivs?.stamina || 0
@@ -111,6 +178,9 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   return (
     <section
       className="digimon-details-screen"
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerCancel}
       aria-label={getTexts('GAME_DETAILS_SCREEN_LABEL', {
         '{{NAME}}': digimon.name
       })}

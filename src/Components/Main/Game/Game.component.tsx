@@ -39,6 +39,7 @@ export function Game() {
   const [selectedCapturedDigimonId, setSelectedCapturedDigimonId] = useState<
     string | null
   >(null)
+  const [visibleCollectionIds, setVisibleCollectionIds] = useState<string[]>([])
   const [activeGameScreen, setActiveGameScreen] = useState<GameScreen>('map')
   const [captureTransitionVisible, setCaptureTransitionVisible] =
     useState(false)
@@ -48,6 +49,15 @@ export function Game() {
   const { profile, saveProfile, saveDigimonCollectionSort } =
     usePlayerProfile()
   const { collection, addDigimon, removeDigimon } = usePlayerCollection()
+
+  const handleVisibleCollectionIdsChange = useCallback((ids: string[]) => {
+    setVisibleCollectionIds((currentIds) =>
+      currentIds.length === ids.length &&
+      currentIds.every((id, index) => id === ids[index])
+        ? currentIds
+        : ids
+    )
+  }, [])
   const { position, setPosition, positionRef, error, retryLocation } =
     usePlayerLocation(profile !== null)
 
@@ -183,6 +193,25 @@ export function Game() {
   const selectedCapturedSpecies = selectedCapturedDigimon
     ? DIGIMON_SPECIES[selectedCapturedDigimon.speciesId]
     : undefined
+  const selectedCapturedDigimonIndex = visibleCollectionIds.indexOf(
+    selectedCapturedDigimonId ?? ''
+  )
+
+  const handleNavigateCapturedDigimon = useCallback(
+    (direction: -1 | 1) => {
+      if (selectedCapturedDigimonIndex < 0) {
+        return
+      }
+
+      const nextId =
+        visibleCollectionIds[selectedCapturedDigimonIndex + direction]
+
+      if (nextId) {
+        setSelectedCapturedDigimonId(nextId)
+      }
+    },
+    [selectedCapturedDigimonIndex, visibleCollectionIds]
+  )
 
   const handleDecomposeDigimon = useCallback(() => {
     if (!selectedCapturedDigimon) {
@@ -275,16 +304,24 @@ export function Game() {
                   sortPreferences={profile.digimonCollectionSort}
                   onBack={handleBackToMenu}
                   onSelect={handleOpenDigimonDetails}
+                  onVisibleDigimonIdsChange={handleVisibleCollectionIdsChange}
                   onSortPreferencesChange={saveDigimonCollectionSort}
                 />
               )}
 
               {activeGameScreen === 'details' && selectedCapturedDigimon && (
                 <DigimonDetailsScreen
+                  key={selectedCapturedDigimon.id}
                   digimon={selectedCapturedDigimon}
                   species={selectedCapturedSpecies}
                   onBack={handleBackToCollection}
                   onDecompose={handleDecomposeDigimon}
+                  onNavigate={handleNavigateCapturedDigimon}
+                  canNavigatePrevious={selectedCapturedDigimonIndex > 0}
+                  canNavigateNext={
+                    selectedCapturedDigimonIndex >= 0 &&
+                    selectedCapturedDigimonIndex < visibleCollectionIds.length - 1
+                  }
                 />
               )}
 
