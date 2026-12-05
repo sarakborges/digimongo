@@ -58,11 +58,12 @@
   left: 50%;
   width: min(58vw, 204px);
   height: 102px;
-  box-sizing: border-box;
-  border: 2px solid rgb(83 203 240 / 34%);
-  border-bottom: 0;
-  border-radius: 102px 102px 0 0;
-  background: transparent;
+  background: radial-gradient(
+    circle 102px at 50% 100%,
+    transparent 99px,
+    rgb(83 203 240 / 34%) 100px 102px,
+    transparent 103px
+  );
   transform: translateX(-50%);
   pointer-events: none;
 }
