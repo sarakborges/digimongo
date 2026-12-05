@@ -11,6 +11,8 @@ import {
 
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 
+import { getDigimonCp } from '../../../../Helpers/Digimon'
+
 import { Button } from '../../../../DesignSystem/Button'
 
 import './DigimonCollectionScreen.style.css'
@@ -111,9 +113,17 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               sensitivity: 'base'
             })
             break
-          case 'cp':
-            comparison = left.cp - right.cp
+          case 'cp': {
+            const leftCp = getDigimonCp(speciesById[left.speciesId], left)
+            const rightCp = getDigimonCp(speciesById[right.speciesId], right)
+
+            if ((leftCp === null) !== (rightCp === null)) {
+              return leftCp === null ? 1 : -1
+            }
+
+            comparison = (leftCp ?? 0) - (rightCp ?? 0)
             break
+          }
         }
 
         if (comparison === 0 && sortMethod !== 'recent') {
@@ -194,16 +204,23 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           <div className="digimon-collection-screen-grid">
             {visibleDigimons.map((digimon) => {
               const species = speciesById[digimon.speciesId]
+              const cp = getDigimonCp(species, digimon)
 
               return (
                 <button
                   key={digimon.id}
                   type="button"
                   className="digimon-collection-entry"
-                  aria-label={digimon.name + ', CP ' + digimon.cp}
+                  aria-label={
+                    cp === null
+                      ? digimon.name + ', CP unavailable'
+                      : digimon.name + ', CP ' + cp
+                  }
                   onClick={() => onSelect(digimon)}
                 >
-                  <span className="game-cp digimon-collection-entry-cp">CP {digimon.cp}</span>
+                  <span className="game-cp digimon-collection-entry-cp">
+                    CP {cp ?? '—'}
+                  </span>
 
                   <span className="digimon-collection-entry-visual">
                     {species ? (

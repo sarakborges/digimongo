@@ -2,6 +2,8 @@ import type { FC } from 'react'
 
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 
+import { getDigimonCp } from '../../../../Helpers/Digimon'
+
 import { Button } from '../../../../DesignSystem/Button'
 
 import './CaptureSuccessScreen.style.css'
@@ -40,7 +42,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
 
       <p className="capture-success-screen-cp">
         <span>CP</span>
-        {digimon.cp}
+        {getDigimonCp(species, digimon) ?? '—'}
       </p>
 
       <Button

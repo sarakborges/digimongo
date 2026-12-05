@@ -3,6 +3,8 @@ import { FaArrowLeft, FaDragon } from 'react-icons/fa6'
 
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 
+import { getDigimonCp } from '../../../../Helpers/Digimon'
+
 import { Button } from '../../../../DesignSystem/Button'
 
 import './DigimonDetailsScreen.style.css'
@@ -23,6 +25,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   const attackIV = digimon.ivs?.attack || 0
   const defenseIV = digimon.ivs?.defense || 0
   const staminaIV = digimon.ivs?.stamina || 0
+  const cp = getDigimonCp(species, digimon)
   const attribute =
     species?.attribute === 'None'
       ? 'NO ATTRIBUTE'
@@ -83,7 +86,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
               {digimon.name}
             </span>
             <span className="game-cp digimon-details-screen-cp">
-              CP {digimon.cp}
+              CP {cp ?? '—'}
             </span>
           </h1>
 

@@ -3,6 +3,7 @@ import type { CapturedDigimon } from '../../../Types'
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
 
 import { isCapturedDigimon } from './isCapturedDigimon.helper'
+import { writePlayerCollection } from './writePlayerCollection.helper'
 
 export function readPlayerCollection(): CapturedDigimon[] {
   if (typeof window === 'undefined') {
@@ -24,7 +25,29 @@ export function readPlayerCollection(): CapturedDigimon[] {
       return []
     }
 
-    return parsedCollection.filter(isCapturedDigimon)
+    const collection = parsedCollection
+      .filter(isCapturedDigimon)
+      .map(({ id, speciesId, name, capturedAt, level, ivs }) => ({
+        id,
+        speciesId,
+        name,
+        capturedAt,
+        ...(level === undefined ? {} : { level }),
+        ...(ivs === undefined ? {} : { ivs: { ...ivs } })
+      }))
+
+    const hasStoredCp = parsedCollection.some(
+      (digimon) =>
+        typeof digimon === 'object' &&
+        digimon !== null &&
+        'cp' in digimon
+    )
+
+    if (hasStoredCp) {
+      writePlayerCollection(collection)
+    }
+
+    return collection
   } catch {
     return []
   }

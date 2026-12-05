@@ -201,7 +201,8 @@ A implementação precisa:
 - Adicionar ao tipo `CapturedDigimon` os campos opcionais `level` e `ivs` com `attack`, `defense` e `stamina` opcionais, preservando compatibilidade com instâncias antigas.
 - Adicionar ao tipo `DigimonSpecies` o atributo da espécie/variante.
 - Validar IVs presentes ao ler registros persistidos, sem rejeitar registros antigos nos quais `ivs` não existe.
-- Preservar nomes, CP, ID e data de captura existentes.
+- Preservar nome, ID, data de captura, level e IVs existentes. O CP não é persistido; qualquer campo `cp` de registros antigos é descartado na leitura.
+- Derivar o CP a cada exibição a partir dos atributos-base da espécie, level e IVs. Registros legados sem level exibem `CP —` até que tenham os dados necessários para o cálculo.
 - Não mudar o formato/chave do armazenamento nem perder registros existentes.
 
 A definição de espécie atualmente disponível é Dorimon; seu atributo é `Free`. Para espécies ainda não cadastradas, o componente deve possuir um fallback visual seguro para a imagem, mas não inventar um atributo.
@@ -304,7 +305,7 @@ Não incluído:
 
 ## 12. Estado de implementação
 
-**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. O CP aparece na listagem e ao lado do nome nos detalhes; level e IVs aleatórios são gerados no mapa e persistidos na captura; `STATS` não exibe selo `IV`; a listagem pode decompor uma instância; o menu de ordenação não possui título nem card e a direção é invertida ao clicar no método ativo; as barras de rolagem internas ficam alinhadas à margem da tela.
+**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. O CP é derivado dos atributos-base, level e IVs em cada tela, sem ser armazenado no encontro ou na coleção; level e IVs aleatórios são gerados no mapa e persistidos na captura; `STATS` não exibe selo `IV`; a listagem pode decompor uma instância; o menu de ordenação não possui título nem card e a direção é invertida ao clicar no método ativo; as barras de rolagem internas ficam alinhadas à margem da tela.
 
 
 ### Nota sobre o padrão de CP

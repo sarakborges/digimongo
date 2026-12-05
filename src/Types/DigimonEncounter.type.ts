@@ -51,7 +51,6 @@ export type DigimonEncounter = {
   id: string
   speciesId: string
   name: string
-  cp: number
   level: number
   ivs: DigimonIVs
   latitude: number
@@ -62,7 +61,6 @@ export type CapturedDigimon = {
   id: string
   speciesId: string
   name: string
-  cp: number
   capturedAt: number
   level?: number
   ivs?: DigimonIVs

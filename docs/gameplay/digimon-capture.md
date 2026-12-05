@@ -208,7 +208,6 @@ A primeira espécie configurada para validar o ciclo é **Dorimon**:
 
 | Propriedade | Valor inicial |
 | --- | ---: |
-| CP | 10 |
 | Acertos necessários | 5 cliques corretos |
 | Incremento da chance de fuga por erro | 10 pontos percentuais |
 | Padrão de movimento | Estacionário |
@@ -273,10 +272,10 @@ A instância preserva, no mínimo:
 - Identificador único da instância.
 - Identificador da espécie.
 - Nome apresentado no encontro.
-- CP apresentado no encontro.
 - Data/hora da aquisição.
+- Level e IVs individuais sorteados quando o token foi criado no mapa.
 
-A estrutura deve permitir adicionar outros atributos individuais futuramente.
+O CP exibido durante a captura e na coleção é derivado no momento da apresentação a partir dos atributos-base da espécie, do level e dos IVs. Ele não integra o objeto do encontro nem o registro persistido da coleção.
 
 ### Recompensa da captura: Digimon e Codes
 
@@ -304,8 +303,13 @@ Exemplo:
     "id": "encounter-id-1733333333333",
     "speciesId": "dorimon",
     "name": "Dorimon",
-    "cp": 10,
-    "capturedAt": 1733333333333
+    "capturedAt": 1733333333333,
+    "level": 12.5,
+    "ivs": {
+      "attack": 8,
+      "defense": 11,
+      "stamina": 4
+    }
   }
 ]
 ```

@@ -23,7 +23,6 @@ export function usePlayerCollection() {
         id: `${encounter.id}-${capturedAt}`,
         speciesId: encounter.speciesId,
         name: encounter.name,
-        cp: encounter.cp,
         capturedAt,
         level: encounter.level,
         ivs: { ...encounter.ivs }

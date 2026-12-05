@@ -3,6 +3,8 @@ import { FaPersonRunning } from 'react-icons/fa6'
 
 import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
 
+import { getDigimonCp } from '../../../../Helpers/Digimon'
+
 import { useCaptureMinigame } from '../../../../Helpers/Systems/Capture'
 
 import { Button } from '../../../../DesignSystem/Button'
@@ -36,6 +38,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     status,
     handleArenaPointerDown
   } = useCaptureMinigame(species.capture)
+  const cp = getDigimonCp(species, encounter)
 
   useEffect(() => {
     if (status !== 'failed') {
@@ -185,7 +188,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       <header className="capture-screen-header">
         <div className="capture-screen-identity">
           <h1 className="capture-screen-name">{encounter.name}</h1>
-          <span className="game-cp">(CP {encounter.cp})</span>
+          <span className="game-cp">(CP {cp ?? '—'})</span>
         </div>
       </header>
 

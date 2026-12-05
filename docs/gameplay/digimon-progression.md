@@ -93,6 +93,8 @@ O resultado de CP e HP é calculado, não aumentado por um valor fixo por Power 
 
 A fórmula matemática é a mesma; os atributos-base serão próprios de cada espécie e forma de Digimon, definidos pelo balanceamento do Digimongo. Dorimon usa atributos-base de Attack 80, Defense 50 e Stamina 70.
 
+O CP é exclusivamente derivado: não é armazenado em `DigimonEncounter` nem em `CapturedDigimon`. Cada apresentação calcula o valor usando os atributos-base da espécie, o level e os IVs da instância. Assim, alterar os atributos-base atualiza automaticamente o CP exibido de todas as instâncias daquela espécie. Apenas level e IVs individuais são persistidos.
+
 ### 4.3 Recalcular CP e HP
 
 CP e HP precisam ser recalculados sempre que uma entrada do cálculo mudar, incluindo:
@@ -229,4 +231,4 @@ A futura implementação deverá preservar os limites de domínio:
 
 Componentes de interface não devem conter fórmulas, tabelas de CPM, tabelas de custo ou regras de recompensa.
 
-**Estado atual:** level inicial e IVs aleatórios são gerados uma vez ao criar cada token no mapa; o CP é calculado a partir dos atributos-base, IVs e CPM do level. A captura persiste esses valores na coleção. Power Up, XP, HP exibido e inventário de Codes continuam fora desta implementação.
+**Estado atual:** level inicial e IVs aleatórios são gerados uma vez ao criar cada token no mapa; o CP é calculado a partir dos atributos-base, IVs e CPM do level sempre que é exibido. A captura persiste apenas level e IVs na coleção. Power Up, XP, HP exibido e inventário de Codes continuam fora desta implementação.
