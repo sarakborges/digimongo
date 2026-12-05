@@ -6,10 +6,10 @@ import type {
   PlayerProfile
 } from '../../../Types'
 
-import { PLAYER_XP_PER_CAPTURE } from '../../../Constants/PlayerProgression.constants'
-
 import { readPlayerProfile } from './readPlayerProfile.helper'
 import { writePlayerProfile } from './writePlayerProfile.helper'
+
+import { PLAYER_XP_PER_CAPTURE } from '../../../Constants/PlayerProgression.constants'
 
 export function usePlayerProfile() {
   const [profile, setProfile] = useState<PlayerProfile | null>(
