@@ -83,3 +83,7 @@ export const GAME_DETAILS_DECOMPOSE_TITLE = 'Decompose Digimon'
 export const GAME_DETAILS_IV_APPRAISAL_LABEL =
   'IV appraisal: {{COUNT}} of 3 stars'
 export const GAME_DETAILS_IV_ARIA_LABEL = '{{STAT}} IV'
+
+export const GAME_CAPTURE_REWARDS_LABEL = 'Capture rewards'
+export const GAME_CAPTURE_REWARD_DIGITAL_ENERGY = '+{{COUNT}} DIGITAL ENERGY'
+export const GAME_CAPTURE_REWARD_SPECIES_CODE = '+{{COUNT}} {{NAME}} CODE'

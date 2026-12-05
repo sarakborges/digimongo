@@ -3,9 +3,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CapturedDigimon, DigimonEncounter } from '../../../Types'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+import {
+  DIGITAL_ENERGY_PER_CAPTURE,
+  DIGIMON_TRAINING_LEVEL_STEP
+} from '../../../Constants/Progression.constants'
 
-import { getTexts } from '../../../Helpers/Language'
+import { getDigimonTrainingCost } from '../../../Helpers/Digimon'
 import { reverseGeocodeCity } from '../../../Helpers/Geo'
+import { getTexts } from '../../../Helpers/Language'
 import { usePlayerCollection } from '../../../Helpers/Systems/Collection'
 import { useGameMap, usePlayerMapPosition } from '../../../Helpers/Systems/Map'
 import { usePlayerLocation, usePlayerMovement } from '../../../Helpers/Systems/Player'
@@ -36,6 +41,10 @@ export function Game() {
     useState<DigimonEncounter | null>(null)
   const [lastCapturedDigimon, setLastCapturedDigimon] =
     useState<CapturedDigimon | null>(null)
+  const [lastCaptureRewards, setLastCaptureRewards] = useState({
+    digitalEnergy: 0,
+    speciesCode: 0
+  })
   const [selectedCapturedDigimonId, setSelectedCapturedDigimonId] = useState<
     string | null
   >(null)
@@ -46,9 +55,19 @@ export function Game() {
   const [screenTransitionVisible, setScreenTransitionVisible] =
     useState(false)
 
-  const { profile, saveProfile, saveDigimonCollectionSort } =
-    usePlayerProfile()
-  const { collection, addDigimon, removeDigimon } = usePlayerCollection()
+  const {
+    profile,
+    saveProfile,
+    saveDigimonCollectionSort,
+    addCaptureRewards,
+    spendTrainingResources
+  } = usePlayerProfile()
+  const {
+    collection,
+    addDigimon,
+    removeDigimon,
+    updateDigimonLevel
+  } = usePlayerCollection()
 
   const handleVisibleCollectionIdsChange = useCallback((ids: string[]) => {
     setVisibleCollectionIds((currentIds) =>
@@ -96,13 +115,21 @@ export function Game() {
         ...encounter,
         ...(city ? { city } : {})
       })
+      const rewardsGranted =
+        result.persisted &&
+        addCaptureRewards(encounter.speciesId, DIGITAL_ENERGY_PER_CAPTURE)
 
+      setLastCaptureRewards(
+        rewardsGranted
+          ? { digitalEnergy: DIGITAL_ENERGY_PER_CAPTURE, speciesCode: 1 }
+          : { digitalEnergy: 0, speciesCode: 0 }
+      )
       removeEncounter(encounter.id)
       setLastCapturedDigimon(result.digimon)
       setSelectedEncounter(null)
       setCaptureTransitionVisible(true)
     },
-    [addDigimon, removeEncounter]
+    [addCaptureRewards, addDigimon, removeEncounter]
   )
 
   useEffect(() => {
@@ -141,6 +168,7 @@ export function Game() {
 
   const handleSuccessReturn = useCallback(() => {
     setLastCapturedDigimon(null)
+    setLastCaptureRewards({ digitalEnergy: 0, speciesCode: 0 })
     setActiveGameScreen('map')
     setScreenTransitionVisible(true)
   }, [])
@@ -212,6 +240,38 @@ export function Game() {
   const nextCapturedDigimon = nextCapturedDigimonId
     ? collection.find((digimon) => digimon.id === nextCapturedDigimonId)
     : undefined
+
+  const handleTrainSelectedDigimon = useCallback(() => {
+    if (!selectedCapturedDigimon) {
+      return
+    }
+
+    const currentLevel = selectedCapturedDigimon.level ?? 1
+    const trainingCost = getDigimonTrainingCost(currentLevel)
+
+    if (!trainingCost) {
+      return
+    }
+
+    const nextLevel = currentLevel + DIGIMON_TRAINING_LEVEL_STEP
+
+    if (!updateDigimonLevel(selectedCapturedDigimon.id, nextLevel)) {
+      return
+    }
+
+    if (
+      !spendTrainingResources(
+        selectedCapturedDigimon.speciesId,
+        trainingCost
+      )
+    ) {
+      updateDigimonLevel(selectedCapturedDigimon.id, currentLevel)
+    }
+  }, [
+    selectedCapturedDigimon,
+    spendTrainingResources,
+    updateDigimonLevel
+  ])
 
   const handleNavigateCapturedDigimon = useCallback(
     (direction: -1 | 1) => {
@@ -300,6 +360,7 @@ export function Game() {
                 <CaptureSuccessScreen
                   digimon={lastCapturedDigimon}
                   species={capturedSpecies}
+                  rewards={lastCaptureRewards}
                   onReturnToMap={handleSuccessReturn}
                 />
               )}
@@ -341,6 +402,9 @@ export function Game() {
                       ? DIGIMON_SPECIES[nextCapturedDigimon.speciesId]
                       : undefined
                   }
+                  digitalEnergy={profile?.digitalEnergy ?? 0}
+                  speciesCodes={profile?.speciesCodes ?? {}}
+                  onTrain={handleTrainSelectedDigimon}
                   onBack={handleBackToCollection}
                   onDecompose={handleDecomposeDigimon}
                   onNavigate={handleNavigateCapturedDigimon}

@@ -58,5 +58,40 @@ export function usePlayerCollection() {
     return writePlayerCollection(nextCollection)
   }, [])
 
-  return { collection, addDigimon, removeDigimon }
+  const updateDigimonLevel = useCallback(
+    (digimonId: string, level: number): boolean => {
+      if (
+        !Number.isFinite(level) ||
+        level < 1 ||
+        level > 50 ||
+        !Number.isInteger(level * 2)
+      ) {
+        return false
+      }
+
+      const currentDigimon = collectionRef.current.find(
+        (digimon) => digimon.id === digimonId
+      )
+
+      if (!currentDigimon) {
+        return false
+      }
+
+      const nextCollection = collectionRef.current.map((digimon) =>
+        digimon.id === digimonId ? { ...digimon, level } : digimon
+      )
+
+      if (!writePlayerCollection(nextCollection)) {
+        return false
+      }
+
+      collectionRef.current = nextCollection
+      setCollection(nextCollection)
+
+      return true
+    },
+    []
+  )
+
+  return { collection, addDigimon, removeDigimon, updateDigimonLevel }
 }

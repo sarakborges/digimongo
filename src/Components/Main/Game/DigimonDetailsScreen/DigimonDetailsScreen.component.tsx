@@ -31,6 +31,8 @@ import {
 
 import { Button } from '../../../../DesignSystem/Button'
 
+import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
+
 import './DigimonDetailsScreen.style.css'
 
 const attributeTextKeys: Record<DigimonAttribute, TextKey> = {
@@ -65,7 +67,10 @@ const fieldImagePaths: Record<string, string> = {
 const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   digimon,
   species,
-  idSuffix
+  idSuffix,
+  digitalEnergy,
+  speciesCodes,
+  onTrain
 }) => {
   const attackIV = digimon.ivs?.attack || 0
   const defenseIV = digimon.ivs?.defense || 0
@@ -247,6 +252,14 @@ const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
         </div>
       </section>
 
+      <DigimonTrainingPanel
+        digimon={digimon}
+        species={species}
+        digitalEnergy={digitalEnergy}
+        speciesCodeCount={speciesCodes[digimon.speciesId] ?? 0}
+        onTrain={onTrain}
+      />
+
       <section
         className="digimon-details-screen-attacks"
         aria-label={getTexts('DIGIMON_ATTACKS_LABEL')}
@@ -335,9 +348,12 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   previousSpecies,
   nextDigimon,
   nextSpecies,
+  digitalEnergy,
+  speciesCodes,
   onBack,
   onDecompose,
   onNavigate,
+  onTrain,
   canNavigatePrevious,
   canNavigateNext
 }) => {
@@ -508,6 +524,9 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
             digimon={previousDigimon}
             species={previousSpecies}
             idSuffix="previous"
+            digitalEnergy={digitalEnergy}
+            speciesCodes={speciesCodes}
+            onTrain={onTrain}
           />
         </div>
       )}
@@ -525,6 +544,9 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           digimon={digimon}
           species={species}
           idSuffix="current"
+          digitalEnergy={digitalEnergy}
+          speciesCodes={speciesCodes}
+          onTrain={onTrain}
         />
       </div>
 
@@ -542,6 +564,9 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
             digimon={nextDigimon}
             species={nextSpecies}
             idSuffix="next"
+            digitalEnergy={digitalEnergy}
+            speciesCodes={speciesCodes}
+            onTrain={onTrain}
           />
         </div>
       )}

@@ -279,15 +279,17 @@ O CP exibido durante a captura e na coleção é derivado no momento da apresent
 
 ### Recompensa da captura: Digimon e Codes
 
-Além de adicionar a instância capturada à coleção, uma captura bem-sucedida também concede Codes ao jogador.
+Além de adicionar a instância capturada à coleção, uma captura bem-sucedida também concede recursos ao perfil do jogador.
 
 - Sempre concede exatamente **1 Code da espécie** capturada.
+- Sempre concede **100 Digital Energy**, recurso global compartilhado pelo jogador.
 - Pode conceder Codes do atributo da forma/variante capturada, em quantidade definida por um intervalo específico do Digimon.
 - Pode conceder Codes de campo/família, também com quantidade definida por Digimon.
 - Os Codes são recompensas adicionais; não substituem a aquisição do Digimon.
 - O nome geral da categoria é **Codes**. Não usar o prefixo “Digi” nem o termo “Chips”.
+- Digital Energy não é um Code e não varia conforme a espécie; seu saldo fica no perfil do jogador.
 
-As quantidades e categorias devem ser lidas da configuração de recompensa da espécie/forma. A tela de sucesso apenas apresenta os resultados já calculados; não sorteia recompensas. Uma captura fracassada ou cancelada não concede recompensas.
+As quantidades e categorias devem ser lidas da configuração de recompensa da espécie/forma. A tela de sucesso apenas apresenta os resultados já calculados; não sorteia recompensas. No protótipo atual, o resultado exibido inclui 100 Digital Energy e 1 Species Code. Uma captura fracassada ou cancelada não concede recompensas.
 
 Consulte [Progressão do jogador e dos Digimons](digimon-progression.md) para os exemplos de Dorumon e Agumon e a nomenclatura de Codes.
 

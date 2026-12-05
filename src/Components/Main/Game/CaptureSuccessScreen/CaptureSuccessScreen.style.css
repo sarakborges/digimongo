@@ -168,3 +168,28 @@
     animation: none;
   }
 }
+
+.capture-success-screen-rewards {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.capture-success-screen-rewards p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--palette-white);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+}
+
+.capture-success-screen-rewards svg {
+  width: 12px;
+  height: 12px;
+  color: var(--palette-yellow);
+}

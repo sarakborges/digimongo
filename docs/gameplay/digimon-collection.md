@@ -133,7 +133,9 @@ Ao selecionar uma instância da coleção, abrir sua tela individual. A estrutur
 4. Nome da instância com o CP ao lado, no mesmo alinhamento.
 5. Atributo da espécie/variante, exibido no lugar onde Pokémon GO apresenta os tipos de Pokémon.
 6. Data da captura centralizada logo abaixo do atributo.
-7. Seção `STATS` com os IVs, sem exigir abrir avaliação, modal ou submenu.
+7. Seção `EVALUATION` com a classificação por estrelas e os três IVs.
+8. Seção `TRAINING`, imediatamente abaixo de Evaluation e acima de Attacks, exibindo Digital Energy, Species Code da espécie, custo do próximo Power Up e previsão de CP.
+9. Seção `ATTACKS` com os ataques fast e charged da instância.
 
 O CP deve permanecer legível e visualmente associado ao nome da instância. A ilustração deve manter sua proporção original com `object-fit: contain`.
 
@@ -179,8 +181,10 @@ Não inventar informações só para preencher espaços da tela de Pokémon GO.
 
 Na implementação atual, não exibir:
 - HP, enquanto não existir cálculo de HP integrado aos dados da instância.
-- Peso, altura, gênero ou local de captura, porque esses dados não existem no contrato atual.
-- Tipo/taxonomia, ataques, habilidades, favorito, Power Up, digivolução ou transferência como ações funcionais.
+- Peso, altura e gênero, porque esses dados não existem no contrato atual.
+- Habilidades, favorito, digivolução ou transferência como ações funcionais.
+
+A seção de treinamento permite aumentar o level em 0,5 até o máximo 50. O botão Power Up fica desabilitado quando o jogador não possui Digital Energy ou Species Codes suficientes. A previsão mostra o CP recalculado para o próximo level; o CP continua derivado e não é persistido.
 
 O botão flutuante com ícone de lixeira, no canto inferior direito, remove apenas a instância selecionada da coleção local e retorna à listagem. Não concede recursos ou recompensas.
 
@@ -200,6 +204,8 @@ O botão flutuante com ícone de lixeira, no canto inferior direito, remove apen
 A fonte de verdade continua sendo `usePlayerCollection`, que lê e grava `digimongo_collection`.
 
 A preferência de ordenação da interface pertence ao perfil local (`digimongo_profile.digimonCollectionSort`), não aos registros individuais da coleção. Persistir o método (`recent`, `name` ou `cp`) e a direção (`ascending` ou `descending`) juntos, sem substituir o nome do jogador ou outros campos do perfil.
+
+O mesmo perfil armazena `digitalEnergy` e `speciesCodes` (quantidade de Species Codes por ID de espécie). Perfis antigos sem esses campos são migrados em memória para `digitalEnergy: 0` e `speciesCodes: {}`, sem perder o nome ou a ordenação.
 
 A implementação precisa:
 
@@ -230,7 +236,10 @@ Os componentes devem ser pequenos, com estilos colocados ao lado deles e `index.
 
 Responsabilidades:
 
-- `Game`: manter o estado de navegação entre mapa, menu, coleção e detalhes; fornecer a coleção e as ações de navegação.
+- `Game`: manter o estado de navegação entre mapa, menu, coleção e detalhes; fornecer a coleção, os saldos do perfil e as ações de navegação/treinamento.
+- `DigimonTrainingPanel`: apresentar custos e previsão do Power Up, sem conter regras de custo ou persistência.
+- `Profile` system: persistir Digital Energy e Species Codes; conceder recompensas por captura e consumir recursos no treinamento.
+- `Digimon` helpers: calcular custo do Power Up por level, fora dos componentes visuais.
 - `MainMenuButton`: apresentar o botão circular no rodapé e comunicar sua ação.
 - `MainMenuScreen`: apresentar as opções disponíveis e navegar para a coleção.
 - `DigimonCollectionScreen`: pesquisa limpável, contagem, ordenação e grade sem cards de instâncias capturadas.
@@ -264,15 +273,16 @@ Incluído:
 - Tela de detalhes por instância.
 - Exibição do atributo da espécie/variante.
 - Exibição direta dos três IVs, com fallback 0 para valores ausentes.
-- Preservação de compatibilidade dos registros locais atuais.
+- Training com Power Up, Digital Energy, Species Codes e CP previsto.
+- Recompensas iniciais de captura e migração compatível do perfil local.
 
 Não incluído:
-- Implementação de Power Up, XP, HP ou edição de level/IVs.
+- XP e progressão de nível do jogador.
+- HP e Hyper Training.
 - Geração manual ou reroll de IVs depois que o token já foi criado.
-- Hyper Training.
 - Favoritos, renomeação, transferência, tags e filtros avançados.
-- Inventário de Codes.
-- Digivolução, batalhas, ataques ou habilidades.
+- Codes de atributo e de campo/família como custo do Power Up.
+- Digivolução, batalhas e habilidades.
 - Migração para backend ou sincronização entre dispositivos.
 
 ## 11. Critérios de aceite
@@ -309,12 +319,17 @@ Não incluído:
 - [ ] Abrir e fechar as telas não altera posição do jogador, mapa ou joystick.
 - [ ] Mapa, menu, coleção, detalhes, captura, sucesso, onboarding, modal e carregamento possuem transições de entrada/saída apropriadas.
 - [ ] `prefers-reduced-motion` mantém fades perceptíveis; nenhuma regra reduz transições de tela para `0.01ms`.
-- [ ] Nenhuma ação sem suporte (favoritar, Power Up, digivolver, transferir) é apresentada como funcional.
+- [ ] Evaluation, Training e Attacks aparecem nessa ordem, com Training imediatamente entre Evaluation e Attacks.
+- [ ] Training apresenta saldo de Digital Energy e Species Code, custo do próximo aumento de 0,5 e CP previsto.
+- [ ] Cada captura concede 100 Digital Energy e 1 Species Code; os valores são persistidos no perfil.
+- [ ] Power Up consome os dois recursos, persiste o novo level e respeita o limite 50.
+- [ ] Power Up fica desabilitado quando falta qualquer um dos recursos ou o Digimon já está no level máximo.
+- [ ] Nenhuma ação sem suporte (favoritar, digivolver, transferir) é apresentada como funcional.
 - [ ] Build e `npm run format:check` passam.
 
 ## 12. Estado de implementação
 
-**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. A tela de detalhes mantém as instâncias anterior e próxima montadas e usa deslocamento horizontal contínuo na navegação por carousel. O CP é derivado dos atributos-base, level e IVs em cada tela, sem ser armazenado no encontro ou na coleção; o level alimenta o arco de CP, mas não aparece como texto nos detalhes; as barras de atributos revelam um gradiente de escala fixa; decompor usa um controle flutuante de lixeira; o menu de ordenação permanece aberto ao selecionar opções; método e direção de ordenação são persistidos no perfil; as barras de rolagem internas ficam alinhadas à margem da tela.
+**Estado atual:** coleção, busca, detalhes, ordenação, navegação, recompensas iniciais e Power Up implementados. Digital Energy e Species Codes ficam no perfil; cada captura concede 100 Digital Energy e 1 Code da espécie; o Power Up consome os recursos correspondentes ao level atual e aumenta 0,5 até 50. A tela de detalhes mantém as instâncias anterior e próxima montadas e usa deslocamento horizontal contínuo na navegação por carousel. O CP é derivado dos atributos-base, level e IVs em cada tela, sem ser armazenado no encontro ou na coleção; o level alimenta o arco de CP e a previsão do treinamento; decompor usa um controle flutuante de lixeira; o menu de ordenação permanece aberto ao selecionar opções; método e direção de ordenação são persistidos no perfil; as barras de rolagem internas ficam alinhadas à margem da tela.
 
 
 ### Nota sobre o padrão de CP

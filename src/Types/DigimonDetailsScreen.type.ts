@@ -19,6 +19,9 @@ export type DigimonDetailsScreenPageProps = {
   digimon: CapturedDigimon
   species?: DigimonSpecies
   idSuffix: string
+  digitalEnergy: number
+  speciesCodes: Record<string, number>
+  onTrain: () => void
 }
 
 export type DigimonDetailsScreenProps = {
@@ -28,9 +31,12 @@ export type DigimonDetailsScreenProps = {
   previousSpecies?: DigimonSpecies
   nextDigimon?: CapturedDigimon
   nextSpecies?: DigimonSpecies
+  digitalEnergy: number
+  speciesCodes: Record<string, number>
   onBack: () => void
   onDecompose: () => void
   onNavigate: (direction: DigimonDetailsScreenSwipeDirection) => void
+  onTrain: () => void
   canNavigatePrevious: boolean
   canNavigateNext: boolean
 }

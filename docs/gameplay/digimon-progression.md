@@ -30,6 +30,8 @@ Ainda precisam ser especificados:
 
 O nível do jogador e o nível de um Digimon são progressões distintas. O XP da conta não deve ser confundido com a experiência ou o fortalecimento de uma instância individual.
 
+O perfil local do jogador armazena o saldo global de **Digital Energy** e o inventário de **Species Codes**, separado por espécie. Perfis antigos são migrados na leitura com saldo zero e inventário vazio, preservando o nome e as preferências já salvas.
+
 ## 3. Nível individual do Digimon
 
 Cada Digimon capturado possui seu próprio nível.
@@ -44,14 +46,23 @@ Cada Digimon capturado possui seu próprio nível.
 
 O Power Up aumenta o nível individual de um Digimon em 0,5.
 
-O custo de doces do Pokémon GO será substituído por **Codes**. A captura também gera Codes, criando um ciclo entre explorar, capturar e fortalecer a coleção.
+O Power Up consome dois recursos em conjunto:
+- **Digital Energy:** recurso global compartilhado pelo jogador, equivalente funcional ao Stardust do Pokémon GO.
+- **Species Code:** Code específico da espécie do Digimon treinado, equivalente funcional aos doces.
 
-Ainda precisam ser definidos:
-- Quais categorias de Code são exigidas por cada Power Up.
-- Se o custo usa Codes de espécie, atributo, campo/família ou uma combinação.
-- Quantidades e escalonamento de custo por nível.
-- Se haverá algum recurso secundário além de Codes.
-- Como tratar Digimons Lucky/raros ou outras condições especiais, caso existam.
+Cada captura bem-sucedida concede **100 Digital Energy** e **1 Species Code** da espécie capturada. Os custos iniciais aumentam por faixas de nível:
+
+| Level atual | Digital Energy | Species Codes |
+| --- | ---: | ---: |
+| 1–10,5 | 100 | 1 |
+| 11–20,5 | 200 | 2 |
+| 21–30,5 | 300 | 3 |
+| 31–40,5 | 400 | 4 |
+| 41–49,5 | 500 | 5 |
+
+Esses valores são o balanceamento inicial do protótipo e podem ser ajustados após testes. O custo é calculado com base no level atual antes de cada aumento de 0,5. O treinamento não pode ultrapassar o level 50.
+
+Codes de atributo e de campo/família continuam definidos como categorias de recompensa possíveis, mas não fazem parte do custo inicial do Power Up.
 
 ## 4. Atributos, IVs, CP e HP
 
@@ -154,12 +165,13 @@ Os exemplos usam Dorumon com atributo Data e Agumon com atributo Vaccine. Os doi
 ### 5.3 Regras de concessão
 
 - O Code específico da espécie é sempre concedido exatamente uma vez por captura bem-sucedida.
+- Cada captura bem-sucedida também concede 100 Digital Energy ao perfil do jogador.
 - Cada categoria de atributo e de campo listada na configuração concede uma quantidade aleatória dentro do intervalo inclusivo definido.
 - Uma categoria não configurada para aquele Digimon não é concedida.
 - A regra de recompensa pertence ao domínio de captura/recompensas, não à tela de sucesso.
 - Os resultados devem ser calculados uma vez por captura e persistidos junto ao inventário; reabrir a tela de sucesso não pode gerar Codes adicionais.
 - A captura fracassada ou cancelada não concede Digimon nem Codes.
-- Os custos de Power Up poderão consumir uma ou mais categorias de Code; a combinação e os valores ainda serão definidos.
+- No balanceamento inicial, Power Up consome apenas Digital Energy e Species Code. Codes de atributo e de campo/família não são custos de treinamento.
 
 ### 5.4 Nomenclatura dos Codes
 
@@ -224,7 +236,7 @@ Referências oficiais do comportamento atual:
 | IVs | Gerados quando o token é criado, três valores uniformes de 0 a 15 | — |
 | Level inicial | Sorteado quando o token é criado, de 1 a 30 em passos de 0,5 | — |
 | XP do jogador | Modelo próximo ao Pokémon GO | Ações, valores, curva exata e limite |
-| Fortalecimento | Codes substituem doces | Categorias e quantidades por Power Up |
+| Power Up | 0,5 nível por ação; consome Digital Energy global + Species Codes | Balanceamento inicial de custo registrado na seção 3.1 |
 | Recompensa da captura | Digimon + Codes de espécie, atributo e campo/família | Configuração de recompensas para cada espécie/forma |
 | Hyper Training | Previsto, baseado no Pokémon GO | Item próprio ou NPC; requisitos e adaptação de elegibilidade/prazo |
 | Digivolução | CP deve refletir os atributos-base da forma resultante | Persistência de nível e IVs na mudança de forma |
@@ -236,8 +248,9 @@ A futura implementação deverá preservar os limites de domínio:
 - **Dados da espécie/forma:** atributos-base de Attack, Defense e Stamina.
 - **Instância capturada:** nível individual e IVs daquela instância.
 - **Progressão do jogador:** XP, nível da conta e limites/desbloqueios.
-- **Inventário de Codes:** quantidades por espécie, atributo e campo/família.
-- **Power Up:** validação de custo, consumo de Data e aumento de 0,5 nível.
+- **Perfil do jogador:** saldo global de Digital Energy e inventário de Species Codes por espécie.
+- **Inventário de Codes:** quantidades por espécie, atributo e campo/família; no treinamento inicial, só o Code da espécie é consumido.
+- **Power Up:** validação de custo, consumo de Digital Energy e Species Code e aumento de 0,5 nível.
 - **CP/HP:** helpers puros que calculam valores a partir dos atributos e CPM.
 - **Recompensas de captura:** regra de domínio separada da interface.
 - **Hyper Training:** sistema futuro separado do Power Up.
