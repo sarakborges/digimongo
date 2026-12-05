@@ -18,7 +18,8 @@ export function createRadiusPolygon(center: Coordinates, radius: number) {
       longitude +
       Math.atan2(
         Math.sin(bearing) * Math.sin(angularDistance) * Math.cos(latitude),
-        Math.cos(angularDistance) - Math.sin(latitude) * Math.sin(targetLatitude)
+        Math.cos(angularDistance) -
+          Math.sin(latitude) * Math.sin(targetLatitude)
       )
 
     coordinates.push([

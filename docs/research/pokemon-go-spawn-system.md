@@ -20,12 +20,12 @@ A recomendação para o Digimongo é reproduzir essa separação. Os Digimon dev
 
 É importante não tratar todos os raios como uma única distância.
 
-| Distância | Uso | Grau de confiança |
-| --- | --- | --- |
-| **50 m** | Referência comunitária para a área de células S2 de nível 20 que intersectam o círculo de Pokémon selvagens ao redor do jogador. | Pesquisa comunitária; não é um número publicado pela Niantic. |
-| **70 m** | Em uma entrevista de 2023, o diretor do jogo mencionou o “círculo grande” de 70 m ao explicar um bug no qual Pokémon desapareciam ao sair dele. | Declaração contextual de 2023; não deve ser tratada como raio atual universal de captura ou de consulta. |
-| **80 m** | Raio-base oficial de interação com PokéStops e Ginásios. | Confirmado pela Niantic. |
-| **630 m** | Distância comunitariamente observada para carregar/exibir células S2 de nível 16 com PokéStops e Ginásios no mapa. | Referência de engenharia reversa/comunidade, não especificação oficial. |
+| Distância | Uso                                                                                                                                             | Grau de confiança                                                                                        |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **50 m**  | Referência comunitária para a área de células S2 de nível 20 que intersectam o círculo de Pokémon selvagens ao redor do jogador.                | Pesquisa comunitária; não é um número publicado pela Niantic.                                            |
+| **70 m**  | Em uma entrevista de 2023, o diretor do jogo mencionou o “círculo grande” de 70 m ao explicar um bug no qual Pokémon desapareciam ao sair dele. | Declaração contextual de 2023; não deve ser tratada como raio atual universal de captura ou de consulta. |
+| **80 m**  | Raio-base oficial de interação com PokéStops e Ginásios.                                                                                        | Confirmado pela Niantic.                                                                                 |
+| **630 m** | Distância comunitariamente observada para carregar/exibir células S2 de nível 16 com PokéStops e Ginásios no mapa.                              | Referência de engenharia reversa/comunidade, não especificação oficial.                                  |
 
 ### Interpretação correta
 
@@ -59,17 +59,18 @@ Fontes: [Researching Pokémon GO Spawn Mechanics](https://pokemongohub.net/post/
 
 A comunidade identificou usos de diferentes níveis de células S2 no Pokémon GO. Para esta pesquisa, os níveis de maior interesse são:
 
-| Nível S2 | Uso observado |
-| --- | --- |
-| **L16** | Cobertura/consulta de elementos do mapa, como PokéStops e Ginásios. |
-| **L17** | Restrições de distribuição de PokéStops. |
-| **L20** | Localização de pontos de spawn de Pokémon. |
+| Nível S2 | Uso observado                                                       |
+| -------- | ------------------------------------------------------------------- |
+| **L16**  | Cobertura/consulta de elementos do mapa, como PokéStops e Ginásios. |
+| **L17**  | Restrições de distribuição de PokéStops.                            |
+| **L20**  | Localização de pontos de spawn de Pokémon.                          |
 
 O mapeamento comunitário associa os pontos de spawn ao centro de células S2 L20. Também descreve a área de Pokémon selvagens por meio das células L20 que intersectam o círculo de referência de 50 m.
 
 Isso é útil para entender como um jogo pode dividir o planeta em regiões pesquisáveis sem fazer uma busca global a cada movimento do jogador.
 
 **Não confundir:**
+
 - O nível da célula define a granularidade espacial.
 - O raio define uma área ao redor do jogador.
 - A cobertura de uma área por células pode incluir células que apenas intersectam o círculo, mesmo quando o centro da célula está fora dele.
@@ -106,16 +107,19 @@ Fonte: [How do I find specific Pokémon? — Pokémon GO Help Center](https://ni
 ### 7.1 Separar mundo, jogador e encontros
 
 **Mundo**
+
 - Base cartográfica do OpenStreetMap.
 - Dados de habitat/ambiente derivados de fontes geográficas.
 - Pontos de spawn persistentes, independentes dos jogadores.
 
 **Jogador**
+
 - Posição recebida pela Geolocation API.
 - Atualizações de posição tratadas com tolerância a ruído do GPS.
 - Consulta dos encontros próximos à posição atual.
 
 **Encontro**
+
 - ID do ponto de spawn.
 - Espécie de Digimon.
 - Coordenadas do encontro.
@@ -126,6 +130,7 @@ Fonte: [How do I find specific Pokémon? — Pokémon GO Help Center](https://ni
 ### 7.2 Modelo de dados conceitual
 
 `SpawnPoint`
+
 - `id`
 - `latitude`
 - `longitude`
@@ -134,6 +139,7 @@ Fonte: [How do I find specific Pokémon? — Pokémon GO Help Center](https://ni
 - `enabled`
 
 `SpawnInstance`
+
 - `id`
 - `spawnPointId`
 - `digimonId`
@@ -143,6 +149,7 @@ Fonte: [How do I find specific Pokémon? — Pokémon GO Help Center](https://ni
 - `status`
 
 `SpawnProfile`
+
 - pool de espécies possíveis
 - pesos/probabilidades
 - regras por habitat
@@ -173,14 +180,14 @@ Não carregar todos os pontos do mundo no navegador. Consultar somente a região
 
 Os valores abaixo são **decisões de produto para um protótipo**, não uma afirmação de que o Pokémon GO usa esses mesmos parâmetros.
 
-| Parâmetro | Ponto de partida | Observação |
-| --- | ---: | --- |
-| Raio de exibição/seleção de Digimon | 50 m | Inspirado na referência comunitária de 50 m; validar em testes. |
-| Raio de pré-busca | 150 m | Margem técnica para consultar encontros antes de entrarem na área visível. |
-| Histerese de saída | 55 m | Evita piscar quando o GPS oscila na borda de 50 m. É uma decisão nossa. |
-| Atualização mínima por deslocamento | 15 m | Evita pedir nova consulta a cada pequena oscilação de GPS. |
-| Duração inicial de um encontro | 30 min | Valor de protótipo configurável; não representa uma regra universal atual do Pokémon GO. |
-| Estado dos encontros | Compartilhado | Todos os jogadores consultam o mesmo estado global do encontro. |
+| Parâmetro                           | Ponto de partida | Observação                                                                               |
+| ----------------------------------- | ---------------: | ---------------------------------------------------------------------------------------- |
+| Raio de exibição/seleção de Digimon |             50 m | Inspirado na referência comunitária de 50 m; validar em testes.                          |
+| Raio de pré-busca                   |            150 m | Margem técnica para consultar encontros antes de entrarem na área visível.               |
+| Histerese de saída                  |             55 m | Evita piscar quando o GPS oscila na borda de 50 m. É uma decisão nossa.                  |
+| Atualização mínima por deslocamento |             15 m | Evita pedir nova consulta a cada pequena oscilação de GPS.                               |
+| Duração inicial de um encontro      |           30 min | Valor de protótipo configurável; não representa uma regra universal atual do Pokémon GO. |
+| Estado dos encontros                |    Compartilhado | Todos os jogadores consultam o mesmo estado global do encontro.                          |
 
 Os raios de exibição, pré-busca e histerese devem permanecer separados. **Pré-busca não significa que o jogador já pode interagir** com o Digimon.
 
@@ -222,7 +229,6 @@ Antes de implementar aparições:
 - [A Comprehensive Guide to S2 Cells and Pokémon GO — Pokémon GO Hub](https://pokemongohub.net/post/featured/comprehensive-guide-to-s2--cells-pokemon-go/) — usos comunitariamente observados das células S2.
 - [S2 cells and Pokémon GO — Pokémon GO Hub](https://pokemongohub.net/post/wiki/s2-cells-pokemon-go/) — níveis S2 e granularidade.
 - [Referência ilustrada de células e alcances — みんポケ](https://9db.jp/pokego/data/3362) — valores de 50 m e 630 m.
-
 
 ## 11. Protótipo front-end atual
 

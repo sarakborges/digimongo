@@ -1,12 +1,11 @@
 import type { FC } from 'react'
-import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
+import { Button } from '../../../../DesignSystem/Button'
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
 import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
-
-import { Button } from '../../../../DesignSystem/Button'
 
 import './CaptureSuccessScreen.style.css'
 
@@ -14,6 +13,7 @@ type CaptureSuccessScreenProps = {
   digimon: CapturedDigimon
   species: DigimonSpecies
   rewards: { digitalEnergy: number; speciesCode: number }
+  onViewDigimon: () => void
   onReturnToMap: () => void
 }
 
@@ -21,6 +21,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   digimon,
   species,
   rewards,
+  onViewDigimon,
   onReturnToMap
 }) => (
   <section
@@ -77,14 +78,24 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
         </div>
       )}
 
-      <Button
-        autoFocus
-        type="button"
-        className="capture-success-screen-button"
-        onClick={onReturnToMap}
-      >
-        {getTexts('UI_RETURN_TO_MAP')}
-      </Button>
+      <div className="capture-success-screen-actions">
+        <Button
+          autoFocus
+          type="button"
+          className="capture-success-screen-button"
+          onClick={onViewDigimon}
+        >
+          {getTexts('UI_VIEW_DIGIMON')}
+        </Button>
+        <Button
+          type="button"
+          variant="secondary"
+          className="capture-success-screen-button"
+          onClick={onReturnToMap}
+        >
+          {getTexts('UI_RETURN_TO_MAP')}
+        </Button>
+      </div>
     </div>
   </section>
 )

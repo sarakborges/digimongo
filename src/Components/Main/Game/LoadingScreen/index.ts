@@ -1,1 +1,1 @@
-export { LoadingScreen } from './LoadingScreen.component';
+export { LoadingScreen } from './LoadingScreen.component'

@@ -45,8 +45,7 @@
   height: 640px;
   overflow: hidden;
   background: transparent;
-  transform: translate(-50%, -50%)
-    scale(min(1, tan(atan2(100dvh, 640px))));
+  transform: translate(-50%, -50%) scale(min(1, tan(atan2(100dvh, 640px))));
   transform-origin: center;
   pointer-events: none;
 }
@@ -133,7 +132,9 @@
   font-size: clamp(18px, 5vw, 25px);
   font-weight: 550;
   line-height: 1;
-  text-shadow: 0 1px 4px color-mix(in srgb, var(--palette-navy) 88%, transparent), 0 0 10px color-mix(in srgb, var(--palette-navy) 48%, transparent);
+  text-shadow:
+    0 1px 4px color-mix(in srgb, var(--palette-navy) 88%, transparent),
+    0 0 10px color-mix(in srgb, var(--palette-navy) 48%, transparent);
   white-space: nowrap;
 }
 

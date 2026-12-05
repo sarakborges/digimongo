@@ -1,10 +1,10 @@
-import { useState, type AnimationEvent, type FC } from 'react'
-
-import { getTexts } from '../../../Helpers/Language'
+import { type AnimationEvent, type FC, useState } from 'react'
 
 import { IntroductionDialog } from './IntroductionDialog'
 import { PlayerNameModal } from './PlayerNameModal'
 import { WelcomeScreen } from './WelcomeScreen'
+
+import { getTexts } from '../../../Helpers/Language'
 
 import './Onboarding.style.css'
 

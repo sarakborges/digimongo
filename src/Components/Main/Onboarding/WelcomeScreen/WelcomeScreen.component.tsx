@@ -1,8 +1,8 @@
 import type { FC } from 'react'
 
-import { getTexts } from '../../../../Helpers/Language'
-
 import { Button } from '../../../../DesignSystem/Button'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './WelcomeScreen.style.css'
 
@@ -15,7 +15,9 @@ export const WelcomeScreen: FC<WelcomeScreenProps> = ({ onCreateAccount }) => (
     <div className="welcome-screen-atmosphere" aria-hidden="true" />
 
     <div className="welcome-screen-content">
-      <h1 className="welcome-screen-title">{getTexts('ONBOARDING_WELCOME_TITLE')}</h1>
+      <h1 className="welcome-screen-title">
+        {getTexts('ONBOARDING_WELCOME_TITLE')}
+      </h1>
 
       <Button
         type="button"

@@ -1,14 +1,13 @@
 import {
+  type PointerEvent as ReactPointerEvent,
   useEffect,
   useRef,
-  useState,
-  type PointerEvent as ReactPointerEvent
+  useState
 } from 'react'
 
 import type { DigimonCaptureSettings } from '../../../Types'
-
-import { getRandomBetween } from './getRandomBetween.helper'
 import { getMovementFrequency } from './getMovementFrequency.helper'
+import { getRandomBetween } from './getRandomBetween.helper'
 
 type CaptureStatus = 'active' | 'success' | 'failed'
 type CaptureFeedback = { id: number; type: 'success' | 'error' }
@@ -149,7 +148,9 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
           break
         case 'mixed': {
           const direction =
-            MIXED_DIRECTIONS[Math.floor(Math.random() * MIXED_DIRECTIONS.length)]
+            MIXED_DIRECTIONS[
+              Math.floor(Math.random() * MIXED_DIRECTIONS.length)
+            ]
 
           motion.velocityX = direction.x
           motion.velocityY = direction.y
@@ -169,8 +170,8 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     function updateMovementBounds() {
       const halfWidth = settings.hitboxWidth / 2
       const halfHeight = settings.hitboxHeight / 2
-      const arenaWidth = arena.clientWidth
-      const arenaHeight = arena.clientHeight
+      const arenaWidth = arenaRef.current?.clientWidth ?? 0
+      const arenaHeight = arenaRef.current?.clientHeight ?? 0
 
       motion.minimumX =
         arenaWidth >= settings.hitboxWidth ? halfWidth : arenaWidth / 2
@@ -318,8 +319,7 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
       motion.velocityX += (directionX - motion.velocityX) * steering
       motion.velocityY += (directionY - motion.velocityY) * steering
 
-      const velocityLength =
-        Math.hypot(motion.velocityX, motion.velocityY) || 1
+      const velocityLength = Math.hypot(motion.velocityX, motion.velocityY) || 1
 
       motion.velocityX /= velocityLength
       motion.velocityY /= velocityLength

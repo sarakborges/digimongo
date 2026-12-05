@@ -1,10 +1,8 @@
-import { useEffect, type MutableRefObject } from 'react'
-
-import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+import { type MutableRefObject, useEffect } from 'react'
 
 import type { Coordinates } from '../../../Types'
-
 import { createPointCollection } from '../../Geo'
+import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 
 type UsePlayerMapPositionProps = {
   position: Coordinates | null
@@ -25,9 +23,10 @@ export function usePlayerMapPosition({
     }
 
     const playerSource = map.getSource('player-position') as
-      | GeoJSONSource
-      | undefined
+      GeoJSONSource | undefined
 
-    playerSource?.setData(createPointCollection([{ id: 'player', ...position }]))
+    playerSource?.setData(
+      createPointCollection([{ id: 'player', ...position }])
+    )
   }, [mapReady, position, mapRef])
 }

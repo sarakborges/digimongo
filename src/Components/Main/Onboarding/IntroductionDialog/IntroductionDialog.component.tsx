@@ -1,8 +1,8 @@
 import type { FC } from 'react'
 
-import { getTexts } from '../../../../Helpers/Language'
-
 import { Button } from '../../../../DesignSystem/Button'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './IntroductionDialog.style.css'
 
@@ -10,7 +10,9 @@ type IntroductionDialogProps = {
   onContinue: () => void
 }
 
-export const IntroductionDialog: FC<IntroductionDialogProps> = ({ onContinue }) => (
+export const IntroductionDialog: FC<IntroductionDialogProps> = ({
+  onContinue
+}) => (
   <section className="introduction-dialog">
     <div className="introduction-dialog-environment" aria-hidden="true">
       <span className="introduction-dialog-signal introduction-dialog-signal-first" />
@@ -19,7 +21,9 @@ export const IntroductionDialog: FC<IntroductionDialogProps> = ({ onContinue }) 
     </div>
 
     <div className="introduction-dialog-panel">
-      <p className="introduction-dialog-text">{getTexts('ONBOARDING_DIALOG_STATUS')}</p>
+      <p className="introduction-dialog-text">
+        {getTexts('ONBOARDING_DIALOG_STATUS')}
+      </p>
 
       <Button
         type="button"

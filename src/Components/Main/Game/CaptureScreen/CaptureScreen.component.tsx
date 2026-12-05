@@ -1,13 +1,12 @@
-import { useEffect, useRef, useState, type FC } from 'react'
-import { FaPersonRunning } from 'react-icons/fa6'
+import { type FC, useEffect, useRef, useState } from 'react'
 
+import { Button } from '../../../../DesignSystem/Button'
 import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
+import { FaPersonRunning } from 'react-icons/fa6'
 
 import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
 import { useCaptureMinigame } from '../../../../Helpers/Systems/Capture'
-
-import { Button } from '../../../../DesignSystem/Button'
 
 import './CaptureScreen.style.css'
 
@@ -177,7 +176,9 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   return (
     <section
       className={`capture-screen capture-screen-${status}`}
-      aria-label={getTexts('GAME_CAPTURE_SCREEN_LABEL', { '{{NAME}}': encounter.name })}
+      aria-label={getTexts('GAME_CAPTURE_SCREEN_LABEL', {
+        '{{NAME}}': encounter.name
+      })}
     >
       <Button
         type="button"
@@ -192,7 +193,9 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       <header className="capture-screen-header">
         <div className="capture-screen-identity">
           <h1 className="capture-screen-name">{encounter.name}</h1>
-          <span className="game-cp">{getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}</span>
+          <span className="game-cp">
+            {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
+          </span>
         </div>
       </header>
 

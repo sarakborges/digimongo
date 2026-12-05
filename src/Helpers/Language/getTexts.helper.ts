@@ -2,8 +2,8 @@ import * as EnTexts from '../../GameData/Texts/En'
 
 import {
   DEFAULT_LANGUAGE,
-  TEXT_LOCALES,
-  type SupportedLanguage
+  type SupportedLanguage,
+  TEXT_LOCALES
 } from '../../Constants/Language.constants'
 
 const translations = {

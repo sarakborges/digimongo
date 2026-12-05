@@ -24,8 +24,7 @@ export function getDigimonTrainingCost(
   )
 
   return {
-    digitalEnergy:
-      DIGIMON_TRAINING_BASE_DIGITAL_ENERGY_COST * (levelTier + 1),
+    digitalEnergy: DIGIMON_TRAINING_BASE_DIGITAL_ENERGY_COST * (levelTier + 1),
     speciesCode: DIGIMON_TRAINING_BASE_SPECIES_CODE_COST * (levelTier + 1)
   }
 }

@@ -1,8 +1,8 @@
 import type { FC, TransitionEvent } from 'react'
 
-import { getTexts } from '../../../../Helpers/Language'
-
 import { Button } from '../../../../DesignSystem/Button'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './LoadingScreen.style.css'
 

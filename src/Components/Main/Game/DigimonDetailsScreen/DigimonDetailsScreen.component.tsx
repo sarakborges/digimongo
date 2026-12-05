@@ -6,32 +6,28 @@ import {
   useRef,
   useState
 } from 'react'
-import { FaArrowLeft, FaDragon, FaStar, FaTrashCan } from 'react-icons/fa6'
 
+import { Button } from '../../../../DesignSystem/Button'
 import type {
-  CapturedDigimon,
   DigimonAttribute,
   DigimonDetailsScreenCarouselState,
   DigimonDetailsScreenDragStart,
   DigimonDetailsScreenPageProps,
   DigimonDetailsScreenProps,
-  DigimonDetailsScreenSwipeDirection,
-  DigimonSpecies
+  DigimonDetailsScreenSwipeDirection
 } from '../../../../Types'
+import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
+import { FaArrowLeft, FaDragon, FaStar, FaTrashCan } from 'react-icons/fa6'
 
 import {
   getDigimonAppraisalStars,
   getDigimonCp
 } from '../../../../Helpers/Digimon'
 import {
+  type TextKey,
   getTextLocale,
-  getTexts,
-  type TextKey
+  getTexts
 } from '../../../../Helpers/Language'
-
-import { Button } from '../../../../DesignSystem/Button'
-
-import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
 
 import './DigimonDetailsScreen.style.css'
 
@@ -399,17 +395,12 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     const deltaX = event.clientX - dragStart.x
     const deltaY = event.clientY - dragStart.y
 
-    if (
-      Math.abs(deltaX) < 10 ||
-      Math.abs(deltaX) < Math.abs(deltaY) * 1.15
-    ) {
+    if (Math.abs(deltaX) < 10 || Math.abs(deltaX) < Math.abs(deltaY) * 1.15) {
       return
     }
 
-    const direction: DigimonDetailsScreenSwipeDirection =
-      deltaX < 0 ? 1 : -1
-    const canNavigate =
-      direction === 1 ? canNavigateNext : canNavigatePrevious
+    const direction: DigimonDetailsScreenSwipeDirection = deltaX < 0 ? 1 : -1
+    const canNavigate = direction === 1 ? canNavigateNext : canNavigatePrevious
 
     setCarouselState({
       offsetX: canNavigate ? deltaX : deltaX * 0.15,
@@ -429,12 +420,9 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     const deltaX = event.clientX - dragStart.x
     const deltaY = event.clientY - dragStart.y
     const isHorizontalSwipe =
-      Math.abs(deltaX) >= 70 &&
-      Math.abs(deltaX) >= Math.abs(deltaY) * 1.25
-    const direction: DigimonDetailsScreenSwipeDirection =
-      deltaX < 0 ? 1 : -1
-    const canNavigate =
-      direction === 1 ? canNavigateNext : canNavigatePrevious
+      Math.abs(deltaX) >= 70 && Math.abs(deltaX) >= Math.abs(deltaY) * 1.25
+    const direction: DigimonDetailsScreenSwipeDirection = deltaX < 0 ? 1 : -1
+    const canNavigate = direction === 1 ? canNavigateNext : canNavigatePrevious
 
     if (isHorizontalSwipe && canNavigate) {
       setCarouselState({

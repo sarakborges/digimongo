@@ -27,15 +27,15 @@ O Treinador ganha PE ao realizar atividades do jogo, como capturar Pokémon, vis
 A progressão foi reequilibrada em 15 de outubro de 2025. O limite passou de 50 para 80 e os requisitos de PE foram alterados. Os valores abaixo são **totais acumulados**, não o PE necessário apenas para sair do nível anterior.
 
 | Nível | PE total acumulado |
-| ---: | ---: |
-| 10 | 48.000 |
-| 20 | 258.000 |
-| 30 | 1.083.000 |
-| 40 | 3.953.000 |
-| 50 | 12.753.000 |
-| 60 | 34.353.000 |
-| 70 | 85.853.000 |
-| 80 | 203.353.000 |
+| ----: | -----------------: |
+|    10 |             48.000 |
+|    20 |            258.000 |
+|    30 |          1.083.000 |
+|    40 |          3.953.000 |
+|    50 |         12.753.000 |
+|    60 |         34.353.000 |
+|    70 |         85.853.000 |
+|    80 |        203.353.000 |
 
 Do nível 71 ao 80, acumular o PE exigido não é suficiente: também é necessário concluir tarefas específicas de Level-Up Research. O PE excedente continua sendo acumulado enquanto essas tarefas não são concluídas.
 
@@ -71,12 +71,12 @@ O nível do Treinador limita o nível máximo dos Pokémon que ele pode fortalec
 Exemplos:
 
 | Nível do Treinador | Nível máximo de Pokémon |
-| ---: | ---: |
-| 20 | 30 |
-| 31 | 41 |
-| 35 | 45 |
-| 39 | 49 |
-| 40 ou superior | 50 |
+| -----------------: | ----------------------: |
+|                 20 |                      30 |
+|                 31 |                      41 |
+|                 35 |                      45 |
+|                 39 |                      49 |
+|     40 ou superior |                      50 |
 
 A tabela considera o limite de fortalecimento normal, sem o bônus temporário de Melhor Companheiro.
 
@@ -96,7 +96,7 @@ O CP é calculado usando três atributos-base da espécie:
 - **Defense:** Defesa-base.
 - **Stamina:** Vigor-base, utilizado no cálculo de HP.
 
-Cada Pokémon também possui bônus individuais chamados **IVs** (*Individual Values*). Os IVs de Ataque, Defesa e Vigor são adicionados aos atributos-base correspondentes.
+Cada Pokémon também possui bônus individuais chamados **IVs** (_Individual Values_). Os IVs de Ataque, Defesa e Vigor são adicionados aos atributos-base correspondentes.
 
 A fórmula padrão é:
 
@@ -127,14 +127,14 @@ HP = max(
 
 ### 4.1 O que cada parte representa
 
-| Entrada | Significado |
-| --- | --- |
-| Atributos-base | Valores definidos pela espécie/forma do Pokémon. |
-| IVs | Bônus individuais de Ataque, Defesa e Vigor daquele exemplar. |
-| Nível | Nível individual atual do Pokémon, incluindo meio-níveis. |
-| CPM | *Combat Power Multiplier*, multiplicador associado ao nível individual. |
-| floor | Arredondamento para baixo. |
-| max(10, ...) | Garante o CP e HP mínimos de 10. |
+| Entrada        | Significado                                                             |
+| -------------- | ----------------------------------------------------------------------- |
+| Atributos-base | Valores definidos pela espécie/forma do Pokémon.                        |
+| IVs            | Bônus individuais de Ataque, Defesa e Vigor daquele exemplar.           |
+| Nível          | Nível individual atual do Pokémon, incluindo meio-níveis.               |
+| CPM            | _Combat Power Multiplier_, multiplicador associado ao nível individual. |
+| floor          | Arredondamento para baixo.                                              |
+| max(10, ...)   | Garante o CP e HP mínimos de 10.                                        |
 
 Os valores de CPM são dados internos do jogo, extraídos do Game Master e publicados por ferramentas comunitárias. Eles não são uma constante única: cada nível tem seu próprio multiplicador. Para um meio-nível, a ferramenta de referência calcula o CPM pela raiz quadrada da média dos quadrados dos CPMs dos dois níveis inteiros adjacentes: `sqrt((CPM(n)^2 + CPM(n+1)^2) / 2)`. Uma implementação deve usar uma tabela de CPM versionada ou essa regra aplicada aos valores corretos do Game Master, não uma progressão linear inventada.
 

@@ -144,6 +144,7 @@ O CP deve permanecer legível e visualmente associado ao nome da instância. A i
 Mostrar o atributo da espécie/variante, não os tipos/taxonomia do Digimon.
 
 Atributos previstos:
+
 - `Data`
 - `Vaccine`
 - `Virus`
@@ -162,11 +163,11 @@ Uma variante com atributo próprio deve apontar para a definição correspondent
 
 Exibir três valores diretamente na seção `STATS` da tela de detalhes. O level permanece como dado individual e determina o preenchimento do arco de CP, mas não deve ser exibido numericamente nesta tela:
 
-| Indicador | Campo | Escala |
-| --- | --- | --- |
-| ATTACK | `ivs.attack` | 0–15 |
-| DEFENSE | `ivs.defense` | 0–15 |
-| STAMINA | `ivs.stamina` | 0–15 |
+| Indicador | Campo         | Escala |
+| --------- | ------------- | ------ |
+| ATTACK    | `ivs.attack`  | 0–15   |
+| DEFENSE   | `ivs.defense` | 0–15   |
+| STAMINA   | `ivs.stamina` | 0–15   |
 
 - Mostrar o valor numérico e uma barra visual de 0 a 15 para cada atributo.
 - Os três IVs aparecem juntos, sem exigir taps adicionais.
@@ -180,6 +181,7 @@ Exibir três valores diretamente na seção `STATS` da tela de detalhes. O level
 Não inventar informações só para preencher espaços da tela de Pokémon GO.
 
 Na implementação atual, não exibir:
+
 - HP, enquanto não existir cálculo de HP integrado aos dados da instância.
 - Peso, altura e gênero, porque esses dados não existem no contrato atual.
 - Habilidades, favorito, digivolução ou transferência como ações funcionais.
@@ -267,6 +269,7 @@ Não mover regras de domínio para CSS ou componentes visuais. Não instalar bib
 ## 10. Escopo e exclusões
 
 Incluído:
+
 - Botão centralizado de menu no rodapé.
 - Menu com a única opção `DIGIMONS`.
 - Coleção persistida existente, apresentada em grade e com pesquisa.
@@ -277,6 +280,7 @@ Incluído:
 - Recompensas iniciais de captura e migração compatível do perfil local.
 
 Não incluído:
+
 - XP e progressão de nível do jogador.
 - HP e Hyper Training.
 - Geração manual ou reroll de IVs depois que o token já foi criado.
@@ -331,7 +335,6 @@ Não incluído:
 ## 12. Estado de implementação
 
 **Estado atual:** coleção, busca, detalhes, ordenação, navegação, recompensas iniciais e Power Up implementados. Digital Energy e Species Codes ficam no perfil; cada captura concede 100 Digital Energy e 1 Code da espécie; o Power Up consome os recursos correspondentes ao level atual e aumenta 0,5 até 50. A tela de detalhes mantém as instâncias anterior e próxima montadas e usa deslocamento horizontal contínuo na navegação por carousel. O CP é derivado dos atributos-base, level e IVs em cada tela, sem ser armazenado no encontro ou na coleção; o level alimenta o arco de CP e a previsão do treinamento; decompor usa um controle flutuante de lixeira; o menu de ordenação permanece aberto ao selecionar opções; método e direção de ordenação são persistidos no perfil; as barras de rolagem internas ficam alinhadas à margem da tela.
-
 
 ### Nota sobre o padrão de CP
 

@@ -1,8 +1,8 @@
 import {
-  useRef,
-  useState,
   type FC,
-  type PointerEvent as ReactPointerEvent
+  type PointerEvent as ReactPointerEvent,
+  useRef,
+  useState
 } from 'react'
 
 import { getTexts } from '../../../../Helpers/Language'

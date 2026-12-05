@@ -9,7 +9,9 @@
   border: 0;
   border-radius: 50%;
   background: color-mix(in srgb, var(--palette-navy) 78%, transparent);
-  box-shadow: 0 5px 16px color-mix(in srgb, var(--palette-navy) 28%, transparent), 0 0 18px color-mix(in srgb, var(--palette-cyan) 10%, transparent);
+  box-shadow:
+    0 5px 16px color-mix(in srgb, var(--palette-navy) 28%, transparent),
+    0 0 18px color-mix(in srgb, var(--palette-cyan) 10%, transparent);
   touch-action: none;
   user-select: none;
   cursor: grab;
@@ -32,7 +34,9 @@
 }
 
 .joystick-active {
-  box-shadow: 0 5px 16px color-mix(in srgb, var(--palette-navy) 28%, transparent), 0 0 18px color-mix(in srgb, var(--palette-yellow) 18%, transparent);
+  box-shadow:
+    0 5px 16px color-mix(in srgb, var(--palette-navy) 28%, transparent),
+    0 0 18px color-mix(in srgb, var(--palette-yellow) 18%, transparent);
   cursor: grabbing;
 }
 

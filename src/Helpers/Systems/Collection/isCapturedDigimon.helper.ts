@@ -1,5 +1,4 @@
 import type { CapturedDigimon } from '../../../Types'
-
 import { isDigimonAttack } from './isDigimonAttack.helper'
 import { isDigimonIVs } from './isDigimonIVs.helper'
 

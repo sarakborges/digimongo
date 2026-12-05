@@ -1,4 +1,13 @@
-import { useEffect, useMemo, useRef, useState, type FC } from 'react'
+import { type FC, useEffect, useMemo, useRef, useState } from 'react'
+
+import { Button } from '../../../../DesignSystem/Button'
+import type {
+  CapturedDigimon,
+  DigimonCollectionSort,
+  DigimonCollectionSortDirection,
+  DigimonCollectionSortMethod,
+  DigimonSpecies
+} from '../../../../Types'
 import {
   FaArrowDownAZ,
   FaArrowLeft,
@@ -9,18 +18,8 @@ import {
   FaXmark
 } from 'react-icons/fa6'
 
-import type {
-  CapturedDigimon,
-  DigimonCollectionSort,
-  DigimonCollectionSortDirection,
-  DigimonCollectionSortMethod,
-  DigimonSpecies
-} from '../../../../Types'
-
 import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-
-import { Button } from '../../../../DesignSystem/Button'
 
 import './DigimonCollectionScreen.style.css'
 
@@ -98,7 +97,9 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   }, [sortMenuOpen])
 
   const visibleDigimons = useMemo(() => {
-    const normalizedSearch = searchTerm.trim().toLocaleLowerCase(getTextLocale())
+    const normalizedSearch = searchTerm
+      .trim()
+      .toLocaleLowerCase(getTextLocale())
 
     return collection
       .filter((digimon) => {
@@ -106,12 +107,15 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           return true
         }
 
-        const speciesName =
-          speciesById[digimon.speciesId]?.name ?? digimon.name
+        const speciesName = speciesById[digimon.speciesId]?.name ?? digimon.name
 
         return (
-          digimon.name.toLocaleLowerCase(getTextLocale()).includes(normalizedSearch) ||
-          speciesName.toLocaleLowerCase(getTextLocale()).includes(normalizedSearch)
+          digimon.name
+            .toLocaleLowerCase(getTextLocale())
+            .includes(normalizedSearch) ||
+          speciesName
+            .toLocaleLowerCase(getTextLocale())
+            .includes(normalizedSearch)
         )
       })
       .sort((left, right) => {
@@ -240,10 +244,9 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                   className="digimon-collection-entry"
                   aria-label={
                     cp === null
-                      ? getTexts(
-                          'GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL',
-                          { '{{NAME}}': digimon.name }
-                        )
+                      ? getTexts('GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL', {
+                          '{{NAME}}': digimon.name
+                        })
                       : getTexts('GAME_COLLECTION_ENTRY_CP_LABEL', {
                           '{{NAME}}': digimon.name,
                           '{{CP}}': String(cp)

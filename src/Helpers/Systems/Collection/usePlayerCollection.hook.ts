@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState } from 'react'
 
 import type { CapturedDigimon, DigimonEncounter } from '../../../Types'
-
 import { readPlayerCollection } from './readPlayerCollection.helper'
 import { writePlayerCollection } from './writePlayerCollection.helper'
 
@@ -11,9 +10,8 @@ type AddDigimonResult = {
 }
 
 export function usePlayerCollection() {
-  const [collection, setCollection] = useState<CapturedDigimon[]>(
-    readPlayerCollection
-  )
+  const [collection, setCollection] =
+    useState<CapturedDigimon[]>(readPlayerCollection)
   const collectionRef = useRef(collection)
 
   const addDigimon = useCallback(

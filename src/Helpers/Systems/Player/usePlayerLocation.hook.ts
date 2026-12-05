@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
 import type { Coordinates } from '../../../Types'
-
 import { getTexts } from '../../Language'
 
 export function usePlayerLocation(enabled = true) {
@@ -42,7 +41,9 @@ export function usePlayerLocation(enabled = true) {
           3: getTexts('GAME_LOCATION_TIMEOUT_ERROR')
         }
 
-        setError(messages[geoError.code] ?? getTexts('GAME_LOCATION_GENERIC_ERROR'))
+        setError(
+          messages[geoError.code] ?? getTexts('GAME_LOCATION_GENERIC_ERROR')
+        )
       },
       {
         enableHighAccuracy: true,

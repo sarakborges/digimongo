@@ -1,7 +1,8 @@
 import type { FC } from 'react'
-import { FaArrowUp, FaBolt, FaMicrochip } from 'react-icons/fa6'
 
+import { Button } from '../../../../DesignSystem/Button'
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import { FaArrowUp, FaBolt, FaMicrochip } from 'react-icons/fa6'
 
 import { DIGIMON_TRAINING_LEVEL_STEP } from '../../../../Constants/Progression.constants'
 
@@ -10,8 +11,6 @@ import {
   getDigimonTrainingCost
 } from '../../../../Helpers/Digimon'
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-
-import { Button } from '../../../../DesignSystem/Button'
 
 import './DigimonTrainingPanel.style.css'
 
@@ -31,10 +30,7 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
   onTrain
 }) => {
   const currentLevel = digimon.level ?? 1
-  const nextLevel = Math.min(
-    currentLevel + DIGIMON_TRAINING_LEVEL_STEP,
-    50
-  )
+  const nextLevel = Math.min(currentLevel + DIGIMON_TRAINING_LEVEL_STEP, 50)
   const trainingCost = getDigimonTrainingCost(currentLevel)
   const speciesName = species?.name ?? digimon.name
   const currentCp = getDigimonCp(species, digimon)
@@ -128,7 +124,7 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
         <strong>
           {currentCp ?? '—'}
           <span aria-hidden="true">→</span>
-          {trainingCost === null ? '—' : nextCp ?? '—'}
+          {trainingCost === null ? '—' : (nextCp ?? '—')}
         </strong>
       </div>
 
