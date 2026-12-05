@@ -11,6 +11,7 @@ import { LoadingScreen } from './LoadingScreen'
 import { MainMenuButton } from './MainMenuButton'
 import { MainMenuScreen } from './MainMenuScreen'
 import { MapAttribution } from './MapAttribution'
+import { PlayerProfileButton } from './PlayerProfileButton'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import {
@@ -221,9 +222,6 @@ export function Game() {
   const selectedSpecies = selectedEncounter
     ? DIGIMON_SPECIES[selectedEncounter.speciesId]
     : null
-  const capturedSpecies = lastCapturedDigimon
-    ? DIGIMON_SPECIES[lastCapturedDigimon.speciesId]
-    : null
   const selectedCapturedDigimon = selectedCapturedDigimonId
     ? collection.find((digimon) => digimon.id === selectedCapturedDigimonId)
     : undefined
@@ -353,6 +351,13 @@ export function Game() {
 
               {isMapActive && <MainMenuButton onClick={handleOpenMenu} />}
 
+              {isMapActive && profile && (
+                <PlayerProfileButton
+                  name={profile.name}
+                  experience={profile.experience}
+                />
+              )}
+
               {selectedEncounter && selectedSpecies && (
                 <CaptureScreen
                   encounter={selectedEncounter}
@@ -363,10 +368,9 @@ export function Game() {
                 />
               )}
 
-              {lastCapturedDigimon && capturedSpecies && (
+              {lastCapturedDigimon && (
                 <CaptureSuccessScreen
                   digimon={lastCapturedDigimon}
-                  species={capturedSpecies}
                   rewards={lastCaptureRewards}
                   onViewDigimon={handleViewCapturedDigimon}
                   onReturnToMap={handleSuccessReturn}
