@@ -59,64 +59,6 @@
   animation: capture-success-enter 320ms ease-out both;
 }
 
-.capture-success-screen-visual {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(58vw, 220px);
-  aspect-ratio: 1;
-  margin-block: 8px;
-  border: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(
-      circle,
-      color-mix(in srgb, var(--palette-blue) 22%, transparent),
-      transparent 68%
-    ),
-    color-mix(in srgb, var(--palette-navy) 34%, transparent);
-  box-shadow:
-    0 0 36px color-mix(in srgb, var(--palette-blue) 18%, transparent),
-    inset 0 0 32px color-mix(in srgb, var(--palette-cyan) 8%, transparent);
-}
-
-.capture-success-screen-visual::before,
-.capture-success-screen-visual::after {
-  position: absolute;
-  inset: 12%;
-  border: 1px solid color-mix(in srgb, var(--palette-cyan) 18%, transparent);
-  border-radius: 50%;
-  content: '';
-  pointer-events: none;
-}
-
-.capture-success-screen-visual::after {
-  inset: -8%;
-  border-color: color-mix(in srgb, var(--palette-yellow) 14%, transparent);
-}
-
-.capture-success-screen-orbit {
-  position: absolute;
-  inset: -16%;
-  border: 1px dashed color-mix(in srgb, var(--palette-cyan) 18%, transparent);
-  border-radius: 50%;
-  animation: capture-success-orbit 18s linear infinite;
-  pointer-events: none;
-}
-
-.capture-success-screen-visual img {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 76%;
-  height: 76%;
-  object-fit: contain;
-  filter: drop-shadow(
-    0 0 18px color-mix(in srgb, var(--palette-cyan) 48%, transparent)
-  );
-  user-select: none;
-}
-
 .capture-success-screen-result {
   margin: 0;
   color: var(--palette-yellow);
@@ -134,25 +76,6 @@
   font-weight: 850;
   line-height: 1;
   text-shadow: 0 0 18px color-mix(in srgb, var(--palette-cyan) 24%, transparent);
-}
-
-.capture-success-screen-cp {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  margin: 0;
-  color: var(--palette-white);
-  text-shadow:
-    0 1px 4px color-mix(in srgb, var(--palette-navy) 88%, transparent),
-    0 0 10px color-mix(in srgb, var(--palette-navy) 48%, transparent);
-  font-size: 22px;
-  font-weight: 850;
-}
-
-.capture-success-screen-cp span {
-  color: var(--palette-white);
-  font-size: inherit;
-  letter-spacing: 0.08em;
 }
 
 .capture-success-screen-actions {
@@ -178,12 +101,6 @@
   }
 }
 
-@keyframes capture-success-orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @keyframes capture-success-enter-reduced {
   from {
     opacity: 0;
@@ -198,10 +115,6 @@
   .capture-success-screen-content {
     animation-name: capture-success-enter-reduced;
     animation-duration: 350ms;
-  }
-
-  .capture-success-screen-orbit {
-    animation: none;
   }
 }
 

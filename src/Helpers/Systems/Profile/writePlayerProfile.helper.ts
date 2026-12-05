@@ -9,6 +9,10 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     throw new Error('A player name is required.')
   }
 
+  if (!Number.isSafeInteger(profile.experience) || profile.experience < 0) {
+    throw new Error('Experience must be a non-negative integer.')
+  }
+
   if (
     !Number.isSafeInteger(profile.digitalEnergy) ||
     profile.digitalEnergy < 0

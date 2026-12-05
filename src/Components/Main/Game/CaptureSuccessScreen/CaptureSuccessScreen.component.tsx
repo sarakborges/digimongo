@@ -4,7 +4,6 @@ import { Button } from '../../../../DesignSystem/Button'
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
-import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './CaptureSuccessScreen.style.css'
@@ -31,11 +30,6 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
     aria-labelledby="capture-success-screen-title"
   >
     <div className="capture-success-screen-content">
-      <div className="capture-success-screen-visual">
-        <div className="capture-success-screen-orbit" aria-hidden="true" />
-        <img src={species.image} alt={species.name} draggable={false} />
-      </div>
-
       <p className="capture-success-screen-result">
         {getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
       </p>
@@ -46,11 +40,6 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
       >
         {digimon.name}
       </h1>
-
-      <p className="game-cp capture-success-screen-cp">
-        <span>{getTexts('DIGIMON_CP_LABEL')}</span>
-        {getDigimonCp(species, digimon) ?? '—'}
-      </p>
 
       {(rewards.digitalEnergy > 0 || rewards.speciesCode > 0) && (
         <div

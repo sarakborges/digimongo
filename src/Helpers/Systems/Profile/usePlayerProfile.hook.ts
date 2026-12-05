@@ -8,6 +8,8 @@ import type {
 import { readPlayerProfile } from './readPlayerProfile.helper'
 import { writePlayerProfile } from './writePlayerProfile.helper'
 
+import { PLAYER_XP_PER_CAPTURE } from '../../../Constants/PlayerProgression.constants'
+
 export function usePlayerProfile() {
   const [profile, setProfile] = useState<PlayerProfile | null>(
     readPlayerProfile
@@ -16,6 +18,7 @@ export function usePlayerProfile() {
   function saveProfile(name: string) {
     const savedProfile = writePlayerProfile({
       name,
+      experience: 0,
       digitalEnergy: 0,
       speciesCodes: {}
     })
@@ -54,6 +57,7 @@ export function usePlayerProfile() {
     try {
       const savedProfile = writePlayerProfile({
         ...profile,
+        experience: profile.experience + PLAYER_XP_PER_CAPTURE,
         digitalEnergy: profile.digitalEnergy + digitalEnergyReward,
         speciesCodes: {
           ...profile.speciesCodes,

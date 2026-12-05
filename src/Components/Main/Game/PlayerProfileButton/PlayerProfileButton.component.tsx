@@ -1,0 +1,52 @@
+import type { FC } from 'react'
+
+import { FaUser } from 'react-icons/fa6'
+
+import { getTexts } from '../../../../Helpers/Language'
+import { getPlayerExperienceProgress } from '../../../../Helpers/Progression/getPlayerExperienceProgress.helper'
+
+import './PlayerProfileButton.style.css'
+
+type PlayerProfileButtonProps = {
+  name: string
+  experience: number
+}
+
+export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
+  name,
+  experience
+}) => {
+  const progress = getPlayerExperienceProgress(experience)
+
+  return (
+    <section
+      className="player-profile-button"
+      aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+    >
+      <button
+        className="player-profile-button-avatar"
+        type="button"
+        aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+        title={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+      >
+        <FaUser aria-hidden="true" />
+      </button>
+      <span className="player-profile-button-level">
+        {getTexts('GAME_PLAYER_LEVEL', {
+          '{{LEVEL}}': String(progress.level)
+        })}
+      </span>
+      <div
+        className="player-profile-button-progress"
+        role="progressbar"
+        aria-label={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
+        aria-valuemin={0}
+        aria-valuemax={progress.nextLevelXp || 1}
+        aria-valuenow={progress.currentLevelXp}
+      >
+        <span style={{ transform: `scaleX(${progress.progress})` }} />
+      </div>
+      <span className="player-profile-button-name">{name}</span>
+    </section>
+  )
+}

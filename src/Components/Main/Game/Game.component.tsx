@@ -11,6 +11,7 @@ import { LoadingScreen } from './LoadingScreen'
 import { MainMenuButton } from './MainMenuButton'
 import { MainMenuScreen } from './MainMenuScreen'
 import { MapAttribution } from './MapAttribution'
+import { PlayerProfileButton } from './PlayerProfileButton'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import {
@@ -352,6 +353,13 @@ export function Game() {
               )}
 
               {isMapActive && <MainMenuButton onClick={handleOpenMenu} />}
+
+              {isMapActive && profile && (
+                <PlayerProfileButton
+                  name={profile.name}
+                  experience={profile.experience}
+                />
+              )}
 
               {selectedEncounter && selectedSpecies && (
                 <CaptureScreen

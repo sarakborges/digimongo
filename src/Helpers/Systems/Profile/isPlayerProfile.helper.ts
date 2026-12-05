@@ -2,9 +2,9 @@ import type { PlayerProfile } from '../../../Types'
 
 type StoredPlayerProfile = Omit<
   PlayerProfile,
-  'digitalEnergy' | 'speciesCodes'
+  'experience' | 'digitalEnergy' | 'speciesCodes'
 > &
-  Partial<Pick<PlayerProfile, 'digitalEnergy' | 'speciesCodes'>>
+  Partial<Pick<PlayerProfile, 'experience' | 'digitalEnergy' | 'speciesCodes'>>
 
 function isSpeciesCodes(value: unknown): value is Record<string, number> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
@@ -26,6 +26,16 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   }
 
   if (typeof value.name !== 'string' || value.name.trim().length === 0) {
+    return false
+  }
+
+  if (
+    'experience' in value &&
+    value.experience !== undefined &&
+    (typeof value.experience !== 'number' ||
+      !Number.isSafeInteger(value.experience) ||
+      value.experience < 0)
+  ) {
     return false
   }
 

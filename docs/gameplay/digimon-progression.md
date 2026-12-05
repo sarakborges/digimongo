@@ -22,12 +22,13 @@ O jogador progride acumulando XP em atividades do jogo, seguindo de perto a estr
 
 A intenção é preservar o modelo conhecido de XP e níveis, adaptando apenas o que for necessário às atividades próprias do Digimongo. Não há motivo definido para criar uma curva completamente diferente.
 
-Ainda precisam ser especificados:
+Implementação inicial:
 
-- Quais ações do Digimongo concedem XP e quanto cada uma concede.
-- Se os requisitos de XP por nível serão copiados exatamente ou ajustados.
-- O limite de nível do jogador e as recompensas/desbloqueios associados.
-- Se existirão tarefas adicionais para determinados níveis.
+- O limite do jogador acompanha o limite atual do Pokémon GO: nível 80.
+- Os requisitos cumulativos de XP por nível seguem a curva reequilibrada em outubro de 2025.
+- Cada captura bem-sucedida concede 100 XP, além das recompensas de recursos.
+- O XP excedente é mantido ao subir de nível; o nível e a barra são derivados do XP total.
+- As tarefas especiais de progressão dos níveis 71–80 do Pokémon GO não são reproduzidas nesta primeira versão.
 
 O nível do jogador e o nível de um Digimon são progressões distintas. O XP da conta não deve ser confundido com a experiência ou o fortalecimento de uma instância individual.
 
@@ -263,4 +264,4 @@ A futura implementação deverá preservar os limites de domínio:
 
 Componentes de interface não devem conter fórmulas, tabelas de CPM, tabelas de custo ou regras de recompensa.
 
-**Estado atual:** level inicial e IVs aleatórios são gerados uma vez ao criar cada token no mapa; o CP é calculado a partir dos atributos-base, IVs e CPM do level sempre que é exibido. A captura persiste level e IVs na coleção e concede 100 Digital Energy e 1 Species Code ao perfil do jogador. Power Up consome os dois recursos e aumenta 0,5 nível até o máximo 50. XP do jogador, HP exibido e Hyper Training continuam fora desta implementação.
+**Estado atual:** level inicial e IVs aleatórios são gerados uma vez ao criar cada token no mapa; o CP é calculado a partir dos atributos-base, IVs e CPM do level sempre que é exibido. A captura persiste level e IVs na coleção e concede 100 Digital Energy, 1 Species Code e 100 XP ao perfil do jogador. O perfil exibe nível e progresso de XP no mapa. Power Up consome os dois recursos e aumenta 0,5 nível até o máximo 50. HP exibido e Hyper Training continuam fora desta implementação.
