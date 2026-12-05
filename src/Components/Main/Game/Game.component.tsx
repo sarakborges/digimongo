@@ -11,12 +11,18 @@ import { useSpawnTokens } from '../../../Helpers/Systems/Spawns'
 
 import { CaptureScreen } from './CaptureScreen'
 import { CaptureSuccessScreen } from './CaptureSuccessScreen'
+import { DigimonCollectionScreen } from './DigimonCollectionScreen'
+import { DigimonDetailsScreen } from './DigimonDetailsScreen'
 import { Joystick } from './Joystick'
 import { LoadingScreen } from './LoadingScreen'
+import { MainMenuButton } from './MainMenuButton'
+import { MainMenuScreen } from './MainMenuScreen'
 import { MapAttribution } from './MapAttribution'
 import { Onboarding } from '../Onboarding'
 
 import './Game.style.css'
+
+type GameScreen = 'map' | 'menu' | 'collection' | 'details'
 
 export function Game() {
   const tokensRef = useRef<DigimonEncounter[]>([])
@@ -27,13 +33,17 @@ export function Game() {
     useState<DigimonEncounter | null>(null)
   const [lastCapturedDigimon, setLastCapturedDigimon] =
     useState<CapturedDigimon | null>(null)
+  const [selectedCapturedDigimonId, setSelectedCapturedDigimonId] = useState<
+    string | null
+  >(null)
+  const [activeGameScreen, setActiveGameScreen] = useState<GameScreen>('map')
   const [captureTransitionVisible, setCaptureTransitionVisible] =
     useState(false)
   const [screenTransitionVisible, setScreenTransitionVisible] =
     useState(false)
 
   const { profile, saveProfile } = usePlayerProfile()
-  const { addDigimon } = usePlayerCollection()
+  const { collection, addDigimon } = usePlayerCollection()
   const { position, setPosition, positionRef, error, retryLocation } =
     usePlayerLocation(profile !== null)
 
@@ -108,6 +118,36 @@ export function Game() {
 
   const handleSuccessReturn = useCallback(() => {
     setLastCapturedDigimon(null)
+    setActiveGameScreen('map')
+    setScreenTransitionVisible(true)
+  }, [])
+
+  const handleOpenMenu = useCallback(() => {
+    setActiveGameScreen('menu')
+    setScreenTransitionVisible(true)
+  }, [])
+
+  const handleCloseMenu = useCallback(() => {
+    setActiveGameScreen('map')
+    setScreenTransitionVisible(true)
+  }, [])
+
+  const handleOpenCollection = useCallback(() => {
+    setActiveGameScreen('collection')
+    setScreenTransitionVisible(true)
+  }, [])
+
+  const handleOpenDigimonDetails = useCallback(
+    (digimon: CapturedDigimon) => {
+      setSelectedCapturedDigimonId(digimon.id)
+      setActiveGameScreen('details')
+      setScreenTransitionVisible(true)
+    },
+    []
+  )
+
+  const handleBackToCollection = useCallback(() => {
+    setActiveGameScreen('collection')
     setScreenTransitionVisible(true)
   }, [])
 
@@ -117,6 +157,12 @@ export function Game() {
   const capturedSpecies = lastCapturedDigimon
     ? DIGIMON_SPECIES[lastCapturedDigimon.speciesId]
     : null
+  const selectedCapturedDigimon = selectedCapturedDigimonId
+    ? collection.find((digimon) => digimon.id === selectedCapturedDigimonId)
+    : undefined
+  const selectedCapturedSpecies = selectedCapturedDigimon
+    ? DIGIMON_SPECIES[selectedCapturedDigimon.speciesId]
+    : undefined
 
   return (
     <main className="game">
@@ -134,7 +180,7 @@ export function Game() {
             <Onboarding onProfileCreated={saveProfile} />
           ) : (
             <>
-              {mapReady && !selectedEncounter && !lastCapturedDigimon && (
+              {mapReady && activeGameScreen === 'map' && !selectedEncounter && !lastCapturedDigimon && (
                 <Joystick
                   onInputChange={(input) => {
                     joystickInputRef.current = input
@@ -153,6 +199,14 @@ export function Game() {
                 />
               )}
 
+              {mapReady &&
+                loadingFinished &&
+                activeGameScreen === 'map' &&
+                !selectedEncounter &&
+                !lastCapturedDigimon && (
+                  <MainMenuButton onClick={handleOpenMenu} />
+                )}
+
               {selectedEncounter && selectedSpecies && (
                 <CaptureScreen
                   encounter={selectedEncounter}
@@ -167,6 +221,32 @@ export function Game() {
                   digimon={lastCapturedDigimon}
                   species={capturedSpecies}
                   onReturnToMap={handleSuccessReturn}
+                />
+              )}
+
+              {activeGameScreen === 'menu' && (
+                <MainMenuScreen
+                  onClose={handleCloseMenu}
+                  onOpenDigimons={handleOpenCollection}
+                />
+              )}
+
+              {(activeGameScreen === 'collection' ||
+                activeGameScreen === 'details') && (
+                <DigimonCollectionScreen
+                  collection={collection}
+                  speciesById={DIGIMON_SPECIES}
+                  hidden={activeGameScreen === 'details'}
+                  onBack={handleCloseMenu}
+                  onSelect={handleOpenDigimonDetails}
+                />
+              )}
+
+              {activeGameScreen === 'details' && selectedCapturedDigimon && (
+                <DigimonDetailsScreen
+                  digimon={selectedCapturedDigimon}
+                  species={selectedCapturedSpecies}
+                  onBack={handleBackToCollection}
                 />
               )}
 
