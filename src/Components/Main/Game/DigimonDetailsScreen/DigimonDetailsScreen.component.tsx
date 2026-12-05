@@ -272,10 +272,10 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         >
           <div className="digimon-details-screen-attack-list">
             <div className="digimon-details-screen-attack-header" role="row">
-              <span role="columnheader">{getTexts('DIGIMON_ATTACK_COLUMN_ATTACK')}</span>
-              <span role="columnheader">{getTexts('DIGIMON_ATTACK_COLUMN_ELEMENT')}</span>
-              <span role="columnheader">{getTexts('DIGIMON_ATTACK_COLUMN_DAMAGE')}</span>
-              <span role="columnheader">{getTexts('DIGIMON_ATTACK_COLUMN_COOLDOWN')}</span>
+              <span className="digimon-details-screen-card-title" role="columnheader">{getTexts('DIGIMON_ATTACK_COLUMN_ATTACK')}</span>
+              <span className="digimon-details-screen-card-title" role="columnheader">{getTexts('DIGIMON_ATTACK_COLUMN_ELEMENT')}</span>
+              <span className="digimon-details-screen-card-title" role="columnheader">{getTexts('DIGIMON_ATTACK_COLUMN_DAMAGE')}</span>
+              <span className="digimon-details-screen-card-title" role="columnheader">{getTexts('DIGIMON_ATTACK_COLUMN_COOLDOWN')}</span>
             </div>
             {attacks.map(({ label, attack }) => (
               <article
