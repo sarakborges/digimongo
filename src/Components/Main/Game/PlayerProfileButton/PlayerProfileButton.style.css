@@ -3,12 +3,11 @@
   z-index: 20;
   bottom: 22px;
   left: 16px;
-  display: grid;
-  grid-template-columns: 44px auto;
-  grid-template-rows: 5px 22px 20px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  column-gap: 8px;
-  width: 180px;
+  gap: 5px;
+  width: 88px;
   color: var(--palette-white);
   text-shadow: 0 1px 4px
     color-mix(in srgb, var(--palette-navy) 90%, transparent);
@@ -16,8 +15,6 @@
 }
 
 .player-profile-button-avatar {
-  grid-column: 1;
-  grid-row: 1 / 4;
   display: grid;
   place-items: center;
   width: 44px;
@@ -39,8 +36,8 @@
 
 .player-profile-button-level {
   position: absolute;
-  left: -2px;
-  bottom: 31px;
+  top: 11px;
+  left: 2px;
   display: grid;
   place-items: center;
   min-width: 29px;
@@ -55,8 +52,7 @@
 }
 
 .player-profile-button-progress {
-  grid-column: 2;
-  grid-row: 1;
+  width: 100%;
   height: 5px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--palette-white) 80%, transparent);
@@ -75,8 +71,7 @@
 }
 
 .player-profile-button-name {
-  grid-column: 2;
-  grid-row: 2 / 4;
+  max-width: 100%;
   overflow: hidden;
   font-size: 13px;
   font-weight: 850;
