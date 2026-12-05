@@ -4,14 +4,41 @@ type MapPaintOverride = {
   layerId: string
   property: 'background-color' | 'fill-color' | 'fill-outline-color' | 'line-color'
   colorToken: string
+  colorMix?: {
+    token: string
+    weight: number
+  }
 }
 
 type ResolveColorToken = (token: string) => string
+
+function mixHexColors(color: string, mixColor: string, weight: number) {
+  const parseColor = (value: string) =>
+    value.match(/[\da-f]{2}/gi)?.map((channel) => parseInt(channel, 16)) ?? []
+
+  const colorChannels = parseColor(color)
+  const mixChannels = parseColor(mixColor)
+
+  if (colorChannels.length !== 3 || mixChannels.length !== 3) {
+    return color
+  }
+
+  const mixedChannels = colorChannels.map((channel, index) =>
+    Math.round(channel * weight + mixChannels[index] * (1 - weight))
+  )
+
+  return `rgb(${mixedChannels.join(', ')})`
+}
 
 export function applyMapPalette(
   map: MapLibreMap,
   resolveColorToken: ResolveColorToken
 ) {
+  const mapCyan = {
+    token: '--palette-navy',
+    weight: 0.2
+  }
+
   const palette: MapPaintOverride[] = [
     {
       layerId: 'background',
@@ -26,12 +53,14 @@ export function applyMapPalette(
     {
       layerId: 'building',
       property: 'fill-color',
-      colorToken: '--palette-cyan'
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
     },
     {
       layerId: 'building',
       property: 'fill-outline-color',
-      colorToken: '--palette-cyan-dark'
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
     },
 
     {
@@ -63,7 +92,8 @@ export function applyMapPalette(
     {
       layerId: 'waterway',
       property: 'line-color',
-      colorToken: '--palette-cyan'
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
     },
 
     // Streets share one lilac tone, regardless of road class.
@@ -199,10 +229,19 @@ export function applyMapPalette(
 
   for (const override of palette) {
     if (map.getLayer(override.layerId)) {
+      const color = resolveColorToken(override.colorToken)
+      const resolvedColor = override.colorMix
+        ? mixHexColors(
+            color,
+            resolveColorToken(override.colorMix.token),
+            override.colorMix.weight
+          )
+        : color
+
       map.setPaintProperty(
         override.layerId,
         override.property,
-        resolveColorToken(override.colorToken)
+        resolvedColor
       )
     }
   }
