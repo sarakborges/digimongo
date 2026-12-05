@@ -1,4 +1,5 @@
 .welcome-screen {
+  animation: welcome-screen-enter 420ms ease-out both;
   position: absolute;
   inset: 0;
   display: grid;
@@ -81,11 +82,31 @@
   letter-spacing: 0.055em;
 }
 
+@keyframes welcome-screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcome-screen-enter-reduced {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .welcome-screen *,
-  .welcome-screen *::before,
-  .welcome-screen *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .welcome-screen {
+    animation-name: welcome-screen-enter-reduced;
+    animation-duration: 350ms;
   }
 }
