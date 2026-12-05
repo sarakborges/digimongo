@@ -6,3 +6,29 @@
   overflow: hidden;
   background: #050817;
 }
+
+.onboarding-transition {
+  position: absolute;
+  z-index: 1300;
+  inset: 0;
+  background: #101a2b;
+  opacity: 1;
+  pointer-events: auto;
+  animation: onboarding-transition-fade 480ms ease-out forwards;
+}
+
+@keyframes onboarding-transition-fade {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-transition {
+    animation-duration: 350ms;
+  }
+}
