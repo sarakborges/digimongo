@@ -169,8 +169,8 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     function updateMovementBounds() {
       const halfWidth = settings.hitboxWidth / 2
       const halfHeight = settings.hitboxHeight / 2
-      const arenaWidth = arena.clientWidth
-      const arenaHeight = arena.clientHeight
+      const arenaWidth = arenaRef.current?.clientWidth ?? 0
+      const arenaHeight = arenaRef.current?.clientHeight ?? 0
 
       motion.minimumX =
         arenaWidth >= settings.hitboxWidth ? halfWidth : arenaWidth / 2
