@@ -52,7 +52,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           <FaArrowLeft aria-hidden="true" />
         </button>
 
-        <span> DIGIMON DATA </span>
+        <span>DIGIMON DATA</span>
         <span className="digimon-details-screen-header-spacer" />
       </header>
 
