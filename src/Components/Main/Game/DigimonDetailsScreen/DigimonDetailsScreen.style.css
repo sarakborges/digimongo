@@ -308,12 +308,37 @@
   gap: 10px;
 }
 
+.digimon-details-screen-attack-header,
 .digimon-details-screen-attack {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 0.8fr));
   align-items: center;
   gap: 8px;
   min-width: 0;
+}
+
+.digimon-details-screen-attack-header {
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid color-mix(in srgb, var(--palette-white) 18%, transparent);
+}
+
+.digimon-details-screen-attack-header > span {
+  min-width: 0;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--palette-white) 62%, transparent);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.digimon-details-screen-attack-header > span:nth-child(n + 3) {
+  text-align: right;
 }
 
 .digimon-details-screen-attack + .digimon-details-screen-attack {
