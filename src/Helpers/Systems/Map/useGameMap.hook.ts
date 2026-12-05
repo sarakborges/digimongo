@@ -8,6 +8,7 @@ import {
 } from '../../Geo'
 import { applyMapPalette, getMarkerHit, isInsideCircle } from '../../Map'
 import {
+  type ExpressionSpecification,
   type GeoJSONSource,
   Map as MapLibreMap,
   setWorkerUrl
@@ -299,6 +300,43 @@ export function useGameMap({
       map.addSource('spawn-tokens', {
         type: 'geojson',
         data: createPointCollection([])
+      })
+
+      map.addSource('pokestops', {
+        type: 'geojson',
+        data: '/data/pokestops.geojson',
+        promoteId: 'id'
+      })
+
+      const pokestopColor: ExpressionSpecification = [
+        'case',
+        ['==', ['get', 'available'], true],
+        resolveColorToken('--palette-yellow'),
+        resolveColorToken('--palette-red')
+      ]
+
+      map.addLayer({
+        id: 'pokestop-glow',
+        type: 'circle',
+        source: 'pokestops',
+        paint: {
+          'circle-radius': 13,
+          'circle-color': pokestopColor,
+          'circle-opacity': 0.24,
+          'circle-blur': 0.7
+        }
+      })
+
+      map.addLayer({
+        id: 'pokestop-marker',
+        type: 'circle',
+        source: 'pokestops',
+        paint: {
+          'circle-radius': 7,
+          'circle-color': pokestopColor,
+          'circle-stroke-color': resolveColorToken('--palette-navy'),
+          'circle-stroke-width': 1.5
+        }
       })
 
       map.addLayer({
