@@ -42,37 +42,39 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
     ...digimon,
     level: nextLevel
   })
-  const canTrain =
-    trainingCost !== null &&
-    digitalEnergy >= trainingCost.digitalEnergy &&
-    speciesCodeCount >= trainingCost.speciesCode
-  const insufficientResourceMessage =
+  const hasEnoughEnergy =
+    trainingCost !== null && digitalEnergy >= trainingCost.digitalEnergy
+  const hasEnoughSpeciesCode =
+    trainingCost !== null && speciesCodeCount >= trainingCost.speciesCode
+  const canTrain = hasEnoughEnergy && hasEnoughSpeciesCode
+  const buttonLabel =
     trainingCost === null
-      ? ''
-      : digitalEnergy < trainingCost.digitalEnergy
+      ? getTexts('DIGIMON_TRAINING_MAX_LEVEL')
+      : !hasEnoughEnergy
         ? getTexts('DIGIMON_TRAINING_INSUFFICIENT_ENERGY')
-        : speciesCodeCount < trainingCost.speciesCode
+        : !hasEnoughSpeciesCode
           ? getTexts('DIGIMON_TRAINING_INSUFFICIENT_CODE', {
               '{{NAME}}': speciesName.toUpperCase()
             })
-          : ''
-  const energyCostLabel = trainingCost
-    ? getTexts('DIGIMON_TRAINING_ENERGY_COST', {
-        '{{COUNT}}': String(trainingCost.digitalEnergy)
-      })
-    : ''
-  const speciesCodeCostLabel = trainingCost
-    ? getTexts(
-        trainingCost.speciesCode === 1
-          ? 'DIGIMON_TRAINING_CODE_COST_ONE'
-          : 'DIGIMON_TRAINING_CODE_COST_MANY',
-        {
-          '{{COUNT}}': String(trainingCost.speciesCode),
-          '{{NAME}}': speciesName.toUpperCase()
-        }
-      )
-    : ''
+          : getTexts('DIGIMON_TRAINING_POWER_UP')
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
+  const energyRequired = trainingCost
+    ? numberFormatter.format(trainingCost.digitalEnergy)
+    : '—'
+  const speciesCodeRequired = trainingCost
+    ? numberFormatter.format(trainingCost.speciesCode)
+    : '—'
+  const energyCostAriaLabel = getTexts('DIGIMON_TRAINING_COST_VALUE_LABEL', {
+    '{{REQUIRED}}': energyRequired,
+    '{{AVAILABLE}}': numberFormatter.format(digitalEnergy)
+  })
+  const speciesCodeCostAriaLabel = getTexts(
+    'DIGIMON_TRAINING_COST_VALUE_LABEL',
+    {
+      '{{REQUIRED}}': speciesCodeRequired,
+      '{{AVAILABLE}}': numberFormatter.format(speciesCodeCount)
+    }
+  )
 
   return (
     <section
@@ -89,7 +91,16 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
         <div className="digimon-training-panel-resource">
           <FaBolt aria-hidden="true" />
           <span>{getTexts('DIGITAL_ENERGY_LABEL')}</span>
-          <strong>{numberFormatter.format(digitalEnergy)}</strong>
+          <strong
+            className={
+              trainingCost !== null && !hasEnoughEnergy
+                ? 'digimon-training-panel-resource-cost-insufficient'
+                : ''
+            }
+            aria-label={energyCostAriaLabel}
+          >
+            {energyRequired} / {numberFormatter.format(digitalEnergy)}
+          </strong>
         </div>
 
         <div className="digimon-training-panel-resource">
@@ -99,7 +110,16 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
               '{{NAME}}': speciesName.toUpperCase()
             })}
           </span>
-          <strong>{numberFormatter.format(speciesCodeCount)}</strong>
+          <strong
+            className={
+              trainingCost !== null && !hasEnoughSpeciesCode
+                ? 'digimon-training-panel-resource-cost-insufficient'
+                : ''
+            }
+            aria-label={speciesCodeCostAriaLabel}
+          >
+            {speciesCodeRequired} / {numberFormatter.format(speciesCodeCount)}
+          </strong>
         </div>
       </div>
 
@@ -117,30 +137,13 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
         className="digimon-training-panel-button"
         disabled={!canTrain}
         onClick={onTrain}
-        aria-label={
-          trainingCost === null
-            ? getTexts('DIGIMON_TRAINING_MAX_LEVEL')
-            : getTexts('DIGIMON_TRAINING_POWER_UP')
-        }
+        aria-label={buttonLabel}
       >
-        <FaArrowUp aria-hidden="true" />
+        {canTrain && <FaArrowUp aria-hidden="true" />}
         <span className="digimon-training-panel-button-label">
-          {trainingCost === null
-            ? getTexts('DIGIMON_TRAINING_MAX_LEVEL')
-            : getTexts('DIGIMON_TRAINING_POWER_UP')}
+          {buttonLabel}
         </span>
-        {trainingCost && (
-          <span className="digimon-training-panel-button-cost">
-            {energyCostLabel} + {speciesCodeCostLabel}
-          </span>
-        )}
       </Button>
-
-      {insufficientResourceMessage && (
-        <p className="digimon-training-panel-status" role="status">
-          {insufficientResourceMessage}
-        </p>
-      )}
     </section>
   )
 }

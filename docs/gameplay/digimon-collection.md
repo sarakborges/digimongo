@@ -320,7 +320,8 @@ Não incluído:
 - [ ] Mapa, menu, coleção, detalhes, captura, sucesso, onboarding, modal e carregamento possuem transições de entrada/saída apropriadas.
 - [ ] `prefers-reduced-motion` mantém fades perceptíveis; nenhuma regra reduz transições de tela para `0.01ms`.
 - [ ] Evaluation, Training e Attacks aparecem nessa ordem, com Training imediatamente entre Evaluation e Attacks.
-- [ ] Training apresenta saldo de Digital Energy e Species Code, custo do próximo aumento de 0,5 e CP previsto.
+- [ ] Training apresenta cada custo real do próximo Power Up no formato necessário / disponível, com o custo calculado para o level atual.
+- [ ] Quando faltam recursos, a mensagem correspondente substitui POWER UP dentro do próprio botão; não há mensagem de falta de recursos fora dele.
 - [ ] Cada captura concede 100 Digital Energy e 1 Species Code; os valores são persistidos no perfil.
 - [ ] Power Up consome os dois recursos, persiste o novo level e respeita o limite 50.
 - [ ] Power Up fica desabilitado quando falta qualquer um dos recursos ou o Digimon já está no level máximo.

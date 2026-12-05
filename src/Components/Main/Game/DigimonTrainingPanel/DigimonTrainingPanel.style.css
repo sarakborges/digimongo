@@ -46,6 +46,11 @@
   font-size: 11px;
   font-weight: 850;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.digimon-training-panel-resource strong.digimon-training-panel-resource-cost-insufficient {
+  color: var(--palette-red);
 }
 
 .digimon-training-panel-cp {
@@ -80,33 +85,27 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 7px 9px;
+  gap: 9px;
   width: 100%;
   min-height: 48px;
   padding: 9px 12px;
+  text-align: center;
 }
 
 .digimon-training-panel-button > svg {
   width: 12px;
   height: 12px;
+  flex: 0 0 auto;
 }
 
 .digimon-training-panel-button-label {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
   letter-spacing: 0.08em;
 }
 
-.digimon-training-panel-button-cost {
-  color: var(--palette-white);
-  font-size: 9px;
-  font-weight: 750;
-  opacity: 0.92;
-}
-
 .button.digimon-training-panel-button:disabled {
-  color: color-mix(in srgb, var(--palette-white) 54%, transparent);
+  color: var(--palette-white);
   background: color-mix(in srgb, var(--palette-navy) 70%, var(--palette-blue));
   box-shadow: none;
   cursor: not-allowed;
@@ -115,19 +114,11 @@
 }
 
 .button.digimon-training-panel-button:disabled:hover {
+  color: var(--palette-white);
   background: color-mix(in srgb, var(--palette-navy) 70%, var(--palette-blue));
   box-shadow: none;
 }
 
 .button.digimon-training-panel-button:disabled:active {
   transform: none;
-}
-
-.digimon-training-panel-status {
-  margin: -5px 0 0;
-  color: var(--palette-yellow);
-  font-size: 9px;
-  font-weight: 850;
-  letter-spacing: 0.08em;
-  text-align: center;
 }
