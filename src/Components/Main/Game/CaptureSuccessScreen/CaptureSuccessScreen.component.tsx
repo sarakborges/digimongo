@@ -1,17 +1,15 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import type { CapturedDigimon } from '../../../../Types'
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
-import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './CaptureSuccessScreen.style.css'
 
 type CaptureSuccessScreenProps = {
   digimon: CapturedDigimon
-  species: DigimonSpecies
   rewards: { digitalEnergy: number; speciesCode: number }
   onViewDigimon: () => void
   onReturnToMap: () => void
@@ -19,7 +17,6 @@ type CaptureSuccessScreenProps = {
 
 export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   digimon,
-  species,
   rewards,
   onViewDigimon,
   onReturnToMap
@@ -31,11 +28,6 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
     aria-labelledby="capture-success-screen-title"
   >
     <div className="capture-success-screen-content">
-      <div className="capture-success-screen-visual">
-        <div className="capture-success-screen-orbit" aria-hidden="true" />
-        <img src={species.image} alt={species.name} draggable={false} />
-      </div>
-
       <p className="capture-success-screen-result">
         {getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
       </p>
@@ -46,11 +38,6 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
       >
         {digimon.name}
       </h1>
-
-      <p className="game-cp capture-success-screen-cp">
-        <span>{getTexts('DIGIMON_CP_LABEL')}</span>
-        {getDigimonCp(species, digimon) ?? '—'}
-      </p>
 
       {(rewards.digitalEnergy > 0 || rewards.speciesCode > 0) && (
         <div
@@ -71,7 +58,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
               <FaMicrochip aria-hidden="true" />
               {getTexts('GAME_CAPTURE_REWARD_SPECIES_CODE', {
                 '{{COUNT}}': String(rewards.speciesCode),
-                '{{NAME}}': species.name.toUpperCase()
+                '{{NAME}}': digimon.name.toUpperCase()
               })}
             </p>
           )}
