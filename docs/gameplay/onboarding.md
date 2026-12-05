@@ -172,6 +172,20 @@ Embora o perfil tenha somente o nome nesta primeira versão, armazená-lo como o
 
 A chave `digimongo_profile` deve continuar sendo a entrada principal do perfil local. Novos dados poderão ser adicionados ao objeto conforme os sistemas forem implementados.
 
+Depois que o jogador alterar a ordenação da coleção, o objeto também pode conter a preferência `digimonCollectionSort`, com o método (`recent`, `name` ou `cp`) e a direção (`ascending` ou `descending`). Essa propriedade é opcional: perfis antigos contendo somente `name` continuam válidos, e uma preferência ausente ou inválida usa Recent/descending.
+
+Exemplo após salvar uma preferência:
+
+```json
+{
+  "name": "Nome do jogador",
+  "digimonCollectionSort": {
+    "method": "name",
+    "direction": "ascending"
+  }
+}
+```
+
 ### Leitura e validação na inicialização
 
 Ao iniciar:
@@ -181,6 +195,7 @@ Ao iniciar:
 3. Se existir, tentar interpretar o JSON.
 4. Considerar o perfil válido quando o valor for um objeto com `name` preenchido após normalização.
 5. Se o JSON estiver inválido ou o nome estiver ausente/vazio, não considerar o perfil válido e apresentar a tela de boas-vindas.
+6. Se `digimonCollectionSort` estiver ausente ou inválido, manter o perfil válido e usar a ordenação padrão Recent/descending.
 
 A leitura inválida não deve levar o jogo diretamente ao carregamento da localização.
 
@@ -233,5 +248,5 @@ A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorr
 - Múltiplos perfis no mesmo navegador.
 - Sincronização entre dispositivos.
 - Edição ou exclusão do perfil.
-- Outros campos além do nome.
+- Outros dados de perfil além do nome e da preferência de ordenação da coleção documentada.
 - Conteúdo narrativo definitivo para o diálogo.
