@@ -248,6 +248,18 @@ export function applyMapPalette(
     )
   }
 
+  // These two paved public squares are mislabeled as grass in OpenFreeMap.
+  // Praça Montevidéu: relation 5324354; Praça XV: way 287533461.
+  if (map.getLayer('landcover_grass')) {
+    map.setFilter('landcover_grass', [
+      'all',
+      ['==', ['geometry-type'], 'Polygon'],
+      ['==', ['get', 'class'], 'grass'],
+      ['!=', ['id'], 53243543],
+      ['!=', ['id'], 2875334612]
+    ])
+  }
+
   for (const override of palette) {
     if (map.getLayer(override.layerId)) {
       const color = resolveColorToken(override.colorToken)
