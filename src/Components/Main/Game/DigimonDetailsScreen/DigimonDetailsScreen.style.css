@@ -61,7 +61,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: conic-gradient(
-    from -90deg,
+    from 0deg,
     #36dce9 0 var(--level-progress),
     rgb(83 203 240 / 18%) var(--level-progress) 100%
   );
