@@ -158,7 +158,9 @@ export function Game() {
     ? DIGIMON_SPECIES[lastCapturedDigimon.speciesId]
     : null
   const selectedCapturedDigimon = selectedCapturedDigimonId
-    ? collection.find((digimon) => digimon.id === selectedCapturedDigimonId)
+    ? collection.find(
+        (digimon) => digimon.id === selectedCapturedDigimonId
+      )
     : undefined
   const selectedCapturedSpecies = selectedCapturedDigimon
     ? DIGIMON_SPECIES[selectedCapturedDigimon.speciesId]
@@ -180,7 +182,10 @@ export function Game() {
             <Onboarding onProfileCreated={saveProfile} />
           ) : (
             <>
-              {mapReady && activeGameScreen === 'map' && !selectedEncounter && !lastCapturedDigimon && (
+              {mapReady &&
+                activeGameScreen === 'map' &&
+                !selectedEncounter &&
+                !lastCapturedDigimon && (
                 <Joystick
                   onInputChange={(input) => {
                     joystickInputRef.current = input
