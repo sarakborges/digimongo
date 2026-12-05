@@ -81,5 +81,5 @@ export const PLAYER_LEVEL_TOTAL_XP = [
   158353000,
   172353000,
   187353000,
-  203353000,
+  203353000
 ] as const
