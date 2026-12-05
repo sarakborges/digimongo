@@ -6,11 +6,11 @@
   font: inherit;
   font-size: 14px;
   font-weight: 750;
-  color: #fff;
+  color: var(--color-white);
   background-color: var(--digimon-yellow);
   box-shadow:
-    0 5px 14px rgb(0 0 0 / 28%),
-    0 0 14px rgb(255 227 74 / 16%);
+    0 5px 14px rgb(var(--color-black-rgb) / 28%),
+    0 0 14px rgb(var(--digimon-yellow-rgb) / 16%);
   transition:
     background-color 180ms ease,
     box-shadow 180ms ease,
@@ -21,8 +21,8 @@
 .button:hover {
   background-color: var(--digimon-gold);
   box-shadow:
-    0 7px 18px rgb(0 0 0 / 32%),
-    0 0 18px rgb(255 176 0 / 28%);
+    0 7px 18px rgb(var(--color-black-rgb) / 32%),
+    0 0 18px rgb(var(--digimon-gold-rgb) / 28%);
 }
 
 .button:active {
@@ -30,7 +30,7 @@
 }
 
 .button:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--color-white);
   outline-offset: 3px;
 }
 

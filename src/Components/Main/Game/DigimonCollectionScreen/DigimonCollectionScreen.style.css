@@ -9,10 +9,10 @@
   padding: max(20px, calc(env(safe-area-inset-top) + 12px)) 14px
     max(16px, calc(env(safe-area-inset-bottom) + 12px));
   overflow: hidden;
-  color: #f4f7fb;
+  color: var(--color-text-primary);
   background:
-    radial-gradient(ellipse at 50% 50%, rgb(8 117 201 / 24%), transparent 54%),
-    linear-gradient(160deg, #101e39 0%, #081329 58%, #040916 100%);
+    radial-gradient(ellipse at 50% 50%, rgb(var(--digimon-blue-rgb) / 24%), transparent 54%),
+    linear-gradient(160deg, var(--color-screen-background-start) 0%, var(--color-screen-background-middle) 58%, var(--color-screen-background-end) 100%);
   isolation: isolate;
   animation: digimon-collection-screen-enter 420ms ease-out both;
 }
@@ -22,8 +22,8 @@
   z-index: -1;
   inset: 0;
   background-image:
-    linear-gradient(rgb(64 191 235 / 10%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(64 191 235 / 10%) 1px, transparent 1px);
+    linear-gradient(rgb(var(--color-cyan-grid-rgb) / 10%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--color-cyan-grid-rgb) / 10%) 1px, transparent 1px);
   background-size: 28px 28px;
   content: '';
   opacity: 0.2;
@@ -52,14 +52,14 @@
 
 .digimon-collection-screen-heading h1 {
   margin: 0;
-  color: #fff;
+  color: var(--color-white);
   font-size: 17px;
   font-weight: 850;
   letter-spacing: 0.16em;
 }
 
 .digimon-collection-screen-heading span {
-  color: #93abc6;
+  color: var(--color-text-muted);
   font-size: 9px;
   font-weight: 750;
   letter-spacing: 0.14em;
@@ -73,11 +73,11 @@
   padding: 0 10px 0 13px;
   border: 0;
   border-radius: 12px;
-  color: #8da8c5;
-  background-color: rgb(3 13 30 / 62%);
+  color: var(--color-text-subtle);
+  background-color: rgb(var(--color-search-surface-rgb) / 62%);
   box-shadow:
-    0 5px 14px rgb(0 0 0 / 22%),
-    inset 0 1px rgb(255 255 255 / 4%);
+    0 5px 14px rgb(var(--color-black-rgb) / 22%),
+    inset 0 1px rgb(var(--color-white-rgb) / 4%);
   transition:
     background-color 180ms ease,
     box-shadow 180ms ease;
@@ -96,8 +96,8 @@
   padding: 0;
   border: 0;
   outline: none;
-  color: #f4f7fb;
-  caret-color: #b8c7dc;
+  color: var(--color-text-primary);
+  caret-color: var(--color-text-secondary);
   background: transparent;
   font: inherit;
   font-size: 12px;
@@ -115,17 +115,17 @@
 }
 
 .digimon-collection-screen-search input::placeholder {
-  color: #8298b2;
+  color: var(--color-text-placeholder);
 }
 
 .digimon-collection-screen-search:focus-within {
   color: var(--digimon-yellow);
-  background-color: rgb(5 21 43 / 92%);
+  background-color: rgb(var(--color-search-focus-surface-rgb) / 92%);
   box-shadow:
-    0 0 0 2px rgb(255 227 74 / 28%),
-    0 0 16px rgb(255 227 74 / 14%),
-    0 5px 14px rgb(0 0 0 / 22%),
-    inset 0 1px rgb(255 255 255 / 4%);
+    0 0 0 2px rgb(var(--digimon-yellow-rgb) / 28%),
+    0 0 16px rgb(var(--digimon-yellow-rgb) / 14%),
+    0 5px 14px rgb(var(--color-black-rgb) / 22%),
+    inset 0 1px rgb(var(--color-white-rgb) / 4%);
 }
 
 .digimon-collection-screen-search:focus-within > svg {
@@ -141,7 +141,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  color: #fff;
+  color: var(--color-white);
   background: transparent;
   cursor: pointer;
   transition:
@@ -151,8 +151,8 @@
 }
 
 .digimon-collection-screen-search-clear:hover {
-  color: #fff;
-  background-color: rgb(255 227 74 / 12%);
+  color: var(--color-white);
+  background-color: rgb(var(--digimon-yellow-rgb) / 12%);
 }
 
 .digimon-collection-screen-search-clear:active {
@@ -167,7 +167,7 @@
 .digimon-collection-screen-search-clear:focus-visible,
 .digimon-collection-screen-sort button:focus-visible,
 .digimon-collection-entry:focus-visible {
-  outline: 2px solid #ffe34a;
+  outline: 2px solid var(--digimon-yellow);
   outline-offset: 3px;
 }
 
@@ -178,7 +178,7 @@
   padding-right: 14px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-color: rgb(83 203 240 / 42%) transparent;
+  scrollbar-color: rgb(var(--color-cyan-muted-rgb) / 42%) transparent;
   scrollbar-width: thin;
 }
 
@@ -200,7 +200,7 @@
   padding: 4px 2px;
   border: 0;
   border-radius: 8px;
-  color: #f4f7fb;
+  color: var(--color-text-primary);
   background-color: transparent;
   cursor: pointer;
   transition:
@@ -210,7 +210,7 @@
 }
 
 .digimon-collection-entry:hover {
-  color: #fff;
+  color: var(--color-white);
   background-color: transparent;
 }
 
@@ -226,7 +226,7 @@
   width: 61.5px;
   max-width: 100%;
   height: 57px;
-  color: #70dce9;
+  color: var(--color-cyan-soft);
 }
 
 .digimon-collection-entry-visual img {
@@ -234,13 +234,13 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 0 8px rgb(255 227 74 / 24%));
+  filter: drop-shadow(0 0 8px rgb(var(--digimon-yellow-rgb) / 24%));
   user-select: none;
   transition: filter 180ms ease;
 }
 
 .digimon-collection-entry:hover .digimon-collection-entry-visual img {
-  filter: drop-shadow(0 0 12px rgb(255 227 74 / 48%));
+  filter: drop-shadow(0 0 12px rgb(var(--digimon-yellow-rgb) / 48%));
 }
 
 .digimon-collection-entry-visual svg {
@@ -282,7 +282,7 @@
   height: 14px;
   border: 0;
   border-radius: 100%;
-  color: #fff;
+  color: var(--color-white);
   background: var(--digimon-navy);
   text-shadow: none;
   font-size: 11px;
@@ -308,11 +308,11 @@
   padding: 0 7px;
   border: 0;
   border-radius: 10px;
-  color: #fff;
+  color: var(--color-white);
   background-color: var(--digimon-yellow);
   box-shadow:
-    0 4px 12px rgb(0 0 0 / 24%),
-    0 0 10px rgb(255 227 74 / 18%);
+    0 4px 12px rgb(var(--color-black-rgb) / 24%),
+    0 0 10px rgb(var(--digimon-yellow-rgb) / 18%);
   font: inherit;
   font-size: 11px;
   font-weight: 750;
@@ -327,11 +327,11 @@
 
 .digimon-collection-screen-sort-option:hover,
 .digimon-collection-screen-sort-option[aria-checked='true'] {
-  color: #fff;
+  color: var(--color-white);
   background-color: var(--digimon-gold);
   box-shadow:
-    0 6px 14px rgb(0 0 0 / 30%),
-    0 0 16px rgb(255 176 0 / 32%);
+    0 6px 14px rgb(var(--color-black-rgb) / 30%),
+    0 0 16px rgb(var(--digimon-gold-rgb) / 32%);
 }
 
 .digimon-collection-screen-sort-option:active {
@@ -343,7 +343,7 @@
   place-items: center;
   width: 20px;
   min-width: 20px;
-  color: #fff;
+  color: var(--color-white);
 }
 
 .digimon-collection-screen-sort-option-icon svg {
@@ -373,8 +373,8 @@
   width: 42px;
   height: 42px;
   margin-bottom: 6px;
-  color: #70dce9;
-  filter: drop-shadow(0 0 14px rgb(54 220 233 / 30%));
+  color: var(--color-cyan-soft);
+  filter: drop-shadow(0 0 14px rgb(var(--color-cyan-rgb) / 30%));
 }
 
 .digimon-collection-screen-empty-no-results {
@@ -386,7 +386,7 @@
 
 .digimon-collection-screen-empty h2 {
   margin: 0;
-  color: #fff;
+  color: var(--color-white);
   font-size: 15px;
   font-weight: 850;
   letter-spacing: 0.12em;
@@ -395,7 +395,7 @@
 .digimon-collection-screen-empty p {
   max-width: 240px;
   margin: 0;
-  color: #a9bdd5;
+  color: var(--color-text-cool);
   font-size: 12px;
   line-height: 1.5;
 }

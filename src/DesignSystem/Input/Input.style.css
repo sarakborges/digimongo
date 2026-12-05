@@ -5,7 +5,7 @@
 }
 
 .input-field-label {
-  color: #d7e4f5;
+  color: var(--color-text-field-label);
   font-size: 13px;
   font-weight: 650;
   letter-spacing: 0.02em;
@@ -18,12 +18,12 @@
   border: 0;
   border-radius: 10px;
   outline: none;
-  color: #f4f7fb;
+  color: var(--color-text-primary);
   caret-color: var(--digimon-yellow);
-  background: rgb(5 15 34 / 82%);
+  background: rgb(var(--color-input-surface-rgb) / 82%);
   box-shadow:
-    0 4px 12px rgb(0 0 0 / 22%),
-    inset 0 1px rgb(255 255 255 / 3%);
+    0 4px 12px rgb(var(--color-black-rgb) / 22%),
+    inset 0 1px rgb(var(--color-white-rgb) / 3%);
   font: inherit;
   transition:
     background-color 180ms ease,
@@ -32,14 +32,14 @@
 }
 
 .input-field-control::placeholder {
-  color: #8295ae;
+  color: var(--color-text-field-placeholder);
 }
 
 .input-field-control:focus-visible {
-  background-color: rgb(8 26 53 / 96%);
+  background-color: rgb(var(--digimon-navy-rgb) / 96%);
   box-shadow:
-    0 0 0 3px rgb(255 227 74 / 32%),
-    0 0 16px rgb(255 227 74 / 12%),
-    0 4px 12px rgb(0 0 0 / 22%),
-    inset 0 1px rgb(255 255 255 / 3%);
+    0 0 0 3px rgb(var(--digimon-yellow-rgb) / 32%),
+    0 0 16px rgb(var(--digimon-yellow-rgb) / 12%),
+    0 4px 12px rgb(var(--color-black-rgb) / 22%),
+    inset 0 1px rgb(var(--color-white-rgb) / 3%);
 }

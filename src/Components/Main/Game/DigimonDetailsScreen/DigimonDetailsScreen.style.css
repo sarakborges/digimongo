@@ -10,10 +10,10 @@
     18px
     0;
   overflow: hidden;
-  color: #f4f7fb;
+  color: var(--color-text-primary);
   background:
-    radial-gradient(ellipse at 50% 50%, rgb(8 117 201 / 26%), transparent 52%),
-    linear-gradient(160deg, #101e39 0%, #081329 58%, #040916 100%);
+    radial-gradient(ellipse at 50% 50%, rgb(var(--digimon-blue-rgb) / 26%), transparent 52%),
+    linear-gradient(160deg, var(--color-screen-background-start) 0%, var(--color-screen-background-middle) 58%, var(--color-screen-background-end) 100%);
   isolation: isolate;
   animation: digimon-details-screen-enter 420ms ease-out both;
 }
@@ -23,8 +23,8 @@
   z-index: -1;
   inset: 0;
   background-image:
-    linear-gradient(rgb(64 191 235 / 10%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(64 191 235 / 10%) 1px, transparent 1px);
+    linear-gradient(rgb(var(--color-cyan-grid-rgb) / 10%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--color-cyan-grid-rgb) / 10%) 1px, transparent 1px);
   background-size: 28px 28px;
   content: '';
   opacity: 0.2;
@@ -39,7 +39,7 @@
   padding-bottom: 76px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-color: rgb(83 203 240 / 42%) transparent;
+  scrollbar-color: rgb(var(--color-cyan-muted-rgb) / 42%) transparent;
   scrollbar-width: thin;
 }
 
@@ -62,19 +62,19 @@
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    #36dce9 0 var(--level-progress),
-    rgb(83 203 240 / 18%) var(--level-progress) 100%
+    var(--color-cyan) 0 var(--level-progress),
+    rgb(var(--color-cyan-muted-rgb) / 18%) var(--level-progress) 100%
   );
-  filter: drop-shadow(0 0 8px rgb(8 117 201 / 22%));
+  filter: drop-shadow(0 0 8px rgb(var(--digimon-blue-rgb) / 22%));
   -webkit-mask: radial-gradient(
     farthest-side,
     transparent calc(100% - 7px),
-    #000 calc(100% - 6px)
+    var(--color-black) calc(100% - 6px)
   );
   mask: radial-gradient(
     farthest-side,
     transparent calc(100% - 7px),
-    #000 calc(100% - 6px)
+    var(--color-black) calc(100% - 6px)
   );
   transform: translateX(-50%) rotate(-90deg);
   pointer-events: none;
@@ -93,11 +93,11 @@
   border: 0;
   border-radius: 50%;
   background:
-    radial-gradient(circle, rgb(8 117 201 / 22%), transparent 68%),
-    rgb(3 10 25 / 18%);
+    radial-gradient(circle, rgb(var(--digimon-blue-rgb) / 22%), transparent 68%),
+    rgb(var(--color-hero-surface-rgb) / 18%);
   box-shadow:
-    0 0 28px rgb(8 117 201 / 14%),
-    inset 0 0 24px rgb(54 220 233 / 6%);
+    0 0 28px rgb(var(--digimon-blue-rgb) / 14%),
+    inset 0 0 24px rgb(var(--color-cyan-rgb) / 6%);
 }
 
 .digimon-details-screen-visual img {
@@ -105,14 +105,14 @@
   width: 82%;
   height: 82%;
   object-fit: contain;
-  filter: drop-shadow(0 0 16px rgb(60 220 235 / 40%));
+  filter: drop-shadow(0 0 16px rgb(var(--color-cyan-art-rgb) / 40%));
   user-select: none;
 }
 
 .digimon-details-screen-visual svg {
   width: 52px;
   height: 52px;
-  color: #70dce9;
+  color: var(--color-cyan-soft);
 }
 
 .digimon-details-screen-name {
@@ -126,15 +126,15 @@
 }
 
 .digimon-details-screen-name-label {
-  color: #fff;
+  color: var(--color-white);
   font-size: clamp(25px, 7vw, 32px);
   font-weight: 900;
-  text-shadow: 0 0 18px rgb(54 220 233 / 22%);
+  text-shadow: 0 0 18px rgb(var(--color-cyan-rgb) / 22%);
 }
 
 .digimon-details-screen-name .digimon-details-screen-cp {
-  color: #fff;
-  text-shadow: 0 1px 4px rgb(0 0 0 / 88%), 0 0 10px rgb(0 0 0 / 48%);
+  color: var(--color-white);
+  text-shadow: 0 1px 4px rgb(var(--color-black-rgb) / 88%), 0 0 10px rgb(var(--color-black-rgb) / 48%);
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -148,21 +148,21 @@
   padding: 7px 13px;
   border: 0;
   border-radius: 999px;
-  background: rgb(3 13 30 / 55%);
+  background: rgb(var(--color-search-surface-rgb) / 55%);
   box-shadow:
-    0 5px 14px rgb(0 0 0 / 22%),
-    inset 0 1px rgb(255 255 255 / 5%);
+    0 5px 14px rgb(var(--color-black-rgb) / 22%),
+    inset 0 1px rgb(var(--color-white-rgb) / 5%);
 }
 
 .digimon-details-screen-attribute span {
-  color: #91a9c5;
+  color: var(--color-text-muted-light);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.12em;
 }
 
 .digimon-details-screen-attribute strong {
-  color: #70dce9;
+  color: var(--color-cyan-soft);
   font-size: 11px;
   font-weight: 850;
   letter-spacing: 0.08em;
@@ -178,14 +178,14 @@
 }
 
 .digimon-details-screen-caught span {
-  color: #91a9c5;
+  color: var(--color-text-muted-light);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.14em;
 }
 
 .digimon-details-screen-caught strong {
-  color: #d6e5f3;
+  color: var(--color-text-light);
   font-size: 11px;
   font-weight: 700;
 }
@@ -197,11 +197,11 @@
   border: 0;
   border-radius: 16px;
   background:
-    linear-gradient(145deg, rgb(14 38 68 / 92%), rgb(4 15 32 / 94%));
+    linear-gradient(145deg, rgb(var(--color-stats-surface-start-rgb) / 92%), rgb(var(--color-stats-surface-end-rgb) / 94%));
   box-shadow:
-    0 8px 22px rgb(0 0 0 / 24%),
-    inset 0 0 20px rgb(54 220 233 / 5%),
-    inset 0 1px rgb(255 255 255 / 4%);
+    0 8px 22px rgb(var(--color-black-rgb) / 24%),
+    inset 0 0 20px rgb(var(--color-cyan-rgb) / 5%),
+    inset 0 1px rgb(var(--color-white-rgb) / 4%);
 }
 
 .digimon-details-screen-ivs > header {
@@ -213,7 +213,7 @@
 
 .digimon-details-screen-ivs > header h2 {
   margin: 0;
-  color: #e8f2fb;
+  color: var(--color-text-heading);
   font-size: 11px;
   font-weight: 850;
   letter-spacing: 0.13em;
@@ -233,12 +233,12 @@
 
 .digimon-details-screen-appraisal-star-active {
   color: var(--digimon-yellow);
-  filter: drop-shadow(0 0 4px rgb(255 227 74 / 42%));
+  filter: drop-shadow(0 0 4px rgb(var(--digimon-yellow-rgb) / 42%));
 }
 
 .digimon-details-screen-appraisal-star-inactive {
   color: var(--digimon-navy);
-  filter: drop-shadow(0 0 1px rgb(255 255 255 / 18%));
+  filter: drop-shadow(0 0 1px rgb(var(--color-white-rgb) / 18%));
 }
 
 .digimon-details-screen-iv-list {
@@ -259,21 +259,21 @@
 }
 
 .digimon-details-screen-iv-heading > span {
-  color: #a9bdd5;
+  color: var(--color-text-cool);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.1em;
 }
 
 .digimon-details-screen-iv-heading strong {
-  color: #fff;
+  color: var(--color-white);
   font-size: 13px;
   font-weight: 850;
   font-variant-numeric: tabular-nums;
 }
 
 .digimon-details-screen-iv-heading small {
-  color: #91a9c5;
+  color: var(--color-text-muted-light);
   font-size: 10px;
   font-weight: 600;
 }
@@ -284,10 +284,10 @@
   overflow: hidden;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, #0875c9 0%, #36dce9 72%, #ffe34a 100%);
+  background: linear-gradient(90deg, var(--digimon-blue) 0%, var(--color-cyan) 72%, var(--digimon-yellow) 100%);
   box-shadow:
-    0 2px 8px rgb(0 0 0 / 22%),
-    inset 0 2px 5px rgb(0 0 0 / 35%);
+    0 2px 8px rgb(var(--color-black-rgb) / 22%),
+    inset 0 2px 5px rgb(var(--color-black-rgb) / 35%);
 }
 
 .digimon-details-screen-iv-track span {
@@ -299,7 +299,7 @@
   display: block;
   height: 100%;
   border-radius: 0 999px 999px 0;
-  background: rgb(1 8 23 / 88%);
+  background: rgb(var(--color-depth-rgb) / 88%);
 }
 
 @keyframes digimon-details-screen-enter {
@@ -340,12 +340,12 @@
   min-height: 48px;
   height: 48px;
   padding: 0;
-  color: #fff;
-  background: #301a27;
+  color: var(--color-white);
+  background: var(--color-decompose-background);
 }
 
 .button.game-control-button.digimon-details-screen-decompose:hover {
-  color: #fff;
-  background: #48212b;
-  box-shadow: 0 5px 16px rgb(0 0 0 / 28%), 0 0 18px rgb(240 84 36 / 18%);
+  color: var(--color-white);
+  background: var(--color-decompose-background-hover);
+  box-shadow: 0 5px 16px rgb(var(--color-black-rgb) / 28%), 0 0 18px rgb(var(--digimon-orange-rgb) / 18%);
 }

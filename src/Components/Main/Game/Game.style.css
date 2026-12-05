@@ -8,7 +8,7 @@
   width: 100dvw;
   height: 100dvh;
   overflow: hidden;
-  background: #050817;
+  background: var(--color-game-background);
 }
 
 .game-stage {
@@ -18,14 +18,14 @@
   width: 360px;
   height: min(640px, 100dvh);
   overflow: hidden;
-  background: #050817;
+  background: var(--color-game-background);
 }
 
 .game-map {
   position: absolute;
   z-index: 0;
   inset: 0;
-  background: #050817;
+  background: var(--color-game-background);
   opacity: 0;
   pointer-events: none;
   transition: opacity 700ms ease;
@@ -83,7 +83,7 @@
   position: absolute;
   z-index: 1400;
   inset: 0;
-  background: #fff;
+  background: var(--color-white);
   opacity: 1;
   pointer-events: none;
   animation: game-capture-flash 760ms ease-out forwards;
@@ -104,7 +104,7 @@
   position: absolute;
   z-index: 1500;
   inset: 0;
-  background: #101a2b;
+  background: var(--color-overlay-background);
   opacity: 1;
   pointer-events: none;
   animation: game-screen-transition-fade 480ms ease-out forwards;
@@ -129,11 +129,11 @@
 
 /* One CP presentation pattern shared by every game screen. */
 .game-cp {
-  color: #fff;
+  color: var(--color-white);
   font-size: clamp(18px, 5vw, 25px);
   font-weight: 550;
   line-height: 1;
-  text-shadow: 0 1px 4px rgb(0 0 0 / 88%), 0 0 10px rgb(0 0 0 / 48%);
+  text-shadow: 0 1px 4px rgb(var(--color-black-rgb) / 88%), 0 0 10px rgb(var(--color-black-rgb) / 48%);
   white-space: nowrap;
 }
 
@@ -147,11 +147,11 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  color: #fff;
+  color: var(--color-white);
   background-color: var(--digimon-yellow);
   box-shadow:
-    0 6px 20px rgb(0 0 0 / 42%),
-    0 0 14px rgb(255 227 74 / 22%);
+    0 6px 20px rgb(var(--color-black-rgb) / 42%),
+    0 0 14px rgb(var(--digimon-yellow-rgb) / 22%);
   cursor: pointer;
   transition:
     color 180ms ease,
@@ -168,8 +168,8 @@
 .button.game-control-button:hover {
   background-color: var(--digimon-gold);
   box-shadow:
-    0 6px 20px rgb(0 0 0 / 46%),
-    0 0 18px rgb(255 176 0 / 34%);
+    0 6px 20px rgb(var(--color-black-rgb) / 46%),
+    0 0 18px rgb(var(--digimon-gold-rgb) / 34%);
 }
 
 .button.game-control-button:active {
@@ -177,7 +177,7 @@
 }
 
 .button.game-control-button:focus-visible {
-  outline: 2px solid #ffe34a;
+  outline: 2px solid var(--digimon-yellow);
   outline-offset: 3px;
 }
 

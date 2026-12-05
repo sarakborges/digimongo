@@ -8,8 +8,8 @@
   place-items: center;
   padding: 28px;
   overflow: hidden;
-  color: #f4f7fb;
-  background: #101a2b;
+  color: var(--color-text-primary);
+  background: var(--color-overlay-background);
   opacity: 1;
   transition: opacity 700ms ease;
   will-change: opacity;
@@ -56,8 +56,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgb(255 227 74 / 38%) 0%,
-    rgb(8 117 201 / 22%) 42%,
+    rgb(var(--digimon-yellow-rgb) / 38%) 0%,
+    rgb(var(--digimon-blue-rgb) / 22%) 42%,
     transparent 72%
   );
   content: '';
@@ -81,7 +81,7 @@
   display: block;
   width: 34px;
   height: 34px;
-  border: 3px solid rgb(244 247 251 / 18%);
+  border: 3px solid rgb(var(--color-text-primary-rgb) / 18%);
   border-top-color: var(--digimon-yellow);
   border-radius: 50%;
   animation: loading-spin 0.9s linear infinite;
@@ -99,7 +99,7 @@
 .loading-screen p {
   max-width: 300px;
   margin: 0;
-  color: #aab8ca;
+  color: var(--color-text-soft);
   font-size: 13px;
   line-height: 1.55;
 }

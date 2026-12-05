@@ -11,10 +11,10 @@
     clamp(18px, 5vw, 32px)
     max(84px, calc(env(safe-area-inset-bottom) + 48px));
   overflow: hidden;
-  color: #f4f7fb;
+  color: var(--color-text-primary);
   background:
-    radial-gradient(ellipse at 50% 50%, rgb(8 117 201 / 22%), transparent 48%),
-    linear-gradient(160deg, #101e39 0%, #081329 55%, #040916 100%);
+    radial-gradient(ellipse at 50% 50%, rgb(var(--digimon-blue-rgb) / 22%), transparent 48%),
+    linear-gradient(160deg, var(--color-screen-background-start) 0%, var(--color-screen-background-middle) 55%, var(--color-screen-background-end) 100%);
   isolation: isolate;
   animation: capture-screen-enter 420ms ease-out both;
 }
@@ -26,10 +26,10 @@
   content: '';
   opacity: 0.24;
   background-image:
-    linear-gradient(rgb(64 191 235 / 14%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(64 191 235 / 14%) 1px, transparent 1px);
+    linear-gradient(rgb(var(--color-cyan-grid-rgb) / 14%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--color-cyan-grid-rgb) / 14%) 1px, transparent 1px);
   background-size: 28px 28px;
-  mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent);
+  mask-image: linear-gradient(transparent, var(--color-black) 18%, var(--color-black) 80%, transparent);
   pointer-events: none;
 }
 
@@ -54,11 +54,11 @@
 
 .capture-screen-name {
   margin: 0;
-  color: #fff;
+  color: var(--color-white);
   font-size: clamp(18px, 5vw, 25px);
   font-weight: 750;
   line-height: 1.1;
-  text-shadow: 0 0 18px rgb(54 220 233 / 24%);
+  text-shadow: 0 0 18px rgb(var(--color-cyan-rgb) / 24%);
 }
 
 .capture-screen-status {
@@ -72,21 +72,21 @@
   font-size: 11px;
   font-weight: 750;
   letter-spacing: 0.14em;
-  text-shadow: 0 0 12px rgb(255 227 74 / 32%);
+  text-shadow: 0 0 12px rgb(var(--digimon-yellow-rgb) / 32%);
   text-transform: uppercase;
 }
 
 .capture-screen-progress {
   height: 18px;
   overflow: hidden;
-  border: 1px solid rgb(255 227 74 / 38%);
+  border: 1px solid rgb(var(--digimon-yellow-rgb) / 38%);
   border-radius: 999px;
-  background: rgb(1 8 23 / 92%);
+  background: rgb(var(--color-depth-rgb) / 92%);
   box-shadow:
-    0 3px 14px rgb(0 0 0 / 36%),
-    0 0 16px rgb(255 227 74 / 22%),
-    inset 0 2px 5px rgb(0 0 0 / 45%),
-    inset 0 1px rgb(255 227 74 / 12%);
+    0 3px 14px rgb(var(--color-black-rgb) / 36%),
+    0 0 16px rgb(var(--digimon-yellow-rgb) / 22%),
+    inset 0 2px 5px rgb(var(--color-black-rgb) / 45%),
+    inset 0 1px rgb(var(--digimon-yellow-rgb) / 12%);
 }
 
 .capture-screen-progress-value {
@@ -99,11 +99,11 @@
     90deg,
     var(--digimon-gold) 0%,
     var(--digimon-yellow) 70%,
-    #fff8c2 100%
+    var(--color-highlight-warm) 100%
   );
   box-shadow:
-    0 0 18px rgb(255 227 74 / 78%),
-    inset 0 1px 2px rgb(255 255 255 / 62%);
+    0 0 18px rgb(var(--digimon-yellow-rgb) / 78%),
+    inset 0 1px 2px rgb(var(--color-white-rgb) / 62%);
   transition: width 680ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: width;
 }
@@ -115,7 +115,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgb(255 255 255 / 46%),
+    rgb(var(--color-white-rgb) / 46%),
     transparent
   );
   content: '';
@@ -126,7 +126,7 @@
   display: grid;
   gap: 3px;
   margin: 0;
-  color: #b8c7dc;
+  color: var(--color-text-secondary);
   font-size: 12px;
   line-height: 1.45;
   text-align: center;
@@ -143,15 +143,15 @@
   background:
     radial-gradient(
       ellipse at 50% 42%,
-      rgb(255 227 74 / 19%),
+      rgb(var(--digimon-yellow-rgb) / 19%),
       transparent 64%
     ),
-    linear-gradient(180deg, rgb(39 35 20 / 96%), rgb(8 14 27 / 98%));
+    linear-gradient(180deg, rgb(var(--color-capture-arena-amber-rgb) / 96%), rgb(var(--color-capture-arena-dark-rgb) / 98%));
   box-shadow:
-    0 10px 28px rgb(0 0 0 / 28%),
-    0 0 26px rgb(255 227 74 / 18%),
-    inset 0 0 36px rgb(255 227 74 / 10%),
-    inset 0 1px rgb(255 227 74 / 10%);
+    0 10px 28px rgb(var(--color-black-rgb) / 28%),
+    0 0 26px rgb(var(--digimon-yellow-rgb) / 18%),
+    inset 0 0 36px rgb(var(--digimon-yellow-rgb) / 10%),
+    inset 0 1px rgb(var(--digimon-yellow-rgb) / 10%);
   touch-action: none;
 }
 
@@ -162,7 +162,7 @@
   left: 50%;
   width: 62%;
   aspect-ratio: 1;
-  border: 1px solid rgb(255 227 74 / 34%);
+  border: 1px solid rgb(var(--digimon-yellow-rgb) / 34%);
   border-radius: 50%;
   content: '';
   transform: translate(-50%, -50%);
@@ -171,7 +171,7 @@
 
 .capture-screen-arena::after {
   width: 42%;
-  border-color: rgb(255 176 0 / 36%);
+  border-color: rgb(var(--digimon-gold-rgb) / 36%);
 }
 
 .capture-screen-arena-grid {
@@ -181,7 +181,7 @@
   background: repeating-linear-gradient(
     0deg,
     transparent 0 35px,
-    rgb(255 227 74 / 17%) 36px
+    rgb(var(--digimon-yellow-rgb) / 17%) 36px
   );
   pointer-events: none;
 }
@@ -195,13 +195,13 @@
 }
 
 .capture-screen-feedback-success {
-  background: rgb(255 227 74 / 34%);
-  box-shadow: inset 0 0 120px rgb(255 227 74 / 36%);
+  background: rgb(var(--digimon-yellow-rgb) / 34%);
+  box-shadow: inset 0 0 120px rgb(var(--digimon-yellow-rgb) / 36%);
 }
 
 .capture-screen-feedback-error {
-  background: rgb(239 68 68 / 34%);
-  box-shadow: inset 0 0 120px rgb(239 68 68 / 30%);
+  background: rgb(var(--color-feedback-error-rgb) / 34%);
+  box-shadow: inset 0 0 120px rgb(var(--color-feedback-error-rgb) / 30%);
 }
 
 .capture-screen-target {
@@ -212,7 +212,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(255 227 74 / 16%), transparent 70%);
+  background: radial-gradient(circle, rgb(var(--digimon-yellow-rgb) / 16%), transparent 70%);
   cursor: crosshair;
   touch-action: none;
   user-select: none;
@@ -227,7 +227,7 @@
   width: 41%;
   height: 41%;
   object-fit: contain;
-  filter: drop-shadow(0 0 16px rgb(255 227 74 / 64%));
+  filter: drop-shadow(0 0 16px rgb(var(--digimon-yellow-rgb) / 64%));
   pointer-events: none;
   user-select: none;
 }
@@ -248,7 +248,7 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  background: rgb(3 10 23 / 82%);
+  background: rgb(var(--color-capture-failure-surface-rgb) / 82%);
   opacity: 0;
   backdrop-filter: blur(12px);
 }
@@ -261,7 +261,7 @@
 
 .capture-screen-failure-message h2 {
   margin: 0;
-  color: #fff;
+  color: var(--color-white);
   font-size: clamp(23px, 6vw, 30px);
   font-weight: 850;
   line-height: 1.15;
@@ -269,7 +269,7 @@
 
 .capture-screen-failure-message p {
   margin: 0;
-  color: #b8c7dc;
+  color: var(--color-text-secondary);
   font-size: 13px;
   line-height: 1.4;
 }

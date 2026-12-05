@@ -6,7 +6,7 @@
   place-items: center;
   padding: max(20px, env(safe-area-inset-top)) 20px
     max(20px, env(safe-area-inset-bottom));
-  background: rgb(2 7 18 / 76%);
+  background: rgb(var(--color-modal-backdrop-rgb) / 76%);
   backdrop-filter: blur(8px);
 }
 
@@ -15,11 +15,11 @@
   padding: 26px;
   border: 0;
   border-radius: 18px;
-  color: #f4f7fb;
-  background: linear-gradient(145deg, rgb(17 39 73 / 98%), rgb(5 13 31 / 98%));
+  color: var(--color-text-primary);
+  background: linear-gradient(145deg, rgb(var(--color-modal-surface-start-rgb) / 98%), rgb(var(--color-modal-surface-end-rgb) / 98%));
   box-shadow:
-    0 24px 70px rgb(0 0 0 / 45%),
-    inset 0 1px rgb(255 255 255 / 8%);
+    0 24px 70px rgb(var(--color-black-rgb) / 45%),
+    inset 0 1px rgb(var(--color-white-rgb) / 8%);
 }
 
 .modal {
