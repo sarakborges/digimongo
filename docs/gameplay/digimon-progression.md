@@ -102,25 +102,64 @@ CP e HP precisam ser recalculados sempre que uma entrada do cálculo mudar, incl
 
 A regra de persistência do nível e dos IVs durante digivolução ainda precisa ser definida.
 
-## 5. Captura e recompensa de Data
+## 5. Captura e recompensa de materiais
 
 Uma captura bem-sucedida concede duas recompensas independentes:
 
 1. **O Digimon capturado:** uma nova instância é adicionada à coleção do jogador.
-2. **Data:** o jogador recebe diferentes tipos de Data, incluindo Data específica da espécie capturada.
+2. **Materiais de captura (nome provisório):** o jogador recebe recursos de espécie, de atributo e de campo/família, de acordo com a configuração daquele Digimon.
 
-A Data não substitui a aquisição do Digimon. O jogador recebe o Digimon e os recursos da captura.
+A recompensa não substitui a aquisição do Digimon. O jogador sempre recebe a instância capturada e os materiais definidos para aquela captura.
 
-O sistema de Data deve permitir representar diferentes categorias e manter a quantidade de cada tipo no inventário do jogador. A Data específica da espécie deve distinguir, por exemplo, a espécie que originou a recompensa, para permitir custos de fortalecimento relacionados a essa espécie no futuro.
+### 5.1 Categorias de materiais
 
-Ainda precisam ser definidos:
-- Taxonomia completa dos tipos de Data.
-- Quantidade e chance de cada Data por captura.
-- Regras para Data comum, rara e específica de espécie.
-- Se encontros repetidos da mesma espécie concedem mais Data específica.
-- Persistência do inventário e tratamento de falhas de armazenamento.
+Cada recompensa pode combinar três categorias:
 
-Os valores de recompensa não devem ficar hardcoded na tela de captura. Devem pertencer à configuração/regra de recompensa do domínio.
+| Categoria | Origem | Regra |
+| --- | --- | --- |
+| Material de espécie | Espécie específica capturada | Quantidade fixa de **1** por captura bem-sucedida. |
+| Material de atributo | Atributo da forma/variante capturada, como Data, Vaccine ou Virus | Quantidade variável definida individualmente por Digimon. |
+| Material de campo/família | Campo ou família temática, como Nature Spirits | Quantidade variável definida individualmente por Digimon. |
+
+A palavra **Data** não deve ser usada como nome genérico definitivo do inventário: Data também é um dos atributos canônicos dos Digimons. Neste documento, "materiais" é apenas o termo provisório até a escolha do nome final.
+
+### 5.2 Exemplos de recompensas por captura
+
+As quantidades dos intervalos são inteiros inclusivos. Por exemplo, 1–3 significa que uma captura concede 1, 2 ou 3 unidades daquela categoria.
+
+| Digimon capturado | Material de espécie | Material de atributo | Material de campo/família |
+| --- | ---: | ---: | ---: |
+| Dorumon | 1 material de Dorumon | 1–3 do atributo Data | 1–2 de Nature Spirits |
+| Agumon | 1 material de Agumon | 2–5 do atributo Vaccine | 2–3 de Nature Spirits |
+
+Esses exemplos definem a estrutura e os intervalos iniciais informados para as duas espécies. Não devem ser generalizados para todas as espécies: cada Digimon terá sua própria configuração de recompensas.
+
+Os exemplos usam Dorumon com atributo Data e Agumon com atributo Vaccine. Os dois possuem associação com Nature Spirits. Algumas espécies e variantes podem possuir mais de um atributo ou campo; a configuração deve se referir à forma/variante efetivamente encontrada e declarar explicitamente quais materiais ela concede. Não presumir que todo campo associado ao Digimon gera recompensa.
+
+### 5.3 Regras de concessão
+
+- O material específico da espécie é sempre concedido exatamente uma vez por captura bem-sucedida.
+- Cada categoria de atributo e de campo listada na configuração concede uma quantidade aleatória dentro do intervalo inclusivo definido.
+- Uma categoria não configurada para aquele Digimon não é concedida.
+- A regra de recompensa pertence ao domínio de captura/recompensas, não à tela de sucesso.
+- Os resultados devem ser calculados uma vez por captura e persistidos junto ao inventário; reabrir a tela de sucesso não pode gerar materiais adicionais.
+- A captura fracassada ou cancelada não concede Digimon nem materiais.
+- Os custos de Power Up poderão consumir uma ou mais dessas categorias; a combinação e os valores ainda serão definidos.
+
+### 5.4 Nome do sistema de materiais
+
+O nome geral do recurso ainda não está decidido. **Fragmentos Digitais** é uma opção de trabalho promissora: permite nomear os materiais por espécie, atributo e campo sem confundir o inventário com o atributo Data.
+
+Outras possibilidades a avaliar:
+- **Digicode:** tem identidade mais ligada ao universo Digimon e sugere informação codificada.
+- **Fragmentos Digitais:** comunica coleta e combinação de recursos; é amplo o suficiente para todas as categorias.
+- **Essência Digital:** tem um tom mais orgânico/fantástico, mas menos próximo da estética de dados e sistemas.
+
+"Chips" não será adotado como nome padrão. Até a decisão final, usar "materiais" ou "materiais de captura" na documentação e evitar fixar nomes de itens na interface ou no código.
+
+Referências de classificação para os exemplos:
+- [DORUmon — atributo Data e campo Nature Spirits](https://www.digimondb.com/digimon/dorumon)
+- [Agumon — atributo Vaccine e campos associados](https://digidex.gg/digimon/agumon)
 
 ## 6. Hyper Training — funcionalidade futura
 
