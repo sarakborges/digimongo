@@ -9,8 +9,17 @@
   overflow: hidden;
   color: var(--palette-white);
   background:
-    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--palette-blue) 26%, transparent), transparent 52%),
-    linear-gradient(160deg, color-mix(in srgb, var(--palette-violet) 30%, var(--palette-navy)) 0%, color-mix(in srgb, var(--palette-blue) 16%, var(--palette-navy)) 58%, var(--palette-navy) 100%);
+    radial-gradient(
+      ellipse at 50% 50%,
+      color-mix(in srgb, var(--palette-blue) 26%, transparent),
+      transparent 52%
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--palette-violet) 30%, var(--palette-navy)) 0%,
+      color-mix(in srgb, var(--palette-blue) 16%, var(--palette-navy)) 58%,
+      var(--palette-navy) 100%
+    );
   isolation: isolate;
   touch-action: pan-y;
   animation: digimon-details-screen-enter 420ms ease-out both;
@@ -21,8 +30,15 @@
   z-index: -1;
   inset: 0;
   background-image:
-    linear-gradient(color-mix(in srgb, var(--palette-cyan) 10%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--palette-cyan) 10%, transparent) 1px, transparent 1px);
+    linear-gradient(
+      color-mix(in srgb, var(--palette-cyan) 10%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--palette-cyan) 10%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 28px 28px;
   content: '';
   opacity: 0.2;
@@ -38,8 +54,17 @@
   flex-direction: column;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--palette-blue) 26%, transparent), transparent 52%),
-    linear-gradient(160deg, color-mix(in srgb, var(--palette-violet) 30%, var(--palette-navy)) 0%, color-mix(in srgb, var(--palette-blue) 16%, var(--palette-navy)) 58%, var(--palette-navy) 100%);
+    radial-gradient(
+      ellipse at 50% 50%,
+      color-mix(in srgb, var(--palette-blue) 26%, transparent),
+      transparent 52%
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--palette-violet) 30%, var(--palette-navy)) 0%,
+      color-mix(in srgb, var(--palette-blue) 16%, var(--palette-navy)) 58%,
+      var(--palette-navy) 100%
+    );
   isolation: isolate;
   pointer-events: none;
 }
@@ -49,8 +74,15 @@
   z-index: 0;
   inset: 0;
   background-image:
-    linear-gradient(color-mix(in srgb, var(--palette-cyan) 10%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--palette-cyan) 10%, transparent) 1px, transparent 1px);
+    linear-gradient(
+      color-mix(in srgb, var(--palette-cyan) 10%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--palette-cyan) 10%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 28px 28px;
   content: '';
   opacity: 0.2;
@@ -92,7 +124,8 @@
   padding-bottom: 18px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-color: color-mix(in srgb, var(--palette-cyan) 42%, transparent) transparent;
+  scrollbar-color: color-mix(in srgb, var(--palette-cyan) 42%, transparent)
+    transparent;
   scrollbar-width: thin;
 }
 
@@ -125,9 +158,12 @@
   background: conic-gradient(
     from 0deg,
     var(--palette-cyan) 0 var(--level-progress),
-    color-mix(in srgb, var(--palette-cyan) 18%, transparent) var(--level-progress) 100%
+    color-mix(in srgb, var(--palette-cyan) 18%, transparent)
+      var(--level-progress) 100%
   );
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--palette-blue) 22%, transparent));
+  filter: drop-shadow(
+    0 0 8px color-mix(in srgb, var(--palette-blue) 22%, transparent)
+  );
   -webkit-mask: radial-gradient(
     farthest-side,
     transparent 93%,
@@ -155,7 +191,11 @@
   border: 0;
   border-radius: 50%;
   background:
-    radial-gradient(circle, color-mix(in srgb, var(--palette-blue) 22%, transparent), transparent 68%),
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--palette-blue) 22%, transparent),
+      transparent 68%
+    ),
     color-mix(in srgb, var(--palette-navy) 18%, transparent);
   box-shadow:
     0 0 28px color-mix(in srgb, var(--palette-blue) 14%, transparent),
@@ -167,7 +207,9 @@
   width: 82%;
   height: 82%;
   object-fit: contain;
-  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--palette-cyan) 40%, transparent));
+  filter: drop-shadow(
+    0 0 16px color-mix(in srgb, var(--palette-cyan) 40%, transparent)
+  );
   user-select: none;
 }
 
@@ -237,7 +279,7 @@
   display: grid;
   gap: 14px;
   margin-bottom: 40px;
-  padding: 0;
+  padding: 0 16px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -273,12 +315,16 @@
 
 .digimon-details-screen-appraisal-star-active {
   color: var(--palette-yellow);
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--palette-yellow) 42%, transparent));
+  filter: drop-shadow(
+    0 0 4px color-mix(in srgb, var(--palette-yellow) 42%, transparent)
+  );
 }
 
 .digimon-details-screen-appraisal-star-inactive {
   color: var(--palette-navy);
-  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--palette-white) 18%, transparent));
+  filter: drop-shadow(
+    0 0 1px color-mix(in srgb, var(--palette-white) 18%, transparent)
+  );
 }
 
 .digimon-details-screen-iv-list {
@@ -323,7 +369,12 @@
   overflow: hidden;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--palette-blue) 0%, var(--palette-cyan) 72%, var(--palette-yellow) 100%);
+  background: linear-gradient(
+    90deg,
+    var(--palette-blue) 0%,
+    var(--palette-cyan) 72%,
+    var(--palette-yellow) 100%
+  );
   box-shadow:
     0 2px 8px color-mix(in srgb, var(--palette-navy) 22%, transparent),
     inset 0 2px 5px color-mix(in srgb, var(--palette-navy) 35%, transparent);
@@ -456,5 +507,6 @@
 .button.game-control-button.digimon-details-screen-decompose:hover {
   color: var(--palette-white);
   background: var(--palette-red);
-  box-shadow: 0 5px 16px color-mix(in srgb, var(--palette-navy) 28%, transparent);
+  box-shadow: 0 5px 16px
+    color-mix(in srgb, var(--palette-navy) 28%, transparent);
 }
