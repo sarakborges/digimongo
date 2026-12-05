@@ -261,7 +261,7 @@
   right: 0;
   bottom: calc(100% + 10px);
   display: grid;
-  width: min(168px, calc(100vw - 44px));
+  width: min(102px, calc(100vw - 44px));
   gap: 7px;
   padding: 0;
 }
@@ -269,15 +269,15 @@
 .digimon-collection-screen-sort-option {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 34px;
-  padding: 0 4px;
-  border: 0;
-  border-radius: 0;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 7px;
+  border: 1px solid rgb(83 203 240 / 26%);
+  border-radius: 10px;
   color: #d9e6f3;
-  background: transparent;
+  background: linear-gradient(145deg, #102744, #081a35);
   font: inherit;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   text-align: left;
   cursor: pointer;
@@ -286,6 +286,8 @@
 .digimon-collection-screen-sort-option:hover,
 .digimon-collection-screen-sort-option[aria-checked='true'] {
   color: #ffe34a;
+  border-color: rgb(83 203 240 / 58%);
+  background: linear-gradient(145deg, #163a5c, #0a2140);
 }
 
 .digimon-collection-screen-sort-option-icon {

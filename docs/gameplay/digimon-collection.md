@@ -127,7 +127,7 @@ Ao selecionar uma instância da coleção, abrir sua tela individual. A estrutur
 ### 6.1 Hierarquia visual
 
 1. Botão de voltar para a coleção.
-2. Arco de CP acima e separado do círculo de fundo da ilustração.
+2. Arco de CP circular, ligeiramente maior que o círculo de fundo da ilustração e sobreposto à sua borda, com preenchimento proporcional ao level individual.
 3. Ilustração do Digimon em tamanho grande, centralizada dentro de um círculo perfeitamente proporcional.
 4. Nome da instância com o CP ao lado, no mesmo alinhamento.
 5. Atributo da espécie/variante, exibido no lugar onde Pokémon GO apresenta os tipos de Pokémon.
@@ -155,9 +155,9 @@ Exemplo: o Dorimon atualmente cadastrado é classificado como **Free**, conforme
 
 Uma variante com atributo próprio deve apontar para a definição correspondente. Não deduzir o atributo pelo nome, estágio ou campo/família.
 
-### 6.3 Level e IVs visíveis
+### 6.3 IVs visíveis
 
-Exibir o level individual junto ao CP e três valores diretamente na seção `STATS` da tela de detalhes:
+Exibir três valores diretamente na seção `STATS` da tela de detalhes. O level permanece como dado individual e determina o preenchimento do arco de CP, mas não deve ser exibido numericamente nesta tela:
 
 | Indicador | Campo | Escala |
 | --- | --- | --- |
@@ -290,7 +290,7 @@ Não incluído:
 - [ ] Os detalhes apresentam o CP ao lado do nome, sprite, atributo e data de captura centralizada abaixo do atributo.
 - [ ] O atributo vem da definição da espécie/variante, não de uma lista de tipos.
 - [ ] Dorimon aparece com atributo `Free`.
-- [ ] Level individual aparece na tela de detalhes; Attack, Defense e Stamina aparecem na seção `STATS`, sem selo `IV` separado.
+- [ ] Level individual não é exibido textualmente nos detalhes; o arco circular de CP tem diâmetro ligeiramente maior que o círculo da ilustração, sobrepõe sua borda e preenche-se proporcionalmente ao level. Attack, Defense e Stamina aparecem na seção `STATS`, sem selo `IV` separado.
 - [ ] IVs ausentes em registros antigos aparecem como 0 por meio de `digimon.ivs?.{attribute} || 0`.
 - [ ] Level e IVs são definidos na criação do token, não ao abrir a captura, e permanecem iguais se o jogador sair e voltar à captura.
 - [ ] Nenhum modal ou clique adicional é necessário para consultar IVs.
@@ -305,7 +305,7 @@ Não incluído:
 
 ## 12. Estado de implementação
 
-**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. O CP é derivado dos atributos-base, level e IVs em cada tela, sem ser armazenado no encontro ou na coleção; level e IVs aleatórios são gerados no mapa e persistidos na captura; `STATS` não exibe selo `IV`; a listagem pode decompor uma instância; o menu de ordenação não possui título nem card e a direção é invertida ao clicar no método ativo; as barras de rolagem internas ficam alinhadas à margem da tela.
+**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. O CP é derivado dos atributos-base, level e IVs em cada tela, sem ser armazenado no encontro ou na coleção; o level alimenta o arco de CP, mas não aparece como texto nos detalhes; level e IVs aleatórios são gerados no mapa e persistidos na captura; `STATS` não exibe selo `IV`; a listagem pode decompor uma instância; o menu de ordenação não possui título nem card e a direção é invertida ao clicar no método ativo; as barras de rolagem internas ficam alinhadas à margem da tela.
 
 
 ### Nota sobre o padrão de CP

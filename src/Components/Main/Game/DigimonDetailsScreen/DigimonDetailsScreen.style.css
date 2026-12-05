@@ -54,15 +54,27 @@
 
 .digimon-details-screen-cp-arc {
   position: absolute;
-  top: 45px;
+  z-index: 2;
+  top: 139px;
   left: 50%;
-  width: min(58vw, 204px);
-  height: 102px;
-  background: radial-gradient(
-    circle 102px at 50% 100%,
-    transparent 99px,
-    rgb(83 203 240 / 34%) 100px 102px,
-    transparent 103px
+  width: min(calc(58vw + 16px), 220px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -90deg,
+    #36dce9 0 var(--level-progress),
+    rgb(83 203 240 / 18%) var(--level-progress) 100%
+  );
+  filter: drop-shadow(0 0 8px rgb(8 117 201 / 22%));
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 5px),
+    #000 calc(100% - 4px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 5px),
+    #000 calc(100% - 4px)
   );
   transform: translateX(-50%);
   pointer-events: none;
@@ -125,14 +137,6 @@
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.04em;
-}
-
-.digimon-details-screen-level {
-  margin-top: 6px;
-  color: #a9bdd5;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
 }
 
 .digimon-details-screen-attribute {

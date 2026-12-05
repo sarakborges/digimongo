@@ -1,4 +1,4 @@
-import type { FC } from 'react'
+import type { CSSProperties, FC } from 'react'
 import { FaArrowLeft, FaDragon } from 'react-icons/fa6'
 
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
@@ -30,12 +30,8 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     species?.attribute === 'None'
       ? 'NO ATTRIBUTE'
       : species?.attribute ?? 'UNKNOWN'
-  const levelLabel =
-    digimon.level === undefined
-      ? '—'
-      : Number.isInteger(digimon.level)
-        ? digimon.level.toString()
-        : digimon.level.toFixed(1)
+  const levelProgress =
+    (Math.min(Math.max(digimon.level ?? 0, 0), 50) / 50) * 100
   const capturedDate = new Date(digimon.capturedAt).toLocaleDateString(
     'en-US',
     {
@@ -67,7 +63,15 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
 
       <div className="digimon-details-screen-scroll">
         <section className="digimon-details-screen-hero">
-          <div className="digimon-details-screen-cp-arc" aria-hidden="true" />
+          <div
+            className="digimon-details-screen-cp-arc"
+            style={
+              {
+                '--level-progress': levelProgress + '%'
+              } as CSSProperties
+            }
+            aria-hidden="true"
+          />
 
           <div className="digimon-details-screen-visual">
             {species ? (
@@ -89,8 +93,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
               CP {cp ?? '—'}
             </span>
           </h1>
-
-          <span className="digimon-details-screen-level">LV. {levelLabel}</span>
 
           <div className="digimon-details-screen-attribute">
             <span>ATTRIBUTE</span>
