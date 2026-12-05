@@ -190,19 +190,12 @@
 .digimon-details-screen-attacks {
   display: grid;
   gap: 14px;
-  margin-bottom: 14px;
-  padding: 16px;
+  margin-bottom: 18px;
+  padding: 0;
   border: 0;
-  border-radius: 16px;
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--palette-blue) 92%, transparent),
-    color-mix(in srgb, var(--palette-navy) 94%, transparent)
-  );
-  box-shadow:
-    0 8px 22px color-mix(in srgb, var(--palette-navy) 24%, transparent),
-    inset 0 0 20px color-mix(in srgb, var(--palette-cyan) 5%, transparent),
-    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .digimon-details-screen-ivs > header {
@@ -310,7 +303,7 @@
 .digimon-details-screen-attack-header,
 .digimon-details-screen-attack {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 0.8fr));
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
   align-items: center;
   gap: 8px;
   min-width: 0;
@@ -325,8 +318,6 @@
 
 .digimon-details-screen-attack-header > span {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -366,7 +357,11 @@
   color: var(--palette-cyan);
 }
 
-.digimon-details-screen-attack-damage,
+.digimon-details-screen-attack-damage {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .digimon-details-screen-attack-cooldown {
   text-align: right;
   font-variant-numeric: tabular-nums;
