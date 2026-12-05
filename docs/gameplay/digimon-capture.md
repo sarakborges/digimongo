@@ -331,7 +331,7 @@ Comportamento definido para a primeira versão:
 - A mensagem **IT RAN AWAY!** e a ação **RETURN TO MAP** ficam agrupadas no centro, com espaçamento compacto.
 - O texto complementar é **The Digimon fled before you could capture its data.**
 - A ação **RETURN TO MAP** fecha a tentativa.
-- O encontro permanece disponível no mapa, permitindo uma nova tentativa.
+- Quando a animação de fuga termina e o Digimon desaparece da arena, o token correspondente também é removido do mapa.
 - Não há penalidade adicional além de perder a tentativa atual.
 
 A desistência voluntária não exibe a mensagem de fuga: o botão com ícone de personagem correndo retorna diretamente ao mapa.

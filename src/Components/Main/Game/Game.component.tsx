@@ -112,6 +112,11 @@ export function Game() {
     return () => window.clearTimeout(timeout)
   }, [screenTransitionVisible])
 
+  const handleCaptureFlee = useCallback(
+    (encounterId: string) => removeEncounter(encounterId),
+    [removeEncounter]
+  )
+
   const handleCaptureExit = useCallback(() => {
     setSelectedEncounter(null)
     setScreenTransitionVisible(true)
@@ -234,6 +239,7 @@ export function Game() {
                   encounter={selectedEncounter}
                   species={selectedSpecies}
                   onSuccess={handleCaptureSuccess}
+                  onFlee={handleCaptureFlee}
                   onExit={handleCaptureExit}
                 />
               )}

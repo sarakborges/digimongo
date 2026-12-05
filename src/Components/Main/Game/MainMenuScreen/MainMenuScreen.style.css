@@ -61,7 +61,8 @@
   padding: 16px 18px;
   border: 0;
   border-radius: 16px;
-  color: var(--digimon-navy);
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(8 26 53 / 92%), 0 0 8px rgb(8 26 53 / 58%);
   background-color: var(--digimon-yellow);
   box-shadow:
     0 8px 22px rgb(0 0 0 / 24%),
@@ -99,14 +100,14 @@
 }
 
 .main-menu-screen-option-copy strong {
-  color: var(--digimon-navy);
+  color: #fff;
   font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.08em;
 }
 
 .main-menu-screen-option-copy span {
-  color: rgb(8 26 53 / 76%);
+  color: #fff;
   font-size: 11px;
   line-height: 1.35;
 }

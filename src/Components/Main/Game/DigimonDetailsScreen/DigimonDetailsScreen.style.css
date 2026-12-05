@@ -133,7 +133,8 @@
 }
 
 .digimon-details-screen-name .digimon-details-screen-cp {
-  color: var(--digimon-yellow);
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 88%), 0 0 10px rgb(0 0 0 / 48%);
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.04em;

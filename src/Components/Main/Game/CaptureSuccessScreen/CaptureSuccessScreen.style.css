@@ -113,13 +113,14 @@
   align-items: baseline;
   gap: 7px;
   margin: 0;
-  color: #ffe34a;
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 88%), 0 0 10px rgb(0 0 0 / 48%);
   font-size: 22px;
   font-weight: 850;
 }
 
 .capture-success-screen-cp span {
-  color: #b7c8de;
+  color: #fff;
   font-size: inherit;
   letter-spacing: 0.08em;
 }

@@ -86,11 +86,24 @@ export function useSpawnTokens({
     ])
   }, [nearbyTokens.length, position, tokens.length])
 
-  const removeEncounter = useCallback((encounterId: string) => {
-    setTokens((currentTokens) =>
-      currentTokens.filter((token) => token.id !== encounterId)
-    )
-  }, [])
+  const removeEncounter = useCallback(
+    (encounterId: string) => {
+      const remainingNearbyTokens = tokensRef.current.filter(
+        (token) => token.id !== encounterId
+      )
+      tokensRef.current = remainingNearbyTokens
+
+      const tokenSource = mapRef.current?.getSource('spawn-tokens') as
+        | GeoJSONSource
+        | undefined
+      tokenSource?.setData(createPointCollection(remainingNearbyTokens))
+
+      setTokens((currentTokens) =>
+        currentTokens.filter((token) => token.id !== encounterId)
+      )
+    },
+    [mapRef, tokensRef]
+  )
 
   return { nearbyTokens, removeEncounter }
 }

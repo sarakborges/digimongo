@@ -40,7 +40,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
         {digimon.name}
       </h1>
 
-      <p className="capture-success-screen-cp">
+      <p className="game-cp capture-success-screen-cp">
         <span>CP</span>
         {getDigimonCp(species, digimon) ?? '—'}
       </p>

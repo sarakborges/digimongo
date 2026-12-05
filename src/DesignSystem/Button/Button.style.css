@@ -6,7 +6,8 @@
   font: inherit;
   font-size: 14px;
   font-weight: 750;
-  color: var(--digimon-navy);
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(8 26 53 / 92%), 0 0 8px rgb(8 26 53 / 58%);
   background-color: var(--digimon-yellow);
   box-shadow:
     0 5px 14px rgb(0 0 0 / 28%),
@@ -32,4 +33,9 @@
 .button:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;
+}
+
+.button svg {
+  color: currentColor;
+  filter: drop-shadow(0 1px 2px rgb(8 26 53 / 72%));
 }

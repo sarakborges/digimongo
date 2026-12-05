@@ -14,6 +14,7 @@ type CaptureScreenProps = {
   encounter: DigimonEncounter
   species: DigimonSpecies
   onSuccess: (encounter: DigimonEncounter) => void
+  onFlee: (encounterId: string) => void
   onExit: () => void
 }
 
@@ -21,6 +22,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   encounter,
   species,
   onSuccess,
+  onFlee,
   onExit
 }) => {
   const successHandledRef = useRef(false)
@@ -47,6 +49,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     const target = targetRef.current
 
     if (!target) {
+      onFlee(encounter.id)
       setFailureTransitionComplete(true)
       return
     }
@@ -78,6 +81,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     escapeAnimation.finished
       .then(() => {
         if (effectActive) {
+          onFlee(encounter.id)
           setFailureTransitionComplete(true)
         }
       })
@@ -89,7 +93,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       effectActive = false
       escapeAnimation.cancel()
     }
-  }, [status, targetRef])
+  }, [encounter.id, onFlee, status, targetRef])
 
   useEffect(() => {
     if (!failureTransitionComplete) {
@@ -187,7 +191,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       <header className="capture-screen-header">
         <div className="capture-screen-identity">
           <h1 className="capture-screen-name">{encounter.name}</h1>
-          <span className="game-cp">(CP {cp ?? '—'})</span>
+          <span className="game-cp">CP {cp ?? '—'}</span>
         </div>
       </header>
 
