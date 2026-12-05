@@ -249,10 +249,11 @@ Quando a barra atingir 100%:
 2. Um brilho/flash branco é exibido na tela.
 3. O sprite do Digimon desaparece durante o flash branco.
 4. A captura é substituída por uma tela de sucesso em tela cheia.
-
-5. A tela apresenta a confirmação, o Digimon adquirido e duas ações empilhadas: **VIEW DIGIMON** acima e **RETURN TO MAP** abaixo.\n6. **VIEW DIGIMON** abre diretamente os detalhes da instância recém-capturada.\n7. **RETURN TO MAP** retorna ao mapa e utiliza o estilo secundário do sistema de botões.
-6. O encontro capturado é removido do mapa e o Digimon é adicionado à coleção.
-7. O mapa só volta a ficar acessível depois que o jogador seleciona **RETURN TO MAP**.
+5. A tela apresenta a confirmação, o Digimon adquirido e duas ações empilhadas: **VIEW DIGIMON** acima e **RETURN TO MAP** abaixo.
+6. **VIEW DIGIMON** abre diretamente os detalhes da instância recém-capturada.
+7. **RETURN TO MAP** retorna ao mapa e utiliza o estilo secundário do sistema de botões.
+8. O encontro capturado é removido do mapa e o Digimon é adicionado à coleção.
+9. O mapa só volta a ficar acessível depois que o jogador seleciona **RETURN TO MAP**; ao selecionar **VIEW DIGIMON**, os detalhes da captura ficam visíveis.
 
 ### Mensagem de confirmação
 
