@@ -105,7 +105,7 @@
   background: #101a2b;
   opacity: 1;
   pointer-events: none;
-  animation: game-screen-transition-fade 700ms ease-out forwards;
+  animation: game-screen-transition-fade 480ms ease-out forwards;
 }
 
 @keyframes game-screen-transition-fade {
