@@ -21,6 +21,18 @@ export function isCapturedDigimon(value: unknown): value is CapturedDigimon {
     return false
   }
 
+  if (
+    'level' in value &&
+    value.level !== undefined &&
+    (typeof value.level !== 'number' ||
+      !Number.isFinite(value.level) ||
+      value.level < 1 ||
+      value.level > 50 ||
+      !Number.isInteger(value.level * 2))
+  ) {
+    return false
+  }
+
   return (
     typeof value.id === 'string' &&
     typeof value.speciesId === 'string' &&

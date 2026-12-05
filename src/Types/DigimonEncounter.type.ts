@@ -26,22 +26,19 @@ export type DigimonCaptureSettings = {
   hitboxHeight: number
 }
 
+export type DigimonBaseStats = {
+  attack: number
+  defense: number
+  stamina: number
+}
+
 export type DigimonSpecies = {
   id: string
   name: string
   image: string
   attribute: DigimonAttribute
-  baseCp: number
+  baseStats: DigimonBaseStats
   capture: DigimonCaptureSettings
-}
-
-export type DigimonEncounter = {
-  id: string
-  speciesId: string
-  name: string
-  cp: number
-  latitude: number
-  longitude: number
 }
 
 export type DigimonIVs = {
@@ -50,11 +47,23 @@ export type DigimonIVs = {
   stamina?: number
 }
 
+export type DigimonEncounter = {
+  id: string
+  speciesId: string
+  name: string
+  cp: number
+  level: number
+  ivs: DigimonIVs
+  latitude: number
+  longitude: number
+}
+
 export type CapturedDigimon = {
   id: string
   speciesId: string
   name: string
   cp: number
   capturedAt: number
+  level?: number
   ivs?: DigimonIVs
 }

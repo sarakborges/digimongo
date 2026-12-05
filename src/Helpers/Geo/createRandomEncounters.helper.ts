@@ -6,6 +6,7 @@ import {
   TEST_TOKEN_COUNT
 } from '../../Constants/Game.constants'
 import { EARTH_RADIUS_METERS } from '../../Constants/Geo.constants'
+import { calculateDigimonCp, createRandomDigimonStats } from '../Digimon'
 
 export function createRandomEncounters(
   center: Coordinates,
@@ -28,12 +29,15 @@ export function createRandomEncounters(
         Math.sin(bearing) * Math.sin(angularDistance) * Math.cos(latitude),
         Math.cos(angularDistance) - Math.sin(latitude) * Math.sin(targetLatitude)
       )
+    const { level, ivs } = createRandomDigimonStats()
 
     return {
       id: `digimon-encounter-${generation}-${index + 1}`,
       speciesId: DORIMON_SPECIES.id,
       name: DORIMON_SPECIES.name,
-      cp: DORIMON_SPECIES.baseCp,
+      cp: calculateDigimonCp(DORIMON_SPECIES, ivs, level),
+      level,
+      ivs,
       latitude: (targetLatitude * 180) / Math.PI,
       longitude: (targetLongitude * 180) / Math.PI
     }

@@ -24,7 +24,9 @@ export function usePlayerCollection() {
         speciesId: encounter.speciesId,
         name: encounter.name,
         cp: encounter.cp,
-        capturedAt
+        capturedAt,
+        level: encounter.level,
+        ivs: { ...encounter.ivs }
       }
       const nextCollection = [...collectionRef.current, capturedDigimon]
 
@@ -39,5 +41,20 @@ export function usePlayerCollection() {
     []
   )
 
-  return { collection, addDigimon }
+  const removeDigimon = useCallback((digimonId: string): boolean => {
+    const nextCollection = collectionRef.current.filter(
+      (digimon) => digimon.id !== digimonId
+    )
+
+    if (nextCollection.length === collectionRef.current.length) {
+      return false
+    }
+
+    collectionRef.current = nextCollection
+    setCollection(nextCollection)
+
+    return writePlayerCollection(nextCollection)
+  }, [])
+
+  return { collection, addDigimon, removeDigimon }
 }

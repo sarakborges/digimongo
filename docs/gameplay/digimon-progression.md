@@ -69,7 +69,7 @@ Cada espécie/forma terá seus próprios atributos-base. Cada instância captura
 - Defense IV: de 0 a 15.
 - Stamina IV: de 0 a 15.
 
-Os três IVs são definidos no momento da captura e permanecem como os valores iniciais daquela instância. A distribuição/probabilidade usada para gerar os IVs ainda será definida.
+Os três IVs são sorteados individualmente no intervalo inteiro inclusivo de 0 a 15, com distribuição uniforme. O sorteio é realizado quando o token do Digimon é criado no mapa, não ao abrir a captura. O level inicial também é sorteado nesse momento, entre 1 e 30 em incrementos de 0,5. O token mantém os mesmos valores enquanto existir no mapa; uma captura bem-sucedida persiste level e IVs junto da instância.
 
 ### 4.1 Fórmula de CP
 
@@ -91,7 +91,7 @@ HP = max(10, floor(S * CPM(level)))
 
 O resultado de CP e HP é calculado, não aumentado por um valor fixo por Power Up. O CPM deve corresponder ao nível individual, incluindo os meios-níveis, e o cálculo deve usar dados de CPM consistentes com a referência técnica do Pokémon GO.
 
-A fórmula matemática é a mesma; os atributos-base serão próprios de cada espécie e forma de Digimon, definidos pelo balanceamento do Digimongo.
+A fórmula matemática é a mesma; os atributos-base serão próprios de cada espécie e forma de Digimon, definidos pelo balanceamento do Digimongo. O protótipo atual usa valores provisórios de 50/50/50 para os atributos-base de Dorimon, apenas para exercitar a variação de CP até que o balanceamento definitivo seja definido.
 
 ### 4.3 Recalcular CP e HP
 
@@ -206,7 +206,8 @@ Referências oficiais do comportamento atual:
 | Incremento de nível | 0,5 por Power Up | — |
 | Atributos e fórmula de CP/HP | Mesmo modelo do Pokémon GO | Atributos-base por espécie/forma |
 | Best Buddy | Não haverá bônus equivalente | — |
-| IVs | Gerados na captura, três valores de 0 a 15 | Distribuição de geração |
+| IVs | Gerados quando o token é criado, três valores uniformes de 0 a 15 | — |
+| Level inicial | Sorteado quando o token é criado, de 1 a 30 em passos de 0,5 | — |
 | XP do jogador | Modelo próximo ao Pokémon GO | Ações, valores, curva exata e limite |
 | Fortalecimento | Codes substituem doces | Categorias e quantidades por Power Up |
 | Recompensa da captura | Digimon + Codes de espécie, atributo e campo/família | Configuração de recompensas para cada espécie/forma |
@@ -228,4 +229,4 @@ A futura implementação deverá preservar os limites de domínio:
 
 Componentes de interface não devem conter fórmulas, tabelas de CPM, tabelas de custo ou regras de recompensa.
 
-**Estado atual:** decisões de design documentadas. Nenhum desses sistemas de progressão ou inventário de Codes foi implementado nesta etapa.
+**Estado atual:** level inicial e IVs aleatórios são gerados uma vez ao criar cada token no mapa; o CP é calculado a partir dos atributos-base, IVs e CPM do level. A captura persiste esses valores na coleção. Power Up, XP, HP exibido e inventário de Codes continuam fora desta implementação.

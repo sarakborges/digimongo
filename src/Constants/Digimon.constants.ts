@@ -5,7 +5,11 @@ export const DORIMON_SPECIES: DigimonSpecies = {
   name: 'Dorimon',
   attribute: 'Free',
   image: '/digimons/dorimon.webp',
-  baseCp: 10,
+  baseStats: {
+    attack: 50,
+    defense: 50,
+    stamina: 50
+  },
   capture: {
     clicksRequired: 5,
     missEscapeChanceIncrease: 0.1,

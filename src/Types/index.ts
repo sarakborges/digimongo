@@ -1,6 +1,7 @@
 export type { DigimonAttribute } from './DigimonAttribute.type'
 export type {
   CapturedDigimon,
+  DigimonBaseStats,
   DigimonCaptureSettings,
   DigimonEncounter,
   DigimonIVs,
