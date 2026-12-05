@@ -9,6 +9,11 @@ export type {
   DigimonMovementRange,
   DigimonSpecies
 } from './DigimonEncounter.type'
+export type {
+  DigimonCollectionSort,
+  DigimonCollectionSortDirection,
+  DigimonCollectionSortMethod
+} from './DigimonCollectionSort.type'
 export type { Coordinates } from './Coordinates.type'
 export type { PlayerProfile } from './PlayerProfile.type'
 export type { TestToken } from './TestToken.type'
