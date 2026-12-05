@@ -96,66 +96,56 @@ export function applyMapPalette(
       colorMix: mapCyan
     },
 
-    // Streets share one subtle cyan tone, regardless of road class.
+    // Streets use the vibrant cyan palette, distinct from softened building tones.
     {
       layerId: 'highway_path',
       property: 'line-color',
-      colorToken: '--palette-cyan',
-      colorMix: mapCyan
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'highway_minor',
       property: 'line-color',
-      colorToken: '--palette-cyan',
-      colorMix: mapCyan
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'highway_major_casing',
       property: 'line-color',
-      colorToken: '--palette-cyan',
-      colorMix: mapCyan
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'highway_major_inner',
       property: 'line-color',
-      colorToken: '--palette-cyan',
-      colorMix: mapCyan
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'highway_major_subtle',
       property: 'line-color',
-      colorToken: '--palette-cyan',
-      colorMix: mapCyan
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'highway_motorway_casing',
       property: 'line-color',
-      colorToken: '--palette-cyan',
-      colorMix: mapCyan
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'highway_motorway_inner',
       property: 'line-color',
-      colorToken: '--palette-cyan',
-      colorMix: mapCyan
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'highway_motorway_subtle',
       property: 'line-color',
-      colorToken: '--palette-cyan',
-      colorMix: mapCyan
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'highway_motorway_bridge_casing',
       property: 'line-color',
-      colorToken: '--palette-cyan',
-      colorMix: mapCyan
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'highway_motorway_bridge_inner',
       property: 'line-color',
-      colorToken: '--palette-cyan',
-      colorMix: mapCyan
+      colorToken: '--palette-cyan'
     },
 
     {
