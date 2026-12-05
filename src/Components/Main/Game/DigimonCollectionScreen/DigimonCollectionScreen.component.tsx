@@ -218,7 +218,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                   aria-label={digimon.name + ', CP ' + digimon.cp}
                   onClick={() => onSelect(digimon)}
                 >
-                  <span className="game-cp">(CP {digimon.cp})</span>
+                  <span className="game-cp digimon-collection-entry-cp">CP {digimon.cp}</span>
 
                   <span className="digimon-collection-entry-visual">
                     {species ? (
@@ -341,7 +341,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
 
         <Button
           type="button"
-          className="digimon-collection-screen-sort-trigger"
+          className="game-control-button digimon-collection-screen-sort-trigger"
           aria-label={
             'Open sorting options. Current method: ' +
             sortLabel +

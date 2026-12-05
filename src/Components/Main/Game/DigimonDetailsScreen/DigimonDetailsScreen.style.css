@@ -31,21 +31,6 @@
   pointer-events: none;
 }
 
-.digimon-details-screen-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 38px;
-}
-
-.digimon-details-screen-header > span {
-  color: #a9bdd5;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-align: center;
-}
-
 .digimon-details-screen-scroll {
   flex: 1;
   min-height: 0;
@@ -66,10 +51,10 @@
 
 .digimon-details-screen-cp-arc {
   position: absolute;
-  top: 44px;
+  top: 20px;
   left: 50%;
   width: min(78%, 258px);
-  height: 126px;
+  height: 94px;
   border: 2px solid rgb(83 203 240 / 34%);
   border-bottom: 0;
   border-radius: 160px 160px 0 0;
@@ -79,19 +64,16 @@
   pointer-events: none;
 }
 
-.digimon-details-screen-hero > .game-cp {
-  position: relative;
-  z-index: 1;
-}
-
 .digimon-details-screen-visual {
   position: relative;
   z-index: 1;
   display: grid;
   place-items: center;
+  flex: 0 0 auto;
   width: min(58vw, 204px);
-  height: min(52vw, 184px);
-  margin-top: 12px;
+  height: min(58vw, 204px);
+  margin-top: 130px;
+  box-sizing: border-box;
   border: 1px solid rgb(83 203 240 / 19%);
   border-radius: 50%;
   background:
@@ -118,12 +100,27 @@
 }
 
 .digimon-details-screen-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
   margin: 13px 0 0;
+  line-height: 1.05;
+}
+
+.digimon-details-screen-name-label {
   color: #fff;
   font-size: clamp(25px, 7vw, 32px);
   font-weight: 900;
-  line-height: 1.05;
   text-shadow: 0 0 18px rgb(54 220 233 / 22%);
+}
+
+.digimon-details-screen-cp {
+  color: var(--digimon-yellow);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
 }
 
 .digimon-details-screen-attribute {
@@ -149,6 +146,28 @@
   font-size: 11px;
   font-weight: 850;
   letter-spacing: 0.08em;
+}
+
+.digimon-details-screen-caught {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  padding: 0 3px 6px;
+  text-align: center;
+}
+
+.digimon-details-screen-caught span {
+  color: #91a9c5;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.digimon-details-screen-caught strong {
+  color: #d6e5f3;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .digimon-details-screen-ivs {
@@ -178,7 +197,7 @@
 }
 
 .digimon-details-screen-ivs > header span {
-  color: #ffe34a;
+  color: var(--digimon-yellow);
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 0.1em;
@@ -237,28 +256,6 @@
   box-shadow: 0 0 12px rgb(54 220 233 / 35%);
 }
 
-.digimon-details-screen-caught {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
-  padding: 14px 3px 6px;
-}
-
-.digimon-details-screen-caught span {
-  color: #91a9c5;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-}
-
-.digimon-details-screen-caught strong {
-  color: #d6e5f3;
-  font-size: 11px;
-  font-weight: 700;
-}
-
 @keyframes digimon-details-screen-enter {
   from {
     opacity: 0;
@@ -286,5 +283,4 @@
     animation-name: digimon-details-screen-enter-reduced;
     animation-duration: 350ms;
   }
-
-  }
+}

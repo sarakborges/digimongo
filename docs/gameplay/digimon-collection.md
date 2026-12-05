@@ -36,7 +36,7 @@ Usar Pokémon GO como referência principal para:
 - Acesso da coleção por uma opção explícita do menu.
 - Listagem em grade, sem cards individuais, com CP, imagem e nome de cada criatura.
 - Ordenação por captura recente, nome ou CP, com direção crescente e decrescente.
-- Tela individual com CP em destaque, ilustração central e informações organizadas abaixo.
+- Tela individual com ilustração central, CP ao lado do nome e informações organizadas abaixo.
 
 A página de resumo oficial do Pokémon GO descreve a hierarquia de CP, favorito, imagem, nome, HP, tipo, peso, altura, recursos e ações de fortalecimento/evolução. O Digimongo deve adaptar a hierarquia, não inventar dados ou ações que ainda não existem.
 
@@ -102,7 +102,7 @@ A opção `DIGIMONS` abre uma tela de coleção contendo todas as instâncias sa
 - O sprite da coleção é 25% menor que a dimensão anterior.
 - O CP usa a classe compartilhada `game-cp`, evitando padrões diferentes entre telas.
 - A ordem inicial é captura mais recente primeiro (`capturedAt` descendente).
-- O botão no canto inferior direito abre a ordenação Recent, Name ou CP; seu ícone representa o método atual e permite alternar direção crescente/decrescente.
+- O botão no canto inferior direito abre a ordenação Recent, Name ou CP; seu ícone representa o método atual e permite alternar direção crescente/decrescente. Ele reutiliza o mesmo estilo circular dos controles de voltar/fechar.
 - A barra de rolagem fica na margem externa, afastada da última coluna.
 - Usar `id` da instância como chave; nunca usar `speciesId` como chave, pois várias instâncias da mesma espécie podem existir.
 - A rolagem acontece dentro da tela da coleção, não no documento ou na página inteira.
@@ -126,15 +126,15 @@ Ao selecionar uma instância da coleção, abrir sua tela individual. A estrutur
 
 ### 6.1 Hierarquia visual
 
-1. Cabeçalho com botão de voltar para a coleção.
-2. CP em destaque na parte superior, centralizado e integrado a um arco/medidor visual inspirado no arco de CP do Pokémon GO.
-3. Ilustração do Digimon em tamanho grande, centralizada.
-4. Nome da instância.
+1. Botão de voltar para a coleção.
+2. Arco de CP acima e separado do círculo de fundo da ilustração.
+3. Ilustração do Digimon em tamanho grande, centralizada dentro de um círculo perfeitamente proporcional.
+4. Nome da instância com o CP ao lado, no mesmo alinhamento.
 5. Atributo da espécie/variante, exibido no lugar onde Pokémon GO apresenta os tipos de Pokémon.
-6. Seção de IVs imediatamente visível na própria tela, sem exigir abrir avaliação, modal ou submenu.
-7. Data da captura, formatada para leitura humana.
+6. Data da captura centralizada logo abaixo do atributo.
+7. Seção `STATS` com os IVs, sem exigir abrir avaliação, modal ou submenu.
 
-O CP deve ser o dado numérico de maior destaque. A ilustração deve manter sua proporção original com `object-fit: contain`.
+O CP deve permanecer legível e visualmente associado ao nome da instância. A ilustração deve manter sua proporção original com `object-fit: contain`.
 
 ### 6.2 Atributo da espécie
 
@@ -157,7 +157,7 @@ Uma variante com atributo próprio deve apontar para a definição correspondent
 
 ### 6.3 IVs visíveis
 
-Exibir três valores diretamente na tela de detalhes:
+Exibir três valores diretamente na seção `STATS` da tela de detalhes:
 
 | Indicador | Campo | Escala |
 | --- | --- | --- |
@@ -287,7 +287,7 @@ Não incluído:
 - [ ] Pesquisa por nome funciona sem diferenciar maiúsculas/minúsculas.
 - [ ] A tela apresenta estado vazio quando a coleção está vazia ou a pesquisa não encontra resultados.
 - [ ] Selecionar um cartão abre os detalhes da instância correta.
-- [ ] Os detalhes apresentam CP, sprite, nome, atributo e data de captura.
+- [ ] Os detalhes apresentam o CP ao lado do nome, sprite, atributo e data de captura centralizada abaixo do atributo.
 - [ ] O atributo vem da definição da espécie/variante, não de uma lista de tipos.
 - [ ] Dorimon aparece com atributo `Free`.
 - [ ] Attack, Defense e Stamina IV aparecem na própria tela de detalhes.
@@ -303,7 +303,7 @@ Não incluído:
 
 ## 12. Estado de implementação
 
-**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. A busca é limpável; a grade não usa cards individuais; o menu do jogador não usa ícones nas opções; os controles de navegação são compartilhados e ancorados no canto superior esquerdo.
+**Estado atual:** coleção, busca, detalhes, ordenação e navegação implementados. A busca é limpável; a grade não usa cards individuais; o CP da coleção usa `CP N`; nos detalhes, CP fica ao lado do nome e a data fica centralizada abaixo do atributo; os IVs aparecem em `STATS`; os botões de abrir menu, ordenar e voltar/fechar compartilham o mesmo estilo circular; os botões de voltar/fechar usam `top: 20px` e `left: 20px`.
 
 
 ### Nota sobre o padrão de CP

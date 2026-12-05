@@ -46,7 +46,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     >
       <Button
         type="button"
-        className="game-back-button"
+        className="game-control-button game-back-button"
         aria-label="Back to Digimon collection"
         title="Back to collection"
         onClick={onBack}
@@ -54,15 +54,9 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         <FaArrowLeft aria-hidden="true" />
       </Button>
 
-      <header className="digimon-details-screen-header">
-        <span>DIGIMON DATA</span>
-      </header>
-
       <div className="digimon-details-screen-scroll">
         <section className="digimon-details-screen-hero">
           <div className="digimon-details-screen-cp-arc" aria-hidden="true" />
-
-          <span className="game-cp">(CP {digimon.cp})</span>
 
           <div className="digimon-details-screen-visual">
             {species ? (
@@ -76,12 +70,24 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
             )}
           </div>
 
-          <h1 className="digimon-details-screen-name">{digimon.name}</h1>
+          <h1 className="digimon-details-screen-name">
+            <span className="digimon-details-screen-name-label">
+              {digimon.name}
+            </span>
+            <span className="game-cp digimon-details-screen-cp">
+              CP {digimon.cp}
+            </span>
+          </h1>
 
           <div className="digimon-details-screen-attribute">
             <span>ATTRIBUTE</span>
             <strong>{attribute}</strong>
           </div>
+
+          <section className="digimon-details-screen-caught">
+            <span>CAUGHT</span>
+            <strong>{capturedDate}</strong>
+          </section>
         </section>
 
         <section
@@ -89,7 +95,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           aria-labelledby="digimon-details-screen-ivs-title"
         >
           <header>
-            <h2 id="digimon-details-screen-ivs-title">INDIVIDUAL VALUES</h2>
+            <h2 id="digimon-details-screen-ivs-title">STATS</h2>
             <span>IV</span>
           </header>
 
@@ -98,7 +104,10 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
               <div className="digimon-details-screen-iv" key={iv.name}>
                 <div className="digimon-details-screen-iv-heading">
                   <span>{iv.name}</span>
-                  <strong>{iv.value}<small> / 15</small></strong>
+                  <strong>
+                    {iv.value}
+                    <small> / 15</small>
+                  </strong>
                 </div>
 
                 <div
@@ -114,11 +123,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
               </div>
             ))}
           </div>
-        </section>
-
-        <section className="digimon-details-screen-caught">
-          <span>CAUGHT</span>
-          <strong>{capturedDate}</strong>
         </section>
       </div>
     </section>

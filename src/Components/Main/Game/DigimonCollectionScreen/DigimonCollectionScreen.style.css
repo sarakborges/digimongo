@@ -181,6 +181,12 @@
   color: #c1faff;
 }
 
+.digimon-collection-entry-cp {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
 .digimon-collection-entry-visual {
   display: grid;
   place-items: center;
@@ -231,41 +237,6 @@
 
 .button.digimon-collection-screen-sort-trigger {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  min-height: 56px;
-  height: 56px;
-  padding: 0;
-  border: 1px solid rgb(116 226 245 / 58%);
-  border-radius: 50%;
-  color: #f4f7fb;
-  background:
-    radial-gradient(circle at 35% 25%, rgb(54 220 233 / 34%), transparent 55%),
-    linear-gradient(145deg, #12335b, #071429 76%);
-  box-shadow:
-    inset 0 0 16px rgb(54 220 233 / 14%),
-    0 0 22px rgb(8 117 201 / 28%);
-  cursor: pointer;
-  transition:
-    background 160ms ease,
-    border-color 160ms ease,
-    box-shadow 160ms ease;
-}
-
-.button.digimon-collection-screen-sort-trigger:hover {
-  border-color: rgb(193 250 255 / 88%);
-  background:
-    radial-gradient(circle at 35% 25%, rgb(54 220 233 / 48%), transparent 55%),
-    linear-gradient(145deg, #174675, #091a35 76%);
-  box-shadow:
-    inset 0 0 18px rgb(54 220 233 / 18%),
-    0 0 28px rgb(8 117 201 / 38%);
-}
-
-.button.digimon-collection-screen-sort-trigger > svg {
-  width: 21px;
-  height: 21px;
 }
 
 .digimon-collection-screen-sort-trigger-direction {

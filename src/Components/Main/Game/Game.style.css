@@ -125,7 +125,6 @@
   }
 }
 
-
 /* One CP presentation pattern shared by every game screen. */
 .game-cp {
   color: rgb(255 255 255 / 82%);
@@ -135,12 +134,8 @@
   white-space: nowrap;
 }
 
-/* Shared navigation control used by capture, menu, collection and details. */
-.button.game-back-button {
-  position: absolute;
-  z-index: 8;
-  top: max(26px, calc(env(safe-area-inset-top) + 2px));
-  left: clamp(18px, 5vw, 32px);
+/* Shared visual treatment for menu, sorting and back/close controls. */
+.button.game-control-button {
   display: grid;
   place-items: center;
   width: 38px;
@@ -158,18 +153,26 @@
     box-shadow 160ms ease;
 }
 
-.button.game-back-button svg {
+.button.game-control-button svg {
   width: 16px;
   height: 16px;
 }
 
-.button.game-back-button:hover {
+.button.game-control-button:hover {
   border-color: rgb(193 250 255 / 72%);
   background: rgb(54 220 233 / 12%);
   box-shadow: 0 0 14px rgb(54 220 233 / 12%);
 }
 
-.button.game-back-button:focus-visible {
+.button.game-control-button:focus-visible {
   outline: 2px solid #ffe34a;
   outline-offset: 3px;
+}
+
+/* Back/close controls share the visual style and use fixed screen offsets. */
+.button.game-back-button {
+  position: absolute;
+  z-index: 8;
+  top: 20px;
+  left: 20px;
 }

@@ -12,7 +12,7 @@ type MainMenuButtonProps = {
 export const MainMenuButton: FC<MainMenuButtonProps> = ({ onClick }) => (
   <Button
     type="button"
-    className="main-menu-button"
+    className="game-control-button main-menu-button"
     aria-label="Open main menu"
     title="Open main menu"
     onClick={onClick}
