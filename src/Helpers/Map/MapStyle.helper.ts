@@ -96,56 +96,66 @@ export function applyMapPalette(
       colorMix: mapCyan
     },
 
-    // Streets share one lilac tone, regardless of road class.
+    // Streets share one subtle cyan tone, regardless of road class.
     {
       layerId: 'highway_path',
       property: 'line-color',
-      colorToken: '--palette-lilac'
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
     },
     {
       layerId: 'highway_minor',
       property: 'line-color',
-      colorToken: '--palette-lilac'
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
     },
     {
       layerId: 'highway_major_casing',
       property: 'line-color',
-      colorToken: '--palette-lilac'
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
     },
     {
       layerId: 'highway_major_inner',
       property: 'line-color',
-      colorToken: '--palette-lilac'
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
     },
     {
       layerId: 'highway_major_subtle',
       property: 'line-color',
-      colorToken: '--palette-lilac'
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
     },
     {
       layerId: 'highway_motorway_casing',
       property: 'line-color',
-      colorToken: '--palette-lilac'
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
     },
     {
       layerId: 'highway_motorway_inner',
       property: 'line-color',
-      colorToken: '--palette-lilac'
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
     },
     {
       layerId: 'highway_motorway_subtle',
       property: 'line-color',
-      colorToken: '--palette-lilac'
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
     },
     {
       layerId: 'highway_motorway_bridge_casing',
       property: 'line-color',
-      colorToken: '--palette-lilac'
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
     },
     {
       layerId: 'highway_motorway_bridge_inner',
       property: 'line-color',
-      colorToken: '--palette-lilac'
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
     },
 
     {
