@@ -280,7 +280,7 @@ export function applyMapPalette(
         'source-layer': 'landuse',
         filter: [
           'all',
-          ['==', ['geometry-type'], 'Polygon'],
+          ['match', ['geometry-type'], ['MultiPolygon', 'Polygon'], true, false],
           ['==', ['get', 'class'], 'retail']
         ],
         paint: {
