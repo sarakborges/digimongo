@@ -260,7 +260,8 @@ export function applyMapPalette(
           'all',
           ['==', ['geometry-type'], 'Polygon'],
           ['==', ['get', 'class'], 'path'],
-          ['==', ['get', 'subclass'], 'pedestrian']
+          ['==', ['get', 'subclass'], 'pedestrian'],
+          ['!=', ['get', 'access'], 'no']
         ],
         paint: {
           'fill-color': resolveColorToken('--palette-green')
@@ -270,26 +271,7 @@ export function applyMapPalette(
     )
   }
 
-  // Retail landuse masks overlapping grass and pedestrian fills around large market buildings.
-  if (map.getSource('openmaptiles') && !map.getLayer('landuse_retail')) {
-    map.addLayer(
-      {
-        id: 'landuse_retail',
-        type: 'fill',
-        source: 'openmaptiles',
-        'source-layer': 'landuse',
-        filter: [
-          'all',
-          ['match', ['geometry-type'], ['MultiPolygon', 'Polygon'], true, false],
-          ['==', ['get', 'class'], 'retail']
-        ],
-        paint: {
-          'fill-color': resolveColorToken('--palette-navy')
-        }
-      },
-      'building'
-    )
-  }
+  
 
   for (const override of palette) {
     if (map.getLayer(override.layerId)) {
