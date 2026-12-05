@@ -568,7 +568,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
       aria-label={getTexts('GAME_DETAILS_SCREEN_LABEL', {
-        '{{NAME}}': displayName
+        '{{NAME}}': getDigimonDisplayName(digimon, species)
       })}
     >
       {previousDigimon && (
