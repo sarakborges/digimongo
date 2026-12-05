@@ -5,6 +5,8 @@ import {
   type PointerEvent as ReactPointerEvent
 } from 'react'
 
+import { getTexts } from '../../../../Helpers/Language'
+
 import './Joystick.style.css'
 
 const JOYSTICK_MAX_OFFSET = 17
@@ -71,7 +73,7 @@ export const Joystick: FC<JoystickProps> = ({ onInputChange }) => {
       onPointerCancel={releasePointer}
       onLostPointerCapture={releasePointer}
       role="group"
-      aria-label="Joystick de movimento"
+      aria-label={getTexts('GAME_MOVEMENT_JOYSTICK_LABEL')}
     >
       <span
         className="joystick-stick"

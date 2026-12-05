@@ -1,6 +1,8 @@
 import type { FC } from 'react'
 import { FaBars } from 'react-icons/fa6'
 
+import { getTexts } from '../../../../Helpers/Language'
+
 import { Button } from '../../../../DesignSystem/Button'
 
 import './MainMenuButton.style.css'
@@ -13,8 +15,8 @@ export const MainMenuButton: FC<MainMenuButtonProps> = ({ onClick }) => (
   <Button
     type="button"
     className="game-control-button main-menu-button"
-    aria-label="Open main menu"
-    title="Open main menu"
+    aria-label={getTexts('GAME_OPEN_MAIN_MENU')}
+    title={getTexts('GAME_OPEN_MAIN_MENU')}
     onClick={onClick}
   >
     <FaBars aria-hidden="true" />

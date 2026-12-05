@@ -1,5 +1,7 @@
 import { useState, type FC, type FormEvent } from 'react'
 
+import { getTexts } from '../../../../Helpers/Language'
+
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import { Modal } from '../../../../DesignSystem/Modal'
@@ -26,16 +28,18 @@ export const PlayerNameModal: FC<PlayerNameModalProps> = ({ error, onSubmit }) =
   }
 
   return (
-    <Modal label="Create your player profile">
+    <Modal label={getTexts('ONBOARDING_CREATE_PROFILE_LABEL')}>
       <form className="player-name-modal" onSubmit={handleSubmit}>
-        <h2 className="player-name-modal-title">What should we call you?</h2>
+        <h2 className="player-name-modal-title">
+          {getTexts('ONBOARDING_PLAYER_NAME_QUESTION')}
+        </h2>
 
         <Input
           id="player-name"
           name="playerName"
-          label="Player name"
+          label={getTexts('ONBOARDING_PLAYER_NAME_LABEL')}
           value={playerName}
-          placeholder="Enter your name"
+          placeholder={getTexts('ONBOARDING_PLAYER_NAME_PLACEHOLDER')}
           autoComplete="nickname"
           autoFocus
           required
@@ -53,7 +57,7 @@ export const PlayerNameModal: FC<PlayerNameModalProps> = ({ error, onSubmit }) =
           className="player-name-modal-submit"
           disabled={!normalizedName}
         >
-          CONTINUE
+          {getTexts('ONBOARDING_CONTINUE')}
         </Button>
       </form>
     </Modal>

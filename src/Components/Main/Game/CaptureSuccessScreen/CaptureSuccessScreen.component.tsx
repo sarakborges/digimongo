@@ -3,6 +3,7 @@ import type { FC } from 'react'
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 
 import { getDigimonCp } from '../../../../Helpers/Digimon'
+import { getTexts } from '../../../../Helpers/Language'
 
 import { Button } from '../../../../DesignSystem/Button'
 
@@ -31,7 +32,9 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
         <img src={species.image} alt={species.name} draggable={false} />
       </div>
 
-      <p className="capture-success-screen-result">DATA CAUGHT!</p>
+      <p className="capture-success-screen-result">
+        {getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
+      </p>
 
       <h1
         id="capture-success-screen-title"
@@ -41,7 +44,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
       </h1>
 
       <p className="game-cp capture-success-screen-cp">
-        <span>CP</span>
+        <span>{getTexts('DIGIMON_CP_LABEL')}</span>
         {getDigimonCp(species, digimon) ?? '—'}
       </p>
 
@@ -51,7 +54,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
         className="capture-success-screen-button"
         onClick={onReturnToMap}
       >
-        RETURN TO MAP
+        {getTexts('UI_RETURN_TO_MAP')}
       </Button>
     </div>
   </section>

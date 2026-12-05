@@ -1,16 +1,27 @@
 import type { CSSProperties, FC } from 'react'
 import { FaArrowLeft, FaDragon, FaStar, FaTrashCan } from 'react-icons/fa6'
 
-import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import type { CapturedDigimon, DigimonAttribute, DigimonSpecies } from '../../../../Types'
 
 import {
   getDigimonAppraisalStars,
   getDigimonCp
 } from '../../../../Helpers/Digimon'
+import { getTextLocale, getTexts, type TextKey } from '../../../../Helpers/Language'
 
 import { Button } from '../../../../DesignSystem/Button'
 
 import './DigimonDetailsScreen.style.css'
+
+const attributeTextKeys: Record<DigimonAttribute, TextKey> = {
+  Data: 'DIGIMON_ATTRIBUTE_DATA',
+  Vaccine: 'DIGIMON_ATTRIBUTE_VACCINE',
+  Virus: 'DIGIMON_ATTRIBUTE_VIRUS',
+  Free: 'DIGIMON_ATTRIBUTE_FREE',
+  Variable: 'DIGIMON_ATTRIBUTE_VARIABLE',
+  Unknown: 'DIGIMON_ATTRIBUTE_UNKNOWN',
+  None: 'DIGIMON_ATTRIBUTE_NONE'
+}
 
 type DigimonDetailsScreenProps = {
   digimon: CapturedDigimon
@@ -30,14 +41,13 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   const staminaIV = digimon.ivs?.stamina || 0
   const cp = getDigimonCp(species, digimon)
   const appraisalStars = getDigimonAppraisalStars(digimon.ivs)
-  const attribute =
-    species?.attribute === 'None'
-      ? 'NO ATTRIBUTE'
-      : species?.attribute ?? 'UNKNOWN'
+  const attribute = species
+    ? getTexts(attributeTextKeys[species.attribute])
+    : getTexts('DIGIMON_ATTRIBUTE_UNKNOWN')
   const levelProgress =
     (Math.min(Math.max(digimon.level ?? 0, 0), 50) / 50) * 100
   const capturedDate = new Date(digimon.capturedAt).toLocaleDateString(
-    'en-US',
+    getTextLocale(),
     {
       year: 'numeric',
       month: 'short',
@@ -45,21 +55,23 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     }
   )
   const ivs = [
-    { name: 'ATTACK', value: attackIV },
-    { name: 'DEFENSE', value: defenseIV },
-    { name: 'STAMINA', value: staminaIV }
+    { name: getTexts('DIGIMON_STAT_ATTACK'), value: attackIV },
+    { name: getTexts('DIGIMON_STAT_DEFENSE'), value: defenseIV },
+    { name: getTexts('DIGIMON_STAT_STAMINA'), value: staminaIV }
   ]
 
   return (
     <section
       className="digimon-details-screen"
-      aria-label={digimon.name + ' details'}
+      aria-label={getTexts('GAME_DETAILS_SCREEN_LABEL', {
+        '{{NAME}}': digimon.name
+      })}
     >
       <Button
         type="button"
         className="game-control-button game-back-button"
-        aria-label="Back to Digimon collection"
-        title="Back to collection"
+        aria-label={getTexts('GAME_DETAILS_BACK_LABEL')}
+        title={getTexts('UI_BACK_TO_COLLECTION')}
         onClick={onBack}
       >
         <FaArrowLeft aria-hidden="true" />
@@ -94,17 +106,17 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
               {digimon.name}
             </span>
             <span className="game-cp digimon-details-screen-cp">
-              CP {cp ?? '—'}
+              {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
             </span>
           </h1>
 
           <div className="digimon-details-screen-attribute">
-            <span>ATTRIBUTE</span>
+            <span>{getTexts('GAME_DETAILS_ATTRIBUTE_LABEL')}</span>
             <strong>{attribute}</strong>
           </div>
 
           <section className="digimon-details-screen-caught">
-            <span>CAUGHT</span>
+            <span>{getTexts('GAME_DETAILS_CAUGHT_LABEL')}</span>
             <strong>{capturedDate}</strong>
           </section>
         </section>
@@ -114,11 +126,15 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           aria-labelledby="digimon-details-screen-ivs-title"
         >
           <header>
-            <h2 id="digimon-details-screen-ivs-title">STATS</h2>
+            <h2 id="digimon-details-screen-ivs-title">
+              {getTexts('GAME_DETAILS_STATS_LABEL')}
+            </h2>
             <div
               className="digimon-details-screen-appraisal"
               role="img"
-              aria-label={`IV appraisal: ${appraisalStars} of 3 stars`}
+              aria-label={getTexts('GAME_DETAILS_IV_APPRAISAL_LABEL', {
+                '{{COUNT}}': String(appraisalStars)
+              })}
             >
               {Array.from({ length: 3 }, (_, index) => (
                 <FaStar
@@ -141,7 +157,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
                   <span>{iv.name}</span>
                   <strong>
                     {iv.value}
-                    <small> / 15</small>
+                    <small>{getTexts('DIGIMON_IV_MAXIMUM')}</small>
                   </strong>
                 </div>
 
@@ -153,7 +169,9 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
                     } as CSSProperties
                   }
                   role="progressbar"
-                  aria-label={iv.name + ' IV'}
+                  aria-label={getTexts('GAME_DETAILS_IV_ARIA_LABEL', {
+                    '{{STAT}}': iv.name
+                  })}
                   aria-valuemin={0}
                   aria-valuemax={15}
                   aria-valuenow={iv.value}
@@ -169,8 +187,10 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       <Button
         type="button"
         className="game-control-button digimon-details-screen-decompose"
-        aria-label={'Decompose ' + digimon.name}
-        title="Decompose Digimon"
+        aria-label={getTexts('GAME_DETAILS_DECOMPOSE_LABEL', {
+          '{{NAME}}': digimon.name
+        })}
+        title={getTexts('GAME_DETAILS_DECOMPOSE_TITLE')}
         onClick={onDecompose}
       >
         <FaTrashCan aria-hidden="true" />

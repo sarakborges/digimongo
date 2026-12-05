@@ -18,6 +18,7 @@ import type {
 } from '../../../../Types'
 
 import { getDigimonCp } from '../../../../Helpers/Digimon'
+import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
 import { Button } from '../../../../DesignSystem/Button'
 
@@ -36,11 +37,11 @@ type DigimonCollectionScreenProps = {
 const getSortLabel = (method: DigimonCollectionSortMethod) => {
   switch (method) {
     case 'recent':
-      return 'Recent'
+      return getTexts('GAME_COLLECTION_SORT_RECENT')
     case 'name':
-      return 'Name'
+      return getTexts('GAME_COLLECTION_SORT_NAME')
     case 'cp':
-      return 'CP'
+      return getTexts('GAME_COLLECTION_SORT_CP')
   }
 }
 
@@ -95,7 +96,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   }, [sortMenuOpen])
 
   const visibleDigimons = useMemo(() => {
-    const normalizedSearch = searchTerm.trim().toLocaleLowerCase()
+    const normalizedSearch = searchTerm.trim().toLocaleLowerCase(getTextLocale())
 
     return collection
       .filter((digimon) => {
@@ -107,8 +108,8 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           speciesById[digimon.speciesId]?.name ?? digimon.name
 
         return (
-          digimon.name.toLocaleLowerCase().includes(normalizedSearch) ||
-          speciesName.toLocaleLowerCase().includes(normalizedSearch)
+          digimon.name.toLocaleLowerCase(getTextLocale()).includes(normalizedSearch) ||
+          speciesName.toLocaleLowerCase(getTextLocale()).includes(normalizedSearch)
         )
       })
       .sort((left, right) => {
@@ -119,7 +120,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
             comparison = left.capturedAt - right.capturedAt
             break
           case 'name':
-            comparison = left.name.localeCompare(right.name, undefined, {
+            comparison = left.name.localeCompare(right.name, getTextLocale(), {
               numeric: true,
               sensitivity: 'base'
             })
@@ -146,6 +147,10 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   }, [collection, searchTerm, sortDirection, sortMethod, speciesById])
 
   const sortLabel = getSortLabel(sortMethod)
+  const sortDirectionLabel =
+    sortDirection === 'ascending'
+      ? getTexts('GAME_COLLECTION_SORT_ASCENDING')
+      : getTexts('GAME_COLLECTION_SORT_DESCENDING')
   const handleSortMethodChange = (method: DigimonCollectionSortMethod) => {
     let direction: DigimonCollectionSortDirection
 
@@ -168,14 +173,14 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       ]
         .filter(Boolean)
         .join(' ')}
-      aria-label="Captured Digimons"
+      aria-label={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
       aria-hidden={hidden}
     >
       <Button
         type="button"
         className="game-control-button game-back-button"
-        aria-label="Back to menu"
-        title="Back to menu"
+        aria-label={getTexts('UI_BACK_TO_MENU')}
+        title={getTexts('UI_BACK_TO_MENU')}
         onClick={onBack}
       >
         <FaArrowLeft aria-hidden="true" />
@@ -183,8 +188,12 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
 
       <header className="digimon-collection-screen-header">
         <div className="digimon-collection-screen-heading">
-          <h1>DIGIMONS</h1>
-          <span>{collection.length.toLocaleString()} CAPTURED</span>
+          <h1>{getTexts('GAME_COLLECTION_TITLE')}</h1>
+          <span>
+            {getTexts('GAME_COLLECTION_CAPTURED_COUNT', {
+              '{{COUNT}}': collection.length.toLocaleString(getTextLocale())
+            })}
+          </span>
         </div>
       </header>
 
@@ -193,8 +202,8 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         <input
           type="search"
           value={searchTerm}
-          placeholder="Search Digimons"
-          aria-label="Search captured Digimons"
+          placeholder={getTexts('GAME_COLLECTION_SEARCH_PLACEHOLDER')}
+          aria-label={getTexts('GAME_COLLECTION_SEARCH_LABEL')}
           autoComplete="off"
           onChange={(event) => setSearchTerm(event.target.value)}
         />
@@ -202,8 +211,8 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           <button
             type="button"
             className="digimon-collection-screen-search-clear"
-            aria-label="Clear search"
-            title="Clear search"
+            aria-label={getTexts('GAME_COLLECTION_CLEAR_SEARCH_LABEL')}
+            title={getTexts('GAME_COLLECTION_CLEAR_SEARCH_LABEL')}
             onClick={() => setSearchTerm('')}
           >
             <FaXmark aria-hidden="true" />
@@ -225,13 +234,19 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                   className="digimon-collection-entry"
                   aria-label={
                     cp === null
-                      ? digimon.name + ', CP unavailable'
-                      : digimon.name + ', CP ' + cp
+                      ? getTexts(
+                          'GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL',
+                          { '{{NAME}}': digimon.name }
+                        )
+                      : getTexts('GAME_COLLECTION_ENTRY_CP_LABEL', {
+                          '{{NAME}}': digimon.name,
+                          '{{CP}}': String(cp)
+                        })
                   }
                   onClick={() => onSelect(digimon)}
                 >
                   <span className="game-cp digimon-collection-entry-cp">
-                    CP {cp ?? '—'}
+                    {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
                   </span>
 
                   <span className="digimon-collection-entry-visual">
@@ -267,13 +282,13 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           >
             {collection.length === 0 ? (
               <>
-                <h2>NO DIGIMONS YET</h2>
-                <p>Explore the map and capture your first Digimon.</p>
+                <h2>{getTexts('GAME_COLLECTION_NO_DIGIMONS_TITLE')}</h2>
+                <p>{getTexts('GAME_COLLECTION_NO_DIGIMONS_DESCRIPTION')}</p>
               </>
             ) : (
               <>
-                <h2>NO RESULTS</h2>
-                <p>No captured Digimon matches this search.</p>
+                <h2>{getTexts('GAME_COLLECTION_NO_RESULTS_TITLE')}</h2>
+                <p>{getTexts('GAME_COLLECTION_NO_RESULTS_DESCRIPTION')}</p>
               </>
             )}
           </div>
@@ -286,7 +301,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
             className="digimon-collection-screen-sort-menu"
             id="digimon-collection-sort-menu"
             role="menu"
-            aria-label="Sort Digimon collection"
+            aria-label={getTexts('GAME_COLLECTION_SORT_MENU_LABEL')}
           >
             <button
               type="button"
@@ -298,11 +313,11 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               <span className="digimon-collection-screen-sort-option-icon">
                 <FaClock aria-hidden="true" />
               </span>
-              <span>Recent</span>
+              <span>{getTexts('GAME_COLLECTION_SORT_RECENT')}</span>
               {sortMethod === 'recent' && (
                 <span
                   className="digimon-collection-screen-sort-selected"
-                  aria-label={sortDirection}
+                  aria-label={sortDirectionLabel}
                 >
                   {sortDirection === 'ascending' ? '↑' : '↓'}
                 </span>
@@ -319,11 +334,11 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               <span className="digimon-collection-screen-sort-option-icon">
                 <FaArrowDownAZ aria-hidden="true" />
               </span>
-              <span>Name</span>
+              <span>{getTexts('GAME_COLLECTION_SORT_NAME')}</span>
               {sortMethod === 'name' && (
                 <span
                   className="digimon-collection-screen-sort-selected"
-                  aria-label={sortDirection}
+                  aria-label={sortDirectionLabel}
                 >
                   {sortDirection === 'ascending' ? '↑' : '↓'}
                 </span>
@@ -340,11 +355,11 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               <span className="digimon-collection-screen-sort-option-icon">
                 <FaBolt aria-hidden="true" />
               </span>
-              <span>CP</span>
+              <span>{getTexts('GAME_COLLECTION_SORT_CP')}</span>
               {sortMethod === 'cp' && (
                 <span
                   className="digimon-collection-screen-sort-selected"
-                  aria-label={sortDirection}
+                  aria-label={sortDirectionLabel}
                 >
                   {sortDirection === 'ascending' ? '↑' : '↓'}
                 </span>
@@ -356,16 +371,16 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         <Button
           type="button"
           className="game-control-button digimon-collection-screen-sort-trigger"
-          aria-label={
-            'Open sorting options. Current method: ' +
-            sortLabel +
-            '. ' +
-            (sortDirection === 'ascending' ? 'Ascending' : 'Descending')
-          }
+          aria-label={getTexts('GAME_COLLECTION_SORT_BUTTON_LABEL', {
+            '{{METHOD}}': sortLabel,
+            '{{DIRECTION}}': sortDirectionLabel
+          })}
           aria-haspopup="menu"
           aria-controls="digimon-collection-sort-menu"
           aria-expanded={sortMenuOpen}
-          title={'Sort by ' + sortLabel}
+          title={getTexts('GAME_COLLECTION_SORT_BUTTON_TITLE', {
+            '{{METHOD}}': sortLabel
+          })}
           onClick={() => setSortMenuOpen((current) => !current)}
         >
           {sortMethod === 'recent' ? (

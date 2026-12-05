@@ -1,5 +1,7 @@
 import { useState, type AnimationEvent, type FC } from 'react'
 
+import { getTexts } from '../../../Helpers/Language'
+
 import { IntroductionDialog } from './IntroductionDialog'
 import { PlayerNameModal } from './PlayerNameModal'
 import { WelcomeScreen } from './WelcomeScreen'
@@ -53,7 +55,7 @@ export const Onboarding: FC<OnboardingProps> = ({ onProfileCreated }) => {
       setProfileError('')
       setNameModalVisible(false)
     } catch {
-      setProfileError('Your profile could not be saved. Please try again.')
+      setProfileError(getTexts('ONBOARDING_PROFILE_SAVE_ERROR'))
     } finally {
       setPendingProfileName(null)
     }

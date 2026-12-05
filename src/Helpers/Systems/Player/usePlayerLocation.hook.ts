@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 
 import type { Coordinates } from '../../../Types'
 
+import { getTexts } from '../../Language'
+
 export function usePlayerLocation(enabled = true) {
   const positionRef = useRef<Coordinates | null>(null)
   const gpsAttemptRef = useRef<number | null>(null)
@@ -17,7 +19,7 @@ export function usePlayerLocation(enabled = true) {
     gpsAttemptRef.current = locationAttempt
 
     if (!('geolocation' in navigator)) {
-      setError('Este navegador não oferece suporte à localização.')
+      setError(getTexts('GAME_LOCATION_UNSUPPORTED_ERROR'))
       return
     }
 
@@ -35,12 +37,12 @@ export function usePlayerLocation(enabled = true) {
       },
       (geoError) => {
         const messages: Record<number, string> = {
-          1: 'Permissão de localização negada. Libere o acesso nas configurações do navegador.',
-          2: 'Não foi possível determinar sua localização.',
-          3: 'A localização demorou demais para responder. Tente novamente.'
+          1: getTexts('GAME_LOCATION_PERMISSION_DENIED_ERROR'),
+          2: getTexts('GAME_LOCATION_UNAVAILABLE_ERROR'),
+          3: getTexts('GAME_LOCATION_TIMEOUT_ERROR')
         }
 
-        setError(messages[geoError.code] ?? 'Ocorreu um erro ao obter sua localização.')
+        setError(messages[geoError.code] ?? getTexts('GAME_LOCATION_GENERIC_ERROR'))
       },
       {
         enableHighAccuracy: true,

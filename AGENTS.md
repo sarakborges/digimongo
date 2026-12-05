@@ -157,6 +157,17 @@ Os imports devem manter os grupos visualmente separados por uma linha em branco.
 - Valores dinâmicos de apresentação podem usar CSS custom properties; não espalhar estilos inline estáticos.
 - Não adicionar dependências visuais ou bibliotecas sem necessidade demonstrável.
 
+## 4.1 Localização de textos
+
+- Todo texto visível ao jogador deve ficar em catálogos de idioma dentro de `src/GameData/Texts/<Language>`, seguindo a organização do Into the Digital World.
+- Componentes e hooks devem obter textos com `getTexts`, de `src/Helpers/Language`; não inserir cópias literais em JSX, atributos acessíveis, títulos, placeholders, mensagens de erro ou notificações.
+- Textos compartilhados ficam agrupados por domínio em arquivos `*.texts.ts`, exportados pelo `index.ts` do idioma.
+- Use chaves explícitas e parâmetros nomeados no formato `{{NAME}}` para valores dinâmicos. Não concatenar frases localizadas em componentes.
+- `getTextLocale` fornece a localidade para datas e formatação dependente do idioma.
+- Nomes próprios, nomes de espécies e dados fornecidos pelo jogador não são textos de interface e não devem ser traduzidos automaticamente.
+- Ao adicionar um idioma, criar seu catálogo completo, registrá-lo em `src/Constants/Language.constants.ts` e incluí-lo no mapa de traduções de `getTexts`.
+- Se um texto novo não existir no catálogo, a implementação está incompleta; não usar strings literais como fallback silencioso.
+
 ## 5. React e TypeScript
 
 - Manter TypeScript em modo strict; não introduzir `any` para contornar contratos.

@@ -1,14 +1,24 @@
-import type { FC } from 'react';
-import './MapAttribution.style.css';
+import type { FC } from 'react'
+
+import { getTexts } from '../../../../Helpers/Language'
+
+import './MapAttribution.style.css'
 
 export const MapAttribution: FC = () => (
-  <div className="map-attribution" aria-label="Créditos do mapa">
+  <div
+    className="map-attribution"
+    aria-label={getTexts('MAP_ATTRIBUTION_LABEL')}
+  >
     <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">
-      © OpenMapTiles
+      {getTexts('MAP_ATTRIBUTION_OPENMAPTILES')}
     </a>
-    {' · '}
-    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
-      OpenStreetMap contributors
+    {getTexts('MAP_ATTRIBUTION_SEPARATOR')}
+    <a
+      href="https://www.openstreetmap.org/copyright"
+      target="_blank"
+      rel="noreferrer"
+    >
+      {getTexts('MAP_ATTRIBUTION_OPENSTREETMAP')}
     </a>
   </div>
-);
+)

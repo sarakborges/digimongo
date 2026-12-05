@@ -3,6 +3,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CapturedDigimon, DigimonEncounter } from '../../../Types'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+
+import { getTexts } from '../../../Helpers/Language'
 import { usePlayerCollection } from '../../../Helpers/Systems/Collection'
 import { useGameMap, usePlayerMapPosition } from '../../../Helpers/Systems/Map'
 import { usePlayerLocation, usePlayerMovement } from '../../../Helpers/Systems/Player'
@@ -202,7 +204,7 @@ export function Game() {
           <div
             ref={mapContainerRef}
             className={`game-map ${isMapActive ? 'game-map-visible' : ''}`}
-            aria-label="Mapa da região do jogador"
+            aria-label={getTexts('GAME_PLAYER_MAP_LABEL')}
           />
         )}
 
