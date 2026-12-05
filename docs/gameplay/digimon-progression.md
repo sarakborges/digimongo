@@ -23,6 +23,7 @@ O jogador progride acumulando XP em atividades do jogo, seguindo de perto a estr
 A intenção é preservar o modelo conhecido de XP e níveis, adaptando apenas o que for necessário às atividades próprias do Digimongo. Não há motivo definido para criar uma curva completamente diferente.
 
 Ainda precisam ser especificados:
+
 - Quais ações do Digimongo concedem XP e quanto cada uma concede.
 - Se os requisitos de XP por nível serão copiados exatamente ou ajustados.
 - O limite de nível do jogador e as recompensas/desbloqueios associados.
@@ -47,18 +48,19 @@ Cada Digimon capturado possui seu próprio nível.
 O Power Up aumenta o nível individual de um Digimon em 0,5.
 
 O Power Up consome dois recursos em conjunto:
+
 - **Digital Energy:** recurso global compartilhado pelo jogador, equivalente funcional ao Stardust do Pokémon GO.
 - **Species Code:** Code específico da espécie do Digimon treinado, equivalente funcional aos doces.
 
 Cada captura bem-sucedida concede **100 Digital Energy** e **1 Species Code** da espécie capturada. Os custos iniciais aumentam por faixas de nível:
 
 | Level atual | Digital Energy | Species Codes |
-| --- | ---: | ---: |
-| 1–10,5 | 100 | 1 |
-| 11–20,5 | 200 | 2 |
-| 21–30,5 | 300 | 3 |
-| 31–40,5 | 400 | 4 |
-| 41–49,5 | 500 | 5 |
+| ----------- | -------------: | ------------: |
+| 1–10,5      |            100 |             1 |
+| 11–20,5     |            200 |             2 |
+| 21–30,5     |            300 |             3 |
+| 31–40,5     |            400 |             4 |
+| 41–49,5     |            500 |             5 |
 
 Esses valores são o balanceamento inicial do protótipo e podem ser ajustados após testes. O custo é calculado com base no level atual antes de cada aumento de 0,5. O treinamento não pode ultrapassar o level 50.
 
@@ -68,11 +70,11 @@ Codes de atributo e de campo/família continuam definidos como categorias de rec
 
 O Digimongo adotará os mesmos três atributos e a mesma estrutura matemática do Pokémon GO:
 
-| Atributo | Função |
-| --- | --- |
-| Attack | Ataque; entra diretamente no cálculo de CP. |
-| Defense | Defesa; entra no cálculo por raiz quadrada. |
-| Stamina | Vigor; entra no cálculo por raiz quadrada e determina o HP. |
+| Atributo | Função                                                      |
+| -------- | ----------------------------------------------------------- |
+| Attack   | Ataque; entra diretamente no cálculo de CP.                 |
+| Defense  | Defesa; entra no cálculo por raiz quadrada.                 |
+| Stamina  | Vigor; entra no cálculo por raiz quadrada e determina o HP. |
 
 Cada espécie/forma terá seus próprios atributos-base. Cada instância capturada terá três IVs individuais:
 
@@ -109,6 +111,7 @@ O CP é exclusivamente derivado: não é armazenado em `DigimonEncounter` nem em
 ### 4.3 Recalcular CP e HP
 
 CP e HP precisam ser recalculados sempre que uma entrada do cálculo mudar, incluindo:
+
 - Power Up / mudança de nível.
 - Hyper Training futuro / mudança de IV efetivo.
 - Mudança de espécie ou forma, caso a digivolução altere os atributos-base.
@@ -120,11 +123,11 @@ A regra de persistência do nível e dos IVs durante digivolução ainda precisa
 A classificação visual usa a soma simples dos três IVs individuais, com máximo de 45 pontos, seguindo as faixas do appraisal do Pokémon GO:
 
 | Soma dos IVs | Estrelas |
-| ---: | ---: |
-| 0–22 | 0 |
-| 23–29 | 1 |
-| 30–36 | 2 |
-| 37–45 | 3 |
+| -----------: | -------: |
+|         0–22 |        0 |
+|        23–29 |        1 |
+|        30–36 |        2 |
+|        37–45 |        3 |
 
 A distribuição entre Attack, Defense e Stamina não altera a classificação quando a soma é a mesma. O Digimongo exibe sempre três posições de estrela: a quantidade correspondente à faixa fica amarela e as restantes ficam navy. Um total perfeito de 45/45 também usa três estrelas amarelas; o selo especial de Pokémon perfeito do Pokémon GO não é reproduzido nesta representação.
 
@@ -142,11 +145,11 @@ Os recursos são adicionais à aquisição do Digimon. O perfil mantém Digital 
 
 Cada recompensa pode combinar três categorias de Code:
 
-| Categoria | Origem | Regra |
-| --- | --- | --- |
-| Code de espécie | Espécie específica capturada | Quantidade fixa de **1** por captura bem-sucedida. Exemplo: Dorumon Code. |
-| Code de atributo | Atributo da forma/variante capturada, como Data, Vaccine ou Virus | Quantidade variável definida individualmente por Digimon. Exemplos: Data Code e Vaccine Code. |
-| Code de campo/família | Campo ou família temática, como Nature Spirits | Quantidade variável definida individualmente por Digimon. Exemplo: Nature Spirits Code. |
+| Categoria             | Origem                                                            | Regra                                                                                         |
+| --------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Code de espécie       | Espécie específica capturada                                      | Quantidade fixa de **1** por captura bem-sucedida. Exemplo: Dorumon Code.                     |
+| Code de atributo      | Atributo da forma/variante capturada, como Data, Vaccine ou Virus | Quantidade variável definida individualmente por Digimon. Exemplos: Data Code e Vaccine Code. |
+| Code de campo/família | Campo ou família temática, como Nature Spirits                    | Quantidade variável definida individualmente por Digimon. Exemplo: Nature Spirits Code.       |
 
 O nome geral da categoria de recursos é **Codes**. Cada recurso usa o nome da espécie, atributo ou campo seguido de “Code”. Isso evita confundir o inventário com o atributo canônico Data.
 
@@ -154,10 +157,10 @@ O nome geral da categoria de recursos é **Codes**. Cada recurso usa o nome da e
 
 As quantidades dos intervalos são inteiros inclusivos. Por exemplo, 1–3 significa que uma captura concede 1, 2 ou 3 unidades daquela categoria.
 
-| Digimon capturado | Code de espécie | Code de atributo | Code de campo/família |
-| --- | ---: | ---: | ---: |
-| Dorumon | 1 Dorumon Code | 1–3 Data Codes | 1–2 Nature Spirits Codes |
-| Agumon | 1 Agumon Code | 2–5 Vaccine Codes | 2–3 Nature Spirits Codes |
+| Digimon capturado | Code de espécie |  Code de atributo |    Code de campo/família |
+| ----------------- | --------------: | ----------------: | -----------------------: |
+| Dorumon           |  1 Dorumon Code |    1–3 Data Codes | 1–2 Nature Spirits Codes |
+| Agumon            |   1 Agumon Code | 2–5 Vaccine Codes | 2–3 Nature Spirits Codes |
 
 Esses exemplos definem a estrutura e os intervalos iniciais informados para as duas espécies. Não devem ser generalizados para todas as espécies: cada Digimon terá sua própria configuração de recompensas.
 
@@ -187,6 +190,7 @@ O nome geral da categoria de recursos é **Codes**. O nome de cada Code é forma
 Não usar o prefixo “Digi” nem o termo “Chips”. “Data” continua sendo o nome de um atributo; o item correspondente é chamado **Data Code**.
 
 Referências de classificação para os exemplos:
+
 - [DORUmon — atributo Data e campo Nature Spirits](https://www.digimondb.com/digimon/dorumon)
 - [Agumon — atributo Vaccine e campos associados](https://digidex.gg/digimon/agumon)
 
@@ -223,24 +227,25 @@ A adaptação também deverá decidir como representar o requisito de vínculo m
 **Fora do escopo atual:** Hyper Training não será implementado junto com os níveis, CP ou Data iniciais. Os IVs começam definidos na captura; a capacidade de treiná-los será uma etapa futura.
 
 Referências oficiais do comportamento atual:
+
 - [Pokémon GO Help Center — What is Hyper Training?](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/5103-what-is-hyper-training/?hl=en)
 - [Pokémon GO — Into the Wild 2026: Silver Bottle Cap e tarefas de treinamento](https://pokemongo.com/en/news/into-the-wild-2026)
 
 ## 7. Decisões pendentes
 
-| Tema | Definido | Pendente |
-| --- | --- | --- |
-| Nível máximo do Digimon | 50 | — |
-| Incremento de nível | 0,5 por Power Up | — |
-| Atributos e fórmula de CP/HP | Mesmo modelo do Pokémon GO | Atributos-base por espécie/forma |
-| Best Buddy | Não haverá bônus equivalente | — |
-| IVs | Gerados quando o token é criado, três valores uniformes de 0 a 15 | — |
-| Level inicial | Sorteado quando o token é criado, de 1 a 30 em passos de 0,5 | — |
-| XP do jogador | Modelo próximo ao Pokémon GO | Ações, valores, curva exata e limite |
-| Power Up | 0,5 nível por ação; consome Digital Energy global + Species Codes | Balanceamento inicial de custo registrado na seção 3.1 |
-| Recompensa da captura | Digimon + Codes de espécie, atributo e campo/família | Configuração de recompensas para cada espécie/forma |
-| Hyper Training | Previsto, baseado no Pokémon GO | Item próprio ou NPC; requisitos e adaptação de elegibilidade/prazo |
-| Digivolução | CP deve refletir os atributos-base da forma resultante | Persistência de nível e IVs na mudança de forma |
+| Tema                         | Definido                                                          | Pendente                                                           |
+| ---------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Nível máximo do Digimon      | 50                                                                | —                                                                  |
+| Incremento de nível          | 0,5 por Power Up                                                  | —                                                                  |
+| Atributos e fórmula de CP/HP | Mesmo modelo do Pokémon GO                                        | Atributos-base por espécie/forma                                   |
+| Best Buddy                   | Não haverá bônus equivalente                                      | —                                                                  |
+| IVs                          | Gerados quando o token é criado, três valores uniformes de 0 a 15 | —                                                                  |
+| Level inicial                | Sorteado quando o token é criado, de 1 a 30 em passos de 0,5      | —                                                                  |
+| XP do jogador                | Modelo próximo ao Pokémon GO                                      | Ações, valores, curva exata e limite                               |
+| Power Up                     | 0,5 nível por ação; consome Digital Energy global + Species Codes | Balanceamento inicial de custo registrado na seção 3.1             |
+| Recompensa da captura        | Digimon + Codes de espécie, atributo e campo/família              | Configuração de recompensas para cada espécie/forma                |
+| Hyper Training               | Previsto, baseado no Pokémon GO                                   | Item próprio ou NPC; requisitos e adaptação de elegibilidade/prazo |
+| Digivolução                  | CP deve refletir os atributos-base da forma resultante            | Persistência de nível e IVs na mudança de forma                    |
 
 ## 8. Separação de responsabilidades
 

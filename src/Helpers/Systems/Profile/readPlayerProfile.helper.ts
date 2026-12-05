@@ -1,9 +1,8 @@
 import type { PlayerProfile } from '../../../Types'
-
-import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
-
 import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 import { isPlayerProfile } from './isPlayerProfile.helper'
+
+import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
 
 export function readPlayerProfile(): PlayerProfile | null {
   if (typeof window === 'undefined') {
@@ -11,7 +10,9 @@ export function readPlayerProfile(): PlayerProfile | null {
   }
 
   try {
-    const storedProfile = window.localStorage.getItem(PLAYER_PROFILE_STORAGE_KEY)
+    const storedProfile = window.localStorage.getItem(
+      PLAYER_PROFILE_STORAGE_KEY
+    )
 
     if (!storedProfile) {
       return null

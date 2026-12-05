@@ -1,23 +1,22 @@
 import {
+  type MutableRefObject,
   useCallback,
   useEffect,
   useMemo,
   useRef,
-  useState,
-  type MutableRefObject
+  useState
 } from 'react'
 
-import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
-
 import type { Coordinates, DigimonEncounter } from '../../../Types'
-
-import { SPAWN_RADIUS_METERS } from '../../../Constants/Game.constants'
 import {
   createPointCollection,
   createRandomEncounters,
   getDistanceInMeters,
   reverseGeocodeCity
 } from '../../Geo'
+import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+
+import { SPAWN_RADIUS_METERS } from '../../../Constants/Game.constants'
 
 type UseSpawnTokensProps = {
   position: Coordinates | null
@@ -87,7 +86,8 @@ export function useSpawnTokens({
       return
     }
 
-    const tokenSource = map.getSource('spawn-tokens') as GeoJSONSource | undefined
+    const tokenSource = map.getSource('spawn-tokens') as
+      GeoJSONSource | undefined
 
     tokenSource?.setData(createPointCollection(nearbyTokens))
   }, [mapReady, nearbyTokens, position, tokensRef, mapRef])
@@ -122,8 +122,7 @@ export function useSpawnTokens({
       tokensRef.current = remainingNearbyTokens
 
       const tokenSource = mapRef.current?.getSource('spawn-tokens') as
-        | GeoJSONSource
-        | undefined
+        GeoJSONSource | undefined
       tokenSource?.setData(createPointCollection(remainingNearbyTokens))
 
       setTokens((currentTokens) =>

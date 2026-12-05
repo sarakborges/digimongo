@@ -1,5 +1,4 @@
 import type { DigimonIVs, DigimonSpecies } from '../../Types'
-
 import { calculateDigimonCp } from './calculateDigimonCp.helper'
 
 export function getDigimonCp(

@@ -1,1 +1,1 @@
-export { Joystick } from './Joystick.component';
+export { Joystick } from './Joystick.component'

@@ -1,5 +1,4 @@
 import type { DigimonIVs, DigimonSpecies } from '../../Types'
-
 import { getCombatPowerMultiplier } from './getCombatPowerMultiplier.helper'
 
 export function calculateDigimonCp(
@@ -15,11 +14,7 @@ export function calculateDigimonCp(
   return Math.max(
     10,
     Math.floor(
-      (attack *
-        Math.sqrt(defense) *
-        Math.sqrt(stamina) *
-        multiplier ** 2) /
-        10
+      (attack * Math.sqrt(defense) * Math.sqrt(stamina) * multiplier ** 2) / 10
     )
   )
 }

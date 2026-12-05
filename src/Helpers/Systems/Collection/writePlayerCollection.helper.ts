@@ -2,9 +2,7 @@ import type { CapturedDigimon } from '../../../Types'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
 
-export function writePlayerCollection(
-  collection: CapturedDigimon[]
-): boolean {
+export function writePlayerCollection(collection: CapturedDigimon[]): boolean {
   if (typeof window === 'undefined') {
     return false
   }

@@ -1,4 +1,5 @@
 import type { Coordinates, DigimonEncounter } from '../../Types'
+import { createRandomDigimonStats, getRandomDigimonAttacks } from '../Digimon'
 
 import { DORIMON_SPECIES } from '../../Constants/Digimon.constants'
 import {
@@ -6,7 +7,6 @@ import {
   TEST_TOKEN_COUNT
 } from '../../Constants/Game.constants'
 import { EARTH_RADIUS_METERS } from '../../Constants/Geo.constants'
-import { createRandomDigimonStats, getRandomDigimonAttacks } from '../Digimon'
 
 export function createRandomEncounters(
   center: Coordinates,
@@ -27,7 +27,8 @@ export function createRandomEncounters(
       longitude +
       Math.atan2(
         Math.sin(bearing) * Math.sin(angularDistance) * Math.cos(latitude),
-        Math.cos(angularDistance) - Math.sin(latitude) * Math.sin(targetLatitude)
+        Math.cos(angularDistance) -
+          Math.sin(latitude) * Math.sin(targetLatitude)
       )
     const { level, ivs } = createRandomDigimonStats()
     const { fastAttack, chargedAttack } = getRandomDigimonAttacks(

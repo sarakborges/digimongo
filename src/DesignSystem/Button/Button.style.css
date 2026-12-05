@@ -43,6 +43,10 @@
 
 .button-secondary:hover {
   border-color: var(--palette-cyan);
-  background-color: color-mix(in srgb, var(--palette-blue) 24%, var(--palette-navy));
+  background-color: color-mix(
+    in srgb,
+    var(--palette-blue) 24%,
+    var(--palette-navy)
+  );
   box-shadow: 0 0 14px color-mix(in srgb, var(--palette-cyan) 14%, transparent);
 }

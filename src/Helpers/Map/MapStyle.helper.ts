@@ -2,7 +2,8 @@ import type { Map as MapLibreMap } from 'maplibre-gl'
 
 type MapPaintOverride = {
   layerId: string
-  property: 'background-color' | 'fill-color' | 'fill-outline-color' | 'line-color'
+  property:
+    'background-color' | 'fill-color' | 'fill-outline-color' | 'line-color'
   colorToken: string
   colorMix?: {
     token: string
@@ -271,11 +272,7 @@ export function applyMapPalette(
           )
         : color
 
-      map.setPaintProperty(
-        override.layerId,
-        override.property,
-        resolvedColor
-      )
+      map.setPaintProperty(override.layerId, override.property, resolvedColor)
     }
   }
 }

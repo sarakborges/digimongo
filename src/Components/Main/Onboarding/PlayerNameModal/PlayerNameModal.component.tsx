@@ -1,10 +1,10 @@
-import { useState, type FC, type FormEvent } from 'react'
-
-import { getTexts } from '../../../../Helpers/Language'
+import { type FC, type FormEvent, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import { Modal } from '../../../../DesignSystem/Modal'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './PlayerNameModal.style.css'
 
@@ -13,7 +13,10 @@ type PlayerNameModalProps = {
   onSubmit: (name: string) => void
 }
 
-export const PlayerNameModal: FC<PlayerNameModalProps> = ({ error, onSubmit }) => {
+export const PlayerNameModal: FC<PlayerNameModalProps> = ({
+  error,
+  onSubmit
+}) => {
   const [playerName, setPlayerName] = useState('')
   const normalizedName = playerName.trim()
 

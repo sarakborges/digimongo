@@ -1,9 +1,8 @@
 import type { CapturedDigimon } from '../../../Types'
-
-import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
-
 import { isCapturedDigimon } from './isCapturedDigimon.helper'
 import { writePlayerCollection } from './writePlayerCollection.helper'
+
+import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
 
 export function readPlayerCollection(): CapturedDigimon[] {
   if (typeof window === 'undefined') {
@@ -57,9 +56,7 @@ export function readPlayerCollection(): CapturedDigimon[] {
 
     const hasStoredCp = parsedCollection.some(
       (digimon) =>
-        typeof digimon === 'object' &&
-        digimon !== null &&
-        'cp' in digimon
+        typeof digimon === 'object' && digimon !== null && 'cp' in digimon
     )
 
     if (hasStoredCp) {

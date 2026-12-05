@@ -20,9 +20,7 @@ function isSpeciesCodes(value: unknown): value is Record<string, number> {
   )
 }
 
-export function isPlayerProfile(
-  value: unknown
-): value is StoredPlayerProfile {
+export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   if (typeof value !== 'object' || value === null || !('name' in value)) {
     return false
   }

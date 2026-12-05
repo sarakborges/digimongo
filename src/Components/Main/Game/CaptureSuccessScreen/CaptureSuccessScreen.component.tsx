@@ -1,12 +1,11 @@
 import type { FC } from 'react'
-import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
+import { Button } from '../../../../DesignSystem/Button'
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
 import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
-
-import { Button } from '../../../../DesignSystem/Button'
 
 import './CaptureSuccessScreen.style.css'
 

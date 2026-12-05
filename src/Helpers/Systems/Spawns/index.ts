@@ -1,1 +1,1 @@
-export { useSpawnTokens } from './useSpawnTokens.hook';
+export { useSpawnTokens } from './useSpawnTokens.hook'

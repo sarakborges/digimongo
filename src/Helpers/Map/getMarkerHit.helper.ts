@@ -1,8 +1,6 @@
-import type { Map as MapLibreMap } from 'maplibre-gl'
-
 import type { Coordinates, DigimonEncounter } from '../../Types'
-
 import { isInsideCircle } from './isInsideCircle.helper'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 
 export function getMarkerHit(
   map: MapLibreMap,
@@ -21,7 +19,10 @@ export function getMarkerHit(
   }
 
   for (const encounter of encounters) {
-    const encounterPoint = map.project([encounter.longitude, encounter.latitude])
+    const encounterPoint = map.project([
+      encounter.longitude,
+      encounter.latitude
+    ])
 
     if (isInsideCircle([encounterPoint.x, encounterPoint.y], point, 26)) {
       return 'token'

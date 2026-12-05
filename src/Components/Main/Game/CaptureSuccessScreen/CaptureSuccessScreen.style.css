@@ -10,8 +10,17 @@
   overflow: hidden;
   color: var(--palette-white);
   background:
-    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--palette-blue) 25%, transparent), transparent 48%),
-    linear-gradient(160deg, color-mix(in srgb, var(--palette-violet) 30%, var(--palette-navy)) 0%, color-mix(in srgb, var(--palette-blue) 16%, var(--palette-navy)) 55%, var(--palette-navy) 100%);
+    radial-gradient(
+      ellipse at 50% 50%,
+      color-mix(in srgb, var(--palette-blue) 25%, transparent),
+      transparent 48%
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--palette-violet) 30%, var(--palette-navy)) 0%,
+      color-mix(in srgb, var(--palette-blue) 16%, var(--palette-navy)) 55%,
+      var(--palette-navy) 100%
+    );
   isolation: isolate;
 }
 
@@ -22,10 +31,22 @@
   content: '';
   opacity: 0.2;
   background-image:
-    linear-gradient(color-mix(in srgb, var(--palette-cyan) 14%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--palette-cyan) 14%, transparent) 1px, transparent 1px);
+    linear-gradient(
+      color-mix(in srgb, var(--palette-cyan) 14%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--palette-cyan) 14%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 28px 28px;
-  mask-image: linear-gradient(transparent, var(--palette-navy) 18%, var(--palette-navy) 80%, transparent);
+  mask-image: linear-gradient(
+    transparent,
+    var(--palette-navy) 18%,
+    var(--palette-navy) 80%,
+    transparent
+  );
   pointer-events: none;
 }
 
@@ -48,7 +69,11 @@
   border: 0;
   border-radius: 50%;
   background:
-    radial-gradient(circle, color-mix(in srgb, var(--palette-blue) 22%, transparent), transparent 68%),
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--palette-blue) 22%, transparent),
+      transparent 68%
+    ),
     color-mix(in srgb, var(--palette-navy) 34%, transparent);
   box-shadow:
     0 0 36px color-mix(in srgb, var(--palette-blue) 18%, transparent),
@@ -86,7 +111,9 @@
   width: 76%;
   height: 76%;
   object-fit: contain;
-  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--palette-cyan) 48%, transparent));
+  filter: drop-shadow(
+    0 0 18px color-mix(in srgb, var(--palette-cyan) 48%, transparent)
+  );
   user-select: none;
 }
 
@@ -96,7 +123,8 @@
   font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.18em;
-  text-shadow: 0 0 18px color-mix(in srgb, var(--palette-yellow) 22%, transparent);
+  text-shadow: 0 0 18px
+    color-mix(in srgb, var(--palette-yellow) 22%, transparent);
 }
 
 .capture-success-screen-name {
@@ -114,7 +142,9 @@
   gap: 7px;
   margin: 0;
   color: var(--palette-white);
-  text-shadow: 0 1px 4px color-mix(in srgb, var(--palette-navy) 88%, transparent), 0 0 10px color-mix(in srgb, var(--palette-navy) 48%, transparent);
+  text-shadow:
+    0 1px 4px color-mix(in srgb, var(--palette-navy) 88%, transparent),
+    0 0 10px color-mix(in srgb, var(--palette-navy) 48%, transparent);
   font-size: 22px;
   font-weight: 850;
 }

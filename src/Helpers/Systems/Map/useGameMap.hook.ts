@@ -1,21 +1,24 @@
-import { useEffect, useRef, useState, type MutableRefObject } from 'react'
-
-import { Map as MapLibreMap, setWorkerUrl, type GeoJSONSource } from 'maplibre-gl'
-import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+import { type MutableRefObject, useEffect, useRef, useState } from 'react'
 
 import type { Coordinates, DigimonEncounter } from '../../../Types'
-
-import {
-  GAME_ZOOM,
-  MAP_STYLE_URL,
-  SPAWN_RADIUS_METERS
-} from '../../../Constants/Game.constants'
 import {
   createPointCollection,
   createRadiusPolygon,
   getDistanceInMeters
 } from '../../Geo'
 import { applyMapPalette, getMarkerHit, isInsideCircle } from '../../Map'
+import {
+  type GeoJSONSource,
+  Map as MapLibreMap,
+  setWorkerUrl
+} from 'maplibre-gl'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+
+import {
+  GAME_ZOOM,
+  MAP_STYLE_URL,
+  SPAWN_RADIUS_METERS
+} from '../../../Constants/Game.constants'
 
 setWorkerUrl(workerUrl)
 
@@ -126,8 +129,10 @@ export function useGameMap({
           const animationDuration = prefersReducedMotion ? 2600 : 1800
           const expansionDuration = prefersReducedMotion ? 1800 : 1200
           const pulseDuration = prefersReducedMotion ? 0 : 180
-          const fadeDuration = animationDuration - expansionDuration - pulseDuration
-          const elapsed = (timestamp - rangeAnimationStartedAt) % animationDuration
+          const fadeDuration =
+            animationDuration - expansionDuration - pulseDuration
+          const elapsed =
+            (timestamp - rangeAnimationStartedAt) % animationDuration
           const expansionProgress = Math.min(elapsed / expansionDuration, 1)
           const pulseStarted = elapsed >= expansionDuration
           const fadeStarted = elapsed >= expansionDuration + pulseDuration
@@ -144,8 +149,7 @@ export function useGameMap({
           const rangeOpacity = 1 - easedFadeProgress
           const currentPosition = positionRef.current ?? initialPosition
           const rangeSource = map.getSource('player-range') as
-            | GeoJSONSource
-            | undefined
+            GeoJSONSource | undefined
 
           rangeSource?.setData(
             createRadiusPolygon(
@@ -277,7 +281,8 @@ export function useGameMap({
         }
         const isInsideSpawnRadius =
           currentPosition !== null &&
-          getDistanceInMeters(currentPosition, pointerCoordinates) <= SPAWN_RADIUS_METERS
+          getDistanceInMeters(currentPosition, pointerCoordinates) <=
+            SPAWN_RADIUS_METERS
 
         const markerHit = isInsideSpawnRadius
           ? getMarkerHit(
@@ -346,7 +351,11 @@ export function useGameMap({
             (item) => item.geometry.type === 'Point'
           )
 
-          if (!currentPosition || !feature || feature.geometry.type !== 'Point') {
+          if (
+            !currentPosition ||
+            !feature ||
+            feature.geometry.type !== 'Point'
+          ) {
             return
           }
 

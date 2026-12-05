@@ -18,11 +18,7 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
 
   const normalizedSpeciesCodes = Object.fromEntries(
     Object.entries(profile.speciesCodes).map(([speciesId, count]) => {
-      if (
-        !speciesId.trim() ||
-        !Number.isSafeInteger(count) ||
-        count < 0
-      ) {
+      if (!speciesId.trim() || !Number.isSafeInteger(count) || count < 0) {
         throw new Error('Species Codes must be non-negative integers.')
       }
 

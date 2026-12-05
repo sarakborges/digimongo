@@ -1,1 +1,1 @@
-export { MapAttribution } from './MapAttribution.component';
+export { MapAttribution } from './MapAttribution.component'

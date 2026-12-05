@@ -1,12 +1,13 @@
 import React from 'react'
+
 import ReactDOM from 'react-dom/client'
 
 import { getTextLanguage, getTexts } from './Helpers/Language'
 
 import { Game } from './Components/Main/Game'
 
-import 'maplibre-gl/dist/maplibre-gl.css'
 import './Assets/main.css'
+import 'maplibre-gl/dist/maplibre-gl.css'
 
 document.documentElement.lang = getTextLanguage()
 document.title = getTexts('APP_DOCUMENT_TITLE')

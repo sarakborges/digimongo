@@ -185,16 +185,16 @@ O Digimon escolhe pontos aleatórios dentro da área e se desloca em direção a
 
 As características de captura devem ficar em dados/configuração, não espalhadas por condições específicas no código de cada espécie.
 
-| Propriedade | Descrição |
-| --- | --- |
-| `clicksRequired` | Quantidade de acertos necessários para concluir a captura. Deve ser um inteiro positivo. |
-| `missEscapeChanceIncrease` | Incremento da chance de fuga por erro, entre 0 e 1. A chance aplicada em cada erro é o total de erros acumulados multiplicado pelo incremento, limitada a 100%. |
-| `movementPattern` | Padrão: `stationary`, `horizontal`, `vertical`, `diagonal`, `mixed`, `chaotic` ou `unpredictable`. |
-| `movementSpeed` | Percentual da menor dimensão de percurso útil percorrida por segundo. |
-| `movementSpeedRange` | Faixa mínima/máxima desse percentual, usada pelos padrões dinâmicos. |
-| `movementFrequency` | Intervalo, em segundos, entre mudanças de direção ou destino nos padrões dinâmicos. |
-| `movementPauseDuration` | Faixa mínima/máxima da duração das pausas, em segundos, nos padrões dinâmicos. |
-| `hitboxWidth` / `hitboxHeight` | Dimensões da área interativa em pixels CSS. |
+| Propriedade                    | Descrição                                                                                                                                                       |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `clicksRequired`               | Quantidade de acertos necessários para concluir a captura. Deve ser um inteiro positivo.                                                                        |
+| `missEscapeChanceIncrease`     | Incremento da chance de fuga por erro, entre 0 e 1. A chance aplicada em cada erro é o total de erros acumulados multiplicado pelo incremento, limitada a 100%. |
+| `movementPattern`              | Padrão: `stationary`, `horizontal`, `vertical`, `diagonal`, `mixed`, `chaotic` ou `unpredictable`.                                                              |
+| `movementSpeed`                | Percentual da menor dimensão de percurso útil percorrida por segundo.                                                                                           |
+| `movementSpeedRange`           | Faixa mínima/máxima desse percentual, usada pelos padrões dinâmicos.                                                                                            |
+| `movementFrequency`            | Intervalo, em segundos, entre mudanças de direção ou destino nos padrões dinâmicos.                                                                             |
+| `movementPauseDuration`        | Faixa mínima/máxima da duração das pausas, em segundos, nos padrões dinâmicos.                                                                                  |
+| `hitboxWidth` / `hitboxHeight` | Dimensões da área interativa em pixels CSS.                                                                                                                     |
 
 Todos os parâmetros de captura são independentes por espécie. Não existe cronômetro ou limite de tempo para a tentativa.
 
@@ -206,24 +206,24 @@ A tabela abaixo exemplifica como os parâmetros podem produzir dificuldades dife
 
 A primeira espécie configurada para validar o ciclo é **Dorimon**:
 
-| Propriedade | Valor inicial |
-| --- | ---: |
-| Acertos necessários | 5 cliques corretos |
+| Propriedade                           |         Valor inicial |
+| ------------------------------------- | --------------------: |
+| Acertos necessários                   |    5 cliques corretos |
 | Incremento da chance de fuga por erro | 10 pontos percentuais |
-| Padrão de movimento | Estacionário |
-| Hitbox | 164 × 164 px |
+| Padrão de movimento                   |          Estacionário |
+| Hitbox                                |          164 × 164 px |
 
 Dorimon exige 5 cliques corretos para completar a barra. Cada erro aumenta em 10 pontos percentuais a chance aplicada ao erro seguinte: 10% no primeiro, 20% no segundo e assim por diante, até 100% no décimo erro.
 
 A implementação suporta os padrões estacionário, horizontal, vertical, diagonal, misto, caótico e imprevisível. Cada espécie pode combinar seu padrão com velocidade, faixa de variação, frequência de mudança e pausas próprias.
 
-| Digimon | Padrão | Acertos necessários | Comportamento |
-| --- | --- | ---: | --- |
-| Botamon | Estacionário | 3 | Permanece parado. |
-| Koromon | Horizontal | 4 | Deslocamento lateral lento. |
-| Agumon | Diagonal | 5 | Deslocamento constante em diagonal. |
-| Gabumon | Misto | 6 | Alterna eixos e faz pausas curtas. |
-| Devimon | Caótico | 8 | Mudanças frequentes de direção e velocidade. |
+| Digimon | Padrão       | Acertos necessários | Comportamento                                |
+| ------- | ------------ | ------------------: | -------------------------------------------- |
+| Botamon | Estacionário |                   3 | Permanece parado.                            |
+| Koromon | Horizontal   |                   4 | Deslocamento lateral lento.                  |
+| Agumon  | Diagonal     |                   5 | Deslocamento constante em diagonal.          |
+| Gabumon | Misto        |                   6 | Alterna eixos e faz pausas curtas.           |
+| Devimon | Caótico      |                   8 | Mudanças frequentes de direção e velocidade. |
 
 Os valores definitivos devem ser ajustados por testes de jogabilidade.
 
@@ -270,6 +270,7 @@ A redação final pode ser refinada, mas a confirmação deve comunicar claramen
 A captura bem-sucedida cria uma instância pertencente ao jogador na coleção.
 
 A instância preserva, no mínimo:
+
 - Identificador único da instância.
 - Identificador da espécie.
 - Nome apresentado no encontro.
@@ -372,12 +373,12 @@ O minigame não deve gerenciar diretamente regras futuras de batalha, composiç�
 
 ## 11. Estados do minigame
 
-| Estado | Descrição |
-| --- | --- |
-| `INTRO` | Tela de captura aberta e dados do Digimon apresentados. |
-| `ACTIVE` | Movimento, hitbox e interação habilitados. |
-| `SUCCESS` | Barra completa; executar flash e transição de sucesso. |
-| `FAILED` | Um erro disparou a chance progressiva de fuga. |
+| Estado    | Descrição                                               |
+| --------- | ------------------------------------------------------- |
+| `INTRO`   | Tela de captura aberta e dados do Digimon apresentados. |
+| `ACTIVE`  | Movimento, hitbox e interação habilitados.              |
+| `SUCCESS` | Barra completa; executar flash e transição de sucesso.  |
+| `FAILED`  | Um erro disparou a chance progressiva de fuga.          |
 
 A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execução do minigame: depois do resultado, a barra e os acertos não podem continuar sendo atualizados. A fuga só apresenta o painel de resultado depois da animação de saída do Digimon.
 

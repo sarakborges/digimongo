@@ -11,7 +11,8 @@ export function offsetCoordinates(
 
   return {
     ...origin,
-    latitude: origin.latitude + (northMeters / EARTH_RADIUS_METERS) * (180 / Math.PI),
+    latitude:
+      origin.latitude + (northMeters / EARTH_RADIUS_METERS) * (180 / Math.PI),
     longitude:
       origin.longitude +
       (eastMeters / (EARTH_RADIUS_METERS * Math.cos(latitudeRadians))) *

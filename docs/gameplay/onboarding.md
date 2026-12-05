@@ -160,10 +160,10 @@ Exemplo de gravação:
 
 ```ts
 const profile = {
-  name: playerName.trim(),
-};
+  name: playerName.trim()
+}
 
-localStorage.setItem("digimongo_profile", JSON.stringify(profile));
+localStorage.setItem('digimongo_profile', JSON.stringify(profile))
 ```
 
 ### Por que armazenar um objeto
@@ -217,13 +217,13 @@ A tela **FETCHING YOUR LOCATION** é a etapa imediatamente posterior à existên
 
 ## 8. Estados e transições
 
-| Estado | Condição de entrada | Próxima ação |
-| --- | --- | --- |
-| `BOOT` | Abertura do jogo | Verificar `digimongo_profile`. |
-| `WELCOME` | Perfil ausente ou inválido | **CREATE NEW ACCOUNT** leva a `DIALOG`. |
-| `DIALOG` | Jogador iniciou criação de perfil | **CONTINUE** abre `NAME_MODAL`. |
-| `NAME_MODAL` | Modal aberto | Nome válido confirmado leva a `FETCHING_LOCATION` após salvar. |
-| `FETCHING_LOCATION` | Perfil válido já existe | Iniciar a obtenção da localização. |
+| Estado              | Condição de entrada               | Próxima ação                                                   |
+| ------------------- | --------------------------------- | -------------------------------------------------------------- |
+| `BOOT`              | Abertura do jogo                  | Verificar `digimongo_profile`.                                 |
+| `WELCOME`           | Perfil ausente ou inválido        | **CREATE NEW ACCOUNT** leva a `DIALOG`.                        |
+| `DIALOG`            | Jogador iniciou criação de perfil | **CONTINUE** abre `NAME_MODAL`.                                |
+| `NAME_MODAL`        | Modal aberto                      | Nome válido confirmado leva a `FETCHING_LOCATION` após salvar. |
+| `FETCHING_LOCATION` | Perfil válido já existe           | Iniciar a obtenção da localização.                             |
 
 A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorrer uma transição prematura para `FETCHING_LOCATION`.
 

@@ -3,6 +3,7 @@
 Este arquivo deve ser lido integralmente antes de qualquer tarefa que altere código, estilos, configuração ou estrutura do Digimongo. As instruções se aplicam a toda a aplicação e devem ser mantidas nas próximas sessões de desenvolvimento.
 
 Antes de implementar uma funcionalidade:
+
 1. Ler este arquivo.
 2. Ler a documentação de gameplay e arquitetura diretamente relacionada à tarefa.
 3. Inspecionar os componentes, hooks, tipos e helpers existentes que serão afetados.
@@ -26,6 +27,7 @@ Components/
 ```
 
 Regras:
+
 - Usar PascalCase no nome do componente, diretório e arquivo.
 - O arquivo principal deve terminar em `.component.tsx`.
 - Os estilos devem ficar ao lado do componente em `.style.css`.
@@ -98,16 +100,24 @@ Seguir o padrão de classes usado no Into the Digital World: nomes planos, semâ
 Exemplos do padrão real:
 
 ```css
-.dialog {}
-.dialog-speaker {}
-.dialog-text {}
-.dialog-internal-text {}
-.dialog-hidden {}
-.start-screen-options {}
-.insert-player-name {}
+.dialog {
+}
+.dialog-speaker {
+}
+.dialog-text {
+}
+.dialog-internal-text {
+}
+.dialog-hidden {
+}
+.start-screen-options {
+}
+.insert-player-name {
+}
 ```
 
 Regras para classes:
+
 - Usar uma classe raiz para identificar o componente e nomes compostos por hífen para as partes internas e estados, como `.dialog-speaker` e `.dialog-hidden`.
 - Não usar delimitadores BEM `__` ou `--` em novas classes.
 - Manter os nomes semânticos e específicos do componente; não usar nomes vagos como `.wrapper`, `.container`, `.content` ou `.active` sem contexto.
@@ -133,6 +143,7 @@ Prettier é obrigatório. A configuração do Digimongo deve seguir o estilo uti
 - Não reformatar manualmente contra o resultado do Prettier.
 
 Ordem dos imports:
+
 1. React e APIs do React.
 2. Dependências externas.
 3. Tipos compartilhados.
@@ -183,6 +194,7 @@ Os imports devem manter os grupos visualmente separados por uma linha em branco.
 ## 6. Qualidade e validação
 
 Ao concluir cada unidade de trabalho:
+
 1. Executar Prettier em todos os arquivos alterados.
 2. Executar `npm run format:check`.
 3. Executar `npm run build`.
@@ -205,12 +217,15 @@ Não afirmar que build, lint ou testes passaram sem executá-los. Se o ambiente 
 ## 8. Documentação funcional obrigatória
 
 Antes de alterar onboarding, ler:
+
 - `docs/gameplay/onboarding.md`
 
 Antes de alterar encontros, captura ou coleção, ler:
+
 - `docs/gameplay/digimon-capture.md`
 
 Antes de alterar mapa, GPS ou spawns, ler:
+
 - `docs/research/pokemon-go-spawn-system.md`
 
 Quando uma alteração cruzar mais de um domínio, ler todos os documentos aplicáveis. A implementação deve respeitar as decisões documentadas; divergências devem ser registradas no documento antes ou junto da alteração.

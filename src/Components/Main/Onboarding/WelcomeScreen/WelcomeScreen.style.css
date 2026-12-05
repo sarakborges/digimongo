@@ -9,8 +9,17 @@
   overflow: hidden;
   color: var(--palette-white);
   background:
-    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--palette-blue) 28%, transparent), transparent 48%),
-    linear-gradient(155deg, color-mix(in srgb, var(--palette-violet) 28%, var(--palette-navy)) 0%, color-mix(in srgb, var(--palette-blue) 12%, var(--palette-navy)) 58%, var(--palette-navy) 100%);
+    radial-gradient(
+      ellipse at 50% 50%,
+      color-mix(in srgb, var(--palette-blue) 28%, transparent),
+      transparent 48%
+    ),
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--palette-violet) 28%, var(--palette-navy)) 0%,
+      color-mix(in srgb, var(--palette-blue) 12%, var(--palette-navy)) 58%,
+      var(--palette-navy) 100%
+    );
 }
 
 .welcome-screen::before,
@@ -24,17 +33,35 @@
 .welcome-screen::before {
   opacity: 0.18;
   background-image:
-    linear-gradient(color-mix(in srgb, var(--palette-cyan) 22%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--palette-cyan) 22%, transparent) 1px, transparent 1px);
+    linear-gradient(
+      color-mix(in srgb, var(--palette-cyan) 22%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--palette-cyan) 22%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 34px 34px;
-  mask-image: linear-gradient(transparent, var(--palette-navy) 25%, var(--palette-navy) 75%, transparent);
+  mask-image: linear-gradient(
+    transparent,
+    var(--palette-navy) 25%,
+    var(--palette-navy) 75%,
+    transparent
+  );
 }
 
 .welcome-screen::after {
   inset: auto 12% 18%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--palette-cyan), transparent);
-  box-shadow: 0 0 28px 8px color-mix(in srgb, var(--palette-cyan) 18%, transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--palette-cyan),
+    transparent
+  );
+  box-shadow: 0 0 28px 8px
+    color-mix(in srgb, var(--palette-cyan) 18%, transparent);
 }
 
 .welcome-screen-atmosphere {

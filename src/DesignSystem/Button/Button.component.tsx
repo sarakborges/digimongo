@@ -13,7 +13,11 @@ export const Button: FC<ButtonProps> = ({
   ...rest
 }) => (
   <button
-    className={['button', variant === 'secondary' && 'button-secondary', className]
+    className={[
+      'button',
+      variant === 'secondary' && 'button-secondary',
+      className
+    ]
       .filter(Boolean)
       .join(' ')}
     {...rest}

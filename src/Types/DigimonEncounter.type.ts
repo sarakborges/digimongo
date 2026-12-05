@@ -1,5 +1,8 @@
+import type {
+  DigimonAttack,
+  DigimonAttackSelection
+} from './DigimonAttack.type'
 import type { DigimonAttribute } from './DigimonAttribute.type'
-import type { DigimonAttack, DigimonAttackSelection } from './DigimonAttack.type'
 
 export type DigimonMovementPattern =
   | 'stationary'
