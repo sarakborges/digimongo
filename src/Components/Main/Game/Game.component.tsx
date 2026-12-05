@@ -137,6 +137,11 @@ export function Game() {
     setScreenTransitionVisible(true)
   }, [])
 
+  const handleBackToMenu = useCallback(() => {
+    setActiveGameScreen('menu')
+    setScreenTransitionVisible(true)
+  }, [])
+
   const handleOpenDigimonDetails = useCallback(
     (digimon: CapturedDigimon) => {
       setSelectedCapturedDigimonId(digimon.id)
@@ -242,7 +247,7 @@ export function Game() {
                   collection={collection}
                   speciesById={DIGIMON_SPECIES}
                   hidden={activeGameScreen === 'details'}
-                  onBack={handleCloseMenu}
+                  onBack={handleBackToMenu}
                   onSelect={handleOpenDigimonDetails}
                 />
               )}
