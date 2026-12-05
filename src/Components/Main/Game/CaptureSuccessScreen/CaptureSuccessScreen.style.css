@@ -147,9 +147,23 @@
   }
 }
 
+@keyframes capture-success-enter-reduced {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .capture-success-screen-content,
+  .capture-success-screen-content {
+    animation-name: capture-success-enter-reduced;
+    animation-duration: 350ms;
+  }
+
   .capture-success-screen-orbit {
-    animation-duration: 0.01ms;
+    animation: none;
   }
 }
