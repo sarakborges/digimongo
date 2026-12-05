@@ -148,7 +148,9 @@
   border-radius: 50%;
   color: #f4f7fb;
   background: #081a35;
-  box-shadow: 0 5px 16px rgb(0 0 0 / 28%);
+  box-shadow:
+    0 6px 20px rgb(0 0 0 / 48%),
+    0 0 12px rgb(54 220 233 / 14%);
   cursor: pointer;
   transition:
     background 160ms ease,
@@ -162,7 +164,9 @@
 
 .button.game-control-button:hover {
   background: #102d4d;
-  box-shadow: 0 0 14px rgb(54 220 233 / 12%);
+  box-shadow:
+    0 6px 20px rgb(0 0 0 / 48%),
+    0 0 16px rgb(54 220 233 / 24%);
 }
 
 .button.game-control-button:focus-visible {
