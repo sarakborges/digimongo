@@ -3,16 +3,19 @@ import type { DigimonCollectionSort } from '../../../Types'
 export function isDigimonCollectionSort(
   value: unknown
 ): value is DigimonCollectionSort {
-  if (typeof value !== 'object' || value === null) {
+  if (
+    typeof value !== 'object' ||
+    value === null ||
+    !('method' in value) ||
+    !('direction' in value)
+  ) {
     return false
   }
 
-  const sort = value as Record<string, unknown>
-
   return (
-    (sort.method === 'recent' ||
-      sort.method === 'name' ||
-      sort.method === 'cp') &&
-    (sort.direction === 'ascending' || sort.direction === 'descending')
+    (value.method === 'recent' ||
+      value.method === 'name' ||
+      value.method === 'cp') &&
+    (value.direction === 'ascending' || value.direction === 'descending')
   )
 }
