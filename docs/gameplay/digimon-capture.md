@@ -404,7 +404,7 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] A interface não exibe contagem de erros nem indicador ou percentual de risco de fuga.
 - [ ] A dica apresenta uma segunda linha avisando que erros podem ocasionar fuga.
 - [ ] Cliques/toques válidos respeitam um intervalo mínimo de 400 ms; entradas antecipadas são ignoradas sem contar como erro.
-- [ ] Cada acerto provoca um flash ciano com fade suave e remoção automática; cada erro provoca um flash vermelho com o mesmo comportamento.
+- [ ] Cada acerto provoca um flash amarelo com fade suave e remoção automática; cada erro provoca um flash vermelho com o mesmo comportamento.
 - [ ] A barra de progresso anima o `transform` por transição CSS a cada acerto.
 - [ ] A tela de sucesso só substitui a captura depois que o flash e a animação da barra terminarem.
 - [ ] O ícone de desistência representa um personagem fugindo, permanece no canto superior esquerdo e usa posicionamento absoluto.
