@@ -104,6 +104,19 @@ CP e HP precisam ser recalculados sempre que uma entrada do cálculo mudar, incl
 
 A regra de persistência do nível e dos IVs durante digivolução ainda precisa ser definida.
 
+### 4.4 Avaliação dos IVs por estrelas
+
+A classificação visual usa a soma simples dos três IVs individuais, com máximo de 45 pontos, seguindo as faixas do appraisal do Pokémon GO:
+
+| Soma dos IVs | Estrelas |
+| ---: | ---: |
+| 0–22 | 0 |
+| 23–29 | 1 |
+| 30–36 | 2 |
+| 37–45 | 3 |
+
+A distribuição entre Attack, Defense e Stamina não altera a classificação quando a soma é a mesma. O Digimongo exibe sempre três posições de estrela: a quantidade correspondente à faixa fica amarela e as restantes ficam navy. Um total perfeito de 45/45 também usa três estrelas amarelas; o selo especial de Pokémon perfeito do Pokémon GO não é reproduzido nesta representação.
+
 ## 5. Captura e recompensa de Codes
 
 Uma captura bem-sucedida concede duas recompensas independentes:

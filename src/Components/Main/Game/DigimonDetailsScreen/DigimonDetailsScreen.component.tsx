@@ -1,9 +1,12 @@
 import type { CSSProperties, FC } from 'react'
-import { FaArrowLeft, FaDragon, FaTrashCan } from 'react-icons/fa6'
+import { FaArrowLeft, FaDragon, FaStar, FaTrashCan } from 'react-icons/fa6'
 
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 
-import { getDigimonCp } from '../../../../Helpers/Digimon'
+import {
+  getDigimonAppraisalStars,
+  getDigimonCp
+} from '../../../../Helpers/Digimon'
 
 import { Button } from '../../../../DesignSystem/Button'
 
@@ -26,6 +29,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   const defenseIV = digimon.ivs?.defense || 0
   const staminaIV = digimon.ivs?.stamina || 0
   const cp = getDigimonCp(species, digimon)
+  const appraisalStars = getDigimonAppraisalStars(digimon.ivs)
   const attribute =
     species?.attribute === 'None'
       ? 'NO ATTRIBUTE'
@@ -111,6 +115,23 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         >
           <header>
             <h2 id="digimon-details-screen-ivs-title">STATS</h2>
+            <div
+              className="digimon-details-screen-appraisal"
+              role="img"
+              aria-label={`IV appraisal: ${appraisalStars} of 3 stars`}
+            >
+              {Array.from({ length: 3 }, (_, index) => (
+                <FaStar
+                  key={index}
+                  className={
+                    index < appraisalStars
+                      ? 'digimon-details-screen-appraisal-star-active'
+                      : 'digimon-details-screen-appraisal-star-inactive'
+                  }
+                  aria-hidden="true"
+                />
+              ))}
+            </div>
           </header>
 
           <div className="digimon-details-screen-iv-list">

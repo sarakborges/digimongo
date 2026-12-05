@@ -219,6 +219,28 @@
   letter-spacing: 0.13em;
 }
 
+.digimon-details-screen-appraisal {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+}
+
+.digimon-details-screen-appraisal svg {
+  width: 13px;
+  height: 13px;
+}
+
+.digimon-details-screen-appraisal-star-active {
+  color: var(--digimon-yellow);
+  filter: drop-shadow(0 0 4px rgb(255 227 74 / 42%));
+}
+
+.digimon-details-screen-appraisal-star-inactive {
+  color: var(--digimon-navy);
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 18%));
+}
+
 .digimon-details-screen-iv-list {
   display: grid;
   gap: 13px;
