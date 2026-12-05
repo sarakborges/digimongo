@@ -103,7 +103,7 @@ export function useGameMap({
         source: 'player-range',
         paint: {
           'fill-color': '#0875c9',
-          'fill-opacity': 0.18
+          'fill-opacity': 0.24
         }
       })
 
@@ -152,7 +152,7 @@ export function useGameMap({
           map.setPaintProperty(
             'player-range-fill',
             'fill-opacity',
-            (0.18 + pulseIntensity * 0.06) * rangeOpacity
+            (0.24 + pulseIntensity * 0.08) * rangeOpacity
           )
 
           lastRangeFrame = timestamp
