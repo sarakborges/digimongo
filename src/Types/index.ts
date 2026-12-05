@@ -3,10 +3,10 @@ export type {
   CapturedDigimon,
   DigimonCaptureSettings,
   DigimonEncounter,
+  DigimonIVs,
   DigimonMovementPattern,
   DigimonMovementRange,
-  DigimonSpecies,
-  DigimonIVs
+  DigimonSpecies
 } from './DigimonEncounter.type'
 export type { Coordinates } from './Coordinates.type'
 export type { PlayerProfile } from './PlayerProfile.type'
