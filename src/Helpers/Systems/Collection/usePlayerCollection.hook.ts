@@ -56,6 +56,45 @@ export function usePlayerCollection() {
     return writePlayerCollection(nextCollection)
   }, [])
 
+  const updateDigimonNickname = useCallback(
+    (digimonId: string, nickname: string): boolean => {
+      const normalizedNickname = nickname.trim().slice(0, 24)
+      const currentDigimon = collectionRef.current.find(
+        (digimon) => digimon.id === digimonId
+      )
+
+      if (!currentDigimon) {
+        return false
+      }
+
+      const nextCollection = collectionRef.current.map((digimon) => {
+        if (digimon.id !== digimonId) {
+          return digimon
+        }
+
+        const updatedDigimon = { ...digimon }
+
+        if (normalizedNickname) {
+          updatedDigimon.nickname = normalizedNickname
+        } else {
+          delete updatedDigimon.nickname
+        }
+
+        return updatedDigimon
+      })
+
+      if (!writePlayerCollection(nextCollection)) {
+        return false
+      }
+
+      collectionRef.current = nextCollection
+      setCollection(nextCollection)
+
+      return true
+    },
+    []
+  )
+
   const updateDigimonLevel = useCallback(
     (digimonId: string, level: number): boolean => {
       if (
@@ -91,5 +130,11 @@ export function usePlayerCollection() {
     []
   )
 
-  return { collection, addDigimon, removeDigimon, updateDigimonLevel }
+  return {
+    collection,
+    addDigimon,
+    removeDigimon,
+    updateDigimonLevel,
+    updateDigimonNickname
+  }
 }
