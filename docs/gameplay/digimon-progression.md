@@ -1,7 +1,7 @@
 # Progressão do jogador e dos Digimons
 
 **Status:** decisões de design registradas em 2026-12-04.  
-**Escopo:** níveis, XP, atributos, CP, fortalecimento por Data e diretrizes para Hyper Training futuro.
+**Escopo:** níveis, XP, atributos, CP, fortalecimento por Codes e diretrizes para Hyper Training futuro.
 
 Este documento registra as decisões atuais para a progressão do Digimongo. A pesquisa de referência do Pokémon GO está em [pokemon-go-levels-and-cp.md](../research/pokemon-go-levels-and-cp.md).
 
@@ -12,8 +12,8 @@ Este documento registra as decisões atuais para a progressão do Digimongo. A p
 - O nível máximo individual de um Digimon será **50**.
 - Manter os atributos, IVs e a fórmula de CP do Pokémon GO.
 - Não implementar o bônus de Best Buddy.
-- Usar **Data** no lugar dos doces do Pokémon GO para fortalecer Digimons.
-- A captura concede a instância do Digimon à coleção e também recompensa o jogador com diferentes tipos de Data, incluindo Data específica da espécie.
+- Usar **Codes** no lugar dos doces do Pokémon GO para fortalecer Digimons.
+- A captura concede a instância do Digimon à coleção e também recompensa o jogador com Codes de espécie, atributo e campo/família.
 - Os IVs de cada instância são definidos na captura. Uma mecânica futura de Hyper Training poderá aprimorá-los.
 
 ## 2. Progressão do jogador
@@ -44,13 +44,13 @@ Cada Digimon capturado possui seu próprio nível.
 
 O Power Up aumenta o nível individual de um Digimon em 0,5.
 
-O custo de doces do Pokémon GO será substituído por **Data**. A captura também gera Data, criando um ciclo entre explorar, capturar e fortalecer a coleção.
+O custo de doces do Pokémon GO será substituído por **Codes**. A captura também gera Codes, criando um ciclo entre explorar, capturar e fortalecer a coleção.
 
 Ainda precisam ser definidos:
-- Quais tipos de Data são exigidos por cada Power Up.
-- Se o custo usa Data geral, Data da espécie ou uma combinação.
+- Quais categorias de Code são exigidas por cada Power Up.
+- Se o custo usa Codes de espécie, atributo, campo/família ou uma combinação.
 - Quantidades e escalonamento de custo por nível.
-- Se haverá algum recurso secundário além de Data.
+- Se haverá algum recurso secundário além de Codes.
 - Como tratar Digimons Lucky/raros ou outras condições especiais, caso existam.
 
 ## 4. Atributos, IVs, CP e HP
@@ -107,7 +107,7 @@ A regra de persistência do nível e dos IVs durante digivolução ainda precisa
 Uma captura bem-sucedida concede duas recompensas independentes:
 
 1. **O Digimon capturado:** uma nova instância é adicionada à coleção do jogador.
-2. **Materiais de captura (nome provisório):** o jogador recebe recursos de espécie, de atributo e de campo/família, de acordo com a configuração daquele Digimon.
+2. **Codes:** o jogador recebe recursos de espécie, de atributo e de campo/família, de acordo com a configuração daquele Digimon.
 
 A recompensa não substitui a aquisição do Digimon. O jogador sempre recebe a instância capturada e os materiais definidos para aquela captura.
 
@@ -117,20 +117,20 @@ Cada recompensa pode combinar três categorias:
 
 | Categoria | Origem | Regra |
 | --- | --- | --- |
-| Material de espécie | Espécie específica capturada | Quantidade fixa de **1** por captura bem-sucedida. |
-| Material de atributo | Atributo da forma/variante capturada, como Data, Vaccine ou Virus | Quantidade variável definida individualmente por Digimon. |
-| Material de campo/família | Campo ou família temática, como Nature Spirits | Quantidade variável definida individualmente por Digimon. |
+| Code de espécie | Espécie específica capturada | Quantidade fixa de **1** por captura bem-sucedida. Exemplo: Dorumon Code. |
+| Code de atributo | Atributo da forma/variante capturada, como Data, Vaccine ou Virus | Quantidade variável definida individualmente por Digimon. Exemplos: Data Code e Vaccine Code. |
+| Code de campo/família | Campo ou família temática, como Nature Spirits | Quantidade variável definida individualmente por Digimon. Exemplo: Nature Spirits Code. |
 
-A palavra **Data** não deve ser usada como nome genérico definitivo do inventário: Data também é um dos atributos canônicos dos Digimons. Neste documento, "materiais" é apenas o termo provisório até a escolha do nome final.
+O nome geral da categoria de recursos é **Codes**. Cada recurso usa o nome da espécie, atributo ou campo seguido de “Code”. Isso evita confundir o inventário com o atributo canônico Data.
 
 ### 5.2 Exemplos de recompensas por captura
 
 As quantidades dos intervalos são inteiros inclusivos. Por exemplo, 1–3 significa que uma captura concede 1, 2 ou 3 unidades daquela categoria.
 
-| Digimon capturado | Material de espécie | Material de atributo | Material de campo/família |
+| Digimon capturado | Code de espécie | Code de atributo | Code de campo/família |
 | --- | ---: | ---: | ---: |
-| Dorumon | 1 material de Dorumon | 1–3 do atributo Data | 1–2 de Nature Spirits |
-| Agumon | 1 material de Agumon | 2–5 do atributo Vaccine | 2–3 de Nature Spirits |
+| Dorumon | 1 Dorumon Code | 1–3 Data Codes | 1–2 Nature Spirits Codes |
+| Agumon | 1 Agumon Code | 2–5 Vaccine Codes | 2–3 Nature Spirits Codes |
 
 Esses exemplos definem a estrutura e os intervalos iniciais informados para as duas espécies. Não devem ser generalizados para todas as espécies: cada Digimon terá sua própria configuração de recompensas.
 
@@ -138,24 +138,25 @@ Os exemplos usam Dorumon com atributo Data e Agumon com atributo Vaccine. Os doi
 
 ### 5.3 Regras de concessão
 
-- O material específico da espécie é sempre concedido exatamente uma vez por captura bem-sucedida.
+- O Code específico da espécie é sempre concedido exatamente uma vez por captura bem-sucedida.
 - Cada categoria de atributo e de campo listada na configuração concede uma quantidade aleatória dentro do intervalo inclusivo definido.
 - Uma categoria não configurada para aquele Digimon não é concedida.
 - A regra de recompensa pertence ao domínio de captura/recompensas, não à tela de sucesso.
-- Os resultados devem ser calculados uma vez por captura e persistidos junto ao inventário; reabrir a tela de sucesso não pode gerar materiais adicionais.
-- A captura fracassada ou cancelada não concede Digimon nem materiais.
-- Os custos de Power Up poderão consumir uma ou mais dessas categorias; a combinação e os valores ainda serão definidos.
+- Os resultados devem ser calculados uma vez por captura e persistidos junto ao inventário; reabrir a tela de sucesso não pode gerar Codes adicionais.
+- A captura fracassada ou cancelada não concede Digimon nem Codes.
+- Os custos de Power Up poderão consumir uma ou mais categorias de Code; a combinação e os valores ainda serão definidos.
 
-### 5.4 Nome do sistema de materiais
+### 5.4 Nomenclatura dos Codes
 
-O nome geral do recurso ainda não está decidido. **Fragmentos Digitais** é uma opção de trabalho promissora: permite nomear os materiais por espécie, atributo e campo sem confundir o inventário com o atributo Data.
+O nome geral da categoria de recursos é **Codes**. O nome de cada Code é formado pela origem do recurso seguido de “Code”:
 
-Outras possibilidades a avaliar:
-- **Digicode:** tem identidade mais ligada ao universo Digimon e sugere informação codificada.
-- **Fragmentos Digitais:** comunica coleta e combinação de recursos; é amplo o suficiente para todas as categorias.
-- **Essência Digital:** tem um tom mais orgânico/fantástico, mas menos próximo da estética de dados e sistemas.
+- **Dorumon Code:** recurso específico de Dorumon.
+- **Agumon Code:** recurso específico de Agumon.
+- **Data Code:** recurso associado ao atributo Data.
+- **Vaccine Code:** recurso associado ao atributo Vaccine.
+- **Nature Spirits Code:** recurso associado ao campo Nature Spirits.
 
-"Chips" não será adotado como nome padrão. Até a decisão final, usar "materiais" ou "materiais de captura" na documentação e evitar fixar nomes de itens na interface ou no código.
+Não usar o prefixo “Digi” nem o termo “Chips”. “Data” continua sendo o nome de um atributo; o item correspondente é chamado **Data Code**.
 
 Referências de classificação para os exemplos:
 - [DORUmon — atributo Data e campo Nature Spirits](https://www.digimondb.com/digimon/dorumon)
@@ -207,8 +208,8 @@ Referências oficiais do comportamento atual:
 | Best Buddy | Não haverá bônus equivalente | — |
 | IVs | Gerados na captura, três valores de 0 a 15 | Distribuição de geração |
 | XP do jogador | Modelo próximo ao Pokémon GO | Ações, valores, curva exata e limite |
-| Fortalecimento | Data substitui doces | Tipos e quantidades por Power Up |
-| Recompensa da captura | Digimon + diferentes Data, incluindo Data da espécie | Tabela de recompensas e probabilidades |
+| Fortalecimento | Codes substituem doces | Categorias e quantidades por Power Up |
+| Recompensa da captura | Digimon + Codes de espécie, atributo e campo/família | Configuração de recompensas para cada espécie/forma |
 | Hyper Training | Previsto, baseado no Pokémon GO | Item próprio ou NPC; requisitos e adaptação de elegibilidade/prazo |
 | Digivolução | CP deve refletir os atributos-base da forma resultante | Persistência de nível e IVs na mudança de forma |
 
@@ -219,7 +220,7 @@ A futura implementação deverá preservar os limites de domínio:
 - **Dados da espécie/forma:** atributos-base de Attack, Defense e Stamina.
 - **Instância capturada:** nível individual e IVs daquela instância.
 - **Progressão do jogador:** XP, nível da conta e limites/desbloqueios.
-- **Inventário de Data:** quantidades por categoria e espécie.
+- **Inventário de Codes:** quantidades por espécie, atributo e campo/família.
 - **Power Up:** validação de custo, consumo de Data e aumento de 0,5 nível.
 - **CP/HP:** helpers puros que calculam valores a partir dos atributos e CPM.
 - **Recompensas de captura:** regra de domínio separada da interface.
@@ -227,4 +228,4 @@ A futura implementação deverá preservar os limites de domínio:
 
 Componentes de interface não devem conter fórmulas, tabelas de CPM, tabelas de custo ou regras de recompensa.
 
-**Estado atual:** decisões de design documentadas. Nenhum desses sistemas de progressão foi implementado nesta etapa.
+**Estado atual:** decisões de design documentadas. Nenhum desses sistemas de progressão ou inventário de Codes foi implementado nesta etapa.
