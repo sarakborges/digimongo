@@ -20,12 +20,10 @@ A recomendação para o Digimongo é reproduzir essa separação. Os Digimon dev
 
 É importante não tratar todos os raios como uma única distância.
 
-| Distância | Uso                                                                                                                                             | Grau de confiança                                                                                        |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| **50 m**  | Referência comunitária para a área de células S2 de nível 20 que intersectam o círculo de Pokémon selvagens ao redor do jogador.                | Pesquisa comunitária; não é um número publicado pela Niantic.                                            |
-| **70 m**  | Em uma entrevista de 2023, o diretor do jogo mencionou o “círculo grande” de 70 m ao explicar um bug no qual Pokémon desapareciam ao sair dele. | Declaração contextual de 2023; não deve ser tratada como raio atual universal de captura ou de consulta. |
-| **80 m**  | Raio-base oficial de interação com PokéStops e Ginásios.                                                                                        | Confirmado pela Niantic.                                                                                 |
-| **630 m** | Distância comunitariamente observada para carregar/exibir células S2 de nível 16 com PokéStops e Ginásios no mapa.                              | Referência de engenharia reversa/comunidade, não especificação oficial.                                  |
+- **Distância:** **50 m**; **Uso:** Referência comunitária para a área de células S2 de nível 20 que intersectam o círculo de Pokémon selvagens ao redor do jogador.; **Grau de confiança:** Pesquisa comunitária; não é um número publicado pela Niantic.
+- **Distância:** **70 m**; **Uso:** Em uma entrevista de 2023, o diretor do jogo mencionou o “círculo grande” de 70 m ao explicar um bug no qual Pokémon desapareciam ao sair dele.; **Grau de confiança:** Declaração contextual de 2023; não deve ser tratada como raio atual universal de captura ou de consulta.
+- **Distância:** **80 m**; **Uso:** Raio-base oficial de interação com PokéStops e Ginásios.; **Grau de confiança:** Confirmado pela Niantic.
+- **Distância:** **630 m**; **Uso:** Distância comunitariamente observada para carregar/exibir células S2 de nível 16 com PokéStops e Ginásios no mapa.; **Grau de confiança:** Referência de engenharia reversa/comunidade, não especificação oficial.
 
 ### Interpretação correta
 
@@ -59,11 +57,9 @@ Fontes: [Researching Pokémon GO Spawn Mechanics](https://pokemongohub.net/post/
 
 A comunidade identificou usos de diferentes níveis de células S2 no Pokémon GO. Para esta pesquisa, os níveis de maior interesse são:
 
-| Nível S2 | Uso observado                                                       |
-| -------- | ------------------------------------------------------------------- |
-| **L16**  | Cobertura/consulta de elementos do mapa, como PokéStops e Ginásios. |
-| **L17**  | Restrições de distribuição de PokéStops.                            |
-| **L20**  | Localização de pontos de spawn de Pokémon.                          |
+- **Nível S2:** **L16**; **Uso observado:** Cobertura/consulta de elementos do mapa, como PokéStops e Ginásios.
+- **Nível S2:** **L17**; **Uso observado:** Restrições de distribuição de PokéStops.
+- **Nível S2:** **L20**; **Uso observado:** Localização de pontos de spawn de Pokémon.
 
 O mapeamento comunitário associa os pontos de spawn ao centro de células S2 L20. Também descreve a área de Pokémon selvagens por meio das células L20 que intersectam o círculo de referência de 50 m.
 
@@ -180,14 +176,12 @@ Não carregar todos os pontos do mundo no navegador. Consultar somente a região
 
 Os valores abaixo são **decisões de produto para um protótipo**, não uma afirmação de que o Pokémon GO usa esses mesmos parâmetros.
 
-| Parâmetro                           | Ponto de partida | Observação                                                                               |
-| ----------------------------------- | ---------------: | ---------------------------------------------------------------------------------------- |
-| Raio de exibição/seleção de Digimon | 50 m             | Inspirado na referência comunitária de 50 m; validar em testes.                          |
-| Raio de pré-busca                   | 150 m            | Margem técnica para consultar encontros antes de entrarem na área visível.               |
-| Histerese de saída                  | 55 m             | Evita piscar quando o GPS oscila na borda de 50 m. É uma decisão nossa.                  |
-| Atualização mínima por deslocamento | 15 m             | Evita pedir nova consulta a cada pequena oscilação de GPS.                               |
-| Duração inicial de um encontro      | 30 min           | Valor de protótipo configurável; não representa uma regra universal atual do Pokémon GO. |
-| Estado dos encontros                | Compartilhado    | Todos os jogadores consultam o mesmo estado global do encontro.                          |
+- **Parâmetro:** Raio de exibição/seleção de Digimon; **Ponto de partida:** 50 m; **Observação:** Inspirado na referência comunitária de 50 m; validar em testes.
+- **Parâmetro:** Raio de pré-busca; **Ponto de partida:** 150 m; **Observação:** Margem técnica para consultar encontros antes de entrarem na área visível.
+- **Parâmetro:** Histerese de saída; **Ponto de partida:** 55 m; **Observação:** Evita piscar quando o GPS oscila na borda de 50 m. É uma decisão nossa.
+- **Parâmetro:** Atualização mínima por deslocamento; **Ponto de partida:** 15 m; **Observação:** Evita pedir nova consulta a cada pequena oscilação de GPS.
+- **Parâmetro:** Duração inicial de um encontro; **Ponto de partida:** 30 min; **Observação:** Valor de protótipo configurável; não representa uma regra universal atual do Pokémon GO.
+- **Parâmetro:** Estado dos encontros; **Ponto de partida:** Compartilhado; **Observação:** Todos os jogadores consultam o mesmo estado global do encontro.
 
 Os raios de exibição, pré-busca e histerese devem permanecer separados. **Pré-busca não significa que o jogador já pode interagir** com o Digimon.
 
