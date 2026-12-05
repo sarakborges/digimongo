@@ -258,7 +258,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                           '{{NAME}}': displayName
                         })
                       : getTexts('GAME_COLLECTION_ENTRY_CP_LABEL', {
-                          '{{NAME}}': digimon.name,
+                          '{{NAME}}': displayName,
                           '{{CP}}': String(cp)
                         })
                   }
