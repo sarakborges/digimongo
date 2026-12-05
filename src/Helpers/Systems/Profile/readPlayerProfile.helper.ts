@@ -1,6 +1,6 @@
 import type { PlayerProfile } from '../../../Types'
 import {
-  PLAYER_PROFILE_STORAGE_KEY
+  PLAYER_PROFILE_STORAGE_KEY,
 } from '../../../Constants/Profile.constants'
 
 import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
