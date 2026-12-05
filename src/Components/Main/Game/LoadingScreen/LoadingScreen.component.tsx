@@ -1,5 +1,7 @@
 import type { FC, TransitionEvent } from 'react'
 
+import { getTexts } from '../../../../Helpers/Language'
+
 import { Button } from '../../../../DesignSystem/Button'
 
 import './LoadingScreen.style.css'
@@ -33,17 +35,17 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
       <div className="loading-screen-content">
         {error ? (
           <>
-            <h1>Location unavailable</h1>
+            <h1>{getTexts('GAME_LOCATION_UNAVAILABLE_TITLE')}</h1>
             <p>{error}</p>
             <Button type="button" onClick={onRetry}>
-              Try again
+              {getTexts('GAME_LOCATION_TRY_AGAIN')}
             </Button>
           </>
         ) : (
           <>
             <span className="loading-screen-spinner" aria-hidden="true" />
-            <h1>Fetching your location</h1>
-            <p>Finding your starting point in the Digital World.</p>
+            <h1>{getTexts('GAME_LOCATION_FETCHING_TITLE')}</h1>
+            <p>{getTexts('GAME_LOCATION_FETCHING_DESCRIPTION')}</p>
           </>
         )}
       </div>

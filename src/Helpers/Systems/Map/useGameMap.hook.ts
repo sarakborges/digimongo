@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MutableRefObject } from 'react'
 
-import { Map as MapLibreMap, setWorkerUrl } from 'maplibre-gl'
+import { Map as MapLibreMap, setWorkerUrl, type GeoJSONSource } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
 import type { Coordinates, DigimonEncounter } from '../../../Types'
@@ -49,6 +49,10 @@ export function useGameMap({
       return
     }
 
+    const rootStyles = getComputedStyle(document.documentElement)
+    const resolveColorToken = (token: string) =>
+      rootStyles.getPropertyValue(token).trim()
+
     const initialPosition = playerPosition
     const coordinates: [number, number] = [
       initialPosition.longitude,
@@ -74,6 +78,7 @@ export function useGameMap({
 
     mapRef.current = map
     let mapDisposed = false
+    let rangeAnimationFrame = 0
 
     const resizeObserver =
       typeof ResizeObserver === 'undefined'
@@ -89,11 +94,11 @@ export function useGameMap({
         }
       }
 
-      applyMapPalette(map)
+      applyMapPalette(map, resolveColorToken)
 
       map.addSource('player-range', {
         type: 'geojson',
-        data: createRadiusPolygon(initialPosition, SPAWN_RADIUS_METERS)
+        data: createRadiusPolygon(initialPosition, 0.1)
       })
 
       map.addLayer({
@@ -101,21 +106,66 @@ export function useGameMap({
         type: 'fill',
         source: 'player-range',
         paint: {
-          'fill-color': '#ffb000',
-          'fill-opacity': 0.18
+          'fill-color': resolveColorToken('--palette-blue'),
+          'fill-opacity': 0.24
         }
       })
 
-      map.addLayer({
-        id: 'player-range-outline',
-        type: 'line',
-        source: 'player-range',
-        paint: {
-          'line-color': '#0875c9',
-          'line-width': 2.5,
-          'line-opacity': 0.95
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
+      let lastRangeFrame = 0
+      const rangeAnimationStartedAt = performance.now()
+
+      const animatePlayerRange = (timestamp: number) => {
+        if (mapDisposed) {
+          return
         }
-      })
+
+        if (timestamp - lastRangeFrame >= 33) {
+          const animationDuration = prefersReducedMotion ? 2600 : 1800
+          const expansionDuration = prefersReducedMotion ? 1800 : 1200
+          const pulseDuration = prefersReducedMotion ? 0 : 180
+          const fadeDuration = animationDuration - expansionDuration - pulseDuration
+          const elapsed = (timestamp - rangeAnimationStartedAt) % animationDuration
+          const expansionProgress = Math.min(elapsed / expansionDuration, 1)
+          const pulseStarted = elapsed >= expansionDuration
+          const fadeStarted = elapsed >= expansionDuration + pulseDuration
+          const pulseProgress =
+            pulseStarted && !fadeStarted
+              ? (elapsed - expansionDuration) / pulseDuration
+              : 0
+          const pulseIntensity = Math.sin(pulseProgress * Math.PI)
+          const fadeProgress = fadeStarted
+            ? (elapsed - expansionDuration - pulseDuration) / fadeDuration
+            : 0
+          const easedFadeProgress =
+            fadeProgress * fadeProgress * (3 - 2 * fadeProgress)
+          const rangeOpacity = 1 - easedFadeProgress
+          const currentPosition = positionRef.current ?? initialPosition
+          const rangeSource = map.getSource('player-range') as
+            | GeoJSONSource
+            | undefined
+
+          rangeSource?.setData(
+            createRadiusPolygon(
+              currentPosition,
+              Math.max(0.1, SPAWN_RADIUS_METERS * expansionProgress)
+            )
+          )
+          map.setPaintProperty(
+            'player-range-fill',
+            'fill-opacity',
+            (0.24 + pulseIntensity * 0.08) * rangeOpacity
+          )
+
+          lastRangeFrame = timestamp
+        }
+
+        rangeAnimationFrame = requestAnimationFrame(animatePlayerRange)
+      }
+
+      rangeAnimationFrame = requestAnimationFrame(animatePlayerRange)
 
       map.addSource('player-position', {
         type: 'geojson',
@@ -133,7 +183,7 @@ export function useGameMap({
         source: 'spawn-tokens',
         paint: {
           'circle-radius': 12,
-          'circle-color': '#0875c9',
+          'circle-color': resolveColorToken('--palette-blue'),
           'circle-opacity': 0.28,
           'circle-blur': 0.65
         }
@@ -145,8 +195,8 @@ export function useGameMap({
         source: 'spawn-tokens',
         paint: {
           'circle-radius': 9,
-          'circle-color': '#081a35',
-          'circle-stroke-color': '#0875c9',
+          'circle-color': resolveColorToken('--palette-navy'),
+          'circle-stroke-color': resolveColorToken('--palette-blue'),
           'circle-stroke-width': 1.5
         }
       })
@@ -157,8 +207,8 @@ export function useGameMap({
         source: 'spawn-tokens',
         paint: {
           'circle-radius': 7,
-          'circle-color': '#ffe34a',
-          'circle-stroke-color': '#081a35',
+          'circle-color': resolveColorToken('--palette-yellow'),
+          'circle-stroke-color': resolveColorToken('--palette-navy'),
           'circle-stroke-width': 1
         }
       })
@@ -169,7 +219,7 @@ export function useGameMap({
         source: 'spawn-tokens',
         paint: {
           'circle-radius': 4,
-          'circle-color': '#f05424'
+          'circle-color': resolveColorToken('--palette-orange')
         }
       })
 
@@ -179,7 +229,7 @@ export function useGameMap({
         source: 'player-position',
         paint: {
           'circle-radius': 18,
-          'circle-color': '#0875c9',
+          'circle-color': resolveColorToken('--palette-blue'),
           'circle-opacity': 0.22,
           'circle-blur': 0.7
         }
@@ -191,8 +241,8 @@ export function useGameMap({
         source: 'player-position',
         paint: {
           'circle-radius': 11,
-          'circle-color': '#081a35',
-          'circle-stroke-color': '#0875c9',
+          'circle-color': resolveColorToken('--palette-navy'),
+          'circle-stroke-color': resolveColorToken('--palette-blue'),
           'circle-stroke-width': 2.5
         }
       })
@@ -203,8 +253,8 @@ export function useGameMap({
         source: 'player-position',
         paint: {
           'circle-radius': 8,
-          'circle-color': '#ffe34a',
-          'circle-stroke-color': '#081a35',
+          'circle-color': resolveColorToken('--palette-yellow'),
+          'circle-stroke-color': resolveColorToken('--palette-navy'),
           'circle-stroke-width': 1.5
         }
       })
@@ -215,7 +265,7 @@ export function useGameMap({
         source: 'player-position',
         paint: {
           'circle-radius': 4.5,
-          'circle-color': '#f05424'
+          'circle-color': resolveColorToken('--palette-orange')
         }
       })
 
@@ -361,6 +411,7 @@ export function useGameMap({
 
     return () => {
       mapDisposed = true
+      cancelAnimationFrame(rangeAnimationFrame)
       resizeObserver?.disconnect()
       map.remove()
       mapRef.current = null

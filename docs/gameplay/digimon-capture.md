@@ -208,7 +208,6 @@ A primeira espécie configurada para validar o ciclo é **Dorimon**:
 
 | Propriedade | Valor inicial |
 | --- | ---: |
-| CP | 10 |
 | Acertos necessários | 5 cliques corretos |
 | Incremento da chance de fuga por erro | 10 pontos percentuais |
 | Padrão de movimento | Estacionário |
@@ -273,22 +272,24 @@ A instância preserva, no mínimo:
 - Identificador único da instância.
 - Identificador da espécie.
 - Nome apresentado no encontro.
-- CP apresentado no encontro.
 - Data/hora da aquisição.
+- Level e IVs individuais sorteados quando o token foi criado no mapa.
 
-A estrutura deve permitir adicionar outros atributos individuais futuramente.
+O CP exibido durante a captura e na coleção é derivado no momento da apresentação a partir dos atributos-base da espécie, do level e dos IVs. Ele não integra o objeto do encontro nem o registro persistido da coleção.
 
 ### Recompensa da captura: Digimon e Codes
 
-Além de adicionar a instância capturada à coleção, uma captura bem-sucedida também concede Codes ao jogador.
+Além de adicionar a instância capturada à coleção, uma captura bem-sucedida também concede recursos ao perfil do jogador.
 
 - Sempre concede exatamente **1 Code da espécie** capturada.
+- Sempre concede **100 Digital Energy**, recurso global compartilhado pelo jogador.
 - Pode conceder Codes do atributo da forma/variante capturada, em quantidade definida por um intervalo específico do Digimon.
 - Pode conceder Codes de campo/família, também com quantidade definida por Digimon.
 - Os Codes são recompensas adicionais; não substituem a aquisição do Digimon.
 - O nome geral da categoria é **Codes**. Não usar o prefixo “Digi” nem o termo “Chips”.
+- Digital Energy não é um Code e não varia conforme a espécie; seu saldo fica no perfil do jogador.
 
-As quantidades e categorias devem ser lidas da configuração de recompensa da espécie/forma. A tela de sucesso apenas apresenta os resultados já calculados; não sorteia recompensas. Uma captura fracassada ou cancelada não concede recompensas.
+As quantidades e categorias devem ser lidas da configuração de recompensa da espécie/forma. A tela de sucesso apenas apresenta os resultados já calculados; não sorteia recompensas. No protótipo atual, o resultado exibido inclui 100 Digital Energy e 1 Species Code. Uma captura fracassada ou cancelada não concede recompensas.
 
 Consulte [Progressão do jogador e dos Digimons](digimon-progression.md) para os exemplos de Dorumon e Agumon e a nomenclatura de Codes.
 
@@ -304,8 +305,13 @@ Exemplo:
     "id": "encounter-id-1733333333333",
     "speciesId": "dorimon",
     "name": "Dorimon",
-    "cp": 10,
-    "capturedAt": 1733333333333
+    "capturedAt": 1733333333333,
+    "level": 12.5,
+    "ivs": {
+      "attack": 8,
+      "defense": 11,
+      "stamina": 4
+    }
   }
 ]
 ```
@@ -327,7 +333,7 @@ Comportamento definido para a primeira versão:
 - A mensagem **IT RAN AWAY!** e a ação **RETURN TO MAP** ficam agrupadas no centro, com espaçamento compacto.
 - O texto complementar é **The Digimon fled before you could capture its data.**
 - A ação **RETURN TO MAP** fecha a tentativa.
-- O encontro permanece disponível no mapa, permitindo uma nova tentativa.
+- Quando a animação de fuga termina e o Digimon desaparece da arena, o token correspondente também é removido do mapa.
 - Não há penalidade adicional além de perder a tentativa atual.
 
 A desistência voluntária não exibe a mensagem de fuga: o botão com ícone de personagem correndo retorna diretamente ao mapa.
@@ -400,7 +406,7 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] A interface não exibe contagem de erros nem indicador ou percentual de risco de fuga.
 - [ ] A dica apresenta uma segunda linha avisando que erros podem ocasionar fuga.
 - [ ] Cliques/toques válidos respeitam um intervalo mínimo de 400 ms; entradas antecipadas são ignoradas sem contar como erro.
-- [ ] Cada acerto provoca um flash ciano com fade suave e remoção automática; cada erro provoca um flash vermelho com o mesmo comportamento.
+- [ ] Cada acerto provoca um flash amarelo com fade suave e remoção automática; cada erro provoca um flash vermelho com o mesmo comportamento.
 - [ ] A barra de progresso anima o `transform` por transição CSS a cada acerto.
 - [ ] A tela de sucesso só substitui a captura depois que o flash e a animação da barra terminarem.
 - [ ] O ícone de desistência representa um personagem fugindo, permanece no canto superior esquerdo e usa posicionamento absoluto.

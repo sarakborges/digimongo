@@ -2,6 +2,7 @@ import type { PlayerProfile } from '../../../Types'
 
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
 
+import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 import { isPlayerProfile } from './isPlayerProfile.helper'
 
 export function readPlayerProfile(): PlayerProfile | null {
@@ -22,7 +23,14 @@ export function readPlayerProfile(): PlayerProfile | null {
       return null
     }
 
-    return { name: parsedProfile.name.trim() }
+    return {
+      name: parsedProfile.name.trim(),
+      digitalEnergy: parsedProfile.digitalEnergy ?? 0,
+      speciesCodes: parsedProfile.speciesCodes ?? {},
+      ...(isDigimonCollectionSort(parsedProfile.digimonCollectionSort)
+        ? { digimonCollectionSort: parsedProfile.digimonCollectionSort }
+        : {})
+    }
   } catch {
     return null
   }

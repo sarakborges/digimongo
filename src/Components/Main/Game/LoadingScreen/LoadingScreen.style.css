@@ -8,8 +8,8 @@
   place-items: center;
   padding: 28px;
   overflow: hidden;
-  color: #f4f7fb;
-  background: #101a2b;
+  color: var(--palette-white);
+  background: color-mix(in srgb, var(--palette-blue) 18%, var(--palette-navy));
   opacity: 1;
   transition: opacity 700ms ease;
   will-change: opacity;
@@ -20,23 +20,49 @@
   pointer-events: none;
 }
 
+.loading-screen:not(.loading-screen-leaving) {
+  animation: loading-screen-enter 420ms ease-out;
+}
+
+@keyframes loading-screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loading-screen-enter-reduced {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 .loading-screen::before {
   position: absolute;
   z-index: -1;
-  top: 8%;
+  top: 50%;
   left: 50%;
   width: min(92vw, 680px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgb(240 84 36 / 38%) 0%,
-    rgb(8 117 201 / 22%) 42%,
+    color-mix(in srgb, var(--palette-yellow) 38%, transparent) 0%,
+    color-mix(in srgb, var(--palette-blue) 22%, transparent) 42%,
     transparent 72%
   );
   content: '';
   pointer-events: none;
-  transform: translateX(-50%) scale(0.72);
+  transform: translate(-50%, -50%) scale(0.72);
   animation: loading-glow 1.25s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
@@ -55,8 +81,8 @@
   display: block;
   width: 34px;
   height: 34px;
-  border: 3px solid rgb(244 247 251 / 18%);
-  border-top-color: var(--digimon-orange);
+  border: 3px solid color-mix(in srgb, var(--palette-white) 18%, transparent);
+  border-top-color: var(--palette-yellow);
   border-radius: 50%;
   animation: loading-spin 0.9s linear infinite;
   transform-origin: center;
@@ -73,7 +99,7 @@
 .loading-screen p {
   max-width: 300px;
   margin: 0;
-  color: #aab8ca;
+  color: color-mix(in srgb, var(--palette-white) 72%, transparent);
   font-size: 13px;
   line-height: 1.55;
 }
@@ -87,19 +113,26 @@
 @keyframes loading-glow {
   from {
     opacity: 0.2;
-    transform: translateX(-50%) scale(0.72);
+    transform: translate(-50%, -50%) scale(0.72);
   }
 
   to {
     opacity: 1;
-    transform: translateX(-50%) scale(1.2);
+    transform: translate(-50%, -50%) scale(1.2);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loading-screen,
-  .loading-screen::before {
+  .loading-screen {
     transition-duration: 350ms;
+  }
+
+  .loading-screen:not(.loading-screen-leaving) {
+    animation-name: loading-screen-enter-reduced;
+    animation-duration: 350ms;
+  }
+
+  .loading-screen::before {
     animation-duration: 1.5s;
   }
 }

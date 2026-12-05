@@ -15,7 +15,8 @@ import { SPAWN_RADIUS_METERS } from '../../../Constants/Game.constants'
 import {
   createPointCollection,
   createRandomEncounters,
-  getDistanceInMeters
+  getDistanceInMeters,
+  reverseGeocodeCity
 } from '../../Geo'
 
 type UseSpawnTokensProps = {
@@ -33,6 +34,25 @@ export function useSpawnTokens({
 }: UseSpawnTokensProps) {
   const tokenGenerationRef = useRef(0)
   const [tokens, setTokens] = useState<DigimonEncounter[]>([])
+
+  const assignEncounterCity = useCallback(
+    (center: Coordinates, encounters: DigimonEncounter[]) => {
+      const encounterIds = new Set(encounters.map((encounter) => encounter.id))
+
+      void reverseGeocodeCity(center).then((city) => {
+        if (!city) {
+          return
+        }
+
+        setTokens((currentTokens) =>
+          currentTokens.map((token) =>
+            encounterIds.has(token.id) ? { ...token, city } : token
+          )
+        )
+      })
+    },
+    []
+  )
   const nearbyTokens = useMemo(
     () =>
       position
@@ -50,8 +70,14 @@ export function useSpawnTokens({
     }
 
     tokenGenerationRef.current = 0
-    setTokens(createRandomEncounters(position, tokenGenerationRef.current))
-  }, [position === null])
+    const initialTokens = createRandomEncounters(
+      position,
+      tokenGenerationRef.current
+    )
+
+    setTokens(initialTokens)
+    assignEncounterCity(position, initialTokens)
+  }, [assignEncounterCity, position === null])
 
   useEffect(() => {
     tokensRef.current = nearbyTokens
@@ -77,6 +103,8 @@ export function useSpawnTokens({
       tokenGenerationRef.current
     )
 
+    assignEncounterCity(position, newTokens)
+
     setTokens((currentTokens) => [
       ...currentTokens.filter(
         (token) =>
@@ -84,13 +112,26 @@ export function useSpawnTokens({
       ),
       ...newTokens
     ])
-  }, [nearbyTokens.length, position, tokens.length])
+  }, [assignEncounterCity, nearbyTokens.length, position, tokens.length])
 
-  const removeEncounter = useCallback((encounterId: string) => {
-    setTokens((currentTokens) =>
-      currentTokens.filter((token) => token.id !== encounterId)
-    )
-  }, [])
+  const removeEncounter = useCallback(
+    (encounterId: string) => {
+      const remainingNearbyTokens = tokensRef.current.filter(
+        (token) => token.id !== encounterId
+      )
+      tokensRef.current = remainingNearbyTokens
+
+      const tokenSource = mapRef.current?.getSource('spawn-tokens') as
+        | GeoJSONSource
+        | undefined
+      tokenSource?.setData(createPointCollection(remainingNearbyTokens))
+
+      setTokens((currentTokens) =>
+        currentTokens.filter((token) => token.id !== encounterId)
+      )
+    },
+    [mapRef, tokensRef]
+  )
 
   return { nearbyTokens, removeEncounter }
 }

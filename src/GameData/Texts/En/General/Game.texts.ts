@@ -1,0 +1,89 @@
+// Map, location and game navigation
+export const GAME_PLAYER_MAP_LABEL = 'Player area map'
+export const GAME_MOVEMENT_JOYSTICK_LABEL = 'Movement joystick'
+export const GAME_OPEN_MAIN_MENU = 'Open main menu'
+export const GAME_CLOSE_MENU_RETURN_TO_MAP = 'Close menu and return to map'
+export const GAME_CLOSE_MENU = 'Close menu'
+export const GAME_PLAYER_OPTIONS = 'Player options'
+export const GAME_MENU_TITLE = 'MENU'
+export const GAME_MENU_DIGIMONS_TITLE = 'DIGIMONS'
+export const GAME_MENU_DIGIMONS_DESCRIPTION = 'View your captured Digimons'
+
+// Location loading and errors
+export const GAME_LOCATION_UNAVAILABLE_TITLE = 'Location unavailable'
+export const GAME_LOCATION_TRY_AGAIN = 'Try again'
+export const GAME_LOCATION_FETCHING_TITLE = 'Fetching your location'
+export const GAME_LOCATION_FETCHING_DESCRIPTION =
+  'Finding your starting point in the Digital World.'
+export const GAME_LOCATION_UNSUPPORTED_ERROR =
+  'This browser does not support location services.'
+export const GAME_LOCATION_PERMISSION_DENIED_ERROR =
+  'Location permission was denied. Allow location access in your browser settings.'
+export const GAME_LOCATION_UNAVAILABLE_ERROR =
+  'Your location could not be determined.'
+export const GAME_LOCATION_TIMEOUT_ERROR =
+  'The location request took too long. Please try again.'
+export const GAME_LOCATION_GENERIC_ERROR =
+  'An error occurred while retrieving your location.'
+
+// Capture flow
+export const GAME_CAPTURE_SCREEN_LABEL = 'Capture {{NAME}}'
+export const GAME_CAPTURE_ABANDON_LABEL = 'Abandon capture and return to map'
+export const GAME_CAPTURE_ABANDON_TITLE = 'Run away and abandon capture'
+export const GAME_CAPTURE_ARENA_LABEL =
+  'Capture arena. Click or tap the Digimon. A missed click may let it escape.'
+export const GAME_CAPTURE_PROGRESS_TITLE = 'CAPTURE PROGRESS'
+export const GAME_CAPTURE_PROGRESS_LABEL = 'Capture progress'
+export const GAME_CAPTURE_INSTRUCTION_PRIMARY =
+  'Click or tap the Digimon to capture its data.'
+export const GAME_CAPTURE_INSTRUCTION_SECONDARY =
+  'Missed clicks may cause it to flee.'
+export const GAME_CAPTURE_FAILURE_TITLE = 'It ran away!'
+export const GAME_CAPTURE_FAILURE_DESCRIPTION =
+  'The Digimon fled before you could capture its data.'
+export const GAME_CAPTURE_SUCCESS_TITLE = 'DATA CAUGHT!'
+
+// Main menu and collection
+export const GAME_COLLECTION_SCREEN_LABEL = 'Captured Digimons'
+export const GAME_COLLECTION_TITLE = 'DIGIMONS'
+export const GAME_COLLECTION_CAPTURED_COUNT = '{{COUNT}} CAPTURED'
+export const GAME_COLLECTION_SEARCH_PLACEHOLDER = 'Search Digimons'
+export const GAME_COLLECTION_SEARCH_LABEL = 'Search captured Digimons'
+export const GAME_COLLECTION_CLEAR_SEARCH_LABEL = 'Clear search'
+export const GAME_COLLECTION_NO_DIGIMONS_TITLE = 'NO DIGIMONS YET'
+export const GAME_COLLECTION_NO_DIGIMONS_DESCRIPTION =
+  'Explore the map and capture your first Digimon.'
+export const GAME_COLLECTION_NO_RESULTS_TITLE = 'NO RESULTS'
+export const GAME_COLLECTION_NO_RESULTS_DESCRIPTION =
+  'No captured Digimon matches this search.'
+export const GAME_COLLECTION_ENTRY_CP_LABEL = '{{NAME}}, CP {{CP}}'
+export const GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL =
+  '{{NAME}}, CP unavailable'
+export const GAME_COLLECTION_SORT_MENU_LABEL = 'Sort Digimon collection'
+export const GAME_COLLECTION_SORT_RECENT = 'Recent'
+export const GAME_COLLECTION_SORT_NAME = 'Name'
+export const GAME_COLLECTION_SORT_CP = 'CP'
+export const GAME_COLLECTION_SORT_ASCENDING = 'Ascending'
+export const GAME_COLLECTION_SORT_DESCENDING = 'Descending'
+export const GAME_COLLECTION_SORT_BUTTON_LABEL =
+  'Open sorting options. Current method: {{METHOD}}. {{DIRECTION}}'
+export const GAME_COLLECTION_SORT_BUTTON_TITLE = 'Sort by {{METHOD}}'
+
+// Digimon details
+export const GAME_DETAILS_SCREEN_LABEL = '{{NAME}} details'
+export const GAME_DETAILS_BACK_LABEL = 'Back to Digimon collection'
+export const GAME_DETAILS_ATTRIBUTE_LABEL = 'ATTRIBUTE'
+export const GAME_DETAILS_CAUGHT_LABEL = 'CAUGHT'
+export const GAME_DETAILS_FOUND_IN_LABEL = 'FOUND IN'
+export const GAME_DETAILS_CAUGHT_AT_LABEL = 'Caught in {{PLACE}} at {{TIME}}'
+export const GAME_DETAILS_UNKNOWN_PLACE_LABEL = 'an unknown location'
+export const GAME_DETAILS_STATS_LABEL = 'STATS'
+export const GAME_DETAILS_DECOMPOSE_LABEL = 'Decompose {{NAME}}'
+export const GAME_DETAILS_DECOMPOSE_TITLE = 'Decompose Digimon'
+export const GAME_DETAILS_IV_APPRAISAL_LABEL =
+  'IV appraisal: {{COUNT}} of 3 stars'
+export const GAME_DETAILS_IV_ARIA_LABEL = '{{STAT}} IV'
+
+export const GAME_CAPTURE_REWARDS_LABEL = 'Capture rewards'
+export const GAME_CAPTURE_REWARD_DIGITAL_ENERGY = '+{{COUNT}} DIGITAL ENERGY'
+export const GAME_CAPTURE_REWARD_SPECIES_CODE = '+{{COUNT}} {{NAME}} CODE'

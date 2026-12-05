@@ -1,72 +1,281 @@
-import type { Map as MapLibreMap } from 'maplibre-gl';
+import type { Map as MapLibreMap } from 'maplibre-gl'
 
 type MapPaintOverride = {
-  layerId: string;
-  property: 'background-color' | 'fill-color' | 'fill-outline-color' | 'line-color';
-  color: string;
-};
+  layerId: string
+  property: 'background-color' | 'fill-color' | 'fill-outline-color' | 'line-color'
+  colorToken: string
+  colorMix?: {
+    token: string
+    weight: number
+  }
+}
 
-export function applyMapPalette(map: MapLibreMap) {
+type ResolveColorToken = (token: string) => string
+
+function mixHexColors(color: string, mixColor: string, weight: number) {
+  const parseColor = (value: string) =>
+    value.match(/[\da-f]{2}/gi)?.map((channel) => parseInt(channel, 16)) ?? []
+
+  const colorChannels = parseColor(color)
+  const mixChannels = parseColor(mixColor)
+
+  if (colorChannels.length !== 3 || mixChannels.length !== 3) {
+    return color
+  }
+
+  const mixedChannels = colorChannels.map((channel, index) =>
+    Math.round(channel * weight + mixChannels[index] * (1 - weight))
+  )
+
+  return `rgb(${mixedChannels.join(', ')})`
+}
+
+export function applyMapPalette(
+  map: MapLibreMap,
+  resolveColorToken: ResolveColorToken
+) {
+  const mapCyan = {
+    token: '--palette-navy',
+    weight: 0.2
+  }
+
   const palette: MapPaintOverride[] = [
-    // Digital terrain: near-black indigo with clearly separated city blocks.
-    { layerId: 'background', property: 'background-color', color: '#050817' },
-    { layerId: 'landuse_residential', property: 'fill-color', color: '#17132f' },
-    { layerId: 'building', property: 'fill-color', color: '#44346f' },
-    { layerId: 'building', property: 'fill-outline-color', color: '#9474d5' },
+    {
+      layerId: 'background',
+      property: 'background-color',
+      colorToken: '--palette-navy'
+    },
+    {
+      layerId: 'landuse_residential',
+      property: 'fill-color',
+      colorToken: '--palette-violet'
+    },
+    {
+      layerId: 'building',
+      property: 'fill-color',
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
+    },
+    {
+      layerId: 'building',
+      property: 'fill-outline-color',
+      colorToken: '--palette-cyan-dark',
+      colorMix: mapCyan
+    },
 
-    // Biomes: emerald and turquoise rather than more blue-grey.
-    { layerId: 'park', property: 'fill-color', color: '#075443' },
-    { layerId: 'landcover_wood', property: 'fill-color', color: '#0c765f' },
-    { layerId: 'landcover_ice_shelf', property: 'fill-color', color: '#28658c' },
-    { layerId: 'landcover_glacier', property: 'fill-color', color: '#28658c' },
+    {
+      layerId: 'park',
+      property: 'fill-color',
+      colorToken: '--palette-green'
+    },
+    {
+      layerId: 'landcover_wood',
+      property: 'fill-color',
+      colorToken: '--palette-green'
+    },
+    {
+      layerId: 'landcover_ice_shelf',
+      property: 'fill-color',
+      colorToken: '--palette-blue'
+    },
+    {
+      layerId: 'landcover_glacier',
+      property: 'fill-color',
+      colorToken: '--palette-blue'
+    },
 
-    // Water: saturated cobalt with cyan waterways.
-    { layerId: 'water', property: 'fill-color', color: '#074b91' },
-    { layerId: 'waterway', property: 'line-color', color: '#20e0dc' },
+    {
+      layerId: 'water',
+      property: 'fill-color',
+      colorToken: '--palette-blue'
+    },
+    {
+      layerId: 'waterway',
+      property: 'line-color',
+      colorToken: '--palette-cyan',
+      colorMix: mapCyan
+    },
 
-    // Local paths in teal; main avenues in bright cyan.
-    { layerId: 'highway_path', property: 'line-color', color: '#239b9b' },
-    { layerId: 'highway_minor', property: 'line-color', color: '#28748f' },
-    { layerId: 'highway_major_casing', property: 'line-color', color: '#8c4bd1' },
-    { layerId: 'highway_major_inner', property: 'line-color', color: '#32e4ee' },
-    { layerId: 'highway_major_subtle', property: 'line-color', color: '#5a459f' },
+    // Streets use the vibrant cyan palette, distinct from softened building tones.
+    {
+      layerId: 'highway_path',
+      property: 'line-color',
+      colorToken: '--palette-cyan'
+    },
+    {
+      layerId: 'highway_minor',
+      property: 'line-color',
+      colorToken: '--palette-cyan'
+    },
+    {
+      layerId: 'highway_major_casing',
+      property: 'line-color',
+      colorToken: '--palette-cyan'
+    },
+    {
+      layerId: 'highway_major_inner',
+      property: 'line-color',
+      colorToken: '--palette-cyan'
+    },
+    {
+      layerId: 'highway_major_subtle',
+      property: 'line-color',
+      colorToken: '--palette-cyan'
+    },
+    {
+      layerId: 'highway_motorway_casing',
+      property: 'line-color',
+      colorToken: '--palette-cyan'
+    },
+    {
+      layerId: 'highway_motorway_inner',
+      property: 'line-color',
+      colorToken: '--palette-cyan'
+    },
+    {
+      layerId: 'highway_motorway_subtle',
+      property: 'line-color',
+      colorToken: '--palette-cyan'
+    },
+    {
+      layerId: 'highway_motorway_bridge_casing',
+      property: 'line-color',
+      colorToken: '--palette-cyan'
+    },
+    {
+      layerId: 'highway_motorway_bridge_inner',
+      property: 'line-color',
+      colorToken: '--palette-cyan'
+    },
 
-    // Motorways in coral/orange, clearly distinct from local roads.
-    { layerId: 'highway_motorway_casing', property: 'line-color', color: '#a63f83' },
-    { layerId: 'highway_motorway_inner', property: 'line-color', color: '#ff9362' },
-    { layerId: 'highway_motorway_subtle', property: 'line-color', color: '#713b86' },
-    { layerId: 'highway_motorway_bridge_casing', property: 'line-color', color: '#a63f83' },
-    { layerId: 'highway_motorway_bridge_inner', property: 'line-color', color: '#ff9362' },
+    {
+      layerId: 'aeroway-taxiway',
+      property: 'line-color',
+      colorToken: '--palette-yellow'
+    },
+    {
+      layerId: 'aeroway-runway-casing',
+      property: 'line-color',
+      colorToken: '--palette-yellow'
+    },
+    {
+      layerId: 'aeroway-area',
+      property: 'fill-color',
+      colorToken: '--palette-violet'
+    },
+    {
+      layerId: 'aeroway-runway',
+      property: 'line-color',
+      colorToken: '--palette-yellow'
+    },
+    {
+      layerId: 'road_area_pier',
+      property: 'fill-color',
+      colorToken: '--palette-violet'
+    },
+    {
+      layerId: 'road_pier',
+      property: 'line-color',
+      colorToken: '--palette-yellow'
+    },
 
-    // Airfields and piers use amber tones.
-    { layerId: 'aeroway-taxiway', property: 'line-color', color: '#c58b49' },
-    { layerId: 'aeroway-runway-casing', property: 'line-color', color: '#c58b49' },
-    { layerId: 'aeroway-area', property: 'fill-color', color: '#39274e' },
-    { layerId: 'aeroway-runway', property: 'line-color', color: '#ffd16a' },
-    { layerId: 'road_area_pier', property: 'fill-color', color: '#5a3a68' },
-    { layerId: 'road_pier', property: 'line-color', color: '#efb65e' },
+    {
+      layerId: 'railway_transit',
+      property: 'line-color',
+      colorToken: '--palette-magenta'
+    },
+    {
+      layerId: 'railway_transit_dashline',
+      property: 'line-color',
+      colorToken: '--palette-violet'
+    },
+    {
+      layerId: 'railway_service',
+      property: 'line-color',
+      colorToken: '--palette-magenta'
+    },
+    {
+      layerId: 'railway_service_dashline',
+      property: 'line-color',
+      colorToken: '--palette-violet'
+    },
+    {
+      layerId: 'railway',
+      property: 'line-color',
+      colorToken: '--palette-magenta'
+    },
+    {
+      layerId: 'railway_dashline',
+      property: 'line-color',
+      colorToken: '--palette-violet'
+    },
 
-    // Railways use a clear magenta/violet signal.
-    { layerId: 'railway_transit', property: 'line-color', color: '#e66bff' },
-    { layerId: 'railway_transit_dashline', property: 'line-color', color: '#693c91' },
-    { layerId: 'railway_service', property: 'line-color', color: '#c66aff' },
-    { layerId: 'railway_service_dashline', property: 'line-color', color: '#593a82' },
-    { layerId: 'railway', property: 'line-color', color: '#ff6fcf' },
-    { layerId: 'railway_dashline', property: 'line-color', color: '#713d99' },
+    {
+      layerId: 'boundary_2',
+      property: 'line-color',
+      colorToken: '--palette-violet'
+    },
+    {
+      layerId: 'boundary_3',
+      property: 'line-color',
+      colorToken: '--palette-violet'
+    },
+    {
+      layerId: 'boundary_disputed',
+      property: 'line-color',
+      colorToken: '--palette-magenta'
+    }
+  ]
 
-    // Boundaries remain subdued so the play area stays prominent.
-    { layerId: 'boundary_2', property: 'line-color', color: '#6c568a' },
-    { layerId: 'boundary_3', property: 'line-color', color: '#594a78' },
-    { layerId: 'boundary_disputed', property: 'line-color', color: '#a24a8b' },
-  ];
+  // Grass, gardens and other green spaces are landcover polygons.
+  if (map.getSource('openmaptiles') && !map.getLayer('landcover_grass')) {
+    map.addLayer(
+      {
+        id: 'landcover_grass',
+        type: 'fill',
+        source: 'openmaptiles',
+        'source-layer': 'landcover',
+        filter: [
+          'all',
+          ['==', ['geometry-type'], 'Polygon'],
+          ['==', ['get', 'class'], 'grass']
+        ],
+        paint: {
+          'fill-color': resolveColorToken('--palette-green')
+        }
+      },
+      'water'
+    )
+  }
+
+  // These two paved public squares are mislabeled as grass in OpenFreeMap.
+  // Praça Montevidéu: relation 5324354; Praça XV: way 287533461.
+  if (map.getLayer('landcover_grass')) {
+    map.setFilter('landcover_grass', [
+      'all',
+      ['==', ['geometry-type'], 'Polygon'],
+      ['==', ['get', 'class'], 'grass'],
+      ['!=', ['id'], 53243543],
+      ['!=', ['id'], 2875334612]
+    ])
+  }
 
   for (const override of palette) {
     if (map.getLayer(override.layerId)) {
+      const color = resolveColorToken(override.colorToken)
+      const resolvedColor = override.colorMix
+        ? mixHexColors(
+            color,
+            resolveColorToken(override.colorMix.token),
+            override.colorMix.weight
+          )
+        : color
+
       map.setPaintProperty(
         override.layerId,
         override.property,
-        override.color,
-      );
+        resolvedColor
+      )
     }
   }
 }

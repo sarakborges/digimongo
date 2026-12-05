@@ -4,5 +4,5 @@
 @import url('./reset.css');
 
 body {
-  background: #08111d;
+  background: var(--palette-navy);
 }

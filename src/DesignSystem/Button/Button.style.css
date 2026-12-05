@@ -6,12 +6,31 @@
   font: inherit;
   font-size: 14px;
   font-weight: 750;
-  color: var(--digimon-navy);
-  background: var(--digimon-yellow);
+  color: var(--palette-white);
+  background-color: var(--palette-yellow);
+  box-shadow:
+    0 5px 14px color-mix(in srgb, var(--palette-navy) 28%, transparent),
+    0 0 14px color-mix(in srgb, var(--palette-yellow) 16%, transparent);
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
   cursor: pointer;
 }
 
+.button:hover {
+  background-color: var(--palette-yellow);
+  box-shadow:
+    0 7px 18px color-mix(in srgb, var(--palette-navy) 32%, transparent),
+    0 0 18px color-mix(in srgb, var(--palette-yellow) 28%, transparent);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
 .button:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--palette-white);
   outline-offset: 3px;
 }
+

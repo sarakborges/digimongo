@@ -3,6 +3,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CapturedDigimon, DigimonEncounter } from '../../../Types'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+import {
+  DIGITAL_ENERGY_PER_CAPTURE,
+  DIGIMON_TRAINING_LEVEL_STEP
+} from '../../../Constants/Progression.constants'
+
+import { getDigimonTrainingCost } from '../../../Helpers/Digimon'
+import { reverseGeocodeCity } from '../../../Helpers/Geo'
+import { getTexts } from '../../../Helpers/Language'
 import { usePlayerCollection } from '../../../Helpers/Systems/Collection'
 import { useGameMap, usePlayerMapPosition } from '../../../Helpers/Systems/Map'
 import { usePlayerLocation, usePlayerMovement } from '../../../Helpers/Systems/Player'
@@ -11,12 +19,18 @@ import { useSpawnTokens } from '../../../Helpers/Systems/Spawns'
 
 import { CaptureScreen } from './CaptureScreen'
 import { CaptureSuccessScreen } from './CaptureSuccessScreen'
+import { DigimonCollectionScreen } from './DigimonCollectionScreen'
+import { DigimonDetailsScreen } from './DigimonDetailsScreen'
 import { Joystick } from './Joystick'
 import { LoadingScreen } from './LoadingScreen'
+import { MainMenuButton } from './MainMenuButton'
+import { MainMenuScreen } from './MainMenuScreen'
 import { MapAttribution } from './MapAttribution'
 import { Onboarding } from '../Onboarding'
 
 import './Game.style.css'
+
+type GameScreen = 'map' | 'menu' | 'collection' | 'details'
 
 export function Game() {
   const tokensRef = useRef<DigimonEncounter[]>([])
@@ -27,13 +41,42 @@ export function Game() {
     useState<DigimonEncounter | null>(null)
   const [lastCapturedDigimon, setLastCapturedDigimon] =
     useState<CapturedDigimon | null>(null)
+  const [lastCaptureRewards, setLastCaptureRewards] = useState({
+    digitalEnergy: 0,
+    speciesCode: 0
+  })
+  const [selectedCapturedDigimonId, setSelectedCapturedDigimonId] = useState<
+    string | null
+  >(null)
+  const [visibleCollectionIds, setVisibleCollectionIds] = useState<string[]>([])
+  const [activeGameScreen, setActiveGameScreen] = useState<GameScreen>('map')
   const [captureTransitionVisible, setCaptureTransitionVisible] =
     useState(false)
   const [screenTransitionVisible, setScreenTransitionVisible] =
     useState(false)
 
-  const { profile, saveProfile } = usePlayerProfile()
-  const { addDigimon } = usePlayerCollection()
+  const {
+    profile,
+    saveProfile,
+    saveDigimonCollectionSort,
+    addCaptureRewards,
+    spendTrainingResources
+  } = usePlayerProfile()
+  const {
+    collection,
+    addDigimon,
+    removeDigimon,
+    updateDigimonLevel
+  } = usePlayerCollection()
+
+  const handleVisibleCollectionIdsChange = useCallback((ids: string[]) => {
+    setVisibleCollectionIds((currentIds) =>
+      currentIds.length === ids.length &&
+      currentIds.every((id, index) => id === ids[index])
+        ? currentIds
+        : ids
+    )
+  }, [])
   const { position, setPosition, positionRef, error, retryLocation } =
     usePlayerLocation(profile !== null)
 
@@ -66,15 +109,27 @@ export function Game() {
   usePlayerMapPosition({ position, mapRef, mapReady })
 
   const handleCaptureSuccess = useCallback(
-    (encounter: DigimonEncounter) => {
-      const result = addDigimon(encounter)
+    async (encounter: DigimonEncounter) => {
+      const city = encounter.city ?? await reverseGeocodeCity(encounter)
+      const result = addDigimon({
+        ...encounter,
+        ...(city ? { city } : {})
+      })
+      const rewardsGranted =
+        result.persisted &&
+        addCaptureRewards(encounter.speciesId, DIGITAL_ENERGY_PER_CAPTURE)
 
+      setLastCaptureRewards(
+        rewardsGranted
+          ? { digitalEnergy: DIGITAL_ENERGY_PER_CAPTURE, speciesCode: 1 }
+          : { digitalEnergy: 0, speciesCode: 0 }
+      )
       removeEncounter(encounter.id)
       setLastCapturedDigimon(result.digimon)
       setSelectedEncounter(null)
       setCaptureTransitionVisible(true)
     },
-    [addDigimon, removeEncounter]
+    [addCaptureRewards, addDigimon, removeEncounter]
   )
 
   useEffect(() => {
@@ -96,10 +151,15 @@ export function Game() {
 
     const timeout = window.setTimeout(() => {
       setScreenTransitionVisible(false)
-    }, 900)
+    }, 650)
 
     return () => window.clearTimeout(timeout)
   }, [screenTransitionVisible])
+
+  const handleCaptureFlee = useCallback(
+    (encounterId: string) => removeEncounter(encounterId),
+    [removeEncounter]
+  )
 
   const handleCaptureExit = useCallback(() => {
     setSelectedEncounter(null)
@@ -108,6 +168,42 @@ export function Game() {
 
   const handleSuccessReturn = useCallback(() => {
     setLastCapturedDigimon(null)
+    setLastCaptureRewards({ digitalEnergy: 0, speciesCode: 0 })
+    setActiveGameScreen('map')
+    setScreenTransitionVisible(true)
+  }, [])
+
+  const handleOpenMenu = useCallback(() => {
+    setActiveGameScreen('menu')
+    setScreenTransitionVisible(true)
+  }, [])
+
+  const handleCloseMenu = useCallback(() => {
+    setActiveGameScreen('map')
+    setScreenTransitionVisible(true)
+  }, [])
+
+  const handleOpenCollection = useCallback(() => {
+    setActiveGameScreen('collection')
+    setScreenTransitionVisible(true)
+  }, [])
+
+  const handleBackToMenu = useCallback(() => {
+    setActiveGameScreen('menu')
+    setScreenTransitionVisible(true)
+  }, [])
+
+  const handleOpenDigimonDetails = useCallback(
+    (digimon: CapturedDigimon) => {
+      setSelectedCapturedDigimonId(digimon.id)
+      setActiveGameScreen('details')
+      setScreenTransitionVisible(true)
+    },
+    []
+  )
+
+  const handleBackToCollection = useCallback(() => {
+    setActiveGameScreen('collection')
     setScreenTransitionVisible(true)
   }, [])
 
@@ -117,6 +213,99 @@ export function Game() {
   const capturedSpecies = lastCapturedDigimon
     ? DIGIMON_SPECIES[lastCapturedDigimon.speciesId]
     : null
+  const selectedCapturedDigimon = selectedCapturedDigimonId
+    ? collection.find(
+        (digimon) => digimon.id === selectedCapturedDigimonId
+      )
+    : undefined
+  const selectedCapturedSpecies = selectedCapturedDigimon
+    ? DIGIMON_SPECIES[selectedCapturedDigimon.speciesId]
+    : undefined
+  const selectedCapturedDigimonIndex = visibleCollectionIds.indexOf(
+    selectedCapturedDigimonId ?? ''
+  )
+
+  const previousCapturedDigimonId =
+    selectedCapturedDigimonIndex > 0
+      ? visibleCollectionIds[selectedCapturedDigimonIndex - 1]
+      : null
+  const nextCapturedDigimonId =
+    selectedCapturedDigimonIndex >= 0 &&
+    selectedCapturedDigimonIndex < visibleCollectionIds.length - 1
+      ? visibleCollectionIds[selectedCapturedDigimonIndex + 1]
+      : null
+  const previousCapturedDigimon = previousCapturedDigimonId
+    ? collection.find((digimon) => digimon.id === previousCapturedDigimonId)
+    : undefined
+  const nextCapturedDigimon = nextCapturedDigimonId
+    ? collection.find((digimon) => digimon.id === nextCapturedDigimonId)
+    : undefined
+
+  const handleTrainSelectedDigimon = useCallback(() => {
+    if (!selectedCapturedDigimon) {
+      return
+    }
+
+    const currentLevel = selectedCapturedDigimon.level ?? 1
+    const trainingCost = getDigimonTrainingCost(currentLevel)
+
+    if (!trainingCost) {
+      return
+    }
+
+    const nextLevel = currentLevel + DIGIMON_TRAINING_LEVEL_STEP
+
+    if (!updateDigimonLevel(selectedCapturedDigimon.id, nextLevel)) {
+      return
+    }
+
+    if (
+      !spendTrainingResources(
+        selectedCapturedDigimon.speciesId,
+        trainingCost
+      )
+    ) {
+      updateDigimonLevel(selectedCapturedDigimon.id, currentLevel)
+    }
+  }, [
+    selectedCapturedDigimon,
+    spendTrainingResources,
+    updateDigimonLevel
+  ])
+
+  const handleNavigateCapturedDigimon = useCallback(
+    (direction: -1 | 1) => {
+      if (selectedCapturedDigimonIndex < 0) {
+        return
+      }
+
+      const nextId =
+        visibleCollectionIds[selectedCapturedDigimonIndex + direction]
+
+      if (nextId) {
+        setSelectedCapturedDigimonId(nextId)
+      }
+    },
+    [selectedCapturedDigimonIndex, visibleCollectionIds]
+  )
+
+  const handleDecomposeDigimon = useCallback(() => {
+    if (!selectedCapturedDigimon) {
+      return
+    }
+
+    removeDigimon(selectedCapturedDigimon.id)
+    setSelectedCapturedDigimonId(null)
+    setActiveGameScreen('collection')
+    setScreenTransitionVisible(true)
+  }, [removeDigimon, selectedCapturedDigimon])
+
+  const isMapActive =
+    mapReady &&
+    loadingFinished &&
+    activeGameScreen === 'map' &&
+    !selectedEncounter &&
+    !lastCapturedDigimon
 
   return (
     <main className="game">
@@ -124,8 +313,8 @@ export function Game() {
         {profile && position && (
           <div
             ref={mapContainerRef}
-            className={`game-map ${mapReady ? 'game-map-visible' : ''}`}
-            aria-label="Mapa da região do jogador"
+            className={`game-map ${isMapActive ? 'game-map-visible' : ''}`}
+            aria-label={getTexts('GAME_PLAYER_MAP_LABEL')}
           />
         )}
 
@@ -134,7 +323,7 @@ export function Game() {
             <Onboarding onProfileCreated={saveProfile} />
           ) : (
             <>
-              {mapReady && !selectedEncounter && !lastCapturedDigimon && (
+              {isMapActive && (
                 <Joystick
                   onInputChange={(input) => {
                     joystickInputRef.current = input
@@ -142,7 +331,7 @@ export function Game() {
                 />
               )}
 
-              {mapReady && <MapAttribution />}
+              {isMapActive && <MapAttribution />}
 
               {!loadingFinished && (
                 <LoadingScreen
@@ -153,11 +342,16 @@ export function Game() {
                 />
               )}
 
+              {isMapActive && (
+                <MainMenuButton onClick={handleOpenMenu} />
+              )}
+
               {selectedEncounter && selectedSpecies && (
                 <CaptureScreen
                   encounter={selectedEncounter}
                   species={selectedSpecies}
                   onSuccess={handleCaptureSuccess}
+                  onFlee={handleCaptureFlee}
                   onExit={handleCaptureExit}
                 />
               )}
@@ -166,7 +360,59 @@ export function Game() {
                 <CaptureSuccessScreen
                   digimon={lastCapturedDigimon}
                   species={capturedSpecies}
+                  rewards={lastCaptureRewards}
                   onReturnToMap={handleSuccessReturn}
+                />
+              )}
+
+              {activeGameScreen === 'menu' && (
+                <MainMenuScreen
+                  onClose={handleCloseMenu}
+                  onOpenDigimons={handleOpenCollection}
+                />
+              )}
+
+              {(activeGameScreen === 'collection' ||
+                activeGameScreen === 'details') && (
+                <DigimonCollectionScreen
+                  collection={collection}
+                  speciesById={DIGIMON_SPECIES}
+                  hidden={activeGameScreen === 'details'}
+                  sortPreferences={profile.digimonCollectionSort}
+                  onBack={handleBackToMenu}
+                  onSelect={handleOpenDigimonDetails}
+                  onVisibleDigimonIdsChange={handleVisibleCollectionIdsChange}
+                  onSortPreferencesChange={saveDigimonCollectionSort}
+                />
+              )}
+
+              {activeGameScreen === 'details' && selectedCapturedDigimon && (
+                <DigimonDetailsScreen
+                  digimon={selectedCapturedDigimon}
+                  species={selectedCapturedSpecies}
+                  previousDigimon={previousCapturedDigimon}
+                  previousSpecies={
+                    previousCapturedDigimon
+                      ? DIGIMON_SPECIES[previousCapturedDigimon.speciesId]
+                      : undefined
+                  }
+                  nextDigimon={nextCapturedDigimon}
+                  nextSpecies={
+                    nextCapturedDigimon
+                      ? DIGIMON_SPECIES[nextCapturedDigimon.speciesId]
+                      : undefined
+                  }
+                  digitalEnergy={profile?.digitalEnergy ?? 0}
+                  speciesCodes={profile?.speciesCodes ?? {}}
+                  onTrain={handleTrainSelectedDigimon}
+                  onBack={handleBackToCollection}
+                  onDecompose={handleDecomposeDigimon}
+                  onNavigate={handleNavigateCapturedDigimon}
+                  canNavigatePrevious={selectedCapturedDigimonIndex > 0}
+                  canNavigateNext={
+                    selectedCapturedDigimonIndex >= 0 &&
+                    selectedCapturedDigimonIndex < visibleCollectionIds.length - 1
+                  }
                 />
               )}
 

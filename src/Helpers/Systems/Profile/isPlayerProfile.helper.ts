@@ -1,9 +1,53 @@
 import type { PlayerProfile } from '../../../Types'
 
-export function isPlayerProfile(value: unknown): value is PlayerProfile {
+type StoredPlayerProfile = Omit<
+  PlayerProfile,
+  'digitalEnergy' | 'speciesCodes'
+> &
+  Partial<Pick<PlayerProfile, 'digitalEnergy' | 'speciesCodes'>>
+
+function isSpeciesCodes(value: unknown): value is Record<string, number> {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return false
+  }
+
+  return Object.entries(value).every(
+    ([speciesId, count]) =>
+      speciesId.trim().length > 0 &&
+      typeof count === 'number' &&
+      Number.isSafeInteger(count) &&
+      count >= 0
+  )
+}
+
+export function isPlayerProfile(
+  value: unknown
+): value is StoredPlayerProfile {
   if (typeof value !== 'object' || value === null || !('name' in value)) {
     return false
   }
 
-  return typeof value.name === 'string' && value.name.trim().length > 0
+  if (typeof value.name !== 'string' || value.name.trim().length === 0) {
+    return false
+  }
+
+  if (
+    'digitalEnergy' in value &&
+    value.digitalEnergy !== undefined &&
+    (typeof value.digitalEnergy !== 'number' ||
+      !Number.isSafeInteger(value.digitalEnergy) ||
+      value.digitalEnergy < 0)
+  ) {
+    return false
+  }
+
+  if (
+    'speciesCodes' in value &&
+    value.speciesCodes !== undefined &&
+    !isSpeciesCodes(value.speciesCodes)
+  ) {
+    return false
+  }
+
+  return true
 }

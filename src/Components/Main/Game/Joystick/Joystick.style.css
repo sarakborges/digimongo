@@ -4,58 +4,27 @@
   z-index: 30;
   top: max(20px, calc(env(safe-area-inset-top) + 20px));
   left: max(20px, calc(env(safe-area-inset-left) + 20px));
-  width: 112px;
-  height: 112px;
-  border: 1px solid rgb(54 228 238 / 58%);
+  width: 56px;
+  height: 56px;
+  border: 0;
   border-radius: 50%;
-  background:
-    radial-gradient(circle, rgb(38 140 255 / 14%) 0 36%, transparent 37%),
-    radial-gradient(circle, rgb(9 25 55 / 88%) 0%, rgb(5 8 23 / 78%) 68%, rgb(9 28 54 / 86%) 100%);
-  box-shadow:
-    inset 0 0 18px rgb(50 228 238 / 12%),
-    0 0 22px rgb(38 140 255 / 24%),
-    0 0 0 4px rgb(5 8 23 / 35%);
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--palette-navy) 78%, transparent);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--palette-navy) 28%, transparent), 0 0 18px color-mix(in srgb, var(--palette-cyan) 10%, transparent);
   touch-action: none;
   user-select: none;
   cursor: grab;
-}
-
-.joystick::before {
-  position: absolute;
-  inset: 22px;
-  border: 1px solid rgb(50 228 238 / 28%);
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-}
-
-.joystick-guide {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: rgb(50 228 238 / 72%);
-  box-shadow: 0 0 8px rgb(50 228 238 / 90%);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
 }
 
 .joystick-stick {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 44px;
-  height: 44px;
-  border: 2px solid rgb(193 250 255 / 88%);
+  width: 21px;
+  height: 21px;
+  border: 0;
   border-radius: 50%;
-  background: linear-gradient(145deg, #56f1f4 0%, #168bdc 58%, #5540bd 100%);
-  box-shadow:
-    inset 0 2px 5px rgb(255 255 255 / 38%),
-    0 3px 12px rgb(0 0 0 / 48%),
-    0 0 16px rgb(50 228 238 / 48%);
+  background: var(--palette-yellow);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--palette-navy) 38%, transparent);
   transform: translate(-50%, -50%);
   transition: transform 110ms ease-out;
   will-change: transform;
@@ -63,12 +32,8 @@
 }
 
 .joystick-active {
-  border-color: rgb(86 241 244 / 88%);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--palette-navy) 28%, transparent), 0 0 18px color-mix(in srgb, var(--palette-yellow) 18%, transparent);
   cursor: grabbing;
-  box-shadow:
-    inset 0 0 22px rgb(50 228 238 / 18%),
-    0 0 28px rgb(38 140 255 / 36%),
-    0 0 0 4px rgb(5 8 23 / 35%);
 }
 
 .joystick-active .joystick-stick {

@@ -1,3 +1,6 @@
+import type { DigimonAttribute } from './DigimonAttribute.type'
+import type { DigimonAttack, DigimonAttackSelection } from './DigimonAttack.type'
+
 export type DigimonMovementPattern =
   | 'stationary'
   | 'horizontal'
@@ -24,27 +27,48 @@ export type DigimonCaptureSettings = {
   hitboxHeight: number
 }
 
+export type DigimonBaseStats = {
+  attack: number
+  defense: number
+  stamina: number
+}
+
 export type DigimonSpecies = {
   id: string
   name: string
   image: string
-  baseCp: number
+  attribute: DigimonAttribute
+  fields: string[]
+  attacks: DigimonAttack[]
+  baseStats: DigimonBaseStats
   capture: DigimonCaptureSettings
 }
 
-export type DigimonEncounter = {
+export type DigimonIVs = {
+  attack?: number
+  defense?: number
+  stamina?: number
+}
+
+export type DigimonEncounter = DigimonAttackSelection & {
   id: string
   speciesId: string
   name: string
-  cp: number
+  level: number
+  ivs: DigimonIVs
   latitude: number
   longitude: number
+  city?: string
 }
 
 export type CapturedDigimon = {
   id: string
   speciesId: string
   name: string
-  cp: number
   capturedAt: number
+  level?: number
+  ivs?: DigimonIVs
+  fastAttack?: DigimonAttack
+  chargedAttack?: DigimonAttack
+  city?: string
 }

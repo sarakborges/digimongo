@@ -3,6 +3,8 @@ import { FaPersonRunning } from 'react-icons/fa6'
 
 import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
 
+import { getDigimonCp } from '../../../../Helpers/Digimon'
+import { getTexts } from '../../../../Helpers/Language'
 import { useCaptureMinigame } from '../../../../Helpers/Systems/Capture'
 
 import { Button } from '../../../../DesignSystem/Button'
@@ -13,6 +15,7 @@ type CaptureScreenProps = {
   encounter: DigimonEncounter
   species: DigimonSpecies
   onSuccess: (encounter: DigimonEncounter) => void
+  onFlee: (encounterId: string) => void
   onExit: () => void
 }
 
@@ -20,6 +23,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   encounter,
   species,
   onSuccess,
+  onFlee,
   onExit
 }) => {
   const successHandledRef = useRef(false)
@@ -36,6 +40,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     status,
     handleArenaPointerDown
   } = useCaptureMinigame(species.capture)
+  const cp = getDigimonCp(species, encounter)
 
   useEffect(() => {
     if (status !== 'failed') {
@@ -45,6 +50,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     const target = targetRef.current
 
     if (!target) {
+      onFlee(encounter.id)
       setFailureTransitionComplete(true)
       return
     }
@@ -76,6 +82,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     escapeAnimation.finished
       .then(() => {
         if (effectActive) {
+          onFlee(encounter.id)
           setFailureTransitionComplete(true)
         }
       })
@@ -87,7 +94,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       effectActive = false
       escapeAnimation.cancel()
     }
-  }, [status, targetRef])
+  }, [encounter.id, onFlee, status, targetRef])
 
   useEffect(() => {
     if (!failureTransitionComplete) {
@@ -170,22 +177,22 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   return (
     <section
       className={`capture-screen capture-screen-${status}`}
-      aria-label={`Capture ${encounter.name}`}
+      aria-label={getTexts('GAME_CAPTURE_SCREEN_LABEL', { '{{NAME}}': encounter.name })}
     >
-      <header className="capture-screen-header">
-        <Button
-          type="button"
-          className="capture-screen-abandon"
-          aria-label="Abandon capture and return to map"
-          title="Run away and abandon capture"
-          onClick={onExit}
-        >
-          <FaPersonRunning aria-hidden="true" />
-        </Button>
+      <Button
+        type="button"
+        className="game-control-button game-back-button"
+        aria-label={getTexts('GAME_CAPTURE_ABANDON_LABEL')}
+        title={getTexts('GAME_CAPTURE_ABANDON_TITLE')}
+        onClick={onExit}
+      >
+        <FaPersonRunning aria-hidden="true" />
+      </Button>
 
+      <header className="capture-screen-header">
         <div className="capture-screen-identity">
           <h1 className="capture-screen-name">{encounter.name}</h1>
-          <span className="capture-screen-cp">(CP {encounter.cp})</span>
+          <span className="game-cp">{getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}</span>
         </div>
       </header>
 
@@ -201,7 +208,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
         ref={arenaRef}
         className="capture-screen-arena"
         role="group"
-        aria-label="Capture arena. Click or tap the Digimon. A missed click may let it escape."
+        aria-label={getTexts('GAME_CAPTURE_ARENA_LABEL')}
         onPointerDown={handleArenaPointerDown}
       >
         <div className="capture-screen-arena-grid" aria-hidden="true" />
@@ -220,12 +227,14 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       </div>
 
       <div className="capture-screen-status">
-        <p className="capture-screen-progress-title">CAPTURE PROGRESS</p>
+        <p className="capture-screen-progress-title">
+          {getTexts('GAME_CAPTURE_PROGRESS_TITLE')}
+        </p>
 
         <div
           className="capture-screen-progress"
           role="progressbar"
-          aria-label="Capture progress"
+          aria-label={getTexts('GAME_CAPTURE_PROGRESS_LABEL')}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(progress)}
@@ -237,8 +246,8 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
         </div>
 
         <p className="capture-screen-instruction">
-          <span>Click or tap the Digimon to capture its data.</span>
-          <span>Missed clicks may cause it to flee.</span>
+          <span>{getTexts('GAME_CAPTURE_INSTRUCTION_PRIMARY')}</span>
+          <span>{getTexts('GAME_CAPTURE_INSTRUCTION_SECONDARY')}</span>
         </p>
       </div>
 
@@ -251,13 +260,13 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
             ref={failureMessageRef}
             className="capture-screen-failure-message"
           >
-            <h2>It ran away!</h2>
-            <p>The Digimon fled before you could capture its data.</p>
+            <h2>{getTexts('GAME_CAPTURE_FAILURE_TITLE')}</h2>
+            <p>{getTexts('GAME_CAPTURE_FAILURE_DESCRIPTION')}</p>
           </div>
 
           <div ref={failureActionRef}>
             <Button type="button" onClick={onExit}>
-              RETURN TO MAP
+              {getTexts('UI_RETURN_TO_MAP')}
             </Button>
           </div>
         </div>

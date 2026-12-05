@@ -1,7 +1,7 @@
 # Progressão do jogador e dos Digimons
 
-**Status:** decisões de design registradas em 2026-12-04.  
-**Escopo:** níveis, XP, atributos, CP, fortalecimento por Codes e diretrizes para Hyper Training futuro.
+**Status:** atualizado em 2026-12-05.  
+**Escopo:** níveis, XP, atributos, CP, Digital Energy, Codes, Power Up e diretrizes para Hyper Training futuro.
 
 Este documento registra as decisões atuais para a progressão do Digimongo. A pesquisa de referência do Pokémon GO está em [pokemon-go-levels-and-cp.md](../research/pokemon-go-levels-and-cp.md).
 
@@ -30,6 +30,8 @@ Ainda precisam ser especificados:
 
 O nível do jogador e o nível de um Digimon são progressões distintas. O XP da conta não deve ser confundido com a experiência ou o fortalecimento de uma instância individual.
 
+O perfil local do jogador armazena o saldo global de **Digital Energy** e o inventário de **Species Codes**, separado por espécie. Perfis antigos são migrados na leitura com saldo zero e inventário vazio, preservando o nome e as preferências já salvas.
+
 ## 3. Nível individual do Digimon
 
 Cada Digimon capturado possui seu próprio nível.
@@ -44,14 +46,23 @@ Cada Digimon capturado possui seu próprio nível.
 
 O Power Up aumenta o nível individual de um Digimon em 0,5.
 
-O custo de doces do Pokémon GO será substituído por **Codes**. A captura também gera Codes, criando um ciclo entre explorar, capturar e fortalecer a coleção.
+O Power Up consome dois recursos em conjunto:
+- **Digital Energy:** recurso global compartilhado pelo jogador, equivalente funcional ao Stardust do Pokémon GO.
+- **Species Code:** Code específico da espécie do Digimon treinado, equivalente funcional aos doces.
 
-Ainda precisam ser definidos:
-- Quais categorias de Code são exigidas por cada Power Up.
-- Se o custo usa Codes de espécie, atributo, campo/família ou uma combinação.
-- Quantidades e escalonamento de custo por nível.
-- Se haverá algum recurso secundário além de Codes.
-- Como tratar Digimons Lucky/raros ou outras condições especiais, caso existam.
+Cada captura bem-sucedida concede **100 Digital Energy** e **1 Species Code** da espécie capturada. Os custos iniciais aumentam por faixas de nível:
+
+| Level atual | Digital Energy | Species Codes |
+| --- | ---: | ---: |
+| 1–10,5 | 100 | 1 |
+| 11–20,5 | 200 | 2 |
+| 21–30,5 | 300 | 3 |
+| 31–40,5 | 400 | 4 |
+| 41–49,5 | 500 | 5 |
+
+Esses valores são o balanceamento inicial do protótipo e podem ser ajustados após testes. O custo é calculado com base no level atual antes de cada aumento de 0,5. O treinamento não pode ultrapassar o level 50.
+
+Codes de atributo e de campo/família continuam definidos como categorias de recompensa possíveis, mas não fazem parte do custo inicial do Power Up.
 
 ## 4. Atributos, IVs, CP e HP
 
@@ -69,7 +80,7 @@ Cada espécie/forma terá seus próprios atributos-base. Cada instância captura
 - Defense IV: de 0 a 15.
 - Stamina IV: de 0 a 15.
 
-Os três IVs são definidos no momento da captura e permanecem como os valores iniciais daquela instância. A distribuição/probabilidade usada para gerar os IVs ainda será definida.
+Os três IVs são sorteados individualmente no intervalo inteiro inclusivo de 0 a 15, com distribuição uniforme. O sorteio é realizado quando o token do Digimon é criado no mapa, não ao abrir a captura. O level inicial também é sorteado nesse momento, entre 1 e 30 em incrementos de 0,5. O token mantém os mesmos valores enquanto existir no mapa; uma captura bem-sucedida persiste level e IVs junto da instância.
 
 ### 4.1 Fórmula de CP
 
@@ -91,7 +102,9 @@ HP = max(10, floor(S * CPM(level)))
 
 O resultado de CP e HP é calculado, não aumentado por um valor fixo por Power Up. O CPM deve corresponder ao nível individual, incluindo os meios-níveis, e o cálculo deve usar dados de CPM consistentes com a referência técnica do Pokémon GO.
 
-A fórmula matemática é a mesma; os atributos-base serão próprios de cada espécie e forma de Digimon, definidos pelo balanceamento do Digimongo.
+A fórmula matemática é a mesma; os atributos-base serão próprios de cada espécie e forma de Digimon, definidos pelo balanceamento do Digimongo. Dorimon usa atributos-base de Attack 80, Defense 50 e Stamina 70.
+
+O CP é exclusivamente derivado: não é armazenado em `DigimonEncounter` nem em `CapturedDigimon`. Cada apresentação calcula o valor usando os atributos-base da espécie, o level e os IVs da instância. Assim, alterar os atributos-base atualiza automaticamente o CP exibido de todas as instâncias daquela espécie. Apenas level e IVs individuais são persistidos.
 
 ### 4.3 Recalcular CP e HP
 
@@ -102,14 +115,28 @@ CP e HP precisam ser recalculados sempre que uma entrada do cálculo mudar, incl
 
 A regra de persistência do nível e dos IVs durante digivolução ainda precisa ser definida.
 
+### 4.4 Avaliação dos IVs por estrelas
+
+A classificação visual usa a soma simples dos três IVs individuais, com máximo de 45 pontos, seguindo as faixas do appraisal do Pokémon GO:
+
+| Soma dos IVs | Estrelas |
+| ---: | ---: |
+| 0–22 | 0 |
+| 23–29 | 1 |
+| 30–36 | 2 |
+| 37–45 | 3 |
+
+A distribuição entre Attack, Defense e Stamina não altera a classificação quando a soma é a mesma. O Digimongo exibe sempre três posições de estrela: a quantidade correspondente à faixa fica amarela e as restantes ficam navy. Um total perfeito de 45/45 também usa três estrelas amarelas; o selo especial de Pokémon perfeito do Pokémon GO não é reproduzido nesta representação.
+
 ## 5. Captura e recompensa de Codes
 
-Uma captura bem-sucedida concede duas recompensas independentes:
+Uma captura bem-sucedida concede três recompensas independentes:
 
 1. **O Digimon capturado:** uma nova instância é adicionada à coleção do jogador.
-2. **Codes:** o jogador recebe recursos de espécie, de atributo e de campo/família, de acordo com a configuração daquele Digimon.
+2. **Digital Energy:** 100 unidades são adicionadas ao saldo global do perfil.
+3. **Codes:** o jogador recebe 1 Species Code e, quando configurado para a espécie/variante, Codes de atributo e de campo/família.
 
-A recompensa não substitui a aquisição do Digimon. O jogador sempre recebe a instância capturada e os Codes definidos para aquela captura.
+Os recursos são adicionais à aquisição do Digimon. O perfil mantém Digital Energy separadamente do inventário de Codes.
 
 ### 5.1 Categorias de Codes
 
@@ -139,12 +166,13 @@ Os exemplos usam Dorumon com atributo Data e Agumon com atributo Vaccine. Os doi
 ### 5.3 Regras de concessão
 
 - O Code específico da espécie é sempre concedido exatamente uma vez por captura bem-sucedida.
+- Cada captura bem-sucedida também concede 100 Digital Energy ao perfil do jogador.
 - Cada categoria de atributo e de campo listada na configuração concede uma quantidade aleatória dentro do intervalo inclusivo definido.
 - Uma categoria não configurada para aquele Digimon não é concedida.
 - A regra de recompensa pertence ao domínio de captura/recompensas, não à tela de sucesso.
-- Os resultados devem ser calculados uma vez por captura e persistidos junto ao inventário; reabrir a tela de sucesso não pode gerar Codes adicionais.
+- Os resultados devem ser calculados uma vez por captura e persistidos no perfil; reabrir a tela de sucesso não pode gerar Digital Energy ou Codes adicionais.
 - A captura fracassada ou cancelada não concede Digimon nem Codes.
-- Os custos de Power Up poderão consumir uma ou mais categorias de Code; a combinação e os valores ainda serão definidos.
+- No balanceamento inicial, Power Up consome apenas Digital Energy e Species Code. Codes de atributo e de campo/família não são custos de treinamento.
 
 ### 5.4 Nomenclatura dos Codes
 
@@ -206,9 +234,10 @@ Referências oficiais do comportamento atual:
 | Incremento de nível | 0,5 por Power Up | — |
 | Atributos e fórmula de CP/HP | Mesmo modelo do Pokémon GO | Atributos-base por espécie/forma |
 | Best Buddy | Não haverá bônus equivalente | — |
-| IVs | Gerados na captura, três valores de 0 a 15 | Distribuição de geração |
+| IVs | Gerados quando o token é criado, três valores uniformes de 0 a 15 | — |
+| Level inicial | Sorteado quando o token é criado, de 1 a 30 em passos de 0,5 | — |
 | XP do jogador | Modelo próximo ao Pokémon GO | Ações, valores, curva exata e limite |
-| Fortalecimento | Codes substituem doces | Categorias e quantidades por Power Up |
+| Power Up | 0,5 nível por ação; consome Digital Energy global + Species Codes | Balanceamento inicial de custo registrado na seção 3.1 |
 | Recompensa da captura | Digimon + Codes de espécie, atributo e campo/família | Configuração de recompensas para cada espécie/forma |
 | Hyper Training | Previsto, baseado no Pokémon GO | Item próprio ou NPC; requisitos e adaptação de elegibilidade/prazo |
 | Digivolução | CP deve refletir os atributos-base da forma resultante | Persistência de nível e IVs na mudança de forma |
@@ -220,12 +249,13 @@ A futura implementação deverá preservar os limites de domínio:
 - **Dados da espécie/forma:** atributos-base de Attack, Defense e Stamina.
 - **Instância capturada:** nível individual e IVs daquela instância.
 - **Progressão do jogador:** XP, nível da conta e limites/desbloqueios.
-- **Inventário de Codes:** quantidades por espécie, atributo e campo/família.
-- **Power Up:** validação de custo, consumo de Data e aumento de 0,5 nível.
+- **Perfil do jogador:** saldo global de Digital Energy e inventário de Species Codes por espécie.
+- **Inventário de Codes:** quantidades por espécie, atributo e campo/família; no treinamento inicial, só o Code da espécie é consumido.
+- **Power Up:** validação de custo, consumo de Digital Energy e Species Code e aumento de 0,5 nível.
 - **CP/HP:** helpers puros que calculam valores a partir dos atributos e CPM.
 - **Recompensas de captura:** regra de domínio separada da interface.
 - **Hyper Training:** sistema futuro separado do Power Up.
 
 Componentes de interface não devem conter fórmulas, tabelas de CPM, tabelas de custo ou regras de recompensa.
 
-**Estado atual:** decisões de design documentadas. Nenhum desses sistemas de progressão ou inventário de Codes foi implementado nesta etapa.
+**Estado atual:** level inicial e IVs aleatórios são gerados uma vez ao criar cada token no mapa; o CP é calculado a partir dos atributos-base, IVs e CPM do level sempre que é exibido. A captura persiste level e IVs na coleção e concede 100 Digital Energy e 1 Species Code ao perfil do jogador. Power Up consome os dois recursos e aumenta 0,5 nível até o máximo 50. XP do jogador, HP exibido e Hyper Training continuam fora desta implementação.

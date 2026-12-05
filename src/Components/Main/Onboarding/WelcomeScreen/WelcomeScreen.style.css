@@ -1,4 +1,5 @@
 .welcome-screen {
+  animation: welcome-screen-enter 420ms ease-out both;
   position: absolute;
   inset: 0;
   display: grid;
@@ -6,10 +7,10 @@
   padding: max(28px, env(safe-area-inset-top)) 28px
     max(28px, env(safe-area-inset-bottom));
   overflow: hidden;
-  color: #f4f7fb;
+  color: var(--palette-white);
   background:
-    radial-gradient(ellipse at 50% 34%, rgb(8 117 201 / 28%), transparent 48%),
-    linear-gradient(155deg, #101d37 0%, #080f24 58%, #050817 100%);
+    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--palette-blue) 28%, transparent), transparent 48%),
+    linear-gradient(155deg, color-mix(in srgb, var(--palette-violet) 28%, var(--palette-navy)) 0%, color-mix(in srgb, var(--palette-blue) 12%, var(--palette-navy)) 58%, var(--palette-navy) 100%);
 }
 
 .welcome-screen::before,
@@ -23,17 +24,17 @@
 .welcome-screen::before {
   opacity: 0.18;
   background-image:
-    linear-gradient(rgb(74 178 242 / 22%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(74 178 242 / 22%) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--palette-cyan) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--palette-cyan) 22%, transparent) 1px, transparent 1px);
   background-size: 34px 34px;
-  mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(transparent, var(--palette-navy) 25%, var(--palette-navy) 75%, transparent);
 }
 
 .welcome-screen::after {
   inset: auto 12% 18%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #36dce9, transparent);
-  box-shadow: 0 0 28px 8px rgb(54 220 233 / 18%);
+  background: linear-gradient(90deg, transparent, var(--palette-cyan), transparent);
+  box-shadow: 0 0 28px 8px color-mix(in srgb, var(--palette-cyan) 18%, transparent);
 }
 
 .welcome-screen-atmosphere {
@@ -42,12 +43,12 @@
   left: 50%;
   width: min(76vw, 360px);
   aspect-ratio: 1;
-  border: 1px solid rgb(84 210 241 / 18%);
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 18%, transparent);
   border-radius: 50%;
   box-shadow:
-    0 0 0 24px rgb(84 210 241 / 3%),
-    0 0 0 52px rgb(84 210 241 / 2%),
-    inset 0 0 48px rgb(8 117 201 / 12%);
+    0 0 0 24px color-mix(in srgb, var(--palette-cyan) 3%, transparent),
+    0 0 0 52px color-mix(in srgb, var(--palette-cyan) 2%, transparent),
+    inset 0 0 48px color-mix(in srgb, var(--palette-blue) 12%, transparent);
   transform: translateX(-50%);
 }
 
@@ -64,14 +65,14 @@
 .welcome-screen-title {
   max-width: 380px;
   margin: 0;
-  color: #fff;
+  color: var(--palette-white);
   font-size: clamp(30px, 9vw, 46px);
   font-weight: 900;
   line-height: 0.98;
   letter-spacing: -0.045em;
   text-shadow:
-    0 3px 0 #0875c9,
-    0 0 28px rgb(54 220 233 / 30%);
+    0 3px 0 var(--palette-blue),
+    0 0 28px color-mix(in srgb, var(--palette-cyan) 30%, transparent);
 }
 
 .welcome-screen-create-account {
@@ -81,11 +82,31 @@
   letter-spacing: 0.055em;
 }
 
+@keyframes welcome-screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcome-screen-enter-reduced {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .welcome-screen *,
-  .welcome-screen *::before,
-  .welcome-screen *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .welcome-screen {
+    animation-name: welcome-screen-enter-reduced;
+    animation-duration: 350ms;
   }
 }

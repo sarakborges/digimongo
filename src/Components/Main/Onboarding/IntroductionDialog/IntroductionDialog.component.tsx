@@ -1,5 +1,7 @@
 import type { FC } from 'react'
 
+import { getTexts } from '../../../../Helpers/Language'
+
 import { Button } from '../../../../DesignSystem/Button'
 
 import './IntroductionDialog.style.css'
@@ -17,14 +19,14 @@ export const IntroductionDialog: FC<IntroductionDialogProps> = ({ onContinue }) 
     </div>
 
     <div className="introduction-dialog-panel">
-      <p className="introduction-dialog-text">DIALOG IN PROGRESS</p>
+      <p className="introduction-dialog-text">{getTexts('ONBOARDING_DIALOG_STATUS')}</p>
 
       <Button
         type="button"
         className="introduction-dialog-continue"
         onClick={onContinue}
       >
-        CONTINUE
+        {getTexts('ONBOARDING_CONTINUE')}
       </Button>
     </div>
   </section>
