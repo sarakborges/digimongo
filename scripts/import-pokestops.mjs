@@ -77,14 +77,14 @@ out center tags;`
       if (attempt === 4 || error.status === 406) {
         if (error.status === 406) {
           error.message +=
-            '\\nOverpass recusou a identificação do cliente. O script já envia um User-Agent próprio; não continue repetindo a execução. Aguarde ou solicite orientação aos operadores do servidor.'
+            '\nOverpass recusou a identificação do cliente. O script já envia um User-Agent próprio; não continue repetindo a execução. Aguarde ou solicite orientação aos operadores do servidor.'
         }
 
         throw error
       }
 
       if (error.status === 429) {
-        process.stderr.write('Overpass limitou as requisições. Aguardando 30 segundos...\\n')
+        process.stderr.write('Overpass limitou as requisições. Aguardando 30 segundos...\n')
         await sleep(30_000)
       } else {
         await sleep(REQUEST_DELAY_MS * attempt * 2)
