@@ -199,9 +199,9 @@ Ao iniciar:
 
 A leitura inválida não deve levar o jogo diretamente ao carregamento da localização.
 
-## 7. Tela de carregamento da localização
+## 7. Tela de preparação do mundo
 
-A tela **FETCHING YOUR LOCATION** é a etapa imediatamente posterior à existência de um perfil válido.
+A tela **PREPARING YOUR WORLD** é a etapa imediatamente posterior à existência de um perfil válido. Ela apresenta um checklist com o carregamento da localização do jogador e dos pontos de interesse (POIs) do mapa.
 
 ### Quando deve aparecer
 
@@ -210,12 +210,16 @@ A tela **FETCHING YOUR LOCATION** é a etapa imediatamente posterior à existên
 
 ### Comportamento
 
-- Exibir o estado de carregamento com o texto **FETCHING YOUR LOCATION**.
-- Iniciar o fluxo de obtenção da localização já utilizado pelo jogo.
+- Exibir o título **PREPARING YOUR WORLD** e uma descrição informando que a localização e os pontos de interesse próximos estão sendo carregados.
+- Apresentar dois itens no checklist: **FIND YOUR LOCATION** e **LOAD POINTS OF INTEREST**.
+- Marcar a localização como concluída somente depois que o navegador retornar coordenadas válidas.
+- Marcar os pontos de interesse como concluídos somente depois que a fonte GeoJSON `pokestops` terminar de carregar.
+- Manter a tela visível até que as duas etapas estejam concluídas e o mapa esteja inicializado.
+- Se a localização falhar, mostrar a mensagem de erro e permitir uma nova tentativa. O item da localização deve indicar falha e os POIs permanecem pendentes até que exista uma posição válida.
 - Não exibir esta tela antes de existir um perfil válido.
-- A conclusão ou falha da obtenção de localização pertence ao fluxo de localização do jogo e não altera o perfil salvo.
 
 ## 8. Estados e transições
+
 
 | Estado              | Condição de entrada               | Próxima ação                                                   |
 | ------------------- | --------------------------------- | -------------------------------------------------------------- |
