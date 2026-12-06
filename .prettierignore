@@ -1,7 +1,7 @@
 # Generated geographic data
 public/data/pokestops.geojson
 
-# Legacy files that predate the spawn-system work and are not yet Prettier-formatted
+# Legacy files already outside the spawn-system change and not yet Prettier-formatted
 docs/gameplay/digimon-collection.md
 scripts/import-pokestops.mjs
 src/Components/Main/Game/DigimonCollectionScreen/DigimonCollectionScreen.component.tsx
