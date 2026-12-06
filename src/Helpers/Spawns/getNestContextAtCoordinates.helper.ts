@@ -60,10 +60,9 @@ function isPointInRing(
     }
 
     const crossesLatitude =
-      (currentLatitude > latitude) !== (previousLatitude > latitude)
+      currentLatitude > latitude !== previousLatitude > latitude
     const crossingLongitude =
-      ((previousLongitude - currentLongitude) *
-        (latitude - currentLatitude)) /
+      ((previousLongitude - currentLongitude) * (latitude - currentLatitude)) /
         (previousLatitude - currentLatitude) +
       currentLongitude
 
