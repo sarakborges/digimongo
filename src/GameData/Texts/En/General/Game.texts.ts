@@ -46,6 +46,14 @@ export const GAME_CAPTURE_FAILURE_DESCRIPTION =
   'The Digimon fled before you could capture its data.'
 export const GAME_CAPTURE_SUCCESS_TITLE = 'DATA CAUGHT!'
 
+// Point of interest details
+export const GAME_POI_SCREEN_LABEL = '{{NAME}} details'
+export const GAME_POI_CATEGORY_LABEL = 'POINT OF INTEREST'
+export const GAME_POI_STATUS_AVAILABLE = 'AVAILABLE'
+export const GAME_POI_STATUS_UNAVAILABLE = 'UNAVAILABLE'
+export const GAME_POI_ADDRESS_LABEL = 'ADDRESS'
+export const GAME_POI_BACK_LABEL = 'Back to map'
+
 // Main menu and collection
 export const GAME_COLLECTION_SCREEN_LABEL = 'Captured Digimons'
 export const GAME_COLLECTION_TITLE = 'DIGIMONS'
