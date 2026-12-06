@@ -20,14 +20,27 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     throw new Error('Digital Energy must be a non-negative integer.')
   }
 
-  const normalizedSpeciesCodes = Object.fromEntries(
-    Object.entries(profile.speciesCodes).map(([speciesId, count]) => {
-      if (!speciesId.trim() || !Number.isSafeInteger(count) || count < 0) {
-        throw new Error('Species Codes must be non-negative integers.')
-      }
+  const normalizeCountRecord = (
+    values: Record<string, number>,
+    label: string
+  ) =>
+    Object.fromEntries(
+      Object.entries(values).map(([key, count]) => {
+        if (!key.trim() || !Number.isSafeInteger(count) || count < 0) {
+          throw new Error(`${label} must contain non-negative integer counts.`)
+        }
 
-      return [speciesId, count]
-    })
+        return [key, count]
+      })
+    )
+
+  const normalizedSpeciesCodes = normalizeCountRecord(
+    profile.speciesCodes,
+    'Species Codes'
+  )
+  const normalizedInventory = normalizeCountRecord(
+    profile.inventory,
+    'Inventory'
   )
 
   if (typeof window === 'undefined') {
@@ -37,7 +50,8 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
   const savedProfile: PlayerProfile = {
     ...profile,
     name: normalizedName,
-    speciesCodes: normalizedSpeciesCodes
+    speciesCodes: normalizedSpeciesCodes,
+    inventory: normalizedInventory
   }
 
   window.localStorage.setItem(

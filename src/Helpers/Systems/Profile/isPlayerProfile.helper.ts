@@ -2,18 +2,23 @@ import type { PlayerProfile } from '../../../Types'
 
 type StoredPlayerProfile = Omit<
   PlayerProfile,
-  'experience' | 'digitalEnergy' | 'speciesCodes'
+  'experience' | 'digitalEnergy' | 'speciesCodes' | 'inventory'
 > &
-  Partial<Pick<PlayerProfile, 'experience' | 'digitalEnergy' | 'speciesCodes'>>
+  Partial<
+    Pick<
+      PlayerProfile,
+      'experience' | 'digitalEnergy' | 'speciesCodes' | 'inventory'
+    >
+  >
 
-function isSpeciesCodes(value: unknown): value is Record<string, number> {
+function isCountRecord(value: unknown): value is Record<string, number> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
     return false
   }
 
   return Object.entries(value).every(
-    ([speciesId, count]) =>
-      speciesId.trim().length > 0 &&
+    ([key, count]) =>
+      key.trim().length > 0 &&
       typeof count === 'number' &&
       Number.isSafeInteger(count) &&
       count >= 0
@@ -52,7 +57,15 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   if (
     'speciesCodes' in value &&
     value.speciesCodes !== undefined &&
-    !isSpeciesCodes(value.speciesCodes)
+    !isCountRecord(value.speciesCodes)
+  ) {
+    return false
+  }
+
+  if (
+    'inventory' in value &&
+    value.inventory !== undefined &&
+    !isCountRecord(value.inventory)
   ) {
     return false
   }
