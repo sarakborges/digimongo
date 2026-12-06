@@ -202,7 +202,7 @@ Separar as seguintes responsabilidades:
 - **Jogador:** posição GPS/virtual, filtragem de ruído e consulta de instâncias próximas.
 - **Estado individual:** captura ou descarte de um encontro por jogador.
 
-O servidor deve manter a fonte de verdade para os pontos, a agenda e as instâncias globais. O cliente consulta somente a região relevante, calcula a distância geodésica para validar o alcance e renderiza encontros ativos. Capturar um Digimon não deve apagar a instância global para os demais jogadores.
+No Digimon GO, a decisão atual é usar arquivos JSON/GeoJSON locais e versionados como fonte de dados do mundo. O cliente carrega os pontos e configurações, calcula deterministicamente as instâncias ativas e consulta somente a região próxima. A disponibilidade individual de captura ou fuga fica no armazenamento local do jogador. Esse modelo não sincroniza o estado entre dispositivos e não oferece proteção contra adulteração pelo cliente; um backend não faz parte desta etapa.
 
 OSM pode contribuir com classificação de habitats, polígonos de parques e densidade geográfica, mas não deve ser tratado como uma lista direta de spawn points do Pokémon GO. Os POIs importados para o mapa permanecem independentes.
 
@@ -215,25 +215,23 @@ Estes valores são decisões de produto para testes, não parâmetros confirmado
 - Histerese de saída: 55 m.
 - Deslocamento mínimo para nova consulta: 15 m.
 - Duração inicial de encontro: 30 minutos (proposta, ainda não implementada).
-- Instâncias globais com disponibilidade individual por jogador (arquitetura proposta).
+- Instâncias calculadas localmente a partir dos mesmos arquivos e ciclos; disponibilidade individual salva no navegador.
 
 Pré-busca não significa que o jogador já pode interagir com o Digimon. A frequência de `watchPosition` depende do dispositivo, navegador, permissões e condições de GPS; a aplicação deve filtrar atualizações por deslocamento e tempo.
 
-## 12. Protótipo atual do Digimon GO
+## 12. Implementação atual do Digimon GO
 
-Na base documentada:
+Na branch de desenvolvimento:
 
-- O cliente gera oito tokens de teste em um disco de até 50 m ao redor da primeira posição GPS válida.
-- A distribuição radial usa `sqrt(random) * 50 m` e ângulo uniforme.
-- As coordenadas permanecem fixas durante a sessão.
-- O círculo visual de alcance acompanha a posição virtual do jogador.
-- Tokens só aparecem e podem ser selecionados dentro do raio de 50 m.
-- Cada token recebe nível, IVs e ataques ao ser criado. Esses valores permanecem estáveis enquanto o token existir na sessão.
-- O CP é derivado dos atributos-base, nível e IVs; não é armazenado.
-- O sistema gera novos lotes locais quando restam menos de quatro encontros próximos.
-- Ainda não há spawn points persistentes, backend, agenda global, expiração automática ou sincronização entre jogadores.
+- Os arquivos JSON/GeoJSON ficam em `public/data/spawns/` e são carregados pelo cliente por meio do manifesto.
+- Spawn points são coordenadas fixas do dataset, independentes da posição do jogador.
+- A consulta usa um raio de pré-busca de 150 m e exibe os encontros dentro do alcance de 50 m.
+- Perfis definem ciclos de 60 minutos com encontros disponíveis por 30 minutos.
+- A seleção da espécie é determinística por ponto, ciclo, versões e contexto.
+- Nível, IVs e ataques são individuais por jogador e guardados no `localStorage` até a expiração do encontro.
+- O conjunto inicial ainda não tem pontos geográficos reais; por isso, nenhum token é gerado artificialmente em torno do jogador.
 
-Esse comportamento é um protótipo local de mapa e encontro, não uma simulação do sistema global do Pokémon GO.
+A atualização dos spawns não consulta um backend nem um serviço externo em runtime. O dataset é atualizado por arquivos versionados no repositório.
 
 ## 13. Perspectiva e controles da câmera
 
@@ -251,6 +249,6 @@ A extrusão depende da presença da camada vetorial `building` e dos atributos d
 
 ## 14. Limitações e próximos passos
 
-A geração atual é apenas um protótipo local. A evolução para spawns reais exige pontos persistentes, indexação geográfica, agenda global de encontros, seleção de espécies por pools e sincronização no servidor.
+A infraestrutura de carregamento e resolução local está implementada. Os próximos passos são obter uma fonte geográfica adequada para preencher os spawn points, validar a distribuição, implementar os modificadores espaciais de habitats/nests e otimizar a consulta regional conforme o volume.
 
 Os valores comunitários citados nesta pesquisa são referências sujeitas a mudanças, não contratos permanentes do Pokémon GO. Valores adotados no Digimon GO devem ser identificados como decisões de produto e permanecer configuráveis.

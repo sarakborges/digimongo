@@ -167,20 +167,21 @@ A distribuição é uma camada independente do catálogo de POIs.
 
 Os dados de spawn seguem o mesmo modelo já adotado para POIs: arquivos estáticos versionados no repositório, disponibilizados pelo diretório `public/data/` e carregados pelo cliente. O jogo não consulta serviços externos nem um backend para buscar spawn points durante a execução.
 
-A estrutura planejada é:
+A estrutura está criada em `public/data/spawns/`:
 
-- `public/data/spawns/manifest.json`: versão do conjunto de dados e referências aos arquivos ativos.
-- `public/data/spawns/spawn-points.geojson`: pontos geográficos persistentes e suas propriedades, como ID, habitat, perfil, offset e estado habilitado.
-- `public/data/spawns/habitats.geojson`: polígonos geográficos que classificam habitats.
-- `public/data/spawns/nests.geojson`: polígonos de nests e seus metadados de migração.
-- `public/data/spawns/profiles.json`: intervalos, duração e associação aos pools.
-- `public/data/spawns/pools.json`: espécies elegíveis e pesos.
-- `public/data/spawns/modifiers.json`: regras contextuais e multiplicadores.
-- `seasons.json` e `events.json` poderão ser adicionados quando essas mecânicas forem implementadas.
+- `manifest.json`: versão do schema/dataset e nomes dos arquivos ativos.
+- `spawn-points.geojson`: coordenadas dos pontos e propriedades de perfil, habitat, offset e habilitação.
+- `habitats.geojson`: polígonos geográficos que classificam habitats.
+- `nests.geojson`: polígonos de nests e seus metadados de migração.
+- `profiles.json`: intervalos, duração e associação aos pools.
+- `pools.json`: espécies elegíveis e pesos.
+- `modifiers.json`: regras contextuais e multiplicadores.
 
-GeoJSON será usado para dados com geometria; JSON, para configurações e catálogos. Scripts de importação ou geração poderão atualizar os arquivos locais durante o desenvolvimento. Depois de versionados, os dados serão consumidos localmente pelo jogo, sem instalar ferramentas geoespaciais ou executar uma importação a cada inicialização.
+O carregador `loadSpawnDataset` lê o manifesto e os seis arquivos, valida o formato e converte os pontos GeoJSON para os contratos `SpawnPoint`. GeoJSON é usado para geometrias; JSON, para configurações e catálogos. O jogo não instala ferramentas geoespaciais nem executa importação a cada inicialização.
 
-A atualização desses dados será feita por novos arquivos/commits e uma nova versão publicada do jogo. O manifesto e as versões de perfis, pools e modificadores deverão ser atualizados quando mudanças afetarem a geração determinística.
+O conjunto inicial ainda não contém coordenadas reais: os arquivos de pontos, habitats e nests começam vazios. Isso é intencional. POIs não são convertidos automaticamente em spawn points e nenhum ponto artificial é criado em volta do jogador. O perfil `wild-default` configura ciclos de 60 minutos com encontros disponíveis por 30 minutos; o pool `wild-common` contém Dorimon, a única espécie registrada no catálogo atual.
+
+A atualização dos dados será feita por novos arquivos/commits e uma nova versão publicada do jogo. O manifesto e as versões de perfis, pools e modificadores deverão ser atualizados quando mudanças afetarem a geração determinística.
 
 - As coordenadas dos pontos devem ser persistentes e globais.
 - POIs podem fornecer contexto ou informação de navegação, mas não criam automaticamente spawn points.
@@ -194,7 +195,7 @@ A indexação espacial precisa permitir consultar rapidamente pontos e instânci
 
 Polígonos de habitat e nest devem ser consultados como geometrias. Não aproximar um polígono pelo centroide quando a regra depende de saber se um spawn point está dentro de seus limites.
 
-O helper `getSpawnPointsInRadius` já filtra pontos habilitados por distância geodésica em relação a um centro e raio fornecidos. Ele valida as coordenadas e o raio, mas percorre a coleção inteira. Ainda não há indexação S2/H3 nem dataset de spawn points; a otimização deve ser introduzida quando houver uma fonte real de pontos e medições de volume.
+O helper `getSpawnPointsInRadius` já filtra pontos habilitados por distância geodésica em relação a um centro e raio fornecidos. Ele valida as coordenadas e o raio, mas percorre a coleção inteira. Ainda não há indexação S2/H3 e o arquivo de pontos não contém coordenadas reais; a otimização deve ser introduzida quando houver uma fonte de dados e medições de volume.
 
 ## 6. Calendário e ciclo de vida
 
@@ -314,53 +315,48 @@ Helpers de consulta e resolução:
 
 IDs de instâncias são derivados do ponto e do início do ciclo. A geração não pode depender do sorteio independente de cada navegador.
 
-A implementação atual ainda não carrega arquivos de spawn nem possui um dataset real de pontos. O modelo definido é local: não criar backend de spawn para essa etapa.
+O carregador já lê os JSON/GeoJSON locais e valida o manifesto, os pontos e as coleções de polígonos. A base não possui backend de spawn: os arquivos versionados são a fonte de dados do mundo.
 
-## 11. Estado atual do protótipo
+## 11. Estado atual do sistema
 
 ### Implementado na branch `feature/spawn-system`
 
-- Contratos TypeScript para pontos, perfis, pools, contexto, modificadores, janelas e instâncias.
+- Contratos TypeScript para pontos, perfis, pools, contexto, modificadores, janelas, datasets e estado individual do jogador.
 - Seleção ponderada de espécies e aplicação de modificadores em helpers puros.
-- Resolver de espécies com fonte aleatória injetável.
-- Cálculo determinístico de janelas de ciclo a partir do intervalo e offset do ponto.
-- Correspondência e validação de modificadores contra o contexto de spawn.
-- Criação determinística de instâncias naturais, com versões do perfil, pool e modificadores e snapshot do contexto.
-- Serialização estruturada dos dados usados na seed, ID de ponto codificado e ordenação canônica dos candidatos para evitar colisões e diferenças por ordem de entrada.
-- Gerador de teste separado dos helpers geográficos; ele usa `TEST_DIGIMON_SPAWN_POOL` e o resolver, mas o pool contém somente Dorimon.
+- Cálculo determinístico das janelas de ciclo e resolução de instâncias por região.
+- Arquivos locais e versionados em `public/data/spawns/`, indexados por `manifest.json`.
+- Carregador que valida o manifesto, as FeatureCollections de pontos/polígonos e os arrays de perfis, pools e modificadores.
+- Hook conectado ao mapa: consulta pontos em um raio de pré-busca de 150 m, exibe encontros somente dentro dos 50 m de alcance e reavalia os ciclos a cada 15 segundos.
+- Nível, IVs e ataques gerados uma vez por instância e guardados no `localStorage` do jogador.
+- Capturas e fugas descartam a instância para aquele jogador até o fim de sua janela; não alteram os arquivos compartilhados.
 
 ### Limitações ainda existentes
 
-- O cliente continua gerando oito encontros de teste em um disco de até 50 m ao redor da posição do jogador.
-- As coordenadas de teste são aleatórias e não representam spawn points persistentes.
-- Os encontros continuam armazenados somente em estado React.
-- Novos lotes de teste são gerados quando restam menos de quatro encontros próximos.
-- Os encontros de teste não têm expiração automática.
-- O cálculo de janela e a resolução em lote ainda não estão conectados a um scheduler nem ao mapa.
-- A consulta por raio percorre todos os pontos em memória; não existe indexação espacial.
-- `resolveSpawnInstancesInRadius` combina a consulta geográfica e o ciclo de spawn, mas ainda depende de receber uma coleção de pontos já carregada.
-- A coleta automática de habitat, horário, clima, temporada e eventos ainda não existe.
-- Ainda não há arquivos locais de spawn points, manifesto, importador ou carregador para os dados de spawn.
-- A resolução em lote ainda não está conectada ao mapa nem ao scheduler do cliente.
-- Não há backend ou sincronização de estado individual entre dispositivos; isso não faz parte do modelo local atual.
+- `spawn-points.geojson`, `habitats.geojson` e `nests.geojson` estão vazios. Nenhum encontro aparece até que existam pontos geográficos válidos no dataset.
+- Ainda não existe fonte ou importador aprovado para produzir o dataset mundial de spawn points. Os POIs continuam independentes e não são copiados para a base de spawns.
+- O pool atual contém somente Dorimon, pois é a única espécie existente no catálogo.
+- Habitats e nests são carregados, mas a detecção de polígonos e seus modificadores ainda não estão conectados à resolução.
+- A consulta regional percorre todos os pontos carregados; ainda não existe indexação espacial por células.
+- Clima, período do dia, temporadas e eventos ainda não são calculados automaticamente.
+- O estado individual fica no navegador e não é sincronizado entre dispositivos ou jogadores.
 
-O protótipo de teste continua funcionando, mas não deve ser confundido com o sistema definitivo de spawn.
-
+O gerador aleatório local em volta do jogador foi removido. Sem coordenadas cadastradas, o sistema permanece sem encontros em vez de mostrar tokens artificiais.
+ 
 ## 12. Plano de implementação
 
 A evolução será dividida em unidades pequenas:
 
-1. [Concluído] Definir contratos de domínio para spawn points, perfis, contexto, modificadores e instâncias.
-2. [Concluído] Implementar seleção ponderada, aplicação de modificadores contextuais e resolução de espécie como funções puras.
-3. [Concluído] Separar a criação de encontros de teste das regras do spawn definitivo.
-4. [Em andamento] Definir o formato e a estratégia de distribuição dos arquivos locais de spawn points e geometrias. A filtragem geodésica, a resolução em lote e a composição por raio estão prontas, mas ainda não há dataset.
-5. [Parcial] Implementar agenda, cálculo de janelas e criação determinística; falta carregar os JSONs locais e conectar a resolução ao mapa.
-6. Introduzir pools por habitat, período do dia, clima, temporada e evento.
-7. Introduzir polígonos de nest e migração.
-8. Conectar o scheduler local e a consulta regional ao mapa, mantendo o estado individual no armazenamento local do jogador.
+1. [Concluído] Definir contratos de domínio para spawn points, perfis, contexto, modificadores, instâncias e dados locais.
+2. [Concluído] Implementar seleção ponderada, aplicação de modificadores contextuais e resolução determinística como funções puras.
+3. [Concluído] Separar e remover o gerador aleatório de encontros de teste ao redor do jogador.
+4. [Parcial] Criar os arquivos locais, manifesto e carregador. Falta definir uma fonte geográfica e importar os pontos reais para o GeoJSON.
+5. [Concluído] Conectar a consulta regional e o cálculo dos ciclos ao hook do mapa. Falta validar a densidade e o comportamento com um dataset real.
+6. Introduzir detecção de habitat, pools por período do dia, clima, temporada e evento.
+7. Introduzir detecção de polígonos de nest e migração.
+8. Melhorar a consulta regional com indexação espacial quando o volume do dataset justificar.
 9. Validar densidade, performance, estabilidade determinística das instâncias e experiência de exploração.
 
-Cada etapa deve manter o protótipo funcional enquanto a camada seguinte é construída. Não adicionar um backend ou dependência geoespacial sem uma decisão arquitetural fundamentada.
+Cada etapa deve manter a consulta local funcional enquanto a camada seguinte é construída. Não adicionar backend ou dependência geoespacial sem uma decisão arquitetural fundamentada.
 
 ## 13. Referências
 
