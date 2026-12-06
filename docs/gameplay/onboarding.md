@@ -220,13 +220,12 @@ A tela **PREPARING YOUR WORLD** é a etapa imediatamente posterior à existênci
 
 ## 8. Estados e transições
 
-
 | Estado              | Condição de entrada               | Próxima ação                                                   |
 | ------------------- | --------------------------------- | -------------------------------------------------------------- |
 | `BOOT`              | Abertura do jogo                  | Verificar `digimongo_profile`.                                 |
 | `WELCOME`           | Perfil ausente ou inválido        | **CREATE NEW ACCOUNT** leva a `DIALOG`.                        |
 | `DIALOG`            | Jogador iniciou criação de perfil | **CONTINUE** abre `NAME_MODAL`.                                |
-| `NAME_MODAL`        | Modal aberto                      | Nome válido confirmado leva a `FETCHING_LOCATION` após salvar. |
+| `NAME_MODAL`        | Modal aberto                      | Nome válido confirmado leva a `PREPARING_WORLD` após salvar. |
 | `PREPARING_WORLD`   | Perfil válido já existe           | Carregar a localização e os pontos de interesse do mapa.      |
 
 A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorrer uma transição prematura para `PREPARING_WORLD`.
