@@ -340,7 +340,7 @@ O carregador já lê os JSON/GeoJSON locais e valida o manifesto, os pontos e as
 - A cobertura inicial é municipal (relação OSM 242397). Outras cidades/regiões ainda precisam ser adicionadas ao importador e ao manifesto.
 - A primeira versão usa ways OSM para vias/caminhos e polígonos ambientais fechados; relações complexas de habitats ainda não são convertidas.
 - Os POIs continuam independentes e não são copiados para a base de spawns.
-- O pool atual contém somente Dorimon, pois é a única espécie existente no catálogo.
+- O catálogo atual contém nove Digimon In-Training: Dorimon, Koromon, Tunomon, Pyocomon, Mochimon, Tanemon, Pukamon, Tokomon e Nyaromon; o pool natural usa pesos iguais.
 - Habitats e nests são carregados, mas a detecção de polígonos e seus modificadores ainda não estão conectados à resolução.
 - A consulta regional percorre todos os pontos carregados; ainda não existe indexação espacial por células.
 - Clima, período do dia, temporadas e eventos ainda não são calculados automaticamente.
