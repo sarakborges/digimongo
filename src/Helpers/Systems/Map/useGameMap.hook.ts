@@ -286,7 +286,7 @@ export function useGameMap({
 
       if (
         lastPointOfInterestPosition &&
-        getDistanceInMeters(lastPointOfInterestPosition, center) < 1
+        getDistanceInMeters(lastPointOfInterestPosition, center) < 0.25
       ) {
         return Promise.resolve()
       }
@@ -421,7 +421,7 @@ export function useGameMap({
               getDistanceInMeters(
                 lastPointOfInterestPosition,
                 currentPosition
-              ) >= 1)
+              ) >= 0.25)
           ) {
             void updateVisiblePointOfInterests(currentPosition).catch(
               (error: unknown) => {
@@ -537,6 +537,12 @@ export function useGameMap({
             console.error('Could not load nearby POIs.', error)
 
             if (!mapDisposed) {
+              for (const layerId of ['pokestop-glow', 'pokestop-marker']) {
+                if (map.getLayer(layerId)) {
+                  map.setLayoutProperty(layerId, 'visibility', 'none')
+                }
+              }
+
               setPointsOfInterestReady(true)
             }
           }
@@ -720,9 +726,11 @@ export function useGameMap({
               tokensRef.current
             )
           : null
-        const pointOfInterestHit = map.queryRenderedFeatures(event.point, {
-          layers: ['pokestop-marker']
-        }).length > 0
+        const pointOfInterestHit =
+          isInsideSpawnRadius &&
+          map.queryRenderedFeatures(event.point, {
+            layers: ['pokestop-marker']
+          }).length > 0
 
         map.getCanvas().style.cursor =
           markerHit || pointOfInterestHit ? 'pointer' : ''
