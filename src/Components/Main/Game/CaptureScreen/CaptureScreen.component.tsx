@@ -2,13 +2,12 @@ import { type FC, useEffect, useRef, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
+import { DigimonArtwork } from '../DigimonArtwork'
 import { FaPersonRunning } from 'react-icons/fa6'
 
 import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
 import { useCaptureMinigame } from '../../../../Helpers/Systems/Capture'
-
-import { DigimonArtwork } from '../DigimonArtwork'
 
 import './CaptureScreen.style.css'
 
