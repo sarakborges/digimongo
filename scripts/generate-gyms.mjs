@@ -186,6 +186,9 @@ async function generateGyms(options) {
       schemaVersion: 1,
       distributionVersion: DISTRIBUTION_VERSION,
       sourceDataset: options.input.split(/[\\/]/).pop(),
+      sourceArea: source.metadata?.area ?? null,
+      sourceTimestamp: source.metadata?.sourceTimestamp ?? null,
+      sourceNote: source.metadata?.note ?? null,
       s2Levels: {
         poiEligibility: S2_LEVELS.poi,
         gymDistribution: S2_LEVELS.gym
