@@ -52,6 +52,13 @@
   pointer-events: none;
 }
 
+.button.game-control-button.capture-screen-abandon-button {
+  position: absolute;
+  z-index: 5;
+  top: max(18px, calc(env(safe-area-inset-top) + 12px));
+  left: 18px;
+}
+
 .capture-screen-header {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) 40px;
