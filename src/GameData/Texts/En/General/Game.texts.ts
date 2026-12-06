@@ -12,12 +12,15 @@ export const GAME_MENU_TITLE = 'MENU'
 export const GAME_MENU_DIGIMONS_TITLE = 'DIGIMONS'
 export const GAME_MENU_DIGIMONS_DESCRIPTION = 'View your captured Digimons'
 
-// Location loading and errors
+// World loading and location errors
+export const GAME_LOADING_TITLE = 'Preparing your world'
+export const GAME_LOADING_DESCRIPTION =
+  'Finding your location and loading nearby points of interest.'
+export const GAME_LOADING_CHECKLIST_LABEL = 'World loading progress'
+export const GAME_LOADING_LOCATION_STEP = 'Find your location'
+export const GAME_LOADING_POIS_STEP = 'Load points of interest'
 export const GAME_LOCATION_UNAVAILABLE_TITLE = 'Location unavailable'
 export const GAME_LOCATION_TRY_AGAIN = 'Try again'
-export const GAME_LOCATION_FETCHING_TITLE = 'Fetching your location'
-export const GAME_LOCATION_FETCHING_DESCRIPTION =
-  'Finding your starting point in the Digital World.'
 export const GAME_LOCATION_UNSUPPORTED_ERROR =
   'This browser does not support location services.'
 export const GAME_LOCATION_PERMISSION_DENIED_ERROR =
