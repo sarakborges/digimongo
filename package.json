@@ -13,7 +13,7 @@
     "import:pois:list": "node scripts/import-pois.mjs --list-regions",
     "import:spawns": "node scripts/import-spawns.mjs",
     "generate:gyms": "node scripts/generate-gyms.mjs",
-    "test:gyms": "node --test scripts/tests/gym-distribution.test.mjs"
+    "test:gyms": "node --test scripts/tests/gym-distribution.test.mjs scripts/tests/s2-cell-tokens.test.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
