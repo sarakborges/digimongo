@@ -250,6 +250,190 @@ function geometryCenter(geometry) {
     : null
 }
 
+function getPhotoUrl(tags) {
+  const imageTag = typeof tags.image === 'string' ? tags.image.trim() : ''
+
+  if (/^https?:\/\//i.test(imageTag)) {
+    return imageTag
+  }
+
+  const commonsTag =
+    typeof tags.wikimedia_commons === 'string'
+      ? tags.wikimedia_commons.trim()
+      : ''
+  const fileMatch = commonsTag.match(/^(?:File|Image):(.+)$/i)
+
+  if (!fileMatch) {
+    return null
+  }
+
+  return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(fileMatch[1])}?width=640`
+}
+
+function getOriginalCoordinates(feature) {
+  const original = feature.properties?.originalCoordinates
+  const coordinates =
+    Array.isArray(original) && original.length >= 2
+      ? original
+      : feature.geometry?.coordinates
+
+  if (
+    !Array.isArray(coordinates) ||
+    coordinates.length < 2 ||
+    !Number.isFinite(Number(coordinates[0])) ||
+    !Number.isFinite(Number(coordinates[1]))
+  ) {
+    return null
+  }
+
+  return [Number(coordinates[0]), Number(coordinates[1])]
+}
+
+const POI_NEARBY_DISTANCE_METERS = 20
+
+function separateNearbyPoints(features) {
+  const points = features.map((feature) => {
+    const coordinates = getOriginalCoordinates(feature)
+
+    if (!coordinates) {
+      return { feature, coordinates: null, x: 0, y: 0 }
+    }
+
+    const [longitude, latitude] = coordinates
+    const longitudeScale = 111320 * Math.cos((latitude * Math.PI) / 180)
+
+    return {
+      feature,
+      coordinates,
+      x: longitude * longitudeScale,
+      y: latitude * 111320
+    }
+  })
+
+  const parents = points.map((_, index) => index)
+
+  function find(index) {
+    if (parents[index] !== index) {
+      parents[index] = find(parents[index])
+    }
+
+    return parents[index]
+  }
+
+  function union(first, second) {
+    const firstRoot = find(first)
+    const secondRoot = find(second)
+
+    if (firstRoot !== secondRoot) {
+      parents[secondRoot] = firstRoot
+    }
+  }
+
+  const grid = new Map()
+  const cellSize = POI_NEARBY_DISTANCE_METERS
+
+  for (let index = 0; index < points.length; index += 1) {
+    const point = points[index]
+
+    if (!point.coordinates) {
+      continue
+    }
+
+    const cellX = Math.floor(point.x / cellSize)
+    const cellY = Math.floor(point.y / cellSize)
+
+    for (let offsetX = -1; offsetX <= 1; offsetX += 1) {
+      for (let offsetY = -1; offsetY <= 1; offsetY += 1) {
+        const nearby = grid.get(`${cellX + offsetX}:${cellY + offsetY}`) ?? []
+
+        for (const nearbyIndex of nearby) {
+          const candidate = points[nearbyIndex]
+
+          if (
+            Math.hypot(point.x - candidate.x, point.y - candidate.y) <=
+            POI_NEARBY_DISTANCE_METERS
+          ) {
+            union(index, nearbyIndex)
+          }
+        }
+      }
+    }
+
+    const cellKey = `${cellX}:${cellY}`
+    const cellPoints = grid.get(cellKey) ?? []
+    cellPoints.push(index)
+    grid.set(cellKey, cellPoints)
+  }
+
+  const clusters = new Map()
+
+  for (let index = 0; index < points.length; index += 1) {
+    if (!points[index].coordinates) {
+      continue
+    }
+
+    const root = find(index)
+    const cluster = clusters.get(root) ?? []
+    cluster.push(index)
+    clusters.set(root, cluster)
+  }
+
+  const adjustedCoordinates = new Map()
+
+  for (const cluster of clusters.values()) {
+    if (cluster.length < 2) {
+      continue
+    }
+
+    const ordered = cluster.sort((first, second) =>
+      String(points[first].feature.properties?.id).localeCompare(
+        String(points[second].feature.properties?.id)
+      )
+    )
+    const centerX =
+      ordered.reduce((sum, index) => sum + points[index].x, 0) /
+      ordered.length
+    const centerY =
+      ordered.reduce((sum, index) => sum + points[index].y, 0) /
+      ordered.length
+    const centerLatitude = centerY / 111320
+    const longitudeScale =
+      111320 * Math.cos((centerLatitude * Math.PI) / 180)
+    const radius =
+      POI_NEARBY_DISTANCE_METERS /
+      (2 * Math.sin(Math.PI / ordered.length))
+
+    ordered.forEach((pointIndex, position) => {
+      const angle = (position / ordered.length) * Math.PI * 2 - Math.PI / 2
+      const longitude = (centerX + Math.cos(angle) * radius) / longitudeScale
+      const latitude =
+        (centerY + Math.sin(angle) * radius) / 111320
+
+      adjustedCoordinates.set(pointIndex, [longitude, latitude])
+    })
+  }
+
+  return points.map((point, index) => {
+    if (!point.coordinates) {
+      return point.feature
+    }
+
+    const coordinates = adjustedCoordinates.get(index) ?? point.coordinates
+
+    return {
+      ...point.feature,
+      properties: {
+        ...point.feature.properties,
+        originalCoordinates: point.coordinates
+      },
+      geometry: {
+        ...point.feature.geometry,
+        coordinates
+      }
+    }
+  })
+}
+
 function toFeature(feature) {
   const tags = feature.properties ?? {}
   const name = tags.name?.trim()
@@ -279,6 +463,8 @@ function toFeature(feature) {
       categories,
       available: true,
       osmUrl: `https://www.openstreetmap.org/${osmType}/${osmId}`,
+      originalCoordinates: coordinates,
+      ...(getPhotoUrl(tags) ? { imageUrl: getPhotoUrl(tags) } : {}),
       tags
     },
     geometry: { type: 'Point', coordinates }
@@ -366,8 +552,10 @@ async function rebuildOutput(regions, state) {
       license: 'ODbL',
       attribution: '© OpenStreetMap contributors'
     },
-    features: [...features.values()].sort((first, second) =>
-      first.properties.name.localeCompare(second.properties.name)
+    features: separateNearbyPoints(
+      [...features.values()].sort((first, second) =>
+        first.properties.name.localeCompare(second.properties.name)
+      )
     )
   }
 
