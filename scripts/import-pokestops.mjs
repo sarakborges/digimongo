@@ -269,6 +269,16 @@ function getCommonsImageUrl(value) {
 }
 
 function getPhotoUrl(tags) {
+  const commonsTag =
+    typeof tags.wikimedia_commons === 'string'
+      ? tags.wikimedia_commons.split(';')[0].trim()
+      : ''
+  const commonsImageUrl = getCommonsImageUrl(commonsTag)
+
+  if (commonsImageUrl) {
+    return commonsImageUrl
+  }
+
   const imageTag = typeof tags.image === 'string' ? tags.image.trim() : ''
 
   if (/^(?:File|Image):/i.test(imageTag)) {
@@ -289,12 +299,7 @@ function getPhotoUrl(tags) {
     return imageTag
   }
 
-  const commonsTag =
-    typeof tags.wikimedia_commons === 'string'
-      ? tags.wikimedia_commons.split(';')[0].trim()
-      : ''
-
-  return getCommonsImageUrl(commonsTag)
+  return null
 }
 
 function getOriginalCoordinates(feature) {
