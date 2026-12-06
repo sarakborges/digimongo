@@ -26,7 +26,11 @@ function isPointInRing(
 ): boolean {
   let inside = false
 
-  for (let index = 0, previous = ring.length - 1; index < ring.length; previous = index++) {
+  for (
+    let index = 0, previous = ring.length - 1;
+    index < ring.length;
+    previous = index++
+  ) {
     const currentPoint = ring[index]
     const previousPoint = ring[previous]
 
@@ -127,7 +131,10 @@ export function getNestContextAtCoordinates({
         getGeometryBoundsArea(first.geometry) -
         getGeometryBoundsArea(second.geometry)
 
-      return areaDifference || first.properties.id.localeCompare(second.properties.id)
+      return (
+        areaDifference ||
+        first.properties.id.localeCompare(second.properties.id)
+      )
     })
 
   const nest = containingNests[0]
