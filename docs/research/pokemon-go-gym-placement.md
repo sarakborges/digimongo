@@ -1,7 +1,7 @@
 # Posicionamento de ginásios no Pokémon GO
 
 **Data da pesquisa:** 2026-12-06  
-**Status:** regra geográfica adotada e gerador offline implementado; a renderização e o gameplay dos ginásios ainda não foram implementados.
+**Status:** distribuição geográfica e renderização básica no mapa implementadas; o gameplay dos ginásios ainda não foi implementado.
 
 ## Objetivo
 
@@ -154,4 +154,16 @@ O GeoJSON de ginásios contém somente os POIs selecionados, mantendo o ID de or
 
 ## Direção definida
 
-A distribuição espacial está implementada como geração offline e determinística: S2 L17 para eleger um representante por célula, S2 L14 para agrupar e aplicar 2/6/20, e coordenadas reais dos POIs como âncoras. O dataset de POIs permanece completo e independente. Esta etapa não implementa ícones, layers de mapa, interação, batalhas, controle de ginásio, equipes ou recompensas.
+A distribuição espacial está implementada como geração offline e determinística: S2 L17 para eleger um representante por célula, S2 L14 para agrupar e aplicar 2/6/20, e coordenadas reais dos POIs como âncoras. O dataset de POIs permanece completo e independente.
+
+## Renderização inicial no mapa
+
+O mapa carrega os ginásios de `/data/gyms.geojson` em uma fonte separada, mas usa a mesma regra geográfica dos POIs:
+
+- Somente ginásios dentro de `SPAWN_RADIUS_METERS` são enviados à fonte renderizada. O raio atual é 80 m.
+- A distância é recalculada enquanto o jogador se move, usando distância geográfica circular, igual ao filtro dos POIs.
+- Os marcadores usam o mesmo tamanho, brilho e paleta dos POIs: amarelo quando disponíveis e vermelho quando indisponíveis.
+- Como o dataset de ginásios ainda não possui estado de cooldown, a disponibilidade inicial é `true`. Um futuro estado de indisponibilidade pode ser aplicado por feature state sem alterar a distribuição.
+- Esta etapa não adiciona tela, ação ou sistema de batalha para ginásios. Como cada ginásio ancora um POI existente, os dois marcadores ocupam a mesma coordenada e compartilham a interação atual do POI.
+
+O mapa consome a distribuição pronta; não recalcula células S2 durante a renderização. Gameplay de ginásio, controle, equipes e recompensas permanecem fora do escopo.
