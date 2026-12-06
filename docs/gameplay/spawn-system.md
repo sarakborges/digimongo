@@ -22,7 +22,7 @@ O sistema deve:
 
 ### 2.1 Spawn point
 
-Ponto geográfico persistente que funciona como origem de encontros selvagens. Possui identificador estável, coordenadas, perfil associado, offset de agenda e estado habilitado. O contrato TypeScript atual é `SpawnPoint`.
+Ponto geográfico persistente que funciona como origem de encontros selvagens. Possui identificador estável, coordenadas, habitat opcional, perfil associado, offset de agenda e estado habilitado. O contrato TypeScript atual é `SpawnPoint`. O habitat é estável e pode ser substituído por um valor explícito no contexto usado para uma instância.
 
 Um spawn point:
 
@@ -278,7 +278,7 @@ O cliente deve receber dados suficientes para renderizar e interagir, mas não d
 
 Contratos TypeScript criados:
 
-- `SpawnPoint`: ID, coordenadas, perfil, offset de agenda e estado habilitado.
+- `SpawnPoint`: ID, coordenadas, habitat opcional, perfil, offset de agenda e estado habilitado.
 - `SpawnProfile`: versão, pool, intervalo e duração.
 - `SpawnPool` e `SpawnPoolEntry`: versão do pool, espécies e pesos.
 - `SpawnContext` e `SpawnModifier`: condições e multiplicadores/exclusões versionados.
@@ -288,7 +288,7 @@ Contratos TypeScript criados:
 Helpers de consulta e resolução:
 
 - `getSpawnPointsInRadius`: filtra pontos habilitados dentro de um raio geodésico.
-- `resolveSpawnInstances`: recebe pontos, perfis, pools, modificadores, contextos por ponto e um timestamp; valida referências/IDs e retorna instâncias ativas.
+- `resolveSpawnInstances`: recebe pontos, perfis, pools, modificadores, contextos por ponto e um timestamp; valida referências/IDs, usa o habitat do ponto como padrão e retorna instâncias ativas.
 - `resolveSpawnInstancesInRadius`: compõe a filtragem geográfica com a resolução em lote para uma região de pré-busca. O raio é fornecido pelo chamador e não é confundido com o alcance de interação.
 
 IDs de instâncias são derivados do ponto e do início do ciclo. A geração não pode depender do sorteio independente de cada navegador.
