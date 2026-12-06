@@ -28,6 +28,14 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Print formatted catalogue sources
+        run: |
+          for file in docs/gameplay/digimon-catalog.md docs/gameplay/spawn-system.md src/Components/Main/Game/CaptureScreen/CaptureScreen.component.tsx src/Components/Main/Game/DigimonDetailsScreen/DigimonDetailsScreen.component.tsx src/Types/DigimonEncounter.type.ts; do
+            echo "===== FORMAT START: $file ====="
+            npx prettier "$file"
+            echo "===== FORMAT END: $file ====="
+          done
+
       - name: Check formatting
         run: npm run format:check
 
