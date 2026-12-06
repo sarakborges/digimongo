@@ -4,7 +4,6 @@ export const MAP_MIN_ZOOM = 15
 export const MAP_MAX_ZOOM = 19
 export const MAP_PITCH = 55
 export const MAP_MAX_PITCH = 60
-export const MAP_PLAYER_SCREEN_OFFSET = 0.24
 export const SPAWN_RADIUS_METERS = 50
 export const SPAWN_PRELOAD_RADIUS_METERS = 150
 export const SPAWN_REFRESH_INTERVAL_MS = 15000
