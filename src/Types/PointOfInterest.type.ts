@@ -5,6 +5,7 @@ export type PointOfInterest = {
   categoryValue: string
   available: boolean
   osmUrl: string
+  imageUrl?: string
   latitude: number
   longitude: number
   tags: Record<string, string>
