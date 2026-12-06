@@ -12,6 +12,7 @@ import type {
   DigimonEncounter,
   SpawnDataset,
   SpawnInstance,
+  SpawnPlayerEncounter,
   SpawnPlayerState
 } from '../../../Types'
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
@@ -41,7 +42,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-function isStoredEncounter(value: unknown): boolean {
+function isStoredEncounter(value: unknown): value is SpawnPlayerEncounter {
   if (!isRecord(value) || !isRecord(value.encounter)) {
     return false
   }
@@ -177,7 +178,6 @@ export function useSpawnTokens({
   const [playerState, setPlayerState] = useState<SpawnPlayerState>(
     readSpawnPlayerState
   )
-  const playerStateRef = useRef(playerState)
 
   useEffect(() => {
     let isActive = true
@@ -207,7 +207,6 @@ export function useSpawnTokens({
   }, [])
 
   useEffect(() => {
-    playerStateRef.current = playerState
     persistSpawnPlayerState(playerState)
   }, [playerState])
 

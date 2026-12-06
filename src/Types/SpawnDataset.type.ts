@@ -1,5 +1,3 @@
-import type { SpawnContext } from './SpawnContext.type'
-import type { SpawnInstance } from './SpawnInstance.type'
 import type { SpawnModifier } from './SpawnModifier.type'
 import type { SpawnPoint } from './SpawnPoint.type'
 import type { SpawnPool } from './SpawnPool.type'
@@ -64,8 +62,10 @@ export type SpawnDataset = {
   modifiers: SpawnModifier[]
 }
 
+import type { DigimonEncounter } from './DigimonEncounter.type'
+
 export type SpawnPlayerEncounter = {
-  encounter: import('./DigimonEncounter.type').DigimonEncounter
+  encounter: DigimonEncounter
   expiresAt: number
 }
 

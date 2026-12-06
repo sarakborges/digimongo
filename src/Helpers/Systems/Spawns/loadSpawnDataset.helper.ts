@@ -207,7 +207,7 @@ function parseAreaCollection(
       geometry: {
         type: geometry.type,
         coordinates: geometry.coordinates
-      } as SpawnAreaFeatureCollection['features'][number]['geometry']
+      } as unknown as SpawnAreaFeatureCollection['features'][number]['geometry']
     }
   })
 
