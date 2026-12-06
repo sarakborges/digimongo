@@ -77,9 +77,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-.digimon-training-panel-cp > strong span {
+.digimon-training-panel-cp > strong svg {
+  width: 11px;
+  height: 11px;
   color: var(--palette-cyan);
-  font-size: 11px;
+  flex: 0 0 auto;
 }
 
 .button.digimon-training-panel-button {
