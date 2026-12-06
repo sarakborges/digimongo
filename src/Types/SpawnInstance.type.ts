@@ -10,4 +10,6 @@ export type SpawnInstance = {
   expiresAt: number
   source: SpawnSource
   profileVersion: number
+  poolVersion: number
+  modifierVersions: Record<string, number>
 }
