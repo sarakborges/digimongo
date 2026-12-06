@@ -48,7 +48,8 @@ export function usePlayerMovement({
         const currentPosition = positionRef.current
 
         if (currentPosition) {
-          const bearingRadians = (map.getBearing() * Math.PI) / 180
+          // Convert the screen-relative joystick direction back into geographic axes.
+          const bearingRadians = (-map.getBearing() * Math.PI) / 180
           const screenRight = input.x
           const screenUp = -input.y
           const east =
