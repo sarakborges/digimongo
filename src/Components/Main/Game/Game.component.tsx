@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import type { CapturedDigimon, DigimonEncounter } from '../../../Types'
+import type {
+  CapturedDigimon,
+  DigimonEncounter,
+  PointOfInterest
+} from '../../../Types'
 import { Onboarding } from '../Onboarding'
 import { CaptureScreen } from './CaptureScreen'
 import { CaptureSuccessScreen } from './CaptureSuccessScreen'
@@ -12,6 +16,7 @@ import { MainMenuButton } from './MainMenuButton'
 import { MainMenuScreen } from './MainMenuScreen'
 import { MapAttribution } from './MapAttribution'
 import { PlayerProfileButton } from './PlayerProfileButton'
+import { PointOfInterestScreen } from './PointOfInterestScreen'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import {
@@ -42,6 +47,8 @@ export function Game() {
   const [loadingFinished, setLoadingFinished] = useState(false)
   const [selectedEncounter, setSelectedEncounter] =
     useState<DigimonEncounter | null>(null)
+  const [selectedPointOfInterest, setSelectedPointOfInterest] =
+    useState<PointOfInterest | null>(null)
   const [lastCapturedDigimon, setLastCapturedDigimon] =
     useState<CapturedDigimon | null>(null)
   const [lastCaptureRewards, setLastCaptureRewards] = useState({
@@ -88,11 +95,25 @@ export function Game() {
     setScreenTransitionVisible(true)
   }, [])
 
+  const handlePointOfInterestSelect = useCallback(
+    (point: PointOfInterest) => {
+      setSelectedPointOfInterest(point)
+      setScreenTransitionVisible(true)
+    },
+    []
+  )
+
+  const handleClosePointOfInterest = useCallback(() => {
+    setSelectedPointOfInterest(null)
+    setScreenTransitionVisible(true)
+  }, [])
+
   const { mapContainerRef, mapRef, mapReady } = useGameMap({
     initialPosition: position,
     positionRef,
     tokensRef,
-    onEncounterSelect: handleEncounterSelect
+    onEncounterSelect: handleEncounterSelect,
+    onPointOfInterestSelect: handlePointOfInterestSelect
   })
 
   const { removeEncounter } = useSpawnTokens({
@@ -315,6 +336,7 @@ export function Game() {
     loadingFinished &&
     activeGameScreen === 'map' &&
     !selectedEncounter &&
+    !selectedPointOfInterest &&
     !lastCapturedDigimon
 
   return (
@@ -358,6 +380,13 @@ export function Game() {
                 <PlayerProfileButton
                   name={profile.name}
                   experience={profile.experience}
+                />
+              )}
+
+              {selectedPointOfInterest && (
+                <PointOfInterestScreen
+                  point={selectedPointOfInterest}
+                  onClose={handleClosePointOfInterest}
                 />
               )}
 
