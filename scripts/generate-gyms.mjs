@@ -200,7 +200,8 @@ async function generateGyms(options) {
       validPoiCount: pois.length,
       invalidPoiCount: source.features.length - pois.length,
       eligiblePoiCellCount: distribution.eligiblePoiCount,
-      populatedL14CellCount: distribution.gymCellCount,
+      eligibleL14CellCount: distribution.l14CellCount,
+      l14CellsWithGyms: distribution.cellSummaries.filter(({ gymCount }) => gymCount > 0).length,
       gymCount: features.length,
       gymCellsByPoiCount: summarizeCellCounts(distribution.cellSummaries)
     },
@@ -220,7 +221,7 @@ async function generateGyms(options) {
     'Eligible L17 cells: ' +
       distribution.eligiblePoiCount.toLocaleString('en-US') +
       '; L14 cells: ' +
-      distribution.gymCellCount.toLocaleString('en-US') +
+      distribution.l14CellCount.toLocaleString('en-US') +
       '.\n'
   )
   process.stdout.write('Output: ' + options.output + '\n')
