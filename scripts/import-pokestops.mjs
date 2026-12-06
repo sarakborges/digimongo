@@ -9,10 +9,10 @@ import {
 } from 'node:fs/promises'
 import { createWriteStream, createReadStream } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
+import { writeGeoJSONSeq } from '@tilemaker-rs/node'
 
 const INDEX_URL = 'https://download.geofabrik.de/index-v1-nogeom.json'
 const CACHE_DIR = resolve('.cache/pokestops-import')
@@ -73,27 +73,6 @@ async function pathExists(path) {
     return true
   } catch {
     return false
-  }
-}
-
-async function run(command, args) {
-  await new Promise((resolvePromise, reject) => {
-    const child = spawn(command, args, { stdio: 'inherit' })
-    child.once('error', reject)
-    child.once('exit', (code, signal) => {
-      if (code === 0) resolvePromise()
-      else reject(new Error(`${command} encerrou com código ${code ?? signal}.`))
-    })
-  })
-}
-
-async function ensureOsmium() {
-  try {
-    await run('osmium', ['--version'])
-  } catch {
-    throw new Error(
-      'O importador global precisa do Osmium Tool instalado e disponível no PATH. Consulte https://osmcode.org/osmium-tool/ e execute novamente.'
-    )
   }
 }
 
@@ -228,7 +207,6 @@ async function downloadFile(url, destination) {
     { headers, redirect: 'follow' },
     `Download de ${url}`
   )
-
   const append = currentSize > 0 && response.status === 206
   if (!append && currentSize > 0) await rm(partialPath, { force: true })
 
@@ -431,7 +409,6 @@ async function main() {
     return
   }
 
-  await ensureOsmium()
   const state = await loadState()
   const pending = regions.filter(
     (region) => !state.completedRegions.includes(region.id)
