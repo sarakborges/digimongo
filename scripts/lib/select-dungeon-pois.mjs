@@ -1,7 +1,7 @@
-const GYM_THRESHOLDS = [
-  { minimumPois: 20, gyms: 3 },
-  { minimumPois: 6, gyms: 2 },
-  { minimumPois: 2, gyms: 1 }
+const DUNGEON_THRESHOLDS = [
+  { minimumPois: 20, dungeons: 3 },
+  { minimumPois: 6, dungeons: 2 },
+  { minimumPois: 2, dungeons: 1 }
 ]
 
 function hash32(value) {
@@ -32,13 +32,14 @@ function compareByStableHash(seed, first, second) {
   return compareStrings(first.id, second.id)
 }
 
-function getGymCount(poiCount) {
+function getDungeonCount(poiCount) {
   return (
-    GYM_THRESHOLDS.find(({ minimumPois }) => poiCount >= minimumPois)?.gyms ?? 0
+    DUNGEON_THRESHOLDS.find(({ minimumPois }) => poiCount >= minimumPois)
+      ?.dungeons ?? 0
   )
 }
 
-export function selectGymPois(pois) {
+export function selectDungeonPois(pois) {
   const representativesByPoiCell = new Map()
 
   for (const poi of pois) {
@@ -50,46 +51,47 @@ export function selectGymPois(pois) {
     }
   }
 
-  const poisByGymCell = new Map()
+  const poisByDungeonCell = new Map()
 
   for (const poi of representativesByPoiCell.values()) {
-    const cellPois = poisByGymCell.get(poi.gymCellId) ?? []
+    const cellPois = poisByDungeonCell.get(poi.dungeonCellId) ?? []
     cellPois.push(poi)
-    poisByGymCell.set(poi.gymCellId, cellPois)
+    poisByDungeonCell.set(poi.dungeonCellId, cellPois)
   }
 
-  const gyms = []
+  const dungeons = []
   const cellSummaries = []
 
-  for (const [gymCellId, cellPois] of poisByGymCell) {
-    const gymCount = getGymCount(cellPois.length)
+  for (const [dungeonCellId, cellPois] of poisByDungeonCell) {
+    const dungeonCount = getDungeonCount(cellPois.length)
+    const dungeonAnchorSeed = 'dungeon-anchor:' + dungeonCellId
     const selectedPois = [...cellPois]
       .sort((first, second) =>
-        compareByStableHash('gym-anchor:' + gymCellId, first, second)
+        compareByStableHash(dungeonAnchorSeed, first, second)
       )
-      .slice(0, gymCount)
+      .slice(0, dungeonCount)
 
-    gyms.push(...selectedPois)
+    dungeons.push(...selectedPois)
     cellSummaries.push({
-      gymCellId,
+      dungeonCellId,
       eligiblePoiCount: cellPois.length,
-      gymCount
+      dungeonCount
     })
   }
 
-  gyms.sort(
+  dungeons.sort(
     (first, second) =>
-      compareStrings(first.gymCellId, second.gymCellId) ||
+      compareStrings(first.dungeonCellId, second.dungeonCellId) ||
       compareStrings(first.id, second.id)
   )
   cellSummaries.sort((first, second) =>
-    compareStrings(first.gymCellId, second.gymCellId)
+    compareStrings(first.dungeonCellId, second.dungeonCellId)
   )
 
   return {
-    gyms,
+    dungeons,
     eligiblePoiCount: representativesByPoiCell.size,
-    l14CellCount: poisByGymCell.size,
+    l14CellCount: poisByDungeonCell.size,
     cellSummaries
   }
 }

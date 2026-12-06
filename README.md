@@ -34,14 +34,14 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 ## Pesquisa de referência
 
 - [Sistema de mapa e spawns do Pokémon GO](docs/research/pokemon-go-spawn-system.md) — pesquisa técnica sobre distribuição, biomas, pools, eventos, alcance e nests.
-- [Posicionamento de ginásios no Pokémon GO](docs/research/pokemon-go-gym-placement.md) — referência S2 e regra adotada para gerar o dataset local de ginásios.
+- [Posicionamento de ginásios no Pokémon GO](docs/research/pokemon-go-dungeon-placement.md) — referência S2 e regra adotada para gerar o dataset local de ginásios.
 - [Níveis dos Pokémon e cálculo de CP no Pokémon GO](docs/research/pokemon-go-levels-and-cp.md) — progressão do Treinador, nível individual, CPM, fórmula de CP, IVs e possíveis referências para a progressão de Digimons.
 
 ## Dados locais
 
 - `npm run import:pois` importa e atualiza o catálogo local de pontos de interesse.
-- `npm run generate:gyms` gera `public/data/gyms.geojson` a partir dos POIs e precisa ser executado após uma nova importação.
-- `npm run test:gyms` valida os limites e a seleção determinística das âncoras.
+- `npm run generate:dungeons` gera `public/data/dungeons.geojson` a partir dos POIs e precisa ser executado após uma nova importação.
+- `npm run test:dungeons` valida os limites e a seleção determinística das âncoras.
 
 ## O que existe nesta primeira versão
 

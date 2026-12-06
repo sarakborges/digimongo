@@ -1,5 +1,5 @@
 import { S2_LEVELS, getS2CellTokens } from './lib/get-s2-cell-tokens.mjs'
-import { selectGymPois } from './lib/select-gym-pois.mjs'
+import { selectDungeonPois } from './lib/select-dungeon-pois.mjs'
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 
@@ -8,7 +8,7 @@ const DISTRIBUTION_VERSION = 1
 function parseArguments(argumentsList) {
   const options = {
     input: resolve('public/data/pois.geojson'),
-    output: resolve('public/data/gyms.geojson'),
+    output: resolve('public/data/dungeons.geojson'),
     help: false
   }
 
@@ -47,7 +47,9 @@ function parseArguments(argumentsList) {
   }
 
   if (options.input === options.output) {
-    throw new Error('The gym output must not overwrite the POI input dataset.')
+    throw new Error(
+      'The dungeon output must not overwrite the POI input dataset.'
+    )
   }
 
   return options
@@ -99,22 +101,22 @@ function toPoiRecord(feature) {
   }
 }
 
-function createGymFeature(poi) {
+function createDungeonFeature(poi) {
   const properties = poi.feature.properties ?? {}
-  const gymId = 'gym:' + poi.id
+  const dungeonId = 'dungeon:' + poi.id
   const coordinates = [poi.longitude, poi.latitude]
 
   return {
     type: 'Feature',
-    id: gymId,
+    id: dungeonId,
     properties: {
-      gymId,
+      dungeonId,
       poiId: poi.id,
       poiName: properties.name ?? poi.id,
       poiCategory: properties.category ?? null,
       poiCategoryValue: properties.categoryValue ?? null,
       poiCellId: poi.poiCellId,
-      gymCellId: poi.gymCellId,
+      dungeonCellId: poi.dungeonCellId,
       distributionVersion: DISTRIBUTION_VERSION,
       ...(properties.imageUrl ? { imageUrl: properties.imageUrl } : {})
     },
@@ -154,7 +156,7 @@ async function writeJsonAtomically(path, value) {
   }
 }
 
-async function generateGyms(options) {
+async function generateDungeons(options) {
   const source = JSON.parse(await readFile(options.input, 'utf8'))
 
   if (source.type !== 'FeatureCollection' || !Array.isArray(source.features)) {
@@ -165,12 +167,12 @@ async function generateGyms(options) {
     const poi = toPoiRecord(feature)
     return poi ? [poi] : []
   })
-  const distribution = selectGymPois(pois)
-  const features = distribution.gyms.map(createGymFeature)
+  const distribution = selectDungeonPois(pois)
+  const features = distribution.dungeons.map(createDungeonFeature)
 
   const collection = {
     type: 'FeatureCollection',
-    name: 'Digimon GO gyms',
+    name: 'Digimon GO dungeons',
     source: 'Digimon GO POI distribution',
     license: source.license ?? 'ODbL',
     attribution: source.attribution ?? '© OpenStreetMap contributors',
@@ -184,12 +186,12 @@ async function generateGyms(options) {
       sourceNote: source.metadata?.note ?? null,
       s2Levels: {
         poiEligibility: S2_LEVELS.poi,
-        gymDistribution: S2_LEVELS.gym
+        dungeonDistribution: S2_LEVELS.dungeon
       },
-      gymThresholds: [
-        { minimumPois: 2, gyms: 1 },
-        { minimumPois: 6, gyms: 2 },
-        { minimumPois: 20, gyms: 3 }
+      dungeonThresholds: [
+        { minimumPois: 2, dungeons: 1 },
+        { minimumPois: 6, dungeons: 2 },
+        { minimumPois: 20, dungeons: 3 }
       ],
       selectionStrategy: 'stable-fnv1a-hash',
       inputPoiCount: source.features.length,
@@ -197,11 +199,11 @@ async function generateGyms(options) {
       invalidPoiCount: source.features.length - pois.length,
       eligiblePoiCellCount: distribution.eligiblePoiCount,
       eligibleL14CellCount: distribution.l14CellCount,
-      l14CellsWithGyms: distribution.cellSummaries.filter(
-        ({ gymCount }) => gymCount > 0
+      l14CellsWithDungeons: distribution.cellSummaries.filter(
+        ({ dungeonCount }) => dungeonCount > 0
       ).length,
-      gymCount: features.length,
-      gymCellsByPoiCount: summarizeCellCounts(distribution.cellSummaries)
+      dungeonCount: features.length,
+      dungeonCellsByPoiCount: summarizeCellCounts(distribution.cellSummaries)
     },
     features
   }
@@ -211,7 +213,7 @@ async function generateGyms(options) {
   process.stdout.write(
     'Generated ' +
       features.length.toLocaleString('en-US') +
-      ' gyms from ' +
+      ' dungeons from ' +
       pois.length.toLocaleString('en-US') +
       ' valid POIs.\n'
   )
@@ -230,15 +232,16 @@ async function main() {
 
   if (options.help) {
     process.stdout.write(
-      'Generate a deterministic gym dataset from the local POI GeoJSON.\n\n' +
-        'npm run generate:gyms\n' +
-        'npm run generate:gyms -- --input public/data/pois.geojson ' +
-        '--output public/data/gyms.geojson\n'
+      'Generate a deterministic dungeon dataset ' +
+        'from the local POI GeoJSON.\n\n' +
+        'npm run generate:dungeons\n' +
+        'npm run generate:dungeons -- --input public/data/pois.geojson ' +
+        '--output public/data/dungeons.geojson\n'
     )
     return
   }
 
-  await generateGyms(options)
+  await generateDungeons(options)
 }
 
 main().catch((error) => {
