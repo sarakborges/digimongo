@@ -3,6 +3,7 @@ import type {
   DigimonAttackSelection
 } from './DigimonAttack.type'
 import type { DigimonAttribute } from './DigimonAttribute.type'
+import type { DigimonDescriptionKey } from './DigimonDescriptionKey.type'
 
 export type DigimonMovementPattern =
   | 'stationary'
@@ -31,7 +32,12 @@ export type DigimonCaptureSettings = {
 }
 
 export type DigimonStage =
-  'Fresh' | 'In-Training' | 'Rookie' | 'Champion' | 'Ultimate' | 'Mega'
+  | 'Fresh'
+  | 'In-Training'
+  | 'Rookie'
+  | 'Champion'
+  | 'Ultimate'
+  | 'Mega'
 
 export type DigimonBaseStats = {
   attack: number
@@ -49,6 +55,8 @@ export type DigimonSpecies = {
   fields: string[]
   attacks: DigimonAttack[]
   baseStats: DigimonBaseStats
+  descriptionKey: DigimonDescriptionKey
+  referenceUrl: string
   capture: DigimonCaptureSettings
 }
 

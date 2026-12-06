@@ -1,0 +1,42 @@
+import { createInTrainingSpecies } from '../../Helpers/Digimon/createInTrainingSpecies.helper'
+
+export const DORIMON_SPECIES = createInTrainingSpecies({
+  id: 'dorimon',
+  name: 'Dorimon',
+  japaneseName: 'ドリモン',
+  fields: ["Nature Spirits"],
+  descriptionKey: 'DIGIMON_DESCRIPTION_DORIMON',
+  referenceUrl: 'https://wikimon.net/Dorimon',
+  image: '/digimons/dorimon.webp',
+  attacks: [
+    {
+      id: 'charge',
+      name: 'Charge',
+      type: 'fast',
+      element: 'Null',
+      damage: 5,
+      cooldown: 1.5
+    },
+    {
+      id: 'san-no-awa',
+      name: 'San no Awa',
+      type: 'fast',
+      element: 'Water',
+      damage: 7,
+      cooldown: 2
+    },
+    {
+      id: 'metal-drop',
+      name: 'Metal Drop',
+      type: 'charged',
+      element: 'Steel',
+      damage: 60,
+      cooldown: 12
+    }
+  ],
+  baseStats: {
+    attack: 80,
+    defense: 50,
+    stamina: 70
+  }
+})
