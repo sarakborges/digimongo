@@ -51,13 +51,21 @@ out center tags;`
       const response = await fetch(OVERPASS_URL, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+          'Accept': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+          'User-Agent':
+            'Digimongo-POI-Importer/1.0 (+https://github.com/sarakborges/digimongo)'
         },
         body: new URLSearchParams({ data: query })
       })
 
       if (!response.ok) {
-        throw new Error(`Overpass returned HTTP ${response.status}`)
+        const details = (await response.text()).slice(0, 300)
+        const error = new Error(
+          `Overpass returned HTTP ${response.status}${details ? `: ${details}` : ''}`
+        )
+        error.status = response.status
+        throw error
       }
 
       const result = await response.json()
@@ -66,11 +74,21 @@ out center tags;`
         timestamp: result.osm3s?.timestamp_osm_base ?? null
       }
     } catch (error) {
-      if (attempt === 4) {
+      if (attempt === 4 || error.status === 406) {
+        if (error.status === 406) {
+          error.message +=
+            '\\nOverpass recusou a identificação do cliente. O script já envia um User-Agent próprio; não continue repetindo a execução. Aguarde ou solicite orientação aos operadores do servidor.'
+        }
+
         throw error
       }
 
-      await sleep(REQUEST_DELAY_MS * attempt * 2)
+      if (error.status === 429) {
+        process.stderr.write('Overpass limitou as requisições. Aguardando 30 segundos...\\n')
+        await sleep(30_000)
+      } else {
+        await sleep(REQUEST_DELAY_MS * attempt * 2)
+      }
     }
   }
 
