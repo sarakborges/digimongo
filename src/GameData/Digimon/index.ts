@@ -1,5 +1,4 @@
 import type { DigimonSpecies } from '../../Types'
-
 import { BUDMON_SPECIES } from './Budmon.digimon'
 import { CHIBIMON_SPECIES } from './Chibimon.digimon'
 import { CHOCOMON_SPECIES } from './Chocomon.digimon'
