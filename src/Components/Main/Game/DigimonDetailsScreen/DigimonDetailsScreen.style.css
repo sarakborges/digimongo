@@ -408,17 +408,15 @@
 }
 
 .digimon-details-screen-appraisal-star-active {
-  color: var(--palette-yellow);
+  color: var(--palette-white);
   filter: drop-shadow(
-    0 0 4px color-mix(in srgb, var(--palette-yellow) 42%, transparent)
+    0 0 4px color-mix(in srgb, var(--palette-white) 42%, transparent)
   );
 }
 
 .digimon-details-screen-appraisal-star-inactive {
-  color: var(--palette-navy);
-  filter: drop-shadow(
-    0 0 1px color-mix(in srgb, var(--palette-white) 18%, transparent)
-  );
+  color: color-mix(in srgb, var(--palette-white) 28%, transparent);
+  filter: none;
 }
 
 .digimon-details-screen-iv-list {
