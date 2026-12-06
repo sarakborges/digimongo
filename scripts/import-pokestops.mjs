@@ -270,10 +270,9 @@ function getCommonsImageUrl(value) {
 
 function getPhotoUrl(tags) {
   const imageTag = typeof tags.image === 'string' ? tags.image.trim() : ''
-  const commonsImageUrl = getCommonsImageUrl(imageTag)
 
-  if (commonsImageUrl) {
-    return commonsImageUrl
+  if (/^(?:File|Image):/i.test(imageTag)) {
+    return getCommonsImageUrl(imageTag)
   }
 
   if (/^https?:\/\//i.test(imageTag)) {
