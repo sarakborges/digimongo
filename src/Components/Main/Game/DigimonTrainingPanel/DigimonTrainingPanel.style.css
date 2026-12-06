@@ -57,8 +57,9 @@
 .digimon-training-panel-cp {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
 }
 
 .digimon-training-panel-cp > span {
