@@ -221,7 +221,7 @@ A tela **PREPARING YOUR WORLD** é a etapa imediatamente posterior à existênci
 ## 8. Estados e transições
 
 | Estado              | Condição de entrada               | Próxima ação                                                   |
-|-----------------------|------------------------------------|-----------------------------------------------------------------|
+| ------------------- | --------------------------------- | --------------------------------------------------------------- |
 | `BOOT`              | Abertura do jogo                  | Verificar `digimongo_profile`.                                 |
 | `WELCOME`           | Perfil ausente ou inválido        | **CREATE NEW ACCOUNT** leva a `DIALOG`.                        |
 | `DIALOG`            | Jogador iniciou criação de perfil | **CONTINUE** abre `NAME_MODAL`.                                |
