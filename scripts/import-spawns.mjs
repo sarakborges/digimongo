@@ -104,8 +104,10 @@ async function requestJson(url, options, label) {
 
       const wait = Math.min(2000 * 2 ** (attempt - 1), 10000)
       process.stderr.write(
-        label + ': falha de conexão; nova tentativa em ' +
-          Math.ceil(wait / 1000) + 's.\n'
+        label +
+          ': falha de conexão; nova tentativa em ' +
+          Math.ceil(wait / 1000) +
+          's.\n'
       )
       await delay(wait)
       continue
@@ -144,13 +146,16 @@ async function requestJson(url, options, label) {
       if (attempt === 3) throw error
 
       const retryAfter = Number(response.headers.get('retry-after'))
-      const wait = Number.isFinite(retryAfter) && retryAfter > 0
-        ? retryAfter * 1000
-        : Math.min(15000 * attempt, 60000)
+      const wait =
+        Number.isFinite(retryAfter) && retryAfter > 0
+          ? retryAfter * 1000
+          : Math.min(15000 * attempt, 60000)
 
       process.stderr.write(
-        label + ': limite de consultas (429); aguardando ' +
-          Math.ceil(wait / 1000) + 's.\n'
+        label +
+          ': limite de consultas (429); aguardando ' +
+          Math.ceil(wait / 1000) +
+          's.\n'
       )
       await delay(wait)
       continue
@@ -162,8 +167,14 @@ async function requestJson(url, options, label) {
 
     const wait = 2000 * attempt
     process.stderr.write(
-      label + ': HTTP ' + status + '; tentativa ' + (attempt + 1) +
-        ' em ' + Math.ceil(wait / 1000) + 's.\n'
+      label +
+        ': HTTP ' +
+        status +
+        '; tentativa ' +
+        (attempt + 1) +
+        ' em ' +
+        Math.ceil(wait / 1000) +
+        's.\n'
     )
     await delay(wait)
   }
@@ -363,7 +374,11 @@ async function downloadTile(tile) {
         'Tile ' + tile.id + ': ' + url + ' falhou (' + error.message + ').\n'
       )
 
-      if (error.status !== undefined && ![500, 502, 503, 504].includes(error.status)) break
+      if (
+        error.status !== undefined &&
+        ![500, 502, 503, 504].includes(error.status)
+      )
+        break
     }
   }
 
@@ -377,9 +392,11 @@ async function downloadTile(tile) {
   if (!canSplit) {
     if (capacityError) {
       throw new Error(
-        'Tile ' + tile.id +
+        'Tile ' +
+          tile.id +
           ' continua falhando após subdivisão até aproximadamente 1 km. ' +
-          'Última resposta: ' + capacityError.message
+          'Última resposta: ' +
+          capacityError.message
       )
     }
 
@@ -388,8 +405,12 @@ async function downloadTile(tile) {
 
   const children = splitTile(tile)
   process.stdout.write(
-    'Tile ' + tile.id + ': Overpass indisponível ou consulta muito pesada; ' +
-      'dividindo em 4 áreas menores (nível ' + (tile.depth + 1) + ').\n'
+    'Tile ' +
+      tile.id +
+      ': Overpass indisponível ou consulta muito pesada; ' +
+      'dividindo em 4 áreas menores (nível ' +
+      (tile.depth + 1) +
+      ').\n'
   )
 
   const elements = new Map()
