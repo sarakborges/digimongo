@@ -148,6 +148,8 @@ A infraestrutura ainda não obtém clima, habitat ou eventos automaticamente. Es
 
 Modificadores também podem declarar elegibilidade ou exclusão. Uma espécie fora do catálogo selvagem não pode voltar ao pool apenas porque recebeu um multiplicador positivo.
 
+Os helpers rejeitam IDs duplicados/vazios, pesos negativos ou não finitos, versões inválidas, entradas repetidas da mesma espécie e condições de evento duplicadas. Isso evita que entradas excluídas ou com peso zero escondam duplicidades no pool.
+
 A política de fallback quando nenhum candidato permanece elegível deve ser explícita: usar o pool base sem os modificadores não obrigatórios ou não gerar uma instância e registrar o motivo. Não realizar sorteio sobre uma lista vazia nem escolher silenciosamente uma espécie arbitrária.
 
 ### 4.2 Separação entre frequência e composição
@@ -303,8 +305,9 @@ A implementação atual não possui backend de spawn. Não apresentar dados simu
 - Seleção ponderada de espécies e aplicação de modificadores em helpers puros.
 - Resolver de espécies com fonte aleatória injetável.
 - Cálculo determinístico de janelas de ciclo a partir do intervalo e offset do ponto.
-- Correspondência de modificadores com o contexto de spawn.
+- Correspondência e validação de modificadores contra o contexto de spawn.
 - Criação determinística de instâncias naturais, com versões do perfil, pool e modificadores e snapshot do contexto.
+- Serialização estruturada dos dados usados na seed e ID codificado para evitar colisões por separadores.
 - Gerador de teste separado dos helpers geográficos; ele usa `TEST_DIGIMON_SPAWN_POOL` e o resolver, mas o pool contém somente Dorimon.
 
 ### Limitações ainda existentes
