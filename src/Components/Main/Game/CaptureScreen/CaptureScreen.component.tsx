@@ -185,11 +185,11 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
         <Button
           type="button"
           className="game-control-button capture-screen-abandon-button"
-        aria-label={getTexts('GAME_CAPTURE_ABANDON_LABEL')}
-        title={getTexts('GAME_CAPTURE_ABANDON_TITLE')}
-        onClick={onExit}
-      >
-        <FaPersonRunning aria-hidden="true" />
+          aria-label={getTexts('GAME_CAPTURE_ABANDON_LABEL')}
+          title={getTexts('GAME_CAPTURE_ABANDON_TITLE')}
+          onClick={onExit}
+        >
+          <FaPersonRunning aria-hidden="true" />
         </Button>
       )}
 
