@@ -317,6 +317,36 @@ export const TOKOMON_SPECIES = createInTrainingSpecies({
   }
 })
 
+export const NYAROMON_SPECIES = createInTrainingSpecies({
+  id: 'nyaromon',
+  name: 'Nyaromon',
+  japaneseName: 'ニャロモン',
+  fields: ['Virus Busters'],
+  attacks: [
+    {
+      id: 'awa',
+      name: 'Awa',
+      type: 'fast',
+      element: 'Water',
+      damage: 5,
+      cooldown: 1.8
+    },
+    {
+      id: 'fox-tail',
+      name: 'Fox Tail',
+      type: 'charged',
+      element: 'Null',
+      damage: 34,
+      cooldown: 8
+    }
+  ],
+  baseStats: {
+    attack: 64,
+    defense: 48,
+    stamina: 64
+  }
+})
+
 export const DIGIMON_SPECIES: Record<string, DigimonSpecies> = {
   [DORIMON_SPECIES.id]: DORIMON_SPECIES,
   [KOROMON_SPECIES.id]: KOROMON_SPECIES,
@@ -325,5 +355,6 @@ export const DIGIMON_SPECIES: Record<string, DigimonSpecies> = {
   [MOCHIMON_SPECIES.id]: MOCHIMON_SPECIES,
   [TANEMON_SPECIES.id]: TANEMON_SPECIES,
   [PUKAMON_SPECIES.id]: PUKAMON_SPECIES,
-  [TOKOMON_SPECIES.id]: TOKOMON_SPECIES
+  [TOKOMON_SPECIES.id]: TOKOMON_SPECIES,
+  [NYAROMON_SPECIES.id]: NYAROMON_SPECIES
 }
