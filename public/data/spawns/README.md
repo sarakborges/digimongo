@@ -47,4 +47,4 @@ Polígonos ambientais são exportados para `habitats.geojson`; água é excluíd
 - `pools.json`: espécies elegíveis e pesos relativos.
 - `modifiers.json`: modificadores contextuais.
 
-O perfil inicial usa uma janela de 30 minutos em ciclos de 60 minutos. O pool natural contém oito espécies In-Training com pesos iguais: Dorimon, Koromon, Tunomon, Pyocomon, Mochimon, Tanemon, Pukamon, Tokomon e Nyaromon. Os parâmetros de combate são decisões de balanceamento do Digimon GO, não regras internas do Pokémon GO.
+O perfil inicial usa uma janela de 30 minutos em ciclos de 60 minutos. Os pools natural e de migração de nests contêm nove espécies In-Training com pesos iguais: Dorimon, Koromon, Tunomon, Pyocomon, Mochimon, Tanemon, Pukamon, Tokomon e Nyaromon. Os parâmetros de combate são decisões de balanceamento do Digimon GO, não regras internas do Pokémon GO.
