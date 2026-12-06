@@ -1,6 +1,6 @@
 # Generated geographic data
 public/data/pokestops.geojson
-public/data/gyms.geojson
+public/data/dungeons.geojson
 public/data/pois.geojson
 public/data/spawns/*.geojson
 

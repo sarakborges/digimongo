@@ -7,15 +7,15 @@ test('resolves known coordinates to their S2 L17 and L14 cells', () => {
   const cells = getS2CellTokens(-89.00046010687345, -179.03095339620606)
 
   assert.equal(cells.poiCellId, 'a555f6150c')
-  assert.equal(cells.gymCellId, 'a555f615')
+  assert.equal(cells.dungeonCellId, 'a555f615')
 })
 
-test('keeps the gym cell as the L14 parent of the POI cell', () => {
+test('keeps the dungeon cell as the L14 parent of the POI cell', () => {
   const cells = getS2CellTokens(-89.00046010687345, -179.03095339620606)
   const poiCell = S2CellId.fromToken(cells.poiCellId)
 
   assert.equal(poiCell.level(), S2_LEVELS.poi)
-  assert.equal(poiCell.parentL(S2_LEVELS.gym).toToken(), cells.gymCellId)
+  assert.equal(poiCell.parentL(S2_LEVELS.dungeon).toToken(), cells.dungeonCellId)
 })
 
 test('rejects invalid latitude and longitude values', () => {

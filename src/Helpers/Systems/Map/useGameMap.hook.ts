@@ -78,13 +78,13 @@ function normalizePointTags(value: unknown): Record<string, string> {
   )
 }
 
-type PointOfInterestFeatureCollection = Extract<
+type MapPointFeatureCollection = Extract<
   Awaited<ReturnType<GeoJSONSource['getData']>>,
   { type: 'FeatureCollection' }
 >
 
-type IndexedPointOfInterest = {
-  feature: PointOfInterestFeatureCollection['features'][number]
+type IndexedMapPoint = {
+  feature: MapPointFeatureCollection['features'][number]
   latitude: number
   longitude: number
 }
@@ -260,9 +260,8 @@ export function useGameMap({
     let pointsOfInterestSourceListener:
       | ((event: { sourceId?: string }) => void)
       | null = null
-    let pointOfInterestCollection: PointOfInterestFeatureCollection | null =
-      null
-    let indexedPointOfInterests: IndexedPointOfInterest[] = []
+    let pointOfInterestCollection: MapPointFeatureCollection | null = null
+    let indexedPointOfInterests: IndexedMapPoint[] = []
     let lastPointOfInterestPosition: Coordinates | null = null
     let lastVisiblePointOfInterestIds: string | null = null
     let pointsOfInterestLoadStarted = false
@@ -454,6 +453,12 @@ export function useGameMap({
         promoteId: 'id'
       })
 
+      map.addSource('dungeons', {
+        type: 'geojson',
+        data: '/data/dungeons.geojson',
+        promoteId: 'dungeonId'
+      })
+
       pointsOfInterestSourceListener = (event) => {
         if (
           mapDisposed ||
@@ -571,6 +576,30 @@ export function useGameMap({
         paint: {
           'circle-radius': 7,
           'circle-color': poiColor
+        }
+      })
+
+      const dungeonColor = resolveColorToken('--palette-cyan')
+
+      map.addLayer({
+        id: 'dungeon-glow',
+        type: 'circle',
+        source: 'dungeons',
+        paint: {
+          'circle-radius': 13,
+          'circle-color': dungeonColor,
+          'circle-opacity': 0.24,
+          'circle-blur': 0.7
+        }
+      })
+
+      map.addLayer({
+        id: 'dungeon-marker',
+        type: 'circle',
+        source: 'dungeons',
+        paint: {
+          'circle-radius': 7,
+          'circle-color': dungeonColor
         }
       })
 
@@ -720,13 +749,22 @@ export function useGameMap({
           map.queryRenderedFeatures(event.point, {
             layers: ['poi-marker']
           }).length > 0
+        const dungeonHit =
+          map.queryRenderedFeatures(event.point, {
+            layers: ['dungeon-marker']
+          }).length > 0
 
         map.getCanvas().style.cursor =
-          markerHit || pointOfInterestHit ? 'pointer' : ''
+          markerHit || pointOfInterestHit || dungeonHit ? 'pointer' : ''
       })
 
       map.on('click', 'poi-marker', (event) => {
-        if (suppressNextTokenClick) {
+        if (
+          suppressNextTokenClick ||
+          map.queryRenderedFeatures(event.point, {
+            layers: ['dungeon-marker']
+          }).length > 0
+        ) {
           return
         }
 
@@ -770,6 +808,90 @@ export function useGameMap({
           latitude,
           longitude,
           tags: normalizePointTags(properties.tags)
+        })
+      })
+
+      map.on('click', 'dungeon-marker', async (event) => {
+        if (suppressNextTokenClick) {
+          return
+        }
+
+        const feature = event.features?.find(
+          (item) => item.geometry.type === 'Point'
+        )
+
+        if (!feature || feature.geometry.type !== 'Point') {
+          return
+        }
+
+        const dungeonProperties = feature.properties ?? {}
+        const poiId = String(dungeonProperties.poiId ?? '')
+
+        if (!poiId) {
+          return
+        }
+
+        let poiCollection = pointOfInterestCollection
+
+        if (!poiCollection) {
+          const source = map.getSource('pois') as GeoJSONSource | undefined
+
+          if (source) {
+            const sourceData = await source.getData()
+
+            if (sourceData.type === 'FeatureCollection') {
+              poiCollection = sourceData
+              pointOfInterestCollection = sourceData
+            }
+          }
+        }
+
+        if (mapDisposed) {
+          return
+        }
+
+        const poiFeature = poiCollection?.features.find(
+          (item) => String(item.properties?.id ?? item.id ?? '') === poiId
+        )
+        const poiProperties = poiFeature?.properties ?? {}
+        const poiCoordinates =
+          normalizePointCoordinates(poiProperties.originalCoordinates) ??
+          (poiFeature?.geometry?.type === 'Point'
+            ? normalizePointCoordinates(poiFeature.geometry.coordinates)
+            : null) ??
+          normalizePointCoordinates(feature.geometry.coordinates)
+
+        if (!poiCoordinates) {
+          return
+        }
+
+        const imageUrl =
+          typeof poiProperties.imageUrl === 'string' && poiProperties.imageUrl
+            ? poiProperties.imageUrl
+            : typeof dungeonProperties.imageUrl === 'string' &&
+                dungeonProperties.imageUrl
+              ? dungeonProperties.imageUrl
+              : undefined
+
+        onPointOfInterestSelectRef.current({
+          id: String(poiProperties.id ?? poiId),
+          name: String(
+            poiProperties.name ?? dungeonProperties.poiName ?? 'Unnamed POI'
+          ),
+          category: String(
+            poiProperties.category ?? dungeonProperties.poiCategory ?? 'other'
+          ),
+          categoryValue: String(
+            poiProperties.categoryValue ??
+              dungeonProperties.poiCategoryValue ??
+              'point'
+          ),
+          available: poiProperties.available === true,
+          osmUrl: String(poiProperties.osmUrl ?? ''),
+          ...(imageUrl ? { imageUrl } : {}),
+          latitude: poiCoordinates[1],
+          longitude: poiCoordinates[0],
+          tags: normalizePointTags(poiProperties.tags)
         })
       })
 
@@ -830,7 +952,7 @@ export function useGameMap({
 
           if (
             map.queryRenderedFeatures(event.point, {
-              layers: ['poi-marker']
+              layers: ['poi-marker', 'dungeon-marker']
             }).length > 0
           ) {
             return

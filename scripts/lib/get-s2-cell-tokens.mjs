@@ -2,7 +2,7 @@ import { S2CellId, S2LatLng } from 'nodes2ts'
 
 export const S2_LEVELS = {
   poi: 17,
-  gym: 14
+  dungeon: 14
 }
 
 export function getS2CellTokens(latitude, longitude) {
@@ -23,6 +23,6 @@ export function getS2CellTokens(latitude, longitude) {
 
   return {
     poiCellId: leafCell.parentL(S2_LEVELS.poi).toToken(),
-    gymCellId: leafCell.parentL(S2_LEVELS.gym).toToken()
+    dungeonCellId: leafCell.parentL(S2_LEVELS.dungeon).toToken()
   }
 }
