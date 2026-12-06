@@ -1,6 +1,6 @@
 # Worldwide POI dataset
 
-The map consumes `/data/pokestops.geojson` locally. It does not query an OSM service at runtime.
+The map consumes `/data/pois.geojson` locally. It does not query an OSM service at runtime.
 
 ## Source and coverage
 
@@ -23,24 +23,24 @@ PBF processing is handled by `@tilemaker-rs/node`, installed locally with the pr
 
 ```bash
 # Import every pending worldwide region, in sequence
-npm run import:pokestops
+npm run import:pois
 
 # List available regions
-npm run import:pokestops:list
+npm run import:pois:list
 
 # Process only one batch of regions, then stop
-npm run import:pokestops -- --max-regions 1
+npm run import:pois -- --max-regions 1
 
 # Process a region and all its descendant extracts
-npm run import:pokestops -- --region south-america
+npm run import:pois -- --region south-america
 
 # Refresh the Geofabrik catalogue
-npm run import:pokestops -- --refresh-index
+npm run import:pois -- --refresh-index
 ```
 
 ## Progress and deduplication
 
-The importer stores its catalogue, progress and per-region results under `.cache/pokestops-import/`.
+The importer stores its catalogue, progress and per-region results under `.cache/pois-import/`.
 
 - Completed region IDs are persisted in `state.json` and removed from the pending queue.
 - A region is marked complete only after its extracted GeoJSON has been written.
@@ -49,4 +49,4 @@ The importer stores its catalogue, progress and per-region results under `.cache
 - OSM object IDs (`node/id`, `way/id`, `relation/id`) are the global deduplication key. Overlapping objects at regional boundaries are written once to the consolidated GeoJSON.
 - Temporary PBF files are deleted after a region is processed. The compact per-region GeoJSON files remain in the cache so the consolidated file can be rebuilt without downloading the PBFs again.
 
-The importer rebuilds `public/data/pokestops.geojson` after each execution/batch, using the cached regional files. Imported points start as available; gameplay cooldown state remains separate from this source dataset.
+The importer rebuilds `public/data/pois.geojson` after each execution/batch, using the cached regional files. Imported points start as available; gameplay cooldown state remains separate from this source dataset.

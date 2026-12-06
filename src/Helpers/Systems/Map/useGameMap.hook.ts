@@ -311,7 +311,7 @@ export function useGameMap({
 
       lastVisiblePointOfInterestIds = visiblePointOfInterestIds
 
-      const source = map.getSource('pokestops') as GeoJSONSource | undefined
+      const source = map.getSource('pois') as GeoJSONSource | undefined
 
       if (!source) {
         return Promise.resolve()
@@ -448,9 +448,9 @@ export function useGameMap({
         data: createPointCollection([])
       })
 
-      map.addSource('pokestops', {
+      map.addSource('pois', {
         type: 'geojson',
-        data: '/data/pokestops.geojson',
+        data: '/data/pois.geojson',
         promoteId: 'id'
       })
 
@@ -458,8 +458,8 @@ export function useGameMap({
         if (
           mapDisposed ||
           pointsOfInterestLoadStarted ||
-          event.sourceId !== 'pokestops' ||
-          !map.isSourceLoaded('pokestops')
+          event.sourceId !== 'pois' ||
+          !map.isSourceLoaded('pois')
         ) {
           return
         }
@@ -470,7 +470,7 @@ export function useGameMap({
 
         const loadNearbyPointsOfInterest = async () => {
           try {
-            const source = map.getSource('pokestops') as
+            const source = map.getSource('pois') as
               | GeoJSONSource
               | undefined
 
@@ -525,7 +525,7 @@ export function useGameMap({
             console.error('Could not load nearby POIs.', error)
 
             if (!mapDisposed) {
-              for (const layerId of ['pokestop-glow', 'pokestop-marker']) {
+              for (const layerId of ['poi-glow', 'poi-marker']) {
                 if (map.getLayer(layerId)) {
                   map.setLayoutProperty(layerId, 'visibility', 'none')
                 }
@@ -540,37 +540,37 @@ export function useGameMap({
       }
       map.on('sourcedata', pointsOfInterestSourceListener)
 
-      const pokestopAvailable: ExpressionSpecification = [
+      const poiAvailable: ExpressionSpecification = [
         'boolean',
         ['feature-state', 'available'],
         ['get', 'available']
       ]
-      const pokestopColor: ExpressionSpecification = [
+      const poiColor: ExpressionSpecification = [
         'case',
-        ['==', pokestopAvailable, true],
+        ['==', poiAvailable, true],
         resolveColorToken('--palette-yellow'),
         resolveColorToken('--palette-red')
       ]
 
       map.addLayer({
-        id: 'pokestop-glow',
+        id: 'poi-glow',
         type: 'circle',
-        source: 'pokestops',
+        source: 'pois',
         paint: {
           'circle-radius': 13,
-          'circle-color': pokestopColor,
+          'circle-color': poiColor,
           'circle-opacity': 0.24,
           'circle-blur': 0.7
         }
       })
 
       map.addLayer({
-        id: 'pokestop-marker',
+        id: 'poi-marker',
         type: 'circle',
-        source: 'pokestops',
+        source: 'pois',
         paint: {
           'circle-radius': 7,
-          'circle-color': pokestopColor
+          'circle-color': poiColor
         }
       })
 
@@ -718,14 +718,14 @@ export function useGameMap({
         const pointOfInterestHit =
           isInsideSpawnRadius &&
           map.queryRenderedFeatures(event.point, {
-            layers: ['pokestop-marker']
+            layers: ['poi-marker']
           }).length > 0
 
         map.getCanvas().style.cursor =
           markerHit || pointOfInterestHit ? 'pointer' : ''
       })
 
-      map.on('click', 'pokestop-marker', (event) => {
+      map.on('click', 'poi-marker', (event) => {
         if (suppressNextTokenClick) {
           return
         }
@@ -830,7 +830,7 @@ export function useGameMap({
 
           if (
             map.queryRenderedFeatures(event.point, {
-              layers: ['pokestop-marker']
+              layers: ['poi-marker']
             }).length > 0
           ) {
             return

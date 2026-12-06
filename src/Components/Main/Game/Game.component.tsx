@@ -164,7 +164,7 @@ export function Game() {
           const isAvailable = cooldownUntil <= now
 
           map.setFeatureState(
-            { source: 'pokestops', id: pointId },
+            { source: 'pois', id: pointId },
             { available: isAvailable }
           )
 
@@ -192,8 +192,8 @@ export function Game() {
 
     const handleSourceData = (event: { sourceId?: string }) => {
       if (
-        event.sourceId === 'pokestops' &&
-        map.isSourceLoaded('pokestops')
+        event.sourceId === 'pois' &&
+        map.isSourceLoaded('pois')
       ) {
         applyCooldowns()
       }
@@ -201,7 +201,7 @@ export function Game() {
 
     map.on('sourcedata', handleSourceData)
 
-    if (map.isSourceLoaded('pokestops')) {
+    if (map.isSourceLoaded('pois')) {
       applyCooldowns()
     }
 

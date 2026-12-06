@@ -58,8 +58,8 @@ As fontes abaixo são comunitárias. A fonte mais antiga é útil para a descri�
 
 O Digimon GO já possui uma base de POIs importada do OpenStreetMap:
 
-- O importador é `scripts/import-pokestops.mjs`.
-- A saída consolidada é `public/data/pokestops.geojson`.
+- O importador é `scripts/import-pois.mjs`.
+- A saída consolidada é `public/data/pois.geojson`.
 - O importador percorre regiões do catálogo Geofabrik e grava POIs como features GeoJSON.
 - Cada feature possui um identificador derivado do objeto OSM (`node/...`, `way/...` ou `relation/...`), nome, categorias, coordenadas e URL do objeto de origem; imagem é opcional.
 - Os POIs já servem como localizações estáveis no mapa e não devem ser recriados ou reposicionados pelo sistema de ginásios.
@@ -86,12 +86,23 @@ A seleção do POI que recebe o papel de ginásio precisa ser uma regra própria
 - **Mapa:** renderiza o papel de ginásio usando a localização do POI associado. Não calcula células ou escolhe candidatos durante o render.
 - **Gameplay de ginásio:** batalhas, desafios, recompensas, equipes e cooldowns são assuntos separados. Esta pesquisa define somente a distribuição geográfica.
 
-### Decisões ainda necessárias antes da implementação
+### Estrutura adotada para o Digimon GO
 
-- **Escopo da regra L17:** decidir se o Digimon GO também limitará todos os POIs exibidos a um por célula L17, como no Pokémon GO, ou se aplicará essa unicidade apenas à seleção e à contagem dos candidatos a ginásio. Aplicar a regra a todos os POIs altera a densidade atual dos locais disponíveis no mapa.
-- **Critério de escolha:** definir a prioridade determinística entre POIs da mesma célula L17 e entre POIs candidatos a ginásio na mesma L14.
+O Digimon GO adotará a mesma hierarquia geográfica como base para distribuir seus ginásios:
+
+- **S2 L17:** cada célula contribui com no máximo um POI elegível para a contagem de ginásios. Quando houver vários POIs importados na mesma célula, o gerador selecionará um representante estável.
+- **S2 L14:** reúne 64 células L17 e define a quantidade máxima de ginásios pela contagem de POIs elegíveis: 0 para 0–1, 1 para 2–5, 2 para 6–19 e 3 a partir de 20.
+- **Localização:** cada ginásio será associado a um POI real da própria célula L14. A coordenada da âncora não será substituída pelo centro da célula.
+- **Dados:** a importação manterá todos os POIs em `public/data/pois.geojson`. A seleção de um representante L17 será aplicada à distribuição de ginásios; não apagará registros do dataset original nem mudará, por si só, a exibição dos demais POIs no mapa.
+- **Persistência:** o resultado da distribuição será gerado de forma determinística e salvo em um dataset próprio e versionado. O mapa apenas consumirá esse resultado.
+
+Essa decisão adota a estrutura espacial S2 e os limites 2/6/20 como regra inicial do Digimon GO. Ela não define ainda o nome de gameplay dos ginásios nem suas mecânicas.
+
+### Decisões técnicas pendentes
+
+- **Critério de escolha:** definir uma prioridade determinística para selecionar o representante de cada L17 e os POIs promovidos a ginásio dentro de uma célula L14. O critério precisa usar somente dados disponíveis localmente e desempatar por um identificador estável.
 - **Biblioteca S2:** o projeto não possui atualmente uma dependência S2 declarada no `package.json`. A implementação deve avaliar uma biblioteca mantida e encapsular a consulta em helpers próprios, sem espalhar detalhes da biblioteca pelo mapa e pelo domínio.
 
-## Direção recomendada
+## Direção definida
 
-Adotar S2 L17 + L14 como modelo inicial, com os limites 2/6/20, e gerar as atribuições de ginásio a partir do GeoJSON de POIs. Manter a escolha do POI determinística, versionada e independente da interface. Antes de codificar, fechar as duas decisões de produto acima: se a restrição L17 vale para todos os POIs e qual critério escolhe a localização dentro de cada célula.
+Implementar a distribuição geográfica usando S2 L17 + L14 e os limites 2/6/20. Manter o catálogo completo de POIs como fonte; usar um representante por L17 para a contagem; escolher âncoras reais dentro da célula L14; persistir o resultado em um dataset próprio. A seleção determinística será uma regra do Digimon GO, não uma tentativa de reproduzir heurísticas incertas do Pokémon GO.

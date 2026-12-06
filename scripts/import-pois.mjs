@@ -15,12 +15,12 @@ import { pipeline } from 'node:stream/promises'
 import { writeGeoJSONSeq } from '@tilemaker-rs/node'
 
 const INDEX_URL = 'https://download.geofabrik.de/index-v1-nogeom.json'
-const CACHE_DIR = resolve('.cache/pokestops-import')
+const CACHE_DIR = resolve('.cache/pois-import')
 const DOWNLOAD_DIR = join(CACHE_DIR, 'downloads')
 const REGION_DIR = join(CACHE_DIR, 'regions')
 const INDEX_PATH = join(CACHE_DIR, 'index-v1-nogeom.json')
 const STATE_PATH = join(CACHE_DIR, 'state.json')
-const OUTPUT_PATH = resolve('public/data/pokestops.geojson')
+const OUTPUT_PATH = resolve('public/data/pois.geojson')
 const USER_AGENT =
   'Digimongo-POI-Importer/2.0 (+https://github.com/sarakborges/digimongo)'
 const CATEGORY_KEYS = [
@@ -779,7 +779,7 @@ async function main() {
     )
   } else if (priorityAlreadyCompleted) {
     process.stdout.write(
-      `A região prioritária ${priorityRegion.name} (${priorityRegion.id}) já consta como concluída. Para reimportar: npm run import:pokestops -- --reimport-region ${priorityRegion.id}\n`
+      `A região prioritária ${priorityRegion.name} (${priorityRegion.id}) já consta como concluída. Para reimportar: npm run import:pois -- --reimport-region ${priorityRegion.id}\n`
     )
   }
 
