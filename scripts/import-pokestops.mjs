@@ -10,7 +10,7 @@ import {
 import { createWriteStream, createReadStream } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { createInterface } from 'node:readline'
-import { Readable } from 'node:stream'
+import { Readable, Transform } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { writeGeoJSONSeq } from '@tilemaker-rs/node'
 
@@ -219,27 +219,125 @@ async function saveState(state) {
   await rename(temporaryPath, STATE_PATH)
 }
 
+function formatBytes(bytes) {
+  if (!Number.isFinite(bytes) || bytes < 0) return 'tamanho desconhecido'
+
+  const units = ['B', 'KB', 'MB', 'GB', 'TB']
+  let value = bytes
+  let unitIndex = 0
+
+  while (value >= 1024 && unitIndex < units.length - 1) {
+    value /= 1024
+    unitIndex += 1
+  }
+
+  return `${value.toFixed(unitIndex === 0 ? 0 : 1)} ${units[unitIndex]}`
+}
+
 async function downloadFile(url, destination) {
   const partialPath = `${destination}.part`
-  const currentSize = (await pathExists(partialPath))
-    ? (await stat(partialPath)).size
-    : 0
-  const headers = { 'User-Agent': USER_AGENT }
-  if (currentSize > 0) headers.Range = `bytes=${currentSize}-`
+  await mkdir(dirname(destination), { recursive: true })
 
-  const response = await fetchWithRetry(
-    url,
-    { headers, redirect: 'follow' },
-    `Download de ${url}`
-  )
-  const append = currentSize > 0 && response.status === 206
-  if (!append && currentSize > 0) await rm(partialPath, { force: true })
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    const currentSize = (await pathExists(partialPath))
+      ? (await stat(partialPath)).size
+      : 0
+    const headers = { 'User-Agent': USER_AGENT }
+    if (currentSize > 0) headers.Range = `bytes=${currentSize}-`
 
-  await pipeline(
-    Readable.fromWeb(response.body),
-    createWriteStream(partialPath, { flags: append ? 'a' : 'w' })
-  )
-  await rename(partialPath, destination)
+    const response = await fetchWithRetry(
+      url,
+      { headers, redirect: 'follow' },
+      `Download de ${url}`
+    )
+    const append = currentSize > 0 && response.status === 206
+
+    if (!append && currentSize > 0) {
+      await rm(partialPath, { force: true })
+    }
+
+    const startOffset = append ? currentSize : 0
+    const contentLength = Number(response.headers.get('content-length'))
+    const contentRange = response.headers.get('content-range')
+    const rangeTotal = contentRange?.match(/\\/(\\d+)$/)?.[1]
+    const totalBytes = rangeTotal
+      ? Number(rangeTotal)
+      : Number.isFinite(contentLength) && contentLength >= 0
+        ? startOffset + contentLength
+        : null
+    let downloadedBytes = 0
+    let lastChunkAt = Date.now()
+    let lastLogAt = 0
+    const startedAt = Date.now()
+    const source = Readable.fromWeb(response.body)
+    const progress = new Transform({
+      transform(chunk, encoding, callback) {
+        downloadedBytes += chunk.length
+        lastChunkAt = Date.now()
+        callback(null, chunk)
+      }
+    })
+    const progressTimer = setInterval(() => {
+      const now = Date.now()
+      const elapsedSeconds = Math.max((now - startedAt) / 1000, 1)
+      const currentBytes = startOffset + downloadedBytes
+
+      if (now - lastChunkAt >= 60000) {
+        process.stderr.write(
+          `\\nDownload sem novos dados há 60 segundos. Vou tentar retomar do ponto salvo.\\n`
+        )
+        source.destroy(new Error('Download sem atividade por 60 segundos.'))
+        return
+      }
+
+      if (now - lastLogAt < 5000) return
+      lastLogAt = now
+
+      const totalLabel = totalBytes
+        ? ` / ${formatBytes(totalBytes)} (${Math.min(
+            (currentBytes / totalBytes) * 100,
+            100
+          ).toFixed(1)}%)`
+        : ''
+      const speed = formatBytes(downloadedBytes / elapsedSeconds)
+
+      process.stdout.write(
+        `\\rBaixando ${destination.split(/[\\\\/]/).pop()}: ${formatBytes(
+          currentBytes
+        )}${totalLabel} — ${speed}/s`
+      )
+    }, 1000)
+
+    try {
+      await pipeline(
+        source,
+        progress,
+        createWriteStream(partialPath, { flags: append ? 'a' : 'w' })
+      )
+      process.stdout.write('\\n')
+      await rename(partialPath, destination)
+      return
+    } catch (error) {
+      process.stderr.write('\\n')
+      if (attempt === 3) {
+        throw new Error(
+          `Falha ao baixar ${url} após 3 tentativas. Parcial preservado em ${partialPath}. Motivo: ${error.message}`
+        )
+      }
+
+      const savedSize = (await pathExists(partialPath))
+        ? (await stat(partialPath)).size
+        : 0
+      process.stderr.write(
+        `Download interrompido (${error.message}). Retomando em 3s a partir de ${formatBytes(
+          savedSize
+        )} (tentativa ${attempt + 1}/3).\\n`
+      )
+      await sleep(3000)
+    } finally {
+      clearInterval(progressTimer)
+    }
+  }
 }
 
 function geometryCenter(geometry) {
