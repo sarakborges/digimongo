@@ -153,6 +153,8 @@ export function Game() {
       return
     }
 
+    let expirationTimeout: number | undefined
+
     const applyCooldowns = () => {
       const now = Date.now()
       let nextCooldownExpiration = Number.POSITIVE_INFINITY
@@ -175,29 +177,32 @@ export function Game() {
         }
       )
 
+      if (expirationTimeout !== undefined) {
+        window.clearTimeout(expirationTimeout)
+      }
+
       if (Number.isFinite(nextCooldownExpiration)) {
-        return window.setTimeout(() => {
+        expirationTimeout = window.setTimeout(() => {
           setPointOfInterestCooldownRefresh((current) => current + 1)
         }, Math.max(nextCooldownExpiration - Date.now() + 25, 0))
+      } else {
+        expirationTimeout = undefined
       }
-
-      return undefined
     }
 
-    let expirationTimeout: number | undefined
-    const handleSourceData = () => {
-      if (!map.isSourceLoaded('pokestops')) {
-        return
+    const handleSourceData = (event: { sourceId?: string }) => {
+      if (
+        event.sourceId === 'pokestops' &&
+        map.isSourceLoaded('pokestops')
+      ) {
+        applyCooldowns()
       }
-
-      map.off('sourcedata', handleSourceData)
-      expirationTimeout = applyCooldowns()
     }
+
+    map.on('sourcedata', handleSourceData)
 
     if (map.isSourceLoaded('pokestops')) {
-      expirationTimeout = applyCooldowns()
-    } else {
-      map.on('sourcedata', handleSourceData)
+      applyCooldowns()
     }
 
     return () => {
