@@ -200,8 +200,11 @@ async function requestJson(url, options, label) {
     await delay(wait)
   }
 
-  throw lastError || new Error(label + ': número máximo de tentativas excedido.')
+  throw (
+    lastError || new Error(label + ': número máximo de tentativas excedido.')
+  )
 }
+
 function boundsOf(geometry) {
   const bounds = {
     west: Infinity,
