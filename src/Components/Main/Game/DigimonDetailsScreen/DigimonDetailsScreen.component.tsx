@@ -8,6 +8,7 @@ import {
 } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { Input } from '../../../../DesignSystem/Input'
 import { Modal } from '../../../../DesignSystem/Modal'
 import type {
   DigimonAttribute,
@@ -408,7 +409,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     if (
       event.target instanceof Element &&
       event.target.closest(
-        'button, a, input, textarea, select, [role="button"]'
+        'button, a, input, textarea, select, [role="button"], [role="dialog"], .modal'
       )
     ) {
       return
