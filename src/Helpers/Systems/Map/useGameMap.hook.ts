@@ -1,16 +1,5 @@
 import { type MutableRefObject, useEffect, useRef, useState } from 'react'
 
-import type {
-  Coordinates,
-  DigimonEncounter,
-  PointOfInterest
-} from '../../../Types'
-import {
-  createPointCollection,
-  createRadiusPolygon,
-  getDistanceInMeters
-} from '../../Geo'
-import { applyMapPalette, getMarkerHit, isInsideCircle } from '../../Map'
 import {
   type ExpressionSpecification,
   type GeoJSONSource,
@@ -18,6 +7,12 @@ import {
   setWorkerUrl
 } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+
+import type {
+  Coordinates,
+  DigimonEncounter,
+  PointOfInterest
+} from '../../../Types'
 
 import {
   GAME_ZOOM,
@@ -29,6 +24,13 @@ import {
   MAP_STYLE_URL,
   SPAWN_RADIUS_METERS
 } from '../../../Constants/Game.constants'
+
+import {
+  createPointCollection,
+  createRadiusPolygon,
+  getDistanceInMeters
+} from '../../Geo'
+import { applyMapPalette, getMarkerHit, isInsideCircle } from '../../Map'
 
 setWorkerUrl(workerUrl)
 
