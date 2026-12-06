@@ -759,7 +759,12 @@ export function useGameMap({
       })
 
       map.on('click', 'poi-marker', (event) => {
-        if (suppressNextTokenClick) {
+        if (
+          suppressNextTokenClick ||
+          map.queryRenderedFeatures(event.point, {
+            layers: ['gym-marker']
+          }).length > 0
+        ) {
           return
         }
 
