@@ -1,13 +1,52 @@
-# Porto Alegre POI dataset
+# Worldwide POI dataset
 
-The map loads this static GeoJSON file locally. The game does not query Overpass or any other POI service at runtime.
+The map consumes `/data/pokestops.geojson` locally. It does not query an OSM service at runtime.
 
-- Source: OpenStreetMap contributors
-- Area: Porto Alegre, Rio Grande do Sul, Brazil (OSM relation 242397)
-- License: Open Database License (ODbL)
+## Source and coverage
+
+- Source: OpenStreetMap contributors, distributed through Geofabrik regional extracts.
+- Catalogue: https://download.geofabrik.de/index-v1-nogeom.json
+- Coverage: every leaf extract with a PBF download URL in the Geofabrik catalogue. Regions with subregions are represented by their leaf extracts to avoid downloading parent extracts and duplicating their coverage.
+- License: Open Database License (ODbL).
 - Attribution: © OpenStreetMap contributors — https://www.openstreetmap.org/copyright
-- Refresh command: `npm run import:pokestops`
 
-The committed snapshot contains 5,728 named POIs from amenity, tourism, historic, leisure, man_made, public_transport, natural, sport, railway and shop tags. The amenity extraction reached the source provider's 2,000-result response cap, so that category is incomplete in this snapshot. The importer uses spatial tiles to retrieve the full named-POI set directly from Overpass when run in a network-enabled development environment.
+Geofabrik's catalogue is a worldwide regional extract catalogue, not a guarantee that every city has its own extract. Where no city/state extract exists, its containing country or larger available region is imported.
 
-Availability is initialized to true for imported points; gameplay cooldown state is stored separately from this source dataset.
+## Requirements
+
+- Node.js 20 or newer.
+- Project dependencies installed with `npm install`.
+
+PBF processing is handled by `@tilemaker-rs/node`, installed locally with the project. No Anaconda, Python, WSL, or globally installed Osmium Tool is required. The package provides prebuilt binaries for supported Windows, Linux, and macOS platforms.
+
+## Commands
+
+```bash
+# Import every pending worldwide region, in sequence
+npm run import:pokestops
+
+# List available regions
+npm run import:pokestops:list
+
+# Process only one batch of regions, then stop
+npm run import:pokestops -- --max-regions 1
+
+# Process a region and all its descendant extracts
+npm run import:pokestops -- --region south-america
+
+# Refresh the Geofabrik catalogue
+npm run import:pokestops -- --refresh-index
+```
+
+## Progress and deduplication
+
+The importer stores its catalogue, progress and per-region results under `.cache/pokestops-import/`.
+
+- Completed region IDs are persisted in `state.json` and removed from the pending queue.
+- A region is marked complete only after its extracted GeoJSON has been written.
+- Interrupted PBF downloads are resumed when the server supports HTTP Range requests.
+- A failed region remains pending; rerunning the command continues with it instead of restarting completed regions.
+- OSM object IDs (`node/id`, `way/id`, `relation/id`) are the global deduplication key. Overlapping objects at regional boundaries are written once to the consolidated GeoJSON.
+- Temporary PBF files are deleted after a region is processed. The compact per-region GeoJSON files remain in the cache so the consolidated file can be rebuilt without downloading the PBFs again.
+
+The importer rebuilds `public/data/pokestops.geojson` after each execution/batch, using the cached regional files. Imported points start as available; gameplay cooldown state remains separate from this source dataset.

@@ -1,178 +1,659 @@
-import { mkdir, writeFile } from 'node:fs/promises'
-import { dirname, resolve } from 'node:path'
+import {
+  access,
+  mkdir,
+  readFile,
+  rename,
+  rm,
+  stat,
+  writeFile
+} from 'node:fs/promises'
+import { createWriteStream, createReadStream } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { createInterface } from 'node:readline'
+import { Readable } from 'node:stream'
+import { pipeline } from 'node:stream/promises'
+import { writeGeoJSONSeq } from '@tilemaker-rs/node'
 
-const OVERPASS_URL =
-  process.env.OVERPASS_URL ?? 'https://overpass-api.de/api/interpreter'
-const AREA_ID = 3600242397
-const BOUNDS = {
-  south: -30.2694499,
-  north: -29.9324744,
-  west: -51.3034404,
-  east: -51.0188522
-}
-const TILE_ROWS = 5
-const TILE_COLUMNS = 5
-const REQUEST_DELAY_MS = 1200
+const INDEX_URL = 'https://download.geofabrik.de/index-v1-nogeom.json'
+const CACHE_DIR = resolve('.cache/pokestops-import')
+const DOWNLOAD_DIR = join(CACHE_DIR, 'downloads')
+const REGION_DIR = join(CACHE_DIR, 'regions')
+const INDEX_PATH = join(CACHE_DIR, 'index-v1-nogeom.json')
+const STATE_PATH = join(CACHE_DIR, 'state.json')
 const OUTPUT_PATH = resolve('public/data/pokestops.geojson')
+const USER_AGENT =
+  'Digimongo-POI-Importer/2.0 (+https://github.com/sarakborges/digimongo)'
 const CATEGORY_KEYS = [
-  'amenity',
-  'tourism',
-  'historic',
-  'leisure',
-  'man_made',
-  'public_transport',
-  'natural',
-  'sport',
-  'railway',
-  'shop',
-  'healthcare',
-  'office',
-  'craft',
-  'emergency',
-  'education',
-  'club',
-  'government',
-  'military',
-  'waterway',
-  'aeroway'
+  'amenity', 'tourism', 'historic', 'leisure', 'man_made',
+  'public_transport', 'natural', 'sport', 'railway', 'shop',
+  'healthcare', 'office', 'craft', 'emergency', 'education',
+  'club', 'government', 'military', 'waterway', 'aeroway'
 ]
+const PRIORITY_REGION_IDS = ['south-america/brazil/sul']
 const sleep = (milliseconds) =>
   new Promise((resolvePromise) => setTimeout(resolvePromise, milliseconds))
 
-async function fetchTile(south, west, north, east) {
-  const categoryPattern = CATEGORY_KEYS.join('|')
-  const query = `[out:json][timeout:90];
-area(${AREA_ID})->.city;
-nwr["name"][~"^(${categoryPattern})$"~"."](area.city)(${south},${west},${north},${east});
-out center tags;`
+function parseArguments() {
+  const options = {
+    maxRegions: Number.POSITIVE_INFINITY,
+    region: null,
+    refreshIndex: false,
+    listRegions: false
+  }
 
-  for (let attempt = 1; attempt <= 4; attempt += 1) {
-    try {
-      const response = await fetch(OVERPASS_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
-        },
-        body: new URLSearchParams({ data: query })
-      })
+  for (let index = 2; index < process.argv.length; index += 1) {
+    const argument = process.argv[index]
 
-      if (!response.ok) {
-        throw new Error(`Overpass returned HTTP ${response.status}`)
-      }
-
-      const result = await response.json()
-      return {
-        elements: result.elements ?? [],
-        timestamp: result.osm3s?.timestamp_osm_base ?? null
-      }
-    } catch (error) {
-      if (attempt === 4) {
-        throw error
-      }
-
-      await sleep(REQUEST_DELAY_MS * attempt * 2)
+    if (argument === '--refresh-index') options.refreshIndex = true
+    else if (argument === '--list-regions') options.listRegions = true
+    else if (argument === '--region') options.region = process.argv[++index]
+    else if (argument.startsWith('--region=')) options.region = argument.slice(9)
+    else if (argument === '--max-regions') {
+      options.maxRegions = Number(process.argv[++index])
+    } else if (argument.startsWith('--max-regions=')) {
+      options.maxRegions = Number(argument.slice(14))
+    } else {
+      throw new Error(`Argumento desconhecido: ${argument}`)
     }
   }
 
-  return { elements: [], timestamp: null }
+  if (
+    (!Number.isInteger(options.maxRegions) &&
+      options.maxRegions !== Number.POSITIVE_INFINITY) ||
+    options.maxRegions <= 0
+  ) {
+    throw new Error('--max-regions precisa ser um número inteiro positivo.')
+  }
+
+  return options
 }
 
-function toFeature(element) {
-  const tags = element.tags ?? {}
-  const name = tags.name?.trim()
-  const longitude = element.lon ?? element.center?.lon
-  const latitude = element.lat ?? element.center?.lat
+async function pathExists(path) {
+  try {
+    await access(path)
+    return true
+  } catch {
+    return false
+  }
+}
 
-  if (!name || !Number.isFinite(longitude) || !Number.isFinite(latitude)) {
+async function fetchWithRetry(url, options, label) {
+  const retryableStatuses = [429, 500, 502, 503, 504]
+
+  for (let attempt = 1; attempt <= 6; attempt += 1) {
+    try {
+      const response = await fetch(url, options)
+      if (response.ok || response.status === 206) return response
+
+      if (!retryableStatuses.includes(response.status) || attempt === 6) {
+        throw new Error(`${label}: HTTP ${response.status}`)
+      }
+
+      const retryAfter = Number(response.headers.get('retry-after'))
+      const waitMs = Math.max(
+        Number.isFinite(retryAfter) ? retryAfter * 1000 : 0,
+        Math.min(5000 * 2 ** (attempt - 1), 60000)
+      )
+      await response.body?.cancel()
+      process.stderr.write(
+        `${label}: HTTP ${response.status}; nova tentativa em ${Math.ceil(waitMs / 1000)}s (${attempt}/6).\n`
+      )
+      await sleep(waitMs)
+    } catch (error) {
+      if (attempt === 6 || /HTTP 4\d\d/.test(error.message)) throw error
+      const waitMs = Math.min(5000 * 2 ** (attempt - 1), 60000)
+      process.stderr.write(
+        `${label}: erro de rede; nova tentativa em ${Math.ceil(waitMs / 1000)}s (${attempt}/6).\n`
+      )
+      await sleep(waitMs)
+    }
+  }
+
+  throw new Error(`${label}: número máximo de tentativas excedido.`)
+}
+
+async function loadIndex(refresh) {
+  await mkdir(CACHE_DIR, { recursive: true })
+  if (!refresh && (await pathExists(INDEX_PATH))) {
+    return JSON.parse(await readFile(INDEX_PATH, 'utf8'))
+  }
+
+  process.stdout.write('Atualizando catálogo mundial de regiões Geofabrik...\n')
+  const response = await fetchWithRetry(
+    INDEX_URL,
+    { headers: { Accept: 'application/json', 'User-Agent': USER_AGENT } },
+    'Índice Geofabrik'
+  )
+
+  const index = await response.json()
+  await writeFile(INDEX_PATH, `${JSON.stringify(index)}\n`)
+  return index
+}
+
+function getRegions(index) {
+  const features = index.features ?? []
+  const parentIds = new Set(
+    features.map((feature) => feature.properties?.parent).filter(Boolean)
+  )
+
+  return features
+    .filter((feature) => {
+      const properties = feature.properties ?? {}
+      return properties.id && properties.urls?.pbf && !parentIds.has(properties.id)
+    })
+    .map((feature) => ({
+      id: feature.properties.id,
+      name: feature.properties.name ?? feature.properties.id,
+      parent: feature.properties.parent ?? null,
+      url: feature.properties.urls.pbf
+    }))
+    .sort((first, second) => {
+      const firstPriority = PRIORITY_REGION_IDS.indexOf(first.id)
+      const secondPriority = PRIORITY_REGION_IDS.indexOf(second.id)
+
+      if (firstPriority !== secondPriority) {
+        if (firstPriority === -1) return 1
+        if (secondPriority === -1) return -1
+        return firstPriority - secondPriority
+      }
+
+      return first.id.localeCompare(second.id)
+    })
+}
+
+function selectRegions(regions, indexFeatures, requestedRegion) {
+  if (!requestedRegion) return regions
+
+  const allRegions = indexFeatures.map((feature) => ({
+    id: feature.properties?.id,
+    parent: feature.properties?.parent
+  }))
+  const known = allRegions.find((region) => region.id === requestedRegion)
+  if (!known) {
+    throw new Error(`Região "${requestedRegion}" não existe no índice Geofabrik.`)
+  }
+
+  const descendants = new Set([known.id])
+  let changed = true
+  while (changed) {
+    changed = false
+    for (const region of allRegions) {
+      if (region.parent && descendants.has(region.parent) && !descendants.has(region.id)) {
+        descendants.add(region.id)
+        changed = true
+      }
+    }
+  }
+
+  const selected = regions.filter((region) => descendants.has(region.id))
+  if (selected.length === 0) {
+    throw new Error(`A região "${requestedRegion}" não possui extratos PBF disponíveis.`)
+  }
+  return selected
+}
+
+async function loadState() {
+  if (!(await pathExists(STATE_PATH))) {
+    return { version: 1, completedRegions: [], updatedAt: null }
+  }
+  return JSON.parse(await readFile(STATE_PATH, 'utf8'))
+}
+
+async function saveState(state) {
+  state.updatedAt = new Date().toISOString()
+  const temporaryPath = `${STATE_PATH}.tmp`
+  await writeFile(temporaryPath, `${JSON.stringify(state, null, 2)}\n`)
+  await rename(temporaryPath, STATE_PATH)
+}
+
+async function downloadFile(url, destination) {
+  const partialPath = `${destination}.part`
+  const currentSize = (await pathExists(partialPath))
+    ? (await stat(partialPath)).size
+    : 0
+  const headers = { 'User-Agent': USER_AGENT }
+  if (currentSize > 0) headers.Range = `bytes=${currentSize}-`
+
+  const response = await fetchWithRetry(
+    url,
+    { headers, redirect: 'follow' },
+    `Download de ${url}`
+  )
+  const append = currentSize > 0 && response.status === 206
+  if (!append && currentSize > 0) await rm(partialPath, { force: true })
+
+  await pipeline(
+    Readable.fromWeb(response.body),
+    createWriteStream(partialPath, { flags: append ? 'a' : 'w' })
+  )
+  await rename(partialPath, destination)
+}
+
+function geometryCenter(geometry) {
+  if (!geometry?.coordinates) return null
+  if (geometry.type === 'Point') return geometry.coordinates
+
+  let minLongitude = Number.POSITIVE_INFINITY
+  let maxLongitude = Number.NEGATIVE_INFINITY
+  let minLatitude = Number.POSITIVE_INFINITY
+  let maxLatitude = Number.NEGATIVE_INFINITY
+  let found = false
+
+  const collect = (value) => {
+    if (
+      Array.isArray(value) &&
+      value.length >= 2 &&
+      Number.isFinite(value[0]) &&
+      Number.isFinite(value[1])
+    ) {
+      minLongitude = Math.min(minLongitude, value[0])
+      maxLongitude = Math.max(maxLongitude, value[0])
+      minLatitude = Math.min(minLatitude, value[1])
+      maxLatitude = Math.max(maxLatitude, value[1])
+      found = true
+      return
+    }
+    if (Array.isArray(value)) value.forEach(collect)
+  }
+
+  collect(geometry.coordinates)
+  return found
+    ? [(minLongitude + maxLongitude) / 2, (minLatitude + maxLatitude) / 2]
+    : null
+}
+
+function getCommonsImageUrl(value) {
+  const fileMatch = value.match(/(?:^|\/)(?:File|Image):([^?#]+)/i)
+
+  if (!fileMatch) {
     return null
   }
+
+  let filename = fileMatch[1]
+
+  try {
+    filename = decodeURIComponent(filename)
+  } catch {
+    // Keep the original file title when the source is not URL-encoded.
+  }
+
+  return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}?width=640`
+}
+
+function getPhotoUrl(tags) {
+  const commonsTag =
+    typeof tags.wikimedia_commons === 'string'
+      ? tags.wikimedia_commons.split(';')[0].trim()
+      : ''
+  const commonsImageUrl = getCommonsImageUrl(commonsTag)
+
+  if (commonsImageUrl) {
+    return commonsImageUrl
+  }
+
+  const imageTag = typeof tags.image === 'string' ? tags.image.trim() : ''
+
+  if (/^(?:File|Image):/i.test(imageTag)) {
+    return getCommonsImageUrl(imageTag)
+  }
+
+  if (/^https?:\/\//i.test(imageTag)) {
+    try {
+      const imageUrl = new URL(imageTag)
+
+      if (imageUrl.hostname === 'commons.wikimedia.org') {
+        return getCommonsImageUrl(imageUrl.pathname) ?? imageTag
+      }
+    } catch {
+      return null
+    }
+
+    return imageTag
+  }
+
+  return null
+}
+
+function getOriginalCoordinates(feature) {
+  const original = feature.properties?.originalCoordinates
+  const coordinates =
+    Array.isArray(original) && original.length >= 2
+      ? original
+      : feature.geometry?.coordinates
+
+  if (
+    !Array.isArray(coordinates) ||
+    coordinates.length < 2 ||
+    !Number.isFinite(Number(coordinates[0])) ||
+    !Number.isFinite(Number(coordinates[1]))
+  ) {
+    return null
+  }
+
+  return [Number(coordinates[0]), Number(coordinates[1])]
+}
+
+const POI_NEARBY_DISTANCE_METERS = 20
+
+function separateNearbyPoints(features) {
+  const points = features.map((feature) => {
+    const coordinates = getOriginalCoordinates(feature)
+
+    if (!coordinates) {
+      return { feature, coordinates: null, x: 0, y: 0 }
+    }
+
+    const [longitude, latitude] = coordinates
+    const longitudeScale = 111320 * Math.cos((latitude * Math.PI) / 180)
+
+    return {
+      feature,
+      coordinates,
+      x: longitude * longitudeScale,
+      y: latitude * 111320
+    }
+  })
+
+  const parents = points.map((_, index) => index)
+
+  function find(index) {
+    if (parents[index] !== index) {
+      parents[index] = find(parents[index])
+    }
+
+    return parents[index]
+  }
+
+  function union(first, second) {
+    const firstRoot = find(first)
+    const secondRoot = find(second)
+
+    if (firstRoot !== secondRoot) {
+      parents[secondRoot] = firstRoot
+    }
+  }
+
+  const grid = new Map()
+  const cellSize = POI_NEARBY_DISTANCE_METERS
+
+  for (let index = 0; index < points.length; index += 1) {
+    const point = points[index]
+
+    if (!point.coordinates) {
+      continue
+    }
+
+    const cellX = Math.floor(point.x / cellSize)
+    const cellY = Math.floor(point.y / cellSize)
+
+    for (let offsetX = -1; offsetX <= 1; offsetX += 1) {
+      for (let offsetY = -1; offsetY <= 1; offsetY += 1) {
+        const nearby = grid.get(`${cellX + offsetX}:${cellY + offsetY}`) ?? []
+
+        for (const nearbyIndex of nearby) {
+          const candidate = points[nearbyIndex]
+
+          if (
+            Math.hypot(point.x - candidate.x, point.y - candidate.y) <=
+            POI_NEARBY_DISTANCE_METERS
+          ) {
+            union(nearbyIndex, index)
+          }
+        }
+      }
+    }
+
+    const cellKey = `${cellX}:${cellY}`
+    const cellPoints = grid.get(cellKey) ?? []
+    cellPoints.push(index)
+    grid.set(cellKey, cellPoints)
+  }
+
+  const clusters = new Map()
+
+  for (let index = 0; index < points.length; index += 1) {
+    if (!points[index].coordinates) {
+      continue
+    }
+
+    const root = find(index)
+    const cluster = clusters.get(root) ?? []
+    cluster.push(index)
+    clusters.set(root, cluster)
+  }
+
+  const adjustedCoordinates = new Map()
+
+  for (const cluster of clusters.values()) {
+    if (cluster.length < 2) {
+      continue
+    }
+
+    const ordered = cluster.sort((first, second) =>
+      String(points[first].feature.properties?.id).localeCompare(
+        String(points[second].feature.properties?.id)
+      )
+    )
+    const centerX =
+      ordered.reduce((sum, index) => sum + points[index].x, 0) /
+      ordered.length
+    const centerY =
+      ordered.reduce((sum, index) => sum + points[index].y, 0) /
+      ordered.length
+    const centerLatitude = centerY / 111320
+    const longitudeScale =
+      111320 * Math.cos((centerLatitude * Math.PI) / 180)
+    const radius =
+      POI_NEARBY_DISTANCE_METERS /
+      (2 * Math.sin(Math.PI / ordered.length))
+
+    ordered.forEach((pointIndex, position) => {
+      const angle = (position / ordered.length) * Math.PI * 2 - Math.PI / 2
+      const longitude = (centerX + Math.cos(angle) * radius) / longitudeScale
+      const latitude =
+        (centerY + Math.sin(angle) * radius) / 111320
+
+      adjustedCoordinates.set(pointIndex, [longitude, latitude])
+    })
+  }
+
+  return points.map((point, index) => {
+    if (!point.coordinates) {
+      return point.feature
+    }
+
+    const coordinates = adjustedCoordinates.get(index) ?? point.coordinates
+
+    return {
+      ...point.feature,
+      properties: {
+        ...point.feature.properties,
+        originalCoordinates: point.coordinates
+      },
+      geometry: {
+        ...point.feature.geometry,
+        coordinates
+      }
+    }
+  })
+}
+
+function toFeature(feature) {
+  const tags = feature.properties ?? {}
+  const name = tags.name?.trim()
+  const coordinates = geometryCenter(feature.geometry)
+  if (!name || !coordinates) return null
 
   const categories = CATEGORY_KEYS.filter((key) => tags[key] !== undefined).map(
     (key) => ({ key, value: tags[key] })
   )
+  if (categories.length === 0) return null
 
-  if (categories.length === 0) {
+  const osmType = tags['@type']
+  const osmId = Number(tags['@id'])
+  if (!['node', 'way', 'relation'].includes(osmType) || !Number.isSafeInteger(osmId)) {
     return null
   }
-
+  const id = `${osmType}/${osmId}`
   const [primaryCategory] = categories
-  const id = `${element.type}/${element.id}`
+  const imageUrl = getPhotoUrl(tags)
 
   return {
     type: 'Feature',
     id,
     properties: {
-      id,
-      osmId: element.id,
-      osmType: element.type,
-      name,
+      id, osmId, osmType, name,
       category: primaryCategory.key,
       categoryValue: primaryCategory.value,
       categories,
       available: true,
-      osmUrl: `https://www.openstreetmap.org/${element.type}/${element.id}`,
+      osmUrl: `https://www.openstreetmap.org/${osmType}/${osmId}`,
+      originalCoordinates: coordinates,
+      ...(imageUrl ? { imageUrl } : {}),
       tags
     },
-    geometry: {
-      type: 'Point',
-      coordinates: [longitude, latitude]
-    }
+    geometry: { type: 'Point', coordinates }
   }
 }
 
-async function main() {
+async function extractRegion(region) {
+  const safeId = region.id.replaceAll('/', '__')
+  const pbfPath = join(DOWNLOAD_DIR, `${safeId}.osm.pbf`)
+  const exportPath = join(DOWNLOAD_DIR, `${safeId}.geojsonseq`)
+  const regionPath = join(REGION_DIR, `${safeId}.geojson`)
+
+  await mkdir(DOWNLOAD_DIR, { recursive: true })
+  await mkdir(REGION_DIR, { recursive: true })
+  if (!(await pathExists(pbfPath))) {
+    process.stdout.write(`Baixando ${region.name}...\n`)
+    await downloadFile(region.url, pbfPath)
+  }
+
+  await rm(exportPath, { force: true })
+  process.stdout.write(`Extraindo POIs de ${region.name}...\\n`)
+  await writeGeoJSONSeq(pbfPath, {
+    filters: CATEGORY_KEYS.map((key) => `nwr/${key}`),
+    output: exportPath,
+    recordSeparator: false
+  })
+
   const features = new Map()
-  const timestamps = new Set()
-  const latitudeStep = (BOUNDS.north - BOUNDS.south) / TILE_ROWS
-  const longitudeStep = (BOUNDS.east - BOUNDS.west) / TILE_COLUMNS
-  let completedTiles = 0
+  const input = createInterface({
+    input: createReadStream(exportPath),
+    crlfDelay: Infinity
+  })
+  for await (const line of input) {
+    const record = line.replace(/^\u001e/, '').trim()
+    if (!record) continue
+    const parsed = toFeature(JSON.parse(record))
+    if (parsed) features.set(parsed.properties.id, parsed)
+  }
 
-  for (let row = 0; row < TILE_ROWS; row += 1) {
-    for (let column = 0; column < TILE_COLUMNS; column += 1) {
-      const south = BOUNDS.south + row * latitudeStep
-      const north = south + latitudeStep
-      const west = BOUNDS.west + column * longitudeStep
-      const east = west + longitudeStep
-      const result = await fetchTile(south, west, north, east)
+  const collection = {
+    type: 'FeatureCollection',
+    name: region.name,
+    source: 'OpenStreetMap',
+    regionId: region.id,
+    features: [...features.values()]
+  }
+  await writeFile(regionPath, `${JSON.stringify(collection)}\n`)
+  await Promise.all(
+    [pbfPath, exportPath].map((path) => rm(path, { force: true }))
+  )
+  return { count: features.size }
+}
 
-      if (result.timestamp) {
-        timestamps.add(result.timestamp)
-      }
+async function rebuildOutput(regions, state) {
+  const features = new Map()
+  if (await pathExists(OUTPUT_PATH)) {
+    const existing = JSON.parse(await readFile(OUTPUT_PATH, 'utf8'))
+    for (const feature of existing.features ?? []) {
+      const id = feature.properties?.id ?? feature.id
+      if (id) features.set(id, feature)
+    }
+  }
 
-      for (const element of result.elements) {
-        const feature = toFeature(element)
-
-        if (feature) {
-          features.set(feature.id, feature)
-        }
-      }
-
-      completedTiles += 1
-      process.stdout.write(
-        `Imported tile ${completedTiles}/${TILE_ROWS * TILE_COLUMNS} — ${features.size} POIs\n`
-      )
-      await sleep(REQUEST_DELAY_MS)
+  for (const region of regions) {
+    if (!state.completedRegions.includes(region.id)) continue
+    const safeId = region.id.replaceAll('/', '__')
+    const regionPath = join(REGION_DIR, `${safeId}.geojson`)
+    if (!(await pathExists(regionPath))) continue
+    const collection = JSON.parse(await readFile(regionPath, 'utf8'))
+    for (const feature of collection.features ?? []) {
+      const id = feature.properties?.id ?? feature.id
+      if (id) features.set(id, feature)
     }
   }
 
   const collection = {
     type: 'FeatureCollection',
-    name: 'Digimongo POIs — Porto Alegre',
+    name: 'Digimongo worldwide POIs',
     source: 'OpenStreetMap',
     generatedAt: new Date().toISOString(),
     metadata: {
-      area: 'Porto Alegre, Rio Grande do Sul, Brazil',
-      osmRelationId: 242397,
-      sourceTimestamps: [...timestamps]
+      coverage: 'Geofabrik leaf extracts worldwide',
+      completedRegions: state.completedRegions.length,
+      totalRegions: regions.length,
+      license: 'ODbL',
+      attribution: '© OpenStreetMap contributors'
     },
-    features: [...features.values()].sort((a, b) =>
-      a.properties.name.localeCompare(b.properties.name)
+    features: separateNearbyPoints(
+      [...features.values()].sort((first, second) =>
+        first.properties.name.localeCompare(second.properties.name)
+      )
     )
   }
 
   await mkdir(dirname(OUTPUT_PATH), { recursive: true })
-  await writeFile(OUTPUT_PATH, `${JSON.stringify(collection)}\n`)
-  process.stdout.write(`Saved ${collection.features.length} POIs to ${OUTPUT_PATH}\n`)
+  const temporaryPath = `${OUTPUT_PATH}.tmp`
+  await writeFile(temporaryPath, `${JSON.stringify(collection)}\n`)
+  await rename(temporaryPath, OUTPUT_PATH)
+  process.stdout.write(
+    `GeoJSON atualizado: ${collection.features.length.toLocaleString('pt-BR')} POIs.\n`
+  )
+}
+
+async function main() {
+  const options = parseArguments()
+  const index = await loadIndex(options.refreshIndex)
+  const allRegions = getRegions(index)
+  const regions = selectRegions(allRegions, index.features ?? [], options.region)
+
+  if (options.listRegions) {
+    process.stdout.write(
+      `${regions.map((region) => `${region.id} — ${region.name}`).join('\n')}\n`
+    )
+    return
+  }
+
+  const state = await loadState()
+  const pending = regions.filter(
+    (region) => !state.completedRegions.includes(region.id)
+  )
+  const batch = pending.slice(0, options.maxRegions)
+
+  process.stdout.write(
+    `Regiões disponíveis: ${regions.length}. Concluídas: ${regions.length - pending.length}. Pendentes: ${pending.length}.\n`
+  )
+
+  for (const [indexInBatch, region] of batch.entries()) {
+    process.stdout.write(
+      `[Lote ${indexInBatch + 1}/${batch.length}] ${region.name} (${region.id})\n`
+    )
+    const result = await extractRegion(region)
+    state.completedRegions.push(region.id)
+    await saveState(state)
+    process.stdout.write(
+      `Concluída: ${region.name} — ${result.count.toLocaleString('pt-BR')} POIs.\n`
+    )
+    await sleep(1500)
+  }
+
+  if (batch.length === 0) {
+    process.stdout.write('Todas as regiões selecionadas já foram importadas.\n')
+  }
+
+  await rebuildOutput(regions, state)
 }
 
 main().catch((error) => {
