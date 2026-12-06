@@ -5,28 +5,56 @@ import { createPointCollection } from '../../Geo'
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 
 type UsePlayerMapPositionProps = {
-  position: Coordinates | null
+  positionRef: MutableRefObject<Coordinates | null>
   mapRef: MutableRefObject<MapLibreMap | null>
   mapReady: boolean
 }
 
 export function usePlayerMapPosition({
-  position,
+  positionRef,
   mapRef,
   mapReady
 }: UsePlayerMapPositionProps) {
   useEffect(() => {
     const map = mapRef.current
 
-    if (!map || !mapReady || !position) {
+    if (!map || !mapReady) {
       return
     }
 
     const playerSource = map.getSource('player-position') as
-      GeoJSONSource | undefined
+      | GeoJSONSource
+      | undefined
 
-    playerSource?.setData(
-      createPointCollection([{ id: 'player', ...position }])
-    )
-  }, [mapReady, position, mapRef])
+    if (!playerSource) {
+      return
+    }
+
+    let lastSyncedPosition: Coordinates | null = null
+
+    const syncPlayerPosition = () => {
+      const currentPosition = positionRef.current
+
+      if (
+        !currentPosition ||
+        (lastSyncedPosition &&
+          lastSyncedPosition.latitude === currentPosition.latitude &&
+          lastSyncedPosition.longitude === currentPosition.longitude)
+      ) {
+        return
+      }
+
+      void playerSource.setData(
+        createPointCollection([{ id: 'player', ...currentPosition }])
+      )
+      lastSyncedPosition = currentPosition
+    }
+
+    syncPlayerPosition()
+    map.on('move', syncPlayerPosition)
+
+    return () => {
+      map.off('move', syncPlayerPosition)
+    }
+  }, [mapReady, mapRef, positionRef])
 }
