@@ -73,6 +73,7 @@ used only for gym eligibility and does not hide or remove other POIs from the
 map.
 
 The checked-in Porto Alegre snapshot currently contains 5,728 valid POIs and
-produces 753 gyms across 770 populated L14 cells. This is a result for the
+produces 753 gyms across 770 eligible L14 cells, of which 511 contain at
+least one gym. This is a result for the
 currently committed POI dataset, not a permanent city-wide count. Regenerate
 the gym dataset after refreshing or expanding POI coverage.
