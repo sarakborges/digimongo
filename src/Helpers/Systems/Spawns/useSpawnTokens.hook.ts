@@ -10,10 +10,10 @@ import {
 import type { Coordinates, DigimonEncounter } from '../../../Types'
 import {
   createPointCollection,
-  createRandomEncounters,
   getDistanceInMeters,
   reverseGeocodeCity
 } from '../../Geo'
+import { createTestEncounters } from '../../Spawns'
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 
 import { SPAWN_RADIUS_METERS } from '../../../Constants/Game.constants'
@@ -69,7 +69,7 @@ export function useSpawnTokens({
     }
 
     tokenGenerationRef.current = 0
-    const initialTokens = createRandomEncounters(
+    const initialTokens = createTestEncounters(
       position,
       tokenGenerationRef.current
     )
@@ -98,7 +98,7 @@ export function useSpawnTokens({
     }
 
     tokenGenerationRef.current += 1
-    const newTokens = createRandomEncounters(
+    const newTokens = createTestEncounters(
       position,
       tokenGenerationRef.current
     )

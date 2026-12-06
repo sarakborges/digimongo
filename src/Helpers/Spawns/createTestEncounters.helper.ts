@@ -1,14 +1,12 @@
 import type { Coordinates, DigimonEncounter } from '../../Types'
-import { createRandomDigimonStats, getRandomDigimonAttacks } from '../Digimon'
-
-import { DORIMON_SPECIES } from '../../Constants/Digimon.constants'
-import {
-  SPAWN_RADIUS_METERS,
-  TEST_TOKEN_COUNT
-} from '../../Constants/Game.constants'
+import { TEST_TOKEN_COUNT, SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
+import { TEST_DIGIMON_SPAWN_POOL } from '../../Constants/Spawns.constants'
+import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
 import { EARTH_RADIUS_METERS } from '../../Constants/Geo.constants'
+import { createRandomDigimonStats, getRandomDigimonAttacks } from '../Digimon'
+import { resolveSpawnSpecies } from './resolveSpawnSpecies.helper'
 
-export function createRandomEncounters(
+export function createTestEncounters(
   center: Coordinates,
   generation = 0
 ): DigimonEncounter[] {
@@ -16,6 +14,13 @@ export function createRandomEncounters(
   const longitude = (center.longitude * Math.PI) / 180
 
   return Array.from({ length: TEST_TOKEN_COUNT }, (_, index) => {
+    const speciesId = resolveSpawnSpecies(TEST_DIGIMON_SPAWN_POOL)
+    const species = speciesId ? DIGIMON_SPECIES[speciesId] : undefined
+
+    if (!species) {
+      return null
+    }
+
     const distanceMeters = Math.sqrt(Math.random()) * SPAWN_RADIUS_METERS
     const angularDistance = distanceMeters / EARTH_RADIUS_METERS
     const bearing = Math.random() * Math.PI * 2
@@ -32,13 +37,13 @@ export function createRandomEncounters(
       )
     const { level, ivs } = createRandomDigimonStats()
     const { fastAttack, chargedAttack } = getRandomDigimonAttacks(
-      DORIMON_SPECIES.attacks
+      species.attacks
     )
 
     return {
       id: `digimon-encounter-${generation}-${index + 1}`,
-      speciesId: DORIMON_SPECIES.id,
-      name: DORIMON_SPECIES.name,
+      speciesId: species.id,
+      name: species.name,
       level,
       ivs,
       fastAttack,
@@ -46,5 +51,5 @@ export function createRandomEncounters(
       latitude: (targetLatitude * 180) / Math.PI,
       longitude: (targetLongitude * 180) / Math.PI
     }
-  })
+  }).filter((encounter): encounter is DigimonEncounter => encounter !== null)
 }
