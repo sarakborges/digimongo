@@ -7,6 +7,14 @@ import { FaArrowLeft } from 'react-icons/fa6'
 
 import './PointOfInterestScreen.style.css'
 
+function formatCooldownRemaining(milliseconds: number): string {
+  const totalSeconds = Math.ceil(milliseconds / 1000)
+  const minutes = Math.floor(totalSeconds / 60)
+  const seconds = totalSeconds % 60
+
+  return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
+}
+
 type PointOfInterestScreenProps = {
   point: PointOfInterest
   rewardExperience: number
@@ -29,6 +37,10 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
     return () => window.clearInterval(interval)
   }, [])
 
+  useEffect(() => {
+    setImageFailed(false)
+  }, [point.id, point.imageUrl])
+
   const address = [
     point.tags['addr:street'],
     point.tags['addr:housenumber'],
@@ -39,8 +51,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
     .join(', ')
   const cooldownRemainingMs = Math.max((point.cooldownUntil ?? 0) - now, 0)
   const isAvailable = point.available && cooldownRemainingMs === 0
-  const remainingSeconds = Math.ceil(cooldownRemainingMs / 1000)
-  const remainingTime = `${String(Math.floor(remainingSeconds / 60)).padStart(2, '0')}:${String(remainingSeconds % 60).padStart(2, '0')}`
+  const remainingTime = formatCooldownRemaining(cooldownRemainingMs)
 
   return (
     <section
@@ -95,7 +106,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
         </p>
         <Button
           type="button"
-          className="game-control-button point-of-interest-screen-collect-button"
+          className="point-of-interest-screen-collect-button"
           disabled={!isAvailable}
           onClick={onCollectReward}
         >
