@@ -248,12 +248,11 @@ function toFeature(feature) {
   )
   if (categories.length === 0) return null
 
-  const osmIdentifier = String(feature.id ?? tags['@id'] ?? '')
-  const match = osmIdentifier.match(/^([nwr])([0-9]+)$/)
-  if (!match) return null
-
-  const osmType = { n: 'node', w: 'way', r: 'relation' }[match[1]]
-  const osmId = Number(match[2])
+  const osmType = tags['@type']
+  const osmId = Number(tags['@id'])
+  if (!['node', 'way', 'relation'].includes(osmType) || !Number.isSafeInteger(osmId)) {
+    return null
+  }
   const id = `${osmType}/${osmId}`
   const [primaryCategory] = categories
 
@@ -278,6 +277,7 @@ async function extractRegion(region) {
   const pbfPath = join(DOWNLOAD_DIR, `${safeId}.osm.pbf`)
   const filteredPath = join(DOWNLOAD_DIR, `${safeId}.filtered.osm.pbf`)
   const exportPath = join(DOWNLOAD_DIR, `${safeId}.geojsonseq`)
+  const indexPath = join(DOWNLOAD_DIR, `${safeId}.index`)
   const regionPath = join(REGION_DIR, `${safeId}.geojson`)
 
   await mkdir(DOWNLOAD_DIR, { recursive: true })
@@ -299,11 +299,11 @@ async function extractRegion(region) {
     'export', filteredPath,
     '-o', exportPath,
     '--output-format=geojsonseq',
-    '--add-unique-id=type_id',
-    '--index-type=sparse_file_array'
+    '--attributes=type,id',
+    `--index-type=sparse_file_array,${indexPath}`
   ])
 
-  const features = []
+  const features = new Map()
   const input = createInterface({
     input: createReadStream(exportPath),
     crlfDelay: Infinity
@@ -312,7 +312,7 @@ async function extractRegion(region) {
     const record = line.replace(/^\\u001e/, '').trim()
     if (!record) continue
     const parsed = toFeature(JSON.parse(record))
-    if (parsed) features.push(parsed)
+    if (parsed) features.set(parsed.properties.id, parsed)
   }
 
   const collection = {
@@ -320,11 +320,11 @@ async function extractRegion(region) {
     name: region.name,
     source: 'OpenStreetMap',
     regionId: region.id,
-    features
+    features: [...features.values()]
   }
   await writeFile(regionPath, `${JSON.stringify(collection)}\\n`)
-  await rm([pbfPath, filteredPath, exportPath], { force: true })
-  return { count: features.length }
+  await rm([pbfPath, filteredPath, exportPath, indexPath], { force: true })
+  return { count: features.size }
 }
 
 async function rebuildOutput(regions, state) {
