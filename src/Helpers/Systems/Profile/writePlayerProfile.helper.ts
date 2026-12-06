@@ -42,6 +42,23 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     profile.inventory,
     'Inventory'
   )
+  const normalizedPointOfInterestCooldowns = Object.fromEntries(
+    Object.entries(profile.pointOfInterestCooldowns ?? {}).map(
+      ([pointId, timestamp]) => {
+        if (
+          !pointId.trim() ||
+          !Number.isSafeInteger(timestamp) ||
+          timestamp <= 0
+        ) {
+          throw new Error(
+            'Point of Interest cooldowns must contain positive timestamps.'
+          )
+        }
+
+        return [pointId, timestamp]
+      }
+    )
+  )
 
   if (typeof window === 'undefined') {
     throw new Error('Local storage is not available.')
@@ -51,7 +68,8 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     ...profile,
     name: normalizedName,
     speciesCodes: normalizedSpeciesCodes,
-    inventory: normalizedInventory
+    inventory: normalizedInventory,
+    pointOfInterestCooldowns: normalizedPointOfInterestCooldowns
   }
 
   window.localStorage.setItem(
