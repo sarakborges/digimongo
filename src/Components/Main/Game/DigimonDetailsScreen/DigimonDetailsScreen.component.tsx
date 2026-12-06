@@ -21,7 +21,6 @@ import type {
 import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
 import {
   FaCheck,
-  FaDragon,
   FaPencil,
   FaStar,
   FaTrashCan,
@@ -38,6 +37,8 @@ import {
   getTextLocale,
   getTexts
 } from '../../../../Helpers/Language'
+
+import { DigimonArtwork } from '../DigimonArtwork'
 
 import './DigimonDetailsScreen.style.css'
 
@@ -144,9 +145,9 @@ const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
 
         <div className="digimon-details-screen-visual">
           {species ? (
-            <img src={species.image} alt={species.name} draggable={false} />
+            <DigimonArtwork src={species.image} alt={species.name} draggable={false} />
           ) : (
-            <FaDragon aria-hidden="true" />
+            <DigimonArtwork alt="" />
           )}
         </div>
 
