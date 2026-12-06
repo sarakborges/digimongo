@@ -29,6 +29,7 @@ const CATEGORY_KEYS = [
   'healthcare', 'office', 'craft', 'emergency', 'education',
   'club', 'government', 'military', 'waterway', 'aeroway'
 ]
+const PRIORITY_REGION_IDS = ['south-america/brazil/sul']
 const sleep = (milliseconds) =>
   new Promise((resolvePromise) => setTimeout(resolvePromise, milliseconds))
 
@@ -146,7 +147,18 @@ function getRegions(index) {
       parent: feature.properties.parent ?? null,
       url: feature.properties.urls.pbf
     }))
-    .sort((first, second) => first.id.localeCompare(second.id))
+    .sort((first, second) => {
+      const firstPriority = PRIORITY_REGION_IDS.indexOf(first.id)
+      const secondPriority = PRIORITY_REGION_IDS.indexOf(second.id)
+
+      if (firstPriority !== secondPriority) {
+        if (firstPriority === -1) return 1
+        if (secondPriority === -1) return -1
+        return firstPriority - secondPriority
+      }
+
+      return first.id.localeCompare(second.id)
+    })
 }
 
 function selectRegions(regions, indexFeatures, requestedRegion) {
