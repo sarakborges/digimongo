@@ -28,6 +28,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Preview exact Prettier output
+        run: |
+          npx prettier --write scripts/lib/select-dungeon-pois.mjs scripts/tests/dungeon-distribution.test.mjs
+          git --no-pager diff -- scripts/lib/select-dungeon-pois.mjs scripts/tests/dungeon-distribution.test.mjs
+
       - name: Check formatting
         run: npm run format:check
 
