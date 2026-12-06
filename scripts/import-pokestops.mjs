@@ -29,7 +29,7 @@ const CATEGORY_KEYS = [
   'healthcare', 'office', 'craft', 'emergency', 'education',
   'club', 'government', 'military', 'waterway', 'aeroway'
 ]
-const PRIORITY_REGION_IDS = ['south-america/brazil/sul']
+const PRIORITY_REGION_IDS = ['sul']
 const sleep = (milliseconds) =>
   new Promise((resolvePromise) => setTimeout(resolvePromise, milliseconds))
 
@@ -38,7 +38,8 @@ function parseArguments() {
     maxRegions: Number.POSITIVE_INFINITY,
     region: null,
     refreshIndex: false,
-    listRegions: false
+    listRegions: false,
+    reimportRegion: null
   }
 
   for (let index = 2; index < process.argv.length; index += 1) {
@@ -47,7 +48,13 @@ function parseArguments() {
     if (argument === '--refresh-index') options.refreshIndex = true
     else if (argument === '--list-regions') options.listRegions = true
     else if (argument === '--region') options.region = process.argv[++index]
-    else if (argument.startsWith('--region=')) options.region = argument.slice(9)
+    else if (argument === '--reimport-region') {
+      options.reimportRegion = process.argv[++index]
+      options.region = options.reimportRegion
+    } else if (argument.startsWith('--reimport-region=')) {
+      options.reimportRegion = argument.slice(18)
+      options.region = options.reimportRegion
+    } else if (argument.startsWith('--region=')) options.region = argument.slice(9)
     else if (argument === '--max-regions') {
       options.maxRegions = Number(process.argv[++index])
     } else if (argument.startsWith('--max-regions=')) {
@@ -627,14 +634,52 @@ async function main() {
   }
 
   const state = await loadState()
+
+  if (options.reimportRegion) {
+    const targetRegion = regions.find(
+      (region) => region.id === options.reimportRegion
+    )
+
+    if (!targetRegion) {
+      throw new Error(
+        `A região "${options.reimportRegion}" não é um extrato final válido para reimportação.`
+      )
+    }
+
+    state.completedRegions = state.completedRegions.filter(
+      (regionId) => regionId !== targetRegion.id
+    )
+  }
+
+  const priorityRegion = regions.find((region) =>
+    PRIORITY_REGION_IDS.includes(region.id)
+  )
+  const priorityAlreadyCompleted =
+    priorityRegion && state.completedRegions.includes(priorityRegion.id)
   const pending = regions.filter(
     (region) => !state.completedRegions.includes(region.id)
   )
   const batch = pending.slice(0, options.maxRegions)
 
   process.stdout.write(
-    `Regiões disponíveis: ${regions.length}. Concluídas: ${regions.length - pending.length}. Pendentes: ${pending.length}.\n`
+    `Regiões disponíveis: ${regions.length}. Concluídas: ${regions.length - pending.length}. Pendentes: ${pending.length}.\\n`
   )
+
+  if (options.reimportRegion) {
+    process.stdout.write(
+      `Reimportação forçada: ${options.reimportRegion}.\\n`
+    )
+  } else if (priorityAlreadyCompleted) {
+    process.stdout.write(
+      `A região prioritária ${priorityRegion.name} (${priorityRegion.id}) já consta como concluída. Para reimportar: npm run import:pokestops -- --reimport-region ${priorityRegion.id}\\n`
+    )
+  }
+
+  if (batch.length > 0) {
+    process.stdout.write(
+      `Próxima região: ${batch[0].name} (${batch[0].id}).\\n`
+    )
+  }
 
   for (const [indexInBatch, region] of batch.entries()) {
     process.stdout.write(
