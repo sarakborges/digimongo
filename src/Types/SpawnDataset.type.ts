@@ -48,6 +48,10 @@ export type SpawnAreaFeatureCollection = {
     properties: {
       id: string
       name?: string
+      habitatId?: string
+      sourceType?: string
+      sourceId?: number
+      tags?: Record<string, string>
     }
     geometry: SpawnAreaGeometry
   }>

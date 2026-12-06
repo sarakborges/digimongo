@@ -234,7 +234,19 @@ function parseAreaCollection(
       type: 'Feature' as const,
       properties: {
         id,
-        ...(typeof properties.name === 'string' ? { name: properties.name } : {})
+        ...(typeof properties.name === 'string' ? { name: properties.name } : {}),
+        ...(typeof properties.habitatId === 'string'
+          ? { habitatId: properties.habitatId }
+          : {}),
+        ...(typeof properties.sourceType === 'string'
+          ? { sourceType: properties.sourceType }
+          : {}),
+        ...(typeof properties.sourceId === 'number'
+          ? { sourceId: properties.sourceId }
+          : {}),
+        ...(isRecord(properties.tags)
+          ? { tags: properties.tags as Record<string, string> }
+          : {})
       },
       geometry: {
         type: geometryType,
