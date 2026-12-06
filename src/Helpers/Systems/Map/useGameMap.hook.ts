@@ -193,33 +193,6 @@ export function useGameMap({
 
       applyMapPalette(map, resolveColorToken)
 
-      if (map.getSource('openmaptiles') && !map.getLayer('buildings-3d')) {
-        map.addLayer({
-          id: 'buildings-3d',
-          type: 'fill-extrusion',
-          source: 'openmaptiles',
-          'source-layer': 'building',
-          minzoom: 15,
-          paint: {
-            'fill-extrusion-color': resolveColorToken('--palette-cyan'),
-            'fill-extrusion-height': [
-              'coalesce',
-              ['get', 'render_height'],
-              ['get', 'height'],
-              8
-            ],
-            'fill-extrusion-base': [
-              'coalesce',
-              ['get', 'render_min_height'],
-              ['get', 'min_height'],
-              0
-            ],
-            'fill-extrusion-opacity': 0.9,
-            'fill-extrusion-vertical-gradient': true
-          }
-        })
-      }
-
       map.addSource('player-range', {
         type: 'geojson',
         data: createRadiusPolygon(initialPosition, 0.1)

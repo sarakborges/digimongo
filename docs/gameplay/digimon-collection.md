@@ -140,7 +140,9 @@ Ao selecionar uma instância da coleção, abrir sua tela individual. A estrutur
 O CP deve permanecer legível e visualmente associado ao nome apresentado. A ilustração deve manter sua proporção original com `object-fit: contain`.
 
 - O nome exibido é o apelido individual, quando definido; caso contrário, é o nome da espécie.
-- Um ícone de lápis ao lado do nome abre a edição inline do apelido. Salvar um valor vazio remove o apelido e restaura o nome da espécie.
+- Um ícone de lápis ao lado do nome abre um modal para editar o apelido; o campo de entrada não substitui o nome na tela de detalhes.
+- O modal apresenta o campo de texto e os botões de salvar/cancelar alinhados pelo centro vertical.
+- Salvar um valor vazio remove o apelido e restaura o nome da espécie.
 - O apelido pertence à instância capturada, é persistido em `nickname` dentro de `digimongo_collection` e não altera o cadastro da espécie.
 - A busca da coleção considera o apelido e o nome da espécie; a ordenação por nome considera o nome exibido.
 
@@ -335,7 +337,8 @@ Não incluído:
 - [ ] Cada captura concede 100 Digital Energy e 1 Species Code; os valores são persistidos no perfil.
 - [ ] Power Up consome os dois recursos, persiste o novo level e respeita o limite 50.
 - [ ] Power Up fica desabilitado quando falta qualquer um dos recursos ou o Digimon já está no level máximo.
-- [ ] O ícone de lápis permite definir, editar e limpar o apelido de uma instância.
+- [ ] O ícone de lápis abre um modal para definir, editar e limpar o apelido de uma instância; o campo de entrada não substitui o nome nos detalhes.
+- [ ] O input e os botões de salvar/cancelar no modal ficam centralizados verticalmente entre si.
 - [ ] O apelido persiste após recarregar a aplicação e substitui o nome da espécie na coleção e nos detalhes; sem apelido, o nome da espécie é exibido.
 - [ ] Nenhuma ação sem suporte (favoritar, digivolver, transferir) é apresentada como funcional.
 - [ ] Build e `npm run format:check` passam.

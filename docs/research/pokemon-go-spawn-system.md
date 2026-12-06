@@ -142,15 +142,14 @@ Pokémon GO, sem alterar coordenadas ou regras de alcance:
 - Orientação inicial para o norte.
 - Jogador posicionado abaixo do centro visual, com deslocamento vertical de
   24% da altura do mapa.
-- Edifícios com extrusão 3D baseada nos atributos de altura do OpenFreeMap.
+- Edifícios exibidos em 2D, sem extrusão, para evitar poluição visual; as pegadas usam a paleta digital existente.
 - Zoom por scroll do mouse e pinch com dois dedos.
 - Rotação por arrasto horizontal com o botão esquerdo do mouse ou um dedo.
 - Arrasto vertical não gira o mapa. Pan livre e atalhos de teclado permanecem
   desativados.
 
-A extrusão depende da presença da camada vetorial `building` e dos atributos
-de altura nos tiles. Áreas sem esses dados continuam planas. A paleta digital
-existente é preservada.
+As pegadas dos edifícios permanecem planas; atributos de altura dos tiles não
+são usados para criar volume. A paleta digital existente é preservada.
 
 ## Limitações e próximos passos
 

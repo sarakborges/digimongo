@@ -236,8 +236,7 @@
   line-height: 1.05;
 }
 
-.digimon-details-screen-nickname-edit,
-.digimon-details-screen-nickname-action {
+.digimon-details-screen-nickname-edit {
   display: inline-grid;
   flex: 0 0 auto;
   place-items: center;
@@ -249,40 +248,71 @@
   background: transparent;
 }
 
-.digimon-details-screen-nickname-edit:hover,
-.digimon-details-screen-nickname-action:hover {
+.digimon-details-screen-nickname-edit:hover {
   color: var(--palette-white);
   background: color-mix(in srgb, var(--palette-yellow) 16%, transparent);
 }
 
-.digimon-details-screen-nickname-edit svg,
-.digimon-details-screen-nickname-action svg {
+.digimon-details-screen-nickname-edit svg {
   width: 13px;
   height: 13px;
 }
 
-.digimon-details-screen-nickname-form {
-  display: flex;
-  align-items: end;
-  justify-content: center;
-  gap: 8px;
-  width: min(100%, 340px);
+.digimon-details-screen-nickname-modal {
+  display: grid;
+  gap: 18px;
 }
 
-.digimon-details-screen-nickname-form .input-field {
-  min-width: 0;
+.digimon-details-screen-nickname-modal-title {
+  margin: 0;
+  color: var(--palette-white);
+  font-size: 18px;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.digimon-details-screen-nickname-modal-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.digimon-details-screen-nickname-modal-controls .input-field {
   flex: 1;
+  min-width: 0;
   text-align: left;
 }
 
-.digimon-details-screen-nickname-form .input-field-label {
+.digimon-details-screen-nickname-modal-controls .input-field-label {
   font-size: 10px;
 }
 
-.digimon-details-screen-nickname-form .input-field-control {
-  min-height: 38px;
+.digimon-details-screen-nickname-modal-controls .input-field-control {
+  min-height: 40px;
   padding: 0 10px;
   font-size: 14px;
+}
+
+.digimon-details-screen-nickname-modal-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.digimon-details-screen-nickname-modal-actions .button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  min-height: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+.digimon-details-screen-nickname-modal-actions svg {
+  width: 14px;
+  height: 14px;
 }
 
 .digimon-details-screen-name-label {

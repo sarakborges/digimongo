@@ -20,8 +20,7 @@ export function usePlayerProfile() {
       name,
       experience: 0,
       digitalEnergy: 0,
-      speciesCodes: {},
-      inventory: {}
+      speciesCodes: {}
     })
 
     setProfile(savedProfile)
@@ -74,67 +73,6 @@ export function usePlayerProfile() {
     }
   }
 
-  function addInventoryItem(itemId: string, quantity: number): boolean {
-    if (
-      !profile ||
-      !itemId.trim() ||
-      !Number.isSafeInteger(quantity) ||
-      quantity <= 0
-    ) {
-      return false
-    }
-
-    try {
-      const savedProfile = writePlayerProfile({
-        ...profile,
-        inventory: {
-          ...profile.inventory,
-          [itemId]: (profile.inventory[itemId] ?? 0) + quantity
-        }
-      })
-
-      setProfile(savedProfile)
-
-      return true
-    } catch {
-      return false
-    }
-  }
-
-  function spendInventoryItem(itemId: string, quantity: number): boolean {
-    if (
-      !profile ||
-      !itemId.trim() ||
-      !Number.isSafeInteger(quantity) ||
-      quantity <= 0 ||
-      (profile.inventory[itemId] ?? 0) < quantity
-    ) {
-      return false
-    }
-
-    try {
-      const remainingQuantity = profile.inventory[itemId] - quantity
-      const inventory = { ...profile.inventory }
-
-      if (remainingQuantity === 0) {
-        delete inventory[itemId]
-      } else {
-        inventory[itemId] = remainingQuantity
-      }
-
-      const savedProfile = writePlayerProfile({
-        ...profile,
-        inventory
-      })
-
-      setProfile(savedProfile)
-
-      return true
-    } catch {
-      return false
-    }
-  }
-
   function spendTrainingResources(
     speciesId: string,
     cost: DigimonTrainingCost
@@ -175,8 +113,6 @@ export function usePlayerProfile() {
     saveProfile,
     saveDigimonCollectionSort,
     addCaptureRewards,
-    addInventoryItem,
-    spendInventoryItem,
     spendTrainingResources
   }
 }

@@ -71,7 +71,9 @@
 }
 
 .player-profile-button-name {
+  align-self: flex-start;
   max-width: 100%;
+  text-align: left;
   overflow: hidden;
   font-size: 13px;
   font-weight: 850;
