@@ -67,7 +67,11 @@ export function selectDungeonPois(pois) {
     const dungeonCount = getDungeonCount(cellPois.length)
     const selectedPois = [...cellPois]
       .sort((first, second) =>
-        compareByStableHash('dungeon-anchor:' + dungeonCellId, first, second)
+        compareByStableHash(
+          'dungeon-anchor:' + dungeonCellId,
+          first,
+          second
+        )
       )
       .slice(0, dungeonCount)
 
