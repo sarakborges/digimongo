@@ -10,7 +10,8 @@ import { writePlayerProfile } from './writePlayerProfile.helper'
 
 import {
   PLAYER_XP_NO_ERRORS_BONUS,
-  PLAYER_XP_PER_CAPTURE
+  PLAYER_XP_PER_CAPTURE,
+  PLAYER_XP_PER_POINT_OF_INTEREST
 } from '../../../Constants/PlayerProgression.constants'
 
 export function usePlayerProfile() {
@@ -79,6 +80,52 @@ export function usePlayerProfile() {
       return true
     } catch {
       return false
+    }
+  }
+
+  function collectPointOfInterestReward(
+    pointId: string,
+    cooldownDurationMs: number
+  ): number | null {
+    const normalizedPointId = pointId.trim()
+
+    if (
+      !profile ||
+      !normalizedPointId ||
+      !Number.isSafeInteger(cooldownDurationMs) ||
+      cooldownDurationMs <= 0
+    ) {
+      return null
+    }
+
+    const now = Date.now()
+    const currentCooldown =
+      profile.pointOfInterestCooldowns?.[normalizedPointId] ?? 0
+
+    if (currentCooldown > now) {
+      return null
+    }
+
+    const cooldownUntil = now + cooldownDurationMs
+
+    if (!Number.isSafeInteger(cooldownUntil)) {
+      return null
+    }
+
+    try {
+      const savedProfile = writePlayerProfile({
+        ...profile,
+        experience: profile.experience + PLAYER_XP_PER_POINT_OF_INTEREST,
+        pointOfInterestCooldowns: {
+          ...profile.pointOfInterestCooldowns,
+          [normalizedPointId]: cooldownUntil
+        }
+      })
+
+      setProfile(savedProfile)
+      return cooldownUntil
+    } catch {
+      return null
     }
   }
 
@@ -210,6 +257,7 @@ export function usePlayerProfile() {
     saveProfile,
     saveDigimonCollectionSort,
     addCaptureRewards,
+    collectPointOfInterestReward,
     addSpeciesCode,
     addInventoryItem,
     spendInventoryItem,

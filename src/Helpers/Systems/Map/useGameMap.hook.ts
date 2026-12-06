@@ -341,9 +341,14 @@ export function useGameMap({
         promoteId: 'id'
       })
 
+      const pokestopAvailable: ExpressionSpecification = [
+        'boolean',
+        ['feature-state', 'available'],
+        ['get', 'available']
+      ]
       const pokestopColor: ExpressionSpecification = [
         'case',
-        ['==', ['get', 'available'], true],
+        ['==', pokestopAvailable, true],
         resolveColorToken('--palette-yellow'),
         resolveColorToken('--palette-red')
       ]

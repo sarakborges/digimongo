@@ -24,8 +24,12 @@ import {
   DIGITAL_ENERGY_PER_CAPTURE
 } from '../../../Constants/Progression.constants'
 import {
+  POINT_OF_INTEREST_COOLDOWN_MS
+} from '../../../Constants/Game.constants'
+import {
   PLAYER_XP_NO_ERRORS_BONUS,
-  PLAYER_XP_PER_CAPTURE
+  PLAYER_XP_PER_CAPTURE,
+  PLAYER_XP_PER_POINT_OF_INTEREST
 } from '../../../Constants/PlayerProgression.constants'
 
 import { getDigimonTrainingCost } from '../../../Helpers/Digimon'
@@ -72,12 +76,15 @@ export function Game() {
   const [captureTransitionVisible, setCaptureTransitionVisible] =
     useState(false)
   const [screenTransitionVisible, setScreenTransitionVisible] = useState(false)
+  const [pointOfInterestCooldownRefresh, setPointOfInterestCooldownRefresh] =
+    useState(0)
 
   const {
     profile,
     saveProfile,
     saveDigimonCollectionSort,
     addCaptureRewards,
+    collectPointOfInterestReward,
     addSpeciesCode,
     spendTrainingResources
   } = usePlayerProfile()
@@ -107,10 +114,16 @@ export function Game() {
 
   const handlePointOfInterestSelect = useCallback(
     (point: PointOfInterest) => {
-      setSelectedPointOfInterest(point)
+      const cooldownUntil =
+        profile?.pointOfInterestCooldowns?.[point.id] ?? undefined
+
+      setSelectedPointOfInterest({
+        ...point,
+        ...(cooldownUntil ? { cooldownUntil } : {})
+      })
       setScreenTransitionVisible(true)
     },
-    []
+    [profile?.pointOfInterestCooldowns]
   )
 
   const handleClosePointOfInterest = useCallback(() => {
@@ -125,6 +138,97 @@ export function Game() {
     onEncounterSelect: handleEncounterSelect,
     onPointOfInterestSelect: handlePointOfInterestSelect
   })
+
+  const pointOfInterestCooldowns =
+    profile?.pointOfInterestCooldowns ?? {}
+
+  useEffect(() => {
+    const map = mapRef.current
+
+    if (!mapReady || !map) {
+      return
+    }
+
+    const applyCooldowns = () => {
+      const now = Date.now()
+      let nextCooldownExpiration = Number.POSITIVE_INFINITY
+
+      Object.entries(pointOfInterestCooldowns).forEach(
+        ([pointId, cooldownUntil]) => {
+          const isAvailable = cooldownUntil <= now
+
+          map.setFeatureState(
+            { source: 'pokestops', id: pointId },
+            { available: isAvailable }
+          )
+
+          if (!isAvailable) {
+            nextCooldownExpiration = Math.min(
+              nextCooldownExpiration,
+              cooldownUntil
+            )
+          }
+        }
+      )
+
+      if (Number.isFinite(nextCooldownExpiration)) {
+        return window.setTimeout(() => {
+          setPointOfInterestCooldownRefresh((current) => current + 1)
+        }, Math.max(nextCooldownExpiration - Date.now() + 25, 0))
+      }
+
+      return undefined
+    }
+
+    let expirationTimeout: number | undefined
+    const handleSourceData = () => {
+      if (!map.isSourceLoaded('pokestops')) {
+        return
+      }
+
+      map.off('sourcedata', handleSourceData)
+      expirationTimeout = applyCooldowns()
+    }
+
+    if (map.isSourceLoaded('pokestops')) {
+      expirationTimeout = applyCooldowns()
+    } else {
+      map.on('sourcedata', handleSourceData)
+    }
+
+    return () => {
+      map.off('sourcedata', handleSourceData)
+      if (expirationTimeout !== undefined) {
+        window.clearTimeout(expirationTimeout)
+      }
+    }
+  }, [
+    mapReady,
+    mapRef,
+    pointOfInterestCooldowns,
+    pointOfInterestCooldownRefresh
+  ])
+
+  const handleCollectPointOfInterestReward = useCallback(() => {
+    if (!selectedPointOfInterest) {
+      return
+    }
+
+    const cooldownUntil = collectPointOfInterestReward(
+      selectedPointOfInterest.id,
+      POINT_OF_INTEREST_COOLDOWN_MS
+    )
+
+    if (!cooldownUntil) {
+      return
+    }
+
+    setSelectedPointOfInterest((current) =>
+      current?.id === selectedPointOfInterest.id
+        ? { ...current, cooldownUntil }
+        : current
+    )
+  }, [collectPointOfInterestReward, selectedPointOfInterest])
 
   const { removeEncounter } = useSpawnTokens({
     position,
@@ -433,6 +537,8 @@ export function Game() {
               {selectedPointOfInterest && (
                 <PointOfInterestScreen
                   point={selectedPointOfInterest}
+                  rewardExperience={PLAYER_XP_PER_POINT_OF_INTEREST}
+                  onCollectReward={handleCollectPointOfInterestReward}
                   onClose={handleClosePointOfInterest}
                 />
               )}

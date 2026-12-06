@@ -55,6 +55,9 @@ export const GAME_POI_STATUS_AVAILABLE = 'AVAILABLE'
 export const GAME_POI_STATUS_UNAVAILABLE = 'UNAVAILABLE'
 export const GAME_POI_ADDRESS_LABEL = 'ADDRESS'
 export const GAME_POI_BACK_LABEL = 'Back to map'
+export const GAME_POI_REWARD_EXPERIENCE = '+{{COUNT}} XP'
+export const GAME_POI_COLLECT_REWARD = 'COLLECT REWARD'
+export const GAME_POI_COOLDOWN_REMAINING = 'RECHARGING · {{TIME}}'
 
 // Main menu and collection
 export const GAME_COLLECTION_SCREEN_LABEL = 'Captured Digimons'

@@ -6,6 +6,7 @@ export const MAP_PITCH = 55
 export const MAP_MAX_PITCH = 60
 export const MAP_PLAYER_SCREEN_OFFSET = 0.24
 export const SPAWN_RADIUS_METERS = 50
+export const POINT_OF_INTEREST_COOLDOWN_MS = 5 * 60 * 1000
 export const TEST_TOKEN_COUNT = 8
 export const PLAYER_MOVE_SPEED_METERS_PER_SECOND = 100
 export const JOYSTICK_MAX_OFFSET = 34
