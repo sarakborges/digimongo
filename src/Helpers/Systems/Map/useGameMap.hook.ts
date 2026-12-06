@@ -468,7 +468,6 @@ export function useGameMap({
 
       map.on('click', 'pokestop-marker', (event) => {
         if (suppressNextTokenClick) {
-          suppressNextTokenClick = false
           return
         }
 
@@ -553,6 +552,14 @@ export function useGameMap({
         map.on('click', 'spawn-token-art', (event) => {
           if (suppressNextTokenClick) {
             suppressNextTokenClick = false
+            return
+          }
+
+          if (
+            map.queryRenderedFeatures(event.point, {
+              layers: ['pokestop-marker']
+            }).length > 0
+          ) {
             return
           }
 
