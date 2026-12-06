@@ -15,6 +15,12 @@ function hash32(value) {
   return hash >>> 0
 }
 
+function compareStrings(first, second) {
+  if (first < second) return -1
+  if (first > second) return 1
+  return 0
+}
+
 function compareByStableHash(seed, first, second) {
   const firstHash = hash32(seed + ':' + first.id)
   const secondHash = hash32(seed + ':' + second.id)
@@ -23,7 +29,7 @@ function compareByStableHash(seed, first, second) {
     return firstHash - secondHash
   }
 
-  return first.id.localeCompare(second.id)
+  return compareStrings(first.id, second.id)
 }
 
 function getGymCount(poiCount) {
@@ -72,11 +78,11 @@ export function selectGymPois(pois) {
 
   gyms.sort(
     (first, second) =>
-      first.gymCellId.localeCompare(second.gymCellId) ||
-      first.id.localeCompare(second.id)
+      compareStrings(first.gymCellId, second.gymCellId) ||
+      compareStrings(first.id, second.id)
   )
   cellSummaries.sort((first, second) =>
-    first.gymCellId.localeCompare(second.gymCellId)
+    compareStrings(first.gymCellId, second.gymCellId)
   )
 
   return {
