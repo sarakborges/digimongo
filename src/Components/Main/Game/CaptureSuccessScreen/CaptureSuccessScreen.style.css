@@ -69,15 +69,6 @@
     color-mix(in srgb, var(--palette-yellow) 22%, transparent);
 }
 
-.capture-success-screen-name {
-  margin: 0;
-  color: var(--palette-white);
-  font-size: clamp(28px, 8vw, 34px);
-  font-weight: 850;
-  line-height: 1;
-  text-shadow: 0 0 18px color-mix(in srgb, var(--palette-cyan) 24%, transparent);
-}
-
 .capture-success-screen-actions {
   display: grid;
   gap: 10px;
