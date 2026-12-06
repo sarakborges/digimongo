@@ -14,6 +14,7 @@ export type SpawnDataManifest = {
     profiles: string
     pools: string
     modifiers: string
+    nestPools: string
   }
 }
 
@@ -51,6 +52,7 @@ export type SpawnAreaFeatureCollection = {
       habitatId?: string
       sourceType?: string
       sourceId?: number
+      migrationPoolId?: string
       tags?: Record<string, string>
     }
     geometry: SpawnAreaGeometry
@@ -65,6 +67,7 @@ export type SpawnDataset = {
   profiles: SpawnProfile[]
   pools: SpawnPool[]
   modifiers: SpawnModifier[]
+  nestPools: SpawnPool[]
 }
 
 export type SpawnPlayerEncounter = {

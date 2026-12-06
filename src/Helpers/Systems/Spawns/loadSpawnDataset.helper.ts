@@ -85,7 +85,8 @@ function parseManifest(value: unknown): SpawnDataManifest {
       nests: requireString(files.nests, 'files.nests'),
       profiles: requireString(files.profiles, 'files.profiles'),
       pools: requireString(files.pools, 'files.pools'),
-      modifiers: requireString(files.modifiers, 'files.modifiers')
+      modifiers: requireString(files.modifiers, 'files.modifiers'),
+      nestPools: requireString(files.nestPools, 'files.nestPools')
     }
   }
 }
@@ -242,6 +243,9 @@ function parseAreaCollection(
         ...(typeof properties.sourceId === 'number'
           ? { sourceId: properties.sourceId }
           : {}),
+        ...(typeof properties.migrationPoolId === 'string'
+          ? { migrationPoolId: properties.migrationPoolId }
+          : {}),
         ...(isRecord(properties.tags)
           ? { tags: properties.tags as Record<string, string> }
           : {})
@@ -264,14 +268,16 @@ export async function loadSpawnDataset(): Promise<SpawnDataset> {
     nestsData,
     profilesData,
     poolsData,
-    modifiersData
+    modifiersData,
+    nestPoolsData
   ] = await Promise.all([
     fetchJson(manifest.files.spawnPoints),
     fetchJson(manifest.files.habitats),
     fetchJson(manifest.files.nests),
     fetchJson(manifest.files.profiles),
     fetchJson(manifest.files.pools),
-    fetchJson(manifest.files.modifiers)
+    fetchJson(manifest.files.modifiers),
+    fetchJson(manifest.files.nestPools)
   ])
 
   return {
@@ -281,6 +287,7 @@ export async function loadSpawnDataset(): Promise<SpawnDataset> {
     nests: parseAreaCollection(nestsData, 'nests'),
     profiles: requireArray(profilesData, 'profiles') as SpawnProfile[],
     pools: requireArray(poolsData, 'pools') as SpawnPool[],
-    modifiers: requireArray(modifiersData, 'modifiers') as SpawnModifier[]
+    modifiers: requireArray(modifiersData, 'modifiers') as SpawnModifier[],
+    nestPools: requireArray(nestPoolsData, 'nestPools') as SpawnPool[]
   }
 }

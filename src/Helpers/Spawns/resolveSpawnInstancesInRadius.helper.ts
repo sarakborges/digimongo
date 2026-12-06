@@ -1,4 +1,5 @@
 import type {
+  SpawnAreaFeatureCollection,
   SpawnContext,
   SpawnInstance,
   SpawnModifier,
@@ -17,6 +18,8 @@ type ResolveSpawnInstancesInRadiusOptions = {
   pools: readonly SpawnPool[]
   modifiers?: readonly SpawnModifier[]
   contextsBySpawnPoint?: Readonly<Record<string, SpawnContext>>
+  nests?: SpawnAreaFeatureCollection
+  nestPools?: readonly SpawnPool[]
   currentTime?: number
 }
 
@@ -28,6 +31,8 @@ export function resolveSpawnInstancesInRadius({
   pools,
   modifiers,
   contextsBySpawnPoint,
+  nests,
+  nestPools,
   currentTime
 }: ResolveSpawnInstancesInRadiusOptions): SpawnInstance[] {
   const nearbySpawnPoints = getSpawnPointsInRadius(
@@ -42,6 +47,8 @@ export function resolveSpawnInstancesInRadius({
     pools,
     modifiers,
     contextsBySpawnPoint,
+    nests,
+    nestPools,
     currentTime
   })
 }

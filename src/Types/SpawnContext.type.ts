@@ -6,5 +6,7 @@ export type SpawnContext = {
   weatherId?: string
   seasonId?: string
   eventIds?: string[]
+  nestId?: string
   nestSpeciesId?: string
+  nestMigrationStartsAt?: number
 }

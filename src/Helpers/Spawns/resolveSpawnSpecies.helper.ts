@@ -3,6 +3,8 @@ import { applySpawnModifiers } from './applySpawnModifiers.helper'
 import { getApplicableSpawnModifiers } from './getApplicableSpawnModifiers.helper'
 import { selectWeightedSpawnSpecies } from './selectWeightedSpawnSpecies.helper'
 
+const NEST_RESIDENT_SPAWN_CHANCE = 0.25
+
 export function resolveSpawnSpecies(
   pool: SpawnPool,
   modifiers: readonly SpawnModifier[] = [],
@@ -19,5 +21,27 @@ export function resolveSpawnSpecies(
   )
   const candidates = applySpawnModifiers(orderedEntries, applicableModifiers)
 
-  return selectWeightedSpawnSpecies(candidates, random)
+  if (!context.nestSpeciesId) {
+    return selectWeightedSpawnSpecies(candidates, random)
+  }
+
+  const naturalCandidates = candidates.filter(
+    (entry) => entry.speciesId !== context.nestSpeciesId
+  )
+
+  if (naturalCandidates.length === 0) {
+    return context.nestSpeciesId
+  }
+
+  const nestRoll = random()
+
+  if (!Number.isFinite(nestRoll) || nestRoll < 0 || nestRoll >= 1) {
+    throw new RangeError('The random source must return a value in [0, 1).')
+  }
+
+  if (nestRoll < NEST_RESIDENT_SPAWN_CHANCE) {
+    return context.nestSpeciesId
+  }
+
+  return selectWeightedSpawnSpecies(naturalCandidates, random)
 }
