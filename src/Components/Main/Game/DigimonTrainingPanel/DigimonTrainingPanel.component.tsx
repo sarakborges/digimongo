@@ -81,14 +81,14 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
         <h2 className="digimon-details-screen-card-title">
           {getTexts('DIGIMON_TRAINING_LABEL')}
         </h2>
-                <div className="digimon-training-panel-cp">
-                        <span>{getTexts('DIGIMON_TRAINING_CP_LABEL')}</span>
-                        <strong>
-                          {currentCp ?? '—'}
-                          <FaArrowRight aria-hidden="true" />
-                          {trainingCost === null ? '—' : (nextCp ?? '—')}
-                        </strong>
-                      </div>
+        <div className="digimon-training-panel-cp">
+          <span>{getTexts('DIGIMON_TRAINING_CP_LABEL')}</span>
+          <strong>
+            {currentCp ?? '—'}
+            <FaArrowRight aria-hidden="true" />
+            {trainingCost === null ? '—' : (nextCp ?? '—')}
+          </strong>
+        </div>
       </header>
 
       <div className="digimon-training-panel-resources">
