@@ -25,8 +25,14 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   rewards,
   onViewDigimon,
   onReturnToMap
-}) => (
-  <section
+}) => {
+  const hasRewards =
+    rewards.experience > 0 ||
+    rewards.digitalEnergy > 0 ||
+    rewards.speciesCode > 0
+
+  return (
+    <section
     className="capture-success-screen"
     role="dialog"
     aria-modal="true"
@@ -40,11 +46,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
         {getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
       </p>
 
-      {(
-        rewards.experience > 0 ||
-        rewards.digitalEnergy > 0 ||
-        rewards.speciesCode > 0
-      ) && (
+      {hasRewards && (
         <div
           className="capture-success-screen-rewards"
           aria-label={getTexts('GAME_CAPTURE_REWARDS_LABEL')}
@@ -105,5 +107,6 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
         </Button>
       </div>
     </div>
-  </section>
-)
+    </section>
+  )
+}
