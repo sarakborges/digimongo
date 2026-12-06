@@ -26,7 +26,9 @@ test('uses one representative per L17 cell before counting dungeons', () => {
   assert.equal(result.dungeons.length, 0)
 })
 
-test('creates one, two, and three dungeons at the 2, 6, and 20 POI thresholds', () => {
+test(
+  'creates one, two, and three dungeons at the 2, 6, and 20 POI thresholds',
+  () => {
   assert.equal(selectDungeonPois(createPois(1)).dungeons.length, 0)
   assert.equal(selectDungeonPois(createPois(2)).dungeons.length, 1)
   assert.equal(selectDungeonPois(createPois(5)).dungeons.length, 1)
@@ -34,7 +36,8 @@ test('creates one, two, and three dungeons at the 2, 6, and 20 POI thresholds', 
   assert.equal(selectDungeonPois(createPois(19)).dungeons.length, 2)
   assert.equal(selectDungeonPois(createPois(20)).dungeons.length, 3)
   assert.equal(selectDungeonPois(createPois(50)).dungeons.length, 3)
-})
+  }
+)
 
 test('keeps dungeon anchors in distinct L17 cells', () => {
   const result = selectDungeonPois(createPois(20))
@@ -46,7 +49,9 @@ test('keeps dungeon anchors in distinct L17 cells', () => {
 test('produces the same anchors regardless of POI input order', () => {
   const pois = createPois(24)
   const first = selectDungeonPois(pois).dungeons.map(({ id }) => id)
-  const second = selectDungeonPois([...pois].reverse()).dungeons.map(({ id }) => id)
+  const second = selectDungeonPois([...pois].reverse()).dungeons.map(
+    ({ id }) => id
+  )
 
   assert.deepEqual(first, second)
 })

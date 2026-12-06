@@ -15,7 +15,10 @@ test('keeps the dungeon cell as the L14 parent of the POI cell', () => {
   const poiCell = S2CellId.fromToken(cells.poiCellId)
 
   assert.equal(poiCell.level(), S2_LEVELS.poi)
-  assert.equal(poiCell.parentL(S2_LEVELS.dungeon).toToken(), cells.dungeonCellId)
+  assert.equal(
+    poiCell.parentL(S2_LEVELS.dungeon).toToken(),
+    cells.dungeonCellId
+  )
 })
 
 test('rejects invalid latitude and longitude values', () => {

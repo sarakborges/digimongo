@@ -47,7 +47,9 @@ function parseArguments(argumentsList) {
   }
 
   if (options.input === options.output) {
-    throw new Error('The dungeon output must not overwrite the POI input dataset.')
+    throw new Error(
+      'The dungeon output must not overwrite the POI input dataset.'
+    )
   }
 
   return options
@@ -230,7 +232,8 @@ async function main() {
 
   if (options.help) {
     process.stdout.write(
-      'Generate a deterministic dungeon dataset from the local POI GeoJSON.\n\n' +
+      'Generate a deterministic dungeon dataset ' +
+        'from the local POI GeoJSON.\n\n' +
         'npm run generate:dungeons\n' +
         'npm run generate:dungeons -- --input public/data/pois.geojson ' +
         '--output public/data/dungeons.geojson\n'
