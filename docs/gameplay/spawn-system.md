@@ -183,7 +183,7 @@ O primeiro conjunto geográfico será Porto Alegre, limitado pela relação muni
 
 O espaçamento base varia por classe de via: aproximadamente 55–70 m em caminhos e áreas pedonais, 85–150 m em vias locais e 180–300 m em vias de maior hierarquia. A amostragem é ajustada por habitat e os pontos finais passam por deduplicação com distância mínima de 35 m. Polígonos fechados de uso do solo e áreas naturais são exportados para `habitats.geojson`; áreas de água são usadas para evitar spawns dentro delas. Relações complexas de habitat que não estejam representadas como ways fechadas ainda não são incorporadas nesta primeira versão.
 
-O perfil `wild-default` configura ciclos de 60 minutos com encontros disponíveis por 30 minutos; o pool `wild-common` contém Dorimon, a única espécie registrada no catálogo atual. O script usa somente Node.js e `fetch` nativo, grava cache por tile em `.cache/spawns-import/porto-alegre/` e permite retomar a importação sem baixar novamente as áreas concluídas.
+O perfil `wild-default` configura ciclos de 60 minutos com encontros disponíveis por 30 minutos; o pool `wild-common` contém oito espécies In-Training: Dorimon, Koromon, Tunomon, Pyocomon, Mochimon, Tanemon, Pukamon e Tokomon. O script usa somente Node.js e `fetch` nativo, grava cache por tile em `.cache/spawns-import/porto-alegre/` e permite retomar a importação sem baixar novamente as áreas concluídas.
 
 A atualização dos dados será feita por novos arquivos/commits e uma nova versão publicada do jogo. O manifesto e as versões de perfis, pools e modificadores deverão ser atualizados quando mudanças afetarem a geração determinística.
 
@@ -370,3 +370,6 @@ Cada etapa deve manter a consulta local funcional enquanto a camada seguinte é 
 - [Pesquisa comunitária sobre spawn points](https://pokemongohub.net/post/research/researching-pokemon-go-spawn-mechanics/)
 - [Guia comunitário sobre spawn points](https://pokemongohub.net/post/guide/pokemon-go-spawn-points-guide/)
 - [Documentação oficial: como encontrar Pokémon](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/2345-how-do-i-find-specific-pokemon/?pgo_client=iOS)
+
+
+O catálogo e a convenção dos nomes japoneses estão documentados em [digimon-catalog.md](digimon-catalog.md). Espécies sem arte própria usam o fallback compartilhado; atributos de combate, dano e cooldown definidos pelo jogo são parâmetros de balanceamento interno.
