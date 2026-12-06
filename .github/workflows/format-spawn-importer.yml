@@ -1,0 +1,31 @@
+name: Temporary spawn importer formatter
+
+on:
+  push:
+    branches:
+      - fix/spawn-import-overpass-502
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/spawn-import-overpass-502
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx prettier --write scripts/import-spawns.mjs
+      - name: Commit formatted file
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add scripts/import-spawns.mjs
+            git commit -m "style(spawns): apply Prettier formatting"
+            git push origin HEAD:fix/spawn-import-overpass-502
+          fi
