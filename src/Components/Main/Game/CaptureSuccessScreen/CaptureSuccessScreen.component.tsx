@@ -1,23 +1,26 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
-import { FaBolt, FaMicrochip } from 'react-icons/fa6'
+import type { DigimonSpecies } from '../../../../Types'
+import { FaBolt, FaMicrochip, FaStar } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './CaptureSuccessScreen.style.css'
 
 type CaptureSuccessScreenProps = {
-  digimon: CapturedDigimon
   species: DigimonSpecies
-  rewards: { digitalEnergy: number; speciesCode: number }
+  rewards: {
+    digitalEnergy: number
+    speciesCode: number
+    experience: number
+    noErrorsBonus: number
+  }
   onViewDigimon: () => void
   onReturnToMap: () => void
 }
 
 export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
-  digimon,
   species,
   rewards,
   onViewDigimon,
@@ -30,23 +33,35 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
     aria-labelledby="capture-success-screen-title"
   >
     <div className="capture-success-screen-content">
-      <p className="capture-success-screen-result">
+      <p
+        id="capture-success-screen-title"
+        className="capture-success-screen-result"
+      >
         {getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
       </p>
 
-      <h1
-        id="capture-success-screen-title"
-        className="capture-success-screen-name"
-      >
-        {digimon.name}
-      </h1>
-
-      {(rewards.digitalEnergy > 0 || rewards.speciesCode > 0) && (
+      {(rewards.experience > 0 || rewards.digitalEnergy > 0 || rewards.speciesCode > 0) && (
         <div
           className="capture-success-screen-rewards"
           aria-label={getTexts('GAME_CAPTURE_REWARDS_LABEL')}
           role="status"
         >
+          {rewards.experience > 0 && (
+            <p>
+              <FaStar aria-hidden="true" />
+              {getTexts('GAME_CAPTURE_REWARD_EXPERIENCE', {
+                '{{COUNT}}': String(rewards.experience)
+              })}
+            </p>
+          )}
+          {rewards.noErrorsBonus > 0 && (
+            <p>
+              <FaStar aria-hidden="true" />
+              {getTexts('GAME_CAPTURE_NO_ERRORS_BONUS', {
+                '{{COUNT}}': String(rewards.noErrorsBonus)
+              })}
+            </p>
+          )}
           {rewards.digitalEnergy > 0 && (
             <p>
               <FaBolt aria-hidden="true" />
