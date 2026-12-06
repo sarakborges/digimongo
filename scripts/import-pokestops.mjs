@@ -103,7 +103,7 @@ async function loadIndex(refresh) {
     return JSON.parse(await readFile(INDEX_PATH, 'utf8'))
   }
 
-  process.stdout.write('Atualizando catálogo mundial de regiões Geofabrik...\\n')
+  process.stdout.write('Atualizando catálogo mundial de regiões Geofabrik...\n')
   const response = await fetch(INDEX_URL, {
     headers: { Accept: 'application/json', 'User-Agent': USER_AGENT }
   })
@@ -112,7 +112,7 @@ async function loadIndex(refresh) {
   }
 
   const index = await response.json()
-  await writeFile(INDEX_PATH, `${JSON.stringify(index)}\\n`)
+  await writeFile(INDEX_PATH, `${JSON.stringify(index)}\n`)
   return index
 }
 
@@ -177,7 +177,7 @@ async function loadState() {
 async function saveState(state) {
   state.updatedAt = new Date().toISOString()
   const temporaryPath = `${STATE_PATH}.tmp`
-  await writeFile(temporaryPath, `${JSON.stringify(state, null, 2)}\\n`)
+  await writeFile(temporaryPath, `${JSON.stringify(state, null, 2)}\n`)
   await rename(temporaryPath, STATE_PATH)
 }
 
@@ -283,18 +283,18 @@ async function extractRegion(region) {
   await mkdir(DOWNLOAD_DIR, { recursive: true })
   await mkdir(REGION_DIR, { recursive: true })
   if (!(await pathExists(pbfPath))) {
-    process.stdout.write(`Baixando ${region.name}...\\n`)
+    process.stdout.write(`Baixando ${region.name}...\n`)
     await downloadFile(region.url, pbfPath)
   }
 
   await rm([filteredPath, exportPath], { force: true })
-  process.stdout.write(`Filtrando POIs de ${region.name}...\\n`)
+  process.stdout.write(`Filtrando POIs de ${region.name}...\n`)
   await run('osmium', [
     'tags-filter', '-o', filteredPath, pbfPath,
     ...CATEGORY_KEYS.map((key) => `nwr/${key}`)
   ])
 
-  process.stdout.write(`Convertendo geometrias de ${region.name}...\\n`)
+  process.stdout.write(`Convertendo geometrias de ${region.name}...\n`)
   await run('osmium', [
     'export', filteredPath,
     '-o', exportPath,
@@ -309,7 +309,7 @@ async function extractRegion(region) {
     crlfDelay: Infinity
   })
   for await (const line of input) {
-    const record = line.replace(/^\\u001e/, '').trim()
+    const record = line.replace(/^\u001e/, '').trim()
     if (!record) continue
     const parsed = toFeature(JSON.parse(record))
     if (parsed) features.set(parsed.properties.id, parsed)
@@ -322,7 +322,7 @@ async function extractRegion(region) {
     regionId: region.id,
     features: [...features.values()]
   }
-  await writeFile(regionPath, `${JSON.stringify(collection)}\\n`)
+  await writeFile(regionPath, `${JSON.stringify(collection)}\n`)
   await rm([pbfPath, filteredPath, exportPath, indexPath], { force: true })
   return { count: features.size }
 }
@@ -368,10 +368,10 @@ async function rebuildOutput(regions, state) {
 
   await mkdir(dirname(OUTPUT_PATH), { recursive: true })
   const temporaryPath = `${OUTPUT_PATH}.tmp`
-  await writeFile(temporaryPath, `${JSON.stringify(collection)}\\n`)
+  await writeFile(temporaryPath, `${JSON.stringify(collection)}\n`)
   await rename(temporaryPath, OUTPUT_PATH)
   process.stdout.write(
-    `GeoJSON atualizado: ${collection.features.length.toLocaleString('pt-BR')} POIs.\\n`
+    `GeoJSON atualizado: ${collection.features.length.toLocaleString('pt-BR')} POIs.\n`
   )
 }
 
@@ -383,7 +383,7 @@ async function main() {
 
   if (options.listRegions) {
     process.stdout.write(
-      `${regions.map((region) => `${region.id} — ${region.name}`).join('\\n')}\\n`
+      `${regions.map((region) => `${region.id} — ${region.name}`).join('\n')}\n`
     )
     return
   }
@@ -396,27 +396,27 @@ async function main() {
   const batch = pending.slice(0, options.maxRegions)
 
   process.stdout.write(
-    `Regiões disponíveis: ${regions.length}. Concluídas: ${regions.length - pending.length}. Pendentes: ${pending.length}.\\n`
+    `Regiões disponíveis: ${regions.length}. Concluídas: ${regions.length - pending.length}. Pendentes: ${pending.length}.\n`
   )
 
   for (const [indexInBatch, region] of batch.entries()) {
     process.stdout.write(
-      `[Lote ${indexInBatch + 1}/${batch.length}] ${region.name} (${region.id})\\n`
+      `[Lote ${indexInBatch + 1}/${batch.length}] ${region.name} (${region.id})\n`
     )
     const result = await extractRegion(region)
     state.completedRegions.push(region.id)
     await saveState(state)
     process.stdout.write(
-      `Concluída: ${region.name} — ${result.count.toLocaleString('pt-BR')} POIs.\\n`
+      `Concluída: ${region.name} — ${result.count.toLocaleString('pt-BR')} POIs.\n`
     )
-    await rebuildOutput(regions, state)
     await sleep(1500)
   }
 
   if (batch.length === 0) {
-    process.stdout.write('Todas as regiões selecionadas já foram importadas.\\n')
-    await rebuildOutput(regions, state)
+    process.stdout.write('Todas as regiões selecionadas já foram importadas.\n')
   }
+
+  await rebuildOutput(regions, state)
 }
 
 main().catch((error) => {
