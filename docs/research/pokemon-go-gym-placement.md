@@ -108,6 +108,32 @@ O gerador usa um hash FNV-1a de 32 bits para ordenar candidatos dentro de cada c
 
 A seleção não favorece categorias, imagens ou nomes. O dataset atual não oferece um indicador confiável de relevância do lugar; um hash estável evita privilegiar IDs OSM, categorias específicas ou a ordem dos registros. Alterar a estratégia exige incrementar a versão da distribuição.
 
+### Snapshot atual de Porto Alegre
+
+Na geração de 6 de dezembro de 2026, o arquivo de POIs versionado continha
+5.728 POIs válidos. A distribuição produziu:
+
+| Métrica | Resultado |
+| --- | ---: |
+| POIs de entrada | 5.728 |
+| Células L17 elegíveis | 3.772 |
+| Células L14 ocupadas | 770 |
+| Ginásios gerados | 753 |
+
+Faixas das células L14:
+
+| POIs elegíveis | Células | Ginásios por célula |
+| ---: | ---: | ---: |
+| 1 | 259 | 0 |
+| 2–5 | 294 | 1 |
+| 6–19 | 192 | 2 |
+| 20+ | 25 | 3 |
+
+Esses números descrevem somente o dataset atualmente versionado para Porto
+Alegre. A quantidade de ginásios pode mudar quando novos POIs forem importados
+ou quando a cobertura do catálogo for corrigida. A distribuição deve ser
+regenerada depois de atualizar `pois.geojson`.
+
 ### Biblioteca S2
 
 O gerador utiliza `nodes2ts` 4.0.2, uma implementação TypeScript de S2 sem dependências de runtime e compatível com Node.js 20 ou superior. O cálculo de células está encapsulado em `scripts/lib/get-s2-cell-tokens.mjs`; os limites e a seleção estão em `scripts/lib/select-gym-pois.mjs`. <https://github.com/vekexasia/nodes2-ts>
