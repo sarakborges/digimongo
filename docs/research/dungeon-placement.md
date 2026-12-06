@@ -1,4 +1,6 @@
-# Posicionamento de ginásios no Pokémon GO
+# Distribuição de dungeons no Digimon GO
+
+A mecânica de distribuição é inspirada na distribuição de ginásios do Pokémon GO. Neste projeto, as estruturas geradas são chamadas de **dungeons**; os termos “ginásio” e “Gym” nas seções de pesquisa identificam exclusivamente a mecânica do jogo de referência.
 
 **Data da pesquisa:** 2026-12-06  
 **Status:** distribuição geográfica e renderização dos ginásios implementadas; a tela e o gameplay próprios de ginásio ainda não foram implementados.
@@ -62,9 +64,9 @@ O Digimon GO já possui uma base de POIs importada do OpenStreetMap:
 - A saída consolidada é `public/data/pois.geojson`.
 - O importador percorre regiões do catálogo Geofabrik e grava POIs como features GeoJSON.
 - Cada feature possui um identificador derivado do objeto OSM (`node/...`, `way/...` ou `relation/...`), nome, categorias, coordenadas e URL do objeto de origem; imagem é opcional.
-- Os POIs já servem como localizações estáveis no mapa e não devem ser recriados ou reposicionados pelo sistema de ginásios.
+- Os POIs já servem como localizações estáveis no mapa e não devem ser recriados ou reposicionados pelo sistema de dungeons.
 
-Os pontos importados são a base de localização. Não é necessário inventar coordenadas novas nem usar spawn points de Digimon como âncoras de ginásio.
+Os pontos importados são a base de localização. Não é necessário inventar coordenadas novas nem usar spawn points de Digimon como âncoras de dungeon.
 
 ### Regra equivalente recomendada
 
@@ -73,30 +75,30 @@ A primeira versão deve reproduzir a lógica espacial de forma explícita e dete
 1. Ler os POIs importados e obter o identificador S2 L17 de cada coordenada.
 2. Tratar cada célula L17 como uma única localização elegível para a contagem. Se houver vários POIs de origem dentro da mesma L17, escolher um representante segundo uma regra própria e estável do Digimon GO.
 3. Agrupar as localizações elegíveis por célula S2 L14.
-4. Atribuir 1, 2 ou 3 ginásios conforme a célula alcance, respectivamente, 2, 6 ou 20 localizações elegíveis.
-5. Selecionar os ginásios entre os POIs reais daquela célula L14, preservando exatamente as coordenadas e o identificador do POI escolhido.
+4. Atribuir 1, 2 ou 3 dungeons conforme a célula alcance, respectivamente, 2, 6 ou 20 localizações elegíveis.
+5. Selecionar os dungeons entre os POIs reais daquela célula L14, preservando exatamente as coordenadas e o identificador do POI escolhido.
 6. Persistir a atribuição gerada em um dataset versionado, em vez de recalcular a escolha durante o render do mapa.
 
-A seleção do POI que recebe o papel de ginásio precisa ser uma regra própria do Digimon GO. Uma opção é usar uma pontuação determinística baseada na qualidade/completude do POI, com desempate pelo ID estável. Não usar curtidas de fotos como critério: além de não haver evidência de que esse método ainda funcione no Pokémon GO, o projeto não possui essa informação como parte confiável do dataset.
+A seleção do POI que recebe o papel de dungeon precisa ser uma regra própria do Digimon GO. Uma opção é usar uma pontuação determinística baseada na qualidade/completude do POI, com desempate pelo ID estável. Não usar curtidas de fotos como critério: além de não haver evidência de que esse método ainda funcione no Pokémon GO, o projeto não possui essa informação como parte confiável do dataset.
 
 ### Separação de responsabilidades
 
 - **Importador de POIs:** continua responsável por descobrir e persistir os pontos geográficos do OpenStreetMap.
-- **Gerador de ginásios:** calcula células, aplica os limites e escolhe POIs âncora. Deve produzir dados estáveis e versionados.
-- **Mapa:** renderiza o papel de ginásio usando a localização do POI associado. Não calcula células ou escolhe candidatos durante o render.
-- **Gameplay de ginásio:** batalhas, desafios, recompensas, equipes e cooldowns são assuntos separados. Esta pesquisa define somente a distribuição geográfica.
+- **Gerador de dungeons:** calcula células, aplica os limites e escolhe POIs âncora. Deve produzir dados estáveis e versionados.
+- **Mapa:** renderiza o papel de dungeon usando a localização do POI associado. Não calcula células ou escolhe candidatos durante o render.
+- **Gameplay de dungeon:** batalhas, desafios, recompensas, equipes e cooldowns são assuntos separados. Esta pesquisa define somente a distribuição geográfica.
 
 ### Estrutura adotada para o Digimon GO
 
-O Digimon GO adotará a mesma hierarquia geográfica como base para distribuir seus ginásios:
+O Digimon GO adotará a mesma hierarquia geográfica como base para distribuir seus dungeons:
 
-- **S2 L17:** cada célula contribui com no máximo um POI elegível para a contagem de ginásios. Quando houver vários POIs importados na mesma célula, o gerador selecionará um representante estável.
-- **S2 L14:** reúne 64 células L17 e define a quantidade máxima de ginásios pela contagem de POIs elegíveis: 0 para 0–1, 1 para 2–5, 2 para 6–19 e 3 a partir de 20.
-- **Localização:** cada ginásio será associado a um POI real da própria célula L14. A coordenada da âncora não será substituída pelo centro da célula.
-- **Dados:** a importação manterá todos os POIs em `public/data/pois.geojson`. A seleção de um representante L17 será aplicada à distribuição de ginásios; não apagará registros do dataset original nem mudará, por si só, a exibição dos demais POIs no mapa.
+- **S2 L17:** cada célula contribui com no máximo um POI elegível para a contagem de dungeons. Quando houver vários POIs importados na mesma célula, o gerador selecionará um representante estável.
+- **S2 L14:** reúne 64 células L17 e define a quantidade máxima de dungeons pela contagem de POIs elegíveis: 0 para 0–1, 1 para 2–5, 2 para 6–19 e 3 a partir de 20.
+- **Localização:** cada dungeon será associado a um POI real da própria célula L14. A coordenada da âncora não será substituída pelo centro da célula.
+- **Dados:** a importação manterá todos os POIs em `public/data/pois.geojson`. A seleção de um representante L17 será aplicada à distribuição de dungeons; não apagará registros do dataset original nem mudará, por si só, a exibição dos demais POIs no mapa.
 - **Persistência:** o resultado da distribuição será gerado de forma determinística e salvo em um dataset próprio e versionado. O mapa apenas consumirá esse resultado.
 
-Essa decisão adota a estrutura espacial S2 e os limites 2/6/20 como regra inicial do Digimon GO. Ela não define ainda o nome de gameplay dos ginásios nem suas mecânicas.
+Essa decisão adota a estrutura espacial S2 e os limites 2/6/20 como regra inicial do Digimon GO. Ela não define ainda o nome de gameplay dos dungeons nem suas mecânicas.
 
 ### Critério determinístico de seleção
 
@@ -118,12 +120,12 @@ Na geração de 6 de dezembro de 2026, o arquivo de POIs versionado continha
 | POIs de entrada | 5.728 |
 | Células L17 elegíveis | 3.772 |
 | Células L14 com POIs elegíveis | 770 |
-| Células L14 com ginásios | 511 |
-| Ginásios gerados | 753 |
+| Células L14 com dungeons | 511 |
+| Dungeons gerados | 753 |
 
 Faixas das células L14:
 
-| POIs elegíveis | Células | Ginásios por célula |
+| POIs elegíveis | Células | Dungeons por célula |
 | ---: | ---: | ---: |
 | 1 | 259 | 0 |
 | 2–5 | 294 | 1 |
@@ -132,25 +134,25 @@ Faixas das células L14:
 
 **Limitação da origem:** os metadados do arquivo `pois.geojson` registram que a
 consulta da categoria `amenity` atingiu o limite de 2.000 resultados do provedor
-e ficou incompleta. Os 753 ginásios são, portanto, um resultado provisório do
+e ficou incompleta. Os 753 dungeons são, portanto, um resultado provisório do
 snapshot atual, não a quantidade final de Porto Alegre.
 
 Esses números descrevem somente o dataset atualmente versionado para Porto
-Alegre. A quantidade de ginásios pode mudar quando novos POIs forem importados
+Alegre. A quantidade de dungeons pode mudar quando novos POIs forem importados
 ou quando a cobertura do catálogo for corrigida. Após completar/atualizar a
-importação, execute `npm run generate:gyms` novamente.
+importação, execute `npm run generate:dungeons` novamente.
 
 ### Biblioteca S2
 
-O gerador utiliza `nodes2ts` 4.0.2, uma implementação TypeScript de S2 sem dependências de runtime e compatível com Node.js 20 ou superior. O cálculo de células está encapsulado em `scripts/lib/get-s2-cell-tokens.mjs`; os limites e a seleção estão em `scripts/lib/select-gym-pois.mjs`. <https://github.com/vekexasia/nodes2-ts>
+O gerador utiliza `nodes2ts` 4.0.2, uma implementação TypeScript de S2 sem dependências de runtime e compatível com Node.js 20 ou superior. O cálculo de células está encapsulado em `scripts/lib/get-s2-cell-tokens.mjs`; os limites e a seleção estão em `scripts/lib/select-dungeon-pois.mjs`. <https://github.com/vekexasia/nodes2-ts>
 
 ### Comandos e dados produzidos
 
-- `npm run generate:gyms`: lê `public/data/pois.geojson` e gera `public/data/gyms.geojson`.
-- `npm run test:gyms`: executa os testes de seleção usando o test runner nativo do Node.js.
+- `npm run generate:dungeons`: lê `public/data/pois.geojson` e gera `public/data/dungeons.geojson`.
+- `npm run test:dungeons`: executa os testes de seleção usando o test runner nativo do Node.js.
 - `--input` e `--output`: permitem informar caminhos alternativos para entrada e saída.
 
-O GeoJSON de ginásios contém somente os POIs selecionados, mantendo o ID de origem em `poiId`, o ID de célula em `poiCellId` e `gymCellId`, e a versão do algoritmo. As coordenadas vêm de `originalCoordinates` quando disponível; caso contrário, usam as coordenadas do ponto GeoJSON. O arquivo registra a contagem de entrada, POIs válidos, células elegíveis e ginásios por faixa de densidade. Reimportar POIs não executa o gerador automaticamente: gere novamente o dataset depois de concluir a importação.
+O GeoJSON de dungeons contém somente os POIs selecionados, mantendo o ID de origem em `poiId`, o ID de célula em `poiCellId` e `dungeonCellId`, e a versão do algoritmo. As coordenadas vêm de `originalCoordinates` quando disponível; caso contrário, usam as coordenadas do ponto GeoJSON. O arquivo registra a contagem de entrada, POIs válidos, células elegíveis e dungeons por faixa de densidade. Reimportar POIs não executa o gerador automaticamente: gere novamente o dataset depois de concluir a importação.
 
 ## Direção definida
 
@@ -158,12 +160,12 @@ A distribuição espacial está implementada como geração offline e determiní
 
 ## Renderização e interação no mapa
 
-O mapa carrega todos os ginásios de `/data/gyms.geojson` em uma fonte separada. A regra de alcance dos POIs **não** se aplica aos ginásios:
+O mapa carrega todos os dungeons de `/data/dungeons.geojson` em uma fonte separada. A regra de alcance dos POIs **não** se aplica aos dungeons:
 
-- Todos os ginásios do dataset permanecem visíveis no mapa, independentemente da distância até o jogador.
+- Todos os dungeons do dataset permanecem visíveis no mapa, independentemente da distância até o jogador.
 - O alcance atual de 80 m (`SPAWN_RADIUS_METERS`) continua limitando somente a exibição e a interação dos POIs.
-- Os marcadores e o brilho dos ginásios usam a cor cyan fixa (`--palette-cyan`), distinta da paleta de disponibilidade dos POIs.
-- Clicar em um ginásio resolve seu `poiId` para o POI original e abre a mesma janela de POI já existente. Esta é uma reutilização temporária da interface: uma tela e interações próprias de ginásio serão implementadas posteriormente.
-- Quando um ginásio e seu POI de origem ocupam a mesma coordenada, o clique no marcador do ginásio tem prioridade para evitar disparar as duas interações.
+- Os marcadores e o brilho dos dungeons usam a cor cyan fixa (`--palette-cyan`), distinta da paleta de disponibilidade dos POIs.
+- Clicar em um dungeon resolve seu `poiId` para o POI original e abre a mesma janela de POI já existente. Esta é uma reutilização temporária da interface: uma tela e interações próprias de dungeon serão implementadas posteriormente.
+- Quando um dungeon e seu POI de origem ocupam a mesma coordenada, o clique no marcador do dungeon tem prioridade para evitar disparar as duas interações.
 
-O mapa consome a distribuição pronta; não recalcula células S2 durante a renderização. Tela própria, batalhas, controle, equipes e recompensas de ginásio permanecem fora do escopo.
+O mapa consome a distribuição pronta; não recalcula células S2 durante a renderização. Tela própria, batalhas, controle, equipes e recompensas de dungeon permanecem fora do escopo.

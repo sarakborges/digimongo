@@ -453,10 +453,10 @@ export function useGameMap({
         promoteId: 'id'
       })
 
-      map.addSource('gyms', {
+      map.addSource('dungeons', {
         type: 'geojson',
-        data: '/data/gyms.geojson',
-        promoteId: 'gymId'
+        data: '/data/dungeons.geojson',
+        promoteId: 'dungeonId'
       })
 
       pointsOfInterestSourceListener = (event) => {
@@ -579,27 +579,27 @@ export function useGameMap({
         }
       })
 
-      const gymColor = resolveColorToken('--palette-cyan')
+      const dungeonColor = resolveColorToken('--palette-cyan')
 
       map.addLayer({
-        id: 'gym-glow',
+        id: 'dungeon-glow',
         type: 'circle',
-        source: 'gyms',
+        source: 'dungeons',
         paint: {
           'circle-radius': 13,
-          'circle-color': gymColor,
+          'circle-color': dungeonColor,
           'circle-opacity': 0.24,
           'circle-blur': 0.7
         }
       })
 
       map.addLayer({
-        id: 'gym-marker',
+        id: 'dungeon-marker',
         type: 'circle',
-        source: 'gyms',
+        source: 'dungeons',
         paint: {
           'circle-radius': 7,
-          'circle-color': gymColor
+          'circle-color': dungeonColor
         }
       })
 
@@ -749,20 +749,20 @@ export function useGameMap({
           map.queryRenderedFeatures(event.point, {
             layers: ['poi-marker']
           }).length > 0
-        const gymHit =
+        const dungeonHit =
           map.queryRenderedFeatures(event.point, {
-            layers: ['gym-marker']
+            layers: ['dungeon-marker']
           }).length > 0
 
         map.getCanvas().style.cursor =
-          markerHit || pointOfInterestHit || gymHit ? 'pointer' : ''
+          markerHit || pointOfInterestHit || dungeonHit ? 'pointer' : ''
       })
 
       map.on('click', 'poi-marker', (event) => {
         if (
           suppressNextTokenClick ||
           map.queryRenderedFeatures(event.point, {
-            layers: ['gym-marker']
+            layers: ['dungeon-marker']
           }).length > 0
         ) {
           return
@@ -811,7 +811,7 @@ export function useGameMap({
         })
       })
 
-      map.on('click', 'gym-marker', async (event) => {
+      map.on('click', 'dungeon-marker', async (event) => {
         if (suppressNextTokenClick) {
           return
         }
@@ -824,8 +824,8 @@ export function useGameMap({
           return
         }
 
-        const gymProperties = feature.properties ?? {}
-        const poiId = String(gymProperties.poiId ?? '')
+        const dungeonProperties = feature.properties ?? {}
+        const poiId = String(dungeonProperties.poiId ?? '')
 
         if (!poiId) {
           return
@@ -868,22 +868,22 @@ export function useGameMap({
         const imageUrl =
           typeof poiProperties.imageUrl === 'string' && poiProperties.imageUrl
             ? poiProperties.imageUrl
-            : typeof gymProperties.imageUrl === 'string' &&
-                gymProperties.imageUrl
-              ? gymProperties.imageUrl
+            : typeof dungeonProperties.imageUrl === 'string' &&
+                dungeonProperties.imageUrl
+              ? dungeonProperties.imageUrl
               : undefined
 
         onPointOfInterestSelectRef.current({
           id: String(poiProperties.id ?? poiId),
           name: String(
-            poiProperties.name ?? gymProperties.poiName ?? 'Unnamed POI'
+            poiProperties.name ?? dungeonProperties.poiName ?? 'Unnamed POI'
           ),
           category: String(
-            poiProperties.category ?? gymProperties.poiCategory ?? 'other'
+            poiProperties.category ?? dungeonProperties.poiCategory ?? 'other'
           ),
           categoryValue: String(
             poiProperties.categoryValue ??
-              gymProperties.poiCategoryValue ??
+              dungeonProperties.poiCategoryValue ??
               'point'
           ),
           available: poiProperties.available === true,
@@ -952,7 +952,7 @@ export function useGameMap({
 
           if (
             map.queryRenderedFeatures(event.point, {
-              layers: ['poi-marker', 'gym-marker']
+              layers: ['poi-marker', 'dungeon-marker']
             }).length > 0
           ) {
             return
