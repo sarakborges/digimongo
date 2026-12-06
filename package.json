@@ -9,7 +9,8 @@
     "preview": "vite preview --host 0.0.0.0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "import:pokestops": "node scripts/import-pokestops.mjs"
+    "import:pokestops": "node scripts/import-pokestops.mjs",
+    "import:spawns": "node scripts/import-spawns.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
