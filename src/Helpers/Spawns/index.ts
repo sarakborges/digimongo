@@ -10,3 +10,6 @@ export { matchesSpawnModifierContext } from './matchesSpawnModifierContext.helpe
 export { getApplicableSpawnModifiers } from './getApplicableSpawnModifiers.helper'
 export { resolveSpawnInstances } from './resolveSpawnInstances.helper'
 export { resolveSpawnInstancesInRadius } from './resolveSpawnInstancesInRadius.helper'
+export { getNestMigrationWindow } from './getNestMigrationWindow.helper'
+export { resolveNestSpecies } from './resolveNestSpecies.helper'
+export { getNestContextAtCoordinates } from './getNestContextAtCoordinates.helper'

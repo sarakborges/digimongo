@@ -221,6 +221,8 @@ export function useSpawnTokens({
         profiles: dataset.profiles,
         pools: dataset.pools,
         modifiers: dataset.modifiers,
+        nests: dataset.nests,
+        nestPools: dataset.nestPools,
         currentTime
       })
     } catch (error) {

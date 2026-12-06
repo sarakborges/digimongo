@@ -597,6 +597,34 @@ function buildHabitats(elements) {
   })
 }
 
+function buildNests(habitats) {
+  return habitats.flatMap((feature) => {
+    const leisure = feature.properties.tags?.leisure
+
+    if (
+      !['park', 'garden', 'nature_reserve', 'recreation_ground'].includes(
+        leisure
+      )
+    ) {
+      return []
+    }
+
+    return [
+      {
+        type: 'Feature',
+        properties: {
+          id: feature.properties.id,
+          name: feature.properties.name,
+          sourceType: feature.properties.sourceType,
+          sourceId: feature.properties.sourceId,
+          migrationPoolId: 'nest-common'
+        },
+        geometry: feature.geometry
+      }
+    ]
+  })
+}
+
 function habitatIndex(features) {
   const cellSize = 0.02,
     grid = new Map()
@@ -754,6 +782,7 @@ async function rebuild(boundary, tiles, state) {
   }
   const all = [...elements.values()]
   const habitats = buildHabitats(all)
+  const nests = buildNests(habitats)
   const index = habitatIndex(habitats)
   const points = deduplicate(
     all.flatMap((element) =>
@@ -798,12 +827,15 @@ async function rebuild(boundary, tiles, state) {
     type: 'FeatureCollection',
     name: 'Nests de Porto Alegre',
     region: REGION.id,
-    source: 'Digimon GO',
-    features: []
+    source: 'OpenStreetMap',
+    generatedAt: new Date().toISOString(),
+    license: 'ODbL',
+    attribution: '© OpenStreetMap contributors',
+    features: nests
   })
   await saveJson(join(OUTPUT, 'manifest.json'), {
     schemaVersion: 1,
-    datasetVersion: 2,
+    datasetVersion: 3,
     region: REGION.id,
     files: {
       spawnPoints: 'spawn-points.geojson',
@@ -811,7 +843,8 @@ async function rebuild(boundary, tiles, state) {
       nests: 'nests.geojson',
       profiles: 'profiles.json',
       pools: 'pools.json',
-      modifiers: 'modifiers.json'
+      modifiers: 'modifiers.json',
+      nestPools: 'nest-pools.json'
     }
   })
   process.stdout.write(
@@ -819,7 +852,9 @@ async function rebuild(boundary, tiles, state) {
       points.length.toLocaleString('pt-BR') +
       ' spawn points e ' +
       habitats.length.toLocaleString('pt-BR') +
-      ' polígonos de habitat.\n'
+      ' polígonos de habitat e ' +
+      nests.length.toLocaleString('pt-BR') +
+      ' nests.\n'
   )
   process.stdout.write(
     'Cobertura: ' + completed.size + '/' + tiles.length + ' tiles.\n'
