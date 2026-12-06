@@ -130,10 +130,15 @@ Faixas das células L14:
 | 6–19 | 192 | 2 |
 | 20+ | 25 | 3 |
 
+**Limitação da origem:** os metadados do arquivo `pois.geojson` registram que a
+consulta da categoria `amenity` atingiu o limite de 2.000 resultados do provedor
+e ficou incompleta. Os 753 ginásios são, portanto, um resultado provisório do
+snapshot atual, não a quantidade final de Porto Alegre.
+
 Esses números descrevem somente o dataset atualmente versionado para Porto
 Alegre. A quantidade de ginásios pode mudar quando novos POIs forem importados
-ou quando a cobertura do catálogo for corrigida. A distribuição deve ser
-regenerada depois de atualizar `pois.geojson`.
+ou quando a cobertura do catálogo for corrigida. Após completar/atualizar a
+importação, execute `npm run generate:gyms` novamente.
 
 ### Biblioteca S2
 
