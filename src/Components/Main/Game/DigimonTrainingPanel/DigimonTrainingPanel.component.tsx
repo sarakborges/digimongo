@@ -2,7 +2,7 @@ import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
-import { FaArrowUp, FaBolt, FaMicrochip } from 'react-icons/fa6'
+import { FaArrowRight, FaArrowUp, FaBolt, FaMicrochip } from 'react-icons/fa6'
 
 import { DIGIMON_TRAINING_LEVEL_STEP } from '../../../../Constants/Progression.constants'
 
@@ -123,7 +123,7 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
         <span>{getTexts('DIGIMON_TRAINING_CP_LABEL')}</span>
         <strong>
           {currentCp ?? '—'}
-          <span aria-hidden="true">→</span>
+          <FaArrowRight aria-hidden="true" />
           {trainingCost === null ? '—' : (nextCp ?? '—')}
         </strong>
       </div>
