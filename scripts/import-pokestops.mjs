@@ -97,6 +97,41 @@ async function ensureOsmium() {
   }
 }
 
+async function fetchWithRetry(url, options, label) {
+  const retryableStatuses = [429, 500, 502, 503, 504]
+
+  for (let attempt = 1; attempt <= 6; attempt += 1) {
+    try {
+      const response = await fetch(url, options)
+      if (response.ok || response.status === 206) return response
+
+      if (!retryableStatuses.includes(response.status) || attempt === 6) {
+        throw new Error(`${label}: HTTP ${response.status}`)
+      }
+
+      const retryAfter = Number(response.headers.get('retry-after'))
+      const waitMs = Math.max(
+        Number.isFinite(retryAfter) ? retryAfter * 1000 : 0,
+        Math.min(5000 * 2 ** (attempt - 1), 60000)
+      )
+      await response.body?.cancel()
+      process.stderr.write(
+        `${label}: HTTP ${response.status}; nova tentativa em ${Math.ceil(waitMs / 1000)}s (${attempt}/6).\\n`
+      )
+      await sleep(waitMs)
+    } catch (error) {
+      if (attempt === 6 || /HTTP 4\\d\\d/.test(error.message)) throw error
+      const waitMs = Math.min(5000 * 2 ** (attempt - 1), 60000)
+      process.stderr.write(
+        `${label}: erro de rede; nova tentativa em ${Math.ceil(waitMs / 1000)}s (${attempt}/6).\\n`
+      )
+      await sleep(waitMs)
+    }
+  }
+
+  throw new Error(`${label}: número máximo de tentativas excedido.`)
+}
+
 async function loadIndex(refresh) {
   await mkdir(CACHE_DIR, { recursive: true })
   if (!refresh && (await pathExists(INDEX_PATH))) {
@@ -104,12 +139,11 @@ async function loadIndex(refresh) {
   }
 
   process.stdout.write('Atualizando catálogo mundial de regiões Geofabrik...\n')
-  const response = await fetch(INDEX_URL, {
-    headers: { Accept: 'application/json', 'User-Agent': USER_AGENT }
-  })
-  if (!response.ok) {
-    throw new Error(`Falha ao baixar o índice Geofabrik: HTTP ${response.status}`)
-  }
+  const response = await fetchWithRetry(
+    INDEX_URL,
+    { headers: { Accept: 'application/json', 'User-Agent': USER_AGENT } },
+    'Índice Geofabrik'
+  )
 
   const index = await response.json()
   await writeFile(INDEX_PATH, `${JSON.stringify(index)}\n`)
@@ -189,10 +223,11 @@ async function downloadFile(url, destination) {
   const headers = { 'User-Agent': USER_AGENT }
   if (currentSize > 0) headers.Range = `bytes=${currentSize}-`
 
-  const response = await fetch(url, { headers, redirect: 'follow' })
-  if (!response.ok && response.status !== 206) {
-    throw new Error(`Download falhou: HTTP ${response.status} — ${url}`)
-  }
+  const response = await fetchWithRetry(
+    url,
+    { headers, redirect: 'follow' },
+    `Download de ${url}`
+  )
 
   const append = currentSize > 0 && response.status === 206
   if (!append && currentSize > 0) await rm(partialPath, { force: true })
@@ -287,7 +322,7 @@ async function extractRegion(region) {
     await downloadFile(region.url, pbfPath)
   }
 
-  await rm([filteredPath, exportPath], { force: true })
+  await rm([filteredPath, exportPath, indexPath], { force: true })
   process.stdout.write(`Filtrando POIs de ${region.name}...\n`)
   await run('osmium', [
     'tags-filter', '-o', filteredPath, pbfPath,
