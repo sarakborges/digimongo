@@ -689,7 +689,7 @@ export function useGameMap({
             'icon-anchor': 'center',
             'icon-allow-overlap': true,
             'icon-ignore-placement': true,
-            'icon-rotation-alignment': 'map',
+            'icon-rotation-alignment': 'viewport',
             'icon-pitch-alignment': 'viewport'
           }
         })
