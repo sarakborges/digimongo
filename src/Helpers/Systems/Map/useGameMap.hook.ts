@@ -18,6 +18,8 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import {
   GAME_ZOOM,
   MAP_MAX_PITCH,
+  MAP_MAX_ZOOM,
+  MAP_MIN_ZOOM,
   MAP_PITCH,
   MAP_PLAYER_SCREEN_OFFSET,
   MAP_STYLE_URL,
@@ -71,6 +73,8 @@ export function useGameMap({
       style: MAP_STYLE_URL,
       center: coordinates,
       zoom: GAME_ZOOM,
+      minZoom: MAP_MIN_ZOOM,
+      maxZoom: MAP_MAX_ZOOM,
       pitch: MAP_PITCH,
       maxPitch: MAP_MAX_PITCH,
       bearing: 0,
