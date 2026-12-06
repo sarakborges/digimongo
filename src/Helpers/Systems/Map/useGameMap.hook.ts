@@ -20,7 +20,6 @@ import {
   MAP_MAX_ZOOM,
   MAP_MIN_ZOOM,
   MAP_PITCH,
-  MAP_PLAYER_SCREEN_OFFSET,
   MAP_STYLE_URL,
   SPAWN_RADIUS_METERS
 } from '../../../Constants/Game.constants'
@@ -257,16 +256,6 @@ export function useGameMap({
     canvas.addEventListener('pointerup', handlePointerEnd)
     canvas.addEventListener('pointercancel', handlePointerEnd)
 
-    const updateCameraPadding = () => {
-      map.setPadding({
-        top: mapContainer.clientHeight * MAP_PLAYER_SCREEN_OFFSET,
-        bottom: 0,
-        left: 0,
-        right: 0
-      })
-    }
-    updateCameraPadding()
-
     let mapDisposed = false
     let pointsOfInterestSourceListener:
       | ((event: { sourceId?: string }) => void)
@@ -349,7 +338,6 @@ export function useGameMap({
         ? null
         : new ResizeObserver(() => {
             map.resize()
-            updateCameraPadding()
           })
 
     resizeObserver?.observe(mapContainer)
@@ -701,8 +689,8 @@ export function useGameMap({
             'icon-anchor': 'center',
             'icon-allow-overlap': true,
             'icon-ignore-placement': true,
-            'icon-rotation-alignment': 'map',
-            'icon-pitch-alignment': 'map'
+            'icon-rotation-alignment': 'viewport',
+            'icon-pitch-alignment': 'viewport'
           }
         })
       }
