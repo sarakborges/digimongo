@@ -12,12 +12,13 @@ O nome de referência é sempre o nome japonês romanizado usado pelo Digimon Re
 | `tanemon`  | Tanemon            | タネモン   | In-Training | —              |
 | `pukamon`  | Pukamon            | プカモン   | In-Training | Deep Savers    |
 | `tokomon`  | Tokomon            | トコモン   | In-Training | Virus Busters  |
+| `nyaromon` | Nyaromon           | ニャロモン | In-Training | Virus Busters  |
 
 Os nomes de referência japoneses não são substituídos por variantes localizadas: por exemplo, Tunomon (não Tsunomon), Pyocomon (não Yokomon), Mochimon (não Motimon) e Pukamon (não Bukamon).
 
 ## Arte
 
-As sete novas espécies ainda não possuem arquivos de arte dedicados no repositório. O campo `image` é opcional e a interface usa `public/digimons/fallback.svg` quando a arte está ausente ou quando a imagem falha ao carregar. A captura, a coleção e os detalhes compartilham o componente `DigimonArtwork`. Ao adicionar uma arte final, basta definir o caminho local em `image`.
+As oito novas espécies ainda não possuem arquivos de arte dedicados no repositório. O campo `image` é opcional e a interface usa `public/digimons/fallback.svg` quando a arte está ausente ou quando a imagem falha ao carregar. A captura, a coleção e os detalhes compartilham o componente `DigimonArtwork`. Ao adicionar uma arte final, basta definir o caminho local em `image`.
 
 ## Ataques e balanceamento
 
@@ -30,6 +31,7 @@ Os nomes das técnicas abaixo seguem as páginas de referência. A escolha entre
 - **Tanemon:** Awa, Nenchakusei no Awa, Tackle.
 - **Pukamon:** Awa, Kuuki no Awa, Shabon no Awa.
 - **Tokomon:** Awa, Kamitsuki, San no Awa.
+- **Nyaromon:** Awa, Fox Tail.
 
 Espécies sem Field indicado na página de referência usam `fields: []`; não inferir o Field apenas pela aparência ou pela linha evolutiva.
 
@@ -42,4 +44,5 @@ Espécies sem Field indicado na página de referência usam `fields: []`; não i
 - [Tanemon — Wikimon](https://wikimon.net/Tanemon)
 - [Pukamon — Wikimon](https://wikimon.net/Pukamon)
 - [Tokomon — Wikimon](https://wikimon.net/Tokomon)
+- [Nyaromon — Wikimon](https://wikimon.net/Nyaromon)
 - [Digimon Fields — Wikimon](https://wikimon.net/Field)
