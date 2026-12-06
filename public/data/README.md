@@ -49,4 +49,4 @@ The importer stores its catalogue, progress and per-region results under `.cache
 - OSM object IDs (`node/id`, `way/id`, `relation/id`) are the global deduplication key. Overlapping objects at regional boundaries are written once to the consolidated GeoJSON.
 - Temporary PBF files are deleted after a region is processed. The compact per-region GeoJSON files remain in the cache so the consolidated file can be rebuilt without downloading the PBFs again.
 
-The importer updates `public/data/pokestops.geojson` after each completed region. Imported points start as available; gameplay cooldown state remains separate from this source dataset.
+The importer rebuilds `public/data/pokestops.geojson` after each execution/batch, using the cached regional files. Imported points start as available; gameplay cooldown state remains separate from this source dataset.
