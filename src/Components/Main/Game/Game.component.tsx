@@ -253,7 +253,7 @@ export function Game() {
     setPosition,
     joystickInputRef
   })
-  usePlayerMapPosition({ position, mapRef, mapReady })
+  usePlayerMapPosition({ positionRef, mapRef, mapReady })
 
   const handleCaptureSuccess = useCallback(
     async (encounter: DigimonEncounter, noErrors: boolean) => {
