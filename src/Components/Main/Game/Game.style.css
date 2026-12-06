@@ -69,10 +69,6 @@
     transition-duration: 350ms;
   }
 
-  .loading-screen-spinner {
-    animation-duration: 1.5s;
-  }
-
   .loading-screen::before {
     animation-duration: 2.2s;
   }

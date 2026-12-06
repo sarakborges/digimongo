@@ -1,16 +1,5 @@
 import { type MutableRefObject, useEffect, useRef, useState } from 'react'
 
-import type {
-  Coordinates,
-  DigimonEncounter,
-  PointOfInterest
-} from '../../../Types'
-import {
-  createPointCollection,
-  createRadiusPolygon,
-  getDistanceInMeters
-} from '../../Geo'
-import { applyMapPalette, getMarkerHit, isInsideCircle } from '../../Map'
 import {
   type ExpressionSpecification,
   type GeoJSONSource,
@@ -18,6 +7,12 @@ import {
   setWorkerUrl
 } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+
+import type {
+  Coordinates,
+  DigimonEncounter,
+  PointOfInterest
+} from '../../../Types'
 
 import {
   GAME_ZOOM,
@@ -29,6 +24,13 @@ import {
   MAP_STYLE_URL,
   SPAWN_RADIUS_METERS
 } from '../../../Constants/Game.constants'
+
+import {
+  createPointCollection,
+  createRadiusPolygon,
+  getDistanceInMeters
+} from '../../Geo'
+import { applyMapPalette, getMarkerHit, isInsideCircle } from '../../Map'
 
 setWorkerUrl(workerUrl)
 
@@ -97,6 +99,7 @@ export function useGameMap({
   const onEncounterSelectRef = useRef(onEncounterSelect)
   const onPointOfInterestSelectRef = useRef(onPointOfInterestSelect)
   const [mapReady, setMapReady] = useState(false)
+  const [pointsOfInterestReady, setPointsOfInterestReady] = useState(false)
   const hasInitialPosition = playerPosition !== null
 
   useEffect(() => {
@@ -113,6 +116,8 @@ export function useGameMap({
     if (!hasInitialPosition || !playerPosition || !mapContainer) {
       return
     }
+
+    setPointsOfInterestReady(false)
 
     const rootStyles = getComputedStyle(document.documentElement)
     const resolveColorToken = (token: string) =>
@@ -232,6 +237,9 @@ export function useGameMap({
     updateCameraPadding()
 
     let mapDisposed = false
+    let pointsOfInterestSourceListener:
+      | ((event: { sourceId?: string }) => void)
+      | null = null
     let rangeAnimationFrame = 0
 
     const resizeObserver =
@@ -341,6 +349,21 @@ export function useGameMap({
         promoteId: 'id'
       })
 
+      pointsOfInterestSourceListener = (event) => {
+        if (
+          mapDisposed ||
+          event.sourceId !== 'pokestops' ||
+          !map.isSourceLoaded('pokestops')
+        ) {
+          return
+        }
+
+        setPointsOfInterestReady(true)
+        map.off('sourcedata', pointsOfInterestSourceListener!)
+        pointsOfInterestSourceListener = null
+      }
+      map.on('sourcedata', pointsOfInterestSourceListener)
+
       const pokestopAvailable: ExpressionSpecification = [
         'boolean',
         ['feature-state', 'available'],
@@ -371,9 +394,7 @@ export function useGameMap({
         source: 'pokestops',
         paint: {
           'circle-radius': 7,
-          'circle-color': pokestopColor,
-          'circle-stroke-color': resolveColorToken('--palette-navy'),
-          'circle-stroke-width': 1.5
+          'circle-color': pokestopColor
         }
       })
 
@@ -428,46 +449,75 @@ export function useGameMap({
         type: 'circle',
         source: 'player-position',
         paint: {
-          'circle-radius': 18,
-          'circle-color': resolveColorToken('--palette-blue'),
-          'circle-opacity': 0.22,
+          'circle-radius': 22,
+          'circle-color': resolveColorToken('--palette-yellow'),
+          'circle-opacity': 0.28,
           'circle-blur': 0.7
         }
       })
 
-      map.addLayer({
-        id: 'player-position-outline',
-        type: 'circle',
-        source: 'player-position',
-        paint: {
-          'circle-radius': 11,
-          'circle-color': resolveColorToken('--palette-navy'),
-          'circle-stroke-color': resolveColorToken('--palette-blue'),
-          'circle-stroke-width': 2.5
-        }
-      })
+      const playerMarkerSize = 76
+      const playerMarkerCanvas = document.createElement('canvas')
+      playerMarkerCanvas.width = playerMarkerSize
+      playerMarkerCanvas.height = playerMarkerSize
+      const playerMarkerContext = playerMarkerCanvas.getContext('2d')
 
-      map.addLayer({
-        id: 'player-position-body',
-        type: 'circle',
-        source: 'player-position',
-        paint: {
-          'circle-radius': 8,
-          'circle-color': resolveColorToken('--palette-yellow'),
-          'circle-stroke-color': resolveColorToken('--palette-navy'),
-          'circle-stroke-width': 1.5
-        }
-      })
+      if (playerMarkerContext) {
+        playerMarkerContext.fillStyle = resolveColorToken('--palette-yellow')
+        playerMarkerContext.beginPath()
+        playerMarkerContext.arc(
+          playerMarkerSize / 2,
+          playerMarkerSize / 2,
+          35,
+          0,
+          Math.PI * 2
+        )
+        playerMarkerContext.fill()
 
-      map.addLayer({
-        id: 'player-position-core',
-        type: 'circle',
-        source: 'player-position',
-        paint: {
-          'circle-radius': 4.5,
-          'circle-color': resolveColorToken('--palette-orange')
-        }
-      })
+        playerMarkerContext.fillStyle = resolveColorToken('--palette-white')
+        playerMarkerContext.beginPath()
+        playerMarkerContext.arc(
+          playerMarkerSize / 2,
+          27,
+          8,
+          0,
+          Math.PI * 2
+        )
+        playerMarkerContext.fill()
+
+        playerMarkerContext.beginPath()
+        playerMarkerContext.moveTo(19, 58)
+        playerMarkerContext.bezierCurveTo(20, 47, 27, 42, 38, 42)
+        playerMarkerContext.bezierCurveTo(49, 42, 56, 47, 57, 58)
+        playerMarkerContext.closePath()
+        playerMarkerContext.fill()
+
+        map.addImage(
+          'player-profile-marker',
+          playerMarkerContext.getImageData(
+            0,
+            0,
+            playerMarkerSize,
+            playerMarkerSize
+          ),
+          { pixelRatio: 2 }
+        )
+
+        map.addLayer({
+          id: 'player-position-marker',
+          type: 'symbol',
+          source: 'player-position',
+          layout: {
+            'icon-image': 'player-profile-marker',
+            'icon-size': 1,
+            'icon-anchor': 'center',
+            'icon-allow-overlap': true,
+            'icon-ignore-placement': true,
+            'icon-rotation-alignment': 'viewport',
+            'icon-pitch-alignment': 'viewport'
+          }
+        })
+      }
 
       map.on('mousemove', (event) => {
         const currentPosition = positionRef.current
@@ -683,11 +733,15 @@ export function useGameMap({
         clearTimeout(clickSuppressionTimeout)
       }
       resizeObserver?.disconnect()
+      if (pointsOfInterestSourceListener) {
+        map.off('sourcedata', pointsOfInterestSourceListener)
+      }
       map.remove()
       mapRef.current = null
       setMapReady(false)
+      setPointsOfInterestReady(false)
     }
   }, [hasInitialPosition])
 
-  return { mapContainerRef, mapRef, mapReady }
+  return { mapContainerRef, mapRef, mapReady, pointsOfInterestReady }
 }

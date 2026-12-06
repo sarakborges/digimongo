@@ -71,22 +71,10 @@
   position: relative;
   z-index: 1;
   display: grid;
-  width: min(100%, 340px);
+  width: min(100%, 380px);
   justify-items: center;
   gap: 16px;
   text-align: center;
-}
-
-.loading-screen-spinner {
-  display: block;
-  width: 34px;
-  height: 34px;
-  border: 3px solid color-mix(in srgb, var(--palette-white) 18%, transparent);
-  border-top-color: var(--palette-yellow);
-  border-radius: 50%;
-  animation: loading-spin 0.9s linear infinite;
-  transform-origin: center;
-  will-change: transform;
 }
 
 .loading-screen h1 {
@@ -102,6 +90,86 @@
   color: color-mix(in srgb, var(--palette-white) 72%, transparent);
   font-size: 13px;
   line-height: 1.55;
+}
+
+.loading-screen-checklist {
+  display: grid;
+  width: 100%;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loading-screen-checklist-item {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  color: color-mix(in srgb, var(--palette-white) 78%, transparent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.loading-screen-checklist-indicator {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border: 2px solid color-mix(in srgb, var(--palette-white) 24%, transparent);
+  border-top-color: var(--palette-yellow);
+  border-radius: 50%;
+  animation: loading-spin 0.9s linear infinite;
+}
+
+.loading-screen-checklist-item-pending .loading-screen-checklist-indicator {
+  border-color: color-mix(in srgb, var(--palette-white) 24%, transparent);
+  animation: none;
+}
+
+.loading-screen-checklist-item-complete {
+  color: var(--palette-white);
+}
+
+.loading-screen-checklist-item-complete .loading-screen-checklist-indicator {
+  border: 0;
+  background: var(--palette-yellow);
+  animation: none;
+}
+
+.loading-screen-checklist-item-complete
+  .loading-screen-checklist-indicator::after {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  width: 4px;
+  height: 8px;
+  border-right: 2px solid var(--palette-navy);
+  border-bottom: 2px solid var(--palette-navy);
+  content: '';
+  transform: rotate(45deg);
+}
+
+.loading-screen-checklist-item-failed .loading-screen-checklist-indicator {
+  border: 2px solid var(--palette-red);
+  animation: none;
+}
+
+.loading-screen-checklist-item-failed
+  .loading-screen-checklist-indicator::after {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  color: var(--palette-red);
+  content: '!';
+  font-size: 12px;
+  font-weight: 800;
+  place-items: center;
 }
 
 @keyframes loading-spin {
