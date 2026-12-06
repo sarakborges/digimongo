@@ -1,2 +1,2 @@
 export { useSpawnTokens } from './useSpawnTokens.hook'
-export { selectWeightedSpawnSpecies } from './selectWeightedSpawnSpecies.helper'
+export { loadSpawnDataset } from './loadSpawnDataset.helper'

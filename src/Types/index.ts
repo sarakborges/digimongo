@@ -40,3 +40,13 @@ export type { SpawnPoolEntry } from './SpawnPoolEntry.type'
 export type { SpawnProfile } from './SpawnProfile.type'
 export type { SpawnSource } from './SpawnSource.type'
 export type { SpawnCycleWindow } from './SpawnCycleWindow.type'
+export type {
+  SpawnAreaFeatureCollection,
+  SpawnAreaGeometry,
+  SpawnDataManifest,
+  SpawnDataset,
+  SpawnPlayerEncounter,
+  SpawnPlayerState,
+  SpawnPointFeatureCollection,
+  SpawnPosition
+} from './SpawnDataset.type'
