@@ -514,7 +514,6 @@ export function useGameMap({
         })
       }
 
-
       map.on('mousemove', (event) => {
         const currentPosition = positionRef.current
         const pointerCoordinates = {
