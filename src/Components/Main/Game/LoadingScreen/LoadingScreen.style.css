@@ -77,6 +77,18 @@
   text-align: center;
 }
 
+.loading-screen-spinner {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border: 3px solid color-mix(in srgb, var(--palette-white) 18%, transparent);
+  border-top-color: var(--palette-yellow);
+  border-radius: 50%;
+  animation: loading-spin 0.9s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
 .loading-screen h1 {
   margin: 4px 0 0;
   font-size: 19px;
@@ -103,23 +115,16 @@
 
 .loading-screen-checklist-item {
   display: flex;
-  min-height: 48px;
+  min-height: 30px;
   align-items: center;
   gap: 12px;
-  padding: 0 16px;
-  border: 1px solid color-mix(in srgb, var(--palette-white) 14%, transparent);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--palette-white) 5%, transparent);
+  padding: 0;
   color: color-mix(in srgb, var(--palette-white) 78%, transparent);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-align: left;
   text-transform: uppercase;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease;
 }
 
 .loading-screen-checklist-indicator {
@@ -140,8 +145,6 @@
 }
 
 .loading-screen-checklist-item-complete {
-  border-color: color-mix(in srgb, var(--palette-yellow) 30%, transparent);
-  background: color-mix(in srgb, var(--palette-yellow) 8%, transparent);
   color: var(--palette-white);
 }
 
