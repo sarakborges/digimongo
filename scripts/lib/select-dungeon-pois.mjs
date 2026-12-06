@@ -34,9 +34,8 @@ function compareByStableHash(seed, first, second) {
 
 function getDungeonCount(poiCount) {
   return (
-    DUNGEON_THRESHOLDS.find(
-      ({ minimumPois }) => poiCount >= minimumPois
-    )?.dungeons ?? 0
+    DUNGEON_THRESHOLDS.find(({ minimumPois }) => poiCount >= minimumPois)
+      ?.dungeons ?? 0
   )
 }
 
