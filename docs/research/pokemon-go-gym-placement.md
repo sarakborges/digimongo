@@ -117,7 +117,8 @@ Na geração de 6 de dezembro de 2026, o arquivo de POIs versionado continha
 | --- | ---: |
 | POIs de entrada | 5.728 |
 | Células L17 elegíveis | 3.772 |
-| Células L14 ocupadas | 770 |
+| Células L14 com POIs elegíveis | 770 |
+| Células L14 com ginásios | 511 |
 | Ginásios gerados | 753 |
 
 Faixas das células L14:
