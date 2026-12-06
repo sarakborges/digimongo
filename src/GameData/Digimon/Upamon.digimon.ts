@@ -4,7 +4,7 @@ export const UPAMON_SPECIES = createInTrainingSpecies({
   id: 'upamon',
   name: 'Upamon',
   japaneseName: 'ウパモン',
-  fields: ["Deep Savers"],
+  fields: ['Deep Savers'],
   descriptionKey: 'DIGIMON_DESCRIPTION_UPAMON',
   referenceUrl: 'https://wikimon.net/Upamon',
   attacks: [

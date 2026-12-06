@@ -4,7 +4,7 @@ export const NYAROMON_SPECIES = createInTrainingSpecies({
   id: 'nyaromon',
   name: 'Nyaromon',
   japaneseName: 'ニャロモン',
-  fields: ["Virus Busters"],
+  fields: ['Virus Busters'],
   descriptionKey: 'DIGIMON_DESCRIPTION_NYAROMON',
   referenceUrl: 'https://wikimon.net/Nyaromon',
   attacks: [

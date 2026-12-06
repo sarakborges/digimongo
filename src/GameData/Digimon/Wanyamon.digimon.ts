@@ -4,7 +4,7 @@ export const WANYAMON_SPECIES = createInTrainingSpecies({
   id: 'wanyamon',
   name: 'Wanyamon',
   japaneseName: 'ワニャモン',
-  fields: ["Nature Spirits"],
+  fields: ['Nature Spirits'],
   descriptionKey: 'DIGIMON_DESCRIPTION_WANYAMON',
   referenceUrl: 'https://wikimon.net/Wanyamon',
   attacks: [

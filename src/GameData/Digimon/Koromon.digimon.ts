@@ -4,7 +4,7 @@ export const KOROMON_SPECIES = createInTrainingSpecies({
   id: 'koromon',
   name: 'Koromon',
   japaneseName: 'コロモン',
-  fields: ["Virus Busters"],
+  fields: ['Virus Busters'],
   descriptionKey: 'DIGIMON_DESCRIPTION_KOROMON',
   referenceUrl: 'https://wikimon.net/Koromon',
   attacks: [

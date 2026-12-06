@@ -4,7 +4,7 @@ export const POROMON_SPECIES = createInTrainingSpecies({
   id: 'poromon',
   name: 'Poromon',
   japaneseName: 'ポロモン',
-  fields: ["Wind Guardians"],
+  fields: ['Wind Guardians'],
   descriptionKey: 'DIGIMON_DESCRIPTION_POROMON',
   referenceUrl: 'https://wikimon.net/Poromon',
   attacks: [

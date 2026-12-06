@@ -14,58 +14,50 @@ The entries below are Baby II / In-Training forms of the main partner Digimon. F
 
 ### Digimon Adventure 02
 
-| In-Training species | Japanese | Partner line | Field |
-| --- | --- | --- | --- |
-| `Chibimon` | チビモン | V-mon | — |
-| `Poromon` | ポロモン | Hawkmon | Wind Guardians |
-| `Upamon` | ウパモン | Armadimon | Deep Savers |
-| `Minomon` | ミノモン | Wormmon | — |
-| `Tokomon` | トコモン | Patamon (already in catalog) | Virus Busters |
-| `Nyaromon` | ニャロモン | Tailmon (already in catalog) | Virus Busters |
+- **Chibimon (チビモン):** V-mon. No Field listed.
+- **Poromon (ポロモン):** Hawkmon. Wind Guardians.
+- **Upamon (ウパモン):** Armadimon. Deep Savers.
+- **Minomon (ミノモン):** Wormmon. No Field listed.
+- **Tokomon (トコモン):** Patamon. Virus Busters. Already in the catalog.
+- **Nyaromon (ニャロモン):** Tailmon. Virus Busters. Already in the catalog.
 
 ### Digimon Tamers
 
-| In-Training species | Japanese | Partner line | Field |
-| --- | --- | --- | --- |
-| `Gigimon` | ギギモン | Guilmon | Dragon's Roar |
-| `Gummymon` | グミモン | Terriermon | — |
-| `Pokomon` | ポコモン | Renamon | — |
-| `Hopmon` | ホップモン | Monodramon → Cyberdramon | Metal Empire |
-| `Chocomon` | チョコモン | Lopmon | — |
-| `Yarmon` | ヤーモン | Impmon | — |
+- **Gigimon (ギギモン):** Guilmon. Dragon's Roar.
+- **Gummymon (グミモン):** Terriermon. No Field listed.
+- **Pokomon (ポコモン):** Renamon. No Field listed.
+- **Hopmon (ホップモン):** Monodramon → Cyberdramon. Metal Empire.
+- **Chocomon (チョコモン):** Lopmon. No Field listed.
+- **Yarmon (ヤーモン):** Impmon. No Field listed.
 
 ### Digimon Savers
 
-| In-Training species | Japanese | Partner line | Field |
-| --- | --- | --- | --- |
-| `Koromon` | コロモン | Agumon (already in catalog) | Virus Busters |
-| `Wanyamon` | ワニャモン | Gaomon | Nature Spirits |
-| `Budmon` | バドモン | Lalamon | — |
-| `Poromon` | ポロモン | Falcomon (2006; shared with Hawkmon) | Wind Guardians |
+- **Koromon (コロモン):** Agumon. Virus Busters. Already in the catalog.
+- **Wanyamon (ワニャモン):** Gaomon. Nature Spirits.
+- **Budmon (バドモン):** Lalamon. No Field listed.
+- **Poromon (ポロモン):** Falcomon (2006). Shared with Hawkmon; one species record.
 
 Wanyamon is included for the Gaomon line based on the documented game evolution route; it is not presented as an evolution shown in the Savers anime.
 
 ### Existing baseline species
 
-These entries were already part of the catalogue and remain available:
+These nine entries were already part of the catalogue and remain available:
 
-| ID | Canonical name | Japanese | Field |
-| --- | --- | --- | --- |
-| `dorimon` | Dorimon | ドリモン | Nature Spirits |
-| `koromon` | Koromon | コロモン | Virus Busters |
-| `tunomon` | Tunomon | ツノモン | — |
-| `pyocomon` | Pyocomon | ピョコモン | Wind Guardians |
-| `mochimon` | Mochimon | モチモン | Nature Spirits |
-| `tanemon` | Tanemon | タネモン | — |
-| `pukamon` | Pukamon | プカモン | Deep Savers |
-| `tokomon` | Tokomon | トコモン | Virus Busters |
-| `nyaromon` | Nyaromon | ニャロモン | Virus Busters |
+- **Dorimon (ドリモン):** Nature Spirits.
+- **Koromon (コロモン):** Virus Busters.
+- **Tunomon (ツノモン):** No Field listed.
+- **Pyocomon (ピョコモン):** Wind Guardians.
+- **Mochimon (モチモン):** Nature Spirits.
+- **Tanemon (タネモン):** No Field listed.
+- **Pukamon (プカモン):** Deep Savers.
+- **Tokomon (トコモン):** Virus Busters.
+- **Nyaromon (ニャロモン):** Virus Busters.
 
 The catalog contains 21 distinct In-Training species after this update. A species shared by more than one partner line, such as Poromon, is stored only once.
 
 ## Japanese reference names
 
-Canonical Japanese romanization takes precedence over localized dub spellings. Examples:
+Canonical Japanese romanization takes precedence over localized dub spellings:
 
 - Tunomon, not Tsunomon.
 - Pyocomon, not Yokomon.

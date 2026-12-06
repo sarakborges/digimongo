@@ -31,13 +31,7 @@ export type DigimonCaptureSettings = {
   hitboxHeight: number
 }
 
-export type DigimonStage =
-  | 'Fresh'
-  | 'In-Training'
-  | 'Rookie'
-  | 'Champion'
-  | 'Ultimate'
-  | 'Mega'
+export type DigimonStage = 'Fresh' | 'In-Training' | 'Rookie' | 'Champion' | 'Ultimate' | 'Mega'
 
 export type DigimonBaseStats = {
   attack: number

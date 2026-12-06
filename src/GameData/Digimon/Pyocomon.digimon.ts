@@ -4,7 +4,7 @@ export const PYOCOMON_SPECIES = createInTrainingSpecies({
   id: 'pyocomon',
   name: 'Pyocomon',
   japaneseName: 'ピョコモン',
-  fields: ["Wind Guardians"],
+  fields: ['Wind Guardians'],
   descriptionKey: 'DIGIMON_DESCRIPTION_PYOCOMON',
   referenceUrl: 'https://wikimon.net/Pyocomon',
   attacks: [

@@ -4,7 +4,7 @@ export const TOKOMON_SPECIES = createInTrainingSpecies({
   id: 'tokomon',
   name: 'Tokomon',
   japaneseName: 'トコモン',
-  fields: ["Virus Busters"],
+  fields: ['Virus Busters'],
   descriptionKey: 'DIGIMON_DESCRIPTION_TOKOMON',
   referenceUrl: 'https://wikimon.net/Tokomon',
   attacks: [

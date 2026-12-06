@@ -4,7 +4,7 @@ export const DORIMON_SPECIES = createInTrainingSpecies({
   id: 'dorimon',
   name: 'Dorimon',
   japaneseName: 'ドリモン',
-  fields: ["Nature Spirits"],
+  fields: ['Nature Spirits'],
   descriptionKey: 'DIGIMON_DESCRIPTION_DORIMON',
   referenceUrl: 'https://wikimon.net/Dorimon',
   image: '/digimons/dorimon.webp',

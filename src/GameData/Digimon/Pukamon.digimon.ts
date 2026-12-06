@@ -4,7 +4,7 @@ export const PUKAMON_SPECIES = createInTrainingSpecies({
   id: 'pukamon',
   name: 'Pukamon',
   japaneseName: 'プカモン',
-  fields: ["Deep Savers"],
+  fields: ['Deep Savers'],
   descriptionKey: 'DIGIMON_DESCRIPTION_PUKAMON',
   referenceUrl: 'https://wikimon.net/Pukamon',
   attacks: [

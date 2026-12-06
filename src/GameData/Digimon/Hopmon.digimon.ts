@@ -4,7 +4,7 @@ export const HOPMON_SPECIES = createInTrainingSpecies({
   id: 'hopmon',
   name: 'Hopmon',
   japaneseName: 'ホップモン',
-  fields: ["Metal Empire"],
+  fields: ['Metal Empire'],
   descriptionKey: 'DIGIMON_DESCRIPTION_HOPMON',
   referenceUrl: 'https://wikimon.net/Hopmon',
   attacks: [

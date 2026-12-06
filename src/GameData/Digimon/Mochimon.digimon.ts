@@ -4,7 +4,7 @@ export const MOCHIMON_SPECIES = createInTrainingSpecies({
   id: 'mochimon',
   name: 'Mochimon',
   japaneseName: 'モチモン',
-  fields: ["Nature Spirits"],
+  fields: ['Nature Spirits'],
   descriptionKey: 'DIGIMON_DESCRIPTION_MOCHIMON',
   referenceUrl: 'https://wikimon.net/Mochimon',
   attacks: [
