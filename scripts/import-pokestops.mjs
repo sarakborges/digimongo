@@ -322,7 +322,11 @@ async function extractRegion(region) {
     await downloadFile(region.url, pbfPath)
   }
 
-  await rm([filteredPath, exportPath, indexPath], { force: true })
+  await Promise.all(
+    [filteredPath, exportPath, indexPath].map((path) =>
+      rm(path, { force: true })
+    )
+  )
   process.stdout.write(`Filtrando POIs de ${region.name}...\n`)
   await run('osmium', [
     'tags-filter', '-o', filteredPath, pbfPath,
@@ -358,7 +362,11 @@ async function extractRegion(region) {
     features: [...features.values()]
   }
   await writeFile(regionPath, `${JSON.stringify(collection)}\n`)
-  await rm([pbfPath, filteredPath, exportPath, indexPath], { force: true })
+  await Promise.all(
+    [pbfPath, filteredPath, exportPath, indexPath].map((path) =>
+      rm(path, { force: true })
+    )
+  )
   return { count: features.size }
 }
 
