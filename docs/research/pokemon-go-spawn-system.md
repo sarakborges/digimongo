@@ -136,7 +136,8 @@ tempo.
 ## Perspectiva e controles da câmera
 
 A câmera usa perspectiva inclinada para aproximar a leitura espacial do
-Pokémon GO, sem alterar coordenadas ou regras de alcance:
+Pokémon GO, sem alterar coordenadas ou regras de alcance. Os limites de zoom
+15–19 são parâmetros de produto do Digimongo, não valores publicados pela Niantic:
 
 - Inclinação inicial de 55°, limitada a 60°.
 - Orientação inicial para o norte.
@@ -144,8 +145,9 @@ Pokémon GO, sem alterar coordenadas ou regras de alcance:
   24% da altura do mapa.
 - Edifícios exibidos em 2D, sem extrusão, para evitar poluição visual; as
   pegadas usam a paleta digital existente.
-- Zoom por scroll do mouse e pinch com dois dedos.
+- Zoom por scroll do mouse e pinch com dois dedos, limitado entre os níveis 15 e 19; o nível inicial é 17.
 - Rotação por arrasto horizontal com o botão esquerdo do mouse ou um dedo.
+- O joystick converte a direção da tela para a direção geográfica usando o bearing atual do mapa, mantendo o movimento alinhado à orientação visível.
 - Arrasto vertical não gira o mapa. Pan livre e atalhos de teclado permanecem
   desativados.
 
