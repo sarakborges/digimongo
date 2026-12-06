@@ -71,7 +71,8 @@
   font-weight: 850;
   line-height: 1.12;
   overflow-wrap: anywhere;
-  text-shadow: 0 0 18px color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+  text-shadow: 0 0 18px
+    color-mix(in srgb, var(--palette-cyan) 24%, transparent);
 }
 
 .point-of-interest-screen-image {

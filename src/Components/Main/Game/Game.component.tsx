@@ -19,16 +19,18 @@ import { PlayerProfileButton } from './PlayerProfileButton'
 import { PointOfInterestScreen } from './PointOfInterestScreen'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
-import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
+import {
+  DIGIMON_TRAINING_LEVEL_STEP,
+  DIGITAL_ENERGY_PER_CAPTURE
+} from '../../../Constants/Progression.constants'
+import {
+  POINT_OF_INTEREST_COOLDOWN_MS
+} from '../../../Constants/Game.constants'
 import {
   PLAYER_XP_NO_ERRORS_BONUS,
   PLAYER_XP_PER_CAPTURE,
   PLAYER_XP_PER_POINT_OF_INTEREST
 } from '../../../Constants/PlayerProgression.constants'
-import {
-  DIGIMON_TRAINING_LEVEL_STEP,
-  DIGITAL_ENERGY_PER_CAPTURE
-} from '../../../Constants/Progression.constants'
 
 import { getDigimonTrainingCost } from '../../../Helpers/Digimon'
 import { reverseGeocodeCity } from '../../../Helpers/Geo'
@@ -137,7 +139,8 @@ export function Game() {
     onPointOfInterestSelect: handlePointOfInterestSelect
   })
 
-  const pointOfInterestCooldowns = profile?.pointOfInterestCooldowns ?? {}
+  const pointOfInterestCooldowns =
+    profile?.pointOfInterestCooldowns ?? {}
 
   useEffect(() => {
     const map = mapRef.current
@@ -169,12 +172,9 @@ export function Game() {
       )
 
       if (Number.isFinite(nextCooldownExpiration)) {
-        return window.setTimeout(
-          () => {
-            setPointOfInterestCooldownRefresh((current) => current + 1)
-          },
-          Math.max(nextCooldownExpiration - Date.now() + 25, 0)
-        )
+        return window.setTimeout(() => {
+          setPointOfInterestCooldownRefresh((current) => current + 1)
+        }, Math.max(nextCooldownExpiration - Date.now() + 25, 0))
       }
 
       return undefined

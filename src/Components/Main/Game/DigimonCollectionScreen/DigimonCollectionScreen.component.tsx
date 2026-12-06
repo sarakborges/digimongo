@@ -10,11 +10,11 @@ import type {
 } from '../../../../Types'
 import {
   FaArrowDownAZ,
+  FaXmark,
   FaBolt,
   FaClock,
   FaDragon,
-  FaMagnifyingGlass,
-  FaXmark
+  FaMagnifyingGlass
 } from 'react-icons/fa6'
 
 import {

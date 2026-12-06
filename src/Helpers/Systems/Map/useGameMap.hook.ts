@@ -32,7 +32,9 @@ import {
 
 setWorkerUrl(workerUrl)
 
-function normalizePointCoordinates(value: unknown): [number, number] | null {
+function normalizePointCoordinates(
+  value: unknown
+): [number, number] | null {
   let coordinates = value
 
   if (typeof coordinates === 'string') {
@@ -486,10 +488,9 @@ export function useGameMap({
               tokensRef.current
             )
           : null
-        const pointOfInterestHit =
-          map.queryRenderedFeatures(event.point, {
-            layers: ['pokestop-marker']
-          }).length > 0
+        const pointOfInterestHit = map.queryRenderedFeatures(event.point, {
+          layers: ['pokestop-marker']
+        }).length > 0
 
         map.getCanvas().style.cursor =
           markerHit || pointOfInterestHit ? 'pointer' : ''
