@@ -11,7 +11,9 @@
     "format:check": "prettier --check .",
     "import:pois": "node scripts/import-pois.mjs",
     "import:pois:list": "node scripts/import-pois.mjs --list-regions",
-    "import:spawns": "node scripts/import-spawns.mjs"
+    "import:spawns": "node scripts/import-spawns.mjs",
+    "generate:gyms": "node scripts/generate-gyms.mjs",
+    "test:gyms": "node --test scripts/tests/gym-distribution.test.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
@@ -27,6 +29,7 @@
     "@vitejs/plugin-react": "^5.1.1",
     "prettier": "^3.10.2",
     "typescript": "~5.9.3",
-    "vite": "^7.2.2"
+    "vite": "^7.2.2",
+    "nodes2ts": "^4.0.2"
   }
 }
