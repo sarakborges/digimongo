@@ -4,9 +4,12 @@ import type {
   SpawnModifier,
   SpawnPoint,
   SpawnPool,
-  SpawnProfile
+  SpawnProfile,
+  SpawnAreaFeatureCollection
 } from '../../Types'
 import { createSpawnInstance } from './createSpawnInstance.helper'
+import { getSpawnCycleWindow } from './getSpawnCycleWindow.helper'
+import { getNestContextAtCoordinates } from './getNestContextAtCoordinates.helper'
 
 type ResolveSpawnInstancesOptions = {
   spawnPoints: readonly SpawnPoint[]
@@ -14,6 +17,8 @@ type ResolveSpawnInstancesOptions = {
   pools: readonly SpawnPool[]
   modifiers?: readonly SpawnModifier[]
   contextsBySpawnPoint?: Readonly<Record<string, SpawnContext>>
+  nests?: SpawnAreaFeatureCollection
+  nestPools?: readonly SpawnPool[]
   currentTime?: number
 }
 
@@ -23,6 +28,8 @@ export function resolveSpawnInstances({
   pools,
   modifiers = [],
   contextsBySpawnPoint = {},
+  nests,
+  nestPools = [],
   currentTime = Date.now()
 }: ResolveSpawnInstancesOptions): SpawnInstance[] {
   const profileById = new Map<string, SpawnProfile>()
@@ -69,8 +76,19 @@ export function resolveSpawnInstances({
     }
 
     const pointContext = contextsBySpawnPoint[spawnPoint.id] ?? {}
+    const cycleWindow = getSpawnCycleWindow(spawnPoint, profile, currentTime)
+    const nestContext =
+      nests && cycleWindow
+        ? getNestContextAtCoordinates({
+            nests,
+            nestPools,
+            coordinates: spawnPoint,
+            currentTime: cycleWindow.startsAt
+          })
+        : {}
     const context = {
       ...pointContext,
+      ...nestContext,
       habitatId: pointContext.habitatId ?? spawnPoint.habitatId
     }
     const instance = createSpawnInstance({
