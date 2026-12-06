@@ -97,6 +97,7 @@ export function useGameMap({
   const onEncounterSelectRef = useRef(onEncounterSelect)
   const onPointOfInterestSelectRef = useRef(onPointOfInterestSelect)
   const [mapReady, setMapReady] = useState(false)
+  const [pointsOfInterestReady, setPointsOfInterestReady] = useState(false)
   const hasInitialPosition = playerPosition !== null
 
   useEffect(() => {
@@ -113,6 +114,8 @@ export function useGameMap({
     if (!hasInitialPosition || !playerPosition || !mapContainer) {
       return
     }
+
+    setPointsOfInterestReady(false)
 
     const rootStyles = getComputedStyle(document.documentElement)
     const resolveColorToken = (token: string) =>
@@ -232,6 +235,7 @@ export function useGameMap({
     updateCameraPadding()
 
     let mapDisposed = false
+    let pointsOfInterestSourceListener: (() => void) | null = null
     let rangeAnimationFrame = 0
 
     const resizeObserver =
@@ -340,6 +344,18 @@ export function useGameMap({
         data: '/data/pokestops.geojson',
         promoteId: 'id'
       })
+
+      pointsOfInterestSourceListener = () => {
+        if (mapDisposed || !map.isSourceLoaded('pokestops')) {
+          return
+        }
+
+        setPointsOfInterestReady(true)
+        map.off('sourcedata', pointsOfInterestSourceListener!)
+        pointsOfInterestSourceListener = null
+      }
+      map.on('sourcedata', pointsOfInterestSourceListener)
+      pointsOfInterestSourceListener()
 
       const pokestopAvailable: ExpressionSpecification = [
         'boolean',
@@ -683,11 +699,15 @@ export function useGameMap({
         clearTimeout(clickSuppressionTimeout)
       }
       resizeObserver?.disconnect()
+      if (pointsOfInterestSourceListener) {
+        map.off('sourcedata', pointsOfInterestSourceListener)
+      }
       map.remove()
       mapRef.current = null
       setMapReady(false)
+      setPointsOfInterestReady(false)
     }
   }, [hasInitialPosition])
 
-  return { mapContainerRef, mapRef, mapReady }
+  return { mapContainerRef, mapRef, mapReady, pointsOfInterestReady }
 }
