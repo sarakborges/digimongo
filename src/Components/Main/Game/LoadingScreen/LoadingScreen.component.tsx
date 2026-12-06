@@ -40,6 +40,9 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
       onTransitionEnd={handleTransitionEnd}
     >
       <div className="loading-screen-content">
+        {!error && (
+          <span className="loading-screen-spinner" aria-hidden="true" />
+        )}
         <h1>
           {error
             ? getTexts('GAME_LOCATION_UNAVAILABLE_TITLE')
