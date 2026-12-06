@@ -3,6 +3,8 @@ import { applySpawnModifiers } from './applySpawnModifiers.helper'
 import { getApplicableSpawnModifiers } from './getApplicableSpawnModifiers.helper'
 import { selectWeightedSpawnSpecies } from './selectWeightedSpawnSpecies.helper'
 
+const NEST_RESIDENT_SPAWN_CHANCE = 0.25
+
 export function resolveSpawnSpecies(
   pool: SpawnPool,
   modifiers: readonly SpawnModifier[] = [],
@@ -37,7 +39,7 @@ export function resolveSpawnSpecies(
     throw new RangeError('The random source must return a value in [0, 1).')
   }
 
-  if (nestRoll < 0.25) {
+  if (nestRoll < NEST_RESIDENT_SPAWN_CHANCE) {
     return context.nestSpeciesId
   }
 
