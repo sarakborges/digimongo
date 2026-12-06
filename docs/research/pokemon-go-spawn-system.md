@@ -142,7 +142,8 @@ Pokémon GO, sem alterar coordenadas ou regras de alcance:
 - Orientação inicial para o norte.
 - Jogador posicionado abaixo do centro visual, com deslocamento vertical de
   24% da altura do mapa.
-- Edifícios exibidos em 2D, sem extrusão, para evitar poluição visual; as pegadas usam a paleta digital existente.
+- Edifícios exibidos em 2D, sem extrusão, para evitar poluição visual; as
+  pegadas usam a paleta digital existente.
 - Zoom por scroll do mouse e pinch com dois dedos.
 - Rotação por arrasto horizontal com o botão esquerdo do mouse ou um dedo.
 - Arrasto vertical não gira o mapa. Pan livre e atalhos de teclado permanecem
