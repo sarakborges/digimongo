@@ -18,15 +18,9 @@ import type {
   DigimonDetailsScreenProps,
   DigimonDetailsScreenSwipeDirection
 } from '../../../../Types'
+import { DigimonArtwork } from '../DigimonArtwork'
 import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
-import {
-  FaCheck,
-  FaDragon,
-  FaPencil,
-  FaStar,
-  FaTrashCan,
-  FaXmark
-} from 'react-icons/fa6'
+import { FaCheck, FaPencil, FaStar, FaTrashCan, FaXmark } from 'react-icons/fa6'
 
 import {
   getDigimonAppraisalStars,
@@ -144,9 +138,13 @@ const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
 
         <div className="digimon-details-screen-visual">
           {species ? (
-            <img src={species.image} alt={species.name} draggable={false} />
+            <DigimonArtwork
+              src={species.image}
+              alt={species.name}
+              draggable={false}
+            />
           ) : (
-            <FaDragon aria-hidden="true" />
+            <DigimonArtwork alt="" />
           )}
         </div>
 

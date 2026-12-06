@@ -13,7 +13,6 @@ import {
   FaXmark,
   FaBolt,
   FaClock,
-  FaDragon,
   FaMagnifyingGlass
 } from 'react-icons/fa6'
 
@@ -22,6 +21,7 @@ import {
   getDigimonDisplayName
 } from '../../../../Helpers/Digimon'
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
+import { DigimonArtwork } from '../DigimonArtwork'
 
 import './DigimonCollectionScreen.style.css'
 
@@ -269,14 +269,14 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
 
                   <span className="digimon-collection-entry-visual">
                     {species ? (
-                      <img
+                      <DigimonArtwork
                         src={species.image}
                         alt=""
                         loading="lazy"
                         draggable={false}
                       />
                     ) : (
-                      <FaDragon aria-hidden="true" />
+                      <DigimonArtwork alt="" />
                     )}
                   </span>
 

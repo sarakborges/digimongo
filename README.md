@@ -24,6 +24,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 - [Encontro e captura de Digimons](docs/gameplay/digimon-capture.md) — minigame, movimentação, tempo limite, parâmetros por espécie e aquisição para a coleção.
 - [Progressão do jogador e dos Digimons](docs/gameplay/digimon-progression.md) — XP, níveis individuais, atributos, IVs, cálculo de CP/HP, Codes, Power Up e Hyper Training futuro.
 - [Menu, coleção e detalhes dos Digimons](docs/gameplay/digimon-collection.md) — navegação principal, grade de capturados, pesquisa, atributos da espécie e IVs na tela de detalhes.
+- [Catálogo de Digimons In-Training](docs/gameplay/digimon-catalog.md) — nomes japoneses, Fields, descrições de referência e balanceamento do catálogo.
 
 ## Documentação de arquitetura
 

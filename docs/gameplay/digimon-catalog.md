@@ -1,0 +1,121 @@
+# Digimon Catalog
+
+The canonical species name is the Japanese reference romanization used by the Digimon Reference Book. The `name` field is the canonical display name and `japaneseName` preserves the original Japanese spelling. Do not replace canonical IDs or names with dub-localized variants.
+
+## Species records and Digidex
+
+Every species has an individual record under `src/GameData/Digimon/<Species>.digimon.ts`. Each record stores its Japanese name, stage, Fields, attacks, base stats, full description, and Wikimon reference URL. The Digidex can render the stored text directly through `species.description`; it does not need to resolve a separate description catalog.
+
+All 21 records in this catalogue resolve to `stage: 'In-Training'` through `createInTrainingSpecies`. This catalogue pass contains no Fresh / Baby I or Rookie species.
+
+## In-Training roster
+
+### Digimon Adventure 02
+
+- **Chibimon (チビモン):** V-mon.
+- **Poromon (ポロモン):** Hawkmon.
+- **Upamon (ウパモン):** Armadimon.
+- **Minomon (ミノモン):** Wormmon.
+- **Tokomon (トコモン):** Patamon; existing record.
+- **Nyaromon (ニャロモン):** Tailmon; existing record.
+
+### Digimon Tamers
+
+- **Gigimon (ギギモン):** Guilmon.
+- **Gummymon (グミモン):** Terriermon.
+- **Pokomon (ポコモン):** Renamon.
+- **Hopmon (ホップモン):** Monodramon → Cyberdramon.
+- **Chocomon (チョコモン):** Lopmon.
+- **Yarmon (ヤーモン):** Impmon.
+
+### Digimon Savers
+
+- **Koromon (コロモン):** Agumon; existing record.
+- **Wanyamon (ワニャモン):** Gaomon.
+- **Budmon (バドモン):** Lalamon.
+- **Poromon (ポロモン):** Falcomon (2006); shared with Hawkmon, one record.
+
+Wanyamon is included for the Gaomon line based on a documented game evolution route; it is not presented as an evolution shown in the Savers anime.
+
+### Existing baseline species
+
+- **Dorimon (ドリモン)**
+- **Tunomon (ツノモン)**
+- **Pyocomon (ピョコモン)**
+- **Mochimon (モチモン)**
+- **Tanemon (タネモン)**
+- **Pukamon (プカモン)**
+
+The roster contains 21 distinct In-Training species. Shared species such as Poromon, Koromon, Tokomon, and Nyaromon are stored once.
+
+## Japanese reference names
+
+Canonical Japanese romanization takes precedence over localized dub spellings:
+
+- Tunomon, not Tsunomon.
+- Pyocomon, not Yokomon.
+- Mochimon, not Motimon.
+- Pukamon, not Bukamon.
+- Pokomon, not Viximon.
+- Chocomon, not Kokomon.
+- Yarmon, not Yaamon.
+
+## Fields
+
+Fields are copied only when the reference profile identifies one. An empty `fields` array means no Field is listed by the source; do not infer it from appearance, partner line, or evolution family.
+
+## Base-stat balance
+
+The Digimon Reference Book describes Baby II / In-Training Digimon as unable to fight and generally having poor offensive capability. The base-stat scale therefore keeps attack modest across this stage. Individual differences reflect the profile descriptions: shells and protective traits lean toward defense; mobility, bites, ramming, or poison techniques receive a restrained attack increase; stamina represents the ability to keep moving or endure. These are Digimon GO gameplay values, not official franchise statistics.
+
+| Species  | Attack | Defense | Stamina |
+| -------- | -----: | ------: | ------: |
+| Budmon   |     38 |      40 |      58 |
+| Chibimon |     30 |      38 |      55 |
+| Chocomon |     22 |      43 |      59 |
+| Dorimon  |     40 |      38 |      56 |
+| Gigimon  |     42 |      34 |      55 |
+| Gummymon |     34 |      35 |      60 |
+| Hopmon   |     30 |      50 |      56 |
+| Koromon  |     28 |      38 |      56 |
+| Minomon  |     22 |      55 |      54 |
+| Mochimon |     30 |      48 |      59 |
+| Nyaromon |     26 |      38 |      56 |
+| Pokomon  |     36 |      35 |      56 |
+| Poromon  |     24 |      39 |      57 |
+| Pukamon  |     32 |      36 |      59 |
+| Pyocomon |     24 |      38 |      58 |
+| Tanemon  |     22 |      51 |      56 |
+| Tokomon  |     38 |      31 |      53 |
+| Tunomon  |     26 |      40 |      54 |
+| Upamon   |     26 |      38 |      56 |
+| Wanyamon |     38 |      34 |      56 |
+| Yarmon   |     30 |      36 |      55 |
+
+The `attribute` field remains `None` for this stage. The move assignment to `fast` or `charged`, element, damage, cooldown, IVs, and CP are Digimon GO game rules, not official values.
+
+## Spawn distribution
+
+The natural `wild-common` pool now includes all 21 In-Training species. Weights are relative values, not percentages or official rarity data:
+
+- Weight **4**: Dorimon, Koromon, Tokomon, Nyaromon, Chibimon, Poromon, Upamon.
+- Weight **2**: Tunomon, Pyocomon, Mochimon, Tanemon, Pukamon, Gigimon, Gummymon, Minomon, Wanyamon, Budmon.
+- Weight **1**: Pokomon, Hopmon, Chocomon, Yarmon.
+
+The tiers are a first-pass gameplay distribution. Pokomon receives a lower rate because its profile describes it as appearing only on moonlit nights and being difficult to spot; the remaining weights are internal tuning and should be revisited with encounter data. The natural pool is version 4 and the spawn dataset is version 5.
+
+The nest-migration pool lives on the separate `feature/spawn-nests` branch. Its entries must be synchronized with this 21-species catalogue as an integration change after the catalogue is available on that branch; do not introduce nest entries that resolve to species missing from the active build.
+
+## Artwork
+
+The `image` property is optional. When a species has no dedicated image, or its image fails to load, the shared `DigimonArtwork` component uses `public/digimons/fallback.svg`. Capture, collection, and details screens share this component.
+
+## Sources
+
+Every species file links directly to its reference page through `referenceUrl`.
+
+- [Baby II / In-Training stage](https://wikimon.net/Baby_II)
+- [Digimon Adventure 02](https://wikimon.net/Digimon_Adventure_02)
+- [Digimon Tamers](https://wikimon.net/Digimon_Tamers)
+- [Digimon Savers](https://wikimon.net/Digimon_Savers)
+- [Digimon Fields](https://wikimon.net/Field)
