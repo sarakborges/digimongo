@@ -124,18 +124,14 @@ async function requestJson(url, options, label) {
         } catch {
           const details = body.slice(0, 300).replace(/\s+/g, ' ')
           error = new Error(
-            label +
-              ': resposta não é JSON' +
-              (details ? ' — ' + details : '')
+            label + ': resposta não é JSON' + (details ? ' — ' + details : '')
           )
           error.status = 502
         }
 
         if (!error && data.remark) {
           error = new Error(label + ': ' + data.remark)
-          error.status = /timed out|run out of memory|memory/i.test(
-            data.remark
-          )
+          error.status = /timed out|run out of memory|memory/i.test(data.remark)
             ? 504
             : 500
         }
