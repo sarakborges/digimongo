@@ -28,7 +28,7 @@
 .digimon-training-panel-resource svg {
   width: 13px;
   height: 13px;
-  color: var(--palette-yellow);
+  color: var(--palette-white);
 }
 
 .digimon-training-panel-resource > span {
@@ -81,7 +81,7 @@
 .digimon-training-panel-cp > strong svg {
   width: 11px;
   height: 11px;
-  color: var(--palette-cyan);
+  color: var(--palette-white);
   flex: 0 0 auto;
 }
 
