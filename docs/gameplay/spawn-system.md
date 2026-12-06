@@ -22,7 +22,7 @@ O sistema deve:
 
 ### 2.1 Spawn point
 
-Ponto geográfico persistente que funciona como origem de encontros selvagens. Possui identificador estável, coordenadas e uma configuração de geração.
+Ponto geográfico persistente que funciona como origem de encontros selvagens. Possui identificador estável, coordenadas, perfil associado, offset de agenda e estado habilitado. O contrato TypeScript atual é `SpawnPoint`.
 
 Um spawn point:
 
@@ -36,13 +36,13 @@ A distribuição dos spawn points é responsabilidade da camada geográfica do m
 
 ### 2.2 Spawn profile
 
-Configuração reutilizável associada a um spawn point ou a um grupo de pontos. Define o pool base de espécies, os pesos e regras de elegibilidade.
+Configuração reutilizável associada a um spawn point ou a um grupo de pontos. Define o pool base, sua própria versão, o intervalo entre ciclos e a duração de cada encontro. O contrato atual é `SpawnProfile`.
 
 Perfis permitem que diferentes ambientes tenham distribuições diferentes sem duplicar a lógica de seleção.
 
 ### 2.3 Spawn pool
 
-Conjunto de espécies candidatas. Cada espécie possui um peso relativo: quanto maior o peso, maior sua probabilidade em comparação às demais candidatas do mesmo pool.
+Conjunto versionado de espécies candidatas. Cada espécie possui um peso relativo: quanto maior o peso, maior sua probabilidade em comparação às demais candidatas do mesmo pool. Os contratos atuais são `SpawnPool` e `SpawnPoolEntry`.
 
 O peso não é uma porcentagem. A probabilidade final é calculada depois da aplicação dos modificadores e da normalização dos pesos.
 
@@ -62,7 +62,7 @@ Modificadores previstos:
 - Nest.
 - Futuras condições especiais de gameplay.
 
-Modificadores devem ser dados/configuração, não cadeias de condições específicas dentro de componentes React.
+Modificadores devem ser dados/configuração, não cadeias de condições específicas dentro de componentes React. Cada modificador possui ID e versão; alterações em seus pesos ou exclusões exigem incrementar a versão.
 
 ### 2.5 Spawn instance
 
@@ -77,7 +77,7 @@ Dados conceituais:
 - Instante de geração.
 - Instante de expiração.
 - Fonte do spawn.
-- Versão do perfil e dos modificadores aplicados, para auditoria e reprodutibilidade.
+- Versão do perfil, do pool e de cada modificador aplicado, para auditoria e reprodutibilidade.
 
 Os atributos individuais do Digimon (nível, IVs e ataques) devem ser sorteados no momento definido pelas regras de gameplay e persistidos na instância ou no estado individual do jogador. Não devem ser sorteados novamente a cada render, atualização de GPS ou abertura da tela de captura.
 
@@ -182,6 +182,28 @@ Regras de implementação:
 
 A frequência e duração exatas dos ciclos ainda não foram aprovadas. Pesquisas comunitárias do Pokémon GO registram diferentes janelas e padrões históricos, mas esses valores não devem ser copiados como contratos fixos.
 
+### 6.1 Contrato de calendário implementado
+
+O `SpawnPoint` possui `scheduleOffsetSeconds`, um offset estável dentro do intervalo definido pelo perfil. O `SpawnProfile` fornece `spawnIntervalSeconds` e `encounterDurationSeconds`.
+
+O helper puro `getSpawnCycleWindow` calcula a janela do ciclo atual em milissegundos:
+
+`cycleIndex = floor((now - offset) / interval)`
+
+`startsAt = cycleIndex × interval + offset`
+
+`expiresAt = startsAt + duration`
+
+O offset precisa estar dentro do intervalo. A duração precisa ser positiva e não pode ultrapassar o intervalo. Quando o horário consultado está fora da janela de disponibilidade, o helper retorna `null`. Nenhum timer ou hook React é necessário para calcular o resultado.
+
+### 6.2 Criação determinística de instância
+
+O helper `createSpawnInstance` combina ponto, perfil, pool, modificadores e horário. Ele retorna `null` para pontos desabilitados, ciclos fora da janela ou pools sem candidatos elegíveis.
+
+A instância recebe o ID `<spawnPointId>:<startsAt>`. A seleção usa uma seed derivada do ID do ponto, início do ciclo e versões do perfil, pool e modificadores. Assim, entradas idênticas produzem a mesma espécie em clientes diferentes.
+
+Toda alteração em perfil, pool ou modificador deve incrementar sua versão. Para preservar encontros já gerados após uma mudança de configuração, a versão aplicada e o resultado da instância ainda precisam ser persistidos pela camada autoritativa do mundo; a função determinística, isoladamente, não substitui essa persistência.
+
 ## 7. Consulta e alcance do jogador
 
 A consulta da região e o alcance de interação são conceitos separados.
@@ -245,35 +267,51 @@ A arquitetura final exige uma fonte de verdade persistente para:
 
 O cliente deve receber dados suficientes para renderizar e interagir, mas não deve escolher unilateralmente a espécie nem ser responsável por manter o calendário global.
 
-IDs de instâncias devem ser estáveis para um ponto e um ciclo, ou ser emitidos e persistidos pela camada de mundo. A geração não pode depender do relógio ou do sorteio independente de cada navegador.
+Contratos TypeScript criados:
+
+- `SpawnPoint`: ID, coordenadas, perfil, offset de agenda e estado habilitado.
+- `SpawnProfile`: versão, pool, intervalo e duração.
+- `SpawnPool` e `SpawnPoolEntry`: versão do pool, espécies e pesos.
+- `SpawnContext` e `SpawnModifier`: condições e multiplicadores/exclusões versionados.
+- `SpawnInstance`: ID estável, ponto, espécie, coordenadas, datas, fonte e versões aplicadas.
+- `SpawnCycleWindow`: índice, início e expiração do ciclo.
+
+IDs de instâncias são derivados do ponto e do início do ciclo. A geração não pode depender do sorteio independente de cada navegador.
 
 A implementação atual não possui backend de spawn. Não apresentar dados simulados localmente como encontros globais ou compartilhados.
 
 ## 11. Estado atual do protótipo
 
-Na base da branch de desenvolvimento:
+### Implementado na branch `feature/spawn-system`
 
-- O cliente gera oito encontros de teste ao redor da primeira coordenada GPS válida.
-- As coordenadas são sorteadas em um disco uniforme de até 50 m.
-- Todos os encontros usam Dorimon.
-- Cada encontro recebe nível, IVs e ataques durante sua criação; os valores permanecem estáveis durante a sessão.
-- Os encontros são mantidos em estado React e não em armazenamento persistente.
-- Quando restam menos de quatro encontros próximos, outro lote é gerado próximo da posição atual.
-- O cliente oculta encontros fora do alcance de 50 m.
-- Capturar ou remover um encontro o remove do estado local.
-- Não há spawn points persistentes, scheduler, expiração automática, pool real, modificadores ambientais, servidor ou sincronização entre jogadores.
+- Contratos TypeScript para pontos, perfis, pools, contexto, modificadores, janelas e instâncias.
+- Seleção ponderada de espécies e aplicação de modificadores em helpers puros.
+- Resolver de espécies com fonte aleatória injetável.
+- Cálculo determinístico de janelas de ciclo a partir do intervalo e offset do ponto.
+- Criação determinística de instâncias naturais, com versões do perfil, pool e modificadores.
+- Gerador de teste separado dos helpers geográficos; ele usa `TEST_DIGIMON_SPAWN_POOL` e o resolver, mas o pool contém somente Dorimon.
 
-Esse comportamento é um protótipo de interação com o mapa. Não deve ser confundido com o sistema definitivo de spawn.
+### Limitações ainda existentes
+
+- O cliente continua gerando oito encontros de teste em um disco de até 50 m ao redor da posição do jogador.
+- As coordenadas de teste são aleatórias e não representam spawn points persistentes.
+- Os encontros continuam armazenados somente em estado React.
+- Novos lotes de teste são gerados quando restam menos de quatro encontros próximos.
+- Os encontros de teste não têm expiração automática.
+- O cálculo de janela e a criação de instância ainda não estão conectados a um scheduler nem ao mapa.
+- Não há importação/distribuição global de spawn points, backend, persistência, consulta regional ou sincronização entre jogadores.
+
+O protótipo de teste continua funcionando, mas não deve ser confundido com o sistema definitivo de spawn.
 
 ## 12. Plano de implementação
 
 A evolução será dividida em unidades pequenas:
 
-1. Definir contratos de domínio para spawn points, perfis, contexto, modificadores e instâncias.
-2. Implementar seleção ponderada de espécies como função pura e validável.
-3. Separar a criação de encontros de teste das regras do spawn definitivo.
-4. Definir a estratégia de distribuição e indexação geográfica dos pontos.
-5. Implementar agenda, geração e expiração de instâncias.
+1. [Concluído] Definir contratos de domínio para spawn points, perfis, contexto, modificadores e instâncias.
+2. [Concluído] Implementar seleção ponderada, aplicação de modificadores e resolução de espécie como funções puras.
+3. [Concluído] Separar a criação de encontros de teste das regras do spawn definitivo.
+4. [Em andamento] Definir a estratégia de distribuição e indexação geográfica dos pontos.
+5. [Parcial] Implementar agenda, cálculo de janelas e criação determinística de instâncias; falta scheduler e persistência.
 6. Introduzir pools por habitat, período do dia, clima, temporada e evento.
 7. Introduzir polígonos de nest e migração.
 8. Integrar persistência e consulta regional para múltiplos jogadores.
