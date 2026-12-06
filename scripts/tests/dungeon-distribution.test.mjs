@@ -29,13 +29,13 @@ test('uses one representative per L17 cell before counting dungeons', () => {
 test(
   'creates one, two, and three dungeons at the 2, 6, and 20 POI thresholds',
   () => {
-  assert.equal(selectDungeonPois(createPois(1)).dungeons.length, 0)
-  assert.equal(selectDungeonPois(createPois(2)).dungeons.length, 1)
-  assert.equal(selectDungeonPois(createPois(5)).dungeons.length, 1)
-  assert.equal(selectDungeonPois(createPois(6)).dungeons.length, 2)
-  assert.equal(selectDungeonPois(createPois(19)).dungeons.length, 2)
-  assert.equal(selectDungeonPois(createPois(20)).dungeons.length, 3)
-  assert.equal(selectDungeonPois(createPois(50)).dungeons.length, 3)
+    assert.equal(selectDungeonPois(createPois(1)).dungeons.length, 0)
+    assert.equal(selectDungeonPois(createPois(2)).dungeons.length, 1)
+    assert.equal(selectDungeonPois(createPois(5)).dungeons.length, 1)
+    assert.equal(selectDungeonPois(createPois(6)).dungeons.length, 2)
+    assert.equal(selectDungeonPois(createPois(19)).dungeons.length, 2)
+    assert.equal(selectDungeonPois(createPois(20)).dungeons.length, 3)
+    assert.equal(selectDungeonPois(createPois(50)).dungeons.length, 3)
   }
 )
 
