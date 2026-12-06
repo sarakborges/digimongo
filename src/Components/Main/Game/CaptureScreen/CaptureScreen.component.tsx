@@ -2,6 +2,7 @@ import { type FC, useEffect, useRef, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
+import { DigimonArtwork } from '../DigimonArtwork'
 import { FaPersonRunning } from 'react-icons/fa6'
 
 import { getDigimonCp } from '../../../../Helpers/Digimon'
@@ -228,7 +229,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           }}
           aria-hidden="true"
         >
-          <img src={species.image} alt="" draggable={false} />
+          <DigimonArtwork src={species.image} alt="" draggable={false} />
         </div>
       </div>
 

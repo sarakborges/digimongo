@@ -30,6 +30,9 @@ export type DigimonCaptureSettings = {
   hitboxHeight: number
 }
 
+export type DigimonStage =
+  'Fresh' | 'In-Training' | 'Rookie' | 'Champion' | 'Ultimate' | 'Mega'
+
 export type DigimonBaseStats = {
   attack: number
   defense: number
@@ -39,11 +42,15 @@ export type DigimonBaseStats = {
 export type DigimonSpecies = {
   id: string
   name: string
-  image: string
+  japaneseName: string
+  stage: DigimonStage
+  image?: string
   attribute: DigimonAttribute
   fields: string[]
   attacks: DigimonAttack[]
   baseStats: DigimonBaseStats
+  description: string
+  referenceUrl: string
   capture: DigimonCaptureSettings
 }
 
