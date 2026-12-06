@@ -3,5 +3,6 @@ export type SpawnPoint = {
   latitude: number
   longitude: number
   profileId: string
+  scheduleOffsetSeconds: number
   enabled: boolean
 }
