@@ -23,7 +23,9 @@ import {
   DIGIMON_TRAINING_LEVEL_STEP,
   DIGITAL_ENERGY_PER_CAPTURE
 } from '../../../Constants/Progression.constants'
-import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
+import {
+  POINT_OF_INTEREST_COOLDOWN_MS
+} from '../../../Constants/Game.constants'
 import {
   PLAYER_XP_NO_ERRORS_BONUS,
   PLAYER_XP_PER_CAPTURE,
