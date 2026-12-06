@@ -14,10 +14,10 @@ Geofabrik's catalogue is a worldwide regional extract catalogue, not a guarantee
 
 ## Requirements
 
-- Node.js with built-in Fetch support (Node 20 or newer).
-- Osmium Tool installed and available as `osmium` on PATH: https://osmcode.org/osmium-tool/
+- Node.js 20 or newer.
+- Project dependencies installed with `npm install`.
 
-On Windows, run the importer from a WSL2 Linux shell with Osmium installed in that environment.
+PBF processing is handled by `@tilemaker-rs/node`, installed locally with the project. No Anaconda, Python, WSL, or globally installed Osmium Tool is required. The package provides prebuilt binaries for supported Windows, Linux, and macOS platforms.
 
 ## Commands
 
