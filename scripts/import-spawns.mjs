@@ -106,7 +106,7 @@ async function requestJson(url, options, label) {
         attempt +
         '/3; aguardando resposta (limite de ' +
         Math.ceil(REQUEST_TIMEOUT_MS / 1000) +
-        's).\\n'
+        's).\n'
     )
 
     try {
@@ -122,7 +122,7 @@ async function requestJson(url, options, label) {
         try {
           data = JSON.parse(body)
         } catch {
-          const details = body.slice(0, 300).replace(/\\s+/g, ' ')
+          const details = body.slice(0, 300).replace(/\s+/g, ' ')
           error = new Error(
             label +
               ': resposta não é JSON' +
@@ -143,7 +143,7 @@ async function requestJson(url, options, label) {
         if (!error) return data
       } else {
         const status = response.status
-        const details = body.slice(0, 300).replace(/\\s+/g, ' ')
+        const details = body.slice(0, 300).replace(/\s+/g, ' ')
         error = new Error(
           label + ': HTTP ' + status + (details ? ' — ' + details : '')
         )
@@ -169,7 +169,9 @@ async function requestJson(url, options, label) {
     lastError = error
     const status = error.status
     const retryable =
-      status === undefined || status === 429 || [500, 502, 503, 504].includes(status)
+      status === undefined ||
+      status === 429 ||
+      [500, 502, 503, 504].includes(status)
 
     if (!retryable || attempt === 3) throw error
 
@@ -193,14 +195,13 @@ async function requestJson(url, options, label) {
         (attempt + 1) +
         '/3 em ' +
         Math.ceil(wait / 1000) +
-        's.\\n'
+        's.\n'
     )
     await delay(wait)
   }
 
   throw lastError || new Error(label + ': número máximo de tentativas excedido.')
 }
-
 function boundsOf(geometry) {
   const bounds = {
     west: Infinity,
