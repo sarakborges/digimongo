@@ -45,7 +45,7 @@ function requireArray(value: unknown, label: string): unknown[] {
 }
 
 async function fetchJson(fileName: string): Promise<unknown> {
-  if (!/^[a-z0-9-]+\\.(json|geojson)$/i.test(fileName)) {
+  if (!/^[a-z0-9-]+\.(json|geojson)$/i.test(fileName)) {
     throw new Error(`Invalid spawn data filename: ${fileName}`)
   }
 
