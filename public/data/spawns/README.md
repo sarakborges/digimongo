@@ -48,7 +48,7 @@ Polígonos ambientais são exportados para `habitats.geojson`; água é excluíd
 - `modifiers.json`: modificadores contextuais.
 - `nest-pools.json`: espécies e pesos usados nas migrações de nests.
 
-O perfil inicial usa uma janela de 30 minutos em ciclos de 60 minutos. O pool natural e o pool inicial de nests contêm somente Dorimon porque é a única espécie cadastrada no catálogo do jogo atualmente.
+O perfil inicial usa uma janela de 30 minutos em ciclos de 60 minutos. Os pools natural e de migração de nests contêm nove espécies In-Training com pesos iguais: Dorimon, Koromon, Tunomon, Pyocomon, Mochimon, Tanemon, Pukamon, Tokomon e Nyaromon. Os parâmetros de combate são decisões de balanceamento do Digimon GO, não regras internas do Pokémon GO.
 
 O importador gera nests a partir de polígonos OSM com `leisure=park`, `leisure=garden`, `leisure=nature_reserve` ou `leisure=recreation_ground`. Cada polígono usa o pool `nest-common`. A espécie residente migra em períodos globais de 14 dias, com início às quintas-feiras às 00:00 UTC. A escolha depende do ID do nest, início do período e versão do pool.
 
