@@ -139,7 +139,7 @@ Antes dos modificadores, as probabilidades relativas seriam 60%, 30% e 10%. Esse
 
 O resolver deve receber um contexto explícito e aplicar modificadores de forma previsível. A proposta inicial é usar multiplicadores de peso:
 
-`pesoFinal = pesoBase × multiplicadorHabitat × multiplicadorHorario × multiplicadorClima × multiplicadorEvento × multiplicadorNest`
+`pesoFinal = pesoBase × multiplicadorHabitat × multiplicadorHorario × multiplicadorClima × multiplicadorEvento`
 
 Um multiplicador igual a zero remove a espécie daquele sorteio. Um modificador maior que um aumenta sua presença relativa. Os pesos finais são normalizados no momento do sorteio.
 
@@ -277,9 +277,9 @@ Temporadas e eventos devem ser configuráveis por dados e intervalos de início/
 
 ## 9. Nests
 
-A mecânica de nests será implementada sobre spawn points naturais.
+A mecânica de nests está implementada sobre spawn points naturais.
 
-Decisões de produto propostas:
+Regras da primeira versão:
 
 - Um nest é um polígono persistente, independente dos POIs.
 - Cada nest possui uma espécie dominante elegível durante um ciclo.
