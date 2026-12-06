@@ -201,7 +201,9 @@ async function generateGyms(options) {
       invalidPoiCount: source.features.length - pois.length,
       eligiblePoiCellCount: distribution.eligiblePoiCount,
       eligibleL14CellCount: distribution.l14CellCount,
-      l14CellsWithGyms: distribution.cellSummaries.filter(({ gymCount }) => gymCount > 0).length,
+      l14CellsWithGyms: distribution.cellSummaries.filter(
+        ({ gymCount }) => gymCount > 0
+      ).length,
       gymCount: features.length,
       gymCellsByPoiCount: summarizeCellCounts(distribution.cellSummaries)
     },
