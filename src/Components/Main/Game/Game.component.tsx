@@ -163,7 +163,7 @@ export function Game() {
           ? {
               digitalEnergy: DIGITAL_ENERGY_PER_CAPTURE,
               speciesCode: 1,
-              experience: PLAYER_XP_PER_CAPTURE + noErrorsBonus,
+              experience: PLAYER_XP_PER_CAPTURE,
               noErrorsBonus
             }
           : { digitalEnergy: 0, speciesCode: 0, experience: 0, noErrorsBonus: 0 }
