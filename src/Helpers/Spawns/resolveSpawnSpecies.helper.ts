@@ -10,7 +10,14 @@ export function resolveSpawnSpecies(
   context: SpawnContext = {}
 ): string | null {
   const applicableModifiers = getApplicableSpawnModifiers(modifiers, context)
-  const candidates = applySpawnModifiers(pool.entries, applicableModifiers)
+  const orderedEntries = [...pool.entries].sort((first, second) =>
+    first.speciesId < second.speciesId
+      ? -1
+      : first.speciesId > second.speciesId
+        ? 1
+        : 0
+  )
+  const candidates = applySpawnModifiers(orderedEntries, applicableModifiers)
 
   return selectWeightedSpawnSpecies(candidates, random)
 }
