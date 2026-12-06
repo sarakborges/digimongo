@@ -158,7 +158,7 @@ const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
             {onRequestRename && (
               <Button
                 type="button"
-                className="digimon-details-screen-nickname-edit"
+                className="game-control-button digimon-details-screen-nickname-edit"
                 aria-label={getTexts('GAME_DETAILS_RENAME_LABEL', {
                   '{{NAME}}': displayName
                 })}
