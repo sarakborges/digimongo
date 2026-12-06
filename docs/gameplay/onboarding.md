@@ -227,9 +227,9 @@ A tela **PREPARING YOUR WORLD** é a etapa imediatamente posterior à existênci
 | `WELCOME`           | Perfil ausente ou inválido        | **CREATE NEW ACCOUNT** leva a `DIALOG`.                        |
 | `DIALOG`            | Jogador iniciou criação de perfil | **CONTINUE** abre `NAME_MODAL`.                                |
 | `NAME_MODAL`        | Modal aberto                      | Nome válido confirmado leva a `FETCHING_LOCATION` após salvar. |
-| `FETCHING_LOCATION` | Perfil válido já existe           | Iniciar a obtenção da localização.                             |
+| `PREPARING_WORLD`   | Perfil válido já existe           | Carregar a localização e os pontos de interesse do mapa.      |
 
-A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorrer uma transição prematura para `FETCHING_LOCATION`.
+A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorrer uma transição prematura para `PREPARING_WORLD`.
 
 ## 9. Critérios de aceite
 
@@ -242,8 +242,12 @@ A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorr
 - [ ] O modal apresenta texto, input e botão nessa ordem.
 - [ ] Não é possível salvar um nome vazio ou composto somente por espaços.
 - [ ] O nome é salvo em `localStorage` na chave `digimongo_profile`, como propriedade `name` de um objeto JSON.
-- [ ] **FETCHING YOUR LOCATION** só aparece depois de existir um perfil válido.
-- [ ] Em aberturas futuras, um perfil válido pula as telas de onboarding e segue para **FETCHING YOUR LOCATION**.
+- [ ] **PREPARING YOUR WORLD** só aparece depois de existir um perfil válido.
+- [ ] A tela apresenta um checklist para localização e pontos de interesse.
+- [ ] A localização só é marcada como concluída depois do retorno de coordenadas válidas.
+- [ ] Os pontos de interesse só são marcados como concluídos depois que a fonte GeoJSON for carregada.
+- [ ] A tela desaparece somente após as duas etapas e a inicialização do mapa serem concluídas.
+- [ ] Em aberturas futuras, um perfil válido pula as telas de onboarding e segue para **PREPARING YOUR WORLD**.
 - [ ] Um valor ausente ou inválido no armazenamento não é tratado como perfil válido.
 
 ## 10. Fora do escopo desta versão
