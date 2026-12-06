@@ -385,7 +385,7 @@ function separateNearbyPoints(features) {
             Math.hypot(point.x - candidate.x, point.y - candidate.y) <=
             POI_NEARBY_DISTANCE_METERS
           ) {
-            union(index, nearbyIndex)
+            union(nearbyIndex, index)
           }
         }
       }
