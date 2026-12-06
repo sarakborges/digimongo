@@ -68,12 +68,17 @@ export function resolveSpawnInstances({
       throw new Error(`Spawn pool "${profile.poolId}" was not found.`)
     }
 
+    const pointContext = contextsBySpawnPoint[spawnPoint.id] ?? {}
+    const context = {
+      ...pointContext,
+      habitatId: pointContext.habitatId ?? spawnPoint.habitatId
+    }
     const instance = createSpawnInstance({
       spawnPoint,
       profile,
       pool,
       modifiers: [...modifiers],
-      context: contextsBySpawnPoint[spawnPoint.id] ?? {},
+      context,
       currentTime
     })
 
