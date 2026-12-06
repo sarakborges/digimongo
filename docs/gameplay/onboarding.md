@@ -26,7 +26,7 @@ Existe um perfil válido em localStorage?
   Não     Sim
    |       |
    v       v
-Welcome   Fetching your location
+Welcome   Preparing your world
    |
    v
 Create new account
@@ -44,7 +44,7 @@ Modal de nome
 Salvar digimongo_profile
    |
    v
-Fetching your location
+Preparing your world
 ```
 
 ### 2.1 Primeiro acesso
@@ -57,13 +57,13 @@ Quando o jogo não encontrar um perfil válido, deve apresentar a tela de boas-v
 4. Ao selecionar **CONTINUE**, abre-se o modal de nome.
 5. O jogador informa seu nome e confirma.
 6. O jogo salva o perfil em `localStorage`.
-7. Somente depois da gravação bem-sucedida, o jogo apresenta **Fetching your location** e inicia o fluxo de localização.
+7. Somente depois da gravação bem-sucedida, o jogo apresenta **Preparing your world** e inicia o fluxo de localização.
 
 ### 2.2 Próximas aberturas
 
 Quando `digimongo_profile` já contiver um perfil válido, o jogo não deve reapresentar Welcome, Create new account, diálogo ou modal de nome.
 
-O fluxo deve seguir diretamente para **Fetching your location**.
+O fluxo deve seguir diretamente para **Preparing your world**.
 
 ## 3. Tela de boas-vindas
 
@@ -134,7 +134,7 @@ Ao confirmar um nome válido:
 2. Criar o objeto de perfil.
 3. Serializar o objeto como JSON.
 4. Salvar o JSON em `localStorage` com a chave `digimongo_profile`.
-5. Após confirmar a gravação, fechar o modal e avançar para **Fetching your location**.
+5. Após confirmar a gravação, fechar o modal e avançar para **Preparing your world**.
 
 Se a gravação falhar, o jogo não deve avançar para a localização como se o perfil tivesse sido salvo. O modal deve continuar disponível e apresentar um erro compreensível.
 
@@ -220,13 +220,13 @@ A tela **PREPARING YOUR WORLD** é a etapa imediatamente posterior à existênci
 
 ## 8. Estados e transições
 
-| Estado              | Condição de entrada               | Próxima ação                                                   |
-| ------------------- | --------------------------------- | --------------------------------------------------------------- |
-| `BOOT`              | Abertura do jogo                  | Verificar `digimongo_profile`.                                 |
-| `WELCOME`           | Perfil ausente ou inválido        | **CREATE NEW ACCOUNT** leva a `DIALOG`.                        |
-| `DIALOG`            | Jogador iniciou criação de perfil | **CONTINUE** abre `NAME_MODAL`.                                |
-| `NAME_MODAL`        | Modal aberto                      | Nome válido confirmado leva a `PREPARING_WORLD` após salvar.   |
-| `PREPARING_WORLD`   | Perfil válido já existe           | Carregar a localização e os pontos de interesse do mapa.       |
+| Estado            | Condição de entrada               | Próxima ação                                                 |
+| ----------------- | --------------------------------- | ------------------------------------------------------------ |
+| `BOOT`            | Abertura do jogo                  | Verificar `digimongo_profile`.                               |
+| `WELCOME`         | Perfil ausente ou inválido        | **CREATE NEW ACCOUNT** leva a `DIALOG`.                      |
+| `DIALOG`          | Jogador iniciou criação de perfil | **CONTINUE** abre `NAME_MODAL`.                              |
+| `NAME_MODAL`      | Modal aberto                      | Nome válido confirmado leva a `PREPARING_WORLD` após salvar. |
+| `PREPARING_WORLD` | Perfil válido já existe           | Carregar a localização e os pontos de interesse do mapa.     |
 
 A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorrer uma transição prematura para `PREPARING_WORLD`.
 
