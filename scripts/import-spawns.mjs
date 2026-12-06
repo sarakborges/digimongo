@@ -122,11 +122,41 @@ async function requestJson(url, options, label) {
         try {
           data = JSON.parse(body)
         } catch {
-          const details = body.slice(0, 300).replace(/\s+/g, ' ')
+          const details = body.slice(0, 500).replace(/\s+/g, ' ')
+          const title = body.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]
+          const contentType =
+            response.headers.get('content-type') ?? 'tipo desconhecido'
+          const isRateLimited =
+            /429\s+too many requests|too many requests|rate.?limit|concurrency limit/i.test(
+              body
+            )
+          const isCapacityResponse =
+            /currently at capacity|all query workers are busy|request queue is full|server is probably too busy|gateway timeout|query timed out|run out of memory/i.test(
+              body
+            )
+          const isQueryError =
+            /400\s+bad request|parse error|static error|syntax error/i.test(
+              body
+            )
+
           error = new Error(
-            label + ': resposta não é JSON' + (details ? ' — ' + details : '')
+            label +
+              ': HTTP ' +
+              response.status +
+              ' retornou conteúdo não JSON (' +
+              contentType +
+              ')' +
+              (title ? '; título: ' + title.trim() : '') +
+              (details ? ' — ' + details : '')
           )
-          error.status = 502
+          error.status = isRateLimited
+            ? 429
+            : isCapacityResponse
+              ? 504
+              : isQueryError
+                ? 400
+                : response.status
+          retryAfter = Number(response.headers.get('retry-after'))
         }
 
         if (!error && data.remark) {
@@ -166,6 +196,7 @@ async function requestJson(url, options, label) {
     const status = error.status
     const retryable =
       status === undefined ||
+      status === 200 ||
       status === 429 ||
       [500, 502, 503, 504].includes(status)
 
@@ -395,7 +426,7 @@ async function downloadTile(tile) {
 
       if (
         error.status !== undefined &&
-        ![500, 502, 503, 504].includes(error.status)
+        [400, 401, 403, 404, 405, 413, 414, 422].includes(error.status)
       )
         break
     }
