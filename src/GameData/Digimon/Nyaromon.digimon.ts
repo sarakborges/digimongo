@@ -5,7 +5,7 @@ export const NYAROMON_SPECIES = createInTrainingSpecies({
   name: 'Nyaromon',
   japaneseName: 'ニャロモン',
   fields: ['Virus Busters'],
-  description: "A cat-like Digimon that is curious, capricious, and sometimes lonely. Its tail attack has never been known to make an opponent flinch.",
+  description: 'A cat-like Digimon that is curious, capricious, and sometimes lonely. Its tail attack has never been known to make an opponent flinch.',
   referenceUrl: 'https://wikimon.net/Nyaromon',
   attacks: [
     {

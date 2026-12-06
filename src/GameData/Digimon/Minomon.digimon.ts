@@ -5,7 +5,7 @@ export const MINOMON_SPECIES = createInTrainingSpecies({
   name: 'Minomon',
   japaneseName: 'ミノモン',
   fields: [],
-  description: "A Digimon that evolved from Leafmon and lives inside a tough outer shell. It hangs from high places using the ivy-like growth on its head, can float short distances, and remains calm and self-reliant.",
+  description: 'A Digimon that evolved from Leafmon and lives inside a tough outer shell. It hangs from high places using the ivy-like growth on its head, can float short distances, and remains calm and self-reliant.',
   referenceUrl: 'https://wikimon.net/Minomon',
   attacks: [
     {
