@@ -2,6 +2,7 @@
 public/data/pokestops.geojson
 public/data/gyms.geojson
 public/data/pois.geojson
+public/data/spawns/*.geojson
 
 # Legacy files already outside the spawn-system change and not yet Prettier-formatted
 docs/gameplay/digimon-collection.md
