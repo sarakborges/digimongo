@@ -90,7 +90,7 @@ type IndexedMapPoint = {
 }
 
 function findFirstPointAtLatitude(
-  points: IndexedPointOfInterest[],
+  points: IndexedMapPoint[],
   latitude: number
 ): number {
   let lowerBound = 0
