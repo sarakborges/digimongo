@@ -230,7 +230,12 @@ export function Game() {
 
   const handleSuccessReturn = useCallback(() => {
     setLastCapturedDigimon(null)
-    setLastCaptureRewards({ digitalEnergy: 0, speciesCode: 0 })
+    setLastCaptureRewards({
+      digitalEnergy: 0,
+      speciesCode: 0,
+      experience: 0,
+      noErrorsBonus: 0
+    })
     setActiveGameScreen('map')
     setScreenTransitionVisible(true)
   }, [])
@@ -361,7 +366,12 @@ export function Game() {
     setSelectedCapturedDigimonId(null)
     setActiveGameScreen(detailsReturnDestination)
     setScreenTransitionVisible(true)
-  }, [addSpeciesCode, detailsReturnDestination, removeDigimon, selectedCapturedDigimon])
+  }, [
+    addSpeciesCode,
+    detailsReturnDestination,
+    removeDigimon,
+    selectedCapturedDigimon
+  ])
 
   const isMapActive =
     mapReady &&
