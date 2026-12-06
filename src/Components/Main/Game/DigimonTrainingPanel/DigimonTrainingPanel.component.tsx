@@ -95,7 +95,7 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
             }
             aria-label={energyCostAriaLabel}
           >
-            {energyRequired} / {numberFormatter.format(digitalEnergy)}
+            {numberFormatter.format(digitalEnergy)} / {energyRequired}
           </strong>
         </div>
 
@@ -114,7 +114,7 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
             }
             aria-label={speciesCodeCostAriaLabel}
           >
-            {speciesCodeRequired} / {numberFormatter.format(speciesCodeCount)}
+            {numberFormatter.format(speciesCodeCount)} / {speciesCodeRequired}
           </strong>
         </div>
       </div>
