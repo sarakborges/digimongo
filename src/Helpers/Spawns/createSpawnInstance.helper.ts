@@ -1,4 +1,5 @@
 import type {
+  SpawnContext,
   SpawnInstance,
   SpawnModifier,
   SpawnPoint,
@@ -7,6 +8,7 @@ import type {
 } from '../../Types'
 import { getSpawnCycleWindow } from './getSpawnCycleWindow.helper'
 import { createSeededRandom } from './createSeededRandom.helper'
+import { getApplicableSpawnModifiers } from './getApplicableSpawnModifiers.helper'
 import { resolveSpawnSpecies } from './resolveSpawnSpecies.helper'
 
 type CreateSpawnInstanceOptions = {
@@ -14,6 +16,7 @@ type CreateSpawnInstanceOptions = {
   profile: SpawnProfile
   pool: SpawnPool
   modifiers?: SpawnModifier[]
+  context?: SpawnContext
   currentTime?: number
 }
 
@@ -22,6 +25,7 @@ export function createSpawnInstance({
   profile,
   pool,
   modifiers = [],
+  context = {},
   currentTime = Date.now()
 }: CreateSpawnInstanceOptions): SpawnInstance | null {
   if (!spawnPoint.enabled) {
@@ -60,7 +64,7 @@ export function createSpawnInstance({
   }
 
   const orderedModifiers = [...modifiers].sort((first, second) =>
-    first.id.localeCompare(second.id)
+    first.id < second.id ? -1 : first.id > second.id ? 1 : 0
   )
   const modifierIds = new Set<string>()
 
@@ -82,12 +86,24 @@ export function createSpawnInstance({
     return null
   }
 
-  const modifierVersions = Object.fromEntries(
-    orderedModifiers.map((modifier) => [modifier.id, modifier.version])
+  const applicableModifiers = getApplicableSpawnModifiers(
+    orderedModifiers,
+    context
   )
-  const modifierSeed = orderedModifiers
+  const modifierVersions = Object.fromEntries(
+    applicableModifiers.map((modifier) => [modifier.id, modifier.version])
+  )
+  const modifierSeed = applicableModifiers
     .map((modifier) => `${modifier.id}@${modifier.version}`)
     .join('|')
+  const contextSeed = [
+    context.habitatId ?? '',
+    context.period ?? '',
+    context.weatherId ?? '',
+    context.seasonId ?? '',
+    [...(context.eventIds ?? [])].sort().join(','),
+    context.nestSpeciesId ?? ''
+  ].join('|')
   const seed = [
     spawnPoint.id,
     window.startsAt,
@@ -95,12 +111,14 @@ export function createSpawnInstance({
     profile.version,
     pool.id,
     pool.version,
-    modifierSeed
+    modifierSeed,
+    contextSeed
   ].join(':')
   const speciesId = resolveSpawnSpecies(
     pool,
-    orderedModifiers,
-    createSeededRandom(seed)
+    applicableModifiers,
+    createSeededRandom(seed),
+    context
   )
 
   if (!speciesId) {
@@ -118,6 +136,7 @@ export function createSpawnInstance({
     source: 'natural',
     profileVersion: profile.version,
     poolVersion: pool.version,
-    modifierVersions
+    modifierVersions,
+    context: { ...context, eventIds: context.eventIds ? [...context.eventIds] : undefined }
   }
 }

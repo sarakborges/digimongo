@@ -1,3 +1,4 @@
+import type { SpawnContext } from './SpawnContext.type'
 import type { SpawnSource } from './SpawnSource.type'
 
 export type SpawnInstance = {
@@ -12,4 +13,5 @@ export type SpawnInstance = {
   profileVersion: number
   poolVersion: number
   modifierVersions: Record<string, number>
+  context: SpawnContext
 }
