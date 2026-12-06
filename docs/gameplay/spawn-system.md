@@ -1,6 +1,6 @@
 # Sistema de spawn
 
-**Status:** arquitetura em desenvolvimento  
+**Status:** spawns naturais operacionais; nests integrados na primeira versão  
 **Escopo:** geração de encontros selvagens, distribuição geográfica, seleção de espécies e ciclo de vida dos spawns.
 
 Este documento define o comportamento desejado para o sistema de spawn do Digimon GO. Ele separa decisões de produto, referências observadas no Pokémon GO e funcionalidades que ainda não foram implementadas. A implementação deve atualizar este documento sempre que um contrato ou comportamento mudar.
@@ -95,7 +95,7 @@ Habitat não deve ser inferido apenas pela proximidade de um POI. Um parque pode
 
 Modificador espacial temporário associado a um polígono geográfico. Uma espécie elegível recebe maior probabilidade nos spawn points que estão dentro da região.
 
-Nest não é spawn point, não substitui o calendário dos pontos e não cria encontros por si só. Regras de migração e referências observadas no Pokémon GO estão documentadas em [pokemon-go-spawn-system.md](../research/pokemon-go-spawn-system.md).
+Nest não é spawn point, não substitui o calendário dos pontos e não cria encontros por si só. É um polígono persistente que altera a composição dos encontros naturais dentro de seus limites. Os polígonos iniciais são importados de ways do OpenStreetMap com `leisure=park`, `leisure=garden`, `leisure=nature_reserve` ou `leisure=recreation_ground`.
 
 ### 2.8 Fontes de spawn
 
@@ -172,9 +172,10 @@ A estrutura está criada em `public/data/spawns/`:
 - `manifest.json`: versão do schema/dataset e nomes dos arquivos ativos.
 - `spawn-points.geojson`: coordenadas dos pontos e propriedades de perfil, habitat, offset e habilitação.
 - `habitats.geojson`: polígonos geográficos que classificam habitats.
-- `nests.geojson`: polígonos de nests e seus metadados de migração.
+- `nests.geojson`: polígonos de nests com referência ao pool de migração.
 - `profiles.json`: intervalos, duração e associação aos pools.
-- `pools.json`: espécies elegíveis e pesos.
+- `pools.json`: espécies elegíveis e pesos do spawn natural.
+- `nest-pools.json`: espécies elegíveis e pesos usados na rotação dos nests.
 - `modifiers.json`: regras contextuais e multiplicadores.
 
 O carregador `loadSpawnDataset` lê o manifesto e os seis arquivos, valida o formato e converte os pontos GeoJSON para os contratos `SpawnPoint`. GeoJSON é usado para geometrias; JSON, para configurações e catálogos. O jogo não instala ferramentas geoespaciais nem executa importação a cada inicialização.
@@ -283,12 +284,14 @@ Decisões de produto propostas:
 - Um nest é um polígono persistente, independente dos POIs.
 - Cada nest possui uma espécie dominante elegível durante um ciclo.
 - O bônus é aplicado somente a pontos dentro da geometria.
-- O bônus não aumenta o número de ciclos nem cria pontos adicionais.
-- A referência comunitária de 25% de chance para a espécie dominante e migração global a cada 14 dias deve ser tratada como ponto inicial de pesquisa, não como requisito definitivo.
-- Migrações podem ser regulares ou extraordinárias quando o pool elegível mudar.
-- Uma alteração de nest afeta novas instâncias; encontros já gerados devem manter sua espécie e localização, salvo regra explícita de evento.
-
-Os valores finais de chance, calendário, lista de espécies elegíveis e estratégia de migração precisam ser definidos antes da implementação de produção.
+- O nest não aumenta o número de ciclos nem cria pontos adicionais.
+- Cada nest referencia um pool em `nest-pools.json` e recebe uma espécie residente por migração determinística.
+- A migração global ocorre a cada 14 dias, com períodos iniciados às quintas-feiras às 00:00 UTC.
+- A espécie é derivada do ID do nest, início do período de migração e versão do pool. Clientes com os mesmos dados calculam a mesma residente.
+- Um ciclo de spawn usa o período de migração vigente no início daquele ciclo. Uma migração não altera encontros que já começaram.
+- Dentro do nest, a residente recebe 25% de chance de seleção. Os 75% restantes são resolvidos pelo pool natural sem duplicar a residente.
+- Se o pool natural não tiver outra espécie elegível, a residente é usada em 100% dos encontros para preservar a frequência de spawn.
+- A migração muda a composição dos próximos encontros, não as coordenadas, IDs ou horários dos pontos.
 
 ## 10. Dados locais e estado individual
 
@@ -314,7 +317,7 @@ Contratos TypeScript criados:
 Helpers de consulta e resolução:
 
 - `getSpawnPointsInRadius`: filtra pontos habilitados dentro de um raio geodésico.
-- `resolveSpawnInstances`: recebe pontos, perfis, pools, modificadores, contextos por ponto e um timestamp; valida referências/IDs, usa o habitat do ponto como padrão e retorna instâncias ativas.
+- `resolveSpawnInstances`: recebe pontos, perfis, pools, modificadores, contextos por ponto, polígonos de nests, pools de migração e um timestamp; resolve o nest que contém cada ponto e usa o habitat do ponto como padrão.
 - `resolveSpawnInstancesInRadius`: compõe a filtragem geográfica com a resolução em lote para uma região de pré-busca. O raio é fornecido pelo chamador e não é confundido com o alcance de interação.
 
 IDs de instâncias são derivados do ponto e do início do ciclo. A geração não pode depender do sorteio independente de cada navegador.
@@ -323,25 +326,25 @@ O carregador já lê os JSON/GeoJSON locais e valida o manifesto, os pontos e as
 
 ## 11. Estado atual do sistema
 
-### Implementado na branch `feature/spawn-system`
+### Implementado na branch `feature/spawn-nests`
 
 - Contratos TypeScript para pontos, perfis, pools, contexto, modificadores, janelas, datasets e estado individual do jogador.
 - Seleção ponderada de espécies e aplicação de modificadores em helpers puros.
 - Cálculo determinístico das janelas de ciclo e resolução de instâncias por região.
 - Arquivos locais e versionados em `public/data/spawns/`, indexados por `manifest.json`.
-- Carregador que valida o manifesto, as FeatureCollections de pontos/polígonos e os arrays de perfis, pools e modificadores.
+- Carregador que lê o manifesto, as FeatureCollections e os pools de migração de nests.
 - Hook conectado ao mapa: consulta pontos em um raio de pré-busca de 150 m, exibe encontros somente dentro dos 80 m de alcance e reavalia os ciclos a cada 15 segundos.
 - Nível, IVs e ataques gerados uma vez por instância e guardados no `localStorage` do jogador.
 - Capturas e fugas descartam a instância para aquele jogador até o fim de sua janela; não alteram os arquivos compartilhados.
 
 ### Limitações ainda existentes
 
-- O importador regional está implementado para Porto Alegre, mas ainda precisa ser executado em um ambiente com acesso ao OpenStreetMap para preencher os arquivos. Até a primeira execução, as coleções permanecem vazias.
+- O dataset inicial de Porto Alegre está versionado no repositório: 31.130 spawn points e 4.158 polígonos de habitat; a base atual de nests contém 1.016 áreas elegíveis.
 - A cobertura inicial é municipal (relação OSM 242397). Outras cidades/regiões ainda precisam ser adicionadas ao importador e ao manifesto.
 - A primeira versão usa ways OSM para vias/caminhos e polígonos ambientais fechados; relações complexas de habitats ainda não são convertidas.
 - Os POIs continuam independentes e não são copiados para a base de spawns.
 - O pool atual contém somente Dorimon, pois é a única espécie existente no catálogo.
-- Habitats e nests são carregados, mas a detecção de polígonos e seus modificadores ainda não estão conectados à resolução.
+- A primeira versão de nests usa ways fechadas; relações OSM complexas e multipolígonos derivados de relações ainda precisam de tratamento.
 - A consulta regional percorre todos os pontos carregados; ainda não existe indexação espacial por células.
 - Clima, período do dia, temporadas e eventos ainda não são calculados automaticamente.
 - O estado individual fica no navegador e não é sincronizado entre dispositivos ou jogadores.
@@ -358,7 +361,7 @@ A evolução será dividida em unidades pequenas:
 4. [Em andamento] Importar o primeiro dataset de Porto Alegre com `npm run import:spawns`; o script, a fonte OSM, o cache por tile e a retomada já estão implementados.
 5. [Concluído] Conectar a consulta regional e o cálculo dos ciclos ao hook do mapa. Falta validar a densidade e o comportamento após gerar o dataset municipal.
 6. Introduzir detecção de habitat, pools por período do dia, clima, temporada e evento.
-7. Introduzir detecção de polígonos de nest e migração.
+7. [Concluído] Importar polígonos elegíveis de Porto Alegre, resolver a área que contém cada spawn point e aplicar migrações determinísticas de nests.
 8. Melhorar a consulta regional com indexação espacial quando o volume do dataset justificar.
 9. Validar densidade, performance, estabilidade determinística das instâncias e experiência de exploração.
 
