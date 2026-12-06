@@ -27,15 +27,18 @@ test('uses one representative per L17 cell before counting gyms', () => {
   assert.equal(result.gyms.length, 0)
 })
 
-test('creates one, two, and three gyms at the 2, 6, and 20 POI thresholds', () => {
+test(
+  'creates one, two, and three gyms at the 2, 6, and 20 POI thresholds',
+  () => {
   assert.equal(selectGymPois(createPois(1)).gyms.length, 0)
   assert.equal(selectGymPois(createPois(2)).gyms.length, 1)
   assert.equal(selectGymPois(createPois(5)).gyms.length, 1)
   assert.equal(selectGymPois(createPois(6)).gyms.length, 2)
   assert.equal(selectGymPois(createPois(19)).gyms.length, 2)
   assert.equal(selectGymPois(createPois(20)).gyms.length, 3)
-  assert.equal(selectGymPois(createPois(50)).gyms.length, 3)
-})
+    assert.equal(selectGymPois(createPois(50)).gyms.length, 3)
+  }
+)
 
 test('keeps gym anchors in distinct L17 cells', () => {
   const result = selectGymPois(createPois(20))
