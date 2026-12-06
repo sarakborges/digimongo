@@ -25,6 +25,20 @@ function isCountRecord(value: unknown): value is Record<string, number> {
   )
 }
 
+function isTimestampRecord(value: unknown): value is Record<string, number> {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return false
+  }
+
+  return Object.entries(value).every(
+    ([key, timestamp]) =>
+      key.trim().length > 0 &&
+      typeof timestamp === 'number' &&
+      Number.isSafeInteger(timestamp) &&
+      timestamp > 0
+  )
+}
+
 export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   if (typeof value !== 'object' || value === null || !('name' in value)) {
     return false
@@ -66,6 +80,14 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
     'inventory' in value &&
     value.inventory !== undefined &&
     !isCountRecord(value.inventory)
+  ) {
+    return false
+  }
+
+  if (
+    'pointOfInterestCooldowns' in value &&
+    value.pointOfInterestCooldowns !== undefined &&
+    !isTimestampRecord(value.pointOfInterestCooldowns)
   ) {
     return false
   }

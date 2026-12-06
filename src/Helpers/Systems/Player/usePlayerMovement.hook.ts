@@ -9,10 +9,7 @@ import type { Coordinates } from '../../../Types'
 import { offsetCoordinates } from '../../Geo'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
-import {
-  GAME_ZOOM,
-  PLAYER_MOVE_SPEED_METERS_PER_SECOND
-} from '../../../Constants/Game.constants'
+import { PLAYER_MOVE_SPEED_METERS_PER_SECOND } from '../../../Constants/Game.constants'
 
 type UsePlayerMovementProps = {
   mapRef: MutableRefObject<MapLibreMap | null>
@@ -51,16 +48,26 @@ export function usePlayerMovement({
         const currentPosition = positionRef.current
 
         if (currentPosition) {
+          const bearingRadians = (map.getBearing() * Math.PI) / 180
+          const screenRight = input.x
+          const screenUp = -input.y
+          const east =
+            screenRight * Math.cos(bearingRadians) -
+            screenUp * Math.sin(bearingRadians)
+          const north =
+            screenRight * Math.sin(bearingRadians) +
+            screenUp * Math.cos(bearingRadians)
+          const movementDistance =
+            PLAYER_MOVE_SPEED_METERS_PER_SECOND * deltaSeconds
           const nextPosition = offsetCoordinates(
             currentPosition,
-            input.x * PLAYER_MOVE_SPEED_METERS_PER_SECOND * deltaSeconds,
-            -input.y * PLAYER_MOVE_SPEED_METERS_PER_SECOND * deltaSeconds
+            east * movementDistance,
+            north * movementDistance
           )
 
           positionRef.current = nextPosition
           map.jumpTo({
-            center: [nextPosition.longitude, nextPosition.latitude],
-            zoom: GAME_ZOOM
+            center: [nextPosition.longitude, nextPosition.latitude]
           })
 
           stateSyncElapsed += deltaSeconds

@@ -10,13 +10,15 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "import:pokestops": "node scripts/import-pokestops.mjs",
+    "import:pokestops:list": "node scripts/import-pokestops.mjs --list-regions",
     "import:spawns": "node scripts/import-spawns.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "maplibre-gl": "^6.20.0",
-    "react-icons": "^5.5.0"
+    "react-icons": "^5.5.0",
+    "@tilemaker-rs/node": "^0.1.0"
   },
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",

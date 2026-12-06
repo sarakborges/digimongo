@@ -28,7 +28,7 @@
 .digimon-training-panel-resource svg {
   width: 13px;
   height: 13px;
-  color: var(--palette-yellow);
+  color: var(--palette-white);
 }
 
 .digimon-training-panel-resource > span {
@@ -57,8 +57,9 @@
 .digimon-training-panel-cp {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
 }
 
 .digimon-training-panel-cp > span {
@@ -77,9 +78,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-.digimon-training-panel-cp > strong span {
-  color: var(--palette-cyan);
-  font-size: 11px;
+.digimon-training-panel-cp > strong svg {
+  width: 11px;
+  height: 11px;
+  color: var(--palette-white);
+  flex: 0 0 auto;
 }
 
 .button.digimon-training-panel-button {
@@ -96,6 +99,7 @@
 .digimon-training-panel-button > svg {
   width: 12px;
   height: 12px;
+  color: var(--palette-white);
   flex: 0 0 auto;
 }
 

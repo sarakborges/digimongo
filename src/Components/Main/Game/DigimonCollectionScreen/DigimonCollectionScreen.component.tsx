@@ -10,12 +10,11 @@ import type {
 } from '../../../../Types'
 import {
   FaArrowDownAZ,
-  FaArrowLeft,
+  FaXmark,
   FaBolt,
   FaClock,
   FaDragon,
-  FaMagnifyingGlass,
-  FaXmark
+  FaMagnifyingGlass
 } from 'react-icons/fa6'
 
 import {
@@ -202,7 +201,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         title={getTexts('UI_BACK_TO_MENU')}
         onClick={onBack}
       >
-        <FaArrowLeft aria-hidden="true" />
+        <FaXmark aria-hidden="true" />
       </Button>
 
       <header className="digimon-collection-screen-header">

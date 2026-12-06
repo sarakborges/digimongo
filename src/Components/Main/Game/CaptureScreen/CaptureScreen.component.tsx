@@ -13,7 +13,7 @@ import './CaptureScreen.style.css'
 type CaptureScreenProps = {
   encounter: DigimonEncounter
   species: DigimonSpecies
-  onSuccess: (encounter: DigimonEncounter) => void
+  onSuccess: (encounter: DigimonEncounter, noErrors: boolean) => void
   onFlee: (encounterId: string) => void
   onExit: () => void
 }
@@ -36,6 +36,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     targetRef,
     progress,
     feedback,
+    noErrors,
     status,
     handleArenaPointerDown
   } = useCaptureMinigame(species.capture)
@@ -167,11 +168,11 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     successHandledRef.current = true
 
     const timeout = window.setTimeout(() => {
-      onSuccess(encounter)
+      onSuccess(encounter, noErrors)
     }, 850)
 
     return () => window.clearTimeout(timeout)
-  }, [encounter, onSuccess, status])
+  }, [encounter, noErrors, onSuccess, status])
 
   return (
     <section
@@ -180,15 +181,17 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
         '{{NAME}}': encounter.name
       })}
     >
-      <Button
-        type="button"
-        className="game-control-button game-back-button"
-        aria-label={getTexts('GAME_CAPTURE_ABANDON_LABEL')}
-        title={getTexts('GAME_CAPTURE_ABANDON_TITLE')}
-        onClick={onExit}
-      >
-        <FaPersonRunning aria-hidden="true" />
-      </Button>
+      {status !== 'failed' && (
+        <Button
+          type="button"
+          className="game-control-button capture-screen-abandon-button"
+          aria-label={getTexts('GAME_CAPTURE_ABANDON_LABEL')}
+          title={getTexts('GAME_CAPTURE_ABANDON_TITLE')}
+          onClick={onExit}
+        >
+          <FaPersonRunning aria-hidden="true" />
+        </Button>
+      )}
 
       <header className="capture-screen-header">
         <div className="capture-screen-identity">

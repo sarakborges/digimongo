@@ -22,7 +22,7 @@ export type DigimonDetailsScreenPageProps = {
   digitalEnergy: number
   speciesCodes: Record<string, number>
   onTrain: () => void
-  onRename?: (digimonId: string, nickname: string) => void
+  onRequestRename?: () => void
 }
 
 export type DigimonDetailsScreenProps = {

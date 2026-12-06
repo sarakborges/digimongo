@@ -121,7 +121,7 @@
   margin-right: -18px;
   padding-top: 18px;
   padding-right: 18px;
-  padding-bottom: 18px;
+  padding-bottom: 72px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: color-mix(in srgb, var(--palette-cyan) 42%, transparent)
@@ -236,53 +236,64 @@
   line-height: 1.05;
 }
 
-.digimon-details-screen-nickname-edit,
-.digimon-details-screen-nickname-action {
-  display: inline-grid;
-  flex: 0 0 auto;
-  place-items: center;
-  width: 30px;
-  min-height: 30px;
-  height: 30px;
-  padding: 0;
-  color: var(--palette-yellow);
-  background: transparent;
+.digimon-details-screen-nickname-modal {
+  display: grid;
+  gap: 18px;
 }
 
-.digimon-details-screen-nickname-edit:hover,
-.digimon-details-screen-nickname-action:hover {
+.digimon-details-screen-nickname-modal-title {
+  margin: 0;
   color: var(--palette-white);
-  background: color-mix(in srgb, var(--palette-yellow) 16%, transparent);
+  font-size: 18px;
+  font-weight: 850;
+  line-height: 1.2;
 }
 
-.digimon-details-screen-nickname-edit svg,
-.digimon-details-screen-nickname-action svg {
-  width: 13px;
-  height: 13px;
-}
-
-.digimon-details-screen-nickname-form {
+.digimon-details-screen-nickname-modal-controls {
   display: flex;
-  align-items: end;
-  justify-content: center;
-  gap: 8px;
-  width: min(100%, 340px);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
 }
 
-.digimon-details-screen-nickname-form .input-field {
-  min-width: 0;
+.digimon-details-screen-nickname-modal-controls .input-field {
   flex: 1;
+  min-width: 0;
   text-align: left;
 }
 
-.digimon-details-screen-nickname-form .input-field-label {
+.digimon-details-screen-nickname-modal-controls .input-field-label {
   font-size: 10px;
 }
 
-.digimon-details-screen-nickname-form .input-field-control {
-  min-height: 38px;
+.digimon-details-screen-nickname-modal-controls .input-field-control {
+  min-height: 40px;
   padding: 0 10px;
   font-size: 14px;
+}
+
+.digimon-details-screen-nickname-modal-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: flex-end;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.digimon-details-screen-nickname-modal-actions .button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  min-height: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+.digimon-details-screen-nickname-modal-actions svg {
+  width: 14px;
+  height: 14px;
 }
 
 .digimon-details-screen-name-label {
@@ -297,7 +308,7 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin-top: 2px;
+  margin-top: 8px;
   padding: 6px 16px;
   background: var(--palette-navy);
   border-radius: 32px;
@@ -375,17 +386,15 @@
 }
 
 .digimon-details-screen-appraisal-star-active {
-  color: var(--palette-yellow);
+  color: var(--palette-white);
   filter: drop-shadow(
-    0 0 4px color-mix(in srgb, var(--palette-yellow) 42%, transparent)
+    0 0 4px color-mix(in srgb, var(--palette-white) 42%, transparent)
   );
 }
 
 .digimon-details-screen-appraisal-star-inactive {
-  color: var(--palette-navy);
-  filter: drop-shadow(
-    0 0 1px color-mix(in srgb, var(--palette-white) 18%, transparent)
-  );
+  color: color-mix(in srgb, var(--palette-white) 28%, transparent);
+  filter: none;
 }
 
 .digimon-details-screen-iv-list {

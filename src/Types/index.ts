@@ -22,6 +22,7 @@ export type {
 } from './DigimonCollectionSort.type'
 export type { Coordinates } from './Coordinates.type'
 export type { PlayerProfile } from './PlayerProfile.type'
+export type { PointOfInterest } from './PointOfInterest.type'
 export type { DigimonTrainingCost } from './DigimonTraining.type'
 export type { TestToken } from './TestToken.type'
 export type {
@@ -31,6 +32,7 @@ export type {
   DigimonDetailsScreenProps,
   DigimonDetailsScreenSwipeDirection
 } from './DigimonDetailsScreen.type'
+
 export type { SpawnContext, SpawnPeriod } from './SpawnContext.type'
 export type { SpawnInstance } from './SpawnInstance.type'
 export type { SpawnModifier } from './SpawnModifier.type'
