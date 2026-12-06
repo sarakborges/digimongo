@@ -371,5 +371,4 @@ Cada etapa deve manter a consulta local funcional enquanto a camada seguinte é 
 - [Guia comunitário sobre spawn points](https://pokemongohub.net/post/guide/pokemon-go-spawn-points-guide/)
 - [Documentação oficial: como encontrar Pokémon](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/2345-how-do-i-find-specific-pokemon/?pgo_client=iOS)
 
-
 O catálogo e a convenção dos nomes japoneses estão documentados em [digimon-catalog.md](digimon-catalog.md). Espécies sem arte própria usam o fallback compartilhado; atributos de combate, dano e cooldown definidos pelo jogo são parâmetros de balanceamento interno.
