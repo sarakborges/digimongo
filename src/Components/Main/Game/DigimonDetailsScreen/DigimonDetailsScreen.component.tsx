@@ -20,7 +20,6 @@ import type {
 } from '../../../../Types'
 import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
 import {
-  FaArrowLeft,
   FaCheck,
   FaDragon,
   FaPencil,
@@ -606,7 +605,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         title={getTexts('UI_BACK_TO_COLLECTION')}
         onClick={onBack}
       >
-        <FaArrowLeft aria-hidden="true" />
+        <FaXmark aria-hidden="true" />
       </Button>
 
       <Button
