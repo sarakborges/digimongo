@@ -89,41 +89,84 @@ async function saveJson(path, value) {
 }
 
 async function requestJson(url, options, label) {
-  for (let attempt = 1; attempt <= 5; attempt += 1) {
+  let lastError
+
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    let response
+
     try {
-      const response = await fetch(url, options)
-      if (response.ok) return await response.json()
-      if (
-        ![429, 500, 502, 503, 504].includes(response.status) ||
-        attempt === 5
-      ) {
-        throw new Error(label + ': HTTP ' + response.status)
-      }
-      const retryAfter = Number(response.headers.get('retry-after'))
-      const wait = Math.max(
-        Number.isFinite(retryAfter) ? retryAfter * 1000 : 0,
-        Math.min(4000 * 2 ** (attempt - 1), 60000)
-      )
-      await response.body?.cancel()
+      response = await fetch(url, options)
+    } catch (error) {
+      lastError = error
+      if (attempt === 3) throw error
+
+      const wait = Math.min(2000 * 2 ** (attempt - 1), 10000)
       process.stderr.write(
-        label +
-          ': HTTP ' +
-          response.status +
-          '; nova tentativa em ' +
-          Math.ceil(wait / 1000) +
-          's.\n'
+        label + ': falha de conexão; nova tentativa em ' +
+          Math.ceil(wait / 1000) + 's.\\n'
       )
       await delay(wait)
-    } catch (error) {
-      if (
-        attempt === 5 ||
-        (/HTTP 4\d\d/.test(error.message) && !/HTTP 429/.test(error.message))
-      )
-        throw error
-      await delay(Math.min(4000 * 2 ** (attempt - 1), 60000))
+      continue
     }
+
+    if (response.ok) {
+      let data
+
+      try {
+        data = await response.json()
+      } catch (error) {
+        error.status = 502
+        throw error
+      }
+
+      if (data.remark) {
+        const error = new Error(label + ': ' + data.remark)
+        error.status = /timed out|run out of memory|memory/i.test(data.remark)
+          ? 504
+          : 500
+        throw error
+      }
+
+      return data
+    }
+
+    const status = response.status
+    const details = (await response.text()).slice(0, 300).replace(/\\s+/g, ' ')
+    const error = new Error(
+      label + ': HTTP ' + status + (details ? ' — ' + details : '')
+    )
+    error.status = status
+    lastError = error
+
+    if (status === 429) {
+      if (attempt === 3) throw error
+
+      const retryAfter = Number(response.headers.get('retry-after'))
+      const wait = Number.isFinite(retryAfter) && retryAfter > 0
+        ? retryAfter * 1000
+        : Math.min(15000 * attempt, 60000)
+
+      process.stderr.write(
+        label + ': limite de consultas (429); aguardando ' +
+          Math.ceil(wait / 1000) + 's.\\n'
+      )
+      await delay(wait)
+      continue
+    }
+
+    if (![500, 502, 503, 504].includes(status) || attempt === 3) {
+      throw error
+    }
+
+    const wait = 2000 * attempt
+    process.stderr.write(
+      label + ': HTTP ' + status + '; tentativa ' + (attempt + 1) +
+        ' em ' + Math.ceil(wait / 1000) + 's.\\n'
+    )
+    await delay(wait)
   }
-  throw new Error(label + ': número máximo de tentativas excedido.')
+
+  throw lastError || new Error(label + ': falha na consulta.')
 }
 
 function boundsOf(geometry) {
@@ -212,11 +255,11 @@ function makeTiles(bounds) {
 function overpassQuery(tile) {
   const box = tile.south + ',' + tile.west + ',' + tile.north + ',' + tile.east
   return (
-    '[out:json][timeout:90];(' +
+    '[out:json][timeout:60];(' +
     'way["highway"~"^(footway|path|pedestrian|steps|living_street|residential|service|unclassified|tertiary|secondary|primary)$"](' +
     box +
     ');' +
-    'way["landuse"](' +
+    'way["landuse"~"^(residential|commercial|retail|industrial|forest|grass|meadow|reservoir)$"](' +
     box +
     ');' +
     'way["leisure"~"^(park|garden|recreation_ground|nature_reserve)$"](' +
@@ -227,15 +270,66 @@ function overpassQuery(tile) {
     ');' +
     'way["waterway"="riverbank"](' +
     box +
-    '););out geom;'
+    '););out geom qt;'
   )
+}
+
+function isCapacityError(error) {
+  return (
+    [500, 502, 503, 504].includes(error.status) ||
+    /timed out|run out of memory|gateway timeout/i.test(error.message)
+  )
+}
+
+function splitTile(tile) {
+  const middleLatitude = (tile.south + tile.north) / 2
+  const middleLongitude = (tile.west + tile.east) / 2
+  const depth = (tile.depth || 0) + 1
+
+  return [
+    {
+      id: tile.id + '-sw',
+      south: tile.south,
+      west: tile.west,
+      north: middleLatitude,
+      east: middleLongitude,
+      depth
+    },
+    {
+      id: tile.id + '-se',
+      south: tile.south,
+      west: middleLongitude,
+      north: middleLatitude,
+      east: tile.east,
+      depth
+    },
+    {
+      id: tile.id + '-nw',
+      south: middleLatitude,
+      west: tile.west,
+      north: tile.north,
+      east: middleLongitude,
+      depth
+    },
+    {
+      id: tile.id + '-ne',
+      south: middleLatitude,
+      west: middleLongitude,
+      north: tile.north,
+      east: tile.east,
+      depth
+    }
+  ]
 }
 
 async function downloadTile(tile) {
   const path = join(TILES, tile.id + '.json')
   if (await exists(path)) return JSON.parse(await readFile(path, 'utf8'))
+
   const body = new URLSearchParams({ data: overpassQuery(tile) }).toString()
   let lastError
+  let capacityError
+
   for (const url of OVERPASS_URLS) {
     try {
       const data = await requestJson(
@@ -251,18 +345,65 @@ async function downloadTile(tile) {
         },
         'Tile ' + tile.id
       )
-      if (!Array.isArray(data.elements))
-        throw new Error('Resposta sem elements.')
+
+      if (!Array.isArray(data.elements)) {
+        throw new Error('Tile ' + tile.id + ': resposta sem elements.')
+      }
+
       await saveJson(path, data)
       return data
     } catch (error) {
       lastError = error
+      if (isCapacityError(error)) capacityError = error
+
       process.stderr.write(
-        'Tile ' + tile.id + ': ' + url + ' falhou (' + error.message + ').\n'
+        'Tile ' + tile.id + ': ' + url + ' falhou (' + error.message + ').\\n'
       )
+
+      if (![500, 502, 503, 504].includes(error.status)) break
     }
   }
-  throw lastError || new Error('Não foi possível baixar ' + tile.id + '.')
+
+  const tileWidth = tile.east - tile.west
+  const tileHeight = tile.north - tile.south
+  const canSplit =
+    capacityError &&
+    (tile.depth || 0) < MAX_TILE_DEPTH &&
+    Math.max(tileWidth, tileHeight) > MIN_TILE_SIZE
+
+  if (!canSplit) {
+    if (capacityError) {
+      throw new Error(
+        'Tile ' + tile.id +
+          ' continua falhando após subdivisão até aproximadamente 1 km. ' +
+          'Última resposta: ' + capacityError.message
+      )
+    }
+
+    throw lastError || new Error('Não foi possível baixar ' + tile.id + '.')
+  }
+
+  const children = splitTile(tile)
+  process.stdout.write(
+    'Tile ' + tile.id + ': Overpass indisponível ou consulta muito pesada; ' +
+      'dividindo em 4 áreas menores (nível ' + (tile.depth + 1) + ').\\n'
+  )
+
+  const elements = new Map()
+
+  for (const child of children) {
+    const data = await downloadTile(child)
+
+    for (const element of data.elements || []) {
+      elements.set(element.type + '/' + element.id, element)
+    }
+
+    await delay(1100)
+  }
+
+  const combined = { elements: [...elements.values()] }
+  await saveJson(path, combined)
+  return combined
 }
 
 function hash32(value) {
