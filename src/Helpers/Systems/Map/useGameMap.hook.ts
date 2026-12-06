@@ -1,6 +1,10 @@
 import { type MutableRefObject, useEffect, useRef, useState } from 'react'
 
-import type { Coordinates, DigimonEncounter } from '../../../Types'
+import type {
+  Coordinates,
+  DigimonEncounter,
+  PointOfInterest
+} from '../../../Types'
 import {
   createPointCollection,
   createRadiusPolygon,
@@ -18,6 +22,8 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import {
   GAME_ZOOM,
   MAP_MAX_PITCH,
+  MAP_MAX_ZOOM,
+  MAP_MIN_ZOOM,
   MAP_PITCH,
   MAP_PLAYER_SCREEN_OFFSET,
   MAP_STYLE_URL,
@@ -26,28 +32,80 @@ import {
 
 setWorkerUrl(workerUrl)
 
+function normalizePointCoordinates(
+  value: unknown
+): [number, number] | null {
+  let coordinates = value
+
+  if (typeof coordinates === 'string') {
+    try {
+      coordinates = JSON.parse(coordinates)
+    } catch {
+      return null
+    }
+  }
+
+  if (
+    !Array.isArray(coordinates) ||
+    coordinates.length < 2 ||
+    !Number.isFinite(Number(coordinates[0])) ||
+    !Number.isFinite(Number(coordinates[1]))
+  ) {
+    return null
+  }
+
+  return [Number(coordinates[0]), Number(coordinates[1])]
+}
+
+function normalizePointTags(value: unknown): Record<string, string> {
+  if (typeof value === 'string') {
+    try {
+      return normalizePointTags(JSON.parse(value))
+    } catch {
+      return {}
+    }
+  }
+
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    return {}
+  }
+
+  return Object.fromEntries(
+    Object.entries(value).filter(
+      (entry): entry is [string, string] => typeof entry[1] === 'string'
+    )
+  )
+}
+
 type UseGameMapProps = {
   initialPosition: Coordinates | null
   positionRef: MutableRefObject<Coordinates | null>
   tokensRef: MutableRefObject<DigimonEncounter[]>
   onEncounterSelect: (encounter: DigimonEncounter) => void
+  onPointOfInterestSelect: (point: PointOfInterest) => void
 }
 
 export function useGameMap({
   initialPosition: playerPosition,
   positionRef,
   tokensRef,
-  onEncounterSelect
+  onEncounterSelect,
+  onPointOfInterestSelect
 }: UseGameMapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const onEncounterSelectRef = useRef(onEncounterSelect)
+  const onPointOfInterestSelectRef = useRef(onPointOfInterestSelect)
   const [mapReady, setMapReady] = useState(false)
   const hasInitialPosition = playerPosition !== null
 
   useEffect(() => {
     onEncounterSelectRef.current = onEncounterSelect
   }, [onEncounterSelect])
+
+  useEffect(() => {
+    onPointOfInterestSelectRef.current = onPointOfInterestSelect
+  }, [onPointOfInterestSelect])
 
   useEffect(() => {
     const mapContainer = mapContainerRef.current
@@ -71,6 +129,8 @@ export function useGameMap({
       style: MAP_STYLE_URL,
       center: coordinates,
       zoom: GAME_ZOOM,
+      minZoom: MAP_MIN_ZOOM,
+      maxZoom: MAP_MAX_ZOOM,
       pitch: MAP_PITCH,
       maxPitch: MAP_MAX_PITCH,
       bearing: 0,
@@ -192,33 +252,6 @@ export function useGameMap({
       }
 
       applyMapPalette(map, resolveColorToken)
-
-      if (map.getSource('openmaptiles') && !map.getLayer('buildings-3d')) {
-        map.addLayer({
-          id: 'buildings-3d',
-          type: 'fill-extrusion',
-          source: 'openmaptiles',
-          'source-layer': 'building',
-          minzoom: 15,
-          paint: {
-            'fill-extrusion-color': resolveColorToken('--palette-cyan'),
-            'fill-extrusion-height': [
-              'coalesce',
-              ['get', 'render_height'],
-              ['get', 'height'],
-              8
-            ],
-            'fill-extrusion-base': [
-              'coalesce',
-              ['get', 'render_min_height'],
-              ['get', 'min_height'],
-              0
-            ],
-            'fill-extrusion-opacity': 0.9,
-            'fill-extrusion-vertical-gradient': true
-          }
-        })
-      }
 
       map.addSource('player-range', {
         type: 'geojson',
@@ -450,8 +483,53 @@ export function useGameMap({
               tokensRef.current
             )
           : null
+        const pointOfInterestHit = map.queryRenderedFeatures(event.point, {
+          layers: ['pokestop-marker']
+        }).length > 0
 
-        map.getCanvas().style.cursor = markerHit ? 'pointer' : ''
+        map.getCanvas().style.cursor =
+          markerHit || pointOfInterestHit ? 'pointer' : ''
+      })
+
+      map.on('click', 'pokestop-marker', (event) => {
+        if (suppressNextTokenClick) {
+          return
+        }
+
+        const feature = event.features?.find(
+          (item) => item.geometry.type === 'Point'
+        )
+
+        if (!feature || feature.geometry.type !== 'Point') {
+          return
+        }
+
+        const properties = feature.properties ?? {}
+        const originalCoordinates = normalizePointCoordinates(
+          properties.originalCoordinates
+        )
+        const [longitude, latitude] =
+          originalCoordinates ?? feature.geometry.coordinates
+        const id = properties.id ?? feature.id
+
+        if (id === undefined || id === null) {
+          return
+        }
+
+        onPointOfInterestSelectRef.current({
+          id: String(id),
+          name: String(properties.name ?? 'Unnamed POI'),
+          category: String(properties.category ?? 'other'),
+          categoryValue: String(properties.categoryValue ?? 'point'),
+          available: properties.available === true,
+          osmUrl: String(properties.osmUrl ?? ''),
+          ...(typeof properties.imageUrl === 'string' && properties.imageUrl
+            ? { imageUrl: properties.imageUrl }
+            : {}),
+          latitude,
+          longitude,
+          tags: normalizePointTags(properties.tags)
+        })
       })
 
       const finishMapSetup = () => {
@@ -506,6 +584,14 @@ export function useGameMap({
         map.on('click', 'spawn-token-art', (event) => {
           if (suppressNextTokenClick) {
             suppressNextTokenClick = false
+            return
+          }
+
+          if (
+            map.queryRenderedFeatures(event.point, {
+              layers: ['pokestop-marker']
+            }).length > 0
+          ) {
             return
           }
 

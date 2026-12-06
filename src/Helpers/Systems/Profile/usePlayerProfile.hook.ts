@@ -8,7 +8,10 @@ import type {
 import { readPlayerProfile } from './readPlayerProfile.helper'
 import { writePlayerProfile } from './writePlayerProfile.helper'
 
-import { PLAYER_XP_PER_CAPTURE } from '../../../Constants/PlayerProgression.constants'
+import {
+  PLAYER_XP_NO_ERRORS_BONUS,
+  PLAYER_XP_PER_CAPTURE
+} from '../../../Constants/PlayerProgression.constants'
 
 export function usePlayerProfile() {
   const [profile, setProfile] = useState<PlayerProfile | null>(
@@ -44,13 +47,17 @@ export function usePlayerProfile() {
 
   function addCaptureRewards(
     speciesId: string,
-    digitalEnergyReward: number
+    digitalEnergyReward: number,
+    noErrorsBonus = 0
   ): boolean {
     if (
       !profile ||
       !speciesId.trim() ||
       !Number.isSafeInteger(digitalEnergyReward) ||
-      digitalEnergyReward < 0
+      digitalEnergyReward < 0 ||
+      !Number.isSafeInteger(noErrorsBonus) ||
+      noErrorsBonus < 0 ||
+      noErrorsBonus > PLAYER_XP_NO_ERRORS_BONUS
     ) {
       return false
     }
@@ -58,11 +65,39 @@ export function usePlayerProfile() {
     try {
       const savedProfile = writePlayerProfile({
         ...profile,
-        experience: profile.experience + PLAYER_XP_PER_CAPTURE,
+        experience:
+          profile.experience + PLAYER_XP_PER_CAPTURE + noErrorsBonus,
         digitalEnergy: profile.digitalEnergy + digitalEnergyReward,
         speciesCodes: {
           ...profile.speciesCodes,
           [speciesId]: (profile.speciesCodes[speciesId] ?? 0) + 1
+        }
+      })
+
+      setProfile(savedProfile)
+
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  function addSpeciesCode(speciesId: string, quantity = 1): boolean {
+    if (
+      !profile ||
+      !speciesId.trim() ||
+      !Number.isSafeInteger(quantity) ||
+      quantity <= 0
+    ) {
+      return false
+    }
+
+    try {
+      const savedProfile = writePlayerProfile({
+        ...profile,
+        speciesCodes: {
+          ...profile.speciesCodes,
+          [speciesId]: (profile.speciesCodes[speciesId] ?? 0) + quantity
         }
       })
 
@@ -175,6 +210,7 @@ export function usePlayerProfile() {
     saveProfile,
     saveDigimonCollectionSort,
     addCaptureRewards,
+    addSpeciesCode,
     addInventoryItem,
     spendInventoryItem,
     spendTrainingResources

@@ -75,6 +75,7 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
   const feedbackIdRef = useRef(0)
   const [progress, setProgress] = useState(0)
   const [feedback, setFeedback] = useState<CaptureFeedback | null>(null)
+  const [hasErrors, setHasErrors] = useState(false)
   const [status, setStatus] = useState<CaptureStatus>('active')
 
   useEffect(() => {
@@ -455,6 +456,7 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
       nextMissedClicks * missEscapeChanceIncrease
     )
     missedClicksRef.current = nextMissedClicks
+    setHasErrors(true)
     triggerFeedback('error')
 
     if (currentEscapeChance >= 1 || Math.random() < currentEscapeChance) {
@@ -468,6 +470,8 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     targetRef,
     progress,
     feedback,
+    hasErrors,
+    noErrors: !hasErrors,
     status,
     handleArenaPointerDown
   }

@@ -9,6 +9,7 @@ import {
 
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
+import { Modal } from '../../../../DesignSystem/Modal'
 import type {
   DigimonAttribute,
   DigimonDetailsScreenCarouselState,
@@ -19,7 +20,6 @@ import type {
 } from '../../../../Types'
 import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
 import {
-  FaArrowLeft,
   FaCheck,
   FaDragon,
   FaPencil,
@@ -77,10 +77,8 @@ const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   digitalEnergy,
   speciesCodes,
   onTrain,
-  onRename
+  onRequestRename
 }) => {
-  const [isEditingNickname, setIsEditingNickname] = useState(false)
-  const [nicknameDraft, setNicknameDraft] = useState(digimon.nickname ?? '')
   const displayName = getDigimonDisplayName(digimon, species)
   const attackIV = digimon.ivs?.attack || 0
   const defenseIV = digimon.ivs?.defense || 0
@@ -153,67 +151,26 @@ const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
         </div>
 
         <div className="digimon-details-screen-name-row">
-          {isEditingNickname ? (
-            <form
-              className="digimon-details-screen-nickname-form"
-              onSubmit={(event) => {
-                event.preventDefault()
-                onRename?.(digimon.id, nicknameDraft)
-                setIsEditingNickname(false)
-              }}
-            >
-              <Input
-                id={'digimon-nickname-' + idSuffix}
-                label={getTexts('GAME_DETAILS_NICKNAME_LABEL')}
-                value={nicknameDraft}
-                maxLength={24}
-                autoComplete="off"
-                autoFocus
-                onChange={(event) => setNicknameDraft(event.target.value)}
-              />
-              <Button
-                type="submit"
-                className="digimon-details-screen-nickname-action"
-                aria-label={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
-                title={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
-              >
-                <FaCheck aria-hidden="true" />
-              </Button>
+          <h1 className="digimon-details-screen-name">
+            <span className="digimon-details-screen-name-label">
+              {displayName}
+            </span>
+            {onRequestRename && (
               <Button
                 type="button"
-                className="digimon-details-screen-nickname-action"
-                aria-label={getTexts('GAME_DETAILS_CANCEL_NICKNAME_LABEL')}
-                title={getTexts('GAME_DETAILS_CANCEL_NICKNAME_LABEL')}
-                onClick={() => {
-                  setNicknameDraft(digimon.nickname ?? '')
-                  setIsEditingNickname(false)
-                }}
+                className="game-control-button digimon-details-screen-nickname-edit"
+                aria-label={getTexts('GAME_DETAILS_RENAME_LABEL', {
+                  '{{NAME}}': displayName
+                })}
+                title={getTexts('GAME_DETAILS_RENAME_LABEL', {
+                  '{{NAME}}': displayName
+                })}
+                onClick={onRequestRename}
               >
-                <FaXmark aria-hidden="true" />
+                <FaPencil aria-hidden="true" />
               </Button>
-            </form>
-          ) : (
-            <h1 className="digimon-details-screen-name">
-              <span className="digimon-details-screen-name-label">
-                {displayName}
-              </span>
-              {onRename && (
-                <Button
-                  type="button"
-                  className="digimon-details-screen-nickname-edit"
-                  aria-label={getTexts('GAME_DETAILS_RENAME_LABEL', {
-                    '{{NAME}}': displayName
-                  })}
-                  title={getTexts('GAME_DETAILS_RENAME_LABEL', {
-                    '{{NAME}}': displayName
-                  })}
-                  onClick={() => setIsEditingNickname(true)}
-                >
-                  <FaPencil aria-hidden="true" />
-                </Button>
-              )}
-            </h1>
-          )}
+            )}
+          </h1>
         </div>
 
         <div
@@ -429,6 +386,14 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   const dragStartRef = useRef<DigimonDetailsScreenDragStart | null>(null)
   const [carouselState, setCarouselState] =
     useState<DigimonDetailsScreenCarouselState | null>(null)
+  const [isNicknameModalOpen, setIsNicknameModalOpen] = useState(false)
+  const [nicknameDraft, setNicknameDraft] = useState(digimon.nickname ?? '')
+  const displayName = getDigimonDisplayName(digimon, species)
+
+  const handleOpenNicknameModal = () => {
+    setNicknameDraft(digimon.nickname ?? '')
+    setIsNicknameModalOpen(true)
+  }
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
     if (carouselState !== null) {
@@ -442,7 +407,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     if (
       event.target instanceof Element &&
       event.target.closest(
-        'button, a, input, textarea, select, [role="button"]'
+        'button, a, input, textarea, select, [role="button"], [role="dialog"], .modal'
       )
     ) {
       return
@@ -608,7 +573,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           digitalEnergy={digitalEnergy}
           speciesCodes={speciesCodes}
           onTrain={onTrain}
-          onRename={onRename}
+          onRequestRename={handleOpenNicknameModal}
         />
       </div>
 
@@ -640,7 +605,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         title={getTexts('UI_BACK_TO_COLLECTION')}
         onClick={onBack}
       >
-        <FaArrowLeft aria-hidden="true" />
+        <FaXmark aria-hidden="true" />
       </Button>
 
       <Button
@@ -654,6 +619,61 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       >
         <FaTrashCan aria-hidden="true" />
       </Button>
+
+      {isNicknameModalOpen && (
+        <Modal
+          label={getTexts('GAME_DETAILS_RENAME_LABEL', {
+            '{{NAME}}': displayName
+          })}
+        >
+          <form
+            className="digimon-details-screen-nickname-modal"
+            onSubmit={(event) => {
+              event.preventDefault()
+              onRename(digimon.id, nicknameDraft)
+              setIsNicknameModalOpen(false)
+            }}
+          >
+            <h2 className="digimon-details-screen-nickname-modal-title">
+              {getTexts('GAME_DETAILS_RENAME_LABEL', {
+                '{{NAME}}': displayName
+              })}
+            </h2>
+            <div className="digimon-details-screen-nickname-modal-controls">
+              <Input
+                id="digimon-nickname-edit"
+                label={getTexts('GAME_DETAILS_NICKNAME_LABEL')}
+                value={nicknameDraft}
+                maxLength={24}
+                autoComplete="off"
+                autoFocus
+                onChange={(event) => setNicknameDraft(event.target.value)}
+              />
+              <div className="digimon-details-screen-nickname-modal-actions">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  aria-label={getTexts('GAME_DETAILS_CANCEL_NICKNAME_LABEL')}
+                  title={getTexts('GAME_DETAILS_CANCEL_NICKNAME_LABEL')}
+                  onClick={() => {
+                    setNicknameDraft(digimon.nickname ?? '')
+                    setIsNicknameModalOpen(false)
+                  }}
+                >
+                  <FaXmark aria-hidden="true" />
+                </Button>
+                <Button
+                  type="submit"
+                  aria-label={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
+                  title={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
+                >
+                  <FaCheck aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
+          </form>
+        </Modal>
+      )}
     </section>
   )
 }

@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { FaArrowLeft } from 'react-icons/fa6'
+import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -27,7 +27,7 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
       title={getTexts('GAME_CLOSE_MENU')}
       onClick={onClose}
     >
-      <FaArrowLeft aria-hidden="true" />
+      <FaXmark aria-hidden="true" />
     </Button>
 
     <header className="main-menu-screen-header">

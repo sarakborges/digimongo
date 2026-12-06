@@ -2,7 +2,7 @@ import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
-import { FaArrowUp, FaBolt, FaMicrochip } from 'react-icons/fa6'
+import { FaArrowRight, FaArrowUp, FaBolt, FaMicrochip } from 'react-icons/fa6'
 
 import { DIGIMON_TRAINING_LEVEL_STEP } from '../../../../Constants/Progression.constants'
 
@@ -81,6 +81,14 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
         <h2 className="digimon-details-screen-card-title">
           {getTexts('DIGIMON_TRAINING_LABEL')}
         </h2>
+        <div className="digimon-training-panel-cp">
+          <span>{getTexts('DIGIMON_TRAINING_CP_LABEL')}</span>
+          <strong>
+            {currentCp ?? '—'}
+            <FaArrowRight aria-hidden="true" />
+            {trainingCost === null ? '—' : (nextCp ?? '—')}
+          </strong>
+        </div>
       </header>
 
       <div className="digimon-training-panel-resources">
@@ -95,7 +103,7 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
             }
             aria-label={energyCostAriaLabel}
           >
-            {energyRequired} / {numberFormatter.format(digitalEnergy)}
+            {numberFormatter.format(digitalEnergy)} / {energyRequired}
           </strong>
         </div>
 
@@ -114,18 +122,9 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
             }
             aria-label={speciesCodeCostAriaLabel}
           >
-            {speciesCodeRequired} / {numberFormatter.format(speciesCodeCount)}
+            {numberFormatter.format(speciesCodeCount)} / {speciesCodeRequired}
           </strong>
         </div>
-      </div>
-
-      <div className="digimon-training-panel-cp">
-        <span>{getTexts('DIGIMON_TRAINING_CP_LABEL')}</span>
-        <strong>
-          {currentCp ?? '—'}
-          <span aria-hidden="true">→</span>
-          {trainingCost === null ? '—' : (nextCp ?? '—')}
-        </strong>
       </div>
 
       <Button
