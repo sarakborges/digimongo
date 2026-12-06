@@ -21,6 +21,7 @@ const TILE_SIZE = 0.07
 const OVERLAP = 0.001
 const MAX_TILE_DEPTH = 3
 const MIN_TILE_SIZE = 0.009
+const REQUEST_TIMEOUT_MS = 70_000
 const MIN_DISTANCE = 35
 const INTERVAL_SECONDS = 3600
 const CACHE = resolve('.cache/spawns-import/porto-alegre')
@@ -94,92 +95,110 @@ async function requestJson(url, options, label) {
   let lastError
 
   for (let attempt = 1; attempt <= 3; attempt += 1) {
-    let response
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
+    let error
+    let retryAfter = 0
+
+    process.stderr.write(
+      label +
+        ': consulta ' +
+        attempt +
+        '/3; aguardando resposta (limite de ' +
+        Math.ceil(REQUEST_TIMEOUT_MS / 1000) +
+        's).\\n'
+    )
 
     try {
-      response = await fetch(url, options)
-    } catch (error) {
-      lastError = error
-      if (attempt === 3) throw error
+      const response = await fetch(url, {
+        ...options,
+        signal: controller.signal
+      })
+      const body = await response.text()
 
-      const wait = Math.min(2000 * 2 ** (attempt - 1), 10000)
-      process.stderr.write(
-        label +
-          ': falha de conexão; nova tentativa em ' +
-          Math.ceil(wait / 1000) +
-          's.\n'
-      )
-      await delay(wait)
-      continue
+      if (response.ok) {
+        let data
+
+        try {
+          data = JSON.parse(body)
+        } catch {
+          const details = body.slice(0, 300).replace(/\\s+/g, ' ')
+          error = new Error(
+            label +
+              ': resposta não é JSON' +
+              (details ? ' — ' + details : '')
+          )
+          error.status = 502
+        }
+
+        if (!error && data.remark) {
+          error = new Error(label + ': ' + data.remark)
+          error.status = /timed out|run out of memory|memory/i.test(
+            data.remark
+          )
+            ? 504
+            : 500
+        }
+
+        if (!error) return data
+      } else {
+        const status = response.status
+        const details = body.slice(0, 300).replace(/\\s+/g, ' ')
+        error = new Error(
+          label + ': HTTP ' + status + (details ? ' — ' + details : '')
+        )
+        error.status = status
+        retryAfter = Number(response.headers.get('retry-after'))
+      }
+    } catch (caught) {
+      if (controller.signal.aborted) {
+        error = new Error(
+          label +
+            ': sem resposta após ' +
+            Math.ceil(REQUEST_TIMEOUT_MS / 1000) +
+            's; tempo limite excedido.'
+        )
+        error.status = 504
+      } else {
+        error = new Error(label + ': falha de conexão — ' + caught.message)
+      }
+    } finally {
+      clearTimeout(timeout)
     }
 
-    if (response.ok) {
-      let data
-
-      try {
-        data = await response.json()
-      } catch (error) {
-        error.status = 502
-        throw error
-      }
-
-      if (data.remark) {
-        const error = new Error(label + ': ' + data.remark)
-        error.status = /timed out|run out of memory|memory/i.test(data.remark)
-          ? 504
-          : 500
-        throw error
-      }
-
-      return data
-    }
-
-    const status = response.status
-    const details = (await response.text()).slice(0, 300).replace(/\\s+/g, ' ')
-    const error = new Error(
-      label + ': HTTP ' + status + (details ? ' — ' + details : '')
-    )
-    error.status = status
     lastError = error
+    const status = error.status
+    const retryable =
+      status === undefined || status === 429 || [500, 502, 503, 504].includes(status)
 
+    if (!retryable || attempt === 3) throw error
+
+    let wait
     if (status === 429) {
-      if (attempt === 3) throw error
-
-      const retryAfter = Number(response.headers.get('retry-after'))
-      const wait =
+      wait =
         Number.isFinite(retryAfter) && retryAfter > 0
           ? retryAfter * 1000
           : Math.min(15000 * attempt, 60000)
-
-      process.stderr.write(
-        label +
-          ': limite de consultas (429); aguardando ' +
-          Math.ceil(wait / 1000) +
-          's.\n'
-      )
-      await delay(wait)
-      continue
+    } else if ([500, 502, 503, 504].includes(status)) {
+      wait = 2000 * attempt
+    } else {
+      wait = Math.min(2000 * 2 ** (attempt - 1), 10000)
     }
 
-    if (![500, 502, 503, 504].includes(status) || attempt === 3) {
-      throw error
-    }
-
-    const wait = 2000 * attempt
     process.stderr.write(
       label +
-        ': HTTP ' +
-        status +
-        '; tentativa ' +
+        ': ' +
+        (status ? 'HTTP ' + status : 'falha de conexão') +
+        '; próxima tentativa ' +
         (attempt + 1) +
-        ' em ' +
+        '/3 em ' +
         Math.ceil(wait / 1000) +
-        's.\n'
+        's.\\n'
     )
     await delay(wait)
   }
 
-  throw lastError || new Error(label + ': falha na consulta.')
+  throw lastError || new Error(label + ': número máximo de tentativas excedido.')
 }
 
 function boundsOf(geometry) {
