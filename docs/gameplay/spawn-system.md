@@ -212,7 +212,7 @@ Regras de implementação:
 - Se uma instância expirar, não deve reaparecer por causa de uma nova consulta ou do retorno do jogador à área.
 - Mudanças de temporada ou evento podem alterar a seleção dos próximos ciclos. O tratamento de instâncias que já estão ativas deve ser definido explicitamente por cada tipo de evento.
 
-A frequência e duração exatas dos ciclos ainda não foram aprovadas. Pesquisas comunitárias do Pokémon GO registram diferentes janelas e padrões históricos, mas esses valores não devem ser copiados como contratos fixos.
+O perfil local inicial configura ciclos de 60 minutos e uma janela de encontro de 30 minutos. Esses valores são decisões provisórias de produto do Digimon GO; pesquisas comunitárias do Pokémon GO registram diferentes janelas e não devem ser copiadas como contratos fixos.
 
 ### 6.1 Contrato de calendário implementado
 
@@ -234,7 +234,7 @@ O helper `createSpawnInstance` combina ponto, perfil, pool, modificadores e hor�
 
 A instância recebe um ID formado pelo identificador do ponto codificado com `encodeURIComponent` e o início do ciclo. A seed usa uma serialização estruturada do ID do ponto, início do ciclo, versões do perfil/pool/modificadores e contexto. Modificadores e eventos são ordenados de forma estável; as espécies do pool também são ordenadas por ID antes do sorteio. Assim, entradas equivalentes produzem a mesma espécie independentemente da ordem recebida.
 
-Toda alteração em perfil, pool ou modificador que afete a seleção deve incrementar sua versão. A versão do manifesto também identifica a revisão do conjunto local de dados. Essas versões fazem parte da entrada determinística da geração; a instância do mesmo ponto e ciclo deve ser estável enquanto a revisão dos dados permanecer igual.
+Toda alteração em perfil, pool ou modificador que afete a seleção deve incrementar sua versão. O manifesto identifica a revisão do conjunto local; a seed determinística usa o ID do ponto, o início do ciclo, as versões do perfil/pool/modificadores e o contexto. Se coordenadas de um ponto forem alteradas, mantenha o ID estável somente se ele continuar representando a mesma localização.
 
 ## 7. Consulta e alcance do jogador
 
@@ -248,7 +248,7 @@ Parâmetros provisórios já registrados para o protótipo:
 | Raio de pré-busca | 150 m | Margem para carregar encontros próximos |
 | Histerese de saída | 55 m | Evitar entrada/saída repetida junto ao limite |
 | Deslocamento mínimo | 15 m | Reduzir consultas em atualizações GPS pequenas |
-| Duração de instância | 30 min | Proposta inicial, ainda não implementada |
+| Duração de instância | 30 min | Configuração do perfil local `wild-default` |
 
 Esses valores são decisões provisórias do Digimon GO. Não são afirmações sobre o raio ou o calendário interno do Pokémon GO.
 

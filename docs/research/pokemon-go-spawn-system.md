@@ -214,7 +214,7 @@ Estes valores são decisões de produto para testes, não parâmetros confirmado
 - Raio de pré-busca: 150 m.
 - Histerese de saída: 55 m.
 - Deslocamento mínimo para nova consulta: 15 m.
-- Duração inicial de encontro: 30 minutos (proposta, ainda não implementada).
+- Duração inicial de encontro: 30 minutos (configuração atual do perfil `wild-default`).
 - Instâncias calculadas localmente a partir dos mesmos arquivos e ciclos; disponibilidade individual salva no navegador.
 
 Pré-busca não significa que o jogador já pode interagir com o Digimon. A frequência de `watchPosition` depende do dispositivo, navegador, permissões e condições de GPS; a aplicação deve filtrar atualizações por deslocamento e tempo.
