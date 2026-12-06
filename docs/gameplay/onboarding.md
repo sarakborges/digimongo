@@ -210,7 +210,7 @@ A tela **GETTING YOU TO THE DIGITAL WORLD** é a etapa imediatamente posterior �
 
 ### Comportamento
 
-- Exibir um indicador giratório junto ao título **GETTING YOU TO THE DIGITAL WORLD**.
+- Exibir indicadores giratórios nos itens do checklist enquanto cada etapa estiver em andamento. Os indicadores devem continuar girando independentemente da preferência de movimento reduzido do sistema.
 - Apresentar dois itens simples no checklist, sem cards ou contornos: **FIND YOUR LOCATION** e **LOAD POINTS OF INTEREST**.
 - Exibir uma descrição informando que a localização e os pontos de interesse próximos estão sendo carregados.
 - Marcar a localização como concluída somente depois que o navegador retornar coordenadas válidas.
