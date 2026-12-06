@@ -17,7 +17,9 @@ export function selectWeightedSpawnSpecies(
     speciesIds.add(entry.speciesId)
 
     if (!Number.isFinite(entry.weight) || entry.weight < 0) {
-      throw new RangeError('Spawn pool weights must be finite and non-negative.')
+      throw new RangeError(
+        'Spawn pool weights must be finite and non-negative.'
+      )
     }
 
     return entry.weight > 0

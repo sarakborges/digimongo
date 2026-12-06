@@ -87,7 +87,6 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
         <h1 className="point-of-interest-screen-title">{point.name}</h1>
       </header>
 
-
       {address && (
         <dl className="point-of-interest-screen-details">
           <div className="point-of-interest-screen-detail">

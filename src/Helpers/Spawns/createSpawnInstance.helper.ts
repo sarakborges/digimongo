@@ -6,9 +6,9 @@ import type {
   SpawnPool,
   SpawnProfile
 } from '../../Types'
-import { getSpawnCycleWindow } from './getSpawnCycleWindow.helper'
 import { createSeededRandom } from './createSeededRandom.helper'
 import { getApplicableSpawnModifiers } from './getApplicableSpawnModifiers.helper'
+import { getSpawnCycleWindow } from './getSpawnCycleWindow.helper'
 import { resolveSpawnSpecies } from './resolveSpawnSpecies.helper'
 
 type CreateSpawnInstanceOptions = {
@@ -44,7 +44,9 @@ export function createSpawnInstance({
     spawnPoint.longitude < -180 ||
     spawnPoint.longitude > 180
   ) {
-    throw new RangeError('Spawn point coordinates must be valid latitude/longitude values.')
+    throw new RangeError(
+      'Spawn point coordinates must be valid latitude/longitude values.'
+    )
   }
 
   if (spawnPoint.profileId !== profile.id) {
@@ -134,6 +136,9 @@ export function createSpawnInstance({
     profileVersion: profile.version,
     poolVersion: pool.version,
     modifierVersions,
-    context: { ...context, eventIds: context.eventIds ? [...context.eventIds] : undefined }
+    context: {
+      ...context,
+      eventIds: context.eventIds ? [...context.eventIds] : undefined
+    }
   }
 }

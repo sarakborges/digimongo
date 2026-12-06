@@ -1,6 +1,7 @@
 import type { DigimonEncounter, SpawnInstance } from '../../Types'
-import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
 import { createRandomDigimonStats, getRandomDigimonAttacks } from '../Digimon'
+
+import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
 
 export function createSpawnEncounter(
   instance: SpawnInstance
@@ -12,9 +13,7 @@ export function createSpawnEncounter(
   }
 
   const { level, ivs } = createRandomDigimonStats()
-  const { fastAttack, chargedAttack } = getRandomDigimonAttacks(
-    species.attacks
-  )
+  const { fastAttack, chargedAttack } = getRandomDigimonAttacks(species.attacks)
 
   return {
     id: instance.id,

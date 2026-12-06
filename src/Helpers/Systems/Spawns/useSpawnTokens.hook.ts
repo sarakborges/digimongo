@@ -6,8 +6,6 @@ import {
   useState
 } from 'react'
 
-import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
-
 import type {
   Coordinates,
   DigimonEncounter,
@@ -16,18 +14,19 @@ import type {
   SpawnPlayerEncounter,
   SpawnPlayerState
 } from '../../../Types'
-
-import {
-  SPAWN_PRELOAD_RADIUS_METERS,
-  SPAWN_RADIUS_METERS,
-  SPAWN_REFRESH_INTERVAL_MS
-} from '../../../Constants/Game.constants'
 import { createPointCollection, getDistanceInMeters } from '../../Geo'
 import {
   createSpawnEncounter,
   resolveSpawnInstancesInRadius
 } from '../../Spawns'
 import { loadSpawnDataset } from './loadSpawnDataset.helper'
+import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+
+import {
+  SPAWN_PRELOAD_RADIUS_METERS,
+  SPAWN_RADIUS_METERS,
+  SPAWN_REFRESH_INTERVAL_MS
+} from '../../../Constants/Game.constants'
 
 const SPAWN_PLAYER_STATE_KEY = 'digimongo_spawn_player_state'
 
@@ -175,9 +174,8 @@ export function useSpawnTokens({
 }: UseSpawnTokensProps) {
   const [dataset, setDataset] = useState<SpawnDataset | null>(null)
   const [currentTime, setCurrentTime] = useState(() => Date.now())
-  const [playerState, setPlayerState] = useState<SpawnPlayerState>(
-    readSpawnPlayerState
-  )
+  const [playerState, setPlayerState] =
+    useState<SpawnPlayerState>(readSpawnPlayerState)
 
   useEffect(() => {
     let isActive = true
@@ -292,8 +290,7 @@ export function useSpawnTokens({
     }
 
     const tokenSource = map.getSource('spawn-tokens') as
-      | GeoJSONSource
-      | undefined
+      GeoJSONSource | undefined
 
     tokenSource?.setData(createPointCollection(nearbyTokens))
   }, [mapReady, mapRef, nearbyTokens, position, tokensRef])
@@ -306,8 +303,7 @@ export function useSpawnTokens({
       tokensRef.current = remainingNearbyTokens
 
       const tokenSource = mapRef.current?.getSource('spawn-tokens') as
-        | GeoJSONSource
-        | undefined
+        GeoJSONSource | undefined
       tokenSource?.setData(createPointCollection(remainingNearbyTokens))
 
       setPlayerState((currentState) => {

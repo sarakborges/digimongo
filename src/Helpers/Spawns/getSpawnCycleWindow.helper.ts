@@ -13,7 +13,9 @@ export function getSpawnCycleWindow(
   const offsetMs = spawnPoint.scheduleOffsetSeconds * 1000
 
   if (!Number.isFinite(intervalMs) || intervalMs <= 0) {
-    throw new RangeError('Spawn intervals must be finite and greater than zero.')
+    throw new RangeError(
+      'Spawn intervals must be finite and greater than zero.'
+    )
   }
 
   if (
@@ -26,11 +28,7 @@ export function getSpawnCycleWindow(
     )
   }
 
-  if (
-    !Number.isFinite(offsetMs) ||
-    offsetMs < 0 ||
-    offsetMs >= intervalMs
-  ) {
+  if (!Number.isFinite(offsetMs) || offsetMs < 0 || offsetMs >= intervalMs) {
     throw new RangeError('Spawn point offsets must fall within their interval.')
   }
 

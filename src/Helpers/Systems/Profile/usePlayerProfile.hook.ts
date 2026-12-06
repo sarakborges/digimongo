@@ -66,8 +66,7 @@ export function usePlayerProfile() {
     try {
       const savedProfile = writePlayerProfile({
         ...profile,
-        experience:
-          profile.experience + PLAYER_XP_PER_CAPTURE + noErrorsBonus,
+        experience: profile.experience + PLAYER_XP_PER_CAPTURE + noErrorsBonus,
         digitalEnergy: profile.digitalEnergy + digitalEnergyReward,
         speciesCodes: {
           ...profile.speciesCodes,

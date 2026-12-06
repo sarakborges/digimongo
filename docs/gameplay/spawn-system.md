@@ -127,11 +127,11 @@ A movimentação do jogador deve alterar a região consultada, não a identidade
 
 A seleção deve ser realizada com pesos relativos. Exemplo ilustrativo:
 
-| Espécie | Peso base |
-| --- | ---: |
-| Digimon A | 60 |
-| Digimon B | 30 |
-| Digimon C | 10 |
+| Espécie   | Peso base |
+| --------- | --------: |
+| Digimon A |        60 |
+| Digimon B |        30 |
+| Digimon C |        10 |
 
 Antes dos modificadores, as probabilidades relativas seriam 60%, 30% e 10%. Esses valores são apenas um exemplo matemático, não uma tabela de balanceamento.
 
@@ -246,13 +246,13 @@ A consulta da região e o alcance de interação são conceitos separados.
 
 Parâmetros provisórios já registrados para o protótipo:
 
-| Parâmetro | Valor | Uso |
-| --- | ---: | --- |
-| Alcance de exibição/seleção | 50 m | Distância máxima de interação no protótipo |
-| Raio de pré-busca | 150 m | Margem para carregar encontros próximos |
-| Histerese de saída | 55 m | Evitar entrada/saída repetida junto ao limite |
-| Deslocamento mínimo | 15 m | Reduzir consultas em atualizações GPS pequenas |
-| Duração de instância | 30 min | Configuração do perfil local `wild-default` |
+| Parâmetro                   |  Valor | Uso                                            |
+| --------------------------- | -----: | ---------------------------------------------- |
+| Alcance de exibição/seleção |   50 m | Distância máxima de interação no protótipo     |
+| Raio de pré-busca           |  150 m | Margem para carregar encontros próximos        |
+| Histerese de saída          |   55 m | Evitar entrada/saída repetida junto ao limite  |
+| Deslocamento mínimo         |   15 m | Reduzir consultas em atualizações GPS pequenas |
+| Duração de instância        | 30 min | Configuração do perfil local `wild-default`    |
 
 Esses valores são decisões provisórias do Digimon GO. Não são afirmações sobre o raio ou o calendário interno do Pokémon GO.
 
@@ -347,7 +347,7 @@ O carregador já lê os JSON/GeoJSON locais e valida o manifesto, os pontos e as
 - O estado individual fica no navegador e não é sincronizado entre dispositivos ou jogadores.
 
 O gerador aleatório local em volta do jogador foi removido. Sem coordenadas cadastradas, o sistema permanece sem encontros em vez de mostrar tokens artificiais.
- 
+
 ## 12. Plano de implementação
 
 A evolução será dividida em unidades pequenas:

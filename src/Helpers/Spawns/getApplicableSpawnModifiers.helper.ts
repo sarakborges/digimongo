@@ -55,7 +55,9 @@ export function getApplicableSpawnModifiers(
 
     for (const eventId of conditions?.eventIds ?? []) {
       if (!eventId.trim() || conditionEventIds.has(eventId)) {
-        throw new Error('Spawn modifier event conditions must be unique and non-empty.')
+        throw new Error(
+          'Spawn modifier event conditions must be unique and non-empty.'
+        )
       }
 
       conditionEventIds.add(eventId)

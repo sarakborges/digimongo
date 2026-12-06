@@ -28,9 +28,7 @@ function requireRecord(value: unknown, label: string): JsonRecord {
 
 function requireString(value: unknown, label: string): string {
   if (typeof value !== 'string' || !value.trim()) {
-    throw new Error(
-      `Invalid spawn data: ${label} must be a non-empty string.`
-    )
+    throw new Error(`Invalid spawn data: ${label} must be a non-empty string.`)
   }
 
   return value
@@ -193,9 +191,7 @@ function parseAreaCollection(
   const features = requireArray(collection.features, `${label}.features`)
 
   if (collection.type !== 'FeatureCollection') {
-    throw new Error(
-      `Invalid spawn data: ${label} must be a FeatureCollection.`
-    )
+    throw new Error(`Invalid spawn data: ${label} must be a FeatureCollection.`)
   }
 
   const areaIds = new Set<string>()
@@ -234,7 +230,9 @@ function parseAreaCollection(
       type: 'Feature' as const,
       properties: {
         id,
-        ...(typeof properties.name === 'string' ? { name: properties.name } : {}),
+        ...(typeof properties.name === 'string'
+          ? { name: properties.name }
+          : {}),
         ...(typeof properties.habitatId === 'string'
           ? { habitatId: properties.habitatId }
           : {}),

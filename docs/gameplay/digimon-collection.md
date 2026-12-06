@@ -340,9 +340,9 @@ Não incluído:
 - [ ] Power Up consome os dois recursos, persiste o novo level e respeita o limite 50.
 - [ ] Power Up fica desabilitado quando falta qualquer um dos recursos ou o Digimon já está no level máximo.
 - [ ] O ícone de lápis abre um modal para definir, editar e limpar o apelido de
-  uma instância; o campo de entrada não substitui o nome nos detalhes.
+      uma instância; o campo de entrada não substitui o nome nos detalhes.
 - [ ] O input e os botões de salvar/cancelar no modal ficam centralizados
-  verticalmente entre si.
+      verticalmente entre si.
 - [ ] O apelido persiste após recarregar a aplicação e substitui o nome da espécie na coleção e nos detalhes; sem apelido, o nome da espécie é exibido.
 - [ ] Nenhuma ação sem suporte (favoritar, digivolver, transferir) é apresentada como funcional.
 - [ ] Build e `npm run format:check` passam.
