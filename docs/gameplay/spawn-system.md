@@ -16,7 +16,8 @@ O sistema deve:
 - Permitir que ambiente, horário, clima, temporadas, eventos e nests alterem a distribuição sem recriar os pontos geográficos.
 - Entregar os mesmos encontros e horários para jogadores que consultem a mesma região, mantendo estado individual de captura.
 - Consultar e renderizar somente a região relevante para o jogador.
-- Permitir evolução futura para backend persistente e sincronização global sem reescrever as regras de domínio.
+- Manter os dados geográficos e as configurações do mundo em arquivos JSON/GeoJSON locais e versionados no repositório.
+- Calcular os encontros deterministicamente no cliente a partir dos mesmos arquivos e do mesmo ciclo, sem depender de backend.
 
 ## 2. Conceitos
 
@@ -162,6 +163,25 @@ Aumentar o peso de uma espécie não deve criar mais instâncias nem acelerar o 
 
 A distribuição é uma camada independente do catálogo de POIs.
 
+### 5.1 Arquivos locais do mundo
+
+Os dados de spawn seguem o mesmo modelo já adotado para POIs: arquivos estáticos versionados no repositório, disponibilizados pelo diretório `public/data/` e carregados pelo cliente. O jogo não consulta serviços externos nem um backend para buscar spawn points durante a execução.
+
+A estrutura planejada é:
+
+- `public/data/spawns/manifest.json`: versão do conjunto de dados e referências aos arquivos ativos.
+- `public/data/spawns/spawn-points.geojson`: pontos geográficos persistentes e suas propriedades, como ID, habitat, perfil, offset e estado habilitado.
+- `public/data/spawns/habitats.geojson`: polígonos geográficos que classificam habitats.
+- `public/data/spawns/nests.geojson`: polígonos de nests e seus metadados de migração.
+- `public/data/spawns/profiles.json`: intervalos, duração e associação aos pools.
+- `public/data/spawns/pools.json`: espécies elegíveis e pesos.
+- `public/data/spawns/modifiers.json`: regras contextuais e multiplicadores.
+- `seasons.json` e `events.json` poderão ser adicionados quando essas mecânicas forem implementadas.
+
+GeoJSON será usado para dados com geometria; JSON, para configurações e catálogos. Scripts de importação ou geração poderão atualizar os arquivos locais durante o desenvolvimento. Depois de versionados, os dados serão consumidos localmente pelo jogo, sem instalar ferramentas geoespaciais ou executar uma importação a cada inicialização.
+
+A atualização desses dados será feita por novos arquivos/commits e uma nova versão publicada do jogo. O manifesto e as versões de perfis, pools e modificadores deverão ser atualizados quando mudanças afetarem a geração determinística.
+
 - As coordenadas dos pontos devem ser persistentes e globais.
 - POIs podem fornecer contexto ou informação de navegação, mas não criam automaticamente spawn points.
 - Parques, áreas verdes, água, edificações e padrões de ocupação podem contribuir para a classificação de habitat e densidade regional.
@@ -185,8 +205,8 @@ Regras de implementação:
 - Nunca gerar instâncias durante o render do React.
 - Atualizações de GPS não reiniciam o calendário.
 - Uma instância não muda de coordenadas nem de espécie depois de gerada.
-- A expiração é calculada a partir de uma data persistida, não de um timer local que precisa permanecer ativo.
-- O cliente pode remover instâncias expiradas da visualização, mas o estado autoritativo deve pertencer à camada persistente do mundo.
+- A expiração é calculada a partir do ciclo e do horário atual usando os dados locais; não depende de um timer que precise permanecer ativo.
+- O cliente pode descartar instâncias expiradas da visualização e recalculá-las a partir dos mesmos arquivos locais.
 - Capturar uma instância altera o estado de disponibilidade daquele jogador; não deve remover globalmente o encontro para todos os jogadores.
 - Se uma instância expirar, não deve reaparecer por causa de uma nova consulta ou do retorno do jogador à área.
 - Mudanças de temporada ou evento podem alterar a seleção dos próximos ciclos. O tratamento de instâncias que já estão ativas deve ser definido explicitamente por cada tipo de evento.
@@ -213,7 +233,7 @@ O helper `createSpawnInstance` combina ponto, perfil, pool, modificadores e hor�
 
 A instância recebe um ID formado pelo identificador do ponto codificado com `encodeURIComponent` e o início do ciclo. A seed usa uma serialização estruturada do ID do ponto, início do ciclo, versões do perfil/pool/modificadores e contexto. Modificadores e eventos são ordenados de forma estável; as espécies do pool também são ordenadas por ID antes do sorteio. Assim, entradas equivalentes produzem a mesma espécie independentemente da ordem recebida.
 
-Toda alteração em perfil, pool ou modificador deve incrementar sua versão. Para preservar encontros já gerados após uma mudança de configuração, a versão aplicada e o resultado da instância ainda precisam ser persistidos pela camada autoritativa do mundo; a função determinística, isoladamente, não substitui essa persistência.
+Toda alteração em perfil, pool ou modificador que afete a seleção deve incrementar sua versão. A versão do manifesto também identifica a revisão do conjunto local de dados. Essas versões fazem parte da entrada determinística da geração; a instância do mesmo ponto e ciclo deve ser estável enquanto a revisão dos dados permanecer igual.
 
 ## 7. Consulta e alcance do jogador
 
@@ -265,18 +285,17 @@ Decisões de produto propostas:
 
 Os valores finais de chance, calendário, lista de espécies elegíveis e estratégia de migração precisam ser definidos antes da implementação de produção.
 
-## 10. Persistência e sincronização
+## 10. Dados locais e estado individual
 
-A arquitetura final exige uma fonte de verdade persistente para:
+A fonte de dados do mundo será composta por arquivos JSON/GeoJSON locais e versionados no repositório. O cliente carrega os arquivos estáticos de `public/data/spawns/` e usa os helpers de domínio para consultar os pontos próximos e resolver as instâncias ativas.
 
-- Spawn points e seus perfis.
-- Polígonos de habitat e nests.
-- Pools, pesos e modificadores versionados.
-- Agenda dos pontos.
-- Spawn instances e expiração.
-- Estado individual do encontro para cada jogador.
+A separação é:
 
-O cliente deve receber dados suficientes para renderizar e interagir, mas não deve escolher unilateralmente a espécie nem ser responsável por manter o calendário global.
+- **Dados do mundo:** spawn points, habitats, nests, perfis, pools e modificadores ficam nos arquivos locais.
+- **Instâncias naturais:** são calculadas deterministicamente a partir dos dados, do contexto e do ciclo atual. Não precisam ser gravadas em um servidor.
+- **Estado individual:** capturas e indisponibilidade de encontros para aquele jogador ficam no armazenamento local do perfil/jogo. Capturar um encontro não altera o arquivo mundial nem remove o encontro para outros jogadores.
+
+Com os mesmos arquivos, versões, contexto e horário, os clientes calculam a mesma espécie e a mesma janela para um ponto. Como não há backend, o estado individual não será sincronizado automaticamente entre dispositivos ou instalações. Os arquivos locais também não devem ser apresentados como um serviço autoritativo protegido contra adulteração pelo cliente.
 
 Contratos TypeScript criados:
 
@@ -295,7 +314,7 @@ Helpers de consulta e resolução:
 
 IDs de instâncias são derivados do ponto e do início do ciclo. A geração não pode depender do sorteio independente de cada navegador.
 
-A implementação atual não possui backend de spawn. Não apresentar dados simulados localmente como encontros globais ou compartilhados.
+A implementação atual ainda não carrega arquivos de spawn nem possui um dataset real de pontos. O modelo definido é local: não criar backend de spawn para essa etapa.
 
 ## 11. Estado atual do protótipo
 
@@ -321,7 +340,9 @@ A implementação atual não possui backend de spawn. Não apresentar dados simu
 - A consulta por raio percorre todos os pontos em memória; não existe indexação espacial.
 - `resolveSpawnInstancesInRadius` combina a consulta geográfica e o ciclo de spawn, mas ainda depende de receber uma coleção de pontos já carregada.
 - A coleta automática de habitat, horário, clima, temporada e eventos ainda não existe.
-- Não há importação/distribuição global de spawn points, backend, persistência, consulta regional ou sincronização entre jogadores.
+- Ainda não há arquivos locais de spawn points, manifesto, importador ou carregador para os dados de spawn.
+- A resolução em lote ainda não está conectada ao mapa nem ao scheduler do cliente.
+- Não há backend ou sincronização de estado individual entre dispositivos; isso não faz parte do modelo local atual.
 
 O protótipo de teste continua funcionando, mas não deve ser confundido com o sistema definitivo de spawn.
 
@@ -332,12 +353,12 @@ A evolução será dividida em unidades pequenas:
 1. [Concluído] Definir contratos de domínio para spawn points, perfis, contexto, modificadores e instâncias.
 2. [Concluído] Implementar seleção ponderada, aplicação de modificadores contextuais e resolução de espécie como funções puras.
 3. [Concluído] Separar a criação de encontros de teste das regras do spawn definitivo.
-4. [Em andamento] Definir a estratégia de distribuição e indexação geográfica dos pontos. A filtragem geodésica, a resolução em lote e a composição por raio estão prontas, mas ainda não há índice ou dataset.
-5. [Parcial] Implementar agenda, cálculo de janelas, criação determinística e resolução em lote; falta scheduler persistente e integração ao mapa.
+4. [Em andamento] Definir o formato e a estratégia de distribuição dos arquivos locais de spawn points e geometrias. A filtragem geodésica, a resolução em lote e a composição por raio estão prontas, mas ainda não há dataset.
+5. [Parcial] Implementar agenda, cálculo de janelas e criação determinística; falta carregar os JSONs locais e conectar a resolução ao mapa.
 6. Introduzir pools por habitat, período do dia, clima, temporada e evento.
 7. Introduzir polígonos de nest e migração.
-8. Integrar persistência e consulta regional para múltiplos jogadores.
-9. Validar densidade, performance, estabilidade das instâncias e experiência de exploração.
+8. Conectar o scheduler local e a consulta regional ao mapa, mantendo o estado individual no armazenamento local do jogador.
+9. Validar densidade, performance, estabilidade determinística das instâncias e experiência de exploração.
 
 Cada etapa deve manter o protótipo funcional enquanto a camada seguinte é construída. Não adicionar um backend ou dependência geoespacial sem uma decisão arquitetural fundamentada.
 
