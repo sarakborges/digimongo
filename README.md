@@ -33,6 +33,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 ## Pesquisa de referência
 
 - [Sistema de mapa e spawns do Pokémon GO](docs/research/pokemon-go-spawn-system.md) — pesquisa técnica sobre distribuição, biomas, pools, eventos, alcance e nests.
+- [Posicionamento de ginásios no Pokémon GO](docs/research/pokemon-go-gym-placement.md) — células S2, limites de ginásios e proposta de distribuição para o Digimon GO.
 - [Níveis dos Pokémon e cálculo de CP no Pokémon GO](docs/research/pokemon-go-levels-and-cp.md) — progressão do Treinador, nível individual, CPM, fórmula de CP, IVs e possíveis referências para a progressão de Digimons.
 
 ## O que existe nesta primeira versão
