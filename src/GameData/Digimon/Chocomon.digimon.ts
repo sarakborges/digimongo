@@ -5,7 +5,8 @@ export const CHOCOMON_SPECIES = createInTrainingSpecies({
   name: 'Chocomon',
   japaneseName: 'チョコモン',
   fields: [],
-  description: 'A docile Digimon closely bonded with the energetic Gummymon. The pair usually act together and become weak when separated; Chocomon attacks by spitting adhesive bubbles.',
+  description:
+    'A docile Digimon closely bonded with the energetic Gummymon. The pair usually act together and become weak when separated; Chocomon attacks by spitting adhesive bubbles.',
   referenceUrl: 'https://wikimon.net/Chocomon',
   attacks: [
     {
