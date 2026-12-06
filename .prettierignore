@@ -1,5 +1,6 @@
 # Generated geographic data
 public/data/pokestops.geojson
+public/data/spawns/*.geojson
 
 # Legacy files already outside the spawn-system change and not yet Prettier-formatted
 docs/gameplay/digimon-collection.md
