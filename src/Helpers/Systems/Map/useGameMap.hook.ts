@@ -32,6 +32,31 @@ import {
 
 setWorkerUrl(workerUrl)
 
+function normalizePointCoordinates(
+  value: unknown
+): [number, number] | null {
+  let coordinates = value
+
+  if (typeof coordinates === 'string') {
+    try {
+      coordinates = JSON.parse(coordinates)
+    } catch {
+      return null
+    }
+  }
+
+  if (
+    !Array.isArray(coordinates) ||
+    coordinates.length < 2 ||
+    !Number.isFinite(Number(coordinates[0])) ||
+    !Number.isFinite(Number(coordinates[1]))
+  ) {
+    return null
+  }
+
+  return [Number(coordinates[0]), Number(coordinates[1])]
+}
+
 function normalizePointTags(value: unknown): Record<string, string> {
   if (typeof value === 'string') {
     try {
@@ -480,7 +505,11 @@ export function useGameMap({
         }
 
         const properties = feature.properties ?? {}
-        const [longitude, latitude] = feature.geometry.coordinates
+        const originalCoordinates = normalizePointCoordinates(
+          properties.originalCoordinates
+        )
+        const [longitude, latitude] =
+          originalCoordinates ?? feature.geometry.coordinates
         const id = properties.id ?? feature.id
 
         if (id === undefined || id === null) {
@@ -494,6 +523,9 @@ export function useGameMap({
           categoryValue: String(properties.categoryValue ?? 'point'),
           available: properties.available === true,
           osmUrl: String(properties.osmUrl ?? ''),
+          ...(typeof properties.imageUrl === 'string' && properties.imageUrl
+            ? { imageUrl: properties.imageUrl }
+            : {}),
           latitude,
           longitude,
           tags: normalizePointTags(properties.tags)
