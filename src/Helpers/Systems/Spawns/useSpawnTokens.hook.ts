@@ -232,40 +232,40 @@ export function useSpawnTokens({
   }, [currentTime, dataset, position])
 
   useEffect(() => {
-    setPlayerState((currentState) => {
-      const nextState = pruneSpawnPlayerState(currentState, currentTime)
-      const encounters = { ...nextState.encounters }
-      let changed = nextState !== currentState
+    const nextState = pruneSpawnPlayerState(playerState, currentTime)
+    const encounters = { ...nextState.encounters }
+    let changed = nextState !== playerState
 
-      spawnInstances.forEach((instance) => {
-        if ((nextState.dismissed[instance.id] ?? 0) > currentTime) {
-          return
+    spawnInstances.forEach((instance) => {
+      if ((nextState.dismissed[instance.id] ?? 0) > currentTime) {
+        return
+      }
+
+      const saved = encounters[instance.id]
+
+      if (
+        saved &&
+        saved.expiresAt === instance.expiresAt &&
+        saved.encounter.speciesId === instance.speciesId
+      ) {
+        return
+      }
+
+      const encounter = createSpawnEncounter(instance)
+
+      if (encounter) {
+        encounters[instance.id] = {
+          encounter,
+          expiresAt: instance.expiresAt
         }
-
-        const saved = encounters[instance.id]
-
-        if (
-          saved &&
-          saved.expiresAt === instance.expiresAt &&
-          saved.encounter.speciesId === instance.speciesId
-        ) {
-          return
-        }
-
-        const encounter = createSpawnEncounter(instance)
-
-        if (encounter) {
-          encounters[instance.id] = {
-            encounter,
-            expiresAt: instance.expiresAt
-          }
-          changed = true
-        }
-      })
-
-      return changed ? { ...nextState, encounters } : currentState
+        changed = true
+      }
     })
-  }, [currentTime, spawnInstances])
+
+    if (changed) {
+      setPlayerState({ ...nextState, encounters })
+    }
+  }, [currentTime, playerState, spawnInstances])
 
   const allActiveTokens = useMemo(
     () => getActiveEncounters(spawnInstances, playerState, currentTime),
