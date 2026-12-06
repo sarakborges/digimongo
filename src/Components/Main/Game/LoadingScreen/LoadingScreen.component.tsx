@@ -71,7 +71,9 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
             className={`loading-screen-checklist-item ${
               pointsOfInterestReady
                 ? 'loading-screen-checklist-item-complete'
-                : ''
+                : error
+                  ? 'loading-screen-checklist-item-pending'
+                  : ''
             }`}
           >
             <span
