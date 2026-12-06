@@ -1,4 +1,4 @@
-import type { SpawnPoolEntry } from '../../../Types'
+import type { SpawnPoolEntry } from '../../Types'
 
 export function selectWeightedSpawnSpecies(
   entries: readonly SpawnPoolEntry[],
