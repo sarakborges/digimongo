@@ -87,17 +87,6 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
         <h1 className="point-of-interest-screen-title">{point.name}</h1>
       </header>
 
-      <div
-        className={`point-of-interest-screen-status point-of-interest-screen-status-${isAvailable ? 'available' : 'unavailable'}`}
-        role="status"
-      >
-        <span className="point-of-interest-screen-status-indicator" />
-        {getTexts(
-          isAvailable
-            ? 'GAME_POI_STATUS_AVAILABLE'
-            : 'GAME_POI_STATUS_UNAVAILABLE'
-        )}
-      </div>
 
       {address && (
         <dl className="point-of-interest-screen-details">
