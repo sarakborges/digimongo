@@ -651,13 +651,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
               />
               <div className="digimon-details-screen-nickname-modal-actions">
                 <Button
-                  type="submit"
-                  aria-label={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
-                  title={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
-                >
-                  <FaCheck aria-hidden="true" />
-                </Button>
-                <Button
                   type="button"
                   variant="secondary"
                   aria-label={getTexts('GAME_DETAILS_CANCEL_NICKNAME_LABEL')}
@@ -668,6 +661,13 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
                   }}
                 >
                   <FaXmark aria-hidden="true" />
+                </Button>
+                <Button
+                  type="submit"
+                  aria-label={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
+                  title={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
+                >
+                  <FaCheck aria-hidden="true" />
                 </Button>
               </div>
             </div>
