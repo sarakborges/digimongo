@@ -50,7 +50,9 @@ test('keeps dungeon anchors in distinct L17 cells', () => {
 test('produces the same anchors regardless of POI input order', () => {
   const pois = createPois(24)
   const first = selectDungeonPois(pois).dungeons.map(({ id }) => id)
-  const second = selectDungeonPois([...pois].reverse()).dungeons.map(({ id }) => id)
+  const second = selectDungeonPois([...pois].reverse()).dungeons.map(
+    ({ id }) => id
+  )
 
   assert.deepEqual(first, second)
 })
@@ -59,6 +61,6 @@ test('evaluates each L14 cell independently', () => {
   const pois = [...createPois(6, 'cell-a'), ...createPois(2, 'cell-b')]
   const result = selectDungeonPois(pois)
 
-  assert.equal(result.dungeonCellCount, 2)
+  assert.equal(result.l14CellCount, 2)
   assert.equal(result.dungeons.length, 3)
 })
