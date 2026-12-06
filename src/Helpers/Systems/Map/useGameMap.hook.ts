@@ -1,6 +1,10 @@
 import { type MutableRefObject, useEffect, useRef, useState } from 'react'
 
-import type { Coordinates, DigimonEncounter } from '../../../Types'
+import type {
+  Coordinates,
+  DigimonEncounter,
+  PointOfInterest
+} from '../../../Types'
 import {
   createPointCollection,
   createRadiusPolygon,
@@ -28,28 +32,55 @@ import {
 
 setWorkerUrl(workerUrl)
 
+function normalizePointTags(value: unknown): Record<string, string> {
+  if (typeof value === 'string') {
+    try {
+      return normalizePointTags(JSON.parse(value))
+    } catch {
+      return {}
+    }
+  }
+
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    return {}
+  }
+
+  return Object.fromEntries(
+    Object.entries(value).filter(
+      (entry): entry is [string, string] => typeof entry[1] === 'string'
+    )
+  )
+}
+
 type UseGameMapProps = {
   initialPosition: Coordinates | null
   positionRef: MutableRefObject<Coordinates | null>
   tokensRef: MutableRefObject<DigimonEncounter[]>
   onEncounterSelect: (encounter: DigimonEncounter) => void
+  onPointOfInterestSelect: (point: PointOfInterest) => void
 }
 
 export function useGameMap({
   initialPosition: playerPosition,
   positionRef,
   tokensRef,
-  onEncounterSelect
+  onEncounterSelect,
+  onPointOfInterestSelect
 }: UseGameMapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const onEncounterSelectRef = useRef(onEncounterSelect)
+  const onPointOfInterestSelectRef = useRef(onPointOfInterestSelect)
   const [mapReady, setMapReady] = useState(false)
   const hasInitialPosition = playerPosition !== null
 
   useEffect(() => {
     onEncounterSelectRef.current = onEncounterSelect
   }, [onEncounterSelect])
+
+  useEffect(() => {
+    onPointOfInterestSelectRef.current = onPointOfInterestSelect
+  }, [onPointOfInterestSelect])
 
   useEffect(() => {
     const mapContainer = mapContainerRef.current
@@ -427,8 +458,47 @@ export function useGameMap({
               tokensRef.current
             )
           : null
+        const pointOfInterestHit = map.queryRenderedFeatures(event.point, {
+          layers: ['pokestop-marker']
+        }).length > 0
 
-        map.getCanvas().style.cursor = markerHit ? 'pointer' : ''
+        map.getCanvas().style.cursor =
+          markerHit || pointOfInterestHit ? 'pointer' : ''
+      })
+
+      map.on('click', 'pokestop-marker', (event) => {
+        if (suppressNextTokenClick) {
+          suppressNextTokenClick = false
+          return
+        }
+
+        const feature = event.features?.find(
+          (item) => item.geometry.type === 'Point'
+        )
+
+        if (!feature || feature.geometry.type !== 'Point') {
+          return
+        }
+
+        const properties = feature.properties ?? {}
+        const [longitude, latitude] = feature.geometry.coordinates
+        const id = properties.id ?? feature.id
+
+        if (id === undefined || id === null) {
+          return
+        }
+
+        onPointOfInterestSelectRef.current({
+          id: String(id),
+          name: String(properties.name ?? 'Unnamed POI'),
+          category: String(properties.category ?? 'other'),
+          categoryValue: String(properties.categoryValue ?? 'point'),
+          available: properties.available === true,
+          osmUrl: String(properties.osmUrl ?? ''),
+          latitude,
+          longitude,
+          tags: normalizePointTags(properties.tags)
+        })
       })
 
       const finishMapSetup = () => {
