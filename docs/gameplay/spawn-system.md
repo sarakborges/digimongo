@@ -62,7 +62,9 @@ Modificadores previstos:
 - Nest.
 - Futuras condições especiais de gameplay.
 
-Modificadores devem ser dados/configuração, não cadeias de condições específicas dentro de componentes React. Cada modificador possui ID e versão; alterações em seus pesos ou exclusões exigem incrementar a versão.
+Modificadores devem ser dados/configuração, não cadeias de condições específicas dentro de componentes React. Cada modificador possui ID e versão; alterações em suas condições, pesos ou exclusões exigem incrementar a versão.
+
+O contrato `SpawnModifier` aceita condições opcionais em `conditions`. Um modificador sem condições é global. Campos preenchidos em `conditions` precisam corresponder ao contexto atual. Quando `eventIds` possui mais de um ID, todos devem estar ativos para o modificador ser aplicado.
 
 ### 2.5 Spawn instance
 
@@ -78,6 +80,7 @@ Dados conceituais:
 - Instante de expiração.
 - Fonte do spawn.
 - Versão do perfil, do pool e de cada modificador aplicado, para auditoria e reprodutibilidade.
+- Snapshot do contexto usado na seleção, incluindo habitat, período, clima, temporada, eventos e nest.
 
 Os atributos individuais do Digimon (nível, IVs e ataques) devem ser sorteados no momento definido pelas regras de gameplay e persistidos na instância ou no estado individual do jogador. Não devem ser sorteados novamente a cada render, atualização de GPS ou abertura da tela de captura.
 
@@ -138,6 +141,10 @@ O resolver deve receber um contexto explícito e aplicar modificadores de forma 
 `pesoFinal = pesoBase × multiplicadorHabitat × multiplicadorHorario × multiplicadorClima × multiplicadorEvento × multiplicadorNest`
 
 Um multiplicador igual a zero remove a espécie daquele sorteio. Um modificador maior que um aumenta sua presença relativa. Os pesos finais são normalizados no momento do sorteio.
+
+Os helpers `matchesSpawnModifierContext` e `getApplicableSpawnModifiers` já verificam as condições de cada modificador. `resolveSpawnSpecies` aplica somente os modificadores compatíveis com o contexto recebido. `createSpawnInstance` aceita o contexto, inclui as condições aplicáveis na seed determinística e salva uma cópia do contexto na instância.
+
+A infraestrutura ainda não obtém clima, habitat ou eventos automaticamente. Esses dados precisam ser fornecidos por uma camada própria de contexto; os helpers não consultam APIs externas nem o navegador.
 
 Modificadores também podem declarar elegibilidade ou exclusão. Uma espécie fora do catálogo selvagem não pode voltar ao pool apenas porque recebeu um multiplicador positivo.
 
@@ -288,7 +295,8 @@ A implementação atual não possui backend de spawn. Não apresentar dados simu
 - Seleção ponderada de espécies e aplicação de modificadores em helpers puros.
 - Resolver de espécies com fonte aleatória injetável.
 - Cálculo determinístico de janelas de ciclo a partir do intervalo e offset do ponto.
-- Criação determinística de instâncias naturais, com versões do perfil, pool e modificadores.
+- Correspondência de modificadores com o contexto de spawn.
+- Criação determinística de instâncias naturais, com versões do perfil, pool e modificadores e snapshot do contexto.
 - Gerador de teste separado dos helpers geográficos; ele usa `TEST_DIGIMON_SPAWN_POOL` e o resolver, mas o pool contém somente Dorimon.
 
 ### Limitações ainda existentes
@@ -299,6 +307,7 @@ A implementação atual não possui backend de spawn. Não apresentar dados simu
 - Novos lotes de teste são gerados quando restam menos de quatro encontros próximos.
 - Os encontros de teste não têm expiração automática.
 - O cálculo de janela e a criação de instância ainda não estão conectados a um scheduler nem ao mapa.
+- A coleta automática de habitat, horário, clima, temporada e eventos ainda não existe.
 - Não há importação/distribuição global de spawn points, backend, persistência, consulta regional ou sincronização entre jogadores.
 
 O protótipo de teste continua funcionando, mas não deve ser confundido com o sistema definitivo de spawn.
@@ -308,7 +317,7 @@ O protótipo de teste continua funcionando, mas não deve ser confundido com o s
 A evolução será dividida em unidades pequenas:
 
 1. [Concluído] Definir contratos de domínio para spawn points, perfis, contexto, modificadores e instâncias.
-2. [Concluído] Implementar seleção ponderada, aplicação de modificadores e resolução de espécie como funções puras.
+2. [Concluído] Implementar seleção ponderada, aplicação de modificadores contextuais e resolução de espécie como funções puras.
 3. [Concluído] Separar a criação de encontros de teste das regras do spawn definitivo.
 4. [Em andamento] Definir a estratégia de distribuição e indexação geográfica dos pontos.
 5. [Parcial] Implementar agenda, cálculo de janelas e criação determinística de instâncias; falta scheduler e persistência.
