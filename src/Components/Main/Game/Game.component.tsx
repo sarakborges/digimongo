@@ -131,7 +131,12 @@ export function Game() {
     setScreenTransitionVisible(true)
   }, [])
 
-  const { mapContainerRef, mapRef, mapReady } = useGameMap({
+  const {
+    mapContainerRef,
+    mapRef,
+    mapReady,
+    pointsOfInterestReady
+  } = useGameMap({
     initialPosition: position,
     positionRef,
     tokensRef,
@@ -519,7 +524,9 @@ export function Game() {
               {!loadingFinished && (
                 <LoadingScreen
                   error={error}
+                  locationReady={position !== null}
                   mapReady={mapReady}
+                  pointsOfInterestReady={pointsOfInterestReady}
                   onRetry={retryLocation}
                   onFinished={() => setLoadingFinished(true)}
                 />
