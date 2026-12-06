@@ -166,7 +166,12 @@ export function Game() {
               experience: PLAYER_XP_PER_CAPTURE,
               noErrorsBonus
             }
-          : { digitalEnergy: 0, speciesCode: 0, experience: 0, noErrorsBonus: 0 }
+          : {
+              digitalEnergy: 0,
+              speciesCode: 0,
+              experience: 0,
+              noErrorsBonus: 0
+            }
       )
       removeEncounter(encounter.id)
       setLastCapturedDigimon(result.digimon)
