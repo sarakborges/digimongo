@@ -45,9 +45,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
             ? getTexts('GAME_LOCATION_UNAVAILABLE_TITLE')
             : getTexts('GAME_LOADING_TITLE')}
         </h1>
-        <p>
-          {error || getTexts('GAME_LOADING_DESCRIPTION')}
-        </p>
+        <p>{error || getTexts('GAME_LOADING_DESCRIPTION')}</p>
         <ul
           className="loading-screen-checklist"
           aria-label={getTexts('GAME_LOADING_CHECKLIST_LABEL')}
