@@ -1,16 +1,5 @@
 import { type MutableRefObject, useEffect, useRef, useState } from 'react'
 
-import type {
-  Coordinates,
-  DigimonEncounter,
-  PointOfInterest
-} from '../../../Types'
-import {
-  createPointCollection,
-  createRadiusPolygon,
-  getDistanceInMeters
-} from '../../Geo'
-import { applyMapPalette, getMarkerHit, isInsideCircle } from '../../Map'
 import {
   type ExpressionSpecification,
   type GeoJSONSource,
@@ -18,6 +7,12 @@ import {
   setWorkerUrl
 } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+
+import type {
+  Coordinates,
+  DigimonEncounter,
+  PointOfInterest
+} from '../../../Types'
 
 import {
   GAME_ZOOM,
@@ -29,6 +24,13 @@ import {
   MAP_STYLE_URL,
   SPAWN_RADIUS_METERS
 } from '../../../Constants/Game.constants'
+
+import {
+  createPointCollection,
+  createRadiusPolygon,
+  getDistanceInMeters
+} from '../../Geo'
+import { applyMapPalette, getMarkerHit, isInsideCircle } from '../../Map'
 
 setWorkerUrl(workerUrl)
 
@@ -77,6 +79,37 @@ function normalizePointTags(value: unknown): Record<string, string> {
   )
 }
 
+type PointOfInterestFeatureCollection = Extract<
+  Awaited<ReturnType<GeoJSONSource['getData']>>,
+  { type: 'FeatureCollection' }
+>
+
+type IndexedPointOfInterest = {
+  feature: PointOfInterestFeatureCollection['features'][number]
+  latitude: number
+  longitude: number
+}
+
+function findFirstPointAtLatitude(
+  points: IndexedPointOfInterest[],
+  latitude: number
+): number {
+  let lowerBound = 0
+  let upperBound = points.length
+
+  while (lowerBound < upperBound) {
+    const middle = Math.floor((lowerBound + upperBound) / 2)
+
+    if (points[middle].latitude < latitude) {
+      lowerBound = middle + 1
+    } else {
+      upperBound = middle
+    }
+  }
+
+  return lowerBound
+}
+
 type UseGameMapProps = {
   initialPosition: Coordinates | null
   positionRef: MutableRefObject<Coordinates | null>
@@ -97,6 +130,7 @@ export function useGameMap({
   const onEncounterSelectRef = useRef(onEncounterSelect)
   const onPointOfInterestSelectRef = useRef(onPointOfInterestSelect)
   const [mapReady, setMapReady] = useState(false)
+  const [pointsOfInterestReady, setPointsOfInterestReady] = useState(false)
   const hasInitialPosition = playerPosition !== null
 
   useEffect(() => {
@@ -113,6 +147,8 @@ export function useGameMap({
     if (!hasInitialPosition || !playerPosition || !mapContainer) {
       return
     }
+
+    setPointsOfInterestReady(false)
 
     const rootStyles = getComputedStyle(document.documentElement)
     const resolveColorToken = (token: string) =>
@@ -232,7 +268,81 @@ export function useGameMap({
     updateCameraPadding()
 
     let mapDisposed = false
+    let pointsOfInterestSourceListener:
+      | ((event: { sourceId?: string }) => void)
+      | null = null
+    let pointOfInterestCollection: PointOfInterestFeatureCollection | null =
+      null
+    let indexedPointOfInterests: IndexedPointOfInterest[] = []
+    let lastPointOfInterestPosition: Coordinates | null = null
+    let lastVisiblePointOfInterestIds: string | null = null
+    let pointsOfInterestLoadStarted = false
     let rangeAnimationFrame = 0
+
+    const updateVisiblePointOfInterests = (center: Coordinates) => {
+      if (!pointOfInterestCollection) {
+        return Promise.resolve()
+      }
+
+      if (
+        lastPointOfInterestPosition &&
+        getDistanceInMeters(lastPointOfInterestPosition, center) < 0.25
+      ) {
+        return Promise.resolve()
+      }
+
+      const latitudeSearchRadius = SPAWN_RADIUS_METERS / 110000
+      const firstIndex = findFirstPointAtLatitude(
+        indexedPointOfInterests,
+        center.latitude - latitudeSearchRadius
+      )
+      const afterLastIndex = findFirstPointAtLatitude(
+        indexedPointOfInterests,
+        center.latitude + latitudeSearchRadius
+      )
+      const visiblePoints = indexedPointOfInterests
+        .slice(firstIndex, afterLastIndex)
+        .filter(
+          (point) =>
+            getDistanceInMeters(center, {
+              latitude: point.latitude,
+              longitude: point.longitude
+            }) <= SPAWN_RADIUS_METERS
+        )
+      const visibleIds = visiblePoints.map(({ feature }) =>
+        String(feature.properties?.id ?? feature.id ?? '')
+      )
+      const visiblePointOfInterestIds = visibleIds.join('|')
+
+      lastPointOfInterestPosition = center
+
+      if (visiblePointOfInterestIds === lastVisiblePointOfInterestIds) {
+        return Promise.resolve()
+      }
+
+      lastVisiblePointOfInterestIds = visiblePointOfInterestIds
+
+      const source = map.getSource('pokestops') as GeoJSONSource | undefined
+
+      if (!source) {
+        return Promise.resolve()
+      }
+
+      return source.setData({
+        ...pointOfInterestCollection,
+        features: visiblePoints.map(({ feature, latitude, longitude }) => ({
+          ...feature,
+          properties: {
+            ...(feature.properties ?? {}),
+            originalCoordinates: JSON.stringify([longitude, latitude]),
+            tags:
+              typeof feature.properties?.tags === 'string'
+                ? feature.properties.tags
+                : JSON.stringify(feature.properties?.tags ?? {})
+          }
+        }))
+      })
+    }
 
     const resizeObserver =
       typeof ResizeObserver === 'undefined'
@@ -305,6 +415,21 @@ export function useGameMap({
           const rangeSource = map.getSource('player-range') as
             GeoJSONSource | undefined
 
+          if (
+            pointOfInterestCollection &&
+            (!lastPointOfInterestPosition ||
+              getDistanceInMeters(
+                lastPointOfInterestPosition,
+                currentPosition
+              ) >= 0.25)
+          ) {
+            void updateVisiblePointOfInterests(currentPosition).catch(
+              (error: unknown) => {
+                console.error('Could not update nearby POIs.', error)
+              }
+            )
+          }
+
           rangeSource?.setData(
             createRadiusPolygon(
               currentPosition,
@@ -341,6 +466,92 @@ export function useGameMap({
         promoteId: 'id'
       })
 
+      pointsOfInterestSourceListener = (event) => {
+        if (
+          mapDisposed ||
+          pointsOfInterestLoadStarted ||
+          event.sourceId !== 'pokestops' ||
+          !map.isSourceLoaded('pokestops')
+        ) {
+          return
+        }
+
+        pointsOfInterestLoadStarted = true
+        map.off('sourcedata', pointsOfInterestSourceListener!)
+        pointsOfInterestSourceListener = null
+
+        const loadNearbyPointsOfInterest = async () => {
+          try {
+            const source = map.getSource('pokestops') as
+              | GeoJSONSource
+              | undefined
+
+            if (!source) {
+              throw new Error('The POI map source is unavailable.')
+            }
+
+            const sourceData = await source.getData()
+
+            if (mapDisposed || sourceData.type !== 'FeatureCollection') {
+              return
+            }
+
+            pointOfInterestCollection = sourceData
+            indexedPointOfInterests = sourceData.features.flatMap(
+              (feature) => {
+                if (!feature.geometry || feature.geometry.type !== 'Point') {
+                  return []
+                }
+
+                const coordinates =
+                  normalizePointCoordinates(
+                    feature.properties?.originalCoordinates
+                  ) ??
+                  normalizePointCoordinates(feature.geometry.coordinates)
+
+                if (!coordinates) {
+                  return []
+                }
+
+                return [
+                  {
+                    feature,
+                    longitude: coordinates[0],
+                    latitude: coordinates[1]
+                  }
+                ]
+              }
+            )
+            indexedPointOfInterests.sort(
+              (first, second) => first.latitude - second.latitude
+            )
+
+            await updateVisiblePointOfInterests(
+              positionRef.current ?? initialPosition
+            )
+
+            if (!mapDisposed) {
+              setPointsOfInterestReady(true)
+            }
+          } catch (error) {
+            console.error('Could not load nearby POIs.', error)
+
+            if (!mapDisposed) {
+              for (const layerId of ['pokestop-glow', 'pokestop-marker']) {
+                if (map.getLayer(layerId)) {
+                  map.setLayoutProperty(layerId, 'visibility', 'none')
+                }
+              }
+
+              setPointsOfInterestReady(true)
+            }
+          }
+        }
+
+        void loadNearbyPointsOfInterest()
+      }
+      map.on('sourcedata', pointsOfInterestSourceListener)
+
       const pokestopAvailable: ExpressionSpecification = [
         'boolean',
         ['feature-state', 'available'],
@@ -371,9 +582,7 @@ export function useGameMap({
         source: 'pokestops',
         paint: {
           'circle-radius': 7,
-          'circle-color': pokestopColor,
-          'circle-stroke-color': resolveColorToken('--palette-navy'),
-          'circle-stroke-width': 1.5
+          'circle-color': pokestopColor
         }
       })
 
@@ -428,46 +637,75 @@ export function useGameMap({
         type: 'circle',
         source: 'player-position',
         paint: {
-          'circle-radius': 18,
-          'circle-color': resolveColorToken('--palette-blue'),
-          'circle-opacity': 0.22,
+          'circle-radius': 22,
+          'circle-color': resolveColorToken('--palette-yellow'),
+          'circle-opacity': 0.28,
           'circle-blur': 0.7
         }
       })
 
-      map.addLayer({
-        id: 'player-position-outline',
-        type: 'circle',
-        source: 'player-position',
-        paint: {
-          'circle-radius': 11,
-          'circle-color': resolveColorToken('--palette-navy'),
-          'circle-stroke-color': resolveColorToken('--palette-blue'),
-          'circle-stroke-width': 2.5
-        }
-      })
+      const playerMarkerSize = 76
+      const playerMarkerCanvas = document.createElement('canvas')
+      playerMarkerCanvas.width = playerMarkerSize
+      playerMarkerCanvas.height = playerMarkerSize
+      const playerMarkerContext = playerMarkerCanvas.getContext('2d')
 
-      map.addLayer({
-        id: 'player-position-body',
-        type: 'circle',
-        source: 'player-position',
-        paint: {
-          'circle-radius': 8,
-          'circle-color': resolveColorToken('--palette-yellow'),
-          'circle-stroke-color': resolveColorToken('--palette-navy'),
-          'circle-stroke-width': 1.5
-        }
-      })
+      if (playerMarkerContext) {
+        playerMarkerContext.fillStyle = resolveColorToken('--palette-yellow')
+        playerMarkerContext.beginPath()
+        playerMarkerContext.arc(
+          playerMarkerSize / 2,
+          playerMarkerSize / 2,
+          35,
+          0,
+          Math.PI * 2
+        )
+        playerMarkerContext.fill()
 
-      map.addLayer({
-        id: 'player-position-core',
-        type: 'circle',
-        source: 'player-position',
-        paint: {
-          'circle-radius': 4.5,
-          'circle-color': resolveColorToken('--palette-orange')
-        }
-      })
+        playerMarkerContext.fillStyle = resolveColorToken('--palette-white')
+        playerMarkerContext.beginPath()
+        playerMarkerContext.arc(
+          playerMarkerSize / 2,
+          27,
+          8,
+          0,
+          Math.PI * 2
+        )
+        playerMarkerContext.fill()
+
+        playerMarkerContext.beginPath()
+        playerMarkerContext.moveTo(19, 58)
+        playerMarkerContext.bezierCurveTo(20, 47, 27, 42, 38, 42)
+        playerMarkerContext.bezierCurveTo(49, 42, 56, 47, 57, 58)
+        playerMarkerContext.closePath()
+        playerMarkerContext.fill()
+
+        map.addImage(
+          'player-profile-marker',
+          playerMarkerContext.getImageData(
+            0,
+            0,
+            playerMarkerSize,
+            playerMarkerSize
+          ),
+          { pixelRatio: 2 }
+        )
+
+        map.addLayer({
+          id: 'player-position-marker',
+          type: 'symbol',
+          source: 'player-position',
+          layout: {
+            'icon-image': 'player-profile-marker',
+            'icon-size': 1,
+            'icon-anchor': 'center',
+            'icon-allow-overlap': true,
+            'icon-ignore-placement': true,
+            'icon-rotation-alignment': 'viewport',
+            'icon-pitch-alignment': 'viewport'
+          }
+        })
+      }
 
       map.on('mousemove', (event) => {
         const currentPosition = positionRef.current
@@ -488,9 +726,11 @@ export function useGameMap({
               tokensRef.current
             )
           : null
-        const pointOfInterestHit = map.queryRenderedFeatures(event.point, {
-          layers: ['pokestop-marker']
-        }).length > 0
+        const pointOfInterestHit =
+          isInsideSpawnRadius &&
+          map.queryRenderedFeatures(event.point, {
+            layers: ['pokestop-marker']
+          }).length > 0
 
         map.getCanvas().style.cursor =
           markerHit || pointOfInterestHit ? 'pointer' : ''
@@ -516,8 +756,15 @@ export function useGameMap({
         const [longitude, latitude] =
           originalCoordinates ?? feature.geometry.coordinates
         const id = properties.id ?? feature.id
+        const currentPosition = positionRef.current
 
-        if (id === undefined || id === null) {
+        if (
+          id === undefined ||
+          id === null ||
+          !currentPosition ||
+          getDistanceInMeters(currentPosition, { latitude, longitude }) >
+            SPAWN_RADIUS_METERS
+        ) {
           return
         }
 
@@ -683,11 +930,15 @@ export function useGameMap({
         clearTimeout(clickSuppressionTimeout)
       }
       resizeObserver?.disconnect()
+      if (pointsOfInterestSourceListener) {
+        map.off('sourcedata', pointsOfInterestSourceListener)
+      }
       map.remove()
       mapRef.current = null
       setMapReady(false)
+      setPointsOfInterestReady(false)
     }
   }, [hasInitialPosition])
 
-  return { mapContainerRef, mapRef, mapReady }
+  return { mapContainerRef, mapRef, mapReady, pointsOfInterestReady }
 }

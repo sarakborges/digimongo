@@ -5,27 +5,13 @@ import type {
   DigimonEncounter,
   PointOfInterest
 } from '../../../Types'
-import { Onboarding } from '../Onboarding'
-import { CaptureScreen } from './CaptureScreen'
-import { CaptureSuccessScreen } from './CaptureSuccessScreen'
-import { DigimonCollectionScreen } from './DigimonCollectionScreen'
-import { DigimonDetailsScreen } from './DigimonDetailsScreen'
-import { Joystick } from './Joystick'
-import { LoadingScreen } from './LoadingScreen'
-import { MainMenuButton } from './MainMenuButton'
-import { MainMenuScreen } from './MainMenuScreen'
-import { MapAttribution } from './MapAttribution'
-import { PlayerProfileButton } from './PlayerProfileButton'
-import { PointOfInterestScreen } from './PointOfInterestScreen'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
 import {
   DIGIMON_TRAINING_LEVEL_STEP,
   DIGITAL_ENERGY_PER_CAPTURE
 } from '../../../Constants/Progression.constants'
-import {
-  POINT_OF_INTEREST_COOLDOWN_MS
-} from '../../../Constants/Game.constants'
 import {
   PLAYER_XP_NO_ERRORS_BONUS,
   PLAYER_XP_PER_CAPTURE,
@@ -43,6 +29,19 @@ import {
 } from '../../../Helpers/Systems/Player'
 import { usePlayerProfile } from '../../../Helpers/Systems/Profile'
 import { useSpawnTokens } from '../../../Helpers/Systems/Spawns'
+
+import { Onboarding } from '../Onboarding'
+import { CaptureScreen } from './CaptureScreen'
+import { CaptureSuccessScreen } from './CaptureSuccessScreen'
+import { DigimonCollectionScreen } from './DigimonCollectionScreen'
+import { DigimonDetailsScreen } from './DigimonDetailsScreen'
+import { Joystick } from './Joystick'
+import { LoadingScreen } from './LoadingScreen'
+import { MainMenuButton } from './MainMenuButton'
+import { MainMenuScreen } from './MainMenuScreen'
+import { MapAttribution } from './MapAttribution'
+import { PlayerProfileButton } from './PlayerProfileButton'
+import { PointOfInterestScreen } from './PointOfInterestScreen'
 
 import './Game.style.css'
 
@@ -131,7 +130,12 @@ export function Game() {
     setScreenTransitionVisible(true)
   }, [])
 
-  const { mapContainerRef, mapRef, mapReady } = useGameMap({
+  const {
+    mapContainerRef,
+    mapRef,
+    mapReady,
+    pointsOfInterestReady
+  } = useGameMap({
     initialPosition: position,
     positionRef,
     tokensRef,
@@ -148,6 +152,8 @@ export function Game() {
     if (!mapReady || !map) {
       return
     }
+
+    let expirationTimeout: number | undefined
 
     const applyCooldowns = () => {
       const now = Date.now()
@@ -171,29 +177,32 @@ export function Game() {
         }
       )
 
+      if (expirationTimeout !== undefined) {
+        window.clearTimeout(expirationTimeout)
+      }
+
       if (Number.isFinite(nextCooldownExpiration)) {
-        return window.setTimeout(() => {
+        expirationTimeout = window.setTimeout(() => {
           setPointOfInterestCooldownRefresh((current) => current + 1)
         }, Math.max(nextCooldownExpiration - Date.now() + 25, 0))
+      } else {
+        expirationTimeout = undefined
       }
-
-      return undefined
     }
 
-    let expirationTimeout: number | undefined
-    const handleSourceData = () => {
-      if (!map.isSourceLoaded('pokestops')) {
-        return
+    const handleSourceData = (event: { sourceId?: string }) => {
+      if (
+        event.sourceId === 'pokestops' &&
+        map.isSourceLoaded('pokestops')
+      ) {
+        applyCooldowns()
       }
-
-      map.off('sourcedata', handleSourceData)
-      expirationTimeout = applyCooldowns()
     }
+
+    map.on('sourcedata', handleSourceData)
 
     if (map.isSourceLoaded('pokestops')) {
-      expirationTimeout = applyCooldowns()
-    } else {
-      map.on('sourcedata', handleSourceData)
+      applyCooldowns()
     }
 
     return () => {
@@ -519,7 +528,9 @@ export function Game() {
               {!loadingFinished && (
                 <LoadingScreen
                   error={error}
+                  locationReady={position !== null}
                   mapReady={mapReady}
+                  pointsOfInterestReady={pointsOfInterestReady}
                   onRetry={retryLocation}
                   onFinished={() => setLoadingFinished(true)}
                 />

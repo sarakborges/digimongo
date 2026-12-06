@@ -26,7 +26,7 @@ Existe um perfil válido em localStorage?
   Não     Sim
    |       |
    v       v
-Welcome   Fetching your location
+Welcome   Getting you to the Digital World
    |
    v
 Create new account
@@ -44,7 +44,7 @@ Modal de nome
 Salvar digimongo_profile
    |
    v
-Fetching your location
+Getting you to the Digital World
 ```
 
 ### 2.1 Primeiro acesso
@@ -57,13 +57,13 @@ Quando o jogo não encontrar um perfil válido, deve apresentar a tela de boas-v
 4. Ao selecionar **CONTINUE**, abre-se o modal de nome.
 5. O jogador informa seu nome e confirma.
 6. O jogo salva o perfil em `localStorage`.
-7. Somente depois da gravação bem-sucedida, o jogo apresenta **Fetching your location** e inicia o fluxo de localização.
+7. Somente depois da gravação bem-sucedida, o jogo apresenta **Getting you to the Digital World** e inicia o fluxo de localização.
 
 ### 2.2 Próximas aberturas
 
 Quando `digimongo_profile` já contiver um perfil válido, o jogo não deve reapresentar Welcome, Create new account, diálogo ou modal de nome.
 
-O fluxo deve seguir diretamente para **Fetching your location**.
+O fluxo deve seguir diretamente para **Getting you to the Digital World**.
 
 ## 3. Tela de boas-vindas
 
@@ -134,7 +134,7 @@ Ao confirmar um nome válido:
 2. Criar o objeto de perfil.
 3. Serializar o objeto como JSON.
 4. Salvar o JSON em `localStorage` com a chave `digimongo_profile`.
-5. Após confirmar a gravação, fechar o modal e avançar para **Fetching your location**.
+5. Após confirmar a gravação, fechar o modal e avançar para **Getting you to the Digital World**.
 
 Se a gravação falhar, o jogo não deve avançar para a localização como se o perfil tivesse sido salvo. O modal deve continuar disponível e apresentar um erro compreensível.
 
@@ -199,9 +199,9 @@ Ao iniciar:
 
 A leitura inválida não deve levar o jogo diretamente ao carregamento da localização.
 
-## 7. Tela de carregamento da localização
+## 7. Tela de entrada no Mundo Digital
 
-A tela **FETCHING YOUR LOCATION** é a etapa imediatamente posterior à existência de um perfil válido.
+A tela **GETTING YOU TO THE DIGITAL WORLD** é a etapa imediatamente posterior à existência de um perfil válido. Ela apresenta um checklist com o carregamento da localização do jogador e dos pontos de interesse (POIs) do mapa.
 
 ### Quando deve aparecer
 
@@ -210,22 +210,26 @@ A tela **FETCHING YOUR LOCATION** é a etapa imediatamente posterior à existên
 
 ### Comportamento
 
-- Exibir o estado de carregamento com o texto **FETCHING YOUR LOCATION**.
-- Iniciar o fluxo de obtenção da localização já utilizado pelo jogo.
+- Exibir indicadores giratórios nos itens do checklist enquanto cada etapa estiver em andamento. Os indicadores devem continuar girando independentemente da preferência de movimento reduzido do sistema.
+- Apresentar dois itens simples no checklist, sem cards ou contornos: **FIND YOUR LOCATION** e **LOAD POINTS OF INTEREST**.
+- Exibir uma descrição informando que a localização e os pontos de interesse próximos estão sendo carregados.
+- Marcar a localização como concluída somente depois que o navegador retornar coordenadas válidas.
+- Marcar os pontos de interesse como concluídos somente depois que a fonte GeoJSON `pokestops` terminar de carregar.
+- Manter a tela visível até que as duas etapas estejam concluídas e o mapa esteja inicializado.
+- Se a localização falhar, mostrar a mensagem de erro e permitir uma nova tentativa. O item da localização deve indicar falha e os POIs permanecem pendentes até que exista uma posição válida.
 - Não exibir esta tela antes de existir um perfil válido.
-- A conclusão ou falha da obtenção de localização pertence ao fluxo de localização do jogo e não altera o perfil salvo.
 
 ## 8. Estados e transições
 
-| Estado              | Condição de entrada               | Próxima ação                                                   |
-| ------------------- | --------------------------------- | -------------------------------------------------------------- |
-| `BOOT`              | Abertura do jogo                  | Verificar `digimongo_profile`.                                 |
-| `WELCOME`           | Perfil ausente ou inválido        | **CREATE NEW ACCOUNT** leva a `DIALOG`.                        |
-| `DIALOG`            | Jogador iniciou criação de perfil | **CONTINUE** abre `NAME_MODAL`.                                |
-| `NAME_MODAL`        | Modal aberto                      | Nome válido confirmado leva a `FETCHING_LOCATION` após salvar. |
-| `FETCHING_LOCATION` | Perfil válido já existe           | Iniciar a obtenção da localização.                             |
+| Estado            | Condição de entrada               | Próxima ação                                                 |
+| ----------------- | --------------------------------- | ------------------------------------------------------------ |
+| `BOOT`            | Abertura do jogo                  | Verificar `digimongo_profile`.                               |
+| `WELCOME`         | Perfil ausente ou inválido        | **CREATE NEW ACCOUNT** leva a `DIALOG`.                      |
+| `DIALOG`          | Jogador iniciou criação de perfil | **CONTINUE** abre `NAME_MODAL`.                              |
+| `NAME_MODAL`      | Modal aberto                      | Nome válido confirmado leva a `PREPARING_WORLD` após salvar. |
+| `PREPARING_WORLD` | Perfil válido já existe           | Carregar a localização e os pontos de interesse do mapa.     |
 
-A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorrer uma transição prematura para `FETCHING_LOCATION`.
+A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorrer uma transição prematura para `PREPARING_WORLD`.
 
 ## 9. Critérios de aceite
 
@@ -238,8 +242,12 @@ A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorr
 - [ ] O modal apresenta texto, input e botão nessa ordem.
 - [ ] Não é possível salvar um nome vazio ou composto somente por espaços.
 - [ ] O nome é salvo em `localStorage` na chave `digimongo_profile`, como propriedade `name` de um objeto JSON.
-- [ ] **FETCHING YOUR LOCATION** só aparece depois de existir um perfil válido.
-- [ ] Em aberturas futuras, um perfil válido pula as telas de onboarding e segue para **FETCHING YOUR LOCATION**.
+- [ ] **GETTING YOU TO THE DIGITAL WORLD** só aparece depois de existir um perfil válido.
+- [ ] A tela apresenta um checklist para localização e pontos de interesse.
+- [ ] A localização só é marcada como concluída depois do retorno de coordenadas válidas.
+- [ ] Os pontos de interesse só são marcados como concluídos depois que a fonte GeoJSON for carregada.
+- [ ] A tela desaparece somente após as duas etapas e a inicialização do mapa serem concluídas.
+- [ ] Em aberturas futuras, um perfil válido pula as telas de onboarding e segue para **GETTING YOU TO THE DIGITAL WORLD**.
 - [ ] Um valor ausente ou inválido no armazenamento não é tratado como perfil válido.
 
 ## 10. Fora do escopo desta versão
