@@ -250,24 +250,52 @@ function geometryCenter(geometry) {
     : null
 }
 
-function getPhotoUrl(tags) {
-  const imageTag = typeof tags.image === 'string' ? tags.image.trim() : ''
-
-  if (/^https?:\/\//i.test(imageTag)) {
-    return imageTag
-  }
-
-  const commonsTag =
-    typeof tags.wikimedia_commons === 'string'
-      ? tags.wikimedia_commons.trim()
-      : ''
-  const fileMatch = commonsTag.match(/^(?:File|Image):(.+)$/i)
+function getCommonsImageUrl(value) {
+  const fileMatch = value.match(/(?:^|\/)(?:File|Image):([^?#]+)/i)
 
   if (!fileMatch) {
     return null
   }
 
-  return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(fileMatch[1])}?width=640`
+  let filename = fileMatch[1]
+
+  try {
+    filename = decodeURIComponent(filename)
+  } catch {
+    // Keep the original file title when the source is not URL-encoded.
+  }
+
+  return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}?width=640`
+}
+
+function getPhotoUrl(tags) {
+  const imageTag = typeof tags.image === 'string' ? tags.image.trim() : ''
+  const commonsImageUrl = getCommonsImageUrl(imageTag)
+
+  if (commonsImageUrl) {
+    return commonsImageUrl
+  }
+
+  if (/^https?:\/\//i.test(imageTag)) {
+    try {
+      const imageUrl = new URL(imageTag)
+
+      if (imageUrl.hostname === 'commons.wikimedia.org') {
+        return getCommonsImageUrl(imageUrl.pathname) ?? imageTag
+      }
+    } catch {
+      return null
+    }
+
+    return imageTag
+  }
+
+  const commonsTag =
+    typeof tags.wikimedia_commons === 'string'
+      ? tags.wikimedia_commons.split(';')[0].trim()
+      : ''
+
+  return getCommonsImageUrl(commonsTag)
 }
 
 function getOriginalCoordinates(feature) {
@@ -452,6 +480,7 @@ function toFeature(feature) {
   }
   const id = `${osmType}/${osmId}`
   const [primaryCategory] = categories
+  const imageUrl = getPhotoUrl(tags)
 
   return {
     type: 'Feature',
@@ -464,7 +493,7 @@ function toFeature(feature) {
       available: true,
       osmUrl: `https://www.openstreetmap.org/${osmType}/${osmId}`,
       originalCoordinates: coordinates,
-      ...(getPhotoUrl(tags) ? { imageUrl: getPhotoUrl(tags) } : {}),
+      ...(imageUrl ? { imageUrl } : {}),
       tags
     },
     geometry: { type: 'Point', coordinates }
