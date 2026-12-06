@@ -288,9 +288,7 @@ function toFeature(feature) {
 async function extractRegion(region) {
   const safeId = region.id.replaceAll('/', '__')
   const pbfPath = join(DOWNLOAD_DIR, `${safeId}.osm.pbf`)
-  const filteredPath = join(DOWNLOAD_DIR, `${safeId}.filtered.osm.pbf`)
   const exportPath = join(DOWNLOAD_DIR, `${safeId}.geojsonseq`)
-  const indexPath = join(DOWNLOAD_DIR, `${safeId}.index`)
   const regionPath = join(REGION_DIR, `${safeId}.geojson`)
 
   await mkdir(DOWNLOAD_DIR, { recursive: true })
@@ -300,25 +298,13 @@ async function extractRegion(region) {
     await downloadFile(region.url, pbfPath)
   }
 
-  await Promise.all(
-    [filteredPath, exportPath, indexPath].map((path) =>
-      rm(path, { force: true })
-    )
-  )
-  process.stdout.write(`Filtrando POIs de ${region.name}...\n`)
-  await run('osmium', [
-    'tags-filter', '-o', filteredPath, pbfPath,
-    ...CATEGORY_KEYS.map((key) => `nwr/${key}`)
-  ])
-
-  process.stdout.write(`Convertendo geometrias de ${region.name}...\n`)
-  await run('osmium', [
-    'export', filteredPath,
-    '-o', exportPath,
-    '--output-format=geojsonseq',
-    '--attributes=type,id',
-    `--index-type=sparse_file_array,${indexPath}`
-  ])
+  await rm(exportPath, { force: true })
+  process.stdout.write(`Extraindo POIs de ${region.name}...\\n`)
+  await writeGeoJSONSeq(pbfPath, {
+    filters: CATEGORY_KEYS.map((key) => `nwr/${key}`),
+    output: exportPath,
+    recordSeparator: false
+  })
 
   const features = new Map()
   const input = createInterface({
@@ -341,9 +327,7 @@ async function extractRegion(region) {
   }
   await writeFile(regionPath, `${JSON.stringify(collection)}\n`)
   await Promise.all(
-    [pbfPath, filteredPath, exportPath, indexPath].map((path) =>
-      rm(path, { force: true })
-    )
+    [pbfPath, exportPath].map((path) => rm(path, { force: true }))
   )
   return { count: features.size }
 }
