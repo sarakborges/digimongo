@@ -179,7 +179,11 @@ A estrutura está criada em `public/data/spawns/`:
 
 O carregador `loadSpawnDataset` lê o manifesto e os seis arquivos, valida o formato e converte os pontos GeoJSON para os contratos `SpawnPoint`. GeoJSON é usado para geometrias; JSON, para configurações e catálogos. O jogo não instala ferramentas geoespaciais nem executa importação a cada inicialização.
 
-O conjunto inicial ainda não contém coordenadas reais: os arquivos de pontos, habitats e nests começam vazios. Isso é intencional. POIs não são convertidos automaticamente em spawn points e nenhum ponto artificial é criado em volta do jogador. O perfil `wild-default` configura ciclos de 60 minutos com encontros disponíveis por 30 minutos; o pool `wild-common` contém Dorimon, a única espécie registrada no catálogo atual.
+O primeiro conjunto geográfico será Porto Alegre, limitado pela relação municipal OSM `relation/242397`. O script `scripts/import-spawns.mjs` consulta vias/caminhos e polígonos ambientais do OpenStreetMap, recorta as amostras pelo limite municipal e grava os resultados localmente. Não copia POIs nem usa estabelecimentos como pontos de spawn. Os IDs são derivados do ID da via e da distância ao longo dela; offsets de ciclo são derivados por hash, sem aleatoriedade por sessão.
+
+O espaçamento base varia por classe de via: aproximadamente 55–70 m em caminhos e áreas pedonais, 85–150 m em vias locais e 180–300 m em vias de maior hierarquia. A amostragem é ajustada por habitat e os pontos finais passam por deduplicação com distância mínima de 35 m. Polígonos fechados de uso do solo e áreas naturais são exportados para `habitats.geojson`; áreas de água são usadas para evitar spawns dentro delas. Relações complexas de habitat que não estejam representadas como ways fechadas ainda não são incorporadas nesta primeira versão.
+
+O perfil `wild-default` configura ciclos de 60 minutos com encontros disponíveis por 30 minutos; o pool `wild-common` contém Dorimon, a única espécie registrada no catálogo atual. O script usa somente Node.js e `fetch` nativo, grava cache por tile em `.cache/spawns-import/porto-alegre/` e permite retomar a importação sem baixar novamente as áreas concluídas.
 
 A atualização dos dados será feita por novos arquivos/commits e uma nova versão publicada do jogo. O manifesto e as versões de perfis, pools e modificadores deverão ser atualizados quando mudanças afetarem a geração determinística.
 
@@ -195,7 +199,7 @@ A indexação espacial precisa permitir consultar rapidamente pontos e instânci
 
 Polígonos de habitat e nest devem ser consultados como geometrias. Não aproximar um polígono pelo centroide quando a regra depende de saber se um spawn point está dentro de seus limites.
 
-O helper `getSpawnPointsInRadius` já filtra pontos habilitados por distância geodésica em relação a um centro e raio fornecidos. Ele valida as coordenadas e o raio, mas percorre a coleção inteira. Ainda não há indexação S2/H3 e o arquivo de pontos não contém coordenadas reais; a otimização deve ser introduzida quando houver uma fonte de dados e medições de volume.
+O helper `getSpawnPointsInRadius` já filtra pontos habilitados por distância geodésica em relação a um centro e raio fornecidos. Ele valida as coordenadas e o raio, mas percorre a coleção inteira. Ainda não há indexação S2/H3; a primeira distribuição regional é armazenada em um GeoJSON local e a otimização deve ser introduzida quando o volume medido justificar.
 
 ## 6. Calendário e ciclo de vida
 
@@ -332,8 +336,10 @@ O carregador já lê os JSON/GeoJSON locais e valida o manifesto, os pontos e as
 
 ### Limitações ainda existentes
 
-- `spawn-points.geojson`, `habitats.geojson` e `nests.geojson` estão vazios. Nenhum encontro aparece até que existam pontos geográficos válidos no dataset.
-- Ainda não existe fonte ou importador aprovado para produzir o dataset mundial de spawn points. Os POIs continuam independentes e não são copiados para a base de spawns.
+- O importador regional está implementado para Porto Alegre, mas ainda precisa ser executado em um ambiente com acesso ao OpenStreetMap para preencher os arquivos. Até a primeira execução, as coleções permanecem vazias.
+- A cobertura inicial é municipal (relação OSM 242397). Outras cidades/regiões ainda precisam ser adicionadas ao importador e ao manifesto.
+- A primeira versão usa ways OSM para vias/caminhos e polígonos ambientais fechados; relações complexas de habitats ainda não são convertidas.
+- Os POIs continuam independentes e não são copiados para a base de spawns.
 - O pool atual contém somente Dorimon, pois é a única espécie existente no catálogo.
 - Habitats e nests são carregados, mas a detecção de polígonos e seus modificadores ainda não estão conectados à resolução.
 - A consulta regional percorre todos os pontos carregados; ainda não existe indexação espacial por células.
@@ -349,8 +355,8 @@ A evolução será dividida em unidades pequenas:
 1. [Concluído] Definir contratos de domínio para spawn points, perfis, contexto, modificadores, instâncias e dados locais.
 2. [Concluído] Implementar seleção ponderada, aplicação de modificadores contextuais e resolução determinística como funções puras.
 3. [Concluído] Separar e remover o gerador aleatório de encontros de teste ao redor do jogador.
-4. [Parcial] Criar os arquivos locais, manifesto e carregador. Falta definir uma fonte geográfica e importar os pontos reais para o GeoJSON.
-5. [Concluído] Conectar a consulta regional e o cálculo dos ciclos ao hook do mapa. Falta validar a densidade e o comportamento com um dataset real.
+4. [Em andamento] Importar o primeiro dataset de Porto Alegre com `npm run import:spawns`; o script, a fonte OSM, o cache por tile e a retomada já estão implementados.
+5. [Concluído] Conectar a consulta regional e o cálculo dos ciclos ao hook do mapa. Falta validar a densidade e o comportamento após gerar o dataset municipal.
 6. Introduzir detecção de habitat, pools por período do dia, clima, temporada e evento.
 7. Introduzir detecção de polígonos de nest e migração.
 8. Melhorar a consulta regional com indexação espacial quando o volume do dataset justificar.

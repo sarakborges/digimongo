@@ -49,6 +49,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 - Onboarding de primeiro acesso com criação local de perfil; o nome do jogador é salvo em `digimongo_profile`.
 - Carregamento da localização iniciado somente depois da existência de um perfil válido.
 - Encontros naturais consultados a partir dos arquivos JSON/GeoJSON locais em `public/data/spawns/`; o jogador não gera pontos ao se movimentar.
+- Importador de spawn points de Porto Alegre a partir de vias/caminhos e habitats do OpenStreetMap: `npm run import:spawns`.
 - Encontros de Digimon renderizados como símbolos do MapLibre usando a imagem original `src/dorimon.webp` em resolução nativa.
 - Minigame de captura por pressão contínua sobre a hitbox, com barra de progresso, limite de tempo individual e suporte a mouse/toque.
 - Configuração do minigame por espécie, incluindo movimento estacionário, linear ou irregular.
@@ -59,7 +60,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 
 O mapa utiliza o estilo Positron do [OpenFreeMap](https://openfreemap.org/), com dados do OpenMapTiles e OpenStreetMap. Os créditos são exibidos no próprio mapa. O estilo é vetorial e permite ocultar as camadas de rótulos e ícones sem remover ruas, construções, parques ou cursos d'água.
 
-A posição GPS é lida uma única vez ao iniciar a sessão e serve apenas como ponto de partida. A movimentação posterior é inteiramente virtual e acontece pelo joystick. Os spawns são carregados dos arquivos versionados em `public/data/spawns/`; o cliente resolve os ciclos e consulta somente a região próxima. O dataset geográfico inicial está vazio, então não há encontros artificiais até que pontos reais sejam adicionados.
+A posição GPS é lida uma única vez ao iniciar a sessão e serve apenas como ponto de partida. A movimentação posterior é inteiramente virtual e acontece pelo joystick. Os spawns são carregados dos arquivos versionados em `public/data/spawns/`; o cliente resolve os ciclos e consulta somente a região próxima. Porto Alegre é a primeira região; gere os dados com `npm run import:spawns`. O importador usa apenas Node.js, salva progresso por tile em `.cache/` e pode retomar uma importação interrompida.
 
 ## Arquitetura do código
 

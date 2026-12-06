@@ -204,7 +204,7 @@ Separar as seguintes responsabilidades:
 
 No Digimon GO, a decisão atual é usar arquivos JSON/GeoJSON locais e versionados como fonte de dados do mundo. O cliente carrega os pontos e configurações, calcula deterministicamente as instâncias ativas e consulta somente a região próxima. A disponibilidade individual de captura ou fuga fica no armazenamento local do jogador. Esse modelo não sincroniza o estado entre dispositivos e não oferece proteção contra adulteração pelo cliente; um backend não faz parte desta etapa.
 
-OSM pode contribuir com classificação de habitats, polígonos de parques e densidade geográfica, mas não deve ser tratado como uma lista direta de spawn points do Pokémon GO. Os POIs importados para o mapa permanecem independentes.
+OSM pode contribuir com classificação de habitats, polígonos de parques, vias/caminhos e densidade geográfica, mas não contém uma lista pública de spawn points do Pokémon GO. Para Porto Alegre, o Digimon GO gera seus próprios pontos ao longo de vias e caminhos, com espaçamento variável conforme a classe da via e o habitat. IDs e offsets de ciclo são determinísticos e os resultados ficam em GeoJSON local. Os POIs importados para o mapa permanecem independentes e não são reutilizados como spawn points.
 
 ## 11. Parâmetros iniciais do protótipo Digimon GO
 
@@ -229,7 +229,8 @@ Na branch de desenvolvimento:
 - Perfis definem ciclos de 60 minutos com encontros disponíveis por 30 minutos.
 - A seleção da espécie é determinística por ponto, ciclo, versões e contexto.
 - Nível, IVs e ataques são individuais por jogador e guardados no `localStorage` até a expiração do encontro.
-- O conjunto inicial ainda não tem pontos geográficos reais; por isso, nenhum token é gerado artificialmente em torno do jogador.
+- Porto Alegre é a primeira região de distribuição. O importador local obtém vias/caminhos e habitats do OSM, gera pontos próprios e não copia POIs.
+- A importação requer execução de `npm run import:spawns` em um ambiente Node.js com acesso à internet; o cliente do jogo não consulta serviços externos.
 
 A atualização dos spawns não consulta um backend nem um serviço externo em runtime. O dataset é atualizado por arquivos versionados no repositório.
 
@@ -249,6 +250,6 @@ A extrusão depende da presença da camada vetorial `building` e dos atributos d
 
 ## 14. Limitações e próximos passos
 
-A infraestrutura de carregamento e resolução local está implementada. Os próximos passos são obter uma fonte geográfica adequada para preencher os spawn points, validar a distribuição, implementar os modificadores espaciais de habitats/nests e otimizar a consulta regional conforme o volume.
+A infraestrutura local e o importador de Porto Alegre estão implementados. O próximo passo operacional é executar `npm run import:spawns`, revisar a densidade gerada e ajustar o balanceamento. Depois, a mesma abordagem pode ser estendida a outras regiões.
 
 Os valores comunitários citados nesta pesquisa são referências sujeitas a mudanças, não contratos permanentes do Pokémon GO. Valores adotados no Digimon GO devem ser identificados como decisões de produto e permanecer configuráveis.
