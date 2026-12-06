@@ -23,8 +23,7 @@ export function usePlayerMapPosition({
     }
 
     const playerSource = map.getSource('player-position') as
-      | GeoJSONSource
-      | undefined
+      GeoJSONSource | undefined
 
     if (!playerSource) {
       return
