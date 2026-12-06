@@ -1,11 +1,11 @@
 import type {
+  SpawnAreaFeatureCollection,
   SpawnContext,
   SpawnInstance,
   SpawnModifier,
   SpawnPoint,
   SpawnPool,
-  SpawnProfile,
-  SpawnAreaFeatureCollection
+  SpawnProfile
 } from '../../Types'
 import { createSpawnInstance } from './createSpawnInstance.helper'
 import { getSpawnCycleWindow } from './getSpawnCycleWindow.helper'
