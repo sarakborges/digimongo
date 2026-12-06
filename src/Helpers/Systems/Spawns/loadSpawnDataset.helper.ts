@@ -1,5 +1,6 @@
 import type {
   SpawnAreaFeatureCollection,
+  SpawnAreaGeometry,
   SpawnDataManifest,
   SpawnDataset,
   SpawnModifier,
@@ -27,7 +28,9 @@ function requireRecord(value: unknown, label: string): JsonRecord {
 
 function requireString(value: unknown, label: string): string {
   if (typeof value !== 'string' || !value.trim()) {
-    throw new Error(`Invalid spawn data: ${label} must be a non-empty string.`)
+    throw new Error(
+      `Invalid spawn data: ${label} must be a non-empty string.`
+    )
   }
 
   return value
@@ -42,7 +45,7 @@ function requireArray(value: unknown, label: string): unknown[] {
 }
 
 async function fetchJson(fileName: string): Promise<unknown> {
-  if (!/^[a-z0-9-]+\.(json|geojson)$/i.test(fileName)) {
+  if (!/^[a-z0-9-]+\\.(json|geojson)$/i.test(fileName)) {
     throw new Error(`Invalid spawn data filename: ${fileName}`)
   }
 
@@ -70,7 +73,9 @@ function parseManifest(value: unknown): SpawnDataManifest {
   }
 
   if (!Number.isInteger(datasetVersion) || Number(datasetVersion) < 1) {
-    throw new Error('Invalid spawn data: datasetVersion must be a positive integer.')
+    throw new Error(
+      'Invalid spawn data: datasetVersion must be a positive integer.'
+    )
   }
 
   return {
@@ -92,8 +97,12 @@ function parseSpawnPoints(value: unknown): SpawnPoint[] {
   const features = requireArray(collection.features, 'spawn-points.features')
 
   if (collection.type !== 'FeatureCollection') {
-    throw new Error('Invalid spawn data: spawn-points must be a FeatureCollection.')
+    throw new Error(
+      'Invalid spawn data: spawn-points must be a FeatureCollection.'
+    )
   }
+
+  const pointIds = new Set<string>()
 
   return features.map((feature, index) => {
     const item = requireRecord(feature, `spawn-points.features[${index}]`)
@@ -127,12 +136,21 @@ function parseSpawnPoints(value: unknown): SpawnPoint[] {
       throw new Error(`Invalid spawn point feature at index ${index}.`)
     }
 
-    const id = requireString(properties.id, `spawn-points.features[${index}].properties.id`)
+    const id = requireString(
+      properties.id,
+      `spawn-points.features[${index}].properties.id`
+    )
     const profileId = requireString(
       properties.profileId,
       `spawn-points.features[${index}].properties.profileId`
     )
     const scheduleOffsetSeconds = properties.scheduleOffsetSeconds
+
+    if (pointIds.has(id)) {
+      throw new Error(`Duplicate spawn point ID: "${id}".`)
+    }
+
+    pointIds.add(id)
 
     if (
       typeof scheduleOffsetSeconds !== 'number' ||
@@ -175,9 +193,12 @@ function parseAreaCollection(
   const features = requireArray(collection.features, `${label}.features`)
 
   if (collection.type !== 'FeatureCollection') {
-    throw new Error(`Invalid spawn data: ${label} must be a FeatureCollection.`)
+    throw new Error(
+      `Invalid spawn data: ${label} must be a FeatureCollection.`
+    )
   }
 
+  const areaIds = new Set<string>()
   const parsedFeatures = features.map((feature, index) => {
     const item = requireRecord(feature, `${label}.features[${index}]`)
     const properties = requireRecord(
@@ -188,15 +209,26 @@ function parseAreaCollection(
       item.geometry,
       `${label}.features[${index}].geometry`
     )
-    const id = requireString(properties.id, `${label}.features[${index}].properties.id`)
+    const id = requireString(
+      properties.id,
+      `${label}.features[${index}].properties.id`
+    )
+    const geometryType = geometry.type
+    const coordinates = geometry.coordinates
 
     if (
       item.type !== 'Feature' ||
-      (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon') ||
-      !Array.isArray(geometry.coordinates)
+      (geometryType !== 'Polygon' && geometryType !== 'MultiPolygon') ||
+      !Array.isArray(coordinates)
     ) {
       throw new Error(`Invalid polygon feature in ${label} at index ${index}.`)
     }
+
+    if (areaIds.has(id)) {
+      throw new Error(`Duplicate feature ID "${id}" in ${label}.`)
+    }
+
+    areaIds.add(id)
 
     return {
       type: 'Feature' as const,
@@ -205,9 +237,9 @@ function parseAreaCollection(
         ...(typeof properties.name === 'string' ? { name: properties.name } : {})
       },
       geometry: {
-        type: geometry.type,
-        coordinates: geometry.coordinates
-      } as unknown as SpawnAreaFeatureCollection['features'][number]['geometry']
+        type: geometryType,
+        coordinates
+      } as unknown as SpawnAreaGeometry
     }
   })
 

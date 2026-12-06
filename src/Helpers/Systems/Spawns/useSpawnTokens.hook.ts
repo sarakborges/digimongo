@@ -3,9 +3,10 @@ import {
   useCallback,
   useEffect,
   useMemo,
-  useRef,
   useState
 } from 'react'
+
+import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 
 import type {
   Coordinates,
@@ -15,7 +16,6 @@ import type {
   SpawnPlayerEncounter,
   SpawnPlayerState
 } from '../../../Types'
-import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 
 import {
   SPAWN_PRELOAD_RADIUS_METERS,
@@ -90,7 +90,7 @@ function readSpawnPlayerState(): SpawnPlayerState {
     if (isRecord(parsedValue.encounters)) {
       Object.entries(parsedValue.encounters).forEach(([id, value]) => {
         if (isStoredEncounter(value)) {
-          encounters[id] = value as SpawnPlayerState['encounters'][string]
+          encounters[id] = value
         }
       })
     }
