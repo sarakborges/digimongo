@@ -1,1 +1,14 @@
-{"schemaVersion":1,"datasetVersion":3,"region":"porto-alegre","files":{"spawnPoints":"spawn-points.geojson","habitats":"habitats.geojson","nests":"nests.geojson","profiles":"profiles.json","pools":"pools.json","modifiers":"modifiers.json","nestPools":"nest-pools.json"}}
+{
+  "schemaVersion": 1,
+  "datasetVersion": 3,
+  "region": "porto-alegre",
+  "files": {
+    "spawnPoints": "spawn-points.geojson",
+    "habitats": "habitats.geojson",
+    "nests": "nests.geojson",
+    "profiles": "profiles.json",
+    "pools": "pools.json",
+    "modifiers": "modifiers.json",
+    "nestPools": "nest-pools.json"
+  }
+}
