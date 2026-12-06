@@ -151,7 +151,8 @@
   animation: none;
 }
 
-.loading-screen-checklist-item-complete .loading-screen-checklist-indicator::after {
+.loading-screen-checklist-item-complete
+  .loading-screen-checklist-indicator::after {
   position: absolute;
   top: 3px;
   left: 6px;
@@ -168,7 +169,8 @@
   animation: none;
 }
 
-.loading-screen-checklist-item-failed .loading-screen-checklist-indicator::after {
+.loading-screen-checklist-item-failed
+  .loading-screen-checklist-indicator::after {
   position: absolute;
   inset: 0;
   display: grid;
