@@ -77,12 +77,46 @@
 
 .point-of-interest-screen-image {
   display: block;
-  width: min(100%, 460px);
-  max-height: 240px;
-  aspect-ratio: 16 / 9;
-  border: 2px solid color-mix(in srgb, var(--palette-cyan) 38%, transparent);
-  border-radius: 14px;
+  flex: 0 0 auto;
+  width: min(68vw, 224px);
+  height: auto;
+  aspect-ratio: 1;
+  border: 3px solid color-mix(in srgb, var(--palette-cyan) 54%, transparent);
+  border-radius: 50%;
   object-fit: cover;
+  box-shadow:
+    0 0 0 8px color-mix(in srgb, var(--palette-cyan) 9%, transparent),
+    0 0 28px color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+}
+
+.point-of-interest-screen-reward {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(100%, 320px);
+  margin-top: auto;
+}
+
+.point-of-interest-screen-reward p {
+  margin: 0;
+  color: var(--palette-cyan);
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.point-of-interest-screen-collect-button {
+  width: 100%;
+}
+
+.point-of-interest-screen-collect-button:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.point-of-interest-screen-collect-button:disabled:active {
+  transform: none;
 }
 
 .point-of-interest-screen-status {
