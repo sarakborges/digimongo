@@ -110,7 +110,9 @@ export function createSpawnInstance({
       context.weatherId ?? null,
       context.seasonId ?? null,
       [...(context.eventIds ?? [])].sort(),
-      context.nestSpeciesId ?? null
+      context.nestId ?? null,
+      context.nestSpeciesId ?? null,
+      context.nestMigrationStartsAt ?? null
     ]
   })
   const speciesId = resolveSpawnSpecies(
