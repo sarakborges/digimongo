@@ -79,6 +79,37 @@ function normalizePointTags(value: unknown): Record<string, string> {
   )
 }
 
+type PointOfInterestFeatureCollection = Extract<
+  Awaited<ReturnType<GeoJSONSource['getData']>>,
+  { type: 'FeatureCollection' }
+>
+
+type IndexedPointOfInterest = {
+  feature: PointOfInterestFeatureCollection['features'][number]
+  latitude: number
+  longitude: number
+}
+
+function findFirstPointAtLatitude(
+  points: IndexedPointOfInterest[],
+  latitude: number
+): number {
+  let lowerBound = 0
+  let upperBound = points.length
+
+  while (lowerBound < upperBound) {
+    const middle = Math.floor((lowerBound + upperBound) / 2)
+
+    if (points[middle].latitude < latitude) {
+      lowerBound = middle + 1
+    } else {
+      upperBound = middle
+    }
+  }
+
+  return lowerBound
+}
+
 type UseGameMapProps = {
   initialPosition: Coordinates | null
   positionRef: MutableRefObject<Coordinates | null>
@@ -240,7 +271,68 @@ export function useGameMap({
     let pointsOfInterestSourceListener:
       | ((event: { sourceId?: string }) => void)
       | null = null
+    let pointOfInterestCollection: PointOfInterestFeatureCollection | null =
+      null
+    let indexedPointOfInterests: IndexedPointOfInterest[] = []
+    let lastPointOfInterestPosition: Coordinates | null = null
+    let lastVisiblePointOfInterestIds = ''
+    let pointsOfInterestLoadStarted = false
     let rangeAnimationFrame = 0
+
+    const updateVisiblePointOfInterests = (center: Coordinates) => {
+      if (!pointOfInterestCollection) {
+        return Promise.resolve()
+      }
+
+      if (
+        lastPointOfInterestPosition &&
+        getDistanceInMeters(lastPointOfInterestPosition, center) < 1
+      ) {
+        return Promise.resolve()
+      }
+
+      const latitudeSearchRadius = SPAWN_RADIUS_METERS / 110000
+      const firstIndex = findFirstPointAtLatitude(
+        indexedPointOfInterests,
+        center.latitude - latitudeSearchRadius
+      )
+      const afterLastIndex = findFirstPointAtLatitude(
+        indexedPointOfInterests,
+        center.latitude + latitudeSearchRadius
+      )
+      const visiblePoints = indexedPointOfInterests
+        .slice(firstIndex, afterLastIndex)
+        .filter(
+          (point) =>
+            getDistanceInMeters(center, {
+              latitude: point.latitude,
+              longitude: point.longitude
+            }) <= SPAWN_RADIUS_METERS
+        )
+      const visibleIds = visiblePoints.map(({ feature }) =>
+        String(feature.properties?.id ?? feature.id ?? '')
+      )
+      const visiblePointOfInterestIds = visibleIds.join('|')
+
+      lastPointOfInterestPosition = center
+
+      if (visiblePointOfInterestIds === lastVisiblePointOfInterestIds) {
+        return Promise.resolve()
+      }
+
+      lastVisiblePointOfInterestIds = visiblePointOfInterestIds
+
+      const source = map.getSource('pokestops') as GeoJSONSource | undefined
+
+      if (!source) {
+        return Promise.resolve()
+      }
+
+      return source.setData({
+        ...pointOfInterestCollection,
+        features: visiblePoints.map(({ feature }) => feature)
+      })
+    }
 
     const resizeObserver =
       typeof ResizeObserver === 'undefined'
@@ -313,6 +405,21 @@ export function useGameMap({
           const rangeSource = map.getSource('player-range') as
             GeoJSONSource | undefined
 
+          if (
+            pointOfInterestCollection &&
+            (!lastPointOfInterestPosition ||
+              getDistanceInMeters(
+                lastPointOfInterestPosition,
+                currentPosition
+              ) >= 1)
+          ) {
+            void updateVisiblePointOfInterests(currentPosition).catch(
+              (error: unknown) => {
+                console.error('Could not update nearby POIs.', error)
+              }
+            )
+          }
+
           rangeSource?.setData(
             createRadiusPolygon(
               currentPosition,
@@ -352,15 +459,80 @@ export function useGameMap({
       pointsOfInterestSourceListener = (event) => {
         if (
           mapDisposed ||
+          pointsOfInterestLoadStarted ||
           event.sourceId !== 'pokestops' ||
           !map.isSourceLoaded('pokestops')
         ) {
           return
         }
 
-        setPointsOfInterestReady(true)
+        pointsOfInterestLoadStarted = true
         map.off('sourcedata', pointsOfInterestSourceListener!)
         pointsOfInterestSourceListener = null
+
+        const loadNearbyPointsOfInterest = async () => {
+          try {
+            const source = map.getSource('pokestops') as
+              | GeoJSONSource
+              | undefined
+
+            if (!source) {
+              throw new Error('The POI map source is unavailable.')
+            }
+
+            const sourceData = await source.getData()
+
+            if (mapDisposed || sourceData.type !== 'FeatureCollection') {
+              return
+            }
+
+            pointOfInterestCollection = sourceData
+            indexedPointOfInterests = sourceData.features.flatMap(
+              (feature) => {
+                if (feature.geometry.type !== 'Point') {
+                  return []
+                }
+
+                const coordinates =
+                  normalizePointCoordinates(
+                    feature.properties?.originalCoordinates
+                  ) ??
+                  normalizePointCoordinates(feature.geometry.coordinates)
+
+                if (!coordinates) {
+                  return []
+                }
+
+                return [
+                  {
+                    feature,
+                    longitude: coordinates[0],
+                    latitude: coordinates[1]
+                  }
+                ]
+              }
+            )
+            indexedPointOfInterests.sort(
+              (first, second) => first.latitude - second.latitude
+            )
+
+            await updateVisiblePointOfInterests(
+              positionRef.current ?? initialPosition
+            )
+
+            if (!mapDisposed) {
+              setPointsOfInterestReady(true)
+            }
+          } catch (error) {
+            console.error('Could not load nearby POIs.', error)
+
+            if (!mapDisposed) {
+              setPointsOfInterestReady(true)
+            }
+          }
+        }
+
+        void loadNearbyPointsOfInterest()
       }
       map.on('sourcedata', pointsOfInterestSourceListener)
 
@@ -566,8 +738,15 @@ export function useGameMap({
         const [longitude, latitude] =
           originalCoordinates ?? feature.geometry.coordinates
         const id = properties.id ?? feature.id
+        const currentPosition = positionRef.current
 
-        if (id === undefined || id === null) {
+        if (
+          id === undefined ||
+          id === null ||
+          !currentPosition ||
+          getDistanceInMeters(currentPosition, { latitude, longitude }) >
+            SPAWN_RADIUS_METERS
+        ) {
           return
         }
 
