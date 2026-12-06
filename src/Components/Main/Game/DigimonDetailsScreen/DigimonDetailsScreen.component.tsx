@@ -396,7 +396,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     setIsNicknameModalOpen(true)
   }
 
-
   const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
     if (carouselState !== null) {
       return
