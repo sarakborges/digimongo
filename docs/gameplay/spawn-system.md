@@ -211,7 +211,7 @@ O offset precisa estar dentro do intervalo. A duração precisa ser positiva e n
 
 O helper `createSpawnInstance` combina ponto, perfil, pool, modificadores e horário. Ele retorna `null` para pontos desabilitados, ciclos fora da janela ou pools sem candidatos elegíveis.
 
-A instância recebe o ID `<spawnPointId>:<startsAt>`. A seleção usa uma seed derivada do ID do ponto, início do ciclo e versões do perfil, pool e modificadores. Assim, entradas idênticas produzem a mesma espécie em clientes diferentes.
+A instância recebe um ID formado pelo identificador do ponto codificado com `encodeURIComponent` e o início do ciclo. A seed usa uma serialização estruturada do ID do ponto, início do ciclo, versões do perfil/pool/modificadores e contexto. Modificadores e eventos são ordenados de forma estável; as espécies do pool também são ordenadas por ID antes do sorteio. Assim, entradas equivalentes produzem a mesma espécie independentemente da ordem recebida.
 
 Toda alteração em perfil, pool ou modificador deve incrementar sua versão. Para preservar encontros já gerados após uma mudança de configuração, a versão aplicada e o resultado da instância ainda precisam ser persistidos pela camada autoritativa do mundo; a função determinística, isoladamente, não substitui essa persistência.
 
@@ -307,7 +307,7 @@ A implementação atual não possui backend de spawn. Não apresentar dados simu
 - Cálculo determinístico de janelas de ciclo a partir do intervalo e offset do ponto.
 - Correspondência e validação de modificadores contra o contexto de spawn.
 - Criação determinística de instâncias naturais, com versões do perfil, pool e modificadores e snapshot do contexto.
-- Serialização estruturada dos dados usados na seed e ID codificado para evitar colisões por separadores.
+- Serialização estruturada dos dados usados na seed, ID de ponto codificado e ordenação canônica dos candidatos para evitar colisões e diferenças por ordem de entrada.
 - Gerador de teste separado dos helpers geográficos; ele usa `TEST_DIGIMON_SPAWN_POOL` e o resolver, mas o pool contém somente Dorimon.
 
 ### Limitações ainda existentes
