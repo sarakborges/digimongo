@@ -136,7 +136,7 @@ export function Game() {
     onEncounterSelect: handleEncounterSelect,
     onPointOfInterestSelect: handlePointOfInterestSelect
   })
- 
+
   const pointOfInterestCooldowns =
     profile?.pointOfInterestCooldowns ?? {}
 
@@ -148,54 +148,54 @@ export function Game() {
     }
 
     const applyCooldowns = () => {
-      if (!map.isSourceLoaded('pokestops')) {
-        return
-      }
-
       const now = Date.now()
       let nextCooldownExpiration = Number.POSITIVE_INFINITY
 
-      Object.entries(pointOfInterestCooldowns).forEach(([pointId, cooldownUntil]) => {
-        const isAvailable = cooldownUntil <= now
+      Object.entries(pointOfInterestCooldowns).forEach(
+        ([pointId, cooldownUntil]) => {
+          const isAvailable = cooldownUntil <= now
 
-        map.setFeatureState(
-          { source: 'pokestops', id: pointId },
-          { available: isAvailable }
-        )
-
-        if (!isAvailable) {
-          nextCooldownExpiration = Math.min(
-            nextCooldownExpiration,
-            cooldownUntil
+          map.setFeatureState(
+            { source: 'pokestops', id: pointId },
+            { available: isAvailable }
           )
+
+          if (!isAvailable) {
+            nextCooldownExpiration = Math.min(
+              nextCooldownExpiration,
+              cooldownUntil
+            )
+          }
         }
-      })
+      )
 
       if (Number.isFinite(nextCooldownExpiration)) {
-        const timeout = window.setTimeout(() => {
+        return window.setTimeout(() => {
           setPointOfInterestCooldownRefresh((current) => current + 1)
         }, Math.max(nextCooldownExpiration - Date.now() + 25, 0))
-
-        return timeout
       }
 
       return undefined
     }
 
     let expirationTimeout: number | undefined
-    const handleMapIdle = () => {
-      map.off('idle', handleMapIdle)
+    const handleSourceData = () => {
+      if (!map.isSourceLoaded('pokestops')) {
+        return
+      }
+
+      map.off('sourcedata', handleSourceData)
       expirationTimeout = applyCooldowns()
     }
 
     if (map.isSourceLoaded('pokestops')) {
       expirationTimeout = applyCooldowns()
     } else {
-      map.on('idle', handleMapIdle)
+      map.on('sourcedata', handleSourceData)
     }
 
     return () => {
-      map.off('idle', handleMapIdle)
+      map.off('sourcedata', handleSourceData)
       if (expirationTimeout !== undefined) {
         window.clearTimeout(expirationTimeout)
       }
