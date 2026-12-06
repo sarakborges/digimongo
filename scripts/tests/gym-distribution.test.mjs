@@ -6,7 +6,7 @@ import { selectGymPois } from '../lib/select-gym-pois.mjs'
 function createPois(count, gymCellId = 'gym-cell') {
   return Array.from({ length: count }, (_, index) => ({
     id: gymCellId + '-poi-' + index,
-    poiCellId: 'poi-cell-' + index,
+    poiCellId: gymCellId + '-poi-cell-' + index,
     gymCellId
   }))
 }
@@ -16,7 +16,7 @@ test('uses one representative per L17 cell before counting gyms', () => {
     ...createPois(1),
     {
       id: 'another-poi-in-same-cell',
-      poiCellId: 'poi-cell-0',
+      poiCellId: 'gym-cell-poi-cell-0',
       gymCellId: 'gym-cell'
     }
   ]
