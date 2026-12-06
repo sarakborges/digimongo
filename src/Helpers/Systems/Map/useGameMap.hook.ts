@@ -275,7 +275,7 @@ export function useGameMap({
       null
     let indexedPointOfInterests: IndexedPointOfInterest[] = []
     let lastPointOfInterestPosition: Coordinates | null = null
-    let lastVisiblePointOfInterestIds = ''
+    let lastVisiblePointOfInterestIds: string | null = null
     let pointsOfInterestLoadStarted = false
     let rangeAnimationFrame = 0
 
@@ -489,7 +489,7 @@ export function useGameMap({
             pointOfInterestCollection = sourceData
             indexedPointOfInterests = sourceData.features.flatMap(
               (feature) => {
-                if (feature.geometry.type !== 'Point') {
+                if (!feature.geometry || feature.geometry.type !== 'Point') {
                   return []
                 }
 
