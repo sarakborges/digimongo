@@ -51,9 +51,9 @@ export function usePlayerMovement({
           const bearingRadians = (map.getBearing() * Math.PI) / 180
           const screenRight = input.x
           const screenUp = -input.y
-          const east = screenRight * Math.cos(bearingRadians) +
+          const east = screenRight * Math.cos(bearingRadians) -
             screenUp * Math.sin(bearingRadians)
-          const north = -screenRight * Math.sin(bearingRadians) +
+          const north = screenRight * Math.sin(bearingRadians) +
             screenUp * Math.cos(bearingRadians)
           const movementDistance =
             PLAYER_MOVE_SPEED_METERS_PER_SECOND * deltaSeconds
