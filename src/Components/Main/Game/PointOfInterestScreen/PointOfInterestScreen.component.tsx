@@ -1,22 +1,34 @@
-import type { FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import type { PointOfInterest } from '../../../../Types'
-import { FaArrowLeft } from 'react-icons/fa6'
-
 import { getTexts } from '../../../../Helpers/Language'
+import { FaArrowLeft } from 'react-icons/fa6'
 
 import './PointOfInterestScreen.style.css'
 
 type PointOfInterestScreenProps = {
   point: PointOfInterest
+  rewardExperience: number
+  onCollectReward: () => void
   onClose: () => void
 }
 
 export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   point,
+  rewardExperience,
+  onCollectReward,
   onClose
 }) => {
+  const [now, setNow] = useState(() => Date.now())
+  const [imageFailed, setImageFailed] = useState(false)
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setNow(Date.now()), 1000)
+
+    return () => window.clearInterval(interval)
+  }, [])
+
   const address = [
     point.tags['addr:street'],
     point.tags['addr:housenumber'],
@@ -25,6 +37,10 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   ]
     .filter(Boolean)
     .join(', ')
+  const cooldownRemainingMs = Math.max((point.cooldownUntil ?? 0) - now, 0)
+  const isAvailable = point.available && cooldownRemainingMs === 0
+  const remainingSeconds = Math.ceil(cooldownRemainingMs / 1000)
+  const remainingTime = `${String(Math.floor(remainingSeconds / 60)).padStart(2, '0')}:${String(remainingSeconds % 60).padStart(2, '0')}`
 
   return (
     <section
@@ -33,12 +49,13 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
         '{{NAME}}': point.name
       })}
     >
-      {point.imageUrl && (
+      {point.imageUrl && !imageFailed && (
         <img
           className="point-of-interest-screen-image"
           src={point.imageUrl}
           alt={point.name}
           loading="lazy"
+          onError={() => setImageFailed(true)}
         />
       )}
 
@@ -50,12 +67,12 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
       </header>
 
       <div
-        className={`point-of-interest-screen-status point-of-interest-screen-status-${point.available ? 'available' : 'unavailable'}`}
+        className={`point-of-interest-screen-status point-of-interest-screen-status-${isAvailable ? 'available' : 'unavailable'}`}
         role="status"
       >
         <span className="point-of-interest-screen-status-indicator" />
         {getTexts(
-          point.available
+          isAvailable
             ? 'GAME_POI_STATUS_AVAILABLE'
             : 'GAME_POI_STATUS_UNAVAILABLE'
         )}
@@ -69,6 +86,28 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
           </div>
         </dl>
       )}
+
+      <div className="point-of-interest-screen-reward">
+        <p>
+          {getTexts('GAME_POI_REWARD_EXPERIENCE', {
+            '{{COUNT}}': String(rewardExperience)
+          })}
+        </p>
+        <Button
+          type="button"
+          className="game-control-button point-of-interest-screen-collect-button"
+          disabled={!isAvailable}
+          onClick={onCollectReward}
+        >
+          {isAvailable
+            ? getTexts('GAME_POI_COLLECT_REWARD')
+            : cooldownRemainingMs > 0
+              ? getTexts('GAME_POI_COOLDOWN_REMAINING', {
+                  '{{TIME}}': remainingTime
+                })
+              : getTexts('GAME_POI_STATUS_UNAVAILABLE')}
+        </Button>
+      </div>
 
       <Button
         type="button"
