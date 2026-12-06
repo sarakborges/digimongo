@@ -1,7 +1,6 @@
 export { selectWeightedSpawnSpecies } from './selectWeightedSpawnSpecies.helper'
 export { applySpawnModifiers } from './applySpawnModifiers.helper'
 export { resolveSpawnSpecies } from './resolveSpawnSpecies.helper'
-export { createTestEncounters } from './createTestEncounters.helper'
 export { getSpawnCycleWindow } from './getSpawnCycleWindow.helper'
 export { createSeededRandom } from './createSeededRandom.helper'
 export { createSpawnInstance } from './createSpawnInstance.helper'
