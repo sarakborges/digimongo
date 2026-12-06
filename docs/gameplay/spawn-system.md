@@ -289,6 +289,7 @@ Helpers de consulta e resolução:
 
 - `getSpawnPointsInRadius`: filtra pontos habilitados dentro de um raio geodésico.
 - `resolveSpawnInstances`: recebe pontos, perfis, pools, modificadores, contextos por ponto e um timestamp; valida referências/IDs e retorna instâncias ativas.
+- `resolveSpawnInstancesInRadius`: compõe a filtragem geográfica com a resolução em lote para uma região de pré-busca. O raio é fornecido pelo chamador e não é confundido com o alcance de interação.
 
 IDs de instâncias são derivados do ponto e do início do ciclo. A geração não pode depender do sorteio independente de cada navegador.
 
@@ -315,6 +316,7 @@ A implementação atual não possui backend de spawn. Não apresentar dados simu
 - Os encontros de teste não têm expiração automática.
 - O cálculo de janela e a resolução em lote ainda não estão conectados a um scheduler nem ao mapa.
 - A consulta por raio percorre todos os pontos em memória; não existe indexação espacial.
+- `resolveSpawnInstancesInRadius` combina a consulta geográfica e o ciclo de spawn, mas ainda depende de receber uma coleção de pontos já carregada.
 - A coleta automática de habitat, horário, clima, temporada e eventos ainda não existe.
 - Não há importação/distribuição global de spawn points, backend, persistência, consulta regional ou sincronização entre jogadores.
 
@@ -327,7 +329,7 @@ A evolução será dividida em unidades pequenas:
 1. [Concluído] Definir contratos de domínio para spawn points, perfis, contexto, modificadores e instâncias.
 2. [Concluído] Implementar seleção ponderada, aplicação de modificadores contextuais e resolução de espécie como funções puras.
 3. [Concluído] Separar a criação de encontros de teste das regras do spawn definitivo.
-4. [Em andamento] Definir a estratégia de distribuição e indexação geográfica dos pontos. A filtragem geodésica por raio está pronta, mas ainda não há índice ou dataset.
+4. [Em andamento] Definir a estratégia de distribuição e indexação geográfica dos pontos. A filtragem geodésica, a resolução em lote e a composição por raio estão prontas, mas ainda não há índice ou dataset.
 5. [Parcial] Implementar agenda, cálculo de janelas, criação determinística e resolução em lote; falta scheduler persistente e integração ao mapa.
 6. Introduzir pools por habitat, período do dia, clima, temporada e evento.
 7. Introduzir polígonos de nest e migração.
