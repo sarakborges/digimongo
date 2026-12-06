@@ -26,7 +26,7 @@ Existe um perfil válido em localStorage?
   Não     Sim
    |       |
    v       v
-Welcome   Preparing your world
+Welcome   Getting you to the Digital World
    |
    v
 Create new account
@@ -44,7 +44,7 @@ Modal de nome
 Salvar digimongo_profile
    |
    v
-Preparing your world
+Getting you to the Digital World
 ```
 
 ### 2.1 Primeiro acesso
@@ -57,13 +57,13 @@ Quando o jogo não encontrar um perfil válido, deve apresentar a tela de boas-v
 4. Ao selecionar **CONTINUE**, abre-se o modal de nome.
 5. O jogador informa seu nome e confirma.
 6. O jogo salva o perfil em `localStorage`.
-7. Somente depois da gravação bem-sucedida, o jogo apresenta **Preparing your world** e inicia o fluxo de localização.
+7. Somente depois da gravação bem-sucedida, o jogo apresenta **Getting you to the Digital World** e inicia o fluxo de localização.
 
 ### 2.2 Próximas aberturas
 
 Quando `digimongo_profile` já contiver um perfil válido, o jogo não deve reapresentar Welcome, Create new account, diálogo ou modal de nome.
 
-O fluxo deve seguir diretamente para **Preparing your world**.
+O fluxo deve seguir diretamente para **Getting you to the Digital World**.
 
 ## 3. Tela de boas-vindas
 
@@ -134,7 +134,7 @@ Ao confirmar um nome válido:
 2. Criar o objeto de perfil.
 3. Serializar o objeto como JSON.
 4. Salvar o JSON em `localStorage` com a chave `digimongo_profile`.
-5. Após confirmar a gravação, fechar o modal e avançar para **Preparing your world**.
+5. Após confirmar a gravação, fechar o modal e avançar para **Getting you to the Digital World**.
 
 Se a gravação falhar, o jogo não deve avançar para a localização como se o perfil tivesse sido salvo. O modal deve continuar disponível e apresentar um erro compreensível.
 
@@ -199,9 +199,9 @@ Ao iniciar:
 
 A leitura inválida não deve levar o jogo diretamente ao carregamento da localização.
 
-## 7. Tela de preparação do mundo
+## 7. Tela de entrada no Mundo Digital
 
-A tela **PREPARING YOUR WORLD** é a etapa imediatamente posterior à existência de um perfil válido. Ela apresenta um checklist com o carregamento da localização do jogador e dos pontos de interesse (POIs) do mapa.
+A tela **GETTING YOU TO THE DIGITAL WORLD** é a etapa imediatamente posterior à existência de um perfil válido. Ela apresenta um checklist com o carregamento da localização do jogador e dos pontos de interesse (POIs) do mapa.
 
 ### Quando deve aparecer
 
@@ -210,8 +210,9 @@ A tela **PREPARING YOUR WORLD** é a etapa imediatamente posterior à existênci
 
 ### Comportamento
 
-- Exibir o título **PREPARING YOUR WORLD** e uma descrição informando que a localização e os pontos de interesse próximos estão sendo carregados.
-- Apresentar dois itens no checklist: **FIND YOUR LOCATION** e **LOAD POINTS OF INTEREST**.
+- Exibir um indicador giratório junto ao título **GETTING YOU TO THE DIGITAL WORLD**.
+- Apresentar dois itens simples no checklist, sem cards ou contornos: **FIND YOUR LOCATION** e **LOAD POINTS OF INTEREST**.
+- Exibir uma descrição informando que a localização e os pontos de interesse próximos estão sendo carregados.
 - Marcar a localização como concluída somente depois que o navegador retornar coordenadas válidas.
 - Marcar os pontos de interesse como concluídos somente depois que a fonte GeoJSON `pokestops` terminar de carregar.
 - Manter a tela visível até que as duas etapas estejam concluídas e o mapa esteja inicializado.
@@ -241,12 +242,12 @@ A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorr
 - [ ] O modal apresenta texto, input e botão nessa ordem.
 - [ ] Não é possível salvar um nome vazio ou composto somente por espaços.
 - [ ] O nome é salvo em `localStorage` na chave `digimongo_profile`, como propriedade `name` de um objeto JSON.
-- [ ] **PREPARING YOUR WORLD** só aparece depois de existir um perfil válido.
+- [ ] **GETTING YOU TO THE DIGITAL WORLD** só aparece depois de existir um perfil válido.
 - [ ] A tela apresenta um checklist para localização e pontos de interesse.
 - [ ] A localização só é marcada como concluída depois do retorno de coordenadas válidas.
 - [ ] Os pontos de interesse só são marcados como concluídos depois que a fonte GeoJSON for carregada.
 - [ ] A tela desaparece somente após as duas etapas e a inicialização do mapa serem concluídas.
-- [ ] Em aberturas futuras, um perfil válido pula as telas de onboarding e segue para **PREPARING YOUR WORLD**.
+- [ ] Em aberturas futuras, um perfil válido pula as telas de onboarding e segue para **GETTING YOU TO THE DIGITAL WORLD**.
 - [ ] Um valor ausente ou inválido no armazenamento não é tratado como perfil válido.
 
 ## 10. Fora do escopo desta versão
