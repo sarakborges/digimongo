@@ -19,6 +19,8 @@ const OVERPASS_URLS = [
 ]
 const TILE_SIZE = 0.07
 const OVERLAP = 0.001
+const MAX_TILE_DEPTH = 3
+const MIN_TILE_SIZE = 0.009
 const MIN_DISTANCE = 35
 const INTERVAL_SECONDS = 3600
 const CACHE = resolve('.cache/spawns-import/porto-alegre')
@@ -103,7 +105,7 @@ async function requestJson(url, options, label) {
       const wait = Math.min(2000 * 2 ** (attempt - 1), 10000)
       process.stderr.write(
         label + ': falha de conexão; nova tentativa em ' +
-          Math.ceil(wait / 1000) + 's.\\n'
+          Math.ceil(wait / 1000) + 's.\n'
       )
       await delay(wait)
       continue
@@ -148,7 +150,7 @@ async function requestJson(url, options, label) {
 
       process.stderr.write(
         label + ': limite de consultas (429); aguardando ' +
-          Math.ceil(wait / 1000) + 's.\\n'
+          Math.ceil(wait / 1000) + 's.\n'
       )
       await delay(wait)
       continue
@@ -161,7 +163,7 @@ async function requestJson(url, options, label) {
     const wait = 2000 * attempt
     process.stderr.write(
       label + ': HTTP ' + status + '; tentativa ' + (attempt + 1) +
-        ' em ' + Math.ceil(wait / 1000) + 's.\\n'
+        ' em ' + Math.ceil(wait / 1000) + 's.\n'
     )
     await delay(wait)
   }
@@ -242,6 +244,7 @@ function makeTiles(bounds) {
     ) {
       result.push({
         id: 'r' + row + '-c' + column,
+        depth: 0,
         south: Math.max(bounds.south, south - OVERLAP),
         west: Math.max(bounds.west, west - OVERLAP),
         north: Math.min(bounds.north, south + TILE_SIZE + OVERLAP),
@@ -357,10 +360,10 @@ async function downloadTile(tile) {
       if (isCapacityError(error)) capacityError = error
 
       process.stderr.write(
-        'Tile ' + tile.id + ': ' + url + ' falhou (' + error.message + ').\\n'
+        'Tile ' + tile.id + ': ' + url + ' falhou (' + error.message + ').\n'
       )
 
-      if (![500, 502, 503, 504].includes(error.status)) break
+      if (error.status !== undefined && ![500, 502, 503, 504].includes(error.status)) break
     }
   }
 
@@ -386,7 +389,7 @@ async function downloadTile(tile) {
   const children = splitTile(tile)
   process.stdout.write(
     'Tile ' + tile.id + ': Overpass indisponível ou consulta muito pesada; ' +
-      'dividindo em 4 áreas menores (nível ' + (tile.depth + 1) + ').\\n'
+      'dividindo em 4 áreas menores (nível ' + (tile.depth + 1) + ').\n'
   )
 
   const elements = new Map()
