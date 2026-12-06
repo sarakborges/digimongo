@@ -19,20 +19,36 @@ function parseArguments(argumentsList) {
     if (argument === '--help' || argument === '-h') {
       options.help = true
     } else if (argument === '--input') {
-      options.input = resolve(argumentsList[++index] ?? '')
+      const value = argumentsList[++index]
+      if (!value) {
+        throw new Error('--input requires a file path.')
+      }
+      options.input = resolve(value)
     } else if (argument.startsWith('--input=')) {
-      options.input = resolve(argument.slice(8))
+      const value = argument.slice(8)
+      if (!value) {
+        throw new Error('--input requires a file path.')
+      }
+      options.input = resolve(value)
     } else if (argument === '--output') {
-      options.output = resolve(argumentsList[++index] ?? '')
+      const value = argumentsList[++index]
+      if (!value) {
+        throw new Error('--output requires a file path.')
+      }
+      options.output = resolve(value)
     } else if (argument.startsWith('--output=')) {
-      options.output = resolve(argument.slice(9))
+      const value = argument.slice(9)
+      if (!value) {
+        throw new Error('--output requires a file path.')
+      }
+      options.output = resolve(value)
     } else {
       throw new Error('Unknown argument: ' + argument)
     }
   }
 
-  if (!options.input || !options.output) {
-    throw new Error('Both input and output paths are required.')
+  if (options.input === options.output) {
+    throw new Error('The gym output must not overwrite the POI input dataset.')
   }
 
   return options
@@ -163,6 +179,8 @@ async function generateGyms(options) {
     type: 'FeatureCollection',
     name: 'Digimon GO gyms',
     source: 'Digimon GO POI distribution',
+    license: source.license ?? 'ODbL',
+    attribution: source.attribution ?? '© OpenStreetMap contributors',
     generatedAt: new Date().toISOString(),
     metadata: {
       schemaVersion: 1,
