@@ -1,5 +1,6 @@
 import type { FC } from 'react'
 
+import { Button } from '../../../../DesignSystem/Button'
 import { FaUser } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -23,19 +24,21 @@ export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
       className="player-profile-button"
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
     >
-      <button
-        className="player-profile-button-avatar"
-        type="button"
-        aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
-        title={getTexts('GAME_PLAYER_PROFILE_LABEL')}
-      >
-        <FaUser aria-hidden="true" />
-      </button>
-      <span className="player-profile-button-level">
-        {getTexts('GAME_PLAYER_LEVEL', {
-          '{{LEVEL}}': String(progress.level)
-        })}
-      </span>
+      <div className="player-profile-button-control">
+        <Button
+          className="game-control-button player-profile-button-avatar"
+          type="button"
+          aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+          title={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+        >
+          <FaUser aria-hidden="true" />
+        </Button>
+        <span className="player-profile-button-level">
+          {getTexts('GAME_PLAYER_LEVEL', {
+            '{{LEVEL}}': String(progress.level)
+          })}
+        </span>
+      </div>
       <div
         className="player-profile-button-progress"
         role="progressbar"
