@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": 1,
+  "files": {
+    "spawnPoints": "spawn-points.geojson",
+    "habitats": "habitats.geojson",
+    "nests": "nests.geojson",
+    "profiles": "profiles.json",
+    "pools": "pools.json",
+    "modifiers": "modifiers.json"
+  }
+}
