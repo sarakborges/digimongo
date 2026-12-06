@@ -1,0 +1,289 @@
+# Sistema de spawn
+
+**Status:** arquitetura em desenvolvimento  
+**Escopo:** geração de encontros selvagens, distribuição geográfica, seleção de espécies e ciclo de vida dos spawns.
+
+Este documento define o comportamento desejado para o sistema de spawn do Digimon GO. Ele separa decisões de produto, referências observadas no Pokémon GO e funcionalidades que ainda não foram implementadas. A implementação deve atualizar este documento sempre que um contrato ou comportamento mudar.
+
+## 1. Objetivos
+
+O sistema deve:
+
+- Distribuir pontos de spawn pelo mundo, independentemente da posição atual de cada jogador.
+- Manter cada ponto em uma localização geográfica estável.
+- Gerar encontros em ciclos controlados, em vez de criar novos encontros a cada atualização do GPS.
+- Selecionar espécies por pools ponderados e modificadores de contexto.
+- Permitir que ambiente, horário, clima, temporadas, eventos e nests alterem a distribuição sem recriar os pontos geográficos.
+- Entregar os mesmos encontros e horários para jogadores que consultem a mesma região, mantendo estado individual de captura.
+- Consultar e renderizar somente a região relevante para o jogador.
+- Permitir evolução futura para backend persistente e sincronização global sem reescrever as regras de domínio.
+
+## 2. Conceitos
+
+### 2.1 Spawn point
+
+Ponto geográfico persistente que funciona como origem de encontros selvagens. Possui identificador estável, coordenadas e uma configuração de geração.
+
+Um spawn point:
+
+- Não é um POI, PokéStop, parque ou estabelecimento.
+- Não pertence a um jogador.
+- Não deve ser criado novamente quando o jogador se movimentar.
+- Pode permanecer ativo mesmo quando nenhum jogador estiver próximo.
+- Pode estar habilitado ou desabilitado e usar um perfil de spawn próprio.
+
+A distribuição dos spawn points é responsabilidade da camada geográfica do mundo. A seleção da espécie é responsabilidade do resolver de spawn.
+
+### 2.2 Spawn profile
+
+Configuração reutilizável associada a um spawn point ou a um grupo de pontos. Define o pool base de espécies, os pesos e regras de elegibilidade.
+
+Perfis permitem que diferentes ambientes tenham distribuições diferentes sem duplicar a lógica de seleção.
+
+### 2.3 Spawn pool
+
+Conjunto de espécies candidatas. Cada espécie possui um peso relativo: quanto maior o peso, maior sua probabilidade em comparação às demais candidatas do mesmo pool.
+
+O peso não é uma porcentagem. A probabilidade final é calculada depois da aplicação dos modificadores e da normalização dos pesos.
+
+Uma espécie só pode participar do sorteio se estiver liberada para spawn selvagem no contexto atual.
+
+### 2.4 Spawn modifier
+
+Regra que modifica o peso ou a elegibilidade de espécies sem mudar a localização ou o calendário dos spawn points.
+
+Modificadores previstos:
+
+- Habitat/bioma.
+- Período do dia.
+- Clima.
+- Temporada.
+- Evento temporário.
+- Nest.
+- Futuras condições especiais de gameplay.
+
+Modificadores devem ser dados/configuração, não cadeias de condições específicas dentro de componentes React.
+
+### 2.5 Spawn instance
+
+Encontro gerado por um spawn point em um ciclo específico. Tem identidade própria e mantém localização, espécie e datas estáveis durante sua janela de disponibilidade.
+
+Dados conceituais:
+
+- Identificador da instância.
+- Identificador do spawn point de origem.
+- Identificador da espécie.
+- Coordenadas fixas.
+- Instante de geração.
+- Instante de expiração.
+- Fonte do spawn.
+- Versão do perfil e dos modificadores aplicados, para auditoria e reprodutibilidade.
+
+Os atributos individuais do Digimon (nível, IVs e ataques) devem ser sorteados no momento definido pelas regras de gameplay e persistidos na instância ou no estado individual do jogador. Não devem ser sorteados novamente a cada render, atualização de GPS ou abertura da tela de captura.
+
+### 2.6 Habitat
+
+Classificação ambiental de uma região ou ponto, derivada de dados geográficos e regras do jogo. Exemplos possíveis: urbano, floresta, água, praia, montanha e área recreativa.
+
+Habitat não deve ser inferido apenas pela proximidade de um POI. Um parque pode ser uma área de habitat, mas um PokéStop dentro dele continua sendo uma entidade independente.
+
+### 2.7 Nest
+
+Modificador espacial temporário associado a um polígono geográfico. Uma espécie elegível recebe maior probabilidade nos spawn points que estão dentro da região.
+
+Nest não é spawn point, não substitui o calendário dos pontos e não cria encontros por si só. Regras de migração e referências observadas no Pokémon GO estão documentadas em [pokemon-go-spawn-system.md](../research/pokemon-go-spawn-system.md).
+
+### 2.8 Fontes de spawn
+
+O sistema deve distinguir as fontes, pois elas possuem ciclos e regras diferentes:
+
+- **Natural:** gerado pelos spawn points do mundo. É a primeira fonte a ser implementada.
+- **Lure/atração:** gerado por uma estrutura ou item aplicado a um local.
+- **Incense/atração individual:** gerado em função de um jogador e de sua sessão.
+- **Especial:** encontros de eventos, pesquisas, tarefas ou outras mecânicas.
+
+Fontes especiais futuras não devem ser simuladas como spawn points naturais.
+
+## 3. Fluxo de geração
+
+A geração de um encontro natural segue esta sequência:
+
+1. O scheduler identifica spawn points habilitados cujo ciclo está pronto para gerar um encontro.
+2. O sistema carrega o perfil associado ao ponto e resolve o contexto geográfico/temporal.
+3. O pool base é filtrado pelas espécies liberadas para spawn selvagem.
+4. Os modificadores aplicáveis ajustam pesos e elegibilidade.
+5. O resolver faz uma seleção ponderada entre as espécies com peso final positivo.
+6. O sistema cria uma spawn instance com localização e espécie fixas.
+7. A instância fica disponível até sua expiração ou até que deixe de ser válida.
+8. Os clientes consultam as instâncias próximas e exibem somente aquelas dentro do alcance de gameplay.
+
+A movimentação do jogador deve alterar a região consultada, não a identidade, a espécie ou a localização de encontros já gerados.
+
+## 4. Seleção ponderada de espécies
+
+A seleção deve ser realizada com pesos relativos. Exemplo ilustrativo:
+
+| Espécie | Peso base |
+| --- | ---: |
+| Digimon A | 60 |
+| Digimon B | 30 |
+| Digimon C | 10 |
+
+Antes dos modificadores, as probabilidades relativas seriam 60%, 30% e 10%. Esses valores são apenas um exemplo matemático, não uma tabela de balanceamento.
+
+### 4.1 Aplicação de modificadores
+
+O resolver deve receber um contexto explícito e aplicar modificadores de forma previsível. A proposta inicial é usar multiplicadores de peso:
+
+`pesoFinal = pesoBase × multiplicadorHabitat × multiplicadorHorario × multiplicadorClima × multiplicadorEvento × multiplicadorNest`
+
+Um multiplicador igual a zero remove a espécie daquele sorteio. Um modificador maior que um aumenta sua presença relativa. Os pesos finais são normalizados no momento do sorteio.
+
+Modificadores também podem declarar elegibilidade ou exclusão. Uma espécie fora do catálogo selvagem não pode voltar ao pool apenas porque recebeu um multiplicador positivo.
+
+A política de fallback quando nenhum candidato permanece elegível deve ser explícita: usar o pool base sem os modificadores não obrigatórios ou não gerar uma instância e registrar o motivo. Não realizar sorteio sobre uma lista vazia nem escolher silenciosamente uma espécie arbitrária.
+
+### 4.2 Separação entre frequência e composição
+
+A frequência de geração pertence ao spawn point/scheduler. A distribuição de espécies pertence ao spawn resolver.
+
+Aumentar o peso de uma espécie não deve criar mais instâncias nem acelerar o ciclo do ponto. Da mesma forma, aumentar a densidade de spawn points não deve mudar os pesos do pool.
+
+## 5. Distribuição geográfica dos spawn points
+
+A distribuição é uma camada independente do catálogo de POIs.
+
+- As coordenadas dos pontos devem ser persistentes e globais.
+- POIs podem fornecer contexto ou informação de navegação, mas não criam automaticamente spawn points.
+- Parques, áreas verdes, água, edificações e padrões de ocupação podem contribuir para a classificação de habitat e densidade regional.
+- O mapa base e os dados OSM não devem ser tratados como uma lista pronta de spawn points do Pokémon GO.
+- Uma mesma região pode conter vários pontos; a distância entre eles e a densidade devem ser definidas por regras de mundo.
+- Não gerar pontos aleatórios em um círculo ao redor de cada jogador no sistema definitivo.
+- Não vincular spawn points ao GPS de quem abriu a aplicação.
+
+A indexação espacial precisa permitir consultar rapidamente pontos e instâncias dentro de uma área. Células S2, H3, geohash ou uma grade própria são alternativas. Nenhuma biblioteca ou nível de célula está aprovado ainda. A estratégia deve ficar encapsulada para permitir substituição.
+
+Polígonos de habitat e nest devem ser consultados como geometrias. Não aproximar um polígono pelo centroide quando a regra depende de saber se um spawn point está dentro de seus limites.
+
+## 6. Calendário e ciclo de vida
+
+Cada spawn point deve ter um calendário independente da renderização do mapa. A agenda determina quando uma nova instância pode ser gerada. O ciclo de vida da instância determina por quanto tempo ela permanece disponível.
+
+Regras de implementação:
+
+- Nunca gerar instâncias durante o render do React.
+- Atualizações de GPS não reiniciam o calendário.
+- Uma instância não muda de coordenadas nem de espécie depois de gerada.
+- A expiração é calculada a partir de uma data persistida, não de um timer local que precisa permanecer ativo.
+- O cliente pode remover instâncias expiradas da visualização, mas o estado autoritativo deve pertencer à camada persistente do mundo.
+- Capturar uma instância altera o estado de disponibilidade daquele jogador; não deve remover globalmente o encontro para todos os jogadores.
+- Se uma instância expirar, não deve reaparecer por causa de uma nova consulta ou do retorno do jogador à área.
+- Mudanças de temporada ou evento podem alterar a seleção dos próximos ciclos. O tratamento de instâncias que já estão ativas deve ser definido explicitamente por cada tipo de evento.
+
+A frequência e duração exatas dos ciclos ainda não foram aprovadas. Pesquisas comunitárias do Pokémon GO registram diferentes janelas e padrões históricos, mas esses valores não devem ser copiados como contratos fixos.
+
+## 7. Consulta e alcance do jogador
+
+A consulta da região e o alcance de interação são conceitos separados.
+
+Parâmetros provisórios já registrados para o protótipo:
+
+| Parâmetro | Valor | Uso |
+| --- | ---: | --- |
+| Alcance de exibição/seleção | 50 m | Distância máxima de interação no protótipo |
+| Raio de pré-busca | 150 m | Margem para carregar encontros próximos |
+| Histerese de saída | 55 m | Evitar entrada/saída repetida junto ao limite |
+| Deslocamento mínimo | 15 m | Reduzir consultas em atualizações GPS pequenas |
+| Duração de instância | 30 min | Proposta inicial, ainda não implementada |
+
+Esses valores são decisões provisórias do Digimon GO. Não são afirmações sobre o raio ou o calendário interno do Pokémon GO.
+
+O sistema de localização deve filtrar ruído de GPS e evitar consultas excessivas. A posição virtual do joystick também deve ser a referência de distância quando o jogador estiver usando movimento virtual.
+
+## 8. Pools e contexto de seleção
+
+A composição do pool pode considerar várias camadas:
+
+1. **Disponibilidade global:** espécies liberadas para encontros selvagens.
+2. **Temporada:** conjunto e pesos vigentes no período.
+3. **Evento:** modificadores temporários e espécies especiais.
+4. **Habitat:** afinidade entre a espécie e o ambiente.
+5. **Período do dia:** regras temporais.
+6. **Clima:** modificadores ambientais.
+7. **Nest:** bônus espacial aplicado a pontos dentro de um polígono.
+
+A ordem acima descreve as dimensões do contexto, não exige que todos os filtros sejam eliminatórios. Sempre que possível, ambiente, horário e clima devem alterar probabilidades em vez de impedir toda a variedade.
+
+Temporadas e eventos devem ser configuráveis por dados e intervalos de início/fim. Encerrar um evento precisa restaurar automaticamente o contexto anterior sem editar spawn points individualmente.
+
+## 9. Nests
+
+A mecânica de nests será implementada sobre spawn points naturais.
+
+Decisões de produto propostas:
+
+- Um nest é um polígono persistente, independente dos POIs.
+- Cada nest possui uma espécie dominante elegível durante um ciclo.
+- O bônus é aplicado somente a pontos dentro da geometria.
+- O bônus não aumenta o número de ciclos nem cria pontos adicionais.
+- A referência comunitária de 25% de chance para a espécie dominante e migração global a cada 14 dias deve ser tratada como ponto inicial de pesquisa, não como requisito definitivo.
+- Migrações podem ser regulares ou extraordinárias quando o pool elegível mudar.
+- Uma alteração de nest afeta novas instâncias; encontros já gerados devem manter sua espécie e localização, salvo regra explícita de evento.
+
+Os valores finais de chance, calendário, lista de espécies elegíveis e estratégia de migração precisam ser definidos antes da implementação de produção.
+
+## 10. Persistência e sincronização
+
+A arquitetura final exige uma fonte de verdade persistente para:
+
+- Spawn points e seus perfis.
+- Polígonos de habitat e nests.
+- Pools, pesos e modificadores versionados.
+- Agenda dos pontos.
+- Spawn instances e expiração.
+- Estado individual do encontro para cada jogador.
+
+O cliente deve receber dados suficientes para renderizar e interagir, mas não deve escolher unilateralmente a espécie nem ser responsável por manter o calendário global.
+
+IDs de instâncias devem ser estáveis para um ponto e um ciclo, ou ser emitidos e persistidos pela camada de mundo. A geração não pode depender do relógio ou do sorteio independente de cada navegador.
+
+A implementação atual não possui backend de spawn. Não apresentar dados simulados localmente como encontros globais ou compartilhados.
+
+## 11. Estado atual do protótipo
+
+Na base da branch de desenvolvimento:
+
+- O cliente gera oito encontros de teste ao redor da primeira coordenada GPS válida.
+- As coordenadas são sorteadas em um disco uniforme de até 50 m.
+- Todos os encontros usam Dorimon.
+- Cada encontro recebe nível, IVs e ataques durante sua criação; os valores permanecem estáveis durante a sessão.
+- Os encontros são mantidos em estado React e não em armazenamento persistente.
+- Quando restam menos de quatro encontros próximos, outro lote é gerado próximo da posição atual.
+- O cliente oculta encontros fora do alcance de 50 m.
+- Capturar ou remover um encontro o remove do estado local.
+- Não há spawn points persistentes, scheduler, expiração automática, pool real, modificadores ambientais, servidor ou sincronização entre jogadores.
+
+Esse comportamento é um protótipo de interação com o mapa. Não deve ser confundido com o sistema definitivo de spawn.
+
+## 12. Plano de implementação
+
+A evolução será dividida em unidades pequenas:
+
+1. Definir contratos de domínio para spawn points, perfis, contexto, modificadores e instâncias.
+2. Implementar seleção ponderada de espécies como função pura e validável.
+3. Separar a criação de encontros de teste das regras do spawn definitivo.
+4. Definir a estratégia de distribuição e indexação geográfica dos pontos.
+5. Implementar agenda, geração e expiração de instâncias.
+6. Introduzir pools por habitat, período do dia, clima, temporada e evento.
+7. Introduzir polígonos de nest e migração.
+8. Integrar persistência e consulta regional para múltiplos jogadores.
+9. Validar densidade, performance, estabilidade das instâncias e experiência de exploração.
+
+Cada etapa deve manter o protótipo funcional enquanto a camada seguinte é construída. Não adicionar um backend ou dependência geoespacial sem uma decisão arquitetural fundamentada.
+
+## 13. Referências
+
+- [Pesquisa de mapa e spawns do Pokémon GO](../research/pokemon-go-spawn-system.md)
+- [Pesquisa comunitária sobre spawn points](https://pokemongohub.net/post/research/researching-pokemon-go-spawn-mechanics/)
+- [Guia comunitário sobre spawn points](https://pokemongohub.net/post/guide/pokemon-go-spawn-points-guide/)
+- [Documentação oficial: como encontrar Pokémon](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/2345-how-do-i-find-specific-pokemon/?pgo_client=iOS)
