@@ -248,9 +248,9 @@ Parâmetros provisórios já registrados para o protótipo:
 
 | Parâmetro                   |  Valor | Uso                                            |
 | --------------------------- | -----: | ---------------------------------------------- |
-| Alcance de exibição/seleção |   50 m | Distância máxima de interação no protótipo     |
+| Alcance de exibição/seleção |   80 m | Distância máxima de interação no protótipo     |
 | Raio de pré-busca           |  150 m | Margem para carregar encontros próximos        |
-| Histerese de saída          |   55 m | Evitar entrada/saída repetida junto ao limite  |
+| Histerese de saída          |   85 m | Evitar entrada/saída repetida junto ao limite  |
 | Deslocamento mínimo         |   15 m | Reduzir consultas em atualizações GPS pequenas |
 | Duração de instância        | 30 min | Configuração do perfil local `wild-default`    |
 
@@ -330,7 +330,7 @@ O carregador já lê os JSON/GeoJSON locais e valida o manifesto, os pontos e as
 - Cálculo determinístico das janelas de ciclo e resolução de instâncias por região.
 - Arquivos locais e versionados em `public/data/spawns/`, indexados por `manifest.json`.
 - Carregador que valida o manifesto, as FeatureCollections de pontos/polígonos e os arrays de perfis, pools e modificadores.
-- Hook conectado ao mapa: consulta pontos em um raio de pré-busca de 150 m, exibe encontros somente dentro dos 50 m de alcance e reavalia os ciclos a cada 15 segundos.
+- Hook conectado ao mapa: consulta pontos em um raio de pré-busca de 150 m, exibe encontros somente dentro dos 80 m de alcance e reavalia os ciclos a cada 15 segundos.
 - Nível, IVs e ataques gerados uma vez por instância e guardados no `localStorage` do jogador.
 - Capturas e fugas descartam a instância para aquele jogador até o fim de sua janela; não alteram os arquivos compartilhados.
 
