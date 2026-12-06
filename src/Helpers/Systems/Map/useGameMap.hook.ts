@@ -952,7 +952,7 @@ export function useGameMap({
 
           if (
             map.queryRenderedFeatures(event.point, {
-              layers: ['poi-marker']
+              layers: ['poi-marker', 'gym-marker']
             }).length > 0
           ) {
             return
