@@ -172,6 +172,8 @@ A indexação espacial precisa permitir consultar rapidamente pontos e instânci
 
 Polígonos de habitat e nest devem ser consultados como geometrias. Não aproximar um polígono pelo centroide quando a regra depende de saber se um spawn point está dentro de seus limites.
 
+O helper `getSpawnPointsInRadius` já filtra pontos habilitados por distância geodésica em relação a um centro e raio fornecidos. Ele valida as coordenadas e o raio, mas percorre a coleção inteira. Ainda não há indexação S2/H3 nem dataset de spawn points; a otimização deve ser introduzida quando houver uma fonte real de pontos e medições de volume.
+
 ## 6. Calendário e ciclo de vida
 
 Cada spawn point deve ter um calendário independente da renderização do mapa. A agenda determina quando uma nova instância pode ser gerada. O ciclo de vida da instância determina por quanto tempo ela permanece disponível.
@@ -280,8 +282,13 @@ Contratos TypeScript criados:
 - `SpawnProfile`: versão, pool, intervalo e duração.
 - `SpawnPool` e `SpawnPoolEntry`: versão do pool, espécies e pesos.
 - `SpawnContext` e `SpawnModifier`: condições e multiplicadores/exclusões versionados.
-- `SpawnInstance`: ID estável, ponto, espécie, coordenadas, datas, fonte e versões aplicadas.
+- `SpawnInstance`: ID estável, ponto, espécie, coordenadas, datas, fonte, versões aplicadas e snapshot de contexto.
 - `SpawnCycleWindow`: índice, início e expiração do ciclo.
+
+Helpers de consulta e resolução:
+
+- `getSpawnPointsInRadius`: filtra pontos habilitados dentro de um raio geodésico.
+- `resolveSpawnInstances`: recebe pontos, perfis, pools, modificadores, contextos por ponto e um timestamp; valida referências/IDs e retorna instâncias ativas.
 
 IDs de instâncias são derivados do ponto e do início do ciclo. A geração não pode depender do sorteio independente de cada navegador.
 
@@ -306,7 +313,8 @@ A implementação atual não possui backend de spawn. Não apresentar dados simu
 - Os encontros continuam armazenados somente em estado React.
 - Novos lotes de teste são gerados quando restam menos de quatro encontros próximos.
 - Os encontros de teste não têm expiração automática.
-- O cálculo de janela e a criação de instância ainda não estão conectados a um scheduler nem ao mapa.
+- O cálculo de janela e a resolução em lote ainda não estão conectados a um scheduler nem ao mapa.
+- A consulta por raio percorre todos os pontos em memória; não existe indexação espacial.
 - A coleta automática de habitat, horário, clima, temporada e eventos ainda não existe.
 - Não há importação/distribuição global de spawn points, backend, persistência, consulta regional ou sincronização entre jogadores.
 
@@ -319,8 +327,8 @@ A evolução será dividida em unidades pequenas:
 1. [Concluído] Definir contratos de domínio para spawn points, perfis, contexto, modificadores e instâncias.
 2. [Concluído] Implementar seleção ponderada, aplicação de modificadores contextuais e resolução de espécie como funções puras.
 3. [Concluído] Separar a criação de encontros de teste das regras do spawn definitivo.
-4. [Em andamento] Definir a estratégia de distribuição e indexação geográfica dos pontos.
-5. [Parcial] Implementar agenda, cálculo de janelas e criação determinística de instâncias; falta scheduler e persistência.
+4. [Em andamento] Definir a estratégia de distribuição e indexação geográfica dos pontos. A filtragem geodésica por raio está pronta, mas ainda não há índice ou dataset.
+5. [Parcial] Implementar agenda, cálculo de janelas, criação determinística e resolução em lote; falta scheduler persistente e integração ao mapa.
 6. Introduzir pools por habitat, período do dia, clima, temporada e evento.
 7. Introduzir polígonos de nest e migração.
 8. Integrar persistência e consulta regional para múltiplos jogadores.
