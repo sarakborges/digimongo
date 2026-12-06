@@ -13,7 +13,7 @@ export const GAME_MENU_DIGIMONS_TITLE = 'DIGIMONS'
 export const GAME_MENU_DIGIMONS_DESCRIPTION = 'View your captured Digimons'
 
 // World loading and location errors
-export const GAME_LOADING_TITLE = 'Preparing your world'
+export const GAME_LOADING_TITLE = 'Getting you to the Digital World'
 export const GAME_LOADING_DESCRIPTION =
   'Finding your location and loading nearby points of interest.'
 export const GAME_LOADING_CHECKLIST_LABEL = 'World loading progress'
