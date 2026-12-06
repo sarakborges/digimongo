@@ -42,9 +42,16 @@ Polígonos ambientais são exportados para `habitats.geojson`; água é excluíd
 - `manifest.json`: versão do schema/dataset e nomes dos arquivos.
 - `spawn-points.geojson`: pontos naturais e suas configurações de ciclo.
 - `habitats.geojson`: geometrias de habitat.
-- `nests.geojson`: polígonos de nests.
+- `nests.geojson`: polígonos elegíveis de parques, jardins, reservas naturais e áreas recreativas.
 - `profiles.json`: intervalos e duração dos encontros.
 - `pools.json`: espécies elegíveis e pesos relativos.
 - `modifiers.json`: modificadores contextuais.
+- `nest-pools.json`: espécies e pesos usados nas migrações de nests.
 
-O perfil inicial usa uma janela de 30 minutos em ciclos de 60 minutos. O pool contém somente Dorimon porque é a única espécie cadastrada no catálogo do jogo atualmente. Esses parâmetros são decisões de gameplay do Digimon GO, não regras internas do Pokémon GO.
+O perfil inicial usa uma janela de 30 minutos em ciclos de 60 minutos. O pool natural e o pool inicial de nests contêm somente Dorimon porque é a única espécie cadastrada no catálogo do jogo atualmente.
+
+O importador gera nests a partir de polígonos OSM com `leisure=park`, `leisure=garden`, `leisure=nature_reserve` ou `leisure=recreation_ground`. Cada polígono usa o pool `nest-common`. A espécie residente migra em períodos globais de 14 dias, com início às quintas-feiras às 00:00 UTC. A escolha depende do ID do nest, início do período e versão do pool.
+
+Dentro de um nest, a espécie residente recebe 25% de chance de seleção. Os 75% restantes usam o pool natural, sem duplicar a residente. Se ainda não houver outra espécie no pool natural, a residente é usada em 100% dos encontros para não reduzir a frequência de spawn. A migração não altera encontros cujo ciclo já começou.
+
+Esses parâmetros são decisões de gameplay do Digimon GO; não são contratos oficiais do Pokémon GO.
