@@ -19,20 +19,29 @@ type GetNestContextOptions = {
   currentTime: number
 }
 
+type Position = readonly number[]
+type Ring = readonly Position[]
+type Polygon = readonly Ring[]
+
+function getPolygons(geometry: SpawnAreaGeometry): readonly Polygon[] {
+  if (geometry.type === 'Polygon') {
+    return [geometry.coordinates]
+  }
+
+  return geometry.coordinates
+}
+
 function isPointInRing(
   longitude: number,
   latitude: number,
-  ring: readonly (readonly number[])[]
+  ring: Ring
 ): boolean {
   let inside = false
 
-  for (
-    let index = 0, previous = ring.length - 1;
-    index < ring.length;
-    previous = index++
-  ) {
+  for (let index = 0; index < ring.length; index += 1) {
+    const previousIndex = index === 0 ? ring.length - 1 : index - 1
     const currentPoint = ring[index]
-    const previousPoint = ring[previous]
+    const previousPoint = ring[previousIndex]
 
     if (!currentPoint || !previousPoint) {
       continue
@@ -50,14 +59,15 @@ function isPointInRing(
       continue
     }
 
-    if (
-      (currentLatitude > latitude) !== (previousLatitude > latitude) &&
-      longitude <
-        ((previousLongitude - currentLongitude) *
-          (latitude - currentLatitude)) /
-          (previousLatitude - currentLatitude) +
-          currentLongitude
-    ) {
+    const crossesLatitude =
+      (currentLatitude > latitude) !== (previousLatitude > latitude)
+    const crossingLongitude =
+      ((previousLongitude - currentLongitude) *
+        (latitude - currentLatitude)) /
+        (previousLatitude - currentLatitude) +
+      currentLongitude
+
+    if (crossesLatitude && longitude < crossingLongitude) {
       inside = !inside
     }
   }
@@ -70,35 +80,51 @@ function geometryContainsPoint(
   longitude: number,
   latitude: number
 ): boolean {
-  const polygons =
-    geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+  for (const rings of getPolygons(geometry)) {
+    const outerRing = rings[0]
 
-  return polygons.some((rings) => {
-    const [outerRing, ...holes] = rings
+    if (!outerRing || !isPointInRing(longitude, latitude, outerRing)) {
+      continue
+    }
 
-    return Boolean(
-      outerRing &&
-        isPointInRing(longitude, latitude, outerRing) &&
-        !holes.some((hole) => isPointInRing(longitude, latitude, hole))
-    )
-  })
+    const isInHole = rings
+      .slice(1)
+      .some((hole) => isPointInRing(longitude, latitude, hole))
+
+    if (!isInHole) {
+      return true
+    }
+  }
+
+  return false
 }
 
 function getGeometryBoundsArea(geometry: SpawnAreaGeometry): number {
-  const polygons =
-    geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
-  const coordinates = polygons.flat(2)
-  const longitudes = coordinates.map(([longitude]) => longitude)
-  const latitudes = coordinates.map(([, latitude]) => latitude)
+  let west = Number.POSITIVE_INFINITY
+  let east = Number.NEGATIVE_INFINITY
+  let south = Number.POSITIVE_INFINITY
+  let north = Number.NEGATIVE_INFINITY
 
-  if (longitudes.length === 0 || latitudes.length === 0) {
+  for (const polygon of getPolygons(geometry)) {
+    for (const ring of polygon) {
+      for (const [longitude, latitude] of ring) {
+        if (longitude === undefined || latitude === undefined) {
+          continue
+        }
+
+        west = Math.min(west, longitude)
+        east = Math.max(east, longitude)
+        south = Math.min(south, latitude)
+        north = Math.max(north, latitude)
+      }
+    }
+  }
+
+  if (!Number.isFinite(west) || !Number.isFinite(south)) {
     return Number.POSITIVE_INFINITY
   }
 
-  return (
-    (Math.max(...longitudes) - Math.min(...longitudes)) *
-    (Math.max(...latitudes) - Math.min(...latitudes))
-  )
+  return (east - west) * (north - south)
 }
 
 export function getNestContextAtCoordinates({
