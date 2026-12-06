@@ -5,7 +5,7 @@ export const POROMON_SPECIES = createInTrainingSpecies({
   name: 'Poromon',
   japaneseName: 'ポロモン',
   fields: ['Wind Guardians'],
-  descriptionKey: 'DIGIMON_DESCRIPTION_POROMON',
+  description: "A small bird Digimon that can fly at low altitude. Its wings are unusual for a Baby Digimon, and its tidy nature makes it carefully maintain the feather ornament on its head.",
   referenceUrl: 'https://wikimon.net/Poromon',
   attacks: [
     {
@@ -26,8 +26,8 @@ export const POROMON_SPECIES = createInTrainingSpecies({
     }
   ],
   baseStats: {
-    attack: 60,
-    defense: 60,
-    stamina: 60
+    attack: 24,
+    defense: 39,
+    stamina: 57
   }
 })

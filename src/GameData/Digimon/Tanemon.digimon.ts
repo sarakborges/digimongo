@@ -5,7 +5,7 @@ export const TANEMON_SPECIES = createInTrainingSpecies({
   name: 'Tanemon',
   japaneseName: 'タネモン',
   fields: [],
-  descriptionKey: 'DIGIMON_DESCRIPTION_TANEMON',
+  description: "A timid bulb Digimon with a sprout growing from its head. When threatened, it buries its body and disguises the sprout as a plant to hide, though herbivores can see through it.",
   referenceUrl: 'https://wikimon.net/Tanemon',
   attacks: [
     {
@@ -34,8 +34,8 @@ export const TANEMON_SPECIES = createInTrainingSpecies({
     }
   ],
   baseStats: {
-    attack: 54,
-    defense: 64,
-    stamina: 70
+    attack: 22,
+    defense: 51,
+    stamina: 56
   }
 })

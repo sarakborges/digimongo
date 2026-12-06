@@ -5,7 +5,7 @@ export const PUKAMON_SPECIES = createInTrainingSpecies({
   name: 'Pukamon',
   japaneseName: 'プカモン',
   fields: ['Deep Savers'],
-  descriptionKey: 'DIGIMON_DESCRIPTION_PUKAMON',
+  description: "A playful aquatic-dinosaur-like Digimon with seahorse-like movements. It is skittish around strangers and cannot stay long in deep, cold water.",
   referenceUrl: 'https://wikimon.net/Pukamon',
   attacks: [
     {
@@ -34,8 +34,8 @@ export const PUKAMON_SPECIES = createInTrainingSpecies({
     }
   ],
   baseStats: {
-    attack: 58,
-    defense: 60,
-    stamina: 68
+    attack: 32,
+    defense: 36,
+    stamina: 59
   }
 })

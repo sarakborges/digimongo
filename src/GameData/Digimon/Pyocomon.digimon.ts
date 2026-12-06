@@ -5,7 +5,7 @@ export const PYOCOMON_SPECIES = createInTrainingSpecies({
   name: 'Pyocomon',
   japaneseName: 'ピョコモン',
   fields: ['Wind Guardians'],
-  descriptionKey: 'DIGIMON_DESCRIPTION_PYOCOMON',
+  description: "A bulb-like Digimon with a large flower on its head. It travels with root-like tentacles, can float short distances, and is curious and lively, often living in flocks.",
   referenceUrl: 'https://wikimon.net/Pyocomon',
   attacks: [
     {
@@ -26,8 +26,8 @@ export const PYOCOMON_SPECIES = createInTrainingSpecies({
     }
   ],
   baseStats: {
-    attack: 55,
-    defense: 50,
-    stamina: 72
+    attack: 24,
+    defense: 38,
+    stamina: 58
   }
 })

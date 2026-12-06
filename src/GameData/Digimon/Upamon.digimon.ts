@@ -5,7 +5,7 @@ export const UPAMON_SPECIES = createInTrainingSpecies({
   name: 'Upamon',
   japaneseName: 'ウパモン',
   fields: ['Deep Savers'],
-  descriptionKey: 'DIGIMON_DESCRIPTION_UPAMON',
+  description: "An amphibian Baby Digimon with ear-like gills. It can live on land or underwater but prefers land; its carefree temperament makes it mistake bullying for play.",
   referenceUrl: 'https://wikimon.net/Upamon',
   attacks: [
     {
@@ -26,8 +26,8 @@ export const UPAMON_SPECIES = createInTrainingSpecies({
     }
   ],
   baseStats: {
-    attack: 60,
-    defense: 60,
-    stamina: 60
+    attack: 26,
+    defense: 38,
+    stamina: 56
   }
 })

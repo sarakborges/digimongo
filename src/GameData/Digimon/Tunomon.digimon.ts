@@ -5,7 +5,7 @@ export const TUNOMON_SPECIES = createInTrainingSpecies({
   name: 'Tunomon',
   japaneseName: 'ツノモン',
   fields: [],
-  descriptionKey: 'DIGIMON_DESCRIPTION_TUNOMON',
+  description: "A tiny Digimon whose head feeler has hardened into a horn. Playful and mischievous, it has not yet awakened its fighting instincts.",
   referenceUrl: 'https://wikimon.net/Tunomon',
   attacks: [
     {
@@ -34,8 +34,8 @@ export const TUNOMON_SPECIES = createInTrainingSpecies({
     }
   ],
   baseStats: {
-    attack: 68,
-    defense: 60,
-    stamina: 64
+    attack: 26,
+    defense: 40,
+    stamina: 54
   }
 })
