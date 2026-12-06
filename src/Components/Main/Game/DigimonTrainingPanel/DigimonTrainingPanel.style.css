@@ -99,6 +99,7 @@
 .digimon-training-panel-button > svg {
   width: 12px;
   height: 12px;
+  color: var(--palette-white);
   flex: 0 0 auto;
 }
 
