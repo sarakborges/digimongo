@@ -4,10 +4,17 @@ export function selectWeightedSpawnSpecies(
   entries: readonly SpawnPoolEntry[],
   random: () => number = Math.random
 ): string | null {
+  const speciesIds = new Set<string>()
   const candidates = entries.filter((entry) => {
     if (!entry.speciesId.trim()) {
       throw new Error('Spawn pool entries must include a species ID.')
     }
+
+    if (speciesIds.has(entry.speciesId)) {
+      throw new Error('Spawn pool species IDs must be unique.')
+    }
+
+    speciesIds.add(entry.speciesId)
 
     if (!Number.isFinite(entry.weight) || entry.weight < 0) {
       throw new RangeError('Spawn pool weights must be finite and non-negative.')
