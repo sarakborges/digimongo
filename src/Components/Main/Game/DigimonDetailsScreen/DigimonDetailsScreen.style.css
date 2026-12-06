@@ -121,7 +121,7 @@
   margin-right: -18px;
   padding-top: 18px;
   padding-right: 18px;
-  padding-bottom: 18px;
+  padding-bottom: 72px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: color-mix(in srgb, var(--palette-cyan) 42%, transparent)
