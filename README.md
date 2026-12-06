@@ -20,6 +20,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 ## Documentação de gameplay
 
 - [Fluxo de primeiro acesso e criação de perfil](docs/gameplay/onboarding.md) — tela de boas-vindas, diálogo inicial, coleta do nome e persistência local.
+- [Sistema de spawn](docs/gameplay/spawn-system.md) — spawn points, pools, seleção ponderada, modificadores ambientais, ciclo de vida, nests e etapas de implementação.
 - [Encontro e captura de Digimons](docs/gameplay/digimon-capture.md) — minigame, movimentação, tempo limite, parâmetros por espécie e aquisição para a coleção.
 - [Progressão do jogador e dos Digimons](docs/gameplay/digimon-progression.md) — XP, níveis individuais, atributos, IVs, cálculo de CP/HP, Codes, Power Up e Hyper Training futuro.
 - [Menu, coleção e detalhes dos Digimons](docs/gameplay/digimon-collection.md) — navegação principal, grade de capturados, pesquisa, atributos da espécie e IVs na tela de detalhes.
@@ -31,7 +32,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 
 ## Pesquisa de referência
 
-- [Sistema de mapa, alcance e spawns do Pokémon GO](docs/research/pokemon-go-spawn-system.md) — pesquisa técnica e decisões propostas para a futura camada de Digimon.
+- [Sistema de mapa e spawns do Pokémon GO](docs/research/pokemon-go-spawn-system.md) — pesquisa técnica sobre spawn points, distribuição, biomas, pools, eventos, alcance e nests.
 - [Níveis dos Pokémon e cálculo de CP no Pokémon GO](docs/research/pokemon-go-levels-and-cp.md) — progressão do Treinador, nível individual, CPM, fórmula de CP, IVs e possíveis referências para a progressão de Digimons.
 
 ## O que existe nesta primeira versão
