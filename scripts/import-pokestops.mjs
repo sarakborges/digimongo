@@ -116,14 +116,14 @@ async function fetchWithRetry(url, options, label) {
       )
       await response.body?.cancel()
       process.stderr.write(
-        `${label}: HTTP ${response.status}; nova tentativa em ${Math.ceil(waitMs / 1000)}s (${attempt}/6).\\n`
+        `${label}: HTTP ${response.status}; nova tentativa em ${Math.ceil(waitMs / 1000)}s (${attempt}/6).\n`
       )
       await sleep(waitMs)
     } catch (error) {
-      if (attempt === 6 || /HTTP 4\\d\\d/.test(error.message)) throw error
+      if (attempt === 6 || /HTTP 4\d\d/.test(error.message)) throw error
       const waitMs = Math.min(5000 * 2 ** (attempt - 1), 60000)
       process.stderr.write(
-        `${label}: erro de rede; nova tentativa em ${Math.ceil(waitMs / 1000)}s (${attempt}/6).\\n`
+        `${label}: erro de rede; nova tentativa em ${Math.ceil(waitMs / 1000)}s (${attempt}/6).\n`
       )
       await sleep(waitMs)
     }
