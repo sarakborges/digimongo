@@ -5,9 +5,10 @@ import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
 import { FaPersonRunning } from 'react-icons/fa6'
 
 import { getDigimonCp } from '../../../../Helpers/Digimon'
-import { DigimonArtwork } from '../DigimonArtwork'
 import { getTexts } from '../../../../Helpers/Language'
 import { useCaptureMinigame } from '../../../../Helpers/Systems/Capture'
+
+import { DigimonArtwork } from '../DigimonArtwork'
 
 import './CaptureScreen.style.css'
 
