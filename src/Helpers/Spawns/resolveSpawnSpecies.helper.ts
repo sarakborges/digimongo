@@ -19,5 +19,27 @@ export function resolveSpawnSpecies(
   )
   const candidates = applySpawnModifiers(orderedEntries, applicableModifiers)
 
-  return selectWeightedSpawnSpecies(candidates, random)
+  if (!context.nestSpeciesId) {
+    return selectWeightedSpawnSpecies(candidates, random)
+  }
+
+  const naturalCandidates = candidates.filter(
+    (entry) => entry.speciesId !== context.nestSpeciesId
+  )
+
+  if (naturalCandidates.length === 0) {
+    return context.nestSpeciesId
+  }
+
+  const nestRoll = random()
+
+  if (!Number.isFinite(nestRoll) || nestRoll < 0 || nestRoll >= 1) {
+    throw new RangeError('The random source must return a value in [0, 1).')
+  }
+
+  if (nestRoll < 0.25) {
+    return context.nestSpeciesId
+  }
+
+  return selectWeightedSpawnSpecies(naturalCandidates, random)
 }
