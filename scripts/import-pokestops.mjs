@@ -50,9 +50,15 @@ function parseArguments() {
     else if (argument === '--region') options.region = process.argv[++index]
     else if (argument === '--reimport-region') {
       options.reimportRegion = process.argv[++index]
+      if (!options.reimportRegion) {
+        throw new Error('--reimport-region precisa receber um ID de região.')
+      }
       options.region = options.reimportRegion
     } else if (argument.startsWith('--reimport-region=')) {
       options.reimportRegion = argument.slice(18)
+      if (!options.reimportRegion) {
+        throw new Error('--reimport-region precisa receber um ID de região.')
+      }
       options.region = options.reimportRegion
     } else if (argument.startsWith('--region=')) options.region = argument.slice(9)
     else if (argument === '--max-regions') {
@@ -537,7 +543,7 @@ async function extractRegion(region) {
   }
 
   await rm(exportPath, { force: true })
-  process.stdout.write(`Extraindo POIs de ${region.name}...\\n`)
+  process.stdout.write(`Extraindo POIs de ${region.name}...\n`)
   await writeGeoJSONSeq(pbfPath, {
     filters: CATEGORY_KEYS.map((key) => `nwr/${key}`),
     output: exportPath,
@@ -662,22 +668,22 @@ async function main() {
   const batch = pending.slice(0, options.maxRegions)
 
   process.stdout.write(
-    `Regiões disponíveis: ${regions.length}. Concluídas: ${regions.length - pending.length}. Pendentes: ${pending.length}.\\n`
+    `Regiões disponíveis: ${regions.length}. Concluídas: ${regions.length - pending.length}. Pendentes: ${pending.length}.\n`
   )
 
   if (options.reimportRegion) {
     process.stdout.write(
-      `Reimportação forçada: ${options.reimportRegion}.\\n`
+      `Reimportação forçada: ${options.reimportRegion}.\n`
     )
   } else if (priorityAlreadyCompleted) {
     process.stdout.write(
-      `A região prioritária ${priorityRegion.name} (${priorityRegion.id}) já consta como concluída. Para reimportar: npm run import:pokestops -- --reimport-region ${priorityRegion.id}\\n`
+      `A região prioritária ${priorityRegion.name} (${priorityRegion.id}) já consta como concluída. Para reimportar: npm run import:pokestops -- --reimport-region ${priorityRegion.id}\n`
     )
   }
 
   if (batch.length > 0) {
     process.stdout.write(
-      `Próxima região: ${batch[0].name} (${batch[0].id}).\\n`
+      `Próxima região: ${batch[0].name} (${batch[0].id}).\n`
     )
   }
 
