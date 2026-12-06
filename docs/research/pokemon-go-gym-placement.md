@@ -1,7 +1,7 @@
 # Posicionamento de ginásios no Pokémon GO
 
 **Data da pesquisa:** 2026-12-06  
-**Status:** pesquisa documentada; nenhuma regra de ginásio foi implementada no Digimon GO.
+**Status:** regra geográfica adotada e gerador offline implementado; a renderização e o gameplay dos ginásios ainda não foram implementados.
 
 ## Objetivo
 
@@ -98,11 +98,28 @@ O Digimon GO adotará a mesma hierarquia geográfica como base para distribuir s
 
 Essa decisão adota a estrutura espacial S2 e os limites 2/6/20 como regra inicial do Digimon GO. Ela não define ainda o nome de gameplay dos ginásios nem suas mecânicas.
 
-### Decisões técnicas pendentes
+### Critério determinístico de seleção
 
-- **Critério de escolha:** definir uma prioridade determinística para selecionar o representante de cada L17 e os POIs promovidos a ginásio dentro de uma célula L14. O critério precisa usar somente dados disponíveis localmente e desempatar por um identificador estável.
-- **Biblioteca S2:** o projeto não possui atualmente uma dependência S2 declarada no `package.json`. A implementação deve avaliar uma biblioteca mantida e encapsular a consulta em helpers próprios, sem espalhar detalhes da biblioteca pelo mapa e pelo domínio.
+O gerador usa um hash FNV-1a de 32 bits para ordenar candidatos dentro de cada célula:
+
+- Para cada L17, o hash é calculado a partir do token da célula e do ID estável do POI. O menor resultado escolhe o representante daquela célula.
+- Para cada L14, os representantes elegíveis são ordenados por outro hash com a identidade da célula L14 como seed. O número de POIs selecionados segue os limites 2/6/20.
+- Colisões de hash são resolvidas pelo ID do POI em ordem lexical.
+
+A seleção não favorece categorias, imagens ou nomes. O dataset atual não oferece um indicador confiável de relevância do lugar; um hash estável evita privilegiar IDs OSM, categorias específicas ou a ordem dos registros. Alterar a estratégia exige incrementar a versão da distribuição.
+
+### Biblioteca S2
+
+O gerador utiliza `nodes2ts` 4.0.2, uma implementação TypeScript de S2 sem dependências de runtime e compatível com Node.js 20 ou superior. O cálculo de células está encapsulado em `scripts/lib/get-s2-cell-tokens.mjs`; os limites e a seleção estão em `scripts/lib/select-gym-pois.mjs`. <https://github.com/vekexasia/nodes2-ts>
+
+### Comandos e dados produzidos
+
+- `npm run generate:gyms`: lê `public/data/pois.geojson` e gera `public/data/gyms.geojson`.
+- `npm run test:gyms`: executa os testes de seleção usando o test runner nativo do Node.js.
+- `--input` e `--output`: permitem informar caminhos alternativos para entrada e saída.
+
+O GeoJSON de ginásios contém somente os POIs selecionados, mantendo o ID de origem em `poiId`, o ID de célula em `poiCellId` e `gymCellId`, e a versão do algoritmo. As coordenadas vêm de `originalCoordinates` quando disponível; caso contrário, usam as coordenadas do ponto GeoJSON. O arquivo registra a contagem de entrada, POIs válidos, células elegíveis e ginásios por faixa de densidade. Reimportar POIs não executa o gerador automaticamente: gere novamente o dataset depois de concluir a importação.
 
 ## Direção definida
 
-Implementar a distribuição geográfica usando S2 L17 + L14 e os limites 2/6/20. Manter o catálogo completo de POIs como fonte; usar um representante por L17 para a contagem; escolher âncoras reais dentro da célula L14; persistir o resultado em um dataset próprio. A seleção determinística será uma regra do Digimon GO, não uma tentativa de reproduzir heurísticas incertas do Pokémon GO.
+A distribuição espacial está implementada como geração offline e determinística: S2 L17 para eleger um representante por célula, S2 L14 para agrupar e aplicar 2/6/20, e coordenadas reais dos POIs como âncoras. O dataset de POIs permanece completo e independente. Esta etapa não implementa ícones, layers de mapa, interação, batalhas, controle de ginásio, equipes ou recompensas.
