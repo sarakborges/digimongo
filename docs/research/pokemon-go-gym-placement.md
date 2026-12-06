@@ -1,7 +1,7 @@
 # Posicionamento de ginásios no Pokémon GO
 
 **Data da pesquisa:** 2026-12-06  
-**Status:** distribuição geográfica e renderização básica no mapa implementadas; o gameplay dos ginásios ainda não foi implementado.
+**Status:** distribuição geográfica e renderização dos ginásios implementadas; a tela e o gameplay próprios de ginásio ainda não foram implementados.
 
 ## Objetivo
 
@@ -156,14 +156,14 @@ O GeoJSON de ginásios contém somente os POIs selecionados, mantendo o ID de or
 
 A distribuição espacial está implementada como geração offline e determinística: S2 L17 para eleger um representante por célula, S2 L14 para agrupar e aplicar 2/6/20, e coordenadas reais dos POIs como âncoras. O dataset de POIs permanece completo e independente.
 
-## Renderização inicial no mapa
+## Renderização e interação no mapa
 
-O mapa carrega os ginásios de `/data/gyms.geojson` em uma fonte separada, mas usa a mesma regra geográfica dos POIs:
+O mapa carrega todos os ginásios de `/data/gyms.geojson` em uma fonte separada. A regra de alcance dos POIs **não** se aplica aos ginásios:
 
-- Somente ginásios dentro de `SPAWN_RADIUS_METERS` são enviados à fonte renderizada. O raio atual é 80 m.
-- A distância é recalculada enquanto o jogador se move, usando distância geográfica circular, igual ao filtro dos POIs.
-- Os marcadores usam o mesmo tamanho, brilho e paleta dos POIs: amarelo quando disponíveis e vermelho quando indisponíveis.
-- Como o dataset de ginásios ainda não possui estado de cooldown, a disponibilidade inicial é `true`. Um futuro estado de indisponibilidade pode ser aplicado por feature state sem alterar a distribuição.
-- Esta etapa não adiciona tela, ação ou sistema de batalha para ginásios. Como cada ginásio ancora um POI existente, os dois marcadores ocupam a mesma coordenada e compartilham a interação atual do POI.
+- Todos os ginásios do dataset permanecem visíveis no mapa, independentemente da distância até o jogador.
+- O alcance atual de 80 m (`SPAWN_RADIUS_METERS`) continua limitando somente a exibição e a interação dos POIs.
+- Os marcadores e o brilho dos ginásios usam a cor cyan fixa (`--palette-cyan`), distinta da paleta de disponibilidade dos POIs.
+- Clicar em um ginásio resolve seu `poiId` para o POI original e abre a mesma janela de POI já existente. Esta é uma reutilização temporária da interface: uma tela e interações próprias de ginásio serão implementadas posteriormente.
+- Quando um ginásio e seu POI de origem ocupam a mesma coordenada, o clique no marcador do ginásio tem prioridade para evitar disparar as duas interações.
 
-O mapa consome a distribuição pronta; não recalcula células S2 durante a renderização. Gameplay de ginásio, controle, equipes e recompensas permanecem fora do escopo.
+O mapa consome a distribuição pronta; não recalcula células S2 durante a renderização. Tela própria, batalhas, controle, equipes e recompensas de ginásio permanecem fora do escopo.
