@@ -14,8 +14,7 @@ import {
   FaBolt,
   FaClock,
   FaDragon,
-  FaMagnifyingGlass,
-  FaXmark
+  FaMagnifyingGlass
 } from 'react-icons/fa6'
 
 import {
