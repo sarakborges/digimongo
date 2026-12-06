@@ -82,7 +82,7 @@ export function selectGymPois(pois) {
   return {
     gyms,
     eligiblePoiCount: representativesByPoiCell.size,
-    gymCellCount: poisByGymCell.size,
+    l14CellCount: poisByGymCell.size,
     cellSummaries
   }
 }
