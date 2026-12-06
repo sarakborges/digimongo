@@ -78,13 +78,13 @@ function normalizePointTags(value: unknown): Record<string, string> {
   )
 }
 
-type PointOfInterestFeatureCollection = Extract<
+type MapPointFeatureCollection = Extract<
   Awaited<ReturnType<GeoJSONSource['getData']>>,
   { type: 'FeatureCollection' }
 >
 
-type IndexedPointOfInterest = {
-  feature: PointOfInterestFeatureCollection['features'][number]
+type IndexedMapPoint = {
+  feature: MapPointFeatureCollection['features'][number]
   latitude: number
   longitude: number
 }
@@ -260,12 +260,19 @@ export function useGameMap({
     let pointsOfInterestSourceListener:
       | ((event: { sourceId?: string }) => void)
       | null = null
-    let pointOfInterestCollection: PointOfInterestFeatureCollection | null =
-      null
-    let indexedPointOfInterests: IndexedPointOfInterest[] = []
+    let gymsSourceListener:
+      | ((event: { sourceId?: string }) => void)
+      | null = null
+    let pointOfInterestCollection: MapPointFeatureCollection | null = null
+    let gymCollection: MapPointFeatureCollection | null = null
+    let indexedPointOfInterests: IndexedMapPoint[] = []
+    let indexedGyms: IndexedMapPoint[] = []
     let lastPointOfInterestPosition: Coordinates | null = null
+    let lastGymPosition: Coordinates | null = null
     let lastVisiblePointOfInterestIds: string | null = null
+    let lastVisibleGymIds: string | null = null
     let pointsOfInterestLoadStarted = false
+    let gymsLoadStarted = false
     let rangeAnimationFrame = 0
 
     const updateVisiblePointOfInterests = (center: Coordinates) => {
@@ -328,6 +335,69 @@ export function useGameMap({
               typeof feature.properties?.tags === 'string'
                 ? feature.properties.tags
                 : JSON.stringify(feature.properties?.tags ?? {})
+          }
+        }))
+      })
+    }
+
+    const updateVisibleGyms = (center: Coordinates) => {
+      if (!gymCollection) {
+        return Promise.resolve()
+      }
+
+      if (
+        lastGymPosition &&
+        getDistanceInMeters(lastGymPosition, center) < 0.25
+      ) {
+        return Promise.resolve()
+      }
+
+      const latitudeSearchRadius = SPAWN_RADIUS_METERS / 110000
+      const firstIndex = findFirstPointAtLatitude(
+        indexedGyms,
+        center.latitude - latitudeSearchRadius
+      )
+      const afterLastIndex = findFirstPointAtLatitude(
+        indexedGyms,
+        center.latitude + latitudeSearchRadius
+      )
+      const visibleGyms = indexedGyms
+        .slice(firstIndex, afterLastIndex)
+        .filter(
+          (gym) =>
+            getDistanceInMeters(center, {
+              latitude: gym.latitude,
+              longitude: gym.longitude
+            }) <= SPAWN_RADIUS_METERS
+        )
+      const visibleGymIds = visibleGyms
+        .map(({ feature }) =>
+          String(feature.properties?.gymId ?? feature.id ?? '')
+        )
+        .join('|')
+
+      lastGymPosition = center
+
+      if (visibleGymIds === lastVisibleGymIds) {
+        return Promise.resolve()
+      }
+
+      lastVisibleGymIds = visibleGymIds
+
+      const source = map.getSource('gyms') as GeoJSONSource | undefined
+
+      if (!source) {
+        return Promise.resolve()
+      }
+
+      return source.setData({
+        ...gymCollection,
+        features: visibleGyms.map(({ feature, latitude, longitude }) => ({
+          ...feature,
+          properties: {
+            ...(feature.properties ?? {}),
+            available: feature.properties?.available ?? true,
+            originalCoordinates: JSON.stringify([longitude, latitude])
           }
         }))
       })
@@ -418,6 +488,18 @@ export function useGameMap({
             )
           }
 
+          if (
+            gymCollection &&
+            (!lastGymPosition ||
+              getDistanceInMeters(lastGymPosition, currentPosition) >= 0.25)
+          ) {
+            void updateVisibleGyms(currentPosition).catch(
+              (error: unknown) => {
+                console.error('Could not update nearby gyms.', error)
+              }
+            )
+          }
+
           rangeSource?.setData(
             createRadiusPolygon(
               currentPosition,
@@ -452,6 +534,12 @@ export function useGameMap({
         type: 'geojson',
         data: '/data/pois.geojson',
         promoteId: 'id'
+      })
+
+      map.addSource('gyms', {
+        type: 'geojson',
+        data: '/data/gyms.geojson',
+        promoteId: 'gymId'
       })
 
       pointsOfInterestSourceListener = (event) => {
@@ -540,6 +628,82 @@ export function useGameMap({
       }
       map.on('sourcedata', pointsOfInterestSourceListener)
 
+      gymsSourceListener = (event) => {
+        if (
+          mapDisposed ||
+          gymsLoadStarted ||
+          event.sourceId !== 'gyms' ||
+          !map.isSourceLoaded('gyms')
+        ) {
+          return
+        }
+
+        gymsLoadStarted = true
+        map.off('sourcedata', gymsSourceListener!)
+        gymsSourceListener = null
+
+        const loadNearbyGyms = async () => {
+          try {
+            const source = map.getSource('gyms') as
+              | GeoJSONSource
+              | undefined
+
+            if (!source) {
+              throw new Error('The gym map source is unavailable.')
+            }
+
+            const sourceData = await source.getData()
+
+            if (mapDisposed || sourceData.type !== 'FeatureCollection') {
+              return
+            }
+
+            gymCollection = sourceData
+            indexedGyms = sourceData.features.flatMap((feature) => {
+              if (!feature.geometry || feature.geometry.type !== 'Point') {
+                return []
+              }
+
+              const coordinates =
+                normalizePointCoordinates(
+                  feature.properties?.originalCoordinates
+                ) ??
+                normalizePointCoordinates(feature.geometry.coordinates)
+
+              if (!coordinates) {
+                return []
+              }
+
+              return [
+                {
+                  feature,
+                  longitude: coordinates[0],
+                  latitude: coordinates[1]
+                }
+              ]
+            })
+            indexedGyms.sort(
+              (first, second) => first.latitude - second.latitude
+            )
+
+            await updateVisibleGyms(positionRef.current ?? initialPosition)
+          } catch (error) {
+            console.error('Could not load nearby gyms.', error)
+
+            if (!mapDisposed) {
+              for (const layerId of ['gym-glow', 'gym-marker']) {
+                if (map.getLayer(layerId)) {
+                  map.setLayoutProperty(layerId, 'visibility', 'none')
+                }
+              }
+            }
+          }
+        }
+
+        void loadNearbyGyms()
+      }
+      map.on('sourcedata', gymsSourceListener)
+
       const poiAvailable: ExpressionSpecification = [
         'boolean',
         ['feature-state', 'available'],
@@ -571,6 +735,40 @@ export function useGameMap({
         paint: {
           'circle-radius': 7,
           'circle-color': poiColor
+        }
+      })
+
+      const gymAvailable: ExpressionSpecification = [
+        'boolean',
+        ['feature-state', 'available'],
+        ['get', 'available', true]
+      ]
+      const gymColor: ExpressionSpecification = [
+        'case',
+        ['==', gymAvailable, true],
+        resolveColorToken('--palette-yellow'),
+        resolveColorToken('--palette-red')
+      ]
+
+      map.addLayer({
+        id: 'gym-glow',
+        type: 'circle',
+        source: 'gyms',
+        paint: {
+          'circle-radius': 13,
+          'circle-color': gymColor,
+          'circle-opacity': 0.24,
+          'circle-blur': 0.7
+        }
+      })
+
+      map.addLayer({
+        id: 'gym-marker',
+        type: 'circle',
+        source: 'gyms',
+        paint: {
+          'circle-radius': 7,
+          'circle-color': gymColor
         }
       })
 
@@ -921,6 +1119,9 @@ export function useGameMap({
       resizeObserver?.disconnect()
       if (pointsOfInterestSourceListener) {
         map.off('sourcedata', pointsOfInterestSourceListener)
+      }
+      if (gymsSourceListener) {
+        map.off('sourcedata', gymsSourceListener)
       }
       map.remove()
       mapRef.current = null
