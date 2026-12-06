@@ -1,8 +1,7 @@
+import { S2_LEVELS, getS2CellTokens } from './lib/get-s2-cell-tokens.mjs'
+import { selectGymPois } from './lib/select-gym-pois.mjs'
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
-
-import { getS2CellTokens, S2_LEVELS } from './lib/get-s2-cell-tokens.mjs'
-import { selectGymPois } from './lib/select-gym-pois.mjs'
 
 const DISTRIBUTION_VERSION = 1
 
@@ -90,10 +89,7 @@ function toPoiRecord(feature) {
     return null
   }
 
-  const cells = getS2CellTokens(
-    coordinates.latitude,
-    coordinates.longitude
-  )
+  const cells = getS2CellTokens(coordinates.latitude, coordinates.longitude)
 
   return {
     id,
@@ -130,22 +126,19 @@ function createGymFeature(poi) {
 }
 
 function summarizeCellCounts(cellSummaries) {
-  return cellSummaries.reduce(
-    (counts, cell) => {
-      const range =
-        cell.eligiblePoiCount >= 20
-          ? '20+'
-          : cell.eligiblePoiCount >= 6
-            ? '6-19'
-            : cell.eligiblePoiCount >= 2
-              ? '2-5'
-              : '1'
+  return cellSummaries.reduce((counts, cell) => {
+    const range =
+      cell.eligiblePoiCount >= 20
+        ? '20+'
+        : cell.eligiblePoiCount >= 6
+          ? '6-19'
+          : cell.eligiblePoiCount >= 2
+            ? '2-5'
+            : '1'
 
-      counts[range] = (counts[range] ?? 0) + 1
-      return counts
-    },
-    {}
-  )
+    counts[range] = (counts[range] ?? 0) + 1
+    return counts
+  }, {})
 }
 
 async function writeJsonAtomically(path, value) {

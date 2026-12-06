@@ -1,3 +1,5 @@
+import { writeGeoJSONSeq } from '@tilemaker-rs/node'
+import { createReadStream, createWriteStream } from 'node:fs'
 import {
   access,
   mkdir,
@@ -7,12 +9,10 @@ import {
   stat,
   writeFile
 } from 'node:fs/promises'
-import { createWriteStream, createReadStream } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { createInterface } from 'node:readline'
 import { Readable, Transform } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
-import { writeGeoJSONSeq } from '@tilemaker-rs/node'
 
 const INDEX_URL = 'https://download.geofabrik.de/index-v1-nogeom.json'
 const CACHE_DIR = resolve('.cache/pois-import')
@@ -24,10 +24,26 @@ const OUTPUT_PATH = resolve('public/data/pois.geojson')
 const USER_AGENT =
   'Digimongo-POI-Importer/2.0 (+https://github.com/sarakborges/digimongo)'
 const CATEGORY_KEYS = [
-  'amenity', 'tourism', 'historic', 'leisure', 'man_made',
-  'public_transport', 'natural', 'sport', 'railway', 'shop',
-  'healthcare', 'office', 'craft', 'emergency', 'education',
-  'club', 'government', 'military', 'waterway', 'aeroway'
+  'amenity',
+  'tourism',
+  'historic',
+  'leisure',
+  'man_made',
+  'public_transport',
+  'natural',
+  'sport',
+  'railway',
+  'shop',
+  'healthcare',
+  'office',
+  'craft',
+  'emergency',
+  'education',
+  'club',
+  'government',
+  'military',
+  'waterway',
+  'aeroway'
 ]
 const PRIORITY_REGION_IDS = ['sul']
 const sleep = (milliseconds) =>
@@ -60,7 +76,8 @@ function parseArguments() {
         throw new Error('--reimport-region precisa receber um ID de região.')
       }
       options.region = options.reimportRegion
-    } else if (argument.startsWith('--region=')) options.region = argument.slice(9)
+    } else if (argument.startsWith('--region='))
+      options.region = argument.slice(9)
     else if (argument === '--max-regions') {
       options.maxRegions = Number(process.argv[++index])
     } else if (argument.startsWith('--max-regions=')) {
@@ -152,7 +169,9 @@ function getRegions(index) {
   return features
     .filter((feature) => {
       const properties = feature.properties ?? {}
-      return properties.id && properties.urls?.pbf && !parentIds.has(properties.id)
+      return (
+        properties.id && properties.urls?.pbf && !parentIds.has(properties.id)
+      )
     })
     .map((feature) => ({
       id: feature.properties.id,
@@ -183,7 +202,9 @@ function selectRegions(regions, indexFeatures, requestedRegion) {
   }))
   const known = allRegions.find((region) => region.id === requestedRegion)
   if (!known) {
-    throw new Error(`Região "${requestedRegion}" não existe no índice Geofabrik.`)
+    throw new Error(
+      `Região "${requestedRegion}" não existe no índice Geofabrik.`
+    )
   }
 
   const descendants = new Set([known.id])
@@ -191,7 +212,11 @@ function selectRegions(regions, indexFeatures, requestedRegion) {
   while (changed) {
     changed = false
     for (const region of allRegions) {
-      if (region.parent && descendants.has(region.parent) && !descendants.has(region.id)) {
+      if (
+        region.parent &&
+        descendants.has(region.parent) &&
+        !descendants.has(region.id)
+      ) {
         descendants.add(region.id)
         changed = true
       }
@@ -200,7 +225,9 @@ function selectRegions(regions, indexFeatures, requestedRegion) {
 
   const selected = regions.filter((region) => descendants.has(region.id))
   if (selected.length === 0) {
-    throw new Error(`A região "${requestedRegion}" não possui extratos PBF disponíveis.`)
+    throw new Error(
+      `A região "${requestedRegion}" não possui extratos PBF disponíveis.`
+    )
   }
   return selected
 }
@@ -550,23 +577,18 @@ function separateNearbyPoints(features) {
       )
     )
     const centerX =
-      ordered.reduce((sum, index) => sum + points[index].x, 0) /
-      ordered.length
+      ordered.reduce((sum, index) => sum + points[index].x, 0) / ordered.length
     const centerY =
-      ordered.reduce((sum, index) => sum + points[index].y, 0) /
-      ordered.length
+      ordered.reduce((sum, index) => sum + points[index].y, 0) / ordered.length
     const centerLatitude = centerY / 111320
-    const longitudeScale =
-      111320 * Math.cos((centerLatitude * Math.PI) / 180)
+    const longitudeScale = 111320 * Math.cos((centerLatitude * Math.PI) / 180)
     const radius =
-      POI_NEARBY_DISTANCE_METERS /
-      (2 * Math.sin(Math.PI / ordered.length))
+      POI_NEARBY_DISTANCE_METERS / (2 * Math.sin(Math.PI / ordered.length))
 
     ordered.forEach((pointIndex, position) => {
       const angle = (position / ordered.length) * Math.PI * 2 - Math.PI / 2
       const longitude = (centerX + Math.cos(angle) * radius) / longitudeScale
-      const latitude =
-        (centerY + Math.sin(angle) * radius) / 111320
+      const latitude = (centerY + Math.sin(angle) * radius) / 111320
 
       adjustedCoordinates.set(pointIndex, [longitude, latitude])
     })
@@ -606,7 +628,10 @@ function toFeature(feature) {
 
   const osmType = tags['@type']
   const osmId = Number(tags['@id'])
-  if (!['node', 'way', 'relation'].includes(osmType) || !Number.isSafeInteger(osmId)) {
+  if (
+    !['node', 'way', 'relation'].includes(osmType) ||
+    !Number.isSafeInteger(osmId)
+  ) {
     return null
   }
   const id = `${osmType}/${osmId}`
@@ -617,7 +642,10 @@ function toFeature(feature) {
     type: 'Feature',
     id,
     properties: {
-      id, osmId, osmType, name,
+      id,
+      osmId,
+      osmType,
+      name,
       category: primaryCategory.key,
       categoryValue: primaryCategory.value,
       categories,
@@ -732,7 +760,11 @@ async function main() {
   const options = parseArguments()
   const index = await loadIndex(options.refreshIndex)
   const allRegions = getRegions(index)
-  const regions = selectRegions(allRegions, index.features ?? [], options.region)
+  const regions = selectRegions(
+    allRegions,
+    index.features ?? [],
+    options.region
+  )
 
   if (options.listRegions) {
     process.stdout.write(
@@ -774,9 +806,7 @@ async function main() {
   )
 
   if (options.reimportRegion) {
-    process.stdout.write(
-      `Reimportação forçada: ${options.reimportRegion}.\n`
-    )
+    process.stdout.write(`Reimportação forçada: ${options.reimportRegion}.\n`)
   } else if (priorityAlreadyCompleted) {
     process.stdout.write(
       `A região prioritária ${priorityRegion.name} (${priorityRegion.id}) já consta como concluída. Para reimportar: npm run import:pois -- --reimport-region ${priorityRegion.id}\n`
@@ -784,9 +814,7 @@ async function main() {
   }
 
   if (batch.length > 0) {
-    process.stdout.write(
-      `Próxima região: ${batch[0].name} (${batch[0].id}).\n`
-    )
+    process.stdout.write(`Próxima região: ${batch[0].name} (${batch[0].id}).\n`)
   }
 
   for (const [indexInBatch, region] of batch.entries()) {
