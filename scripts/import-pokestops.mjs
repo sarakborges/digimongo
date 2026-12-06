@@ -261,7 +261,7 @@ async function downloadFile(url, destination) {
     const contentLength =
       contentLengthHeader === null ? null : Number(contentLengthHeader)
     const contentRange = response.headers.get('content-range')
-    const rangeTotal = contentRange?.match(/[/](\\d+)$/)?.[1]
+    const rangeTotal = contentRange?.match(/[/](\d+)$/)?.[1]
     const totalBytes = rangeTotal
       ? Number(rangeTotal)
       : Number.isFinite(contentLength) && contentLength >= 0
