@@ -5,7 +5,7 @@ export const GUMMYMON_SPECIES = createInTrainingSpecies({
   name: 'Gummymon',
   japaneseName: 'グミモン',
   fields: [],
-  descriptionKey: 'DIGIMON_DESCRIPTION_GUMMYMON',
+  description: "An energetic, cheerful Digimon with a soft, unstable body and hardened horn tips. It intimidates opponents with headbutts and can spit adhesive bubbles.",
   referenceUrl: 'https://wikimon.net/Gummymon',
   attacks: [
     {
@@ -26,8 +26,8 @@ export const GUMMYMON_SPECIES = createInTrainingSpecies({
     }
   ],
   baseStats: {
-    attack: 60,
-    defense: 60,
+    attack: 34,
+    defense: 35,
     stamina: 60
   }
 })

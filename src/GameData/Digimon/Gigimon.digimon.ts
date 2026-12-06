@@ -5,7 +5,7 @@ export const GIGIMON_SPECIES = createInTrainingSpecies({
   name: 'Gigimon',
   japaneseName: 'ギギモン',
   fields: ["Dragon's Roar"],
-  descriptionKey: 'DIGIMON_DESCRIPTION_GIGIMON',
+  description: "A four-legged Baby Digimon with sharp fangs and an aggressive temperament. Though small, it is a Dragon Digimon whose bite can burn its opponent.",
   referenceUrl: 'https://wikimon.net/Gigimon',
   attacks: [
     {
@@ -26,8 +26,8 @@ export const GIGIMON_SPECIES = createInTrainingSpecies({
     }
   ],
   baseStats: {
-    attack: 60,
-    defense: 60,
-    stamina: 60
+    attack: 42,
+    defense: 34,
+    stamina: 55
   }
 })

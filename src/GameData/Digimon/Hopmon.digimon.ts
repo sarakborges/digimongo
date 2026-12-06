@@ -5,7 +5,7 @@ export const HOPMON_SPECIES = createInTrainingSpecies({
   name: 'Hopmon',
   japaneseName: 'ホップモン',
   fields: ['Metal Empire'],
-  descriptionKey: 'DIGIMON_DESCRIPTION_HOPMON',
+  description: "A Baby Dragon Digimon covered in tiny scales that make it sturdier than it looks. It has overcome its timidity and developed a strong sense of justice even while young.",
   referenceUrl: 'https://wikimon.net/Hopmon',
   attacks: [
     {
@@ -26,8 +26,8 @@ export const HOPMON_SPECIES = createInTrainingSpecies({
     }
   ],
   baseStats: {
-    attack: 60,
-    defense: 60,
-    stamina: 60
+    attack: 30,
+    defense: 50,
+    stamina: 56
   }
 })

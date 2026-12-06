@@ -5,7 +5,7 @@ export const KOROMON_SPECIES = createInTrainingSpecies({
   name: 'Koromon',
   japaneseName: 'コロモン',
   fields: ['Virus Busters'],
-  descriptionKey: 'DIGIMON_DESCRIPTION_KOROMON',
+  description: "A tiny Digimon that has shed its fuzz and grown larger. It moves actively but is still unable to fight, using bubbles from its mouth to intimidate threats.",
   referenceUrl: 'https://wikimon.net/Koromon',
   attacks: [
     {
@@ -34,8 +34,8 @@ export const KOROMON_SPECIES = createInTrainingSpecies({
     }
   ],
   baseStats: {
-    attack: 62,
-    defense: 50,
-    stamina: 68
+    attack: 28,
+    defense: 38,
+    stamina: 56
   }
 })

@@ -5,7 +5,7 @@ export const MOCHIMON_SPECIES = createInTrainingSpecies({
   name: 'Mochimon',
   japaneseName: 'モチモン',
   fields: ['Nature Spirits'],
-  descriptionKey: 'DIGIMON_DESCRIPTION_MOCHIMON',
+  description: "A soft-bodied Digimon with elastic skin and small protrusions beneath its body for movement. It is highly intelligent, understands human speech, and uses elastic bubbles to restrain foes.",
   referenceUrl: 'https://wikimon.net/Mochimon',
   attacks: [
     {
@@ -26,8 +26,8 @@ export const MOCHIMON_SPECIES = createInTrainingSpecies({
     }
   ],
   baseStats: {
-    attack: 50,
-    defense: 72,
-    stamina: 63
+    attack: 30,
+    defense: 48,
+    stamina: 59
   }
 })

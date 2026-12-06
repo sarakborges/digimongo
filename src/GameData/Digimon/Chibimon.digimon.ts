@@ -5,7 +5,7 @@ export const CHIBIMON_SPECIES = createInTrainingSpecies({
   name: 'Chibimon',
   japaneseName: 'チビモン',
   fields: [],
-  descriptionKey: 'DIGIMON_DESCRIPTION_CHIBIMON',
+  description: "A Baby Dragon Digimon with a rare torso, hands, and feet. It moves by hopping, loves sweet foods, eats voraciously, and quickly falls asleep when left alone.",
   referenceUrl: 'https://wikimon.net/Chibimon',
   attacks: [
     {
@@ -26,8 +26,8 @@ export const CHIBIMON_SPECIES = createInTrainingSpecies({
     }
   ],
   baseStats: {
-    attack: 60,
-    defense: 60,
-    stamina: 60
+    attack: 30,
+    defense: 38,
+    stamina: 55
   }
 })
