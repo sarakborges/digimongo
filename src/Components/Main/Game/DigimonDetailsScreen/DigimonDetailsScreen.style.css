@@ -236,28 +236,6 @@
   line-height: 1.05;
 }
 
-.digimon-details-screen-nickname-edit {
-  display: inline-grid;
-  flex: 0 0 auto;
-  place-items: center;
-  width: 30px;
-  min-height: 30px;
-  height: 30px;
-  padding: 0;
-  color: var(--palette-yellow);
-  background: transparent;
-}
-
-.digimon-details-screen-nickname-edit:hover {
-  color: var(--palette-white);
-  background: color-mix(in srgb, var(--palette-yellow) 16%, transparent);
-}
-
-.digimon-details-screen-nickname-edit svg {
-  width: 13px;
-  height: 13px;
-}
-
 .digimon-details-screen-nickname-modal {
   display: grid;
   gap: 18px;
