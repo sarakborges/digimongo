@@ -8,8 +8,8 @@ import type {
   SpawnProfile
 } from '../../Types'
 import { createSpawnInstance } from './createSpawnInstance.helper'
-import { getSpawnCycleWindow } from './getSpawnCycleWindow.helper'
 import { getNestContextAtCoordinates } from './getNestContextAtCoordinates.helper'
+import { getSpawnCycleWindow } from './getSpawnCycleWindow.helper'
 
 type ResolveSpawnInstancesOptions = {
   spawnPoints: readonly SpawnPoint[]
