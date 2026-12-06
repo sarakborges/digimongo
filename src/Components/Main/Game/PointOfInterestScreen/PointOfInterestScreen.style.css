@@ -75,12 +75,14 @@
     color-mix(in srgb, var(--palette-cyan) 24%, transparent);
 }
 
-.point-of-interest-screen-category {
-  margin: 0;
-  color: color-mix(in srgb, var(--palette-white) 74%, transparent);
-  font-size: 13px;
-  font-weight: 650;
-  text-transform: capitalize;
+.point-of-interest-screen-image {
+  display: block;
+  width: min(100%, 460px);
+  max-height: 240px;
+  aspect-ratio: 16 / 9;
+  border: 2px solid color-mix(in srgb, var(--palette-cyan) 38%, transparent);
+  border-radius: 14px;
+  object-fit: cover;
 }
 
 .point-of-interest-screen-status {
