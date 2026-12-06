@@ -5,6 +5,7 @@ export function applySpawnModifiers(
   modifiers: readonly SpawnModifier[]
 ): SpawnPoolEntry[] {
   const excludedSpeciesIds = new Set<string>()
+  const speciesIds = new Set<string>()
   const modifierIds = new Set<string>()
 
   for (const modifier of modifiers) {
@@ -42,9 +43,11 @@ export function applySpawnModifiers(
   }
 
   return entries.flatMap((entry) => {
-    if (!entry.speciesId.trim()) {
-      throw new Error('Spawn pool entries must include a species ID.')
+    if (!entry.speciesId.trim() || speciesIds.has(entry.speciesId)) {
+      throw new Error('Spawn pool species IDs must be unique and non-empty.')
     }
+
+    speciesIds.add(entry.speciesId)
 
     if (!Number.isFinite(entry.weight) || entry.weight < 0) {
       throw new RangeError('Spawn pool weights must be finite and non-negative.')
