@@ -330,7 +330,17 @@ export function useGameMap({
 
       return source.setData({
         ...pointOfInterestCollection,
-        features: visiblePoints.map(({ feature }) => feature)
+        features: visiblePoints.map(({ feature, latitude, longitude }) => ({
+          ...feature,
+          properties: {
+            ...(feature.properties ?? {}),
+            originalCoordinates: JSON.stringify([longitude, latitude]),
+            tags:
+              typeof feature.properties?.tags === 'string'
+                ? feature.properties.tags
+                : JSON.stringify(feature.properties?.tags ?? {})
+          }
+        }))
       })
     }
 
