@@ -40,7 +40,11 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
         {getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
       </p>
 
-      {(rewards.experience > 0 || rewards.digitalEnergy > 0 || rewards.speciesCode > 0) && (
+      {(
+        rewards.experience > 0 ||
+        rewards.digitalEnergy > 0 ||
+        rewards.speciesCode > 0
+      ) && (
         <div
           className="capture-success-screen-rewards"
           aria-label={getTexts('GAME_CAPTURE_REWARDS_LABEL')}
