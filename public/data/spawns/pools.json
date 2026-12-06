@@ -1,0 +1,12 @@
+[
+  {
+    "id": "wild-common",
+    "version": 1,
+    "entries": [
+      {
+        "speciesId": "dorimon",
+        "weight": 1
+      }
+    ]
+  }
+]

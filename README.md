@@ -20,6 +20,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 ## Documentação de gameplay
 
 - [Fluxo de primeiro acesso e criação de perfil](docs/gameplay/onboarding.md) — tela de boas-vindas, diálogo inicial, coleta do nome e persistência local.
+- [Sistema de spawn](docs/gameplay/spawn-system.md) — spawn points, pools, seleção ponderada, modificadores ambientais, ciclo de vida, nests e importação regional.
 - [Encontro e captura de Digimons](docs/gameplay/digimon-capture.md) — minigame, movimentação, tempo limite, parâmetros por espécie e aquisição para a coleção.
 - [Progressão do jogador e dos Digimons](docs/gameplay/digimon-progression.md) — XP, níveis individuais, atributos, IVs, cálculo de CP/HP, Codes, Power Up e Hyper Training futuro.
 - [Menu, coleção e detalhes dos Digimons](docs/gameplay/digimon-collection.md) — navegação principal, grade de capturados, pesquisa, atributos da espécie e IVs na tela de detalhes.
@@ -31,7 +32,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 
 ## Pesquisa de referência
 
-- [Sistema de mapa, alcance e spawns do Pokémon GO](docs/research/pokemon-go-spawn-system.md) — pesquisa técnica e decisões propostas para a futura camada de Digimon.
+- [Sistema de mapa e spawns do Pokémon GO](docs/research/pokemon-go-spawn-system.md) — pesquisa técnica sobre distribuição, biomas, pools, eventos, alcance e nests.
 - [Níveis dos Pokémon e cálculo de CP no Pokémon GO](docs/research/pokemon-go-levels-and-cp.md) — progressão do Treinador, nível individual, CPM, fórmula de CP, IVs e possíveis referências para a progressão de Digimons.
 
 ## O que existe nesta primeira versão
@@ -47,18 +48,19 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 - Círculo de alcance de 50 m acompanhando a posição virtual do personagem.
 - Onboarding de primeiro acesso com criação local de perfil; o nome do jogador é salvo em `digimongo_profile`.
 - Carregamento da localização iniciado somente depois da existência de um perfil válido.
-- Oito encontros de teste de Dorimon gerados em uma área circular de 50 m ao redor do personagem; novos lotes surgem quando restam menos de quatro encontros próximos.
+- Encontros naturais consultados a partir dos arquivos JSON/GeoJSON locais em `public/data/spawns/`; o jogador não gera pontos ao se movimentar.
+- Importador de spawn points de Porto Alegre a partir de vias/caminhos e habitats do OpenStreetMap: `npm run import:spawns`.
 - Encontros de Digimon renderizados como símbolos do MapLibre usando a imagem original `src/dorimon.webp` em resolução nativa.
 - Minigame de captura por pressão contínua sobre a hitbox, com barra de progresso, limite de tempo individual e suporte a mouse/toque.
 - Configuração do minigame por espécie, incluindo movimento estacionário, linear ou irregular.
-- Aquisições salvas em `digimongo_collection` no `localStorage`; os encontros de teste ainda são regenerados ao recarregar.
+- Aquisições salvas em `digimongo_collection` e estado individual dos spawns salvo em `localStorage`; IVs e ataques permanecem estáveis durante o ciclo.
 - Interface adaptada para celular e desktop.
 
 ## Créditos do mapa
 
 O mapa utiliza o estilo Positron do [OpenFreeMap](https://openfreemap.org/), com dados do OpenMapTiles e OpenStreetMap. Os créditos são exibidos no próprio mapa. O estilo é vetorial e permite ocultar as camadas de rótulos e ícones sem remover ruas, construções, parques ou cursos d'água.
 
-A posição GPS é lida uma única vez ao iniciar a sessão e serve apenas como ponto de partida. A movimentação posterior é inteiramente virtual e acontece pelo joystick. A posição e os tokens de teste são processados no navegador e não são enviados a um servidor nesta versão. Cada token fica fixo nas coordenadas geradas; novos lotes são criados ao explorar quando restam menos de quatro tokens dentro do raio atual de 50 m.
+A posição GPS é lida uma única vez ao iniciar a sessão e serve apenas como ponto de partida. A movimentação posterior é inteiramente virtual e acontece pelo joystick. Os spawns são carregados dos arquivos versionados em `public/data/spawns/`; o cliente resolve os ciclos e consulta somente a região próxima. Porto Alegre é a primeira região; gere os dados com `npm run import:spawns`. O importador usa apenas Node.js, salva progresso por tile em `.cache/` e pode retomar uma importação interrompida.
 
 ## Arquitetura do código
 

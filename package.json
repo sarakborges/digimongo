@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "import:pokestops": "node scripts/import-pokestops.mjs",
-    "import:pokestops:list": "node scripts/import-pokestops.mjs --list-regions"
+    "import:pokestops:list": "node scripts/import-pokestops.mjs --list-regions",
+    "import:spawns": "node scripts/import-spawns.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

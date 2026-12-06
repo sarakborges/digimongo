@@ -1,4 +1,12 @@
-node_modules
-dist
-build
-coverage
+# Generated geographic data
+public/data/pokestops.geojson
+
+# Legacy files already outside the spawn-system change and not yet Prettier-formatted
+docs/gameplay/digimon-collection.md
+scripts/import-pokestops.mjs
+src/Components/Main/Game/DigimonCollectionScreen/DigimonCollectionScreen.component.tsx
+src/Components/Main/Game/Game.component.tsx
+src/Components/Main/Game/PointOfInterestScreen/PointOfInterestScreen.component.tsx
+src/Components/Main/Game/PointOfInterestScreen/PointOfInterestScreen.style.css
+src/Helpers/Systems/Map/useGameMap.hook.ts
+src/Helpers/Systems/Profile/usePlayerProfile.hook.ts
