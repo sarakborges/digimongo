@@ -35,18 +35,14 @@
 }
 
 .button-secondary {
-  border: 1px solid color-mix(in srgb, var(--palette-cyan) 54%, transparent);
+  border: 0;
   color: var(--palette-white);
-  background-color: color-mix(in srgb, var(--palette-navy) 78%, transparent);
+  background-color: var(--palette-cyan);
   box-shadow: none;
 }
 
 .button-secondary:hover {
-  border-color: var(--palette-cyan);
-  background-color: color-mix(
-    in srgb,
-    var(--palette-blue) 24%,
-    var(--palette-navy)
-  );
-  box-shadow: 0 0 14px color-mix(in srgb, var(--palette-cyan) 14%, transparent);
+  border: 0;
+  background-color: var(--palette-cyan);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--palette-cyan) 24%, transparent);
 }
