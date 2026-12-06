@@ -25,7 +25,6 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   ]
     .filter(Boolean)
     .join(', ')
-  const category = point.categoryValue.replace(/[_-]+/g, ' ')
 
   return (
     <section
@@ -34,12 +33,20 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
         '{{NAME}}': point.name
       })}
     >
+      {point.imageUrl && (
+        <img
+          className="point-of-interest-screen-image"
+          src={point.imageUrl}
+          alt={point.name}
+          loading="lazy"
+        />
+      )}
+
       <header className="point-of-interest-screen-header">
         <p className="point-of-interest-screen-eyebrow">
           {getTexts('GAME_POI_CATEGORY_LABEL')}
         </p>
         <h1 className="point-of-interest-screen-title">{point.name}</h1>
-        <p className="point-of-interest-screen-category">{category}</p>
       </header>
 
       <div
