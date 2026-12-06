@@ -1,9 +1,10 @@
-import { useEffect, useState, type FC } from 'react'
+import { type FC, useEffect, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import type { PointOfInterest } from '../../../../Types'
-import { getTexts } from '../../../../Helpers/Language'
 import { FaArrowLeft } from 'react-icons/fa6'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './PointOfInterestScreen.style.css'
 
@@ -12,7 +13,7 @@ function formatCooldownRemaining(milliseconds: number): string {
   const minutes = Math.floor(totalSeconds / 60)
   const seconds = totalSeconds % 60
 
-  return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
+  return [String(minutes).padStart(2, '0'), String(seconds).padStart(2, '0')].join(':')
 }
 
 type PointOfInterestScreenProps = {
