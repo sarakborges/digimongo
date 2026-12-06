@@ -13,7 +13,10 @@ function formatCooldownRemaining(milliseconds: number): string {
   const minutes = Math.floor(totalSeconds / 60)
   const seconds = totalSeconds % 60
 
-  return [String(minutes).padStart(2, '0'), String(seconds).padStart(2, '0')].join(':')
+  return [
+    String(minutes).padStart(2, '0'),
+    String(seconds).padStart(2, '0')
+  ].join(':')
 }
 
 type PointOfInterestScreenProps = {
@@ -32,11 +35,18 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   const [now, setNow] = useState(() => Date.now())
   const [imageFailed, setImageFailed] = useState(false)
 
+  const cooldownRemainingMs = Math.max((point.cooldownUntil ?? 0) - now, 0)
+  const isCoolingDown = cooldownRemainingMs > 0
+
   useEffect(() => {
+    if (!isCoolingDown) {
+      return
+    }
+
     const interval = window.setInterval(() => setNow(Date.now()), 1000)
 
     return () => window.clearInterval(interval)
-  }, [])
+  }, [isCoolingDown])
 
   useEffect(() => {
     setImageFailed(false)
@@ -50,8 +60,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   ]
     .filter(Boolean)
     .join(', ')
-  const cooldownRemainingMs = Math.max((point.cooldownUntil ?? 0) - now, 0)
-  const isAvailable = point.available && cooldownRemainingMs === 0
+  const isAvailable = point.available && !isCoolingDown
   const remainingTime = formatCooldownRemaining(cooldownRemainingMs)
 
   return (
