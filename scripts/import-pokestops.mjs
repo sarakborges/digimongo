@@ -8,7 +8,7 @@ import {
   writeFile
 } from 'node:fs/promises'
 import { createWriteStream, createReadStream } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import { createInterface } from 'node:readline'
 import { Readable, Transform } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
@@ -257,9 +257,11 @@ async function downloadFile(url, destination) {
     }
 
     const startOffset = append ? currentSize : 0
-    const contentLength = Number(response.headers.get('content-length'))
+    const contentLengthHeader = response.headers.get('content-length')
+    const contentLength =
+      contentLengthHeader === null ? null : Number(contentLengthHeader)
     const contentRange = response.headers.get('content-range')
-    const rangeTotal = contentRange?.match(/\\/(\\d+)$/)?.[1]
+    const rangeTotal = contentRange?.match(/[/](\\d+)$/)?.[1]
     const totalBytes = rangeTotal
       ? Number(rangeTotal)
       : Number.isFinite(contentLength) && contentLength >= 0
@@ -270,6 +272,7 @@ async function downloadFile(url, destination) {
     let lastLogAt = 0
     const startedAt = Date.now()
     const source = Readable.fromWeb(response.body)
+    let inactivityTriggered = false
     const progress = new Transform({
       transform(chunk, encoding, callback) {
         downloadedBytes += chunk.length
@@ -282,9 +285,10 @@ async function downloadFile(url, destination) {
       const elapsedSeconds = Math.max((now - startedAt) / 1000, 1)
       const currentBytes = startOffset + downloadedBytes
 
-      if (now - lastChunkAt >= 60000) {
+      if (!inactivityTriggered && now - lastChunkAt >= 60000) {
+        inactivityTriggered = true
         process.stderr.write(
-          `\\nDownload sem novos dados há 60 segundos. Vou tentar retomar do ponto salvo.\\n`
+          `\nDownload sem novos dados há 60 segundos. Vou tentar retomar do ponto salvo.\n`
         )
         source.destroy(new Error('Download sem atividade por 60 segundos.'))
         return
@@ -302,7 +306,7 @@ async function downloadFile(url, destination) {
       const speed = formatBytes(downloadedBytes / elapsedSeconds)
 
       process.stdout.write(
-        `\\rBaixando ${destination.split(/[\\\\/]/).pop()}: ${formatBytes(
+        `\rBaixando ${basename(destination)}: ${formatBytes(
           currentBytes
         )}${totalLabel} — ${speed}/s`
       )
@@ -314,11 +318,11 @@ async function downloadFile(url, destination) {
         progress,
         createWriteStream(partialPath, { flags: append ? 'a' : 'w' })
       )
-      process.stdout.write('\\n')
+      process.stdout.write('\n')
       await rename(partialPath, destination)
       return
     } catch (error) {
-      process.stderr.write('\\n')
+      process.stderr.write('\n')
       if (attempt === 3) {
         throw new Error(
           `Falha ao baixar ${url} após 3 tentativas. Parcial preservado em ${partialPath}. Motivo: ${error.message}`
@@ -331,7 +335,7 @@ async function downloadFile(url, destination) {
       process.stderr.write(
         `Download interrompido (${error.message}). Retomando em 3s a partir de ${formatBytes(
           savedSize
-        )} (tentativa ${attempt + 1}/3).\\n`
+        )} (tentativa ${attempt + 1}/3).\n`
       )
       await sleep(3000)
     } finally {
