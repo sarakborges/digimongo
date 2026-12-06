@@ -233,7 +233,8 @@ async function main() {
     process.stdout.write(
       'Generate a deterministic gym dataset from the local POI GeoJSON.\n\n' +
         'npm run generate:gyms\n' +
-        'npm run generate:gyms -- --input public/data/pois.geojson --output public/data/gyms.geojson\n'
+        'npm run generate:gyms -- --input public/data/pois.geojson ' +
+        '--output public/data/gyms.geojson\n'
     )
     return
   }
