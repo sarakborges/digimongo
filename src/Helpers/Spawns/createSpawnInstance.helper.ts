@@ -93,27 +93,24 @@ export function createSpawnInstance({
   const modifierVersions = Object.fromEntries(
     applicableModifiers.map((modifier) => [modifier.id, modifier.version])
   )
-  const modifierSeed = applicableModifiers
-    .map((modifier) => `${modifier.id}@${modifier.version}`)
-    .join('|')
-  const contextSeed = [
-    context.habitatId ?? '',
-    context.period ?? '',
-    context.weatherId ?? '',
-    context.seasonId ?? '',
-    [...(context.eventIds ?? [])].sort().join(','),
-    context.nestSpeciesId ?? ''
-  ].join('|')
-  const seed = [
-    spawnPoint.id,
-    window.startsAt,
-    profile.id,
-    profile.version,
-    pool.id,
-    pool.version,
-    modifierSeed,
-    contextSeed
-  ].join(':')
+  const seed = JSON.stringify({
+    spawnPointId: spawnPoint.id,
+    cycleStartsAt: window.startsAt,
+    profile: [profile.id, profile.version],
+    pool: [pool.id, pool.version],
+    modifiers: applicableModifiers.map((modifier) => [
+      modifier.id,
+      modifier.version
+    ]),
+    context: [
+      context.habitatId ?? null,
+      context.period ?? null,
+      context.weatherId ?? null,
+      context.seasonId ?? null,
+      [...(context.eventIds ?? [])].sort(),
+      context.nestSpeciesId ?? null
+    ]
+  })
   const speciesId = resolveSpawnSpecies(
     pool,
     applicableModifiers,
@@ -126,7 +123,7 @@ export function createSpawnInstance({
   }
 
   return {
-    id: `${spawnPoint.id}:${window.startsAt}`,
+    id: `${encodeURIComponent(spawnPoint.id)}:${window.startsAt}`,
     spawnPointId: spawnPoint.id,
     speciesId,
     latitude: spawnPoint.latitude,
