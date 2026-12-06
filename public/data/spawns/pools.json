@@ -1,16 +1,44 @@
 [
   {
     "id": "wild-common",
-    "version": 2,
+    "version": 3,
     "entries": [
-      { "speciesId": "dorimon", "weight": 1 },
-      { "speciesId": "koromon", "weight": 1 },
-      { "speciesId": "tunomon", "weight": 1 },
-      { "speciesId": "pyocomon", "weight": 1 },
-      { "speciesId": "mochimon", "weight": 1 },
-      { "speciesId": "tanemon", "weight": 1 },
-      { "speciesId": "pukamon", "weight": 1 },
-      { "speciesId": "tokomon", "weight": 1 }
+      {
+        "speciesId": "dorimon",
+        "weight": 1
+      },
+      {
+        "speciesId": "koromon",
+        "weight": 1
+      },
+      {
+        "speciesId": "tunomon",
+        "weight": 1
+      },
+      {
+        "speciesId": "pyocomon",
+        "weight": 1
+      },
+      {
+        "speciesId": "mochimon",
+        "weight": 1
+      },
+      {
+        "speciesId": "tanemon",
+        "weight": 1
+      },
+      {
+        "speciesId": "pukamon",
+        "weight": 1
+      },
+      {
+        "speciesId": "tokomon",
+        "weight": 1
+      },
+      {
+        "speciesId": "nyaromon",
+        "weight": 1
+      }
     ]
   }
 ]
