@@ -1,11 +1,11 @@
 import type {
+  SpawnAreaFeatureCollection,
   SpawnContext,
   SpawnInstance,
   SpawnModifier,
   SpawnPoint,
   SpawnPool,
-  SpawnProfile,
-  SpawnAreaFeatureCollection
+  SpawnProfile
 } from '../../Types'
 import { getSpawnPointsInRadius } from './getSpawnPointsInRadius.helper'
 import { resolveSpawnInstances } from './resolveSpawnInstances.helper'
