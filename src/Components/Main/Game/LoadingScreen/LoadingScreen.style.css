@@ -134,6 +134,12 @@
   animation: loading-spin 0.9s linear infinite;
 }
 
+.loading-screen-checklist-item-pending
+  .loading-screen-checklist-indicator {
+  border-color: color-mix(in srgb, var(--palette-white) 24%, transparent);
+  animation: none;
+}
+
 .loading-screen-checklist-item-complete {
   border-color: color-mix(in srgb, var(--palette-yellow) 30%, transparent);
   background: color-mix(in srgb, var(--palette-yellow) 8%, transparent);
