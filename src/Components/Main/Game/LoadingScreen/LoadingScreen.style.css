@@ -77,18 +77,6 @@
   text-align: center;
 }
 
-.loading-screen-spinner {
-  display: block;
-  width: 34px;
-  height: 34px;
-  border: 3px solid color-mix(in srgb, var(--palette-white) 18%, transparent);
-  border-top-color: var(--palette-yellow);
-  border-radius: 50%;
-  animation: loading-spin 0.9s linear infinite;
-  transform-origin: center;
-  will-change: transform;
-}
-
 .loading-screen h1 {
   margin: 4px 0 0;
   font-size: 19px;
@@ -214,9 +202,5 @@
 
   .loading-screen::before {
     animation-duration: 1.5s;
-  }
-
-  .loading-screen-checklist-indicator {
-    animation: none;
   }
 }
