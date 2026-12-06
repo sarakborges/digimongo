@@ -13,6 +13,8 @@ const BOUNDS = {
 const TILE_ROWS = 5
 const TILE_COLUMNS = 5
 const REQUEST_DELAY_MS = 1200
+const MAX_REQUEST_ATTEMPTS = 7
+const MAX_BACKOFF_MS = 120_000
 const OUTPUT_PATH = resolve('public/data/pokestops.geojson')
 const CATEGORY_KEYS = [
   'amenity',
@@ -46,12 +48,12 @@ area(${AREA_ID})->.city;
 nwr["name"][~"^(${categoryPattern})$"~"."](area.city)(${south},${west},${north},${east});
 out center tags;`
 
-  for (let attempt = 1; attempt <= 4; attempt += 1) {
+  for (let attempt = 1; attempt <= MAX_REQUEST_ATTEMPTS; attempt += 1) {
     try {
       const response = await fetch(OVERPASS_URL, {
         method: 'POST',
         headers: {
-          'Accept': 'application/json',
+          Accept: 'application/json',
           'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
           'User-Agent':
             'Digimongo-POI-Importer/1.0 (+https://github.com/sarakborges/digimongo)'
@@ -65,6 +67,7 @@ out center tags;`
           `Overpass returned HTTP ${response.status}${details ? `: ${details}` : ''}`
         )
         error.status = response.status
+        error.retryAfter = response.headers.get('retry-after')
         throw error
       }
 
@@ -74,21 +77,30 @@ out center tags;`
         timestamp: result.osm3s?.timestamp_osm_base ?? null
       }
     } catch (error) {
-      if (attempt === 4 || error.status === 406) {
-        if (error.status === 406) {
-          error.message +=
-            '\nOverpass recusou a identificação do cliente. O script já envia um User-Agent próprio; não continue repetindo a execução. Aguarde ou solicite orientação aos operadores do servidor.'
-        }
-
+      if (error.status === 406) {
+        error.message +=
+          '\nOverpass recusou a identificação do cliente. O script já envia um User-Agent próprio; não continue repetindo a execução.'
         throw error
       }
 
-      if (error.status === 429) {
-        process.stderr.write('Overpass limitou as requisições. Aguardando 30 segundos...\n')
-        await sleep(30_000)
-      } else {
-        await sleep(REQUEST_DELAY_MS * attempt * 2)
+      const retryableStatus = [429, 502, 503, 504].includes(error.status)
+      const hasAttemptsLeft = attempt < MAX_REQUEST_ATTEMPTS
+
+      if (!hasAttemptsLeft || (error.status && !retryableStatus)) {
+        throw error
       }
+
+      const retryAfterSeconds = Number(error.retryAfter)
+      const retryAfterMs = Number.isFinite(retryAfterSeconds)
+        ? retryAfterSeconds * 1000
+        : 0
+      const backoffMs = Math.min(5_000 * 2 ** (attempt - 1), MAX_BACKOFF_MS)
+      const waitMs = Math.max(backoffMs, retryAfterMs)
+
+      process.stderr.write(
+        `Overpass respondeu ${error.status ?? 'com erro de rede'}. Tentativa ${attempt}/${MAX_REQUEST_ATTEMPTS}; nova tentativa em ${Math.ceil(waitMs / 1000)}s...\\n`
+      )
+      await sleep(waitMs)
     }
   }
 
