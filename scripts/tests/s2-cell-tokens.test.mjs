@@ -1,9 +1,7 @@
+import { S2_LEVELS, getS2CellTokens } from '../lib/get-s2-cell-tokens.mjs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-
 import { S2CellId } from 'nodes2ts'
-
-import { getS2CellTokens, S2_LEVELS } from '../lib/get-s2-cell-tokens.mjs'
 
 test('resolves known coordinates to their S2 L17 and L14 cells', () => {
   const cells = getS2CellTokens(-89.00046010687345, -179.03095339620606)

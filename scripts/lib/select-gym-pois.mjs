@@ -33,8 +33,9 @@ function compareByStableHash(seed, first, second) {
 }
 
 function getGymCount(poiCount) {
-  return GYM_THRESHOLDS.find(({ minimumPois }) => poiCount >= minimumPois)
-    ?.gyms ?? 0
+  return (
+    GYM_THRESHOLDS.find(({ minimumPois }) => poiCount >= minimumPois)?.gyms ?? 0
+  )
 }
 
 export function selectGymPois(pois) {

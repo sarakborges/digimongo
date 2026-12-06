@@ -17,11 +17,11 @@ O Pokémon GO não distribui ginásios por uma distância fixa entre eles e não
 A conversão usa os seguintes limites observados:
 
 | POIs ativos distintos na célula L14 | Ginásios na célula |
-| ---: | ---: |
-| 0–1 | 0 |
-| 2–5 | 1 |
-| 6–19 | 2 |
-| 20 ou mais | 3 (limite máximo) |
+| ----------------------------------: | -----------------: |
+|                                 0–1 |                  0 |
+|                                 2–5 |                  1 |
+|                                6–19 |                  2 |
+|                          20 ou mais |  3 (limite máximo) |
 
 Os limites são cumulativos: o segundo ginásio aparece ao alcançar 6 POIs ativos; o terceiro, ao alcançar 20. O ginásio ocupa a localização de um POI existente. A célula L14 define a cota, não a coordenada final do ginásio.
 
@@ -113,22 +113,22 @@ A seleção não favorece categorias, imagens ou nomes. O dataset atual não ofe
 Na geração de 6 de dezembro de 2026, o arquivo de POIs versionado continha
 5.728 POIs válidos. A distribuição produziu:
 
-| Métrica | Resultado |
-| --- | ---: |
-| POIs de entrada | 5.728 |
-| Células L17 elegíveis | 3.772 |
-| Células L14 com POIs elegíveis | 770 |
-| Células L14 com ginásios | 511 |
-| Ginásios gerados | 753 |
+| Métrica                        | Resultado |
+| ------------------------------ | --------: |
+| POIs de entrada                |     5.728 |
+| Células L17 elegíveis          |     3.772 |
+| Células L14 com POIs elegíveis |       770 |
+| Células L14 com ginásios       |       511 |
+| Ginásios gerados               |       753 |
 
 Faixas das células L14:
 
 | POIs elegíveis | Células | Ginásios por célula |
-| ---: | ---: | ---: |
-| 1 | 259 | 0 |
-| 2–5 | 294 | 1 |
-| 6–19 | 192 | 2 |
-| 20+ | 25 | 3 |
+| -------------: | ------: | ------------------: |
+|              1 |     259 |                   0 |
+|            2–5 |     294 |                   1 |
+|           6–19 |     192 |                   2 |
+|            20+ |      25 |                   3 |
 
 **Limitação da origem:** os metadados do arquivo `pois.geojson` registram que a
 consulta da categoria `amenity` atingiu o limite de 2.000 resultados do provedor
