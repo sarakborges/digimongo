@@ -131,7 +131,7 @@ async function requestJson(url, options, label) {
               body
             )
           const isCapacityResponse =
-            /502\\s+bad gateway|503\\s+service unavailable|504\\s+gateway timeout|proxy error|currently at capacity|all query workers are busy|request queue is full|server is probably too busy|gateway timeout|query timed out|run out of memory/i.test(
+            /502\s+bad gateway|503\s+service unavailable|504\s+gateway timeout|proxy error|currently at capacity|all query workers are busy|request queue is full|server is probably too busy|gateway timeout|query timed out|run out of memory/i.test(
               body
             )
           const isQueryError =
