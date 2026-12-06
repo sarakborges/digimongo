@@ -183,7 +183,7 @@ O primeiro conjunto geográfico será Porto Alegre, limitado pela relação muni
 
 O espaçamento base varia por classe de via: aproximadamente 55–70 m em caminhos e áreas pedonais, 85–150 m em vias locais e 180–300 m em vias de maior hierarquia. A amostragem é ajustada por habitat e os pontos finais passam por deduplicação com distância mínima de 35 m. Polígonos fechados de uso do solo e áreas naturais são exportados para `habitats.geojson`; áreas de água são usadas para evitar spawns dentro delas. Relações complexas de habitat que não estejam representadas como ways fechadas ainda não são incorporadas nesta primeira versão.
 
-O perfil `wild-default` configura ciclos de 60 minutos com encontros disponíveis por 30 minutos; o pool `wild-common` contém nove espécies In-Training: Dorimon, Koromon, Tunomon, Pyocomon, Mochimon, Tanemon, Pukamon, Tokomon e Nyaromon. O script usa somente Node.js e `fetch` nativo, grava cache por tile em `.cache/spawns-import/porto-alegre/` e permite retomar a importação sem baixar novamente as áreas concluídas.
+O perfil `wild-default` configura ciclos de 60 minutos com encontros disponíveis por 30 minutos; o pool `wild-common` contém as 21 espécies In-Training, com pesos relativos em três faixas documentadas em [digimon-catalog.md](digimon-catalog.md). O script usa somente Node.js e `fetch` nativo, grava cache por tile em `.cache/spawns-import/porto-alegre/` e permite retomar a importação sem baixar novamente as áreas concluídas.
 
 A atualização dos dados será feita por novos arquivos/commits e uma nova versão publicada do jogo. O manifesto e as versões de perfis, pools e modificadores deverão ser atualizados quando mudanças afetarem a geração determinística.
 
@@ -340,7 +340,7 @@ O carregador já lê os JSON/GeoJSON locais e valida o manifesto, os pontos e as
 - A cobertura inicial é municipal (relação OSM 242397). Outras cidades/regiões ainda precisam ser adicionadas ao importador e ao manifesto.
 - A primeira versão usa ways OSM para vias/caminhos e polígonos ambientais fechados; relações complexas de habitats ainda não são convertidas.
 - Os POIs continuam independentes e não são copiados para a base de spawns.
-- O catálogo atual contém nove Digimon In-Training: Dorimon, Koromon, Tunomon, Pyocomon, Mochimon, Tanemon, Pukamon, Tokomon e Nyaromon; o pool natural usa pesos iguais.
+- O catálogo atual contém 21 Digimon In-Training; o pool natural usa pesos relativos definidos em `docs/gameplay/digimon-catalog.md`. O pool de migração de nests ainda precisa ser sincronizado na integração da branch de catálogo.
 - Habitats e nests são carregados, mas a detecção de polígonos e seus modificadores ainda não estão conectados à resolução.
 - A consulta regional percorre todos os pontos carregados; ainda não existe indexação espacial por células.
 - Clima, período do dia, temporadas e eventos ainda não são calculados automaticamente.

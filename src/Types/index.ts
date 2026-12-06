@@ -16,7 +16,6 @@ export type {
   DigimonSpecies,
   DigimonStage
 } from './DigimonEncounter.type'
-export type { DigimonDescriptionKey } from './DigimonDescriptionKey.type'
 export type {
   DigimonCollectionSort,
   DigimonCollectionSortDirection,
