@@ -237,7 +237,9 @@ export function useGameMap({
     updateCameraPadding()
 
     let mapDisposed = false
-    let pointsOfInterestSourceListener: (() => void) | null = null
+    let pointsOfInterestSourceListener:
+      | ((event: { sourceId?: string }) => void)
+      | null = null
     let rangeAnimationFrame = 0
 
     const resizeObserver =
@@ -347,8 +349,12 @@ export function useGameMap({
         promoteId: 'id'
       })
 
-      pointsOfInterestSourceListener = () => {
-        if (mapDisposed || !map.isSourceLoaded('pokestops')) {
+      pointsOfInterestSourceListener = (event) => {
+        if (
+          mapDisposed ||
+          event.sourceId !== 'pokestops' ||
+          !map.isSourceLoaded('pokestops')
+        ) {
           return
         }
 
@@ -357,7 +363,6 @@ export function useGameMap({
         pointsOfInterestSourceListener = null
       }
       map.on('sourcedata', pointsOfInterestSourceListener)
-      pointsOfInterestSourceListener()
 
       const pokestopAvailable: ExpressionSpecification = [
         'boolean',
