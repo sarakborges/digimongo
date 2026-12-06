@@ -2,16 +2,16 @@
 
 O nome de referência é sempre o nome japonês romanizado usado pelo Digimon Reference Book. O campo `name` é o nome de referência exibido no jogo; `japaneseName` preserva a escrita em kana. Não usar nomes localizados de dublagens como IDs ou nomes canônicos.
 
-| ID | Nome de referência | Japonês | Estágio | Field |
-| --- | --- | --- | --- | --- |
-| `dorimon` | Dorimon | ドリモン | In-Training | Nature Spirits |
-| `koromon` | Koromon | コロモン | In-Training | Virus Busters |
-| `tunomon` | Tunomon | ツノモン | In-Training | — |
-| `pyocomon` | Pyocomon | ピョコモン | In-Training | Wind Guardians |
-| `mochimon` | Mochimon | モチモン | In-Training | Nature Spirits |
-| `tanemon` | Tanemon | タネモン | In-Training | — |
-| `pukamon` | Pukamon | プカモン | In-Training | Deep Savers |
-| `tokomon` | Tokomon | トコモン | In-Training | Virus Busters |
+| ID         | Nome de referência | Japonês    | Estágio     | Field          |
+| ---------- | ------------------ | ---------- | ----------- | -------------- |
+| `dorimon`  | Dorimon            | ドリモン   | In-Training | Nature Spirits |
+| `koromon`  | Koromon            | コロモン   | In-Training | Virus Busters  |
+| `tunomon`  | Tunomon            | ツノモン   | In-Training | —              |
+| `pyocomon` | Pyocomon           | ピョコモン | In-Training | Wind Guardians |
+| `mochimon` | Mochimon           | モチモン   | In-Training | Nature Spirits |
+| `tanemon`  | Tanemon            | タネモン   | In-Training | —              |
+| `pukamon`  | Pukamon            | プカモン   | In-Training | Deep Savers    |
+| `tokomon`  | Tokomon            | トコモン   | In-Training | Virus Busters  |
 
 Os nomes de referência japoneses não são substituídos por variantes localizadas: por exemplo, Tunomon (não Tsunomon), Pyocomon (não Yokomon), Mochimon (não Motimon) e Pukamon (não Bukamon).
 
