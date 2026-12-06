@@ -1,0 +1,13 @@
+import type { SpawnSource } from './SpawnSource.type'
+
+export type SpawnInstance = {
+  id: string
+  spawnPointId: string
+  speciesId: string
+  latitude: number
+  longitude: number
+  spawnedAt: number
+  expiresAt: number
+  source: SpawnSource
+  profileVersion: number
+}
