@@ -123,7 +123,7 @@
 }
 
 .digimon-collection-screen-search input:focus {
-  caret-color: var(--palette-blue);
+  caret-color: var(--palette-cyan);
 }
 
 .digimon-collection-screen-search input::-webkit-search-cancel-button {
@@ -135,17 +135,17 @@
 }
 
 .digimon-collection-screen-search:focus-within {
-  color: var(--palette-blue);
+  color: var(--palette-cyan);
   background-color: color-mix(in srgb, var(--palette-navy) 92%, transparent);
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--palette-blue) 28%, transparent),
-    0 0 16px color-mix(in srgb, var(--palette-blue) 14%, transparent),
+    0 0 0 2px color-mix(in srgb, var(--palette-cyan) 28%, transparent),
+    0 0 16px color-mix(in srgb, var(--palette-cyan) 14%, transparent),
     0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
     inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
 }
 
 .digimon-collection-screen-search:focus-within > svg {
-  color: var(--palette-blue);
+  color: var(--palette-cyan);
 }
 
 .digimon-collection-screen-search-clear {

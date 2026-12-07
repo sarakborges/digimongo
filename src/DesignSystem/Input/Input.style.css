@@ -19,7 +19,7 @@
   border-radius: 10px;
   outline: none;
   color: var(--palette-white);
-  caret-color: var(--palette-blue);
+  caret-color: var(--palette-cyan);
   background: color-mix(in srgb, var(--palette-navy) 82%, transparent);
   box-shadow:
     0 4px 12px color-mix(in srgb, var(--palette-navy) 22%, transparent),
