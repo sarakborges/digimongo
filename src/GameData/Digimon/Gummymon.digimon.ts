@@ -8,6 +8,7 @@ export const GUMMYMON_SPECIES = createInTrainingSpecies({
   description:
     'An energetic, cheerful Digimon with a soft, unstable body and hardened horn tips. It intimidates opponents with headbutts and can spit adhesive bubbles.',
   referenceUrl: 'https://wikimon.net/Gummymon',
+  image: '/digimons/gummymon.png',
   attacks: [
     {
       id: 'san-no-awa',

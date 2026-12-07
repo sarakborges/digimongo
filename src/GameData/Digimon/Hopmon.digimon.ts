@@ -8,6 +8,7 @@ export const HOPMON_SPECIES = createInTrainingSpecies({
   description:
     'A Baby Dragon Digimon covered in tiny scales that make it sturdier than it looks. It has overcome its timidity and developed a strong sense of justice even while young.',
   referenceUrl: 'https://wikimon.net/Hopmon',
+  image: '/digimons/hopmon.png',
   attacks: [
     {
       id: 'tackle',

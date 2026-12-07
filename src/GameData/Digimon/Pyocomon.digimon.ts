@@ -8,6 +8,7 @@ export const PYOCOMON_SPECIES = createInTrainingSpecies({
   description:
     'A bulb-like Digimon with a large flower on its head. It travels with root-like tentacles, can float short distances, and is curious and lively, often living in flocks.',
   referenceUrl: 'https://wikimon.net/Pyocomon',
+  image: '/digimons/pyocomon.png',
   attacks: [
     {
       id: 'awa',

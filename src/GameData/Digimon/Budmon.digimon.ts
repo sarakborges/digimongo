@@ -8,6 +8,7 @@ export const BUDMON_SPECIES = createInTrainingSpecies({
   description:
     'A Plant Digimon shaped like a flower bud, born from data of poisonous plants. It floats on a leaf and is peaceful unless provoked, when it can launch painful poisonous thorns.',
   referenceUrl: 'https://wikimon.net/Budmon',
+  image: '/digimons/budmon.png',
   attacks: [
     {
       id: 'san-no-awa',

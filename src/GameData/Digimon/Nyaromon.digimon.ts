@@ -8,6 +8,7 @@ export const NYAROMON_SPECIES = createInTrainingSpecies({
   description:
     'A cat-like Digimon that is curious, capricious, and sometimes lonely. Its tail attack has never been known to make an opponent flinch.',
   referenceUrl: 'https://wikimon.net/Nyaromon',
+  image: '/digimons/nyaromon.png',
   attacks: [
     {
       id: 'awa',

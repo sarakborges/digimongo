@@ -8,6 +8,7 @@ export const KOROMON_SPECIES = createInTrainingSpecies({
   description:
     'A tiny Digimon that has shed its fuzz and grown larger. It moves actively but is still unable to fight, using bubbles from its mouth to intimidate threats.',
   referenceUrl: 'https://wikimon.net/Koromon',
+  image: '/digimons/koromon.png',
   attacks: [
     {
       id: 'awa',

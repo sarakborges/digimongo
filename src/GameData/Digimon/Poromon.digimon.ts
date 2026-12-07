@@ -8,6 +8,7 @@ export const POROMON_SPECIES = createInTrainingSpecies({
   description:
     'A small bird Digimon that can fly at low altitude. Its wings are unusual for a Baby Digimon, and its tidy nature makes it carefully maintain the feather ornament on its head.',
   referenceUrl: 'https://wikimon.net/Poromon',
+  image: '/digimons/poromon.png',
   attacks: [
     {
       id: 'awa',
