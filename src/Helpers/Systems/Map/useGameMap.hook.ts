@@ -244,8 +244,10 @@ export function useGameMap({
     })
 
     mapRef.current = map
+    map.touchZoomRotate.disableRotation()
 
     const canvas = map.getCanvas()
+    canvas.style.touchAction = 'none'
     let pointerStart: {
       id: number
       x: number
@@ -271,6 +273,10 @@ export function useGameMap({
         lastX: event.clientX
       }
       isHorizontalRotation = false
+
+      if (canvas.setPointerCapture) {
+        canvas.setPointerCapture(event.pointerId)
+      }
     }
 
     const handlePointerMove = (event: PointerEvent) => {
@@ -302,6 +308,10 @@ export function useGameMap({
       }
 
       pointerStart = null
+
+      if (canvas.hasPointerCapture?.(event.pointerId)) {
+        canvas.releasePointerCapture(event.pointerId)
+      }
 
       if (clickSuppressionTimeout !== null) {
         clearTimeout(clickSuppressionTimeout)
