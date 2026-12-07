@@ -20,7 +20,6 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({ point, onClose }) => {
     setImageFailed(false)
   }, [point.id, point.imageUrl])
 
-
   return (
     <section
       className="dungeon-screen"
@@ -44,7 +43,6 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({ point, onClose }) => {
         </p>
         <h1 className="dungeon-screen-title">{point.name}</h1>
       </header>
-
 
       <Button
         type="button"
