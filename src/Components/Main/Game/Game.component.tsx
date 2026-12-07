@@ -14,8 +14,7 @@ import {
 } from '../../../Constants/Progression.constants'
 import {
   PLAYER_XP_NO_ERRORS_BONUS,
-  PLAYER_XP_PER_CAPTURE,
-  PLAYER_XP_PER_POINT_OF_INTEREST
+  PLAYER_XP_PER_CAPTURE
 } from '../../../Constants/PlayerProgression.constants'
 
 import { getDigimonTrainingCost } from '../../../Helpers/Digimon'
