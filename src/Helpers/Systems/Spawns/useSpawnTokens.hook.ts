@@ -326,8 +326,7 @@ export function useSpawnTokens({
       const previousSignature = displayedTokenSignatureRef.current
       displayedTokenSignatureRef.current = tokenSignature
       const tokenSource = map.getSource('spawn-tokens') as
-        | GeoJSONSource
-        | undefined
+        GeoJSONSource | undefined
 
       if (!tokenSource) {
         return
@@ -372,8 +371,7 @@ export function useSpawnTokens({
         }
 
         const currentSource = map.getSource('spawn-tokens') as
-          | GeoJSONSource
-          | undefined
+          GeoJSONSource | undefined
         currentSource?.setData(createPointCollection(tokensRef.current))
 
         window.requestAnimationFrame(() => {
