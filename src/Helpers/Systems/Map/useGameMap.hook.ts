@@ -291,7 +291,7 @@ export function useGameMap({
         suppressNextTokenClick = true
       }
 
-      map.setBearing(map.getBearing() + deltaX * 0.5)
+      map.setBearing(map.getBearing() - deltaX * 0.5)
       pointerStart.lastX = event.clientX
       event.preventDefault()
     }
