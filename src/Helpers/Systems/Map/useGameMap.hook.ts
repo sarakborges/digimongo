@@ -783,12 +783,6 @@ export function useGameMap({
             'icon-padding': 0,
             'icon-rotation-alignment': 'viewport',
             'icon-pitch-alignment': 'viewport'
-          },
-          paint: {
-            'icon-opacity': 1,
-            'icon-opacity-transition': {
-              duration: 200
-            }
           }
         })
       }
@@ -1013,6 +1007,12 @@ export function useGameMap({
             'icon-padding': 0,
             'icon-rotation-alignment': 'viewport',
             'icon-pitch-alignment': 'viewport'
+          },
+          paint: {
+            'icon-opacity': 1,
+            'icon-opacity-transition': {
+              duration: 200
+            }
           }
         })
 
