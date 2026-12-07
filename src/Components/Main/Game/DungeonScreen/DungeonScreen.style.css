@@ -89,35 +89,6 @@
     0 0 28px color-mix(in srgb, var(--palette-lilac) 24%, transparent);
 }
 
-.dungeon-screen-details {
-  display: grid;
-  width: 100%;
-  margin: 8px 0 0;
-}
-
-.dungeon-screen-detail {
-  display: grid;
-  gap: 8px;
-  padding: 16px 0;
-  border-top: 1px solid
-    color-mix(in srgb, var(--palette-white) 16%, transparent);
-}
-
-.dungeon-screen-detail dt {
-  color: var(--palette-lilac);
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 0.14em;
-}
-
-.dungeon-screen-detail dd {
-  margin: 0;
-  color: var(--palette-white);
-  font-size: 13px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
 @keyframes dungeon-screen-enter {
   from {
     opacity: 0;

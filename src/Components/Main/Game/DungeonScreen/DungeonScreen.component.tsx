@@ -20,14 +20,6 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({ point, onClose }) => {
     setImageFailed(false)
   }, [point.id, point.imageUrl])
 
-  const address = [
-    point.tags['addr:street'],
-    point.tags['addr:housenumber'],
-    point.tags['addr:suburb'] ?? point.tags['addr:district'],
-    point.tags['addr:city']
-  ]
-    .filter(Boolean)
-    .join(', ')
 
   return (
     <section
@@ -53,14 +45,6 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({ point, onClose }) => {
         <h1 className="dungeon-screen-title">{point.name}</h1>
       </header>
 
-      {address && (
-        <dl className="dungeon-screen-details">
-          <div className="dungeon-screen-detail">
-            <dt>{getTexts('GAME_POI_ADDRESS_LABEL')}</dt>
-            <dd>{address}</dd>
-          </div>
-        </dl>
-      )}
 
       <Button
         type="button"
