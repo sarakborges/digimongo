@@ -254,7 +254,7 @@ export function useGameMap({
       y: number
       lastX: number
     } | null = null
-    let isHorizontalRotation = false
+    let isDragging = false
     let suppressNextTokenClick = false
     let clickSuppressionTimeout: ReturnType<typeof setTimeout> | null = null
 
@@ -272,7 +272,7 @@ export function useGameMap({
         y: event.clientY,
         lastX: event.clientX
       }
-      isHorizontalRotation = false
+      isDragging = false
 
       if (canvas.setPointerCapture) {
         canvas.setPointerCapture(event.pointerId)
@@ -288,16 +288,16 @@ export function useGameMap({
       const totalX = event.clientX - pointerStart.x
       const totalY = event.clientY - pointerStart.y
 
-      if (!isHorizontalRotation) {
-        if (Math.abs(totalX) < 6 || Math.abs(totalX) <= Math.abs(totalY)) {
+      if (!isDragging) {
+        if (Math.hypot(totalX, totalY) < 6) {
           return
         }
 
-        isHorizontalRotation = true
+        isDragging = true
         suppressNextTokenClick = true
       }
 
-      map.setBearing(map.getBearing() - deltaX * 0.5)
+      map.setBearing(map.getBearing() + deltaX * 0.5)
       pointerStart.lastX = event.clientX
       event.preventDefault()
     }
