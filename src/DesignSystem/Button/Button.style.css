@@ -44,5 +44,6 @@
 .button-secondary:hover {
   border: 0;
   background-color: var(--palette-yellow);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--palette-yellow) 24%, transparent);
+  box-shadow: 0 0 14px
+    color-mix(in srgb, var(--palette-yellow) 24%, transparent);
 }
