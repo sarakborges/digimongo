@@ -229,24 +229,6 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       </div>
 
       <div className="capture-screen-status">
-        <p className="capture-screen-progress-title">
-          {getTexts('GAME_CAPTURE_PROGRESS_TITLE')}
-        </p>
-
-        <div
-          className="capture-screen-progress"
-          role="progressbar"
-          aria-label={getTexts('GAME_CAPTURE_PROGRESS_LABEL')}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(progress)}
-        >
-          <div
-            className="capture-screen-progress-value"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-
         <p className="capture-screen-instruction">
           <span>{getTexts('GAME_CAPTURE_INSTRUCTION_PRIMARY')}</span>
           <span>{getTexts('GAME_CAPTURE_INSTRUCTION_SECONDARY')}</span>
