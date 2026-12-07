@@ -1,6 +1,6 @@
 import { type FC, type ImgHTMLAttributes, useEffect, useState } from 'react'
 
-const FALLBACK_ARTWORK = '/digimons/fallback.svg'
+import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
 
 type DigimonArtworkProps = Pick<
   ImgHTMLAttributes<HTMLImageElement>,
@@ -22,7 +22,7 @@ export const DigimonArtwork: FC<DigimonArtworkProps> = ({
   return (
     <img
       {...imageProps}
-      src={useFallback || !src ? FALLBACK_ARTWORK : src}
+      src={useFallback || !src ? DIGIMON_FALLBACK_ARTWORK : src}
       onError={() => setUseFallback(true)}
     />
   )
