@@ -40,47 +40,15 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
       onTransitionEnd={handleTransitionEnd}
     >
       <div className="loading-screen-content">
+        {!error && (
+          <span className="loading-screen-spinner" aria-hidden="true" />
+        )}
         <h1>
           {error
             ? getTexts('GAME_LOCATION_UNAVAILABLE_TITLE')
             : getTexts('GAME_LOADING_TITLE')}
         </h1>
         <p>{error || getTexts('GAME_LOADING_DESCRIPTION')}</p>
-        <ul
-          className="loading-screen-checklist"
-          aria-label={getTexts('GAME_LOADING_CHECKLIST_LABEL')}
-        >
-          <li
-            className={`loading-screen-checklist-item ${
-              locationReady
-                ? 'loading-screen-checklist-item-complete'
-                : error
-                  ? 'loading-screen-checklist-item-failed'
-                  : ''
-            }`}
-          >
-            <span
-              className="loading-screen-checklist-indicator"
-              aria-hidden="true"
-            />
-            <span>{getTexts('GAME_LOADING_LOCATION_STEP')}</span>
-          </li>
-          <li
-            className={`loading-screen-checklist-item ${
-              pointsOfInterestReady
-                ? 'loading-screen-checklist-item-complete'
-                : error
-                  ? 'loading-screen-checklist-item-pending'
-                  : ''
-            }`}
-          >
-            <span
-              className="loading-screen-checklist-indicator"
-              aria-hidden="true"
-            />
-            <span>{getTexts('GAME_LOADING_POIS_STEP')}</span>
-          </li>
-        </ul>
         {error && (
           <Button type="button" onClick={onRetry}>
             {getTexts('GAME_LOCATION_TRY_AGAIN')}
