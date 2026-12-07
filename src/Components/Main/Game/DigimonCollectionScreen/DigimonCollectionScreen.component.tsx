@@ -317,72 +317,62 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         {sortMenuOpen && (
           <div
             className="digimon-collection-screen-sort-menu"
-            id="digimon-collection-sort-menu"
-            role="menu"
-            aria-label={getTexts('GAME_COLLECTION_SORT_MENU_LABEL')}
+            onClick={() => setSortMenuOpen(false)}
           >
-            <button
-              type="button"
-              role="menuitemradio"
-              aria-checked={sortMethod === 'recent'}
-              className="digimon-collection-screen-sort-option"
-              onClick={() => handleSortMethodChange('recent')}
+            <div
+              className="digimon-collection-screen-sort-menu-list"
+              id="digimon-collection-sort-menu"
+              role="menu"
+              aria-label={getTexts('GAME_COLLECTION_SORT_MENU_LABEL')}
             >
-              <span className="digimon-collection-screen-sort-option-icon">
+              <button
+                type="button"
+                role="menuitemradio"
+                aria-checked={sortMethod === 'recent'}
+                className="digimon-collection-screen-sort-option"
+                onClick={() => handleSortMethodChange('recent')}
+              >
+                <span>{getTexts('GAME_COLLECTION_SORT_RECENT')}</span>
                 <FaClock aria-hidden="true" />
-              </span>
-              <span>{getTexts('GAME_COLLECTION_SORT_RECENT')}</span>
-              {sortMethod === 'recent' && (
-                <span
-                  className="digimon-collection-screen-sort-selected"
-                  aria-label={sortDirectionLabel}
-                >
-                  {sortDirection === 'ascending' ? '↑' : '↓'}
-                </span>
-              )}
-            </button>
+                {sortMethod === 'recent' && (
+                  <span className="digimon-collection-screen-sort-selected" aria-label={sortDirectionLabel}>
+                    {sortDirection === 'ascending' ? '↑' : '↓'}
+                  </span>
+                )}
+              </button>
 
-            <button
-              type="button"
-              role="menuitemradio"
-              aria-checked={sortMethod === 'name'}
-              className="digimon-collection-screen-sort-option"
-              onClick={() => handleSortMethodChange('name')}
-            >
-              <span className="digimon-collection-screen-sort-option-icon">
+              <button
+                type="button"
+                role="menuitemradio"
+                aria-checked={sortMethod === 'name'}
+                className="digimon-collection-screen-sort-option"
+                onClick={() => handleSortMethodChange('name')}
+              >
+                <span>{getTexts('GAME_COLLECTION_SORT_NAME')}</span>
                 <FaArrowDownAZ aria-hidden="true" />
-              </span>
-              <span>{getTexts('GAME_COLLECTION_SORT_NAME')}</span>
-              {sortMethod === 'name' && (
-                <span
-                  className="digimon-collection-screen-sort-selected"
-                  aria-label={sortDirectionLabel}
-                >
-                  {sortDirection === 'ascending' ? '↑' : '↓'}
-                </span>
-              )}
-            </button>
+                {sortMethod === 'name' && (
+                  <span className="digimon-collection-screen-sort-selected" aria-label={sortDirectionLabel}>
+                    {sortDirection === 'ascending' ? '↑' : '↓'}
+                  </span>
+                )}
+              </button>
 
-            <button
-              type="button"
-              role="menuitemradio"
-              aria-checked={sortMethod === 'cp'}
-              className="digimon-collection-screen-sort-option"
-              onClick={() => handleSortMethodChange('cp')}
-            >
-              <span className="digimon-collection-screen-sort-option-icon">
+              <button
+                type="button"
+                role="menuitemradio"
+                aria-checked={sortMethod === 'cp'}
+                className="digimon-collection-screen-sort-option"
+                onClick={() => handleSortMethodChange('cp')}
+              >
+                <span>{getTexts('GAME_COLLECTION_SORT_CP')}</span>
                 <FaBolt aria-hidden="true" />
-              </span>
-              <span>{getTexts('GAME_COLLECTION_SORT_CP')}</span>
-              {sortMethod === 'cp' && (
-                <span
-                  className="digimon-collection-screen-sort-selected"
-                  aria-label={sortDirectionLabel}
-                >
-                  {sortDirection === 'ascending' ? '↑' : '↓'}
-                </span>
-              )}
-            </button>
+                {sortMethod === 'cp' && (
+                  <span className="digimon-collection-screen-sort-selected" aria-label={sortDirectionLabel}>
+                    {sortDirection === 'ascending' ? '↑' : '↓'}
+                  </span>
+                )}
+              </button>
+            </div>
           </div>
         )}
 
