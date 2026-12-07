@@ -115,6 +115,7 @@ type UseGameMapProps = {
   tokensRef: MutableRefObject<DigimonEncounter[]>
   onEncounterSelect: (encounter: DigimonEncounter) => void
   onPointOfInterestSelect: (point: PointOfInterest) => void
+  onDungeonSelect: (dungeon: PointOfInterest) => void
 }
 
 export function useGameMap({
@@ -122,12 +123,14 @@ export function useGameMap({
   positionRef,
   tokensRef,
   onEncounterSelect,
-  onPointOfInterestSelect
+  onPointOfInterestSelect,
+  onDungeonSelect
 }: UseGameMapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const onEncounterSelectRef = useRef(onEncounterSelect)
   const onPointOfInterestSelectRef = useRef(onPointOfInterestSelect)
+  const onDungeonSelectRef = useRef(onDungeonSelect)
   const [mapReady, setMapReady] = useState(false)
   const [pointsOfInterestReady, setPointsOfInterestReady] = useState(false)
   const hasInitialPosition = playerPosition !== null
@@ -139,6 +142,10 @@ export function useGameMap({
   useEffect(() => {
     onPointOfInterestSelectRef.current = onPointOfInterestSelect
   }, [onPointOfInterestSelect])
+
+  useEffect(() => {
+    onDungeonSelectRef.current = onDungeonSelect
+  }, [onDungeonSelect])
 
   useEffect(() => {
     const mapContainer = mapContainerRef.current
@@ -171,12 +178,12 @@ export function useGameMap({
       bearing: 0,
       interactive: true,
       dragPan: false,
-      scrollZoom: true,
+      scrollZoom: { around: 'center' },
       boxZoom: false,
       dragRotate: false,
       keyboard: false,
       doubleClickZoom: false,
-      touchZoomRotate: true,
+      touchZoomRotate: { around: 'center' },
       touchPitch: false,
       attributionControl: false
     })
@@ -579,7 +586,7 @@ export function useGameMap({
         }
       })
 
-      const dungeonColor = resolveColorToken('--palette-cyan')
+      const dungeonColor = resolveColorToken('--palette-lilac')
 
       map.addLayer({
         id: 'dungeon-glow',
@@ -873,7 +880,7 @@ export function useGameMap({
               ? dungeonProperties.imageUrl
               : undefined
 
-        onPointOfInterestSelectRef.current({
+        onDungeonSelectRef.current({
           id: String(poiProperties.id ?? poiId),
           name: String(
             poiProperties.name ?? dungeonProperties.poiName ?? 'Unnamed POI'

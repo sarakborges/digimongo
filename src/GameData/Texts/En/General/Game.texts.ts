@@ -54,6 +54,8 @@ export const GAME_CAPTURE_NO_ERRORS_BONUS = 'NO ERRORS +{{COUNT}} XP'
 // Point of interest details
 export const GAME_POI_SCREEN_LABEL = '{{NAME}} details'
 export const GAME_POI_CATEGORY_LABEL = 'POINT OF INTEREST'
+export const GAME_DUNGEON_SCREEN_LABEL = '{{NAME}} dungeon details'
+export const GAME_DUNGEON_CATEGORY_LABEL = 'DUNGEON'
 export const GAME_POI_STATUS_AVAILABLE = 'AVAILABLE'
 export const GAME_POI_STATUS_UNAVAILABLE = 'UNAVAILABLE'
 export const GAME_POI_ADDRESS_LABEL = 'ADDRESS'

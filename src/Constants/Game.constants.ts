@@ -1,6 +1,6 @@
 export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron'
 export const GAME_ZOOM = 17
-export const MAP_MIN_ZOOM = 15
+export const MAP_MIN_ZOOM = 16.5
 export const MAP_MAX_ZOOM = 19
 export const MAP_PITCH = 55
 export const MAP_MAX_PITCH = 60
