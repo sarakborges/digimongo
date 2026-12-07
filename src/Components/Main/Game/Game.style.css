@@ -74,6 +74,27 @@
   }
 }
 
+.game-capture-transition {
+  position: absolute;
+  z-index: 1400;
+  inset: 0;
+  background: var(--palette-white);
+  opacity: 1;
+  pointer-events: none;
+  animation: game-capture-flash 760ms ease-out forwards;
+}
+
+@keyframes game-capture-flash {
+  0%,
+  34% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
 .game-screen-transition {
   position: absolute;
   z-index: 1500;
@@ -95,7 +116,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .game-screen-transition {
+  .game-screen-transition,
+  .game-capture-transition {
     animation-duration: 350ms;
   }
 }
@@ -123,10 +145,10 @@
   border: 0;
   border-radius: 50%;
   color: var(--palette-white);
-  background-color: var(--palette-yellow);
+  background-color: var(--palette-cyan);
   box-shadow:
     0 6px 20px color-mix(in srgb, var(--palette-navy) 42%, transparent),
-    0 0 14px color-mix(in srgb, var(--palette-yellow) 22%, transparent);
+    0 0 14px color-mix(in srgb, var(--palette-cyan) 22%, transparent);
   cursor: pointer;
   transition:
     color 180ms ease,
@@ -141,10 +163,10 @@
 }
 
 .button.game-control-button:hover {
-  background-color: var(--palette-yellow);
+  background-color: var(--palette-cyan);
   box-shadow:
     0 6px 20px color-mix(in srgb, var(--palette-navy) 46%, transparent),
-    0 0 18px color-mix(in srgb, var(--palette-yellow) 34%, transparent);
+    0 0 18px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
 }
 
 .button.game-control-button:active {
@@ -152,7 +174,7 @@
 }
 
 .button.game-control-button:focus-visible {
-  outline: 2px solid var(--palette-yellow);
+  outline: 2px solid var(--palette-cyan);
   outline-offset: 3px;
 }
 

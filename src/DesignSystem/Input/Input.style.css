@@ -19,7 +19,7 @@
   border-radius: 10px;
   outline: none;
   color: var(--palette-white);
-  caret-color: var(--palette-yellow);
+  caret-color: var(--palette-cyan);
   background: color-mix(in srgb, var(--palette-navy) 82%, transparent);
   box-shadow:
     0 4px 12px color-mix(in srgb, var(--palette-navy) 22%, transparent),
@@ -38,8 +38,8 @@
 .input-field-control:focus-visible {
   background-color: color-mix(in srgb, var(--palette-navy) 96%, transparent);
   box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--palette-yellow) 32%, transparent),
-    0 0 16px color-mix(in srgb, var(--palette-yellow) 12%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--palette-cyan) 32%, transparent),
+    0 0 16px color-mix(in srgb, var(--palette-cyan) 12%, transparent),
     0 4px 12px color-mix(in srgb, var(--palette-navy) 22%, transparent),
     inset 0 1px color-mix(in srgb, var(--palette-white) 3%, transparent);
 }

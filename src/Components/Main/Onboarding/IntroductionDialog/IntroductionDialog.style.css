@@ -62,7 +62,7 @@
 
 .introduction-dialog-environment::after {
   width: min(58vw, 250px);
-  border-color: color-mix(in srgb, var(--palette-yellow) 18%, transparent);
+  border-color: color-mix(in srgb, var(--palette-cyan) 18%, transparent);
   box-shadow: 0 0 36px color-mix(in srgb, var(--palette-blue) 18%, transparent);
 }
 
@@ -85,7 +85,7 @@
 .introduction-dialog-signal-second {
   width: 4px;
   height: 4px;
-  background: var(--palette-yellow);
+  background: var(--palette-cyan);
   transform: translate(92px, 38px);
 }
 

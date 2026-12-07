@@ -152,12 +152,12 @@ export function applyMapPalette(
     {
       layerId: 'aeroway-taxiway',
       property: 'line-color',
-      colorToken: '--palette-yellow'
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'aeroway-runway-casing',
       property: 'line-color',
-      colorToken: '--palette-yellow'
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'aeroway-area',
@@ -167,7 +167,7 @@ export function applyMapPalette(
     {
       layerId: 'aeroway-runway',
       property: 'line-color',
-      colorToken: '--palette-yellow'
+      colorToken: '--palette-cyan'
     },
     {
       layerId: 'road_area_pier',
@@ -177,7 +177,7 @@ export function applyMapPalette(
     {
       layerId: 'road_pier',
       property: 'line-color',
-      colorToken: '--palette-yellow'
+      colorToken: '--palette-cyan'
     },
 
     {

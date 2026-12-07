@@ -615,7 +615,7 @@ export function useGameMap({
       const poiColor: ExpressionSpecification = [
         'case',
         ['==', poiAvailable, true],
-        resolveColorToken('--palette-yellow'),
+        resolveColorToken('--palette-blue'),
         resolveColorToken('--palette-red')
       ]
 
@@ -695,7 +695,7 @@ export function useGameMap({
         source: 'spawn-tokens',
         paint: {
           'circle-radius': 7,
-          'circle-color': resolveColorToken('--palette-yellow'),
+          'circle-color': resolveColorToken('--palette-cyan'),
           'circle-stroke-color': resolveColorToken('--palette-navy'),
           'circle-stroke-width': 1
         }
@@ -717,7 +717,7 @@ export function useGameMap({
         source: 'player-position',
         paint: {
           'circle-radius': 22,
-          'circle-color': resolveColorToken('--palette-yellow'),
+          'circle-color': resolveColorToken('--palette-cyan'),
           'circle-opacity': 0.28,
           'circle-blur': 0.7
         }
@@ -730,7 +730,7 @@ export function useGameMap({
       const playerMarkerContext = playerMarkerCanvas.getContext('2d')
 
       if (playerMarkerContext) {
-        playerMarkerContext.fillStyle = resolveColorToken('--palette-yellow')
+        playerMarkerContext.fillStyle = resolveColorToken('--palette-cyan')
         playerMarkerContext.beginPath()
         playerMarkerContext.arc(
           playerMarkerSize / 2,
@@ -817,7 +817,9 @@ export function useGameMap({
           }).length > 0
 
         map.getCanvas().style.cursor =
-          markerHit || pointOfInterestHit || dungeonHit ? 'pointer' : ''
+          markerHit === 'token' || pointOfInterestHit || dungeonHit
+            ? 'pointer'
+            : ''
       })
 
       map.on('click', 'poi-marker', (event) => {
@@ -1019,6 +1021,14 @@ export function useGameMap({
         map.on('click', 'spawn-token-art', (event) => {
           if (suppressNextTokenClick) {
             suppressNextTokenClick = false
+            return
+          }
+
+          if (
+            map.queryRenderedFeatures(event.point, {
+              layers: ['player-position-marker']
+            }).length > 0
+          ) {
             return
           }
 

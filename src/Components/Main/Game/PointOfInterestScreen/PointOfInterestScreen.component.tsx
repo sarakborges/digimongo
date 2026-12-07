@@ -2,7 +2,7 @@ import { type FC, useEffect, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import type { PointOfInterest } from '../../../../Types'
-import { FaArrowLeft } from 'react-icons/fa6'
+import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -21,14 +21,12 @@ function formatCooldownRemaining(milliseconds: number): string {
 
 type PointOfInterestScreenProps = {
   point: PointOfInterest
-  rewardExperience: number
   onCollectReward: () => void
   onClose: () => void
 }
 
 export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   point,
-  rewardExperience,
   onCollectReward,
   onClose
 }) => {
@@ -91,7 +89,6 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
         <h1 className="point-of-interest-screen-title">{point.name}</h1>
       </header>
 
-
       {address && (
         <dl className="point-of-interest-screen-details">
           <div className="point-of-interest-screen-detail">
@@ -102,11 +99,6 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
       )}
 
       <div className="point-of-interest-screen-reward">
-        <p>
-          {getTexts('GAME_POI_REWARD_EXPERIENCE', {
-            '{{COUNT}}': String(rewardExperience)
-          })}
-        </p>
         <Button
           type="button"
           className="point-of-interest-screen-collect-button"
@@ -130,7 +122,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
         title={getTexts('GAME_POI_BACK_LABEL')}
         onClick={onClose}
       >
-        <FaArrowLeft aria-hidden="true" />
+        <FaXmark aria-hidden="true" />
       </Button>
     </section>
   )

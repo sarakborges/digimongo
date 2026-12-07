@@ -553,7 +553,6 @@ export function Game() {
               {selectedPointOfInterest && (
                 <PointOfInterestScreen
                   point={selectedPointOfInterest}
-                  rewardExperience={PLAYER_XP_PER_POINT_OF_INTEREST}
                   onCollectReward={handleCollectPointOfInterestReward}
                   onClose={handleClosePointOfInterest}
                 />

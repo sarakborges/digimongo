@@ -33,12 +33,12 @@
   inset: 0;
   background-image:
     linear-gradient(
-      color-mix(in srgb, var(--palette-cyan) 11%, transparent) 1px,
+      color-mix(in srgb, var(--palette-blue) 11%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       90deg,
-      color-mix(in srgb, var(--palette-cyan) 11%, transparent) 1px,
+      color-mix(in srgb, var(--palette-blue) 11%, transparent) 1px,
       transparent 1px
     );
   background-size: 28px 28px;
@@ -57,7 +57,7 @@
 
 .point-of-interest-screen-eyebrow {
   margin: 0;
-  color: var(--palette-cyan);
+  color: var(--palette-blue);
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 0.2em;
@@ -72,7 +72,7 @@
   line-height: 1.12;
   overflow-wrap: anywhere;
   text-shadow: 0 0 18px
-    color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+    color-mix(in srgb, var(--palette-blue) 24%, transparent);
 }
 
 .point-of-interest-screen-image {
@@ -81,12 +81,12 @@
   width: min(68vw, 224px);
   height: auto;
   aspect-ratio: 1;
-  border: 3px solid color-mix(in srgb, var(--palette-cyan) 54%, transparent);
+  border: 3px solid color-mix(in srgb, var(--palette-blue) 54%, transparent);
   border-radius: 50%;
   object-fit: cover;
   box-shadow:
-    0 0 0 8px color-mix(in srgb, var(--palette-cyan) 9%, transparent),
-    0 0 28px color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+    0 0 0 8px color-mix(in srgb, var(--palette-blue) 9%, transparent),
+    0 0 28px color-mix(in srgb, var(--palette-blue) 24%, transparent);
 }
 
 .point-of-interest-screen-reward {
@@ -97,13 +97,6 @@
   margin-top: auto;
 }
 
-.point-of-interest-screen-reward p {
-  margin: 0;
-  color: var(--palette-cyan);
-  font-size: 13px;
-  font-weight: 850;
-  letter-spacing: 0.12em;
-}
 
 .point-of-interest-screen-collect-button {
   width: 100%;
@@ -133,8 +126,8 @@
 }
 
 .point-of-interest-screen-status-available {
-  color: var(--palette-yellow);
-  background: color-mix(in srgb, var(--palette-yellow) 9%, transparent);
+  color: var(--palette-blue);
+  background: color-mix(in srgb, var(--palette-blue) 9%, transparent);
 }
 
 .point-of-interest-screen-status-unavailable {
@@ -165,7 +158,7 @@
 }
 
 .point-of-interest-screen-detail dt {
-  color: var(--palette-cyan);
+  color: var(--palette-blue);
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 0.14em;

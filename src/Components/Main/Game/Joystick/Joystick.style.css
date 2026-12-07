@@ -25,7 +25,7 @@
   height: 21px;
   border: 0;
   border-radius: 50%;
-  background: var(--palette-yellow);
+  background: var(--palette-cyan);
   box-shadow: 0 2px 8px color-mix(in srgb, var(--palette-navy) 38%, transparent);
   transform: translate(-50%, -50%);
   transition: transform 110ms ease-out;
@@ -36,7 +36,7 @@
 .joystick-active {
   box-shadow:
     0 5px 16px color-mix(in srgb, var(--palette-navy) 28%, transparent),
-    0 0 18px color-mix(in srgb, var(--palette-yellow) 18%, transparent);
+    0 0 18px color-mix(in srgb, var(--palette-cyan) 18%, transparent);
   cursor: grabbing;
 }
 

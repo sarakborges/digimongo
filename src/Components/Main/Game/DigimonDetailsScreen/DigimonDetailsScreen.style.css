@@ -443,7 +443,7 @@
     90deg,
     var(--palette-blue) 0%,
     var(--palette-cyan) 72%,
-    var(--palette-yellow) 100%
+    var(--palette-cyan) 100%
   );
   box-shadow:
     0 2px 8px color-mix(in srgb, var(--palette-navy) 22%, transparent),

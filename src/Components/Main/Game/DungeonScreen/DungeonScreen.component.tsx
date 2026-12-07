@@ -2,7 +2,7 @@ import { type FC, useEffect, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import type { PointOfInterest } from '../../../../Types'
-import { FaArrowLeft } from 'react-icons/fa6'
+import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -69,7 +69,7 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({ point, onClose }) => {
         title={getTexts('GAME_POI_BACK_LABEL')}
         onClick={onClose}
       >
-        <FaArrowLeft aria-hidden="true" />
+        <FaXmark aria-hidden="true" />
       </Button>
     </section>
   )
