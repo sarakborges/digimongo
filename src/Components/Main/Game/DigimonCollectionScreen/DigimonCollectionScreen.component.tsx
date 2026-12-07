@@ -314,11 +314,8 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       </div>
 
       <div className="digimon-collection-screen-sort" ref={sortMenuRef}>
-        {sortMenuOpen && (
-          <div
-            className="digimon-collection-screen-sort-menu"
-            onClick={() => setSortMenuOpen(false)}
-          >
+        {sortMenuOpen ? (
+          <div className="digimon-collection-screen-sort-menu">
             <div
               className="digimon-collection-screen-sort-menu-list"
               id="digimon-collection-sort-menu"
@@ -334,11 +331,13 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               >
                 <span>{getTexts('GAME_COLLECTION_SORT_RECENT')}</span>
                 <FaClock aria-hidden="true" />
-                {sortMethod === 'recent' && (
-                  <span className="digimon-collection-screen-sort-selected" aria-label={sortDirectionLabel}>
-                    {sortDirection === 'ascending' ? '↑' : '↓'}
-                  </span>
-                )}
+                <span
+                  className={`digimon-collection-screen-sort-selected ${sortMethod === 'recent' ? 'digimon-collection-screen-sort-selected-active' : ''}`}
+                  aria-label={sortMethod === 'recent' ? sortDirectionLabel : undefined}
+                  aria-hidden={sortMethod !== 'recent'}
+                >
+                  {sortDirection === 'ascending' ? '↑' : '↓'}
+                </span>
               </button>
 
               <button
@@ -350,11 +349,13 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               >
                 <span>{getTexts('GAME_COLLECTION_SORT_NAME')}</span>
                 <FaArrowDownAZ aria-hidden="true" />
-                {sortMethod === 'name' && (
-                  <span className="digimon-collection-screen-sort-selected" aria-label={sortDirectionLabel}>
-                    {sortDirection === 'ascending' ? '↑' : '↓'}
-                  </span>
-                )}
+                <span
+                  className={`digimon-collection-screen-sort-selected ${sortMethod === 'name' ? 'digimon-collection-screen-sort-selected-active' : ''}`}
+                  aria-label={sortMethod === 'name' ? sortDirectionLabel : undefined}
+                  aria-hidden={sortMethod !== 'name'}
+                >
+                  {sortDirection === 'ascending' ? '↑' : '↓'}
+                </span>
               </button>
 
               <button
@@ -366,45 +367,57 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               >
                 <span>{getTexts('GAME_COLLECTION_SORT_CP')}</span>
                 <FaBolt aria-hidden="true" />
-                {sortMethod === 'cp' && (
-                  <span className="digimon-collection-screen-sort-selected" aria-label={sortDirectionLabel}>
-                    {sortDirection === 'ascending' ? '↑' : '↓'}
-                  </span>
-                )}
+                <span
+                  className={`digimon-collection-screen-sort-selected ${sortMethod === 'cp' ? 'digimon-collection-screen-sort-selected-active' : ''}`}
+                  aria-label={sortMethod === 'cp' ? sortDirectionLabel : undefined}
+                  aria-hidden={sortMethod !== 'cp'}
+                >
+                  {sortDirection === 'ascending' ? '↑' : '↓'}
+                </span>
               </button>
             </div>
-          </div>
-        )}
 
-        <Button
-          type="button"
-          className="game-control-button digimon-collection-screen-sort-trigger"
-          aria-label={getTexts('GAME_COLLECTION_SORT_BUTTON_LABEL', {
-            '{{METHOD}}': sortLabel,
-            '{{DIRECTION}}': sortDirectionLabel
-          })}
-          aria-haspopup="menu"
-          aria-controls="digimon-collection-sort-menu"
-          aria-expanded={sortMenuOpen}
-          title={getTexts('GAME_COLLECTION_SORT_BUTTON_TITLE', {
-            '{{METHOD}}': sortLabel
-          })}
-          onClick={() => setSortMenuOpen((current) => !current)}
-        >
-          {sortMethod === 'recent' ? (
-            <FaClock aria-hidden="true" />
-          ) : sortMethod === 'name' ? (
-            <FaArrowDownAZ aria-hidden="true" />
-          ) : (
-            <FaBolt aria-hidden="true" />
-          )}
-          <span
-            className="digimon-collection-screen-sort-trigger-direction"
-            aria-hidden="true"
+            <Button
+              type="button"
+              className="game-control-button game-back-button digimon-collection-screen-sort-close"
+              aria-label={getTexts('UI_BACK_TO_MENU')}
+              title={getTexts('UI_BACK_TO_MENU')}
+              onClick={() => setSortMenuOpen(false)}
+            >
+              <FaXmark aria-hidden="true" />
+            </Button>
+          </div>
+        ) : (
+          <Button
+            type="button"
+            className="game-control-button digimon-collection-screen-sort-trigger"
+            aria-label={getTexts('GAME_COLLECTION_SORT_BUTTON_LABEL', {
+              '{{METHOD}}': sortLabel,
+              '{{DIRECTION}}': sortDirectionLabel
+            })}
+            aria-haspopup="menu"
+            aria-controls="digimon-collection-sort-menu"
+            aria-expanded={false}
+            title={getTexts('GAME_COLLECTION_SORT_BUTTON_TITLE', {
+              '{{METHOD}}': sortLabel
+            })}
+            onClick={() => setSortMenuOpen(true)}
           >
-            {sortDirection === 'ascending' ? '↑' : '↓'}
-          </span>
-        </Button>
+            {sortMethod === 'recent' ? (
+              <FaClock aria-hidden="true" />
+            ) : sortMethod === 'name' ? (
+              <FaArrowDownAZ aria-hidden="true" />
+            ) : (
+              <FaBolt aria-hidden="true" />
+            )}
+            <span
+              className="digimon-collection-screen-sort-trigger-direction"
+              aria-hidden="true"
+            >
+              {sortDirection === 'ascending' ? '↑' : '↓'}
+            </span>
+          </Button>
+        )}
       </div>
     </section>
   )
