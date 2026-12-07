@@ -65,8 +65,7 @@
   font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.18em;
-  text-shadow: 0 0 18px
-    color-mix(in srgb, var(--palette-blue) 22%, transparent);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--palette-blue) 22%, transparent);
 }
 
 .capture-success-screen-actions {
