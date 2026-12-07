@@ -54,7 +54,7 @@
   left: 50%;
   width: min(76vw, 330px);
   aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--palette-blue) 24%, transparent);
   border-radius: 50%;
   content: '';
   transform: translate(-50%, -50%);
@@ -85,7 +85,7 @@
 .introduction-dialog-signal-second {
   width: 4px;
   height: 4px;
-  background: var(--palette-cyan);
+  background: var(--palette-blue);
   transform: translate(92px, 38px);
 }
 

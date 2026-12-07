@@ -123,7 +123,7 @@
 }
 
 .digimon-collection-screen-search input:focus {
-  caret-color: var(--palette-cyan);
+  caret-color: var(--palette-blue);
 }
 
 .digimon-collection-screen-search input::-webkit-search-cancel-button {
@@ -135,17 +135,17 @@
 }
 
 .digimon-collection-screen-search:focus-within {
-  color: var(--palette-cyan);
+  color: var(--palette-blue);
   background-color: color-mix(in srgb, var(--palette-navy) 92%, transparent);
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--palette-cyan) 28%, transparent),
-    0 0 16px color-mix(in srgb, var(--palette-cyan) 14%, transparent),
+    0 0 0 2px color-mix(in srgb, var(--palette-blue) 28%, transparent),
+    0 0 16px color-mix(in srgb, var(--palette-blue) 14%, transparent),
     0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
     inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
 }
 
 .digimon-collection-screen-search:focus-within > svg {
-  color: var(--palette-cyan);
+  color: var(--palette-blue);
 }
 
 .digimon-collection-screen-search-clear {
@@ -168,7 +168,7 @@
 
 .digimon-collection-screen-search-clear:hover {
   color: var(--palette-white);
-  background-color: color-mix(in srgb, var(--palette-cyan) 12%, transparent);
+  background-color: color-mix(in srgb, var(--palette-blue) 12%, transparent);
 }
 
 .digimon-collection-screen-search-clear:active {
@@ -183,7 +183,7 @@
 .digimon-collection-screen-search-clear:focus-visible,
 .digimon-collection-screen-sort button:focus-visible,
 .digimon-collection-entry:focus-visible {
-  outline: 2px solid var(--palette-cyan);
+  outline: 2px solid var(--palette-blue);
   outline-offset: 3px;
 }
 
@@ -194,7 +194,7 @@
   padding-right: 14px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-color: color-mix(in srgb, var(--palette-cyan) 42%, transparent)
+  scrollbar-color: color-mix(in srgb, var(--palette-blue) 42%, transparent)
     transparent;
   scrollbar-width: thin;
 }
@@ -252,7 +252,7 @@
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(
-    0 0 8px color-mix(in srgb, var(--palette-cyan) 24%, transparent)
+    0 0 8px color-mix(in srgb, var(--palette-blue) 24%, transparent)
   );
   user-select: none;
   transition: filter 180ms ease;
@@ -260,7 +260,7 @@
 
 .digimon-collection-entry:hover .digimon-collection-entry-visual img {
   filter: drop-shadow(
-    0 0 12px color-mix(in srgb, var(--palette-cyan) 48%, transparent)
+    0 0 12px color-mix(in srgb, var(--palette-blue) 48%, transparent)
   );
 }
 
@@ -330,10 +330,10 @@
   border: 0;
   border-radius: 10px;
   color: var(--palette-white);
-  background-color: var(--palette-cyan);
+  background-color: var(--palette-blue);
   box-shadow:
     0 4px 12px color-mix(in srgb, var(--palette-navy) 24%, transparent),
-    0 0 10px color-mix(in srgb, var(--palette-cyan) 18%, transparent);
+    0 0 10px color-mix(in srgb, var(--palette-blue) 18%, transparent);
   font: inherit;
   font-size: 11px;
   font-weight: 750;
@@ -349,10 +349,10 @@
 .digimon-collection-screen-sort-option:hover,
 .digimon-collection-screen-sort-option[aria-checked='true'] {
   color: var(--palette-white);
-  background-color: var(--palette-cyan);
+  background-color: var(--palette-blue);
   box-shadow:
     0 6px 14px color-mix(in srgb, var(--palette-navy) 30%, transparent),
-    0 0 16px color-mix(in srgb, var(--palette-cyan) 32%, transparent);
+    0 0 16px color-mix(in srgb, var(--palette-blue) 32%, transparent);
 }
 
 .digimon-collection-screen-sort-option:active {

@@ -695,7 +695,7 @@ export function useGameMap({
         source: 'spawn-tokens',
         paint: {
           'circle-radius': 7,
-          'circle-color': resolveColorToken('--palette-cyan'),
+          'circle-color': resolveColorToken('--palette-blue'),
           'circle-stroke-color': resolveColorToken('--palette-navy'),
           'circle-stroke-width': 1
         }
@@ -717,7 +717,7 @@ export function useGameMap({
         source: 'player-position',
         paint: {
           'circle-radius': 22,
-          'circle-color': resolveColorToken('--palette-cyan'),
+          'circle-color': resolveColorToken('--palette-blue'),
           'circle-opacity': 0.28,
           'circle-blur': 0.7
         }
@@ -730,34 +730,30 @@ export function useGameMap({
       const playerMarkerContext = playerMarkerCanvas.getContext('2d')
 
       if (playerMarkerContext) {
-        playerMarkerContext.fillStyle = resolveColorToken('--palette-cyan')
+        playerMarkerContext.fillStyle = resolveColorToken('--palette-blue')
         playerMarkerContext.beginPath()
         playerMarkerContext.arc(
           playerMarkerSize / 2,
           playerMarkerSize / 2,
-          35,
+          playerMarkerSize / 2,
           0,
           Math.PI * 2
         )
         playerMarkerContext.fill()
 
+        const playerUserIcon = new Path2D(
+          'M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3 0 498.7 13.3 512 29.7 512h388.6c16.4 0 29.7-13.3 29.7-29.7 0-98.5-79.8-178.3-178.3-178.3h-91.4z'
+        )
+
+        playerMarkerContext.save()
+        playerMarkerContext.translate(
+          (playerMarkerSize - 32) / 2,
+          (playerMarkerSize - (32 * 512) / 448) / 2
+        )
+        playerMarkerContext.scale(32 / 448, 32 / 448)
         playerMarkerContext.fillStyle = resolveColorToken('--palette-white')
-        playerMarkerContext.beginPath()
-        playerMarkerContext.arc(
-          playerMarkerSize / 2,
-          27,
-          8,
-          0,
-          Math.PI * 2
-        )
-        playerMarkerContext.fill()
-
-        playerMarkerContext.beginPath()
-        playerMarkerContext.moveTo(19, 58)
-        playerMarkerContext.bezierCurveTo(20, 47, 27, 42, 38, 42)
-        playerMarkerContext.bezierCurveTo(49, 42, 56, 47, 57, 58)
-        playerMarkerContext.closePath()
-        playerMarkerContext.fill()
+        playerMarkerContext.fill(playerUserIcon)
+        playerMarkerContext.restore()
 
         map.addImage(
           'player-profile-marker',
@@ -815,9 +811,13 @@ export function useGameMap({
           map.queryRenderedFeatures(event.point, {
             layers: ['dungeon-marker']
           }).length > 0
+        const playerMarkerHit = map.queryRenderedFeatures(event.point, {
+          layers: ['player-position-marker']
+        }).length > 0
 
         map.getCanvas().style.cursor =
-          markerHit === 'token' || pointOfInterestHit || dungeonHit
+          !playerMarkerHit &&
+          (markerHit === 'token' || pointOfInterestHit || dungeonHit)
             ? 'pointer'
             : ''
       })
@@ -826,7 +826,7 @@ export function useGameMap({
         if (
           suppressNextTokenClick ||
           map.queryRenderedFeatures(event.point, {
-            layers: ['dungeon-marker']
+            layers: ['player-position-marker', 'dungeon-marker']
           }).length > 0
         ) {
           return
@@ -876,7 +876,12 @@ export function useGameMap({
       })
 
       map.on('click', 'dungeon-marker', async (event) => {
-        if (suppressNextTokenClick) {
+        if (
+          suppressNextTokenClick ||
+          map.queryRenderedFeatures(event.point, {
+            layers: ['player-position-marker']
+          }).length > 0
+        ) {
           return
         }
 

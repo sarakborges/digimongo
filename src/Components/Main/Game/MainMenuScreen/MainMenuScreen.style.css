@@ -76,10 +76,10 @@
   border: 0;
   border-radius: 16px;
   color: var(--palette-white);
-  background-color: var(--palette-cyan);
+  background-color: var(--palette-blue);
   box-shadow:
     0 8px 22px color-mix(in srgb, var(--palette-navy) 24%, transparent),
-    0 0 16px color-mix(in srgb, var(--palette-cyan) 16%, transparent);
+    0 0 16px color-mix(in srgb, var(--palette-blue) 16%, transparent);
   cursor: pointer;
   text-align: left;
   transition:
@@ -91,10 +91,10 @@
 
 .main-menu-screen-option:hover {
   color: var(--palette-white);
-  background-color: var(--palette-cyan);
+  background-color: var(--palette-blue);
   box-shadow:
     0 10px 26px color-mix(in srgb, var(--palette-navy) 28%, transparent),
-    0 0 20px color-mix(in srgb, var(--palette-cyan) 30%, transparent);
+    0 0 20px color-mix(in srgb, var(--palette-blue) 30%, transparent);
 }
 
 .main-menu-screen-option:active {
