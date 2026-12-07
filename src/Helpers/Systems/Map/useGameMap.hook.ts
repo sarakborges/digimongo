@@ -171,12 +171,12 @@ export function useGameMap({
       bearing: 0,
       interactive: true,
       dragPan: false,
-      scrollZoom: true,
+      scrollZoom: { around: 'center' },
       boxZoom: false,
       dragRotate: false,
       keyboard: false,
       doubleClickZoom: false,
-      touchZoomRotate: true,
+      touchZoomRotate: { around: 'center' },
       touchPitch: false,
       attributionControl: false
     })
@@ -579,7 +579,7 @@ export function useGameMap({
         }
       })
 
-      const dungeonColor = resolveColorToken('--palette-cyan')
+      const dungeonColor = resolveColorToken('--palette-lilac')
 
       map.addLayer({
         id: 'dungeon-glow',

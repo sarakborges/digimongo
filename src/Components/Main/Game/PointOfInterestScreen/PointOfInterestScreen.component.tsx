@@ -62,6 +62,10 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
     .join(', ')
   const isAvailable = point.available && !isCoolingDown
   const remainingTime = formatCooldownRemaining(cooldownRemainingMs)
+  const handleCollectReward = () => {
+    setNow(Date.now())
+    onCollectReward()
+  }
 
   return (
     <section
@@ -107,7 +111,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
           type="button"
           className="point-of-interest-screen-collect-button"
           disabled={!isAvailable}
-          onClick={onCollectReward}
+          onClick={handleCollectReward}
         >
           {isAvailable
             ? getTexts('GAME_POI_COLLECT_REWARD')
