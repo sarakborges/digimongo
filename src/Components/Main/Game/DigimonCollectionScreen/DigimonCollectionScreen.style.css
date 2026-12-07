@@ -404,8 +404,8 @@
   color: var(--palette-cyan);
   background: transparent;
   box-shadow: none;
-  text-shadow: 0 0 16px
-    color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+  text-shadow:
+    0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
 }
 
 .digimon-collection-screen-sort-option:focus-visible {
