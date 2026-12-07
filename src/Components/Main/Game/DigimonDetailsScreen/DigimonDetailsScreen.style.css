@@ -439,12 +439,7 @@
   overflow: hidden;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    var(--palette-cyan) 0%,
-    var(--palette-cyan) 72%,
-    var(--palette-cyan) 100%
-  );
+  background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
   box-shadow:
     0 2px 8px color-mix(in srgb, var(--palette-navy) 22%, transparent),
     inset 0 2px 5px color-mix(in srgb, var(--palette-navy) 35%, transparent);
@@ -453,13 +448,16 @@
 .digimon-details-screen-iv-track span {
   position: absolute;
   top: 0;
-  right: 0;
+  right: auto;
   bottom: 0;
-  left: var(--iv-progress);
+  left: 0;
   display: block;
+  width: var(--iv-progress);
   height: 100%;
-  border-radius: 0 999px 999px 0;
-  background: color-mix(in srgb, var(--palette-navy) 88%, transparent);
+  border-radius: inherit;
+  background: var(--palette-cyan);
+  box-shadow: 0 0 8px
+    color-mix(in srgb, var(--palette-cyan) 34%, transparent);
 }
 
 .digimon-details-screen-attack-list {
