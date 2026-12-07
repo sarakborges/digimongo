@@ -37,12 +37,12 @@
 .button-secondary {
   border: 0;
   color: var(--palette-white);
-  background-color: var(--palette-cyan);
+  background-color: var(--palette-yellow);
   box-shadow: none;
 }
 
 .button-secondary:hover {
   border: 0;
-  background-color: var(--palette-cyan);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+  background-color: var(--palette-yellow);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--palette-yellow) 24%, transparent);
 }

@@ -94,25 +94,25 @@
 
 .capture-screen-progress-title {
   margin: 0;
-  color: var(--palette-blue);
+  color: var(--palette-cyan);
   font-size: 11px;
   font-weight: 750;
   letter-spacing: 0.14em;
-  text-shadow: 0 0 12px color-mix(in srgb, var(--palette-blue) 32%, transparent);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--palette-cyan) 32%, transparent);
   text-transform: uppercase;
 }
 
 .capture-screen-progress {
   height: 18px;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--palette-blue) 38%, transparent);
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 38%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, var(--palette-navy) 92%, transparent);
   box-shadow:
     0 3px 14px color-mix(in srgb, var(--palette-navy) 36%, transparent),
-    0 0 16px color-mix(in srgb, var(--palette-blue) 22%, transparent),
+    0 0 16px color-mix(in srgb, var(--palette-cyan) 22%, transparent),
     inset 0 2px 5px color-mix(in srgb, var(--palette-navy) 45%, transparent),
-    inset 0 1px color-mix(in srgb, var(--palette-blue) 12%, transparent);
+    inset 0 1px color-mix(in srgb, var(--palette-cyan) 12%, transparent);
 }
 
 .capture-screen-progress-value {
@@ -121,9 +121,9 @@
   height: 100%;
   overflow: hidden;
   border-radius: inherit;
-  background: var(--palette-blue);
+  background: var(--palette-cyan);
   box-shadow:
-    0 0 18px color-mix(in srgb, var(--palette-blue) 78%, transparent),
+    0 0 18px color-mix(in srgb, var(--palette-cyan) 78%, transparent),
     inset 0 1px 2px color-mix(in srgb, var(--palette-white) 62%, transparent);
   transition: width 680ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: width;
