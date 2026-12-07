@@ -63,7 +63,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   )
   const [sortDirection, setSortDirection] =
     useState<DigimonCollectionSortDirection>(
-      sortPreferences?.direction ?? 'descending'
+      sortPreferences?.method === 'name' ? 'ascending' : 'descending'
     )
   const [sortMenuOpen, setSortMenuOpen] = useState(false)
   const sortMenuRef = useRef<HTMLDivElement | null>(null)
@@ -180,7 +180,10 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
 
     setSortMethod(method)
     setSortDirection(direction)
-    onSortPreferencesChange({ method, direction })
+
+    if (method !== sortMethod) {
+      onSortPreferencesChange({ method })
+    }
   }
 
   return (
