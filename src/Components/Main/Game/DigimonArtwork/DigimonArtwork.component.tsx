@@ -1,4 +1,4 @@
-import { type FC, type ImgHTMLAttributes, useEffect, useState } from 'react'
+import { type FC, type ImgHTMLAttributes, useState } from 'react'
 
 import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
 
@@ -9,15 +9,11 @@ type DigimonArtworkProps = Pick<
   src?: string
 }
 
-export const DigimonArtwork: FC<DigimonArtworkProps> = ({
+const DigimonArtworkImage: FC<DigimonArtworkProps> = ({
   src,
   ...imageProps
 }) => {
   const [useFallback, setUseFallback] = useState(!src)
-
-  useEffect(() => {
-    setUseFallback(!src)
-  }, [src])
 
   return (
     <img
@@ -27,3 +23,7 @@ export const DigimonArtwork: FC<DigimonArtworkProps> = ({
     />
   )
 }
+
+export const DigimonArtwork: FC<DigimonArtworkProps> = (props) => (
+  <DigimonArtworkImage key={props.src ?? 'fallback'} {...props} />
+)
