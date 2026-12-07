@@ -162,7 +162,7 @@
       var(--level-progress) 100%
   );
   filter: drop-shadow(
-    0 0 8px color-mix(in srgb, var(--palette-cyan) 22%, transparent)
+    0 0 8px color-mix(in srgb, var(--palette-blue) 22%, transparent)
   );
   -webkit-mask: radial-gradient(
     farthest-side,
@@ -455,8 +455,8 @@
   width: var(--iv-progress);
   height: 100%;
   border-radius: inherit;
-  background: var(--palette-cyan);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+  background: var(--palette-blue);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--palette-blue) 34%, transparent);
 }
 
 .digimon-details-screen-attack-list {

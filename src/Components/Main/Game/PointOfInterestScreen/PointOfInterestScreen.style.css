@@ -57,7 +57,7 @@
 
 .point-of-interest-screen-eyebrow {
   margin: 0;
-  color: var(--palette-cyan);
+  color: var(--palette-blue);
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 0.2em;
@@ -72,7 +72,7 @@
   line-height: 1.12;
   overflow-wrap: anywhere;
   text-shadow: 0 0 18px
-    color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+    color-mix(in srgb, var(--palette-blue) 24%, transparent);
 }
 
 .point-of-interest-screen-image {
@@ -126,8 +126,8 @@
 }
 
 .point-of-interest-screen-status-available {
-  color: var(--palette-cyan);
-  background: color-mix(in srgb, var(--palette-cyan) 9%, transparent);
+  color: var(--palette-blue);
+  background: color-mix(in srgb, var(--palette-blue) 9%, transparent);
 }
 
 .point-of-interest-screen-status-unavailable {

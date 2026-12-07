@@ -98,7 +98,7 @@
   line-height: 0.98;
   letter-spacing: -0.045em;
   text-shadow:
-    0 3px 0 var(--palette-cyan),
+    0 3px 0 var(--palette-blue),
     0 0 28px color-mix(in srgb, var(--palette-cyan) 30%, transparent);
 }
 
