@@ -7,6 +7,8 @@ import {
   useState
 } from 'react'
 
+import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+
 import type {
   Coordinates,
   DigimonEncounter,
@@ -15,19 +17,18 @@ import type {
   SpawnPlayerEncounter,
   SpawnPlayerState
 } from '../../../Types'
-import { createPointCollection, getDistanceInMeters } from '../../Geo'
-import {
-  createSpawnEncounter,
-  resolveSpawnInstancesInRadius
-} from '../../Spawns'
-import { loadSpawnDataset } from './loadSpawnDataset.helper'
-import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 
 import {
   SPAWN_PRELOAD_RADIUS_METERS,
   SPAWN_RADIUS_METERS,
   SPAWN_REFRESH_INTERVAL_MS
 } from '../../../Constants/Game.constants'
+import { createPointCollection, getDistanceInMeters } from '../../Geo'
+import {
+  createSpawnEncounter,
+  resolveSpawnInstancesInRadius
+} from '../../Spawns'
+import { loadSpawnDataset } from './loadSpawnDataset.helper'
 
 const SPAWN_TOKEN_VISIBILITY_TRANSITION_MS = 200
 

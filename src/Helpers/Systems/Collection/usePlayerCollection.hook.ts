@@ -95,6 +95,39 @@ export function usePlayerCollection() {
     []
   )
 
+  const updateDigimonCity = useCallback(
+    (digimonId: string, city: string): boolean => {
+      const normalizedCity = city.trim()
+      const currentDigimon = collectionRef.current.find(
+        (digimon) => digimon.id === digimonId
+      )
+
+      if (
+        !currentDigimon ||
+        !normalizedCity ||
+        currentDigimon.city === normalizedCity
+      ) {
+        return false
+      }
+
+      const nextCollection = collectionRef.current.map((digimon) =>
+        digimon.id === digimonId
+          ? { ...digimon, city: normalizedCity }
+          : digimon
+      )
+
+      if (!writePlayerCollection(nextCollection)) {
+        return false
+      }
+
+      collectionRef.current = nextCollection
+      setCollection(nextCollection)
+
+      return true
+    },
+    []
+  )
+
   const updateDigimonLevel = useCallback(
     (digimonId: string, level: number): boolean => {
       if (
@@ -135,6 +168,7 @@ export function usePlayerCollection() {
     addDigimon,
     removeDigimon,
     updateDigimonLevel,
-    updateDigimonNickname
+    updateDigimonNickname,
+    updateDigimonCity
   }
 }

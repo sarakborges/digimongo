@@ -74,27 +74,6 @@
   }
 }
 
-.game-capture-transition {
-  position: absolute;
-  z-index: 1400;
-  inset: 0;
-  background: var(--palette-white);
-  opacity: 1;
-  pointer-events: none;
-  animation: game-capture-flash 760ms ease-out forwards;
-}
-
-@keyframes game-capture-flash {
-  0%,
-  34% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
-}
-
 .game-screen-transition {
   position: absolute;
   z-index: 1500;
@@ -116,8 +95,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .game-screen-transition,
-  .game-capture-transition {
+  .game-screen-transition {
     animation-duration: 350ms;
   }
 }

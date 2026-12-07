@@ -167,12 +167,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     }
 
     successHandledRef.current = true
-
-    const timeout = window.setTimeout(() => {
-      onSuccess(encounter, noErrors)
-    }, 850)
-
-    return () => window.clearTimeout(timeout)
+    onSuccess(encounter, noErrors)
   }, [encounter, noErrors, onSuccess, status])
 
   return (

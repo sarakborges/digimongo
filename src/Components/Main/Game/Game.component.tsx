@@ -75,8 +75,6 @@ export function Game() {
   >('collection')
   const [visibleCollectionIds, setVisibleCollectionIds] = useState<string[]>([])
   const [activeGameScreen, setActiveGameScreen] = useState<GameScreen>('map')
-  const [captureTransitionVisible, setCaptureTransitionVisible] =
-    useState(false)
   const [screenTransitionVisible, setScreenTransitionVisible] = useState(false)
   const [pointOfInterestCooldownRefresh, setPointOfInterestCooldownRefresh] =
     useState(0)
@@ -95,7 +93,8 @@ export function Game() {
     addDigimon,
     removeDigimon,
     updateDigimonLevel,
-    updateDigimonNickname
+    updateDigimonNickname,
+    updateDigimonCity
   } = usePlayerCollection()
 
   const handleVisibleCollectionIdsChange = useCallback((ids: string[]) => {
@@ -270,12 +269,8 @@ export function Game() {
   usePlayerMapPosition({ positionRef, mapRef, mapReady })
 
   const handleCaptureSuccess = useCallback(
-    async (encounter: DigimonEncounter, noErrors: boolean) => {
-      const city = encounter.city ?? (await reverseGeocodeCity(encounter))
-      const result = addDigimon({
-        ...encounter,
-        ...(city ? { city } : {})
-      })
+    (encounter: DigimonEncounter, noErrors: boolean) => {
+      const result = addDigimon(encounter)
       const noErrorsBonus = noErrors ? PLAYER_XP_NO_ERRORS_BONUS : 0
       const rewardsGranted =
         result.persisted &&
@@ -303,22 +298,17 @@ export function Game() {
       removeEncounter(encounter.id)
       setLastCapturedDigimon(result.digimon)
       setSelectedEncounter(null)
-      setCaptureTransitionVisible(true)
+
+      if (!encounter.city && result.persisted) {
+        void reverseGeocodeCity(encounter).then((city) => {
+          if (city) {
+            updateDigimonCity(result.digimon.id, city)
+          }
+        })
+      }
     },
-    [addCaptureRewards, addDigimon, removeEncounter]
+    [addCaptureRewards, addDigimon, removeEncounter, updateDigimonCity]
   )
-
-  useEffect(() => {
-    if (!captureTransitionVisible) {
-      return
-    }
-
-    const timeout = window.setTimeout(() => {
-      setCaptureTransitionVisible(false)
-    }, 760)
-
-    return () => window.clearTimeout(timeout)
-  }, [captureTransitionVisible])
 
   useEffect(() => {
     if (!screenTransitionVisible) {
@@ -646,10 +636,6 @@ export function Game() {
                       visibleCollectionIds.length - 1
                   }
                 />
-              )}
-
-              {captureTransitionVisible && (
-                <div className="game-capture-transition" aria-hidden="true" />
               )}
 
               {screenTransitionVisible && (
