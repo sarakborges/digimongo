@@ -41,6 +41,7 @@ import { MainMenuButton } from './MainMenuButton'
 import { MainMenuScreen } from './MainMenuScreen'
 import { MapAttribution } from './MapAttribution'
 import { PlayerProfileButton } from './PlayerProfileButton'
+import { DungeonScreen } from './DungeonScreen'
 import { PointOfInterestScreen } from './PointOfInterestScreen'
 
 import './Game.style.css'
@@ -55,6 +56,8 @@ export function Game() {
   const [selectedEncounter, setSelectedEncounter] =
     useState<DigimonEncounter | null>(null)
   const [selectedPointOfInterest, setSelectedPointOfInterest] =
+    useState<PointOfInterest | null>(null)
+  const [selectedDungeon, setSelectedDungeon] =
     useState<PointOfInterest | null>(null)
   const [lastCapturedDigimon, setLastCapturedDigimon] =
     useState<CapturedDigimon | null>(null)
@@ -130,6 +133,16 @@ export function Game() {
     setScreenTransitionVisible(true)
   }, [])
 
+  const handleDungeonSelect = useCallback((dungeon: PointOfInterest) => {
+    setSelectedDungeon(dungeon)
+    setScreenTransitionVisible(true)
+  }, [])
+
+  const handleCloseDungeon = useCallback(() => {
+    setSelectedDungeon(null)
+    setScreenTransitionVisible(true)
+  }, [])
+
   const {
     mapContainerRef,
     mapRef,
@@ -140,7 +153,8 @@ export function Game() {
     positionRef,
     tokensRef,
     onEncounterSelect: handleEncounterSelect,
-    onPointOfInterestSelect: handlePointOfInterestSelect
+    onPointOfInterestSelect: handlePointOfInterestSelect,
+    onDungeonSelect: handleDungeonSelect
   })
 
   const pointOfInterestCooldowns =
@@ -497,6 +511,7 @@ export function Game() {
     activeGameScreen === 'map' &&
     !selectedEncounter &&
     !selectedPointOfInterest &&
+    !selectedDungeon &&
     !lastCapturedDigimon
 
   return (
@@ -551,6 +566,13 @@ export function Game() {
                   rewardExperience={PLAYER_XP_PER_POINT_OF_INTEREST}
                   onCollectReward={handleCollectPointOfInterestReward}
                   onClose={handleClosePointOfInterest}
+                />
+              )}
+
+              {selectedDungeon && (
+                <DungeonScreen
+                  point={selectedDungeon}
+                  onClose={handleCloseDungeon}
                 />
               )}
 
