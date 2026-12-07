@@ -50,14 +50,6 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
     setImageFailed(false)
   }, [point.id, point.imageUrl])
 
-  const address = [
-    point.tags['addr:street'],
-    point.tags['addr:housenumber'],
-    point.tags['addr:suburb'] ?? point.tags['addr:district'],
-    point.tags['addr:city']
-  ]
-    .filter(Boolean)
-    .join(', ')
   const isAvailable = point.available && !isCoolingDown
   const remainingTime = formatCooldownRemaining(cooldownRemainingMs)
   const handleCollectReward = () => {
@@ -89,14 +81,6 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
         <h1 className="point-of-interest-screen-title">{point.name}</h1>
       </header>
 
-      {address && (
-        <dl className="point-of-interest-screen-details">
-          <div className="point-of-interest-screen-detail">
-            <dt>{getTexts('GAME_POI_ADDRESS_LABEL')}</dt>
-            <dd>{address}</dd>
-          </div>
-        </dl>
-      )}
 
       <div className="point-of-interest-screen-reward">
         <Button
