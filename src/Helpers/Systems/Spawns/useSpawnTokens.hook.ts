@@ -3,6 +3,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState
 } from 'react'
 
@@ -27,6 +28,8 @@ import {
   SPAWN_RADIUS_METERS,
   SPAWN_REFRESH_INTERVAL_MS
 } from '../../../Constants/Game.constants'
+
+const SPAWN_TOKEN_VISIBILITY_TRANSITION_MS = 200
 
 const SPAWN_PLAYER_STATE_KEY = 'digimongo_spawn_player_state'
 
@@ -283,30 +286,130 @@ export function useSpawnTokens({
     [allActiveTokens, position]
   )
 
+  const displayedTokenSignatureRef = useRef<string | null>(null)
+  const displayedTokenMapRef = useRef<MapLibreMap | null>(null)
+  const tokenUpdateTimeoutRef = useRef<number | null>(null)
+  const tokenAnimationRevisionRef = useRef(0)
+
+  const updateMapTokens = useCallback(
+    (tokens: DigimonEncounter[]) => {
+      tokensRef.current = tokens
+      const map = mapRef.current
+
+      if (!map || !mapReady) {
+        return
+      }
+
+      if (displayedTokenMapRef.current !== map) {
+        displayedTokenMapRef.current = map
+        displayedTokenSignatureRef.current = null
+        tokenAnimationRevisionRef.current += 1
+
+        if (tokenUpdateTimeoutRef.current !== null) {
+          window.clearTimeout(tokenUpdateTimeoutRef.current)
+          tokenUpdateTimeoutRef.current = null
+        }
+      }
+
+      const tokenSignature = tokens
+        .map(
+          ({ id, speciesId, level, latitude, longitude }) =>
+            `${id}:${speciesId}:${level}:${latitude}:${longitude}`
+        )
+        .sort()
+        .join('|')
+
+      if (tokenSignature === displayedTokenSignatureRef.current) {
+        return
+      }
+
+      const previousSignature = displayedTokenSignatureRef.current
+      displayedTokenSignatureRef.current = tokenSignature
+      const tokenSource = map.getSource('spawn-tokens') as
+        | GeoJSONSource
+        | undefined
+
+      if (!tokenSource) {
+        return
+      }
+
+      if (!map.getLayer('spawn-token-art')) {
+        tokenSource.setData(createPointCollection(tokens))
+        return
+      }
+
+      tokenAnimationRevisionRef.current += 1
+      const animationRevision = tokenAnimationRevisionRef.current
+
+      if (tokenUpdateTimeoutRef.current !== null) {
+        window.clearTimeout(tokenUpdateTimeoutRef.current)
+        tokenUpdateTimeoutRef.current = null
+      }
+
+      map.setPaintProperty('spawn-token-art', 'icon-opacity', 0)
+
+      if (previousSignature === null) {
+        tokenSource.setData(createPointCollection(tokens))
+        window.requestAnimationFrame(() => {
+          if (
+            mapRef.current === map &&
+            tokenAnimationRevisionRef.current === animationRevision
+          ) {
+            map.setPaintProperty('spawn-token-art', 'icon-opacity', 1)
+          }
+        })
+        return
+      }
+
+      tokenUpdateTimeoutRef.current = window.setTimeout(() => {
+        tokenUpdateTimeoutRef.current = null
+
+        if (
+          mapRef.current !== map ||
+          tokenAnimationRevisionRef.current !== animationRevision
+        ) {
+          return
+        }
+
+        const currentSource = map.getSource('spawn-tokens') as
+          | GeoJSONSource
+          | undefined
+        currentSource?.setData(createPointCollection(tokensRef.current))
+
+        window.requestAnimationFrame(() => {
+          if (
+            mapRef.current === map &&
+            tokenAnimationRevisionRef.current === animationRevision
+          ) {
+            map.setPaintProperty('spawn-token-art', 'icon-opacity', 1)
+          }
+        })
+      }, SPAWN_TOKEN_VISIBILITY_TRANSITION_MS)
+    },
+    [mapReady, mapRef, tokensRef]
+  )
+
   useEffect(() => {
-    tokensRef.current = nearbyTokens
-    const map = mapRef.current
+    updateMapTokens(nearbyTokens)
+  }, [nearbyTokens, updateMapTokens])
 
-    if (!map || !mapReady || !position) {
-      return
-    }
+  useEffect(
+    () => () => {
+      tokenAnimationRevisionRef.current += 1
 
-    const tokenSource = map.getSource('spawn-tokens') as
-      GeoJSONSource | undefined
-
-    tokenSource?.setData(createPointCollection(nearbyTokens))
-  }, [mapReady, mapRef, nearbyTokens, position, tokensRef])
+      if (tokenUpdateTimeoutRef.current !== null) {
+        window.clearTimeout(tokenUpdateTimeoutRef.current)
+      }
+    },
+    []
+  )
 
   const removeEncounter = useCallback(
     (encounterId: string) => {
       const remainingNearbyTokens = tokensRef.current.filter(
         (token) => token.id !== encounterId
       )
-      tokensRef.current = remainingNearbyTokens
-
-      const tokenSource = mapRef.current?.getSource('spawn-tokens') as
-        GeoJSONSource | undefined
-      tokenSource?.setData(createPointCollection(remainingNearbyTokens))
+      updateMapTokens(remainingNearbyTokens)
 
       setPlayerState((currentState) => {
         const savedEncounter = currentState.encounters[encounterId]
@@ -327,7 +430,7 @@ export function useSpawnTokens({
         }
       })
     },
-    [mapRef, tokensRef]
+    [tokensRef, updateMapTokens]
   )
 
   return { nearbyTokens, removeEncounter }

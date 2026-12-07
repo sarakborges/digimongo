@@ -13,7 +13,7 @@
   color: var(--palette-white);
   background:
     radial-gradient(
-      ellipse at 50% 36%,
+      ellipse at 50% 50%,
       color-mix(in srgb, var(--palette-lilac) 25%, transparent),
       transparent 56%
     ),
