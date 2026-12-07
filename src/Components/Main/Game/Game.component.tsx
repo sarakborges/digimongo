@@ -75,6 +75,7 @@ export function Game() {
   const [visibleCollectionIds, setVisibleCollectionIds] = useState<string[]>([])
   const [activeGameScreen, setActiveGameScreen] = useState<GameScreen>('map')
   const [screenTransitionVisible, setScreenTransitionVisible] = useState(false)
+  const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
   const [pointOfInterestCooldownRefresh, setPointOfInterestCooldownRefresh] =
     useState(0)
 
@@ -296,7 +297,7 @@ export function Game() {
       )
       removeEncounter(encounter.id)
       setLastCapturedDigimon(result.digimon)
-      setSelectedEncounter(null)
+      setCaptureFlashVisible(true)
 
       if (!encounter.city && result.persisted) {
         void reverseGeocodeCity(encounter).then((city) => {
@@ -633,6 +634,17 @@ export function Game() {
                     selectedCapturedDigimonIndex <
                       visibleCollectionIds.length - 1
                   }
+                />
+              )}
+
+              {captureFlashVisible && (
+                <div
+                  className="game-capture-transition"
+                  aria-hidden="true"
+                  onAnimationEnd={() => {
+                    setSelectedEncounter(null)
+                    setCaptureFlashVisible(false)
+                  }}
                 />
               )}
 

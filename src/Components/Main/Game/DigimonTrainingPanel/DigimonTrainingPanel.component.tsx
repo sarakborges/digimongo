@@ -46,13 +46,9 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
   const buttonLabel =
     trainingCost === null
       ? getTexts('DIGIMON_TRAINING_MAX_LEVEL')
-      : !hasEnoughEnergy
-        ? getTexts('DIGIMON_TRAINING_INSUFFICIENT_ENERGY')
-        : !hasEnoughSpeciesCode
-          ? getTexts('DIGIMON_TRAINING_INSUFFICIENT_CODE', {
-              '{{NAME}}': speciesName.toUpperCase()
-            })
-          : getTexts('DIGIMON_TRAINING_POWER_UP')
+      : !canTrain
+        ? getTexts('DIGIMON_TRAINING_INSUFFICIENT_RESOURCES')
+        : getTexts('DIGIMON_TRAINING_POWER_UP')
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
   const energyRequired = trainingCost
     ? numberFormatter.format(trainingCost.digitalEnergy)
