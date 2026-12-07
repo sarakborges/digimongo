@@ -32,7 +32,11 @@ export function readPlayerProfile(): PlayerProfile | null {
       inventory: parsedProfile.inventory ?? {},
       pointOfInterestCooldowns: parsedProfile.pointOfInterestCooldowns ?? {},
       ...(isDigimonCollectionSort(parsedProfile.digimonCollectionSort)
-        ? { digimonCollectionSort: parsedProfile.digimonCollectionSort }
+        ? {
+            digimonCollectionSort: {
+              method: parsedProfile.digimonCollectionSort.method
+            }
+          }
         : {})
     }
   } catch {
