@@ -31,5 +31,10 @@ export const MOCHIMON_SPECIES = createInTrainingSpecies({
     attack: 30,
     defense: 48,
     stamina: 59
-  }
+  }}, {
+  movementPattern: 'unpredictable',
+  movementSpeed: 16,
+  movementSpeedRange: { min: 12, max: 18 },
+  movementFrequency: 2.1,
+  movementPauseDuration: { min: 1.6, max: 2.8 }
 })

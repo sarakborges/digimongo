@@ -1014,7 +1014,7 @@ export function useGameMap({
               duration: 200
             }
           }
-        })
+        }, 'player-position-marker')
 
         map.on('click', 'spawn-token-art', (event) => {
           if (suppressNextTokenClick) {

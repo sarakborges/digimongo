@@ -31,5 +31,9 @@ export const POKOMON_SPECIES = createInTrainingSpecies({
     attack: 36,
     defense: 35,
     stamina: 56
-  }
+  }}, {
+  movementPattern: 'chaotic',
+  movementSpeed: 39,
+  movementSpeedRange: { min: 32, max: 44 },
+  movementFrequency: 0.65
 })

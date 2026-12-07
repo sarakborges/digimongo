@@ -31,5 +31,7 @@ export const POROMON_SPECIES = createInTrainingSpecies({
     attack: 24,
     defense: 39,
     stamina: 57
-  }
+  }}, {
+  movementPattern: 'diagonal',
+  movementSpeed: 24
 })

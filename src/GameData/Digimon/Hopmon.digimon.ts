@@ -31,5 +31,7 @@ export const HOPMON_SPECIES = createInTrainingSpecies({
     attack: 30,
     defense: 50,
     stamina: 56
-  }
+  }}, {
+  movementPattern: 'horizontal',
+  movementSpeed: 20
 })

@@ -39,5 +39,9 @@ export const KOROMON_SPECIES = createInTrainingSpecies({
     attack: 28,
     defense: 38,
     stamina: 56
-  }
+  }}, {
+  movementPattern: 'mixed',
+  movementSpeed: 24,
+  movementSpeedRange: { min: 20, max: 26 },
+  movementFrequency: 1.35
 })

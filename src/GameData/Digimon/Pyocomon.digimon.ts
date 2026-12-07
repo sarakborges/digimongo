@@ -31,5 +31,10 @@ export const PYOCOMON_SPECIES = createInTrainingSpecies({
     attack: 24,
     defense: 38,
     stamina: 58
-  }
+  }}, {
+  movementPattern: 'mixed',
+  movementSpeed: 29,
+  movementSpeedRange: { min: 24, max: 32 },
+  movementFrequency: 1.15,
+  movementPauseDuration: { min: 0.5, max: 1.2 }
 })

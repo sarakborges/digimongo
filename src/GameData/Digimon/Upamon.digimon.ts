@@ -30,5 +30,7 @@ export const UPAMON_SPECIES = createInTrainingSpecies({
     attack: 26,
     defense: 38,
     stamina: 56
-  }
+  }}, {
+  movementPattern: 'vertical',
+  movementSpeed: 25
 })

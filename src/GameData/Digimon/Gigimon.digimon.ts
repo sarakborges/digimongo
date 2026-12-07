@@ -31,5 +31,9 @@ export const GIGIMON_SPECIES = createInTrainingSpecies({
     attack: 42,
     defense: 34,
     stamina: 55
-  }
+  }}, {
+  movementPattern: 'chaotic',
+  movementSpeed: 36,
+  movementSpeedRange: { min: 30, max: 42 },
+  movementFrequency: 0.8
 })

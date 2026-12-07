@@ -39,5 +39,7 @@ export const PUKAMON_SPECIES = createInTrainingSpecies({
     attack: 32,
     defense: 36,
     stamina: 59
-  }
+  }}, {
+  movementPattern: 'horizontal',
+  movementSpeed: 17
 })

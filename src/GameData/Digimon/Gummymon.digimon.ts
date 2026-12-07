@@ -31,5 +31,9 @@ export const GUMMYMON_SPECIES = createInTrainingSpecies({
     attack: 34,
     defense: 35,
     stamina: 60
-  }
+  }}, {
+  movementPattern: 'mixed',
+  movementSpeed: 32,
+  movementSpeedRange: { min: 26, max: 36 },
+  movementFrequency: 1
 })

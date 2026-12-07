@@ -30,5 +30,10 @@ export const WANYAMON_SPECIES = createInTrainingSpecies({
     attack: 38,
     defense: 34,
     stamina: 56
-  }
+  }}, {
+  movementPattern: 'unpredictable',
+  movementSpeed: 36,
+  movementSpeedRange: { min: 30, max: 40 },
+  movementFrequency: 0.9,
+  movementPauseDuration: { min: 0.35, max: 0.85 }
 })

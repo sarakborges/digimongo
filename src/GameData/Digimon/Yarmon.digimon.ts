@@ -30,5 +30,9 @@ export const YARMON_SPECIES = createInTrainingSpecies({
     attack: 30,
     defense: 36,
     stamina: 55
-  }
+  }}, {
+  movementPattern: 'mixed',
+  movementSpeed: 30,
+  movementSpeedRange: { min: 25, max: 35 },
+  movementFrequency: 0.8
 })

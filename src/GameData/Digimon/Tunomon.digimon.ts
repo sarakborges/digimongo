@@ -38,5 +38,9 @@ export const TUNOMON_SPECIES = createInTrainingSpecies({
     attack: 26,
     defense: 40,
     stamina: 54
-  }
+  }}, {
+  movementPattern: 'mixed',
+  movementSpeed: 20,
+  movementSpeedRange: { min: 16, max: 24 },
+  movementFrequency: 1.7
 })

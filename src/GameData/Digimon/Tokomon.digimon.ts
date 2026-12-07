@@ -38,5 +38,9 @@ export const TOKOMON_SPECIES = createInTrainingSpecies({
     attack: 38,
     defense: 31,
     stamina: 53
-  }
+  }}, {
+  movementPattern: 'chaotic',
+  movementSpeed: 34,
+  movementSpeedRange: { min: 28, max: 38 },
+  movementFrequency: 1
 })

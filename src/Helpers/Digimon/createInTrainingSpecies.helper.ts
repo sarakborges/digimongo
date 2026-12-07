@@ -1,4 +1,4 @@
-import type { DigimonSpecies } from '../../Types'
+import type { DigimonCaptureSettings, DigimonSpecies } from '../../Types'
 
 const IN_TRAINING_CAPTURE_SETTINGS = {
   clicksRequired: 5,
@@ -14,13 +14,25 @@ type InTrainingSpeciesDefinition = Omit<
   'stage' | 'attribute' | 'capture'
 >
 
+type InTrainingMovementSettings = Partial<
+  Pick<
+    DigimonCaptureSettings,
+    | 'movementPattern'
+    | 'movementSpeed'
+    | 'movementSpeedRange'
+    | 'movementFrequency'
+    | 'movementPauseDuration'
+  >
+>
+
 export function createInTrainingSpecies(
-  definition: InTrainingSpeciesDefinition
+  definition: InTrainingSpeciesDefinition,
+  movement: InTrainingMovementSettings = {}
 ): DigimonSpecies {
   return {
     ...definition,
     stage: 'In-Training',
     attribute: 'None',
-    capture: { ...IN_TRAINING_CAPTURE_SETTINGS }
+    capture: { ...IN_TRAINING_CAPTURE_SETTINGS, ...movement }
   }
 }

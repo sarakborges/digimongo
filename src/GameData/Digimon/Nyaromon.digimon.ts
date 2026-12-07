@@ -31,5 +31,10 @@ export const NYAROMON_SPECIES = createInTrainingSpecies({
     attack: 26,
     defense: 38,
     stamina: 56
-  }
+  }}, {
+  movementPattern: 'unpredictable',
+  movementSpeed: 30,
+  movementSpeedRange: { min: 22, max: 34 },
+  movementFrequency: 1,
+  movementPauseDuration: { min: 0.5, max: 1.3 }
 })

@@ -31,5 +31,10 @@ export const BUDMON_SPECIES = createInTrainingSpecies({
     attack: 38,
     defense: 40,
     stamina: 58
-  }
+  }}, {
+  movementPattern: 'unpredictable',
+  movementSpeed: 18,
+  movementSpeedRange: { min: 14, max: 20 },
+  movementFrequency: 2.4,
+  movementPauseDuration: { min: 1.2, max: 2.4 }
 })

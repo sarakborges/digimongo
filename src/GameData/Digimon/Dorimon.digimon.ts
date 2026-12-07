@@ -39,5 +39,7 @@ export const DORIMON_SPECIES = createInTrainingSpecies({
     attack: 40,
     defense: 38,
     stamina: 56
-  }
+  }}, {
+  movementPattern: 'horizontal',
+  movementSpeed: 44
 })

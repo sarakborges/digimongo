@@ -31,5 +31,7 @@ export const MINOMON_SPECIES = createInTrainingSpecies({
     attack: 22,
     defense: 55,
     stamina: 54
-  }
+  }}, {
+  movementPattern: 'vertical',
+  movementSpeed: 15
 })

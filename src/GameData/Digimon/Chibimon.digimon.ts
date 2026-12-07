@@ -31,5 +31,7 @@ export const CHIBIMON_SPECIES = createInTrainingSpecies({
     attack: 30,
     defense: 38,
     stamina: 55
-  }
+  }}, {
+  movementPattern: 'diagonal',
+  movementSpeed: 26
 })
