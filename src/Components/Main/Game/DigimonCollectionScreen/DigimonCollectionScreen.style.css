@@ -204,7 +204,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: 14px 9px;
-  padding: 1px 25px 84px 1px;
+  padding: 1px 1px 84px 1px;
 }
 
 .digimon-collection-entry {
