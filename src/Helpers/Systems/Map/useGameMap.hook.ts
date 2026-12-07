@@ -992,11 +992,7 @@ export function useGameMap({
           type: 'symbol',
           source: 'spawn-tokens',
           layout: {
-            'icon-image': [
-              'concat',
-              'digimon-token-',
-              ['get', 'speciesId']
-            ],
+            'icon-image': ['concat', 'digimon-token-', ['get', 'speciesId']],
             'icon-size': 1,
             'icon-anchor': 'center',
             'icon-allow-overlap': true,
