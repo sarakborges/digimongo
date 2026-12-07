@@ -162,7 +162,7 @@
       var(--level-progress) 100%
   );
   filter: drop-shadow(
-    0 0 8px color-mix(in srgb, var(--palette-blue) 22%, transparent)
+    0 0 8px color-mix(in srgb, var(--palette-cyan) 22%, transparent)
   );
   -webkit-mask: radial-gradient(
     farthest-side,
@@ -441,9 +441,9 @@
   border-radius: 999px;
   background: linear-gradient(
     90deg,
-    var(--palette-blue) 0%,
+    var(--palette-cyan) 0%,
     var(--palette-cyan) 72%,
-    var(--palette-blue) 100%
+    var(--palette-cyan) 100%
   );
   box-shadow:
     0 2px 8px color-mix(in srgb, var(--palette-navy) 22%, transparent),
