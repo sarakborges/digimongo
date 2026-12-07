@@ -35,7 +35,6 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   const {
     arenaRef,
     targetRef,
-    progress,
     feedback,
     noErrors,
     status,
