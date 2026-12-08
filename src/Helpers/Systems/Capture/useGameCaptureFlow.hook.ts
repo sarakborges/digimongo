@@ -1,18 +1,17 @@
 import { useCallback, useState } from 'react'
 
 import type {
-  CapturedDigimon,
   CaptureRewards,
+  CapturedDigimon,
   DigimonEncounter
 } from '../../../Types'
+import { reverseGeocodeCity } from '../../Geo'
 
-import { DIGITAL_ENERGY_PER_CAPTURE } from '../../../Constants/Progression.constants'
 import {
   PLAYER_XP_NO_ERRORS_BONUS,
   PLAYER_XP_PER_CAPTURE
 } from '../../../Constants/PlayerProgression.constants'
-
-import { reverseGeocodeCity } from '../../Geo'
+import { DIGITAL_ENERGY_PER_CAPTURE } from '../../../Constants/Progression.constants'
 
 type AddDigimonResult = {
   digimon: CapturedDigimon
@@ -53,8 +52,9 @@ export function useGameCaptureFlow({
 }: UseGameCaptureFlowProps) {
   const [lastCapturedDigimon, setLastCapturedDigimon] =
     useState<CapturedDigimon | null>(null)
-  const [lastCaptureRewards, setLastCaptureRewards] =
-    useState<CaptureRewards>(EMPTY_CAPTURE_REWARDS)
+  const [lastCaptureRewards, setLastCaptureRewards] = useState<CaptureRewards>(
+    EMPTY_CAPTURE_REWARDS
+  )
   const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
 
   const handleCaptureSuccess = useCallback(
