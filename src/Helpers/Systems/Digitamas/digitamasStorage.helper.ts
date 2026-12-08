@@ -1,5 +1,7 @@
 import type { PlayerDigitama } from '../../../Types'
-import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
+import {
+  PLAYER_DIGITAMAS_STORAGE_KEY
+} from '../../../Constants/Digitama.constants'
 
 function isPlayerDigitama(value: unknown): value is PlayerDigitama {
   if (!value || typeof value !== 'object') {

@@ -634,7 +634,17 @@ export function useGameMap({
         type: 'circle',
         source: 'pois',
         paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], MAP_MIN_ZOOM, 10, GAME_ZOOM, 13, MAP_MAX_ZOOM, 18],
+          'circle-radius': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            MAP_MIN_ZOOM,
+            10,
+            GAME_ZOOM,
+            13,
+            MAP_MAX_ZOOM,
+            18
+          ],
           'circle-color': poiColor,
           'circle-opacity': 0.24,
           'circle-blur': 0.7
@@ -646,7 +656,17 @@ export function useGameMap({
         type: 'circle',
         source: 'pois',
         paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], MAP_MIN_ZOOM, 5, GAME_ZOOM, 7, MAP_MAX_ZOOM, 10],
+          'circle-radius': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            MAP_MIN_ZOOM,
+            5,
+            GAME_ZOOM,
+            7,
+            MAP_MAX_ZOOM,
+            10
+          ],
           'circle-color': poiColor
         }
       })
@@ -658,7 +678,17 @@ export function useGameMap({
         type: 'circle',
         source: 'dungeons',
         paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], MAP_MIN_ZOOM, 10, GAME_ZOOM, 13, MAP_MAX_ZOOM, 18],
+          'circle-radius': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            MAP_MIN_ZOOM,
+            10,
+            GAME_ZOOM,
+            13,
+            MAP_MAX_ZOOM,
+            18
+          ],
           'circle-color': dungeonColor,
           'circle-opacity': 0.24,
           'circle-blur': 0.7
@@ -670,7 +700,17 @@ export function useGameMap({
         type: 'circle',
         source: 'dungeons',
         paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], MAP_MIN_ZOOM, 5, GAME_ZOOM, 7, MAP_MAX_ZOOM, 10],
+          'circle-radius': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            MAP_MIN_ZOOM,
+            5,
+            GAME_ZOOM,
+            7,
+            MAP_MAX_ZOOM,
+            10
+          ],
           'circle-color': dungeonColor
         }
       })
@@ -680,7 +720,17 @@ export function useGameMap({
         type: 'circle',
         source: 'spawn-tokens',
         paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], MAP_MIN_ZOOM, 9, GAME_ZOOM, 12, MAP_MAX_ZOOM, 16],
+          'circle-radius': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            MAP_MIN_ZOOM,
+            9,
+            GAME_ZOOM,
+            12,
+            MAP_MAX_ZOOM,
+            16
+          ],
           'circle-color': resolveColorToken('--palette-blue'),
           'circle-opacity': 0.28,
           'circle-blur': 0.65
@@ -692,7 +742,17 @@ export function useGameMap({
         type: 'circle',
         source: 'spawn-tokens',
         paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], MAP_MIN_ZOOM, 6.5, GAME_ZOOM, 9, MAP_MAX_ZOOM, 12],
+          'circle-radius': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            MAP_MIN_ZOOM,
+            6.5,
+            GAME_ZOOM,
+            9,
+            MAP_MAX_ZOOM,
+            12
+          ],
           'circle-color': resolveColorToken('--palette-navy'),
           'circle-stroke-color': resolveColorToken('--palette-blue'),
           'circle-stroke-width': 1.5
@@ -704,7 +764,17 @@ export function useGameMap({
         type: 'circle',
         source: 'spawn-tokens',
         paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], MAP_MIN_ZOOM, 5, GAME_ZOOM, 7, MAP_MAX_ZOOM, 10],
+          'circle-radius': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            MAP_MIN_ZOOM,
+            5,
+            GAME_ZOOM,
+            7,
+            MAP_MAX_ZOOM,
+            10
+          ],
           'circle-color': resolveColorToken('--palette-blue'),
           'circle-stroke-color': resolveColorToken('--palette-navy'),
           'circle-stroke-width': 1
@@ -716,7 +786,17 @@ export function useGameMap({
         type: 'circle',
         source: 'spawn-tokens',
         paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], MAP_MIN_ZOOM, 3, GAME_ZOOM, 4, MAP_MAX_ZOOM, 5],
+          'circle-radius': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            MAP_MIN_ZOOM,
+            3,
+            GAME_ZOOM,
+            4,
+            MAP_MAX_ZOOM,
+            5
+          ],
           'circle-color': resolveColorToken('--palette-orange')
         }
       })
@@ -726,7 +806,17 @@ export function useGameMap({
         type: 'circle',
         source: 'player-position',
         paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], MAP_MIN_ZOOM, 17, GAME_ZOOM, 22, MAP_MAX_ZOOM, 30],
+          'circle-radius': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            MAP_MIN_ZOOM,
+            17,
+            GAME_ZOOM,
+            22,
+            MAP_MAX_ZOOM,
+            30
+          ],
           'circle-color': resolveColorToken('--palette-blue'),
           'circle-opacity': 0.28,
           'circle-blur': 0.7

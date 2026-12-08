@@ -71,7 +71,8 @@
 .player-profile-screen-tab-active,
 .player-profile-screen-tab:hover {
   color: var(--palette-cyan);
-  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+  text-shadow: 0 0 16px
+    color-mix(in srgb, var(--palette-cyan) 34%, transparent);
 }
 
 .player-profile-screen-tab:focus-visible {
@@ -169,7 +170,9 @@
   width: 38px;
   height: 38px;
   color: var(--palette-cyan);
-  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--palette-cyan) 30%, transparent));
+  filter: drop-shadow(
+    0 0 14px color-mix(in srgb, var(--palette-cyan) 30%, transparent)
+  );
 }
 
 .player-profile-screen-friends p {

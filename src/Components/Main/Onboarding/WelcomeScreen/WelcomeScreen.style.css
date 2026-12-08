@@ -10,58 +10,36 @@
   color: var(--palette-white);
   background:
     radial-gradient(
-      ellipse at 50% 50%,
-      color-mix(in srgb, var(--palette-blue) 28%, transparent),
-      transparent 48%
+      ellipse at 88% 48%,
+      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
+      transparent 58%
     ),
     linear-gradient(
       155deg,
-      color-mix(in srgb, var(--palette-violet) 28%, var(--palette-navy)) 0%,
-      color-mix(in srgb, var(--palette-blue) 12%, var(--palette-navy)) 58%,
-      var(--palette-navy) 100%
+      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
+      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
+      var(--palette-navy)
     );
 }
 
-.welcome-screen::before,
-.welcome-screen::after {
-  position: absolute;
-  inset: 0;
-  content: '';
-  pointer-events: none;
-}
-
 .welcome-screen::before {
-  opacity: 0.18;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
   background-image:
     linear-gradient(
-      color-mix(in srgb, var(--palette-cyan) 22%, transparent) 1px,
+      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       90deg,
-      color-mix(in srgb, var(--palette-cyan) 22%, transparent) 1px,
+      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
       transparent 1px
     );
-  background-size: 34px 34px;
-  mask-image: linear-gradient(
-    transparent,
-    var(--palette-navy) 25%,
-    var(--palette-navy) 75%,
-    transparent
-  );
-}
-
-.welcome-screen::after {
-  inset: auto 12% 18%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--palette-cyan),
-    transparent
-  );
-  box-shadow: 0 0 28px 8px
-    color-mix(in srgb, var(--palette-cyan) 18%, transparent);
+  background-size: 28px 28px;
+  content: '';
+  opacity: 0.3;
+  pointer-events: none;
 }
 
 .welcome-screen-atmosphere {
