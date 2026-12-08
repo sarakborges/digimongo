@@ -1,6 +1,6 @@
+import { Button } from '../../../../DesignSystem/Button'
 import { FaTrashCan, FaXmark } from 'react-icons/fa6'
 
-import { Button } from '../../../../DesignSystem/Button'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonDetailsScreenActions.style.css'
