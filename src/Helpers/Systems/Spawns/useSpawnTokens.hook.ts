@@ -362,8 +362,7 @@ export function useSpawnTokens({
         }
 
         const currentSource = map.getSource('spawn-tokens') as
-          | GeoJSONSource
-          | undefined
+          GeoJSONSource | undefined
         currentSource?.setData(createPointCollection(tokensRef.current))
 
         window.requestAnimationFrame(() => {

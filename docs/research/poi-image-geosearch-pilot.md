@@ -37,14 +37,14 @@ No result is ever written into the production GeoJSON by this pilot. Any future 
 
 A live sample of 20 POIs without an existing image was run against the complete Porto Alegre snapshot (5,728 POIs, generated 2026-12-05), with a 100-meter search radius.
 
-| Result | POIs |
-| --- | ---: |
-| At least one nearby geotagged image candidate | 11 |
-| No nearby candidates | 9 |
-| POIs with a likely name match | 1 |
-| POIs with candidates requiring manual review | 1 |
-| POIs with an explicit address mismatch | 1 |
-| Request errors | 0 |
+| Result                                        | POIs |
+| --------------------------------------------- | ---: |
+| At least one nearby geotagged image candidate |   11 |
+| No nearby candidates                          |    9 |
+| POIs with a likely name match                 |    1 |
+| POIs with candidates requiring manual review  |    1 |
+| POIs with an explicit address mismatch        |    1 |
+| Request errors                                |    0 |
 
 The one strong name match was Usina do Gasômetro: Commons returned files whose titles and descriptions identify the landmark, at approximately 6.7 meters. A second candidate for the same POI only partially matched the name and was kept for manual review. Another POI, Rainha das Noivas, received nearby photos whose metadata identified a different address; these were rejected as mismatches.
 

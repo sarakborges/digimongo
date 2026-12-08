@@ -3,12 +3,8 @@ import { dirname, resolve } from 'node:path'
 
 const COMMONS_API = 'https://commons.wikimedia.org/w/api.php'
 const DEFAULT_INPUT = resolve('public/data/pois.geojson')
-const DEFAULT_OUTPUT = resolve(
-  '.cache/poi-images/commons-geosearch-pilot.json'
-)
-const DEFAULT_CACHE = resolve(
-  '.cache/poi-images/commons-geosearch-cache.json'
-)
+const DEFAULT_OUTPUT = resolve('.cache/poi-images/commons-geosearch-pilot.json')
+const DEFAULT_CACHE = resolve('.cache/poi-images/commons-geosearch-cache.json')
 const USER_AGENT =
   'Digimongo/0.1 (https://github.com/sarakborges/digimongo; Commons geosearch pilot)'
 const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000
@@ -17,11 +13,51 @@ const MAX_RESULTS_PER_POI = 25
 const MAX_METADATA_CANDIDATES = 5
 const MAX_REQUEST_ATTEMPTS = 3
 const STOP_WORDS = new Set([
-  'a', 'as', 'ao', 'aos', 'com', 'da', 'das', 'de', 'do', 'dos', 'e', 'em',
-  'na', 'nas', 'no', 'nos', 'o', 'os', 'para', 'por', 'the', 'and', 'of',
-  'at', 'in', 'on', 'to', 'street', 'road', 'avenida', 'av', 'rua',
-  'travessa', 'alameda', 'praca', 'praça', 'parque', 'bairro', 'cidade',
-  'centro', 'municipal', 'municipio', 'municipalidade', 'porto', 'alegre'
+  'a',
+  'as',
+  'ao',
+  'aos',
+  'com',
+  'da',
+  'das',
+  'de',
+  'do',
+  'dos',
+  'e',
+  'em',
+  'na',
+  'nas',
+  'no',
+  'nos',
+  'o',
+  'os',
+  'para',
+  'por',
+  'the',
+  'and',
+  'of',
+  'at',
+  'in',
+  'on',
+  'to',
+  'street',
+  'road',
+  'avenida',
+  'av',
+  'rua',
+  'travessa',
+  'alameda',
+  'praca',
+  'praça',
+  'parque',
+  'bairro',
+  'cidade',
+  'centro',
+  'municipal',
+  'municipio',
+  'municipalidade',
+  'porto',
+  'alegre'
 ])
 
 function parseArguments(argumentsList) {
@@ -56,8 +92,7 @@ function parseArguments(argumentsList) {
       throw new Error('Unknown argument: ' + argument)
     }
 
-    const value =
-      inlineValue ?? argumentsList[++index]
+    const value = inlineValue ?? argumentsList[++index]
 
     if (!value) {
       throw new Error(argument + ' requires a value.')
@@ -85,8 +120,7 @@ function parseArguments(argumentsList) {
 
 function getCoordinates(feature) {
   const coordinates =
-    feature.properties?.originalCoordinates ??
-    feature.geometry?.coordinates
+    feature.properties?.originalCoordinates ?? feature.geometry?.coordinates
 
   if (!Array.isArray(coordinates) || coordinates.length < 2) {
     return null
@@ -195,9 +229,7 @@ function getTokens(value) {
         .match(/[\p{L}\p{N}]+/gu)
         ?.filter(
           (token) =>
-            token.length >= 3 &&
-            !STOP_WORDS.has(token) &&
-            !/^\d+$/.test(token)
+            token.length >= 3 && !STOP_WORDS.has(token) && !/^\d+$/.test(token)
         ) ?? []
     )
   ]
@@ -490,9 +522,7 @@ function evaluateCandidate(feature, candidate) {
   ].join(' ')
   const nameTokens = getTokens(properties.name)
   const candidateTokens = new Set(getTokens(candidateText))
-  const matchedTokens = nameTokens.filter((token) =>
-    candidateTokens.has(token)
-  )
+  const matchedTokens = nameTokens.filter((token) => candidateTokens.has(token))
   const addressMismatch = hasAddressMismatch(feature, candidateText)
   const distance = candidate.distanceMeters
   const hasStrongNameMatch =
@@ -508,8 +538,7 @@ function evaluateCandidate(feature, candidate) {
 
   if (addressMismatch) {
     status = 'address-mismatch'
-    reason =
-      'The image mentions the same street but not the POI house number.'
+    reason = 'The image mentions the same street but not the POI house number.'
   } else if (hasStrongNameMatch && distance <= 50) {
     status = 'likely-match'
     reason =
@@ -598,10 +627,7 @@ function summarize(results) {
 async function runPilot(options) {
   const source = JSON.parse(await readFile(options.input, 'utf8'))
 
-  if (
-    source.type !== 'FeatureCollection' ||
-    !Array.isArray(source.features)
-  ) {
+  if (source.type !== 'FeatureCollection' || !Array.isArray(source.features)) {
     throw new Error('The POI input must be a GeoJSON FeatureCollection.')
   }
 
@@ -627,15 +653,7 @@ async function runPilot(options) {
     const name = feature.properties?.name ?? id
 
     process.stdout.write(
-      '[' +
-        (index + 1) +
-        '/' +
-        sample.length +
-        '] ' +
-        name +
-        ' (' +
-        id +
-        ')\n'
+      '[' + (index + 1) + '/' + sample.length + '] ' + name + ' (' + id + ')\n'
     )
 
     try {
