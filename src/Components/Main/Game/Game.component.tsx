@@ -36,7 +36,15 @@ export function Game() {
     transitionTo,
     openDetails,
     returnFromDetails,
-    completeTransition
+    completeTransition,
+    handleOpenMenu,
+    handleReturnToMap,
+    handleOpenProfile,
+    handleOpenCollection,
+    handleOpenEncyclopedia,
+    handleBackToMenu,
+    handleCloseMenu,
+    handleCloseProfile
   } = useGameNavigation()
 
   useEffect(() => {
@@ -144,10 +152,6 @@ export function Game() {
   })
 
   const handleOpenCapturedDigimonFromMap = handleOpenFromMap
-  const handleReturnToMap = useCallback(
-    () => transitionTo('map'),
-    [transitionTo]
-  )
 
   const {
     lastCapturedDigimon,
@@ -170,36 +174,7 @@ export function Game() {
     onReturnToMap: handleReturnToMap
   })
 
-  const handleOpenMenu = useCallback(
-    () => transitionTo('menu'),
-    [transitionTo]
-  )
-  const handleCloseMenu = useCallback(
-    () => transitionTo('map'),
-    [transitionTo]
-  )
-  const handleOpenProfile = useCallback(
-    () => transitionTo('profile'),
-    [transitionTo]
-  )
-  const handleCloseProfile = useCallback(
-    () => transitionTo('map'),
-    [transitionTo]
-  )
-  const handleOpenCollection = useCallback(
-    () => transitionTo('collection'),
-    [transitionTo]
-  )
-  const handleBackToMenu = useCallback(
-    () => transitionTo('menu'),
-    [transitionTo]
-  )
-  const handleOpenEncyclopedia = useCallback(
-    () => transitionTo('encyclopedia'),
-    [transitionTo]
-  )
   const handleOpenDigimonDetails = handleOpenFromCollection
-  const handleBackToCollection = returnFromDetails
 
   const selectedSpecies = selectedEncounter
     ? DIGIMON_SPECIES[selectedEncounter.speciesId]
@@ -319,7 +294,7 @@ export function Game() {
                 onSortPreferencesChange={saveDigimonCollectionSort}
                 onTrain={handleTrain}
                 onRename={handleRename}
-                onBackFromDetails={handleBackToCollection}
+                onBackFromDetails={returnFromDetails}
                 onDecompose={handleDecompose}
                 onNavigate={handleNavigate}
               />

@@ -38,6 +38,19 @@ export function useGameNavigation() {
     )
   }, [])
 
+  const handleOpenMenu = useCallback(() => transitionTo('menu'), [transitionTo])
+  const handleReturnToMap = useCallback(() => transitionTo('map'), [transitionTo])
+  const handleOpenProfile = useCallback(() => transitionTo('profile'), [transitionTo])
+  const handleOpenCollection = useCallback(
+    () => transitionTo('collection'),
+    [transitionTo]
+  )
+  const handleOpenEncyclopedia = useCallback(
+    () => transitionTo('encyclopedia'),
+    [transitionTo]
+  )
+  const handleBackToMenu = handleOpenMenu
+
   return {
     activeGameScreen,
     screenTransitionKey,
@@ -46,6 +59,14 @@ export function useGameNavigation() {
     transitionTo,
     openDetails,
     returnFromDetails,
-    completeTransition
+    completeTransition,
+    handleOpenMenu,
+    handleReturnToMap,
+    handleOpenProfile,
+    handleOpenCollection,
+    handleOpenEncyclopedia,
+    handleBackToMenu,
+    handleCloseMenu: handleReturnToMap,
+    handleCloseProfile: handleReturnToMap
   }
 }
