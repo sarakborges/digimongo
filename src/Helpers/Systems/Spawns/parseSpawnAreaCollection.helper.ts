@@ -82,4 +82,3 @@ export function parseSpawnAreaCollection(
 
   return { type: 'FeatureCollection', features: parsedFeatures }
 }
-
