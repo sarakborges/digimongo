@@ -4,10 +4,12 @@ import type { DigimonSpecies, PlayerProfileStatistics } from '../../../../Types'
 import { DigitalEncyclopediaScreen } from '../DigitalEncyclopediaScreen'
 import { MainMenuScreen } from '../MainMenuScreen'
 import { PlayerProfileScreen } from '../PlayerProfileScreen'
+import { ResearchScreen } from '../ResearchScreen'
+import { QuestsScreen } from '../QuestsScreen'
 
 import './GameMenuLayer.style.css'
 
-type MenuScreen = 'menu' | 'profile' | 'encyclopedia'
+type MenuScreen = 'menu' | 'profile' | 'encyclopedia' | 'research' | 'quests'
 
 type GameMenuLayerProps = {
   screen: MenuScreen | null
@@ -21,6 +23,8 @@ type GameMenuLayerProps = {
   onCloseMenu: () => void
   onOpenDigimons: () => void
   onOpenEncyclopedia: () => void
+  onOpenResearch: () => void
+  onBackToMap: () => void
   onCloseProfile: () => void
   onBackToMenu: () => void
 }
@@ -37,6 +41,8 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   onCloseMenu,
   onOpenDigimons,
   onOpenEncyclopedia,
+  onOpenResearch,
+  onBackToMap,
   onCloseProfile,
   onBackToMenu
 }) => (
@@ -46,6 +52,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
         onClose={onCloseMenu}
         onOpenDigimons={onOpenDigimons}
         onOpenEncyclopedia={onOpenEncyclopedia}
+        onOpenResearch={onOpenResearch}
       />
     )}
 
@@ -56,6 +63,8 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
       />
     )}
 
+    {screen === 'research' && <ResearchScreen onBack={onBackToMenu} />}
+    {screen === 'quests' && <QuestsScreen onBack={onBackToMap} />}
     {screen === 'profile' && (
       <PlayerProfileScreen
         name={playerName}

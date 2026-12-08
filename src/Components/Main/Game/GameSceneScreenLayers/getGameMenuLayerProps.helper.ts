@@ -13,7 +13,7 @@ export function getGameMenuLayerProps(
     screen:
       activeGameScreen === 'menu' ||
       activeGameScreen === 'profile' ||
-      activeGameScreen === 'encyclopedia'
+      activeGameScreen === 'encyclopedia' || activeGameScreen === 'research' || activeGameScreen === 'quests'
         ? activeGameScreen
         : null,
     speciesById: DIGIMON_SPECIES,
@@ -26,6 +26,8 @@ export function getGameMenuLayerProps(
     onCloseMenu: controller.handleCloseMenu,
     onOpenDigimons: controller.handleOpenCollection,
     onOpenEncyclopedia: controller.handleOpenEncyclopedia,
+    onOpenResearch: controller.handleOpenResearch,
+    onBackToMap: controller.handleReturnToMap,
     onCloseProfile: controller.handleCloseProfile,
     onBackToMenu: controller.handleBackToMenu
   }

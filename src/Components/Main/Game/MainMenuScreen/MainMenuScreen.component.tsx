@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 
-import { FaBookOpen, FaXmark } from 'react-icons/fa6'
+import { FaBookOpen, FaFlask, FaXmark } from 'react-icons/fa6'
 
 import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
 import { getTexts } from '../../../../Helpers/Language'
@@ -14,12 +14,14 @@ type MainMenuScreenProps = {
   onClose: () => void
   onOpenDigimons: () => void
   onOpenEncyclopedia: () => void
+  onOpenResearch: () => void
 }
 
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onClose,
   onOpenDigimons,
-  onOpenEncyclopedia
+  onOpenEncyclopedia,
+  onOpenResearch
 }) => (
   <section
     className="main-menu-screen game-screen-surface"
@@ -53,6 +55,12 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
         title={getTexts('GAME_MENU_ENCYCLOPEDIA_TITLE')}
         description={getTexts('GAME_MENU_ENCYCLOPEDIA_DESCRIPTION')}
         onClick={onOpenEncyclopedia}
+      />
+      <MainMenuOption
+        icon={<FaFlask aria-hidden="true" />}
+        title={getTexts('GAME_MENU_RESEARCH_TITLE')}
+        description={getTexts('GAME_MENU_RESEARCH_DESCRIPTION')}
+        onClick={onOpenResearch}
       />
     </div>
   </section>
