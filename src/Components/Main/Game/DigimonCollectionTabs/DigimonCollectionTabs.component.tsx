@@ -67,3 +67,5 @@ export function DigimonCollectionTabs({
     </header>
   )
 }
+
+import './DigimonCollectionTabs.style.css'
