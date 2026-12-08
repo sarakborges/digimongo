@@ -87,27 +87,3 @@
   height: 52px;
   color: var(--palette-cyan);
 }
-
-.digimon-details-screen-name-row {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  margin-top: 20px;
-}
-
-.digimon-details-screen-name {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  max-width: 100%;
-  margin: 0;
-  line-height: 1.05;
-}
-
-.digimon-details-screen-name-label {
-  color: var(--palette-white);
-  font-size: 25.2px;
-  font-weight: 900;
-  text-shadow: 0 0 18px color-mix(in srgb, var(--palette-cyan) 22%, transparent);
-}
