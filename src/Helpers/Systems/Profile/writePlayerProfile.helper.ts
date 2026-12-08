@@ -1,6 +1,7 @@
 import type { PlayerProfile } from '../../../Types'
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
 import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
+import { normalizePlayerCountRecord } from './normalizePlayerCountRecord.helper'
 
 export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
   const normalizedName = profile.name.trim()
@@ -32,21 +33,7 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     throw new Error('Player statistics are invalid.')
   }
 
-  const normalizeCountRecord = (
-    values: Record<string, number>,
-    label: string
-  ) =>
-    Object.fromEntries(
-      Object.entries(values).map(([key, count]) => {
-        if (!key.trim() || !Number.isSafeInteger(count) || count < 0) {
-          throw new Error(`${label} must contain non-negative integer counts.`)
-        }
-
-        return [key, count]
-      })
-    )
-
-  const normalizedSpeciesCodes = normalizeCountRecord(
+  const normalizedSpeciesCodes = normalizePlayerCountRecord(
     profile.speciesCodes,
     'Species Codes'
   )
