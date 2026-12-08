@@ -1,20 +1,18 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { FaUser } from 'react-icons/fa6'
-
 import { getTexts } from '../../../../Helpers/Language'
+import { IntroductionDialogEnvironment } from '../IntroductionDialogEnvironment'
+import { IntroductionDialogSpeaker } from '../IntroductionDialogSpeaker'
 
 import './IntroductionDialog.style.css'
 
-type IntroductionDialogSpeaker = {
-  name: string
-  avatar?: string
-}
-
 type IntroductionDialogProps = {
   onContinue: () => void
-  speaker?: IntroductionDialogSpeaker
+  speaker?: {
+    name: string
+    avatar?: string
+  }
 }
 
 export const IntroductionDialog: FC<IntroductionDialogProps> = ({
@@ -22,32 +20,12 @@ export const IntroductionDialog: FC<IntroductionDialogProps> = ({
   speaker
 }) => (
   <section className="introduction-dialog game-screen-surface">
-    <div className="introduction-dialog-environment" aria-hidden="true">
-      <span className="introduction-dialog-signal introduction-dialog-signal-first" />
-      <span className="introduction-dialog-signal introduction-dialog-signal-second" />
-      <span className="introduction-dialog-signal introduction-dialog-signal-third" />
-    </div>
-
+    <IntroductionDialogEnvironment />
     <div className="introduction-dialog-panel">
-      {speaker && (
-        <div className="introduction-dialog-speaker">
-          <span className="introduction-dialog-avatar">
-            {speaker.avatar ? (
-              <img src={speaker.avatar} alt="" draggable={false} />
-            ) : (
-              <FaUser aria-hidden="true" />
-            )}
-          </span>
-          <span className="introduction-dialog-speaker-name">
-            {speaker.name}
-          </span>
-        </div>
-      )}
-
+      {speaker && <IntroductionDialogSpeaker {...speaker} />}
       <p className="introduction-dialog-text">
         {getTexts('ONBOARDING_DIALOG_STATUS')}
       </p>
-
       <Button
         type="button"
         className="introduction-dialog-continue"
