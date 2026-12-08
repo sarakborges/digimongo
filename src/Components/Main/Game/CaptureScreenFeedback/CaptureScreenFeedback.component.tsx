@@ -1,3 +1,5 @@
+import './CaptureScreenFeedback.style.css'
+
 type CaptureScreenFeedbackProps = {
   id: number
   type: 'success' | 'error'
@@ -12,5 +14,3 @@ export function CaptureScreenFeedback({ id, type }: CaptureScreenFeedbackProps) 
     />
   )
 }
-
-import './CaptureScreenFeedback.style.css'
