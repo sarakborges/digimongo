@@ -4,58 +4,71 @@
 
 Measure whether geotagged images on Wikimedia Commons can safely improve POI image coverage when OSM and Wikidata do not identify an image directly.
 
-The pilot is read-only. It writes a review report under `.cache/poi-images/` and never changes `pois.geojson` or `dungeons.geojson`.
+The pilot is read-only. It writes a review report under \`.cache/poi-images/\` and never changes \`pois.geojson\` or \`dungeons.geojson\`.
 
 ## Run
 
-```bash
+\`\`\`bash
 npm run pilot:poi-images:commons
 npm run pilot:poi-images:commons -- --limit 30 --radius 100
+npm run pilot:poi-images:commons -- --limit 20 --offset 20 --radius 100
 npm run pilot:poi-images:commons -- --refresh
-```
+\`\`\`
 
-The default run samples 20 POIs without an image, distributed across POI categories, and searches Commons within 100 meters. Geosearch results are cached for 30 days. Use `--refresh` to bypass the cache.
+The default run samples 20 POIs without an image, distributed across POI categories, and searches Commons within 100 meters. Use \`--offset\` to continue through the same deterministic stratified sample. Geosearch results and their image metadata are cached for 30 days. Use \`--refresh\` to bypass the cache.
 
 The report is written to:
 
-`.cache/poi-images/commons-geosearch-pilot.json`
+\`.cache/poi-images/commons-geosearch-pilot.json\`
 
-## Matching policy
+## Matching evidence
 
-Geosearch is a candidate-discovery mechanism, not proof that an image depicts a POI.
+Geosearch is a candidate-discovery mechanism, not proof that an image depicts a POI. The evaluator combines independent evidence:
 
-- `likely-match`: distinctive POI-name terms occur in the file title or image metadata and the file is within 50 meters. This is still a review candidate, not an automatic assignment.
-- `manual-review`: there is partial name evidence, but the distance or name match is not strong enough.
-- `address-mismatch`: the image mentions the same street but explicitly names a different house number.
-- `no-name-match`: proximity exists without a distinctive POI-name match.
+- POI names and OSM aliases: \`official_name\`, \`alt_name\`, \`short_name\`, \`old_name\`, \`loc_name\`, \`brand\`, \`operator\`, \`network\`, and localized name tags.
+- Commons metadata: file title, image description, object name, and Commons categories.
+- Address: street and house number. A house number is only considered when it appears immediately next to the street name in the image metadata; dates and photo sequence numbers elsewhere in the title do not count as address evidence.
+- Category: OSM POI category compared with descriptive terms in the Commons metadata and categories.
 
-The script retrieves image metadata for only the five closest results per POI to limit API load. The report includes image URLs, Commons source pages, authors/credits and license metadata when available.
+### Classification
 
-No result is ever written into the production GeoJSON by this pilot. Any future integration must require review or stronger evidence than geographic proximity alone, and must preserve the attribution and license fields for each image.
+- \`likely-match\`: a complete multi-word name/alias appears in image metadata within 100 meters; or at least two distinctive name tokens match within 50 meters; or the exact street and house number match within 35 meters (within 60 meters when category evidence also matches). A one-word name is not enough by itself: it also needs category evidence and a distance of 25 meters or less.
+- \`manual-review\`: partial name evidence, a one-word match without category corroboration, or street-level evidence without an explicit matching house number.
+- \`address-mismatch\`: the same street is identified and a different house number is explicitly written next to the street name.
+- \`no-name-match\`: the file is nearby, but its metadata does not identify the POI.
 
-## Initial pilot results
+A \`likely-match\` is still a review candidate. The pilot never assigns a photo automatically.
 
-A live sample of 20 POIs without an existing image was run against the complete Porto Alegre snapshot (5,728 POIs, generated 2026-12-05), with a 100-meter search radius.
+## Updated pilot results
 
-| Result                                        | POIs |
-| --------------------------------------------- | ---: |
-| At least one nearby geotagged image candidate |   11 |
-| No nearby candidates                          |    9 |
-| POIs with a likely name match                 |    1 |
-| POIs with candidates requiring manual review  |    1 |
-| POIs with an explicit address mismatch        |    1 |
-| Request errors                                |    0 |
+A deterministic stratified sample of 80 POIs without existing images was checked against the complete Porto Alegre snapshot (5,728 POIs, generated 2026-12-05), with a 100-meter search radius.
 
-The one strong name match was Usina do Gasômetro: Commons returned files whose titles and descriptions identify the landmark, at approximately 6.7 meters. A second candidate for the same POI only partially matched the name and was kept for manual review. Another POI, Rainha das Noivas, received nearby photos whose metadata identified a different address; these were rejected as mismatches.
+| Result | POIs |
+| --- | ---: |
+| At least one nearby geotagged image candidate | 43 |
+| No nearby candidates | 37 |
+| POIs with a likely match | 2 |
+| POIs requiring manual review | 7 |
+| Explicit address mismatches | 0 |
+| Request errors | 0 |
 
-The result shows that geosearch can discover useful candidates, but most nearby files do not identify the POI itself. The pilot is not a coverage expansion yet and must not automatically assign images. Next, evaluate a larger stratified sample and refine matching for address-based POIs and landmarks before considering production integration.
+The two likely matches were:
+
+- **Usina do Gasômetro** — the file title and description identify the landmark; the nearest candidates were 6.7 meters away.
+- **Pórtico da Tristeza** — the image description identifies the portico; the candidate was 18.5 meters away.
+
+The review-only group included cases where a nearby image shared a brand or place-name token but did not clearly depict the specific POI, and cases where the file identified a broader building or neighboring location rather than the business itself.
+
+The address rule was tightened after the pilot exposed a false mismatch: dates and image sequence numbers had been mistaken for house numbers. The corrected rule only accepts a number written next to the matching street name. Single-token name matches were also downgraded unless the image category independently supports the POI category.
+
+The results show that proximity finds many nearby images, but strong identification remains uncommon. The sample is not a city-wide coverage estimate. Do not promote these candidates to production without a separate approval/review step and complete image attribution and license metadata.
 
 ## API
 
 The pilot uses the Wikimedia Commons MediaWiki Action API:
 
-- GeoData `list=geosearch` with namespace 6 to find geotagged files.
-- `prop=imageinfo` with `extmetadata` to retrieve thumbnails, descriptions, authors, credits and license information.
+- GeoData \`list=geosearch\` with namespace 6 to find geotagged files.
+- \`prop=imageinfo|categories\` with \`extmetadata\` to retrieve thumbnails, descriptions, object names, authors, credits, license information, and Commons categories.
 
 References:
 
