@@ -84,7 +84,6 @@
 
 .digital-encyclopedia-screen-entry {
   display: flex;
-  min-height: 64px;
   align-items: center;
   gap: 10px;
   width: 100%;
