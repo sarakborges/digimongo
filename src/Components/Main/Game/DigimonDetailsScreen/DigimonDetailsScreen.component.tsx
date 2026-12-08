@@ -1,9 +1,9 @@
 import { useState, type FC } from 'react'
 
-import { getDigimonDisplayName } from '../../../../Helpers/Digimon'
-import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
 import type { DigimonDetailsScreenProps } from '../../../../Types'
+import { getDigimonDisplayName } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
+import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
 import { DigimonDetailsCarousel } from '../DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '../DigimonDetailsScreenActions'
 import { DigimonDetailsScreenDialogs } from '../DigimonDetailsScreenDialogs'
