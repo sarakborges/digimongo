@@ -38,16 +38,16 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
         className="main-menu-screen-option"
         onClick={onOpenDigimons}
       >
+        <span className="main-menu-screen-option-copy">
+          <strong>{getTexts('GAME_MENU_DIGIMONS_TITLE')}</strong>
+          <span>{getTexts('GAME_MENU_DIGIMONS_DESCRIPTION')}</span>
+        </span>
         <span className="main-menu-screen-option-icon">
           <DigimonArtwork
             src={DIGIMON_FALLBACK_ARTWORK}
             alt=""
             draggable={false}
           />
-        </span>
-        <span className="main-menu-screen-option-copy">
-          <strong>{getTexts('GAME_MENU_DIGIMONS_TITLE')}</strong>
-          <span>{getTexts('GAME_MENU_DIGIMONS_DESCRIPTION')}</span>
         </span>
       </button>
     </div>
