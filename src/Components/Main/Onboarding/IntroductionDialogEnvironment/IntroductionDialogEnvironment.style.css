@@ -1,0 +1,54 @@
+.introduction-dialog-environment {
+  position: absolute;
+  inset: 10% 8% 30%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.introduction-dialog-environment::before,
+.introduction-dialog-environment::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 330px;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--palette-blue) 24%, transparent);
+  border-radius: 50%;
+  content: '';
+  transform: translate(-50%, -50%);
+}
+
+.introduction-dialog-environment::after {
+  width: 250px;
+  border-color: color-mix(in srgb, var(--palette-cyan) 18%, transparent);
+  box-shadow: 0 0 36px color-mix(in srgb, var(--palette-blue) 18%, transparent);
+}
+
+.introduction-dialog-signal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--palette-cyan);
+  box-shadow: 0 0 18px 5px
+    color-mix(in srgb, var(--palette-cyan) 50%, transparent);
+}
+
+.introduction-dialog-signal-first {
+  transform: translate(-110px, -54px);
+}
+
+.introduction-dialog-signal-second {
+  width: 4px;
+  height: 4px;
+  background: var(--palette-blue);
+  transform: translate(92px, 38px);
+}
+
+.introduction-dialog-signal-third {
+  width: 5px;
+  height: 5px;
+  transform: translate(12px, -126px);
+}
