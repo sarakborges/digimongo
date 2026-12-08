@@ -1,7 +1,8 @@
 import type { SpawnDataManifest } from '../../../Types'
-import { SPAWN_DATA_SCHEMA_VERSION } from '../../../Constants/SpawnData.constants'
 import { requireRecord } from './requireRecord.helper'
 import { requireString } from './requireString.helper'
+
+import { SPAWN_DATA_SCHEMA_VERSION } from '../../../Constants/SpawnData.constants'
 
 export function parseSpawnDataManifest(value: unknown): SpawnDataManifest {
   const manifest = requireRecord(value, 'manifest')
@@ -35,4 +36,3 @@ export function parseSpawnDataManifest(value: unknown): SpawnDataManifest {
     }
   }
 }
-
