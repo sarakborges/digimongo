@@ -13,6 +13,7 @@ import {
   SPAWN_RADIUS_METERS,
   SPAWN_REFRESH_INTERVAL_MS
 } from '../../../Constants/Game.constants'
+
 import { getDistanceInMeters } from '../../Geo'
 import {
   createSpawnEncounter,

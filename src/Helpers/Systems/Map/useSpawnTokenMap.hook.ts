@@ -3,6 +3,7 @@ import { type MutableRefObject, useEffect, useRef } from 'react'
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 
 import type { DigimonEncounter } from '../../../Types'
+
 import { createPointCollection } from '../../Geo'
 
 const SPAWN_TOKEN_VISIBILITY_TRANSITION_MS = 200
@@ -60,8 +61,7 @@ export function useSpawnTokenMap({
     const previousSignature = displayedTokenSignatureRef.current
     displayedTokenSignatureRef.current = tokenSignature
     const tokenSource = map.getSource('spawn-tokens') as
-      | GeoJSONSource
-      | undefined
+      GeoJSONSource | undefined
 
     if (!tokenSource) {
       return
@@ -106,8 +106,7 @@ export function useSpawnTokenMap({
       }
 
       const currentSource = map.getSource('spawn-tokens') as
-        | GeoJSONSource
-        | undefined
+        GeoJSONSource | undefined
       currentSource?.setData(createPointCollection(tokensRef.current))
 
       window.requestAnimationFrame(() => {
