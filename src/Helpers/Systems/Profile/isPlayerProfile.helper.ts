@@ -1,37 +1,32 @@
 import type { PlayerProfile } from '../../../Types'
+import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
 
 type StoredPlayerProfile = Omit<
   PlayerProfile,
-  'experience' | 'digitalEnergy' | 'speciesCodes'
+  | 'experience'
+  | 'digitalEnergy'
+  | 'speciesCodes'
+  | 'codeFragments'
+  | 'discoveredPatterns'
+  | 'statistics'
+  | 'seenPages'
+  | 'hasSeenPoiIntroduction'
+  | 'hasSeenDungeonIntroduction'
 > &
-  Partial<Pick<PlayerProfile, 'experience' | 'digitalEnergy' | 'speciesCodes'>>
-
-function isCountRecord(value: unknown): value is Record<string, number> {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    return false
-  }
-
-  return Object.entries(value).every(
-    ([key, count]) =>
-      key.trim().length > 0 &&
-      typeof count === 'number' &&
-      Number.isSafeInteger(count) &&
-      count >= 0
-  )
-}
-
-function isTimestampRecord(value: unknown): value is Record<string, number> {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    return false
-  }
-
-  return Object.entries(value).every(
-    ([key, timestamp]) =>
-      key.trim().length > 0 &&
-      typeof timestamp === 'number' &&
-      Number.isSafeInteger(timestamp) &&
-      timestamp > 0
-  )
+  Partial<
+    Pick<
+      PlayerProfile,
+      | 'experience'
+      | 'digitalEnergy'
+      | 'speciesCodes'
+      | 'codeFragments'
+      | 'discoveredPatterns'
+      | 'statistics'
+      | 'seenPages'
+    >
+  > & {
+  hasSeenPoiIntroduction?: boolean
+  hasSeenDungeonIntroduction?: boolean
 }
 
 export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
@@ -43,41 +38,63 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
     return false
   }
 
-  if (
-    'experience' in value &&
-    value.experience !== undefined &&
-    (typeof value.experience !== 'number' ||
-      !Number.isSafeInteger(value.experience) ||
-      value.experience < 0)
-  ) {
-    return false
-  }
+  const profile = value as Record<string, unknown>
+  const counters = ['experience', 'digitalEnergy', 'codeFragments'] as const
+  const validCounters = counters.every(
+    (key) =>
+      profile[key] === undefined ||
+      (typeof profile[key] === 'number' &&
+        Number.isSafeInteger(profile[key]) &&
+        (profile[key] as number) >= 0)
+  )
+  const validDiscoveredPatterns =
+    profile.discoveredPatterns === undefined ||
+    (Array.isArray(profile.discoveredPatterns) &&
+      profile.discoveredPatterns.every(
+        (speciesId) => typeof speciesId === 'string' && speciesId.trim().length > 0
+      ))
+  const validSpeciesCodes =
+    profile.speciesCodes === undefined ||
+    (typeof profile.speciesCodes === 'object' &&
+      profile.speciesCodes !== null &&
+      !Array.isArray(profile.speciesCodes) &&
+      Object.entries(profile.speciesCodes).every(
+        ([key, count]) =>
+          key.trim().length > 0 &&
+          typeof count === 'number' &&
+          Number.isSafeInteger(count) &&
+          count >= 0
+      ))
+  const validCooldowns =
+    profile.pointOfInterestCooldowns === undefined ||
+    (typeof profile.pointOfInterestCooldowns === 'object' &&
+      profile.pointOfInterestCooldowns !== null &&
+      !Array.isArray(profile.pointOfInterestCooldowns) &&
+      Object.entries(profile.pointOfInterestCooldowns).every(
+        ([key, timestamp]) =>
+          key.trim().length > 0 &&
+          typeof timestamp === 'number' &&
+          Number.isSafeInteger(timestamp) &&
+          timestamp > 0
+      ))
+  const validStatistics =
+    profile.statistics === undefined ||
+    isPlayerProfileStatistics(profile.statistics)
+  const validSeenPages =
+    profile.seenPages === undefined ||
+    (Array.isArray(profile.seenPages) &&
+      profile.seenPages.every((page) => typeof page === 'string' && page.trim().length > 0))
+  const validIntroductionFlags =
+    (profile.hasSeenPoiIntroduction === undefined || typeof profile.hasSeenPoiIntroduction === 'boolean') &&
+    (profile.hasSeenDungeonIntroduction === undefined || typeof profile.hasSeenDungeonIntroduction === 'boolean')
 
-  if (
-    'digitalEnergy' in value &&
-    value.digitalEnergy !== undefined &&
-    (typeof value.digitalEnergy !== 'number' ||
-      !Number.isSafeInteger(value.digitalEnergy) ||
-      value.digitalEnergy < 0)
-  ) {
-    return false
-  }
-
-  if (
-    'speciesCodes' in value &&
-    value.speciesCodes !== undefined &&
-    !isCountRecord(value.speciesCodes)
-  ) {
-    return false
-  }
-
-  if (
-    'pointOfInterestCooldowns' in value &&
-    value.pointOfInterestCooldowns !== undefined &&
-    !isTimestampRecord(value.pointOfInterestCooldowns)
-  ) {
-    return false
-  }
-
-  return true
+  return (
+    validCounters &&
+    validSpeciesCodes &&
+    validDiscoveredPatterns &&
+    validCooldowns &&
+    validStatistics &&
+    validSeenPages &&
+    validIntroductionFlags
+  )
 }

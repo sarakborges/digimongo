@@ -1,13 +1,15 @@
 import type { FC } from 'react'
 
-import type { DigimonSpecies } from '../../../../Types'
+import type { DigimonSpecies, PlayerProfileStatistics } from '../../../../Types'
 import { DigitalEncyclopediaScreen } from '../DigitalEncyclopediaScreen'
 import { MainMenuScreen } from '../MainMenuScreen'
 import { PlayerProfileScreen } from '../PlayerProfileScreen'
+import { QuestsScreen } from '../QuestsScreen'
+import { ResearchScreen } from '../ResearchScreen'
 
 import './GameMenuLayer.style.css'
 
-type MenuScreen = 'menu' | 'profile' | 'encyclopedia'
+type MenuScreen = 'menu' | 'profile' | 'encyclopedia' | 'research' | 'quests'
 
 type GameMenuLayerProps = {
   screen: MenuScreen | null
@@ -15,10 +17,18 @@ type GameMenuLayerProps = {
   playerName: string
   experience: number
   digitalEnergy: number
-  digimonCount: number
+  codeFragments: number
+  discoveredPatternsCount: number
+  statistics: PlayerProfileStatistics
+  showResearchIntroduction: boolean
+  showQuestsIntroduction: boolean
   onCloseMenu: () => void
   onOpenDigimons: () => void
   onOpenEncyclopedia: () => void
+  onOpenResearch: () => void
+  onBackToMap: () => void
+  onDismissResearchIntroduction: () => void
+  onDismissQuestsIntroduction: () => void
   onCloseProfile: () => void
   onBackToMenu: () => void
 }
@@ -29,10 +39,18 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   playerName,
   experience,
   digitalEnergy,
-  digimonCount,
+  codeFragments,
+  discoveredPatternsCount,
+  statistics,
+  showResearchIntroduction,
+  showQuestsIntroduction,
   onCloseMenu,
   onOpenDigimons,
   onOpenEncyclopedia,
+  onOpenResearch,
+  onBackToMap,
+  onDismissResearchIntroduction,
+  onDismissQuestsIntroduction,
   onCloseProfile,
   onBackToMenu
 }) => (
@@ -42,22 +60,37 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
         onClose={onCloseMenu}
         onOpenDigimons={onOpenDigimons}
         onOpenEncyclopedia={onOpenEncyclopedia}
+        onOpenResearch={onOpenResearch}
       />
     )}
-
     {screen === 'encyclopedia' && (
       <DigitalEncyclopediaScreen
         speciesById={speciesById}
         onBack={onBackToMenu}
       />
     )}
-
+    {screen === 'research' && (
+      <ResearchScreen
+        showIntroduction={showResearchIntroduction}
+        onDismissIntroduction={onDismissResearchIntroduction}
+        onBack={onBackToMenu}
+      />
+    )}
+    {screen === 'quests' && (
+      <QuestsScreen
+        showIntroduction={showQuestsIntroduction}
+        onDismissIntroduction={onDismissQuestsIntroduction}
+        onBack={onBackToMap}
+      />
+    )}
     {screen === 'profile' && (
       <PlayerProfileScreen
         name={playerName}
         experience={experience}
         digitalEnergy={digitalEnergy}
-        digimonCount={digimonCount}
+        codeFragments={codeFragments}
+        discoveredPatternsCount={discoveredPatternsCount}
+        statistics={statistics}
         onClose={onCloseProfile}
       />
     )}

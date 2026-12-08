@@ -2,8 +2,8 @@ import { GameCollectionLayer } from '../GameCollectionLayer'
 import { GameMenuLayer } from '../GameMenuLayer'
 import type { GameSceneController } from '../GameScene/GameScene.type'
 import { GameTransitionLayer } from '../GameTransitionLayer'
-
-import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
+import { getGameCollectionLayerProps } from './getGameCollectionLayerProps.helper'
+import { getGameMenuLayerProps } from './getGameMenuLayerProps.helper'
 
 import './GameSceneScreenLayers.style.css'
 
@@ -15,86 +15,18 @@ export function GameSceneScreenLayers({
   controller
 }: GameSceneScreenLayersProps) {
   const {
-    profile,
-    collection,
-    digitamas,
-    selectedDigimon,
-    previousDigimon,
-    nextDigimon,
-    selectedIndex,
-    visibleCount,
-    handleVisibleIdsChange,
-    handleOpenFromCollection,
-    handleRename,
-    handleTrain,
-    handleNavigate,
-    handleDecompose,
-    saveDigimonCollectionSort,
-    levelUpLevel,
-    dismissLevelUp,
     captureFlashVisible,
     handleCaptureFlashEnd,
     screenTransitionKey,
     completeTransition,
-    activeGameScreen,
-    handleCloseMenu,
-    handleOpenCollection,
-    handleOpenEncyclopedia,
-    handleCloseProfile,
-    handleBackToMenu,
-    returnFromDetails
+    levelUpLevel,
+    dismissLevelUp
   } = controller
 
   return (
     <>
-      <GameMenuLayer
-        screen={
-          activeGameScreen === 'menu' ||
-          activeGameScreen === 'profile' ||
-          activeGameScreen === 'encyclopedia'
-            ? activeGameScreen
-            : null
-        }
-        speciesById={DIGIMON_SPECIES}
-        playerName={profile.name}
-        experience={profile.experience}
-        digitalEnergy={profile.digitalEnergy}
-        digimonCount={collection.length}
-        onCloseMenu={handleCloseMenu}
-        onOpenDigimons={handleOpenCollection}
-        onOpenEncyclopedia={handleOpenEncyclopedia}
-        onCloseProfile={handleCloseProfile}
-        onBackToMenu={handleBackToMenu}
-      />
-
-      <GameCollectionLayer
-        screen={
-          activeGameScreen === 'collection' || activeGameScreen === 'details'
-            ? activeGameScreen
-            : null
-        }
-        collection={collection}
-        digitamas={digitamas}
-        speciesById={DIGIMON_SPECIES}
-        sortPreferences={profile.digimonCollectionSort}
-        selectedDigimon={selectedDigimon}
-        previousDigimon={previousDigimon}
-        nextDigimon={nextDigimon}
-        digitalEnergy={profile.digitalEnergy}
-        speciesCodes={profile.speciesCodes}
-        selectedIndex={selectedIndex}
-        visibleCount={visibleCount}
-        onBack={handleBackToMenu}
-        onSelect={handleOpenFromCollection}
-        onVisibleIdsChange={handleVisibleIdsChange}
-        onSortPreferencesChange={saveDigimonCollectionSort}
-        onTrain={handleTrain}
-        onRename={handleRename}
-        onBackFromDetails={returnFromDetails}
-        onDecompose={handleDecompose}
-        onNavigate={handleNavigate}
-      />
-
+      <GameMenuLayer {...getGameMenuLayerProps(controller)} />
+      <GameCollectionLayer {...getGameCollectionLayerProps(controller)} />
       <GameTransitionLayer
         captureFlashVisible={captureFlashVisible}
         screenTransitionKey={screenTransitionKey}

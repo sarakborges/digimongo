@@ -1,13 +1,13 @@
 import { type FC, useState } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { PlayerProfileActivity } from '../PlayerProfileActivity'
-import { PlayerProfileFriends } from '../PlayerProfileFriends'
-import { PlayerProfileHeader } from '../PlayerProfileHeader'
-import { type PlayerProfileTab, PlayerProfileTabs } from '../PlayerProfileTabs'
 import { FaXmark } from 'react-icons/fa6'
 
+import type { PlayerProfileStatistics } from '../../../../Types'
 import { getTexts } from '../../../../Helpers/Language'
+import { Button } from '../../../../DesignSystem/Button'
+import { PlayerProfileActivity } from '../PlayerProfileActivity'
+import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
+import { PlayerProfileTabs } from '../PlayerProfileTabs'
 
 import './PlayerProfileScreen.style.css'
 
@@ -15,7 +15,9 @@ type PlayerProfileScreenProps = {
   name: string
   experience: number
   digitalEnergy: number
-  digimonCount: number
+  codeFragments: number
+  discoveredPatternsCount: number
+  statistics: PlayerProfileStatistics
   onClose: () => void
 }
 
@@ -23,10 +25,12 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
   name,
   experience,
   digitalEnergy,
-  digimonCount,
+  codeFragments,
+  discoveredPatternsCount,
+  statistics,
   onClose
 }) => {
-  const [activeTab, setActiveTab] = useState<PlayerProfileTab>('me')
+  const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
 
   return (
     <section
@@ -36,19 +40,25 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
       <PlayerProfileTabs activeTab={activeTab} onChange={setActiveTab} />
       {activeTab === 'me' ? (
         <div
-          key={activeTab}
           className="player-profile-screen-content game-screen-tab-panel"
           role="tabpanel"
         >
-          <PlayerProfileHeader name={name} />
+          <PlayerProfileIdentity name={name} />
           <PlayerProfileActivity
             experience={experience}
             digitalEnergy={digitalEnergy}
-            digimonCount={digimonCount}
+            codeFragments={codeFragments}
+            discoveredPatternsCount={discoveredPatternsCount}
+            statistics={statistics}
           />
         </div>
       ) : (
-        <PlayerProfileFriends />
+        <div
+          className="player-profile-screen-friends game-screen-tab-panel"
+          role="tabpanel"
+        >
+          <p>{getTexts('GAME_PLAYER_PROFILE_FRIENDS_EMPTY')}</p>
+        </div>
       )}
       <Button
         type="button"

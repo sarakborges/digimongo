@@ -460,3 +460,21 @@ Esses sistemas devem poder evoluir sem exigir a substituição da mecânica bás
 - Genética, herança de atributos ou evolução.
 - Regras definitivas de falha, repetição e penalidade.
 - Sincronização de encontros e coleções entre jogadores.
+
+
+## 16. Recompensas de captura
+
+Cada espécie define seu intervalo de **Code Fragments** em `codeFragmentDrop`, com valores inteiros mínimos e máximos inclusivos. A captura bem-sucedida sorteia uma quantidade dentro desse intervalo uma única vez, concede-a ao inventário global do jogador e registra a mesma quantidade na tela de recompensa.
+
+A tela agrupa os resultados em **EXP**, **CODE** e **OTHER**. A captura não gera toasts adicionais: a própria tela de recompensa apresenta os recursos concedidos. A lista de recompensas e os botões compartilham a mesma largura; um espaço maior separa a lista das ações.
+
+
+## 10. Pattern drops
+
+Cada espécie possui `patternDropChance`, uma probabilidade entre `0` e `1`. O valor padrão inicial das espécies é **0.05 (5%)**, podendo ser ajustado individualmente na definição de cada Digimon.
+
+- O sorteio acontece somente após uma captura bem-sucedida e persistida.
+- Se o perfil já contém o ID da espécie em `discoveredPatterns`, nenhum novo sorteio é realizado.
+- Uma espécie só pode desbloquear seu Pattern uma vez por perfil.
+- O desbloqueio é persistido junto com as demais recompensas da captura.
+- Quando obtido, o Pattern aparece na tela de recompensas como **DIGIMON PATTERN — DISCOVERED**.

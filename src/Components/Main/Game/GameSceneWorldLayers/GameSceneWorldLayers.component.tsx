@@ -1,3 +1,4 @@
+import type { GameSceneController } from '../GameScene/GameScene.type'
 import { GameCaptureLayer } from '../GameCaptureLayer'
 import { GamePointLayer } from '../GamePointLayer'
 import type { GameSceneController } from '../GameScene/GameScene.type'
@@ -16,6 +17,8 @@ export function GameSceneWorldLayers({
     loadingFinished,
     handleLoadingFinished,
     profile,
+    markPoiIntroductionSeen,
+    markDungeonIntroductionSeen,
     position,
     mapReady,
     pointsOfInterestReady,
@@ -27,6 +30,7 @@ export function GameSceneWorldLayers({
     dismissGameToast,
     handleOpenMenu,
     handleOpenProfile,
+    handleOpenQuests,
     selectedPointOfInterest,
     selectedDungeon,
     handleCollectPointOfInterestReward,
@@ -61,11 +65,16 @@ export function GameSceneWorldLayers({
         onDismissToast={dismissGameToast}
         onOpenMenu={handleOpenMenu}
         onOpenProfile={handleOpenProfile}
+        onOpenQuests={handleOpenQuests}
       />
 
       <GamePointLayer
         pointOfInterest={selectedPointOfInterest}
         dungeon={selectedDungeon}
+        showPoiIntroduction={!profile.seenPages.includes('poi')}
+        showDungeonIntroduction={!profile.seenPages.includes('dungeon')}
+        onDismissPoiIntroduction={markPoiIntroductionSeen}
+        onDismissDungeonIntroduction={markDungeonIntroductionSeen}
         onCollectReward={handleCollectPointOfInterestReward}
         onClosePointOfInterest={handleClosePointOfInterest}
         onCloseDungeon={handleCloseDungeon}

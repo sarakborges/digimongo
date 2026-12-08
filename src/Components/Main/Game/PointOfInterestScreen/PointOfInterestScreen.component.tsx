@@ -5,17 +5,22 @@ import type { PointOfInterest } from '../../../../Types'
 import { FaXmark } from 'react-icons/fa6'
 import { getTexts } from '../../../../Helpers/Language'
 import { usePointOfInterestScreen } from '../../../../Helpers/Systems/PointOfInterest'
+import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 
 import './PointOfInterestScreen.style.css'
 
 type PointOfInterestScreenProps = {
   point: PointOfInterest
+  showIntroduction: boolean
+  onDismissIntroduction: () => void
   onCollectReward: () => void
   onClose: () => void
 }
 
 export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   point,
+  showIntroduction,
+  onDismissIntroduction,
   onCollectReward,
   onClose
 }) => {
@@ -68,6 +73,13 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
       >
         <FaXmark aria-hidden="true" />
       </Button>
+      {showIntroduction && (
+        <FirstVisitIntroductionModal
+          title={getTexts('GAME_POI_INTRODUCTION_TITLE')}
+          description={getTexts('GAME_POI_INTRODUCTION_DESCRIPTION')}
+          onContinue={onDismissIntroduction}
+        />
+      )}
     </section>
   )
 }

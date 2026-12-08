@@ -3,9 +3,12 @@ import { useCallback, useState } from 'react'
 import type {
   CaptureRewards,
   CapturedDigimon,
-  DigimonEncounter
+  DigimonEncounter,
+  DigimonSpecies
 } from '../../../Types'
 import { reverseGeocodeCity } from '../../Geo'
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+import { getRandomIntegerBetween } from './getRandomIntegerBetween.helper'
 
 import {
   PLAYER_XP_NO_ERRORS_BONUS,
@@ -23,8 +26,12 @@ type UseGameCaptureSuccessProps = {
   addCaptureRewards: (
     speciesId: string,
     digitalEnergy: number,
-    noErrorsBonus?: number
-  ) => boolean
+    noErrorsBonus?: number,
+    codeFragmentReward?: number,
+    fields?: string[],
+    attribute?: DigimonSpecies['attribute'],
+    patternDropChance?: number
+  ) => { patternDiscovered: boolean } | null
   removeEncounter: (encounterId: string) => void
   updateDigimonCity: (digimonId: string, city: string) => boolean
   onClearEncounter: () => void
@@ -55,19 +62,32 @@ export function useGameCaptureSuccess({
     (encounter: DigimonEncounter, noErrors: boolean) => {
       const result = addDigimon(encounter)
       const noErrorsBonus = noErrors ? PLAYER_XP_NO_ERRORS_BONUS : 0
-      const rewardsGranted =
-        result.persisted &&
-        addCaptureRewards(
-          encounter.speciesId,
-          DIGITAL_ENERGY_PER_CAPTURE,
-          noErrorsBonus
-        )
+      const species = DIGIMON_SPECIES[encounter.speciesId]
+      const codeFragments = result.persisted
+        ? getRandomIntegerBetween(
+            species.codeFragmentDrop.min,
+            species.codeFragmentDrop.max
+          )
+        : 0
+      const rewardResult = result.persisted
+        ? addCaptureRewards(
+            encounter.speciesId,
+            DIGITAL_ENERGY_PER_CAPTURE,
+            noErrorsBonus,
+            codeFragments,
+            species.fields,
+            species.attribute,
+            species.patternDropChance
+          )
+        : null
 
       setLastCaptureRewards(
-        rewardsGranted
+        rewardResult
           ? {
               digitalEnergy: DIGITAL_ENERGY_PER_CAPTURE,
               speciesCode: 1,
+              codeFragments,
+              patternDiscovered: rewardResult.patternDiscovered,
               experience: PLAYER_XP_PER_CAPTURE,
               noErrorsBonus
             }

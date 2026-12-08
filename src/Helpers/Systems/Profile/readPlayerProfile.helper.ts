@@ -1,8 +1,8 @@
 import type { PlayerProfile } from '../../../Types'
-import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
-import { isPlayerProfile } from './isPlayerProfile.helper'
-
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
+import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
+import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
+import { isPlayerProfile } from './isPlayerProfile.helper'
 
 export function readPlayerProfile(): PlayerProfile | null {
   if (typeof window === 'undefined') {
@@ -29,6 +29,16 @@ export function readPlayerProfile(): PlayerProfile | null {
       experience: parsedProfile.experience ?? 0,
       digitalEnergy: parsedProfile.digitalEnergy ?? 0,
       speciesCodes: parsedProfile.speciesCodes ?? {},
+      codeFragments: parsedProfile.codeFragments ?? 0,
+      discoveredPatterns: parsedProfile.discoveredPatterns ?? [],
+      statistics: {
+        ...createEmptyPlayerProfileStatistics(),
+        ...(parsedProfile.statistics ?? {})
+      },
+      seenPages: parsedProfile.seenPages ?? [
+        ...(parsedProfile.hasSeenPoiIntroduction ? ['poi'] : []),
+        ...(parsedProfile.hasSeenDungeonIntroduction ? ['dungeon'] : [])
+      ],
       pointOfInterestCooldowns: parsedProfile.pointOfInterestCooldowns ?? {},
       ...(isDigimonCollectionSort(parsedProfile.digimonCollectionSort)
         ? {

@@ -172,3 +172,47 @@ export const GAME_ENCYCLOPEDIA_CAPTURE_SPEED_RANGE_LABEL =
 export const GAME_ENCYCLOPEDIA_CAPTURE_FREQUENCY_LABEL = 'MOVEMENT FREQUENCY'
 export const GAME_ENCYCLOPEDIA_CAPTURE_PAUSE_LABEL = 'MOVEMENT PAUSE DURATION'
 export const GAME_ENCYCLOPEDIA_REFERENCE_LABEL = 'REFERENCE'
+
+
+// Capture rewards
+export const GAME_CAPTURE_REWARDS_CATEGORY_EXP = 'EXP'
+export const GAME_CAPTURE_REWARDS_CATEGORY_CODE = 'CODE'
+export const GAME_CAPTURE_REWARDS_CATEGORY_OTHER = 'OTHER'
+export const GAME_CAPTURE_CODE_FRAGMENTS_LABEL = 'CODE FRAGMENTS'
+
+export const GAME_PLAYER_PROFILE_TOTAL_DIGIMONS_CAUGHT = 'TOTAL DIGIMONS CAUGHT'
+export const GAME_PLAYER_PROFILE_SPECIES_CAUGHT = 'DIGIMON SPECIES CAUGHT'
+export const GAME_PLAYER_PROFILE_FIELDS_CAUGHT = 'DIGIMON FIELDS CAUGHT'
+export const GAME_PLAYER_PROFILE_ATTRIBUTES_CAUGHT = 'DIGIMON ATTRIBUTES CAUGHT'
+export const GAME_PLAYER_PROFILE_DIGITAMAS_HATCHED = 'DIGITAMAS HATCHED'
+export const GAME_PLAYER_PROFILE_DIGITAMAS_FOUND = 'DIGITAMAS FOUND'
+
+export const GAME_INTRODUCTION_CONTINUE = 'CONTINUE'
+export const GAME_POI_INTRODUCTION_TITLE = 'POINTS OF INTEREST'
+export const GAME_POI_INTRODUCTION_DESCRIPTION =
+  'Points of interest are places in the Digital World where you can collect rewards and discover activities.'
+export const GAME_DUNGEON_INTRODUCTION_TITLE = 'DUNGEONS'
+export const GAME_DUNGEON_INTRODUCTION_DESCRIPTION =
+  'Dungeons are special locations with challenges and opportunities to explore. More features will be available later.'
+
+export const GAME_CAPTURE_PATTERN_DISCOVERED_LABEL = 'DIGIMON PATTERN'
+export const GAME_CAPTURE_PATTERN_DISCOVERED_VALUE = 'DISCOVERED'
+export const GAME_PLAYER_PROFILE_DISCOVERED_PATTERNS = 'PATTERNS FOUND'
+
+export const GAME_MENU_RESEARCH_TITLE = 'RESEARCH'
+export const GAME_MENU_RESEARCH_DESCRIPTION = 'Explore research and discoveries'
+export const GAME_RESEARCH_TITLE = 'RESEARCH'
+export const GAME_RESEARCH_TABS_LABEL = 'Research sections'
+export const GAME_RESEARCH_COMPOSE = 'COMPOSE'
+export const GAME_RESEARCH_PATTERNS = 'PATTERNS'
+export const GAME_QUESTS_TITLE = 'QUESTS'
+export const GAME_OPEN_QUESTS = 'Open quests'
+export const GAME_WORK_IN_PROGRESS = 'WORK IN PROGRESS'
+
+export const GAME_OPEN_QUESTS = 'Open quests'
+export const GAME_PLAYER_PROFILE_DIGIMONS_COMPOSED = 'DIGIMONS COMPOSED'
+
+export const GAME_RESEARCH_INTRODUCTION_TITLE = 'RESEARCH'
+export const GAME_RESEARCH_INTRODUCTION_DESCRIPTION = 'Research is where you will compose Digimon and review Patterns you have discovered. Both sections are still in development.'
+export const GAME_QUESTS_INTRODUCTION_TITLE = 'QUESTS'
+export const GAME_QUESTS_INTRODUCTION_DESCRIPTION = 'Quests will provide objectives and activities to complete across the Digital World. This feature is still in development.'

@@ -15,6 +15,7 @@ export type {
   DigimonIVs,
   DigimonMovementPattern,
   DigimonMovementRange,
+  DigimonRewardRange,
   DigimonSpecies,
   DigimonStage
 } from './DigimonEncounter.type'
@@ -25,6 +26,7 @@ export type {
 } from './DigimonCollectionSort.type'
 export type { Coordinates } from './Coordinates.type'
 export type { PlayerProfile } from './PlayerProfile.type'
+export type { PlayerProfileStatistics } from './PlayerProfileStatistics.type'
 export type { PointOfInterest } from './PointOfInterest.type'
 export type { DigimonTrainingCost } from './DigimonTraining.type'
 export type { TestToken } from './TestToken.type'

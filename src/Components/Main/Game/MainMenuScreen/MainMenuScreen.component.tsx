@@ -3,7 +3,7 @@ import type { FC } from 'react'
 import { Button } from '../../../../DesignSystem/Button'
 import { DigimonArtwork } from '../DigimonArtwork'
 import { MainMenuScreenOption } from '../MainMenuScreenOption'
-import { FaBookOpen, FaXmark } from 'react-icons/fa6'
+import { FaBookOpen, FaFlask, FaXmark } from 'react-icons/fa6'
 
 import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
 
@@ -15,12 +15,14 @@ type MainMenuScreenProps = {
   onClose: () => void
   onOpenDigimons: () => void
   onOpenEncyclopedia: () => void
+  onOpenResearch: () => void
 }
 
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onClose,
   onOpenDigimons,
-  onOpenEncyclopedia
+  onOpenEncyclopedia,
+  onOpenResearch
 }) => {
   const options = [
     {
@@ -40,6 +42,12 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
       description: getTexts('GAME_MENU_ENCYCLOPEDIA_DESCRIPTION'),
       icon: <FaBookOpen aria-hidden="true" />,
       onClick: onOpenEncyclopedia
+    },
+    {
+      title: getTexts('GAME_MENU_RESEARCH_TITLE'),
+      description: getTexts('GAME_MENU_RESEARCH_DESCRIPTION'),
+      icon: <FaFlask aria-hidden="true" />,
+      onClick: onOpenResearch
     }
   ]
 

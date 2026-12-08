@@ -5,10 +5,12 @@ export const TUNOMON_SPECIES = createInTrainingSpecies(
     id: 'tunomon',
     name: 'Tunomon',
     japaneseName: 'ツノモン',
-    fields: [],
+    fields: ['Nature Spirits'],
+    codeFragmentDrop: { min: 1, max: 4 },
     description:
       'A tiny Digimon whose head feeler has hardened into a horn. Playful and mischievous, it has not yet awakened its fighting instincts.',
     referenceUrl: 'https://wikimon.net/Tunomon',
+    image: '/digimons/tunomon.png',
     attacks: [
       {
         id: 'awa',

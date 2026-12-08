@@ -6,9 +6,11 @@ export const WANYAMON_SPECIES = createInTrainingSpecies(
     name: 'Wanyamon',
     japaneseName: 'ワニャモン',
     fields: ['Nature Spirits'],
+    codeFragmentDrop: { min: 2, max: 5 },
     description:
       'A Digimon formed from data of small pets such as dogs and cats. It moves surprisingly fast, bonds closely when treated affectionately, and may suddenly bite after acting cute.',
     referenceUrl: 'https://wikimon.net/Wanyamon',
+    image: '/digimons/wanyamon.png',
     attacks: [
       {
         id: 'awa',

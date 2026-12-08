@@ -1,18 +1,21 @@
 import { useState } from 'react'
 
 import type {
+  DigimonAttribute,
   DigimonCollectionSort,
   DigimonTrainingCost,
   PlayerProfile
 } from '../../../Types'
-import { readPlayerProfile } from './readPlayerProfile.helper'
-import { writePlayerProfile } from './writePlayerProfile.helper'
-
 import {
   PLAYER_XP_NO_ERRORS_BONUS,
   PLAYER_XP_PER_CAPTURE,
   PLAYER_XP_PER_POINT_OF_INTEREST
 } from '../../../Constants/PlayerProgression.constants'
+import { readPlayerProfile } from './readPlayerProfile.helper'
+import { writePlayerProfile } from './writePlayerProfile.helper'
+import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
+import { getUpdatedCaptureStatistics } from './getUpdatedCaptureStatistics.helper'
+import { shouldDropPattern } from '../Patterns/shouldDropPattern.helper'
 
 export function usePlayerProfile() {
   const [profile, setProfile] = useState<PlayerProfile | null>(
@@ -25,6 +28,10 @@ export function usePlayerProfile() {
       experience: 0,
       digitalEnergy: 0,
       speciesCodes: {},
+      codeFragments: 0,
+      discoveredPatterns: [],
+      statistics: createEmptyPlayerProfileStatistics(),
+      seenPages: []
     })
 
     setProfile(savedProfile)
@@ -33,9 +40,7 @@ export function usePlayerProfile() {
   function saveDigimonCollectionSort(
     digimonCollectionSort: DigimonCollectionSort
   ) {
-    if (!profile) {
-      return
-    }
+    if (!profile) return
 
     const savedProfile = writePlayerProfile({
       ...profile,
@@ -48,8 +53,12 @@ export function usePlayerProfile() {
   function addCaptureRewards(
     speciesId: string,
     digitalEnergyReward: number,
-    noErrorsBonus = 0
-  ): boolean {
+    noErrorsBonus = 0,
+    codeFragmentReward = 0,
+    fields: string[] = [],
+    attribute: DigimonAttribute = 'None',
+    patternDropChance = 0
+  ): { patternDiscovered: boolean } | null {
     if (
       !profile ||
       !speciesId.trim() ||
@@ -57,25 +66,78 @@ export function usePlayerProfile() {
       digitalEnergyReward < 0 ||
       !Number.isSafeInteger(noErrorsBonus) ||
       noErrorsBonus < 0 ||
-      noErrorsBonus > PLAYER_XP_NO_ERRORS_BONUS
+      noErrorsBonus > PLAYER_XP_NO_ERRORS_BONUS ||
+      !Number.isSafeInteger(codeFragmentReward) ||
+      codeFragmentReward < 0 ||
+      !Number.isFinite(patternDropChance) ||
+      patternDropChance < 0 ||
+      patternDropChance > 1
     ) {
-      return false
+      return null
     }
+
+    const patternDiscovered =
+      !profile.discoveredPatterns.includes(speciesId) &&
+      shouldDropPattern(patternDropChance)
 
     try {
       const savedProfile = writePlayerProfile({
         ...profile,
+        discoveredPatterns: patternDiscovered
+          ? [...profile.discoveredPatterns, speciesId]
+          : profile.discoveredPatterns,
         experience:
           profile.experience + PLAYER_XP_PER_CAPTURE + noErrorsBonus,
         digitalEnergy: profile.digitalEnergy + digitalEnergyReward,
         speciesCodes: {
           ...profile.speciesCodes,
           [speciesId]: (profile.speciesCodes[speciesId] ?? 0) + 1
+        },
+        codeFragments: profile.codeFragments + codeFragmentReward,
+        statistics: getUpdatedCaptureStatistics(
+          profile.statistics,
+          speciesId,
+          fields,
+          attribute
+        )
+      })
+
+      setProfile(savedProfile)
+      return { patternDiscovered }
+    } catch {
+      return null
+    }
+  }
+
+  function markPageSeen(pageId: string): boolean {
+    if (!profile || !pageId.trim()) return false
+    try {
+      const savedProfile = writePlayerProfile({
+        ...profile,
+        seenPages: [...profile.seenPages, pageId]
+      })
+      setProfile(savedProfile)
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  function updateDigitamaStatistic(
+    statistic: 'digitamasFound' | 'digitamasHatched'
+  ): boolean {
+    if (!profile) return false
+
+    try {
+      const savedProfile = writePlayerProfile({
+        ...profile,
+        statistics: {
+          ...profile.statistics,
+          [statistic]: profile.statistics[statistic] + 1
         }
       })
 
       setProfile(savedProfile)
-
       return true
     } catch {
       return false
@@ -101,15 +163,10 @@ export function usePlayerProfile() {
     const currentCooldown =
       profile.pointOfInterestCooldowns?.[normalizedPointId] ?? 0
 
-    if (currentCooldown > now) {
-      return null
-    }
+    if (currentCooldown > now) return null
 
     const cooldownUntil = now + cooldownDurationMs
-
-    if (!Number.isSafeInteger(cooldownUntil)) {
-      return null
-    }
+    if (!Number.isSafeInteger(cooldownUntil)) return null
 
     try {
       const savedProfile = writePlayerProfile({
@@ -129,12 +186,7 @@ export function usePlayerProfile() {
   }
 
   function addSpeciesCode(speciesId: string, quantity = 1): boolean {
-    if (
-      !profile ||
-      !speciesId.trim() ||
-      !Number.isSafeInteger(quantity) ||
-      quantity <= 0
-    ) {
+    if (!profile || !speciesId.trim() || !Number.isSafeInteger(quantity) || quantity <= 0) {
       return false
     }
 
@@ -148,7 +200,6 @@ export function usePlayerProfile() {
       })
 
       setProfile(savedProfile)
-
       return true
     } catch {
       return false
@@ -159,9 +210,7 @@ export function usePlayerProfile() {
     speciesId: string,
     cost: DigimonTrainingCost
   ): boolean {
-    if (!profile || !speciesId.trim()) {
-      return false
-    }
+    if (!profile || !speciesId.trim()) return false
 
     const speciesCodeCount = profile.speciesCodes[speciesId] ?? 0
 
@@ -183,7 +232,6 @@ export function usePlayerProfile() {
       })
 
       setProfile(savedProfile)
-
       return true
     } catch {
       return false
@@ -197,6 +245,11 @@ export function usePlayerProfile() {
     addCaptureRewards,
     collectPointOfInterestReward,
     addSpeciesCode,
-    spendTrainingResources
+    spendTrainingResources,
+    recordDigitamaFound: () => updateDigitamaStatistic('digitamasFound'),
+    recordDigitamaHatched: () => updateDigitamaStatistic('digitamasHatched'),
+    markPoiIntroductionSeen: () => markPageSeen('poi'),
+    markDungeonIntroductionSeen: () => markPageSeen('dungeon'),
+    markPageSeen
   }
 }

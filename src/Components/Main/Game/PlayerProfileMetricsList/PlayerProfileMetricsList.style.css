@@ -1,0 +1,32 @@
+.player-profile-metrics-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.player-profile-metrics-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--palette-white) 10%, transparent);
+}
+
+.player-profile-metrics-list dt {
+  min-width: 0;
+  color: color-mix(in srgb, var(--palette-white) 78%, transparent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.player-profile-metrics-list dd {
+  margin: 0;
+  color: var(--palette-blue);
+  font-size: 15px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

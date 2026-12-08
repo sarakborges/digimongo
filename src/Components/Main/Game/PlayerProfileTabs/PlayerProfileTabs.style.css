@@ -1,4 +1,4 @@
-.player-profile-screen-tabs {
+.player-profile-tabs {
   position: relative;
   z-index: 1;
   display: flex;
@@ -9,7 +9,7 @@
   padding: 0 24px;
 }
 
-.player-profile-screen-tab-separator {
+.player-profile-tabs-separator {
   align-self: center;
   flex: 0 0 1px;
   width: 1px;
@@ -17,7 +17,7 @@
   background: color-mix(in srgb, var(--palette-white) 28%, transparent);
 }
 
-.player-profile-screen-tab {
+.player-profile-tab {
   position: relative;
   min-height: 0;
   padding: 6px 0;
@@ -31,24 +31,22 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   cursor: pointer;
-  transition:
-    color 180ms ease,
-    text-shadow 180ms ease;
+  transition: color 180ms ease, text-shadow 180ms ease;
 }
 
-.player-profile-screen-tab-active,
-.player-profile-screen-tab:hover {
+.player-profile-tab-active,
+.player-profile-tab:hover {
   color: var(--palette-white);
   background: transparent;
   box-shadow: none;
   text-shadow: 0 0 16px color-mix(in srgb, var(--palette-blue) 42%, transparent);
 }
 
-.player-profile-screen-tab:active {
+.player-profile-tab:active {
   transform: none;
 }
 
-.player-profile-screen-tab-active::after {
+.player-profile-tab-active::after {
   position: absolute;
   right: 0;
   bottom: -4px;
@@ -59,13 +57,11 @@
   content: '';
 }
 
-.player-profile-screen-tab:focus-visible {
+.player-profile-tab:focus-visible {
   outline: 2px solid var(--palette-blue);
   outline-offset: 5px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .player-profile-screen-tab {
-    transition-duration: 160ms;
-  }
+  .player-profile-tab { transition-duration: 160ms; }
 }

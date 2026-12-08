@@ -1,6 +1,7 @@
 import type { PlayerProfile } from '../../../Types'
-
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
+import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
+import { normalizePlayerCountRecord } from './normalizePlayerCountRecord.helper'
 
 export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
   const normalizedName = profile.name.trim()
@@ -13,39 +14,40 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     throw new Error('Experience must be a non-negative integer.')
   }
 
-  if (
-    !Number.isSafeInteger(profile.digitalEnergy) ||
-    profile.digitalEnergy < 0
-  ) {
+  if (!Number.isSafeInteger(profile.digitalEnergy) || profile.digitalEnergy < 0) {
     throw new Error('Digital Energy must be a non-negative integer.')
   }
 
-  const normalizeCountRecord = (
-    values: Record<string, number>,
-    label: string
-  ) =>
-    Object.fromEntries(
-      Object.entries(values).map(([key, count]) => {
-        if (!key.trim() || !Number.isSafeInteger(count) || count < 0) {
-          throw new Error(`${label} must contain non-negative integer counts.`)
-        }
+  if (!Number.isSafeInteger(profile.codeFragments) || profile.codeFragments < 0) {
+    throw new Error('Code Fragments must be a non-negative integer.')
+  }
 
-        return [key, count]
-      })
+  if (!Array.isArray(profile.seenPages) || profile.seenPages.some((page) => typeof page !== 'string' || !page.trim())) {
+    throw new Error('Seen pages must contain valid page identifiers.')
+  }
+
+  if (!isPlayerProfileStatistics(profile.statistics)) {
+    throw new Error('Player statistics are invalid.')
+  }
+
+  if (
+    !Array.isArray(profile.discoveredPatterns) ||
+    profile.discoveredPatterns.some(
+      (speciesId) => typeof speciesId !== 'string' || !speciesId.trim()
     )
+  ) {
+    throw new Error('Discovered Patterns must contain valid species IDs.')
+  }
 
-  const normalizedSpeciesCodes = normalizeCountRecord(
+  const normalizedDiscoveredPatterns = [...new Set(profile.discoveredPatterns)]
+  const normalizedSpeciesCodes = normalizePlayerCountRecord(
     profile.speciesCodes,
     'Species Codes'
   )
   const normalizedPointOfInterestCooldowns = Object.fromEntries(
     Object.entries(profile.pointOfInterestCooldowns ?? {}).map(
       ([pointId, timestamp]) => {
-        if (
-          !pointId.trim() ||
-          !Number.isSafeInteger(timestamp) ||
-          timestamp <= 0
-        ) {
+        if (!pointId.trim() || !Number.isSafeInteger(timestamp) || timestamp <= 0) {
           throw new Error(
             'Point of Interest cooldowns must contain positive timestamps.'
           )
@@ -64,6 +66,8 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     ...profile,
     name: normalizedName,
     speciesCodes: normalizedSpeciesCodes,
+    discoveredPatterns: normalizedDiscoveredPatterns,
+    seenPages: [...new Set(profile.seenPages)],
     pointOfInterestCooldowns: normalizedPointOfInterestCooldowns
   }
 
