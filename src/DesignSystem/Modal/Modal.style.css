@@ -72,13 +72,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .modal {
-    animation-name: modal-enter-reduced;
-    animation-duration: 300ms;
+    animation: modal-enter-reduced 300ms ease-out both;
   }
 
   .modal-dialog {
-    animation-name: modal-enter-reduced;
-    animation-duration: 350ms;
+    animation: modal-enter-reduced 350ms ease-out both;
   }
 }
 
