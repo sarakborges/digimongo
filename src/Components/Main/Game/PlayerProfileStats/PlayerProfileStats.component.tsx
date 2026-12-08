@@ -45,7 +45,9 @@ export function PlayerProfileStats({
         {stats.map((stat) => (
           <div key={stat.label}>
             <dt>
-              <span className="player-profile-screen-stat-icon">{stat.icon}</span>
+              <span className="player-profile-screen-stat-icon">
+                {stat.icon}
+              </span>
               {stat.label}
             </dt>
             <dd>{stat.value}</dd>
