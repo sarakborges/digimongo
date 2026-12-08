@@ -1,9 +1,9 @@
-import { FaBookOpen } from 'react-icons/fa6'
-
 import { Input } from '../../../../DesignSystem/Input'
 import type { DigimonSpecies } from '../../../../Types'
-import { getTexts } from '../../../../Helpers/Language'
 import { DigitalEncyclopediaEntry } from '../DigitalEncyclopediaEntry'
+import { FaBookOpen } from 'react-icons/fa6'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 type DigitalEncyclopediaListProps = {
   speciesList: DigimonSpecies[]
