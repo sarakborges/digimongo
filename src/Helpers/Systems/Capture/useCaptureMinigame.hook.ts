@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 
 import type { DigimonCaptureSettings } from '../../../Types'
 import type { CaptureStatus } from './captureMotion.type'
@@ -15,7 +15,6 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     Math.max(0, settings.missEscapeChanceIncrease)
   )
   const interaction = useCaptureMinigameInteraction({
-    settings,
     targetRef,
     statusRef,
     requiredClicks,
@@ -29,14 +28,7 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     statusRef
   })
 
-  useEffect(() => {
-    if (!interaction.feedback) return
-    const feedbackId = interaction.feedback.id
-    const timeout = window.setTimeout(() => {
-      interaction.setFeedback?.(null)
-    }, 500)
-    return () => window.clearTimeout(timeout)
-  }, [interaction.feedback])
+
 
   return {
     arenaRef,
