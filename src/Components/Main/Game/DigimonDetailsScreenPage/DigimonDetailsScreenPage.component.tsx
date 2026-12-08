@@ -1,6 +1,11 @@
 import type { FC } from 'react'
 
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
+import { DigimonDetailsEvaluation } from '../DigimonDetailsEvaluation'
+import { DigimonDetailsHero } from '../DigimonDetailsHero'
+import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
+
 import {
   getDigimonAppraisalStars,
   getDigimonAttributePresentation,
@@ -8,10 +13,6 @@ import {
   getDigimonDisplayName
 } from '../../../../Helpers/Digimon'
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
-import { DigimonDetailsEvaluation } from '../DigimonDetailsEvaluation'
-import { DigimonDetailsHero } from '../DigimonDetailsHero'
-import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
 
 import './DigimonDetailsScreenPage.style.css'
 
@@ -45,21 +46,25 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   const capturedTime = new Date(digimon.capturedAt).toLocaleString(
     getTextLocale(),
     {
-    year: 'numeric',
-    month: 'long',
+      year: 'numeric',
+      month: 'long',
       day: '2-digit'
     }
   )
   const ivs = [
     { name: getTexts('DIGIMON_STAT_ATTACK'), value: digimon.ivs?.attack || 0 },
-    { name: getTexts('DIGIMON_STAT_DEFENSE'), value: digimon.ivs?.defense || 0 },
+    {
+      name: getTexts('DIGIMON_STAT_DEFENSE'),
+      value: digimon.ivs?.defense || 0
+    },
     { name: getTexts('DIGIMON_STAT_STAMINA'), value: digimon.ivs?.stamina || 0 }
   ]
   const attacks = [
     { label: getTexts('DIGIMON_ATTACK_FAST'), attack: digimon.fastAttack },
     { label: getTexts('DIGIMON_ATTACK_CHARGED'), attack: digimon.chargedAttack }
   ]
-  const evaluationTitleId = 'digimon-details-screen-evaluation-title-' + idSuffix
+  const evaluationTitleId =
+    'digimon-details-screen-evaluation-title-' + idSuffix
 
   return (
     <div className="digimon-details-screen-scroll">
