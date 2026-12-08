@@ -1,6 +1,5 @@
 import { Onboarding } from '../../Onboarding'
 import { getTexts } from '../../../../Helpers/Language'
-import type { GameSceneController } from './GameScene.type'
 import type { useGameController } from '../../../../Helpers/Systems/Game'
 import { GameSceneScreenLayers } from '../GameSceneScreenLayers'
 import { GameSceneWorldLayers } from '../GameSceneWorldLayers'
