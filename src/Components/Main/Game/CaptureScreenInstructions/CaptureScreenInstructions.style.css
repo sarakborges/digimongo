@@ -1,0 +1,14 @@
+.capture-screen-status {
+  display: grid;
+  gap: 10px;
+}
+
+.capture-screen-instruction {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 78%, transparent);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+}
