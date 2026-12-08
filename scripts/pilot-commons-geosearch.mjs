@@ -187,7 +187,7 @@ function stableHash(value) {
   return hash >>> 0
 }
 
-function selectSample(features, limit, offset = 0) {
+function selectSample(features, limit, sampleOffset = 0) {
   const buckets = new Map()
 
   for (const feature of features) {
@@ -219,7 +219,7 @@ function selectSample(features, limit, offset = 0) {
   const selected = []
   let offset = 0
 
-  while (selected.length < offset + limit) {
+  while (selected.length < sampleOffset + limit) {
     let added = false
 
     for (const bucket of orderedBuckets) {
@@ -240,7 +240,7 @@ function selectSample(features, limit, offset = 0) {
     offset += 1
   }
 
-  return selected.slice(offset, offset + limit)
+  return selected.slice(sampleOffset, sampleOffset + limit)
 }
 
 function normalizeText(value) {
