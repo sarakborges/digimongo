@@ -1,10 +1,10 @@
-import { FaArrowDownAZ, FaBolt, FaClock } from 'react-icons/fa6'
-
 import { Button } from '../../../../DesignSystem/Button'
 import type {
   DigimonCollectionSortDirection,
   DigimonCollectionSortMethod
 } from '../../../../Types'
+import { FaArrowDownAZ, FaBolt, FaClock } from 'react-icons/fa6'
+
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonCollectionSortTrigger.style.css'
