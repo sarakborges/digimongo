@@ -8,6 +8,8 @@ import type {
 } from '../../../../Types'
 import { getTexts } from '../../../../Helpers/Language'
 
+import './DigimonCollectionSortMenu.style.css'
+
 type DigimonCollectionSortMenuProps = {
   sortMethod: DigimonCollectionSortMethod
   sortDirection: DigimonCollectionSortDirection
@@ -106,5 +108,3 @@ export function DigimonCollectionSortMenu({
     </div>
   )
 }
-
-import './DigimonCollectionSortMenu.style.css'
