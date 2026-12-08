@@ -109,8 +109,28 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
 
           <section className="player-profile-screen-activity">
             <div className="player-profile-screen-level">
-              <strong>{progress.level}</strong>
-              <span>{getTexts('GAME_PLAYER_PROFILE_LEVEL_LABEL')}</span>
+              <div className="player-profile-screen-level-heading">
+                <strong>{progress.level}</strong>
+                <span>{getTexts('GAME_PLAYER_PROFILE_LEVEL_LABEL')}</span>
+              </div>
+              <div
+                className="player-profile-screen-experience"
+                role="progressbar"
+                aria-label={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
+                aria-valuemin={0}
+                aria-valuemax={Math.max(progress.nextLevelXp, 1)}
+                aria-valuenow={progress.currentLevelXp}
+              >
+                <span style={{ transform: `scaleX(${progress.progress})` }} />
+              </div>
+              <span className="player-profile-screen-experience-value">
+                {progress.level >= 50
+                  ? getTexts('GAME_PLAYER_PROFILE_MAX_LEVEL')
+                  : numberFormatter.format(progress.currentLevelXp) +
+                    ' / ' +
+                    numberFormatter.format(progress.nextLevelXp) +
+                    ' XP'}
+              </span>
             </div>
 
             <div className="player-profile-screen-activity-heading">

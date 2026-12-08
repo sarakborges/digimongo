@@ -1,6 +1,4 @@
 .player-profile-screen {
-  --player-profile-hero-height: 46%;
-
   pointer-events: auto;
   position: absolute;
   z-index: 1050;
@@ -9,15 +7,19 @@
   flex-direction: column;
   padding: max(20px, calc(env(safe-area-inset-top) + 12px)) 0 0;
   overflow: hidden;
-  color: var(--palette-navy);
-  background: linear-gradient(
-    180deg,
-    var(--palette-navy) 0%,
-    color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy))
-      var(--player-profile-hero-height),
-    var(--palette-white) var(--player-profile-hero-height),
-    var(--palette-white) 100%
-  );
+  color: var(--palette-white);
+  background:
+    radial-gradient(
+      ellipse at 88% 48%,
+      color-mix(in srgb, var(--palette-blue) 18%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
+      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
+      var(--palette-navy)
+    );
   isolation: isolate;
   animation: player-profile-screen-enter 240ms ease-out both;
 }
@@ -25,36 +27,20 @@
 .player-profile-screen::before {
   position: absolute;
   z-index: -1;
-  inset: 0 0 auto;
-  height: var(--player-profile-hero-height);
+  inset: 0;
   background-image:
-    radial-gradient(
-      circle at 12% 22%,
-      color-mix(in srgb, var(--palette-white) 62%, transparent) 1px,
-      transparent 1.7px
+    linear-gradient(
+      color-mix(in srgb, var(--palette-blue) 8%, transparent) 1px,
+      transparent 1px
     ),
-    radial-gradient(
-      circle at 78% 18%,
-      color-mix(in srgb, var(--palette-white) 52%, transparent) 1px,
-      transparent 1.8px
-    ),
-    radial-gradient(
-      circle at 52% 43%,
-      color-mix(in srgb, var(--palette-white) 38%, transparent) 1px,
-      transparent 1.7px
-    ),
-    radial-gradient(
-      circle at 88% 72%,
-      color-mix(in srgb, var(--palette-cyan) 58%, transparent) 1px,
-      transparent 1.8px
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--palette-blue) 8%, transparent) 1px,
+      transparent 1px
     );
-  background-size:
-    84px 84px,
-    112px 112px,
-    136px 136px,
-    160px 160px;
+  background-size: 28px 28px;
   content: '';
-  opacity: 0.55;
+  opacity: 0.24;
   pointer-events: none;
 }
 
@@ -97,7 +83,7 @@
 .player-profile-screen-tab:hover {
   color: var(--palette-white);
   text-shadow: 0 0 16px
-    color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+    color-mix(in srgb, var(--palette-blue) 42%, transparent);
 }
 
 .player-profile-screen-tab-active::after {
@@ -107,12 +93,12 @@
   left: 0;
   height: 2px;
   border-radius: 2px;
-  background: var(--palette-white);
+  background: var(--palette-blue);
   content: '';
 }
 
 .player-profile-screen-tab:focus-visible {
-  outline: 2px solid var(--palette-cyan);
+  outline: 2px solid var(--palette-blue);
   outline-offset: 5px;
 }
 
@@ -124,24 +110,24 @@
 }
 
 .player-profile-screen-content {
-  position: relative;
   display: flex;
   flex-direction: column;
+  gap: 0;
+  padding: 0 0 88px;
+  overflow-x: hidden;
   overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-}
-
-.player-profile-screen-content::-webkit-scrollbar {
-  display: none;
+  overscroll-behavior-y: contain;
+  scrollbar-color: color-mix(in srgb, var(--palette-blue) 55%, transparent)
+    transparent;
+  scrollbar-width: thin;
 }
 
 .player-profile-screen-hero {
   display: grid;
-  flex: 0 0 var(--player-profile-hero-height);
+  flex: 0 0 250px;
   place-items: center;
-  min-height: 250px;
-  padding: 12px 18px 28px;
+  min-height: 220px;
+  padding: 12px 18px 24px;
 }
 
 .player-profile-screen-identity {
@@ -170,7 +156,7 @@
   background: var(--palette-blue);
   box-shadow:
     0 0 0 8px color-mix(in srgb, var(--palette-blue) 20%, transparent),
-    0 0 28px color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+    0 0 28px color-mix(in srgb, var(--palette-blue) 24%, transparent);
   cursor: default;
 }
 
@@ -194,33 +180,68 @@
 
 .player-profile-screen-activity {
   display: flex;
-  flex: 1 0 auto;
+  flex: 0 0 auto;
   flex-direction: column;
-  padding: 0 18px 88px;
-  background: var(--palette-white);
+  padding: 0 18px 20px;
 }
 
 .player-profile-screen-level {
   display: grid;
-  align-self: flex-start;
-  justify-items: start;
-  margin-top: -18px;
-  color: var(--palette-blue);
+  gap: 7px;
+  width: min(100%, 190px);
+  margin-top: -10px;
+  color: var(--palette-white);
 }
 
-.player-profile-screen-level strong {
+.player-profile-screen-level-heading {
+  display: grid;
+  justify-items: start;
+}
+
+.player-profile-screen-level-heading strong {
+  color: var(--palette-blue);
   font-size: 42px;
   font-weight: 900;
   line-height: 0.95;
   font-variant-numeric: tabular-nums;
 }
 
-.player-profile-screen-level span {
+.player-profile-screen-level-heading span {
   margin-top: 4px;
-  color: var(--palette-blue);
+  color: color-mix(in srgb, var(--palette-white) 75%, transparent);
   font-size: 11px;
   font-weight: 850;
   letter-spacing: 0.12em;
+}
+
+.player-profile-screen-experience {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--palette-blue) 30%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
+  box-shadow: inset 0 1px 2px
+    color-mix(in srgb, var(--palette-navy) 40%, transparent);
+}
+
+.player-profile-screen-experience span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--palette-blue);
+  box-shadow: 0 0 10px
+    color-mix(in srgb, var(--palette-blue) 50%, transparent);
+  transform-origin: left center;
+  transition: transform 280ms ease;
+}
+
+.player-profile-screen-experience-value {
+  color: color-mix(in srgb, var(--palette-white) 66%, transparent);
+  font-size: 9px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
 }
 
 .player-profile-screen-activity-heading {
@@ -233,12 +254,12 @@
 .player-profile-screen-activity-heading span {
   flex: 1;
   height: 1px;
-  background: color-mix(in srgb, var(--palette-navy) 16%, transparent);
+  background: color-mix(in srgb, var(--palette-white) 20%, transparent);
 }
 
 .player-profile-screen-activity-heading h2 {
   margin: 0;
-  color: color-mix(in srgb, var(--palette-navy) 46%, transparent);
+  color: color-mix(in srgb, var(--palette-white) 52%, transparent);
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 0.18em;
@@ -260,7 +281,7 @@
   min-height: 58px;
   padding: 8px 0;
   border-bottom: 1px solid
-    color-mix(in srgb, var(--palette-navy) 10%, transparent);
+    color-mix(in srgb, var(--palette-white) 10%, transparent);
 }
 
 .player-profile-screen-stats dt {
@@ -268,7 +289,7 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
-  color: color-mix(in srgb, var(--palette-navy) 76%, transparent);
+  color: color-mix(in srgb, var(--palette-white) 78%, transparent);
   font-size: 12px;
   font-weight: 800;
 }
@@ -279,7 +300,7 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  color: var(--palette-cyan);
+  color: var(--palette-blue);
 }
 
 .player-profile-screen-stat-icon svg {
@@ -289,7 +310,7 @@
 
 .player-profile-screen-stats dd {
   margin: 0;
-  color: var(--palette-cyan);
+  color: var(--palette-blue);
   font-size: 15px;
   font-weight: 850;
   font-variant-numeric: tabular-nums;
@@ -299,8 +320,8 @@
 .player-profile-screen-friends {
   display: grid;
   place-items: center;
-  padding: 20px;
-  color: color-mix(in srgb, var(--palette-navy) 70%, transparent);
+  padding: 20px 20px 88px;
+  color: color-mix(in srgb, var(--palette-white) 70%, transparent);
   text-align: center;
 }
 
@@ -343,7 +364,8 @@
     animation-duration: 160ms;
   }
 
-  .player-profile-screen-tab {
+  .player-profile-screen-tab,
+  .player-profile-screen-experience span {
     transition-duration: 160ms;
   }
 }
