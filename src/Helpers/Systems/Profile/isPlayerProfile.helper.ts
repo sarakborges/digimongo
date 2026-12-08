@@ -4,12 +4,7 @@ type StoredPlayerProfile = Omit<
   PlayerProfile,
   'experience' | 'digitalEnergy' | 'speciesCodes'
 > &
-  Partial<
-    Pick<
-      PlayerProfile,
-      'experience' | 'digitalEnergy' | 'speciesCodes'
-    >
-  >
+  Partial<Pick<PlayerProfile, 'experience' | 'digitalEnergy' | 'speciesCodes'>>
 
 function isCountRecord(value: unknown): value is Record<string, number> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
