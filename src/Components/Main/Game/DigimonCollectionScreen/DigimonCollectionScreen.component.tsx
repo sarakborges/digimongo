@@ -28,6 +28,15 @@ import { Input } from '../../../../DesignSystem/Input'
 import { DigimonArtwork } from '../DigimonArtwork'
 
 import './DigimonCollectionScreen.style.css'
+import './DigimonCollectionScreenControls.style.css'
+import './DigimonCollectionScreenEmptyAndDigitamas.style.css'
+import './DigimonCollectionScreenGrid.style.css'
+import './DigimonCollectionScreenMotion.style.css'
+import './DigimonCollectionScreenSearch.style.css'
+import './DigimonCollectionScreenSearchClear.style.css'
+import './DigimonCollectionScreenSortControls.style.css'
+import './DigimonCollectionScreenSortMenu.style.css'
+import './DigimonCollectionScreenEntry.style.css'
 
 type DigimonCollectionScreenProps = {
   collection: CapturedDigimon[]
