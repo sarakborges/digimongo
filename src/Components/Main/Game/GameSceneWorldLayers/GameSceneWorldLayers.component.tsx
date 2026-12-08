@@ -1,7 +1,7 @@
 import { GameCaptureLayer } from '../GameCaptureLayer'
 import { GamePointLayer } from '../GamePointLayer'
-import { GameWorldOverlay } from '../GameWorldOverlay'
 import type { GameSceneController } from '../GameScene/GameScene.type'
+import { GameWorldOverlay } from '../GameWorldOverlay'
 
 import './GameSceneWorldLayers.style.css'
 
