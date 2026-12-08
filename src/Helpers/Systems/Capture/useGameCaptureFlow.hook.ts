@@ -1,6 +1,10 @@
 import { useCallback } from 'react'
 
-import type { CapturedDigimon, DigimonEncounter } from '../../../Types'
+import type {
+  CapturedDigimon,
+  DigimonEncounter,
+  DigimonSpecies
+} from '../../../Types'
 import { useGameCaptureSuccess } from './useGameCaptureSuccess.hook'
 
 type AddDigimonResult = {
@@ -8,13 +12,19 @@ type AddDigimonResult = {
   persisted: boolean
 }
 
+type AddCaptureRewards = (
+  speciesId: string,
+  digitalEnergy: number,
+  noErrorsBonus?: number,
+  codeFragmentReward?: number,
+  fields?: string[],
+  attribute?: DigimonSpecies['attribute'],
+  patternDropChance?: number
+) => { patternDiscovered: boolean } | null
+
 type UseGameCaptureFlowProps = {
   addDigimon: (encounter: DigimonEncounter) => AddDigimonResult
-  addCaptureRewards: (
-    speciesId: string,
-    digitalEnergy: number,
-    noErrorsBonus?: number
-  ) => boolean
+  addCaptureRewards: AddCaptureRewards
   removeEncounter: (encounterId: string) => void
   updateDigimonCity: (digimonId: string, city: string) => boolean
   onTransition: () => void
@@ -47,15 +57,19 @@ export function useGameCaptureFlow({
     (encounterId: string) => removeEncounter(encounterId),
     [removeEncounter]
   )
+
   const handleCaptureExit = useCallback(() => {
     onClearEncounter()
     onTransition()
   }, [onClearEncounter, onTransition])
+
   const handleViewCapturedDigimon = useCallback(() => {
     if (!lastCapturedDigimon) return
+
     onViewCapturedDigimon(lastCapturedDigimon.id)
     clearLastCapture()
   }, [clearLastCapture, lastCapturedDigimon, onViewCapturedDigimon])
+
   const handleSuccessReturn = useCallback(() => {
     clearLastCapture()
     onReturnToMap()
