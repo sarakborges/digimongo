@@ -10,12 +10,14 @@ import './PlayerProfileActivity.style.css'
 type PlayerProfileActivityProps = {
   experience: number
   digitalEnergy: number
+  codeFragments: number
   statistics: PlayerProfileStatistics
 }
 
 export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
   experience,
   digitalEnergy,
+  codeFragments,
   statistics
 }) => {
   const progress = getPlayerExperienceProgress(experience)
@@ -51,6 +53,7 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
       </div>
       <PlayerProfileMetricsList
         digitalEnergy={digitalEnergy}
+        codeFragments={codeFragments}
         experience={experience}
         statistics={statistics}
       />

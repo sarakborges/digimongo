@@ -15,6 +15,7 @@ type GameMenuLayerProps = {
   playerName: string
   experience: number
   digitalEnergy: number
+  codeFragments: number
   statistics: PlayerProfileStatistics
   onCloseMenu: () => void
   onOpenDigimons: () => void
@@ -29,6 +30,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   playerName,
   experience,
   digitalEnergy,
+  codeFragments,
   statistics,
   onCloseMenu,
   onOpenDigimons,
@@ -57,6 +59,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
         name={playerName}
         experience={experience}
         digitalEnergy={digitalEnergy}
+        codeFragments={codeFragments}
         statistics={statistics}
         onClose={onCloseProfile}
       />
