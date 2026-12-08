@@ -3,16 +3,16 @@ import { useCallback, useEffect, useState } from 'react'
 import type { DigimonEncounter } from '../../../Types'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
 import { getTexts } from '../../../Helpers/Language'
 import { usePlayerCollection } from '../../../Helpers/Systems/Collection'
 import { usePlayerProfile } from '../../../Helpers/Systems/Profile'
 import { usePlayerDigitamas } from '../../../Helpers/Systems/Digitamas'
 import { useGameNotifications } from '../../../Helpers/Systems/Notifications'
-import { useGameWorld } from '../../../Helpers/Systems/World'
+import { useGameWorld, useGameWorldInteractions } from '../../../Helpers/Systems/World'
 import { useGameCaptureFlow } from '../../../Helpers/Systems/Capture'
 import { useGameNavigation } from '../../../Helpers/Systems/Navigation'
 import { useGameCollection } from '../../../Helpers/Systems/Collection'
-import { useGameWorldInteractions } from '../../../Helpers/Systems/World'
 
 import { Onboarding } from '../Onboarding'
 import { GameWorldOverlay } from './GameWorldOverlay'
@@ -123,7 +123,7 @@ export function Game() {
     handleCollectPointOfInterestReward
   } = useGameWorldInteractions({
     profile,
-    cooldownDurationMs: 5 * 60 * 1000,
+    cooldownDurationMs: POINT_OF_INTEREST_COOLDOWN_MS,
     collectPointOfInterestReward,
     onTransition: triggerTransition
   })
