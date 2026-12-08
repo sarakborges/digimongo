@@ -20,22 +20,14 @@ import { useGameCaptureFlow } from '../../../Helpers/Systems/Capture'
 import { useGameNavigation } from '../../../Helpers/Systems/Navigation'
 
 import { Onboarding } from '../Onboarding'
-import { CaptureScreen } from './CaptureScreen'
-import { CaptureSuccessScreen } from './CaptureSuccessScreen'
+import { GameWorldOverlay } from './GameWorldOverlay'
+import { GamePointLayer } from './GamePointLayer'
+import { GameCaptureLayer } from './GameCaptureLayer'
+import { GameMenuLayer } from './GameMenuLayer'
+import { GameCollectionLayer } from './GameCollectionLayer'
+import { GameTransitionLayer } from './GameTransitionLayer'
 import { DigimonCollectionScreen } from './DigimonCollectionScreen'
 import { DigimonDetailsScreen } from './DigimonDetailsScreen'
-import { DigitalEncyclopediaScreen } from './DigitalEncyclopediaScreen'
-import { GameToastStack } from './GameToastStack'
-import { Joystick } from './Joystick'
-import { LevelUpModal } from './LevelUpModal'
-import { LoadingScreen } from './LoadingScreen'
-import { MainMenuButton } from './MainMenuButton'
-import { MainMenuScreen } from './MainMenuScreen'
-import { MapAttribution } from './MapAttribution'
-import { PlayerProfileButton } from './PlayerProfileButton'
-import { PlayerProfileScreen } from './PlayerProfileScreen'
-import { DungeonScreen } from './DungeonScreen'
-import { PointOfInterestScreen } from './PointOfInterestScreen'
 
 import './Game.style.css'
 
@@ -394,175 +386,101 @@ export function Game() {
             <Onboarding onProfileCreated={saveProfile} />
           ) : (
             <>
-              {isMapActive && (
-                <Joystick
-                  onInputChange={handleJoystickInput}
-                />
-              )}
+              <GameWorldOverlay
+                isMapActive={isMapActive}
+                loadingFinished={loadingFinished}
+                error={error}
+                locationReady={position !== null}
+                mapReady={mapReady}
+                pointsOfInterestReady={pointsOfInterestReady}
+                profileName={profile.name}
+                experience={profile.experience}
+                toasts={gameToasts}
+                onJoystickInput={handleJoystickInput}
+                onRetryLocation={retryLocation}
+                onLoadingFinished={() => setLoadingFinished(true)}
+                onDismissToast={dismissGameToast}
+                onOpenMenu={handleOpenMenu}
+                onOpenProfile={handleOpenProfile}
+              />
 
-              {loadingFinished && (
-                <MapAttribution visible={isMapActive}>
-                  <GameToastStack
-                    toasts={gameToasts}
-                    onDismiss={dismissGameToast}
-                  />
-                </MapAttribution>
-              )}
+              <GamePointLayer
+                pointOfInterest={selectedPointOfInterest}
+                dungeon={selectedDungeon}
+                onCollectReward={handleCollectPointOfInterestReward}
+                onClosePointOfInterest={handleClosePointOfInterest}
+                onCloseDungeon={handleCloseDungeon}
+              />
 
-              {!loadingFinished && (
-                <LoadingScreen
-                  error={error}
-                  locationReady={position !== null}
-                  mapReady={mapReady}
-                  pointsOfInterestReady={pointsOfInterestReady}
-                  onRetry={retryLocation}
-                  onFinished={() => setLoadingFinished(true)}
-                />
-              )}
+              <GameCaptureLayer
+                encounter={selectedEncounter}
+                encounterSpecies={selectedSpecies}
+                capturedSpecies={capturedSpecies ?? undefined}
+                rewards={lastCaptureRewards}
+                onCaptureSuccess={handleCaptureSuccess}
+                onCaptureFlee={handleCaptureFlee}
+                onCaptureExit={handleCaptureExit}
+                onViewDigimon={handleViewCapturedDigimon}
+                onReturnToMap={handleSuccessReturn}
+              />
 
-              {isMapActive && <MainMenuButton onClick={handleOpenMenu} />}
+              <GameMenuLayer
+                screen={
+                  activeGameScreen === 'menu' ||
+                  activeGameScreen === 'profile' ||
+                  activeGameScreen === 'encyclopedia'
+                    ? activeGameScreen
+                    : null
+                }
+                speciesById={DIGIMON_SPECIES}
+                playerName={profile.name}
+                experience={profile.experience}
+                digitalEnergy={profile.digitalEnergy}
+                digimonCount={collection.length}
+                onCloseMenu={handleCloseMenu}
+                onOpenDigimons={handleOpenCollection}
+                onOpenEncyclopedia={handleOpenEncyclopedia}
+                onCloseProfile={handleCloseProfile}
+                onBackToMenu={handleBackToMenu}
+              />
 
-              {isMapActive && profile && (
-                <PlayerProfileButton
-                  name={profile.name}
-                  experience={profile.experience}
-                  onClick={handleOpenProfile}
-                />
-              )}
+              <GameCollectionLayer
+                screen={
+                  activeGameScreen === 'collection' ||
+                  activeGameScreen === 'details'
+                    ? activeGameScreen
+                    : null
+                }
+                collection={collection}
+                digitamas={digitamas}
+                speciesById={DIGIMON_SPECIES}
+                sortPreferences={profile.digimonCollectionSort}
+                selectedDigimon={selectedCapturedDigimon}
+                previousDigimon={previousCapturedDigimon}
+                nextDigimon={nextCapturedDigimon}
+                digitalEnergy={profile.digitalEnergy}
+                speciesCodes={profile.speciesCodes}
+                selectedIndex={selectedCapturedDigimonIndex}
+                visibleCount={visibleCollectionIds.length}
+                onBack={handleBackToMenu}
+                onSelect={handleOpenDigimonDetails}
+                onVisibleIdsChange={handleVisibleCollectionIdsChange}
+                onSortPreferencesChange={saveDigimonCollectionSort}
+                onTrain={handleTrainSelectedDigimon}
+                onRename={handleRenameDigimon}
+                onBackFromDetails={handleBackToCollection}
+                onDecompose={handleDecomposeDigimon}
+                onNavigate={handleNavigateCapturedDigimon}
+              />
 
-              {selectedPointOfInterest && (
-                <PointOfInterestScreen
-                  point={selectedPointOfInterest}
-                  onCollectReward={handleCollectPointOfInterestReward}
-                  onClose={handleClosePointOfInterest}
-                />
-              )}
-
-              {selectedDungeon && (
-                <DungeonScreen
-                  point={selectedDungeon}
-                  onClose={handleCloseDungeon}
-                />
-              )}
-
-              {selectedEncounter && selectedSpecies && (
-                <CaptureScreen
-                  encounter={selectedEncounter}
-                  species={selectedSpecies}
-                  onSuccess={handleCaptureSuccess}
-                  onFlee={handleCaptureFlee}
-                  onExit={handleCaptureExit}
-                />
-              )}
-
-              {lastCapturedDigimon && capturedSpecies && (
-                <CaptureSuccessScreen
-                  species={capturedSpecies}
-                  rewards={lastCaptureRewards}
-                  onViewDigimon={handleViewCapturedDigimon}
-                  onReturnToMap={handleSuccessReturn}
-                />
-              )}
-
-              {activeGameScreen === 'menu' && (
-                <MainMenuScreen
-                  onClose={handleCloseMenu}
-                  onOpenDigimons={handleOpenCollection}
-                  onOpenEncyclopedia={handleOpenEncyclopedia}
-                />
-              )}
-
-              {activeGameScreen === 'encyclopedia' && (
-                <DigitalEncyclopediaScreen
-                  speciesById={DIGIMON_SPECIES}
-                  onBack={handleBackToMenu}
-                />
-              )}
-
-              {activeGameScreen === 'profile' && profile && (
-                <PlayerProfileScreen
-                  name={profile.name}
-                  experience={profile.experience}
-                  digitalEnergy={profile.digitalEnergy}
-                  digimonCount={collection.length}
-                  onClose={handleCloseProfile}
-                />
-              )}
-
-              {(activeGameScreen === 'collection' ||
-                activeGameScreen === 'details') && (
-                <DigimonCollectionScreen
-                  collection={collection}
-                  digitamas={digitamas}
-                  speciesById={DIGIMON_SPECIES}
-                  hidden={activeGameScreen === 'details'}
-                  sortPreferences={profile.digimonCollectionSort}
-                  onBack={handleBackToMenu}
-                  onSelect={handleOpenDigimonDetails}
-                  onVisibleDigimonIdsChange={handleVisibleCollectionIdsChange}
-                  onSortPreferencesChange={saveDigimonCollectionSort}
-                />
-              )}
-
-              {activeGameScreen === 'details' && selectedCapturedDigimon && (
-                <DigimonDetailsScreen
-                  digimon={selectedCapturedDigimon}
-                  species={selectedCapturedSpecies}
-                  previousDigimon={previousCapturedDigimon}
-                  previousSpecies={
-                    previousCapturedDigimon
-                      ? DIGIMON_SPECIES[previousCapturedDigimon.speciesId]
-                      : undefined
-                  }
-                  nextDigimon={nextCapturedDigimon}
-                  nextSpecies={
-                    nextCapturedDigimon
-                      ? DIGIMON_SPECIES[nextCapturedDigimon.speciesId]
-                      : undefined
-                  }
-                  digitalEnergy={profile?.digitalEnergy ?? 0}
-                  speciesCodes={profile?.speciesCodes ?? {}}
-                  onTrain={handleTrainSelectedDigimon}
-                  onRename={handleRenameDigimon}
-                  onBack={handleBackToCollection}
-                  onDecompose={handleDecomposeDigimon}
-                  onNavigate={handleNavigateCapturedDigimon}
-                  canNavigatePrevious={selectedCapturedDigimonIndex > 0}
-                  canNavigateNext={
-                    selectedCapturedDigimonIndex >= 0 &&
-                    selectedCapturedDigimonIndex <
-                      visibleCollectionIds.length - 1
-                  }
-                />
-              )}
-
-              {captureFlashVisible && (
-                <div
-                  className="game-capture-transition"
-                  aria-hidden="true"
-                  onAnimationEnd={() => {
-                    handleCaptureFlashEnd()
-                  }}
-                />
-              )}
-
-              {screenTransitionKey > 0 && (
-                <div
-                  key={screenTransitionKey}
-                  className="game-screen-transition"
-                  aria-hidden="true"
-                  onAnimationEnd={() =>
-                    completeTransition(screenTransitionKey)
-                  }
-                />
-              )}
-
-              {levelUpLevel !== null && (
-                <LevelUpModal
-                  level={levelUpLevel}
-                  onClose={dismissLevelUp}
-                />
-              )}
+              <GameTransitionLayer
+                captureFlashVisible={captureFlashVisible}
+                screenTransitionKey={screenTransitionKey}
+                levelUpLevel={levelUpLevel}
+                onCaptureFlashEnd={handleCaptureFlashEnd}
+                onTransitionEnd={completeTransition}
+                onCloseLevelUp={dismissLevelUp}
+              />
             </>
           )}
         </div>
