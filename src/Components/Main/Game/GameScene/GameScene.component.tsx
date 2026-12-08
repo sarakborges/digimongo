@@ -1,3 +1,4 @@
+import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
 import { getTexts } from '../../../../Helpers/Language'
 import { Onboarding } from '../../Onboarding'
 import { GameWorldOverlay } from '../GameWorldOverlay'
@@ -7,6 +8,8 @@ import { GameMenuLayer } from '../GameMenuLayer'
 import { GameCollectionLayer } from '../GameCollectionLayer'
 import { GameTransitionLayer } from '../GameTransitionLayer'
 import type { useGameController } from '../../../../Helpers/Systems/Game'
+
+import './GameScene.style.css'
 
 import './GameScene.style.css'
 
