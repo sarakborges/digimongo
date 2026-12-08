@@ -4,7 +4,11 @@ import { FaArrowLeft, FaBookOpen, FaXmark } from 'react-icons/fa6'
 
 import type { DigimonAttribute, DigimonSpecies } from '../../../../Types'
 
-import { getTextLocale, getTexts, type TextKey } from '../../../../Helpers/Language'
+import {
+  getTextLocale,
+  getTexts,
+  type TextKey
+} from '../../../../Helpers/Language'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
@@ -32,10 +36,14 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
   onBack
 }) => {
   const [searchTerm, setSearchTerm] = useState('')
-  const [selectedSpeciesId, setSelectedSpeciesId] = useState<string | null>(null)
+  const [selectedSpeciesId, setSelectedSpeciesId] = useState<
+    string | null
+  >(null)
 
   const speciesList = useMemo(() => {
-    const normalizedSearch = searchTerm.trim().toLocaleLowerCase(getTextLocale())
+    const normalizedSearch = searchTerm
+      .trim()
+      .toLocaleLowerCase(getTextLocale())
 
     return Object.values(speciesById)
       .filter((species) => {
@@ -118,7 +126,8 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
               {selectedSpecies.japaneseName}
             </p>
             <span className="digital-encyclopedia-screen-detail-id">
-              {getTexts('GAME_ENCYCLOPEDIA_SPECIES_ID_LABEL')}: {selectedSpecies.id}
+              {getTexts('GAME_ENCYCLOPEDIA_SPECIES_ID_LABEL')}:{' '}
+              {selectedSpecies.id}
             </span>
           </header>
 
@@ -185,7 +194,9 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
                       className="digital-encyclopedia-screen-attack"
                       key={attack.id}
                     >
-                      <div className="digital-encyclopedia-screen-attack-heading">
+                      <div
+                        className="digital-encyclopedia-screen-attack-heading"
+                      >
                         <strong>{attack.name}</strong>
                         <span>
                           {getTexts(
@@ -195,7 +206,9 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
                           )}
                         </span>
                       </div>
-                      <div className="digital-encyclopedia-screen-attack-values">
+                      <div
+                        className="digital-encyclopedia-screen-attack-values"
+                      >
                         <span>{attack.element}</span>
                         <span>
                           {getTexts('DIGIMON_ATTACK_DAMAGE', {
@@ -220,11 +233,15 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
               <h2>{getTexts('GAME_ENCYCLOPEDIA_CAPTURE_PROFILE_LABEL')}</h2>
               <div className="digital-encyclopedia-screen-capture">
                 <div>
-                  <span>{getTexts('GAME_ENCYCLOPEDIA_CAPTURE_CLICKS_LABEL')}</span>
+                  <span>
+                    {getTexts('GAME_ENCYCLOPEDIA_CAPTURE_CLICKS_LABEL')}
+                  </span>
                   <strong>{selectedSpecies.capture.clicksRequired}</strong>
                 </div>
                 <div>
-                  <span>{getTexts('GAME_ENCYCLOPEDIA_CAPTURE_MISS_ESCAPE_LABEL')}</span>
+                  <span>
+                    {getTexts('GAME_ENCYCLOPEDIA_CAPTURE_MISS_ESCAPE_LABEL')}
+                  </span>
                   <strong>
                     {Math.round(
                       selectedSpecies.capture.missEscapeChanceIncrease * 100
@@ -232,15 +249,21 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
                   </strong>
                 </div>
                 <div>
-                  <span>{getTexts('GAME_ENCYCLOPEDIA_CAPTURE_MOVEMENT_LABEL')}</span>
+                  <span>
+                    {getTexts('GAME_ENCYCLOPEDIA_CAPTURE_MOVEMENT_LABEL')}
+                  </span>
                   <strong>{selectedSpecies.capture.movementPattern}</strong>
                 </div>
                 <div>
-                  <span>{getTexts('GAME_ENCYCLOPEDIA_CAPTURE_SPEED_LABEL')}</span>
+                  <span>
+                    {getTexts('GAME_ENCYCLOPEDIA_CAPTURE_SPEED_LABEL')}
+                  </span>
                   <strong>{selectedSpecies.capture.movementSpeed}</strong>
                 </div>
                 <div>
-                  <span>{getTexts('GAME_ENCYCLOPEDIA_CAPTURE_HITBOX_LABEL')}</span>
+                  <span>
+                    {getTexts('GAME_ENCYCLOPEDIA_CAPTURE_HITBOX_LABEL')}
+                  </span>
                   <strong>
                     {selectedSpecies.capture.hitboxWidth} ×{' '}
                     {selectedSpecies.capture.hitboxHeight}
