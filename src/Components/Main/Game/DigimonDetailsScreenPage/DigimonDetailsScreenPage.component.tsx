@@ -1,15 +1,17 @@
 import type { FC } from 'react'
 
-import type {
-  CapturedDigimon,
-  DigimonSpecies
-} from '../../../../Types'
-import { getDigimonAppraisalStars, getDigimonAttributePresentation, getDigimonCp, getDigimonDisplayName } from '../../../../Helpers/Digimon'
-import { getTextLocale, getTexts, type TextKey } from '../../../../Helpers/Language'
-import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
+import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import {
+  getDigimonAppraisalStars,
+  getDigimonAttributePresentation,
+  getDigimonCp,
+  getDigimonDisplayName
+} from '../../../../Helpers/Digimon'
+import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
 import { DigimonDetailsEvaluation } from '../DigimonDetailsEvaluation'
 import { DigimonDetailsHero } from '../DigimonDetailsHero'
+import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
 
 import './DigimonDetailsScreenPage.style.css'
 
@@ -35,13 +37,19 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   const displayName = getDigimonDisplayName(digimon, species)
   const cp = getDigimonCp(species, digimon)
   const appraisalStars = getDigimonAppraisalStars(digimon.ivs)
-  const { attribute, attributeImage } = getDigimonAttributePresentation(species?.attribute)
-  const levelProgress = (Math.min(Math.max(digimon.level ?? 0, 0), 50) / 50) * 100
-  const capturedTime = new Date(digimon.capturedAt).toLocaleString(getTextLocale(), {
+  const { attribute, attributeImage } = getDigimonAttributePresentation(
+    species?.attribute
+  )
+  const levelProgress =
+    (Math.min(Math.max(digimon.level ?? 0, 0), 50) / 50) * 100
+  const capturedTime = new Date(digimon.capturedAt).toLocaleString(
+    getTextLocale(),
+    {
     year: 'numeric',
     month: 'long',
-    day: '2-digit'
-  })
+      day: '2-digit'
+    }
+  )
   const ivs = [
     { name: getTexts('DIGIMON_STAT_ATTACK'), value: digimon.ivs?.attack || 0 },
     { name: getTexts('DIGIMON_STAT_DEFENSE'), value: digimon.ivs?.defense || 0 },
@@ -81,7 +89,8 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
       <DigimonDetailsAttacks attacks={attacks} />
       <p className="digimon-details-screen-caught">
         {getTexts('GAME_DETAILS_CAUGHT_AT_LABEL', {
-          '{{PLACE}}': digimon.city ?? getTexts('GAME_DETAILS_UNKNOWN_PLACE_LABEL'),
+          '{{PLACE}}':
+            digimon.city ?? getTexts('GAME_DETAILS_UNKNOWN_PLACE_LABEL'),
           '{{TIME}}': capturedTime
         })}
       </p>
