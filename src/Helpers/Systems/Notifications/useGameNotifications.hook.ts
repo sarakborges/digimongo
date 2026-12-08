@@ -1,6 +1,3 @@
-shell: /usr/bin/bash -e {0}
-##[endgroup]
-src/Helpers/Systems/Notifications/useGameNotifications.hook.ts 118ms
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { GameToast, PlayerDigitama, PlayerProfile } from '../../../Types'
@@ -148,3 +145,4 @@ export function useGameNotifications({
     dismissLevelUp
   }
 }
+##[group]
