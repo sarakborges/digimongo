@@ -35,3 +35,5 @@ export function DigitamaCollectionList({
     </div>
   )
 }
+
+import './DigitamaCollectionList.style.css'
