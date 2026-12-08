@@ -1,7 +1,8 @@
 import type { CapturedDigimon } from '../../../Types'
 
-import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+
 import { isCapturedDigimon } from './isCapturedDigimon.helper'
 import { writePlayerCollection } from './writePlayerCollection.helper'
 
