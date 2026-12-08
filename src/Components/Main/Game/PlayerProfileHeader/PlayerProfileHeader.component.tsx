@@ -1,7 +1,5 @@
 import { FaUser } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
-
 import './PlayerProfileHeader.style.css'
 
 type PlayerProfileHeaderProps = {
