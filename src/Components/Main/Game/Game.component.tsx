@@ -1,15 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 
-import type {
-  CapturedDigimon,
-  DigimonEncounter,
-  PointOfInterest
-} from '../../../Types'
+import type { DigimonEncounter, PointOfInterest } from '../../../Types'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
-import { DIGIMON_TRAINING_LEVEL_STEP } from '../../../Constants/Progression.constants'
-import { getDigimonTrainingCost } from '../../../Helpers/Digimon'
 import { getTexts } from '../../../Helpers/Language'
 import { usePlayerCollection } from '../../../Helpers/Systems/Collection'
 import { usePlayerProfile } from '../../../Helpers/Systems/Profile'
@@ -18,6 +12,7 @@ import { useGameNotifications } from '../../../Helpers/Systems/Notifications'
 import { useGameWorld } from '../../../Helpers/Systems/World'
 import { useGameCaptureFlow } from '../../../Helpers/Systems/Capture'
 import { useGameNavigation } from '../../../Helpers/Systems/Navigation'
+import { useGameCollection } from '../../../Helpers/Systems/Collection'
 
 import { Onboarding } from '../Onboarding'
 import { GameWorldOverlay } from './GameWorldOverlay'
@@ -42,10 +37,6 @@ export function Game() {
     useState<PointOfInterest | null>(null)
   const [selectedDungeon, setSelectedDungeon] =
     useState<PointOfInterest | null>(null)
-  const [selectedCapturedDigimonId, setSelectedCapturedDigimonId] = useState<
-    string | null
-  >(null)
-  const [visibleCollectionIds, setVisibleCollectionIds] = useState<string[]>([])
 
   const {
     activeGameScreen,
@@ -92,6 +83,34 @@ export function Game() {
     updateDigimonNickname,
     updateDigimonCity
   } = usePlayerCollection()
+
+  const handleAfterDecompose = useCallback(
+    () => transitionTo(detailsReturnDestination),
+    [detailsReturnDestination, transitionTo]
+  )
+  const {
+    selectedDigimon,
+    previousDigimon,
+    nextDigimon,
+    selectedIndex,
+    visibleCount,
+    handleVisibleIdsChange,
+    handleOpenFromMap,
+    handleOpenFromCollection,
+    handleRename,
+    handleTrain,
+    handleNavigate,
+    handleDecompose
+  } = useGameCollection({
+    collection,
+    updateDigimonLevel,
+    updateDigimonNickname,
+    removeDigimon,
+    addSpeciesCode,
+    spendTrainingResources,
+    openDetails,
+    onAfterDecompose: handleAfterDecompose
+  })
   const { digitamas } = usePlayerDigitamas()
   const {
     gameToasts,
@@ -100,14 +119,6 @@ export function Game() {
     dismissLevelUp
   } = useGameNotifications({ profile, digitamas })
 
-  const handleVisibleCollectionIdsChange = useCallback((ids: string[]) => {
-    setVisibleCollectionIds((currentIds) =>
-      currentIds.length === ids.length &&
-      currentIds.every((id, index) => id === ids[index])
-        ? currentIds
-        : ids
-    )
-  }, [])
   const handlePointOfInterestSelect = useCallback(
     (point: PointOfInterest) => {
       const cooldownUntil =
@@ -185,13 +196,7 @@ export function Game() {
     )
   }, [collectPointOfInterestReward, selectedPointOfInterest])
 
-  const handleOpenCapturedDigimonFromMap = useCallback(
-    (digimonId: string) => {
-      setSelectedCapturedDigimonId(digimonId)
-      openDetails('map')
-    },
-    [openDetails]
-  )
+  const handleOpenCapturedDigimonFromMap = handleOpenFromMap
   const handleReturnToMap = useCallback(
     () => transitionTo('map'),
     [transitionTo]
@@ -246,13 +251,7 @@ export function Game() {
     () => transitionTo('encyclopedia'),
     [transitionTo]
   )
-  const handleOpenDigimonDetails = useCallback(
-    (digimon: CapturedDigimon) => {
-      setSelectedCapturedDigimonId(digimon.id)
-      openDetails('collection')
-    },
-    [openDetails]
-  )
+  const handleOpenDigimonDetails = handleOpenFromCollection
   const handleBackToCollection = returnFromDetails
 
   const selectedSpecies = selectedEncounter
@@ -261,101 +260,6 @@ export function Game() {
   const capturedSpecies = lastCapturedDigimon
     ? DIGIMON_SPECIES[lastCapturedDigimon.speciesId]
     : null
-  const selectedCapturedDigimon = selectedCapturedDigimonId
-    ? collection.find((digimon) => digimon.id === selectedCapturedDigimonId)
-    : undefined
-  const selectedCapturedSpecies = selectedCapturedDigimon
-    ? DIGIMON_SPECIES[selectedCapturedDigimon.speciesId]
-    : undefined
-  const selectedCapturedDigimonIndex = visibleCollectionIds.indexOf(
-    selectedCapturedDigimonId ?? ''
-  )
-
-  const previousCapturedDigimonId =
-    selectedCapturedDigimonIndex > 0
-      ? visibleCollectionIds[selectedCapturedDigimonIndex - 1]
-      : null
-  const nextCapturedDigimonId =
-    selectedCapturedDigimonIndex >= 0 &&
-    selectedCapturedDigimonIndex < visibleCollectionIds.length - 1
-      ? visibleCollectionIds[selectedCapturedDigimonIndex + 1]
-      : null
-  const previousCapturedDigimon = previousCapturedDigimonId
-    ? collection.find((digimon) => digimon.id === previousCapturedDigimonId)
-    : undefined
-  const nextCapturedDigimon = nextCapturedDigimonId
-    ? collection.find((digimon) => digimon.id === nextCapturedDigimonId)
-    : undefined
-
-  const handleRenameDigimon = useCallback(
-    (digimonId: string, nickname: string) => {
-      updateDigimonNickname(digimonId, nickname)
-    },
-    [updateDigimonNickname]
-  )
-
-  const handleTrainSelectedDigimon = useCallback(() => {
-    if (!selectedCapturedDigimon) {
-      return
-    }
-
-    const currentLevel = selectedCapturedDigimon.level ?? 1
-    const trainingCost = getDigimonTrainingCost(currentLevel)
-
-    if (!trainingCost) {
-      return
-    }
-
-    const nextLevel = currentLevel + DIGIMON_TRAINING_LEVEL_STEP
-
-    if (!updateDigimonLevel(selectedCapturedDigimon.id, nextLevel)) {
-      return
-    }
-
-    if (
-      !spendTrainingResources(selectedCapturedDigimon.speciesId, trainingCost)
-    ) {
-      updateDigimonLevel(selectedCapturedDigimon.id, currentLevel)
-    }
-  }, [selectedCapturedDigimon, spendTrainingResources, updateDigimonLevel])
-
-  const handleNavigateCapturedDigimon = useCallback(
-    (direction: -1 | 1) => {
-      if (selectedCapturedDigimonIndex < 0) {
-        return
-      }
-
-      const nextId =
-        visibleCollectionIds[selectedCapturedDigimonIndex + direction]
-
-      if (nextId) {
-        setSelectedCapturedDigimonId(nextId)
-      }
-    },
-    [selectedCapturedDigimonIndex, visibleCollectionIds]
-  )
-
-  const handleDecomposeDigimon = useCallback(() => {
-    if (!selectedCapturedDigimon) {
-      return
-    }
-
-    const wasRemoved = removeDigimon(selectedCapturedDigimon.id)
-
-    if (wasRemoved) {
-      addSpeciesCode(selectedCapturedDigimon.speciesId)
-    }
-
-    setSelectedCapturedDigimonId(null)
-    transitionTo(detailsReturnDestination)
-  }, [
-    addSpeciesCode,
-    detailsReturnDestination,
-    removeDigimon,
-    selectedCapturedDigimon,
-    transitionTo
-  ])
-
   const isMapActive =
     mapReady &&
     loadingFinished &&
@@ -456,21 +360,21 @@ export function Game() {
                 speciesById={DIGIMON_SPECIES}
                 sortPreferences={profile.digimonCollectionSort}
                 selectedDigimon={selectedCapturedDigimon}
-                previousDigimon={previousCapturedDigimon}
-                nextDigimon={nextCapturedDigimon}
+                previousDigimon={previousDigimon}
+                nextDigimon={nextDigimon}
                 digitalEnergy={profile.digitalEnergy}
                 speciesCodes={profile.speciesCodes}
-                selectedIndex={selectedCapturedDigimonIndex}
-                visibleCount={visibleCollectionIds.length}
+                selectedIndex={selectedIndex}
+                visibleCount={visibleCount}
                 onBack={handleBackToMenu}
                 onSelect={handleOpenDigimonDetails}
-                onVisibleIdsChange={handleVisibleCollectionIdsChange}
+                onVisibleIdsChange={handleVisibleIdsChange}
                 onSortPreferencesChange={saveDigimonCollectionSort}
-                onTrain={handleTrainSelectedDigimon}
-                onRename={handleRenameDigimon}
+                onTrain={handleTrain}
+                onRename={handleRename}
                 onBackFromDetails={handleBackToCollection}
-                onDecompose={handleDecomposeDigimon}
-                onNavigate={handleNavigateCapturedDigimon}
+                onDecompose={handleDecompose}
+                onNavigate={handleNavigate}
               />
 
               <GameTransitionLayer
