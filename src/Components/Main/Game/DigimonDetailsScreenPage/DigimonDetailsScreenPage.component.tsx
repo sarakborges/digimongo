@@ -15,10 +15,13 @@ import {
   getDigimonCp,
   getDigimonDisplayName
 } from '../../../../Helpers/Digimon'
-import { type TextKey, getTextLocale, getTexts } from '../../../../Helpers/Language'
+import {
+  type TextKey,
+  getTextLocale,
+  getTexts
+} from '../../../../Helpers/Language'
 
 import './DigimonDetailsScreenPage.style.css'
-
 
 type DigimonDetailsScreenPageProps = {
   digimon: CapturedDigimon

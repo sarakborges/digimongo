@@ -28,12 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Capture Prettier output for details page extraction
-        run: |
-          npx prettier --write src/Components/Main/Game/DigimonDetailsScreen/DigimonDetailsScreen.component.tsx src/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.component.tsx
-          cat src/Components/Main/Game/DigimonDetailsScreen/DigimonDetailsScreen.component.tsx
-          cat src/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.component.tsx
-
       - name: Check formatting
         run: npm run format:check
 
