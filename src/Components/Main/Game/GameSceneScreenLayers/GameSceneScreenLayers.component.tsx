@@ -1,8 +1,9 @@
-import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
-import type { GameSceneController } from '../GameScene/GameScene.type'
 import { GameCollectionLayer } from '../GameCollectionLayer'
 import { GameMenuLayer } from '../GameMenuLayer'
+import type { GameSceneController } from '../GameScene/GameScene.type'
 import { GameTransitionLayer } from '../GameTransitionLayer'
+
+import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
 
 import './GameSceneScreenLayers.style.css'
 
