@@ -1,13 +1,14 @@
 import type { PlayerProfile } from '../../../Types'
+import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
 
 type StoredPlayerProfile = Omit<
   PlayerProfile,
-  'experience' | 'digitalEnergy' | 'speciesCodes' | 'codeFragments'
+  'experience' | 'digitalEnergy' | 'speciesCodes' | 'codeFragments' | 'statistics'
 > &
   Partial<
     Pick<
       PlayerProfile,
-      'experience' | 'digitalEnergy' | 'speciesCodes' | 'codeFragments'
+      'experience' | 'digitalEnergy' | 'speciesCodes' | 'codeFragments' | 'statistics'
     >
   >
 
@@ -48,49 +49,34 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
     return false
   }
 
+  const counters = ['experience', 'digitalEnergy', 'codeFragments'] as const
+
   if (
-    'experience' in value &&
-    value.experience !== undefined &&
-    (typeof value.experience !== 'number' ||
-      !Number.isSafeInteger(value.experience) ||
-      value.experience < 0)
+    counters.some(
+      (key) =>
+        key in value &&
+        value[key] !== undefined &&
+        (typeof value[key] !== 'number' ||
+          !Number.isSafeInteger(value[key]) ||
+          value[key] < 0)
+    )
   ) {
     return false
   }
 
-  if (
-    'digitalEnergy' in value &&
-    value.digitalEnergy !== undefined &&
-    (typeof value.digitalEnergy !== 'number' ||
-      !Number.isSafeInteger(value.digitalEnergy) ||
-      value.digitalEnergy < 0)
-  ) {
+  if ('speciesCodes' in value && value.speciesCodes !== undefined &&
+    !isCountRecord(value.speciesCodes)) {
     return false
   }
 
-  if (
-    'codeFragments' in value &&
-    value.codeFragments !== undefined &&
-    (typeof value.codeFragments !== 'number' ||
-      !Number.isSafeInteger(value.codeFragments) ||
-      value.codeFragments < 0)
-  ) {
-    return false
-  }
-
-  if (
-    'speciesCodes' in value &&
-    value.speciesCodes !== undefined &&
-    !isCountRecord(value.speciesCodes)
-  ) {
-    return false
-  }
-
-  if (
-    'pointOfInterestCooldowns' in value &&
+  if ('pointOfInterestCooldowns' in value &&
     value.pointOfInterestCooldowns !== undefined &&
-    !isTimestampRecord(value.pointOfInterestCooldowns)
-  ) {
+    !isTimestampRecord(value.pointOfInterestCooldowns)) {
+    return false
+  }
+
+  if ('statistics' in value && value.statistics !== undefined &&
+    !isPlayerProfileStatistics(value.statistics)) {
     return false
   }
 

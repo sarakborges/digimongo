@@ -3,7 +3,8 @@ import { useCallback, useState } from 'react'
 import type {
   CaptureRewards,
   CapturedDigimon,
-  DigimonEncounter
+  DigimonEncounter,
+  DigimonSpecies
 } from '../../../Types'
 import { reverseGeocodeCity } from '../../Geo'
 import { getRandomIntegerBetween } from './getRandomIntegerBetween.helper'

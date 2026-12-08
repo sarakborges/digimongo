@@ -1,4 +1,5 @@
 import type { DigimonCollectionSort } from './DigimonCollectionSort.type'
+import type { PlayerProfileStatistics } from './PlayerProfileStatistics.type'
 
 export type PlayerProfile = {
   name: string
@@ -6,6 +7,7 @@ export type PlayerProfile = {
   digitalEnergy: number
   speciesCodes: Record<string, number>
   codeFragments: number
+  statistics: PlayerProfileStatistics
   pointOfInterestCooldowns?: Record<string, number>
   digimonCollectionSort?: DigimonCollectionSort
 }

@@ -1,4 +1,5 @@
 import type { PlayerProfile } from '../../../Types'
+import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
 
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
 
@@ -13,18 +14,16 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     throw new Error('Experience must be a non-negative integer.')
   }
 
-  if (
-    !Number.isSafeInteger(profile.digitalEnergy) ||
-    profile.digitalEnergy < 0
-  ) {
+  if (!Number.isSafeInteger(profile.digitalEnergy) || profile.digitalEnergy < 0) {
     throw new Error('Digital Energy must be a non-negative integer.')
   }
 
-  if (
-    !Number.isSafeInteger(profile.codeFragments) ||
-    profile.codeFragments < 0
-  ) {
+  if (!Number.isSafeInteger(profile.codeFragments) || profile.codeFragments < 0) {
     throw new Error('Code Fragments must be a non-negative integer.')
+  }
+
+  if (!isPlayerProfileStatistics(profile.statistics)) {
+    throw new Error('Player statistics are invalid.')
   }
 
   const normalizeCountRecord = (
@@ -48,11 +47,7 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
   const normalizedPointOfInterestCooldowns = Object.fromEntries(
     Object.entries(profile.pointOfInterestCooldowns ?? {}).map(
       ([pointId, timestamp]) => {
-        if (
-          !pointId.trim() ||
-          !Number.isSafeInteger(timestamp) ||
-          timestamp <= 0
-        ) {
+        if (!pointId.trim() || !Number.isSafeInteger(timestamp) || timestamp <= 0) {
           throw new Error(
             'Point of Interest cooldowns must contain positive timestamps.'
           )

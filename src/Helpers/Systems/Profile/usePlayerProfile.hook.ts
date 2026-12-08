@@ -1,12 +1,15 @@
 import { useState } from 'react'
 
 import type {
+  DigimonAttribute,
   DigimonCollectionSort,
   DigimonTrainingCost,
   PlayerProfile
 } from '../../../Types'
 import { readPlayerProfile } from './readPlayerProfile.helper'
 import { writePlayerProfile } from './writePlayerProfile.helper'
+import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
+import { getUpdatedCaptureStatistics } from './getUpdatedCaptureStatistics.helper'
 
 import {
   PLAYER_XP_NO_ERRORS_BONUS,
@@ -25,7 +28,8 @@ export function usePlayerProfile() {
       experience: 0,
       digitalEnergy: 0,
       speciesCodes: {},
-      codeFragments: 0
+      codeFragments: 0,
+      statistics: createEmptyPlayerProfileStatistics()
     })
 
     setProfile(savedProfile)
@@ -34,9 +38,7 @@ export function usePlayerProfile() {
   function saveDigimonCollectionSort(
     digimonCollectionSort: DigimonCollectionSort
   ) {
-    if (!profile) {
-      return
-    }
+    if (!profile) return
 
     const savedProfile = writePlayerProfile({
       ...profile,
@@ -50,7 +52,9 @@ export function usePlayerProfile() {
     speciesId: string,
     digitalEnergyReward: number,
     noErrorsBonus = 0,
-    codeFragmentReward = 0
+    codeFragmentReward = 0,
+    fields: string[] = [],
+    attribute: DigimonAttribute = 'None'
   ): boolean {
     if (
       !profile ||
@@ -76,11 +80,37 @@ export function usePlayerProfile() {
           ...profile.speciesCodes,
           [speciesId]: (profile.speciesCodes[speciesId] ?? 0) + 1
         },
-        codeFragments: profile.codeFragments + codeFragmentReward
+        codeFragments: profile.codeFragments + codeFragmentReward,
+        statistics: getUpdatedCaptureStatistics(
+          profile.statistics,
+          speciesId,
+          fields,
+          attribute
+        )
       })
 
       setProfile(savedProfile)
+      return true
+    } catch {
+      return false
+    }
+  }
 
+  function updateDigitamaStatistic(
+    statistic: 'digitamasFound' | 'digitamasHatched'
+  ): boolean {
+    if (!profile) return false
+
+    try {
+      const savedProfile = writePlayerProfile({
+        ...profile,
+        statistics: {
+          ...profile.statistics,
+          [statistic]: profile.statistics[statistic] + 1
+        }
+      })
+
+      setProfile(savedProfile)
       return true
     } catch {
       return false
@@ -106,15 +136,10 @@ export function usePlayerProfile() {
     const currentCooldown =
       profile.pointOfInterestCooldowns?.[normalizedPointId] ?? 0
 
-    if (currentCooldown > now) {
-      return null
-    }
+    if (currentCooldown > now) return null
 
     const cooldownUntil = now + cooldownDurationMs
-
-    if (!Number.isSafeInteger(cooldownUntil)) {
-      return null
-    }
+    if (!Number.isSafeInteger(cooldownUntil)) return null
 
     try {
       const savedProfile = writePlayerProfile({
@@ -134,12 +159,7 @@ export function usePlayerProfile() {
   }
 
   function addSpeciesCode(speciesId: string, quantity = 1): boolean {
-    if (
-      !profile ||
-      !speciesId.trim() ||
-      !Number.isSafeInteger(quantity) ||
-      quantity <= 0
-    ) {
+    if (!profile || !speciesId.trim() || !Number.isSafeInteger(quantity) || quantity <= 0) {
       return false
     }
 
@@ -153,7 +173,6 @@ export function usePlayerProfile() {
       })
 
       setProfile(savedProfile)
-
       return true
     } catch {
       return false
@@ -164,9 +183,7 @@ export function usePlayerProfile() {
     speciesId: string,
     cost: DigimonTrainingCost
   ): boolean {
-    if (!profile || !speciesId.trim()) {
-      return false
-    }
+    if (!profile || !speciesId.trim()) return false
 
     const speciesCodeCount = profile.speciesCodes[speciesId] ?? 0
 
@@ -188,7 +205,6 @@ export function usePlayerProfile() {
       })
 
       setProfile(savedProfile)
-
       return true
     } catch {
       return false
@@ -202,6 +218,8 @@ export function usePlayerProfile() {
     addCaptureRewards,
     collectPointOfInterestReward,
     addSpeciesCode,
-    spendTrainingResources
+    spendTrainingResources,
+    recordDigitamaFound: () => updateDigitamaStatistic('digitamasFound'),
+    recordDigitamaHatched: () => updateDigitamaStatistic('digitamasHatched')
   }
 }

@@ -1,5 +1,6 @@
 import type { PlayerProfile } from '../../../Types'
 import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
+import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
 import { isPlayerProfile } from './isPlayerProfile.helper'
 
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
@@ -30,6 +31,8 @@ export function readPlayerProfile(): PlayerProfile | null {
       digitalEnergy: parsedProfile.digitalEnergy ?? 0,
       speciesCodes: parsedProfile.speciesCodes ?? {},
       codeFragments: parsedProfile.codeFragments ?? 0,
+      statistics:
+        parsedProfile.statistics ?? createEmptyPlayerProfileStatistics(),
       pointOfInterestCooldowns: parsedProfile.pointOfInterestCooldowns ?? {},
       ...(isDigimonCollectionSort(parsedProfile.digimonCollectionSort)
         ? {
