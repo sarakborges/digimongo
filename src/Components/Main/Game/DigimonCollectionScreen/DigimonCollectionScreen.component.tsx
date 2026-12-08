@@ -2,34 +2,13 @@ import type { FC } from 'react'
 import { FaXmark } from 'react-icons/fa6'
 
 import { Button } from '../../../../DesignSystem/Button'
-import type {
-  CapturedDigimon,
-  DigimonCollectionSort,
-  DigimonSpecies,
-  PlayerDigitama
-} from '../../../../Types'
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigimonCollectionScreen } from '../../../../Helpers/Systems/Collection'
-import { DigitamaCollectionList } from '../DigitamaCollectionList'
-import { DigimonCollectionGrid } from '../DigimonCollectionGrid'
-import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
-import { DigimonCollectionSortMenu } from '../DigimonCollectionSortMenu'
-import { DigimonCollectionSortTrigger } from '../DigimonCollectionSortTrigger'
-import { DigimonCollectionTabs } from '../DigimonCollectionTabs'
+import { DigimonCollectionScreenContent } from '../DigimonCollectionScreenContent'
+import { DigimonCollectionSortLayer } from '../DigimonCollectionSortLayer'
+import type { DigimonCollectionScreenProps } from './DigimonCollectionScreen.type'
 
 import './DigimonCollectionScreen.style.css'
-
-type DigimonCollectionScreenProps = {
-  collection: CapturedDigimon[]
-  digitamas: PlayerDigitama[]
-  speciesById: Record<string, DigimonSpecies>
-  hidden?: boolean
-  sortPreferences?: DigimonCollectionSort
-  onBack: () => void
-  onSelect: (digimon: CapturedDigimon) => void
-  onVisibleDigimonIdsChange: (ids: string[]) => void
-  onSortPreferencesChange: (preferences: DigimonCollectionSort) => void
-}
 
 export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   collection,
@@ -42,24 +21,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   onVisibleDigimonIdsChange,
   onSortPreferencesChange
 }) => {
-  const {
-    searchTerm,
-    setSearchTerm,
-    activeTab,
-    setActiveTab,
-    sortMethod,
-    sortDirection,
-    sortMenuOpen,
-    sortMenuClosing,
-    sortMenuRef,
-    visibleDigimons,
-    sortLabel,
-    sortDirectionLabel,
-    handleSortMethodChange,
-    handleSortMenuAnimationEnd,
-    setSortMenuOpen,
-    setSortMenuClosing
-  } = useDigimonCollectionScreen({
+  const screen = useDigimonCollectionScreen({
     collection,
     speciesById,
     sortPreferences,
@@ -89,58 +51,36 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         <FaXmark aria-hidden="true" />
       </Button>
 
-      <DigimonCollectionTabs
-        activeTab={activeTab}
+      <DigimonCollectionScreenContent
+        activeTab={screen.activeTab}
         collectionCount={collection.length}
         digitamaCount={digitamas.length}
-        onChange={setActiveTab}
+        searchTerm={screen.searchTerm}
+        visibleDigimons={screen.visibleDigimons}
+        digitamas={digitamas}
+        speciesById={speciesById}
+        onTabChange={screen.setActiveTab}
+        onSearchChange={screen.setSearchTerm}
+        onSelect={onSelect}
       />
 
-      {activeTab === 'digimons' && (
-        <DigimonCollectionSearch value={searchTerm} onChange={setSearchTerm} />
-      )}
-
-      <div
-        key={activeTab}
-        className="digimon-collection-screen-results game-screen-tab-panel"
-      >
-        {activeTab === 'digimons' ? (
-          <DigimonCollectionGrid
-            digimons={visibleDigimons}
-            collectionCount={collection.length}
-            speciesById={speciesById}
-            onSelect={onSelect}
-          />
-        ) : (
-          <DigitamaCollectionList digitamas={digitamas} />
-        )}
-      </div>
-
-      {activeTab === 'digimons' && (
-        <div className="digimon-collection-screen-sort" ref={sortMenuRef}>
-          {sortMenuOpen ? (
-            <DigimonCollectionSortMenu
-              sortMethod={sortMethod}
-              sortDirection={sortDirection}
-              sortDirectionLabel={sortDirectionLabel}
-              closing={sortMenuClosing}
-              onSelect={handleSortMethodChange}
-              onClose={() => setSortMenuClosing(true)}
-              onAnimationEnd={handleSortMenuAnimationEnd}
-            />
-          ) : (
-            <DigimonCollectionSortTrigger
-              sortMethod={sortMethod}
-              sortDirection={sortDirection}
-              sortLabel={sortLabel}
-              sortDirectionLabel={sortDirectionLabel}
-              onClick={() => {
-                setSortMenuClosing(false)
-                setSortMenuOpen(true)
-              }}
-            />
-          )}
-        </div>
+      {screen.activeTab === 'digimons' && (
+        <DigimonCollectionSortLayer
+          open={screen.sortMenuOpen}
+          closing={screen.sortMenuClosing}
+          menuRef={screen.sortMenuRef}
+          method={screen.sortMethod}
+          direction={screen.sortDirection}
+          methodLabel={screen.sortLabel}
+          directionLabel={screen.sortDirectionLabel}
+          onMethodChange={screen.handleSortMethodChange}
+          onAnimationEnd={screen.handleSortMenuAnimationEnd}
+          onOpen={() => {
+            screen.setSortMenuClosing(false)
+            screen.setSortMenuOpen(true)
+          }}
+          onClose={() => screen.setSortMenuClosing(true)}
+        />
       )}
     </section>
   )
