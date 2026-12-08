@@ -3,10 +3,11 @@ import { useState } from 'react'
 import { FaXmark } from 'react-icons/fa6'
 import { Button } from '../../../../DesignSystem/Button'
 import { getTexts } from '../../../../Helpers/Language'
+import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import './ResearchScreen.style.css'
 type ResearchTab = 'compose' | 'patterns'
-type ResearchScreenProps = { onBack: () => void }
-export const ResearchScreen: FC<ResearchScreenProps> = ({ onBack }) => {
+type ResearchScreenProps = { showIntroduction: boolean; onDismissIntroduction: () => void; onBack: () => void }
+export const ResearchScreen: FC<ResearchScreenProps> = ({ showIntroduction, onDismissIntroduction, onBack }) => {
  const [activeTab, setActiveTab] = useState<ResearchTab>('compose')
  return <section className="research-screen game-screen-surface" aria-label={getTexts('GAME_RESEARCH_TITLE')}>
   <header><h1>{getTexts('GAME_RESEARCH_TITLE')}</h1><nav className="research-screen-tabs" aria-label={getTexts('GAME_RESEARCH_TABS_LABEL')}>

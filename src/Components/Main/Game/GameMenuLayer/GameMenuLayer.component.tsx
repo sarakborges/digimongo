@@ -25,6 +25,10 @@ type GameMenuLayerProps = {
   onOpenEncyclopedia: () => void
   onOpenResearch: () => void
   onBackToMap: () => void
+  showResearchIntroduction: boolean
+  showQuestsIntroduction: boolean
+  onDismissResearchIntroduction: () => void
+  onDismissQuestsIntroduction: () => void
   onCloseProfile: () => void
   onBackToMenu: () => void
 }
@@ -43,6 +47,10 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   onOpenEncyclopedia,
   onOpenResearch,
   onBackToMap,
+  showResearchIntroduction,
+  showQuestsIntroduction,
+  onDismissResearchIntroduction,
+  onDismissQuestsIntroduction,
   onCloseProfile,
   onBackToMenu
 }) => (
@@ -63,8 +71,8 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
       />
     )}
 
-    {screen === 'research' && <ResearchScreen onBack={onBackToMenu} />}
-    {screen === 'quests' && <QuestsScreen onBack={onBackToMap} />}
+    {screen === 'research' && <ResearchScreen showIntroduction={showResearchIntroduction} onDismissIntroduction={onDismissResearchIntroduction} onBack={onBackToMenu} />}
+    {screen === 'quests' && <QuestsScreen showIntroduction={showQuestsIntroduction} onDismissIntroduction={onDismissQuestsIntroduction} onBack={onBackToMap} />}
     {screen === 'profile' && (
       <PlayerProfileScreen
         name={playerName}

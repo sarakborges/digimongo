@@ -23,11 +23,15 @@ export function getGameMenuLayerProps(
     codeFragments: profile.codeFragments,
     discoveredPatternsCount: profile.discoveredPatterns.length,
     statistics: profile.statistics,
+    showResearchIntroduction: !profile.seenPages.includes('research'),
+    showQuestsIntroduction: !profile.seenPages.includes('quests'),
     onCloseMenu: controller.handleCloseMenu,
     onOpenDigimons: controller.handleOpenCollection,
     onOpenEncyclopedia: controller.handleOpenEncyclopedia,
     onOpenResearch: controller.handleOpenResearch,
     onBackToMap: controller.handleReturnToMap,
+    onDismissResearchIntroduction: () => controller.markPageSeen('research'),
+    onDismissQuestsIntroduction: () => controller.markPageSeen('quests'),
     onCloseProfile: controller.handleCloseProfile,
     onBackToMenu: controller.handleBackToMenu
   }
