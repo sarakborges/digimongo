@@ -1,0 +1,41 @@
+.capture-screen-result {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.capture-screen-result-failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: color-mix(in srgb, var(--palette-navy) 82%, transparent);
+  opacity: 0;
+  backdrop-filter: blur(12px);
+}
+
+.capture-screen-failure-message {
+  display: grid;
+  gap: 10px;
+  opacity: 0;
+}
+
+.capture-screen-failure-message h2 {
+  margin: 0;
+  color: var(--palette-white);
+  font-size: 30px;
+  font-weight: 850;
+  line-height: 1.15;
+}
+
+.capture-screen-failure-message p {
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 78%, transparent);
+  font-size: 13px;
+  line-height: 1.4;
+}
