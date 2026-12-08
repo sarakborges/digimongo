@@ -41,3 +41,5 @@ export function DigimonCollectionSearch({
     </div>
   )
 }
+
+import './DigimonCollectionSearch.style.css'
