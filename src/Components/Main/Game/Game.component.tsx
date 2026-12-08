@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 
-import type { DigimonEncounter, PointOfInterest } from '../../../Types'
+import type { DigimonEncounter } from '../../../Types'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
-import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
 import { getTexts } from '../../../Helpers/Language'
 import { usePlayerCollection } from '../../../Helpers/Systems/Collection'
 import { usePlayerProfile } from '../../../Helpers/Systems/Profile'
@@ -13,6 +12,7 @@ import { useGameWorld } from '../../../Helpers/Systems/World'
 import { useGameCaptureFlow } from '../../../Helpers/Systems/Capture'
 import { useGameNavigation } from '../../../Helpers/Systems/Navigation'
 import { useGameCollection } from '../../../Helpers/Systems/Collection'
+import { useGameWorldInteractions } from '../../../Helpers/Systems/World'
 
 import { Onboarding } from '../Onboarding'
 import { GameWorldOverlay } from './GameWorldOverlay'
@@ -29,13 +29,6 @@ export function Game() {
   const [gameStageScale, setGameStageScale] = useState(() =>
     Math.min(window.innerWidth / 360, window.innerHeight / 640)
   )
-  const [selectedEncounter, setSelectedEncounter] =
-    useState<DigimonEncounter | null>(null)
-  const [selectedPointOfInterest, setSelectedPointOfInterest] =
-    useState<PointOfInterest | null>(null)
-  const [selectedDungeon, setSelectedDungeon] =
-    useState<PointOfInterest | null>(null)
-
   const {
     activeGameScreen,
     screenTransitionKey,
@@ -117,45 +110,23 @@ export function Game() {
     dismissLevelUp
   } = useGameNotifications({ profile, digitamas })
 
-  const handlePointOfInterestSelect = useCallback(
-    (point: PointOfInterest) => {
-      const cooldownUntil =
-        profile?.pointOfInterestCooldowns?.[point.id] ?? undefined
-
-      setSelectedPointOfInterest({
-        ...point,
-        ...(cooldownUntil ? { cooldownUntil } : {})
-      })
-      triggerTransition()
-    },
-    [profile?.pointOfInterestCooldowns, triggerTransition]
-  )
-
-  const handleClosePointOfInterest = useCallback(() => {
-    setSelectedPointOfInterest(null)
-    triggerTransition()
-  }, [triggerTransition])
-
-  const handleDungeonSelect = useCallback((dungeon: PointOfInterest) => {
-    setSelectedDungeon(dungeon)
-    triggerTransition()
-  }, [triggerTransition])
-
-  const handleCloseDungeon = useCallback(() => {
-    setSelectedDungeon(null)
-    triggerTransition()
-  }, [triggerTransition])
-
-  const handleEncounterSelect = useCallback(
-    (encounter: DigimonEncounter) => {
-      setSelectedEncounter(encounter)
-      triggerTransition()
-    },
-    [triggerTransition]
-  )
-  const handleClearEncounter = useCallback(() => {
-    setSelectedEncounter(null)
-  }, [])
+  const {
+    selectedEncounter,
+    selectedPointOfInterest,
+    selectedDungeon,
+    handlePointOfInterestSelect,
+    handleClosePointOfInterest,
+    handleDungeonSelect,
+    handleCloseDungeon,
+    handleEncounterSelect,
+    handleClearEncounter,
+    handleCollectPointOfInterestReward
+  } = useGameWorldInteractions({
+    profile,
+    cooldownDurationMs: 5 * 60 * 1000,
+    collectPointOfInterestReward,
+    onTransition: triggerTransition
+  })
 
   const {
     mapContainerRef,
@@ -172,27 +143,6 @@ export function Game() {
     onPointOfInterestSelect: handlePointOfInterestSelect,
     onDungeonSelect: handleDungeonSelect
   })
-
-  const handleCollectPointOfInterestReward = useCallback(() => {
-    if (!selectedPointOfInterest) {
-      return
-    }
-
-    const cooldownUntil = collectPointOfInterestReward(
-      selectedPointOfInterest.id,
-      POINT_OF_INTEREST_COOLDOWN_MS
-    )
-
-    if (!cooldownUntil) {
-      return
-    }
-
-    setSelectedPointOfInterest((current) =>
-      current?.id === selectedPointOfInterest.id
-        ? { ...current, cooldownUntil }
-        : current
-    )
-  }, [collectPointOfInterestReward, selectedPointOfInterest])
 
   const handleOpenCapturedDigimonFromMap = handleOpenFromMap
   const handleReturnToMap = useCallback(
