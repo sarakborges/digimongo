@@ -38,10 +38,6 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     profile.speciesCodes,
     'Species Codes'
   )
-  const normalizedInventory = normalizeCountRecord(
-    profile.inventory,
-    'Inventory'
-  )
   const normalizedPointOfInterestCooldowns = Object.fromEntries(
     Object.entries(profile.pointOfInterestCooldowns ?? {}).map(
       ([pointId, timestamp]) => {
@@ -68,7 +64,6 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     ...profile,
     name: normalizedName,
     speciesCodes: normalizedSpeciesCodes,
-    inventory: normalizedInventory,
     pointOfInterestCooldowns: normalizedPointOfInterestCooldowns
   }
 

@@ -29,7 +29,6 @@ export function readPlayerProfile(): PlayerProfile | null {
       experience: parsedProfile.experience ?? 0,
       digitalEnergy: parsedProfile.digitalEnergy ?? 0,
       speciesCodes: parsedProfile.speciesCodes ?? {},
-      inventory: parsedProfile.inventory ?? {},
       pointOfInterestCooldowns: parsedProfile.pointOfInterestCooldowns ?? {},
       ...(isDigimonCollectionSort(parsedProfile.digimonCollectionSort)
         ? {

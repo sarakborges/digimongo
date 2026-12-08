@@ -2,12 +2,12 @@ import type { PlayerProfile } from '../../../Types'
 
 type StoredPlayerProfile = Omit<
   PlayerProfile,
-  'experience' | 'digitalEnergy' | 'speciesCodes' | 'inventory'
+  'experience' | 'digitalEnergy' | 'speciesCodes'
 > &
   Partial<
     Pick<
       PlayerProfile,
-      'experience' | 'digitalEnergy' | 'speciesCodes' | 'inventory'
+      'experience' | 'digitalEnergy' | 'speciesCodes'
     >
   >
 
@@ -72,14 +72,6 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
     'speciesCodes' in value &&
     value.speciesCodes !== undefined &&
     !isCountRecord(value.speciesCodes)
-  ) {
-    return false
-  }
-
-  if (
-    'inventory' in value &&
-    value.inventory !== undefined &&
-    !isCountRecord(value.inventory)
   ) {
     return false
   }
