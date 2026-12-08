@@ -58,7 +58,7 @@ export function GameSceneScreenLayers({
         playerName={profile.name}
         experience={profile.experience}
         digitalEnergy={profile.digitalEnergy}
-        digimonCount={collection.length}
+        statistics={profile.statistics}
         onCloseMenu={handleCloseMenu}
         onOpenDigimons={handleOpenCollection}
         onOpenEncyclopedia={handleOpenEncyclopedia}

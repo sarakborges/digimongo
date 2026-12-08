@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 
-import type { DigimonSpecies } from '../../../../Types'
+import type { DigimonSpecies, PlayerProfileStatistics } from '../../../../Types'
 import { DigitalEncyclopediaScreen } from '../DigitalEncyclopediaScreen'
 import { MainMenuScreen } from '../MainMenuScreen'
 import { PlayerProfileScreen } from '../PlayerProfileScreen'
@@ -15,7 +15,7 @@ type GameMenuLayerProps = {
   playerName: string
   experience: number
   digitalEnergy: number
-  digimonCount: number
+  statistics: PlayerProfileStatistics
   onCloseMenu: () => void
   onOpenDigimons: () => void
   onOpenEncyclopedia: () => void
@@ -29,7 +29,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   playerName,
   experience,
   digitalEnergy,
-  digimonCount,
+  statistics,
   onCloseMenu,
   onOpenDigimons,
   onOpenEncyclopedia,
@@ -57,7 +57,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
         name={playerName}
         experience={experience}
         digitalEnergy={digitalEnergy}
-        digimonCount={digimonCount}
+        statistics={statistics}
         onClose={onCloseProfile}
       />
     )}

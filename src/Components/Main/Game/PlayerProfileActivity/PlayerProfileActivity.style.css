@@ -1,0 +1,94 @@
+.player-profile-activity {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  padding: 0 18px 20px;
+}
+
+.player-profile-activity-level {
+  display: grid;
+  gap: 7px;
+  width: 360px;
+  margin-top: -10px;
+  margin-left: -18px;
+  color: var(--palette-white);
+}
+
+.player-profile-activity-level-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 0 18px;
+}
+
+.player-profile-activity-level-heading strong {
+  color: var(--palette-blue);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.player-profile-activity-level-heading span {
+  color: color-mix(in srgb, var(--palette-white) 75%, transparent);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.player-profile-activity-experience {
+  height: 6px;
+  margin: 0 18px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--palette-blue) 30%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
+}
+
+.player-profile-activity-experience span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--palette-blue);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--palette-blue) 50%, transparent);
+  transform-origin: left center;
+  transition: transform 280ms ease;
+}
+
+.player-profile-activity-experience-value {
+  padding: 0 18px;
+  color: color-mix(in srgb, var(--palette-white) 66%, transparent);
+  font-size: 9px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.player-profile-activity-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 0 14px;
+}
+
+.player-profile-activity-heading span {
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--palette-white) 20%, transparent);
+}
+
+.player-profile-activity-heading h2 {
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 52%, transparent);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.18em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-profile-activity-experience span {
+    transition-duration: 160ms;
+  }
+}
