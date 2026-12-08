@@ -8,12 +8,6 @@ import { getTexts } from '../../../../Helpers/Language'
 import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
 
 import './DigitalEncyclopediaScreen.style.css'
-import './DigitalEncyclopediaScreenAttacks.style.css'
-import './DigitalEncyclopediaScreenDetail.style.css'
-import './DigitalEncyclopediaScreenDetailData.style.css'
-import './DigitalEncyclopediaScreenDetailHeader.style.css'
-import './DigitalEncyclopediaScreenEntry.style.css'
-import './DigitalEncyclopediaScreenList.style.css'
 
 type DigitalEncyclopediaScreenProps = {
   speciesById: Record<string, DigimonSpecies>
