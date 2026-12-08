@@ -1,0 +1,52 @@
+.player-profile-screen-hero {
+  display: grid;
+  flex: 0 0 250px;
+  place-items: center;
+  min-height: 220px;
+  padding: 12px 18px 24px;
+}
+
+.player-profile-screen-identity {
+  display: grid;
+  justify-items: center;
+  gap: 15px;
+  width: 100%;
+  color: var(--palette-white);
+}
+
+.player-profile-screen-token {
+  width: 112px;
+  height: 112px;
+}
+
+.player-profile-screen-avatar {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  min-height: 112px;
+  height: 112px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--palette-white);
+  background: var(--palette-blue);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--palette-blue) 24%, transparent);
+  cursor: default;
+}
+
+.player-profile-screen-avatar svg {
+  width: 42px;
+  height: 42px;
+}
+
+.player-profile-screen-identity h1 {
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--palette-white);
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}

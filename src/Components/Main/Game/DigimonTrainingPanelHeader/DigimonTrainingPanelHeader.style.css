@@ -1,0 +1,37 @@
+.digimon-training-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.digimon-training-panel-cp {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.digimon-training-panel-cp > span {
+  color: color-mix(in srgb, var(--palette-white) 72%, transparent);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.digimon-training-panel-cp > strong {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--palette-white);
+  font-size: 13px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.digimon-training-panel-cp > strong svg {
+  flex: 0 0 auto;
+  width: 11px;
+  height: 11px;
+  color: var(--palette-white);
+}

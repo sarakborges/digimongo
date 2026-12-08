@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import './Modal.motion.css'
 import './Modal.style.css'
 
 type ModalProps = {

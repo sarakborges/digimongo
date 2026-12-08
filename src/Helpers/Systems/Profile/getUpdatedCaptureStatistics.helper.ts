@@ -1,7 +1,4 @@
-import type {
-  DigimonAttribute,
-  PlayerProfileStatistics
-} from '../../../Types'
+import type { DigimonAttribute, PlayerProfileStatistics } from '../../../Types'
 
 export function getUpdatedCaptureStatistics(
   statistics: PlayerProfileStatistics,
@@ -15,7 +12,9 @@ export function getUpdatedCaptureStatistics(
     ...statistics,
     totalDigimonsCaught: statistics.totalDigimonsCaught + 1,
     speciesCaught: [...new Set([...statistics.speciesCaught, speciesId])],
-    fieldsCaught: [...new Set([...statistics.fieldsCaught, ...normalizedFields])],
+    fieldsCaught: [
+      ...new Set([...statistics.fieldsCaught, ...normalizedFields])
+    ],
     attributesCaught:
       attribute === 'None'
         ? statistics.attributesCaught

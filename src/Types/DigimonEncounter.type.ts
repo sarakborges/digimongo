@@ -31,12 +31,7 @@ export type DigimonCaptureSettings = {
 }
 
 export type DigimonStage =
-  | 'Fresh'
-  | 'In-Training'
-  | 'Rookie'
-  | 'Champion'
-  | 'Ultimate'
-  | 'Mega'
+  'Fresh' | 'In-Training' | 'Rookie' | 'Champion' | 'Ultimate' | 'Mega'
 
 export type DigimonBaseStats = {
   attack: number

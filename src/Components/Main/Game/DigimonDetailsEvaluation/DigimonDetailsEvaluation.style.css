@@ -1,0 +1,50 @@
+.digimon-details-screen-ivs,
+.digimon-details-screen-attacks {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.digimon-details-screen-ivs > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.digimon-details-screen-card-title {
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 94%, transparent);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+}
+
+.digimon-details-screen-appraisal {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+}
+
+.digimon-details-screen-appraisal svg {
+  width: 13px;
+  height: 13px;
+}
+
+.digimon-details-screen-appraisal-star-active {
+  color: var(--palette-white);
+  filter: drop-shadow(
+    0 0 4px color-mix(in srgb, var(--palette-white) 42%, transparent)
+  );
+}
+
+.digimon-details-screen-appraisal-star-inactive {
+  color: color-mix(in srgb, var(--palette-white) 28%, transparent);
+  filter: none;
+}

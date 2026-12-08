@@ -1,66 +1,67 @@
-import { type FC, useEffect, useState } from 'react'
+import type { FC } from 'react'
 
 import { FaXmark } from 'react-icons/fa6'
 
-import type { PointOfInterest } from '../../../../Types'
-import { formatCooldownRemaining } from '../../../../Helpers/Systems/World/formatCooldownRemaining.helper'
-import { getTexts } from '../../../../Helpers/Language'
 import { Button } from '../../../../DesignSystem/Button'
+import { getTexts } from '../../../../Helpers/Language'
+import { usePointOfInterestScreen } from '../../../../Helpers/Systems/PointOfInterest'
+import type { PointOfInterest } from '../../../../Types'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
-import { PointOfInterestHeader } from '../PointOfInterestHeader'
 
 import './PointOfInterestScreen.style.css'
 
 type PointOfInterestScreenProps = {
   point: PointOfInterest
   showIntroduction: boolean
-  onCollectReward: () => void
   onDismissIntroduction: () => void
+  onCollectReward: () => void
   onClose: () => void
 }
 
 export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   point,
   showIntroduction,
-  onCollectReward,
   onDismissIntroduction,
+  onCollectReward,
   onClose
 }) => {
-  const [now, setNow] = useState(() => Date.now())
-  const cooldownRemainingMs = Math.max((point.cooldownUntil ?? 0) - now, 0)
-  const isCoolingDown = cooldownRemainingMs > 0
-
-  useEffect(() => {
-    if (!isCoolingDown) return
-
-    const interval = window.setInterval(() => setNow(Date.now()), 1000)
-    return () => window.clearInterval(interval)
-  }, [isCoolingDown])
-
-  const isAvailable = point.available && !isCoolingDown
-  const remainingTime = formatCooldownRemaining(cooldownRemainingMs)
-  const handleCollectReward = () => {
-    setNow(Date.now())
-    onCollectReward()
-  }
+  const screen = usePointOfInterestScreen({ point, onCollectReward })
 
   return (
     <section
       className="point-of-interest-screen game-screen-surface"
-      aria-label={getTexts('GAME_POI_SCREEN_LABEL', { '{{NAME}}': point.name })}
+      aria-label={getTexts('GAME_POI_SCREEN_LABEL', {
+        '{{NAME}}': point.name
+      })}
     >
-      <PointOfInterestHeader point={point} />
+      {point.imageUrl && !screen.imageFailed && (
+        <img
+          className="point-of-interest-screen-image"
+          src={point.imageUrl}
+          alt={point.name}
+          loading="lazy"
+          onError={screen.handleImageError}
+        />
+      )}
+      <header className="point-of-interest-screen-header">
+        <p className="point-of-interest-screen-eyebrow">
+          {getTexts('GAME_POI_CATEGORY_LABEL')}
+        </p>
+        <h1 className="point-of-interest-screen-title">{point.name}</h1>
+      </header>
       <div className="point-of-interest-screen-reward">
         <Button
           type="button"
           className="point-of-interest-screen-collect-button"
-          disabled={!isAvailable}
-          onClick={handleCollectReward}
+          disabled={!screen.isAvailable}
+          onClick={screen.handleCollectReward}
         >
-          {isAvailable
+          {screen.isAvailable
             ? getTexts('GAME_POI_COLLECT_REWARD')
-            : cooldownRemainingMs > 0
-              ? getTexts('GAME_POI_COOLDOWN_REMAINING', { '{{TIME}}': remainingTime })
+            : screen.cooldownRemainingMs > 0
+              ? getTexts('GAME_POI_COOLDOWN_REMAINING', {
+                  '{{TIME}}': screen.remainingTime
+                })
               : getTexts('GAME_POI_STATUS_UNAVAILABLE')}
         </Button>
       </div>

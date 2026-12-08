@@ -173,7 +173,6 @@ export const GAME_ENCYCLOPEDIA_CAPTURE_FREQUENCY_LABEL = 'MOVEMENT FREQUENCY'
 export const GAME_ENCYCLOPEDIA_CAPTURE_PAUSE_LABEL = 'MOVEMENT PAUSE DURATION'
 export const GAME_ENCYCLOPEDIA_REFERENCE_LABEL = 'REFERENCE'
 
-
 // Capture rewards
 export const GAME_CAPTURE_REWARDS_CATEGORY_EXP = 'EXP'
 export const GAME_CAPTURE_REWARDS_CATEGORY_CODE = 'CODE'
@@ -209,10 +208,11 @@ export const GAME_QUESTS_TITLE = 'QUESTS'
 export const GAME_OPEN_QUESTS = 'Open quests'
 export const GAME_WORK_IN_PROGRESS = 'WORK IN PROGRESS'
 
-export const GAME_OPEN_QUESTS = 'Open quests'
 export const GAME_PLAYER_PROFILE_DIGIMONS_COMPOSED = 'DIGIMONS COMPOSED'
 
 export const GAME_RESEARCH_INTRODUCTION_TITLE = 'RESEARCH'
-export const GAME_RESEARCH_INTRODUCTION_DESCRIPTION = 'Research is where you will compose Digimon and review Patterns you have discovered. Both sections are still in development.'
+export const GAME_RESEARCH_INTRODUCTION_DESCRIPTION =
+  'Research is where you will compose Digimon and review Patterns you have discovered. Both sections are still in development.'
 export const GAME_QUESTS_INTRODUCTION_TITLE = 'QUESTS'
-export const GAME_QUESTS_INTRODUCTION_DESCRIPTION = 'Quests will provide objectives and activities to complete across the Digital World. This feature is still in development.'
+export const GAME_QUESTS_INTRODUCTION_DESCRIPTION =
+  'Quests will provide objectives and activities to complete across the Digital World. This feature is still in development.'

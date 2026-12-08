@@ -1,0 +1,82 @@
+.digital-encyclopedia-screen-facts,
+.digital-encyclopedia-screen-capture {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.digital-encyclopedia-screen-facts > div,
+.digital-encyclopedia-screen-capture > div {
+  display: grid;
+  gap: 4px;
+}
+
+.digital-encyclopedia-screen-facts span,
+.digital-encyclopedia-screen-capture span,
+.digital-encyclopedia-screen-stats span {
+  color: color-mix(in srgb, var(--palette-white) 55%, transparent);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.digital-encyclopedia-screen-facts strong,
+.digital-encyclopedia-screen-capture strong {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.digital-encyclopedia-screen-fields {
+  margin-top: 16px;
+}
+
+.digital-encyclopedia-screen-fields h2 {
+  margin-bottom: 8px;
+}
+
+.digital-encyclopedia-screen-fields p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.digital-encyclopedia-screen-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.digital-encyclopedia-screen-tags span {
+  padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--palette-blue) 40%, transparent);
+  border-radius: 2px;
+  color: var(--palette-white);
+  font-size: 10px;
+}
+
+.digital-encyclopedia-screen-description {
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 82%, transparent);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.digital-encyclopedia-screen-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.digital-encyclopedia-screen-stats > div {
+  display: grid;
+  gap: 5px;
+  padding: 9px 6px;
+  background: color-mix(in srgb, var(--palette-blue) 9%, transparent);
+  text-align: center;
+}
+
+.digital-encyclopedia-screen-stats strong {
+  font-size: 17px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}

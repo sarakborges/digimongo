@@ -1,12 +1,13 @@
 import type { FC } from 'react'
 
+import { Button } from '../../../../DesignSystem/Button'
+import { DigimonArtwork } from '../DigimonArtwork'
+import { MainMenuScreenOption } from '../MainMenuScreenOption'
 import { FaBookOpen, FaFlask, FaXmark } from 'react-icons/fa6'
 
 import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
+
 import { getTexts } from '../../../../Helpers/Language'
-import { Button } from '../../../../DesignSystem/Button'
-import { DigimonArtwork } from '../DigimonArtwork'
-import { MainMenuOption } from '../MainMenuOption'
 
 import './MainMenuScreen.style.css'
 
@@ -22,46 +23,53 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onOpenDigimons,
   onOpenEncyclopedia,
   onOpenResearch
-}) => (
-  <section
-    className="main-menu-screen game-screen-surface"
-    aria-label={getTexts('GAME_PLAYER_OPTIONS')}
-  >
-    <Button
-      type="button"
-      className="game-control-button game-back-button"
-      aria-label={getTexts('GAME_CLOSE_MENU_RETURN_TO_MAP')}
-      title={getTexts('GAME_CLOSE_MENU')}
-      onClick={onClose}
-    >
-      <FaXmark aria-hidden="true" />
-    </Button>
+}) => {
+  const options = [
+    {
+      title: getTexts('GAME_MENU_DIGIMONS_TITLE'),
+      description: getTexts('GAME_MENU_DIGIMONS_DESCRIPTION'),
+      icon: (
+        <DigimonArtwork
+          src={DIGIMON_FALLBACK_ARTWORK}
+          alt=""
+          draggable={false}
+        />
+      ),
+      onClick: onOpenDigimons
+    },
+    {
+      title: getTexts('GAME_MENU_ENCYCLOPEDIA_TITLE'),
+      description: getTexts('GAME_MENU_ENCYCLOPEDIA_DESCRIPTION'),
+      icon: <FaBookOpen aria-hidden="true" />,
+      onClick: onOpenEncyclopedia
+    },
+    {
+      title: getTexts('GAME_MENU_RESEARCH_TITLE'),
+      description: getTexts('GAME_MENU_RESEARCH_DESCRIPTION'),
+      icon: <FaFlask aria-hidden="true" />,
+      onClick: onOpenResearch
+    }
+  ]
 
-    <div className="main-menu-screen-options">
-      <MainMenuOption
-        icon={
-          <DigimonArtwork
-            src={DIGIMON_FALLBACK_ARTWORK}
-            alt=""
-            draggable={false}
-          />
-        }
-        title={getTexts('GAME_MENU_DIGIMONS_TITLE')}
-        description={getTexts('GAME_MENU_DIGIMONS_DESCRIPTION')}
-        onClick={onOpenDigimons}
-      />
-      <MainMenuOption
-        icon={<FaBookOpen aria-hidden="true" />}
-        title={getTexts('GAME_MENU_ENCYCLOPEDIA_TITLE')}
-        description={getTexts('GAME_MENU_ENCYCLOPEDIA_DESCRIPTION')}
-        onClick={onOpenEncyclopedia}
-      />
-      <MainMenuOption
-        icon={<FaFlask aria-hidden="true" />}
-        title={getTexts('GAME_MENU_RESEARCH_TITLE')}
-        description={getTexts('GAME_MENU_RESEARCH_DESCRIPTION')}
-        onClick={onOpenResearch}
-      />
-    </div>
-  </section>
-)
+  return (
+    <section
+      className="main-menu-screen game-screen-surface"
+      aria-label={getTexts('GAME_PLAYER_OPTIONS')}
+    >
+      <Button
+        type="button"
+        className="game-control-button game-back-button"
+        aria-label={getTexts('GAME_CLOSE_MENU_RETURN_TO_MAP')}
+        title={getTexts('GAME_CLOSE_MENU')}
+        onClick={onClose}
+      >
+        <FaXmark aria-hidden="true" />
+      </Button>
+      <div className="main-menu-screen-options">
+        {options.map((option) => (
+          <MainMenuScreenOption key={option.title} {...option} />
+        ))}
+      </div>
+    </section>
+  )
+}

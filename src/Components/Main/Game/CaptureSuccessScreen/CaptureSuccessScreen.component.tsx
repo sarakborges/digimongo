@@ -2,8 +2,9 @@ import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
-import { getTexts } from '../../../../Helpers/Language'
 import { CaptureRewardsList } from '../CaptureRewardsList'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './CaptureSuccessScreen.style.css'
 
@@ -33,9 +34,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
       >
         {getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
       </p>
-
-      <CaptureRewardsList rewards={rewards} species={species} />
-
+      <CaptureRewardsList species={species} rewards={rewards} />
       <div className="capture-success-screen-actions">
         <Button
           autoFocus

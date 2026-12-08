@@ -1,1 +1,32 @@
-.quests-screen{position:absolute;inset:0;z-index:1000;display:flex;flex-direction:column;gap:28px;padding:44px 22px 80px;overflow:hidden;color:var(--palette-white);pointer-events:auto;animation:main-menu-screen-enter 240ms ease-out both}.quests-screen h1{margin:0;font-size:18px;letter-spacing:.14em}.quests-screen-content{display:grid;flex:1;place-items:center}.quests-screen-content p{color:color-mix(in srgb,var(--palette-white) 58%,transparent);font-size:11px;font-weight:800;letter-spacing:.16em}
+.quests-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 44px 22px 80px;
+  overflow: hidden;
+  color: var(--palette-white);
+  pointer-events: auto;
+  animation: main-menu-screen-enter 240ms ease-out both;
+}
+
+.quests-screen h1 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.14em;
+}
+
+.quests-screen-content {
+  display: grid;
+  flex: 1;
+  place-items: center;
+}
+
+.quests-screen-content p {
+  color: color-mix(in srgb, var(--palette-white) 58%, transparent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}

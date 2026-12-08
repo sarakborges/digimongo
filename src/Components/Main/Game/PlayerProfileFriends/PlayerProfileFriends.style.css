@@ -1,0 +1,16 @@
+.player-profile-screen-friends {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  padding: 20px 20px 88px;
+  color: color-mix(in srgb, var(--palette-white) 70%, transparent);
+  text-align: center;
+}
+
+.player-profile-screen-friends p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}

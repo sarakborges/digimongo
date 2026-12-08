@@ -266,13 +266,11 @@ Componentes de interface não devem conter fórmulas, tabelas de CPM, tabelas de
 
 **Estado atual:** level inicial e IVs aleatórios são gerados uma vez ao criar cada token no mapa; o CP é calculado a partir dos atributos-base, IVs e CPM do level sempre que é exibido. A captura persiste level e IVs na coleção e concede 100 Digital Energy, 1 Species Code e 100 XP ao perfil do jogador. O perfil exibe nível e progresso de XP no mapa. Power Up consome os dois recursos e aumenta 0,5 nível até o máximo 50. HP exibido e Hyper Training continuam fora desta implementação.
 
-
 ## 8.1 Code Fragments por espécie
 
 Cada definição de espécie contém `codeFragmentDrop: { min, max }`. Os limites são inteiros inclusivos, configurados por espécie. O resultado é sorteado apenas no momento da captura bem-sucedida e somado ao saldo global `codeFragments` no perfil local.
 
 Perfis antigos são migrados durante a leitura, usando saldo inicial zero quando `codeFragments` ainda não existe. A tela de recompensa exibe o valor sorteado na categoria CODE.
-
 
 ## Estatísticas de coleção no perfil
 
@@ -280,9 +278,7 @@ As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não 
 
 A migração de perfis antigos inicializa os contadores em zero e os conjuntos como arrays vazios. Cada captura acrescenta uma unidade ao total, registra a espécie e incorpora Fields e Attributes ainda não contabilizados. Digitamas encontrados e chocados atualizam seus contadores nos respectivos eventos.
 
-
 O saldo atual de Code Fragments também fica visível no perfil do jogador, separado das estatísticas acumuladas de captura.
-
 
 ## 8. Patterns descobertos
 

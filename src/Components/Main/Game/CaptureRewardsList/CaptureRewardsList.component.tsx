@@ -1,6 +1,7 @@
 import type { FC } from 'react'
 
 import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
+
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 import { getCaptureRewardCategories } from '../../../../Helpers/Systems/Capture/getCaptureRewardCategories.helper'
 

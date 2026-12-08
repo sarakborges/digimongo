@@ -1,9 +1,9 @@
-import type { GameSceneController } from '../GameScene/GameScene.type'
-import { getGameCollectionLayerProps } from './getGameCollectionLayerProps.helper'
-import { getGameMenuLayerProps } from './getGameMenuLayerProps.helper'
 import { GameCollectionLayer } from '../GameCollectionLayer'
 import { GameMenuLayer } from '../GameMenuLayer'
+import type { GameSceneController } from '../GameScene/GameScene.type'
 import { GameTransitionLayer } from '../GameTransitionLayer'
+import { getGameCollectionLayerProps } from './getGameCollectionLayerProps.helper'
+import { getGameMenuLayerProps } from './getGameMenuLayerProps.helper'
 
 import './GameSceneScreenLayers.style.css'
 
@@ -14,17 +14,26 @@ type GameSceneScreenLayersProps = {
 export function GameSceneScreenLayers({
   controller
 }: GameSceneScreenLayersProps) {
+  const {
+    captureFlashVisible,
+    handleCaptureFlashEnd,
+    screenTransitionKey,
+    completeTransition,
+    levelUpLevel,
+    dismissLevelUp
+  } = controller
+
   return (
     <>
       <GameMenuLayer {...getGameMenuLayerProps(controller)} />
       <GameCollectionLayer {...getGameCollectionLayerProps(controller)} />
       <GameTransitionLayer
-        captureFlashVisible={controller.captureFlashVisible}
-        screenTransitionKey={controller.screenTransitionKey}
-        levelUpLevel={controller.levelUpLevel}
-        onCaptureFlashEnd={controller.handleCaptureFlashEnd}
-        onTransitionEnd={controller.completeTransition}
-        onCloseLevelUp={controller.dismissLevelUp}
+        captureFlashVisible={captureFlashVisible}
+        screenTransitionKey={screenTransitionKey}
+        levelUpLevel={levelUpLevel}
+        onCaptureFlashEnd={handleCaptureFlashEnd}
+        onTransitionEnd={completeTransition}
+        onCloseLevelUp={dismissLevelUp}
       />
     </>
   )

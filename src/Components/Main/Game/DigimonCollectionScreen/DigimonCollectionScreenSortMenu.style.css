@@ -1,0 +1,12 @@
+.digimon-collection-screen-sort-menu-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 300px;
+  margin-left: auto;
+}
+.digimon-collection-screen-sort-menu-closing {
+  pointer-events: none;
+  animation: digimon-collection-sort-exit 240ms ease-in both;
+}

@@ -18,14 +18,23 @@
   flex-direction: column;
   align-items: stretch;
   width: min(100%, 300px);
-  margin-right: auto;
+  margin-left: auto;
 }
 
 @keyframes main-menu-screen-enter {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .main-menu-screen { animation-duration: 160ms; }
+  .main-menu-screen,
+  .main-menu-screen-option {
+    animation-duration: 160ms;
+    transition-duration: 160ms;
+  }
 }

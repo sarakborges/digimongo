@@ -1,21 +1,23 @@
 import type { ComponentProps } from 'react'
 
-import type { GameSceneController } from '../GameScene/GameScene.type'
-import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
 import { GameMenuLayer } from '../GameMenuLayer'
+import type { GameSceneController } from '../GameScene/GameScene.type'
+
+import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
 
 export function getGameMenuLayerProps(
   controller: GameSceneController
 ): ComponentProps<typeof GameMenuLayer> {
   const { profile, activeGameScreen } = controller
+  const isMenuScreen =
+    activeGameScreen === 'menu' ||
+    activeGameScreen === 'profile' ||
+    activeGameScreen === 'encyclopedia' ||
+    activeGameScreen === 'research' ||
+    activeGameScreen === 'quests'
 
   return {
-    screen:
-      activeGameScreen === 'menu' ||
-      activeGameScreen === 'profile' ||
-      activeGameScreen === 'encyclopedia' || activeGameScreen === 'research' || activeGameScreen === 'quests'
-        ? activeGameScreen
-        : null,
+    screen: isMenuScreen ? activeGameScreen : null,
     speciesById: DIGIMON_SPECIES,
     playerName: profile.name,
     experience: profile.experience,

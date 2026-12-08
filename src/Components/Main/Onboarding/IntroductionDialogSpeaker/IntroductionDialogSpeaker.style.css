@@ -1,0 +1,38 @@
+.introduction-dialog-speaker {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.introduction-dialog-avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--palette-cyan) 68%, transparent);
+  border-radius: 50%;
+  color: var(--palette-white);
+  background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+}
+
+.introduction-dialog-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.introduction-dialog-avatar svg {
+  width: 24px;
+  height: 24px;
+}
+
+.introduction-dialog-speaker-name {
+  color: var(--palette-cyan);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.2em;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--palette-cyan) 28%, transparent);
+}

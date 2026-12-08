@@ -1,9 +1,10 @@
 import type {
   SpawnAreaFeatureCollection,
-  SpawnAreaGeometry,
   SpawnContext,
   SpawnPool
 } from '../../Types'
+import { geometryContainsPoint } from './Geometry/geometryContainsPoint.helper'
+import { getGeometryBoundsArea } from './Geometry/getGeometryBoundsArea.helper'
 import { getNestMigrationWindow } from './getNestMigrationWindow.helper'
 import { resolveNestSpecies } from './resolveNestSpecies.helper'
 
@@ -17,113 +18,6 @@ type GetNestContextOptions = {
   nestPools: readonly SpawnPool[]
   coordinates: Coordinates
   currentTime: number
-}
-
-type Position = readonly number[]
-type Ring = readonly Position[]
-type Polygon = readonly Ring[]
-
-function getPolygons(geometry: SpawnAreaGeometry): readonly Polygon[] {
-  if (geometry.type === 'Polygon') {
-    return [geometry.coordinates]
-  }
-
-  return geometry.coordinates
-}
-
-function isPointInRing(
-  longitude: number,
-  latitude: number,
-  ring: Ring
-): boolean {
-  let inside = false
-
-  for (let index = 0; index < ring.length; index += 1) {
-    const previousIndex = index === 0 ? ring.length - 1 : index - 1
-    const currentPoint = ring[index]
-    const previousPoint = ring[previousIndex]
-
-    if (!currentPoint || !previousPoint) {
-      continue
-    }
-
-    const [currentLongitude, currentLatitude] = currentPoint
-    const [previousLongitude, previousLatitude] = previousPoint
-
-    if (
-      currentLongitude === undefined ||
-      currentLatitude === undefined ||
-      previousLongitude === undefined ||
-      previousLatitude === undefined
-    ) {
-      continue
-    }
-
-    const crossesLatitude =
-      currentLatitude > latitude !== previousLatitude > latitude
-    const crossingLongitude =
-      ((previousLongitude - currentLongitude) * (latitude - currentLatitude)) /
-        (previousLatitude - currentLatitude) +
-      currentLongitude
-
-    if (crossesLatitude && longitude < crossingLongitude) {
-      inside = !inside
-    }
-  }
-
-  return inside
-}
-
-function geometryContainsPoint(
-  geometry: SpawnAreaGeometry,
-  longitude: number,
-  latitude: number
-): boolean {
-  for (const rings of getPolygons(geometry)) {
-    const outerRing = rings[0]
-
-    if (!outerRing || !isPointInRing(longitude, latitude, outerRing)) {
-      continue
-    }
-
-    const isInHole = rings
-      .slice(1)
-      .some((hole) => isPointInRing(longitude, latitude, hole))
-
-    if (!isInHole) {
-      return true
-    }
-  }
-
-  return false
-}
-
-function getGeometryBoundsArea(geometry: SpawnAreaGeometry): number {
-  let west = Number.POSITIVE_INFINITY
-  let east = Number.NEGATIVE_INFINITY
-  let south = Number.POSITIVE_INFINITY
-  let north = Number.NEGATIVE_INFINITY
-
-  for (const polygon of getPolygons(geometry)) {
-    for (const ring of polygon) {
-      for (const [longitude, latitude] of ring) {
-        if (longitude === undefined || latitude === undefined) {
-          continue
-        }
-
-        west = Math.min(west, longitude)
-        east = Math.max(east, longitude)
-        south = Math.min(south, latitude)
-        north = Math.max(north, latitude)
-      }
-    }
-  }
-
-  if (!Number.isFinite(west) || !Number.isFinite(south)) {
-    return Number.POSITIVE_INFINITY
-  }
-
-  return (east - west) * (north - south)
 }
 
 export function getNestContextAtCoordinates({

@@ -1,9 +1,10 @@
 import type { FC } from 'react'
 
 import type { PlayerProfileStatistics } from '../../../../Types'
+import { PlayerProfileMetricsList } from '../PlayerProfileMetricsList'
+
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 import { getPlayerExperienceProgress } from '../../../../Helpers/Progression/getPlayerExperienceProgress.helper'
-import { PlayerProfileMetricsList } from '../PlayerProfileMetricsList'
 
 import './PlayerProfileActivity.style.css'
 
