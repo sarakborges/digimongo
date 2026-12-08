@@ -37,7 +37,9 @@ export function DigimonDetailsCarouselPage({
         'game-screen-surface',
         'digimon-details-screen-page-' + position,
         interactionClass
-      ].filter(Boolean).join(' ')}
+      ]
+        .filter(Boolean)
+        .join(' ')}
       style={pageStyle}
       aria-hidden={position === 'current' ? undefined : true}
       onTransitionEnd={onTransitionEnd}
