@@ -230,6 +230,7 @@
 
 .digimon-collection-screen-results {
   flex: 1;
+  animation: digimon-collection-tab-enter 240ms ease-out both;
   min-height: 0;
   margin-right: -14px;
   padding-right: 14px;
@@ -526,6 +527,18 @@
   line-height: 1.5;
 }
 
+@keyframes digimon-collection-tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes digimon-collection-screen-enter {
   from {
     opacity: 0;
@@ -549,6 +562,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .digimon-collection-screen-results {
+    animation-duration: 350ms;
+  }
+
   .digimon-collection-screen {
     animation-name: digimon-collection-screen-enter-reduced;
     animation-duration: 350ms;
