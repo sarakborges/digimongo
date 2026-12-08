@@ -22,6 +22,7 @@ import { GameCollectionLayer } from './GameCollectionLayer'
 import { GameTransitionLayer } from './GameTransitionLayer'
 
 import './Game.style.css'
+import './GameSharedStyles'
 
 export function Game() {
   const [loadingFinished, setLoadingFinished] = useState(false)

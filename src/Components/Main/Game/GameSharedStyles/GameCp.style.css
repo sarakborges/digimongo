@@ -1,0 +1,11 @@
+/* One CP presentation pattern shared by every game screen. */
+.game-cp {
+  color: var(--palette-white);
+  font-size: 25px;
+  font-weight: 550;
+  line-height: 1;
+  text-shadow:
+    0 1px 4px color-mix(in srgb, var(--palette-navy) 88%, transparent),
+    0 0 10px color-mix(in srgb, var(--palette-navy) 48%, transparent);
+  white-space: nowrap;
+}
