@@ -8,6 +8,7 @@ import './PlayerProfileMetricsList.style.css'
 type PlayerProfileMetricsListProps = {
   digitalEnergy: number
   codeFragments: number
+  discoveredPatternsCount: number
   experience: number
   statistics: PlayerProfileStatistics
 }
@@ -15,6 +16,7 @@ type PlayerProfileMetricsListProps = {
 export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
   digitalEnergy,
   codeFragments,
+  discoveredPatternsCount,
   experience,
   statistics
 }) => {
@@ -22,6 +24,7 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
   const metrics = [
     [getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL'), digitalEnergy],
     [getTexts('GAME_CAPTURE_CODE_FRAGMENTS_LABEL'), codeFragments],
+    [getTexts('GAME_PLAYER_PROFILE_DISCOVERED_PATTERNS'), discoveredPatternsCount],
     [
       getTexts('GAME_PLAYER_PROFILE_TOTAL_DIGIMONS_CAUGHT'),
       statistics.totalDigimonsCaught

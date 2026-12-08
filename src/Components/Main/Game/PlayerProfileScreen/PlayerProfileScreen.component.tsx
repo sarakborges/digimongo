@@ -16,6 +16,7 @@ type PlayerProfileScreenProps = {
   experience: number
   digitalEnergy: number
   codeFragments: number
+  discoveredPatternsCount: number
   statistics: PlayerProfileStatistics
   onClose: () => void
 }
@@ -25,6 +26,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
   experience,
   digitalEnergy,
   codeFragments,
+  discoveredPatternsCount,
   statistics,
   onClose
 }) => {
@@ -46,6 +48,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
             experience={experience}
             digitalEnergy={digitalEnergy}
             codeFragments={codeFragments}
+            discoveredPatternsCount={discoveredPatternsCount}
             statistics={statistics}
           />
         </div>

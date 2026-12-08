@@ -282,3 +282,10 @@ A migração de perfis antigos inicializa os contadores em zero e os conjuntos c
 
 
 O saldo atual de Code Fragments também fica visível no perfil do jogador, separado das estatísticas acumuladas de captura.
+
+
+## 8. Patterns descobertos
+
+O perfil armazena `discoveredPatterns), uma lista sem duplicatas dos IDs das espécies cujos Patterns o jogador desbloqueou. Perfis anteriores à implementação recebem uma lista vazia na leitura.
+
+Cada espécie define `patternDropChance` (0–1). A chance é verificada somente durante uma captura bem-sucedida quando o Pattern daquela espécie ainda não está no perfil. O perfil exibe a quantidade total de Patterns descobertos.

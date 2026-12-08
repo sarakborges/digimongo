@@ -29,8 +29,9 @@ type UseGameCaptureFlowProps = {
     noErrorsBonus?: number,
     codeFragmentReward?: number,
     fields?: string[],
-    attribute?: DigimonSpecies['attribute']
-  ) => boolean
+    attribute?: DigimonSpecies['attribute'],
+    patternDropChance?: number
+  ) => { patternDiscovered: boolean } | null
   removeEncounter: (encounterId: string) => void
   updateDigimonCity: (digimonId: string, city: string) => boolean
   onTransition: () => void
@@ -43,6 +44,7 @@ const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   digitalEnergy: 0,
   speciesCode: 0,
   codeFragments: 0,
+  patternDiscovered: false,
   experience: 0,
   noErrorsBonus: 0
 }
@@ -73,7 +75,7 @@ export function useGameCaptureFlow({
       const codeFragments = codeFragmentDrop
         ? getRandomIntegerBetween(codeFragmentDrop.min, codeFragmentDrop.max)
         : 0
-      const rewardsGranted =
+      const rewardResult =
         result.persisted &&
         species !== undefined &&
         addCaptureRewards(
@@ -82,15 +84,17 @@ export function useGameCaptureFlow({
           noErrorsBonus,
           codeFragments,
           species.fields,
-          species.attribute
+          species.attribute,
+          species.patternDropChance
         )
 
       setLastCaptureRewards(
-        rewardsGranted
+        rewardResult
           ? {
               digitalEnergy: DIGITAL_ENERGY_PER_CAPTURE,
               speciesCode: 1,
               codeFragments,
+              patternDiscovered: rewardResult.patternDiscovered,
               experience: PLAYER_XP_PER_CAPTURE,
               noErrorsBonus
             }

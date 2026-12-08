@@ -50,15 +50,24 @@ export function getCaptureRewardCategories(
         ]
       : [])
   ]
-  const otherEntries =
-    rewards.digitalEnergy > 0
+  const otherEntries = [
+    ...(rewards.digitalEnergy > 0
       ? [
           {
             label: getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL'),
             value: `+${numberFormatter.format(rewards.digitalEnergy)}`
           }
         ]
-      : []
+      : []),
+    ...(rewards.patternDiscovered
+      ? [
+          {
+            label: getTexts('GAME_CAPTURE_PATTERN_DISCOVERED_LABEL'),
+            value: getTexts('GAME_CAPTURE_PATTERN_DISCOVERED_VALUE')
+          }
+        ]
+      : [])
+  ]
 
   return [
     {

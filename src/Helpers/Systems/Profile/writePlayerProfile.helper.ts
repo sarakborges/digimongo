@@ -33,6 +33,16 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     throw new Error('Player statistics are invalid.')
   }
 
+  if (
+    !Array.isArray(profile.discoveredPatterns) ||
+    profile.discoveredPatterns.some(
+      (speciesId) => typeof speciesId !== 'string' || !speciesId.trim()
+    )
+  ) {
+    throw new Error('Discovered Patterns must contain valid species IDs.')
+  }
+
+  const normalizedDiscoveredPatterns = [...new Set(profile.discoveredPatterns)]
   const normalizedSpeciesCodes = normalizePlayerCountRecord(
     profile.speciesCodes,
     'Species Codes'
@@ -59,6 +69,7 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     ...profile,
     name: normalizedName,
     speciesCodes: normalizedSpeciesCodes,
+    discoveredPatterns: normalizedDiscoveredPatterns,
     pointOfInterestCooldowns: normalizedPointOfInterestCooldowns
   }
 

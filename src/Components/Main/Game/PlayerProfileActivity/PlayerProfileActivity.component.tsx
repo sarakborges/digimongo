@@ -11,6 +11,7 @@ type PlayerProfileActivityProps = {
   experience: number
   digitalEnergy: number
   codeFragments: number
+  discoveredPatternsCount: number
   statistics: PlayerProfileStatistics
 }
 
@@ -18,6 +19,7 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
   experience,
   digitalEnergy,
   codeFragments,
+  discoveredPatternsCount,
   statistics
 }) => {
   const progress = getPlayerExperienceProgress(experience)
@@ -54,6 +56,7 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
       <PlayerProfileMetricsList
         digitalEnergy={digitalEnergy}
         codeFragments={codeFragments}
+        discoveredPatternsCount={discoveredPatternsCount}
         experience={experience}
         statistics={statistics}
       />

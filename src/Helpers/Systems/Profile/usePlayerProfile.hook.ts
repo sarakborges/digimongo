@@ -15,6 +15,7 @@ import { readPlayerProfile } from './readPlayerProfile.helper'
 import { writePlayerProfile } from './writePlayerProfile.helper'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
 import { getUpdatedCaptureStatistics } from './getUpdatedCaptureStatistics.helper'
+import { shouldDropPattern } from '../Patterns/shouldDropPattern.helper'
 
 export function usePlayerProfile() {
   const [profile, setProfile] = useState<PlayerProfile | null>(
@@ -28,6 +29,7 @@ export function usePlayerProfile() {
       digitalEnergy: 0,
       speciesCodes: {},
       codeFragments: 0,
+      discoveredPatterns: [],
       statistics: createEmptyPlayerProfileStatistics(),
       hasSeenPoiIntroduction: false,
       hasSeenDungeonIntroduction: false
@@ -55,8 +57,9 @@ export function usePlayerProfile() {
     noErrorsBonus = 0,
     codeFragmentReward = 0,
     fields: string[] = [],
-    attribute: DigimonAttribute = 'None'
-  ): boolean {
+    attribute: DigimonAttribute = 'None',
+    patternDropChance = 0
+  ): { patternDiscovered: boolean } | null {
     if (
       !profile ||
       !speciesId.trim() ||
@@ -66,14 +69,24 @@ export function usePlayerProfile() {
       noErrorsBonus < 0 ||
       noErrorsBonus > PLAYER_XP_NO_ERRORS_BONUS ||
       !Number.isSafeInteger(codeFragmentReward) ||
-      codeFragmentReward < 0
+      codeFragmentReward < 0 ||
+      !Number.isFinite(patternDropChance) ||
+      patternDropChance < 0 ||
+      patternDropChance > 1
     ) {
-      return false
+      return null
     }
+
+    const patternDiscovered =
+      !profile.discoveredPatterns.includes(speciesId) &&
+      shouldDropPattern(patternDropChance)
 
     try {
       const savedProfile = writePlayerProfile({
         ...profile,
+        discoveredPatterns: patternDiscovered
+          ? [...profile.discoveredPatterns, speciesId]
+          : profile.discoveredPatterns,
         experience:
           profile.experience + PLAYER_XP_PER_CAPTURE + noErrorsBonus,
         digitalEnergy: profile.digitalEnergy + digitalEnergyReward,
@@ -91,9 +104,9 @@ export function usePlayerProfile() {
       })
 
       setProfile(savedProfile)
-      return true
+      return { patternDiscovered }
     } catch {
-      return false
+      return null
     }
   }
 

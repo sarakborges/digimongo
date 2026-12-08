@@ -21,6 +21,7 @@ export function getGameMenuLayerProps(
     experience: profile.experience,
     digitalEnergy: profile.digitalEnergy,
     codeFragments: profile.codeFragments,
+    discoveredPatternsCount: profile.discoveredPatterns.length,
     statistics: profile.statistics,
     onCloseMenu: controller.handleCloseMenu,
     onOpenDigimons: controller.handleOpenCollection,

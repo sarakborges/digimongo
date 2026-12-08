@@ -7,6 +7,7 @@ type StoredPlayerProfile = Omit<
   | 'digitalEnergy'
   | 'speciesCodes'
   | 'codeFragments'
+  | 'discoveredPatterns'
   | 'statistics'
   | 'hasSeenPoiIntroduction'
   | 'hasSeenDungeonIntroduction'
@@ -18,6 +19,7 @@ type StoredPlayerProfile = Omit<
       | 'digitalEnergy'
       | 'speciesCodes'
       | 'codeFragments'
+      | 'discoveredPatterns'
       | 'statistics'
       | 'hasSeenPoiIntroduction'
       | 'hasSeenDungeonIntroduction'
@@ -42,6 +44,12 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
         Number.isSafeInteger(profile[key]) &&
         (profile[key] as number) >= 0)
   )
+  const validDiscoveredPatterns =
+    profile.discoveredPatterns === undefined ||
+    (Array.isArray(profile.discoveredPatterns) &&
+      profile.discoveredPatterns.every(
+        (speciesId) => typeof speciesId === 'string' && speciesId.trim().length > 0
+      ))
   const validSpeciesCodes =
     profile.speciesCodes === undefined ||
     (typeof profile.speciesCodes === 'object' &&
@@ -78,6 +86,7 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   return (
     validCounters &&
     validSpeciesCodes &&
+    validDiscoveredPatterns &&
     validCooldowns &&
     validStatistics &&
     validIntroductionFlags

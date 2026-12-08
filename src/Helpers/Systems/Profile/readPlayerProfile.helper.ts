@@ -30,6 +30,7 @@ export function readPlayerProfile(): PlayerProfile | null {
       digitalEnergy: parsedProfile.digitalEnergy ?? 0,
       speciesCodes: parsedProfile.speciesCodes ?? {},
       codeFragments: parsedProfile.codeFragments ?? 0,
+      discoveredPatterns: parsedProfile.discoveredPatterns ?? [],
       statistics:
         parsedProfile.statistics ?? createEmptyPlayerProfileStatistics(),
       hasSeenPoiIntroduction: parsedProfile.hasSeenPoiIntroduction ?? false,

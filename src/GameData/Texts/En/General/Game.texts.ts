@@ -194,3 +194,7 @@ export const GAME_POI_INTRODUCTION_DESCRIPTION =
 export const GAME_DUNGEON_INTRODUCTION_TITLE = 'DUNGEONS'
 export const GAME_DUNGEON_INTRODUCTION_DESCRIPTION =
   'Dungeons are special locations with challenges and opportunities to explore. More features will be available later.'
+
+export const GAME_CAPTURE_PATTERN_DISCOVERED_LABEL = 'DIGIMON PATTERN'
+export const GAME_CAPTURE_PATTERN_DISCOVERED_VALUE = 'DISCOVERED'
+export const GAME_PLAYER_PROFILE_DISCOVERED_PATTERNS = 'DISCOVERED PATTERNS'

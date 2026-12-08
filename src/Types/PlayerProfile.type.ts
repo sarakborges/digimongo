@@ -7,6 +7,7 @@ export type PlayerProfile = {
   digitalEnergy: number
   speciesCodes: Record<string, number>
   codeFragments: number
+  discoveredPatterns: string[]
   statistics: PlayerProfileStatistics
   hasSeenPoiIntroduction: boolean
   hasSeenDungeonIntroduction: boolean
