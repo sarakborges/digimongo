@@ -2,7 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type {
   CapturedDigimon,
+  CaptureRewards,
   DigimonEncounter,
+  GameToast,
   PointOfInterest
 } from '../../../Types'
 
@@ -87,7 +89,7 @@ export function Game() {
     useState<PointOfInterest | null>(null)
   const [lastCapturedDigimon, setLastCapturedDigimon] =
     useState<CapturedDigimon | null>(null)
-  const [lastCaptureRewards, setLastCaptureRewards] = useState({
+  const [lastCaptureRewards, setLastCaptureRewards] = useState<CaptureRewards>({
     digitalEnergy: 0,
     speciesCode: 0,
     experience: 0,
@@ -104,7 +106,7 @@ export function Game() {
   const [screenTransitionKey, setScreenTransitionKey] = useState(0)
   const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
   const [levelUpLevel, setLevelUpLevel] = useState<number | null>(null)
-  const [gameToasts, setGameToasts] = useState<{ id: number; message: string }[]>([])
+  const [gameToasts, setGameToasts] = useState<GameToast[]>([])
   const [pointOfInterestCooldownRefresh, setPointOfInterestCooldownRefresh] =
     useState(0)
 

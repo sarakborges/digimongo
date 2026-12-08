@@ -1,3 +1,4 @@
+export type { CaptureRewards } from './CaptureRewards.type'
 export type { DigimonAttribute } from './DigimonAttribute.type'
 export type {
   DigimonAttack,
@@ -5,6 +6,7 @@ export type {
   DigimonAttackType
 } from './DigimonAttack.type'
 export type { DigimonElement } from './DigimonElement.type'
+export type { GameToast } from './GameToast.type'
 export type {
   CapturedDigimon,
   DigimonBaseStats,

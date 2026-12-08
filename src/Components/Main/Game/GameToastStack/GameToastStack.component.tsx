@@ -1,13 +1,10 @@
 import { type FC, useEffect } from 'react'
 
+import type { GameToast } from '../../../../Types'
+
 import { getTexts } from '../../../../Helpers/Language'
 
 import './GameToastStack.style.css'
-
-type GameToast = {
-  id: number
-  message: string
-}
 
 type GameToastStackProps = {
   toasts: GameToast[]

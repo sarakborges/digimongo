@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import type { DigimonSpecies } from '../../../../Types'
+import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
 import { FaBolt, FaMicrochip, FaStar } from 'react-icons/fa6'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
@@ -10,12 +10,7 @@ import './CaptureSuccessScreen.style.css'
 
 type CaptureSuccessScreenProps = {
   species: DigimonSpecies
-  rewards: {
-    digitalEnergy: number
-    speciesCode: number
-    experience: number
-    noErrorsBonus: number
-  }
+  rewards: CaptureRewards
   onViewDigimon: () => void
   onReturnToMap: () => void
 }
