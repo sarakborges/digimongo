@@ -184,7 +184,7 @@ O primeiro conjunto geográfico será Porto Alegre, limitado pela relação muni
 
 O espaçamento base varia por classe de via: aproximadamente 55–70 m em caminhos e áreas pedonais, 85–150 m em vias locais e 180–300 m em vias de maior hierarquia. A amostragem é ajustada por habitat e os pontos finais passam por deduplicação com distância mínima de 35 m. Polígonos fechados de uso do solo e áreas naturais são exportados para `habitats.geojson`; áreas de água são usadas para evitar spawns dentro delas. Relações complexas de habitat que não estejam representadas como ways fechadas ainda não são incorporadas nesta primeira versão.
 
-O perfil `wild-default` configura ciclos de 60 minutos com encontros disponíveis por 30 minutos; o pool `wild-common` contém as 21 espécies In-Training, com pesos relativos em três faixas documentadas em [digimon-catalog.md](digimon-catalog.md). O script usa somente Node.js e `fetch` nativo, grava cache por tile em `.cache/spawns-import/porto-alegre/` e permite retomar a importação sem baixar novamente as áreas concluídas.
+O perfil `wild-default` configura ciclos de 60 minutos com encontros disponíveis por 45 minutos; o pool `wild-common` contém as 21 espécies In-Training, com pesos relativos em três faixas documentadas em [digimon-catalog.md](digimon-catalog.md). O script usa somente Node.js e `fetch` nativo, grava cache por tile em `.cache/spawns-import/porto-alegre/` e permite retomar a importação sem baixar novamente as áreas concluídas.
 
 A atualização dos dados será feita por novos arquivos/commits e uma nova versão publicada do jogo. O manifesto e as versões de perfis, pools e modificadores deverão ser atualizados quando mudanças afetarem a geração determinística.
 
@@ -217,7 +217,7 @@ Regras de implementação:
 - Se uma instância expirar, não deve reaparecer por causa de uma nova consulta ou do retorno do jogador à área.
 - Mudanças de temporada ou evento podem alterar a seleção dos próximos ciclos. O tratamento de instâncias que já estão ativas deve ser definido explicitamente por cada tipo de evento.
 
-O perfil local inicial configura ciclos de 60 minutos e uma janela de encontro de 30 minutos. Esses valores são decisões provisórias de produto do Digimon GO; pesquisas comunitárias do Pokémon GO registram diferentes janelas e não devem ser copiadas como contratos fixos.
+O perfil local inicial configura ciclos de 60 minutos e uma janela de encontro de 45 minutos. Essa janela mantém aproximadamente 50% mais encontros ativos simultaneamente do que a configuração anterior, sem alterar o espaçamento dos pontos ou o alcance de interação. Esses valores são decisões provisórias de produto do Digimon GO; pesquisas comunitárias do Pokémon GO registram diferentes janelas e não devem ser copiadas como contratos fixos.
 
 ### 6.1 Contrato de calendário implementado
 
@@ -253,7 +253,7 @@ Parâmetros provisórios já registrados para o protótipo:
 | Raio de pré-busca           |  150 m | Margem para carregar encontros próximos        |
 | Histerese de saída          |   85 m | Evitar entrada/saída repetida junto ao limite  |
 | Deslocamento mínimo         |   15 m | Reduzir consultas em atualizações GPS pequenas |
-| Duração de instância        | 30 min | Configuração do perfil local `wild-default`    |
+| Duração de instância        | 45 min | Configuração do perfil local `wild-default`    |
 
 Esses valores são decisões provisórias do Digimon GO. Não são afirmações sobre o raio ou o calendário interno do Pokémon GO.
 

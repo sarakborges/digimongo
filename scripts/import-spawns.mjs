@@ -807,7 +807,7 @@ async function rebuild(boundary, tiles, state) {
       totalTiles: tiles.length,
       sourceWays: all.filter((e) => e.type === 'way' && e.tags?.highway).length,
       spawnIntervalSeconds: INTERVAL_SECONDS,
-      encounterDurationSeconds: 1800,
+      encounterDurationSeconds: 2700,
       highwaySpacingMeters: SPACING,
       minSeparationMeters: MIN_DISTANCE
     },

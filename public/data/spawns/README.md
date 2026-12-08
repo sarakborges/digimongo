@@ -48,7 +48,7 @@ Polígonos ambientais são exportados para `habitats.geojson`; água é excluíd
 - `modifiers.json`: modificadores contextuais.
 - `nest-pools.json`: espécies e pesos usados nas migrações de nests.
 
-O perfil inicial usa uma janela de 30 minutos em ciclos de 60 minutos. Os pools `wild-common` e `nest-common` contêm as 21 espécies In-Training e seguem as mesmas faixas de pesos relativos definidas em `docs/gameplay/digimon-catalog.md`. O pool natural e o pool de migração são versionados independentemente. Os parâmetros de combate são decisões de balanceamento do Digimon GO, não regras internas do Pokémon GO.
+O perfil inicial usa uma janela de 45 minutos em ciclos de 60 minutos, mantendo aproximadamente 50% mais encontros ativos simultaneamente do que a janela anterior. Os pools `wild-common` e `nest-common` contêm as 21 espécies In-Training e seguem as mesmas faixas de pesos relativos definidas em `docs/gameplay/digimon-catalog.md`. O pool natural e o pool de migração são versionados independentemente. Os parâmetros de combate são decisões de balanceamento do Digimon GO, não regras internas do Pokémon GO.
 
 O importador gera nests a partir de polígonos OSM com `leisure=park`, `leisure=garden`, `leisure=nature_reserve` ou `leisure=recreation_ground`. Cada polígono usa o pool `nest-common`. A espécie residente migra em períodos globais de 14 dias, com início às quintas-feiras às 00:00 UTC. A escolha depende do ID do nest, início do período e versão do pool.
 
