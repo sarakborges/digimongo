@@ -1,6 +1,7 @@
 import type { FC } from 'react'
 
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import type { DigimonDetailsScreenPageProps } from './DigimonDetailsScreenPage.type'
 import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
 import { DigimonDetailsEvaluation } from '../DigimonDetailsEvaluation'
 import { DigimonDetailsHero } from '../DigimonDetailsHero'
@@ -15,16 +16,6 @@ import {
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
 import './DigimonDetailsScreenPage.style.css'
-
-type DigimonDetailsScreenPageProps = {
-  digimon: CapturedDigimon
-  species?: DigimonSpecies
-  idSuffix: string
-  digitalEnergy: number
-  speciesCodes: Record<string, number>
-  onTrain: () => void
-  onRequestRename?: () => void
-}
 
 export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   digimon,
