@@ -2,7 +2,6 @@ import { type MutableRefObject, useEffect, useRef, useState } from 'react'
 
 
 import {
-  type GeoJSONSource,
   Map as MapLibreMap,
   setWorkerUrl
 } from 'maplibre-gl'
@@ -29,6 +28,8 @@ import {
 } from '../../../Constants/Game.constants'
 
 import { getDistanceInMeters } from '../../Geo'
+import { createPointOfInterestMap } from '../../Map/createPointOfInterestMap.helper'
+import { startPlayerRangeAnimation } from '../../Map/startPlayerRangeAnimation.helper'
 import { attachMapBearingRotation } from '../../Map/attachMapBearingRotation.helper'
 import {
   addDungeonLayers,
@@ -39,10 +40,10 @@ import {
   addPointOfInterestLayers,
   addSpawnTokenLayers,
   applyMapPalette,
-  findFirstPointAtLatitude,
   getMarkerHit,
   isInsideCircle,
   loadMapImage,
+  normalizePointCoordinates,
   normalizePointCoordinates,
   normalizePointTags
 } from '../../Map'
@@ -50,17 +51,6 @@ import {
 setWorkerUrl(workerUrl)
 
 const DIGIMON_MAP_SPRITE_PIXEL_RATIO = 3
-
-type MapPointFeatureCollection = Extract<
-  Awaited<ReturnType<GeoJSONSource['getData']>>,
-  { type: 'FeatureCollection' }
->
-
-type IndexedMapPoint = {
-  feature: MapPointFeatureCollection['features'][number]
-  latitude: number
-  longitude: number
-}
 
 type UseGameMapProps = {
   initialPosition: Coordinates | null
@@ -150,78 +140,8 @@ export function useGameMap({
     let pointsOfInterestSourceListener:
       | ((event: { sourceId?: string }) => void)
       | null = null
-    let pointOfInterestCollection: MapPointFeatureCollection | null = null
-    let indexedPointOfInterests: IndexedMapPoint[] = []
-    let lastPointOfInterestPosition: Coordinates | null = null
-    let lastVisiblePointOfInterestIds: string | null = null
     let pointsOfInterestLoadStarted = false
-    let rangeAnimationFrame = 0
-
-    const updateVisiblePointOfInterests = (center: Coordinates) => {
-      if (!pointOfInterestCollection) {
-        return Promise.resolve()
-      }
-
-      if (
-        lastPointOfInterestPosition &&
-        getDistanceInMeters(lastPointOfInterestPosition, center) < 0.25
-      ) {
-        return Promise.resolve()
-      }
-
-      const latitudeSearchRadius = SPAWN_RADIUS_METERS / 110000
-      const firstIndex = findFirstPointAtLatitude(
-        indexedPointOfInterests,
-        center.latitude - latitudeSearchRadius
-      )
-      const afterLastIndex = findFirstPointAtLatitude(
-        indexedPointOfInterests,
-        center.latitude + latitudeSearchRadius
-      )
-      const visiblePoints = indexedPointOfInterests
-        .slice(firstIndex, afterLastIndex)
-        .filter(
-          (point) =>
-            getDistanceInMeters(center, {
-              latitude: point.latitude,
-              longitude: point.longitude
-            }) <= SPAWN_RADIUS_METERS
-        )
-      const visibleIds = visiblePoints.map(({ feature }) =>
-        String(feature.properties?.id ?? feature.id ?? '')
-      )
-      const visiblePointOfInterestIds = visibleIds.join('|')
-
-      lastPointOfInterestPosition = center
-
-      if (visiblePointOfInterestIds === lastVisiblePointOfInterestIds) {
-        return Promise.resolve()
-      }
-
-      lastVisiblePointOfInterestIds = visiblePointOfInterestIds
-
-      const source = map.getSource('pois') as GeoJSONSource | undefined
-
-      if (!source) {
-        return Promise.resolve()
-      }
-
-      return source.setData({
-        ...pointOfInterestCollection,
-        features: visiblePoints.map(({ feature, latitude, longitude }) => ({
-          ...feature,
-          properties: {
-            ...(feature.properties ?? {}),
-            originalCoordinates: JSON.stringify([longitude, latitude]),
-            tags:
-              typeof feature.properties?.tags === 'string'
-                ? feature.properties.tags
-                : JSON.stringify(feature.properties?.tags ?? {})
-          }
-        }))
-      })
-    }
-
+    let stopPlayerRangeAnimation = () => undefined
     const resizeObserver =
       typeof ResizeObserver === 'undefined'
         ? null
@@ -230,6 +150,8 @@ export function useGameMap({
           })
 
     resizeObserver?.observe(mapContainer)
+
+    const poiMap = createPointOfInterestMap(map, initialPosition, positionRef)
 
     map.once('load', () => {
       for (const layer of map.getStyle().layers ?? []) {
@@ -242,77 +164,14 @@ export function useGameMap({
 
       addPlayerRangeLayer(map, initialPosition, resolveColorToken)
 
-      const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches
-      let lastRangeFrame = 0
-      const rangeAnimationStartedAt = performance.now()
-
-      const animatePlayerRange = (timestamp: number) => {
-        if (mapDisposed) {
-          return
-        }
-
-        if (timestamp - lastRangeFrame >= 33) {
-          const animationDuration = prefersReducedMotion ? 2600 : 1800
-          const expansionDuration = prefersReducedMotion ? 1800 : 1200
-          const pulseDuration = prefersReducedMotion ? 0 : 180
-          const fadeDuration =
-            animationDuration - expansionDuration - pulseDuration
-          const elapsed =
-            (timestamp - rangeAnimationStartedAt) % animationDuration
-          const expansionProgress = Math.min(elapsed / expansionDuration, 1)
-          const pulseStarted = elapsed >= expansionDuration
-          const fadeStarted = elapsed >= expansionDuration + pulseDuration
-          const pulseProgress =
-            pulseStarted && !fadeStarted
-              ? (elapsed - expansionDuration) / pulseDuration
-              : 0
-          const pulseIntensity = Math.sin(pulseProgress * Math.PI)
-          const fadeProgress = fadeStarted
-            ? (elapsed - expansionDuration - pulseDuration) / fadeDuration
-            : 0
-          const easedFadeProgress =
-            fadeProgress * fadeProgress * (3 - 2 * fadeProgress)
-          const rangeOpacity = 1 - easedFadeProgress
-          const currentPosition = positionRef.current ?? initialPosition
-          const rangeSource = map.getSource('player-range') as
-            GeoJSONSource | undefined
-
-          if (
-            pointOfInterestCollection &&
-            (!lastPointOfInterestPosition ||
-              getDistanceInMeters(
-                lastPointOfInterestPosition,
-                currentPosition
-              ) >= 0.25)
-          ) {
-            void updateVisiblePointOfInterests(currentPosition).catch(
-              (error: unknown) => {
-                console.error('Could not update nearby POIs.', error)
-              }
-            )
-          }
-
-          rangeSource?.setData(
-            createRadiusPolygon(
-              currentPosition,
-              Math.max(0.1, SPAWN_RADIUS_METERS * expansionProgress)
-            )
-          )
-          map.setPaintProperty(
-            'player-range-fill',
-            'fill-opacity',
-            (0.24 + pulseIntensity * 0.08) * rangeOpacity
-          )
-
-          lastRangeFrame = timestamp
-        }
-
-        rangeAnimationFrame = requestAnimationFrame(animatePlayerRange)
-      }
-
-      rangeAnimationFrame = requestAnimationFrame(animatePlayerRange)
+      stopPlayerRangeAnimation = startPlayerRangeAnimation({
+        map,
+        initialPosition,
+        positionRef,
+        isDisposed: () => mapDisposed,
+        shouldUpdateNearbyPoints: poiMap.shouldUpdate,
+        updateNearbyPoints: poiMap.updateVisiblePointOfInterests
+      })
 
       addGameMapSources(map, initialPosition)
 
@@ -330,60 +189,24 @@ export function useGameMap({
         map.off('sourcedata', pointsOfInterestSourceListener!)
         pointsOfInterestSourceListener = null
 
-        const loadNearbyPointsOfInterest = async () => {
-          try {
-            const source = map.getSource('pois') as
-              | GeoJSONSource
-              | undefined
-
-            if (!source) {
-              throw new Error('The POI map source is unavailable.')
-            }
-
-            const sourceData = await source.getData()
-
-            if (mapDisposed || sourceData.type !== 'FeatureCollection') {
+        void poiMap
+          .load()
+          .then((hasPointsOfInterest) => {
+            if (mapDisposed) {
               return
             }
 
-            pointOfInterestCollection = sourceData
-            indexedPointOfInterests = sourceData.features.flatMap(
-              (feature) => {
-                if (!feature.geometry || feature.geometry.type !== 'Point') {
-                  return []
+            if (!hasPointsOfInterest) {
+              for (const layerId of ['poi-glow', 'poi-marker']) {
+                if (map.getLayer(layerId)) {
+                  map.setLayoutProperty(layerId, 'visibility', 'none')
                 }
-
-                const coordinates =
-                  normalizePointCoordinates(
-                    feature.properties?.originalCoordinates
-                  ) ??
-                  normalizePointCoordinates(feature.geometry.coordinates)
-
-                if (!coordinates) {
-                  return []
-                }
-
-                return [
-                  {
-                    feature,
-                    longitude: coordinates[0],
-                    latitude: coordinates[1]
-                  }
-                ]
               }
-            )
-            indexedPointOfInterests.sort(
-              (first, second) => first.latitude - second.latitude
-            )
-
-            await updateVisiblePointOfInterests(
-              positionRef.current ?? initialPosition
-            )
-
-            if (!mapDisposed) {
-              setPointsOfInterestReady(true)
             }
-          } catch (error) {
+
+            setPointsOfInterestReady(true)
+          })
+          .catch((error: unknown) => {
             console.error('Could not load nearby POIs.', error)
 
             if (!mapDisposed) {
@@ -395,10 +218,7 @@ export function useGameMap({
 
               setPointsOfInterestReady(true)
             }
-          }
-        }
-
-        void loadNearbyPointsOfInterest()
+          })
       }
       map.on('sourcedata', pointsOfInterestSourceListener)
 
@@ -527,19 +347,11 @@ export function useGameMap({
           return
         }
 
-        let poiCollection = pointOfInterestCollection
+        let poiCollection = poiMap.getCollection()
 
         if (!poiCollection) {
-          const source = map.getSource('pois') as GeoJSONSource | undefined
-
-          if (source) {
-            const sourceData = await source.getData()
-
-            if (sourceData.type === 'FeatureCollection') {
-              poiCollection = sourceData
-              pointOfInterestCollection = sourceData
-            }
-          }
+          await poiMap.load()
+          poiCollection = poiMap.getCollection()
         }
 
         if (mapDisposed) {
@@ -754,7 +566,7 @@ export function useGameMap({
 
     return () => {
       mapDisposed = true
-      cancelAnimationFrame(rangeAnimationFrame)
+      stopPlayerRangeAnimation()
       mapBearingRotation.cleanup()
       resizeObserver?.disconnect()
       if (pointsOfInterestSourceListener) {
