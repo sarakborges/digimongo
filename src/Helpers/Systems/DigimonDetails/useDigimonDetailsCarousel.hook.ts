@@ -35,7 +35,8 @@ export function useDigimonDetailsCarousel({
       event.target.closest(
         'button, a, input, textarea, select, [role="button"], [role="dialog"], .modal'
       )
-    ) return
+    )
+      return
 
     dragStartRef.current = {
       x: event.clientX,
@@ -105,14 +106,13 @@ export function useDigimonDetailsCarousel({
     )
   }
 
-  const handleTransitionEnd = (
-    event: ReactTransitionEvent<HTMLDivElement>
-  ) => {
+  const handleTransitionEnd = (event: ReactTransitionEvent<HTMLDivElement>) => {
     if (
       event.target !== event.currentTarget ||
       event.propertyName !== 'transform' ||
       carouselState?.status !== 'settling'
-    ) return
+    )
+      return
 
     if (carouselState.direction !== null) {
       onNavigate(carouselState.direction)
