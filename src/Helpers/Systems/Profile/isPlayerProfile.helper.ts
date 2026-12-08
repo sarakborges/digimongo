@@ -25,9 +25,9 @@ type StoredPlayerProfile = Omit<
       | 'seenPages'
     >
   > & {
-  hasSeenPoiIntroduction?: boolean
-  hasSeenDungeonIntroduction?: boolean
-}
+    hasSeenPoiIntroduction?: boolean
+    hasSeenDungeonIntroduction?: boolean
+  }
 
 export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   if (typeof value !== 'object' || value === null || !('name' in value)) {
@@ -51,7 +51,8 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
     profile.discoveredPatterns === undefined ||
     (Array.isArray(profile.discoveredPatterns) &&
       profile.discoveredPatterns.every(
-        (speciesId) => typeof speciesId === 'string' && speciesId.trim().length > 0
+        (speciesId) =>
+          typeof speciesId === 'string' && speciesId.trim().length > 0
       ))
   const validSpeciesCodes =
     profile.speciesCodes === undefined ||
@@ -83,10 +84,14 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   const validSeenPages =
     profile.seenPages === undefined ||
     (Array.isArray(profile.seenPages) &&
-      profile.seenPages.every((page) => typeof page === 'string' && page.trim().length > 0))
+      profile.seenPages.every(
+        (page) => typeof page === 'string' && page.trim().length > 0
+      ))
   const validIntroductionFlags =
-    (profile.hasSeenPoiIntroduction === undefined || typeof profile.hasSeenPoiIntroduction === 'boolean') &&
-    (profile.hasSeenDungeonIntroduction === undefined || typeof profile.hasSeenDungeonIntroduction === 'boolean')
+    (profile.hasSeenPoiIntroduction === undefined ||
+      typeof profile.hasSeenPoiIntroduction === 'boolean') &&
+    (profile.hasSeenDungeonIntroduction === undefined ||
+      typeof profile.hasSeenDungeonIntroduction === 'boolean')
 
   return (
     validCounters &&

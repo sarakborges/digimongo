@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { GameToast, PlayerDigitama, PlayerProfile } from '../../../Types'
-import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import { getTexts } from '../../Language'
 import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperienceProgress.helper'
+
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 
 type PreviousPlayerRewards = Pick<
   PlayerProfile,

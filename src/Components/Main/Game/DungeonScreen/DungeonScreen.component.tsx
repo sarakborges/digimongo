@@ -1,11 +1,11 @@
 import { type FC, useEffect, useState } from 'react'
 
+import { Button } from '../../../../DesignSystem/Button'
+import type { PointOfInterest } from '../../../../Types'
+import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { FaXmark } from 'react-icons/fa6'
 
-import type { PointOfInterest } from '../../../../Types'
 import { getTexts } from '../../../../Helpers/Language'
-import { Button } from '../../../../DesignSystem/Button'
-import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 
 import './DungeonScreen.style.css'
 
@@ -31,7 +31,9 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({
   return (
     <section
       className="dungeon-screen game-screen-surface"
-      aria-label={getTexts('GAME_DUNGEON_SCREEN_LABEL', { '{{NAME}}': point.name })}
+      aria-label={getTexts('GAME_DUNGEON_SCREEN_LABEL', {
+        '{{NAME}}': point.name
+      })}
     >
       {point.imageUrl && !imageFailed && (
         <img

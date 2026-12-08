@@ -1,8 +1,9 @@
 import type { ComponentProps } from 'react'
 
-import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
-import type { GameSceneController } from '../GameScene/GameScene.type'
 import { GameMenuLayer } from '../GameMenuLayer'
+import type { GameSceneController } from '../GameScene/GameScene.type'
+
+import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
 
 export function getGameMenuLayerProps(
   controller: GameSceneController

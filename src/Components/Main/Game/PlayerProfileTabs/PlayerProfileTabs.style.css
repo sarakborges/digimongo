@@ -31,7 +31,9 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   cursor: pointer;
-  transition: color 180ms ease, text-shadow 180ms ease;
+  transition:
+    color 180ms ease,
+    text-shadow 180ms ease;
 }
 
 .player-profile-tab-active,
@@ -63,5 +65,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .player-profile-tab { transition-duration: 160ms; }
+  .player-profile-tab {
+    transition-duration: 160ms;
+  }
 }

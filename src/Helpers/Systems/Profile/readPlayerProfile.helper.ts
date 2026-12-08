@@ -1,8 +1,9 @@
 import type { PlayerProfile } from '../../../Types'
-import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
-import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
+import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 import { isPlayerProfile } from './isPlayerProfile.helper'
+
+import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
 
 export function readPlayerProfile(): PlayerProfile | null {
   if (typeof window === 'undefined') {

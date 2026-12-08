@@ -259,7 +259,6 @@ A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorr
 - Outros dados de perfil além do nome e da preferência de ordenação da coleção documentada.
 - Conteúdo narrativo definitivo para o diálogo.
 
-
 ## 11. Páginas visitadas e introduções de primeira visita
 
 O perfil mantém `seenPages`, uma lista de identificadores de páginas já visitadas. Na primeira visita a uma página com introdução, o jogo exibe o modal explicativo. Ao selecionar **CONTINUE**, o identificador é adicionado à lista. Visitas posteriores não exibem novamente o modal.

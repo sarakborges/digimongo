@@ -21,7 +21,8 @@
 .research-screen-tabs {
   display: flex;
   gap: 22px;
-  border-bottom: 1px solid color-mix(in srgb, var(--palette-white) 18%, transparent);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--palette-white) 18%, transparent);
 }
 
 .research-screen-tabs button {

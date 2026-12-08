@@ -7,9 +7,9 @@ import type {
   DigimonSpecies
 } from '../../../Types'
 import { reverseGeocodeCity } from '../../Geo'
-import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import { getRandomIntegerBetween } from './getRandomIntegerBetween.helper'
 
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import {
   PLAYER_XP_NO_ERRORS_BONUS,
   PLAYER_XP_PER_CAPTURE

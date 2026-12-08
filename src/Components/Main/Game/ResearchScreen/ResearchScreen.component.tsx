@@ -1,10 +1,11 @@
 import type { FC } from 'react'
 import { useState } from 'react'
-import { FaXmark } from 'react-icons/fa6'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { getTexts } from '../../../../Helpers/Language'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
+import { FaXmark } from 'react-icons/fa6'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './ResearchScreen.style.css'
 

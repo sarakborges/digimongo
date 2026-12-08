@@ -1,7 +1,8 @@
 import type { FC } from 'react'
-import { FaExclamation } from 'react-icons/fa6'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { FaExclamation } from 'react-icons/fa6'
+
 import { getTexts } from '../../../../Helpers/Language'
 
 import './QuestsButton.style.css'
