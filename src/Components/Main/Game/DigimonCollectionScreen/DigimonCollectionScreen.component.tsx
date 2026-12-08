@@ -317,7 +317,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
             <h2>{getTexts('GAME_COLLECTION_NO_DIGITAMAS_TITLE')}</h2>
             <p>{getTexts('GAME_COLLECTION_NO_DIGITAMAS_DESCRIPTION')}</p>
           </div>
-        )}
+        ))}
       </div>
 
       {activeTab === 'digimons' && (
