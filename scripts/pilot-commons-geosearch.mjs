@@ -250,7 +250,7 @@ function selectSample(features, limit, sampleOffset = 0) {
         selected.push(bucket[offset])
         added = true
 
-        if (selected.length === limit) {
+        if (selected.length === sampleOffset + limit) {
           break
         }
       }
