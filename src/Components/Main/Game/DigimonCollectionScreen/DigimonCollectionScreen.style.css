@@ -91,8 +91,7 @@
 .digimon-collection-screen-tab-active,
 .digimon-collection-screen-tab:hover {
   color: var(--palette-cyan);
-  text-shadow: 0 0 16px
-    color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
 }
 
 .digimon-collection-screen-tab:focus-visible {
@@ -559,7 +558,6 @@
     transition-duration: 160ms;
   }
 }
-
 
 .digimon-collection-screen-digitama-list {
   display: grid;

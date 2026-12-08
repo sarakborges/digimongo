@@ -579,7 +579,6 @@
     color-mix(in srgb, var(--palette-navy) 28%, transparent);
 }
 
-
 .button.game-control-button.digimon-details-screen-nickname-edit {
   width: 28px;
   min-height: 28px;

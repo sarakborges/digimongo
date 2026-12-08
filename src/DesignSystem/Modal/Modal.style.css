@@ -98,7 +98,6 @@
   }
 }
 
-
 .modal-dialog::before {
   position: absolute;
   z-index: -1;
