@@ -6,6 +6,9 @@ import { DigitalEncyclopediaDetailHeader } from '../DigitalEncyclopediaDetailHea
 
 import { getTexts } from '../../../../Helpers/Language'
 
+import '../DigitalEncyclopediaScreen/DigitalEncyclopediaScreenDetail.style.css'
+import '../DigitalEncyclopediaScreen/DigitalEncyclopediaScreenDetailData.style.css'
+
 type DigitalEncyclopediaDetailProps = {
   species: DigimonSpecies
 }

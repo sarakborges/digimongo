@@ -1,10 +1,29 @@
 .player-profile-metrics-list {
   display: grid;
+  gap: 24px;
+  margin: 0;
+}
+
+.player-profile-metrics-list section {
+  display: grid;
+  gap: 6px;
+}
+
+.player-profile-metrics-list h3 {
+  margin: 0;
+  color: var(--palette-cyan);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.player-profile-metrics-list dl {
+  display: grid;
   gap: 0;
   margin: 0;
 }
 
-.player-profile-metrics-list > div {
+.player-profile-metrics-list dl > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;

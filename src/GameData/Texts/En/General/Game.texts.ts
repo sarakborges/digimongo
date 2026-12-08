@@ -216,3 +216,7 @@ export const GAME_RESEARCH_INTRODUCTION_DESCRIPTION =
 export const GAME_QUESTS_INTRODUCTION_TITLE = 'QUESTS'
 export const GAME_QUESTS_INTRODUCTION_DESCRIPTION =
   'Quests will provide objectives and activities to complete across the Digital World. This feature is still in development.'
+
+export const GAME_PLAYER_PROFILE_METRICS_RESOURCES = 'RESOURCES & PROGRESSION'
+export const GAME_PLAYER_PROFILE_METRICS_RESEARCH = 'RESEARCH'
+export const GAME_PLAYER_PROFILE_METRICS_COLLECTION = 'COLLECTION'
