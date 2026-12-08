@@ -272,3 +272,10 @@ Componentes de interface não devem conter fórmulas, tabelas de CPM, tabelas de
 Cada definição de espécie contém `codeFragmentDrop: { min, max }`. Os limites são inteiros inclusivos, configurados por espécie. O resultado é sorteado apenas no momento da captura bem-sucedida e somado ao saldo global `codeFragments` no perfil local.
 
 Perfis antigos são migrados durante a leitura, usando saldo inicial zero quando `codeFragments` ainda não existe. A tela de recompensa exibe o valor sorteado na categoria CODE.
+
+
+## Estatísticas de coleção no perfil
+
+As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não são derivadas da quantidade atual de itens na coleção, pois a decomposição de um Digimon não apaga o histórico de captura.
+
+A migração de perfis antigos inicializa os contadores em zero e os conjuntos como arrays vazios. Cada captura acrescenta uma unidade ao total, registra a espécie e incorpora Fields e Attributes ainda não contabilizados. Digitamas encontrados e chocados atualizam seus contadores nos respectivos eventos.

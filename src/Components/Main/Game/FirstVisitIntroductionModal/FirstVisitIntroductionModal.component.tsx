@@ -16,10 +16,16 @@ export const FirstVisitIntroductionModal: FC<FirstVisitIntroductionModalProps> =
   description,
   onContinue
 }) => (
-  <div className="first-visit-introduction-modal" role="dialog" aria-modal="true">
+  <div
+    className="first-visit-introduction-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="first-visit-introduction-title"
+    aria-describedby="first-visit-introduction-description"
+  >
     <div className="first-visit-introduction-modal-content">
-      <h2>{title}</h2>
-      <p>{description}</p>
+      <h2 id="first-visit-introduction-title">{title}</h2>
+      <p id="first-visit-introduction-description">{description}</p>
       <Button type="button" onClick={onContinue}>
         {getTexts('GAME_INTRODUCTION_CONTINUE')}
       </Button>
