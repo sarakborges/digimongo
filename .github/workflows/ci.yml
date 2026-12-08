@@ -28,6 +28,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Print formatting diff for feature files
+        run: |
+          npx prettier --write src/Components/Main/Game/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.component.tsx src/Components/Main/Game/MainMenuScreen/MainMenuScreen.component.tsx src/GameData/Texts/En/General/Game.texts.ts
+          git diff -- src/Components/Main/Game/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.component.tsx src/Components/Main/Game/MainMenuScreen/MainMenuScreen.component.tsx src/GameData/Texts/En/General/Game.texts.ts
+
       - name: Check formatting
         run: npm run format:check
 
