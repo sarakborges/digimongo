@@ -21,3 +21,14 @@
   font-weight: 900;
   text-shadow: 0 0 18px color-mix(in srgb, var(--palette-cyan) 22%, transparent);
 }
+
+.button.game-control-button.digimon-details-screen-nickname-edit {
+  width: 28px;
+  min-height: 28px;
+  height: 28px;
+}
+
+.button.game-control-button.digimon-details-screen-nickname-edit svg {
+  width: 11px;
+  height: 11px;
+}
