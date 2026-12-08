@@ -1,6 +1,7 @@
 import { type FC, useEffect, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { FaXmark } from 'react-icons/fa6'
 import type { PointOfInterest } from '../../../../Types'
 import { getTexts } from '../../../../Helpers/Language'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
@@ -76,7 +77,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
         title={getTexts('GAME_POI_BACK_LABEL')}
         onClick={onClose}
       >
-        <span aria-hidden="true">×</span>
+        <FaXmark aria-hidden="true" />
       </Button>
       {showIntroduction && (
         <FirstVisitIntroductionModal

@@ -22,6 +22,13 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     throw new Error('Code Fragments must be a non-negative integer.')
   }
 
+  if (
+    typeof profile.hasSeenPoiIntroduction !== 'boolean' ||
+    typeof profile.hasSeenDungeonIntroduction !== 'boolean'
+  ) {
+    throw new Error('Player introduction state is invalid.')
+  }
+
   if (!isPlayerProfileStatistics(profile.statistics)) {
     throw new Error('Player statistics are invalid.')
   }

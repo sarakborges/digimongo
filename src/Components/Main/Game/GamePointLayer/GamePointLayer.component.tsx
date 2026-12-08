@@ -8,9 +8,9 @@ import './GamePointLayer.style.css'
 
 type GamePointLayerProps = {
   pointOfInterest: PointOfInterest | null
+  dungeon: PointOfInterest | null
   showPoiIntroduction: boolean
   showDungeonIntroduction: boolean
-  dungeon: PointOfInterest | null
   onCollectReward: () => void
   onDismissPoiIntroduction: () => void
   onDismissDungeonIntroduction: () => void
@@ -39,12 +39,13 @@ export const GamePointLayer: FC<GamePointLayerProps> = ({
         onClose={onClosePointOfInterest}
       />
     )}
-
-    {dungeon && <DungeonScreen
+    {dungeon && (
+      <DungeonScreen
         point={dungeon}
         showIntroduction={showDungeonIntroduction}
         onDismissIntroduction={onDismissDungeonIntroduction}
         onClose={onCloseDungeon}
-      />}
+      />
+    )}
   </div>
 )
