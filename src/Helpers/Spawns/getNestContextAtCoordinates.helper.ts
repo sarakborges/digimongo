@@ -3,10 +3,10 @@ import type {
   SpawnContext,
   SpawnPool
 } from '../../Types'
-import { getNestMigrationWindow } from './getNestMigrationWindow.helper'
-import { resolveNestSpecies } from './resolveNestSpecies.helper'
 import { geometryContainsPoint } from './Geometry/geometryContainsPoint.helper'
 import { getGeometryBoundsArea } from './Geometry/getGeometryBoundsArea.helper'
+import { getNestMigrationWindow } from './getNestMigrationWindow.helper'
+import { resolveNestSpecies } from './resolveNestSpecies.helper'
 
 type Coordinates = {
   latitude: number
