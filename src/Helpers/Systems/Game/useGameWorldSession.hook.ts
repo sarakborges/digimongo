@@ -8,6 +8,7 @@ type UseGameWorldSessionProps = {
   addDigimon: Parameters<typeof useGameCaptureFlow>[0]['addDigimon']
   addCaptureRewards: Parameters<typeof useGameCaptureFlow>[0]['addCaptureRewards']
   updateDigimonCity: Parameters<typeof useGameCaptureFlow>[0]['updateDigimonCity']
+  collectPointOfInterestReward: (pointId: string, duration: number) => number | null
   onTransition: () => void
   onReturnToMap: () => void
   onViewCapturedDigimon: (digimonId: string) => void
@@ -18,6 +19,7 @@ export function useGameWorldSession({
   addDigimon,
   addCaptureRewards,
   updateDigimonCity,
+  collectPointOfInterestReward,
   onTransition,
   onReturnToMap,
   onViewCapturedDigimon
@@ -25,8 +27,7 @@ export function useGameWorldSession({
   const interactions = useGameWorldInteractions({
     profile,
     cooldownDurationMs: POINT_OF_INTEREST_COOLDOWN_MS,
-    collectPointOfInterestReward: (pointId, duration) =>
-      profile?.collectPointOfInterestReward?.(pointId, duration) ?? null,
+    collectPointOfInterestReward,
     onTransition
   })
   const map = useGameWorld({
