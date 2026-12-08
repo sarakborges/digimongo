@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 import type {
   CapturedDigimon,
@@ -22,19 +22,10 @@ import { getDigimonTrainingCost } from '../../../Helpers/Digimon'
 import { reverseGeocodeCity } from '../../../Helpers/Geo'
 import { getTexts } from '../../../Helpers/Language'
 import { usePlayerCollection } from '../../../Helpers/Systems/Collection'
-import {
-  useGameMap,
-  usePlayerMapPosition,
-  useSpawnTokenMap
-} from '../../../Helpers/Systems/Map'
-import {
-  usePlayerLocation,
-  usePlayerMovement
-} from '../../../Helpers/Systems/Player'
 import { usePlayerProfile } from '../../../Helpers/Systems/Profile'
 import { usePlayerDigitamas } from '../../../Helpers/Systems/Digitamas'
 import { useGameNotifications } from '../../../Helpers/Systems/Notifications'
-import { useSpawnTokens } from '../../../Helpers/Systems/Spawns'
+import { useGameWorld } from '../../../Helpers/Systems/World'
 
 import { Onboarding } from '../Onboarding'
 import { CaptureScreen } from './CaptureScreen'
@@ -65,8 +56,6 @@ type GameScreen =
   | 'encyclopedia'
 
 export function Game() {
-  const tokensRef = useRef<DigimonEncounter[]>([])
-  const joystickInputRef = useRef({ x: 0, y: 0 })
   const [loadingFinished, setLoadingFinished] = useState(false)
   const [gameStageScale, setGameStageScale] = useState(() =>
     Math.min(window.innerWidth / 360, window.innerHeight / 640)
@@ -148,9 +137,6 @@ export function Game() {
         : ids
     )
   }, [])
-  const { position, setPosition, positionRef, error, retryLocation } =
-    usePlayerLocation(profile !== null)
-
   const handleEncounterSelect = useCallback((encounter: DigimonEncounter) => {
     setSelectedEncounter(encounter)
     setScreenTransitionKey((current) => current + 1)
@@ -187,92 +173,19 @@ export function Game() {
 
   const {
     mapContainerRef,
-    mapRef,
     mapReady,
-    pointsOfInterestReady
-  } = useGameMap({
-    initialPosition: position,
-    positionRef,
-    tokensRef,
+    pointsOfInterestReady,
+    position,
+    error,
+    retryLocation,
+    removeEncounter,
+    handleJoystickInput
+  } = useGameWorld({
+    profile,
     onEncounterSelect: handleEncounterSelect,
     onPointOfInterestSelect: handlePointOfInterestSelect,
     onDungeonSelect: handleDungeonSelect
   })
-
-  const pointOfInterestCooldowns =
-    profile?.pointOfInterestCooldowns ?? {}
-
-  useEffect(() => {
-    const map = mapRef.current
-
-    if (!mapReady || !map) {
-      return
-    }
-
-    let expirationTimeout: number | undefined
-
-    const applyCooldowns = () => {
-      const now = Date.now()
-      let nextCooldownExpiration = Number.POSITIVE_INFINITY
-
-      Object.entries(pointOfInterestCooldowns).forEach(
-        ([pointId, cooldownUntil]) => {
-          const isAvailable = cooldownUntil <= now
-
-          map.setFeatureState(
-            { source: 'pois', id: pointId },
-            { available: isAvailable }
-          )
-
-          if (!isAvailable) {
-            nextCooldownExpiration = Math.min(
-              nextCooldownExpiration,
-              cooldownUntil
-            )
-          }
-        }
-      )
-
-      if (expirationTimeout !== undefined) {
-        window.clearTimeout(expirationTimeout)
-      }
-
-      if (Number.isFinite(nextCooldownExpiration)) {
-        expirationTimeout = window.setTimeout(() => {
-          setPointOfInterestCooldownRefresh((current) => current + 1)
-        }, Math.max(nextCooldownExpiration - Date.now() + 25, 0))
-      } else {
-        expirationTimeout = undefined
-      }
-    }
-
-    const handleSourceData = (event: { sourceId?: string }) => {
-      if (
-        event.sourceId === 'pois' &&
-        map.isSourceLoaded('pois')
-      ) {
-        applyCooldowns()
-      }
-    }
-
-    map.on('sourcedata', handleSourceData)
-
-    if (map.isSourceLoaded('pois')) {
-      applyCooldowns()
-    }
-
-    return () => {
-      map.off('sourcedata', handleSourceData)
-      if (expirationTimeout !== undefined) {
-        window.clearTimeout(expirationTimeout)
-      }
-    }
-  }, [
-    mapReady,
-    mapRef,
-    pointOfInterestCooldowns,
-    pointOfInterestCooldownRefresh
-  ])
 
   const handleCollectPointOfInterestReward = useCallback(() => {
     if (!selectedPointOfInterest) {
@@ -294,19 +207,6 @@ export function Game() {
         : current
     )
   }, [collectPointOfInterestReward, selectedPointOfInterest])
-
-  const { nearbyTokens, removeEncounter } = useSpawnTokens({ position })
-
-  useSpawnTokenMap({ tokens: nearbyTokens, mapRef, mapReady, tokensRef })
-
-  usePlayerMovement({
-    mapRef,
-    mapReady,
-    positionRef,
-    setPosition,
-    joystickInputRef
-  })
-  usePlayerMapPosition({ positionRef, mapRef, mapReady })
 
   const handleCaptureSuccess = useCallback(
     (encounter: DigimonEncounter, noErrors: boolean) => {
@@ -570,9 +470,7 @@ export function Game() {
             <>
               {isMapActive && (
                 <Joystick
-                  onInputChange={(input) => {
-                    joystickInputRef.current = input
-                  }}
+                  onInputChange={handleJoystickInput}
                 />
               )}
 
