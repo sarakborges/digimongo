@@ -37,12 +37,9 @@ import {
   attachMapBearingRotation,
   createPointOfInterestMap,
   startPlayerRangeAnimation,
-  normalizePointTags
 } from '../../Map'
 
 setWorkerUrl(workerUrl)
-
-const DIGIMON_MAP_SPRITE_PIXEL_RATIO = 3
 
 type UseGameMapProps = {
   initialPosition: Coordinates | null
