@@ -7,6 +7,8 @@ import type {
 } from '../../../../Types'
 import { getTexts } from '../../../../Helpers/Language'
 
+import './DigimonCollectionSortTrigger.style.css'
+
 type DigimonCollectionSortTriggerProps = {
   sortMethod: DigimonCollectionSortMethod
   sortDirection: DigimonCollectionSortDirection
@@ -54,5 +56,3 @@ export function DigimonCollectionSortTrigger({
     </Button>
   )
 }
-
-import './DigimonCollectionSortTrigger.style.css'
