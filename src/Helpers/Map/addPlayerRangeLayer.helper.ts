@@ -1,5 +1,6 @@
-import type { Coordinates } from '../../Types'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import type { Coordinates } from '../../Types'
 
 import { createRadiusPolygon } from '../Geo'
 

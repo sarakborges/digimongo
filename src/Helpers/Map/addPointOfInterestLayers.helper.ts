@@ -1,6 +1,10 @@
-import type { Map as MapLibreMap, ExpressionSpecification } from 'maplibre-gl'
+import type { ExpressionSpecification, Map as MapLibreMap } from 'maplibre-gl'
 
-import { GAME_ZOOM, MAP_MAX_ZOOM, MAP_MIN_ZOOM } from '../../Constants/Game.constants'
+import {
+  GAME_ZOOM,
+  MAP_MAX_ZOOM,
+  MAP_MIN_ZOOM
+} from '../../Constants/Game.constants'
 
 export function addPointOfInterestLayers(
   map: MapLibreMap,
