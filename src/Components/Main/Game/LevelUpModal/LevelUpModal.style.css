@@ -23,8 +23,7 @@
   font-size: 21px;
   font-weight: 900;
   letter-spacing: 0.12em;
-  text-shadow: 0 0 18px
-    color-mix(in srgb, var(--palette-cyan) 36%, transparent);
+  text-shadow: 0 0 18px var(--palette-cyan);
 }
 
 .level-up-modal-level {
@@ -33,8 +32,7 @@
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  text-shadow: 0 0 28px
-    color-mix(in srgb, var(--palette-cyan) 28%, transparent);
+  text-shadow: 0 0 28px var(--palette-cyan);
 }
 
 .level-up-modal-close {

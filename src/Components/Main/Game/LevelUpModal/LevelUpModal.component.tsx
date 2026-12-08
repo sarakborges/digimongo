@@ -14,10 +14,7 @@ type LevelUpModalProps = {
 }
 
 export const LevelUpModal: FC<LevelUpModalProps> = ({ level, onClose }) => (
-  <Modal
-    className="level-up-modal"
-    label={getTexts('GAME_LEVEL_UP_TITLE')}
-  >
+  <Modal className="level-up-modal" label={getTexts('GAME_LEVEL_UP_TITLE')}>
     <div className="level-up-modal-content">
       <h1 className="level-up-modal-title">
         {getTexts('GAME_LEVEL_UP_TITLE')}
