@@ -23,7 +23,7 @@ const MAX_TILE_DEPTH = 3
 const MIN_TILE_SIZE = 0.009
 const REQUEST_TIMEOUT_MS = 70_000
 const MIN_DISTANCE = 35
-const INTERVAL_SECONDS = 3600
+const INTERVAL_SECONDS = 1800
 const CACHE = resolve('.cache/spawns-import/porto-alegre')
 const TILES = join(CACHE, 'tiles')
 const STATE = join(CACHE, 'state.json')
@@ -807,7 +807,7 @@ async function rebuild(boundary, tiles, state) {
       totalTiles: tiles.length,
       sourceWays: all.filter((e) => e.type === 'way' && e.tags?.highway).length,
       spawnIntervalSeconds: INTERVAL_SECONDS,
-      encounterDurationSeconds: 2700,
+      encounterDurationSeconds: 1800,
       highwaySpacingMeters: SPACING,
       minSeparationMeters: MIN_DISTANCE
     },
@@ -835,7 +835,7 @@ async function rebuild(boundary, tiles, state) {
   })
   await saveJson(join(OUTPUT, 'manifest.json'), {
     schemaVersion: 1,
-    datasetVersion: 6,
+    datasetVersion: 7,
     region: REGION.id,
     files: {
       spawnPoints: 'spawn-points.geojson',
