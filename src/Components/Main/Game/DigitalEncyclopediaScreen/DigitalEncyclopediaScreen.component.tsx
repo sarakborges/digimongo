@@ -1,11 +1,13 @@
 import { type FC, useMemo, useState } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { Input } from '../../../../DesignSystem/Input'
-import type { DigimonAttribute, DigimonSpecies } from '../../../../Types'
 import { FaArrowLeft, FaBookOpen, FaXmark } from 'react-icons/fa6'
 
+import type { DigimonAttribute, DigimonSpecies } from '../../../../Types'
+
 import { getTextLocale, getTexts, type TextKey } from '../../../../Helpers/Language'
+
+import { Button } from '../../../../DesignSystem/Button'
+import { Input } from '../../../../DesignSystem/Input'
 import { DigimonArtwork } from '../DigimonArtwork'
 
 import './DigitalEncyclopediaScreen.style.css'
@@ -112,8 +114,12 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
               {selectedSpecies.name}
             </h1>
             <p className="digital-encyclopedia-screen-detail-japanese">
+              <span>{getTexts('GAME_ENCYCLOPEDIA_JAPANESE_NAME_LABEL')}</span>
               {selectedSpecies.japaneseName}
             </p>
+            <span className="digital-encyclopedia-screen-detail-id">
+              {getTexts('GAME_ENCYCLOPEDIA_SPECIES_ID_LABEL')}: {selectedSpecies.id}
+            </span>
           </header>
 
           <div className="digital-encyclopedia-screen-detail-content">
@@ -240,6 +246,38 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
                     {selectedSpecies.capture.hitboxHeight}
                   </strong>
                 </div>
+                {selectedSpecies.capture.movementSpeedRange && (
+                  <div>
+                    <span>
+                      {getTexts('GAME_ENCYCLOPEDIA_CAPTURE_SPEED_RANGE_LABEL')}
+                    </span>
+                    <strong>
+                      {selectedSpecies.capture.movementSpeedRange.min}–{' '}
+                      {selectedSpecies.capture.movementSpeedRange.max}
+                    </strong>
+                  </div>
+                )}
+                {selectedSpecies.capture.movementFrequency !== undefined && (
+                  <div>
+                    <span>
+                      {getTexts('GAME_ENCYCLOPEDIA_CAPTURE_FREQUENCY_LABEL')}
+                    </span>
+                    <strong>
+                      {selectedSpecies.capture.movementFrequency}
+                    </strong>
+                  </div>
+                )}
+                {selectedSpecies.capture.movementPauseDuration && (
+                  <div>
+                    <span>
+                      {getTexts('GAME_ENCYCLOPEDIA_CAPTURE_PAUSE_LABEL')}
+                    </span>
+                    <strong>
+                      {selectedSpecies.capture.movementPauseDuration.min}–{' '}
+                      {selectedSpecies.capture.movementPauseDuration.max}
+                    </strong>
+                  </div>
+                )}
               </div>
             </section>
 
