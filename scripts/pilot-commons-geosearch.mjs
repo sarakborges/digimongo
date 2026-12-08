@@ -89,6 +89,16 @@ const CATEGORY_HINTS = {
     'football',
     'soccer'
   ],
+  bicycle_rental: [
+    'bicycle rental',
+    'bike rental',
+    'bike station',
+    'bike share',
+    'bike poa',
+    'bicicletario',
+    'estacao de bicicletas'
+  ],
+  bed: ['mattress shop', 'bed store', 'loja de colchao', 'cama e colchao'],
   school: ['school', 'escola', 'colegio'],
   university: ['university', 'universidade', 'faculdade'],
   hospital: ['hospital'],
@@ -350,9 +360,9 @@ function getNameEvidence(properties, candidateText) {
       matchedTokens,
       coverage,
       exactPhrase,
+      distinctiveSingle,
       strong:
         exactPhrase ||
-        distinctiveSingle ||
         (alias.tokens.length >= 2 &&
           matchedTokens.length >= 2 &&
           coverage >= 0.67)
@@ -373,6 +383,7 @@ function getNameEvidence(properties, candidateText) {
     matchedTokens: [],
     coverage: 0,
     exactPhrase: false,
+    distinctiveSingle: false,
     strong: false
   }
 
@@ -390,7 +401,8 @@ function getNameEvidence(properties, candidateText) {
 
 function getAddressEvidence(properties, candidateText) {
   const tags = properties.tags ?? {}
-  const streetTokens = getTokens(tags['addr:street'])
+  const street = String(tags['addr:street'] ?? '')
+  const streetTokens = getTokens(street)
   const candidateTokens = new Set(getTokens(candidateText))
   const matchedStreetTokens = streetTokens.filter((token) =>
     candidateTokens.has(token)
@@ -405,19 +417,39 @@ function getAddressEvidence(properties, candidateText) {
     ''
   )
   const normalizedCandidate = normalizeText(candidateText)
-  const candidateNumbers =
-    normalizedCandidate.match(/\b\d+[a-z]?(?:[-/]\d+[a-z]?)?\b/g) ?? []
-  const normalizedNumbers = candidateNumbers.map((value) =>
-    value.replace(/\s+/g, '')
-  )
+  const normalizedStreet = normalizeText(street).replace(/\s+/g, ' ')
+  const streetIndex = normalizedStreet
+    ? normalizedCandidate.indexOf(normalizedStreet)
+    : -1
+  let localHouseNumber = ''
+
+  if (streetIndex >= 0) {
+    const beforeStreet = normalizedCandidate.slice(
+      Math.max(0, streetIndex - 16),
+      streetIndex
+    )
+    const afterStreet = normalizedCandidate.slice(
+      streetIndex + normalizedStreet.length,
+      streetIndex + normalizedStreet.length + 24
+    )
+    const numberBefore = beforeStreet.match(
+      /(?:^|[,#]\s*|\s)(\d+[a-z]?)\s*[, ]*$/i
+    )?.[1]
+    const numberAfter = afterStreet.match(
+      /^\s*[,#]\s*(\d+[a-z]?)(?=\b|[,; )])/i
+    )?.[1]
+
+    localHouseNumber = normalizeText(numberAfter ?? numberBefore ?? '')
+  }
+
   const hasHouseNumber = Boolean(
-    houseNumber && normalizedNumbers.includes(houseNumber)
+    houseNumber && localHouseNumber === houseNumber
   )
   const hasDifferentHouseNumber = Boolean(
     hasStreetMatch &&
-    houseNumber &&
-    normalizedNumbers.length > 0 &&
-    !hasHouseNumber
+      houseNumber &&
+      localHouseNumber &&
+      localHouseNumber !== houseNumber
   )
   const postcode = String(tags['addr:postcode'] ?? '').replace(/\D/g, '')
   const candidateDigits = normalizedCandidate.replace(/\D/g, '')
@@ -426,10 +458,11 @@ function getAddressEvidence(properties, candidateText) {
   )
 
   return {
-    street: String(tags['addr:street'] ?? ''),
+    street,
     houseNumber: String(tags['addr:housenumber'] ?? ''),
     streetCoverage,
     matchedStreetTokens,
+    candidateHouseNumber: localHouseNumber || undefined,
     hasStreetMatch,
     hasHouseNumber,
     hasPostcode,
@@ -729,6 +762,10 @@ function evaluateCandidate(feature, candidate) {
   const addressMismatch = addressEvidence.hasDifferentHouseNumber
   const exactNameAtCloseRange = nameEvidence.exactPhrase && distance <= 100
   const strongNameAtCloseRange = nameEvidence.strong && distance <= 50
+  const distinctiveSingleWithCategory =
+    nameEvidence.distinctiveSingle &&
+    categoryEvidence.matches &&
+    distance <= 25
   const exactAddressAtCloseRange =
     addressEvidence.hasExactAddress && distance <= 35
   const exactAddressWithCategory =
@@ -763,13 +800,14 @@ function evaluateCandidate(feature, candidate) {
   } else if (
     exactNameAtCloseRange ||
     strongNameAtCloseRange ||
+    distinctiveSingleWithCategory ||
     exactAddressWithCategory ||
     exactAddressAtCloseRange
   ) {
     status = 'likely-match'
     reason =
       exactNameAtCloseRange || strongNameAtCloseRange
-        ? 'Distinctive POI name or alias matches the image metadata within the accepted distance.'
+        ? 'Distinctive multi-word POI name or alias matches the image metadata within the accepted distance.'
         : 'Street and house number match the POI address; category and/or distance provide additional support.'
   } else if (
     nameEvidence.partial ||
