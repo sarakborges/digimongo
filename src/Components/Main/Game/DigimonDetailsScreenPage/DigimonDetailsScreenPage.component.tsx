@@ -1,6 +1,5 @@
 import type { FC } from 'react'
 
-import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
 import { DigimonDetailsEvaluation } from '../DigimonDetailsEvaluation'
 import { DigimonDetailsHero } from '../DigimonDetailsHero'
