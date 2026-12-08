@@ -1,6 +1,6 @@
 const DIGIMON_MAP_SPRITE_SIZE = 153
 
-function loadMapImage(source: string): Promise<ImageData | null> {
+export function loadMapImage(source: string): Promise<ImageData | null> {
   return new Promise((resolve) => {
     const image = new Image()
     image.decoding = 'async'
