@@ -1,0 +1,95 @@
+import type { GameSceneController } from '../GameScene/GameScene.type'
+import { GameCaptureLayer } from '../GameCaptureLayer'
+import { GamePointLayer } from '../GamePointLayer'
+import { GameWorldOverlay } from '../GameWorldOverlay'
+
+import './GameSceneWorldLayers.style.css'
+
+type GameSceneWorldLayersProps = {
+  controller: GameSceneController
+}
+
+export function GameSceneWorldLayers({
+  controller
+}: GameSceneWorldLayersProps) {
+  const {
+    loadingFinished,
+    handleLoadingFinished,
+    profile,
+    markPoiIntroductionSeen,
+    markDungeonIntroductionSeen,
+    position,
+    mapReady,
+    pointsOfInterestReady,
+    error,
+    isMapActive,
+    gameToasts,
+    handleJoystickInput,
+    retryLocation,
+    dismissGameToast,
+    handleOpenMenu,
+    handleOpenProfile,
+    handleOpenQuests,
+    selectedPointOfInterest,
+    selectedDungeon,
+    handleCollectPointOfInterestReward,
+    handleClosePointOfInterest,
+    handleCloseDungeon,
+    selectedEncounter,
+    selectedSpecies,
+    capturedSpecies,
+    lastCaptureRewards,
+    handleCaptureSuccess,
+    handleCaptureFlee,
+    handleCaptureExit,
+    handleViewCapturedDigimon,
+    handleSuccessReturn
+  } = controller
+
+  return (
+    <>
+      <GameWorldOverlay
+        isMapActive={isMapActive}
+        loadingFinished={loadingFinished}
+        error={error}
+        locationReady={position !== null}
+        mapReady={mapReady}
+        pointsOfInterestReady={pointsOfInterestReady}
+        profileName={profile.name}
+        experience={profile.experience}
+        toasts={gameToasts}
+        onJoystickInput={handleJoystickInput}
+        onRetryLocation={retryLocation}
+        onLoadingFinished={handleLoadingFinished}
+        onDismissToast={dismissGameToast}
+        onOpenMenu={handleOpenMenu}
+        onOpenProfile={handleOpenProfile}
+        onOpenQuests={handleOpenQuests}
+      />
+
+      <GamePointLayer
+        pointOfInterest={selectedPointOfInterest}
+        dungeon={selectedDungeon}
+        showPoiIntroduction={!profile.seenPages.includes('poi')}
+        showDungeonIntroduction={!profile.seenPages.includes('dungeon')}
+        onDismissPoiIntroduction={markPoiIntroductionSeen}
+        onDismissDungeonIntroduction={markDungeonIntroductionSeen}
+        onCollectReward={handleCollectPointOfInterestReward}
+        onClosePointOfInterest={handleClosePointOfInterest}
+        onCloseDungeon={handleCloseDungeon}
+      />
+
+      <GameCaptureLayer
+        encounter={selectedEncounter}
+        encounterSpecies={selectedSpecies ?? undefined}
+        capturedSpecies={capturedSpecies ?? undefined}
+        rewards={lastCaptureRewards}
+        onCaptureSuccess={handleCaptureSuccess}
+        onCaptureFlee={handleCaptureFlee}
+        onCaptureExit={handleCaptureExit}
+        onViewDigimon={handleViewCapturedDigimon}
+        onReturnToMap={handleSuccessReturn}
+      />
+    </>
+  )
+}

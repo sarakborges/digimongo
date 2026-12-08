@@ -1,3 +1,4 @@
+export type { CaptureRewards } from './CaptureRewards.type'
 export type { DigimonAttribute } from './DigimonAttribute.type'
 export type {
   DigimonAttack,
@@ -5,6 +6,7 @@ export type {
   DigimonAttackType
 } from './DigimonAttack.type'
 export type { DigimonElement } from './DigimonElement.type'
+export type { GameToast } from './GameToast.type'
 export type {
   CapturedDigimon,
   DigimonBaseStats,
@@ -13,6 +15,7 @@ export type {
   DigimonIVs,
   DigimonMovementPattern,
   DigimonMovementRange,
+  DigimonRewardRange,
   DigimonSpecies,
   DigimonStage
 } from './DigimonEncounter.type'
@@ -23,13 +26,13 @@ export type {
 } from './DigimonCollectionSort.type'
 export type { Coordinates } from './Coordinates.type'
 export type { PlayerProfile } from './PlayerProfile.type'
+export type { PlayerProfileStatistics } from './PlayerProfileStatistics.type'
 export type { PointOfInterest } from './PointOfInterest.type'
 export type { DigimonTrainingCost } from './DigimonTraining.type'
 export type { TestToken } from './TestToken.type'
 export type {
   DigimonDetailsScreenCarouselState,
   DigimonDetailsScreenDragStart,
-  DigimonDetailsScreenPageProps,
   DigimonDetailsScreenProps,
   DigimonDetailsScreenSwipeDirection
 } from './DigimonDetailsScreen.type'

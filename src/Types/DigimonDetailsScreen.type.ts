@@ -15,16 +15,6 @@ export type DigimonDetailsScreenDragStart = {
   pointerId: number
 }
 
-export type DigimonDetailsScreenPageProps = {
-  digimon: CapturedDigimon
-  species?: DigimonSpecies
-  idSuffix: string
-  digitalEnergy: number
-  speciesCodes: Record<string, number>
-  onTrain: () => void
-  onRequestRename?: () => void
-}
-
 export type DigimonDetailsScreenProps = {
   digimon: CapturedDigimon
   species?: DigimonSpecies

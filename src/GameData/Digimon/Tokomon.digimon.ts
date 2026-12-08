@@ -6,9 +6,11 @@ export const TOKOMON_SPECIES = createInTrainingSpecies(
     name: 'Tokomon',
     japaneseName: 'トコモン',
     fields: ['Virus Busters'],
+    codeFragmentDrop: { min: 2, max: 5 },
     description:
       'A tiny Digimon with limb-like protrusions beneath its body. Despite its adorable appearance and innocent nature, it may suddenly open its wide mouth and bite with densely packed fangs.',
     referenceUrl: 'https://wikimon.net/Tokomon',
+    image: '/digimons/tokomon.png',
     attacks: [
       {
         id: 'awa',

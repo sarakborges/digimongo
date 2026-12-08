@@ -1,0 +1,40 @@
+.player-profile-identity {
+  display: grid;
+  flex: 0 0 250px;
+  justify-items: center;
+  align-content: center;
+  gap: 15px;
+  min-height: 220px;
+  padding: 12px 18px 24px;
+  color: var(--palette-white);
+}
+
+.player-profile-identity-avatar {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--palette-white);
+  background: var(--palette-blue);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--palette-blue) 24%, transparent);
+}
+
+.player-profile-identity-avatar svg {
+  width: 42px;
+  height: 42px;
+}
+
+.player-profile-identity h1 {
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--palette-white);
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}

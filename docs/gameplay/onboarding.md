@@ -258,3 +258,15 @@ A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorr
 - Edição ou exclusão do perfil.
 - Outros dados de perfil além do nome e da preferência de ordenação da coleção documentada.
 - Conteúdo narrativo definitivo para o diálogo.
+
+
+## 10. Primeira abertura de POIs e dungeons
+
+A primeira abertura de um POI e a primeira abertura de uma dungeon apresentam introduções independentes. Cada introdução é exibida somente uma vez por perfil local, antes de liberar a interação com a tela correspondente.
+
+- POI: explica provisoriamente que pontos de interesse são locais do Mundo Digital onde o jogador pode coletar recompensas e descobrir atividades.
+- Dungeon: explica provisoriamente que dungeons são locais especiais com desafios e oportunidades de exploração; funcionalidades adicionais serão implementadas posteriormente.
+- Cada modal apresenta título, descrição e a ação **CONTINUE**. Não utiliza ícones.
+- Fechar/continuar a introdução salva a flag correspondente no perfil. As flags são independentes: ver a introdução de POI não marca a introdução de dungeon como vista.
+
+O perfil mantém `hasSeenPoiIntroduction` e `hasSeenDungeonIntroduction`, ambas inicialmente `false`. Perfis existentes sem essas propriedades recebem os valores padrão durante a leitura, sem perder os demais dados.

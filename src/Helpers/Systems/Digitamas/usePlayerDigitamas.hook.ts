@@ -6,49 +6,72 @@ import {
   writePlayerDigitamas
 } from './digitamasStorage.helper'
 
-export function usePlayerDigitamas() {
+type UsePlayerDigitamasProps = {
+  onDigitamaFound: () => boolean
+  onDigitamaHatched: () => boolean
+}
+
+export function usePlayerDigitamas({
+  onDigitamaFound,
+  onDigitamaHatched
+}: UsePlayerDigitamasProps) {
   const [digitamas, setDigitamas] = useState(readPlayerDigitamas)
   const digitamasRef = useRef(digitamas)
 
-  const addDigitama = useCallback((digitama: PlayerDigitama): boolean => {
-    if (digitamasRef.current.some(({ id }) => id === digitama.id)) {
-      return false
-    }
-
-    try {
-      const nextDigitamas = writePlayerDigitamas([
-        ...digitamasRef.current,
-        digitama
-      ])
-
-      digitamasRef.current = nextDigitamas
-      setDigitamas(nextDigitamas)
-
-      return true
-    } catch {
-      return false
-    }
-  }, [])
-
-  const removeDigitama = useCallback((digitamaId: string): boolean => {
+  const removeDigitamaFromCollection = useCallback((digitamaId: string) => {
     const nextDigitamas = digitamasRef.current.filter(
       ({ id }) => id !== digitamaId
     )
 
-    if (nextDigitamas.length === digitamasRef.current.length) {
-      return false
-    }
+    if (nextDigitamas.length === digitamasRef.current.length) return false
 
     try {
       const savedDigitamas = writePlayerDigitamas(nextDigitamas)
       digitamasRef.current = savedDigitamas
       setDigitamas(savedDigitamas)
-
       return true
     } catch {
       return false
     }
   }, [])
 
-  return { digitamas, addDigitama, removeDigitama }
+  const addDigitama = useCallback(
+    (digitama: PlayerDigitama): boolean => {
+      if (digitamasRef.current.some(({ id }) => id === digitama.id)) {
+        return false
+      }
+
+      try {
+        const nextDigitamas = writePlayerDigitamas([
+          ...digitamasRef.current,
+          digitama
+        ])
+
+        digitamasRef.current = nextDigitamas
+        setDigitamas(nextDigitamas)
+        onDigitamaFound()
+        return true
+      } catch {
+        return false
+      }
+    },
+    [onDigitamaFound]
+  )
+
+  const hatchDigitama = useCallback(
+    (digitamaId: string): boolean => {
+      if (!removeDigitamaFromCollection(digitamaId)) return false
+
+      onDigitamaHatched()
+      return true
+    },
+    [onDigitamaHatched, removeDigitamaFromCollection]
+  )
+
+  return {
+    digitamas,
+    addDigitama,
+    removeDigitama: removeDigitamaFromCollection,
+    hatchDigitama
+  }
 }

@@ -95,6 +95,7 @@
   border-radius: 0;
   color: var(--palette-white);
   background: transparent;
+  box-shadow: none;
   cursor: pointer;
   text-align: left;
   transition: color 160ms ease;
@@ -104,6 +105,11 @@
 .digital-encyclopedia-screen-entry:focus-visible {
   color: var(--palette-blue);
   background: transparent;
+  box-shadow: none;
+}
+
+.digital-encyclopedia-screen-entry:active {
+  transform: none;
 }
 
 .digital-encyclopedia-screen-entry:focus-visible {

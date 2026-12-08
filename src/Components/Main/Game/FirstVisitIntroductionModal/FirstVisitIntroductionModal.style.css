@@ -1,0 +1,54 @@
+.first-visit-introduction-modal {
+  position: absolute;
+  z-index: 1400;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--palette-navy) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.first-visit-introduction-modal-content {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: min(100%, 290px);
+  padding: 28px 22px;
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--palette-navy) 96%, transparent);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--palette-cyan) 12%, transparent);
+  text-align: center;
+  animation: first-visit-introduction-enter 240ms ease-out both;
+}
+
+.first-visit-introduction-modal-content h2 {
+  margin: 0;
+  color: var(--palette-cyan);
+  font-size: 16px;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+}
+
+.first-visit-introduction-modal-content p {
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 82%, transparent);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.first-visit-introduction-modal-content button {
+  width: 100%;
+}
+
+@keyframes first-visit-introduction-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .first-visit-introduction-modal-content {
+    animation-duration: 160ms;
+  }
+}

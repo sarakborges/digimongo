@@ -1,36 +1,15 @@
-import { type FC, useEffect } from 'react'
+import type { FC } from 'react'
+
+import type { GameToast } from '../../../../Types'
+import { GameToastItem } from '../GameToastItem'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './GameToastStack.style.css'
 
-type GameToast = {
-  id: number
-  message: string
-}
-
 type GameToastStackProps = {
   toasts: GameToast[]
   onDismiss: (toastId: number) => void
-}
-
-type GameToastItemProps = {
-  toast: GameToast
-  onDismiss: (toastId: number) => void
-}
-
-const GameToastItem: FC<GameToastItemProps> = ({ toast, onDismiss }) => {
-  useEffect(() => {
-    const timeout = window.setTimeout(() => onDismiss(toast.id), 3600)
-
-    return () => window.clearTimeout(timeout)
-  }, [toast.id, onDismiss])
-
-  return (
-    <div className="game-toast" role="status">
-      {toast.message}
-    </div>
-  )
 }
 
 export const GameToastStack: FC<GameToastStackProps> = ({

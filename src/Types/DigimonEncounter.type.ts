@@ -31,12 +31,22 @@ export type DigimonCaptureSettings = {
 }
 
 export type DigimonStage =
-  'Fresh' | 'In-Training' | 'Rookie' | 'Champion' | 'Ultimate' | 'Mega'
+  | 'Fresh'
+  | 'In-Training'
+  | 'Rookie'
+  | 'Champion'
+  | 'Ultimate'
+  | 'Mega'
 
 export type DigimonBaseStats = {
   attack: number
   defense: number
   stamina: number
+}
+
+export type DigimonRewardRange = {
+  min: number
+  max: number
 }
 
 export type DigimonSpecies = {
@@ -49,6 +59,8 @@ export type DigimonSpecies = {
   fields: string[]
   attacks: DigimonAttack[]
   baseStats: DigimonBaseStats
+  codeFragmentDrop: DigimonRewardRange
+  patternDropChance: number
   description: string
   referenceUrl: string
   capture: DigimonCaptureSettings

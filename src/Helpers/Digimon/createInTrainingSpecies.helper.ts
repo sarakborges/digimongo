@@ -9,10 +9,14 @@ const IN_TRAINING_CAPTURE_SETTINGS = {
   hitboxHeight: 164
 }
 
+const DEFAULT_PATTERN_DROP_CHANCE = 0.05
+
 type InTrainingSpeciesDefinition = Omit<
   DigimonSpecies,
-  'stage' | 'attribute' | 'capture'
->
+  'stage' | 'attribute' | 'capture' | 'patternDropChance'
+> & {
+  patternDropChance?: number
+}
 
 type InTrainingMovementSettings = Partial<
   Pick<
@@ -29,8 +33,27 @@ export function createInTrainingSpecies(
   definition: InTrainingSpeciesDefinition,
   movement: InTrainingMovementSettings = {}
 ): DigimonSpecies {
+  if (
+    definition.fields.length === 0 ||
+    definition.fields.some((field) => !field.trim())
+  ) {
+    throw new TypeError('In-Training species must define at least one Field.')
+  }
+
+  const patternDropChance =
+    definition.patternDropChance ?? DEFAULT_PATTERN_DROP_CHANCE
+
+  if (
+    !Number.isFinite(patternDropChance) ||
+    patternDropChance < 0 ||
+    patternDropChance > 1
+  ) {
+    throw new RangeError('Pattern drop chance must be between 0 and 1.')
+  }
+
   return {
     ...definition,
+    patternDropChance,
     stage: 'In-Training',
     attribute: 'None',
     capture: { ...IN_TRAINING_CAPTURE_SETTINGS, ...movement }

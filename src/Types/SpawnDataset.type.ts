@@ -71,7 +71,10 @@ export type SpawnDataset = {
 }
 
 export type SpawnPlayerEncounter = {
-  encounter: DigimonEncounter
+  encounter: Omit<DigimonEncounter, 'fastAttack' | 'chargedAttack'> & {
+    fastAttackId: string
+    chargedAttackId: string
+  }
   expiresAt: number
 }
 

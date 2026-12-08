@@ -8,38 +8,3 @@
   margin-top: 4px;
   pointer-events: none;
 }
-
-.game-toast {
-  max-width: 100%;
-  padding: 7px 10px;
-  border-left: 2px solid var(--palette-blue);
-  border-radius: 4px;
-  color: var(--palette-white);
-  background: color-mix(in srgb, var(--palette-navy) 90%, transparent);
-  box-shadow: 0 4px 12px
-    color-mix(in srgb, var(--palette-navy) 28%, transparent);
-  font-size: 11px;
-  font-weight: 850;
-  letter-spacing: 0.045em;
-  line-height: 1.35;
-  text-align: right;
-  animation: game-toast-enter 180ms ease-out both;
-}
-
-@keyframes game-toast-enter {
-  from {
-    opacity: 0;
-    transform: translateX(6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .game-toast {
-    animation-duration: 120ms;
-  }
-}

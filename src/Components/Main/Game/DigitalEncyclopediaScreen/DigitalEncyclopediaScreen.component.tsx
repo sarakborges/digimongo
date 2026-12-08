@@ -339,7 +339,7 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
           {speciesList.length > 0 ? (
             <div className="digital-encyclopedia-screen-list">
               {speciesList.map((species, index) => (
-                <button
+                <Button
                   className="digital-encyclopedia-screen-entry"
                   type="button"
                   key={species.id}
@@ -363,7 +363,7 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
                   <span className="digital-encyclopedia-screen-entry-arrow">
                     ›
                   </span>
-                </button>
+                </Button>
               ))}
             </div>
           ) : (

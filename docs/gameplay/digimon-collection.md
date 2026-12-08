@@ -354,3 +354,17 @@ Não incluído:
 ### Nota sobre o padrão de CP
 
 A branch atual ainda não contém uma tela ou componente de batalha. Para evitar introduzir um padrão visual sem referência disponível, o CP foi extraído para a classe compartilhada `game-cp`, reutilizando o formato textual `(CP N)` já usado na captura. A futura tela de batalha deverá reutilizar esse mesmo padrão.
+
+
+## Estatísticas acumuladas do perfil
+
+O perfil mantém estatísticas de toda a jornada, independentes da coleção atual. Remover ou decompor um Digimon não reduz os totais.
+
+- `totalDigimonsCaught`: total de capturas bem-sucedidas.
+- `speciesCaught`: conjunto de IDs de espécies capturadas.
+- `fieldsCaught`: conjunto de Fields distintos entre as espécies capturadas.
+- `attributesCaught`: conjunto de Attributes distintos capturados; espécies com Attribute `None` não adicionam uma classificação.
+- `digitamasFound`: total de Digitamas adicionados ao inventário.
+- `digitamasHatched`: total de Digitamas chocados.
+
+Os conjuntos são acumulados sem duplicatas. Os contadores de Digitama são atualizados pelos eventos explícitos de descoberta e incubação.
