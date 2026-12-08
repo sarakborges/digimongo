@@ -10,7 +10,7 @@ export type GameCollectionLayerProps = {
   collection: CapturedDigimon[]
   digitamas: PlayerDigitama[]
   speciesById: Record<string, DigimonSpecies>
-  sortPreferences: DigimonCollectionSort
+  sortPreferences?: DigimonCollectionSort
   selectedDigimon?: CapturedDigimon
   previousDigimon?: CapturedDigimon
   nextDigimon?: CapturedDigimon

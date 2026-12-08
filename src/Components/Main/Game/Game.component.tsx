@@ -21,8 +21,6 @@ import { GameCaptureLayer } from './GameCaptureLayer'
 import { GameMenuLayer } from './GameMenuLayer'
 import { GameCollectionLayer } from './GameCollectionLayer'
 import { GameTransitionLayer } from './GameTransitionLayer'
-import { DigimonCollectionScreen } from './DigimonCollectionScreen'
-import { DigimonDetailsScreen } from './DigimonDetailsScreen'
 
 import './Game.style.css'
 
@@ -318,7 +316,7 @@ export function Game() {
 
               <GameCaptureLayer
                 encounter={selectedEncounter}
-                encounterSpecies={selectedSpecies}
+                encounterSpecies={selectedSpecies ?? undefined}
                 capturedSpecies={capturedSpecies ?? undefined}
                 rewards={lastCaptureRewards}
                 onCaptureSuccess={handleCaptureSuccess}
@@ -359,7 +357,7 @@ export function Game() {
                 digitamas={digitamas}
                 speciesById={DIGIMON_SPECIES}
                 sortPreferences={profile.digimonCollectionSort}
-                selectedDigimon={selectedCapturedDigimon}
+                selectedDigimon={selectedDigimon}
                 previousDigimon={previousDigimon}
                 nextDigimon={nextDigimon}
                 digitalEnergy={profile.digitalEnergy}
