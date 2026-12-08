@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - main
+      - debug/prettier-collection-storage
 
 permissions:
   contents: read
@@ -27,6 +28,11 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Format and print collection reader
+        run: |
+          npx prettier --write src/Helpers/Systems/Collection/readPlayerCollection.helper.ts
+          cat src/Helpers/Systems/Collection/readPlayerCollection.helper.ts
 
       - name: Check formatting
         run: npm run format:check
