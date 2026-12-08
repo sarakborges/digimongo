@@ -29,6 +29,7 @@ type UseGameCaptureFlowProps = {
   removeEncounter: (encounterId: string) => void
   updateDigimonCity: (digimonId: string, city: string) => boolean
   onTransition: () => void
+  onClearEncounter: () => void
   onViewCapturedDigimon: (digimonId: string) => void
   onReturnToMap: () => void
 }
@@ -46,24 +47,15 @@ export function useGameCaptureFlow({
   removeEncounter,
   updateDigimonCity,
   onTransition,
+  onClearEncounter,
   onViewCapturedDigimon,
   onReturnToMap
 }: UseGameCaptureFlowProps) {
-  const [selectedEncounter, setSelectedEncounter] =
-    useState<DigimonEncounter | null>(null)
   const [lastCapturedDigimon, setLastCapturedDigimon] =
     useState<CapturedDigimon | null>(null)
   const [lastCaptureRewards, setLastCaptureRewards] =
     useState<CaptureRewards>(EMPTY_CAPTURE_REWARDS)
   const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
-
-  const handleEncounterSelect = useCallback(
-    (encounter: DigimonEncounter) => {
-      setSelectedEncounter(encounter)
-      onTransition()
-    },
-    [onTransition]
-  )
 
   const handleCaptureSuccess = useCallback(
     (encounter: DigimonEncounter, noErrors: boolean) => {
@@ -108,9 +100,9 @@ export function useGameCaptureFlow({
   )
 
   const handleCaptureExit = useCallback(() => {
-    setSelectedEncounter(null)
+    onClearEncounter()
     onTransition()
-  }, [onTransition])
+  }, [onClearEncounter, onTransition])
 
   const handleViewCapturedDigimon = useCallback(() => {
     if (!lastCapturedDigimon) {
@@ -129,16 +121,14 @@ export function useGameCaptureFlow({
   }, [onReturnToMap])
 
   const handleCaptureFlashEnd = useCallback(() => {
-    setSelectedEncounter(null)
+    onClearEncounter()
     setCaptureFlashVisible(false)
-  }, [])
+  }, [onClearEncounter])
 
   return {
-    selectedEncounter,
     lastCapturedDigimon,
     lastCaptureRewards,
     captureFlashVisible,
-    handleEncounterSelect,
     handleCaptureSuccess,
     handleCaptureFlee,
     handleCaptureExit,

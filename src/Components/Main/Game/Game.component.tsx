@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 
-import type { CapturedDigimon, PointOfInterest } from '../../../Types'
+import type {
+  CapturedDigimon,
+  DigimonEncounter,
+  PointOfInterest
+} from '../../../Types'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
@@ -40,6 +44,8 @@ export function Game() {
   const [gameStageScale, setGameStageScale] = useState(() =>
     Math.min(window.innerWidth / 360, window.innerHeight / 640)
   )
+  const [selectedEncounter, setSelectedEncounter] =
+    useState<DigimonEncounter | null>(null)
   const [selectedPointOfInterest, setSelectedPointOfInterest] =
     useState<PointOfInterest | null>(null)
   const [selectedDungeon, setSelectedDungeon] =
@@ -139,6 +145,17 @@ export function Game() {
     triggerTransition()
   }, [triggerTransition])
 
+  const handleEncounterSelect = useCallback(
+    (encounter: DigimonEncounter) => {
+      setSelectedEncounter(encounter)
+      triggerTransition()
+    },
+    [triggerTransition]
+  )
+  const handleClearEncounter = useCallback(() => {
+    setSelectedEncounter(null)
+  }, [])
+
   const {
     mapContainerRef,
     mapReady,
@@ -189,11 +206,9 @@ export function Game() {
   )
 
   const {
-    selectedEncounter,
     lastCapturedDigimon,
     lastCaptureRewards,
     captureFlashVisible,
-    handleEncounterSelect,
     handleCaptureSuccess,
     handleCaptureFlee,
     handleCaptureExit,
@@ -206,6 +221,7 @@ export function Game() {
     removeEncounter,
     updateDigimonCity,
     onTransition: triggerTransition,
+    onClearEncounter: handleClearEncounter,
     onViewCapturedDigimon: handleOpenCapturedDigimonFromMap,
     onReturnToMap: handleReturnToMap
   })
