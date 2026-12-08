@@ -835,7 +835,7 @@ async function rebuild(boundary, tiles, state) {
   })
   await saveJson(join(OUTPUT, 'manifest.json'), {
     schemaVersion: 1,
-    datasetVersion: 3,
+    datasetVersion: 6,
     region: REGION.id,
     files: {
       spawnPoints: 'spawn-points.geojson',
