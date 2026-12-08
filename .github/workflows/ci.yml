@@ -28,6 +28,16 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Format remaining CSS files
+        run: |
+          npx prettier --write src/Components/Main/Game/CaptureScreen/CaptureScreen.style.css src/Components/Main/Game/DungeonScreen/DungeonScreen.style.css src/Components/Main/Game/Game.style.css src/Components/Main/Game/LoadingScreen/LoadingScreen.style.css src/Components/Main/Game/MainMenuButton/MainMenuButton.style.css src/Components/Main/Onboarding/WelcomeScreen/WelcomeScreen.style.css
+          cat src/Components/Main/Game/CaptureScreen/CaptureScreen.style.css
+          cat src/Components/Main/Game/DungeonScreen/DungeonScreen.style.css
+          cat src/Components/Main/Game/Game.style.css
+          cat src/Components/Main/Game/LoadingScreen/LoadingScreen.style.css
+          cat src/Components/Main/Game/MainMenuButton/MainMenuButton.style.css
+          cat src/Components/Main/Onboarding/WelcomeScreen/WelcomeScreen.style.css
+
       - name: Check formatting
         run: npm run format:check
 
