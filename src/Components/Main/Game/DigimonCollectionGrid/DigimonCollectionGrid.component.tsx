@@ -7,6 +7,8 @@ import {
 import { getTexts } from '../../../../Helpers/Language'
 import { DigimonArtwork } from '../DigimonArtwork'
 
+import './DigimonCollectionGrid.style.css'
+
 type DigimonCollectionGridProps = {
   digimons: CapturedDigimon[]
   collectionCount: number
@@ -91,5 +93,3 @@ export function DigimonCollectionGrid({
     </div>
   )
 }
-
-import './DigimonCollectionGrid.style.css'
