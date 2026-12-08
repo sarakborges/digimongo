@@ -58,7 +58,9 @@ export function DigimonDetailsEvaluation({
             </div>
             <div
               className="digimon-details-screen-iv-track"
-              style={{ '--iv-progress': (iv.value / 15) * 100 + '%' } as CSSProperties}
+              style={
+                { '--iv-progress': (iv.value / 15) * 100 + '%' } as CSSProperties
+              }
               role="progressbar"
               aria-label={getTexts('GAME_DETAILS_IV_ARIA_LABEL', {
                 '{{STAT}}': iv.name
