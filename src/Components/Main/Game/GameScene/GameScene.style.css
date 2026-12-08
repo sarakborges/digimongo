@@ -1,3 +1,1 @@
-.game-scene {
-  position: relative;
-}
+/* Screen composition inherits its visual styles from the Game container. */
