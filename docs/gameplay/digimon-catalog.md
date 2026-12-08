@@ -121,3 +121,8 @@ Every species file links directly to its reference page through `referenceUrl`.
 - [Digimon Tamers](https://wikimon.net/Digimon_Tamers)
 - [Digimon Savers](https://wikimon.net/Digimon_Savers)
 - [Digimon Fields](https://wikimon.net/Field)
+
+
+### Field verification
+
+Species Fields are recorded only when Wikimon's species profile explicitly lists a Field. Chicomon (displayed in-game as Chibimon) is assigned Dragon's Roar. Species whose Wikimon profiles do not list a Field retain an empty array; game-specific species groups and habitat descriptions are not treated as Fields.

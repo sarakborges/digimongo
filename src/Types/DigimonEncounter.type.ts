@@ -59,7 +59,7 @@ export type DigimonSpecies = {
   fields: string[]
   attacks: DigimonAttack[]
   baseStats: DigimonBaseStats
-  codeFragmentDrop?: DigimonRewardRange
+  codeFragmentDrop: DigimonRewardRange
   description: string
   referenceUrl: string
   capture: DigimonCaptureSettings

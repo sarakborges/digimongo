@@ -10,6 +10,7 @@ export const UPAMON_SPECIES = createInTrainingSpecies(
     description:
       'An amphibian Baby Digimon with ear-like gills. It can live on land or underwater but prefers land; its carefree temperament makes it mistake bullying for play.',
     referenceUrl: 'https://wikimon.net/Upamon',
+    image: '/digimons/upamon.png',
     attacks: [
       {
         id: 'tackle',

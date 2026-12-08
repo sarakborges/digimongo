@@ -10,6 +10,7 @@ export const TUNOMON_SPECIES = createInTrainingSpecies(
     description:
       'A tiny Digimon whose head feeler has hardened into a horn. Playful and mischievous, it has not yet awakened its fighting instincts.',
     referenceUrl: 'https://wikimon.net/Tunomon',
+    image: '/digimons/tunomon.png',
     attacks: [
       {
         id: 'awa',
