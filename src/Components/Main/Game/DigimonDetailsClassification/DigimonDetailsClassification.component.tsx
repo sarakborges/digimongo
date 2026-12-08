@@ -37,7 +37,12 @@ export function DigimonDetailsClassification({
       aria-label={label}
     >
       {attributeImage && (
-        <img src={attributeImage} alt={attribute} title={attribute} draggable={false} />
+        <img
+          src={attributeImage}
+          alt={attribute}
+          title={attribute}
+          draggable={false}
+        />
       )}
       {attributeImage && fields.length > 0 && (
         <span
