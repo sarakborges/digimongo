@@ -1,6 +1,8 @@
 import type { MutableRefObject } from 'react'
-import type { Coordinates } from '../../Types'
+
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+
+import type { Coordinates } from '../../Types'
 
 import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
 import { createRadiusPolygon } from '../Geo'

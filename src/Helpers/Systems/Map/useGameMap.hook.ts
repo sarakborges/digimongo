@@ -1,6 +1,5 @@
 import { type MutableRefObject, useEffect, useRef, useState } from 'react'
 
-
 import {
   Map as MapLibreMap,
   setWorkerUrl
@@ -28,9 +27,6 @@ import {
 } from '../../../Constants/Game.constants'
 
 import { getDistanceInMeters } from '../../Geo'
-import { createPointOfInterestMap } from '../../Map/createPointOfInterestMap.helper'
-import { startPlayerRangeAnimation } from '../../Map/startPlayerRangeAnimation.helper'
-import { attachMapBearingRotation } from '../../Map/attachMapBearingRotation.helper'
 import {
   addDungeonLayers,
   addGameMapSources,
@@ -40,10 +36,12 @@ import {
   addPointOfInterestLayers,
   addSpawnTokenLayers,
   applyMapPalette,
+  attachMapBearingRotation,
+  createPointOfInterestMap,
+  startPlayerRangeAnimation,
   getMarkerHit,
   isInsideCircle,
   loadMapImage,
-  normalizePointCoordinates,
   normalizePointCoordinates,
   normalizePointTags
 } from '../../Map'
@@ -141,7 +139,7 @@ export function useGameMap({
       | ((event: { sourceId?: string }) => void)
       | null = null
     let pointsOfInterestLoadStarted = false
-    let stopPlayerRangeAnimation = () => undefined
+    let stopPlayerRangeAnimation: () => void = () => undefined
     const resizeObserver =
       typeof ResizeObserver === 'undefined'
         ? null
