@@ -1,7 +1,7 @@
 .map-attribution {
   position: absolute;
   z-index: 20;
-  top: max(8px, env(safe-area-inset-top));
+  top: 8px;
   right: 8px;
   padding: 4px 6px;
   border-radius: 5px;

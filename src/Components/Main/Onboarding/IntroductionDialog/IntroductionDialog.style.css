@@ -4,22 +4,9 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 20px max(20px, env(safe-area-inset-right))
-    max(18px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  padding: 20px;
   overflow: hidden;
   color: var(--palette-white);
-  background:
-    radial-gradient(
-      ellipse at 88% 48%,
-      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
-      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
-      var(--palette-navy)
-    );
   animation: introduction-dialog-enter 420ms ease-out both;
 }
 
@@ -52,7 +39,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(76vw, 330px);
+  width: 330px;
   aspect-ratio: 1;
   border: 1px solid color-mix(in srgb, var(--palette-blue) 24%, transparent);
   border-radius: 50%;
@@ -61,7 +48,7 @@
 }
 
 .introduction-dialog-environment::after {
-  width: min(58vw, 250px);
+  width: 250px;
   border-color: color-mix(in srgb, var(--palette-cyan) 18%, transparent);
   box-shadow: 0 0 36px color-mix(in srgb, var(--palette-blue) 18%, transparent);
 }
@@ -100,7 +87,7 @@
   z-index: 1;
   display: grid;
   gap: 12px;
-  width: min(100%, 480px);
+  width: 320px;
   margin-inline: auto;
   padding: 24px 22px 10px;
   border-top: 0;

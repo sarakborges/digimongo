@@ -54,6 +54,9 @@ export function Game() {
   const joystickInputRef = useRef({ x: 0, y: 0 })
 
   const [loadingFinished, setLoadingFinished] = useState(false)
+  const [gameStageScale, setGameStageScale] = useState(() =>
+    Math.min(window.innerWidth / 360, window.innerHeight / 640)
+  )
   const [selectedEncounter, setSelectedEncounter] =
     useState<DigimonEncounter | null>(null)
   const [selectedPointOfInterest, setSelectedPointOfInterest] =
@@ -80,6 +83,22 @@ export function Game() {
   const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
   const [pointOfInterestCooldownRefresh, setPointOfInterestCooldownRefresh] =
     useState(0)
+
+  useEffect(() => {
+    const updateGameStageScale = () => {
+      setGameStageScale(
+        Math.min(window.innerWidth / 360, window.innerHeight / 640)
+      )
+    }
+
+    window.addEventListener('resize', updateGameStageScale)
+    window.addEventListener('orientationchange', updateGameStageScale)
+
+    return () => {
+      window.removeEventListener('resize', updateGameStageScale)
+      window.removeEventListener('orientationchange', updateGameStageScale)
+    }
+  }, [])
 
   const {
     profile,
@@ -507,7 +526,12 @@ export function Game() {
 
   return (
     <main className="game">
-      <div className="game-stage">
+      <div
+        className="game-stage"
+        style={{
+          transform: `translate(-50%, -50%) scale(${gameStageScale})`
+        }}
+      >
         {profile && position && (
           <div
             ref={mapContainerRef}

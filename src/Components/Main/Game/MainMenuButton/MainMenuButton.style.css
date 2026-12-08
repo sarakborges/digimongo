@@ -3,7 +3,7 @@
   pointer-events: auto;
   position: absolute;
   z-index: 40;
-  bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
 }
