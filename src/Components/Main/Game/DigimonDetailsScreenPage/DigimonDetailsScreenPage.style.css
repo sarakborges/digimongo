@@ -11,3 +11,15 @@
     transparent;
   scrollbar-width: thin;
 }
+
+.digimon-details-screen-caught {
+  margin: 2px 0 0;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--palette-white) 88%, transparent);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
