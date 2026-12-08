@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+
 import { FaStar } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -18,10 +19,7 @@ export function DigimonDetailsEvaluation({
   ivs
 }: DigimonDetailsEvaluationProps) {
   return (
-    <section
-      className="digimon-details-screen-ivs"
-      aria-labelledby={titleId}
-    >
+    <section className="digimon-details-screen-ivs" aria-labelledby={titleId}>
       <header>
         <h2 id={titleId} className="digimon-details-screen-card-title">
           {getTexts('DIGIMON_EVALUATION_LABEL')}
@@ -59,7 +57,9 @@ export function DigimonDetailsEvaluation({
             <div
               className="digimon-details-screen-iv-track"
               style={
-                { '--iv-progress': (iv.value / 15) * 100 + '%' } as CSSProperties
+                {
+                  '--iv-progress': (iv.value / 15) * 100 + '%'
+                } as CSSProperties
               }
               role="progressbar"
               aria-label={getTexts('GAME_DETAILS_IV_ARIA_LABEL', {
