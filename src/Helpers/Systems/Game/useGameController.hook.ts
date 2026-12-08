@@ -1,218 +1,46 @@
 import { useCallback, useState } from 'react'
 
-import { useGameCaptureFlow } from '../Capture'
-import { useGameCollection, usePlayerCollection } from '../Collection'
-import { usePlayerDigitamas } from '../Digitamas'
 import { useGameNavigation } from '../Navigation'
-import { useGameNotifications } from '../Notifications'
-import { usePlayerProfile } from '../Profile'
-import { useGameWorld, useGameWorldInteractions } from '../World'
-
-import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
-import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
+import { useGamePlayerSession } from './useGamePlayerSession.hook'
+import { useGameWorldSession } from './useGameWorldSession.hook'
 
 export function useGameController() {
   const [loadingFinished, setLoadingFinished] = useState(false)
-  const {
-    activeGameScreen,
-    screenTransitionKey,
-    detailsReturnDestination,
-    triggerTransition,
-    transitionTo,
-    openDetails,
-    returnFromDetails,
-    completeTransition,
-    handleOpenMenu,
-    handleReturnToMap,
-    handleOpenProfile,
-    handleOpenCollection,
-    handleOpenEncyclopedia,
-    handleBackToMenu,
-    handleCloseMenu,
-    handleCloseProfile
-  } = useGameNavigation()
-
-  const {
-    profile,
-    saveProfile,
-    saveDigimonCollectionSort,
-    addCaptureRewards,
-    collectPointOfInterestReward,
-    addSpeciesCode,
-    spendTrainingResources
-  } = usePlayerProfile()
-  const {
-    collection,
-    addDigimon,
-    removeDigimon,
-    updateDigimonLevel,
-    updateDigimonNickname,
-    updateDigimonCity
-  } = usePlayerCollection()
-
-  const handleAfterDecompose = useCallback(
-    () => transitionTo(detailsReturnDestination),
-    [detailsReturnDestination, transitionTo]
-  )
-  const {
-    selectedDigimon,
-    previousDigimon,
-    nextDigimon,
-    selectedIndex,
-    visibleCount,
-    handleVisibleIdsChange,
-    handleOpenFromMap,
-    handleOpenFromCollection,
-    handleRename,
-    handleTrain,
-    handleNavigate,
-    handleDecompose
-  } = useGameCollection({
-    collection,
-    updateDigimonLevel,
-    updateDigimonNickname,
-    removeDigimon,
-    addSpeciesCode,
-    spendTrainingResources,
-    openDetails,
-    onAfterDecompose: handleAfterDecompose
+  const navigation = useGameNavigation()
+  const player = useGamePlayerSession({
+    onAfterDecompose: () =>
+      navigation.transitionTo(navigation.detailsReturnDestination),
+    openDetails: navigation.openDetails
   })
-
-  const { digitamas } = usePlayerDigitamas()
-  const { gameToasts, dismissGameToast, levelUpLevel, dismissLevelUp } =
-    useGameNotifications({ profile, digitamas })
-
-  const {
-    selectedEncounter,
-    selectedPointOfInterest,
-    selectedDungeon,
-    handlePointOfInterestSelect,
-    handleClosePointOfInterest,
-    handleDungeonSelect,
-    handleCloseDungeon,
-    handleEncounterSelect,
-    handleClearEncounter,
-    handleCollectPointOfInterestReward
-  } = useGameWorldInteractions({
-    profile,
-    cooldownDurationMs: POINT_OF_INTEREST_COOLDOWN_MS,
-    collectPointOfInterestReward,
-    onTransition: triggerTransition
+  const world = useGameWorldSession({
+    profile: player.profile,
+    addDigimon: player.addDigimon,
+    addCaptureRewards: player.addCaptureRewards,
+    updateDigimonCity: player.updateDigimonCity,
+    onTransition: navigation.triggerTransition,
+    onReturnToMap: navigation.handleReturnToMap,
+    onViewCapturedDigimon: player.handleOpenFromMap
   })
-  const {
-    mapContainerRef,
-    mapReady,
-    pointsOfInterestReady,
-    position,
-    error,
-    retryLocation,
-    removeEncounter,
-    handleJoystickInput
-  } = useGameWorld({
-    profile,
-    onEncounterSelect: handleEncounterSelect,
-    onPointOfInterestSelect: handlePointOfInterestSelect,
-    onDungeonSelect: handleDungeonSelect
-  })
-
-  const {
-    lastCapturedDigimon,
-    lastCaptureRewards,
-    captureFlashVisible,
-    handleCaptureSuccess,
-    handleCaptureFlee,
-    handleCaptureExit,
-    handleViewCapturedDigimon,
-    handleSuccessReturn,
-    handleCaptureFlashEnd
-  } = useGameCaptureFlow({
-    addDigimon,
-    addCaptureRewards,
-    removeEncounter,
-    updateDigimonCity,
-    onTransition: triggerTransition,
-    onClearEncounter: handleClearEncounter,
-    onViewCapturedDigimon: handleOpenFromMap,
-    onReturnToMap: handleReturnToMap
-  })
-
-  const selectedSpecies = selectedEncounter
-    ? DIGIMON_SPECIES[selectedEncounter.speciesId]
-    : null
-  const capturedSpecies = lastCapturedDigimon
-    ? DIGIMON_SPECIES[lastCapturedDigimon.speciesId]
-    : null
-  const isMapActive =
-    mapReady &&
-    loadingFinished &&
-    activeGameScreen === 'map' &&
-    !selectedEncounter &&
-    !selectedPointOfInterest &&
-    !selectedDungeon &&
-    !lastCapturedDigimon
 
   const handleLoadingFinished = useCallback(() => {
     setLoadingFinished(true)
   }, [])
 
+  const isMapActive =
+    world.mapReady &&
+    loadingFinished &&
+    navigation.activeGameScreen === 'map' &&
+    !world.selectedEncounter &&
+    !world.selectedPointOfInterest &&
+    !world.selectedDungeon &&
+    !world.lastCapturedDigimon
+
   return {
+    ...navigation,
+    ...player,
+    ...world,
     loadingFinished,
     handleLoadingFinished,
-    profile,
-    saveProfile,
-    collection,
-    digitamas,
-    selectedDigimon,
-    previousDigimon,
-    nextDigimon,
-    selectedIndex,
-    visibleCount,
-    handleVisibleIdsChange,
-    handleOpenFromCollection,
-    handleRename,
-    handleTrain,
-    handleNavigate,
-    handleDecompose,
-    saveDigimonCollectionSort,
-    gameToasts,
-    dismissGameToast,
-    levelUpLevel,
-    dismissLevelUp,
-    selectedEncounter,
-    selectedPointOfInterest,
-    selectedDungeon,
-    handleClosePointOfInterest,
-    handleCloseDungeon,
-    handleCollectPointOfInterestReward,
-    mapContainerRef,
-    mapReady,
-    pointsOfInterestReady,
-    position,
-    error,
-    retryLocation,
-    handleJoystickInput,
-    lastCapturedDigimon,
-    lastCaptureRewards,
-    captureFlashVisible,
-    handleCaptureSuccess,
-    handleCaptureFlee,
-    handleCaptureExit,
-    handleViewCapturedDigimon,
-    handleSuccessReturn,
-    handleCaptureFlashEnd,
-    selectedSpecies,
-    capturedSpecies,
-    isMapActive,
-    activeGameScreen,
-    screenTransitionKey,
-    completeTransition,
-    handleOpenMenu,
-    handleOpenProfile,
-    handleOpenCollection,
-    handleOpenEncyclopedia,
-    handleBackToMenu,
-    handleCloseMenu,
-    handleCloseProfile,
-    returnFromDetails
+    isMapActive
   }
 }
