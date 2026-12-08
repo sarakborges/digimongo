@@ -42,12 +42,15 @@
 
 .digimon-collection-screen-tab {
   display: grid;
+  min-height: 0;
   justify-items: center;
   gap: 3px;
   padding: 4px 0;
   border: 0;
+  border-radius: 0;
   color: color-mix(in srgb, var(--palette-white) 68%, transparent);
   background: transparent;
+  box-shadow: none;
   font: inherit;
   cursor: pointer;
   transition:
@@ -81,7 +84,13 @@
 .digimon-collection-screen-tab-active,
 .digimon-collection-screen-tab:hover {
   color: var(--palette-cyan);
+  background: transparent;
+  box-shadow: none;
   text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+}
+
+.digimon-collection-screen-tab:active {
+  transform: none;
 }
 
 .digimon-collection-screen-tab:focus-visible {
@@ -170,6 +179,7 @@
 .digimon-collection-screen-search-clear {
   flex: 0 0 auto;
   display: grid;
+  min-height: 28px;
   place-items: center;
   width: 28px;
   height: 28px;
@@ -178,20 +188,21 @@
   border-radius: 50%;
   color: var(--palette-white);
   background: transparent;
+  box-shadow: none;
   cursor: pointer;
   transition:
     color 180ms ease,
-    background-color 180ms ease,
-    transform 180ms ease;
+    background-color 180ms ease;
 }
 
 .digimon-collection-screen-search-clear:hover {
   color: var(--palette-white);
   background-color: color-mix(in srgb, var(--palette-blue) 12%, transparent);
+  box-shadow: none;
 }
 
 .digimon-collection-screen-search-clear:active {
-  transform: scale(0.9);
+  transform: none;
 }
 
 .digimon-collection-screen-search-clear svg {
@@ -228,6 +239,7 @@
 
 .digimon-collection-entry {
   display: flex;
+  width: 100%;
   flex-direction: column;
   align-items: center;
   gap: 5px;
@@ -238,6 +250,7 @@
   border-radius: 8px;
   color: var(--palette-white);
   background-color: transparent;
+  box-shadow: none;
   cursor: pointer;
   transition:
     color 180ms ease,
@@ -248,6 +261,11 @@
 .digimon-collection-entry:hover {
   color: var(--palette-white);
   background-color: transparent;
+  box-shadow: none;
+}
+
+.digimon-collection-entry:active {
+  transform: none;
 }
 
 .digimon-collection-entry .digimon-collection-entry-cp {
@@ -397,6 +415,10 @@
 .digimon-collection-screen-sort-option:focus-visible {
   outline: 2px solid var(--palette-cyan);
   outline-offset: -3px;
+}
+
+.digimon-collection-screen-sort-option:active {
+  transform: none;
 }
 
 .digimon-collection-screen-sort-selected {

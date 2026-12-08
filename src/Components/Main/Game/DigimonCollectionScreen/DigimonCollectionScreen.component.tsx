@@ -213,7 +213,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       <header className="digimon-collection-screen-header">
         <div className="digimon-collection-screen-heading">
           <div className="digimon-collection-screen-tabs" role="tablist">
-            <button
+            <Button
               type="button"
               role="tab"
               aria-selected={activeTab === 'digimons'}
@@ -232,12 +232,12 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                   '{{COUNT}}': collection.length.toLocaleString(getTextLocale())
                 })}
               </span>
-            </button>
+            </Button>
             <span
               className="digimon-collection-screen-tab-separator"
               aria-hidden="true"
             />
-            <button
+            <Button
               type="button"
               role="tab"
               aria-selected={activeTab === 'digitamas'}
@@ -256,7 +256,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                   '{{COUNT}}': digitamas.length.toLocaleString(getTextLocale())
                 })}
               </span>
-            </button>
+            </Button>
           </div>
         </div>
       </header>
@@ -276,7 +276,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           onChange={(event) => setSearchTerm(event.target.value)}
         />
         {searchTerm && (
-          <button
+          <Button
             type="button"
             className="digimon-collection-screen-search-clear"
             aria-label={getTexts('GAME_COLLECTION_CLEAR_SEARCH_LABEL')}
@@ -284,7 +284,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
             onClick={() => setSearchTerm('')}
           >
             <FaXmark aria-hidden="true" />
-          </button>
+          </Button>
         )}
         </div>
       )}
@@ -302,7 +302,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               const displayName = getDigimonDisplayName(digimon, species)
 
               return (
-                <button
+                <Button
                   key={digimon.id}
                   type="button"
                   className="digimon-collection-entry"
@@ -329,7 +329,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                   <span className="digimon-collection-entry-name">
                     {displayName}
                   </span>
-                </button>
+                </Button>
               )
             })}
           </div>
@@ -410,7 +410,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               role="menu"
               aria-label={getTexts('GAME_COLLECTION_SORT_MENU_LABEL')}
             >
-              <button
+              <Button
                 type="button"
                 role="menuitemradio"
                 aria-checked={sortMethod === 'recent'}
@@ -426,9 +426,9 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                 >
                   {sortDirection === 'ascending' ? '↑' : '↓'}
                 </span>
-              </button>
+              </Button>
 
-              <button
+              <Button
                 type="button"
                 role="menuitemradio"
                 aria-checked={sortMethod === 'name'}
@@ -444,9 +444,9 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                 >
                   {sortDirection === 'ascending' ? '↑' : '↓'}
                 </span>
-              </button>
+              </Button>
 
-              <button
+              <Button
                 type="button"
                 role="menuitemradio"
                 aria-checked={sortMethod === 'cp'}
@@ -462,7 +462,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                 >
                   {sortDirection === 'ascending' ? '↑' : '↓'}
                 </span>
-              </button>
+              </Button>
             </div>
 
             <Button
