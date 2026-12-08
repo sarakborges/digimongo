@@ -81,7 +81,14 @@ const CATEGORY_HINTS = {
   gallery: ['gallery', 'galeria'],
   arts_centre: ['arts centre', 'art center', 'centro cultural', 'galeria'],
   park: ['park', 'parque'],
-  pitch: ['sports court', 'quadra', 'campo', 'basketball', 'football', 'soccer'],
+  pitch: [
+    'sports court',
+    'quadra',
+    'campo',
+    'basketball',
+    'football',
+    'soccer'
+  ],
   school: ['school', 'escola', 'colegio'],
   university: ['university', 'universidade', 'faculdade'],
   hospital: ['hospital'],
@@ -89,7 +96,14 @@ const CATEGORY_HINTS = {
   pharmacy: ['pharmacy', 'farmacia'],
   hotel: ['hotel', 'hostel', 'pousada'],
   library: ['library', 'biblioteca'],
-  place_of_worship: ['church', 'igreja', 'temple', 'templo', 'cathedral', 'catedral']
+  place_of_worship: [
+    'church',
+    'igreja',
+    'temple',
+    'templo',
+    'cathedral',
+    'catedral'
+  ]
 }
 
 function parseArguments(argumentsList) {
@@ -268,7 +282,6 @@ function getTokens(value) {
   ]
 }
 
-
 function getPoiAliases(properties) {
   const tags = properties.tags ?? {}
   const aliases = [
@@ -316,8 +329,7 @@ function getNameEvidence(properties, candidateText) {
     )
     const coverage = matchedTokens.length / alias.tokens.length
     const exactPhrase =
-      alias.tokens.length > 1 &&
-      normalizedCandidate.includes(alias.normalized)
+      alias.tokens.length > 1 && normalizedCandidate.includes(alias.normalized)
     const distinctiveSingle =
       alias.tokens.length === 1 &&
       alias.tokens[0].length >= 8 &&
@@ -378,9 +390,11 @@ function getAddressEvidence(properties, candidateText) {
     streetTokens.length > 0
       ? matchedStreetTokens.length / streetTokens.length
       : 0
-  const hasStreetMatch =
-    streetTokens.length > 0 && streetCoverage >= 0.75
-  const houseNumber = normalizeText(tags['addr:housenumber']).replace(/\s+/g, '')
+  const hasStreetMatch = streetTokens.length > 0 && streetCoverage >= 0.75
+  const houseNumber = normalizeText(tags['addr:housenumber']).replace(
+    /\s+/g,
+    ''
+  )
   const normalizedCandidate = normalizeText(candidateText)
   const candidateNumbers =
     normalizedCandidate.match(/\b\d+[a-z]?(?:[-/]\d+[a-z]?)?\b/g) ?? []
@@ -392,9 +406,9 @@ function getAddressEvidence(properties, candidateText) {
   )
   const hasDifferentHouseNumber = Boolean(
     hasStreetMatch &&
-      houseNumber &&
-      normalizedNumbers.length > 0 &&
-      !hasHouseNumber
+    houseNumber &&
+    normalizedNumbers.length > 0 &&
+    !hasHouseNumber
   )
   const postcode = String(tags['addr:postcode'] ?? '').replace(/\D/g, '')
   const candidateDigits = normalizedCandidate.replace(/\D/g, '')
@@ -704,8 +718,7 @@ function evaluateCandidate(feature, candidate) {
   const categoryEvidence = getCategoryEvidence(properties, candidateText)
   const distance = candidate.distanceMeters
   const addressMismatch = addressEvidence.hasDifferentHouseNumber
-  const exactNameAtCloseRange =
-    nameEvidence.exactPhrase && distance <= 100
+  const exactNameAtCloseRange = nameEvidence.exactPhrase && distance <= 100
   const strongNameAtCloseRange = nameEvidence.strong && distance <= 50
   const exactAddressAtCloseRange =
     addressEvidence.hasExactAddress && distance <= 35
@@ -715,7 +728,8 @@ function evaluateCandidate(feature, candidate) {
     distance <= 60
 
   let status = 'no-name-match'
-  let reason = 'The image is nearby but its metadata does not identify this POI.'
+  let reason =
+    'The image is nearby but its metadata does not identify this POI.'
   let confidenceScore = 0
 
   if (nameEvidence.exactPhrase) confidenceScore += 50
@@ -744,9 +758,10 @@ function evaluateCandidate(feature, candidate) {
     exactAddressAtCloseRange
   ) {
     status = 'likely-match'
-    reason = exactNameAtCloseRange || strongNameAtCloseRange
-      ? 'Distinctive POI name or alias matches the image metadata within the accepted distance.'
-      : 'Street and house number match the POI address; category and/or distance provide additional support.'
+    reason =
+      exactNameAtCloseRange || strongNameAtCloseRange
+        ? 'Distinctive POI name or alias matches the image metadata within the accepted distance.'
+        : 'Street and house number match the POI address; category and/or distance provide additional support.'
   } else if (
     nameEvidence.partial ||
     (addressEvidence.hasStreetMatch && !addressMismatch) ||
