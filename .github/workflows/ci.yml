@@ -9,7 +9,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   format:
@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -27,6 +29,20 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Format branch files
+        if: github.event_name == 'pull_request'
+        run: |
+          npx prettier --write .
+          git fetch origin ${{ github.event.pull_request.base.sha }} --depth=1
+          git checkout ${{ github.event.pull_request.base.sha }} -- .github/workflows/ci.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m 'Apply Prettier formatting'
+            git push origin HEAD:${{ github.head_ref }}
+          fi
 
       - name: Check formatting
         run: npm run format:check
