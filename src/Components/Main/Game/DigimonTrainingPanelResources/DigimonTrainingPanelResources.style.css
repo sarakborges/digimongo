@@ -1,0 +1,41 @@
+.digimon-training-panel-resources {
+  display: grid;
+  gap: 9px;
+}
+
+.digimon-training-panel-resource {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.digimon-training-panel-resource svg {
+  width: 13px;
+  height: 13px;
+  color: var(--palette-white);
+}
+
+.digimon-training-panel-resource > span {
+  min-width: 0;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--palette-white) 82%, transparent);
+  font-size: 10px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.digimon-training-panel-resource strong {
+  color: var(--palette-white);
+  font-size: 11px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.digimon-training-panel-resource
+  strong.digimon-training-panel-resource-cost-insufficient {
+  color: var(--palette-red);
+}
