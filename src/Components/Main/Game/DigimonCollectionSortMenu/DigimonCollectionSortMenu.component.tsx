@@ -106,3 +106,5 @@ export function DigimonCollectionSortMenu({
     </div>
   )
 }
+
+import './DigimonCollectionSortMenu.style.css'
