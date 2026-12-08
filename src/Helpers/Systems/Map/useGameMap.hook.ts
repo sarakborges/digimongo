@@ -2,7 +2,6 @@ import { type MutableRefObject, useEffect, useRef, useState } from 'react'
 
 
 import {
-  type ExpressionSpecification,
   type GeoJSONSource,
   Map as MapLibreMap,
   setWorkerUrl
@@ -29,13 +28,16 @@ import {
   SPAWN_RADIUS_METERS
 } from '../../../Constants/Game.constants'
 
-import {
-  createPointCollection,
-  createRadiusPolygon,
-  getDistanceInMeters
-} from '../../Geo'
+import { getDistanceInMeters } from '../../Geo'
 import { attachMapBearingRotation } from '../../Map/attachMapBearingRotation.helper'
 import {
+  addDungeonLayers,
+  addGameMapSources,
+  addPlayerPositionGlowLayer,
+  addPlayerProfileMarker,
+  addPlayerRangeLayer,
+  addPointOfInterestLayers,
+  addSpawnTokenLayers,
   applyMapPalette,
   findFirstPointAtLatitude,
   getMarkerHit,
@@ -238,20 +240,7 @@ export function useGameMap({
 
       applyMapPalette(map, resolveColorToken)
 
-      map.addSource('player-range', {
-        type: 'geojson',
-        data: createRadiusPolygon(initialPosition, 0.1)
-      })
-
-      map.addLayer({
-        id: 'player-range-fill',
-        type: 'fill',
-        source: 'player-range',
-        paint: {
-          'fill-color': resolveColorToken('--palette-blue'),
-          'fill-opacity': 0.24
-        }
-      })
+      addPlayerRangeLayer(map, initialPosition, resolveColorToken)
 
       const prefersReducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
@@ -325,27 +314,7 @@ export function useGameMap({
 
       rangeAnimationFrame = requestAnimationFrame(animatePlayerRange)
 
-      map.addSource('player-position', {
-        type: 'geojson',
-        data: createPointCollection([{ id: 'player', ...initialPosition }])
-      })
-
-      map.addSource('spawn-tokens', {
-        type: 'geojson',
-        data: createPointCollection([])
-      })
-
-      map.addSource('pois', {
-        type: 'geojson',
-        data: '/data/pois.geojson',
-        promoteId: 'id'
-      })
-
-      map.addSource('dungeons', {
-        type: 'geojson',
-        data: '/data/dungeons.geojson',
-        promoteId: 'dungeonId'
-      })
+      addGameMapSources(map, initialPosition)
 
       pointsOfInterestSourceListener = (event) => {
         if (
@@ -433,281 +402,13 @@ export function useGameMap({
       }
       map.on('sourcedata', pointsOfInterestSourceListener)
 
-      const poiAvailable: ExpressionSpecification = [
-        'boolean',
-        ['feature-state', 'available'],
-        ['get', 'available']
-      ]
-      const poiColor: ExpressionSpecification = [
-        'case',
-        ['==', poiAvailable, true],
-        resolveColorToken('--palette-blue'),
-        resolveColorToken('--palette-red')
-      ]
+      addPointOfInterestLayers(map, resolveColorToken)
 
-      map.addLayer({
-        id: 'poi-glow',
-        type: 'circle',
-        source: 'pois',
-        paint: {
-          'circle-radius': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            MAP_MIN_ZOOM,
-            10,
-            GAME_ZOOM,
-            13,
-            MAP_MAX_ZOOM,
-            18
-          ],
-          'circle-color': poiColor,
-          'circle-opacity': 0.24,
-          'circle-blur': 0.7
-        }
-      })
+      addDungeonLayers(map, resolveColorToken)
 
-      map.addLayer({
-        id: 'poi-marker',
-        type: 'circle',
-        source: 'pois',
-        paint: {
-          'circle-radius': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            MAP_MIN_ZOOM,
-            5,
-            GAME_ZOOM,
-            7,
-            MAP_MAX_ZOOM,
-            10
-          ],
-          'circle-color': poiColor
-        }
-      })
-
-      const dungeonColor = resolveColorToken('--palette-lilac')
-
-      map.addLayer({
-        id: 'dungeon-glow',
-        type: 'circle',
-        source: 'dungeons',
-        paint: {
-          'circle-radius': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            MAP_MIN_ZOOM,
-            10,
-            GAME_ZOOM,
-            13,
-            MAP_MAX_ZOOM,
-            18
-          ],
-          'circle-color': dungeonColor,
-          'circle-opacity': 0.24,
-          'circle-blur': 0.7
-        }
-      })
-
-      map.addLayer({
-        id: 'dungeon-marker',
-        type: 'circle',
-        source: 'dungeons',
-        paint: {
-          'circle-radius': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            MAP_MIN_ZOOM,
-            5,
-            GAME_ZOOM,
-            7,
-            MAP_MAX_ZOOM,
-            10
-          ],
-          'circle-color': dungeonColor
-        }
-      })
-
-      map.addLayer({
-        id: 'spawn-token-glow',
-        type: 'circle',
-        source: 'spawn-tokens',
-        paint: {
-          'circle-radius': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            MAP_MIN_ZOOM,
-            9,
-            GAME_ZOOM,
-            12,
-            MAP_MAX_ZOOM,
-            16
-          ],
-          'circle-color': resolveColorToken('--palette-blue'),
-          'circle-opacity': 0.28,
-          'circle-blur': 0.65
-        }
-      })
-
-      map.addLayer({
-        id: 'spawn-token-fallback-outline',
-        type: 'circle',
-        source: 'spawn-tokens',
-        paint: {
-          'circle-radius': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            MAP_MIN_ZOOM,
-            6.5,
-            GAME_ZOOM,
-            9,
-            MAP_MAX_ZOOM,
-            12
-          ],
-          'circle-color': resolveColorToken('--palette-navy'),
-          'circle-stroke-color': resolveColorToken('--palette-blue'),
-          'circle-stroke-width': 1.5
-        }
-      })
-
-      map.addLayer({
-        id: 'spawn-token-fallback-body',
-        type: 'circle',
-        source: 'spawn-tokens',
-        paint: {
-          'circle-radius': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            MAP_MIN_ZOOM,
-            5,
-            GAME_ZOOM,
-            7,
-            MAP_MAX_ZOOM,
-            10
-          ],
-          'circle-color': resolveColorToken('--palette-blue'),
-          'circle-stroke-color': resolveColorToken('--palette-navy'),
-          'circle-stroke-width': 1
-        }
-      })
-
-      map.addLayer({
-        id: 'spawn-token-fallback-core',
-        type: 'circle',
-        source: 'spawn-tokens',
-        paint: {
-          'circle-radius': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            MAP_MIN_ZOOM,
-            3,
-            GAME_ZOOM,
-            4,
-            MAP_MAX_ZOOM,
-            5
-          ],
-          'circle-color': resolveColorToken('--palette-orange')
-        }
-      })
-
-      map.addLayer({
-        id: 'player-position-glow',
-        type: 'circle',
-        source: 'player-position',
-        paint: {
-          'circle-radius': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            MAP_MIN_ZOOM,
-            17,
-            GAME_ZOOM,
-            22,
-            MAP_MAX_ZOOM,
-            30
-          ],
-          'circle-color': resolveColorToken('--palette-blue'),
-          'circle-opacity': 0.28,
-          'circle-blur': 0.7
-        }
-      })
-
-      const playerMarkerSize = 76
-      const playerMarkerCanvas = document.createElement('canvas')
-      playerMarkerCanvas.width = playerMarkerSize
-      playerMarkerCanvas.height = playerMarkerSize
-      const playerMarkerContext = playerMarkerCanvas.getContext('2d')
-
-      if (playerMarkerContext) {
-        playerMarkerContext.fillStyle = resolveColorToken('--palette-blue')
-        playerMarkerContext.beginPath()
-        playerMarkerContext.arc(
-          playerMarkerSize / 2,
-          playerMarkerSize / 2,
-          playerMarkerSize / 2,
-          0,
-          Math.PI * 2
-        )
-        playerMarkerContext.fill()
-
-        const playerUserIcon = new Path2D(
-          'M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3 0 498.7 13.3 512 29.7 512h388.6c16.4 0 29.7-13.3 29.7-29.7 0-98.5-79.8-178.3-178.3-178.3h-91.4z'
-        )
-
-        playerMarkerContext.save()
-        playerMarkerContext.translate(
-          (playerMarkerSize - 32) / 2,
-          (playerMarkerSize - (32 * 512) / 448) / 2
-        )
-        playerMarkerContext.scale(32 / 448, 32 / 448)
-        playerMarkerContext.fillStyle = resolveColorToken('--palette-white')
-        playerMarkerContext.fill(playerUserIcon)
-        playerMarkerContext.restore()
-
-        map.addImage(
-          'player-profile-marker',
-          playerMarkerContext.getImageData(
-            0,
-            0,
-            playerMarkerSize,
-            playerMarkerSize
-          ),
-          { pixelRatio: 2 }
-        )
-
-        map.addLayer({
-          id: 'player-position-marker',
-          type: 'symbol',
-          source: 'player-position',
-          layout: {
-            'icon-image': 'player-profile-marker',
-            'icon-size': [
-              'interpolate',
-              ['linear'],
-              ['zoom'],
-              MAP_MIN_ZOOM,
-              0.75,
-              GAME_ZOOM,
-              1,
-              MAP_MAX_ZOOM,
-              1.35
-            ],
-            'icon-anchor': 'center',
-            'icon-allow-overlap': true,
-            'icon-ignore-placement': true,
-            'icon-padding': 0,
-            'icon-rotation-alignment': 'viewport',
-            'icon-pitch-alignment': 'viewport'
-          }
-        })
-      }
+      addSpawnTokenLayers(map, resolveColorToken)
+      addPlayerPositionGlowLayer(map, resolveColorToken)
+      addPlayerProfileMarker(map, resolveColorToken)
 
       map.on('mousemove', (event) => {
         const currentPosition = positionRef.current
