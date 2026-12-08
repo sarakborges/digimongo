@@ -4,7 +4,7 @@ import { Button } from '../../../../DesignSystem/Button'
 import type { DigimonSpecies } from '../../../../Types'
 import { FaBolt, FaMicrochip, FaStar } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
 import './CaptureSuccessScreen.style.css'
 
@@ -28,8 +28,10 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
 }) => {
   const hasRewards =
     rewards.experience > 0 ||
+    rewards.noErrorsBonus > 0 ||
     rewards.digitalEnergy > 0 ||
     rewards.speciesCode > 0
+  const numberFormatter = new Intl.NumberFormat(getTextLocale())
 
   return (
     <section
@@ -53,37 +55,50 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
             role="status"
           >
             {rewards.experience > 0 && (
-              <p>
-                <FaStar aria-hidden="true" />
-                {getTexts('GAME_CAPTURE_REWARD_EXPERIENCE', {
-                  '{{COUNT}}': String(rewards.experience)
-                })}
-              </p>
+              <div className="capture-success-screen-reward">
+                <span className="capture-success-screen-reward-label">
+                  <FaStar aria-hidden="true" />
+                  <span>
+                    {getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_VALUE_LABEL')}
+                  </span>
+                </span>
+                <strong>+{numberFormatter.format(rewards.experience)} XP</strong>
+              </div>
             )}
             {rewards.noErrorsBonus > 0 && (
-              <p>
-                <FaStar aria-hidden="true" />
-                {getTexts('GAME_CAPTURE_NO_ERRORS_BONUS', {
-                  '{{COUNT}}': String(rewards.noErrorsBonus)
-                })}
-              </p>
+              <div className="capture-success-screen-reward">
+                <span className="capture-success-screen-reward-label">
+                  <FaStar aria-hidden="true" />
+                  <span>{getTexts('GAME_CAPTURE_NO_ERRORS_BONUS_LABEL')}</span>
+                </span>
+                <strong>
+                  +{numberFormatter.format(rewards.noErrorsBonus)} XP
+                </strong>
+              </div>
             )}
             {rewards.digitalEnergy > 0 && (
-              <p>
-                <FaBolt aria-hidden="true" />
-                {getTexts('GAME_CAPTURE_REWARD_DIGITAL_ENERGY', {
-                  '{{COUNT}}': String(rewards.digitalEnergy)
-                })}
-              </p>
+              <div className="capture-success-screen-reward">
+                <span className="capture-success-screen-reward-label">
+                  <FaBolt aria-hidden="true" />
+                  <span>
+                    {getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL')}
+                  </span>
+                </span>
+                <strong>+{numberFormatter.format(rewards.digitalEnergy)}</strong>
+              </div>
             )}
             {rewards.speciesCode > 0 && (
-              <p>
-                <FaMicrochip aria-hidden="true" />
-                {getTexts('GAME_CAPTURE_REWARD_SPECIES_CODE', {
-                  '{{COUNT}}': String(rewards.speciesCode),
-                  '{{NAME}}': species.name.toUpperCase()
-                })}
-              </p>
+              <div className="capture-success-screen-reward">
+                <span className="capture-success-screen-reward-label">
+                  <FaMicrochip aria-hidden="true" />
+                  <span>
+                    {getTexts('DIGIMON_SPECIES_CODE_LABEL', {
+                      '{{NAME}}': species.name.toUpperCase()
+                    })}
+                  </span>
+                </span>
+                <strong>+{numberFormatter.format(rewards.speciesCode)}</strong>
+              </div>
             )}
           </div>
         )}

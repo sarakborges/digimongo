@@ -72,25 +72,44 @@
 
 .capture-success-screen-rewards {
   display: grid;
-  justify-items: center;
-  gap: 7px;
+  gap: 9px;
+  width: 100%;
   margin-top: 4px;
 }
 
-.capture-success-screen-rewards p {
-  display: flex;
+.capture-success-screen-reward {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 0;
-  color: var(--palette-white);
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 0.08em;
+  gap: 9px;
+  min-width: 0;
 }
 
-.capture-success-screen-rewards svg {
-  width: 12px;
-  height: 12px;
-  color: var(--palette-blue);
+.capture-success-screen-reward-label {
+  display: contents;
+}
+
+.capture-success-screen-reward-label svg {
+  width: 13px;
+  height: 13px;
+  color: var(--palette-white);
+}
+
+.capture-success-screen-reward-label > span {
+  min-width: 0;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--palette-white) 82%, transparent);
+  font-size: 10px;
+  font-weight: 750;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.capture-success-screen-reward strong {
+  color: var(--palette-white);
+  font-size: 11px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
