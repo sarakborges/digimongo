@@ -1,4 +1,5 @@
 import type { SpawnPlayerState } from '../../Types'
+
 import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../Constants/Spawns.constants'
 
 export function persistSpawnPlayerState(state: SpawnPlayerState) {

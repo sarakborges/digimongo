@@ -1,5 +1,6 @@
-import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
 import type { DigimonEncounter, SpawnPlayerState } from '../../Types'
+
+import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
 
 export function getActiveEncounters(
   state: SpawnPlayerState,
@@ -13,11 +14,7 @@ export function getActiveEncounters(
       return []
     }
 
-    const {
-      fastAttackId,
-      chargedAttackId,
-      ...encounter
-    } = saved.encounter
+    const { fastAttackId, chargedAttackId, ...encounter } = saved.encounter
     const species = DIGIMON_SPECIES[encounter.speciesId]
     const fastAttack = species?.attacks.find(
       (attack) => attack.id === fastAttackId

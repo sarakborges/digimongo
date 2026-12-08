@@ -1,6 +1,7 @@
 import type { SpawnPlayerState } from '../../Types'
-import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../Constants/Spawns.constants'
 import { normalizeSpawnPlayerEncounter } from './normalizeSpawnPlayerEncounter.helper'
+
+import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../Constants/Spawns.constants'
 
 export function readSpawnPlayerState(): SpawnPlayerState {
   const emptyState: SpawnPlayerState = { encounters: {}, dismissed: {} }

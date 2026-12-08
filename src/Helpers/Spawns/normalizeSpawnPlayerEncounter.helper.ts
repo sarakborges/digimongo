@@ -4,10 +4,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-function getAttackId(
-  value: unknown,
-  legacyAttack: unknown
-): string | null {
+function getAttackId(value: unknown, legacyAttack: unknown): string | null {
   if (typeof value === 'string') {
     return value
   }
@@ -32,10 +29,7 @@ export function normalizeSpawnPlayerEncounter(
   }
 
   const encounter = value.encounter
-  const fastAttackId = getAttackId(
-    encounter.fastAttackId,
-    encounter.fastAttack
-  )
+  const fastAttackId = getAttackId(encounter.fastAttackId, encounter.fastAttack)
   const chargedAttackId = getAttackId(
     encounter.chargedAttackId,
     encounter.chargedAttack

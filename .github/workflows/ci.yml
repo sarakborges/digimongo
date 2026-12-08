@@ -28,14 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Capture Prettier output for spawn state helpers
-        run: |
-          npx prettier --write src/Helpers/Spawns/getActiveEncounters.helper.ts src/Helpers/Spawns/normalizeSpawnPlayerEncounter.helper.ts src/Helpers/Spawns/persistSpawnPlayerState.helper.ts src/Helpers/Spawns/readSpawnPlayerState.helper.ts
-          cat src/Helpers/Spawns/getActiveEncounters.helper.ts
-          cat src/Helpers/Spawns/normalizeSpawnPlayerEncounter.helper.ts
-          cat src/Helpers/Spawns/persistSpawnPlayerState.helper.ts
-          cat src/Helpers/Spawns/readSpawnPlayerState.helper.ts
-
       - name: Check formatting
         run: npm run format:check
 
