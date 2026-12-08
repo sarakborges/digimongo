@@ -66,12 +66,37 @@
   min-width: 0;
 }
 
-.digimon-collection-screen-heading h1 {
-  margin: 0;
-  color: var(--palette-white);
+.digimon-collection-screen-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.digimon-collection-screen-tab {
+  padding: 4px 0;
+  border: 0;
+  color: color-mix(in srgb, var(--palette-white) 68%, transparent);
+  background: transparent;
+  font: inherit;
   font-size: 17px;
   font-weight: 850;
   letter-spacing: 0.16em;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    text-shadow 180ms ease;
+}
+
+.digimon-collection-screen-tab-active,
+.digimon-collection-screen-tab:hover {
+  color: var(--palette-cyan);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+}
+
+.digimon-collection-screen-tab:focus-visible {
+  outline: 2px solid var(--palette-cyan);
+  outline-offset: 5px;
 }
 
 .digimon-collection-screen-heading span {
@@ -447,7 +472,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .digimon-collection-screen-sort-option {
+  .digimon-collection-screen-sort-option,
+  .digimon-collection-screen-tab {
     transition-duration: 160ms;
   }
 
@@ -537,4 +563,56 @@
   .digimon-collection-screen-sort-trigger {
     transition-duration: 160ms;
   }
+}
+
+
+.digimon-collection-screen-digitama-list {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 8px 2px 84px;
+}
+
+.digimon-collection-screen-digitama-entry {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  color: var(--palette-white);
+}
+
+.digimon-collection-screen-digitama-icon {
+  display: grid;
+  flex: 0 0 44px;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--palette-cyan);
+  background: color-mix(in srgb, var(--palette-navy) 54%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 18%, transparent);
+}
+
+.digimon-collection-screen-digitama-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.digimon-collection-screen-digitama-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.digimon-collection-screen-digitama-copy strong {
+  color: var(--palette-white);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.digimon-collection-screen-digitama-copy > span {
+  color: color-mix(in srgb, var(--palette-white) 65%, transparent);
+  font-size: 10px;
+  font-weight: 700;
 }

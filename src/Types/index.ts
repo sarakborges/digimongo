@@ -53,3 +53,5 @@ export type {
   SpawnPointFeatureCollection,
   SpawnPosition
 } from './SpawnDataset.type'
+
+export type { PlayerDigitama } from './Digitama.type'

@@ -27,6 +27,7 @@ import {
   usePlayerMovement
 } from '../../../Helpers/Systems/Player'
 import { usePlayerProfile } from '../../../Helpers/Systems/Profile'
+import { usePlayerDigitamas } from '../../../Helpers/Systems/Digitamas'
 import { useSpawnTokens } from '../../../Helpers/Systems/Spawns'
 
 import { Onboarding } from '../Onboarding'
@@ -97,6 +98,7 @@ export function Game() {
     updateDigimonNickname,
     updateDigimonCity
   } = usePlayerCollection()
+  const { digitamas } = usePlayerDigitamas()
 
   const handleVisibleCollectionIdsChange = useCallback((ids: string[]) => {
     setVisibleCollectionIds((currentIds) =>
@@ -617,6 +619,7 @@ export function Game() {
                 activeGameScreen === 'details') && (
                 <DigimonCollectionScreen
                   collection={collection}
+                  digitamas={digitamas}
                   speciesById={DIGIMON_SPECIES}
                   hidden={activeGameScreen === 'details'}
                   sortPreferences={profile.digimonCollectionSort}

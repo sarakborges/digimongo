@@ -6,10 +6,12 @@ import type {
   DigimonCollectionSort,
   DigimonCollectionSortDirection,
   DigimonCollectionSortMethod,
-  DigimonSpecies
+  DigimonSpecies,
+  PlayerDigitama
 } from '../../../../Types'
 import {
   FaArrowDownAZ,
+  FaEgg,
   FaXmark,
   FaBolt,
   FaClock,
@@ -27,6 +29,7 @@ import './DigimonCollectionScreen.style.css'
 
 type DigimonCollectionScreenProps = {
   collection: CapturedDigimon[]
+  digitamas: PlayerDigitama[]
   speciesById: Record<string, DigimonSpecies>
   hidden?: boolean
   sortPreferences?: DigimonCollectionSort
@@ -49,6 +52,7 @@ const getSortLabel = (method: DigimonCollectionSortMethod) => {
 
 export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   collection,
+  digitamas,
   speciesById,
   hidden = false,
   sortPreferences,
@@ -58,6 +62,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   onSortPreferencesChange
 }) => {
   const [searchTerm, setSearchTerm] = useState('')
+  const [activeTab, setActiveTab] = useState<'digimons' | 'digitamas'>('digimons')
   const [sortMethod, setSortMethod] = useState<DigimonCollectionSortMethod>(
     sortPreferences?.method ?? 'recent'
   )
@@ -170,20 +175,16 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       ? getTexts('GAME_COLLECTION_SORT_ASCENDING')
       : getTexts('GAME_COLLECTION_SORT_DESCENDING')
   const handleSortMethodChange = (method: DigimonCollectionSortMethod) => {
-    let direction: DigimonCollectionSortDirection
-
     if (method === sortMethod) {
-      direction = sortDirection === 'ascending' ? 'descending' : 'ascending'
-    } else {
-      direction = method === 'name' ? 'ascending' : 'descending'
+      setSortDirection((current) =>
+        current === 'ascending' ? 'descending' : 'ascending'
+      )
+      return
     }
 
     setSortMethod(method)
-    setSortDirection(direction)
-
-    if (method !== sortMethod) {
-      onSortPreferencesChange({ method })
-    }
+    setSortDirection(method === 'name' ? 'ascending' : 'descending')
+    onSortPreferencesChange({ method })
   }
 
   return (
@@ -209,16 +210,48 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
 
       <header className="digimon-collection-screen-header">
         <div className="digimon-collection-screen-heading">
-          <h1>{getTexts('GAME_COLLECTION_TITLE')}</h1>
+          <div className="digimon-collection-screen-tabs" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'digimons'}
+              className={
+                activeTab === 'digimons'
+                  ? 'digimon-collection-screen-tab digimon-collection-screen-tab-active'
+                  : 'digimon-collection-screen-tab'
+              }
+              onClick={() => setActiveTab('digimons')}
+            >
+              {getTexts('GAME_COLLECTION_TITLE')}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'digitamas'}
+              className={
+                activeTab === 'digitamas'
+                  ? 'digimon-collection-screen-tab digimon-collection-screen-tab-active'
+                  : 'digimon-collection-screen-tab'
+              }
+              onClick={() => setActiveTab('digitamas')}
+            >
+              {getTexts('GAME_COLLECTION_DIGITAMAS_TITLE')}
+            </button>
+          </div>
           <span>
-            {getTexts('GAME_COLLECTION_CAPTURED_COUNT', {
-              '{{COUNT}}': collection.length.toLocaleString(getTextLocale())
-            })}
+            {activeTab === 'digimons'
+              ? getTexts('GAME_COLLECTION_CAPTURED_COUNT', {
+                  '{{COUNT}}': collection.length.toLocaleString(getTextLocale())
+                })
+              : getTexts('GAME_COLLECTION_DIGITAMA_FOUND_COUNT', {
+                  '{{COUNT}}': digitamas.length.toLocaleString(getTextLocale())
+                })}
           </span>
         </div>
       </header>
 
-      <div className="digimon-collection-screen-search">
+      {activeTab === 'digimons' && (
+        <div className="digimon-collection-screen-search">
         <FaMagnifyingGlass aria-hidden="true" />
         <input
           type="search"
@@ -239,10 +272,12 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
             <FaXmark aria-hidden="true" />
           </button>
         )}
-      </div>
+        </div>
+      )}
 
       <div className="digimon-collection-screen-results">
-        {visibleDigimons.length > 0 ? (
+        {activeTab === 'digimons' ? (
+          visibleDigimons.length > 0 ? (
           <div className="digimon-collection-screen-grid">
             {visibleDigimons.map((digimon) => {
               const species = speciesById[digimon.speciesId]
@@ -271,16 +306,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                   </span>
 
                   <span className="digimon-collection-entry-visual">
-                    {species ? (
-                      <DigimonArtwork
-                        src={species.image}
-                        alt=""
-                        loading="lazy"
-                        draggable={false}
-                      />
-                    ) : (
-                      <DigimonArtwork alt="" />
-                    )}
+                    <DigimonArtwork alt="" loading="lazy" draggable={false} />
                   </span>
 
                   <span className="digimon-collection-entry-name">
@@ -313,10 +339,39 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               </>
             )}
           </div>
+          )
+        ) : digitamas.length > 0 ? (
+          <div className="digimon-collection-screen-digitama-list">
+            {digitamas.map((digitama) => (
+              <article
+                className="digimon-collection-screen-digitama-entry"
+                key={digitama.id}
+              >
+                <span className="digimon-collection-screen-digitama-icon">
+                  <FaEgg aria-hidden="true" />
+                </span>
+                <span className="digimon-collection-screen-digitama-copy">
+                  <strong>{getTexts('GAME_COLLECTION_DIGITAMA_ENTRY_TITLE')}</strong>
+                  <span>
+                    {new Date(digitama.foundAt).toLocaleDateString(
+                      getTextLocale()
+                    )}
+                  </span>
+                </span>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="digimon-collection-screen-empty">
+            <FaEgg aria-hidden="true" />
+            <h2>{getTexts('GAME_COLLECTION_NO_DIGITAMAS_TITLE')}</h2>
+            <p>{getTexts('GAME_COLLECTION_NO_DIGITAMAS_DESCRIPTION')}</p>
+          </div>
         )}
       </div>
 
-      <div className="digimon-collection-screen-sort" ref={sortMenuRef}>
+      {activeTab === 'digimons' && (
+        <div className="digimon-collection-screen-sort" ref={sortMenuRef}>
         {sortMenuOpen ? (
           <div className="digimon-collection-screen-sort-menu">
             <div
@@ -421,7 +476,8 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
             </span>
           </Button>
         )}
-      </div>
+        </div>
+      )}
     </section>
   )
 }
