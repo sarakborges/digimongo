@@ -282,4 +282,3 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
 
   return { nearbyTokens, removeEncounter }
 }
-##[group]
