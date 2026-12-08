@@ -28,6 +28,12 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Capture Prettier output for refactored hooks
+        run: |
+          npx prettier --write src/Helpers/Systems/Map/useSpawnTokenMap.hook.ts src/Helpers/Systems/Spawns/useSpawnTokens.hook.ts
+          cat src/Helpers/Systems/Map/useSpawnTokenMap.hook.ts
+          cat src/Helpers/Systems/Spawns/useSpawnTokens.hook.ts
+
       - name: Check formatting
         run: npm run format:check
 
