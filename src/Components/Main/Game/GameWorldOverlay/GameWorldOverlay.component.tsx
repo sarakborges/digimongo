@@ -1,7 +1,6 @@
 import type { FC } from 'react'
 
 import type { GameToast } from '../../../../Types'
-
 import { GameToastStack } from '../GameToastStack'
 import { Joystick } from '../Joystick'
 import { LoadingScreen } from '../LoadingScreen'
