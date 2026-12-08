@@ -1,4 +1,9 @@
-import type { SpawnContext, SpawnModifier, SpawnPool, SpawnProfile } from '../../Types'
+import type {
+  SpawnContext,
+  SpawnModifier,
+  SpawnPool,
+  SpawnProfile
+} from '../../Types'
 
 type CreateSpawnInstanceSeedOptions = {
   spawnPointId: string
