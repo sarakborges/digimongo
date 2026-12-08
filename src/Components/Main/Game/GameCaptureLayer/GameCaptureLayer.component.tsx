@@ -1,0 +1,57 @@
+import type { FC } from 'react'
+
+import type {
+  CaptureRewards,
+  DigimonEncounter,
+  DigimonSpecies
+} from '../../../../Types'
+
+import { CaptureScreen } from '../CaptureScreen'
+import { CaptureSuccessScreen } from '../CaptureSuccessScreen'
+
+import './GameCaptureLayer.style.css'
+
+type GameCaptureLayerProps = {
+  encounter: DigimonEncounter | null
+  encounterSpecies?: DigimonSpecies
+  capturedSpecies?: DigimonSpecies
+  rewards: CaptureRewards
+  onCaptureSuccess: (encounter: DigimonEncounter, noErrors: boolean) => void
+  onCaptureFlee: (encounterId: string) => void
+  onCaptureExit: () => void
+  onViewDigimon: () => void
+  onReturnToMap: () => void
+}
+
+export const GameCaptureLayer: FC<GameCaptureLayerProps> = ({
+  encounter,
+  encounterSpecies,
+  capturedSpecies,
+  rewards,
+  onCaptureSuccess,
+  onCaptureFlee,
+  onCaptureExit,
+  onViewDigimon,
+  onReturnToMap
+}) => (
+  <div className="game-capture-layer">
+    {encounter && encounterSpecies && (
+      <CaptureScreen
+        encounter={encounter}
+        species={encounterSpecies}
+        onSuccess={onCaptureSuccess}
+        onFlee={onCaptureFlee}
+        onExit={onCaptureExit}
+      />
+    )}
+
+    {capturedSpecies && (
+      <CaptureSuccessScreen
+        species={capturedSpecies}
+        rewards={rewards}
+        onViewDigimon={onViewDigimon}
+        onReturnToMap={onReturnToMap}
+      />
+    )}
+  </div>
+)
