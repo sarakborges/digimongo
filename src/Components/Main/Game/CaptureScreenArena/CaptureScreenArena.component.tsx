@@ -1,8 +1,9 @@
 import type { PointerEventHandler, RefObject } from 'react'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { DigimonArtwork } from '../DigimonArtwork'
 import { CaptureScreenFeedback } from '../CaptureScreenFeedback'
+import { DigimonArtwork } from '../DigimonArtwork'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './CaptureScreenArena.style.css'
 
@@ -27,7 +28,9 @@ export function CaptureScreenArena({
 }: CaptureScreenArenaProps) {
   return (
     <>
-      {feedback && <CaptureScreenFeedback id={feedback.id} type={feedback.type} />}
+      {feedback && (
+        <CaptureScreenFeedback id={feedback.id} type={feedback.type} />
+      )}
       <div
         ref={arenaRef}
         className="capture-screen-arena"
