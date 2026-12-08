@@ -1,15 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import type {
-  Coordinates,
-  DigimonEncounter,
-  SpawnDataset,
-  SpawnPlayerEncounter,
-  SpawnPlayerState
-} from '../../../Types'
+import type { Coordinates, DigimonEncounter, SpawnDataset } from '../../../Types'
 import { getDistanceInMeters } from '../../Geo'
 import {
   createSpawnEncounter,
+  createStoredSpawnEncounter,
+  getActiveEncounters,
+  persistSpawnPlayerState,
+  pruneSpawnPlayerState,
+  readSpawnPlayerState,
   resolveSpawnInstancesInRadius
 } from '../../Spawns'
 import { loadSpawnDataset } from './loadSpawnDataset.helper'
@@ -20,131 +19,8 @@ import {
   SPAWN_REFRESH_INTERVAL_MS
 } from '../../../Constants/Game.constants'
 
-const SPAWN_PLAYER_STATE_KEY = 'digimongo_spawn_player_state'
-
 type UseSpawnTokensProps = {
   position: Coordinates | null
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-function isStoredEncounter(value: unknown): value is SpawnPlayerEncounter {
-  if (!isRecord(value) || !isRecord(value.encounter)) {
-    return false
-  }
-
-  const encounter = value.encounter
-
-  return (
-    typeof value.expiresAt === 'number' &&
-    Number.isFinite(value.expiresAt) &&
-    typeof encounter.id === 'string' &&
-    typeof encounter.speciesId === 'string' &&
-    typeof encounter.name === 'string' &&
-    typeof encounter.level === 'number' &&
-    isRecord(encounter.ivs) &&
-    typeof encounter.latitude === 'number' &&
-    typeof encounter.longitude === 'number' &&
-    isRecord(encounter.fastAttack) &&
-    isRecord(encounter.chargedAttack)
-  )
-}
-
-function readSpawnPlayerState(): SpawnPlayerState {
-  const emptyState: SpawnPlayerState = { encounters: {}, dismissed: {} }
-
-  if (typeof window === 'undefined') {
-    return emptyState
-  }
-
-  try {
-    const storedValue = window.localStorage.getItem(SPAWN_PLAYER_STATE_KEY)
-
-    if (!storedValue) {
-      return emptyState
-    }
-
-    const parsedValue: unknown = JSON.parse(storedValue)
-
-    if (!isRecord(parsedValue)) {
-      return emptyState
-    }
-
-    const encounters: SpawnPlayerState['encounters'] = {}
-    const dismissed: SpawnPlayerState['dismissed'] = {}
-
-    if (isRecord(parsedValue.encounters)) {
-      Object.entries(parsedValue.encounters).forEach(([id, value]) => {
-        if (isStoredEncounter(value)) {
-          encounters[id] = value
-        }
-      })
-    }
-
-    if (isRecord(parsedValue.dismissed)) {
-      Object.entries(parsedValue.dismissed).forEach(([id, expiresAt]) => {
-        if (typeof expiresAt === 'number' && Number.isFinite(expiresAt)) {
-          dismissed[id] = expiresAt
-        }
-      })
-    }
-
-    return { encounters, dismissed }
-  } catch (error) {
-    console.error('Could not read local spawn player state.', error)
-    return emptyState
-  }
-}
-
-function persistSpawnPlayerState(state: SpawnPlayerState) {
-  try {
-    window.localStorage.setItem(SPAWN_PLAYER_STATE_KEY, JSON.stringify(state))
-  } catch (error) {
-    console.error('Could not save local spawn player state.', error)
-  }
-}
-
-function pruneSpawnPlayerState(
-  state: SpawnPlayerState,
-  currentTime: number
-): SpawnPlayerState {
-  const encounters = Object.fromEntries(
-    Object.entries(state.encounters).filter(
-      ([, saved]) => saved.expiresAt > currentTime
-    )
-  )
-  const dismissed = Object.fromEntries(
-    Object.entries(state.dismissed).filter(
-      ([, expiresAt]) => expiresAt > currentTime
-    )
-  )
-
-  if (
-    Object.keys(encounters).length === Object.keys(state.encounters).length &&
-    Object.keys(dismissed).length === Object.keys(state.dismissed).length
-  ) {
-    return state
-  }
-
-  return { encounters, dismissed }
-}
-
-function getActiveEncounters(
-  state: SpawnPlayerState,
-  currentTime: number
-): DigimonEncounter[] {
-  return Object.entries(state.encounters).flatMap(([id, saved]) => {
-    if (
-      saved.expiresAt <= currentTime ||
-      (state.dismissed[id] ?? 0) > currentTime
-    ) {
-      return []
-    }
-
-    return [saved.encounter]
-  })
 }
 
 export function useSpawnTokens({ position }: UseSpawnTokensProps) {
@@ -230,10 +106,10 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
       const encounter = createSpawnEncounter(instance)
 
       if (encounter) {
-        encounters[instance.id] = {
+        encounters[instance.id] = createStoredSpawnEncounter(
           encounter,
-          expiresAt: instance.expiresAt
-        }
+          instance.expiresAt
+        )
         changed = true
       }
     })

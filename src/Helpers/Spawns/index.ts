@@ -13,3 +13,8 @@ export { resolveSpawnInstancesInRadius } from './resolveSpawnInstancesInRadius.h
 export { getNestMigrationWindow } from './getNestMigrationWindow.helper'
 export { resolveNestSpecies } from './resolveNestSpecies.helper'
 export { getNestContextAtCoordinates } from './getNestContextAtCoordinates.helper'
+export { createStoredSpawnEncounter } from './createStoredSpawnEncounter.helper'
+export { getActiveEncounters } from './getActiveEncounters.helper'
+export { persistSpawnPlayerState } from './persistSpawnPlayerState.helper'
+export { pruneSpawnPlayerState } from './pruneSpawnPlayerState.helper'
+export { readSpawnPlayerState } from './readSpawnPlayerState.helper'
