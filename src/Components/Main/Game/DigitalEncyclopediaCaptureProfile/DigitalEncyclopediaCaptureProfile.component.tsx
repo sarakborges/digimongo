@@ -1,4 +1,5 @@
 import type { DigimonSpecies } from '../../../../Types'
+
 import { getTexts } from '../../../../Helpers/Language'
 
 type DigitalEncyclopediaCaptureProfileProps = {
@@ -18,9 +19,7 @@ export function DigitalEncyclopediaCaptureProfile({
         </div>
         <div>
           <span>{getTexts('GAME_ENCYCLOPEDIA_CAPTURE_MISS_ESCAPE_LABEL')}</span>
-          <strong>
-            {Math.round(capture.missEscapeChanceIncrease * 100)}%
-          </strong>
+          <strong>{Math.round(capture.missEscapeChanceIncrease * 100)}%</strong>
         </div>
         <div>
           <span>{getTexts('GAME_ENCYCLOPEDIA_CAPTURE_MOVEMENT_LABEL')}</span>
@@ -48,9 +47,7 @@ export function DigitalEncyclopediaCaptureProfile({
         )}
         {capture.movementFrequency !== undefined && (
           <div>
-            <span>
-              {getTexts('GAME_ENCYCLOPEDIA_CAPTURE_FREQUENCY_LABEL')}
-            </span>
+            <span>{getTexts('GAME_ENCYCLOPEDIA_CAPTURE_FREQUENCY_LABEL')}</span>
             <strong>{capture.movementFrequency}</strong>
           </div>
         )}
