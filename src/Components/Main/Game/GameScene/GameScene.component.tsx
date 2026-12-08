@@ -129,16 +129,7 @@ export function GameScene({ controller, gameStageScale }: GameSceneProps) {
 
               <GameCaptureLayer
                 encounter={selectedEncounter}
-                encounterSpecies={selectedSpecies ?? undefined}
-                capturedSpecies={capturedSpecies ?? undefined}
-                rewards={lastCaptureRewards}
-                onCaptureSuccess={handleCaptureSuccess}
-                onCaptureFlee={handleCaptureFlee}
-                onCaptureExit={handleCaptureExit}
-                onViewDigimon={handleViewCapturedDigimon}
-                onReturnToMap={handleSuccessReturn}
-              />
-
+...[truncated]
               <GameMenuLayer
                 screen={
                   activeGameScreen === 'menu' ||
@@ -185,18 +176,4 @@ export function GameScene({ controller, gameStageScale }: GameSceneProps) {
                 onRename={handleRename}
                 onBackFromDetails={returnFromDetails}
                 onDecompose={handleDecompose}
-                onNavigate={handleNavigate}
-              />
-
-              <GameTransitionLayer
-                captureFlashVisible={captureFlashVisible}
-                screenTransitionKey={screenTransitionKey}
-                levelUpLevel={levelUpLevel}
-                onCaptureFlashEnd={handleCaptureFlashEnd}
-                onTransitionEnd={completeTransition}
-                onCloseLevelUp={dismissLevelUp}
-              />
-            </>
-          )}
-        </div>
-      </div>
+               ...[truncated]
