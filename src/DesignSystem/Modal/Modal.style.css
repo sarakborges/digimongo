@@ -8,6 +8,7 @@
   padding: 20px;
   background: color-mix(in srgb, var(--palette-navy) 76%, transparent);
   backdrop-filter: blur(8px);
+  animation: modal-overlay-enter 180ms ease-out both;
 }
 
 .modal-dialog {
@@ -34,13 +35,6 @@
   box-shadow:
     0 24px 70px color-mix(in srgb, var(--palette-navy) 45%, transparent),
     inset 0 1px color-mix(in srgb, var(--palette-white) 8%, transparent);
-}
-
-.modal {
-  animation: modal-overlay-enter 180ms ease-out both;
-}
-
-.modal-dialog {
   animation: modal-dialog-enter 220ms ease-out both;
 }
 
@@ -66,17 +60,7 @@
   }
 }
 
-@keyframes modal-overlay-enter-reduced {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes modal-dialog-enter-reduced {
+@keyframes modal-enter-reduced {
   from {
     opacity: 0;
   }
@@ -88,12 +72,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .modal {
-    animation-name: modal-overlay-enter-reduced;
+    animation-name: modal-enter-reduced;
     animation-duration: 300ms;
   }
 
   .modal-dialog {
-    animation-name: modal-dialog-enter-reduced;
+    animation-name: modal-enter-reduced;
     animation-duration: 350ms;
   }
 }
