@@ -1,5 +1,6 @@
 import { Onboarding } from '../../Onboarding'
 import { getTexts } from '../../../../Helpers/Language'
+import type { GameSceneController } from './GameScene.type'
 import type { useGameController } from '../../../../Helpers/Systems/Game'
 import { GameSceneScreenLayers } from '../GameSceneScreenLayers'
 import { GameSceneWorldLayers } from '../GameSceneWorldLayers'
@@ -36,8 +37,8 @@ export function GameScene({ controller, gameStageScale }: GameSceneProps) {
             <Onboarding onProfileCreated={saveProfile} />
           ) : (
             <>
-              <GameSceneWorldLayers controller={controller} />
-              <GameSceneScreenLayers controller={controller} />
+              <GameSceneWorldLayers controller={{ ...controller, profile }} />
+              <GameSceneScreenLayers controller={{ ...controller, profile }} />
             </>
           )}
         </div>

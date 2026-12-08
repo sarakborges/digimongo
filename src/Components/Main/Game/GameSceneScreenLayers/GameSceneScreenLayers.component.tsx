@@ -1,5 +1,5 @@
 import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
-import type { useGameController } from '../../../../Helpers/Systems/Game'
+import type { GameSceneController } from '../GameScene/GameScene.type'
 import { GameCollectionLayer } from '../GameCollectionLayer'
 import { GameMenuLayer } from '../GameMenuLayer'
 import { GameTransitionLayer } from '../GameTransitionLayer'
@@ -7,7 +7,7 @@ import { GameTransitionLayer } from '../GameTransitionLayer'
 import './GameSceneScreenLayers.style.css'
 
 type GameSceneScreenLayersProps = {
-  controller: ReturnType<typeof useGameController>
+  controller: GameSceneController
 }
 
 export function GameSceneScreenLayers({

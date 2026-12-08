@@ -1,12 +1,12 @@
 import { GameCaptureLayer } from '../GameCaptureLayer'
 import { GamePointLayer } from '../GamePointLayer'
 import { GameWorldOverlay } from '../GameWorldOverlay'
-import type { useGameController } from '../../../../Helpers/Systems/Game'
+import type { GameSceneController } from '../GameScene/GameScene.type'
 
 import './GameSceneWorldLayers.style.css'
 
 type GameSceneWorldLayersProps = {
-  controller: ReturnType<typeof useGameController>
+  controller: GameSceneController
 }
 
 export function GameSceneWorldLayers({
