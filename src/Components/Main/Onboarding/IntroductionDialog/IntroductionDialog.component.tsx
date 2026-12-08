@@ -1,9 +1,10 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { getTexts } from '../../../../Helpers/Language'
 import { IntroductionDialogEnvironment } from '../IntroductionDialogEnvironment'
 import { IntroductionDialogSpeaker } from '../IntroductionDialogSpeaker'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './IntroductionDialog.style.css'
 
