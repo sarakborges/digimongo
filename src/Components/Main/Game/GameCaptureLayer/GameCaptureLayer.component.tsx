@@ -5,7 +5,6 @@ import type {
   DigimonEncounter,
   DigimonSpecies
 } from '../../../../Types'
-
 import { CaptureScreen } from '../CaptureScreen'
 import { CaptureSuccessScreen } from '../CaptureSuccessScreen'
 
