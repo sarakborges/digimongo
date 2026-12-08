@@ -54,9 +54,7 @@ export function CaptureSuccessRewards({
         <div className="capture-success-screen-reward">
           <span className="capture-success-screen-reward-label">
             <FaBolt aria-hidden="true" />
-            <span>
-              {getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL')}
-            </span>
+            <span>{getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL')}</span>
           </span>
           <strong>+{numberFormatter.format(rewards.digitalEnergy)}</strong>
         </div>
