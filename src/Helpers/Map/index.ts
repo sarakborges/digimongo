@@ -1,4 +1,5 @@
 export { getMarkerHit } from './getMarkerHit.helper'
+export { attachMapBearingRotation } from './attachMapBearingRotation.helper'
 export { isInsideCircle } from './isInsideCircle.helper'
 export { applyMapPalette } from './MapStyle.helper'
 export { findFirstPointAtLatitude } from './findFirstPointAtLatitude.helper'

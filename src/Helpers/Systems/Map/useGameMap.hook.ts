@@ -1,5 +1,6 @@
 import { type MutableRefObject, useEffect, useRef, useState } from 'react'
 
+
 import {
   type ExpressionSpecification,
   type GeoJSONSource,
@@ -33,6 +34,7 @@ import {
   createRadiusPolygon,
   getDistanceInMeters
 } from '../../Geo'
+import { attachMapBearingRotation } from '../../Map/attachMapBearingRotation.helper'
 import {
   applyMapPalette,
   findFirstPointAtLatitude,
@@ -140,87 +142,7 @@ export function useGameMap({
     mapRef.current = map
     map.touchZoomRotate.disableRotation()
 
-    const canvas = map.getCanvas()
-    canvas.style.touchAction = 'none'
-    let pointerStart: {
-      id: number
-      x: number
-      y: number
-      lastX: number
-    } | null = null
-    let isDragging = false
-    let suppressNextTokenClick = false
-    let clickSuppressionTimeout: ReturnType<typeof setTimeout> | null = null
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (
-        !event.isPrimary ||
-        (event.pointerType === 'mouse' && event.button !== 0)
-      ) {
-        return
-      }
-
-      pointerStart = {
-        id: event.pointerId,
-        x: event.clientX,
-        y: event.clientY,
-        lastX: event.clientX
-      }
-      isDragging = false
-
-      if (canvas.setPointerCapture) {
-        canvas.setPointerCapture(event.pointerId)
-      }
-    }
-
-    const handlePointerMove = (event: PointerEvent) => {
-      if (!pointerStart || pointerStart.id !== event.pointerId) {
-        return
-      }
-
-      const deltaX = event.clientX - pointerStart.lastX
-      const totalX = event.clientX - pointerStart.x
-      const totalY = event.clientY - pointerStart.y
-
-      if (!isDragging) {
-        if (Math.hypot(totalX, totalY) < 6) {
-          return
-        }
-
-        isDragging = true
-        suppressNextTokenClick = true
-      }
-
-      map.setBearing(map.getBearing() + deltaX * 0.5)
-      pointerStart.lastX = event.clientX
-      event.preventDefault()
-    }
-
-    const handlePointerEnd = (event: PointerEvent) => {
-      if (!pointerStart || pointerStart.id !== event.pointerId) {
-        return
-      }
-
-      pointerStart = null
-
-      if (canvas.hasPointerCapture?.(event.pointerId)) {
-        canvas.releasePointerCapture(event.pointerId)
-      }
-
-      if (clickSuppressionTimeout !== null) {
-        clearTimeout(clickSuppressionTimeout)
-      }
-
-      clickSuppressionTimeout = setTimeout(() => {
-        suppressNextTokenClick = false
-        clickSuppressionTimeout = null
-      }, 300)
-    }
-
-    canvas.addEventListener('pointerdown', handlePointerDown)
-    canvas.addEventListener('pointermove', handlePointerMove)
-    canvas.addEventListener('pointerup', handlePointerEnd)
-    canvas.addEventListener('pointercancel', handlePointerEnd)
+    const mapBearingRotation = attachMapBearingRotation(map)
 
     let mapDisposed = false
     let pointsOfInterestSourceListener:
@@ -828,7 +750,7 @@ export function useGameMap({
 
       map.on('click', 'poi-marker', (event) => {
         if (
-          suppressNextTokenClick ||
+          mapBearingRotation.isClickSuppressed() ||
           map.queryRenderedFeatures(event.point, {
             layers: ['player-position-marker', 'dungeon-marker']
           }).length > 0
@@ -881,7 +803,7 @@ export function useGameMap({
 
       map.on('click', 'dungeon-marker', async (event) => {
         if (
-          suppressNextTokenClick ||
+          mapBearingRotation.isClickSuppressed() ||
           map.queryRenderedFeatures(event.point, {
             layers: ['player-position-marker']
           }).length > 0
@@ -1038,8 +960,7 @@ export function useGameMap({
         }, 'player-position-marker')
 
         map.on('click', 'spawn-token-art', (event) => {
-          if (suppressNextTokenClick) {
-            suppressNextTokenClick = false
+          if (mapBearingRotation.consumeClickSuppression()) {
             return
           }
 
@@ -1133,13 +1054,7 @@ export function useGameMap({
     return () => {
       mapDisposed = true
       cancelAnimationFrame(rangeAnimationFrame)
-      canvas.removeEventListener('pointerdown', handlePointerDown)
-      canvas.removeEventListener('pointermove', handlePointerMove)
-      canvas.removeEventListener('pointerup', handlePointerEnd)
-      canvas.removeEventListener('pointercancel', handlePointerEnd)
-      if (clickSuppressionTimeout !== null) {
-        clearTimeout(clickSuppressionTimeout)
-      }
+      mapBearingRotation.cleanup()
       resizeObserver?.disconnect()
       if (pointsOfInterestSourceListener) {
         map.off('sourcedata', pointsOfInterestSourceListener)
