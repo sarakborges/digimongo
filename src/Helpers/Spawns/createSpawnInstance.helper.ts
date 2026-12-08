@@ -7,6 +7,7 @@ import type {
   SpawnProfile
 } from '../../Types'
 import { createSeededRandom } from './createSeededRandom.helper'
+import { createSpawnInstanceSeed } from './createSpawnInstanceSeed.helper'
 import { getApplicableSpawnModifiers } from './getApplicableSpawnModifiers.helper'
 import { getSpawnCycleWindow } from './getSpawnCycleWindow.helper'
 import { resolveSpawnSpecies } from './resolveSpawnSpecies.helper'
@@ -53,25 +54,13 @@ export function createSpawnInstance({
   const modifierVersions = Object.fromEntries(
     applicableModifiers.map((modifier) => [modifier.id, modifier.version])
   )
-  const seed = JSON.stringify({
+  const seed = createSpawnInstanceSeed({
     spawnPointId: spawnPoint.id,
     cycleStartsAt: window.startsAt,
-    profile: [profile.id, profile.version],
-    pool: [pool.id, pool.version],
-    modifiers: applicableModifiers.map((modifier) => [
-      modifier.id,
-      modifier.version
-    ]),
-    context: [
-      context.habitatId ?? null,
-      context.period ?? null,
-      context.weatherId ?? null,
-      context.seasonId ?? null,
-      [...(context.eventIds ?? [])].sort(),
-      context.nestId ?? null,
-      context.nestSpeciesId ?? null,
-      context.nestMigrationStartsAt ?? null
-    ]
+    profile,
+    pool,
+    modifiers: applicableModifiers,
+    context
   })
   const speciesId = resolveSpawnSpecies(
     pool,
