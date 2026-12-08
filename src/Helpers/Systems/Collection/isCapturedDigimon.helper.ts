@@ -1,8 +1,30 @@
-import type { CapturedDigimon } from '../../../Types'
+import type { CapturedDigimon, DigimonAttack } from '../../../Types'
 import { isDigimonAttack } from './isDigimonAttack.helper'
 import { isDigimonIVs } from './isDigimonIVs.helper'
 
-export function isCapturedDigimon(value: unknown): value is CapturedDigimon {
+type StoredAttackReference = DigimonAttack | string
+
+type StoredCapturedDigimon = Omit<
+  CapturedDigimon,
+  'fastAttack' | 'chargedAttack'
+> & {
+  fastAttack?: StoredAttackReference
+  chargedAttack?: StoredAttackReference
+}
+
+function isStoredAttackReference(
+  value: unknown,
+  expectedType: DigimonAttack['type']
+): value is StoredAttackReference {
+  return (
+    (typeof value === 'string' && value.trim().length > 0) ||
+    (isDigimonAttack(value) && value.type === expectedType)
+  )
+}
+
+export function isCapturedDigimon(
+  value: unknown
+): value is StoredCapturedDigimon {
   if (typeof value !== 'object' || value === null) {
     return false
   }
@@ -39,7 +61,7 @@ export function isCapturedDigimon(value: unknown): value is CapturedDigimon {
   if (
     'fastAttack' in value &&
     value.fastAttack !== undefined &&
-    !isDigimonAttack(value.fastAttack)
+    !isStoredAttackReference(value.fastAttack, 'fast')
   ) {
     return false
   }
@@ -47,7 +69,7 @@ export function isCapturedDigimon(value: unknown): value is CapturedDigimon {
   if (
     'chargedAttack' in value &&
     value.chargedAttack !== undefined &&
-    !isDigimonAttack(value.chargedAttack)
+    !isStoredAttackReference(value.chargedAttack, 'charged')
   ) {
     return false
   }
