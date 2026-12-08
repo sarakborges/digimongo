@@ -16,12 +16,7 @@
   overflow: hidden;
   background: var(--palette-navy);
   transform: translate(-50%, -50%)
-    scale(
-      min(
-        tan(atan2(100dvw, 360px)),
-        tan(atan2(100dvh, 640px))
-      )
-    );
+    scale(min(tan(atan2(100dvw, 360px)), tan(atan2(100dvh, 640px))));
   transform-origin: center;
 }
 
