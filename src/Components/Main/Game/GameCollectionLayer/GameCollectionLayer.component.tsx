@@ -1,40 +1,11 @@
 import type { FC } from 'react'
 
-import type {
-  CapturedDigimon,
-  DigimonCollectionSort,
-  DigimonSpecies,
-  PlayerDigitama
-} from '../../../../Types'
+import type { GameCollectionLayerProps } from './GameCollectionLayer.type'
 
 import { DigimonCollectionScreen } from '../DigimonCollectionScreen'
 import { DigimonDetailsScreen } from '../DigimonDetailsScreen'
 
 import './GameCollectionLayer.style.css'
-
-type GameCollectionLayerProps = {
-  screen: 'collection' | 'details' | null
-  collection: CapturedDigimon[]
-  digitamas: PlayerDigitama[]
-  speciesById: Record<string, DigimonSpecies>
-  sortPreferences: DigimonCollectionSort
-  selectedDigimon?: CapturedDigimon
-  previousDigimon?: CapturedDigimon
-  nextDigimon?: CapturedDigimon
-  digitalEnergy: number
-  speciesCodes: Record<string, number>
-  selectedIndex: number
-  visibleCount: number
-  onBack: () => void
-  onSelect: (digimon: CapturedDigimon) => void
-  onVisibleIdsChange: (ids: string[]) => void
-  onSortPreferencesChange: (sort: DigimonCollectionSort) => void
-  onTrain: () => void
-  onRename: (digimonId: string, nickname: string) => void
-  onBackFromDetails: () => void
-  onDecompose: () => void
-  onNavigate: (direction: -1 | 1) => void
-}
 
 export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
   screen,
