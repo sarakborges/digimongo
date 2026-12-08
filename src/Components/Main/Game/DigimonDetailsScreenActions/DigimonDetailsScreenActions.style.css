@@ -1,0 +1,19 @@
+.button.game-control-button.digimon-details-screen-decompose {
+  position: absolute;
+  z-index: 5;
+  right: 18px;
+  bottom: 18px;
+  width: 48px;
+  min-height: 48px;
+  height: 48px;
+  padding: 0;
+  color: var(--palette-white);
+  background: var(--palette-red);
+}
+
+.button.game-control-button.digimon-details-screen-decompose:hover {
+  color: var(--palette-white);
+  background: var(--palette-red);
+  box-shadow: 0 5px 16px
+    color-mix(in srgb, var(--palette-navy) 28%, transparent);
+}
