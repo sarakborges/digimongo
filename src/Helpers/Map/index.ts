@@ -1,3 +1,7 @@
 export { getMarkerHit } from './getMarkerHit.helper'
 export { isInsideCircle } from './isInsideCircle.helper'
 export { applyMapPalette } from './MapStyle.helper'
+export { findFirstPointAtLatitude } from './findFirstPointAtLatitude.helper'
+export { loadMapImage } from './loadMapImage.helper'
+export { normalizePointCoordinates } from './normalizePointCoordinates.helper'
+export { normalizePointTags } from './normalizePointTags.helper'

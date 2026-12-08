@@ -33,105 +33,19 @@ import {
   createRadiusPolygon,
   getDistanceInMeters
 } from '../../Geo'
-import { applyMapPalette, getMarkerHit, isInsideCircle } from '../../Map'
+import {
+  applyMapPalette,
+  findFirstPointAtLatitude,
+  getMarkerHit,
+  isInsideCircle,
+  loadMapImage,
+  normalizePointCoordinates,
+  normalizePointTags
+} from '../../Map'
 
 setWorkerUrl(workerUrl)
 
-const DIGIMON_MAP_SPRITE_SIZE = 153
 const DIGIMON_MAP_SPRITE_PIXEL_RATIO = 3
-
-function loadMapImage(source: string): Promise<ImageData | null> {
-  return new Promise((resolve) => {
-    const image = new Image()
-    image.decoding = 'async'
-    image.onload = () => {
-      const canvas = document.createElement('canvas')
-      canvas.width = DIGIMON_MAP_SPRITE_SIZE
-      canvas.height = DIGIMON_MAP_SPRITE_SIZE
-      const context = canvas.getContext('2d')
-
-      if (!context) {
-        resolve(null)
-        return
-      }
-
-      const sourceWidth = image.naturalWidth || image.width
-      const sourceHeight = image.naturalHeight || image.height
-      const scale = Math.min(
-        DIGIMON_MAP_SPRITE_SIZE / sourceWidth,
-        DIGIMON_MAP_SPRITE_SIZE / sourceHeight
-      )
-      const width = sourceWidth * scale
-      const height = sourceHeight * scale
-
-      context.imageSmoothingEnabled = true
-      context.imageSmoothingQuality = 'high'
-      context.drawImage(
-        image,
-        (DIGIMON_MAP_SPRITE_SIZE - width) / 2,
-        (DIGIMON_MAP_SPRITE_SIZE - height) / 2,
-        width,
-        height
-      )
-
-      resolve(
-        context.getImageData(
-          0,
-          0,
-          DIGIMON_MAP_SPRITE_SIZE,
-          DIGIMON_MAP_SPRITE_SIZE
-        )
-      )
-    }
-    image.onerror = () => resolve(null)
-    image.src = source
-  })
-}
-
-function normalizePointCoordinates(
-  value: unknown
-): [number, number] | null {
-  let coordinates = value
-
-  if (typeof coordinates === 'string') {
-    try {
-      coordinates = JSON.parse(coordinates)
-    } catch {
-      return null
-    }
-  }
-
-  if (
-    !Array.isArray(coordinates) ||
-    coordinates.length < 2 ||
-    !Number.isFinite(Number(coordinates[0])) ||
-    !Number.isFinite(Number(coordinates[1]))
-  ) {
-    return null
-  }
-
-  return [Number(coordinates[0]), Number(coordinates[1])]
-}
-
-function normalizePointTags(value: unknown): Record<string, string> {
-  if (typeof value === 'string') {
-    try {
-      return normalizePointTags(JSON.parse(value))
-    } catch {
-      return {}
-    }
-  }
-
-  if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    return {}
-  }
-
-  return Object.fromEntries(
-    Object.entries(value).filter(
-      (entry): entry is [string, string] => typeof entry[1] === 'string'
-    )
-  )
-}
 
 type MapPointFeatureCollection = Extract<
   Awaited<ReturnType<GeoJSONSource['getData']>>,
@@ -142,26 +56,6 @@ type IndexedMapPoint = {
   feature: MapPointFeatureCollection['features'][number]
   latitude: number
   longitude: number
-}
-
-function findFirstPointAtLatitude(
-  points: IndexedMapPoint[],
-  latitude: number
-): number {
-  let lowerBound = 0
-  let upperBound = points.length
-
-  while (lowerBound < upperBound) {
-    const middle = Math.floor((lowerBound + upperBound) / 2)
-
-    if (points[middle].latitude < latitude) {
-      lowerBound = middle + 1
-    } else {
-      upperBound = middle
-    }
-  }
-
-  return lowerBound
 }
 
 type UseGameMapProps = {
