@@ -76,6 +76,12 @@
   object-fit: contain;
 }
 
+.main-menu-screen-option-icon svg {
+  width: 24px;
+  height: 24px;
+  color: var(--palette-blue);
+}
+
 .main-menu-screen-option-copy {
   display: grid;
   justify-items: start;

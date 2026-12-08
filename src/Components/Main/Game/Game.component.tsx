@@ -36,6 +36,7 @@ import { CaptureScreen } from './CaptureScreen'
 import { CaptureSuccessScreen } from './CaptureSuccessScreen'
 import { DigimonCollectionScreen } from './DigimonCollectionScreen'
 import { DigimonDetailsScreen } from './DigimonDetailsScreen'
+import { DigitalEncyclopediaScreen } from './DigitalEncyclopediaScreen'
 import { GameToastStack } from './GameToastStack'
 import { Joystick } from './Joystick'
 import { LevelUpModal } from './LevelUpModal'
@@ -50,7 +51,13 @@ import { PointOfInterestScreen } from './PointOfInterestScreen'
 
 import './Game.style.css'
 
-type GameScreen = 'map' | 'menu' | 'collection' | 'details' | 'profile'
+type GameScreen =
+  | 'map'
+  | 'menu'
+  | 'collection'
+  | 'details'
+  | 'profile'
+  | 'encyclopedia'
 
 export function Game() {
   const tokensRef = useRef<DigimonEncounter[]>([])
@@ -522,6 +529,11 @@ export function Game() {
     setScreenTransitionKey((current) => current + 1)
   }, [])
 
+  const handleOpenEncyclopedia = useCallback(() => {
+    setActiveGameScreen('encyclopedia')
+    setScreenTransitionKey((current) => current + 1)
+  }, [])
+
   const handleOpenDigimonDetails = useCallback((digimon: CapturedDigimon) => {
     setSelectedCapturedDigimonId(digimon.id)
     setDetailsReturnDestination('collection')
@@ -741,6 +753,14 @@ export function Game() {
                 <MainMenuScreen
                   onClose={handleCloseMenu}
                   onOpenDigimons={handleOpenCollection}
+                  onOpenEncyclopedia={handleOpenEncyclopedia}
+                />
+              )}
+
+              {activeGameScreen === 'encyclopedia' && (
+                <DigitalEncyclopediaScreen
+                  speciesById={DIGIMON_SPECIES}
+                  onBack={handleBackToMenu}
                 />
               )}
 

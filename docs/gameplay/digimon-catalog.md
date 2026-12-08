@@ -2,9 +2,11 @@
 
 The canonical species name is the Japanese reference romanization used by the Digimon Reference Book. The `name` field is the canonical display name and `japaneseName` preserves the original Japanese spelling. Do not replace canonical IDs or names with dub-localized variants.
 
-## Species records and Digidex
+## Species records and Digital Encyclopedia
 
-Every species has an individual record under `src/GameData/Digimon/<Species>.digimon.ts`. Each record stores its Japanese name, stage, Fields, attacks, base stats, full description, and Wikimon reference URL. The Digidex can render the stored text directly through `species.description`; it does not need to resolve a separate description catalog.
+Every species has an individual record under `src/GameData/Digimon/<Species>.digimon.ts`. Each record stores its Japanese name, stage, Fields, attacks, base stats, full description, and Wikimon reference URL. The Digital Encyclopedia reads these records directly; it does not need to resolve a separate description catalog.
+
+The Digital Encyclopedia is accessible from the main menu. Its species list supports searching by name, Japanese name, stage, attribute, and Field. Selecting a species displays its artwork, canonical and Japanese names, species ID, stage, attribute, Fields, description, base stats, every defined attack with its type, element, damage, and cooldown, capture settings, and reference URL. Keep this screen data-driven: add or update species information in the individual species record rather than duplicating it in the screen or a separate catalogue.
 
 All 21 records in this catalogue resolve to `stage: 'In-Training'` through `createInTrainingSpecies`. This catalogue pass contains no Fresh / Baby I or Rookie species.
 

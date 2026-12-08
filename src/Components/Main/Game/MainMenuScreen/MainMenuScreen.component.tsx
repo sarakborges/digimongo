@@ -1,22 +1,25 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { FaXmark } from 'react-icons/fa6'
+import { DigimonArtwork } from '../DigimonArtwork'
+import { FaBookOpen, FaXmark } from 'react-icons/fa6'
 
 import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
+
 import { getTexts } from '../../../../Helpers/Language'
-import { DigimonArtwork } from '../DigimonArtwork'
 
 import './MainMenuScreen.style.css'
 
 type MainMenuScreenProps = {
   onClose: () => void
   onOpenDigimons: () => void
+  onOpenEncyclopedia: () => void
 }
 
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onClose,
-  onOpenDigimons
+  onOpenDigimons,
+  onOpenEncyclopedia
 }) => (
   <section
     className="main-menu-screen game-screen-surface"
@@ -48,6 +51,19 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
             alt=""
             draggable={false}
           />
+        </span>
+      </button>
+      <button
+        type="button"
+        className="main-menu-screen-option"
+        onClick={onOpenEncyclopedia}
+      >
+        <span className="main-menu-screen-option-copy">
+          <strong>{getTexts('GAME_MENU_ENCYCLOPEDIA_TITLE')}</strong>
+          <span>{getTexts('GAME_MENU_ENCYCLOPEDIA_DESCRIPTION')}</span>
+        </span>
+        <span className="main-menu-screen-option-icon">
+          <FaBookOpen aria-hidden="true" />
         </span>
       </button>
     </div>
