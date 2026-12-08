@@ -1,14 +1,15 @@
 import { useCallback, useState } from 'react'
 
+import { useGameCaptureFlow } from '../Capture'
+import { useGameCollection, usePlayerCollection } from '../Collection'
+import { usePlayerDigitamas } from '../Digitamas'
+import { useGameNavigation } from '../Navigation'
+import { useGameNotifications } from '../Notifications'
+import { usePlayerProfile } from '../Profile'
+import { useGameWorld, useGameWorldInteractions } from '../World'
+
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
-import { useGameCollection, usePlayerCollection } from '../Collection'
-import { usePlayerProfile } from '../Profile'
-import { usePlayerDigitamas } from '../Digitamas'
-import { useGameNotifications } from '../Notifications'
-import { useGameWorld, useGameWorldInteractions } from '../World'
-import { useGameCaptureFlow } from '../Capture'
-import { useGameNavigation } from '../Navigation'
 
 export function useGameController() {
   const [loadingFinished, setLoadingFinished] = useState(false)
@@ -78,12 +79,8 @@ export function useGameController() {
   })
 
   const { digitamas } = usePlayerDigitamas()
-  const {
-    gameToasts,
-    dismissGameToast,
-    levelUpLevel,
-    dismissLevelUp
-  } = useGameNotifications({ profile, digitamas })
+  const { gameToasts, dismissGameToast, levelUpLevel, dismissLevelUp } =
+    useGameNotifications({ profile, digitamas })
 
   const {
     selectedEncounter,
