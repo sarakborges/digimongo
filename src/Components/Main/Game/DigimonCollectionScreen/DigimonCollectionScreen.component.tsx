@@ -49,29 +49,6 @@ type DigimonCollectionScreenProps = {
   onSortPreferencesChange: (preferences: DigimonCollectionSort) => void
 }
 
-type DigimonCollectionScreenProps = {
-  collection: CapturedDigimon[]
-  digitamas: PlayerDigitama[]
-  speciesById: Record<string, DigimonSpecies>
-  hidden?: boolean
-  sortPreferences?: DigimonCollectionSort
-  onBack: () => void
-  onSelect: (digimon: CapturedDigimon) => void
-  onVisibleDigimonIdsChange: (ids: string[]) => void
-  onSortPreferencesChange: (preferences: DigimonCollectionSort) => void
-}
-
-const getSortLabel = (method: DigimonCollectionSortMethod) => {
-  switch (method) {
-    case 'recent':
-      return getTexts('GAME_COLLECTION_SORT_RECENT')
-    case 'name':
-      return getTexts('GAME_COLLECTION_SORT_NAME')
-    case 'cp':
-      return getTexts('GAME_COLLECTION_SORT_CP')
-  }
-}
-
 export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   collection,
   digitamas,
