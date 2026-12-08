@@ -13,9 +13,7 @@ type MapBearingRotation = {
   cleanup: () => void
 }
 
-export function attachMapBearingRotation(
-  map: MapLibreMap
-): MapBearingRotation {
+export function attachMapBearingRotation(map: MapLibreMap): MapBearingRotation {
   const canvas = map.getCanvas()
   canvas.style.touchAction = 'none'
 
