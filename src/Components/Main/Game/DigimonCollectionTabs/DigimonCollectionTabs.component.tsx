@@ -1,4 +1,5 @@
 import { Button } from '../../../../DesignSystem/Button'
+
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
 import './DigimonCollectionTabs.style.css'
