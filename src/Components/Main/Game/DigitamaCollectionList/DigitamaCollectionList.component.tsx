@@ -1,6 +1,8 @@
 import type { PlayerDigitama } from '../../../../Types'
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
+import './DigitamaCollectionList.style.css'
+
 type DigitamaCollectionListProps = {
   digitamas: PlayerDigitama[]
 }
@@ -35,5 +37,3 @@ export function DigitamaCollectionList({
     </div>
   )
 }
-
-import './DigitamaCollectionList.style.css'
