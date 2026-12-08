@@ -589,3 +589,37 @@
   width: 11px;
   height: 11px;
 }
+
+.digimon-details-screen-decompose-modal {
+  display: grid;
+  gap: 16px;
+}
+
+.digimon-details-screen-decompose-modal-description {
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 78%, transparent);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.digimon-details-screen-decompose-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.digimon-details-screen-decompose-modal-actions .button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  min-height: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.digimon-details-screen-decompose-modal-actions svg {
+  width: 14px;
+  height: 14px;
+}

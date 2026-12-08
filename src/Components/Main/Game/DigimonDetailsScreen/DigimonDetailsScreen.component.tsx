@@ -385,6 +385,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   const [carouselState, setCarouselState] =
     useState<DigimonDetailsScreenCarouselState | null>(null)
   const [isNicknameModalOpen, setIsNicknameModalOpen] = useState(false)
+  const [isDecomposeModalOpen, setIsDecomposeModalOpen] = useState(false)
   const [nicknameDraft, setNicknameDraft] = useState(digimon.nickname ?? '')
   const displayName = getDigimonDisplayName(digimon, species)
 
@@ -613,7 +614,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           '{{NAME}}': getDigimonDisplayName(digimon, species)
         })}
         title={getTexts('GAME_DETAILS_DECOMPOSE_TITLE')}
-        onClick={onDecompose}
+        onClick={() => setIsDecomposeModalOpen(true)}
       >
         <FaTrashCan aria-hidden="true" />
       </Button>
@@ -672,6 +673,57 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
               </div>
             </div>
           </form>
+        </Modal>
+      )}
+
+      {isDecomposeModalOpen && (
+        <Modal
+          label={getTexts('GAME_DETAILS_DECOMPOSE_CONFIRMATION_TITLE', {
+            '{{NAME}}': displayName
+          })}
+        >
+          <div className="digimon-details-screen-decompose-modal">
+            <h2 className="digimon-details-screen-nickname-modal-title">
+              {getTexts('GAME_DETAILS_DECOMPOSE_CONFIRMATION_TITLE', {
+                '{{NAME}}': displayName
+              })}
+            </h2>
+            <p className="digimon-details-screen-decompose-modal-description">
+              {getTexts('GAME_DETAILS_DECOMPOSE_CONFIRMATION_DESCRIPTION')}
+            </p>
+            <div className="digimon-details-screen-decompose-modal-actions">
+              <Button
+                type="button"
+                variant="secondary"
+                className="game-control-button"
+                aria-label={getTexts('GAME_DETAILS_CANCEL_DECOMPOSE_LABEL', {
+                  '{{NAME}}': displayName
+                })}
+                title={getTexts('GAME_DETAILS_CANCEL_DECOMPOSE_LABEL', {
+                  '{{NAME}}': displayName
+                })}
+                onClick={() => setIsDecomposeModalOpen(false)}
+              >
+                <FaXmark aria-hidden="true" />
+              </Button>
+              <Button
+                type="button"
+                className="game-control-button"
+                aria-label={getTexts('GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL', {
+                  '{{NAME}}': displayName
+                })}
+                title={getTexts('GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL', {
+                  '{{NAME}}': displayName
+                })}
+                onClick={() => {
+                  setIsDecomposeModalOpen(false)
+                  onDecompose()
+                }}
+              >
+                <FaTrashCan aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
         </Modal>
       )}
     </section>
