@@ -20,6 +20,7 @@ import {
   resolveSpawnInstancesInRadius
 } from '../../Spawns'
 import { loadSpawnDataset } from './loadSpawnDataset.helper'
+
 const SPAWN_PLAYER_STATE_KEY = 'digimongo_spawn_player_state'
 
 type UseSpawnTokensProps = {
