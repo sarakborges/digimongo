@@ -1,7 +1,4 @@
-import type {
-  ExpressionSpecification,
-  Map as MapLibreMap
-} from 'maplibre-gl'
+import type { ExpressionSpecification, Map as MapLibreMap } from 'maplibre-gl'
 
 import {
   GAME_ZOOM,
