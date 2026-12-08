@@ -1,15 +1,16 @@
 import type { FC } from 'react'
 
 import type { DigimonDetailsScreenProps } from '../../../../Types'
+import { DigimonDetailsCarousel } from '../DigimonDetailsCarousel'
+import { DigimonDetailsScreenActions } from '../DigimonDetailsScreenActions'
+import { DigimonDetailsScreenDialogs } from '../DigimonDetailsScreenDialogs'
+
 import { getDigimonDisplayName } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
 import {
   useDigimonDetailsCarousel,
   useDigimonDetailsScreenDialogs
 } from '../../../../Helpers/Systems/DigimonDetails'
-import { DigimonDetailsCarousel } from '../DigimonDetailsCarousel'
-import { DigimonDetailsScreenActions } from '../DigimonDetailsScreenActions'
-import { DigimonDetailsScreenDialogs } from '../DigimonDetailsScreenDialogs'
 
 import './DigimonDetailsScreen.style.css'
 
@@ -41,8 +42,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     canNavigateNext,
     onNavigate
   })
-
-
 
   return (
     <section
