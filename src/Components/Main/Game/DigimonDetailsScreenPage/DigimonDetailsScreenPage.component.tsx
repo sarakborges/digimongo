@@ -1,11 +1,11 @@
 import type { FC } from 'react'
 
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
-import type { DigimonDetailsScreenPageProps } from './DigimonDetailsScreenPage.type'
 import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
 import { DigimonDetailsEvaluation } from '../DigimonDetailsEvaluation'
 import { DigimonDetailsHero } from '../DigimonDetailsHero'
 import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
+import type { DigimonDetailsScreenPageProps } from './DigimonDetailsScreenPage.type'
 
 import {
   getDigimonAppraisalStars,
