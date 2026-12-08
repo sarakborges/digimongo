@@ -1,9 +1,9 @@
 import type { FC } from 'react'
 
 import type { GameToast } from '../../../../Types'
+import { GameToastItem } from '../GameToastItem'
 
 import { getTexts } from '../../../../Helpers/Language'
-import { GameToastItem } from '../GameToastItem'
 
 import './GameToastStack.style.css'
 

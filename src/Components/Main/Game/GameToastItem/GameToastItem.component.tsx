@@ -9,10 +9,7 @@ type GameToastItemProps = {
   onDismiss: (toastId: number) => void
 }
 
-export const GameToastItem: FC<GameToastItemProps> = ({
-  toast,
-  onDismiss
-}) => {
+export const GameToastItem: FC<GameToastItemProps> = ({ toast, onDismiss }) => {
   useEffect(() => {
     const timeout = window.setTimeout(() => onDismiss(toast.id), 3600)
 
