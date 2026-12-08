@@ -91,3 +91,5 @@ export function DigimonCollectionGrid({
     </div>
   )
 }
+
+import './DigimonCollectionGrid.style.css'
