@@ -284,7 +284,10 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         </div>
       )}
 
-      <div className="digimon-collection-screen-results">
+      <div
+        key={activeTab}
+        className="digimon-collection-screen-results"
+      >
         {activeTab === 'digimons' ? (
           visibleDigimons.length > 0 ? (
           <div className="digimon-collection-screen-grid">
