@@ -1,6 +1,7 @@
 import { type AnimationEvent as ReactAnimationEvent, type FC, useEffect, useMemo, useRef, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { Input } from '../../../../DesignSystem/Input'
 import type {
   CapturedDigimon,
   DigimonCollectionSort,
@@ -263,11 +264,14 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       {activeTab === 'digimons' && (
         <div className="digimon-collection-screen-search">
         <FaMagnifyingGlass aria-hidden="true" />
-        <input
+        <Input
+          id="digimon-collection-search"
+          label={getTexts('GAME_COLLECTION_SEARCH_LABEL')}
+          hideLabel
           type="search"
+          className="digimon-collection-screen-search-input"
           value={searchTerm}
           placeholder={getTexts('GAME_COLLECTION_SEARCH_PLACEHOLDER')}
-          aria-label={getTexts('GAME_COLLECTION_SEARCH_LABEL')}
           autoComplete="off"
           onChange={(event) => setSearchTerm(event.target.value)}
         />
