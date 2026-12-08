@@ -1,18 +1,15 @@
 import type { PointerEventHandler, RefObject } from 'react'
 
+import { getTexts } from '../../../../Helpers/Language'
 import { DigimonArtwork } from '../DigimonArtwork'
+import { CaptureScreenFeedback } from '../CaptureScreenFeedback'
 
 import './CaptureScreenArena.style.css'
-
-type CaptureFeedback = {
-  id: number
-  type: 'success' | 'error'
-}
 
 type CaptureScreenArenaProps = {
   arenaRef: RefObject<HTMLDivElement | null>
   targetRef: RefObject<HTMLDivElement | null>
-  feedback: CaptureFeedback | null
+  feedback: { id: number; type: 'success' | 'error' } | null
   hitboxWidth: number
   hitboxHeight: number
   image: string
@@ -30,17 +27,12 @@ export function CaptureScreenArena({
 }: CaptureScreenArenaProps) {
   return (
     <>
-      {feedback && (
-        <div
-          key={feedback.id}
-          className={`capture-screen-feedback capture-screen-feedback-${feedback.type}`}
-          aria-hidden="true"
-        />
-      )}
+      {feedback && <CaptureScreenFeedback id={feedback.id} type={feedback.type} />}
       <div
         ref={arenaRef}
         className="capture-screen-arena"
         role="group"
+        aria-label={getTexts('GAME_CAPTURE_ARENA_LABEL')}
         onPointerDown={onPointerDown}
       >
         <div className="capture-screen-arena-grid" aria-hidden="true" />
