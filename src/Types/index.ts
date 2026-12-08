@@ -31,7 +31,6 @@ export type { TestToken } from './TestToken.type'
 export type {
   DigimonDetailsScreenCarouselState,
   DigimonDetailsScreenDragStart,
-  DigimonDetailsScreenPageProps,
   DigimonDetailsScreenProps,
   DigimonDetailsScreenSwipeDirection
 } from './DigimonDetailsScreen.type'
