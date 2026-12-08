@@ -2,6 +2,9 @@ import type { DigimonAttack } from '../../../../Types'
 
 import { getTexts } from '../../../../Helpers/Language'
 
+import '../DigimonDetailsAttacks/DigimonDetailsAttacks.style.css'
+import './DigitalEncyclopediaAttackList.style.css'
+
 type DigitalEncyclopediaAttackListProps = {
   attacks: DigimonAttack[]
 }
@@ -11,37 +14,46 @@ export function DigitalEncyclopediaAttackList({
 }: DigitalEncyclopediaAttackListProps) {
   return (
     <section className="digital-encyclopedia-screen-section">
-      <h2>{getTexts('DIGIMON_ATTACKS_LABEL')}</h2>
+      <h2 className="digimon-details-screen-card-title">
+        {getTexts('DIGIMON_ATTACKS_LABEL')}
+      </h2>
       {attacks.length > 0 ? (
-        <div className="digital-encyclopedia-screen-attacks">
+        <div className="digimon-details-screen-attack-list">
+          <div className="digimon-details-screen-attack-header" role="row">
+            <span className="digimon-details-screen-card-title" role="columnheader">
+              {getTexts('DIGIMON_ATTACK_COLUMN_ATTACK')}
+            </span>
+            <span className="digimon-details-screen-card-title" role="columnheader">
+              {getTexts('DIGIMON_ATTACK_COLUMN_ELEMENT')}
+            </span>
+            <span className="digimon-details-screen-card-title" role="columnheader">
+              {getTexts('DIGIMON_ATTACK_COLUMN_DAMAGE')}
+            </span>
+            <span className="digimon-details-screen-card-title" role="columnheader">
+              {getTexts('DIGIMON_ATTACK_COLUMN_COOLDOWN')}
+            </span>
+          </div>
           {attacks.map((attack) => (
-            <article
-              className="digital-encyclopedia-screen-attack"
-              key={attack.id}
-            >
-              <div className="digital-encyclopedia-screen-attack-heading">
-                <strong>{attack.name}</strong>
-                <span>
+            <article className="digimon-details-screen-attack" key={attack.id}>
+              <strong className="digimon-details-screen-attack-name">
+                {attack.name}
+                <small className="digital-encyclopedia-screen-attack-type">
                   {getTexts(
                     attack.type === 'fast'
                       ? 'DIGIMON_ATTACK_FAST'
                       : 'DIGIMON_ATTACK_CHARGED'
                   )}
-                </span>
-              </div>
-              <div className="digital-encyclopedia-screen-attack-values">
-                <span>{attack.element}</span>
-                <span>
-                  {getTexts('DIGIMON_ATTACK_DAMAGE', {
-                    '{{VALUE}}': String(attack.damage)
-                  })}
-                </span>
-                <span>
-                  {getTexts('DIGIMON_ATTACK_COOLDOWN', {
-                    '{{VALUE}}': String(attack.cooldown)
-                  })}
-                </span>
-              </div>
+                </small>
+              </strong>
+              <span className="digimon-details-screen-attack-element">
+                {attack.element}
+              </span>
+              <span className="digimon-details-screen-attack-damage">
+                {attack.damage}
+              </span>
+              <span className="digimon-details-screen-attack-cooldown">
+                {attack.cooldown}s
+              </span>
             </article>
           ))}
         </div>

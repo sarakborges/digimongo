@@ -1,1 +1,9 @@
-@import '../DigitalEncyclopediaScreen/DigitalEncyclopediaScreenAttacks.style.css';
+.digital-encyclopedia-screen-attack-type {
+  display: block;
+  margin-top: 4px;
+  color: color-mix(in srgb, var(--palette-white) 58%, transparent);
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

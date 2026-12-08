@@ -1,1 +1,18 @@
-@import '../DigitalEncyclopediaScreen/DigitalEncyclopediaScreenDetailHeader.style.css';
+.digital-encyclopedia-screen-detail-header {
+  flex: 0 0 auto;
+}
+
+.digital-encyclopedia-screen-detail-attribute {
+  margin: 8px 0 0;
+  color: color-mix(in srgb, var(--palette-white) 86%, transparent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.digital-encyclopedia-screen-detail-meta {
+  margin: 5px 0 0;
+  color: color-mix(in srgb, var(--palette-white) 62%, transparent);
+  font-size: 11px;
+}

@@ -3,40 +3,42 @@
   flex: 1;
   flex-direction: column;
   min-height: 0;
-  padding-top: 28px;
+  padding-top: 18px;
 }
 
 .digital-encyclopedia-screen-detail-content {
   flex: 1;
   min-height: 0;
   margin: 0 -18px;
-  padding: 0 18px 28px;
+  padding: 0 18px 72px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-color: color-mix(in srgb, var(--palette-blue) 42%, transparent)
+  scrollbar-color: color-mix(in srgb, var(--palette-cyan) 42%, transparent)
     transparent;
   scrollbar-width: thin;
 }
 
 .digital-encyclopedia-screen-section {
-  padding: 14px 0;
-  border-top: 1px solid
-    color-mix(in srgb, var(--palette-white) 12%, transparent);
+  margin-bottom: 32px;
+  padding: 0 16px;
 }
 
 .digital-encyclopedia-screen-section h2,
-.digital-encyclopedia-screen-fields h2 {
-  margin: 0 0 10px;
-  color: var(--palette-blue);
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 0.12em;
+.digital-encyclopedia-screen-section .digimon-details-screen-card-title {
+  margin: 0 0 14px;
+  color: color-mix(in srgb, var(--palette-white) 94%, transparent);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.13em;
 }
 
 .digital-encyclopedia-screen-reference {
   display: block;
+  margin: 0 16px;
   padding: 14px 0 4px;
-  color: var(--palette-blue);
+  border-top: 1px solid
+    color-mix(in srgb, var(--palette-white) 12%, transparent);
+  color: var(--palette-cyan);
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 0.12em;

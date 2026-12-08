@@ -1,16 +1,6 @@
-import type { DigimonAttribute, DigimonSpecies } from '../../../../Types'
+import type { DigimonSpecies } from '../../../../Types'
 
-import { type TextKey, getTexts } from '../../../../Helpers/Language'
-
-const attributeTextKeys: Record<DigimonAttribute, TextKey> = {
-  Data: 'DIGIMON_ATTRIBUTE_DATA',
-  Vaccine: 'DIGIMON_ATTRIBUTE_VACCINE',
-  Virus: 'DIGIMON_ATTRIBUTE_VIRUS',
-  Free: 'DIGIMON_ATTRIBUTE_FREE',
-  Variable: 'DIGIMON_ATTRIBUTE_VARIABLE',
-  Unknown: 'DIGIMON_ATTRIBUTE_UNKNOWN',
-  None: 'DIGIMON_ATTRIBUTE_NONE'
-}
+import { getTexts } from '../../../../Helpers/Language'
 
 type DigitalEncyclopediaDetailFactsProps = {
   species: DigimonSpecies
@@ -27,23 +17,6 @@ export function DigitalEncyclopediaDetailFacts({
             <span>{getTexts('GAME_ENCYCLOPEDIA_STAGE_LABEL')}</span>
             <strong>{species.stage}</strong>
           </div>
-          <div>
-            <span>{getTexts('GAME_DETAILS_ATTRIBUTE_LABEL')}</span>
-            <strong>{getTexts(attributeTextKeys[species.attribute])}</strong>
-          </div>
-        </div>
-
-        <div className="digital-encyclopedia-screen-fields">
-          <h2>{getTexts('DIGIMON_FIELDS_LABEL')}</h2>
-          {species.fields.length > 0 ? (
-            <div className="digital-encyclopedia-screen-tags">
-              {species.fields.map((field) => (
-                <span key={field}>{field}</span>
-              ))}
-            </div>
-          ) : (
-            <p>—</p>
-          )}
         </div>
       </section>
 
