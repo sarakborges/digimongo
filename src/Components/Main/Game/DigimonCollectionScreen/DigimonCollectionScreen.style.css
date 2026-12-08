@@ -144,7 +144,8 @@
   box-shadow: none;
 }
 
-.digimon-collection-screen-search .input-field-control::-webkit-search-cancel-button {
+.digimon-collection-screen-search
+  .input-field-control::-webkit-search-cancel-button {
   display: none;
 }
 
