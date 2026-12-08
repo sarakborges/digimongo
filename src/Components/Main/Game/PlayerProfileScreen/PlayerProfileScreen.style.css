@@ -75,7 +75,6 @@
 .player-profile-screen-friends {
   flex: 1;
   min-height: 0;
-  animation: player-profile-tab-enter 240ms ease-out both;
 }
 
 .player-profile-screen-content {
@@ -178,7 +177,7 @@
 }
 
 .player-profile-screen-level-heading span {
-  margin-top: 4px;
+  margin-top: 0;
   color: color-mix(in srgb, var(--palette-white) 75%, transparent);
   font-size: 11px;
   font-weight: 850;
@@ -303,17 +302,6 @@
   letter-spacing: 0.12em;
 }
 
-@keyframes player-profile-tab-enter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
 @keyframes player-profile-screen-enter {
   from {
