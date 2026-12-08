@@ -1,0 +1,121 @@
+.main-menu-screen {
+  pointer-events: auto;
+  position: absolute;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 44px 22px 80px;
+  overflow: hidden;
+  color: var(--palette-white);
+  animation: main-menu-screen-enter 240ms ease-out both;
+}
+
+.main-menu-screen-options {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: min(100%, 300px);
+  margin-left: auto;
+}
+
+.main-menu-screen-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 10px 0 18px;
+  border: 0;
+  border-radius: 0;
+  color: color-mix(in srgb, var(--palette-white) 76%, transparent);
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    color 180ms ease,
+    text-shadow 180ms ease;
+}
+
+.main-menu-screen-option:hover,
+.main-menu-screen-option:focus-visible {
+  color: var(--palette-blue);
+  background: transparent;
+  box-shadow: none;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-blue) 34%, transparent);
+}
+
+.main-menu-screen-option:active {
+  transform: none;
+}
+
+.main-menu-screen-option:focus-visible {
+  outline: 2px solid var(--palette-blue);
+  outline-offset: -3px;
+}
+
+.main-menu-screen-option-icon {
+  display: grid;
+  flex: 0 0 48px;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(
+    0 0 10px color-mix(in srgb, var(--palette-blue) 28%, transparent)
+  );
+}
+
+.main-menu-screen-option-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.main-menu-screen-option-icon svg {
+  width: 24px;
+  height: 24px;
+  color: var(--palette-blue);
+}
+
+.main-menu-screen-option-copy {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.main-menu-screen-option-copy strong {
+  color: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.main-menu-screen-option-copy span {
+  color: color-mix(in srgb, var(--palette-white) 64%, transparent);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+@keyframes main-menu-screen-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-menu-screen,
+  .main-menu-screen-option {
+    animation-duration: 160ms;
+    transition-duration: 160ms;
+  }
+}

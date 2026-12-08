@@ -1,0 +1,84 @@
+# DigimonGO
+
+Uma experiência web de exploração inspirada em jogos de mapa com GPS, usando React.
+
+## Requisitos
+
+- Node.js 20.19+ ou 22.12+
+- Navegador com suporte à Geolocation API
+- HTTPS para testar a localização em dispositivos reais (localhost também é considerado contexto seguro)
+
+## Executar
+
+```bash
+npm install
+npm run dev
+```
+
+Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada para permitir o acesso ao GPS.
+
+## Documentação de gameplay
+
+- [Fluxo de primeiro acesso e criação de perfil](docs/gameplay/onboarding.md) — tela de boas-vindas, diálogo inicial, coleta do nome e persistência local.
+- [Sistema de spawn](docs/gameplay/spawn-system.md) — spawn points, pools, seleção ponderada, modificadores ambientais, ciclo de vida, nests e importação regional.
+- [Encontro e captura de Digimons](docs/gameplay/digimon-capture.md) — minigame, movimentação, tempo limite, parâmetros por espécie e aquisição para a coleção.
+- [Progressão do jogador e dos Digimons](docs/gameplay/digimon-progression.md) — XP, níveis individuais, atributos, IVs, cálculo de CP/HP, Codes, Power Up e Hyper Training futuro.
+- [Menu, coleção e detalhes dos Digimons](docs/gameplay/digimon-collection.md) — navegação principal, grade de capturados, pesquisa, atributos da espécie e IVs na tela de detalhes.
+- [Catálogo de Digimons In-Training](docs/gameplay/digimon-catalog.md) — nomes japoneses, Fields, descrições de referência e balanceamento do catálogo.
+
+## Documentação de arquitetura
+
+- [Localização de textos](docs/localization.md) — catálogos por idioma, uso de `getTexts` e formatação por localidade.
+- [Paleta de cores](docs/color-palette.md) — cores-base compartilhadas entre interface e mapa.
+
+## Pesquisa de referência
+
+- [Sistema de mapa e spawns do Pokémon GO](docs/research/pokemon-go-spawn-system.md) — pesquisa técnica sobre distribuição, biomas, pools, eventos, alcance e nests.
+- [Posicionamento de ginásios no Pokémon GO](docs/research/pokemon-go-dungeon-placement.md) — referência S2 e regra adotada para gerar o dataset local de ginásios.
+- [Níveis dos Pokémon e cálculo de CP no Pokémon GO](docs/research/pokemon-go-levels-and-cp.md) — progressão do Treinador, nível individual, CPM, fórmula de CP, IVs e possíveis referências para a progressão de Digimons.
+
+## Dados locais
+
+- `npm run import:pois` importa e atualiza o catálogo local de pontos de interesse.
+- `npm run generate:dungeons` gera `public/data/dungeons.geojson` a partir dos POIs e precisa ser executado após uma nova importação.
+- `npm run test:dungeons` valida os limites e a seleção determinística das âncoras.
+
+## O que existe nesta primeira versão
+
+- Mapa vetorial em tela cheia com MapLibre GL e OpenFreeMap.
+- Estilo visual do mapa inspirado no Mundo Digital, usando a mesma paleta compartilhada de 10 cores-base da interface.
+- Solicitação de uma única posição GPS ao abrir o jogo; essa coordenada é somente o ponto inicial da sessão.
+- Movimento do personagem controlado por joystick virtual, com suporte a toque e mouse.
+- O personagem se move pelo mapa a uma velocidade máxima de 3 m/s, enquanto a câmera acompanha seu deslocamento e mantém o zoom 18.
+- Mapa criado somente após a primeira coordenada GPS válida e exibido após o marcador do jogador ser adicionado.
+- Rótulos, nomes de ruas e ícones de pontos de interesse removidos do mapa base.
+- Interações manuais de arrastar, zoom e rotação do mapa desativadas.
+- Círculo de alcance de 50 m acompanhando a posição virtual do personagem.
+- Onboarding de primeiro acesso com criação local de perfil; o nome do jogador é salvo em `digimongo_profile`.
+- Carregamento da localização iniciado somente depois da existência de um perfil válido.
+- Encontros naturais consultados a partir dos arquivos JSON/GeoJSON locais em `public/data/spawns/`; o jogador não gera pontos ao se movimentar.
+- Importador de spawn points de Porto Alegre a partir de vias/caminhos e habitats do OpenStreetMap: `npm run import:spawns`.
+- Encontros de Digimon renderizados como símbolos do MapLibre usando a imagem original `src/dorimon.webp` em resolução nativa.
+- Minigame de captura por pressão contínua sobre a hitbox, com barra de progresso, limite de tempo individual e suporte a mouse/toque.
+- Configuração do minigame por espécie, incluindo movimento estacionário, linear ou irregular.
+- Aquisições salvas em `digimongo_collection` e estado individual dos spawns salvo em `localStorage`; IVs e ataques permanecem estáveis durante o ciclo.
+- Interface adaptada para celular e desktop.
+
+## Créditos do mapa
+
+O mapa utiliza o estilo Positron do [OpenFreeMap](https://openfreemap.org/), com dados do OpenMapTiles e OpenStreetMap. Os créditos são exibidos no próprio mapa. O estilo é vetorial e permite ocultar as camadas de rótulos e ícones sem remover ruas, construções, parques ou cursos d'água.
+
+A posição GPS é lida uma única vez ao iniciar a sessão e serve apenas como ponto de partida. A movimentação posterior é inteiramente virtual e acontece pelo joystick. Os spawns são carregados dos arquivos versionados em `public/data/spawns/`; o cliente resolve os ciclos e consulta somente a região próxima. Porto Alegre é a primeira região; gere os dados com `npm run import:spawns`. O importador usa apenas Node.js, salva progresso por tile em `.cache/` e pode retomar uma importação interrompida.
+
+## Arquitetura do código
+
+A aplicação segue uma separação por responsabilidade, inspirada na organização do projeto Into the Digital World:
+
+- `Components/Main`: composição da experiência e ponto de entrada do jogo.
+- `Components/DesignSystem`: componentes visuais reutilizáveis e independentes de uma tela específica.
+- `Components/<Component>`: componentes de interface com seus estilos colocados junto ao componente.
+- `Constants` e `Types`: configurações e contratos de domínio compartilhados.
+- `Helpers/Geo` e `Helpers/Map`: operações geográficas e utilitários de apresentação/interação do mapa.
+- `Helpers/Systems`: hooks que coordenam ciclos de vida e estado de cada sistema, como localização, movimento, mapa e spawns.
+
+O componente principal deve apenas conectar os sistemas e compor a interface. Regras de domínio, efeitos externos e detalhes de apresentação ficam nas respectivas camadas.

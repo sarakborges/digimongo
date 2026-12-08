@@ -1,0 +1,78 @@
+import type { FC } from 'react'
+
+import type { GameToast } from '../../../../Types'
+import { GameToastStack } from '../GameToastStack'
+import { Joystick } from '../Joystick'
+import { LoadingScreen } from '../LoadingScreen'
+import { MainMenuButton } from '../MainMenuButton'
+import { MapAttribution } from '../MapAttribution'
+import { PlayerProfileButton } from '../PlayerProfileButton'
+
+import './GameWorldOverlay.style.css'
+
+type GameWorldOverlayProps = {
+  isMapActive: boolean
+  loadingFinished: boolean
+  error: string
+  locationReady: boolean
+  mapReady: boolean
+  pointsOfInterestReady: boolean
+  profileName: string
+  experience: number
+  toasts: GameToast[]
+  onJoystickInput: (input: { x: number; y: number }) => void
+  onRetryLocation: () => void
+  onLoadingFinished: () => void
+  onDismissToast: (toastId: number) => void
+  onOpenMenu: () => void
+  onOpenProfile: () => void
+}
+
+export const GameWorldOverlay: FC<GameWorldOverlayProps> = ({
+  isMapActive,
+  loadingFinished,
+  error,
+  locationReady,
+  mapReady,
+  pointsOfInterestReady,
+  profileName,
+  experience,
+  toasts,
+  onJoystickInput,
+  onRetryLocation,
+  onLoadingFinished,
+  onDismissToast,
+  onOpenMenu,
+  onOpenProfile
+}) => (
+  <div className="game-world-overlay">
+    {isMapActive && <Joystick onInputChange={onJoystickInput} />}
+
+    {loadingFinished && (
+      <MapAttribution visible={isMapActive}>
+        <GameToastStack toasts={toasts} onDismiss={onDismissToast} />
+      </MapAttribution>
+    )}
+
+    {!loadingFinished && (
+      <LoadingScreen
+        error={error}
+        locationReady={locationReady}
+        mapReady={mapReady}
+        pointsOfInterestReady={pointsOfInterestReady}
+        onRetry={onRetryLocation}
+        onFinished={onLoadingFinished}
+      />
+    )}
+
+    {isMapActive && <MainMenuButton onClick={onOpenMenu} />}
+
+    {isMapActive && (
+      <PlayerProfileButton
+        name={profileName}
+        experience={experience}
+        onClick={onOpenProfile}
+      />
+    )}
+  </div>
+)

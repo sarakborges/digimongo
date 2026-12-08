@@ -1,0 +1,26 @@
+:root {
+  /* Shared application palette */
+  --palette-navy: #081a35;
+  --palette-blue: #0875c9;
+  --palette-cyan: #36dce9;
+  --palette-cyan-dark: #2fbfce;
+  --palette-yellow: #dfa620;
+  --palette-orange: #f05424;
+  --palette-violet: #44346f;
+  --palette-lilac: #b99cff;
+  --palette-green: #0c765f;
+  --palette-magenta: #e66bff;
+  --palette-white: #fff;
+  --palette-red: #ef4444;
+
+  --font-family: 'Asap', sans-serif;
+  font-family: var(--font-family);
+  color: var(--palette-white);
+  background: var(--palette-navy);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}

@@ -1,0 +1,40 @@
+.modal.level-up-modal {
+  z-index: 1600;
+}
+
+.level-up-modal .modal-dialog {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 320px);
+  padding: 36px 26px 28px;
+  text-align: center;
+}
+
+.level-up-modal-content {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.level-up-modal-title {
+  margin: 0;
+  color: var(--palette-cyan);
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 18px var(--palette-cyan);
+}
+
+.level-up-modal-level {
+  color: var(--palette-white);
+  font-size: 88px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-shadow: 0 0 28px var(--palette-cyan);
+}
+
+.level-up-modal-close {
+  margin-top: 12px;
+}

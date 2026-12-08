@@ -1,0 +1,58 @@
+/* Shared visual treatment for menu, sorting and back/close controls. */
+.button.game-control-button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  min-height: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--palette-white);
+  background-color: var(--palette-blue);
+  box-shadow:
+    0 6px 20px color-mix(in srgb, var(--palette-navy) 42%, transparent),
+    0 0 14px color-mix(in srgb, var(--palette-blue) 22%, transparent);
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.button.game-control-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.button.game-control-button:hover {
+  background-color: var(--palette-blue);
+  box-shadow:
+    0 6px 20px color-mix(in srgb, var(--palette-navy) 46%, transparent),
+    0 0 18px color-mix(in srgb, var(--palette-blue) 34%, transparent);
+}
+
+.button.game-control-button:active {
+  transform: scale(0.94);
+}
+
+.button.game-control-button:focus-visible {
+  outline: 2px solid var(--palette-blue);
+  outline-offset: 3px;
+}
+
+/* Back/close controls share the visual style and use fixed screen offsets. */
+.button.game-back-button {
+  position: absolute;
+  z-index: 40;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.button.game-control-button.game-back-button:active,
+.button.game-control-button.game-back-button:focus,
+.button.game-control-button.game-back-button:focus-visible {
+  transform: translateX(-50%);
+}

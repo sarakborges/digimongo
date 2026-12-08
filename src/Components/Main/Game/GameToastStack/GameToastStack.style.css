@@ -1,0 +1,10 @@
+.game-toast-stack {
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  gap: 6px;
+  width: 100%;
+  min-height: 92px;
+  margin-top: 4px;
+  pointer-events: none;
+}

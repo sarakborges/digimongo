@@ -1,0 +1,267 @@
+# AGENTS.md — Diretrizes obrigatórias de desenvolvimento
+
+Este arquivo deve ser lido integralmente antes de qualquer tarefa que altere código, estilos, configuração ou estrutura do Digimongo. As instruções se aplicam a toda a aplicação e devem ser mantidas nas próximas sessões de desenvolvimento.
+
+Antes de implementar uma funcionalidade:
+
+1. Ler este arquivo.
+2. Ler a documentação de gameplay e arquitetura diretamente relacionada à tarefa.
+3. Inspecionar os componentes, hooks, tipos e helpers existentes que serão afetados.
+4. Confirmar a branch de trabalho. Não desenvolver diretamente em `main`, não fazer merge, rebase, force-push ou deploy sem solicitação explícita.
+5. Implementar em unidades pequenas, coerentes e verificáveis.
+
+## 1. Referência arquitetural
+
+A organização e a nomenclatura devem se inspirar no projeto **Into the Digital World**, adaptadas ao stack e às necessidades do Digimongo. Reutilizar seus padrões de clareza e separação de responsabilidades; não copiar sistemas ou abstrações sem necessidade.
+
+### Componentes
+
+Cada componente de interface deve ter seu próprio diretório:
+
+```text
+Components/
+  ComponentName/
+    ComponentName.component.tsx
+    ComponentName.style.css
+    index.ts
+```
+
+Regras:
+
+- Usar PascalCase no nome do componente, diretório e arquivo.
+- O arquivo principal deve terminar em `.component.tsx`.
+- Os estilos devem ficar ao lado do componente em `.style.css`.
+- O arquivo `index.ts` deve expor a API pública do diretório.
+- Usar named exports; evitar exports default para componentes.
+- Extrair componentes menores quando tiverem responsabilidade própria, reutilização real ou complexidade visual independente.
+- Não criar abstrações genéricas prematuramente nem concentrar telas inteiras em um único componente.
+- Os componentes de `src/DesignSystem` devem ser independentes de regras específicas de gameplay.
+- Componentes de tela coordenam apresentação e callbacks; regras de domínio ficam fora deles.
+
+### Tamanho e decomposição de componentes
+
+- Meta obrigatória de revisão: cada arquivo `.component.tsx` deve ter **até 100
+  linhas**. Ultrapassar 100 linhas exige avaliar e justificar a permanência do
+  conteúdo no mesmo componente; o padrão esperado é decompor.
+- Componentes devem ser pequenos, coesos, reutilizáveis quando houver reutilização
+  real e fáceis de compreender isoladamente.
+- Um componente deve ter uma responsabilidade visual ou de interação clara.
+  Componentes de tela devem compor subcomponentes, não implementar seções
+  inteiras, fluxos de domínio e detalhes de infraestrutura no mesmo arquivo.
+- Extrair seções com estrutura, estado, comportamento ou complexidade visual
+  próprios para diretórios de componente independentes, seguindo o padrão
+  `.component.tsx`, `.style.css` e `index.ts`.
+- Extrair lógica de domínio e regras de gameplay para helpers; extrair coordenação
+  de estado, efeitos e ciclo de vida para hooks.
+- Reutilizar componentes existentes antes de criar equivalentes. Quando houver
+  JSX repetido com a mesma finalidade, avaliar um componente compartilhado.
+- Não atingir o limite por meio de microcomponentes artificiais, wrappers sem
+  significado, fragmentação de uma única responsabilidade ou abstrações que
+  aumentem o acoplamento. A divisão deve melhorar a leitura e a manutenção.
+- Componentes auxiliares não devem ser declarados dentro do módulo de outro
+  componente quando tiverem responsabilidade ou ciclo de vida próprios; devem
+  ter módulo independente.
+
+### Sistemas, helpers e domínio
+
+Organizar código por responsabilidade, seguindo a separação usada no Into the Digital World:
+
+```text
+src/
+  Assets/
+    main.css
+    reset.css
+    vars.css
+  Components/
+    Global/
+    Main/
+      Game/
+      Onboarding/
+  DesignSystem/
+    Button/
+    Input/
+  Helpers/
+    Systems/
+      SystemName/
+        useSystemFeature.hook.ts
+        index.ts
+    DomainName/
+      helperName.helper.ts
+      anotherHelper.helper.ts
+      index.ts
+  Constants/
+  Types/
+public/
+  digimons/
+```
+
+- `DesignSystem` fica diretamente em `src/DesignSystem`, fora de `Components`.
+- `Components/Global` é reservado exclusivamente a componentes de interface realmente compartilhados por áreas distintas. Não é uma pasta genérica para componentes que não se encaixam em outro lugar.
+- Componentes de uma área ficam agrupados no contexto correspondente, como `Components/Main/Game` e `Components/Main/Onboarding`. Componentes auxiliares de uma área ficam dentro dela.
+- CSS global e tokens ficam em `src/Assets`; estilos específicos permanecem ao lado dos componentes.
+- Imagens estáticas servidas sem import ficam em `public/<categoria>`, organizadas por finalidade, como `public/digimons`.
+- Hooks de React ficam em `Helpers/Systems/<System>` e seguem o padrão `use<Name>.hook.ts`.
+- Cada função helper deve ter seu próprio arquivo `<name>.helper.ts`; não agrupar várias funções independentes em um único arquivo por domínio.
+- Funções puras e utilitários sem estado ficam em `Helpers/<Domain>`.
+- Configurações imutáveis ficam em `Constants`.
+- Tipos compartilhados ficam em `Types`, com nomes explícitos e sufixo `.type.ts`.
+- Não colocar regras de gameplay dentro de componentes de apresentação.
+- Não acessar APIs externas, armazenamento ou DOM em helpers que deveriam ser funções puras.
+- Manter uma única fonte de verdade para cada estado. Não duplicar estado derivável.
+
+## 2. Convenções de nomenclatura
+
+- Componentes e tipos: `PascalCase`.
+- Funções, variáveis, props e hooks: `camelCase`.
+- Constantes globais: `SCREAMING_SNAKE_CASE`.
+- Arquivos de componente: `ComponentName.component.tsx`.
+- Arquivos de hook: `useFeatureName.hook.ts`.
+- Arquivos de estilo: `ComponentName.style.css`.
+- Classes CSS: nomes semânticos, em kebab-case e escopados pelo componente.
+
+Seguir o padrão de classes usado no Into the Digital World: nomes planos, semânticos e em kebab-case, com o nome do componente como prefixo. O projeto não utiliza a sintaxe BEM.
+
+Exemplos do padrão real:
+
+```css
+.dialog {
+}
+.dialog-speaker {
+}
+.dialog-text {
+}
+.dialog-internal-text {
+}
+.dialog-hidden {
+}
+.start-screen-options {
+}
+.insert-player-name {
+}
+```
+
+Regras para classes:
+
+- Usar uma classe raiz para identificar o componente e nomes compostos por hífen para as partes internas e estados, como `.dialog-speaker` e `.dialog-hidden`.
+- Não usar delimitadores BEM `__` ou `--` em novas classes.
+- Manter os nomes semânticos e específicos do componente; não usar nomes vagos como `.wrapper`, `.container`, `.content` ou `.active` sem contexto.
+- Usar nesting dos estilos quando isso melhorar a leitura; no CSS atual, manter seletores explícitos e próximos ao componente.
+- Não depender de seletores globais para estilizar componentes.
+- Não usar IDs como mecanismo de estilização.
+- Não criar classes para elementos que não precisem de estilo ou identificação própria.
+- Ao alterar código legado, preservar classes existentes que não façam parte do escopo; renomeá-las apenas quando a migração estiver incluída na tarefa.
+
+## 3. Formatação e organização do código
+
+Prettier é obrigatório. A configuração do Digimongo deve seguir o estilo utilizado no Into the Digital World:
+
+- 2 espaços de indentação.
+- Sem ponto e vírgula.
+- Aspas simples em JavaScript/TypeScript.
+- Sem vírgula final.
+- Imports ordenados e separados em grupos.
+- Uma linha em branco entre grupos de imports.
+- Uma linha em branco entre blocos lógicos distintos.
+- JSX organizado em blocos por responsabilidade, sem espaçamento excessivo entre elementos relacionados.
+- Não compactar componentes inteiros em uma única expressão quando isso prejudicar a leitura.
+- Não reformatar manualmente contra o resultado do Prettier.
+
+Ordem dos imports:
+
+1. React e APIs do React.
+2. Dependências externas.
+3. Tipos compartilhados.
+4. Constantes.
+5. Helpers e sistemas.
+6. Componentes internos.
+7. Arquivo de estilo, sempre por último.
+
+Os imports devem manter os grupos visualmente separados por uma linha em branco. Não introduzir aliases de caminho sem configurar e documentar o suporte no TypeScript e no Vite.
+
+## 4. Estilos e interface
+
+- Manter estilos junto ao componente que os utiliza.
+- Meta obrigatória de revisão: cada arquivo `.style.css` deve ter **até 100
+  linhas**. Ultrapassar esse tamanho exige revisar a separação visual e justificar
+  por que os estilos permanecem no mesmo componente.
+- Folhas de estilo grandes devem ser reduzidas dividindo a interface em
+  subcomponentes semanticamente independentes, cada um com seu próprio diretório
+  e stylesheet; não espalhar fragmentos sem coesão.
+- Agrupar regras por responsabilidade visual e manter os seletores escopados ao
+  componente. Não manter estilos de múltiplas seções independentes em uma única
+  folha apenas por conveniência.
+- Manter estilos globais, reset e variáveis em `src/Assets`.
+- Manter imagens estáticas em `public`, separadas por categoria; não deixar arquivos de imagem soltos dentro de `src`.
+- Reutilizar tokens e variáveis CSS existentes antes de criar valores duplicados.
+- Priorizar layouts responsivos para touchscreen e desktop.
+- Respeitar safe areas em dispositivos móveis.
+- Usar estados de foco visíveis e semântica acessível.
+- Interações de mouse e toque devem funcionar por Pointer Events quando aplicável.
+- Animações devem ter cleanup e respeitar `prefers-reduced-motion`.
+- Valores dinâmicos de apresentação podem usar CSS custom properties; não espalhar estilos inline estáticos.
+- Não adicionar dependências visuais ou bibliotecas sem necessidade demonstrável.
+
+## 4.1 Localização de textos
+
+- Todo texto visível ao jogador deve ficar em catálogos de idioma dentro de `src/GameData/Texts/<Language>`, seguindo a organização do Into the Digital World.
+- Componentes e hooks devem obter textos com `getTexts`, de `src/Helpers/Language`; não inserir cópias literais em JSX, atributos acessíveis, títulos, placeholders, mensagens de erro ou notificações.
+- Textos compartilhados ficam agrupados por domínio em arquivos `*.texts.ts`, exportados pelo `index.ts` do idioma.
+- Use chaves explícitas e parâmetros nomeados no formato `{{NAME}}` para valores dinâmicos. Não concatenar frases localizadas em componentes.
+- `getTextLocale` fornece a localidade para datas e formatação dependente do idioma.
+- Nomes próprios, nomes de espécies e dados fornecidos pelo jogador não são textos de interface e não devem ser traduzidos automaticamente.
+- Ao adicionar um idioma, criar seu catálogo completo, registrá-lo em `src/Constants/Language.constants.ts` e incluí-lo no mapa de traduções de `getTexts`.
+- Se um texto novo não existir no catálogo, a implementação está incompleta; não usar strings literais como fallback silencioso.
+
+## 5. React e TypeScript
+
+- Manter TypeScript em modo strict; não introduzir `any` para contornar contratos.
+- Definir tipos explícitos para props e contratos de domínio.
+- Preferir componentes pequenos com props claras.
+- Usar hooks para ciclo de vida, sincronização com APIs do navegador e coordenação de sistemas.
+- Não executar efeitos colaterais durante render.
+- Limpar timers, listeners, observers e animações no cleanup.
+- Tratar erros de armazenamento e APIs do navegador sem deixar a interface em estado inconsistente.
+- Não depender de valores de estado obsoletos dentro de callbacks ou animações.
+- Evitar efeitos redundantes e atualizações de estado deriváveis.
+
+## 6. Qualidade e validação
+
+Ao concluir cada unidade de trabalho:
+
+1. Executar Prettier em todos os arquivos alterados.
+2. Executar `npm run format:check`.
+3. Executar `npm run build`.
+4. Executar lint e testes quando existirem scripts correspondentes.
+5. Revisar imports, exports, nomes de classes, acessibilidade e cleanup de efeitos.
+6. Verificar a contagem de linhas de todos os arquivos `.component.tsx` e
+   `.style.css` alterados. Arquivos acima de 100 linhas devem ser decompostos ou
+   ter uma exceção técnica explicitamente justificada.
+7. Informar exatamente o que foi alterado e quais verificações foram executadas.
+
+Não afirmar que build, lint ou testes passaram sem executá-los. Se o ambiente disponível não permitir a execução, declarar a limitação e fazer revisão estática do código.
+
+## 7. Escopo, commits e comunicação
+
+- Trabalhar na branch de desenvolvimento já estabelecida; não mudar para `main` por conveniência.
+- Não fazer merge, rebase, force-push, alterar base de PR ou deploy sem solicitação explícita.
+- Dividir alterações por responsabilidade e produzir commits pequenos, com mensagens descritivas.
+- Não misturar refatorações não relacionadas à tarefa.
+- Atualizar a documentação quando o comportamento ou contrato do sistema mudar.
+- Reportar checkpoints objetivos: arquivos alterados, comportamento entregue, verificações executadas e pendências/bloqueios.
+- Se uma etapa estiver bloqueada, explicar o motivo e não repetir tentativas sem mudança de abordagem.
+
+## 8. Documentação funcional obrigatória
+
+Antes de alterar onboarding, ler:
+
+- `docs/gameplay/onboarding.md`
+
+Antes de alterar encontros, captura ou coleção, ler:
+
+- `docs/gameplay/digimon-capture.md`
+
+Antes de alterar mapa, GPS ou spawns, ler:
+
+- `docs/research/pokemon-go-spawn-system.md`
+
+Quando uma alteração cruzar mais de um domínio, ler todos os documentos aplicáveis. A implementação deve respeitar as decisões documentadas; divergências devem ser registradas no documento antes ou junto da alteração.

@@ -1,0 +1,586 @@
+.digimon-collection-screen {
+  pointer-events: auto;
+  position: absolute;
+  z-index: 1050;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 22px 16px;
+  overflow: hidden;
+  color: var(--palette-white);
+  isolation: isolate;
+  animation: digimon-collection-screen-enter 420ms ease-out both;
+}
+
+.digimon-collection-screen-hidden {
+  visibility: hidden;
+  pointer-events: none;
+  animation: none;
+}
+
+.digimon-collection-screen-header {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-height: 42px;
+}
+
+.digimon-collection-screen-heading {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.digimon-collection-screen-tabs {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+}
+
+.digimon-collection-screen-tab {
+  display: grid;
+  min-height: 0;
+  justify-items: center;
+  gap: 3px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  color: color-mix(in srgb, var(--palette-white) 68%, transparent);
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    text-shadow 180ms ease;
+}
+
+.digimon-collection-screen-tab-title {
+  color: inherit;
+  font-size: 17px;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+}
+
+.digimon-collection-screen-tab-subtitle {
+  color: color-mix(in srgb, var(--palette-white) 62%, transparent);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.digimon-collection-screen-tab-separator {
+  align-self: center;
+  flex: 0 0 1px;
+  width: 1px;
+  height: 28px;
+  background: color-mix(in srgb, var(--palette-white) 24%, transparent);
+}
+
+.digimon-collection-screen-tab-active,
+.digimon-collection-screen-tab:hover {
+  color: var(--palette-cyan);
+  background: transparent;
+  box-shadow: none;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+}
+
+.digimon-collection-screen-tab:active {
+  transform: none;
+}
+
+.digimon-collection-screen-tab:focus-visible {
+  outline: 2px solid var(--palette-cyan);
+  outline-offset: 5px;
+}
+
+.digimon-collection-screen-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 10px 0 13px;
+  border: 0;
+  border-radius: 12px;
+  color: color-mix(in srgb, var(--palette-white) 58%, transparent);
+  background-color: color-mix(in srgb, var(--palette-navy) 62%, transparent);
+  box-shadow:
+    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.digimon-collection-screen-search > svg {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  transition: color 180ms ease;
+}
+
+.digimon-collection-screen-search .input-field {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+.digimon-collection-screen-search .input-field-control {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  color: var(--palette-white);
+  caret-color: color-mix(in srgb, var(--palette-white) 78%, transparent);
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  font-size: 12px;
+  transition:
+    color 180ms ease,
+    caret-color 180ms ease;
+}
+
+.digimon-collection-screen-search .input-field-control:focus-visible {
+  background: transparent;
+  box-shadow: none;
+}
+
+.digimon-collection-screen-search
+  .input-field-control::-webkit-search-cancel-button {
+  display: none;
+}
+
+.digimon-collection-screen-search .input-field-control::placeholder {
+  color: color-mix(in srgb, var(--palette-white) 48%, transparent);
+}
+
+.digimon-collection-screen-search:focus-within {
+  color: var(--palette-blue);
+  background-color: color-mix(in srgb, var(--palette-navy) 92%, transparent);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--palette-blue) 28%, transparent),
+    0 0 16px color-mix(in srgb, var(--palette-blue) 14%, transparent),
+    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
+}
+
+.digimon-collection-screen-search:focus-within > svg {
+  color: var(--palette-blue);
+}
+
+.digimon-collection-screen-search-clear {
+  flex: 0 0 auto;
+  display: grid;
+  min-height: 28px;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--palette-white);
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease;
+}
+
+.digimon-collection-screen-search-clear:hover {
+  color: var(--palette-white);
+  background-color: color-mix(in srgb, var(--palette-blue) 12%, transparent);
+  box-shadow: none;
+}
+
+.digimon-collection-screen-search-clear:active {
+  transform: none;
+}
+
+.digimon-collection-screen-search-clear svg {
+  width: 13px;
+  height: 13px;
+}
+
+.digimon-collection-screen-search-clear:focus-visible,
+.digimon-collection-screen-sort button:focus-visible,
+.digimon-collection-entry:focus-visible {
+  outline: 2px solid var(--palette-blue);
+  outline-offset: 3px;
+}
+
+.digimon-collection-screen-results {
+  flex: 1;
+  min-height: 0;
+  margin-right: -14px;
+  padding-right: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: color-mix(in srgb, var(--palette-blue) 42%, transparent)
+    transparent;
+  scrollbar-width: thin;
+}
+
+.digimon-collection-screen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px 9px;
+  padding: 1px 1px 84px 1px;
+}
+
+.digimon-collection-entry {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 98px;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--palette-white);
+  background-color: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.digimon-collection-entry:hover {
+  color: var(--palette-white);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.digimon-collection-entry:active {
+  transform: none;
+}
+
+.digimon-collection-entry .digimon-collection-entry-cp {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.digimon-collection-entry-visual {
+  display: grid;
+  place-items: center;
+  width: 61.5px;
+  max-width: 100%;
+  height: 57px;
+  color: var(--palette-cyan);
+}
+
+.digimon-collection-entry-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(
+    0 0 8px color-mix(in srgb, var(--palette-blue) 24%, transparent)
+  );
+  user-select: none;
+  transition: filter 180ms ease;
+}
+
+.digimon-collection-entry:hover .digimon-collection-entry-visual img {
+  filter: drop-shadow(
+    0 0 12px color-mix(in srgb, var(--palette-blue) 48%, transparent)
+  );
+}
+
+.digimon-collection-entry-visual svg {
+  width: 24px;
+  height: 24px;
+}
+
+.digimon-collection-entry-name {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  color: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.digimon-collection-screen-sort {
+  position: absolute;
+  z-index: 1100;
+  inset: 0;
+  pointer-events: none;
+}
+
+.button.digimon-collection-screen-sort-trigger {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  pointer-events: auto;
+}
+
+.digimon-collection-screen-sort-trigger-direction {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 100%;
+  color: var(--palette-white);
+  background: var(--palette-navy);
+  text-shadow: none;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.digimon-collection-screen-sort-menu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 44px 22px 80px;
+  overflow: auto;
+  pointer-events: auto;
+  animation: digimon-collection-sort-enter 240ms ease-out both;
+}
+
+.digimon-collection-screen-sort-menu-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 300px;
+  margin-left: auto;
+}
+
+.digimon-collection-screen-sort-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  width: 100%;
+  height: 60px;
+  min-height: 60px;
+  padding: 0 10px 0 18px;
+  border: 0;
+  border-radius: 0;
+  color: color-mix(in srgb, var(--palette-white) 76%, transparent);
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-align: right;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    text-shadow 180ms ease;
+}
+
+.digimon-collection-screen-sort-option > svg {
+  flex: 0 0 auto;
+  width: 19px;
+  height: 19px;
+}
+
+.digimon-collection-screen-sort-option:hover,
+.digimon-collection-screen-sort-option[aria-checked='true'] {
+  color: var(--palette-cyan);
+  background: transparent;
+  box-shadow: none;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+}
+
+.digimon-collection-screen-sort-option:focus-visible {
+  outline: 2px solid var(--palette-cyan);
+  outline-offset: -3px;
+}
+
+.digimon-collection-screen-sort-option:active {
+  transform: none;
+}
+
+.digimon-collection-screen-sort-selected {
+  display: grid;
+  place-items: center;
+  flex: 0 0 14px;
+  width: 14px;
+  min-width: 14px;
+  color: var(--palette-cyan);
+  opacity: 0;
+  text-shadow: none;
+  font-size: 15px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.digimon-collection-screen-sort-selected-active {
+  opacity: 1;
+}
+
+@keyframes digimon-collection-sort-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digimon-collection-screen-sort-option,
+  .digimon-collection-screen-tab {
+    transition-duration: 160ms;
+  }
+
+  .digimon-collection-screen-sort-menu {
+    animation-duration: 160ms;
+  }
+}
+
+.digimon-collection-screen-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 100%;
+  padding: 28px 18px;
+  text-align: center;
+}
+
+.digimon-collection-screen-empty-no-results {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.digimon-collection-screen-empty h2 {
+  margin: 0;
+  color: var(--palette-white);
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.digimon-collection-screen-empty p {
+  max-width: 240px;
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 74%, transparent);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@keyframes digimon-collection-screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes digimon-collection-screen-enter-reduced {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digimon-collection-screen-results {
+    animation-duration: 350ms;
+  }
+
+  .digimon-collection-screen {
+    animation-name: digimon-collection-screen-enter-reduced;
+    animation-duration: 350ms;
+  }
+
+  .digimon-collection-entry,
+  .digimon-collection-entry-visual img,
+  .digimon-collection-screen-search,
+  .digimon-collection-screen-search input,
+  .digimon-collection-screen-search-clear,
+  .digimon-collection-screen-sort-option,
+  .digimon-collection-screen-sort-trigger {
+    transition-duration: 160ms;
+  }
+}
+
+.digimon-collection-screen-digitama-list {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 8px 2px 84px;
+}
+
+.digimon-collection-screen-digitama-entry {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  color: var(--palette-white);
+}
+
+.digimon-collection-screen-digitama-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.digimon-collection-screen-digitama-copy strong {
+  color: var(--palette-white);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.digimon-collection-screen-digitama-copy > span {
+  color: color-mix(in srgb, var(--palette-white) 65%, transparent);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+@keyframes digimon-collection-sort-exit {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.digimon-collection-screen-sort-menu-closing {
+  pointer-events: none;
+  animation: digimon-collection-sort-exit 240ms ease-in both;
+}

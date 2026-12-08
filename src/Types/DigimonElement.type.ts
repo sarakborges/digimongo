@@ -1,0 +1,12 @@
+export type DigimonElement =
+  | 'Fire'
+  | 'Water'
+  | 'Plant'
+  | 'Ice'
+  | 'Electricity'
+  | 'Earth'
+  | 'Steel'
+  | 'Wind'
+  | 'Light'
+  | 'Dark'
+  | 'Null'
