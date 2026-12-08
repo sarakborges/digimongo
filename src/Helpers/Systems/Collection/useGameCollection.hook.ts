@@ -1,10 +1,9 @@
 import { useCallback, useMemo, useState } from 'react'
 
 import type { CapturedDigimon } from '../../../Types'
+import { getDigimonTrainingCost } from '../../Digimon'
 
 import { DIGIMON_TRAINING_LEVEL_STEP } from '../../../Constants/Progression.constants'
-
-import { getDigimonTrainingCost } from '../../Digimon'
 
 type UseGameCollectionProps = {
   collection: CapturedDigimon[]
@@ -30,7 +29,9 @@ export function useGameCollection({
   openDetails,
   onAfterDecompose
 }: UseGameCollectionProps) {
-  const [selectedDigimonId, setSelectedDigimonId] = useState<string | null>(null)
+  const [selectedDigimonId, setSelectedDigimonId] = useState<string | null>(
+    null
+  )
   const [visibleDigimonIds, setVisibleDigimonIds] = useState<string[]>([])
 
   const selectedDigimon = useMemo(
@@ -47,9 +48,7 @@ export function useGameCollection({
   const previousDigimon = collection.find(
     (digimon) => digimon.id === previousDigimonId
   )
-  const nextDigimon = collection.find(
-    (digimon) => digimon.id === nextDigimonId
-  )
+  const nextDigimon = collection.find((digimon) => digimon.id === nextDigimonId)
 
   const handleVisibleIdsChange = useCallback((ids: string[]) => {
     setVisibleDigimonIds((currentIds) =>
