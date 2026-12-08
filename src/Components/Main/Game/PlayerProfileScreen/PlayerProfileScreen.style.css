@@ -88,6 +88,11 @@
   outline-offset: 5px;
 }
 
+.player-profile-screen-content,
+.player-profile-screen-friends {
+  animation: player-profile-tab-enter 240ms ease-out both;
+}
+
 .player-profile-screen-content {
   position: relative;
   display: grid;
@@ -175,6 +180,18 @@
   letter-spacing: 0.12em;
 }
 
+@keyframes player-profile-tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes player-profile-screen-enter {
   from {
     opacity: 0;
@@ -186,6 +203,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .player-profile-screen-content,
+  .player-profile-screen-friends {
+    animation-duration: 350ms;
+  }
+
   .player-profile-screen {
     animation-duration: 160ms;
   }
