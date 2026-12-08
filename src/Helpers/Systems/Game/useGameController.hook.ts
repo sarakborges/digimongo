@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 
-import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
-import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../../Constants/Game.constants'
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
 import { useGameCollection, usePlayerCollection } from '../Collection'
 import { usePlayerProfile } from '../Profile'
 import { usePlayerDigitamas } from '../Digitamas'
