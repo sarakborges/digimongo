@@ -1,8 +1,6 @@
-import type { Map as MapLibreMap } from 'maplibre-gl'
-
 import type { Coordinates } from '../../Types'
-
 import { createPointCollection } from '../Geo'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 
 export function addGameMapSources(
   map: MapLibreMap,
