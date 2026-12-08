@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject, type MutableRefObject } from 'react'
+import {
+  type MutableRefObject,
+  type PointerEvent as ReactPointerEvent,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState
+} from 'react'
 
 import { CLICK_INTERVAL_MS } from './captureMotion.constants'
 import type { CaptureFeedback, CaptureStatus } from './captureMotion.type'
@@ -29,9 +36,7 @@ export function useCaptureMinigameInteraction({
     if (!feedback) return
     const feedbackId = feedback.id
     const timeout = window.setTimeout(() => {
-      setFeedback((current) =>
-        current?.id === feedbackId ? null : current
-      )
+      setFeedback((current) => (current?.id === feedbackId ? null : current))
     }, 500)
     return () => window.clearTimeout(timeout)
   }, [feedback])
@@ -42,13 +47,20 @@ export function useCaptureMinigameInteraction({
   }
 
   const handleArenaPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (statusRef.current !== 'active' || !event.isPrimary || event.button !== 0) {
+    if (
+      statusRef.current !== 'active' ||
+      !event.isPrimary ||
+      event.button !== 0
+    ) {
       return
     }
 
     event.preventDefault()
     const now = performance.now()
-    if (lastClickAtRef.current !== null && now - lastClickAtRef.current < CLICK_INTERVAL_MS) {
+    if (
+      lastClickAtRef.current !== null &&
+      now - lastClickAtRef.current < CLICK_INTERVAL_MS
+    ) {
       return
     }
     lastClickAtRef.current = now
