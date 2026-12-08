@@ -13,23 +13,22 @@ export function getActiveEncounters(
       return []
     }
 
-    const species = DIGIMON_SPECIES[saved.encounter.speciesId]
+    const {
+      fastAttackId,
+      chargedAttackId,
+      ...encounter
+    } = saved.encounter
+    const species = DIGIMON_SPECIES[encounter.speciesId]
     const fastAttack = species?.attacks.find(
-      (attack) => attack.id === saved.encounter.fastAttackId
+      (attack) => attack.id === fastAttackId
     )
     const chargedAttack = species?.attacks.find(
-      (attack) => attack.id === saved.encounter.chargedAttackId
+      (attack) => attack.id === chargedAttackId
     )
 
     if (!fastAttack || !chargedAttack) {
       return []
     }
-
-    const {
-      fastAttackId: _fastAttackId,
-      chargedAttackId: _chargedAttackId,
-      ...encounter
-    } = saved.encounter
 
     return [{ ...encounter, fastAttack, chargedAttack }]
   })
