@@ -48,6 +48,10 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
         >
           {getTexts('GAME_PLAYER_PROFILE_TAB_ME')}
         </button>
+        <span
+          className="player-profile-screen-tab-separator"
+          aria-hidden="true"
+        />
         <button
           type="button"
           role="tab"
@@ -66,15 +70,17 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
       {activeTab === 'me' ? (
         <div className="player-profile-screen-content" role="tabpanel">
           <div className="player-profile-screen-identity">
-            <span className="player-profile-screen-avatar">
-              <FaUser aria-hidden="true" />
-            </span>
+            <div className="player-profile-button-control player-profile-screen-token">
+              <span className="player-profile-button-avatar player-profile-screen-avatar">
+                <FaUser aria-hidden="true" />
+              </span>
+              <span className="player-profile-button-level">
+                {getTexts('GAME_PLAYER_LEVEL', {
+                  '{{LEVEL}}': String(progress.level)
+                })}
+              </span>
+            </div>
             <h1>{name}</h1>
-            <span className="player-profile-screen-level">
-              {getTexts('GAME_PLAYER_LEVEL', {
-                '{{LEVEL}}': String(progress.level)
-              })}
-            </span>
           </div>
 
           <dl className="player-profile-screen-stats">
