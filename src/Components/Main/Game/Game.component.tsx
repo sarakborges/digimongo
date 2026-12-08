@@ -133,7 +133,10 @@ export function Game() {
     gameToastIdRef.current += 1
     const id = gameToastIdRef.current
 
-    setGameToasts((currentToasts) => [...currentToasts, { id, message }])
+    setGameToasts((currentToasts) => [
+      ...currentToasts,
+      { id, message: message.toUpperCase() }
+    ])
   }, [])
 
   const dismissGameToast = useCallback((toastId: number) => {
