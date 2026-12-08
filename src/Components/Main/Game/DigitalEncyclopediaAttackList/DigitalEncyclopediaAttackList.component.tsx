@@ -1,4 +1,5 @@
 import type { DigimonAttack } from '../../../../Types'
+
 import { getTexts } from '../../../../Helpers/Language'
 
 type DigitalEncyclopediaAttackListProps = {
