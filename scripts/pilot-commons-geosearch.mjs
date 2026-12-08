@@ -59,6 +59,38 @@ const STOP_WORDS = new Set([
   'porto',
   'alegre'
 ])
+const ALIAS_TAG_KEYS = [
+  'official_name',
+  'alt_name',
+  'short_name',
+  'old_name',
+  'loc_name',
+  'brand',
+  'operator',
+  'network',
+  'name:pt',
+  'name:en'
+]
+const CATEGORY_HINTS = {
+  restaurant: ['restaurant', 'restaurante', 'lanchonete', 'food'],
+  cafe: ['cafe', 'coffee shop', 'cafeteria'],
+  bar: ['bar', 'pub', 'brewery', 'cervejaria'],
+  bank: ['bank', 'banco', 'caixa economica'],
+  atm: ['atm', 'cash machine', 'caixa eletronico'],
+  museum: ['museum', 'museu'],
+  gallery: ['gallery', 'galeria'],
+  arts_centre: ['arts centre', 'art center', 'centro cultural', 'galeria'],
+  park: ['park', 'parque'],
+  pitch: ['sports court', 'quadra', 'campo', 'basketball', 'football', 'soccer'],
+  school: ['school', 'escola', 'colegio'],
+  university: ['university', 'universidade', 'faculdade'],
+  hospital: ['hospital'],
+  clinic: ['clinic', 'clinica'],
+  pharmacy: ['pharmacy', 'farmacia'],
+  hotel: ['hotel', 'hostel', 'pousada'],
+  library: ['library', 'biblioteca'],
+  place_of_worship: ['church', 'igreja', 'temple', 'templo', 'cathedral', 'catedral']
+}
 
 function parseArguments(argumentsList) {
   const options = {
@@ -235,6 +267,168 @@ function getTokens(value) {
   ]
 }
 
+
+function getPoiAliases(properties) {
+  const tags = properties.tags ?? {}
+  const aliases = [
+    { value: properties.name, source: 'name' },
+    ...ALIAS_TAG_KEYS.map((key) => ({
+      value: tags[key],
+      source: key
+    }))
+  ]
+  const unique = new Map()
+
+  for (const alias of aliases) {
+    if (typeof alias.value !== 'string') {
+      continue
+    }
+
+    for (const value of alias.value.split(/[;|]/)) {
+      const normalized = normalizeText(value).replace(/\s+/g, ' ').trim()
+
+      if (normalized.length < 3 || getTokens(normalized).length === 0) {
+        continue
+      }
+
+      if (!unique.has(normalized)) {
+        unique.set(normalized, {
+          value: value.trim(),
+          normalized,
+          source: alias.source,
+          tokens: getTokens(normalized)
+        })
+      }
+    }
+  }
+
+  return [...unique.values()]
+}
+
+function getNameEvidence(properties, candidateText) {
+  const normalizedCandidate = normalizeText(candidateText).replace(/\s+/g, ' ')
+  const candidateTokens = new Set(getTokens(candidateText))
+  const aliases = getPoiAliases(properties)
+  const matches = aliases.map((alias) => {
+    const matchedTokens = alias.tokens.filter((token) =>
+      candidateTokens.has(token)
+    )
+    const coverage = matchedTokens.length / alias.tokens.length
+    const exactPhrase =
+      alias.tokens.length > 1 &&
+      normalizedCandidate.includes(alias.normalized)
+    const distinctiveSingle =
+      alias.tokens.length === 1 &&
+      alias.tokens[0].length >= 8 &&
+      matchedTokens.length === 1
+
+    return {
+      alias: alias.value,
+      source: alias.source,
+      matchedTokens,
+      coverage,
+      exactPhrase,
+      strong:
+        exactPhrase ||
+        distinctiveSingle ||
+        (alias.tokens.length >= 2 &&
+          matchedTokens.length >= 2 &&
+          coverage >= 0.67)
+    }
+  })
+
+  matches.sort(
+    (first, second) =>
+      Number(second.exactPhrase) - Number(first.exactPhrase) ||
+      Number(second.strong) - Number(first.strong) ||
+      second.coverage - first.coverage ||
+      second.matchedTokens.length - first.matchedTokens.length
+  )
+
+  const best = matches[0] ?? {
+    alias: '',
+    source: '',
+    matchedTokens: [],
+    coverage: 0,
+    exactPhrase: false,
+    strong: false
+  }
+
+  return {
+    matchedAlias: best.alias,
+    aliasSource: best.source,
+    matchedTokens: best.matchedTokens,
+    coverage: best.coverage,
+    exactPhrase: best.exactPhrase,
+    strong: best.strong,
+    partial: matches.some((match) => match.matchedTokens.length > 0),
+    candidates: matches.filter((match) => match.matchedTokens.length > 0)
+  }
+}
+
+function getAddressEvidence(properties, candidateText) {
+  const tags = properties.tags ?? {}
+  const streetTokens = getTokens(tags['addr:street'])
+  const candidateTokens = new Set(getTokens(candidateText))
+  const matchedStreetTokens = streetTokens.filter((token) =>
+    candidateTokens.has(token)
+  )
+  const streetCoverage =
+    streetTokens.length > 0
+      ? matchedStreetTokens.length / streetTokens.length
+      : 0
+  const hasStreetMatch =
+    streetTokens.length > 0 && streetCoverage >= 0.75
+  const houseNumber = normalizeText(tags['addr:housenumber']).replace(/\s+/g, '')
+  const normalizedCandidate = normalizeText(candidateText)
+  const candidateNumbers =
+    normalizedCandidate.match(/\b\d+[a-z]?(?:[-/]\d+[a-z]?)?\b/g) ?? []
+  const normalizedNumbers = candidateNumbers.map((value) =>
+    value.replace(/\s+/g, '')
+  )
+  const hasHouseNumber = Boolean(
+    houseNumber && normalizedNumbers.includes(houseNumber)
+  )
+  const hasDifferentHouseNumber = Boolean(
+    hasStreetMatch &&
+      houseNumber &&
+      normalizedNumbers.length > 0 &&
+      !hasHouseNumber
+  )
+  const postcode = String(tags['addr:postcode'] ?? '').replace(/\D/g, '')
+  const candidateDigits = normalizedCandidate.replace(/\D/g, '')
+  const hasPostcode = Boolean(
+    postcode && postcode.length >= 5 && candidateDigits.includes(postcode)
+  )
+
+  return {
+    street: String(tags['addr:street'] ?? ''),
+    houseNumber: String(tags['addr:housenumber'] ?? ''),
+    streetCoverage,
+    matchedStreetTokens,
+    hasStreetMatch,
+    hasHouseNumber,
+    hasPostcode,
+    hasExactAddress: hasStreetMatch && hasHouseNumber,
+    hasDifferentHouseNumber
+  }
+}
+
+function getCategoryEvidence(properties, candidateText) {
+  const category = String(properties.categoryValue ?? '')
+  const hints = CATEGORY_HINTS[category] ?? [category.replaceAll('_', ' ')]
+  const normalizedCandidate = normalizeText(candidateText)
+  const matchedHints = hints.filter((hint) =>
+    normalizedCandidate.includes(normalizeText(hint))
+  )
+
+  return {
+    category,
+    matchedHints,
+    matches: matchedHints.length > 0
+  }
+}
+
 function getMetadataValue(metadata, key) {
   const value = metadata?.[key]?.value ?? metadata?.[key]
   return normalizeText(value).trim()
@@ -377,10 +571,11 @@ async function enrichCandidateMetadata(candidates) {
   const url = createApiUrl({
     action: 'query',
     format: 'json',
-    prop: 'imageinfo',
+    prop: 'imageinfo|categories',
     titles: selected.map((item) => item.title).join('|'),
     iiprop: 'url|extmetadata',
     iiurlwidth: 640,
+    cllimit: 20,
     iiextmetadatafilter:
       'Artist|Credit|LicenseShortName|LicenseUrl|ObjectName|ImageDescription|AttributionRequired'
   })
@@ -407,7 +602,10 @@ async function enrichCandidateMetadata(candidates) {
       license: getMetadataValue(metadata, 'LicenseShortName'),
       licenseUrl:
         getMetadataLink(metadata, 'LicenseUrl') ||
-        getMetadataValue(metadata, 'LicenseUrl')
+        getMetadataValue(metadata, 'LicenseUrl'),
+      categories: (page.categories ?? []).map((category) =>
+        String(category.title ?? '').replace(/^Category:/i, '')
+      )
     })
   }
 
@@ -492,68 +690,81 @@ async function getCandidates(feature, options, cache) {
   return candidates
 }
 
-function hasAddressMismatch(feature, candidateText) {
-  const tags = feature.properties?.tags ?? {}
-  const street = getTokens(tags['addr:street'])
-  const houseNumber = String(tags['addr:housenumber'] ?? '').trim()
-
-  if (street.length === 0 || !houseNumber) {
-    return false
-  }
-
-  const candidateTokens = new Set(getTokens(candidateText))
-  const mentionsStreet = street.some((token) => candidateTokens.has(token))
-  const candidateNumbers =
-    normalizeText(candidateText).match(/\b\d+[a-z]?\b/g) ?? []
-
-  return (
-    mentionsStreet &&
-    candidateNumbers.length > 0 &&
-    !candidateNumbers.includes(normalizeText(houseNumber))
-  )
-}
-
 function evaluateCandidate(feature, candidate) {
   const properties = feature.properties ?? {}
   const candidateText = [
     candidate.title,
     candidate.description,
-    candidate.objectName
+    candidate.objectName,
+    ...(candidate.categories ?? [])
   ].join(' ')
-  const nameTokens = getTokens(properties.name)
-  const candidateTokens = new Set(getTokens(candidateText))
-  const matchedTokens = nameTokens.filter((token) => candidateTokens.has(token))
-  const addressMismatch = hasAddressMismatch(feature, candidateText)
+  const nameEvidence = getNameEvidence(properties, candidateText)
+  const addressEvidence = getAddressEvidence(properties, candidateText)
+  const categoryEvidence = getCategoryEvidence(properties, candidateText)
   const distance = candidate.distanceMeters
-  const hasStrongNameMatch =
-    (nameTokens.length >= 2 &&
-      matchedTokens.length >= 2 &&
-      matchedTokens.length / nameTokens.length >= 0.5) ||
-    (nameTokens.length === 1 &&
-      nameTokens[0].length >= 9 &&
-      matchedTokens.length === 1)
+  const addressMismatch = addressEvidence.hasDifferentHouseNumber
+  const exactNameAtCloseRange =
+    nameEvidence.exactPhrase && distance <= 100
+  const strongNameAtCloseRange = nameEvidence.strong && distance <= 50
+  const exactAddressAtCloseRange =
+    addressEvidence.hasExactAddress && distance <= 35
+  const exactAddressWithCategory =
+    addressEvidence.hasExactAddress &&
+    categoryEvidence.matches &&
+    distance <= 60
 
   let status = 'no-name-match'
-  let reason = 'No distinctive POI-name term appears in the image metadata.'
+  let reason = 'The image is nearby but its metadata does not identify this POI.'
+  let confidenceScore = 0
+
+  if (nameEvidence.exactPhrase) confidenceScore += 50
+  else if (nameEvidence.strong) confidenceScore += 38
+  else if (nameEvidence.partial) confidenceScore += 18
+
+  if (addressEvidence.hasExactAddress) confidenceScore += 35
+  else if (addressEvidence.hasStreetMatch) confidenceScore += 12
+
+  if (addressEvidence.hasPostcode) confidenceScore += 8
+  if (categoryEvidence.matches) confidenceScore += 7
+  if (distance <= 25) confidenceScore += 10
+  else if (distance <= 50) confidenceScore += 7
+  else if (distance <= 100) confidenceScore += 3
+
+  confidenceScore = Math.min(confidenceScore, 100)
 
   if (addressMismatch) {
     status = 'address-mismatch'
-    reason = 'The image mentions the same street but not the POI house number.'
-  } else if (hasStrongNameMatch && distance <= 50) {
-    status = 'likely-match'
     reason =
-      'The image metadata matches distinctive POI-name terms and is within 50 meters; manual approval is still required.'
-  } else if (matchedTokens.length > 0) {
+      'The image identifies the same street but an explicit different house number.'
+  } else if (
+    exactNameAtCloseRange ||
+    strongNameAtCloseRange ||
+    exactAddressWithCategory ||
+    exactAddressAtCloseRange
+  ) {
+    status = 'likely-match'
+    reason = exactNameAtCloseRange || strongNameAtCloseRange
+      ? 'Distinctive POI name or alias matches the image metadata within the accepted distance.'
+      : 'Street and house number match the POI address; category and/or distance provide additional support.'
+  } else if (
+    nameEvidence.partial ||
+    (addressEvidence.hasStreetMatch && !addressMismatch) ||
+    (addressEvidence.hasExactAddress && distance <= 100)
+  ) {
     status = 'manual-review'
     reason =
-      'Some POI-name terms match, but name or distance evidence is insufficient for automatic acceptance.'
+      'The image has partial name or address evidence, but not enough independent evidence for a likely match.'
   }
 
   return {
     status,
     reason,
-    matchedNameTokens: matchedTokens,
-    distanceMeters: distance
+    confidenceScore,
+    matchedNameTokens: nameEvidence.matchedTokens,
+    matchedAlias: nameEvidence.matchedAlias || undefined,
+    aliasSource: nameEvidence.aliasSource || undefined,
+    addressEvidence,
+    categoryEvidence
   }
 }
 
@@ -597,6 +808,7 @@ function summarize(results) {
     likelyMatches: 0,
     manualReviewCandidates: 0,
     addressMismatches: 0,
+    noNameMatchOnly: 0,
     errors: 0
   }
 
@@ -619,6 +831,9 @@ function summarize(results) {
     if (statuses.has('likely-match')) summary.likelyMatches += 1
     if (statuses.has('manual-review')) summary.manualReviewCandidates += 1
     if (statuses.has('address-mismatch')) summary.addressMismatches += 1
+    if (statuses.size === 1 && statuses.has('no-name-match')) {
+      summary.noNameMatchOnly += 1
+    }
   }
 
   return summary
@@ -685,6 +900,7 @@ async function runPilot(options) {
       radiusMeters: options.radius,
       sampleLimit: options.limit,
       metadataCandidatesPerPoi: MAX_METADATA_CANDIDATES,
+      matchingVersion: 2,
       cacheTtlDays: CACHE_TTL_MS / (24 * 60 * 60 * 1000)
     },
     summary: summarize(results),
