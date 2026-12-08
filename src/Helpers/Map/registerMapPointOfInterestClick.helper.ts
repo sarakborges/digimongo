@@ -1,12 +1,10 @@
-import type { Map as MapLibreMap } from 'maplibre-gl'
-
 import type { Coordinates, PointOfInterest } from '../../Types'
-
-import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
-
 import { getDistanceInMeters } from '../Geo'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import { normalizePointTags } from './normalizePointTags.helper'
+import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
 
 type RegisterMapPointOfInterestClickOptions = {
   map: MapLibreMap
