@@ -1,0 +1,77 @@
+.digimon-collection-screen-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 10px 0 13px;
+  border: 0;
+  border-radius: 12px;
+  color: color-mix(in srgb, var(--palette-white) 58%, transparent);
+  background-color: color-mix(in srgb, var(--palette-navy) 62%, transparent);
+  box-shadow:
+    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.digimon-collection-screen-search > svg {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  transition: color 180ms ease;
+}
+
+.digimon-collection-screen-search .input-field {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+.digimon-collection-screen-search .input-field-control {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  color: var(--palette-white);
+  caret-color: color-mix(in srgb, var(--palette-white) 78%, transparent);
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  font-size: 12px;
+  transition:
+    color 180ms ease,
+    caret-color 180ms ease;
+}
+
+.digimon-collection-screen-search .input-field-control:focus-visible {
+  background: transparent;
+  box-shadow: none;
+}
+
+.digimon-collection-screen-search
+  .digimon-collection-screen-search .input-field-control::-webkit-search-cancel-button {
+  display: none;
+}
+
+.digimon-collection-screen-search .input-field-control::placeholder {
+  color: color-mix(in srgb, var(--palette-white) 48%, transparent);
+}
+
+.digimon-collection-screen-search:focus-within {
+  color: var(--palette-blue);
+  background-color: color-mix(in srgb, var(--palette-navy) 92%, transparent);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--palette-blue) 28%, transparent),
+    0 0 16px color-mix(in srgb, var(--palette-blue) 14%, transparent),
+    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
+}
+
+.digimon-collection-screen-search:focus-within > svg {
+  color: var(--palette-blue);
+}
