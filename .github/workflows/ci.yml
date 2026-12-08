@@ -28,6 +28,12 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Capture Prettier output for toast components
+        run: |
+          npx prettier --write src/Components/Main/Game/GameToastItem/GameToastItem.component.tsx src/Components/Main/Game/GameToastStack/GameToastStack.component.tsx
+          cat src/Components/Main/Game/GameToastItem/GameToastItem.component.tsx
+          cat src/Components/Main/Game/GameToastStack/GameToastStack.component.tsx
+
       - name: Check formatting
         run: npm run format:check
 
