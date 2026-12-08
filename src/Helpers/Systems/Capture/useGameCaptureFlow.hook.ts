@@ -6,7 +6,9 @@ import type {
   DigimonEncounter
 } from '../../../Types'
 import { reverseGeocodeCity } from '../../Geo'
+import { getRandomIntegerBetween } from './getRandomIntegerBetween.helper'
 
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import {
   PLAYER_XP_NO_ERRORS_BONUS,
   PLAYER_XP_PER_CAPTURE
@@ -23,7 +25,8 @@ type UseGameCaptureFlowProps = {
   addCaptureRewards: (
     speciesId: string,
     digitalEnergy: number,
-    noErrorsBonus?: number
+    noErrorsBonus?: number,
+    codeFragmentReward?: number
   ) => boolean
   removeEncounter: (encounterId: string) => void
   updateDigimonCity: (digimonId: string, city: string) => boolean
@@ -36,6 +39,7 @@ type UseGameCaptureFlowProps = {
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   digitalEnergy: 0,
   speciesCode: 0,
+  codeFragments: 0,
   experience: 0,
   noErrorsBonus: 0
 }
@@ -61,12 +65,21 @@ export function useGameCaptureFlow({
     (encounter: DigimonEncounter, noErrors: boolean) => {
       const result = addDigimon(encounter)
       const noErrorsBonus = noErrors ? PLAYER_XP_NO_ERRORS_BONUS : 0
+      const codeFragmentDrop =
+        DIGIMON_SPECIES[encounter.speciesId]?.codeFragmentDrop
+      const codeFragments = codeFragmentDrop
+        ? getRandomIntegerBetween(
+            codeFragmentDrop.min,
+            codeFragmentDrop.max
+          )
+        : 0
       const rewardsGranted =
         result.persisted &&
         addCaptureRewards(
           encounter.speciesId,
           DIGITAL_ENERGY_PER_CAPTURE,
-          noErrorsBonus
+          noErrorsBonus,
+          codeFragments
         )
 
       setLastCaptureRewards(
@@ -74,6 +87,7 @@ export function useGameCaptureFlow({
           ? {
               digitalEnergy: DIGITAL_ENERGY_PER_CAPTURE,
               speciesCode: 1,
+              codeFragments,
               experience: PLAYER_XP_PER_CAPTURE,
               noErrorsBonus
             }

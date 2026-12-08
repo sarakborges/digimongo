@@ -8,7 +8,7 @@ import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 
 type PreviousPlayerRewards = Pick<
   PlayerProfile,
-  'experience' | 'digitalEnergy' | 'speciesCodes'
+  'experience' | 'digitalEnergy' | 'speciesCodes' | 'codeFragments'
 >
 
 type UseGameNotificationsProps = {
@@ -76,37 +76,56 @@ export function useGameNotifications({
       const experienceGained = profile.experience - previousRewards.experience
       const digitalEnergyGained =
         profile.digitalEnergy - previousRewards.digitalEnergy
+      const codeFragmentsGained =
+        profile.codeFragments - previousRewards.codeFragments
+      const speciesCodeGains = Object.entries(profile.speciesCodes).map(
+        ([speciesId, amount]) => ({
+          speciesId,
+          gained: amount - (previousRewards.speciesCodes[speciesId] ?? 0)
+        })
+      )
+      const isCaptureReward =
+        digitalEnergyGained > 0 ||
+        codeFragmentsGained > 0 ||
+        speciesCodeGains.some(({ gained }) => gained > 0)
 
-      if (experienceGained > 0) {
-        enqueueGameToast(`+${experienceGained} EXP`)
-      }
-
-      if (digitalEnergyGained > 0) {
-        enqueueGameToast(
-          `+${digitalEnergyGained} ${getTexts('DIGITAL_ENERGY_LABEL')}`
-        )
-      }
-
-      Object.entries(profile.speciesCodes).forEach(([speciesId, amount]) => {
-        const gained = amount - (previousRewards.speciesCodes[speciesId] ?? 0)
-
-        if (gained <= 0) {
-          return
+      if (!isCaptureReward) {
+        if (experienceGained > 0) {
+          enqueueGameToast(`+${experienceGained} EXP`)
         }
 
-        const speciesName = DIGIMON_SPECIES[speciesId]?.name ?? speciesId
-        const codeName = getTexts('DIGIMON_SPECIES_CODE_LABEL', {
-          '{{NAME}}': speciesName
-        })
+        if (digitalEnergyGained > 0) {
+          enqueueGameToast(
+            `+${digitalEnergyGained} ${getTexts('DIGITAL_ENERGY_LABEL')}`
+          )
+        }
 
-        enqueueGameToast(`+${gained} ${codeName}`)
-      })
+        if (codeFragmentsGained > 0) {
+          enqueueGameToast(
+            `+${codeFragmentsGained} ${getTexts('GAME_CAPTURE_CODE_FRAGMENTS_LABEL')}`
+          )
+        }
+
+        speciesCodeGains.forEach(({ speciesId, gained }) => {
+          if (gained <= 0) {
+            return
+          }
+
+          const speciesName = DIGIMON_SPECIES[speciesId]?.name ?? speciesId
+          const codeName = getTexts('DIGIMON_SPECIES_CODE_LABEL', {
+            '{{NAME}}': speciesName
+          })
+
+          enqueueGameToast(`+${gained} ${codeName}`)
+        })
+      }
     }
 
     previousPlayerRewardsRef.current = {
       experience: profile.experience,
       digitalEnergy: profile.digitalEnergy,
-      speciesCodes: { ...profile.speciesCodes }
+      speciesCodes: { ...profile.speciesCodes },
+      codeFragments: profile.codeFragments
     }
   }, [profile, enqueueGameToast])
 

@@ -5,6 +5,7 @@ export type PlayerProfile = {
   experience: number
   digitalEnergy: number
   speciesCodes: Record<string, number>
+  codeFragments: number
   pointOfInterestCooldowns?: Record<string, number>
   digimonCollectionSort?: DigimonCollectionSort
 }

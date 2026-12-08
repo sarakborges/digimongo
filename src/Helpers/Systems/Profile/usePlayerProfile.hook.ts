@@ -25,6 +25,7 @@ export function usePlayerProfile() {
       experience: 0,
       digitalEnergy: 0,
       speciesCodes: {},
+      codeFragments: 0
     })
 
     setProfile(savedProfile)
@@ -48,7 +49,8 @@ export function usePlayerProfile() {
   function addCaptureRewards(
     speciesId: string,
     digitalEnergyReward: number,
-    noErrorsBonus = 0
+    noErrorsBonus = 0,
+    codeFragmentReward = 0
   ): boolean {
     if (
       !profile ||
@@ -57,7 +59,9 @@ export function usePlayerProfile() {
       digitalEnergyReward < 0 ||
       !Number.isSafeInteger(noErrorsBonus) ||
       noErrorsBonus < 0 ||
-      noErrorsBonus > PLAYER_XP_NO_ERRORS_BONUS
+      noErrorsBonus > PLAYER_XP_NO_ERRORS_BONUS ||
+      !Number.isSafeInteger(codeFragmentReward) ||
+      codeFragmentReward < 0
     ) {
       return false
     }
@@ -71,7 +75,8 @@ export function usePlayerProfile() {
         speciesCodes: {
           ...profile.speciesCodes,
           [speciesId]: (profile.speciesCodes[speciesId] ?? 0) + 1
-        }
+        },
+        codeFragments: profile.codeFragments + codeFragmentReward
       })
 
       setProfile(savedProfile)

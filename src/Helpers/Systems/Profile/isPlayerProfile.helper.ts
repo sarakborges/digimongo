@@ -2,9 +2,14 @@ import type { PlayerProfile } from '../../../Types'
 
 type StoredPlayerProfile = Omit<
   PlayerProfile,
-  'experience' | 'digitalEnergy' | 'speciesCodes'
+  'experience' | 'digitalEnergy' | 'speciesCodes' | 'codeFragments'
 > &
-  Partial<Pick<PlayerProfile, 'experience' | 'digitalEnergy' | 'speciesCodes'>>
+  Partial<
+    Pick<
+      PlayerProfile,
+      'experience' | 'digitalEnergy' | 'speciesCodes' | 'codeFragments'
+    >
+  >
 
 function isCountRecord(value: unknown): value is Record<string, number> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
@@ -59,6 +64,16 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
     (typeof value.digitalEnergy !== 'number' ||
       !Number.isSafeInteger(value.digitalEnergy) ||
       value.digitalEnergy < 0)
+  ) {
+    return false
+  }
+
+  if (
+    'codeFragments' in value &&
+    value.codeFragments !== undefined &&
+    (typeof value.codeFragments !== 'number' ||
+      !Number.isSafeInteger(value.codeFragments) ||
+      value.codeFragments < 0)
   ) {
     return false
   }

@@ -15,6 +15,7 @@ export type {
   DigimonIVs,
   DigimonMovementPattern,
   DigimonMovementRange,
+  DigimonRewardRange,
   DigimonSpecies,
   DigimonStage
 } from './DigimonEncounter.type'

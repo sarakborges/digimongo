@@ -20,6 +20,13 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     throw new Error('Digital Energy must be a non-negative integer.')
   }
 
+  if (
+    !Number.isSafeInteger(profile.codeFragments) ||
+    profile.codeFragments < 0
+  ) {
+    throw new Error('Code Fragments must be a non-negative integer.')
+  }
+
   const normalizeCountRecord = (
     values: Record<string, number>,
     label: string
