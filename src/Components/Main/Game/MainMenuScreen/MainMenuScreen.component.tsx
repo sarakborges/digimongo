@@ -3,7 +3,9 @@ import type { FC } from 'react'
 import { Button } from '../../../../DesignSystem/Button'
 import { FaXmark } from 'react-icons/fa6'
 
+import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
 import { getTexts } from '../../../../Helpers/Language'
+import { DigimonArtwork } from '../DigimonArtwork'
 
 import './MainMenuScreen.style.css'
 
@@ -36,6 +38,13 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
         className="main-menu-screen-option"
         onClick={onOpenDigimons}
       >
+        <span className="main-menu-screen-option-icon">
+          <DigimonArtwork
+            src={DIGIMON_FALLBACK_ARTWORK}
+            alt=""
+            draggable={false}
+          />
+        </span>
         <span className="main-menu-screen-option-copy">
           <strong>{getTexts('GAME_MENU_DIGIMONS_TITLE')}</strong>
           <span>{getTexts('GAME_MENU_DIGIMONS_DESCRIPTION')}</span>
