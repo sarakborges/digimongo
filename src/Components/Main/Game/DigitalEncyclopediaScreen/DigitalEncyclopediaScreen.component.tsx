@@ -1,18 +1,16 @@
 import { type FC, useMemo, useState } from 'react'
 
-import { FaArrowLeft, FaBookOpen, FaXmark } from 'react-icons/fa6'
-
+import { Button } from '../../../../DesignSystem/Button'
+import { Input } from '../../../../DesignSystem/Input'
 import type { DigimonAttribute, DigimonSpecies } from '../../../../Types'
+import { DigimonArtwork } from '../DigimonArtwork'
+import { FaArrowLeft, FaBookOpen, FaXmark } from 'react-icons/fa6'
 
 import {
   type TextKey,
   getTextLocale,
   getTexts
 } from '../../../../Helpers/Language'
-
-import { Button } from '../../../../DesignSystem/Button'
-import { Input } from '../../../../DesignSystem/Input'
-import { DigimonArtwork } from '../DigimonArtwork'
 
 import './DigitalEncyclopediaScreen.style.css'
 
