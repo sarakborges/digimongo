@@ -22,11 +22,8 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     throw new Error('Code Fragments must be a non-negative integer.')
   }
 
-  if (
-    typeof profile.hasSeenPoiIntroduction !== 'boolean' ||
-    typeof profile.hasSeenDungeonIntroduction !== 'boolean'
-  ) {
-    throw new Error('Player introduction state is invalid.')
+  if (!Array.isArray(profile.seenPages) || profile.seenPages.some((page) => typeof page !== 'string' || !page.trim())) {
+    throw new Error('Seen pages must contain valid page identifiers.')
   }
 
   if (!isPlayerProfileStatistics(profile.statistics)) {
@@ -70,6 +67,7 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     name: normalizedName,
     speciesCodes: normalizedSpeciesCodes,
     discoveredPatterns: normalizedDiscoveredPatterns,
+    seenPages: [...new Set(profile.seenPages)],
     pointOfInterestCooldowns: normalizedPointOfInterestCooldowns
   }
 

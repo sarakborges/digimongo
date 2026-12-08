@@ -31,8 +31,7 @@ export function usePlayerProfile() {
       codeFragments: 0,
       discoveredPatterns: [],
       statistics: createEmptyPlayerProfileStatistics(),
-      hasSeenPoiIntroduction: false,
-      hasSeenDungeonIntroduction: false
+      seenPages: []
     })
 
     setProfile(savedProfile)
@@ -110,20 +109,13 @@ export function usePlayerProfile() {
     }
   }
 
-  function markIntroductionSeen(
-    introduction: 'poi' | 'dungeon'
-  ): boolean {
-    if (!profile) return false
-
+  function markPageSeen(pageId: string): boolean {
+    if (!profile || !pageId.trim()) return false
     try {
       const savedProfile = writePlayerProfile({
         ...profile,
-        hasSeenPoiIntroduction:
-          introduction === 'poi' || profile.hasSeenPoiIntroduction,
-        hasSeenDungeonIntroduction:
-          introduction === 'dungeon' || profile.hasSeenDungeonIntroduction
+        seenPages: [...profile.seenPages, pageId]
       })
-
       setProfile(savedProfile)
       return true
     } catch {
@@ -256,7 +248,8 @@ export function usePlayerProfile() {
     spendTrainingResources,
     recordDigitamaFound: () => updateDigitamaStatistic('digitamasFound'),
     recordDigitamaHatched: () => updateDigitamaStatistic('digitamasHatched'),
-    markPoiIntroductionSeen: () => markIntroductionSeen('poi'),
-    markDungeonIntroductionSeen: () => markIntroductionSeen('dungeon')
+    markPoiIntroductionSeen: () => markPageSeen('poi'),
+    markDungeonIntroductionSeen: () => markPageSeen('dungeon'),
+    markPageSeen
   }
 }

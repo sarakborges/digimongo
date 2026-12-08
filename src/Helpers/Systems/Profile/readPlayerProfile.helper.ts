@@ -35,9 +35,10 @@ export function readPlayerProfile(): PlayerProfile | null {
         ...createEmptyPlayerProfileStatistics(),
         ...(parsedProfile.statistics ?? {})
       },
-      hasSeenPoiIntroduction: parsedProfile.hasSeenPoiIntroduction ?? false,
-      hasSeenDungeonIntroduction:
-        parsedProfile.hasSeenDungeonIntroduction ?? false,
+      seenPages: parsedProfile.seenPages ?? [
+        ...(parsedProfile.hasSeenPoiIntroduction ? ['poi'] : []),
+        ...(parsedProfile.hasSeenDungeonIntroduction ? ['dungeon'] : [])
+      ],
       pointOfInterestCooldowns: parsedProfile.pointOfInterestCooldowns ?? {},
       ...(isDigimonCollectionSort(parsedProfile.digimonCollectionSort)
         ? {

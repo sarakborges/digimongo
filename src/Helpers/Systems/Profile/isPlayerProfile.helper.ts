@@ -9,6 +9,7 @@ type StoredPlayerProfile = Omit<
   | 'codeFragments'
   | 'discoveredPatterns'
   | 'statistics'
+  | 'seenPages'
   | 'hasSeenPoiIntroduction'
   | 'hasSeenDungeonIntroduction'
 > &
@@ -21,6 +22,7 @@ type StoredPlayerProfile = Omit<
       | 'codeFragments'
       | 'discoveredPatterns'
       | 'statistics'
+      | 'seenPages'
       | 'hasSeenPoiIntroduction'
       | 'hasSeenDungeonIntroduction'
     >
@@ -77,11 +79,13 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   const validStatistics =
     profile.statistics === undefined ||
     isPlayerProfileStatistics(profile.statistics)
+  const validSeenPages =
+    profile.seenPages === undefined ||
+    (Array.isArray(profile.seenPages) &&
+      profile.seenPages.every((page) => typeof page === 'string' && page.trim().length > 0))
   const validIntroductionFlags =
-    (profile.hasSeenPoiIntroduction === undefined ||
-      typeof profile.hasSeenPoiIntroduction === 'boolean') &&
-    (profile.hasSeenDungeonIntroduction === undefined ||
-      typeof profile.hasSeenDungeonIntroduction === 'boolean')
+    (profile.hasSeenPoiIntroduction === undefined || typeof profile.hasSeenPoiIntroduction === 'boolean') &&
+    (profile.hasSeenDungeonIntroduction === undefined || typeof profile.hasSeenDungeonIntroduction === 'boolean')
 
   return (
     validCounters &&
@@ -89,6 +93,7 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
     validDiscoveredPatterns &&
     validCooldowns &&
     validStatistics &&
+    validSeenPages &&
     validIntroductionFlags
   )
 }

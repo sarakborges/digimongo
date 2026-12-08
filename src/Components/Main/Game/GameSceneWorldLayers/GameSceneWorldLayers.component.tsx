@@ -70,8 +70,8 @@ export function GameSceneWorldLayers({
       <GamePointLayer
         pointOfInterest={selectedPointOfInterest}
         dungeon={selectedDungeon}
-        showPoiIntroduction={!profile.hasSeenPoiIntroduction}
-        showDungeonIntroduction={!profile.hasSeenDungeonIntroduction}
+        showPoiIntroduction={!profile.seenPages.includes('poi')}
+        showDungeonIntroduction={!profile.seenPages.includes('dungeon')}
         onDismissPoiIntroduction={markPoiIntroductionSeen}
         onDismissDungeonIntroduction={markDungeonIntroductionSeen}
         onCollectReward={handleCollectPointOfInterestReward}

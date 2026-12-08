@@ -9,8 +9,7 @@ export type PlayerProfile = {
   codeFragments: number
   discoveredPatterns: string[]
   statistics: PlayerProfileStatistics
-  hasSeenPoiIntroduction: boolean
-  hasSeenDungeonIntroduction: boolean
+  seenPages: string[]
   pointOfInterestCooldowns?: Record<string, number>
   digimonCollectionSort?: DigimonCollectionSort
 }
