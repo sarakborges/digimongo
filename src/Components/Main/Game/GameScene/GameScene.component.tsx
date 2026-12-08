@@ -55,7 +55,6 @@ export function GameScene({ controller, gameStageScale }: GameSceneProps) {
     error,
     retryLocation,
     handleJoystickInput,
-    lastCapturedDigimon,
     lastCaptureRewards,
     captureFlashVisible,
     handleCaptureSuccess,
