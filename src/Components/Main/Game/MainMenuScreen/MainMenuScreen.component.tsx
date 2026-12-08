@@ -36,7 +36,7 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
     </Button>
 
     <div className="main-menu-screen-options">
-      <button
+      <Button
         type="button"
         className="main-menu-screen-option"
         onClick={onOpenDigimons}
@@ -52,8 +52,8 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
             draggable={false}
           />
         </span>
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
         className="main-menu-screen-option"
         onClick={onOpenEncyclopedia}
@@ -65,7 +65,7 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
         <span className="main-menu-screen-option-icon">
           <FaBookOpen aria-hidden="true" />
         </span>
-      </button>
+      </Button>
     </div>
   </section>
 )

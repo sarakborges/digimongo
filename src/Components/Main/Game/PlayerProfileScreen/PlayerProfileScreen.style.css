@@ -33,10 +33,13 @@
 
 .player-profile-screen-tab {
   position: relative;
+  min-height: 0;
   padding: 6px 0;
   border: 0;
+  border-radius: 0;
   color: color-mix(in srgb, var(--palette-white) 68%, transparent);
   background: transparent;
+  box-shadow: none;
   font: inherit;
   font-size: 15px;
   font-weight: 800;
@@ -50,7 +53,13 @@
 .player-profile-screen-tab-active,
 .player-profile-screen-tab:hover {
   color: var(--palette-white);
+  background: transparent;
+  box-shadow: none;
   text-shadow: 0 0 16px color-mix(in srgb, var(--palette-blue) 42%, transparent);
+}
+
+.player-profile-screen-tab:active {
+  transform: none;
 }
 
 .player-profile-screen-tab-active::after {

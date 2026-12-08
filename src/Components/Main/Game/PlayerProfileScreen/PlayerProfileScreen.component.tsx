@@ -52,7 +52,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
     >
       <header className="player-profile-screen-tabs" role="tablist">
-        <button
+        <Button
           type="button"
           role="tab"
           aria-selected={activeTab === 'me'}
@@ -64,12 +64,12 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
           onClick={() => setActiveTab('me')}
         >
           {getTexts('GAME_PLAYER_PROFILE_TAB_ME')}
-        </button>
+        </Button>
         <span
           className="player-profile-screen-tab-separator"
           aria-hidden="true"
         />
-        <button
+        <Button
           type="button"
           role="tab"
           aria-selected={activeTab === 'friends'}
@@ -81,7 +81,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
           onClick={() => setActiveTab('friends')}
         >
           {getTexts('GAME_PLAYER_PROFILE_TAB_FRIENDS')}
-        </button>
+        </Button>
       </header>
 
       {activeTab === 'me' ? (
