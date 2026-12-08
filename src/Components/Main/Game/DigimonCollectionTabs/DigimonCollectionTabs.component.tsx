@@ -1,6 +1,8 @@
 import { Button } from '../../../../DesignSystem/Button'
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
+import './DigimonCollectionTabs.style.css'
+
 type DigimonCollectionTabsProps = {
   activeTab: 'digimons' | 'digitamas'
   collectionCount: number
@@ -67,5 +69,3 @@ export function DigimonCollectionTabs({
     </header>
   )
 }
-
-import './DigimonCollectionTabs.style.css'
