@@ -1,12 +1,7 @@
 import { useCallback, useState } from 'react'
 
 type GameScreen =
-  | 'map'
-  | 'menu'
-  | 'collection'
-  | 'details'
-  | 'profile'
-  | 'encyclopedia'
+  'map' | 'menu' | 'collection' | 'details' | 'profile' | 'encyclopedia'
 
 type DetailsReturnDestination = 'map' | 'collection'
 
