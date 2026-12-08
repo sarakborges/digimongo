@@ -30,7 +30,7 @@
   background: color-mix(in srgb, var(--palette-blue) 18%, var(--palette-navy));
   opacity: 1;
   pointer-events: none;
-  animation: game-screen-transition-fade 480ms ease-out forwards;
+  animation: game-screen-transition-fade 220ms ease-out forwards;
 }
 
 @keyframes game-screen-transition-fade {
@@ -46,6 +46,6 @@
 @media (prefers-reduced-motion: reduce) {
   .game-screen-transition,
   .game-capture-transition {
-    animation-duration: 350ms;
+    animation-duration: 220ms;
   }
 }

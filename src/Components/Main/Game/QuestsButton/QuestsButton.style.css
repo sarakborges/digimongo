@@ -2,6 +2,7 @@
   position: absolute;
   right: 18px;
   bottom: 18px;
-  z-index: 40;
+  z-index: 1451;
   pointer-events: auto;
+  touch-action: manipulation;
 }

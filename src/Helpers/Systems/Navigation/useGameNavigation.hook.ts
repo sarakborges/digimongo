@@ -22,10 +22,15 @@ export function useGameNavigation() {
     setScreenTransitionKey((value) => value + 1)
   }, [])
 
-  const transitionTo = useCallback((screen: GameScreen) => {
-    setActiveGameScreen(screen)
-    setScreenTransitionKey((value) => value + 1)
-  }, [])
+  const transitionTo = useCallback(
+    (screen: GameScreen) => {
+      if (screen === 'menu' && screenTransitionKey > 0) return
+
+      setActiveGameScreen(screen)
+      setScreenTransitionKey((value) => value + 1)
+    },
+    [screenTransitionKey]
+  )
 
   const openDetails = useCallback(
     (destination: DetailsReturnDestination) => {

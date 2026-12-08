@@ -17,7 +17,10 @@ export const QuestsButton: FC<QuestsButtonProps> = ({ onClick }) => (
     className="game-control-button quests-button"
     aria-label={getTexts('GAME_OPEN_QUESTS')}
     title={getTexts('GAME_OPEN_QUESTS')}
-    onClick={onClick}
+    onClick={(event) => {
+      event.stopPropagation()
+      onClick()
+    }}
   >
     <FaCircleExclamation aria-hidden="true" />
   </Button>
