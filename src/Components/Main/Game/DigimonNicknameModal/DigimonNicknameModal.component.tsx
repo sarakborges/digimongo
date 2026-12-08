@@ -1,12 +1,9 @@
+import { FaCheck, FaXmark } from 'react-icons/fa6'
+
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import { Modal } from '../../../../DesignSystem/Modal'
-import { getTexts } from '../../../../Helpers/Language'
-import { FaCheck, FaXmark } from 'react-icons/fa6'
-
-import './DigimonNicknameModal.style.css'
-
-type DigimonNicknameModalProps = {
+import { getTexts } from '../../../../Helpers/Language'type DigimonNicknameModalProps = {
   open: boolean
   displayName: string
   nickname: string
@@ -78,3 +75,5 @@ export function DigimonNicknameModal({
     </Modal>
   )
 }
+
+import './DigimonNicknameModal.style.css'
