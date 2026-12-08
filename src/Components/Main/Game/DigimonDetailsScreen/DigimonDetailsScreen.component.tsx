@@ -1,4 +1,4 @@
-import type { FC } from 'react'
+import { useState, type FC } from 'react'
 
 import { getDigimonDisplayName } from '../../../../Helpers/Digimon'
 import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
@@ -27,12 +27,28 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   canNavigateNext,
   onRename
 }) => {
+  const [nicknameOpen, setNicknameOpen] = useState(false)
+  const [decomposeOpen, setDecomposeOpen] = useState(false)
+  const [nickname, setNickname] = useState(digimon.nickname ?? '')
   const displayName = getDigimonDisplayName(digimon, species)
   const carousel = useDigimonDetailsCarousel({
     canNavigatePrevious,
     canNavigateNext,
     onNavigate
   })
+
+  const handleOpenNickname = () => {
+    setNickname(digimon.nickname ?? '')
+    setNicknameOpen(true)
+  }
+  const handleSaveNickname = () => {
+    onRename(digimon.id, nickname)
+    setNicknameOpen(false)
+  }
+  const handleConfirmDecompose = () => {
+    setDecomposeOpen(false)
+    onDecompose()
+  }
 
   return (
     <section
@@ -57,19 +73,27 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         pageStyle={carousel.pageStyle}
         interactionClass={carousel.interactionClass}
         onTrain={onTrain}
-        onRequestRename={() => window.dispatchEvent(new CustomEvent('digimon-details-rename'))}
+        onRequestRename={handleOpenNickname}
         onTransitionEnd={carousel.handleTransitionEnd}
       />
       <DigimonDetailsScreenActions
         displayName={displayName}
         onBack={onBack}
-        onDecompose={() => window.dispatchEvent(new CustomEvent('digimon-details-decompose'))}
+        onDecompose={() => setDecomposeOpen(true)}
       />
       <DigimonDetailsScreenDialogs
-        digimon={digimon}
         displayName={displayName}
-        onRename={onRename}
-        onDecompose={onDecompose}
+        nicknameOpen={nicknameOpen}
+        decomposeOpen={decomposeOpen}
+        nickname={nickname}
+        onNicknameChange={setNickname}
+        onNicknameCancel={() => {
+          setNickname(digimon.nickname ?? '')
+          setNicknameOpen(false)
+        }}
+        onNicknameSave={handleSaveNickname}
+        onDecomposeCancel={() => setDecomposeOpen(false)}
+        onDecomposeConfirm={handleConfirmDecompose}
       />
     </section>
   )
