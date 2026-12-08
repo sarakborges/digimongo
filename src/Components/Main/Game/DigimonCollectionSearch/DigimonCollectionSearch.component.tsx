@@ -4,6 +4,8 @@ import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import { getTexts } from '../../../../Helpers/Language'
 
+import './DigimonCollectionSearch.style.css'
+
 type DigimonCollectionSearchProps = {
   value: string
   onChange: (value: string) => void
@@ -41,5 +43,3 @@ export function DigimonCollectionSearch({
     </div>
   )
 }
-
-import './DigimonCollectionSearch.style.css'
