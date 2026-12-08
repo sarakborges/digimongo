@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { RefObject } from 'react'
 
 import { animateCaptureFailureResult } from './animateCaptureFailureResult.helper'
 import { animateDigimonEscape } from './animateDigimonEscape.helper'
@@ -6,7 +7,7 @@ import { animateDigimonEscape } from './animateDigimonEscape.helper'
 type UseCaptureFailureFlowProps = {
   encounterId: string
   status: 'active' | 'success' | 'failed'
-  targetRef: React.RefObject<HTMLDivElement | null>
+  targetRef: RefObject<HTMLDivElement | null>
   onFlee: (encounterId: string) => void
 }
 
