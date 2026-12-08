@@ -9,11 +9,11 @@ type DigimonTrainingPanelResourcesProps = {
   energyValue: string
   energyRequired: string
   energyAriaLabel: string
-  hasEnoughEnergy: boolean
+  energyInsufficient: boolean
   speciesCodeValue: string
   speciesCodeRequired: string
   speciesCodeAriaLabel: string
-  hasEnoughSpeciesCode: boolean
+  speciesCodeInsufficient: boolean
 }
 
 export function DigimonTrainingPanelResources({
@@ -21,16 +21,16 @@ export function DigimonTrainingPanelResources({
   energyValue,
   energyRequired,
   energyAriaLabel,
-  hasEnoughEnergy,
+  energyInsufficient,
   speciesCodeValue,
   speciesCodeRequired,
   speciesCodeAriaLabel,
-  hasEnoughSpeciesCode
+  speciesCodeInsufficient
 }: DigimonTrainingPanelResourcesProps) {
-  const energyClass = hasEnoughEnergy
+  const energyClass = !energyInsufficient
     ? ''
     : 'digimon-training-panel-resource-cost-insufficient'
-  const speciesCodeClass = hasEnoughSpeciesCode
+  const speciesCodeClass = !speciesCodeInsufficient
     ? ''
     : 'digimon-training-panel-resource-cost-insufficient'
 
