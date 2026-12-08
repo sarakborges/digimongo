@@ -42,3 +42,7 @@
     animation-duration: 350ms;
   }
 }
+
+.button.game-control-button.main-menu-button {
+  padding: 0;
+}

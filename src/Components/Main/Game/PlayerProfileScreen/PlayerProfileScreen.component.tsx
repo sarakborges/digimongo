@@ -1,7 +1,13 @@
 import { type FC, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { FaUser, FaUsers, FaXmark } from 'react-icons/fa6'
+import {
+  FaBolt,
+  FaDragon,
+  FaStar,
+  FaUser,
+  FaXmark
+} from 'react-icons/fa6'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 import { getPlayerExperienceProgress } from '../../../../Helpers/Progression/getPlayerExperienceProgress.helper'
@@ -28,6 +34,23 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
   const [activeTab, setActiveTab] = useState<PlayerProfileTab>('me')
   const progress = getPlayerExperienceProgress(experience)
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
+  const profileStats = [
+    {
+      icon: <FaBolt aria-hidden="true" />,
+      label: getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL'),
+      value: numberFormatter.format(digitalEnergy)
+    },
+    {
+      icon: <FaDragon aria-hidden="true" />,
+      label: getTexts('GAME_PLAYER_PROFILE_DIGIMONS_LABEL'),
+      value: numberFormatter.format(digimonCount)
+    },
+    {
+      icon: <FaStar aria-hidden="true" />,
+      label: getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_VALUE_LABEL'),
+      value: numberFormatter.format(experience)
+    }
+  ]
 
   return (
     <section
@@ -73,34 +96,43 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
           className="player-profile-screen-content"
           role="tabpanel"
         >
-          <div className="player-profile-screen-identity">
-            <div className="player-profile-button-control player-profile-screen-token">
-              <span className="player-profile-button-avatar player-profile-screen-avatar">
-                <FaUser aria-hidden="true" />
-              </span>
-              <span className="player-profile-button-level">
-                {getTexts('GAME_PLAYER_LEVEL', {
-                  '{{LEVEL}}': String(progress.level)
-                })}
-              </span>
+          <section className="player-profile-screen-hero">
+            <div className="player-profile-screen-identity">
+              <div className="player-profile-button-control player-profile-screen-token">
+                <span className="player-profile-button-avatar player-profile-screen-avatar">
+                  <FaUser aria-hidden="true" />
+                </span>
+              </div>
+              <h1>{name}</h1>
             </div>
-            <h1>{name}</h1>
-          </div>
+          </section>
 
-          <dl className="player-profile-screen-stats">
-            <div>
-              <dt>{getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_VALUE_LABEL')}</dt>
-              <dd>{numberFormatter.format(experience)}</dd>
+          <section className="player-profile-screen-activity">
+            <div className="player-profile-screen-level">
+              <strong>{progress.level}</strong>
+              <span>{getTexts('GAME_PLAYER_PROFILE_LEVEL_LABEL')}</span>
             </div>
-            <div>
-              <dt>{getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL')}</dt>
-              <dd>{numberFormatter.format(digitalEnergy)}</dd>
+
+            <div className="player-profile-screen-activity-heading">
+              <span aria-hidden="true" />
+              <h2>{getTexts('GAME_PLAYER_PROFILE_TOTAL_ACTIVITIES')}</h2>
+              <span aria-hidden="true" />
             </div>
-            <div>
-              <dt>{getTexts('GAME_PLAYER_PROFILE_DIGIMONS_LABEL')}</dt>
-              <dd>{numberFormatter.format(digimonCount)}</dd>
-            </div>
-          </dl>
+
+            <dl className="player-profile-screen-stats">
+              {profileStats.map((stat) => (
+                <div key={stat.label}>
+                  <dt>
+                    <span className="player-profile-screen-stat-icon">
+                      {stat.icon}
+                    </span>
+                    {stat.label}
+                  </dt>
+                  <dd>{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         </div>
       ) : (
         <div
@@ -108,7 +140,6 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
           className="player-profile-screen-friends"
           role="tabpanel"
         >
-          <FaUsers aria-hidden="true" />
           <p>{getTexts('GAME_PLAYER_PROFILE_FRIENDS_EMPTY')}</p>
         </div>
       )}
