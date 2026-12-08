@@ -1,4 +1,5 @@
 import type { DigimonAttack } from '../../../../Types'
+
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonDetailsAttacks.style.css'
@@ -15,16 +16,28 @@ export function DigimonDetailsAttacks({ attacks }: DigimonDetailsAttacksProps) {
     >
       <div className="digimon-details-screen-attack-list">
         <div className="digimon-details-screen-attack-header" role="row">
-          <span className="digimon-details-screen-card-title" role="columnheader">
+          <span
+            className="digimon-details-screen-card-title"
+            role="columnheader"
+          >
             {getTexts('DIGIMON_ATTACK_COLUMN_ATTACK')}
           </span>
-          <span className="digimon-details-screen-card-title" role="columnheader">
+          <span
+            className="digimon-details-screen-card-title"
+            role="columnheader"
+          >
             {getTexts('DIGIMON_ATTACK_COLUMN_ELEMENT')}
           </span>
-          <span className="digimon-details-screen-card-title" role="columnheader">
+          <span
+            className="digimon-details-screen-card-title"
+            role="columnheader"
+          >
             {getTexts('DIGIMON_ATTACK_COLUMN_DAMAGE')}
           </span>
-          <span className="digimon-details-screen-card-title" role="columnheader">
+          <span
+            className="digimon-details-screen-card-title"
+            role="columnheader"
+          >
             {getTexts('DIGIMON_ATTACK_COLUMN_COOLDOWN')}
           </span>
         </div>
