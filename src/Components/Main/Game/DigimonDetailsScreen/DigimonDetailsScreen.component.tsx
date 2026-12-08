@@ -720,7 +720,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
                   onDecompose()
                 }}
               >
-                <FaTrashCan aria-hidden="true" />
+                <FaCheck aria-hidden="true" />
               </Button>
             </div>
           </div>
