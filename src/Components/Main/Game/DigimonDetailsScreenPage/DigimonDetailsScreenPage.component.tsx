@@ -2,10 +2,9 @@ import type { FC } from 'react'
 
 import type {
   CapturedDigimon,
-  DigimonAttribute,
   DigimonSpecies
 } from '../../../../Types'
-import { getDigimonAppraisalStars, getDigimonCp, getDigimonDisplayName } from '../../../../Helpers/Digimon'
+import { getDigimonAppraisalStars, getDigimonAttributePresentation, getDigimonCp, getDigimonDisplayName } from '../../../../Helpers/Digimon'
 import { getTextLocale, getTexts, type TextKey } from '../../../../Helpers/Language'
 import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
 import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
@@ -24,23 +23,6 @@ type DigimonDetailsScreenPageProps = {
   onRequestRename?: () => void
 }
 
-const attributeTextKeys: Record<DigimonAttribute, TextKey> = {
-  Data: 'DIGIMON_ATTRIBUTE_DATA',
-  Vaccine: 'DIGIMON_ATTRIBUTE_VACCINE',
-  Virus: 'DIGIMON_ATTRIBUTE_VIRUS',
-  Free: 'DIGIMON_ATTRIBUTE_FREE',
-  Variable: 'DIGIMON_ATTRIBUTE_VARIABLE',
-  Unknown: 'DIGIMON_ATTRIBUTE_UNKNOWN',
-  None: 'DIGIMON_ATTRIBUTE_NONE'
-}
-
-const attributeImagePaths: Partial<Record<DigimonAttribute, string>> = {
-  Data: '/attributes/da.webp',
-  None: '/attributes/na.webp',
-  Vaccine: '/attributes/va.webp',
-  Virus: '/attributes/vi.webp'
-}
-
 export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   digimon,
   species,
@@ -53,12 +35,7 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   const displayName = getDigimonDisplayName(digimon, species)
   const cp = getDigimonCp(species, digimon)
   const appraisalStars = getDigimonAppraisalStars(digimon.ivs)
-  const attribute = species
-    ? getTexts(attributeTextKeys[species.attribute])
-    : getTexts('DIGIMON_ATTRIBUTE_UNKNOWN')
-  const attributeImage = species
-    ? attributeImagePaths[species.attribute]
-    : undefined
+  const { attribute, attributeImage } = getDigimonAttributePresentation(species?.attribute)
   const levelProgress = (Math.min(Math.max(digimon.level ?? 0, 0), 50) / 50) * 100
   const capturedTime = new Date(digimon.capturedAt).toLocaleString(getTextLocale(), {
     year: 'numeric',
