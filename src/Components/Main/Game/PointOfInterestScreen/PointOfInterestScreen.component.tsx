@@ -1,21 +1,15 @@
 import { type FC, useEffect, useState } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
 import { FaXmark } from 'react-icons/fa6'
+
 import type { PointOfInterest } from '../../../../Types'
+import { formatCooldownRemaining } from '../../../../Helpers/Systems/World/formatCooldownRemaining.helper'
 import { getTexts } from '../../../../Helpers/Language'
+import { Button } from '../../../../DesignSystem/Button'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { PointOfInterestHeader } from '../PointOfInterestHeader'
 
 import './PointOfInterestScreen.style.css'
-
-function formatCooldownRemaining(milliseconds: number): string {
-  const totalSeconds = Math.ceil(milliseconds / 1000)
-  const minutes = Math.floor(totalSeconds / 60)
-  const seconds = totalSeconds % 60
-
-  return [String(minutes).padStart(2, '0'), String(seconds).padStart(2, '0')].join(':')
-}
 
 type PointOfInterestScreenProps = {
   point: PointOfInterest

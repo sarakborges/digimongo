@@ -1,7 +1,6 @@
 import type { PlayerProfile } from '../../../Types'
-import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
-
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
+import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
 
 export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
   const normalizedName = profile.name.trim()

@@ -19,8 +19,7 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
   statistics
 }) => {
   const progress = getPlayerExperienceProgress(experience)
-  const format = (value: number) =>
-    new Intl.NumberFormat(getTextLocale()).format(value)
+  const numberFormatter = new Intl.NumberFormat(getTextLocale())
 
   return (
     <section className="player-profile-activity">
@@ -42,7 +41,7 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
         <span className="player-profile-activity-experience-value">
           {progress.level >= 50
             ? getTexts('GAME_PLAYER_PROFILE_MAX_LEVEL')
-            : `${format(progress.currentLevelXp)} / ${format(progress.nextLevelXp)} XP`}
+            : `${numberFormatter.format(progress.currentLevelXp)} / ${numberFormatter.format(progress.nextLevelXp)} XP`}
         </span>
       </div>
       <div className="player-profile-activity-heading">

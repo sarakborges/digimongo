@@ -1,9 +1,10 @@
 import { type FC, useEffect, useState } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import type { PointOfInterest } from '../../../../Types'
 import { FaXmark } from 'react-icons/fa6'
+
+import type { PointOfInterest } from '../../../../Types'
 import { getTexts } from '../../../../Helpers/Language'
+import { Button } from '../../../../DesignSystem/Button'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 
 import './DungeonScreen.style.css'
@@ -42,7 +43,9 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({
         />
       )}
       <header className="dungeon-screen-header">
-        <p className="dungeon-screen-eyebrow">{getTexts('GAME_DUNGEON_CATEGORY_LABEL')}</p>
+        <p className="dungeon-screen-eyebrow">
+          {getTexts('GAME_DUNGEON_CATEGORY_LABEL')}
+        </p>
         <h1 className="dungeon-screen-title">{point.name}</h1>
       </header>
       <Button

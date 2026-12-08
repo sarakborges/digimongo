@@ -13,17 +13,6 @@ const DIGIMON_ATTRIBUTES: DigimonAttribute[] = [
   'None'
 ]
 
-function isStringList(value: unknown): value is string[] {
-  return (
-    Array.isArray(value) &&
-    value.every((entry) => typeof entry === 'string' && entry.trim().length > 0)
-  )
-}
-
-function isCount(value: unknown): value is number {
-  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
-}
-
 export function isPlayerProfileStatistics(
   value: unknown
 ): value is PlayerProfileStatistics {
@@ -34,14 +23,25 @@ export function isPlayerProfileStatistics(
   const statistics = value as Partial<PlayerProfileStatistics>
 
   return (
-    isCount(statistics.totalDigimonsCaught) &&
-    isStringList(statistics.speciesCaught) &&
-    isStringList(statistics.fieldsCaught) &&
-    Array.isArray(statistics.attributesCaught) &&
-    statistics.attributesCaught.every((attribute) =>
-      DIGIMON_ATTRIBUTES.includes(attribute)
+    Number.isSafeInteger(statistics.totalDigimonsCaught) &&
+    Array.isArray(statistics.speciesCaught) &&
+    statistics.speciesCaught.every(
+      (speciesId) => typeof speciesId === 'string' && speciesId.trim().length > 0
     ) &&
-    isCount(statistics.digitamasHatched) &&
-    isCount(statistics.digitamasFound)
+    Array.isArray(statistics.fieldsCaught) &&
+    statistics.fieldsCaught.every(
+      (field) => typeof field === 'string' && field.trim().length > 0
+    ) &&
+    Array.isArray(statistics.attributesCaught) &&
+    statistics.attributesCaught.every(
+      (attribute) =>
+        typeof attribute === 'string' &&
+        DIGIMON_ATTRIBUTES.includes(attribute as DigimonAttribute)
+    ) &&
+    Number.isSafeInteger(statistics.digitamasHatched) &&
+    Number.isSafeInteger(statistics.digitamasFound) &&
+    (statistics.totalDigimonsCaught ?? -1) >= 0 &&
+    (statistics.digitamasHatched ?? -1) >= 0 &&
+    (statistics.digitamasFound ?? -1) >= 0
   )
 }

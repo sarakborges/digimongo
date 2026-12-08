@@ -6,8 +6,6 @@ import type {
   DigimonEncounter,
   DigimonSpecies
 } from '../../../Types'
-import { reverseGeocodeCity } from '../../Geo'
-import { getRandomIntegerBetween } from './getRandomIntegerBetween.helper'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import {
@@ -15,6 +13,8 @@ import {
   PLAYER_XP_PER_CAPTURE
 } from '../../../Constants/PlayerProgression.constants'
 import { DIGITAL_ENERGY_PER_CAPTURE } from '../../../Constants/Progression.constants'
+import { reverseGeocodeCity } from '../../Geo'
+import { getRandomIntegerBetween } from './getRandomIntegerBetween.helper'
 
 type AddDigimonResult = {
   digimon: CapturedDigimon
@@ -27,7 +27,9 @@ type UseGameCaptureFlowProps = {
     speciesId: string,
     digitalEnergy: number,
     noErrorsBonus?: number,
-    codeFragmentReward?: number
+    codeFragmentReward?: number,
+    fields?: string[],
+    attribute?: DigimonSpecies['attribute']
   ) => boolean
   removeEncounter: (encounterId: string) => void
   updateDigimonCity: (digimonId: string, city: string) => boolean
@@ -66,21 +68,21 @@ export function useGameCaptureFlow({
     (encounter: DigimonEncounter, noErrors: boolean) => {
       const result = addDigimon(encounter)
       const noErrorsBonus = noErrors ? PLAYER_XP_NO_ERRORS_BONUS : 0
-      const codeFragmentDrop =
-        DIGIMON_SPECIES[encounter.speciesId]?.codeFragmentDrop
+      const species = DIGIMON_SPECIES[encounter.speciesId]
+      const codeFragmentDrop = species?.codeFragmentDrop
       const codeFragments = codeFragmentDrop
-        ? getRandomIntegerBetween(
-            codeFragmentDrop.min,
-            codeFragmentDrop.max
-          )
+        ? getRandomIntegerBetween(codeFragmentDrop.min, codeFragmentDrop.max)
         : 0
       const rewardsGranted =
         result.persisted &&
+        species !== undefined &&
         addCaptureRewards(
           encounter.speciesId,
           DIGITAL_ENERGY_PER_CAPTURE,
           noErrorsBonus,
-          codeFragments
+          codeFragments,
+          species.fields,
+          species.attribute
         )
 
       setLastCaptureRewards(
@@ -100,9 +102,7 @@ export function useGameCaptureFlow({
 
       if (!encounter.city && result.persisted) {
         void reverseGeocodeCity(encounter).then((city) => {
-          if (city) {
-            updateDigimonCity(result.digimon.id, city)
-          }
+          if (city) updateDigimonCity(result.digimon.id, city)
         })
       }
     },
@@ -120,9 +120,7 @@ export function useGameCaptureFlow({
   }, [onClearEncounter, onTransition])
 
   const handleViewCapturedDigimon = useCallback(() => {
-    if (!lastCapturedDigimon) {
-      return
-    }
+    if (!lastCapturedDigimon) return
 
     onViewCapturedDigimon(lastCapturedDigimon.id)
     setLastCapturedDigimon(null)

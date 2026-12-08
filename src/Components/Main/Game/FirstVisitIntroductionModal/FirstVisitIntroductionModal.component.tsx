@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
 import { getTexts } from '../../../../Helpers/Language'
+import { Button } from '../../../../DesignSystem/Button'
 
 import './FirstVisitIntroductionModal.style.css'
 
@@ -26,7 +26,7 @@ export const FirstVisitIntroductionModal: FC<FirstVisitIntroductionModalProps> =
     <div className="first-visit-introduction-modal-content">
       <h2 id="first-visit-introduction-title">{title}</h2>
       <p id="first-visit-introduction-description">{description}</p>
-      <Button type="button" onClick={onContinue}>
+      <Button autoFocus type="button" onClick={onContinue}>
         {getTexts('GAME_INTRODUCTION_CONTINUE')}
       </Button>
     </div>

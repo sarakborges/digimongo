@@ -1,9 +1,9 @@
 import type { GameSceneController } from '../GameScene/GameScene.type'
+import { getGameCollectionLayerProps } from './getGameCollectionLayerProps.helper'
+import { getGameMenuLayerProps } from './getGameMenuLayerProps.helper'
 import { GameCollectionLayer } from '../GameCollectionLayer'
 import { GameMenuLayer } from '../GameMenuLayer'
 import { GameTransitionLayer } from '../GameTransitionLayer'
-import { getGameCollectionLayerProps } from './getGameCollectionLayerProps.helper'
-import { getGameMenuLayerProps } from './getGameMenuLayerProps.helper'
 
 import './GameSceneScreenLayers.style.css'
 

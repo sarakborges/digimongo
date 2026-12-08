@@ -1,7 +1,7 @@
 import { type FC, useEffect, useState } from 'react'
 
-import { getTexts } from '../../../../Helpers/Language'
 import type { PointOfInterest } from '../../../../Types'
+import { getTexts } from '../../../../Helpers/Language'
 
 import './PointOfInterestHeader.style.css'
 

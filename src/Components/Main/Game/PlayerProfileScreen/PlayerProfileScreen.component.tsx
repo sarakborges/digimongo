@@ -35,7 +35,10 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
     >
       <PlayerProfileTabs activeTab={activeTab} onChange={setActiveTab} />
       {activeTab === 'me' ? (
-        <div className="player-profile-screen-content game-screen-tab-panel" role="tabpanel">
+        <div
+          className="player-profile-screen-content game-screen-tab-panel"
+          role="tabpanel"
+        >
           <PlayerProfileIdentity name={name} />
           <PlayerProfileActivity
             experience={experience}
@@ -44,7 +47,10 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
           />
         </div>
       ) : (
-        <div className="player-profile-screen-friends game-screen-tab-panel" role="tabpanel">
+        <div
+          className="player-profile-screen-friends game-screen-tab-panel"
+          role="tabpanel"
+        >
           <p>{getTexts('GAME_PLAYER_PROFILE_FRIENDS_EMPTY')}</p>
         </div>
       )}

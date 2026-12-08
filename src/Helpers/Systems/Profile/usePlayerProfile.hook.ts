@@ -6,16 +6,15 @@ import type {
   DigimonTrainingCost,
   PlayerProfile
 } from '../../../Types'
-import { readPlayerProfile } from './readPlayerProfile.helper'
-import { writePlayerProfile } from './writePlayerProfile.helper'
-import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
-import { getUpdatedCaptureStatistics } from './getUpdatedCaptureStatistics.helper'
-
 import {
   PLAYER_XP_NO_ERRORS_BONUS,
   PLAYER_XP_PER_CAPTURE,
   PLAYER_XP_PER_POINT_OF_INTEREST
 } from '../../../Constants/PlayerProgression.constants'
+import { readPlayerProfile } from './readPlayerProfile.helper'
+import { writePlayerProfile } from './writePlayerProfile.helper'
+import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
+import { getUpdatedCaptureStatistics } from './getUpdatedCaptureStatistics.helper'
 
 export function usePlayerProfile() {
   const [profile, setProfile] = useState<PlayerProfile | null>(

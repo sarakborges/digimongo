@@ -24,43 +24,6 @@ type StoredPlayerProfile = Omit<
     >
   >
 
-function isCountRecord(value: unknown): value is Record<string, number> {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    return false
-  }
-
-  return Object.entries(value).every(
-    ([key, count]) =>
-      key.trim().length > 0 &&
-      typeof count === 'number' &&
-      Number.isSafeInteger(count) &&
-      count >= 0
-  )
-}
-
-function isTimestampRecord(value: unknown): value is Record<string, number> {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    return false
-  }
-
-  return Object.entries(value).every(
-    ([key, timestamp]) =>
-      key.trim().length > 0 &&
-      typeof timestamp === 'number' &&
-      Number.isSafeInteger(timestamp) &&
-      timestamp > 0
-  )
-}
-
-function hasValidIntroductionFlags(value: Record<string, unknown>) {
-  return (
-    (value.hasSeenPoiIntroduction === undefined ||
-      typeof value.hasSeenPoiIntroduction === 'boolean') &&
-    (value.hasSeenDungeonIntroduction === undefined ||
-      typeof value.hasSeenDungeonIntroduction === 'boolean')
-  )
-}
-
 export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   if (typeof value !== 'object' || value === null || !('name' in value)) {
     return false
@@ -72,40 +35,51 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
 
   const profile = value as Record<string, unknown>
   const counters = ['experience', 'digitalEnergy', 'codeFragments'] as const
+  const validCounters = counters.every(
+    (key) =>
+      profile[key] === undefined ||
+      (typeof profile[key] === 'number' &&
+        Number.isSafeInteger(profile[key]) &&
+        (profile[key] as number) >= 0)
+  )
+  const validSpeciesCodes =
+    profile.speciesCodes === undefined ||
+    (typeof profile.speciesCodes === 'object' &&
+      profile.speciesCodes !== null &&
+      !Array.isArray(profile.speciesCodes) &&
+      Object.entries(profile.speciesCodes).every(
+        ([key, count]) =>
+          key.trim().length > 0 &&
+          typeof count === 'number' &&
+          Number.isSafeInteger(count) &&
+          count >= 0
+      ))
+  const validCooldowns =
+    profile.pointOfInterestCooldowns === undefined ||
+    (typeof profile.pointOfInterestCooldowns === 'object' &&
+      profile.pointOfInterestCooldowns !== null &&
+      !Array.isArray(profile.pointOfInterestCooldowns) &&
+      Object.entries(profile.pointOfInterestCooldowns).every(
+        ([key, timestamp]) =>
+          key.trim().length > 0 &&
+          typeof timestamp === 'number' &&
+          Number.isSafeInteger(timestamp) &&
+          timestamp > 0
+      ))
+  const validStatistics =
+    profile.statistics === undefined ||
+    isPlayerProfileStatistics(profile.statistics)
+  const validIntroductionFlags =
+    (profile.hasSeenPoiIntroduction === undefined ||
+      typeof profile.hasSeenPoiIntroduction === 'boolean') &&
+    (profile.hasSeenDungeonIntroduction === undefined ||
+      typeof profile.hasSeenDungeonIntroduction === 'boolean')
 
-  if (
-    counters.some(
-      (key) =>
-        key in profile &&
-        profile[key] !== undefined &&
-        (typeof profile[key] !== 'number' ||
-          !Number.isSafeInteger(profile[key]) ||
-          (profile[key] as number) < 0)
-    )
-  ) {
-    return false
-  }
-
-  if (
-    profile.speciesCodes !== undefined &&
-    !isCountRecord(profile.speciesCodes)
-  ) {
-    return false
-  }
-
-  if (
-    profile.pointOfInterestCooldowns !== undefined &&
-    !isTimestampRecord(profile.pointOfInterestCooldowns)
-  ) {
-    return false
-  }
-
-  if (
-    profile.statistics !== undefined &&
-    !isPlayerProfileStatistics(profile.statistics)
-  ) {
-    return false
-  }
-
-  return hasValidIntroductionFlags(profile)
+  return (
+    validCounters &&
+    validSpeciesCodes &&
+    validCooldowns &&
+    validStatistics &&
+    validIntroductionFlags
+  )
 }
