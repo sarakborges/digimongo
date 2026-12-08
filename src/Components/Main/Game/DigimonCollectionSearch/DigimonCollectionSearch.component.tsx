@@ -1,7 +1,7 @@
-import { FaMagnifyingGlass, FaXmark } from 'react-icons/fa6'
-
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
+import { FaMagnifyingGlass, FaXmark } from 'react-icons/fa6'
+
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonCollectionSearch.style.css'
