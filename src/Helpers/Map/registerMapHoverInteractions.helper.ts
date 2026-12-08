@@ -1,13 +1,11 @@
 import type { MutableRefObject } from 'react'
 
-import type { Map as MapLibreMap } from 'maplibre-gl'
-
 import type { Coordinates, DigimonEncounter } from '../../Types'
-
-import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
-
 import { getDistanceInMeters } from '../Geo'
 import { getMarkerHit } from './getMarkerHit.helper'
+import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
 
 type RegisterMapHoverInteractionsOptions = {
   map: MapLibreMap
@@ -48,9 +46,10 @@ export function registerMapHoverInteractions({
       map.queryRenderedFeatures(event.point, {
         layers: ['dungeon-marker']
       }).length > 0
-    const playerMarkerHit = map.queryRenderedFeatures(event.point, {
-      layers: ['player-position-marker']
-    }).length > 0
+    const playerMarkerHit =
+      map.queryRenderedFeatures(event.point, {
+        layers: ['player-position-marker']
+      }).length > 0
 
     map.getCanvas().style.cursor =
       !playerMarkerHit &&
