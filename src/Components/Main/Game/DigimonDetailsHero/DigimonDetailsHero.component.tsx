@@ -39,7 +39,9 @@ export function DigimonDetailsHero({
       </p>
       <div
         className="digimon-details-screen-cp-arc"
-        style={{ '--level-progress': levelProgress + '%' } as CSSProperties}
+        style={
+          { '--level-progress': levelProgress + '%' } as CSSProperties
+        }
         aria-hidden="true"
       />
       <div className="digimon-details-screen-visual">
