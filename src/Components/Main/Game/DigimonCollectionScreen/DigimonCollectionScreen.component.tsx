@@ -191,6 +191,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
     <section
       className={[
         'digimon-collection-screen',
+        'game-screen-surface',
         hidden ? 'digimon-collection-screen-hidden' : ''
       ]
         .filter(Boolean)
