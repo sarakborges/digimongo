@@ -1,13 +1,12 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { DigimonArtwork } from '../DigimonArtwork'
-import { MainMenuScreenOption } from '../MainMenuScreenOption'
 import { FaBookOpen, FaFlask, FaXmark } from 'react-icons/fa6'
 
 import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
-
+import { Button } from '../../../../DesignSystem/Button'
 import { getTexts } from '../../../../Helpers/Language'
+import { DigimonArtwork } from '../DigimonArtwork'
+import { MainMenuScreenOption } from '../MainMenuScreenOption'
 
 import './MainMenuScreen.style.css'
 

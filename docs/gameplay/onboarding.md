@@ -260,13 +260,13 @@ A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorr
 - Conteúdo narrativo definitivo para o diálogo.
 
 
-## 10. Primeira abertura de POIs e dungeons
+## 11. Páginas visitadas e introduções de primeira visita
 
-A primeira abertura de um POI e a primeira abertura de uma dungeon apresentam introduções independentes. Cada introdução é exibida somente uma vez por perfil local, antes de liberar a interação com a tela correspondente.
+O perfil mantém `seenPages`, uma lista de identificadores de páginas já visitadas. Na primeira visita a uma página com introdução, o jogo exibe o modal explicativo. Ao selecionar **CONTINUE**, o identificador é adicionado à lista. Visitas posteriores não exibem novamente o modal.
 
 - POI: explica provisoriamente que pontos de interesse são locais do Mundo Digital onde o jogador pode coletar recompensas e descobrir atividades.
 - Dungeon: explica provisoriamente que dungeons são locais especiais com desafios e oportunidades de exploração; funcionalidades adicionais serão implementadas posteriormente.
 - Cada modal apresenta título, descrição e a ação **CONTINUE**. Não utiliza ícones.
-- Fechar/continuar a introdução salva a flag correspondente no perfil. As flags são independentes: ver a introdução de POI não marca a introdução de dungeon como vista.
-
-O perfil mantém `hasSeenPoiIntroduction` e `hasSeenDungeonIntroduction`, ambas inicialmente `false`. Perfis existentes sem essas propriedades recebem os valores padrão durante a leitura, sem perder os demais dados.
+- Os identificadores atuais são `poi`, `dungeon`, `research` e `quests`.
+- Cada página mantém seu próprio estado de visita; ver uma página não marca as demais como vistas.
+- Perfis antigos são migrados: `hasSeenPoiIntroduction` e `hasSeenDungeonIntroduction` são convertidos para `poi` e `dungeon` em `seenPages`, sem perder os demais dados.

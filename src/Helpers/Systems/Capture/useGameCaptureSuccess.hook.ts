@@ -40,6 +40,8 @@ type UseGameCaptureSuccessProps = {
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   digitalEnergy: 0,
   speciesCode: 0,
+  codeFragments: 0,
+  patternDiscovered: false,
   experience: 0,
   noErrorsBonus: 0
 }

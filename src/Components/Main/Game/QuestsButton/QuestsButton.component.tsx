@@ -1,7 +1,23 @@
 import type { FC } from 'react'
 import { FaExclamation } from 'react-icons/fa6'
+
 import { Button } from '../../../../DesignSystem/Button'
 import { getTexts } from '../../../../Helpers/Language'
+
 import './QuestsButton.style.css'
-type QuestsButtonProps = { onClick: () => void }
-export const QuestsButton: FC<QuestsButtonProps> = ({ onClick }) => <Button type="button" className="game-control-button quests-button" aria-label={getTexts('GAME_OPEN_QUESTS')} title={getTexts('GAME_OPEN_QUESTS')} onClick={onClick}><FaExclamation aria-hidden="true" /></Button>
+
+type QuestsButtonProps = {
+  onClick: () => void
+}
+
+export const QuestsButton: FC<QuestsButtonProps> = ({ onClick }) => (
+  <Button
+    type="button"
+    className="game-control-button quests-button"
+    aria-label={getTexts('GAME_OPEN_QUESTS')}
+    title={getTexts('GAME_OPEN_QUESTS')}
+    onClick={onClick}
+  >
+    <FaExclamation aria-hidden="true" />
+  </Button>
+)
