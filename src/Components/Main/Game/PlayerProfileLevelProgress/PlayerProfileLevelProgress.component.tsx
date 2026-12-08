@@ -7,7 +7,9 @@ type PlayerProfileLevelProgressProps = {
   experience: number
 }
 
-export function PlayerProfileLevelProgress({ experience }: PlayerProfileLevelProgressProps) {
+export function PlayerProfileLevelProgress({
+  experience
+}: PlayerProfileLevelProgressProps) {
   const progress = getPlayerExperienceProgress(experience)
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
 
