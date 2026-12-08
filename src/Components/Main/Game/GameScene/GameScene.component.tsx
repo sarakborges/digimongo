@@ -1,17 +1,9 @@
 import { Onboarding } from '../../Onboarding'
-import { GameCaptureLayer } from '../GameCaptureLayer'
-import { GameCollectionLayer } from '../GameCollectionLayer'
-import { GameMenuLayer } from '../GameMenuLayer'
-import { GamePointLayer } from '../GamePointLayer'
-import { GameTransitionLayer } from '../GameTransitionLayer'
-import { GameWorldOverlay } from '../GameWorldOverlay'
-
-import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
-
 import { getTexts } from '../../../../Helpers/Language'
 import type { useGameController } from '../../../../Helpers/Systems/Game'
+import { GameSceneScreenLayers } from '../GameSceneScreenLayers'
+import { GameSceneWorldLayers } from '../GameSceneWorldLayers'
 
-import './GameScene.style.css'
 import './GameScene.style.css'
 
 type GameSceneProps = {
@@ -20,65 +12,8 @@ type GameSceneProps = {
 }
 
 export function GameScene({ controller, gameStageScale }: GameSceneProps) {
-  const {
-    loadingFinished,
-    handleLoadingFinished,
-    profile,
-    saveProfile,
-    collection,
-    digitamas,
-    selectedDigimon,
-    previousDigimon,
-    nextDigimon,
-    selectedIndex,
-    visibleCount,
-    handleVisibleIdsChange,
-    handleOpenFromCollection,
-    handleRename,
-    handleTrain,
-    handleNavigate,
-    handleDecompose,
-    saveDigimonCollectionSort,
-    gameToasts,
-    dismissGameToast,
-    levelUpLevel,
-    dismissLevelUp,
-    selectedEncounter,
-    selectedPointOfInterest,
-    selectedDungeon,
-    handleClosePointOfInterest,
-    handleCloseDungeon,
-    handleCollectPointOfInterestReward,
-    mapContainerRef,
-    mapReady,
-    pointsOfInterestReady,
-    position,
-    error,
-    retryLocation,
-    handleJoystickInput,
-    lastCaptureRewards,
-    captureFlashVisible,
-    handleCaptureSuccess,
-    handleCaptureFlee,
-    handleCaptureExit,
-    handleViewCapturedDigimon,
-    handleSuccessReturn,
-    handleCaptureFlashEnd,
-    selectedSpecies,
-    capturedSpecies,
-    isMapActive,
-    activeGameScreen,
-    screenTransitionKey,
-    completeTransition,
-    handleOpenMenu,
-    handleOpenProfile,
-    handleOpenCollection,
-    handleOpenEncyclopedia,
-    handleBackToMenu,
-    handleCloseMenu,
-    handleCloseProfile,
-    returnFromDetails
-  } = controller
+  const { profile, position, mapContainerRef, isMapActive, saveProfile } =
+    controller
 
   return (
     <main className="game">
@@ -101,79 +36,12 @@ export function GameScene({ controller, gameStageScale }: GameSceneProps) {
             <Onboarding onProfileCreated={saveProfile} />
           ) : (
             <>
-              <GameWorldOverlay
-                isMapActive={isMapActive}
-                loadingFinished={loadingFinished}
-                error={error}
-                locationReady={position !== null}
-                mapReady={mapReady}
-                pointsOfInterestReady={pointsOfInterestReady}
-                profileName={profile.name}
-                experience={profile.experience}
-                toasts={gameToasts}
-                onJoystickInput={handleJoystickInput}
-                onRetryLocation={retryLocation}
-                onLoadingFinished={handleLoadingFinished}
-                onDismissToast={dismissGameToast}
-                onOpenMenu={handleOpenMenu}
-                onOpenProfile={handleOpenProfile}
-              />
-
-              <GamePointLayer
-                pointOfInterest={selectedPointOfInterest}
-                dungeon={selectedDungeon}
-                onCollectReward={handleCollectPointOfInterestReward}
-                onClosePointOfInterest={handleClosePointOfInterest}
-                onCloseDungeon={handleCloseDungeon}
-              />
-
-              <GameCaptureLayer
-                encounter={selectedEncounter}
-...[truncated]
-              <GameMenuLayer
-                screen={
-                  activeGameScreen === 'menu' ||
-                  activeGameScreen === 'profile' ||
-                  activeGameScreen === 'encyclopedia'
-                    ? activeGameScreen
-                    : null
-                }
-                speciesById={DIGIMON_SPECIES}
-                playerName={profile.name}
-                experience={profile.experience}
-                digitalEnergy={profile.digitalEnergy}
-                digimonCount={collection.length}
-                onCloseMenu={handleCloseMenu}
-                onOpenDigimons={handleOpenCollection}
-                onOpenEncyclopedia={handleOpenEncyclopedia}
-                onCloseProfile={handleCloseProfile}
-                onBackToMenu={handleBackToMenu}
-              />
-
-              <GameCollectionLayer
-                screen={
-                  activeGameScreen === 'collection' ||
-                  activeGameScreen === 'details'
-                    ? activeGameScreen
-                    : null
-                }
-                collection={collection}
-                digitamas={digitamas}
-                speciesById={DIGIMON_SPECIES}
-                sortPreferences={profile.digimonCollectionSort}
-                selectedDigimon={selectedDigimon}
-                previousDigimon={previousDigimon}
-                nextDigimon={nextDigimon}
-                digitalEnergy={profile.digitalEnergy}
-                speciesCodes={profile.speciesCodes}
-                selectedIndex={selectedIndex}
-                visibleCount={visibleCount}
-                onBack={handleBackToMenu}
-                onSelect={handleOpenFromCollection}
-                onVisibleIdsChange={handleVisibleIdsChange}
-                onSortPreferencesChange={saveDigimonCollectionSort}
-                onTrain={handleTrain}
-                onRename={handleRename}
-                onBackFromDetails={returnFromDetails}
-                onDecompose={handleDecompose}
-               ...[truncated]
+              <GameSceneWorldLayers controller={controller} />
+              <GameSceneScreenLayers controller={controller} />
+            </>
+          )}
+        </div>
+      </div>
+    </main>
+  )
+}
