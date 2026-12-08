@@ -1,5 +1,8 @@
 import { DIAGONAL_COMPONENT, MIXED_DIRECTIONS } from './captureMotion.constants'
-import type { CaptureMotionPattern, CaptureMotionState } from './captureMotion.type'
+import type {
+  CaptureMotionPattern,
+  CaptureMotionState
+} from './captureMotion.type'
 import { setRandomCaptureMotionDirection } from './setRandomCaptureMotionDirection.helper'
 
 export function setInitialCaptureMotionDirection(
@@ -20,7 +23,8 @@ export function setInitialCaptureMotionDirection(
       motion.velocityY = -DIAGONAL_COMPONENT
       break
     case 'mixed': {
-      const direction = MIXED_DIRECTIONS[Math.floor(Math.random() * MIXED_DIRECTIONS.length)]
+      const direction =
+        MIXED_DIRECTIONS[Math.floor(Math.random() * MIXED_DIRECTIONS.length)]
       motion.velocityX = direction.x
       motion.velocityY = direction.y
       break
