@@ -1,9 +1,12 @@
-import { useState, type FC } from 'react'
+import type { FC } from 'react'
 
 import type { DigimonDetailsScreenProps } from '../../../../Types'
 import { getDigimonDisplayName } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
-import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
+import {
+  useDigimonDetailsCarousel,
+  useDigimonDetailsScreenDialogs
+} from '../../../../Helpers/Systems/DigimonDetails'
 import { DigimonDetailsCarousel } from '../DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '../DigimonDetailsScreenActions'
 import { DigimonDetailsScreenDialogs } from '../DigimonDetailsScreenDialogs'
@@ -27,9 +30,11 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   canNavigateNext,
   onRename
 }) => {
-  const [nicknameOpen, setNicknameOpen] = useState(false)
-  const [decomposeOpen, setDecomposeOpen] = useState(false)
-  const [nickname, setNickname] = useState(digimon.nickname ?? '')
+  const dialogs = useDigimonDetailsScreenDialogs({
+    digimon,
+    onRename,
+    onDecompose
+  })
   const displayName = getDigimonDisplayName(digimon, species)
   const carousel = useDigimonDetailsCarousel({
     canNavigatePrevious,
@@ -37,18 +42,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     onNavigate
   })
 
-  const handleOpenNickname = () => {
-    setNickname(digimon.nickname ?? '')
-    setNicknameOpen(true)
-  }
-  const handleSaveNickname = () => {
-    onRename(digimon.id, nickname)
-    setNicknameOpen(false)
-  }
-  const handleConfirmDecompose = () => {
-    setDecomposeOpen(false)
-    onDecompose()
-  }
+
 
   return (
     <section
@@ -73,27 +67,24 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         pageStyle={carousel.pageStyle}
         interactionClass={carousel.interactionClass}
         onTrain={onTrain}
-        onRequestRename={handleOpenNickname}
+        onRequestRename={dialogs.openNickname}
         onTransitionEnd={carousel.handleTransitionEnd}
       />
       <DigimonDetailsScreenActions
         displayName={displayName}
         onBack={onBack}
-        onDecompose={() => setDecomposeOpen(true)}
+        onDecompose={dialogs.openDecompose}
       />
       <DigimonDetailsScreenDialogs
         displayName={displayName}
-        nicknameOpen={nicknameOpen}
-        decomposeOpen={decomposeOpen}
-        nickname={nickname}
-        onNicknameChange={setNickname}
-        onNicknameCancel={() => {
-          setNickname(digimon.nickname ?? '')
-          setNicknameOpen(false)
-        }}
-        onNicknameSave={handleSaveNickname}
-        onDecomposeCancel={() => setDecomposeOpen(false)}
-        onDecomposeConfirm={handleConfirmDecompose}
+        nicknameOpen={dialogs.nicknameOpen}
+        decomposeOpen={dialogs.decomposeOpen}
+        nickname={dialogs.nickname}
+        onNicknameChange={dialogs.setNickname}
+        onNicknameCancel={dialogs.cancelNickname}
+        onNicknameSave={dialogs.saveNickname}
+        onDecomposeCancel={dialogs.cancelDecompose}
+        onDecomposeConfirm={dialogs.confirmDecompose}
       />
     </section>
   )
