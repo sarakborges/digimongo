@@ -1,0 +1,43 @@
+.digimon-collection-screen-sort {
+  position: absolute;
+  z-index: 1100;
+  inset: 0;
+  pointer-events: none;
+}
+
+.button.digimon-collection-screen-sort-trigger {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  pointer-events: auto;
+}
+
+.digimon-collection-screen-sort-trigger-direction {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 100%;
+  color: var(--palette-white);
+  background: var(--palette-navy);
+  text-shadow: none;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.digimon-collection-screen-sort-menu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 44px 22px 80px;
+  overflow: auto;
+  pointer-events: auto;
+  animation: digimon-collection-sort-enter 240ms ease-out both;
+}
