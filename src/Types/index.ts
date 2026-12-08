@@ -23,7 +23,10 @@ export type {
 } from './DigimonCollectionSort.type'
 export type { Coordinates } from './Coordinates.type'
 export type { PlayerProfile } from './PlayerProfile.type'
-export type { PointOfInterest } from './PointOfInterest.type'
+export type {
+  PointOfInterest,
+  PointOfInterestImageAttribution
+} from './PointOfInterest.type'
 export type { DigimonTrainingCost } from './DigimonTraining.type'
 export type { TestToken } from './TestToken.type'
 export type {
@@ -40,18 +43,4 @@ export type { SpawnModifier } from './SpawnModifier.type'
 export type { SpawnPoint } from './SpawnPoint.type'
 export type { SpawnPool } from './SpawnPool.type'
 export type { SpawnPoolEntry } from './SpawnPoolEntry.type'
-export type { SpawnProfile } from './SpawnProfile.type'
-export type { SpawnSource } from './SpawnSource.type'
-export type { SpawnCycleWindow } from './SpawnCycleWindow.type'
-export type {
-  SpawnAreaFeatureCollection,
-  SpawnAreaGeometry,
-  SpawnDataManifest,
-  SpawnDataset,
-  SpawnPlayerEncounter,
-  SpawnPlayerState,
-  SpawnPointFeatureCollection,
-  SpawnPosition
-} from './SpawnDataset.type'
-
-export type { PlayerDigitama } from './Digitama.type'
+expo¶»§q«^

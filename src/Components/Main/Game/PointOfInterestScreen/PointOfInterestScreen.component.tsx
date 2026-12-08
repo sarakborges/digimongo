@@ -1,6 +1,9 @@
 import { type FC, useEffect, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import {
+  PointOfInterestImageAttribution
+} from '../PointOfInterestImageAttribution'
 import type { PointOfInterest } from '../../../../Types'
 import { FaXmark } from 'react-icons/fa6'
 
@@ -50,64 +53,4 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
     setImageFailed(false)
   }, [point.id, point.imageUrl])
 
-  const isAvailable = point.available && !isCoolingDown
-  const remainingTime = formatCooldownRemaining(cooldownRemainingMs)
-  const handleCollectReward = () => {
-    setNow(Date.now())
-    onCollectReward()
-  }
-
-  return (
-    <section
-      className="point-of-interest-screen game-screen-surface"
-      aria-label={getTexts('GAME_POI_SCREEN_LABEL', {
-        '{{NAME}}': point.name
-      })}
-    >
-      {point.imageUrl && !imageFailed && (
-        <img
-          className="point-of-interest-screen-image"
-          src={point.imageUrl}
-          alt={point.name}
-          loading="lazy"
-          onError={() => setImageFailed(true)}
-        />
-      )}
-
-      <header className="point-of-interest-screen-header">
-        <p className="point-of-interest-screen-eyebrow">
-          {getTexts('GAME_POI_CATEGORY_LABEL')}
-        </p>
-        <h1 className="point-of-interest-screen-title">{point.name}</h1>
-      </header>
-
-
-      <div className="point-of-interest-screen-reward">
-        <Button
-          type="button"
-          className="point-of-interest-screen-collect-button"
-          disabled={!isAvailable}
-          onClick={handleCollectReward}
-        >
-          {isAvailable
-            ? getTexts('GAME_POI_COLLECT_REWARD')
-            : cooldownRemainingMs > 0
-              ? getTexts('GAME_POI_COOLDOWN_REMAINING', {
-                  '{{TIME}}': remainingTime
-                })
-              : getTexts('GAME_POI_STATUS_UNAVAILABLE')}
-        </Button>
-      </div>
-
-      <Button
-        type="button"
-        className="game-control-button game-back-button"
-        aria-label={getTexts('GAME_POI_BACK_LABEL')}
-        title={getTexts('GAME_POI_BACK_LABEL')}
-        onClick={onClose}
-      >
-        <FaXmark aria-hidden="true" />
-      </Button>
-    </section>
-  )
-}
+  const isAvailable = point.available¶»§q«^

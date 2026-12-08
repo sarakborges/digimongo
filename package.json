@@ -12,7 +12,8 @@
     "import:pois": "node scripts/import-pois.mjs",
     "import:pois:list": "node scripts/import-pois.mjs --list-regions",
     "import:spawns": "node scripts/import-spawns.mjs",
-    "generate:dungeons": "node scripts/generate-dungeons.mjs"
+    "generate:dungeons": "node scripts/generate-dungeons.mjs",
+    "enrich:poi-images": "node scripts/enrich-poi-images.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
