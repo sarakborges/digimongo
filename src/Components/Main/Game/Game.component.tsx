@@ -84,8 +84,6 @@ export function Game() {
   const [activeGameScreen, setActiveGameScreen] = useState<GameScreen>('map')
   const [screenTransitionKey, setScreenTransitionKey] = useState(0)
   const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
-  const [pointOfInterestCooldownRefresh, setPointOfInterestCooldownRefresh] =
-    useState(0)
 
   useEffect(() => {
     const updateGameStageScale = () => {
