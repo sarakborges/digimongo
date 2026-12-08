@@ -1,6 +1,7 @@
 import type { RefObject } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+
 import { getTexts } from '../../../../Helpers/Language'
 
 import './CaptureScreenFailureResult.style.css'
