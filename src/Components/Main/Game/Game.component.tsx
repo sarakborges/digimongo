@@ -4,7 +4,6 @@ import type {
   CapturedDigimon,
   CaptureRewards,
   DigimonEncounter,
-  GameToast,
   PointOfInterest
 } from '../../../Types'
 
@@ -22,7 +21,6 @@ import {
 import { getDigimonTrainingCost } from '../../../Helpers/Digimon'
 import { reverseGeocodeCity } from '../../../Helpers/Geo'
 import { getTexts } from '../../../Helpers/Language'
-import { getPlayerExperienceProgress } from '../../../Helpers/Progression/getPlayerExperienceProgress.helper'
 import { usePlayerCollection } from '../../../Helpers/Systems/Collection'
 import {
   useGameMap,
@@ -35,6 +33,7 @@ import {
 } from '../../../Helpers/Systems/Player'
 import { usePlayerProfile } from '../../../Helpers/Systems/Profile'
 import { usePlayerDigitamas } from '../../../Helpers/Systems/Digitamas'
+import { useGameNotifications } from '../../../Helpers/Systems/Notifications'
 import { useSpawnTokens } from '../../../Helpers/Systems/Spawns'
 
 import { Onboarding } from '../Onboarding'
@@ -68,15 +67,6 @@ type GameScreen =
 export function Game() {
   const tokensRef = useRef<DigimonEncounter[]>([])
   const joystickInputRef = useRef({ x: 0, y: 0 })
-  const previousPlayerLevelRef = useRef<number | null>(null)
-  const previousPlayerRewardsRef = useRef<{
-    experience: number
-    digitalEnergy: number
-    speciesCodes: Record<string, number>
-  } | null>(null)
-  const previousDigitamaIdsRef = useRef<Set<string> | null>(null)
-  const gameToastIdRef = useRef(0)
-
   const [loadingFinished, setLoadingFinished] = useState(false)
   const [gameStageScale, setGameStageScale] = useState(() =>
     Math.min(window.innerWidth / 360, window.innerHeight / 640)
@@ -105,8 +95,6 @@ export function Game() {
   const [activeGameScreen, setActiveGameScreen] = useState<GameScreen>('map')
   const [screenTransitionKey, setScreenTransitionKey] = useState(0)
   const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
-  const [levelUpLevel, setLevelUpLevel] = useState<number | null>(null)
-  const [gameToasts, setGameToasts] = useState<GameToast[]>([])
   const [pointOfInterestCooldownRefresh, setPointOfInterestCooldownRefresh] =
     useState(0)
 
@@ -136,21 +124,6 @@ export function Game() {
     spendTrainingResources
   } = usePlayerProfile()
 
-  useEffect(() => {
-    if (!profile) {
-      previousPlayerLevelRef.current = null
-      return
-    }
-
-    const currentLevel = getPlayerExperienceProgress(profile.experience).level
-    const previousLevel = previousPlayerLevelRef.current
-
-    if (previousLevel !== null && currentLevel > previousLevel) {
-      setLevelUpLevel(currentLevel)
-    }
-
-    previousPlayerLevelRef.current = currentLevel
-  }, [profile?.experience])
   const {
     collection,
     addDigimon,
@@ -160,97 +133,12 @@ export function Game() {
     updateDigimonCity
   } = usePlayerCollection()
   const { digitamas } = usePlayerDigitamas()
-
-  const enqueueGameToast = useCallback((message: string) => {
-    gameToastIdRef.current += 1
-    const id = gameToastIdRef.current
-
-    setGameToasts((currentToasts) => [
-      ...currentToasts,
-      { id, message: message.toUpperCase() }
-    ])
-  }, [])
-
-  const dismissGameToast = useCallback((toastId: number) => {
-    setGameToasts((currentToasts) =>
-      currentToasts.filter(({ id }) => id !== toastId)
-    )
-  }, [])
-
-  useEffect(() => {
-    if (!profile) {
-      previousPlayerRewardsRef.current = null
-      return
-    }
-
-    const previousRewards = previousPlayerRewardsRef.current
-
-    if (previousRewards) {
-      const experienceGained =
-        profile.experience - previousRewards.experience
-      const digitalEnergyGained =
-        profile.digitalEnergy - previousRewards.digitalEnergy
-
-      if (experienceGained > 0) {
-        enqueueGameToast(`+${experienceGained} EXP`)
-      }
-
-      if (digitalEnergyGained > 0) {
-        enqueueGameToast(
-          `+${digitalEnergyGained} ${getTexts('DIGITAL_ENERGY_LABEL')}`
-        )
-      }
-
-      Object.entries(profile.speciesCodes).forEach(([speciesId, amount]) => {
-        const gained = amount - (previousRewards.speciesCodes[speciesId] ?? 0)
-
-        if (gained <= 0) {
-          return
-        }
-
-        const speciesName = DIGIMON_SPECIES[speciesId]?.name ?? speciesId
-        const codeName = getTexts('DIGIMON_SPECIES_CODE_LABEL', {
-          '{{NAME}}': speciesName
-        })
-
-        enqueueGameToast(`+${gained} ${codeName}`)
-      })
-    }
-
-    previousPlayerRewardsRef.current = {
-      experience: profile.experience,
-      digitalEnergy: profile.digitalEnergy,
-      speciesCodes: { ...profile.speciesCodes }
-    }
-  }, [profile, enqueueGameToast])
-
-  useEffect(() => {
-    if (!profile) {
-      previousDigitamaIdsRef.current = null
-      return
-    }
-
-    const previousDigitamaIds = previousDigitamaIdsRef.current
-    const currentDigitamaIds = new Set(digitamas.map(({ id }) => id))
-
-    if (previousDigitamaIds) {
-      const digitamasGained = digitamas.filter(
-        ({ id }) => !previousDigitamaIds.has(id)
-      ).length
-
-      if (digitamasGained > 0) {
-        const digitamaLabel = getTexts(
-          digitamasGained === 1
-            ? 'GAME_COLLECTION_DIGITAMA_ENTRY_TITLE'
-            : 'GAME_COLLECTION_DIGITAMAS_TITLE'
-        )
-
-        enqueueGameToast(`+${digitamasGained} ${digitamaLabel}`)
-      }
-    }
-
-    previousDigitamaIdsRef.current = currentDigitamaIds
-  }, [digitamas, profile, enqueueGameToast])
+  const {
+    gameToasts,
+    dismissGameToast,
+    levelUpLevel,
+    dismissLevelUp
+  } = useGameNotifications({ profile, digitamas })
 
   const handleVisibleCollectionIdsChange = useCallback((ids: string[]) => {
     setVisibleCollectionIds((currentIds) =>
@@ -851,7 +739,7 @@ export function Game() {
               {levelUpLevel !== null && (
                 <LevelUpModal
                   level={levelUpLevel}
-                  onClose={() => setLevelUpLevel(null)}
+                  onClose={dismissLevelUp}
                 />
               )}
             </>
