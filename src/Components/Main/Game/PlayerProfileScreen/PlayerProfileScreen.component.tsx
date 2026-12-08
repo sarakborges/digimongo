@@ -110,8 +110,8 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
           <section className="player-profile-screen-activity">
             <div className="player-profile-screen-level">
               <div className="player-profile-screen-level-heading">
-                <strong>{progress.level}</strong>
                 <span>{getTexts('GAME_PLAYER_PROFILE_LEVEL_LABEL')}</span>
+                <strong>{progress.level}</strong>
               </div>
               <div
                 className="player-profile-screen-experience"

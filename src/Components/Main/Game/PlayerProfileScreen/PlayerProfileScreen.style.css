@@ -186,6 +186,7 @@
 
 .player-profile-screen-experience {
   width: 360px;
+  padding: 0 18px;
   height: 6px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--palette-blue) 30%, transparent);
@@ -208,6 +209,7 @@
 }
 
 .player-profile-screen-experience-value {
+  padding: 0 18px;
   color: color-mix(in srgb, var(--palette-white) 66%, transparent);
   font-size: 9px;
   font-weight: 750;
