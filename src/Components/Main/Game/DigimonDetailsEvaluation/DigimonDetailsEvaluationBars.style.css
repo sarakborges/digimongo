@@ -1,0 +1,61 @@
+.digimon-details-screen-iv-list {
+  display: grid;
+  gap: 13px;
+}
+
+.digimon-details-screen-iv {
+  display: grid;
+  gap: 6px;
+}
+
+.digimon-details-screen-iv-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.digimon-details-screen-iv-heading > span {
+  color: var(--palette-white);
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.digimon-details-screen-iv-heading strong {
+  color: var(--palette-white);
+  font-size: 13px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.digimon-details-screen-iv-heading small {
+  color: color-mix(in srgb, var(--palette-white) 70%, transparent);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.digimon-details-screen-iv-track {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
+  box-shadow:
+    0 2px 8px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 2px 5px color-mix(in srgb, var(--palette-navy) 35%, transparent);
+}
+
+.digimon-details-screen-iv-track span {
+  position: absolute;
+  top: 0;
+  right: auto;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: var(--iv-progress);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--palette-blue);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--palette-blue) 34%, transparent);
+}
