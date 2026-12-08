@@ -1,13 +1,15 @@
-import { type FC, useState } from 'react'
+import { useState, type FC } from 'react'
+import { FaXmark } from 'react-icons/fa6'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { getTexts } from '../../../../Helpers/Language'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileFriends } from '../PlayerProfileFriends'
 import { PlayerProfileHeader } from '../PlayerProfileHeader'
-import { type PlayerProfileTab, PlayerProfileTabs } from '../PlayerProfileTabs'
-import { FaXmark } from 'react-icons/fa6'
-
-import { getTexts } from '../../../../Helpers/Language'
+import {
+  type PlayerProfileTab,
+  PlayerProfileTabs
+} from '../PlayerProfileTabs'
 
 import './PlayerProfileScreen.style.css'
 
