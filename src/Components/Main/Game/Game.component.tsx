@@ -1,31 +1,19 @@
 import { useCallback, useEffect, useState } from 'react'
 
-import type {
-  CapturedDigimon,
-  CaptureRewards,
-  DigimonEncounter,
-  PointOfInterest
-} from '../../../Types'
+import type { CapturedDigimon, PointOfInterest } from '../../../Types'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
-import {
-  DIGIMON_TRAINING_LEVEL_STEP,
-  DIGITAL_ENERGY_PER_CAPTURE
-} from '../../../Constants/Progression.constants'
-import {
-  PLAYER_XP_NO_ERRORS_BONUS,
-  PLAYER_XP_PER_CAPTURE
-} from '../../../Constants/PlayerProgression.constants'
-
+import { DIGIMON_TRAINING_LEVEL_STEP } from '../../../Constants/Progression.constants'
 import { getDigimonTrainingCost } from '../../../Helpers/Digimon'
-import { reverseGeocodeCity } from '../../../Helpers/Geo'
 import { getTexts } from '../../../Helpers/Language'
 import { usePlayerCollection } from '../../../Helpers/Systems/Collection'
 import { usePlayerProfile } from '../../../Helpers/Systems/Profile'
 import { usePlayerDigitamas } from '../../../Helpers/Systems/Digitamas'
 import { useGameNotifications } from '../../../Helpers/Systems/Notifications'
 import { useGameWorld } from '../../../Helpers/Systems/World'
+import { useGameCaptureFlow } from '../../../Helpers/Systems/Capture'
+import { useGameNavigation } from '../../../Helpers/Systems/Navigation'
 
 import { Onboarding } from '../Onboarding'
 import { CaptureScreen } from './CaptureScreen'
@@ -47,43 +35,30 @@ import { PointOfInterestScreen } from './PointOfInterestScreen'
 
 import './Game.style.css'
 
-type GameScreen =
-  | 'map'
-  | 'menu'
-  | 'collection'
-  | 'details'
-  | 'profile'
-  | 'encyclopedia'
-
 export function Game() {
   const [loadingFinished, setLoadingFinished] = useState(false)
   const [gameStageScale, setGameStageScale] = useState(() =>
     Math.min(window.innerWidth / 360, window.innerHeight / 640)
   )
-  const [selectedEncounter, setSelectedEncounter] =
-    useState<DigimonEncounter | null>(null)
   const [selectedPointOfInterest, setSelectedPointOfInterest] =
     useState<PointOfInterest | null>(null)
   const [selectedDungeon, setSelectedDungeon] =
     useState<PointOfInterest | null>(null)
-  const [lastCapturedDigimon, setLastCapturedDigimon] =
-    useState<CapturedDigimon | null>(null)
-  const [lastCaptureRewards, setLastCaptureRewards] = useState<CaptureRewards>({
-    digitalEnergy: 0,
-    speciesCode: 0,
-    experience: 0,
-    noErrorsBonus: 0
-  })
   const [selectedCapturedDigimonId, setSelectedCapturedDigimonId] = useState<
     string | null
   >(null)
-  const [detailsReturnDestination, setDetailsReturnDestination] = useState<
-    'map' | 'collection'
-  >('collection')
   const [visibleCollectionIds, setVisibleCollectionIds] = useState<string[]>([])
-  const [activeGameScreen, setActiveGameScreen] = useState<GameScreen>('map')
-  const [screenTransitionKey, setScreenTransitionKey] = useState(0)
-  const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
+
+  const {
+    activeGameScreen,
+    screenTransitionKey,
+    detailsReturnDestination,
+    triggerTransition,
+    transitionTo,
+    openDetails,
+    returnFromDetails,
+    completeTransition
+  } = useGameNavigation()
 
   useEffect(() => {
     const updateGameStageScale = () => {
@@ -135,11 +110,6 @@ export function Game() {
         : ids
     )
   }, [])
-  const handleEncounterSelect = useCallback((encounter: DigimonEncounter) => {
-    setSelectedEncounter(encounter)
-    setScreenTransitionKey((current) => current + 1)
-  }, [])
-
   const handlePointOfInterestSelect = useCallback(
     (point: PointOfInterest) => {
       const cooldownUntil =
@@ -149,25 +119,25 @@ export function Game() {
         ...point,
         ...(cooldownUntil ? { cooldownUntil } : {})
       })
-      setScreenTransitionKey((current) => current + 1)
+      triggerTransition()
     },
-    [profile?.pointOfInterestCooldowns]
+    [profile?.pointOfInterestCooldowns, triggerTransition]
   )
 
   const handleClosePointOfInterest = useCallback(() => {
     setSelectedPointOfInterest(null)
-    setScreenTransitionKey((current) => current + 1)
-  }, [])
+    triggerTransition()
+  }, [triggerTransition])
 
   const handleDungeonSelect = useCallback((dungeon: PointOfInterest) => {
     setSelectedDungeon(dungeon)
-    setScreenTransitionKey((current) => current + 1)
-  }, [])
+    triggerTransition()
+  }, [triggerTransition])
 
   const handleCloseDungeon = useCallback(() => {
     setSelectedDungeon(null)
-    setScreenTransitionKey((current) => current + 1)
-  }, [])
+    triggerTransition()
+  }, [triggerTransition])
 
   const {
     mapContainerRef,
@@ -206,134 +176,76 @@ export function Game() {
     )
   }, [collectPointOfInterestReward, selectedPointOfInterest])
 
-  const handleCaptureSuccess = useCallback(
-    (encounter: DigimonEncounter, noErrors: boolean) => {
-      const result = addDigimon(encounter)
-      const noErrorsBonus = noErrors ? PLAYER_XP_NO_ERRORS_BONUS : 0
-      const rewardsGranted =
-        result.persisted &&
-        addCaptureRewards(
-          encounter.speciesId,
-          DIGITAL_ENERGY_PER_CAPTURE,
-          noErrorsBonus
-        )
-
-      setLastCaptureRewards(
-        rewardsGranted
-          ? {
-              digitalEnergy: DIGITAL_ENERGY_PER_CAPTURE,
-              speciesCode: 1,
-              experience: PLAYER_XP_PER_CAPTURE,
-              noErrorsBonus
-            }
-          : {
-              digitalEnergy: 0,
-              speciesCode: 0,
-              experience: 0,
-              noErrorsBonus: 0
-            }
-      )
-      removeEncounter(encounter.id)
-      setLastCapturedDigimon(result.digimon)
-      setCaptureFlashVisible(true)
-
-      if (!encounter.city && result.persisted) {
-        void reverseGeocodeCity(encounter).then((city) => {
-          if (city) {
-            updateDigimonCity(result.digimon.id, city)
-          }
-        })
-      }
+  const handleOpenCapturedDigimonFromMap = useCallback(
+    (digimonId: string) => {
+      setSelectedCapturedDigimonId(digimonId)
+      openDetails('map')
     },
-    [addCaptureRewards, addDigimon, removeEncounter, updateDigimonCity]
+    [openDetails]
+  )
+  const handleReturnToMap = useCallback(
+    () => transitionTo('map'),
+    [transitionTo]
   )
 
-  const handleCaptureFlee = useCallback(
-    (encounterId: string) => removeEncounter(encounterId),
-    [removeEncounter]
+  const {
+    selectedEncounter,
+    lastCapturedDigimon,
+    lastCaptureRewards,
+    captureFlashVisible,
+    handleEncounterSelect,
+    handleCaptureSuccess,
+    handleCaptureFlee,
+    handleCaptureExit,
+    handleViewCapturedDigimon,
+    handleSuccessReturn,
+    handleCaptureFlashEnd
+  } = useGameCaptureFlow({
+    addDigimon,
+    addCaptureRewards,
+    removeEncounter,
+    updateDigimonCity,
+    onTransition: triggerTransition,
+    onViewCapturedDigimon: handleOpenCapturedDigimonFromMap,
+    onReturnToMap: handleReturnToMap
+  })
+
+  const handleOpenMenu = useCallback(
+    () => transitionTo('menu'),
+    [transitionTo]
   )
-
-  const handleCaptureExit = useCallback(() => {
-    setSelectedEncounter(null)
-    setScreenTransitionKey((current) => current + 1)
-  }, [])
-
-  const handleViewCapturedDigimon = useCallback(() => {
-    if (!lastCapturedDigimon) {
-      return
-    }
-
-    setSelectedCapturedDigimonId(lastCapturedDigimon.id)
-    setDetailsReturnDestination('map')
-    setLastCapturedDigimon(null)
-    setLastCaptureRewards({
-      digitalEnergy: 0,
-      speciesCode: 0,
-      experience: 0,
-      noErrorsBonus: 0
-    })
-    setActiveGameScreen('details')
-    setScreenTransitionKey((current) => current + 1)
-  }, [lastCapturedDigimon])
-
-  const handleSuccessReturn = useCallback(() => {
-    setLastCapturedDigimon(null)
-    setLastCaptureRewards({
-      digitalEnergy: 0,
-      speciesCode: 0,
-      experience: 0,
-      noErrorsBonus: 0
-    })
-    setActiveGameScreen('map')
-    setScreenTransitionKey((current) => current + 1)
-  }, [])
-
-  const handleOpenMenu = useCallback(() => {
-    setActiveGameScreen('menu')
-    setScreenTransitionKey((current) => current + 1)
-  }, [])
-
-  const handleCloseMenu = useCallback(() => {
-    setActiveGameScreen('map')
-    setScreenTransitionKey((current) => current + 1)
-  }, [])
-
-  const handleOpenProfile = useCallback(() => {
-    setActiveGameScreen('profile')
-    setScreenTransitionKey((current) => current + 1)
-  }, [])
-
-  const handleCloseProfile = useCallback(() => {
-    setActiveGameScreen('map')
-    setScreenTransitionKey((current) => current + 1)
-  }, [])
-
-  const handleOpenCollection = useCallback(() => {
-    setActiveGameScreen('collection')
-    setScreenTransitionKey((current) => current + 1)
-  }, [])
-
-  const handleBackToMenu = useCallback(() => {
-    setActiveGameScreen('menu')
-    setScreenTransitionKey((current) => current + 1)
-  }, [])
-
-  const handleOpenEncyclopedia = useCallback(() => {
-    setActiveGameScreen('encyclopedia')
-    setScreenTransitionKey((current) => current + 1)
-  }, [])
-
-  const handleOpenDigimonDetails = useCallback((digimon: CapturedDigimon) => {
-    setSelectedCapturedDigimonId(digimon.id)
-    setDetailsReturnDestination('collection')
-    setActiveGameScreen('details')
-    setScreenTransitionKey((current) => current + 1)
-  }, [])
-
-  const handleBackToCollection = useCallback(() => {
-    setActiveGameScreen(detailsReturnDestination)
-    setScreenTransitionKey((current) => current + 1)
-  }, [detailsReturnDestination])
+  const handleCloseMenu = useCallback(
+    () => transitionTo('map'),
+    [transitionTo]
+  )
+  const handleOpenProfile = useCallback(
+    () => transitionTo('profile'),
+    [transitionTo]
+  )
+  const handleCloseProfile = useCallback(
+    () => transitionTo('map'),
+    [transitionTo]
+  )
+  const handleOpenCollection = useCallback(
+    () => transitionTo('collection'),
+    [transitionTo]
+  )
+  const handleBackToMenu = useCallback(
+    () => transitionTo('menu'),
+    [transitionTo]
+  )
+  const handleOpenEncyclopedia = useCallback(
+    () => transitionTo('encyclopedia'),
+    [transitionTo]
+  )
+  const handleOpenDigimonDetails = useCallback(
+    (digimon: CapturedDigimon) => {
+      setSelectedCapturedDigimonId(digimon.id)
+      openDetails('collection')
+    },
+    [openDetails]
+  )
+  const handleBackToCollection = returnFromDetails
 
   const selectedSpecies = selectedEncounter
     ? DIGIMON_SPECIES[selectedEncounter.speciesId]
@@ -427,13 +339,13 @@ export function Game() {
     }
 
     setSelectedCapturedDigimonId(null)
-    setActiveGameScreen(detailsReturnDestination)
-    setScreenTransitionKey((current) => current + 1)
+    transitionTo(detailsReturnDestination)
   }, [
     addSpeciesCode,
     detailsReturnDestination,
     removeDigimon,
-    selectedCapturedDigimon
+    selectedCapturedDigimon,
+    transitionTo
   ])
 
   const isMapActive =
@@ -613,8 +525,7 @@ export function Game() {
                   className="game-capture-transition"
                   aria-hidden="true"
                   onAnimationEnd={() => {
-                    setSelectedEncounter(null)
-                    setCaptureFlashVisible(false)
+                    handleCaptureFlashEnd()
                   }}
                 />
               )}
@@ -625,9 +536,7 @@ export function Game() {
                   className="game-screen-transition"
                   aria-hidden="true"
                   onAnimationEnd={() =>
-                    setScreenTransitionKey((current) =>
-                      current === screenTransitionKey ? 0 : current
-                    )
+                    completeTransition(screenTransitionKey)
                   }
                 />
               )}
