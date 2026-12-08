@@ -7,19 +7,18 @@ import type {
   SpawnPlayerEncounter,
   SpawnPlayerState
 } from '../../../Types'
-
-import {
-  SPAWN_PRELOAD_RADIUS_METERS,
-  SPAWN_RADIUS_METERS,
-  SPAWN_REFRESH_INTERVAL_MS
-} from '../../../Constants/Game.constants'
-
 import { getDistanceInMeters } from '../../Geo'
 import {
   createSpawnEncounter,
   resolveSpawnInstancesInRadius
 } from '../../Spawns'
 import { loadSpawnDataset } from './loadSpawnDataset.helper'
+
+import {
+  SPAWN_PRELOAD_RADIUS_METERS,
+  SPAWN_RADIUS_METERS,
+  SPAWN_REFRESH_INTERVAL_MS
+} from '../../../Constants/Game.constants'
 
 const SPAWN_PLAYER_STATE_KEY = 'digimongo_spawn_player_state'
 
@@ -260,29 +259,27 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
     [allActiveTokens, position]
   )
 
-  const removeEncounter = useCallback(
-    (encounterId: string) => {
-      setPlayerState((currentState) => {
-        const savedEncounter = currentState.encounters[encounterId]
+  const removeEncounter = useCallback((encounterId: string) => {
+    setPlayerState((currentState) => {
+      const savedEncounter = currentState.encounters[encounterId]
 
-        if (!savedEncounter) {
-          return currentState
+      if (!savedEncounter) {
+        return currentState
+      }
+
+      const encounters = { ...currentState.encounters }
+      delete encounters[encounterId]
+
+      return {
+        encounters,
+        dismissed: {
+          ...currentState.dismissed,
+          [encounterId]: savedEncounter.expiresAt
         }
-
-        const encounters = { ...currentState.encounters }
-        delete encounters[encounterId]
-
-        return {
-          encounters,
-          dismissed: {
-            ...currentState.dismissed,
-            [encounterId]: savedEncounter.expiresAt
-          }
-        }
-      })
-    },
-    []
-  )
+      }
+    })
+  }, [])
 
   return { nearbyTokens, removeEncounter }
 }
+##[group]
