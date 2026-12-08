@@ -6,8 +6,8 @@ import type {
   DigimonCollectionSortMethod
 } from '../../../../Types'
 import { FaArrowDownAZ, FaBolt, FaClock, FaXmark } from 'react-icons/fa6'
-
 import { getTexts } from '../../../../Helpers/Language'
+import { DigimonCollectionSortOption } from '../DigimonCollectionSortOption'
 
 import './DigimonCollectionSortMenu.style.css'
 
@@ -64,39 +64,19 @@ export function DigimonCollectionSortMenu({
         role="menu"
         aria-label={getTexts('GAME_COLLECTION_SORT_MENU_LABEL')}
       >
-        {options.map((option) => {
-          const isActive = option.method === sortMethod
-
-          return (
-            <Button
-              key={option.method}
-              type="button"
-              role="menuitemradio"
-              aria-checked={isActive}
-              className="digimon-collection-screen-sort-option"
-              onClick={() => onSelect(option.method)}
-            >
-              <span>{option.label}</span>
-              {option.icon}
-              <span
-                className={[
-                  'digimon-collection-screen-sort-selected',
-                  isActive
-                    ? 'digimon-collection-screen-sort-selected-active'
-                    : ''
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-                aria-label={isActive ? sortDirectionLabel : undefined}
-                aria-hidden={!isActive}
-              >
-                {sortDirection === 'ascending' ? '↑' : '↓'}
-              </span>
-            </Button>
-          )
-        })}
+        {options.map((option) => (
+          <DigimonCollectionSortOption
+            key={option.method}
+            method={option.method}
+            label={option.label}
+            icon={option.icon}
+            active={option.method === sortMethod}
+            sortDirection={sortDirection}
+            sortDirectionLabel={sortDirectionLabel}
+            onSelect={onSelect}
+          />
+        ))}
       </div>
-
       <Button
         type="button"
         className="game-control-button game-back-button digimon-collection-screen-sort-close"
