@@ -21,10 +21,16 @@ export function updateCaptureMovementBounds({
   const halfWidth = settings.hitboxWidth / 2
   const halfHeight = settings.hitboxHeight / 2
 
-  motion.minimumX = arenaWidth >= settings.hitboxWidth ? halfWidth : arenaWidth / 2
-  motion.maximumX = arenaWidth >= settings.hitboxWidth ? arenaWidth - halfWidth : arenaWidth / 2
-  motion.minimumY = arenaHeight >= settings.hitboxHeight ? halfHeight : arenaHeight / 2
-  motion.maximumY = arenaHeight >= settings.hitboxHeight ? arenaHeight - halfHeight : arenaHeight / 2
+  motion.minimumX =
+    arenaWidth >= settings.hitboxWidth ? halfWidth : arenaWidth / 2
+  motion.maximumX =
+    arenaWidth >= settings.hitboxWidth ? arenaWidth - halfWidth : arenaWidth / 2
+  motion.minimumY =
+    arenaHeight >= settings.hitboxHeight ? halfHeight : arenaHeight / 2
+  motion.maximumY =
+    arenaHeight >= settings.hitboxHeight
+      ? arenaHeight - halfHeight
+      : arenaHeight / 2
 
   if (!motion.initialized) {
     const centerX = (motion.minimumX + motion.maximumX) / 2
@@ -61,6 +67,12 @@ export function updateCaptureMovementBounds({
 
   motion.x = Math.min(motion.maximumX, Math.max(motion.minimumX, motion.x))
   motion.y = Math.min(motion.maximumY, Math.max(motion.minimumY, motion.y))
-  motion.waypointX = Math.min(motion.maximumX, Math.max(motion.minimumX, motion.waypointX))
-  motion.waypointY = Math.min(motion.maximumY, Math.max(motion.minimumY, motion.waypointY))
+  motion.waypointX = Math.min(
+    motion.maximumX,
+    Math.max(motion.minimumX, motion.waypointX)
+  )
+  motion.waypointY = Math.min(
+    motion.maximumY,
+    Math.max(motion.minimumY, motion.waypointY)
+  )
 }
