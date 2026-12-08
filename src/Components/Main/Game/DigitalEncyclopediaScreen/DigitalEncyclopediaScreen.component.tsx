@@ -1,11 +1,11 @@
-import { FaArrowLeft, FaXmark } from 'react-icons/fa6'
-
 import { Button } from '../../../../DesignSystem/Button'
 import type { DigimonSpecies } from '../../../../Types'
-import { getTexts } from '../../../../Helpers/Language'
-import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
 import { DigitalEncyclopediaDetail } from '../DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
+import { FaArrowLeft, FaXmark } from 'react-icons/fa6'
+
+import { getTexts } from '../../../../Helpers/Language'
+import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
 
 import './DigitalEncyclopediaScreen.style.css'
 import './DigitalEncyclopediaScreenAttacks.style.css'
