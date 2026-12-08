@@ -1,4 +1,7 @@
-export function animateDigimonEscape(target: HTMLElement, reducedMotion: boolean) {
+export function animateDigimonEscape(
+  target: HTMLElement,
+  reducedMotion: boolean
+) {
   return target.animate(
     [
       {
