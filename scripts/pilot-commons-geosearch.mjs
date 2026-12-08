@@ -107,7 +107,14 @@ const CATEGORY_HINTS = {
   hotel: ['hotel', 'hostel', 'pousada'],
   library: ['library', 'biblioteca'],
   city_gate: ['city gate', 'portico', 'portao', 'gateway', 'arch'],
-  college: ['college', 'school', 'escola', 'instituto', 'university', 'faculdade'],
+  college: [
+    'college',
+    'school',
+    'escola',
+    'instituto',
+    'university',
+    'faculdade'
+  ],
   cinema: ['cinema', 'movie theater', 'movie theatre'],
   books: ['bookstore', 'bookshop', 'livraria', 'book store'],
   clinic: ['clinic', 'clinica', 'hospital', 'medical center'],
@@ -165,10 +172,7 @@ function parseArguments(argumentsList) {
     } else {
       const number = Number(value)
 
-      if (
-        !Number.isInteger(number) ||
-        number < (name === 'offset' ? 0 : 1)
-      ) {
+      if (!Number.isInteger(number) || number < (name === 'offset' ? 0 : 1)) {
         throw new Error(
           '--' +
             name +
@@ -452,9 +456,9 @@ function getAddressEvidence(properties, candidateText) {
   )
   const hasDifferentHouseNumber = Boolean(
     hasStreetMatch &&
-      houseNumber &&
-      localHouseNumber &&
-      localHouseNumber !== houseNumber
+    houseNumber &&
+    localHouseNumber &&
+    localHouseNumber !== houseNumber
   )
   const postcode = String(tags['addr:postcode'] ?? '').replace(/\D/g, '')
   const candidateDigits = normalizedCandidate.replace(/\D/g, '')
@@ -768,9 +772,7 @@ function evaluateCandidate(feature, candidate) {
   const exactNameAtCloseRange = nameEvidence.exactPhrase && distance <= 100
   const strongNameAtCloseRange = nameEvidence.strong && distance <= 50
   const distinctiveSingleWithCategory =
-    nameEvidence.distinctiveSingle &&
-    categoryEvidence.matches &&
-    distance <= 25
+    nameEvidence.distinctiveSingle && categoryEvidence.matches && distance <= 25
   const exactAddressAtCloseRange =
     addressEvidence.hasExactAddress && distance <= 35
   const exactAddressWithCategory =

@@ -43,14 +43,14 @@ A \`likely-match\` is still a review candidate. The pilot never assigns a photo 
 
 A deterministic stratified sample of 80 POIs without existing images was checked against the complete Porto Alegre snapshot (5,728 POIs, generated 2026-12-05), with a 100-meter search radius.
 
-| Result | POIs |
-| --- | ---: |
-| At least one nearby geotagged image candidate | 43 |
-| No nearby candidates | 37 |
-| POIs with a likely match | 2 |
-| POIs requiring manual review | 7 |
-| Explicit address mismatches | 0 |
-| Request errors | 0 |
+| Result                                        | POIs |
+| --------------------------------------------- | ---: |
+| At least one nearby geotagged image candidate |   43 |
+| No nearby candidates                          |   37 |
+| POIs with a likely match                      |    2 |
+| POIs requiring manual review                  |    7 |
+| Explicit address mismatches                   |    0 |
+| Request errors                                |    0 |
 
 The two likely matches were:
 
