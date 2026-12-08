@@ -1,0 +1,80 @@
+.digimon-details-screen-attack-list {
+  display: grid;
+  gap: 10px;
+}
+
+.digimon-details-screen-attack-header,
+.digimon-details-screen-attack {
+  display: grid;
+  grid-template-columns: 87px 67px 66px 80px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.digimon-details-screen-attack-header {
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 7px;
+}
+
+.digimon-details-screen-attack-header > span {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.digimon-details-screen-attack-header > span:nth-child(3),
+.digimon-details-screen-attack-damage {
+  text-align: center;
+}
+
+.digimon-details-screen-attack-header > span:nth-child(4),
+.digimon-details-screen-attack-cooldown {
+  text-align: right;
+}
+
+.digimon-details-screen-attack + .digimon-details-screen-attack {
+  padding-top: 10px;
+}
+
+.digimon-details-screen-attack > * {
+  min-width: 0;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--palette-white) 88%, transparent);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.digimon-details-screen-attack-name {
+  color: var(--palette-white);
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.digimon-details-screen-attack-element {
+  color: var(--palette-cyan);
+}
+
+.digimon-details-screen-attack-damage {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.digimon-details-screen-attack-cooldown {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.button.game-control-button.digimon-details-screen-nickname-edit {
+  width: 28px;
+  min-height: 28px;
+  height: 28px;
+}
+
+.button.game-control-button.digimon-details-screen-nickname-edit svg {
+  width: 11px;
+  height: 11px;
+}
