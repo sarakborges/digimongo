@@ -142,7 +142,6 @@ export const GAME_COLLECTION_NO_DIGITAMAS_TITLE = 'NO DIGITAMAS YET'
 export const GAME_COLLECTION_NO_DIGITAMAS_DESCRIPTION =
   'No Digitamas have been found yet.'
 
-
 // Digital Encyclopedia
 export const GAME_ENCYCLOPEDIA_SCREEN_LABEL = 'Digital Encyclopedia'
 export const GAME_ENCYCLOPEDIA_TITLE = 'DIGITAL ENCYCLOPEDIA'

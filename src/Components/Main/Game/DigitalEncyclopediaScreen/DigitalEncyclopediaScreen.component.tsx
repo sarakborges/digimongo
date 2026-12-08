@@ -1,18 +1,16 @@
 import { type FC, useMemo, useState } from 'react'
 
-import { FaArrowLeft, FaBookOpen, FaXmark } from 'react-icons/fa6'
-
-import type { DigimonAttribute, DigimonSpecies } from '../../../../Types'
-
-import {
-  getTextLocale,
-  getTexts,
-  type TextKey
-} from '../../../../Helpers/Language'
-
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
+import type { DigimonAttribute, DigimonSpecies } from '../../../../Types'
 import { DigimonArtwork } from '../DigimonArtwork'
+import { FaArrowLeft, FaBookOpen, FaXmark } from 'react-icons/fa6'
+
+import {
+  type TextKey,
+  getTextLocale,
+  getTexts
+} from '../../../../Helpers/Language'
 
 import './DigitalEncyclopediaScreen.style.css'
 
@@ -36,9 +34,9 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
   onBack
 }) => {
   const [searchTerm, setSearchTerm] = useState('')
-  const [selectedSpeciesId, setSelectedSpeciesId] = useState<
-    string | null
-  >(null)
+  const [selectedSpeciesId, setSelectedSpeciesId] = useState<string | null>(
+    null
+  )
 
   const speciesList = useMemo(() => {
     const normalizedSearch = searchTerm
@@ -194,9 +192,7 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
                       className="digital-encyclopedia-screen-attack"
                       key={attack.id}
                     >
-                      <div
-                        className="digital-encyclopedia-screen-attack-heading"
-                      >
+                      <div className="digital-encyclopedia-screen-attack-heading">
                         <strong>{attack.name}</strong>
                         <span>
                           {getTexts(
@@ -206,9 +202,7 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
                           )}
                         </span>
                       </div>
-                      <div
-                        className="digital-encyclopedia-screen-attack-values"
-                      >
+                      <div className="digital-encyclopedia-screen-attack-values">
                         <span>{attack.element}</span>
                         <span>
                           {getTexts('DIGIMON_ATTACK_DAMAGE', {
@@ -245,7 +239,8 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
                   <strong>
                     {Math.round(
                       selectedSpecies.capture.missEscapeChanceIncrease * 100
-                    )}%
+                    )}
+                    %
                   </strong>
                 </div>
                 <div>
@@ -285,9 +280,7 @@ export const DigitalEncyclopediaScreen: FC<DigitalEncyclopediaScreenProps> = ({
                     <span>
                       {getTexts('GAME_ENCYCLOPEDIA_CAPTURE_FREQUENCY_LABEL')}
                     </span>
-                    <strong>
-                      {selectedSpecies.capture.movementFrequency}
-                    </strong>
+                    <strong>{selectedSpecies.capture.movementFrequency}</strong>
                   </div>
                 )}
                 {selectedSpecies.capture.movementPauseDuration && (
