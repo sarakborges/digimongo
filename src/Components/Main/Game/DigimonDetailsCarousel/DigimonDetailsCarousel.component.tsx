@@ -1,5 +1,7 @@
+import type { CSSProperties, TransitionEventHandler } from 'react'
+
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
-import { DigimonDetailsScreenPage } from '../DigimonDetailsScreenPage'
+import { DigimonDetailsCarouselPage } from '../DigimonDetailsCarouselPage'
 
 import './DigimonDetailsCarousel.style.css'
 
@@ -12,11 +14,11 @@ type DigimonDetailsCarouselProps = {
   nextSpecies?: DigimonSpecies
   digitalEnergy: number
   speciesCodes: Record<string, number>
-  pageStyle: React.CSSProperties
+  pageStyle: CSSProperties
   interactionClass: string
   onTrain: () => void
   onRequestRename: () => void
-  onTransitionEnd: React.TransitionEventHandler<HTMLDivElement>
+  onTransitionEnd: TransitionEventHandler<HTMLDivElement>
 }
 
 export function DigimonDetailsCarousel({
@@ -37,69 +39,43 @@ export function DigimonDetailsCarousel({
   return (
     <>
       {previousDigimon && (
-        <div
-          className={[
-            'digimon-details-screen-page',
-            'game-screen-surface',
-            'digimon-details-screen-page-previous',
-            interactionClass
-          ].filter(Boolean).join(' ')}
-          style={pageStyle}
-          aria-hidden="true"
-        >
-          <DigimonDetailsScreenPage
-            key={previousDigimon.id}
-            digimon={previousDigimon}
-            species={previousSpecies}
-            idSuffix="previous"
-            digitalEnergy={digitalEnergy}
-            speciesCodes={speciesCodes}
-            onTrain={onTrain}
-          />
-        </div>
-      )}
-      <div
-        className={[
-          'digimon-details-screen-page',
-          'game-screen-surface',
-          'digimon-details-screen-page-current',
-          interactionClass
-        ].filter(Boolean).join(' ')}
-        style={pageStyle}
-        onTransitionEnd={onTransitionEnd}
-      >
-        <DigimonDetailsScreenPage
-          key={digimon.id}
-          digimon={digimon}
-          species={species}
-          idSuffix="current"
+        <DigimonDetailsCarouselPage
+          digimon={previousDigimon}
+          species={previousSpecies}
+          position="previous"
+          idSuffix="previous"
           digitalEnergy={digitalEnergy}
           speciesCodes={speciesCodes}
+          pageStyle={pageStyle}
+          interactionClass={interactionClass}
           onTrain={onTrain}
-          onRequestRename={onRequestRename}
         />
-      </div>
+      )}
+      <DigimonDetailsCarouselPage
+        digimon={digimon}
+        species={species}
+        position="current"
+        idSuffix="current"
+        digitalEnergy={digitalEnergy}
+        speciesCodes={speciesCodes}
+        pageStyle={pageStyle}
+        interactionClass={interactionClass}
+        onTrain={onTrain}
+        onRequestRename={onRequestRename}
+        onTransitionEnd={onTransitionEnd}
+      />
       {nextDigimon && (
-        <div
-          className={[
-            'digimon-details-screen-page',
-            'game-screen-surface',
-            'digimon-details-screen-page-next',
-            interactionClass
-          ].filter(Boolean).join(' ')}
-          style={pageStyle}
-          aria-hidden="true"
-        >
-          <DigimonDetailsScreenPage
-            key={nextDigimon.id}
-            digimon={nextDigimon}
-            species={nextSpecies}
-            idSuffix="next"
-            digitalEnergy={digitalEnergy}
-            speciesCodes={speciesCodes}
-            onTrain={onTrain}
-          />
-        </div>
+        <DigimonDetailsCarouselPage
+          digimon={nextDigimon}
+          species={nextSpecies}
+          position="next"
+          idSuffix="next"
+          digitalEnergy={digitalEnergy}
+          speciesCodes={speciesCodes}
+          pageStyle={pageStyle}
+          interactionClass={interactionClass}
+          onTrain={onTrain}
+        />
       )}
     </>
   )
