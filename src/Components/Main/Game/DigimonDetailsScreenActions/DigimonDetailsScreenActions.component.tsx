@@ -1,7 +1,11 @@
 import { FaTrashCan, FaXmark } from 'react-icons/fa6'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { getTexts } from '../../../../Helpers/Language'type DigimonDetailsScreenActionsProps = {
+import { getTexts } from '../../../../Helpers/Language'
+
+import './DigimonDetailsScreenActions.style.css'
+
+type DigimonDetailsScreenActionsProps = {
   displayName: string
   onBack: () => void
   onDecompose: () => void
@@ -37,5 +41,3 @@ export function DigimonDetailsScreenActions({
     </>
   )
 }
-
-import './DigimonDetailsScreenActions.style.css'
