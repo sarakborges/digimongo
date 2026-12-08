@@ -68,7 +68,11 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
       </header>
 
       {activeTab === 'me' ? (
-        <div className="player-profile-screen-content" role="tabpanel">
+        <div
+          key={activeTab}
+          className="player-profile-screen-content"
+          role="tabpanel"
+        >
           <div className="player-profile-screen-identity">
             <div className="player-profile-button-control player-profile-screen-token">
               <span className="player-profile-button-avatar player-profile-screen-avatar">
@@ -99,7 +103,11 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
           </dl>
         </div>
       ) : (
-        <div className="player-profile-screen-friends" role="tabpanel">
+        <div
+          key={activeTab}
+          className="player-profile-screen-friends"
+          role="tabpanel"
+        >
           <FaUsers aria-hidden="true" />
           <p>{getTexts('GAME_PLAYER_PROFILE_FRIENDS_EMPTY')}</p>
         </div>
