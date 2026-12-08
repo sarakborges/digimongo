@@ -17,7 +17,8 @@ export function useCaptureFailureFlow({
   targetRef,
   onFlee
 }: UseCaptureFailureFlowProps) {
-  const [failureTransitionComplete, setFailureTransitionComplete] = useState(false)
+  const [failureTransitionComplete, setFailureTransitionComplete] =
+    useState(false)
   const resultRef = useRef<HTMLDivElement | null>(null)
   const messageRef = useRef<HTMLDivElement | null>(null)
   const actionRef = useRef<HTMLDivElement | null>(null)
@@ -32,15 +33,19 @@ export function useCaptureFailureFlow({
       return
     }
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
     let effectActive = true
     const animation = animateDigimonEscape(target, reducedMotion)
 
-    animation.finished.then(() => {
-      if (!effectActive) return
-      onFlee(encounterId)
-      setFailureTransitionComplete(true)
-    }).catch(() => {})
+    animation.finished
+      .then(() => {
+        if (!effectActive) return
+        onFlee(encounterId)
+        setFailureTransitionComplete(true)
+      })
+      .catch(() => {})
 
     return () => {
       effectActive = false
@@ -51,12 +56,17 @@ export function useCaptureFailureFlow({
   useEffect(() => {
     if (!failureTransitionComplete) return
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const animations = animateCaptureFailureResult({
-      result: resultRef.current,
-      message: messageRef.current,
-      action: actionRef.current
-    }, reducedMotion)
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+    const animations = animateCaptureFailureResult(
+      {
+        result: resultRef.current,
+        message: messageRef.current,
+        action: actionRef.current
+      },
+      reducedMotion
+    )
 
     return () => animations.forEach((animation) => animation.cancel())
   }, [failureTransitionComplete])
