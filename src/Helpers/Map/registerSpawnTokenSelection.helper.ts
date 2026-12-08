@@ -1,13 +1,11 @@
 import type { MutableRefObject } from 'react'
 
-import type { Map as MapLibreMap } from 'maplibre-gl'
-
 import type { Coordinates, DigimonEncounter } from '../../Types'
-
-import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
-
 import { getDistanceInMeters } from '../Geo'
 import { isInsideCircle } from './isInsideCircle.helper'
+import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
 
 type RegisterSpawnTokenSelectionOptions = {
   map: MapLibreMap
@@ -50,11 +48,7 @@ export function registerSpawnTokenSelection({
       (item) => item.geometry.type === 'Point'
     )
 
-    if (
-      !currentPosition ||
-      !feature ||
-      feature.geometry.type !== 'Point'
-    ) {
+    if (!currentPosition || !feature || feature.geometry.type !== 'Point') {
       return
     }
 
