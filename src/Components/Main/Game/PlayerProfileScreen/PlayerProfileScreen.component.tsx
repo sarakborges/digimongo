@@ -1,11 +1,10 @@
 import { type FC, useState } from 'react'
 
+import { Button } from '../../../../DesignSystem/Button'
 import { FaBolt, FaDragon, FaStar, FaUser, FaXmark } from 'react-icons/fa6'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 import { getPlayerExperienceProgress } from '../../../../Helpers/Progression/getPlayerExperienceProgress.helper'
-
-import { Button } from '../../../../DesignSystem/Button'
 
 import './PlayerProfileScreen.style.css'
 
