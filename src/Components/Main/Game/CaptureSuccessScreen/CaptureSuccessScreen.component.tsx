@@ -2,8 +2,9 @@ import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
-import { getTexts } from '../../../../Helpers/Language'
 import { CaptureSuccessRewards } from '../CaptureSuccessRewards'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './CaptureSuccessScreen.style.css'
 
