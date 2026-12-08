@@ -7,22 +7,20 @@ import {
   useState
 } from 'react'
 
-import { FaCheck, FaTrashCan, FaXmark } from 'react-icons/fa6'
-
+import { Button } from '../../../../DesignSystem/Button'
+import { Input } from '../../../../DesignSystem/Input'
+import { Modal } from '../../../../DesignSystem/Modal'
 import type {
   DigimonDetailsScreenCarouselState,
   DigimonDetailsScreenDragStart,
   DigimonDetailsScreenProps,
   DigimonDetailsScreenSwipeDirection
 } from '../../../../Types'
+import { DigimonDetailsScreenPage } from '../DigimonDetailsScreenPage'
+import { FaCheck, FaTrashCan, FaXmark } from 'react-icons/fa6'
 
 import { getDigimonDisplayName } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
-
-import { Button } from '../../../../DesignSystem/Button'
-import { Input } from '../../../../DesignSystem/Input'
-import { Modal } from '../../../../DesignSystem/Modal'
-import { DigimonDetailsScreenPage } from '../DigimonDetailsScreenPage'
 
 import './DigimonDetailsScreen.style.css'
 
