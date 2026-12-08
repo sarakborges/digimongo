@@ -2,8 +2,8 @@ import type { CapturedDigimon } from '../../../Types'
 import { isCapturedDigimon } from './isCapturedDigimon.helper'
 import { writePlayerCollection } from './writePlayerCollection.helper'
 
-import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 
 export function readPlayerCollection(): CapturedDigimon[] {
   if (typeof window === 'undefined') {
@@ -40,8 +40,7 @@ export function readPlayerCollection(): CapturedDigimon[] {
           chargedAttack: storedChargedAttack,
           city
         }) => {
-          const speciesAttacks =
-            DIGIMON_SPECIES[speciesId]?.attacks ?? []
+          const speciesAttacks = DIGIMON_SPECIES[speciesId]?.attacks ?? []
           const fastAttackId =
             typeof storedFastAttack === 'string'
               ? storedFastAttack
