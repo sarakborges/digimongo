@@ -1,7 +1,6 @@
 import type { FC } from 'react'
 
 import type { DigimonSpecies } from '../../../../Types'
-
 import { DigitalEncyclopediaScreen } from '../DigitalEncyclopediaScreen'
 import { MainMenuScreen } from '../MainMenuScreen'
 import { PlayerProfileScreen } from '../PlayerProfileScreen'
