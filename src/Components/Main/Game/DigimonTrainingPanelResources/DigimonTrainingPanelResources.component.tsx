@@ -6,11 +6,11 @@ import './DigimonTrainingPanelResources.style.css'
 
 type DigimonTrainingPanelResourcesProps = {
   speciesName: string
-  digitalEnergy: number
+  energyValue: string
   energyRequired: string
   energyAriaLabel: string
   hasEnoughEnergy: boolean
-  speciesCodeCount: number
+  speciesCodeValue: string
   speciesCodeRequired: string
   speciesCodeAriaLabel: string
   hasEnoughSpeciesCode: boolean
@@ -18,11 +18,11 @@ type DigimonTrainingPanelResourcesProps = {
 
 export function DigimonTrainingPanelResources({
   speciesName,
-  digitalEnergy,
+  energyValue,
   energyRequired,
   energyAriaLabel,
   hasEnoughEnergy,
-  speciesCodeCount,
+  speciesCodeValue,
   speciesCodeRequired,
   speciesCodeAriaLabel,
   hasEnoughSpeciesCode
@@ -40,7 +40,7 @@ export function DigimonTrainingPanelResources({
         <FaBolt aria-hidden="true" />
         <span>{getTexts('DIGITAL_ENERGY_LABEL')}</span>
         <strong className={energyClass} aria-label={energyAriaLabel}>
-          {digitalEnergy.toLocaleString()} / {energyRequired}
+          {energyValue} / {energyRequired}
         </strong>
       </div>
       <div className="digimon-training-panel-resource">
@@ -51,7 +51,7 @@ export function DigimonTrainingPanelResources({
           })}
         </span>
         <strong className={speciesCodeClass} aria-label={speciesCodeAriaLabel}>
-          {speciesCodeCount.toLocaleString()} / {speciesCodeRequired}
+          {speciesCodeValue} / {speciesCodeRequired}
         </strong>
       </div>
     </div>
