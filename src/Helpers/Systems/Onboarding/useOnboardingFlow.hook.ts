@@ -1,4 +1,4 @@
-import { useState, type AnimationEvent } from 'react'
+import { type AnimationEvent, useState } from 'react'
 
 import { getTexts } from '../../../Helpers/Language'
 
