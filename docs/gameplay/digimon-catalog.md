@@ -126,3 +126,34 @@ Every species file links directly to its reference page through `referenceUrl`.
 ### Field verification
 
 Species Fields are recorded only when Wikimon's species profile explicitly lists a Field. Chicomon (displayed in-game as Chibimon) is assigned Dragon's Roar. Species whose Wikimon profiles do not list a Field retain an empty array; game-specific species groups and habitat descriptions are not treated as Fields.
+
+
+## Fields verificados por espécie
+
+O valor abaixo é o campo **Field** do perfil de cada espécie na Wikimon. O travessão indica que o perfil consultado não declara um Field; não se deve inferir um campo pela linha evolutiva, habitat ou tipo.
+
+| Espécie | Field |
+|---|---|
+| Budmon | — |
+| Chibimon (Chicomon) | Dragon's Roar |
+| Chocomon | — |
+| Dorimon | — |
+| Gigimon | Dragon's Roar |
+| Gummymon | — |
+| Hopmon | Metal Empire |
+| Koromon | Virus Busters |
+| Minomon | — |
+| Mochimon | Nature Spirits |
+| Nyaromon | Virus Busters |
+| Pokomon | — |
+| Poromon | Wind Guardians |
+| Pukamon | Deep Savers |
+| Pyocomon | Wind Guardians |
+| Tanemon | — |
+| Tokomon | Virus Busters |
+| Tunomon | — |
+| Upamon | Deep Savers |
+| Wanyamon | Nature Spirits |
+| Yarmon | — |
+
+Referências: perfis individuais da [Wikimon](https://wikimon.net/Field), incluindo [Chicomon](https://wikimon.net/Chicomon), [Gigimon](https://wikimon.net/Gigimon), [Hopmon](https://wikimon.net/Hopmon), [Koromon](https://wikimon.net/Koromon), [Mochimon](https://wikimon.net/Mochimon), [Nyaromon](https://wikimon.net/Nyaromon), [Poromon](https://wikimon.net/Poromon), [Pukamon](https://wikimon.net/Pukamon), [Pyocomon](https://wikimon.net/Pyocomon), [Tokomon](https://wikimon.net/Tokomon), [Upamon](https://wikimon.net/Upamon) e [Wanyamon](https://wikimon.net/Wanyamon).
