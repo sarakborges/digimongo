@@ -286,7 +286,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
 
       <div
         key={activeTab}
-        className="digimon-collection-screen-results"
+        className="digimon-collection-screen-results game-screen-tab-panel"
       >
         {activeTab === 'digimons' ? (
           visibleDigimons.length > 0 ? (
@@ -383,7 +383,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         {sortMenuOpen ? (
           <div
             className={[
-              'digimon-collection-screen-sort-menu',
+              'digimon-collection-screen-sort-menu game-screen-surface',
               sortMenuClosing
                 ? 'digimon-collection-screen-sort-menu-closing'
                 : ''

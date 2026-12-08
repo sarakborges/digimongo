@@ -54,7 +54,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
 
   return (
     <section
-      className="player-profile-screen"
+      className="player-profile-screen game-screen-surface"
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
     >
       <header className="player-profile-screen-tabs" role="tablist">
@@ -93,7 +93,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
       {activeTab === 'me' ? (
         <div
           key={activeTab}
-          className="player-profile-screen-content"
+          className="player-profile-screen-content game-screen-tab-panel"
           role="tabpanel"
         >
           <section className="player-profile-screen-hero">
@@ -157,7 +157,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
       ) : (
         <div
           key={activeTab}
-          className="player-profile-screen-friends"
+          className="player-profile-screen-friends game-screen-tab-panel"
           role="tabpanel"
         >
           <p>{getTexts('GAME_PLAYER_PROFILE_FRIENDS_EMPTY')}</p>

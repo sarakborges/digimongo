@@ -19,7 +19,7 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onOpenDigimons
 }) => (
   <section
-    className="main-menu-screen"
+    className="main-menu-screen game-screen-surface"
     aria-label={getTexts('GAME_PLAYER_OPTIONS')}
   >
     <Button

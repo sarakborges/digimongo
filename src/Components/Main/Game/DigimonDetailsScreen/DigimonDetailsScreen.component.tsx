@@ -526,7 +526,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
 
   return (
     <section
-      className="digimon-details-screen"
+      className="digimon-details-screen game-screen-surface"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -538,7 +538,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       {previousDigimon && (
         <div
           className={
-            'digimon-details-screen-page digimon-details-screen-page-previous ' +
+            'digimon-details-screen-page game-screen-surface digimon-details-screen-page-previous ' +
             carouselPageInteractionClass
           }
           style={carouselPageStyle}
@@ -558,7 +558,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
 
       <div
         className={
-          'digimon-details-screen-page digimon-details-screen-page-current ' +
+          'digimon-details-screen-page game-screen-surface digimon-details-screen-page-current ' +
           carouselPageInteractionClass
         }
         style={carouselPageStyle}
@@ -579,7 +579,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       {nextDigimon && (
         <div
           className={
-            'digimon-details-screen-page digimon-details-screen-page-next ' +
+            'digimon-details-screen-page game-screen-surface digimon-details-screen-page-next ' +
             carouselPageInteractionClass
           }
           style={carouselPageStyle}
