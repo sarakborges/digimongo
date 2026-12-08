@@ -1,7 +1,6 @@
 import type { FC } from 'react'
 
 import type { PointOfInterest } from '../../../../Types'
-
 import { DungeonScreen } from '../DungeonScreen'
 import { PointOfInterestScreen } from '../PointOfInterestScreen'
 
