@@ -1,9 +1,10 @@
 import type { DigimonSpecies } from '../../../../Types'
-import { getTexts } from '../../../../Helpers/Language'
 import { DigitalEncyclopediaAttackList } from '../DigitalEncyclopediaAttackList'
 import { DigitalEncyclopediaCaptureProfile } from '../DigitalEncyclopediaCaptureProfile'
 import { DigitalEncyclopediaDetailFacts } from '../DigitalEncyclopediaDetailFacts'
 import { DigitalEncyclopediaDetailHeader } from '../DigitalEncyclopediaDetailHeader'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 type DigitalEncyclopediaDetailProps = {
   species: DigimonSpecies
