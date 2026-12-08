@@ -1,10 +1,8 @@
-import type { Map as MapLibreMap } from 'maplibre-gl'
-
 import type { PointOfInterest } from '../../Types'
-
 import { createPointOfInterestMap } from './createPointOfInterestMap.helper'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import { normalizePointTags } from './normalizePointTags.helper'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 
 type RegisterMapDungeonClickOptions = {
   map: MapLibreMap
