@@ -1,13 +1,12 @@
-import { useState, type FC } from 'react'
+import type { FC } from 'react'
 
 import { getDigimonDisplayName } from '../../../../Helpers/Digimon'
 import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
 import type { DigimonDetailsScreenProps } from '../../../../Types'
-import { DigimonDetailsCarousel } from '../DigimonDetailsCarousel'
-import { DigimonDecomposeModal } from '../DigimonDecomposeModal'
-import { DigimonDetailsScreenActions } from '../DigimonDetailsScreenActions'
-import { DigimonNicknameModal } from '../DigimonNicknameModal'
 import { getTexts } from '../../../../Helpers/Language'
+import { DigimonDetailsCarousel } from '../DigimonDetailsCarousel'
+import { DigimonDetailsScreenActions } from '../DigimonDetailsScreenActions'
+import { DigimonDetailsScreenDialogs } from '../DigimonDetailsScreenDialogs'
 
 import './DigimonDetailsScreen.style.css'
 
@@ -28,28 +27,12 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   canNavigateNext,
   onRename
 }) => {
-  const [isNicknameModalOpen, setIsNicknameModalOpen] = useState(false)
-  const [isDecomposeModalOpen, setIsDecomposeModalOpen] = useState(false)
-  const [nicknameDraft, setNicknameDraft] = useState(digimon.nickname ?? '')
   const displayName = getDigimonDisplayName(digimon, species)
   const carousel = useDigimonDetailsCarousel({
     canNavigatePrevious,
     canNavigateNext,
     onNavigate
   })
-
-  const handleOpenNicknameModal = () => {
-    setNicknameDraft(digimon.nickname ?? '')
-    setIsNicknameModalOpen(true)
-  }
-  const handleSaveNickname = () => {
-    onRename(digimon.id, nicknameDraft)
-    setIsNicknameModalOpen(false)
-  }
-  const handleConfirmDecompose = () => {
-    setIsDecomposeModalOpen(false)
-    onDecompose()
-  }
 
   return (
     <section
@@ -74,30 +57,19 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         pageStyle={carousel.pageStyle}
         interactionClass={carousel.interactionClass}
         onTrain={onTrain}
-        onRequestRename={handleOpenNicknameModal}
+        onRequestRename={() => window.dispatchEvent(new CustomEvent('digimon-details-rename'))}
         onTransitionEnd={carousel.handleTransitionEnd}
       />
       <DigimonDetailsScreenActions
         displayName={displayName}
         onBack={onBack}
-        onDecompose={() => setIsDecomposeModalOpen(true)}
+        onDecompose={() => window.dispatchEvent(new CustomEvent('digimon-details-decompose'))}
       />
-      <DigimonNicknameModal
-        open={isNicknameModalOpen}
+      <DigimonDetailsScreenDialogs
+        digimon={digimon}
         displayName={displayName}
-        nickname={nicknameDraft}
-        onChange={setNicknameDraft}
-        onCancel={() => {
-          setNicknameDraft(digimon.nickname ?? '')
-          setIsNicknameModalOpen(false)
-        }}
-        onSave={handleSaveNickname}
-      />
-      <DigimonDecomposeModal
-        open={isDecomposeModalOpen}
-        displayName={displayName}
-        onCancel={() => setIsDecomposeModalOpen(false)}
-        onConfirm={handleConfirmDecompose}
+        onRename={onRename}
+        onDecompose={onDecompose}
       />
     </section>
   )
