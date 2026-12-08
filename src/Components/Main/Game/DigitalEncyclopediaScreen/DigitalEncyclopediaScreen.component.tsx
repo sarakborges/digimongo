@@ -13,6 +13,12 @@ import {
 } from '../../../../Helpers/Language'
 
 import './DigitalEncyclopediaScreen.style.css'
+import './DigitalEncyclopediaScreenList.style.css'
+import './DigitalEncyclopediaScreenEntry.style.css'
+import './DigitalEncyclopediaScreenDetail.style.css'
+import './DigitalEncyclopediaScreenDetailHeader.style.css'
+import './DigitalEncyclopediaScreenDetailData.style.css'
+import './DigitalEncyclopediaScreenAttacks.style.css'
 
 type DigitalEncyclopediaScreenProps = {
   speciesById: Record<string, DigimonSpecies>
