@@ -11,7 +11,7 @@
     max(84px, calc(env(safe-area-inset-bottom) + 48px));
   overflow: auto;
   color: var(--palette-white);
-  background: background:
+  background:
     radial-gradient(
       ellipse at 88% 48%,
       color-mix(in srgb, var(--palette-cyan) 20%, transparent),
@@ -31,7 +31,8 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background-image: linear-gradient(
+  background-image:
+    linear-gradient(
       color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
       transparent 1px
     ),
@@ -39,10 +40,10 @@
       90deg,
       color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
       transparent 1px
-    )
+    );
   background-size: 28px 28px;
   content: '';
-  opacity: 0.3
+  opacity: 0.3;
   pointer-events: none;
 }
 

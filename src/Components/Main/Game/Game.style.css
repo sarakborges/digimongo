@@ -70,9 +70,6 @@
     transition-duration: 350ms;
   }
 
-  .loading-screen::before {
-    animation-duration: 2.2s;
-  }
 }
 
 .game-capture-transition {

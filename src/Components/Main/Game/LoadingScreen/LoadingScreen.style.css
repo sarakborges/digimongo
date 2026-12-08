@@ -9,7 +9,7 @@
   padding: 28px 40px;
   overflow: hidden;
   color: var(--palette-white);
-  background: background:
+  background:
     radial-gradient(
       ellipse at 88% 48%,
       color-mix(in srgb, var(--palette-cyan) 20%, transparent),

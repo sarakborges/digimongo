@@ -8,7 +8,7 @@
     max(18px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   overflow: hidden;
   color: var(--palette-white);
-  background: background:
+  background:
     radial-gradient(
       ellipse at 88% 48%,
       color-mix(in srgb, var(--palette-cyan) 20%, transparent),
