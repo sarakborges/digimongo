@@ -22,7 +22,11 @@ import { reverseGeocodeCity } from '../../../Helpers/Geo'
 import { getTexts } from '../../../Helpers/Language'
 import { getPlayerExperienceProgress } from '../../../Helpers/Progression/getPlayerExperienceProgress.helper'
 import { usePlayerCollection } from '../../../Helpers/Systems/Collection'
-import { useGameMap, usePlayerMapPosition } from '../../../Helpers/Systems/Map'
+import {
+  useGameMap,
+  usePlayerMapPosition,
+  useSpawnTokenMap
+} from '../../../Helpers/Systems/Map'
 import {
   usePlayerLocation,
   usePlayerMovement
@@ -401,12 +405,9 @@ export function Game() {
     )
   }, [collectPointOfInterestReward, selectedPointOfInterest])
 
-  const { removeEncounter } = useSpawnTokens({
-    position,
-    mapRef,
-    mapReady,
-    tokensRef
-  })
+  const { nearbyTokens, removeEncounter } = useSpawnTokens({ position })
+
+  useSpawnTokenMap({ tokens: nearbyTokens, mapRef, mapReady, tokensRef })
 
   usePlayerMovement({
     mapRef,
