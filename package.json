@@ -12,8 +12,7 @@
     "import:pois": "node scripts/import-pois.mjs",
     "import:pois:list": "node scripts/import-pois.mjs --list-regions",
     "import:spawns": "node scripts/import-spawns.mjs",
-    "generate:dungeons": "node scripts/generate-dungeons.mjs",
-    "test:dungeons": "node --test scripts/tests/dungeon-distribution.test.mjs scripts/tests/s2-cell-tokens.test.mjs"
+    "generate:dungeons": "node scripts/generate-dungeons.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

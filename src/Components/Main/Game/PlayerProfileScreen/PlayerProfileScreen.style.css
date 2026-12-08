@@ -119,9 +119,7 @@
   border-radius: 50%;
   color: var(--palette-white);
   background: var(--palette-blue);
-  box-shadow:
-    0 0 0 8px color-mix(in srgb, var(--palette-blue) 20%, transparent),
-    0 0 28px color-mix(in srgb, var(--palette-blue) 24%, transparent);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--palette-blue) 24%, transparent);
   cursor: default;
 }
 
@@ -183,9 +181,8 @@
 }
 
 .player-profile-screen-experience {
-  width: 360px;
-  padding: 0 18px;
   height: 6px;
+  margin: 0 18px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--palette-blue) 30%, transparent);
   border-radius: 6px;
