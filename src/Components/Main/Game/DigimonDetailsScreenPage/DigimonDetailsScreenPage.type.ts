@@ -1,6 +1,6 @@
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 
-type DigimonDetailsScreenPageProps = {
+export type DigimonDetailsScreenPageProps = {
   digimon: CapturedDigimon
   species?: DigimonSpecies
   idSuffix: string
