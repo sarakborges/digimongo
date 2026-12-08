@@ -38,6 +38,17 @@ Regras:
 - Os componentes de `src/DesignSystem` devem ser independentes de regras específicas de gameplay.
 - Componentes de tela coordenam apresentação e callbacks; regras de domínio ficam fora deles.
 
+### Tamanho e decomposição de componentes
+
+- Meta obrigatória de revisão: cada arquivo `.component.tsx` deve ter **até 100 linhas**. Ultrapassar 100 linhas exige avaliar e justificar a permanência do conteúdo no mesmo componente; o padrão esperado é decompor.
+- Componentes devem ser pequenos, coesos, reutilizáveis quando houver reutilização real e fáceis de compreender isoladamente.
+- Um componente deve ter uma responsabilidade visual ou de interação clara. Componentes de tela devem compor subcomponentes, não implementar seções inteiras, fluxos de domínio e detalhes de infraestrutura no mesmo arquivo.
+- Extrair seções com estrutura, estado, comportamento ou complexidade visual próprios para diretórios de componente independentes, seguindo o padrão `.component.tsx`, `.style.css` e `index.ts`.
+- Extrair lógica de domínio e regras de gameplay para helpers; extrair coordenação de estado, efeitos e ciclo de vida para hooks.
+- Reutilizar componentes existentes antes de criar equivalentes. Quando houver JSX repetido com a mesma finalidade, avaliar um componente compartilhado.
+- Não atingir o limite por meio de microcomponentes artificiais, wrappers sem significado, fragmentação de uma única responsabilidade ou abstrações que aumentem o acoplamento. A divisão deve melhorar a leitura e a manutenção.
+- Componentes auxiliares não devem ser declarados dentro do módulo de outro componente quando tiverem responsabilidade ou ciclo de vida próprios; devem ter módulo independente.
+
 ### Sistemas, helpers e domínio
 
 Organizar código por responsabilidade, seguindo a separação usada no Into the Digital World:
@@ -157,6 +168,9 @@ Os imports devem manter os grupos visualmente separados por uma linha em branco.
 ## 4. Estilos e interface
 
 - Manter estilos junto ao componente que os utiliza.
+- Meta obrigatória de revisão: cada arquivo `.style.css` deve ter **até 100 linhas**. Ultrapassar esse tamanho exige revisar a separação visual e justificar por que os estilos permanecem no mesmo componente.
+- Folhas de estilo grandes devem ser reduzidas dividindo a interface em subcomponentes semanticamente independentes, cada um com seu próprio diretório e stylesheet; não espalhar fragmentos sem coesão.
+- Agrupar regras por responsabilidade visual e manter os seletores escopados ao componente. Não manter estilos de múltiplas seções independentes em uma única folha apenas por conveniência.
 - Manter estilos globais, reset e variáveis em `src/Assets`.
 - Manter imagens estáticas em `public`, separadas por categoria; não deixar arquivos de imagem soltos dentro de `src`.
 - Reutilizar tokens e variáveis CSS existentes antes de criar valores duplicados.
@@ -200,6 +214,7 @@ Ao concluir cada unidade de trabalho:
 3. Executar `npm run build`.
 4. Executar lint e testes quando existirem scripts correspondentes.
 5. Revisar imports, exports, nomes de classes, acessibilidade e cleanup de efeitos.
+5.1. Verificar a contagem de linhas de todos os arquivos `.component.tsx` e `.style.css` alterados; arquivos acima de 100 linhas devem ser decompostos ou ter uma exceção técnica explicitamente justificada.
 6. Informar exatamente o que foi alterado e quais verificações foram executadas.
 
 Não afirmar que build, lint ou testes passaram sem executá-los. Se o ambiente disponível não permitir a execução, declarar a limitação e fazer revisão estática do código.
