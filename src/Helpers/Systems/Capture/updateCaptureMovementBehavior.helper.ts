@@ -11,9 +11,10 @@ export function updateCaptureMovementBehavior(
   elapsed: number,
   movementFrequency: number
 ) {
-  const dynamic = ['mixed', 'chaotic', 'unpredictable'].includes(
-    settings.movementPattern
-  )
+  const dynamic =
+    settings.movementPattern === 'mixed' ||
+    settings.movementPattern === 'chaotic' ||
+    settings.movementPattern === 'unpredictable'
   if (elapsed < motion.nextBehaviorChange || !dynamic) return
 
   if (settings.movementPattern === 'mixed') {
