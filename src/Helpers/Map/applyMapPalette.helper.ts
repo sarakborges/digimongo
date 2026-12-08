@@ -9,8 +9,6 @@ export function applyMapPalette(
   map: MapLibreMap,
   resolveColorToken: ResolveColorToken
 ) {
-]
-
   // Grass, gardens and other green spaces are landcover polygons.
   if (map.getSource('openmaptiles') && !map.getLayer('landcover_grass')) {
     map.addLayer(
