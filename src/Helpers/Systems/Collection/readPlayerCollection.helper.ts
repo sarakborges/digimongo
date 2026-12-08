@@ -1,42 +1,9 @@
-import type { CapturedDigimon, DigimonAttack } from '../../../Types'
-
+import type { CapturedDigimon } from '../../../Types'
 import { isCapturedDigimon } from './isCapturedDigimon.helper'
 import { writePlayerCollection } from './writePlayerCollection.helper'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
-
-type StoredAttackReference = DigimonAttack | string
-
-function getAttackId(attack?: StoredAttackReference): string | undefined {
-  return typeof attack === 'string' ? attack : attack?.id
-}
-
-function getSpeciesAttack(
-  speciesId: string,
-  attackId: string | undefined,
-  type: DigimonAttack['type']
-): DigimonAttack | undefined {
-  return DIGIMON_SPECIES[speciesId]?.attacks.find(
-    (attack) => attack.id === attackId && attack.type === type
-  )
-}
-
-function hasLegacyStorageFields(value: unknown): boolean {
-  if (typeof value !== 'object' || value === null) {
-    return false
-  }
-
-  return (
-    'cp' in value ||
-    ('fastAttack' in value &&
-      value.fastAttack !== undefined &&
-      typeof value.fastAttack !== 'string') ||
-    ('chargedAttack' in value &&
-      value.chargedAttack !== undefined &&
-      typeof value.chargedAttack !== 'string')
-  )
-}
 
 export function readPlayerCollection(): CapturedDigimon[] {
   if (typeof window === 'undefined') {
@@ -60,8 +27,8 @@ export function readPlayerCollection(): CapturedDigimon[] {
 
     const collection = parsedCollection
       .filter(isCapturedDigimon)
-      .map((digimon) => {
-        const {
+      .map(
+        ({
           id,
           speciesId,
           name,
@@ -72,33 +39,57 @@ export function readPlayerCollection(): CapturedDigimon[] {
           fastAttack: storedFastAttack,
           chargedAttack: storedChargedAttack,
           city
-        } = digimon
-        const fastAttack = getSpeciesAttack(
-          speciesId,
-          getAttackId(storedFastAttack),
-          'fast'
-        )
-        const chargedAttack = getSpeciesAttack(
-          speciesId,
-          getAttackId(storedChargedAttack),
-          'charged'
-        )
+        }) => {
+          const speciesAttacks =
+            DIGIMON_SPECIES[speciesId]?.attacks ?? []
+          const fastAttackId =
+            typeof storedFastAttack === 'string'
+              ? storedFastAttack
+              : storedFastAttack?.id
+          const chargedAttackId =
+            typeof storedChargedAttack === 'string'
+              ? storedChargedAttack
+              : storedChargedAttack?.id
+          const fastAttack = speciesAttacks.find(
+            (attack) => attack.id === fastAttackId && attack.type === 'fast'
+          )
+          const chargedAttack = speciesAttacks.find(
+            (attack) =>
+              attack.id === chargedAttackId && attack.type === 'charged'
+          )
 
-        return {
-          id,
-          speciesId,
-          name,
-          ...(nickname === undefined ? {} : { nickname }),
-          capturedAt,
-          ...(level === undefined ? {} : { level }),
-          ...(ivs === undefined ? {} : { ivs: { ...ivs } }),
-          ...(fastAttack ? { fastAttack } : {}),
-          ...(chargedAttack ? { chargedAttack } : {}),
-          ...(city === undefined ? {} : { city })
+          return {
+            id,
+            speciesId,
+            name,
+            ...(nickname === undefined ? {} : { nickname }),
+            capturedAt,
+            ...(level === undefined ? {} : { level }),
+            ...(ivs === undefined ? {} : { ivs: { ...ivs } }),
+            ...(fastAttack ? { fastAttack } : {}),
+            ...(chargedAttack ? { chargedAttack } : {}),
+            ...(city === undefined ? {} : { city })
+          }
         }
-      })
+      )
 
-    if (parsedCollection.some(hasLegacyStorageFields)) {
+    const hasLegacyData = parsedCollection.some((digimon) => {
+      if (typeof digimon !== 'object' || digimon === null) {
+        return false
+      }
+
+      return (
+        'cp' in digimon ||
+        ('fastAttack' in digimon &&
+          typeof digimon.fastAttack === 'object' &&
+          digimon.fastAttack !== null) ||
+        ('chargedAttack' in digimon &&
+          typeof digimon.chargedAttack === 'object' &&
+          digimon.chargedAttack !== null)
+      )
+    })
+
+    if (hasLegacyData) {
       writePlayerCollection(collection)
     }
 
