@@ -89,19 +89,8 @@
   }
 }
 
-@keyframes introduction-dialog-enter-reduced {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .introduction-dialog {
-    animation-name: introduction-dialog-enter-reduced;
-    animation-duration: 350ms;
+    animation: none;
   }
 }
