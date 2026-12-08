@@ -10,7 +10,10 @@ type ModalProps = {
 
 export function Modal({ label, children, className }: ModalProps) {
   return (
-    <div className={["modal", className].filter(Boolean).join(" ")} role="presentation">
+    <div
+      className={['modal', className].filter(Boolean).join(' ')}
+      role="presentation"
+    >
       <section
         className="modal-dialog"
         role="dialog"
