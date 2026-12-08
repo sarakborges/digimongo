@@ -98,6 +98,7 @@ function parseArguments(argumentsList) {
     output: DEFAULT_OUTPUT,
     cache: DEFAULT_CACHE,
     limit: 20,
+    offset: 0,
     radius: 100,
     refresh: false,
     help: false
@@ -118,7 +119,7 @@ function parseArguments(argumentsList) {
 
     const [rawName, inlineValue] = argument.split('=', 2)
     const name = rawName.slice(2)
-    const accepted = ['input', 'output', 'cache', 'limit', 'radius']
+    const accepted = ['input', 'output', 'cache', 'limit', 'offset', 'radius']
 
     if (!argument.startsWith('--') || !accepted.includes(name)) {
       throw new Error('Unknown argument: ' + argument)
@@ -186,7 +187,7 @@ function stableHash(value) {
   return hash >>> 0
 }
 
-function selectSample(features, limit) {
+function selectSample(features, limit, offset = 0) {
   const buckets = new Map()
 
   for (const feature of features) {
@@ -218,7 +219,7 @@ function selectSample(features, limit) {
   const selected = []
   let offset = 0
 
-  while (selected.length < limit) {
+  while (selected.length < offset + limit) {
     let added = false
 
     for (const bucket of orderedBuckets) {
@@ -239,7 +240,7 @@ function selectSample(features, limit) {
     offset += 1
   }
 
-  return selected
+  return selected.slice(offset, offset + limit)
 }
 
 function normalizeText(value) {
@@ -846,7 +847,7 @@ async function runPilot(options) {
     throw new Error('The POI input must be a GeoJSON FeatureCollection.')
   }
 
-  const sample = selectSample(source.features, options.limit)
+  const sample = selectSample(source.features, options.limit, options.offset)
 
   if (sample.length === 0) {
     throw new Error('No POIs without images and valid coordinates were found.')
@@ -899,6 +900,7 @@ async function runPilot(options) {
       provider: 'Wikimedia Commons GeoData',
       radiusMeters: options.radius,
       sampleLimit: options.limit,
+      sampleOffset: options.offset,
       metadataCandidatesPerPoi: MAX_METADATA_CANDIDATES,
       matchingVersion: 2,
       cacheTtlDays: CACHE_TTL_MS / (24 * 60 * 60 * 1000)
@@ -926,6 +928,7 @@ async function main() {
       'Read-only pilot for geotagged Wikimedia Commons images.\n\n' +
         'npm run pilot:poi-images:commons\n' +
         'npm run pilot:poi-images:commons -- --limit 30 --radius 100\n' +
+        'npm run pilot:poi-images:commons -- --limit 20 --offset 20\n' +
         'npm run pilot:poi-images:commons -- --refresh\n'
     )
     return
