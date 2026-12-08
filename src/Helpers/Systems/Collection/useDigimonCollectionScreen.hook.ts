@@ -8,10 +8,7 @@ import type {
   DigimonCollectionSortMethod,
   DigimonSpecies
 } from '../../../Types'
-import {
-  getDigimonCp,
-  getDigimonDisplayName
-} from '../../Digimon'
+import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
 import { getTextLocale, getTexts } from '../../Language'
 
 type UseDigimonCollectionScreenProps = {
