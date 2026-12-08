@@ -1,15 +1,17 @@
 import type { FC } from 'react'
 
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import { DigimonTrainingPanelAction } from '../DigimonTrainingPanelAction'
+import { DigimonTrainingPanelHeader } from '../DigimonTrainingPanelHeader'
+import { DigimonTrainingPanelResources } from '../DigimonTrainingPanelResources'
+
 import { DIGIMON_TRAINING_LEVEL_STEP } from '../../../../Constants/Progression.constants'
+
 import {
   getDigimonCp,
   getDigimonTrainingCost
 } from '../../../../Helpers/Digimon'
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-import { DigimonTrainingPanelAction } from '../DigimonTrainingPanelAction'
-import { DigimonTrainingPanelHeader } from '../DigimonTrainingPanelHeader'
-import { DigimonTrainingPanelResources } from '../DigimonTrainingPanelResources'
 
 import './DigimonTrainingPanel.style.css'
 
@@ -59,23 +61,17 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
     '{{REQUIRED}}': energyRequired,
     '{{AVAILABLE}}': numberFormatter.format(digitalEnergy)
   })
-  const speciesCodeAriaLabel = getTexts(
-    'DIGIMON_TRAINING_COST_VALUE_LABEL',
-    {
-      '{{REQUIRED}}': speciesCodeRequired,
-      '{{AVAILABLE}}': numberFormatter.format(speciesCodeCount)
-    }
-  )
+  const speciesCodeAriaLabel = getTexts('DIGIMON_TRAINING_COST_VALUE_LABEL', {
+    '{{REQUIRED}}': speciesCodeRequired,
+    '{{AVAILABLE}}': numberFormatter.format(speciesCodeCount)
+  })
 
   return (
     <section
       className="digimon-training-panel"
       aria-label={getTexts('DIGIMON_TRAINING_LABEL')}
     >
-      <DigimonTrainingPanelHeader
-        currentCp={currentCp}
-        nextCp={nextCp}
-      />
+      <DigimonTrainingPanelHeader currentCp={currentCp} nextCp={nextCp} />
       <DigimonTrainingPanelResources
         speciesName={speciesName}
         energyValue={numberFormatter.format(digitalEnergy)}
