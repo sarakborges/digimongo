@@ -13,20 +13,14 @@ import type {
 } from '../../../Types'
 
 import {
-  DIGIMON_FALLBACK_ARTWORK,
-  DIGIMON_SPECIES
-} from '../../../Constants/Digimon.constants'
-import {
   GAME_ZOOM,
   MAP_MAX_PITCH,
   MAP_MAX_ZOOM,
   MAP_MIN_ZOOM,
   MAP_PITCH,
-  MAP_STYLE_URL,
-  SPAWN_RADIUS_METERS
+  MAP_STYLE_URL
 } from '../../../Constants/Game.constants'
 
-import { getDistanceInMeters } from '../../Geo'
 import {
   addDungeonLayers,
   addGameMapSources,
@@ -36,13 +30,13 @@ import {
   addPointOfInterestLayers,
   addSpawnTokenLayers,
   applyMapPalette,
+  loadDigimonTokenImages,
+  registerMapDungeonClick,
+  registerMapHoverInteractions,
+  registerMapPointOfInterestClick,
   attachMapBearingRotation,
   createPointOfInterestMap,
   startPlayerRangeAnimation,
-  getMarkerHit,
-  isInsideCircle,
-  loadMapImage,
-  normalizePointCoordinates,
   normalizePointTags
 } from '../../Map'
 
@@ -228,338 +222,45 @@ export function useGameMap({
       addPlayerPositionGlowLayer(map, resolveColorToken)
       addPlayerProfileMarker(map, resolveColorToken)
 
-      map.on('mousemove', (event) => {
-        const currentPosition = positionRef.current
-        const pointerCoordinates = {
-          latitude: event.lngLat.lat,
-          longitude: event.lngLat.lng
-        }
-        const isInsideSpawnRadius =
-          currentPosition !== null &&
-          getDistanceInMeters(currentPosition, pointerCoordinates) <=
-            SPAWN_RADIUS_METERS
+      registerMapHoverInteractions({ map, positionRef, tokensRef })
 
-        const markerHit = isInsideSpawnRadius
-          ? getMarkerHit(
-              map,
-              [event.point.x, event.point.y],
-              currentPosition,
-              tokensRef.current
-            )
-          : null
-        const pointOfInterestHit =
-          isInsideSpawnRadius &&
-          map.queryRenderedFeatures(event.point, {
-            layers: ['poi-marker']
-          }).length > 0
-        const dungeonHit =
-          map.queryRenderedFeatures(event.point, {
-            layers: ['dungeon-marker']
-          }).length > 0
-        const playerMarkerHit = map.queryRenderedFeatures(event.point, {
-          layers: ['player-position-marker']
-        }).length > 0
-
-        map.getCanvas().style.cursor =
-          !playerMarkerHit &&
-          (markerHit === 'token' || pointOfInterestHit || dungeonHit)
-            ? 'pointer'
-            : ''
+      registerMapPointOfInterestClick({
+        map,
+        positionRef,
+        isClickSuppressed: mapBearingRotation.isClickSuppressed,
+        onSelect: (point) => onPointOfInterestSelectRef.current(point)
       })
 
-      map.on('click', 'poi-marker', (event) => {
-        if (
-          mapBearingRotation.isClickSuppressed() ||
-          map.queryRenderedFeatures(event.point, {
-            layers: ['player-position-marker', 'dungeon-marker']
-          }).length > 0
-        ) {
-          return
-        }
-
-        const feature = event.features?.find(
-          (item) => item.geometry.type === 'Point'
-        )
-
-        if (!feature || feature.geometry.type !== 'Point') {
-          return
-        }
-
-        const properties = feature.properties ?? {}
-        const originalCoordinates = normalizePointCoordinates(
-          properties.originalCoordinates
-        )
-        const [longitude, latitude] =
-          originalCoordinates ?? feature.geometry.coordinates
-        const id = properties.id ?? feature.id
-        const currentPosition = positionRef.current
-
-        if (
-          id === undefined ||
-          id === null ||
-          !currentPosition ||
-          getDistanceInMeters(currentPosition, { latitude, longitude }) >
-            SPAWN_RADIUS_METERS
-        ) {
-          return
-        }
-
-        onPointOfInterestSelectRef.current({
-          id: String(id),
-          name: String(properties.name ?? 'Unnamed POI'),
-          category: String(properties.category ?? 'other'),
-          categoryValue: String(properties.categoryValue ?? 'point'),
-          available: properties.available === true,
-          osmUrl: String(properties.osmUrl ?? ''),
-          ...(typeof properties.imageUrl === 'string' && properties.imageUrl
-            ? { imageUrl: properties.imageUrl }
-            : {}),
-          latitude,
-          longitude,
-          tags: normalizePointTags(properties.tags)
-        })
+      registerMapDungeonClick({
+        map,
+        poiMap,
+        isClickSuppressed: mapBearingRotation.isClickSuppressed,
+        isDisposed: () => mapDisposed,
+        onSelect: (dungeon) => onDungeonSelectRef.current(dungeon)
       })
 
-      map.on('click', 'dungeon-marker', async (event) => {
-        if (
-          mapBearingRotation.isClickSuppressed() ||
-          map.queryRenderedFeatures(event.point, {
-            layers: ['player-position-marker']
-          }).length > 0
-        ) {
-          return
-        }
-
-        const feature = event.features?.find(
-          (item) => item.geometry.type === 'Point'
-        )
-
-        if (!feature || feature.geometry.type !== 'Point') {
-          return
-        }
-
-        const dungeonProperties = feature.properties ?? {}
-        const poiId = String(dungeonProperties.poiId ?? '')
-
-        if (!poiId) {
-          return
-        }
-
-        let poiCollection = poiMap.getCollection()
-
-        if (!poiCollection) {
-          await poiMap.load()
-          poiCollection = poiMap.getCollection()
-        }
-
-        if (mapDisposed) {
-          return
-        }
-
-        const poiFeature = poiCollection?.features.find(
-          (item) => String(item.properties?.id ?? item.id ?? '') === poiId
-        )
-        const poiProperties = poiFeature?.properties ?? {}
-        const poiCoordinates =
-          normalizePointCoordinates(poiProperties.originalCoordinates) ??
-          (poiFeature?.geometry?.type === 'Point'
-            ? normalizePointCoordinates(poiFeature.geometry.coordinates)
-            : null) ??
-          normalizePointCoordinates(feature.geometry.coordinates)
-
-        if (!poiCoordinates) {
-          return
-        }
-
-        const imageUrl =
-          typeof poiProperties.imageUrl === 'string' && poiProperties.imageUrl
-            ? poiProperties.imageUrl
-            : typeof dungeonProperties.imageUrl === 'string' &&
-                dungeonProperties.imageUrl
-              ? dungeonProperties.imageUrl
-              : undefined
-
-        onDungeonSelectRef.current({
-          id: String(poiProperties.id ?? poiId),
-          name: String(
-            poiProperties.name ?? dungeonProperties.poiName ?? 'Unnamed POI'
-          ),
-          category: String(
-            poiProperties.category ?? dungeonProperties.poiCategory ?? 'other'
-          ),
-          categoryValue: String(
-            poiProperties.categoryValue ??
-              dungeonProperties.poiCategoryValue ??
-              'point'
-          ),
-          available: poiProperties.available === true,
-          osmUrl: String(poiProperties.osmUrl ?? ''),
-          ...(imageUrl ? { imageUrl } : {}),
-          latitude: poiCoordinates[1],
-          longitude: poiCoordinates[0],
-          tags: normalizePointTags(poiProperties.tags)
-        })
-      })
-
-      const finishMapSetup = () => {
-        setMapReady(true)
-      }
-
-      const loadDigimonTokenImages = async () => {
-        const fallbackImage = await loadMapImage(DIGIMON_FALLBACK_ARTWORK)
-
-        if (mapDisposed) {
-          return
-        }
-
-        if (!fallbackImage) {
-          finishMapSetup()
-          return
-        }
-
-        map.addImage('digimon-token-fallback', fallbackImage, {
-          pixelRatio: DIGIMON_MAP_SPRITE_PIXEL_RATIO
-        })
-
-        const speciesImages = await Promise.all(
-          Object.values(DIGIMON_SPECIES).map(async (species) => ({
-            speciesId: species.id,
-            image: species.image ? await loadMapImage(species.image) : null
-          }))
-        )
-
-        if (mapDisposed) {
-          return
-        }
-
-        speciesImages.forEach(({ speciesId, image }) => {
-          map.addImage(`digimon-token-${speciesId}`, image ?? fallbackImage, {
-            pixelRatio: DIGIMON_MAP_SPRITE_PIXEL_RATIO
-          })
-        })
-
-        map.addLayer({
-          id: 'spawn-token-art',
-          type: 'symbol',
-          source: 'spawn-tokens',
-          layout: {
-            'icon-image': ['concat', 'digimon-token-', ['get', 'speciesId']],
-            'icon-size': [
-              'interpolate',
-              ['linear'],
-              ['zoom'],
-              MAP_MIN_ZOOM,
-              0.8,
-              GAME_ZOOM,
-              1,
-              MAP_MAX_ZOOM,
-              1.4
-            ],
-            'icon-anchor': 'center',
-            'icon-allow-overlap': true,
-            'icon-ignore-placement': true,
-            'icon-padding': 0,
-            'icon-rotation-alignment': 'viewport',
-            'icon-pitch-alignment': 'viewport'
-          },
-          paint: {
-            'icon-opacity': 1,
-            'icon-opacity-transition': {
-              duration: 200
-            }
-          }
-        }, 'player-position-marker')
-
-        map.on('click', 'spawn-token-art', (event) => {
-          if (mapBearingRotation.consumeClickSuppression()) {
-            return
-          }
-
-          if (
-            map.queryRenderedFeatures(event.point, {
-              layers: ['player-position-marker']
-            }).length > 0
-          ) {
-            return
-          }
-
-          if (
-            map.queryRenderedFeatures(event.point, {
-              layers: ['poi-marker', 'dungeon-marker']
-            }).length > 0
-          ) {
-            return
-          }
-
-          const currentPosition = positionRef.current
-          const feature = event.features?.find(
-            (item) => item.geometry.type === 'Point'
-          )
-
-          if (
-            !currentPosition ||
-            !feature ||
-            feature.geometry.type !== 'Point'
-          ) {
-            return
-          }
-
-          const encounterId = feature.properties?.id
-
-          if (typeof encounterId !== 'string') {
-            return
-          }
-
-          const encounter = tokensRef.current.find(
-            (token) => token.id === encounterId
-          )
-
-          if (!encounter) {
-            return
-          }
-
-          const [longitude, latitude] = feature.geometry.coordinates
-          const markerPoint = map.project([longitude, latitude])
-          const clickPoint: [number, number] = [event.point.x, event.point.y]
-
-          if (!isInsideCircle([markerPoint.x, markerPoint.y], clickPoint, 26)) {
-            return
-          }
-
-          const clickCoordinates = {
-            latitude: event.lngLat.lat,
-            longitude: event.lngLat.lng
-          }
-
-          if (
-            getDistanceInMeters(currentPosition, clickCoordinates) >
-            SPAWN_RADIUS_METERS
-          ) {
-            return
-          }
-
+      void loadDigimonTokenImages({
+        map,
+        positionRef,
+        tokensRef,
+        isDisposed: () => mapDisposed,
+        consumeClickSuppression: mapBearingRotation.consumeClickSuppression,
+        onEncounterSelect: (encounter) =>
           onEncounterSelectRef.current(encounter)
-        })
-
-        for (const layerId of [
-          'spawn-token-fallback-outline',
-          'spawn-token-fallback-body',
-          'spawn-token-fallback-core'
-        ]) {
-          map.setLayoutProperty(layerId, 'visibility', 'none')
-        }
-
-        finishMapSetup()
-      }
-
-      void loadDigimonTokenImages().catch((imageError: unknown) => {
-        if (mapDisposed) {
-          return
-        }
-
-        console.error('Could not load Digimon art.', imageError)
-        finishMapSetup()
       })
+        .then(() => {
+          if (!mapDisposed) {
+            setMapReady(true)
+          }
+        })
+        .catch((imageError: unknown) => {
+          if (mapDisposed) {
+            return
+          }
+
+          console.error('Could not load Digimon art.', imageError)
+          setMapReady(true)
+        })
     })
 
     return () => {
