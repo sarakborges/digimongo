@@ -1,14 +1,22 @@
-import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
-import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
 import { useGameCaptureFlow } from '../Capture'
 import { useGameWorld, useGameWorldInteractions } from '../World'
+
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
 
 type UseGameWorldSessionProps = {
   profile: Parameters<typeof useGameWorld>[0]['profile']
   addDigimon: Parameters<typeof useGameCaptureFlow>[0]['addDigimon']
-  addCaptureRewards: Parameters<typeof useGameCaptureFlow>[0]['addCaptureRewards']
-  updateDigimonCity: Parameters<typeof useGameCaptureFlow>[0]['updateDigimonCity']
-  collectPointOfInterestReward: (pointId: string, duration: number) => number | null
+  addCaptureRewards: Parameters<
+    typeof useGameCaptureFlow
+  >[0]['addCaptureRewards']
+  updateDigimonCity: Parameters<
+    typeof useGameCaptureFlow
+  >[0]['updateDigimonCity']
+  collectPointOfInterestReward: (
+    pointId: string,
+    duration: number
+  ) => number | null
   onTransition: () => void
   onReturnToMap: () => void
   onViewCapturedDigimon: (digimonId: string) => void
