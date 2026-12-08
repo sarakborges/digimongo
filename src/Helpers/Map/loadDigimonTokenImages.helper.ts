@@ -1,8 +1,9 @@
 import type { MutableRefObject } from 'react'
 
-import type { Map as MapLibreMap } from 'maplibre-gl'
-
 import type { Coordinates, DigimonEncounter } from '../../Types'
+import { loadMapImage } from './loadMapImage.helper'
+import { registerSpawnTokenSelection } from './registerSpawnTokenSelection.helper'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 
 import {
   DIGIMON_FALLBACK_ARTWORK,
@@ -13,11 +14,6 @@ import {
   MAP_MAX_ZOOM,
   MAP_MIN_ZOOM
 } from '../../Constants/Game.constants'
-
-import { loadMapImage } from './loadMapImage.helper'
-import {
-  registerSpawnTokenSelection
-} from './registerSpawnTokenSelection.helper'
 
 const DIGIMON_MAP_SPRITE_PIXEL_RATIO = 3
 
