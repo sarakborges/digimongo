@@ -2,7 +2,11 @@ import { FaCheck, FaXmark } from 'react-icons/fa6'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { Modal } from '../../../../DesignSystem/Modal'
-import { getTexts } from '../../../../Helpers/Language'type DigimonDecomposeModalProps = {
+import { getTexts } from '../../../../Helpers/Language'
+
+import './DigimonDecomposeModal.style.css'
+
+type DigimonDecomposeModalProps = {
   open: boolean
   displayName: string
   onCancel: () => void
@@ -65,5 +69,3 @@ export function DigimonDecomposeModal({
     </Modal>
   )
 }
-
-import './DigimonDecomposeModal.style.css'
