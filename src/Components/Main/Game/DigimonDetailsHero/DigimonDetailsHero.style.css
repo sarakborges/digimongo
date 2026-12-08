@@ -1,0 +1,113 @@
+.digimon-details-screen-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0 18px;
+  text-align: center;
+}
+
+.digimon-details-screen-cp {
+  position: relative;
+  z-index: 3;
+  margin: 0;
+  font-size: 25.2px;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.digimon-details-screen-cp-arc {
+  position: absolute;
+  z-index: 2;
+  top: 52px;
+  left: 50%;
+  width: 212px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--palette-cyan) 0 var(--level-progress),
+    color-mix(in srgb, var(--palette-cyan) 18%, transparent)
+      var(--level-progress) 100%
+  );
+  filter: drop-shadow(
+    0 0 8px color-mix(in srgb, var(--palette-blue) 22%, transparent)
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent 93%,
+    var(--palette-navy) 94%
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent 93%,
+    var(--palette-navy) 94%
+  );
+  transform: translateX(-50%) rotate(-90deg);
+  pointer-events: none;
+}
+
+.digimon-details-screen-visual {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 204px;
+  height: 204px;
+  margin-top: 21px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--palette-blue) 22%, transparent),
+      transparent 68%
+    ),
+    color-mix(in srgb, var(--palette-navy) 18%, transparent);
+  box-shadow:
+    0 0 28px color-mix(in srgb, var(--palette-blue) 14%, transparent),
+    inset 0 0 24px color-mix(in srgb, var(--palette-cyan) 6%, transparent);
+}
+
+.digimon-details-screen-visual img {
+  display: block;
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  filter: drop-shadow(
+    0 0 16px color-mix(in srgb, var(--palette-cyan) 40%, transparent)
+  );
+  user-select: none;
+}
+
+.digimon-details-screen-visual svg {
+  width: 52px;
+  height: 52px;
+  color: var(--palette-cyan);
+}
+
+.digimon-details-screen-name-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.digimon-details-screen-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  max-width: 100%;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.digimon-details-screen-name-label {
+  color: var(--palette-white);
+  font-size: 25.2px;
+  font-weight: 900;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--palette-cyan) 22%, transparent);
+}
