@@ -157,7 +157,7 @@ export function Game() {
         profile.digitalEnergy - previousRewards.digitalEnergy
 
       if (experienceGained > 0) {
-        enqueueGameToast(`+${experienceGained} exp`)
+        enqueueGameToast(`+${experienceGained} EXP`)
       }
 
       if (digitalEnergyGained > 0) {
