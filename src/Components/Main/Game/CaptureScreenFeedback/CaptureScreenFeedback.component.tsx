@@ -5,7 +5,10 @@ type CaptureScreenFeedbackProps = {
   type: 'success' | 'error'
 }
 
-export function CaptureScreenFeedback({ id, type }: CaptureScreenFeedbackProps) {
+export function CaptureScreenFeedback({
+  id,
+  type
+}: CaptureScreenFeedbackProps) {
   return (
     <div
       key={id}
