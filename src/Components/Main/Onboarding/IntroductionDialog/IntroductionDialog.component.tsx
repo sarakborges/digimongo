@@ -21,7 +21,7 @@ export const IntroductionDialog: FC<IntroductionDialogProps> = ({
   onContinue,
   speaker
 }) => (
-  <section className="introduction-dialog">
+  <section className="introduction-dialog game-screen-surface">
     <div className="introduction-dialog-environment" aria-hidden="true">
       <span className="introduction-dialog-signal introduction-dialog-signal-first" />
       <span className="introduction-dialog-signal introduction-dialog-signal-second" />

@@ -6,44 +6,10 @@
   display: flex;
   flex-direction: column;
   gap: 28px;
-  padding: max(44px, calc(env(safe-area-inset-top) + 28px)) 22px
-    max(80px, calc(env(safe-area-inset-bottom) + 64px));
+  padding: 44px 22px 80px;
   overflow: hidden;
   color: var(--palette-white);
-  background:
-    radial-gradient(
-      ellipse at 88% 48%,
-      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
-      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
-      var(--palette-navy)
-    );
-  isolation: isolate;
   animation: main-menu-screen-enter 240ms ease-out both;
-}
-
-.main-menu-screen::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 28px 28px;
-  content: '';
-  opacity: 0.3;
-  pointer-events: none;
 }
 
 .main-menu-screen-options {
@@ -59,6 +25,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  gap: 8px;
   width: 100%;
   min-height: 60px;
   padding: 0 10px 0 18px;
@@ -68,7 +35,7 @@
   background: transparent;
   box-shadow: none;
   cursor: pointer;
-  text-align: right;
+  text-align: left;
   transition:
     color 180ms ease,
     text-shadow 180ms ease;
@@ -76,10 +43,10 @@
 
 .main-menu-screen-option:hover,
 .main-menu-screen-option:focus-visible {
-  color: var(--palette-cyan);
+  color: var(--palette-blue);
   background: transparent;
   box-shadow: none;
-  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-blue) 34%, transparent);
 }
 
 .main-menu-screen-option:active {
@@ -87,13 +54,31 @@
 }
 
 .main-menu-screen-option:focus-visible {
-  outline: 2px solid var(--palette-cyan);
+  outline: 2px solid var(--palette-blue);
   outline-offset: -3px;
+}
+
+.main-menu-screen-option-icon {
+  display: grid;
+  flex: 0 0 48px;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(
+    0 0 10px color-mix(in srgb, var(--palette-blue) 28%, transparent)
+  );
+}
+
+.main-menu-screen-option-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .main-menu-screen-option-copy {
   display: grid;
-  justify-items: end;
+  justify-items: start;
   gap: 5px;
   min-width: 0;
 }

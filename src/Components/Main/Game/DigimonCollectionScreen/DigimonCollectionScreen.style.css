@@ -6,44 +6,11 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: max(20px, calc(env(safe-area-inset-top) + 12px)) 14px
-    max(16px, calc(env(safe-area-inset-bottom) + 12px));
+  padding: 20px 22px 16px;
   overflow: hidden;
   color: var(--palette-white);
-  background:
-    radial-gradient(
-      ellipse at 88% 48%,
-      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
-      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
-      var(--palette-navy)
-    );
   isolation: isolate;
   animation: digimon-collection-screen-enter 420ms ease-out both;
-}
-
-.digimon-collection-screen::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 28px 28px;
-  content: '';
-  opacity: 0.3;
-  pointer-events: none;
 }
 
 .digimon-collection-screen-hidden {
@@ -68,24 +35,47 @@
 
 .digimon-collection-screen-tabs {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  gap: 22px;
+  gap: 16px;
 }
 
 .digimon-collection-screen-tab {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
   padding: 4px 0;
   border: 0;
   color: color-mix(in srgb, var(--palette-white) 68%, transparent);
   background: transparent;
   font: inherit;
-  font-size: 17px;
-  font-weight: 850;
-  letter-spacing: 0.16em;
   cursor: pointer;
   transition:
     color 180ms ease,
     text-shadow 180ms ease;
+}
+
+.digimon-collection-screen-tab-title {
+  color: inherit;
+  font-size: 17px;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+}
+
+.digimon-collection-screen-tab-subtitle {
+  color: color-mix(in srgb, var(--palette-white) 62%, transparent);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.digimon-collection-screen-tab-separator {
+  align-self: center;
+  flex: 0 0 1px;
+  width: 1px;
+  height: 28px;
+  background: color-mix(in srgb, var(--palette-white) 24%, transparent);
 }
 
 .digimon-collection-screen-tab-active,
@@ -97,13 +87,6 @@
 .digimon-collection-screen-tab:focus-visible {
   outline: 2px solid var(--palette-cyan);
   outline-offset: 5px;
-}
-
-.digimon-collection-screen-heading span {
-  color: color-mix(in srgb, var(--palette-white) 62%, transparent);
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: 0.14em;
 }
 
 .digimon-collection-screen-search {
@@ -316,8 +299,8 @@
 
 .button.digimon-collection-screen-sort-trigger {
   position: absolute;
-  right: max(18px, calc(env(safe-area-inset-right) + 12px));
-  bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+  right: 18px;
+  bottom: 18px;
   pointer-events: auto;
 }
 
@@ -345,42 +328,10 @@
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: max(44px, calc(env(safe-area-inset-top) + 28px)) 22px
-    max(80px, calc(env(safe-area-inset-bottom) + 64px));
+  padding: 44px 22px 80px;
   overflow: auto;
-  background:
-    radial-gradient(
-      ellipse at 88% 48%,
-      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
-      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
-      var(--palette-navy)
-    );
   pointer-events: auto;
   animation: digimon-collection-sort-enter 240ms ease-out both;
-}
-
-.digimon-collection-screen-sort-menu::before {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 28px 28px;
-  content: '';
-  opacity: 0.3;
-  pointer-events: none;
 }
 
 .digimon-collection-screen-sort-menu-list {
@@ -388,7 +339,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  width: min(100%, 300px);
+  width: 300px;
   margin-left: auto;
 }
 
@@ -487,16 +438,6 @@
   text-align: center;
 }
 
-.digimon-collection-screen-empty > svg {
-  width: 42px;
-  height: 42px;
-  margin-bottom: 6px;
-  color: var(--palette-cyan);
-  filter: drop-shadow(
-    0 0 14px color-mix(in srgb, var(--palette-cyan) 30%, transparent)
-  );
-}
-
 .digimon-collection-screen-empty-no-results {
   width: 100%;
   height: 100%;
@@ -543,6 +484,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .digimon-collection-screen-results {
+    animation-duration: 350ms;
+  }
+
   .digimon-collection-screen {
     animation-name: digimon-collection-screen-enter-reduced;
     animation-duration: 350ms;
@@ -569,26 +514,8 @@
 .digimon-collection-screen-digitama-entry {
   display: flex;
   align-items: center;
-  gap: 14px;
   min-height: 54px;
   color: var(--palette-white);
-}
-
-.digimon-collection-screen-digitama-icon {
-  display: grid;
-  flex: 0 0 44px;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  color: var(--palette-cyan);
-  background: color-mix(in srgb, var(--palette-navy) 54%, transparent);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 18%, transparent);
-}
-
-.digimon-collection-screen-digitama-icon svg {
-  width: 20px;
-  height: 20px;
 }
 
 .digimon-collection-screen-digitama-copy {

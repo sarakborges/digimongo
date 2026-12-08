@@ -8,42 +8,11 @@
   padding: 0 18px 0;
   overflow: hidden;
   color: var(--palette-white);
-  background:
-    radial-gradient(
-      ellipse at 88% 48%,
-      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
-      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
-      var(--palette-navy)
-    );
   isolation: isolate;
   touch-action: pan-y;
   animation: digimon-details-screen-enter 420ms ease-out both;
 }
 
-.digimon-details-screen::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 28px 28px;
-  content: '';
-  opacity: 0.3;
-  pointer-events: none;
-}
 
 .digimon-details-screen-page {
   position: absolute;
@@ -53,41 +22,10 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at 88% 48%,
-      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
-      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
-      var(--palette-navy)
-    );
   isolation: isolate;
   pointer-events: none;
 }
 
-.digimon-details-screen-page::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 28px 28px;
-  content: '';
-  opacity: 0.3;
-  pointer-events: none;
-}
 
 .digimon-details-screen-page-previous {
   left: -100%;
@@ -588,4 +526,38 @@
 .button.game-control-button.digimon-details-screen-nickname-edit svg {
   width: 11px;
   height: 11px;
+}
+
+.digimon-details-screen-decompose-modal {
+  display: grid;
+  gap: 16px;
+}
+
+.digimon-details-screen-decompose-modal-description {
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 78%, transparent);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.digimon-details-screen-decompose-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.digimon-details-screen-decompose-modal-actions .button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  min-height: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.digimon-details-screen-decompose-modal-actions svg {
+  width: 14px;
+  height: 14px;
 }

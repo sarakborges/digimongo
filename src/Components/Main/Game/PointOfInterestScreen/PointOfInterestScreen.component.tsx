@@ -59,7 +59,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
 
   return (
     <section
-      className="point-of-interest-screen"
+      className="point-of-interest-screen game-screen-surface"
       aria-label={getTexts('GAME_POI_SCREEN_LABEL', {
         '{{NAME}}': point.name
       })}

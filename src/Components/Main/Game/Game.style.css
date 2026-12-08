@@ -15,8 +15,7 @@
   height: 640px;
   overflow: hidden;
   background: var(--palette-navy);
-  transform: translate(-50%, -50%)
-    scale(min(tan(atan2(100dvw, 360px)), tan(atan2(100dvh, 640px))));
+  transform: translate(-50%, -50%);
   transform-origin: center;
 }
 
@@ -117,7 +116,7 @@
 /* One CP presentation pattern shared by every game screen. */
 .game-cp {
   color: var(--palette-white);
-  font-size: clamp(18px, 5vw, 25px);
+  font-size: 25px;
   font-weight: 550;
   line-height: 1;
   text-shadow:
@@ -174,7 +173,7 @@
 .button.game-back-button {
   position: absolute;
   z-index: 40;
-  bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
 }
@@ -183,4 +182,58 @@
 .button.game-control-button.game-back-button:focus,
 .button.game-control-button.game-back-button:focus-visible {
   transform: translateX(-50%);
+}
+
+
+/* Shared background glow and grid for every game screen. */
+.game-screen-surface {
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 88% 48%,
+      color-mix(in srgb, var(--palette-blue) 20%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
+      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
+      var(--palette-navy)
+    );
+}
+
+.game-screen-surface::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--palette-blue) 8%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--palette-blue) 8%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+  content: '';
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.game-screen-tab-panel {
+  animation: game-screen-tab-enter 240ms ease-out both;
+}
+
+@keyframes game-screen-tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

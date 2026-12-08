@@ -5,8 +5,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: max(20px, env(safe-area-inset-top)) 20px
-    max(20px, env(safe-area-inset-bottom));
+  padding: 20px;
   background: color-mix(in srgb, var(--palette-navy) 76%, transparent);
   backdrop-filter: blur(8px);
 }
@@ -15,7 +14,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  width: min(100%, 380px);
+  width: 320px;
   padding: 26px;
   border: 0;
   border-radius: 18px;

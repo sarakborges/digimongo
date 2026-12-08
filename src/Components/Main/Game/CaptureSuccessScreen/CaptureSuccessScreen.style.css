@@ -5,50 +5,17 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: max(28px, env(safe-area-inset-top)) 24px
-    max(28px, env(safe-area-inset-bottom));
+  padding: 28px 24px;
   overflow: hidden;
   color: var(--palette-white);
-  background:
-    radial-gradient(
-      ellipse at 88% 48%,
-      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
-      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
-      var(--palette-navy)
-    );
   isolation: isolate;
-}
-
-.capture-success-screen::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 28px 28px;
-  content: '';
-  opacity: 0.3;
-  pointer-events: none;
 }
 
 .capture-success-screen-content {
   display: grid;
   justify-items: center;
   gap: 12px;
-  width: min(100%, 350px);
+  width: 312px;
   text-align: center;
   animation: capture-success-enter 320ms ease-out both;
 }
@@ -65,7 +32,7 @@
 .capture-success-screen-actions {
   display: grid;
   gap: 10px;
-  width: min(100%, 280px);
+  width: 280px;
   margin-top: 8px;
 }
 
@@ -104,25 +71,44 @@
 
 .capture-success-screen-rewards {
   display: grid;
-  justify-items: center;
-  gap: 7px;
+  gap: 9px;
+  width: 100%;
   margin-top: 4px;
 }
 
-.capture-success-screen-rewards p {
-  display: flex;
+.capture-success-screen-reward {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 0;
-  color: var(--palette-white);
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 0.08em;
+  gap: 9px;
+  min-width: 0;
 }
 
-.capture-success-screen-rewards svg {
-  width: 12px;
-  height: 12px;
-  color: var(--palette-blue);
+.capture-success-screen-reward-label {
+  display: contents;
+}
+
+.capture-success-screen-reward-label svg {
+  width: 13px;
+  height: 13px;
+  color: var(--palette-white);
+}
+
+.capture-success-screen-reward-label > span {
+  min-width: 0;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--palette-white) 82%, transparent);
+  font-size: 10px;
+  font-weight: 750;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.capture-success-screen-reward strong {
+  color: var(--palette-white);
+  font-size: 11px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }

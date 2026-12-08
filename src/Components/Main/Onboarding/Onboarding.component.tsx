@@ -18,33 +18,43 @@ export const Onboarding: FC<OnboardingProps> = ({ onProfileCreated }) => {
   const [stage, setStage] = useState<OnboardingStage>('welcome')
   const [nameModalVisible, setNameModalVisible] = useState(false)
   const [profileError, setProfileError] = useState('')
-  const [screenTransitionVisible, setScreenTransitionVisible] = useState(false)
+  const [screenTransitionKey, setScreenTransitionKey] = useState(0)
   const [pendingProfileName, setPendingProfileName] = useState<string | null>(
     null
   )
 
   function handleCreateAccount() {
     setStage('dialog')
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }
 
   function handleContinueIntroduction() {
     setNameModalVisible(true)
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }
 
   function handleProfileSubmit(name: string) {
     setProfileError('')
     setPendingProfileName(name)
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }
 
-  function handleScreenTransitionEnd(event: AnimationEvent<HTMLDivElement>) {
-    if (event.target !== event.currentTarget) {
+  function handleScreenTransitionEnd(
+    event: AnimationEvent<HTMLDivElement>,
+    transitionKey: number
+  ) {
+    if (
+      event.target !== event.currentTarget ||
+      transitionKey !== screenTransitionKey
+    ) {
       return
     }
 
-    setScreenTransitionVisible(false)
+    if (screenTransitionKey === 0) {
+      return
+    }
+
+    setScreenTransitionKey(0)
 
     if (pendingProfileName === null) {
       return
@@ -76,11 +86,14 @@ export const Onboarding: FC<OnboardingProps> = ({ onProfileCreated }) => {
         <PlayerNameModal error={profileError} onSubmit={handleProfileSubmit} />
       )}
 
-      {screenTransitionVisible && (
+      {screenTransitionKey > 0 && (
         <div
+          key={screenTransitionKey}
           className="onboarding-transition"
           aria-hidden="true"
-          onAnimationEnd={handleScreenTransitionEnd}
+          onAnimationEnd={(event) =>
+            handleScreenTransitionEnd(event, screenTransitionKey)
+          }
         />
       )}
     </section>

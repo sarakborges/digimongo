@@ -11,7 +11,6 @@ import type {
   Coordinates,
   DigimonEncounter,
   SpawnDataset,
-  SpawnInstance,
   SpawnPlayerEncounter,
   SpawnPlayerState
 } from '../../../Types'
@@ -146,21 +145,13 @@ function pruneSpawnPlayerState(
 }
 
 function getActiveEncounters(
-  instances: SpawnInstance[],
   state: SpawnPlayerState,
   currentTime: number
 ): DigimonEncounter[] {
-  return instances.flatMap((instance) => {
-    if ((state.dismissed[instance.id] ?? 0) > currentTime) {
-      return []
-    }
-
-    const saved = state.encounters[instance.id]
-
+  return Object.entries(state.encounters).flatMap(([id, saved]) => {
     if (
-      !saved ||
-      saved.expiresAt !== instance.expiresAt ||
-      saved.encounter.speciesId !== instance.speciesId
+      saved.expiresAt <= currentTime ||
+      (state.dismissed[id] ?? 0) > currentTime
     ) {
       return []
     }
@@ -271,8 +262,8 @@ export function useSpawnTokens({
   }, [currentTime, playerState, spawnInstances])
 
   const allActiveTokens = useMemo(
-    () => getActiveEncounters(spawnInstances, playerState, currentTime),
-    [currentTime, playerState, spawnInstances]
+    () => getActiveEncounters(playerState, currentTime),
+    [currentTime, playerState]
   )
 
   const nearbyTokens = useMemo(

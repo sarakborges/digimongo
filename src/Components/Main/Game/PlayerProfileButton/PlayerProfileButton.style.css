@@ -21,13 +21,23 @@
   pointer-events: auto;
 }
 
-.button.game-control-button.player-profile-button-avatar {
+.player-profile-button-avatar {
+  display: grid;
+  place-items: center;
   width: 38px;
   min-height: 38px;
   height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--palette-white);
+  background: var(--palette-blue);
+  box-shadow:
+    0 6px 20px color-mix(in srgb, var(--palette-navy) 42%, transparent),
+    0 0 14px color-mix(in srgb, var(--palette-blue) 22%, transparent);
 }
 
-.button.game-control-button.player-profile-button-avatar svg {
+.player-profile-button-avatar svg {
   width: 16px;
   height: 16px;
 }

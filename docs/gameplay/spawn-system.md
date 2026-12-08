@@ -184,7 +184,7 @@ O primeiro conjunto geográfico será Porto Alegre, limitado pela relação muni
 
 O espaçamento base varia por classe de via: aproximadamente 55–70 m em caminhos e áreas pedonais, 85–150 m em vias locais e 180–300 m em vias de maior hierarquia. A amostragem é ajustada por habitat e os pontos finais passam por deduplicação com distância mínima de 35 m. Polígonos fechados de uso do solo e áreas naturais são exportados para `habitats.geojson`; áreas de água são usadas para evitar spawns dentro delas. Relações complexas de habitat que não estejam representadas como ways fechadas ainda não são incorporadas nesta primeira versão.
 
-O perfil `wild-default` configura ciclos de 60 minutos com encontros disponíveis por 30 minutos; o pool `wild-common` contém as 21 espécies In-Training, com pesos relativos em três faixas documentadas em [digimon-catalog.md](digimon-catalog.md). O script usa somente Node.js e `fetch` nativo, grava cache por tile em `.cache/spawns-import/porto-alegre/` e permite retomar a importação sem baixar novamente as áreas concluídas.
+O perfil `wild-default` configura ciclos de 30 minutos com encontros disponíveis por 30 minutos; o pool `wild-common` contém as 21 espécies In-Training, com pesos relativos em três faixas documentadas em [digimon-catalog.md](digimon-catalog.md). O script usa somente Node.js e `fetch` nativo, grava cache por tile em `.cache/spawns-import/porto-alegre/` e permite retomar a importação sem baixar novamente as áreas concluídas.
 
 A atualização dos dados será feita por novos arquivos/commits e uma nova versão publicada do jogo. O manifesto e as versões de perfis, pools e modificadores deverão ser atualizados quando mudanças afetarem a geração determinística.
 
@@ -217,11 +217,11 @@ Regras de implementação:
 - Se uma instância expirar, não deve reaparecer por causa de uma nova consulta ou do retorno do jogador à área.
 - Mudanças de temporada ou evento podem alterar a seleção dos próximos ciclos. O tratamento de instâncias que já estão ativas deve ser definido explicitamente por cada tipo de evento.
 
-O perfil local inicial configura ciclos de 60 minutos e uma janela de encontro de 30 minutos. Esses valores são decisões provisórias de produto do Digimon GO; pesquisas comunitárias do Pokémon GO registram diferentes janelas e não devem ser copiadas como contratos fixos.
+O perfil local configura ciclos de 30 minutos e uma janela de encontro de 30 minutos. Cada spawn point gera um novo encontro assim que o anterior expira; a duração individual continua em 30 minutos. Esses valores são decisões de produto do Digimon GO, não parâmetros oficiais do Pokémon GO.
 
 ### 6.1 Contrato de calendário implementado
 
-O `SpawnPoint` possui `scheduleOffsetSeconds`, um offset estável dentro do intervalo definido pelo perfil. O `SpawnProfile` fornece `spawnIntervalSeconds` e `encounterDurationSeconds`.
+O `SpawnPoint` possui `scheduleOffsetSeconds`, um offset estável e não negativo. O `SpawnProfile` fornece `spawnIntervalSeconds` e `encounterDurationSeconds`. Na resolução, o offset é normalizado pelo intervalo atual com módulo, preservando os pontos importados quando a duração do ciclo muda.
 
 O helper puro `getSpawnCycleWindow` calcula a janela do ciclo atual em milissegundos:
 
@@ -231,7 +231,7 @@ O helper puro `getSpawnCycleWindow` calcula a janela do ciclo atual em milissegu
 
 `expiresAt = startsAt + duration`
 
-O offset precisa estar dentro do intervalo. A duração precisa ser positiva e não pode ultrapassar o intervalo. Quando o horário consultado está fora da janela de disponibilidade, o helper retorna `null`. Nenhum timer ou hook React é necessário para calcular o resultado.
+O offset precisa ser finito e não negativo; o helper o normaliza pelo intervalo atual para manter compatibilidade com datasets importados em versões anteriores. A duração precisa ser positiva e não pode ultrapassar o intervalo. Quando o horário consultado está fora da janela de disponibilidade, o helper retorna `null`. Nenhum timer ou hook React é necessário para calcular o resultado.
 
 ### 6.2 Criação determinística de instância
 

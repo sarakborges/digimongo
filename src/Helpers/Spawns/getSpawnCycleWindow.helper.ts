@@ -10,7 +10,9 @@ export function getSpawnCycleWindow(
 ): SpawnCycleWindow | null {
   const intervalMs = profile.spawnIntervalSeconds * 1000
   const durationMs = profile.encounterDurationSeconds * 1000
-  const offsetMs = spawnPoint.scheduleOffsetSeconds * 1000
+  const offsetSeconds =
+    spawnPoint.scheduleOffsetSeconds % profile.spawnIntervalSeconds
+  const offsetMs = offsetSeconds * 1000
 
   if (!Number.isFinite(intervalMs) || intervalMs <= 0) {
     throw new RangeError(
@@ -28,8 +30,11 @@ export function getSpawnCycleWindow(
     )
   }
 
-  if (!Number.isFinite(offsetMs) || offsetMs < 0 || offsetMs >= intervalMs) {
-    throw new RangeError('Spawn point offsets must fall within their interval.')
+  if (
+    !Number.isFinite(spawnPoint.scheduleOffsetSeconds) ||
+    spawnPoint.scheduleOffsetSeconds < 0
+  ) {
+    throw new RangeError('Spawn point offsets must be finite and non-negative.')
   }
 
   if (!Number.isFinite(currentTime)) {

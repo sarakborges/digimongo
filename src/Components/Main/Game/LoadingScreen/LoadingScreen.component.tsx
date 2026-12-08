@@ -33,7 +33,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
 
   return (
     <section
-      className={`loading-screen ${isReady ? 'loading-screen-leaving' : ''}`}
+      className={`loading-screen game-screen-surface ${isReady ? 'loading-screen-leaving' : ''}`}
       role="status"
       aria-live="polite"
       aria-busy={!isReady && !error}

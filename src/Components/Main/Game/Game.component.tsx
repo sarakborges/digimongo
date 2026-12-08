@@ -65,6 +65,9 @@ export function Game() {
   const gameToastIdRef = useRef(0)
 
   const [loadingFinished, setLoadingFinished] = useState(false)
+  const [gameStageScale, setGameStageScale] = useState(() =>
+    Math.min(window.innerWidth / 360, window.innerHeight / 640)
+  )
   const [selectedEncounter, setSelectedEncounter] =
     useState<DigimonEncounter | null>(null)
   const [selectedPointOfInterest, setSelectedPointOfInterest] =
@@ -87,12 +90,28 @@ export function Game() {
   >('collection')
   const [visibleCollectionIds, setVisibleCollectionIds] = useState<string[]>([])
   const [activeGameScreen, setActiveGameScreen] = useState<GameScreen>('map')
-  const [screenTransitionVisible, setScreenTransitionVisible] = useState(false)
+  const [screenTransitionKey, setScreenTransitionKey] = useState(0)
   const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
   const [levelUpLevel, setLevelUpLevel] = useState<number | null>(null)
   const [gameToasts, setGameToasts] = useState<{ id: number; message: string }[]>([])
   const [pointOfInterestCooldownRefresh, setPointOfInterestCooldownRefresh] =
     useState(0)
+
+  useEffect(() => {
+    const updateGameStageScale = () => {
+      setGameStageScale(
+        Math.min(window.innerWidth / 360, window.innerHeight / 640)
+      )
+    }
+
+    window.addEventListener('resize', updateGameStageScale)
+    window.addEventListener('orientationchange', updateGameStageScale)
+
+    return () => {
+      window.removeEventListener('resize', updateGameStageScale)
+      window.removeEventListener('orientationchange', updateGameStageScale)
+    }
+  }, [])
 
   const {
     profile,
@@ -233,7 +252,7 @@ export function Game() {
 
   const handleEncounterSelect = useCallback((encounter: DigimonEncounter) => {
     setSelectedEncounter(encounter)
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [])
 
   const handlePointOfInterestSelect = useCallback(
@@ -245,24 +264,24 @@ export function Game() {
         ...point,
         ...(cooldownUntil ? { cooldownUntil } : {})
       })
-      setScreenTransitionVisible(true)
+      setScreenTransitionKey((current) => current + 1)
     },
     [profile?.pointOfInterestCooldowns]
   )
 
   const handleClosePointOfInterest = useCallback(() => {
     setSelectedPointOfInterest(null)
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [])
 
   const handleDungeonSelect = useCallback((dungeon: PointOfInterest) => {
     setSelectedDungeon(dungeon)
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [])
 
   const handleCloseDungeon = useCallback(() => {
     setSelectedDungeon(null)
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [])
 
   const {
@@ -433,18 +452,6 @@ export function Game() {
     [addCaptureRewards, addDigimon, removeEncounter, updateDigimonCity]
   )
 
-  useEffect(() => {
-    if (!screenTransitionVisible) {
-      return
-    }
-
-    const timeout = window.setTimeout(() => {
-      setScreenTransitionVisible(false)
-    }, 650)
-
-    return () => window.clearTimeout(timeout)
-  }, [screenTransitionVisible])
-
   const handleCaptureFlee = useCallback(
     (encounterId: string) => removeEncounter(encounterId),
     [removeEncounter]
@@ -452,7 +459,7 @@ export function Game() {
 
   const handleCaptureExit = useCallback(() => {
     setSelectedEncounter(null)
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [])
 
   const handleViewCapturedDigimon = useCallback(() => {
@@ -470,7 +477,7 @@ export function Game() {
       noErrorsBonus: 0
     })
     setActiveGameScreen('details')
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [lastCapturedDigimon])
 
   const handleSuccessReturn = useCallback(() => {
@@ -482,49 +489,49 @@ export function Game() {
       noErrorsBonus: 0
     })
     setActiveGameScreen('map')
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [])
 
   const handleOpenMenu = useCallback(() => {
     setActiveGameScreen('menu')
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [])
 
   const handleCloseMenu = useCallback(() => {
     setActiveGameScreen('map')
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [])
 
   const handleOpenProfile = useCallback(() => {
     setActiveGameScreen('profile')
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [])
 
   const handleCloseProfile = useCallback(() => {
     setActiveGameScreen('map')
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [])
 
   const handleOpenCollection = useCallback(() => {
     setActiveGameScreen('collection')
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [])
 
   const handleBackToMenu = useCallback(() => {
     setActiveGameScreen('menu')
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [])
 
   const handleOpenDigimonDetails = useCallback((digimon: CapturedDigimon) => {
     setSelectedCapturedDigimonId(digimon.id)
     setDetailsReturnDestination('collection')
     setActiveGameScreen('details')
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [])
 
   const handleBackToCollection = useCallback(() => {
     setActiveGameScreen(detailsReturnDestination)
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [detailsReturnDestination])
 
   const selectedSpecies = selectedEncounter
@@ -620,7 +627,7 @@ export function Game() {
 
     setSelectedCapturedDigimonId(null)
     setActiveGameScreen(detailsReturnDestination)
-    setScreenTransitionVisible(true)
+    setScreenTransitionKey((current) => current + 1)
   }, [
     addSpeciesCode,
     detailsReturnDestination,
@@ -639,7 +646,12 @@ export function Game() {
 
   return (
     <main className="game">
-      <div className="game-stage">
+      <div
+        className="game-stage"
+        style={{
+          transform: `translate(-50%, -50%) scale(${gameStageScale})`
+        }}
+      >
         {profile && position && (
           <div
             ref={mapContainerRef}
@@ -800,11 +812,16 @@ export function Game() {
                 />
               )}
 
-              {screenTransitionVisible && (
+              {screenTransitionKey > 0 && (
                 <div
+                  key={screenTransitionKey}
                   className="game-screen-transition"
                   aria-hidden="true"
-                  onAnimationEnd={() => setScreenTransitionVisible(false)}
+                  onAnimationEnd={() =>
+                    setScreenTransitionKey((current) =>
+                      current === screenTransitionKey ? 0 : current
+                    )
+                  }
                 />
               )}
 
