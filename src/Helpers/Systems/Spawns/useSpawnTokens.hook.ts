@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import type {
   Coordinates,
-  DigimonEncounter,
   SpawnDataset,
   SpawnPlayerState
 } from '../../../Types'
