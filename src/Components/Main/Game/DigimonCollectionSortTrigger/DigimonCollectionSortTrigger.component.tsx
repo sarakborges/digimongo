@@ -54,3 +54,5 @@ export function DigimonCollectionSortTrigger({
     </Button>
   )
 }
+
+import './DigimonCollectionSortTrigger.style.css'
