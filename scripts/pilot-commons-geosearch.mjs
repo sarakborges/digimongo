@@ -150,8 +150,17 @@ function parseArguments(argumentsList) {
     } else {
       const number = Number(value)
 
-      if (!Number.isInteger(number) || number <= 0) {
-        throw new Error('--' + name + ' must be a positive integer.')
+      if (
+        !Number.isInteger(number) ||
+        number < (name === 'offset' ? 0 : 1)
+      ) {
+        throw new Error(
+          '--' +
+            name +
+            ' must be ' +
+            (name === 'offset' ? 'a non-negative' : 'a positive') +
+            ' integer.'
+        )
       }
 
       options[name] = number
