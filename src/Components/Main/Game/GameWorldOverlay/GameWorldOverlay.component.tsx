@@ -7,6 +7,7 @@ import { LoadingScreen } from '../LoadingScreen'
 import { MainMenuButton } from '../MainMenuButton'
 import { MapAttribution } from '../MapAttribution'
 import { PlayerProfileButton } from '../PlayerProfileButton'
+import { QuestsButton } from '../QuestsButton'
 
 import './GameWorldOverlay.style.css'
 
@@ -26,6 +27,7 @@ type GameWorldOverlayProps = {
   onDismissToast: (toastId: number) => void
   onOpenMenu: () => void
   onOpenProfile: () => void
+  onOpenQuests: () => void
 }
 
 export const GameWorldOverlay: FC<GameWorldOverlayProps> = ({
@@ -43,7 +45,8 @@ export const GameWorldOverlay: FC<GameWorldOverlayProps> = ({
   onLoadingFinished,
   onDismissToast,
   onOpenMenu,
-  onOpenProfile
+  onOpenProfile,
+  onOpenQuests
 }) => (
   <div className="game-world-overlay">
     {isMapActive && <Joystick onInputChange={onJoystickInput} />}
@@ -66,6 +69,7 @@ export const GameWorldOverlay: FC<GameWorldOverlayProps> = ({
     )}
 
     {isMapActive && <MainMenuButton onClick={onOpenMenu} />}
+    {isMapActive && <QuestsButton onClick={onOpenQuests} />}
 
     {isMapActive && (
       <PlayerProfileButton

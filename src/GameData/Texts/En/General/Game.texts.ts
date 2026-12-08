@@ -208,3 +208,6 @@ export const GAME_RESEARCH_PATTERNS = 'PATTERNS'
 export const GAME_QUESTS_TITLE = 'QUESTS'
 export const GAME_OPEN_QUESTS = 'Open quests'
 export const GAME_WORK_IN_PROGRESS = 'WORK IN PROGRESS'
+
+export const GAME_OPEN_QUESTS = 'Open quests'
+export const GAME_PLAYER_PROFILE_DIGIMONS_COMPOSED = 'DIGIMONS COMPOSED'

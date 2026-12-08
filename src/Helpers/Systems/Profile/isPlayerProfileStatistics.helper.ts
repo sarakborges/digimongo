@@ -40,8 +40,10 @@ export function isPlayerProfileStatistics(
     ) &&
     Number.isSafeInteger(statistics.digitamasHatched) &&
     Number.isSafeInteger(statistics.digitamasFound) &&
+    (statistics.digimonsComposed === undefined || Number.isSafeInteger(statistics.digimonsComposed)) &&
     (statistics.totalDigimonsCaught ?? -1) >= 0 &&
     (statistics.digitamasHatched ?? -1) >= 0 &&
-    (statistics.digitamasFound ?? -1) >= 0
+    (statistics.digitamasFound ?? -1) >= 0 &&
+    (statistics.digimonsComposed ?? 0) >= 0
   )
 }

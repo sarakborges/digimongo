@@ -25,6 +25,7 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
     [getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL'), digitalEnergy],
     [getTexts('GAME_CAPTURE_CODE_FRAGMENTS_LABEL'), codeFragments],
     [getTexts('GAME_PLAYER_PROFILE_DISCOVERED_PATTERNS'), discoveredPatternsCount],
+    [getTexts('GAME_PLAYER_PROFILE_DIGIMONS_COMPOSED'), statistics.digimonsComposed],
     [
       getTexts('GAME_PLAYER_PROFILE_TOTAL_DIGIMONS_CAUGHT'),
       statistics.totalDigimonsCaught

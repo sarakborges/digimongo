@@ -29,6 +29,7 @@ export function GameSceneWorldLayers({
     dismissGameToast,
     handleOpenMenu,
     handleOpenProfile,
+    handleOpenQuests,
     selectedPointOfInterest,
     selectedDungeon,
     handleCollectPointOfInterestReward,
@@ -63,6 +64,7 @@ export function GameSceneWorldLayers({
         onDismissToast={dismissGameToast}
         onOpenMenu={handleOpenMenu}
         onOpenProfile={handleOpenProfile}
+        onOpenQuests={handleOpenQuests}
       />
 
       <GamePointLayer

@@ -31,8 +31,10 @@ export function readPlayerProfile(): PlayerProfile | null {
       speciesCodes: parsedProfile.speciesCodes ?? {},
       codeFragments: parsedProfile.codeFragments ?? 0,
       discoveredPatterns: parsedProfile.discoveredPatterns ?? [],
-      statistics:
-        parsedProfile.statistics ?? createEmptyPlayerProfileStatistics(),
+      statistics: {
+        ...createEmptyPlayerProfileStatistics(),
+        ...(parsedProfile.statistics ?? {})
+      },
       hasSeenPoiIntroduction: parsedProfile.hasSeenPoiIntroduction ?? false,
       hasSeenDungeonIntroduction:
         parsedProfile.hasSeenDungeonIntroduction ?? false,

@@ -7,4 +7,5 @@ export type PlayerProfileStatistics = {
   attributesCaught: DigimonAttribute[]
   digitamasHatched: number
   digitamasFound: number
+  digimonsComposed: number
 }
