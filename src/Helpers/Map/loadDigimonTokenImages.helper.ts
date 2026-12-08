@@ -15,7 +15,9 @@ import {
 } from '../../Constants/Game.constants'
 
 import { loadMapImage } from './loadMapImage.helper'
-import { registerSpawnTokenSelection } from './registerSpawnTokenSelection.helper'
+import {
+  registerSpawnTokenSelection
+} from './registerSpawnTokenSelection.helper'
 
 const DIGIMON_MAP_SPRITE_PIXEL_RATIO = 3
 
