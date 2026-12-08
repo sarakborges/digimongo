@@ -81,11 +81,11 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
         energyValue={numberFormatter.format(digitalEnergy)}
         energyRequired={energyRequired}
         energyAriaLabel={energyAriaLabel}
-        hasEnoughEnergy={hasEnoughEnergy}
+        energyInsufficient={trainingCost !== null && !hasEnoughEnergy}
         speciesCodeValue={numberFormatter.format(speciesCodeCount)}
         speciesCodeRequired={speciesCodeRequired}
         speciesCodeAriaLabel={speciesCodeAriaLabel}
-        hasEnoughSpeciesCode={hasEnoughSpeciesCode}
+        speciesCodeInsufficient={trainingCost !== null && !hasEnoughSpeciesCode}
       />
       <DigimonTrainingPanelAction
         canTrain={canTrain}
