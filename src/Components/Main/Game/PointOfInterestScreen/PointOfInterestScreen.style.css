@@ -91,19 +91,8 @@
   }
 }
 
-@keyframes point-of-interest-screen-enter-reduced {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .point-of-interest-screen {
-    animation-name: point-of-interest-screen-enter-reduced;
-    animation-duration: 350ms;
+    animation: none;
   }
 }
