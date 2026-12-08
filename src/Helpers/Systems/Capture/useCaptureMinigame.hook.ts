@@ -28,8 +28,6 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     statusRef
   })
 
-
-
   return {
     arenaRef,
     targetRef,
