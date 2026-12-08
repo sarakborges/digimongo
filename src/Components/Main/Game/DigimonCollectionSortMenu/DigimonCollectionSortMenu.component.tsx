@@ -5,9 +5,10 @@ import type {
   DigimonCollectionSortDirection,
   DigimonCollectionSortMethod
 } from '../../../../Types'
-import { FaArrowDownAZ, FaBolt, FaClock, FaXmark } from 'react-icons/fa6'
-import { getTexts } from '../../../../Helpers/Language'
 import { DigimonCollectionSortOption } from '../DigimonCollectionSortOption'
+import { FaArrowDownAZ, FaBolt, FaClock, FaXmark } from 'react-icons/fa6'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonCollectionSortMenu.style.css'
 
