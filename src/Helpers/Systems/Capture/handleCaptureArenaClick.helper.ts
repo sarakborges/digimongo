@@ -32,19 +32,27 @@ export function handleCaptureArenaClick({
   onError,
   onStatusChange
 }: HandleCaptureArenaClickProps) {
-  if (statusRef.current !== 'active' || !event.isPrimary || event.button !== 0) {
+  if (
+    statusRef.current !== 'active' ||
+    !event.isPrimary ||
+    event.button !== 0
+  ) {
     return
   }
 
   event.preventDefault()
   const now = performance.now()
-  if (lastClickAtRef.current !== null && now - lastClickAtRef.current < CLICK_INTERVAL_MS) {
+  if (
+    lastClickAtRef.current !== null &&
+    now - lastClickAtRef.current < CLICK_INTERVAL_MS
+  ) {
     return
   }
   lastClickAtRef.current = now
 
   const bounds = targetRef.current?.getBoundingClientRect()
-  const hit = bounds &&
+  const hit =
+    bounds &&
     event.clientX >= bounds.left &&
     event.clientX <= bounds.right &&
     event.clientY >= bounds.top &&
