@@ -1,11 +1,13 @@
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+src/Helpers/Systems/Notifications/useGameNotifications.hook.ts 118ms
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { GameToast, PlayerDigitama, PlayerProfile } from '../../../Types'
-
-import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
-
 import { getTexts } from '../../Language'
 import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperienceProgress.helper'
+
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 
 type PreviousPlayerRewards = Pick<
   PlayerProfile,
@@ -74,8 +76,7 @@ export function useGameNotifications({
     const previousRewards = previousPlayerRewardsRef.current
 
     if (previousRewards) {
-      const experienceGained =
-        profile.experience - previousRewards.experience
+      const experienceGained = profile.experience - previousRewards.experience
       const digitalEnergyGained =
         profile.digitalEnergy - previousRewards.digitalEnergy
 
