@@ -5,50 +5,18 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: max(28px, env(safe-area-inset-top)) 24px
-    max(28px, env(safe-area-inset-bottom));
+  padding: 28px 24px;
   overflow: hidden;
   color: var(--palette-white);
-  background:
-    radial-gradient(
-      ellipse at 88% 48%,
-      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
-      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
-      var(--palette-navy)
-    );
   isolation: isolate;
 }
 
-.capture-success-screen::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 28px 28px;
-  content: '';
-  opacity: 0.3;
-  pointer-events: none;
-}
 
 .capture-success-screen-content {
   display: grid;
   justify-items: center;
   gap: 12px;
-  width: min(100%, 350px);
+  width: 312px;
   text-align: center;
   animation: capture-success-enter 320ms ease-out both;
 }
@@ -65,7 +33,7 @@
 .capture-success-screen-actions {
   display: grid;
   gap: 10px;
-  width: min(100%, 280px);
+  width: 280px;
   margin-top: 8px;
 }
 

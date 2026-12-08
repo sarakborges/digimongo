@@ -7,45 +7,13 @@
   flex-direction: column;
   align-items: center;
   gap: 24px;
-  padding: max(88px, calc(env(safe-area-inset-top) + 52px)) 22px
-    max(84px, calc(env(safe-area-inset-bottom) + 48px));
+  padding: 88px 22px 84px;
   overflow: auto;
   color: var(--palette-white);
-  background:
-    radial-gradient(
-      ellipse at 88% 48%,
-      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
-      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
-      var(--palette-navy)
-    );
   isolation: isolate;
   animation: dungeon-screen-enter 360ms ease-out both;
 }
 
-.dungeon-screen::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 28px 28px;
-  content: '';
-  opacity: 0.3;
-  pointer-events: none;
-}
 
 .dungeon-screen-header {
   display: grid;
@@ -67,7 +35,7 @@
   max-width: 100%;
   margin: 0;
   color: var(--palette-white);
-  font-size: clamp(21px, 6vw, 29px);
+  font-size: 29px;
   font-weight: 850;
   line-height: 1.12;
   overflow-wrap: anywhere;
@@ -78,7 +46,7 @@
 .dungeon-screen-image {
   display: block;
   flex: 0 0 auto;
-  width: min(68vw, 224px);
+  width: 224px;
   height: auto;
   aspect-ratio: 1;
   border: 3px solid color-mix(in srgb, var(--palette-lilac) 54%, transparent);

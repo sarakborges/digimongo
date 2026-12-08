@@ -33,7 +33,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
 
   return (
     <section
-      className="capture-success-screen"
+      className="capture-success-screen game-screen-surface"
       role="dialog"
       aria-modal="true"
       aria-labelledby="capture-success-screen-title"

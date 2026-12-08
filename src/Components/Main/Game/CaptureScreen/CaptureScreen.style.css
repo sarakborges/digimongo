@@ -5,51 +5,19 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 2dvh, 18px);
-  padding: max(84px, calc(env(safe-area-inset-top) + 48px))
-    clamp(18px, 5vw, 32px) max(84px, calc(env(safe-area-inset-bottom) + 48px));
+  gap: 16px;
+  padding: 84px 32px;
   overflow: hidden;
   color: var(--palette-white);
-  background:
-    radial-gradient(
-      ellipse at 88% 48%,
-      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
-      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
-      var(--palette-navy)
-    );
   isolation: isolate;
   animation: capture-screen-enter 420ms ease-out both;
 }
 
-.capture-screen::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 28px 28px;
-  content: '';
-  opacity: 0.3;
-  pointer-events: none;
-}
 
 .button.game-control-button.capture-screen-abandon-button {
   position: absolute;
   z-index: 5;
-  top: max(18px, calc(env(safe-area-inset-top) + 12px));
+  top: 18px;
   left: 18px;
 }
 
@@ -75,7 +43,7 @@
 .capture-screen-name {
   margin: 0;
   color: var(--palette-white);
-  font-size: clamp(18px, 5vw, 25px);
+  font-size: 25px;
   font-weight: 750;
   line-height: 1.1;
   text-shadow: 0 0 18px color-mix(in srgb, var(--palette-blue) 24%, transparent);
@@ -99,7 +67,7 @@
 .capture-screen-arena {
   position: relative;
   flex: 1;
-  min-height: clamp(180px, 30dvh, 250px);
+  min-height: 250px;
   margin-bottom: 32px;
   overflow: hidden;
   border: 0;
@@ -238,7 +206,7 @@
 .capture-screen-failure-message h2 {
   margin: 0;
   color: var(--palette-white);
-  font-size: clamp(23px, 6vw, 30px);
+  font-size: 30px;
   font-weight: 850;
   line-height: 1.15;
 }

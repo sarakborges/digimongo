@@ -171,7 +171,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
 
   return (
     <section
-      className={`capture-screen capture-screen-${status}`}
+      className={`capture-screen capture-screen-${status} game-screen-surface`}
       aria-label={getTexts('GAME_CAPTURE_SCREEN_LABEL', {
         '{{NAME}}': encounter.name
       })}

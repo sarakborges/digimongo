@@ -22,7 +22,7 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({ point, onClose }) => {
 
   return (
     <section
-      className="dungeon-screen"
+      className="dungeon-screen game-screen-surface"
       aria-label={getTexts('GAME_DUNGEON_SCREEN_LABEL', {
         '{{NAME}}': point.name
       })}
