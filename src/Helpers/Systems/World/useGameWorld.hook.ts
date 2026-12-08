@@ -5,16 +5,8 @@ import type {
   PlayerProfile,
   PointOfInterest
 } from '../../../Types'
-
-import {
-  useGameMap,
-  usePlayerMapPosition,
-  useSpawnTokenMap
-} from '../Map'
-import {
-  usePlayerLocation,
-  usePlayerMovement
-} from '../Player'
+import { useGameMap, usePlayerMapPosition, useSpawnTokenMap } from '../Map'
+import { usePlayerLocation, usePlayerMovement } from '../Player'
 import { useSpawnTokens } from '../Spawns'
 
 type JoystickInput = {
@@ -43,22 +35,17 @@ export function useGameWorld({
   const { position, setPosition, positionRef, error, retryLocation } =
     usePlayerLocation(profile !== null)
 
-  const {
-    mapContainerRef,
-    mapRef,
-    mapReady,
-    pointsOfInterestReady
-  } = useGameMap({
-    initialPosition: position,
-    positionRef,
-    tokensRef,
-    onEncounterSelect,
-    onPointOfInterestSelect,
-    onDungeonSelect
-  })
+  const { mapContainerRef, mapRef, mapReady, pointsOfInterestReady } =
+    useGameMap({
+      initialPosition: position,
+      positionRef,
+      tokensRef,
+      onEncounterSelect,
+      onPointOfInterestSelect,
+      onDungeonSelect
+    })
 
-  const pointOfInterestCooldowns =
-    profile?.pointOfInterestCooldowns ?? {}
+  const pointOfInterestCooldowns = profile?.pointOfInterestCooldowns ?? {}
 
   useEffect(() => {
     const map = mapRef.current
@@ -96,19 +83,19 @@ export function useGameWorld({
       }
 
       if (Number.isFinite(nextCooldownExpiration)) {
-        expirationTimeout = window.setTimeout(() => {
-          setPointOfInterestCooldownRefresh((current) => current + 1)
-        }, Math.max(nextCooldownExpiration - Date.now() + 25, 0))
+        expirationTimeout = window.setTimeout(
+          () => {
+            setPointOfInterestCooldownRefresh((current) => current + 1)
+          },
+          Math.max(nextCooldownExpiration - Date.now() + 25, 0)
+        )
       } else {
         expirationTimeout = undefined
       }
     }
 
     const handleSourceData = (event: { sourceId?: string }) => {
-      if (
-        event.sourceId === 'pois' &&
-        map.isSourceLoaded('pois')
-      ) {
+      if (event.sourceId === 'pois' && map.isSourceLoaded('pois')) {
         applyCooldowns()
       }
     }
