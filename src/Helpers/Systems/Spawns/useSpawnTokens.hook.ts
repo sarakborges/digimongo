@@ -7,18 +7,18 @@ import type {
   SpawnPlayerEncounter,
   SpawnPlayerState
 } from '../../../Types'
+
+import {
+  SPAWN_PRELOAD_RADIUS_METERS,
+  SPAWN_RADIUS_METERS,
+  SPAWN_REFRESH_INTERVAL_MS
+} from '../../../Constants/Game.constants'
 import { getDistanceInMeters } from '../../Geo'
 import {
   createSpawnEncounter,
   resolveSpawnInstancesInRadius
 } from '../../Spawns'
 import { loadSpawnDataset } from './loadSpawnDataset.helper'
-import {
-  SPAWN_PRELOAD_RADIUS_METERS,
-  SPAWN_RADIUS_METERS,
-  SPAWN_REFRESH_INTERVAL_MS
-} from '../../../Constants/Game.constants'
-
 const SPAWN_PLAYER_STATE_KEY = 'digimongo_spawn_player_state'
 
 type UseSpawnTokensProps = {
