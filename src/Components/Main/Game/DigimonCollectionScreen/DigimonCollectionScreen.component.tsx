@@ -11,7 +11,6 @@ import type {
 } from '../../../../Types'
 import {
   FaArrowDownAZ,
-  FaEgg,
   FaXmark,
   FaBolt,
   FaClock,
@@ -223,8 +222,19 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               }
               onClick={() => setActiveTab('digimons')}
             >
-              {getTexts('GAME_COLLECTION_TITLE')}
+              <span className="digimon-collection-screen-tab-title">
+                {getTexts('GAME_COLLECTION_TITLE')}
+              </span>
+              <span className="digimon-collection-screen-tab-subtitle">
+                {getTexts('GAME_COLLECTION_CAPTURED_COUNT', {
+                  '{{COUNT}}': collection.length.toLocaleString(getTextLocale())
+                })}
+              </span>
             </button>
+            <span
+              className="digimon-collection-screen-tab-separator"
+              aria-hidden="true"
+            />
             <button
               type="button"
               role="tab"
@@ -236,18 +246,16 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               }
               onClick={() => setActiveTab('digitamas')}
             >
-              {getTexts('GAME_COLLECTION_DIGITAMAS_TITLE')}
-            </button>
-          </div>
-          <span>
-            {activeTab === 'digimons'
-              ? getTexts('GAME_COLLECTION_CAPTURED_COUNT', {
-                  '{{COUNT}}': collection.length.toLocaleString(getTextLocale())
-                })
-              : getTexts('GAME_COLLECTION_DIGITAMA_FOUND_COUNT', {
+              <span className="digimon-collection-screen-tab-title">
+                {getTexts('GAME_COLLECTION_DIGITAMAS_TITLE')}
+              </span>
+              <span className="digimon-collection-screen-tab-subtitle">
+                {getTexts('GAME_COLLECTION_DIGITAMA_FOUND_COUNT', {
                   '{{COUNT}}': digitamas.length.toLocaleString(getTextLocale())
                 })}
-          </span>
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -307,7 +315,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                   </span>
 
                   <span className="digimon-collection-entry-visual">
-                    <DigimonArtwork alt="" loading="lazy" draggable={false} />
+                    <DigimonArtwork src={species?.image} alt="" loading="lazy" draggable={false} />
                   </span>
 
                   <span className="digimon-collection-entry-name">
@@ -348,9 +356,6 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                 className="digimon-collection-screen-digitama-entry"
                 key={digitama.id}
               >
-                <span className="digimon-collection-screen-digitama-icon">
-                  <FaEgg aria-hidden="true" />
-                </span>
                 <span className="digimon-collection-screen-digitama-copy">
                   <strong>{getTexts('GAME_COLLECTION_DIGITAMA_ENTRY_TITLE')}</strong>
                   <span>
@@ -364,7 +369,6 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           </div>
         ) : (
           <div className="digimon-collection-screen-empty">
-            <FaEgg aria-hidden="true" />
             <h2>{getTexts('GAME_COLLECTION_NO_DIGITAMAS_TITLE')}</h2>
             <p>{getTexts('GAME_COLLECTION_NO_DIGITAMAS_DESCRIPTION')}</p>
           </div>
