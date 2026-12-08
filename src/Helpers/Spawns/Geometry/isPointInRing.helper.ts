@@ -42,4 +42,3 @@ export function isPointInRing(
 
   return inside
 }
-
