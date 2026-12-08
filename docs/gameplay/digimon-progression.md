@@ -279,3 +279,6 @@ Perfis antigos são migrados durante a leitura, usando saldo inicial zero quando
 As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não são derivadas da quantidade atual de itens na coleção, pois a decomposição de um Digimon não apaga o histórico de captura.
 
 A migração de perfis antigos inicializa os contadores em zero e os conjuntos como arrays vazios. Cada captura acrescenta uma unidade ao total, registra a espécie e incorpora Fields e Attributes ainda não contabilizados. Digitamas encontrados e chocados atualizam seus contadores nos respectivos eventos.
+
+
+O saldo atual de Code Fragments também fica visível no perfil do jogador, separado das estatísticas acumuladas de captura.

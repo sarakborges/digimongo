@@ -8,7 +8,7 @@
 .player-profile-activity-level {
   display: grid;
   gap: 7px;
-  width: 360px;
+  width: min(360px, calc(100% + 36px));
   margin-top: -10px;
   margin-left: -18px;
   color: var(--palette-white);
