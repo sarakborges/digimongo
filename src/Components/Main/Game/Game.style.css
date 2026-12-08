@@ -1,10 +1,6 @@
 .game {
   position: fixed;
   inset: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  align-items: center;
   width: 100dvw;
   height: 100dvh;
   overflow: hidden;
@@ -12,13 +8,21 @@
 }
 
 .game-stage {
-  position: relative;
-  grid-column: 2;
-  grid-row: 1;
+  position: fixed;
+  top: 50%;
+  left: 50%;
   width: 360px;
-  height: min(640px, 100dvh);
+  height: 640px;
   overflow: hidden;
   background: var(--palette-navy);
+  transform: translate(-50%, -50%)
+    scale(
+      min(
+        tan(atan2(100dvw, 360px)),
+        tan(atan2(100dvh, 640px))
+      )
+    );
+  transform-origin: center;
 }
 
 .game-map {
@@ -39,14 +43,11 @@
 .game-canvas {
   position: absolute;
   z-index: 1;
-  top: 50%;
-  left: 50%;
+  inset: 0;
   width: 360px;
   height: 640px;
   overflow: hidden;
   background: transparent;
-  transform: translate(-50%, -50%) scale(min(1, tan(atan2(100dvh, 640px))));
-  transform-origin: center;
   pointer-events: none;
 }
 
