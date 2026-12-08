@@ -1,7 +1,7 @@
 import type { DigimonCaptureSettings } from '../../../Types'
-import { getRandomBetween } from './getRandomBetween.helper'
-import type { CaptureMotionState } from './captureMotion.type'
 import { MIXED_DIRECTIONS } from './captureMotion.constants'
+import type { CaptureMotionState } from './captureMotion.type'
+import { getRandomBetween } from './getRandomBetween.helper'
 import { setCaptureMotionWaypoint } from './setCaptureMotionWaypoint.helper'
 import { setRandomCaptureMotionDirection } from './setRandomCaptureMotionDirection.helper'
 
@@ -11,11 +11,14 @@ export function updateCaptureMovementBehavior(
   elapsed: number,
   movementFrequency: number
 ) {
-  const dynamic = ['mixed', 'chaotic', 'unpredictable'].includes(settings.movementPattern)
+  const dynamic = ['mixed', 'chaotic', 'unpredictable'].includes(
+    settings.movementPattern
+  )
   if (elapsed < motion.nextBehaviorChange || !dynamic) return
 
   if (settings.movementPattern === 'mixed') {
-    const direction = MIXED_DIRECTIONS[Math.floor(Math.random() * MIXED_DIRECTIONS.length)]
+    const direction =
+      MIXED_DIRECTIONS[Math.floor(Math.random() * MIXED_DIRECTIONS.length)]
     motion.velocityX = direction.x
     motion.velocityY = direction.y
   } else if (settings.movementPattern === 'chaotic') {
@@ -26,7 +29,10 @@ export function updateCaptureMovementBehavior(
 
   const speedRange = settings.movementSpeedRange
   motion.speed = speedRange
-    ? getRandomBetween(Math.min(speedRange.min, speedRange.max), Math.max(speedRange.min, speedRange.max))
+    ? getRandomBetween(
+        Math.min(speedRange.min, speedRange.max),
+        Math.max(speedRange.min, speedRange.max)
+      )
     : settings.movementSpeed
 
   const pauseRange = settings.movementPauseDuration
