@@ -1,11 +1,9 @@
-import { useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject, type MutableRefObject } from 'react'
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject, type MutableRefObject } from 'react'
 
-import type { DigimonCaptureSettings } from '../../../Types'
 import { CLICK_INTERVAL_MS } from './captureMotion.constants'
 import type { CaptureFeedback, CaptureStatus } from './captureMotion.type'
 
 type UseCaptureMinigameInteractionProps = {
-  settings: DigimonCaptureSettings
   targetRef: RefObject<HTMLDivElement | null>
   statusRef: MutableRefObject<CaptureStatus>
   requiredClicks: number
@@ -13,7 +11,6 @@ type UseCaptureMinigameInteractionProps = {
 }
 
 export function useCaptureMinigameInteraction({
-  settings,
   targetRef,
   statusRef,
   requiredClicks,
@@ -27,6 +24,17 @@ export function useCaptureMinigameInteraction({
   const [feedback, setFeedback] = useState<CaptureFeedback | null>(null)
   const [hasErrors, setHasErrors] = useState(false)
   const [status, setStatus] = useState<CaptureStatus>('active')
+
+  useEffect(() => {
+    if (!feedback) return
+    const feedbackId = feedback.id
+    const timeout = window.setTimeout(() => {
+      setFeedback((current) =>
+        current?.id === feedbackId ? null : current
+      )
+    }, 500)
+    return () => window.clearTimeout(timeout)
+  }, [feedback])
 
   const triggerFeedback = (type: CaptureFeedback['type']) => {
     feedbackIdRef.current += 1
