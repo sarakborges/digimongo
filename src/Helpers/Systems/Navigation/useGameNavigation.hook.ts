@@ -39,8 +39,14 @@ export function useGameNavigation() {
   }, [])
 
   const handleOpenMenu = useCallback(() => transitionTo('menu'), [transitionTo])
-  const handleReturnToMap = useCallback(() => transitionTo('map'), [transitionTo])
-  const handleOpenProfile = useCallback(() => transitionTo('profile'), [transitionTo])
+  const handleReturnToMap = useCallback(
+    () => transitionTo('map'),
+    [transitionTo]
+  )
+  const handleOpenProfile = useCallback(
+    () => transitionTo('profile'),
+    [transitionTo]
+  )
   const handleOpenCollection = useCallback(
     () => transitionTo('collection'),
     [transitionTo]
