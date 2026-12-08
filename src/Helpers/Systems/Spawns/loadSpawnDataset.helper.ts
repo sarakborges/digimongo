@@ -32,9 +32,18 @@ export async function loadSpawnDataset(): Promise<SpawnDataset> {
     spawnPoints: parseSpawnPoints(spawnPointsData),
     habitats: parseSpawnAreaCollection(habitatsData, 'habitats'),
     nests: parseSpawnAreaCollection(nestsData, 'nests'),
-    profiles: requireArray(profilesData, 'profiles') as SpawnDataset['profiles'],
+    profiles: requireArray(
+      profilesData,
+      'profiles'
+    ) as SpawnDataset['profiles'],
     pools: requireArray(poolsData, 'pools') as SpawnDataset['pools'],
-    modifiers: requireArray(modifiersData, 'modifiers') as SpawnDataset['modifiers'],
-    nestPools: requireArray(nestPoolsData, 'nestPools') as SpawnDataset['nestPools']
+    modifiers: requireArray(
+      modifiersData,
+      'modifiers'
+    ) as SpawnDataset['modifiers'],
+    nestPools: requireArray(
+      nestPoolsData,
+      'nestPools'
+    ) as SpawnDataset['nestPools']
   }
 }
