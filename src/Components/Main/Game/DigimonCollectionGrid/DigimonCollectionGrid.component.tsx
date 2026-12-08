@@ -1,11 +1,12 @@
 import { Button } from '../../../../DesignSystem/Button'
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import { DigimonArtwork } from '../DigimonArtwork'
+
 import {
   getDigimonCp,
   getDigimonDisplayName
 } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
-import { DigimonArtwork } from '../DigimonArtwork'
 
 import './DigimonCollectionGrid.style.css'
 
@@ -84,9 +85,7 @@ export function DigimonCollectionGrid({
                 draggable={false}
               />
             </span>
-            <span className="digimon-collection-entry-name">
-              {displayName}
-            </span>
+            <span className="digimon-collection-entry-name">{displayName}</span>
           </Button>
         )
       })}
