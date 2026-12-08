@@ -4,12 +4,12 @@ export const TANEMON_SPECIES = createInTrainingSpecies({
   id: 'tanemon',
   name: 'Tanemon',
   japaneseName: 'タネモン',
-  fields: [],
+  fields: ['Jungle Troopers'],
   codeFragmentDrop: { min: 1, max: 4 },
   description:
     'A timid bulb Digimon with a sprout growing from its head. When threatened, it buries its body and disguises the sprout as a plant to hide, though herbivores can see through it.',
   referenceUrl: 'https://wikimon.net/Tanemon',
-    image: '/digimons/tanemon.png',
+  image: '/digimons/tanemon.png',
   attacks: [
     {
       id: 'awa',

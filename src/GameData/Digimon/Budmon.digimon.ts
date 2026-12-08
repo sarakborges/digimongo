@@ -5,7 +5,7 @@ export const BUDMON_SPECIES = createInTrainingSpecies(
     id: 'budmon',
     name: 'Budmon',
     japaneseName: 'バドモン',
-    fields: [],
+    fields: ['Jungle Troopers'],
     codeFragmentDrop: { min: 1, max: 4 },
     description:
       'A Plant Digimon shaped like a flower bud, born from data of poisonous plants. It floats on a leaf and is peaceful unless provoked, when it can launch painful poisonous thorns.',
