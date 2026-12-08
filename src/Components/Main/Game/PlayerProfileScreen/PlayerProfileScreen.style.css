@@ -8,18 +8,6 @@
   padding: 0;
   overflow: hidden;
   color: var(--palette-white);
-  background:
-    radial-gradient(
-      ellipse at 88% 48%,
-      color-mix(in srgb, var(--palette-blue) 18%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
-      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
-      var(--palette-navy)
-    );
   isolation: isolate;
   animation: player-profile-screen-enter 240ms ease-out both;
 }
@@ -87,6 +75,7 @@
 .player-profile-screen-friends {
   flex: 1;
   min-height: 0;
+  animation: player-profile-tab-enter 240ms ease-out both;
 }
 
 .player-profile-screen-content {

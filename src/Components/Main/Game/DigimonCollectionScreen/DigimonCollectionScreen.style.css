@@ -9,6 +9,260 @@
   padding: 0 14px 16px;
   overflow: hidden;
   color: var(--palette-white);
+  isolation: isolate;
+  animation: digimon-collection-screen-enter 420ms ease-out both;
+}
+
+
+.digimon-collection-screen-hidden {
+  visibility: hidden;
+  pointer-events: none;
+  animation: none;
+}
+
+.digimon-collection-screen-header {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-height: 42px;
+}
+
+.digimon-collection-screen-heading {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.digimon-collection-screen-tabs {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+}
+
+.digimon-collection-screen-tab {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 4px 0;
+  border: 0;
+  color: color-mix(in srgb, var(--palette-white) 68%, transparent);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    text-shadow 180ms ease;
+}
+
+.digimon-collection-screen-tab-title {
+  color: inherit;
+  font-size: 17px;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+}
+
+.digimon-collection-screen-tab-subtitle {
+  color: color-mix(in srgb, var(--palette-white) 62%, transparent);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.digimon-collection-screen-tab-separator {
+  align-self: center;
+  flex: 0 0 1px;
+  width: 1px;
+  height: 28px;
+  background: color-mix(in srgb, var(--palette-white) 24%, transparent);
+}
+
+.digimon-collection-screen-tab-active,
+.digimon-collection-screen-tab:hover {
+  color: var(--palette-cyan);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+}
+
+.digimon-collection-screen-tab:focus-visible {
+  outline: 2px solid var(--palette-cyan);
+  outline-offset: 5px;
+}
+
+.digimon-collection-screen-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 10px 0 13px;
+  border: 0;
+  border-radius: 12px;
+  color: color-mix(in srgb, var(--palette-white) 58%, transparent);
+  background-color: color-mix(in srgb, var(--palette-navy) 62%, transparent);
+  box-shadow:
+    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.digimon-collection-screen-search > svg {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  transition: color 180ms ease;
+}
+
+.digimon-collection-screen-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  color: var(--palette-white);
+  caret-color: color-mix(in srgb, var(--palette-white) 78%, transparent);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  transition:
+    color 180ms ease,
+    caret-color 180ms ease;
+}
+
+.digimon-collection-screen-search input:focus {
+  caret-color: var(--palette-blue);
+}
+
+.digimon-collection-screen-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.digimon-collection-screen-search input::placeholder {
+  color: color-mix(in srgb, var(--palette-white) 48%, transparent);
+}
+
+.digimon-collection-screen-search:focus-within {
+  color: var(--palette-blue);
+  background-color: color-mix(in srgb, var(--palette-navy) 92%, transparent);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--palette-blue) 28%, transparent),
+    0 0 16px color-mix(in srgb, var(--palette-blue) 14%, transparent),
+    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
+}
+
+.digimon-collection-screen-search:focus-within > svg {
+  color: var(--palette-blue);
+}
+
+.digimon-collection-screen-search-clear {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--palette-white);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.digimon-collection-screen-search-clear:hover {
+  color: var(--palette-white);
+  background-color: color-mix(in srgb, var(--palette-blue) 12%, transparent);
+}
+
+.digimon-collection-screen-search-clear:active {
+  transform: scale(0.9);
+}
+
+.digimon-collection-screen-search-clear svg {
+  width: 13px;
+  height: 13px;
+}
+
+.digimon-collection-screen-search-clear:focus-visible,
+.digimon-collection-screen-sort button:focus-visible,
+.digimon-collection-entry:focus-visible {
+  outline: 2px solid var(--palette-blue);
+  outline-offset: 3px;
+}
+
+.digimon-collection-screen-results {
+  flex: 1;
+  min-height: 0;
+  margin-right: -14px;
+  padding-right: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: color-mix(in srgb, var(--palette-blue) 42%, transparent)
+    transparent;
+  scrollbar-width: thin;
+}
+
+.digimon-collection-screen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px 9px;
+  padding: 1px 1px 84px 1px;
+}
+
+.digimon-collection-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 98px;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--palette-white);
+  background-color: transparent;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.digimon-collection-entry:hover {
+  color: var(--palette-white);
+  background-color: transparent;
+}
+
+.digimon-collection-entry .digimon-collection-entry-cp {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.digimon-collection-entry-visual {
+  display: grid;
+  place-items: center;
+  width: 61.5px;
+  max-width: 100%;
+  height: 57px;
+  color: var(--palette-cyan);
+}
+
+.digimon-collection-entry-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(
+    0 0 8px color-mix(in srgb, var(--palette-blue) 24%, transparent)
+  );
   user-select: none;
   transition: filter 180ms ease;
 }
@@ -77,18 +331,6 @@
   justify-content: flex-end;
   padding: 44px 22px 80px;
   overflow: auto;
-  background:
-    radial-gradient(
-      ellipse at 88% 48%,
-      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
-      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
-      var(--palette-navy)
-    );
   pointer-events: auto;
   animation: digimon-collection-sort-enter 240ms ease-out both;
 }
