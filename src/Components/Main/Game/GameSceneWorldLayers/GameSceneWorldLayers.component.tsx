@@ -16,6 +16,8 @@ export function GameSceneWorldLayers({
     loadingFinished,
     handleLoadingFinished,
     profile,
+    markPoiIntroductionSeen,
+    markDungeonIntroductionSeen,
     position,
     mapReady,
     pointsOfInterestReady,
@@ -66,6 +68,10 @@ export function GameSceneWorldLayers({
       <GamePointLayer
         pointOfInterest={selectedPointOfInterest}
         dungeon={selectedDungeon}
+        showPoiIntroduction={!profile.hasSeenPoiIntroduction}
+        showDungeonIntroduction={!profile.hasSeenDungeonIntroduction}
+        onDismissPoiIntroduction={markPoiIntroductionSeen}
+        onDismissDungeonIntroduction={markDungeonIntroductionSeen}
         onCollectReward={handleCollectPointOfInterestReward}
         onClosePointOfInterest={handleClosePointOfInterest}
         onCloseDungeon={handleCloseDungeon}

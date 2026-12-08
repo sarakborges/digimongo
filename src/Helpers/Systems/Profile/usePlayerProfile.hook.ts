@@ -29,7 +29,9 @@ export function usePlayerProfile() {
       digitalEnergy: 0,
       speciesCodes: {},
       codeFragments: 0,
-      statistics: createEmptyPlayerProfileStatistics()
+      statistics: createEmptyPlayerProfileStatistics(),
+      hasSeenPoiIntroduction: false,
+      hasSeenDungeonIntroduction: false
     })
 
     setProfile(savedProfile)
@@ -87,6 +89,27 @@ export function usePlayerProfile() {
           fields,
           attribute
         )
+      })
+
+      setProfile(savedProfile)
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  function markIntroductionSeen(
+    introduction: 'poi' | 'dungeon'
+  ): boolean {
+    if (!profile) return false
+
+    try {
+      const savedProfile = writePlayerProfile({
+        ...profile,
+        hasSeenPoiIntroduction:
+          introduction === 'poi' || profile.hasSeenPoiIntroduction,
+        hasSeenDungeonIntroduction:
+          introduction === 'dungeon' || profile.hasSeenDungeonIntroduction
       })
 
       setProfile(savedProfile)
@@ -220,6 +243,8 @@ export function usePlayerProfile() {
     addSpeciesCode,
     spendTrainingResources,
     recordDigitamaFound: () => updateDigitamaStatistic('digitamasFound'),
-    recordDigitamaHatched: () => updateDigitamaStatistic('digitamasHatched')
+    recordDigitamaHatched: () => updateDigitamaStatistic('digitamasHatched'),
+    markPoiIntroductionSeen: () => markIntroductionSeen('poi'),
+    markDungeonIntroductionSeen: () => markIntroductionSeen('dungeon')
   }
 }

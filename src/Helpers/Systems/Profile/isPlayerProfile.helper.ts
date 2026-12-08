@@ -3,12 +3,24 @@ import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
 
 type StoredPlayerProfile = Omit<
   PlayerProfile,
-  'experience' | 'digitalEnergy' | 'speciesCodes' | 'codeFragments' | 'statistics'
+  | 'experience'
+  | 'digitalEnergy'
+  | 'speciesCodes'
+  | 'codeFragments'
+  | 'statistics'
+  | 'hasSeenPoiIntroduction'
+  | 'hasSeenDungeonIntroduction'
 > &
   Partial<
     Pick<
       PlayerProfile,
-      'experience' | 'digitalEnergy' | 'speciesCodes' | 'codeFragments' | 'statistics'
+      | 'experience'
+      | 'digitalEnergy'
+      | 'speciesCodes'
+      | 'codeFragments'
+      | 'statistics'
+      | 'hasSeenPoiIntroduction'
+      | 'hasSeenDungeonIntroduction'
     >
   >
 
@@ -40,6 +52,15 @@ function isTimestampRecord(value: unknown): value is Record<string, number> {
   )
 }
 
+function hasValidIntroductionFlags(value: Record<string, unknown>) {
+  return (
+    (value.hasSeenPoiIntroduction === undefined ||
+      typeof value.hasSeenPoiIntroduction === 'boolean') &&
+    (value.hasSeenDungeonIntroduction === undefined ||
+      typeof value.hasSeenDungeonIntroduction === 'boolean')
+  )
+}
+
 export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   if (typeof value !== 'object' || value === null || !('name' in value)) {
     return false
@@ -49,36 +70,42 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
     return false
   }
 
+  const profile = value as Record<string, unknown>
   const counters = ['experience', 'digitalEnergy', 'codeFragments'] as const
 
   if (
     counters.some(
       (key) =>
-        key in value &&
-        value[key] !== undefined &&
-        (typeof value[key] !== 'number' ||
-          !Number.isSafeInteger(value[key]) ||
-          value[key] < 0)
+        key in profile &&
+        profile[key] !== undefined &&
+        (typeof profile[key] !== 'number' ||
+          !Number.isSafeInteger(profile[key]) ||
+          (profile[key] as number) < 0)
     )
   ) {
     return false
   }
 
-  if ('speciesCodes' in value && value.speciesCodes !== undefined &&
-    !isCountRecord(value.speciesCodes)) {
+  if (
+    profile.speciesCodes !== undefined &&
+    !isCountRecord(profile.speciesCodes)
+  ) {
     return false
   }
 
-  if ('pointOfInterestCooldowns' in value &&
-    value.pointOfInterestCooldowns !== undefined &&
-    !isTimestampRecord(value.pointOfInterestCooldowns)) {
+  if (
+    profile.pointOfInterestCooldowns !== undefined &&
+    !isTimestampRecord(profile.pointOfInterestCooldowns)
+  ) {
     return false
   }
 
-  if ('statistics' in value && value.statistics !== undefined &&
-    !isPlayerProfileStatistics(value.statistics)) {
+  if (
+    profile.statistics !== undefined &&
+    !isPlayerProfileStatistics(profile.statistics)
+  ) {
     return false
   }
 
-  return true
+  return hasValidIntroductionFlags(profile)
 }

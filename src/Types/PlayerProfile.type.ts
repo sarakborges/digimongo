@@ -8,6 +8,8 @@ export type PlayerProfile = {
   speciesCodes: Record<string, number>
   codeFragments: number
   statistics: PlayerProfileStatistics
+  hasSeenPoiIntroduction: boolean
+  hasSeenDungeonIntroduction: boolean
   pointOfInterestCooldowns?: Record<string, number>
   digimonCollectionSort?: DigimonCollectionSort
 }

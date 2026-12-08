@@ -186,3 +186,11 @@ export const GAME_PLAYER_PROFILE_FIELDS_CAUGHT = 'DIGIMON FIELDS CAUGHT'
 export const GAME_PLAYER_PROFILE_ATTRIBUTES_CAUGHT = 'DIGIMON ATTRIBUTES CAUGHT'
 export const GAME_PLAYER_PROFILE_DIGITAMAS_HATCHED = 'DIGITAMAS HATCHED'
 export const GAME_PLAYER_PROFILE_DIGITAMAS_FOUND = 'DIGITAMAS FOUND'
+
+export const GAME_INTRODUCTION_CONTINUE = 'CONTINUE'
+export const GAME_POI_INTRODUCTION_TITLE = 'POINTS OF INTEREST'
+export const GAME_POI_INTRODUCTION_DESCRIPTION =
+  'Points of interest are places in the Digital World where you can collect rewards and discover activities.'
+export const GAME_DUNGEON_INTRODUCTION_TITLE = 'DUNGEONS'
+export const GAME_DUNGEON_INTRODUCTION_DESCRIPTION =
+  'Dungeons are special locations with challenges and opportunities to explore. More features will be available later.'

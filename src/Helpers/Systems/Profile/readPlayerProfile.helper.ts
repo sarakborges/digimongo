@@ -33,6 +33,9 @@ export function readPlayerProfile(): PlayerProfile | null {
       codeFragments: parsedProfile.codeFragments ?? 0,
       statistics:
         parsedProfile.statistics ?? createEmptyPlayerProfileStatistics(),
+      hasSeenPoiIntroduction: parsedProfile.hasSeenPoiIntroduction ?? false,
+      hasSeenDungeonIntroduction:
+        parsedProfile.hasSeenDungeonIntroduction ?? false,
       pointOfInterestCooldowns: parsedProfile.pointOfInterestCooldowns ?? {},
       ...(isDigimonCollectionSort(parsedProfile.digimonCollectionSort)
         ? {
