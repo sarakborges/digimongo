@@ -1,16 +1,17 @@
-import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
-import { getTexts } from '../../../../Helpers/Language'
 import { Onboarding } from '../../Onboarding'
-import { GameWorldOverlay } from '../GameWorldOverlay'
-import { GamePointLayer } from '../GamePointLayer'
 import { GameCaptureLayer } from '../GameCaptureLayer'
-import { GameMenuLayer } from '../GameMenuLayer'
 import { GameCollectionLayer } from '../GameCollectionLayer'
+import { GameMenuLayer } from '../GameMenuLayer'
+import { GamePointLayer } from '../GamePointLayer'
 import { GameTransitionLayer } from '../GameTransitionLayer'
+import { GameWorldOverlay } from '../GameWorldOverlay'
+
+import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
+
+import { getTexts } from '../../../../Helpers/Language'
 import type { useGameController } from '../../../../Helpers/Systems/Game'
 
 import './GameScene.style.css'
-
 import './GameScene.style.css'
 
 type GameSceneProps = {
@@ -199,6 +200,3 @@ export function GameScene({ controller, gameStageScale }: GameSceneProps) {
           )}
         </div>
       </div>
-    </main>
-  )
-}
