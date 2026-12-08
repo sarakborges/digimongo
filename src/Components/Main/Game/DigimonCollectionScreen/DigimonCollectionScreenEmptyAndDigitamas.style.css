@@ -1,0 +1,66 @@
+.digimon-collection-screen-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 100%;
+  padding: 28px 18px;
+  text-align: center;
+}
+
+.digimon-collection-screen-empty-no-results {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.digimon-collection-screen-empty h2 {
+  margin: 0;
+  color: var(--palette-white);
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.digimon-collection-screen-empty p {
+  max-width: 240px;
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 74%, transparent);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.digimon-collection-screen-digitama-list {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 8px 2px 84px;
+}
+
+.digimon-collection-screen-digitama-entry {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  color: var(--palette-white);
+}
+
+.digimon-collection-screen-digitama-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.digimon-collection-screen-digitama-copy strong {
+  color: var(--palette-white);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.digimon-collection-screen-digitama-copy > span {
+  color: color-mix(in srgb, var(--palette-white) 65%, transparent);
+  font-size: 10px;
+  font-weight: 700;
+}
