@@ -106,6 +106,11 @@ const CATEGORY_HINTS = {
   pharmacy: ['pharmacy', 'farmacia'],
   hotel: ['hotel', 'hostel', 'pousada'],
   library: ['library', 'biblioteca'],
+  city_gate: ['city gate', 'portico', 'portao', 'gateway', 'arch'],
+  college: ['college', 'school', 'escola', 'instituto', 'university', 'faculdade'],
+  cinema: ['cinema', 'movie theater', 'movie theatre'],
+  books: ['bookstore', 'bookshop', 'livraria', 'book store'],
+  clinic: ['clinic', 'clinica', 'hospital', 'medical center'],
   place_of_worship: [
     'church',
     'igreja',
