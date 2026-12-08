@@ -66,7 +66,10 @@ export const Onboarding: FC<OnboardingProps> = ({ onProfileCreated }) => {
       {stage === 'welcome' ? (
         <WelcomeScreen onCreateAccount={handleCreateAccount} />
       ) : (
-        <IntroductionDialog onContinue={handleContinueIntroduction} />
+        <IntroductionDialog
+          speaker={{ name: 'GENNAI' }}
+          onContinue={handleContinueIntroduction}
+        />
       )}
 
       {nameModalVisible && (

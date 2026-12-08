@@ -651,6 +651,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
                 <Button
                   type="button"
                   variant="secondary"
+                  className="game-control-button"
                   aria-label={getTexts('GAME_DETAILS_CANCEL_NICKNAME_LABEL')}
                   title={getTexts('GAME_DETAILS_CANCEL_NICKNAME_LABEL')}
                   onClick={() => {
@@ -662,6 +663,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
                 </Button>
                 <Button
                   type="submit"
+                  className="game-control-button"
                   aria-label={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
                   title={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
                 >

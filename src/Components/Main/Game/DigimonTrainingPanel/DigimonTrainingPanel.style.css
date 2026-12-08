@@ -97,14 +97,14 @@
 }
 
 .digimon-training-panel-button > svg {
-  width: 12px;
-  height: 12px;
+  width: 15px;
+  height: 15px;
   color: var(--palette-white);
   flex: 0 0 auto;
 }
 
 .digimon-training-panel-button-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.08em;
 }

@@ -11,16 +11,26 @@
 }
 
 .modal-dialog {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   width: min(100%, 380px);
   padding: 26px;
   border: 0;
   border-radius: 18px;
   color: var(--palette-white);
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--palette-blue) 98%, transparent),
-    color-mix(in srgb, var(--palette-navy) 98%, transparent)
-  );
+  background:
+    radial-gradient(
+      ellipse at 88% 48%,
+      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
+      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
+      var(--palette-navy)
+    );
   box-shadow:
     0 24px 70px color-mix(in srgb, var(--palette-navy) 45%, transparent),
     inset 0 1px color-mix(in srgb, var(--palette-white) 8%, transparent);
@@ -86,4 +96,25 @@
     animation-name: modal-dialog-enter-reduced;
     animation-duration: 350ms;
   }
+}
+
+
+.modal-dialog::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+  content: '';
+  opacity: 0.3;
+  pointer-events: none;
 }

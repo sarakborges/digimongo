@@ -1,7 +1,7 @@
 // First launch and player profile
 export const ONBOARDING_WELCOME_TITLE = 'WELCOME TO DIGIMON GO!'
 export const ONBOARDING_CREATE_ACCOUNT = 'CREATE NEW ACCOUNT'
-export const ONBOARDING_DIALOG_STATUS = 'DIALOG IN PROGRESS'
+export const ONBOARDING_DIALOG_STATUS = 'DIALOG STILL IN DEVELOPMENT'
 export const ONBOARDING_CONTINUE = 'CONTINUE'
 export const ONBOARDING_CREATE_PROFILE_LABEL = 'Create your player profile'
 export const ONBOARDING_PLAYER_NAME_QUESTION = 'What should we call you?'
