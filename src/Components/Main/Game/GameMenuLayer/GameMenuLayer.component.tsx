@@ -4,8 +4,8 @@ import type { DigimonSpecies, PlayerProfileStatistics } from '../../../../Types'
 import { DigitalEncyclopediaScreen } from '../DigitalEncyclopediaScreen'
 import { MainMenuScreen } from '../MainMenuScreen'
 import { PlayerProfileScreen } from '../PlayerProfileScreen'
-import { ResearchScreen } from '../ResearchScreen'
 import { QuestsScreen } from '../QuestsScreen'
+import { ResearchScreen } from '../ResearchScreen'
 
 import './GameMenuLayer.style.css'
 
@@ -20,13 +20,13 @@ type GameMenuLayerProps = {
   codeFragments: number
   discoveredPatternsCount: number
   statistics: PlayerProfileStatistics
+  showResearchIntroduction: boolean
+  showQuestsIntroduction: boolean
   onCloseMenu: () => void
   onOpenDigimons: () => void
   onOpenEncyclopedia: () => void
   onOpenResearch: () => void
   onBackToMap: () => void
-  showResearchIntroduction: boolean
-  showQuestsIntroduction: boolean
   onDismissResearchIntroduction: () => void
   onDismissQuestsIntroduction: () => void
   onCloseProfile: () => void
@@ -42,13 +42,13 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   codeFragments,
   discoveredPatternsCount,
   statistics,
+  showResearchIntroduction,
+  showQuestsIntroduction,
   onCloseMenu,
   onOpenDigimons,
   onOpenEncyclopedia,
   onOpenResearch,
   onBackToMap,
-  showResearchIntroduction,
-  showQuestsIntroduction,
   onDismissResearchIntroduction,
   onDismissQuestsIntroduction,
   onCloseProfile,
@@ -63,16 +63,26 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
         onOpenResearch={onOpenResearch}
       />
     )}
-
     {screen === 'encyclopedia' && (
       <DigitalEncyclopediaScreen
         speciesById={speciesById}
         onBack={onBackToMenu}
       />
     )}
-
-    {screen === 'research' && <ResearchScreen showIntroduction={showResearchIntroduction} onDismissIntroduction={onDismissResearchIntroduction} onBack={onBackToMenu} />}
-    {screen === 'quests' && <QuestsScreen showIntroduction={showQuestsIntroduction} onDismissIntroduction={onDismissQuestsIntroduction} onBack={onBackToMap} />}
+    {screen === 'research' && (
+      <ResearchScreen
+        showIntroduction={showResearchIntroduction}
+        onDismissIntroduction={onDismissResearchIntroduction}
+        onBack={onBackToMenu}
+      />
+    )}
+    {screen === 'quests' && (
+      <QuestsScreen
+        showIntroduction={showQuestsIntroduction}
+        onDismissIntroduction={onDismissQuestsIntroduction}
+        onBack={onBackToMap}
+      />
+    )}
     {screen === 'profile' && (
       <PlayerProfileScreen
         name={playerName}
