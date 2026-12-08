@@ -1,4 +1,5 @@
 import type { DigimonAttribute, DigimonSpecies } from '../../../../Types'
+
 import { type TextKey, getTexts } from '../../../../Helpers/Language'
 
 const attributeTextKeys: Record<DigimonAttribute, TextKey> = {
