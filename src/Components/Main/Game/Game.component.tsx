@@ -36,6 +36,7 @@ import { CaptureScreen } from './CaptureScreen'
 import { CaptureSuccessScreen } from './CaptureSuccessScreen'
 import { DigimonCollectionScreen } from './DigimonCollectionScreen'
 import { DigimonDetailsScreen } from './DigimonDetailsScreen'
+import { GameToastStack } from './GameToastStack'
 import { Joystick } from './Joystick'
 import { LevelUpModal } from './LevelUpModal'
 import { LoadingScreen } from './LoadingScreen'
@@ -55,6 +56,13 @@ export function Game() {
   const tokensRef = useRef<DigimonEncounter[]>([])
   const joystickInputRef = useRef({ x: 0, y: 0 })
   const previousPlayerLevelRef = useRef<number | null>(null)
+  const previousPlayerRewardsRef = useRef<{
+    experience: number
+    digitalEnergy: number
+    speciesCodes: Record<string, number>
+  } | null>(null)
+  const previousDigitamaIdsRef = useRef<Set<string> | null>(null)
+  const gameToastIdRef = useRef(0)
 
   const [loadingFinished, setLoadingFinished] = useState(false)
   const [selectedEncounter, setSelectedEncounter] =
@@ -82,6 +90,7 @@ export function Game() {
   const [screenTransitionVisible, setScreenTransitionVisible] = useState(false)
   const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
   const [levelUpLevel, setLevelUpLevel] = useState<number | null>(null)
+  const [gameToasts, setGameToasts] = useState<{ id: number; message: string }[]>([])
   const [pointOfInterestCooldownRefresh, setPointOfInterestCooldownRefresh] =
     useState(0)
 
@@ -119,6 +128,94 @@ export function Game() {
     updateDigimonCity
   } = usePlayerCollection()
   const { digitamas } = usePlayerDigitamas()
+
+  const enqueueGameToast = useCallback((message: string) => {
+    gameToastIdRef.current += 1
+    const id = gameToastIdRef.current
+
+    setGameToasts((currentToasts) => [...currentToasts, { id, message }])
+  }, [])
+
+  const dismissGameToast = useCallback((toastId: number) => {
+    setGameToasts((currentToasts) =>
+      currentToasts.filter(({ id }) => id !== toastId)
+    )
+  }, [])
+
+  useEffect(() => {
+    if (!profile) {
+      previousPlayerRewardsRef.current = null
+      return
+    }
+
+    const previousRewards = previousPlayerRewardsRef.current
+
+    if (previousRewards) {
+      const experienceGained =
+        profile.experience - previousRewards.experience
+      const digitalEnergyGained =
+        profile.digitalEnergy - previousRewards.digitalEnergy
+
+      if (experienceGained > 0) {
+        enqueueGameToast(`+${experienceGained} exp`)
+      }
+
+      if (digitalEnergyGained > 0) {
+        enqueueGameToast(
+          `+${digitalEnergyGained} ${getTexts('DIGITAL_ENERGY_LABEL')}`
+        )
+      }
+
+      Object.entries(profile.speciesCodes).forEach(([speciesId, amount]) => {
+        const gained = amount - (previousRewards.speciesCodes[speciesId] ?? 0)
+
+        if (gained <= 0) {
+          return
+        }
+
+        const speciesName = DIGIMON_SPECIES[speciesId]?.name ?? speciesId
+        const codeName = getTexts('DIGIMON_SPECIES_CODE_LABEL', {
+          '{{NAME}}': speciesName
+        })
+
+        enqueueGameToast(`+${gained} ${codeName}`)
+      })
+    }
+
+    previousPlayerRewardsRef.current = {
+      experience: profile.experience,
+      digitalEnergy: profile.digitalEnergy,
+      speciesCodes: { ...profile.speciesCodes }
+    }
+  }, [profile, enqueueGameToast])
+
+  useEffect(() => {
+    if (!profile) {
+      previousDigitamaIdsRef.current = null
+      return
+    }
+
+    const previousDigitamaIds = previousDigitamaIdsRef.current
+    const currentDigitamaIds = new Set(digitamas.map(({ id }) => id))
+
+    if (previousDigitamaIds) {
+      const digitamasGained = digitamas.filter(
+        ({ id }) => !previousDigitamaIds.has(id)
+      ).length
+
+      if (digitamasGained > 0) {
+        const digitamaLabel = getTexts(
+          digitamasGained === 1
+            ? 'GAME_COLLECTION_DIGITAMA_ENTRY_TITLE'
+            : 'GAME_COLLECTION_DIGITAMAS_TITLE'
+        )
+
+        enqueueGameToast(`+${digitamasGained} ${digitamaLabel}`)
+      }
+    }
+
+    previousDigitamaIdsRef.current = currentDigitamaIds
+  }, [digitamas, profile, enqueueGameToast])
 
   const handleVisibleCollectionIdsChange = useCallback((ids: string[]) => {
     setVisibleCollectionIds((currentIds) =>
@@ -561,7 +658,14 @@ export function Game() {
                 />
               )}
 
-              {isMapActive && <MapAttribution />}
+              {loadingFinished && (
+                <MapAttribution visible={isMapActive}>
+                  <GameToastStack
+                    toasts={gameToasts}
+                    onDismiss={dismissGameToast}
+                  />
+                </MapAttribution>
+              )}
 
               {!loadingFinished && (
                 <LoadingScreen
