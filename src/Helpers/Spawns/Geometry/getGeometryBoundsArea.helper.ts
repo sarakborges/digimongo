@@ -28,4 +28,3 @@ export function getGeometryBoundsArea(geometry: SpawnAreaGeometry): number {
 
   return (east - west) * (north - south)
 }
-
