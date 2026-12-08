@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 import './Modal.style.css'
+import './Modal.motion.css'
 
 type ModalProps = {
   label: string
