@@ -33,6 +33,13 @@ export function createInTrainingSpecies(
   definition: InTrainingSpeciesDefinition,
   movement: InTrainingMovementSettings = {}
 ): DigimonSpecies {
+  if (
+    definition.fields.length === 0 ||
+    definition.fields.some((field) => !field.trim())
+  ) {
+    throw new TypeError('In-Training species must define at least one Field.')
+  }
+
   const patternDropChance =
     definition.patternDropChance ?? DEFAULT_PATTERN_DROP_CHANCE
 
