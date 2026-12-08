@@ -61,6 +61,7 @@ Regras:
 - Componentes auxiliares não devem ser declarados dentro do módulo de outro
   componente quando tiverem responsabilidade ou ciclo de vida próprios; devem
   ter módulo independente.
+- Exceção técnica atualmente revisada: `src/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.component.tsx` permanece acima de 100 linhas porque é exclusivamente a raiz de composição que conecta o controller às três camadas de tela já separadas. Dividi-la em wrappers de repasse acrescentaria indireção sem responsabilidade própria; passar o controller inteiro às camadas aumentaria o acoplamento. Reavaliar quando os contratos dessas camadas mudarem.
 
 ### Sistemas, helpers e domínio
 
