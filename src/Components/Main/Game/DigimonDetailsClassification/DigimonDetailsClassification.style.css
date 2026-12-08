@@ -1,0 +1,30 @@
+.digimon-details-screen-classifications {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 6px 16px;
+  background: var(--palette-navy);
+  border-radius: 32px;
+}
+
+.digimon-details-screen-classifications > img,
+.digimon-details-screen-fields img {
+  display: block;
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+}
+
+.digimon-details-screen-classification-divider {
+  width: 1px;
+  height: 22px;
+  background: color-mix(in srgb, var(--palette-white) 42%, transparent);
+}
+
+.digimon-details-screen-fields {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
