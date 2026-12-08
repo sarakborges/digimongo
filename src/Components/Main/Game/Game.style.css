@@ -184,7 +184,6 @@
   transform: translateX(-50%);
 }
 
-
 /* Shared background glow and grid for every game screen. */
 .game-screen-surface {
   isolation: isolate;

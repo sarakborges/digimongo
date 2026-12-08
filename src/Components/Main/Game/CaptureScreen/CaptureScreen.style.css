@@ -13,7 +13,6 @@
   animation: capture-screen-enter 420ms ease-out both;
 }
 
-
 .button.game-control-button.capture-screen-abandon-button {
   position: absolute;
   z-index: 5;
