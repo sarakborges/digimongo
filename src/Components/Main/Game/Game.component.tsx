@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
 
-import type { DigimonEncounter } from '../../../Types'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
