@@ -1,4 +1,4 @@
-import { type AnimationEvent as ReactAnimationEvent, type FC, useEffect, useMemo, useRef, useState } from 'react'
+import type { FC } from 'react'
 
 import {
   FaArrowDownAZ,
@@ -11,8 +11,6 @@ import {
 import type {
   CapturedDigimon,
   DigimonCollectionSort,
-  DigimonCollectionSortDirection,
-  DigimonCollectionSortMethod,
   DigimonSpecies,
   PlayerDigitama
 } from '../../../../Types'
@@ -22,6 +20,7 @@ import {
   getDigimonDisplayName
 } from '../../../../Helpers/Digimon'
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
+import { useDigimonCollectionScreen } from '../../../../Helpers/Systems/Collection'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
@@ -37,6 +36,18 @@ import './DigimonCollectionScreenSearchClear.style.css'
 import './DigimonCollectionScreenSortControls.style.css'
 import './DigimonCollectionScreenSortMenu.style.css'
 import './DigimonCollectionScreenEntry.style.css'
+
+type DigimonCollectionScreenProps = {
+  collection: CapturedDigimon[]
+  digitamas: PlayerDigitama[]
+  speciesById: Record<string, DigimonSpecies>
+  hidden?: boolean
+  sortPreferences?: DigimonCollectionSort
+  onBack: () => void
+  onSelect: (digimon: CapturedDigimon) => void
+  onVisibleDigimonIdsChange: (ids: string[]) => void
+  onSortPreferencesChange: (preferences: DigimonCollectionSort) => void
+}
 
 type DigimonCollectionScreenProps = {
   collection: CapturedDigimon[]
@@ -72,132 +83,30 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   onVisibleDigimonIdsChange,
   onSortPreferencesChange
 }) => {
-  const [searchTerm, setSearchTerm] = useState('')
-  const [activeTab, setActiveTab] = useState<'digimons' | 'digitamas'>('digimons')
-  const [sortMethod, setSortMethod] = useState<DigimonCollectionSortMethod>(
-    sortPreferences?.method ?? 'recent'
-  )
-  const [sortDirection, setSortDirection] =
-    useState<DigimonCollectionSortDirection>(
-      sortPreferences?.method === 'name' ? 'ascending' : 'descending'
-    )
-  const [sortMenuOpen, setSortMenuOpen] = useState(false)
-  const [sortMenuClosing, setSortMenuClosing] = useState(false)
-  const sortMenuRef = useRef<HTMLDivElement | null>(null)
-
-  useEffect(() => {
-    if (!sortMenuOpen) {
-      return
-    }
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!(event.target instanceof Node)) {
-        return
-      }
-
-      if (!sortMenuRef.current?.contains(event.target)) {
-        setSortMenuClosing(true)
-      }
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setSortMenuClosing(true)
-      }
-    }
-
-    document.addEventListener('pointerdown', handlePointerDown)
-    document.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
-      document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [sortMenuOpen])
-
-  const visibleDigimons = useMemo(() => {
-    const normalizedSearch = searchTerm
-      .trim()
-      .toLocaleLowerCase(getTextLocale())
-
-    return collection
-      .filter((digimon) => {
-        if (!normalizedSearch) {
-          return true
-        }
-
-        const species = speciesById[digimon.speciesId]
-        const displayName = getDigimonDisplayName(digimon, species)
-        const speciesName = species?.name ?? digimon.name
-
-        return (
-          displayName
-            .toLocaleLowerCase(getTextLocale())
-            .includes(normalizedSearch) ||
-          speciesName
-            .toLocaleLowerCase(getTextLocale())
-            .includes(normalizedSearch)
-        )
-      })
-      .sort((left, right) => {
-        let comparison = 0
-
-        switch (sortMethod) {
-          case 'recent':
-            comparison = left.capturedAt - right.capturedAt
-            break
-          case 'name':
-            comparison = getDigimonDisplayName(
-              left,
-              speciesById[left.speciesId]
-            ).localeCompare(
-              getDigimonDisplayName(right, speciesById[right.speciesId]),
-              getTextLocale(),
-              { numeric: true, sensitivity: 'base' }
-            )
-            break
-          case 'cp': {
-            const leftCp = getDigimonCp(speciesById[left.speciesId], left)
-            const rightCp = getDigimonCp(speciesById[right.speciesId], right)
-
-            if ((leftCp === null) !== (rightCp === null)) {
-              return leftCp === null ? 1 : -1
-            }
-
-            comparison = (leftCp ?? 0) - (rightCp ?? 0)
-            break
-          }
-        }
-
-        if (comparison === 0 && sortMethod !== 'recent') {
-          return right.capturedAt - left.capturedAt
-        }
-
-        return sortDirection === 'ascending' ? comparison : -comparison
-      })
-  }, [collection, searchTerm, sortDirection, sortMethod, speciesById])
-
-  useEffect(() => {
-    onVisibleDigimonIdsChange(visibleDigimons.map((digimon) => digimon.id))
-  }, [onVisibleDigimonIdsChange, visibleDigimons])
-
-  const sortLabel = getSortLabel(sortMethod)
-  const sortDirectionLabel =
-    sortDirection === 'ascending'
-      ? getTexts('GAME_COLLECTION_SORT_ASCENDING')
-      : getTexts('GAME_COLLECTION_SORT_DESCENDING')
-  const handleSortMethodChange = (method: DigimonCollectionSortMethod) => {
-    if (method === sortMethod) {
-      setSortDirection((current) =>
-        current === 'ascending' ? 'descending' : 'ascending'
-      )
-      return
-    }
-
-    setSortMethod(method)
-    setSortDirection(method === 'name' ? 'ascending' : 'descending')
-    onSortPreferencesChange({ method })
-  }
+  const {
+    searchTerm,
+    setSearchTerm,
+    activeTab,
+    setActiveTab,
+    sortMethod,
+    sortDirection,
+    sortMenuOpen,
+    sortMenuClosing,
+    sortMenuRef,
+    visibleDigimons,
+    sortLabel,
+    sortDirectionLabel,
+    handleSortMethodChange,
+    handleSortMenuAnimationEnd,
+    setSortMenuOpen,
+    setSortMenuClosing
+  } = useDigimonCollectionScreen({
+    collection,
+    speciesById,
+    sortPreferences,
+    onVisibleDigimonIdsChange,
+    onSortPreferencesChange
+  })
 
   return (
     <section
@@ -406,14 +315,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               ]
                 .filter(Boolean)
                 .join(' ')}
-              onAnimationEnd={(event: ReactAnimationEvent<HTMLDivElement>) => {
-                if (event.target !== event.currentTarget || !sortMenuClosing) {
-                  return
-                }
-
-                setSortMenuOpen(false)
-                setSortMenuClosing(false)
-              }}
+              onAnimationEnd={handleSortMenuAnimationEnd}
             >
               <div
                 className="digimon-collection-screen-sort-menu-list"
