@@ -95,4 +95,3 @@ export function parseSpawnPoints(value: unknown): SpawnPoint[] {
     }
   })
 }
-
