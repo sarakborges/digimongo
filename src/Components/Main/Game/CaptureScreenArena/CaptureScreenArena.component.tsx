@@ -13,7 +13,7 @@ type CaptureScreenArenaProps = {
   feedback: { id: number; type: 'success' | 'error' } | null
   hitboxWidth: number
   hitboxHeight: number
-  image: string
+  image?: string
   onPointerDown: PointerEventHandler<HTMLDivElement>
 }
 
