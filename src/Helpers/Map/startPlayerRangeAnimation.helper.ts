@@ -1,11 +1,10 @@
 import type { MutableRefObject } from 'react'
 
+import type { Coordinates } from '../../Types'
+import { createRadiusPolygon } from '../Geo'
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 
-import type { Coordinates } from '../../Types'
-
 import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
-import { createRadiusPolygon } from '../Geo'
 
 type StartPlayerRangeAnimationOptions = {
   map: MapLibreMap
@@ -40,8 +39,7 @@ export function startPlayerRangeAnimation({
       const animationDuration = prefersReducedMotion ? 2600 : 1800
       const expansionDuration = prefersReducedMotion ? 1800 : 1200
       const pulseDuration = prefersReducedMotion ? 0 : 180
-      const fadeDuration =
-        animationDuration - expansionDuration - pulseDuration
+      const fadeDuration = animationDuration - expansionDuration - pulseDuration
       const elapsed = (timestamp - animationStartedAt) % animationDuration
       const expansionProgress = Math.min(elapsed / expansionDuration, 1)
       const pulseStarted = elapsed >= expansionDuration
@@ -59,8 +57,7 @@ export function startPlayerRangeAnimation({
       const rangeOpacity = 1 - easedFadeProgress
       const currentPosition = positionRef.current ?? initialPosition
       const rangeSource = map.getSource('player-range') as
-        | GeoJSONSource
-        | undefined
+        GeoJSONSource | undefined
 
       if (shouldUpdateNearbyPoints(currentPosition)) {
         void updateNearbyPoints(currentPosition).catch((error: unknown) => {
