@@ -1,10 +1,11 @@
 import type { CSSProperties } from 'react'
-import { FaPencil } from 'react-icons/fa6'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { getTexts } from '../../../../Helpers/Language'
 import { DigimonArtwork } from '../DigimonArtwork'
 import { DigimonDetailsClassification } from '../DigimonDetailsClassification'
+import { FaPencil } from 'react-icons/fa6'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonDetailsHero.style.css'
 import './DigimonDetailsHeroIdentity.style.css'
@@ -39,9 +40,7 @@ export function DigimonDetailsHero({
       </p>
       <div
         className="digimon-details-screen-cp-arc"
-        style={
-          { '--level-progress': levelProgress + '%' } as CSSProperties
-        }
+        style={{ '--level-progress': levelProgress + '%' } as CSSProperties}
         aria-hidden="true"
       />
       <div className="digimon-details-screen-visual">
