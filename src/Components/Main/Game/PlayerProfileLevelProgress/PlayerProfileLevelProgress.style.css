@@ -59,3 +59,9 @@
   font-weight: 750;
   font-variant-numeric: tabular-nums;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .player-profile-screen-experience span {
+    transition-duration: 160ms;
+  }
+}
