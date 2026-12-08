@@ -1,0 +1,53 @@
+.digital-encyclopedia-screen-search {
+  padding-bottom: 12px;
+}
+
+.digital-encyclopedia-screen-search .input-field {
+  gap: 5px;
+}
+
+.digital-encyclopedia-screen-search .input-field-label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.digital-encyclopedia-screen-search .input-field-control {
+  min-height: 40px;
+  font-size: 13px;
+}
+
+.digital-encyclopedia-screen-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0 -18px;
+  padding: 0 18px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: color-mix(in srgb, var(--palette-blue) 42%, transparent)
+    transparent;
+  scrollbar-width: thin;
+}
+
+.digital-encyclopedia-screen-empty {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.digital-encyclopedia-screen-empty h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+}
+
+.digital-encyclopedia-screen-empty p {
+  max-width: 250px;
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 64%, transparent);
+  font-size: 11px;
+  line-height: 1.5;
+}
