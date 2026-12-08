@@ -1,12 +1,12 @@
 export type MapPaintOverride = {
-layerId: string
-property:
-  'background-color' | 'fill-color' | 'fill-outline-color' | 'line-color'
-colorToken: string
-colorMix?: {
-  token: string
-  weight: number
-}
+  layerId: string
+  property:
+    'background-color' | 'fill-color' | 'fill-outline-color' | 'line-color'
+  colorToken: string
+  colorMix?: {
+    token: string
+    weight: number
+  }
 }
 
 const MAP_CYAN = {
