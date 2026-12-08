@@ -62,7 +62,9 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
                     {getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_VALUE_LABEL')}
                   </span>
                 </span>
-                <strong>+{numberFormatter.format(rewards.experience)} XP</strong>
+                <strong>
+                  +{numberFormatter.format(rewards.experience)} XP
+                </strong>
               </div>
             )}
             {rewards.noErrorsBonus > 0 && (
@@ -84,7 +86,9 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
                     {getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL')}
                   </span>
                 </span>
-                <strong>+{numberFormatter.format(rewards.digitalEnergy)}</strong>
+                <strong>
+                  +{numberFormatter.format(rewards.digitalEnergy)}
+                </strong>
               </div>
             )}
             {rewards.speciesCode > 0 && (

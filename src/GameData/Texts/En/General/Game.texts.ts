@@ -109,8 +109,7 @@ export const GAME_DETAILS_DECOMPOSE_CONFIRMATION_TITLE = 'Decompose {{NAME}}?'
 export const GAME_DETAILS_DECOMPOSE_CONFIRMATION_DESCRIPTION =
   'This will permanently remove this Digimon from your collection.'
 export const GAME_DETAILS_CANCEL_DECOMPOSE_LABEL = 'Keep {{NAME}}'
-export const GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL =
-  'Confirm decompose {{NAME}}'
+export const GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL = 'Confirm decompose {{NAME}}'
 export const GAME_DETAILS_IV_APPRAISAL_LABEL =
   'IV appraisal: {{COUNT}} of 3 stars'
 export const GAME_DETAILS_IV_ARIA_LABEL = '{{STAT}} IV'

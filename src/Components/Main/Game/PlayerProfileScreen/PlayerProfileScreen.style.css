@@ -12,7 +12,6 @@
   animation: player-profile-screen-enter 240ms ease-out both;
 }
 
-
 .player-profile-screen-tabs {
   position: relative;
   z-index: 1;
@@ -51,8 +50,7 @@
 .player-profile-screen-tab-active,
 .player-profile-screen-tab:hover {
   color: var(--palette-white);
-  text-shadow: 0 0 16px
-    color-mix(in srgb, var(--palette-blue) 42%, transparent);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-blue) 42%, transparent);
 }
 
 .player-profile-screen-tab-active::after {
@@ -202,8 +200,7 @@
   height: 100%;
   border-radius: inherit;
   background: var(--palette-blue);
-  box-shadow: 0 0 10px
-    color-mix(in srgb, var(--palette-blue) 50%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--palette-blue) 50%, transparent);
   transform-origin: left center;
   transition: transform 280ms ease;
 }
@@ -303,7 +300,6 @@
   font-weight: 850;
   letter-spacing: 0.12em;
 }
-
 
 @keyframes player-profile-screen-enter {
   from {

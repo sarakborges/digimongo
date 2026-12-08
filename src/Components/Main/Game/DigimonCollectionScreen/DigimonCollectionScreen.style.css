@@ -13,7 +13,6 @@
   animation: digimon-collection-screen-enter 420ms ease-out both;
 }
 
-
 .digimon-collection-screen-hidden {
   visibility: hidden;
   pointer-events: none;
@@ -335,7 +334,6 @@
   animation: digimon-collection-sort-enter 240ms ease-out both;
 }
 
-
 .digimon-collection-screen-sort-menu-list {
   position: relative;
   display: flex;
@@ -462,7 +460,6 @@
   font-size: 12px;
   line-height: 1.5;
 }
-
 
 @keyframes digimon-collection-screen-enter {
   from {
