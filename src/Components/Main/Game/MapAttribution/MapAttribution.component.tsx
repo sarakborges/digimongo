@@ -18,9 +18,7 @@ export const MapAttribution: FC<MapAttributionProps> = ({
       className={[
         'map-attribution',
         !visible && 'map-attribution-hidden'
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      ].filter(Boolean).join(' ')}
       aria-label={getTexts('MAP_ATTRIBUTION_LABEL')}
       aria-hidden={!visible}
     >

@@ -1,5 +1,7 @@
 import { type FC, useEffect } from 'react'
 
+import { getTexts } from '../../../../Helpers/Language'
+
 import './GameToastStack.style.css'
 
 type GameToast = {
@@ -37,7 +39,7 @@ export const GameToastStack: FC<GameToastStackProps> = ({
 }) => (
   <div
     className="game-toast-stack"
-    aria-label="Game notifications"
+    aria-label={getTexts('GAME_TOASTS_LABEL')}
     aria-live="polite"
     aria-relevant="additions"
   >
