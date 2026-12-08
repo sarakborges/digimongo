@@ -30,10 +30,6 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
       <FaXmark aria-hidden="true" />
     </Button>
 
-    <header className="main-menu-screen-header">
-      <h1 className="main-menu-screen-title">{getTexts('GAME_MENU_TITLE')}</h1>
-    </header>
-
     <div className="main-menu-screen-options">
       <button
         type="button"

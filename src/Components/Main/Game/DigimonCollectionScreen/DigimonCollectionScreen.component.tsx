@@ -1,4 +1,4 @@
-import { type FC, useEffect, useMemo, useRef, useState } from 'react'
+import { type AnimationEvent as ReactAnimationEvent, type FC, useEffect, useMemo, useRef, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import type {
@@ -71,6 +71,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       sortPreferences?.method === 'name' ? 'ascending' : 'descending'
     )
   const [sortMenuOpen, setSortMenuOpen] = useState(false)
+  const [sortMenuClosing, setSortMenuClosing] = useState(false)
   const sortMenuRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -84,13 +85,13 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       }
 
       if (!sortMenuRef.current?.contains(event.target)) {
-        setSortMenuOpen(false)
+        setSortMenuClosing(true)
       }
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setSortMenuOpen(false)
+        setSortMenuClosing(true)
       }
     }
 
@@ -373,7 +374,24 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       {activeTab === 'digimons' && (
         <div className="digimon-collection-screen-sort" ref={sortMenuRef}>
         {sortMenuOpen ? (
-          <div className="digimon-collection-screen-sort-menu">
+          <div
+            className={[
+              'digimon-collection-screen-sort-menu',
+              sortMenuClosing
+                ? 'digimon-collection-screen-sort-menu-closing'
+                : ''
+            ]
+              .filter(Boolean)
+              .join(' ')}
+            onAnimationEnd={(event: ReactAnimationEvent<HTMLDivElement>) => {
+              if (event.target !== event.currentTarget || !sortMenuClosing) {
+                return
+              }
+
+              setSortMenuOpen(false)
+              setSortMenuClosing(false)
+            }}
+          >
             <div
               className="digimon-collection-screen-sort-menu-list"
               id="digimon-collection-sort-menu"
@@ -440,7 +458,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
               className="game-control-button game-back-button digimon-collection-screen-sort-close"
               aria-label={getTexts('UI_BACK_TO_MENU')}
               title={getTexts('UI_BACK_TO_MENU')}
-              onClick={() => setSortMenuOpen(false)}
+              onClick={() => setSortMenuClosing(true)}
             >
               <FaXmark aria-hidden="true" />
             </Button>
@@ -459,7 +477,10 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
             title={getTexts('GAME_COLLECTION_SORT_BUTTON_TITLE', {
               '{{METHOD}}': sortLabel
             })}
-            onClick={() => setSortMenuOpen(true)}
+            onClick={() => {
+              setSortMenuClosing(false)
+              setSortMenuOpen(true)
+            }}
           >
             {sortMethod === 'recent' ? (
               <FaClock aria-hidden="true" />

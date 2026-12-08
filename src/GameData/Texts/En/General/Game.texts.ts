@@ -8,7 +8,6 @@ export const GAME_PLAYER_OPTIONS = 'Player options'
 export const GAME_PLAYER_PROFILE_LABEL = 'Player profile'
 export const GAME_PLAYER_LEVEL = 'LV. {{LEVEL}}'
 export const GAME_PLAYER_EXPERIENCE_LABEL = 'Experience progress'
-export const GAME_MENU_TITLE = 'MENU'
 export const GAME_MENU_DIGIMONS_TITLE = 'DIGIMONS'
 export const GAME_MENU_DIGIMONS_DESCRIPTION = 'View your captured Digimons'
 
