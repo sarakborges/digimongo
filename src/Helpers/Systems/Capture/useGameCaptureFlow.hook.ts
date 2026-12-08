@@ -41,6 +41,8 @@ export function useGameCaptureFlow({
     onClearEncounter
   })
 
+  const { lastCapturedDigimon, clearLastCapture } = captureSuccess
+
   const handleCaptureFlee = useCallback(
     (encounterId: string) => removeEncounter(encounterId),
     [removeEncounter]
@@ -50,17 +52,17 @@ export function useGameCaptureFlow({
     onTransition()
   }, [onClearEncounter, onTransition])
   const handleViewCapturedDigimon = useCallback(() => {
-    if (!captureSuccess.lastCapturedDigimon) return
-    onViewCapturedDigimon(captureSuccess.lastCapturedDigimon.id)
-    captureSuccess.clearLastCapture()
-  }, [captureSuccess, onViewCapturedDigimon])
+    if (!lastCapturedDigimon) return
+    onViewCapturedDigimon(lastCapturedDigimon.id)
+    clearLastCapture()
+  }, [clearLastCapture, lastCapturedDigimon, onViewCapturedDigimon])
   const handleSuccessReturn = useCallback(() => {
-    captureSuccess.clearLastCapture()
+    clearLastCapture()
     onReturnToMap()
-  }, [captureSuccess, onReturnToMap])
+  }, [clearLastCapture, onReturnToMap])
 
   return {
-    lastCapturedDigimon: captureSuccess.lastCapturedDigimon,
+    lastCapturedDigimon,
     lastCaptureRewards: captureSuccess.lastCaptureRewards,
     captureFlashVisible: captureSuccess.captureFlashVisible,
     handleCaptureSuccess: captureSuccess.handleCaptureSuccess,
