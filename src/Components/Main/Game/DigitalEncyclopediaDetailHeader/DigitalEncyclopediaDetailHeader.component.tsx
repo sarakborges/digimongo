@@ -1,6 +1,7 @@
 import type { DigimonSpecies } from '../../../../Types'
-import { getTexts } from '../../../../Helpers/Language'
 import { DigimonArtwork } from '../DigimonArtwork'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 type DigitalEncyclopediaDetailHeaderProps = {
   species: DigimonSpecies
