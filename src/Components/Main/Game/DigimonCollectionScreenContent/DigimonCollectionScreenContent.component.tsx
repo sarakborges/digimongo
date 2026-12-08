@@ -3,10 +3,10 @@ import type {
   DigimonSpecies,
   PlayerDigitama
 } from '../../../../Types'
-import { DigitamaCollectionList } from '../DigitamaCollectionList'
 import { DigimonCollectionGrid } from '../DigimonCollectionGrid'
 import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
 import { DigimonCollectionTabs } from '../DigimonCollectionTabs'
+import { DigitamaCollectionList } from '../DigitamaCollectionList'
 
 import './DigimonCollectionScreenContent.style.css'
 
