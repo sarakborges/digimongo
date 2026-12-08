@@ -4,7 +4,7 @@
 
 Measure whether geotagged images on Wikimedia Commons can safely improve POI image coverage when OSM and Wikidata do not identify an image directly.
 
-The pilot is deliberately read-only. It writes a review report under `.cache/poi-images/` and never changes `pois.geojson` or `dungeons.geojson`.
+The pilot is read-only. It writes a review report under `.cache/poi-images/` and never changes `pois.geojson` or `dungeons.geojson`.
 
 ## Run
 
@@ -26,21 +26,29 @@ Geosearch is a candidate-discovery mechanism, not proof that an image depicts a 
 
 - `likely-match`: distinctive POI-name terms occur in the file title or image metadata and the file is within 50 meters. This is still a review candidate, not an automatic assignment.
 - `manual-review`: there is partial name evidence, but the distance or name match is not strong enough.
-- `address-mismatch`: the image identifies the same street but explicitly names a different house number.
+- `address-mismatch`: the image mentions the same street but explicitly names a different house number.
 - `no-name-match`: proximity exists without a distinctive POI-name match.
 
 The script retrieves image metadata for only the five closest results per POI to limit API load. The report includes image URLs, Commons source pages, authors/credits and license metadata when available.
 
-No result is ever written into the production GeoJSON by this pilot. Any future integration must require review or stricter evidence than geographic proximity alone, and must preserve the attribution and license fields already used by the image-enrichment flow.
+No result is ever written into the production GeoJSON by this pilot. Any future integration must require review or stronger evidence than geographic proximity alone, and must preserve the attribution and license fields for each image.
 
-## Initial live observations
+## Initial pilot results
 
-A small exploratory check against the current Porto Alegre snapshot demonstrated why the distance gate matters:
+A live sample of 20 POIs without an existing image was run against the complete Porto Alegre snapshot (5,728 POIs, generated 2026-12-05), with a 100-meter search radius.
 
-- `@bodegon.poa` (OSM `node/11575155250`, Travessa dos Venezianos, 44): Commons returned nearby geotagged building photographs at approximately 9–10 meters, but the file titles identified different street numbers (19–37). These are address mismatches, not verified photos of the restaurant.
-- `01 Poliesportiva` (OSM `way/1103586218`): no geotagged files were returned within 100 meters. At 250 meters, the closest results were Parque Marinha do Brasil photographs roughly 176 meters away; they do not identify the sports court.
+| Result | POIs |
+| --- | ---: |
+| At least one nearby geotagged image candidate | 11 |
+| No nearby candidates | 9 |
+| POIs with a likely name match | 1 |
+| POIs with candidates requiring manual review | 1 |
+| POIs with an explicit address mismatch | 1 |
+| Request errors | 0 |
 
-These observations are examples, not a coverage estimate. The 20-POI report is needed before deciding whether geosearch should become a production enrichment source.
+The one strong name match was Usina do Gasômetro: Commons returned files whose titles and descriptions identify the landmark, at approximately 6.7 meters. A second candidate for the same POI only partially matched the name and was kept for manual review. Another POI, Rainha das Noivas, received nearby photos whose metadata identified a different address; these were rejected as mismatches.
+
+The result shows that geosearch can discover useful candidates, but most nearby files do not identify the POI itself. The pilot is not a coverage expansion yet and must not automatically assign images. Next, evaluate a larger stratified sample and refine matching for address-based POIs and landmarks before considering production integration.
 
 ## API
 

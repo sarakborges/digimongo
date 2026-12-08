@@ -2,7 +2,6 @@ import { type FC, useEffect, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import type { PointOfInterest } from '../../../../Types'
-import { PointOfInterestImageAttribution } from '../PointOfInterestImageAttribution'
 import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -29,23 +28,31 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({ point, onClose }) => {
       })}
     >
       {point.imageUrl && !imageFailed && (
-        <div className="dungeon-screen-media">
-          <img
-            className="dungeon-screen-image"
-            src={point.imageUrl}
-            alt={point.name}
-            loading="lazy"
-            onError={() => setImageFailed(true)}
-          />
-          <PointOfInterestImageAttribution
-            attribution={point.imageAttribution}
-            variant="dungeon"
-          />
-        </div>
+        <img
+          className="dungeon-screen-image"
+          src={point.imageUrl}
+          alt={point.name}
+          loading="lazy"
+          onError={() => setImageFailed(true)}
+        />
       )}
 
       <header className="dungeon-screen-header">
         <p className="dungeon-screen-eyebrow">
           {getTexts('GAME_DUNGEON_CATEGORY_LABEL')}
         </p>
-        <h1 c¶»§q«^
+        <h1 className="dungeon-screen-title">{point.name}</h1>
+      </header>
+
+      <Button
+        type="button"
+        className="game-control-button game-back-button"
+        aria-label={getTexts('GAME_POI_BACK_LABEL')}
+        title={getTexts('GAME_POI_BACK_LABEL')}
+        onClick={onClose}
+      >
+        <FaXmark aria-hidden="true" />
+      </Button>
+    </section>
+  )
+}

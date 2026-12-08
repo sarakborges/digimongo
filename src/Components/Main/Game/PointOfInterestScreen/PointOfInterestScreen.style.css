@@ -1,10 +1,3 @@
-.point-of-interest-screen-media {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  width: 100%;
-}
-
 .point-of-interest-screen {
   pointer-events: auto;
   position: absolute;
@@ -68,4 +61,81 @@
   display: grid;
   justify-items: center;
   gap: 12px;
-  wid¶»§q«^
+  width: 316px;
+  margin-top: auto;
+}
+
+
+.point-of-interest-screen-collect-button {
+  width: 100%;
+}
+
+.point-of-interest-screen-collect-button:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.point-of-interest-screen-collect-button:disabled:active {
+  transform: none;
+}
+
+.point-of-interest-screen-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 0 15px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.point-of-interest-screen-status-available {
+  color: var(--palette-blue);
+  background: color-mix(in srgb, var(--palette-blue) 9%, transparent);
+}
+
+.point-of-interest-screen-status-unavailable {
+  color: var(--palette-red);
+  background: color-mix(in srgb, var(--palette-red) 9%, transparent);
+}
+
+.point-of-interest-screen-status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+@keyframes point-of-interest-screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes point-of-interest-screen-enter-reduced {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .point-of-interest-screen {
+    animation-name: point-of-interest-screen-enter-reduced;
+    animation-duration: 350ms;
+  }
+}
