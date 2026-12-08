@@ -40,12 +40,13 @@ import { MainMenuButton } from './MainMenuButton'
 import { MainMenuScreen } from './MainMenuScreen'
 import { MapAttribution } from './MapAttribution'
 import { PlayerProfileButton } from './PlayerProfileButton'
+import { PlayerProfileScreen } from './PlayerProfileScreen'
 import { DungeonScreen } from './DungeonScreen'
 import { PointOfInterestScreen } from './PointOfInterestScreen'
 
 import './Game.style.css'
 
-type GameScreen = 'map' | 'menu' | 'collection' | 'details'
+type GameScreen = 'map' | 'menu' | 'collection' | 'details' | 'profile'
 
 export function Game() {
   const tokensRef = useRef<DigimonEncounter[]>([])
@@ -372,6 +373,16 @@ export function Game() {
     setScreenTransitionVisible(true)
   }, [])
 
+  const handleOpenProfile = useCallback(() => {
+    setActiveGameScreen('profile')
+    setScreenTransitionVisible(true)
+  }, [])
+
+  const handleCloseProfile = useCallback(() => {
+    setActiveGameScreen('map')
+    setScreenTransitionVisible(true)
+  }, [])
+
   const handleOpenCollection = useCallback(() => {
     setActiveGameScreen('collection')
     setScreenTransitionVisible(true)
@@ -547,6 +558,7 @@ export function Game() {
                 <PlayerProfileButton
                   name={profile.name}
                   experience={profile.experience}
+                  onClick={handleOpenProfile}
                 />
               )}
 
@@ -588,6 +600,16 @@ export function Game() {
                 <MainMenuScreen
                   onClose={handleCloseMenu}
                   onOpenDigimons={handleOpenCollection}
+                />
+              )}
+
+              {activeGameScreen === 'profile' && profile && (
+                <PlayerProfileScreen
+                  name={profile.name}
+                  experience={profile.experience}
+                  digitalEnergy={profile.digitalEnergy}
+                  digimonCount={collection.length}
+                  onClose={handleCloseProfile}
                 />
               )}
 

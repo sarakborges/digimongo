@@ -11,11 +11,13 @@ import './PlayerProfileButton.style.css'
 type PlayerProfileButtonProps = {
   name: string
   experience: number
+  onClick: () => void
 }
 
 export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
   name,
-  experience
+  experience,
+  onClick
 }) => {
   const progress = getPlayerExperienceProgress(experience)
 
@@ -30,6 +32,7 @@ export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
           type="button"
           aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
           title={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+          onClick={onClick}
         >
           <FaUser aria-hidden="true" />
         </Button>
