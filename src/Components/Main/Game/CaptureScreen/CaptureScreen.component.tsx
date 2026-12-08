@@ -1,6 +1,11 @@
 import type { FC } from 'react'
 
 import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
+import { CaptureScreenArena } from '../CaptureScreenArena'
+import { CaptureScreenFailureResult } from '../CaptureScreenFailureResult'
+import { CaptureScreenHeader } from '../CaptureScreenHeader'
+import { CaptureScreenInstructions } from '../CaptureScreenInstructions'
+
 import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
 import {
@@ -8,10 +13,6 @@ import {
   useCaptureMinigame,
   useCaptureSuccess
 } from '../../../../Helpers/Systems/Capture'
-import { CaptureScreenArena } from '../CaptureScreenArena'
-import { CaptureScreenFailureResult } from '../CaptureScreenFailureResult'
-import { CaptureScreenHeader } from '../CaptureScreenHeader'
-import { CaptureScreenInstructions } from '../CaptureScreenInstructions'
 
 import './CaptureScreen.style.css'
 
