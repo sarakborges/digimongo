@@ -10,17 +10,17 @@
     max(16px, calc(env(safe-area-inset-bottom) + 12px));
   overflow: hidden;
   color: var(--palette-white);
-  background:
+  background: background:
     radial-gradient(
-      ellipse at 50% 50%,
-      color-mix(in srgb, var(--palette-blue) 24%, transparent),
-      transparent 54%
+      ellipse at 88% 48%,
+      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
+      transparent 58%
     ),
     linear-gradient(
-      160deg,
-      color-mix(in srgb, var(--palette-violet) 30%, var(--palette-navy)) 0%,
-      color-mix(in srgb, var(--palette-blue) 16%, var(--palette-navy)) 58%,
-      var(--palette-navy) 100%
+      155deg,
+      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
+      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
+      var(--palette-navy)
     );
   isolation: isolate;
   animation: digimon-collection-screen-enter 420ms ease-out both;
@@ -30,19 +30,18 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--palette-cyan) 10%, transparent) 1px,
+  background-image: linear-gradient(
+      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       90deg,
-      color-mix(in srgb, var(--palette-cyan) 10%, transparent) 1px,
+      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
       transparent 1px
-    );
+    )
   background-size: 28px 28px;
   content: '';
-  opacity: 0.2;
+  opacity: 0.3
   pointer-events: none;
 }
 
