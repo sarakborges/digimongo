@@ -6,6 +6,7 @@ export const POKOMON_SPECIES = createInTrainingSpecies(
     name: 'Pokomon',
     japaneseName: 'ポコモン',
     fields: [],
+    codeFragmentDrop: { min: 3, max: 6 },
     description:
       'A nocturnal Baby Digimon that appears only on moonlit nights and is difficult to spot. It moves quickly, avoids being seen, and uses a stone-like technique that releases toxic gas.',
     referenceUrl: 'https://wikimon.net/Pokomon',
