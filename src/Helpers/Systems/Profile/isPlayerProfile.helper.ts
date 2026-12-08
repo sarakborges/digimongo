@@ -23,10 +23,11 @@ type StoredPlayerProfile = Omit<
       | 'discoveredPatterns'
       | 'statistics'
       | 'seenPages'
-      | 'hasSeenPoiIntroduction'
-      | 'hasSeenDungeonIntroduction'
     >
-  >
+  > & {
+  hasSeenPoiIntroduction?: boolean
+  hasSeenDungeonIntroduction?: boolean
+}
 
 export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   if (typeof value !== 'object' || value === null || !('name' in value)) {
