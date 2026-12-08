@@ -20,6 +20,7 @@ import {
 import { getDigimonTrainingCost } from '../../../Helpers/Digimon'
 import { reverseGeocodeCity } from '../../../Helpers/Geo'
 import { getTexts } from '../../../Helpers/Language'
+import { getPlayerExperienceProgress } from '../../../Helpers/Progression/getPlayerExperienceProgress.helper'
 import { usePlayerCollection } from '../../../Helpers/Systems/Collection'
 import { useGameMap, usePlayerMapPosition } from '../../../Helpers/Systems/Map'
 import {
@@ -36,6 +37,7 @@ import { CaptureSuccessScreen } from './CaptureSuccessScreen'
 import { DigimonCollectionScreen } from './DigimonCollectionScreen'
 import { DigimonDetailsScreen } from './DigimonDetailsScreen'
 import { Joystick } from './Joystick'
+import { LevelUpModal } from './LevelUpModal'
 import { LoadingScreen } from './LoadingScreen'
 import { MainMenuButton } from './MainMenuButton'
 import { MainMenuScreen } from './MainMenuScreen'
@@ -52,6 +54,7 @@ type GameScreen = 'map' | 'menu' | 'collection' | 'details' | 'profile'
 export function Game() {
   const tokensRef = useRef<DigimonEncounter[]>([])
   const joystickInputRef = useRef({ x: 0, y: 0 })
+  const previousPlayerLevelRef = useRef<number | null>(null)
 
   const [loadingFinished, setLoadingFinished] = useState(false)
   const [selectedEncounter, setSelectedEncounter] =
@@ -78,6 +81,7 @@ export function Game() {
   const [activeGameScreen, setActiveGameScreen] = useState<GameScreen>('map')
   const [screenTransitionVisible, setScreenTransitionVisible] = useState(false)
   const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
+  const [levelUpLevel, setLevelUpLevel] = useState<number | null>(null)
   const [pointOfInterestCooldownRefresh, setPointOfInterestCooldownRefresh] =
     useState(0)
 
@@ -90,6 +94,22 @@ export function Game() {
     addSpeciesCode,
     spendTrainingResources
   } = usePlayerProfile()
+
+  useEffect(() => {
+    if (!profile) {
+      previousPlayerLevelRef.current = null
+      return
+    }
+
+    const currentLevel = getPlayerExperienceProgress(profile.experience).level
+    const previousLevel = previousPlayerLevelRef.current
+
+    if (previousLevel !== null && currentLevel > previousLevel) {
+      setLevelUpLevel(currentLevel)
+    }
+
+    previousPlayerLevelRef.current = currentLevel
+  }, [profile?.experience])
   const {
     collection,
     addDigimon,
@@ -678,6 +698,13 @@ export function Game() {
                   className="game-screen-transition"
                   aria-hidden="true"
                   onAnimationEnd={() => setScreenTransitionVisible(false)}
+                />
+              )}
+
+              {levelUpLevel !== null && (
+                <LevelUpModal
+                  level={levelUpLevel}
+                  onClose={() => setLevelUpLevel(null)}
                 />
               )}
             </>

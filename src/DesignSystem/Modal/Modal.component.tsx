@@ -5,11 +5,12 @@ import './Modal.style.css'
 type ModalProps = {
   label: string
   children: ReactNode
+  className?: string
 }
 
-export function Modal({ label, children }: ModalProps) {
+export function Modal({ label, children, className }: ModalProps) {
   return (
-    <div className="modal" role="presentation">
+    <div className={["modal", className].filter(Boolean).join(" ")} role="presentation">
       <section
         className="modal-dialog"
         role="dialog"
