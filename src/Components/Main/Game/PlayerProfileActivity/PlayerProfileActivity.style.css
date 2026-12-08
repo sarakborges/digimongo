@@ -1,0 +1,28 @@
+.player-profile-screen-activity {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  padding: 0 18px 20px;
+}
+.player-profile-screen-activity-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 0 14px;
+}
+
+.player-profile-screen-activity-heading span {
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--palette-white) 20%, transparent);
+}
+
+.player-profile-screen-activity-heading h2 {
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 52%, transparent);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.18em;
+  text-align: center;
+  white-space: nowrap;
+}
