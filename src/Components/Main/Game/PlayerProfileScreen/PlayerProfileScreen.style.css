@@ -13,16 +13,17 @@
 }
 
 .player-profile-screen-content {
-  flex: 1;
-  min-height: 0;
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 0;
+  min-height: 0;
   padding: 0 0 88px;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  scrollbar-color: color-mix(in srgb, var(--palette-blue) 55%, transparent) transparent;
+  scrollbar-color: color-mix(in srgb, var(--palette-blue) 55%, transparent)
+    transparent;
   scrollbar-width: thin;
 }
 
@@ -37,17 +38,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .player-profile-screen-content,
-  .player-profile-screen-friends {
-    animation-duration: 350ms;
-  }
-
   .player-profile-screen {
     animation-duration: 160ms;
-  }
-
-  .player-profile-screen-tab,
-  .player-profile-screen-experience span {
-    transition-duration: 160ms;
   }
 }
