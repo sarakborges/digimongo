@@ -28,9 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Inspect GameMenuLayer type formatting
-        run: npx prettier src/Components/Main/Game/GameMenuLayer/GameMenuLayer.type.ts
-
       - name: Check formatting
         run: npm run format:check
 
