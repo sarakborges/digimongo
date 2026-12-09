@@ -71,6 +71,8 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
     )}
     {screen === 'research' && (
       <ResearchScreen
+        discoveredPatternsCount={discoveredPatternsCount}
+        digimonsComposed={statistics.digimonsComposed}
         showIntroduction={showResearchIntroduction}
         onDismissIntroduction={onDismissResearchIntroduction}
         onBack={onBackToMenu}
