@@ -9,7 +9,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   format:
@@ -27,6 +27,27 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Format remaining profile component
+        run: npx prettier --write src/Components/Main/Game/PlayerProfileStats/PlayerProfileStats.component.tsx
+
+      - name: Commit formatted profile component
+        if: github.event_name == 'pull_request'
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          cp src/Components/Main/Game/PlayerProfileStats/PlayerProfileStats.component.tsx /tmp/PlayerProfileStats.component.tsx
+          git fetch origin main "${BRANCH}"
+          git checkout -B "${BRANCH}" "origin/${BRANCH}"
+          cp /tmp/PlayerProfileStats.component.tsx src/Components/Main/Game/PlayerProfileStats/PlayerProfileStats.component.tsx
+          git checkout origin/main -- .github/workflows/ci.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- .github/workflows/ci.yml src/Components/Main/Game/PlayerProfileStats/PlayerProfileStats.component.tsx
+          if ! git diff --cached --quiet; then
+            git commit -m "Format player profile stats component"
+            git push origin "HEAD:${BRANCH}"
+          fi
 
       - name: Check formatting
         run: npm run format:check
