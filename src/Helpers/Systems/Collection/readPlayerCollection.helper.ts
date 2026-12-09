@@ -1,4 +1,5 @@
 import type { CapturedDigimon } from '../../../Types'
+import { getDigimonAttacks, normalizeDigimonAttackId } from '../../Digimon'
 import { isCapturedDigimon } from './isCapturedDigimon.helper'
 import { writePlayerCollection } from './writePlayerCollection.helper'
 
@@ -40,15 +41,24 @@ export function readPlayerCollection(): CapturedDigimon[] {
           chargedAttack: storedChargedAttack,
           city
         }) => {
-          const speciesAttacks = DIGIMON_SPECIES[speciesId]?.attacks ?? []
-          const fastAttackId =
+          const species = DIGIMON_SPECIES[speciesId]
+          const speciesAttacks = species
+            ? getDigimonAttacks(species.attackIds)
+            : []
+          const storedFastAttackId =
             typeof storedFastAttack === 'string'
               ? storedFastAttack
               : storedFastAttack?.id
-          const chargedAttackId =
+          const storedChargedAttackId =
             typeof storedChargedAttack === 'string'
               ? storedChargedAttack
               : storedChargedAttack?.id
+          const fastAttackId = storedFastAttackId
+            ? normalizeDigimonAttackId(storedFastAttackId, 'fast')
+            : null
+          const chargedAttackId = storedChargedAttackId
+            ? normalizeDigimonAttackId(storedChargedAttackId, 'charged')
+            : null
           const fastAttack = speciesAttacks.find(
             (attack) => attack.id === fastAttackId && attack.type === 'fast'
           )
