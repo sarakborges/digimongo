@@ -64,7 +64,6 @@ export function DigitalEncyclopediaScreen({
       ) : (
         <DigitalEncyclopediaList
           speciesList={speciesList}
-          speciesCount={Object.keys(speciesById).length}
           searchTerm={searchTerm}
           onSearchChange={handleSearchChange}
           onSelectSpecies={handleSelectSpecies}

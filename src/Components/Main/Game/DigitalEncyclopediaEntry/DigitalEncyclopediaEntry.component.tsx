@@ -6,13 +6,11 @@ import './DigitalEncyclopediaEntry.style.css'
 
 type DigitalEncyclopediaEntryProps = {
   species: DigimonSpecies
-  index: number
   onSelect: (speciesId: string) => void
 }
 
 export function DigitalEncyclopediaEntry({
   species,
-  index,
   onSelect
 }: DigitalEncyclopediaEntryProps) {
   return (
@@ -21,9 +19,6 @@ export function DigitalEncyclopediaEntry({
       type="button"
       onClick={() => onSelect(species.id)}
     >
-      <span className="digital-encyclopedia-screen-entry-number">
-        {String(index + 1).padStart(3, '0')}
-      </span>
       <span className="digital-encyclopedia-screen-entry-artwork">
         <DigimonArtwork
           src={species.image}

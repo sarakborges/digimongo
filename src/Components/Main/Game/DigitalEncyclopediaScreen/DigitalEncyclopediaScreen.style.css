@@ -11,47 +11,6 @@
   animation: digital-encyclopedia-screen-enter 240ms ease-out both;
 }
 
-.digital-encyclopedia-screen-header {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 30px 0 14px;
-}
-
-.digital-encyclopedia-screen-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.digital-encyclopedia-screen-heading > svg {
-  flex: 0 0 auto;
-  width: 24px;
-  height: 24px;
-  color: var(--palette-blue);
-}
-
-.digital-encyclopedia-screen-heading h1 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-}
-
-.digital-encyclopedia-screen-heading p {
-  margin: 5px 0 0;
-  color: color-mix(in srgb, var(--palette-white) 64%, transparent);
-  font-size: 11px;
-}
-
-.digital-encyclopedia-screen-count {
-  align-self: flex-end;
-  color: var(--palette-blue);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-}
-
 @keyframes digital-encyclopedia-screen-enter {
   from {
     opacity: 0;
