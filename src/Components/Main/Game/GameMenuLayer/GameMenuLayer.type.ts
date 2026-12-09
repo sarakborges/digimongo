@@ -1,4 +1,7 @@
-import type { DigimonSpecies, PlayerProfileStatistics } from '../../../../Types'
+import type {
+  DigimonSpecies,
+  PlayerProfileStatistics
+} from '../../../../Types'
 
 export type MenuScreen =
   | 'menu'
