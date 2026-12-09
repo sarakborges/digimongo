@@ -2,6 +2,8 @@ import type { DigimonSpecies } from '../../../../Types'
 
 import { getTexts } from '../../../../Helpers/Language'
 
+import './DigitalEncyclopediaCaptureProfile.style.css'
+
 type DigitalEncyclopediaCaptureProfileProps = {
   capture: DigimonSpecies['capture']
 }
