@@ -14,7 +14,7 @@
   background: color-mix(in srgb, var(--palette-blue) 18%, var(--palette-navy));
   opacity: 1;
   pointer-events: auto;
-  animation: onboarding-transition-fade 480ms ease-out forwards;
+  animation: onboarding-transition-fade var(--game-screen-transition-duration) ease-out forwards;
 }
 
 @keyframes onboarding-transition-fade {
@@ -29,6 +29,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .onboarding-transition {
-    animation-duration: 350ms;
+    animation-duration: var(--game-screen-transition-reduced-duration);
   }
 }

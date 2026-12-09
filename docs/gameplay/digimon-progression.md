@@ -274,12 +274,12 @@ Perfis antigos são migrados durante a leitura, usando saldo inicial zero quando
 
 ## Estatísticas de coleção no perfil
 
-As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não são derivadas da quantidade atual de itens na coleção, pois a decomposição de um Digimon não apaga o histórico de captura. O perfil apresenta os contadores de cada Field e Attribute em grades separadas, com um contador por categoria.
+As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não são derivadas da quantidade atual de itens na coleção, pois a decomposição de um Digimon não apaga o histórico de captura. O perfil apresenta os contadores de cada Field e Attribute em grades separadas, com um contador e o ícone correspondente por categoria. Os títulos seguem os formatos `TOTAL DIGIMONS COLLECTED BY FIELDS` e `TOTAL DIGIMONS COLLECTED BY ATTRIBUTES`.
 
 - `totalDigimonsCaught`: total de capturas bem-sucedidas.
 - `speciesCaught`, `fieldsCaught` e `attributesCaught`: conjuntos sem duplicatas usados para contar espécies, Fields e Attributes distintos.
 - `fieldCaptureCounts`: total histórico de capturas para cada Field associado à espécie capturada.
-- `attributeCaptureCounts`: total histórico de capturas para cada Attribute efetivamente atribuído; `None` não é contabilizado.
+- `attributeCaptureCounts`: total histórico de capturas para cada Attribute, incluindo `None`, apresentado como `NO ATTRIBUTE`.
 - `digitamasFound` e `digitamasHatched`: totais atualizados nos eventos de descoberta e incubação.
 
 Cada captura incrementa o total e os contadores de cada Field e Attribute da espécie. `None` também é um Attribute: capturas sem atributo incrementam o contador `NO ATTRIBUTE` e esse valor aparece na grade de Attributes. Decompor um Digimon não reduz essas estatísticas. Perfis antigos são migrados com uma ocorrência mínima para cada categoria descoberta; quando a lista de espécies capturadas identifica uma espécie com `attribute: None`, a migração também cria uma ocorrência mínima de `None`. Frequências históricas exatas não podem ser reconstruídas porque a estrutura anterior armazenava somente presença, não contagem.

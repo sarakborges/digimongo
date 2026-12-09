@@ -16,8 +16,8 @@ export const GAME_MENU_DIGIMONS_DESCRIPTION = 'View your captured Digimons'
 export const GAME_MENU_ENCYCLOPEDIA_TITLE = 'DIGITAL ENCYCLOPEDIA'
 export const GAME_MENU_ENCYCLOPEDIA_DESCRIPTION = 'Browse all Digimon species'
 
-export const GAME_PLAYER_PROFILE_FIELDS_METRICS_TITLE = 'FIELDS'
-export const GAME_PLAYER_PROFILE_ATTRIBUTES_METRICS_TITLE = 'ATTRIBUTES'
+export const GAME_PLAYER_PROFILE_FIELDS_METRICS_TITLE = 'TOTAL DIGIMONS COLLECTED BY FIELDS'
+export const GAME_PLAYER_PROFILE_ATTRIBUTES_METRICS_TITLE = 'TOTAL DIGIMONS COLLECTED BY ATTRIBUTES'
 export const GAME_PLAYER_PROFILE_NO_ATTRIBUTE_METRIC_LABEL = 'NO ATTRIBUTE'
 export const GAME_MENU_TITLE = 'MENU'
 export const GAME_MENU_QUESTS_DESCRIPTION = 'Review your objectives and quests'
@@ -116,7 +116,7 @@ export const GAME_DETAILS_DECOMPOSE_LABEL = 'Decompose {{NAME}}'
 export const GAME_DETAILS_DECOMPOSE_TITLE = 'Decompose Digimon'
 export const GAME_DETAILS_DECOMPOSE_CONFIRMATION_TITLE = 'Decompose {{NAME}}?'
 export const GAME_DETAILS_DECOMPOSE_CONFIRMATION_DESCRIPTION =
-  'This will permanently remove this Digimon from your collection.'
+  'Confirming will permanently remove this Digimon from your collection and grant +1 Species Code for its species.'
 export const GAME_DETAILS_CANCEL_DECOMPOSE_LABEL = 'Keep {{NAME}}'
 export const GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL = 'Confirm decompose {{NAME}}'
 export const GAME_DETAILS_IV_APPRAISAL_LABEL =
@@ -135,7 +135,6 @@ export const GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL = 'DIGITAL ENERGY'
 export const GAME_PLAYER_PROFILE_DIGIMONS_LABEL = 'DIGIMONS'
 export const GAME_PLAYER_PROFILE_LEVEL_LABEL = 'LEVEL'
 export const GAME_PLAYER_PROFILE_MAX_LEVEL = 'MAX LEVEL'
-export const GAME_PLAYER_PROFILE_TOTAL_ACTIVITIES = 'TOTAL ACTIVITIES'
 export const GAME_PLAYER_PROFILE_FRIENDS_EMPTY = 'WORK IN PROGRESS'
 
 // Digitama collection

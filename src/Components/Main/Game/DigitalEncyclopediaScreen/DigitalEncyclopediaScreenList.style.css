@@ -2,20 +2,6 @@
   padding: 18px;
 }
 
-.digital-encyclopedia-screen-search .input-field {
-  gap: 5px;
-}
-
-.digital-encyclopedia-screen-search .input-field-label {
-  font-size: 10px;
-  letter-spacing: 0.08em;
-}
-
-.digital-encyclopedia-screen-search .input-field-control {
-  min-height: 40px;
-  font-size: 13px;
-}
-
 .digital-encyclopedia-screen-list {
   flex: 1;
   min-height: 0;

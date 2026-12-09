@@ -17,7 +17,7 @@
   gap: 12px;
   width: min(100%, 280px);
   text-align: center;
-  animation: capture-success-enter 320ms ease-out both;
+  animation: capture-success-enter var(--game-screen-enter-duration) ease-out both;
 }
 
 .capture-success-screen-result {
@@ -65,6 +65,6 @@
 @media (prefers-reduced-motion: reduce) {
   .capture-success-screen-content {
     animation-name: capture-success-enter-reduced;
-    animation-duration: 350ms;
+    animation-duration: var(--game-screen-transition-reduced-duration);
   }
 }

@@ -19,8 +19,8 @@
   isolation: isolate;
   overflow: hidden;
   width: min(100%, 290px);
-  padding: 28px 22px;
-  border: 1px solid color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+  padding: 16px;
+  border: 0;
   border-radius: 14px;
   color: var(--palette-white);
   background: color-mix(in srgb, var(--palette-navy) 96%, transparent);
@@ -31,6 +31,17 @@
 .modal-dialog h1,
 .modal-dialog h2 {
   color: var(--palette-cyan);
+}
+
+.modal-dialog .input-field-control {
+  background: color-mix(in srgb, var(--palette-blue) 34%, var(--palette-navy));
+}
+
+.modal-dialog .input-field-control:focus-visible {
+  background: color-mix(in srgb, var(--palette-blue) 46%, var(--palette-navy));
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--palette-blue) 36%, transparent),
+    0 0 16px color-mix(in srgb, var(--palette-blue) 16%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

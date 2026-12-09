@@ -7,7 +7,7 @@
   padding: 20px;
   overflow: hidden;
   color: var(--palette-white);
-  animation: introduction-dialog-enter 420ms ease-out both;
+  animation: introduction-dialog-enter var(--game-screen-enter-duration) ease-out both;
 }
 
 .introduction-dialog::before {
@@ -91,6 +91,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .introduction-dialog {
-    animation: none;
+    animation-name: game-screen-enter-reduced;
+    animation-duration: var(--game-screen-transition-reduced-duration);
   }
 }

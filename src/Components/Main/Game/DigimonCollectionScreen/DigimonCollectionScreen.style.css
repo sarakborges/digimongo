@@ -10,7 +10,7 @@
   overflow: hidden;
   color: var(--palette-white);
   isolation: isolate;
-  animation: digimon-collection-screen-enter 420ms ease-out both;
+  animation: digimon-collection-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 
 .digimon-collection-screen-hidden {

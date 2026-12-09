@@ -90,8 +90,8 @@ A opção `DIGIMONS` abre uma tela de coleção contendo todas as instâncias sa
 
 - Título: `DIGIMONS`.
 - Mostrar a quantidade total de instâncias capturadas.
-- Incluir um campo de pesquisa no estilo da coleção do Pokémon GO.
-- Exibir um botão X para limpar o texto da busca.
+- Usar o componente compartilhado de pesquisa, com ícone de lupa, label visível e input dentro de uma única área delimitada.
+- Quando disponível, o botão X também fica dentro dessa área e limpa o texto da busca.
 - A pesquisa filtra pelo nome apresentado e pelo nome da espécie, sem diferenciar maiúsculas/minúsculas.
 - Não criar filtros por atributo, campo, raridade, tags ou estágio nesta primeira versão.
 - O botão de voltar retorna ao menu principal.
@@ -148,7 +148,8 @@ O CP deve permanecer legível e visualmente associado ao nome apresentado. A ilu
 - Um ícone de lápis ao lado do nome abre um modal para editar o apelido; o
   campo de entrada não substitui o nome na tela de detalhes.
 - O modal apresenta o campo de texto e os botões de salvar/cancelar alinhados
-  pelo centro vertical.
+  pelo centro vertical. O painel compartilhado não possui borda, usa padding de
+  16 px e apresenta inputs com fundo azul para manter o contraste.
 - Salvar um valor vazio remove o apelido e restaura o nome da espécie.
 - O apelido pertence à instância capturada, é persistido em `nickname` dentro de `digimongo_collection` e não altera o cadastro da espécie.
 - A busca da coleção considera o apelido e o nome da espécie; a ordenação por nome considera o nome exibido.
@@ -202,7 +203,7 @@ Na implementação atual, não exibir:
 
 A seção de treinamento permite aumentar o level em 0,5 até o máximo 50. O botão Power Up fica desabilitado quando o jogador não possui Digital Energy ou Species Codes suficientes. A previsão mostra o CP recalculado para o próximo level; o CP continua derivado e não é persistido.
 
-O botão flutuante com ícone de lixeira, no canto inferior direito, remove apenas a instância selecionada da coleção local e retorna à listagem. Não concede recursos ou recompensas.
+O botão flutuante com ícone de lixeira, no canto inferior direito, remove apenas a instância selecionada da coleção local, concede +1 Species Code da própria espécie e retorna à listagem. Nenhum outro recurso é concedido.
 
 ### 6.5 Navegação
 
@@ -272,7 +273,7 @@ Não mover regras de domínio para CSS ou componentes visuais. Não instalar bib
 ## 9. Transições e interação
 
 - A abertura do menu e a navegação entre mapa, menu, coleção e detalhes devem usar uma transição de tela com fade, além da animação de entrada da tela de destino.
-- A transição de navegação usa aproximadamente 480 ms no modo normal. As telas de destino usam animações de entrada de aproximadamente 420 ms.
+- A transição de navegação usa 480 ms no modo normal. Todas as telas de destino usam animações de entrada de 420 ms, incluindo onboarding, menu, coleção, detalhes, captura e telas de localização/atividade. As durações são centralizadas em tokens compartilhados para evitar diferenças entre fluxos.
 - As etapas do onboarding e a abertura/fechamento do modal de criação de perfil também devem ter transições. A confirmação do perfil aguarda a transição antes de trocar para o jogo.
 - A transição não deve reinicializar o mapa nem a posição virtual do jogador.
 - Enquanto menu, coleção ou detalhes estiverem abertos, joystick e botão principal do menu ficam ocultos e não recebem input.
@@ -336,7 +337,7 @@ Não incluído:
 - [ ] Level e IVs são definidos na criação do token, não ao abrir a captura, e permanecem iguais se o jogador sair e voltar à captura.
 - [ ] Nenhum modal ou clique adicional é necessário para consultar IVs.
 - [ ] Registros antigos sem `level` ou `ivs` continuam carregando da coleção.
-- [ ] `DECOMPOSE DIGIMON` remove a instância selecionada e retorna à listagem.
+- [ ] `DECOMPOSE DIGIMON` remove a instância selecionada, concede exatamente +1 Species Code da própria espécie e retorna à listagem.
 - [ ] Voltar dos detalhes retorna à coleção e mantém o contexto de pesquisa/rolagem quando possível.
 - [ ] Abrir e fechar as telas não altera posição do jogador, mapa ou joystick.
 - [ ] Mapa, menu, coleção, detalhes, captura, sucesso, onboarding, modal e carregamento possuem transições de entrada/saída apropriadas.
@@ -366,12 +367,12 @@ A branch atual ainda não contém uma tela ou componente de batalha. Para evitar
 
 ## Estatísticas acumuladas do perfil
 
-O perfil mantém estatísticas de toda a jornada, independentes da coleção atual. Remover ou decompor um Digimon não reduz os totais.
+O perfil mantém estatísticas de toda a jornada, independentes da coleção atual. Remover ou decompor um Digimon não reduz os totais. Os Fields e Attributes aparecem em grades separadas, com ícone e contador por categoria; os títulos usam `TOTAL DIGIMONS COLLECTED BY FIELDS` e `TOTAL DIGIMONS COLLECTED BY ATTRIBUTES`. `None` é exibido como `NO ATTRIBUTE`.
 
 - `totalDigimonsCaught`: total de capturas bem-sucedidas.
 - `speciesCaught`: conjunto de IDs de espécies capturadas.
 - `fieldsCaught`: conjunto de Fields distintos entre as espécies capturadas.
-- `attributesCaught`: conjunto de Attributes distintos capturados; espécies com Attribute `None` não adicionam uma classificação.
+- `attributesCaught`: conjunto de Attributes distintos capturados, incluindo `None` como `NO ATTRIBUTE`.
 - `digitamasFound`: total de Digitamas adicionados ao inventário.
 - `digitamasHatched`: total de Digitamas chocados.
 

@@ -9,7 +9,7 @@
   overflow: hidden;
   color: var(--palette-white);
   pointer-events: auto;
-  animation: main-menu-screen-enter 240ms ease-out both;
+  animation: main-menu-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 
 .research-screen-content {
@@ -23,4 +23,10 @@
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.16em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-screen {
+    animation-duration: var(--game-screen-transition-reduced-duration);
+  }
 }

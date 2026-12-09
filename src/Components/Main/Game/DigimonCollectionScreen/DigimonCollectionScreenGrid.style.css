@@ -1,8 +1,8 @@
 .digimon-collection-screen-results {
   flex: 1;
   min-height: 0;
-  margin-right: -14px;
-  padding-right: 14px;
+  margin-right: -22px;
+  padding-right: 22px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: color-mix(in srgb, var(--palette-blue) 42%, transparent)
@@ -14,6 +14,6 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: 14px 9px;
-  padding: 1px 1px 84px 1px;
+  gap: 24px;
+  padding: 1px 1px 60px;
 }

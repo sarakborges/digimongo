@@ -1,9 +1,28 @@
-import type { PlayerProfileStatistics } from '../../../Types'
+import type { DigimonAttribute, PlayerProfileStatistics } from '../../../Types'
+import { getDigimonAttributePresentation } from '../../Digimon/getDigimonAttributePresentation.helper'
 import { getTexts } from '../../Language'
+
+export type PlayerProfileCategoryMetric = {
+  label: string
+  value: number
+  imagePath?: string
+}
 
 export type PlayerProfileCategoryMetricGroup = {
   title: string
-  metrics: [string, number][]
+  metrics: PlayerProfileCategoryMetric[]
+}
+
+const fieldImagePaths: Record<string, string> = {
+  'Dark Area': '/fields/da.webp',
+  "Dragon's Roar": '/fields/dr.webp',
+  'Deep Savers': '/fields/ds.webp',
+  'Jungle Troopers': '/fields/jt.webp',
+  'Metal Empire': '/fields/me.webp',
+  'Nightmare Soldiers': '/fields/nso.webp',
+  'Nature Spirits': '/fields/nsp.webp',
+  'Virus Busters': '/fields/vb.webp',
+  'Wind Guardians': '/fields/wg.webp'
 }
 
 export function getPlayerProfileCategoryMetrics(
@@ -11,19 +30,28 @@ export function getPlayerProfileCategoryMetrics(
 ): PlayerProfileCategoryMetricGroup[] {
   const fields = Object.entries(statistics.fieldCaptureCounts)
     .sort(([first], [second]) => first.localeCompare(second))
-    .map(([field, count]) => [field, count] as [string, number])
+    .map(([field, value]) => ({
+      label: field,
+      value,
+      imagePath: fieldImagePaths[field]
+    }))
   const attributes = Object.entries(statistics.attributeCaptureCounts)
     .filter((entry): entry is [string, number] => typeof entry[1] === 'number')
     .sort(([first], [second]) => first.localeCompare(second))
-    .map(
-      ([attribute, count]) =>
-        [
+    .map(([attribute, value]) => {
+      const presentation = getDigimonAttributePresentation(
+        attribute as DigimonAttribute
+      )
+
+      return {
+        label:
           attribute === 'None'
             ? getTexts('GAME_PLAYER_PROFILE_NO_ATTRIBUTE_METRIC_LABEL')
-            : attribute,
-          count
-        ] as [string, number]
-    )
+            : presentation.attribute,
+        value,
+        imagePath: presentation.attributeImage
+      }
+    })
 
   return [
     {

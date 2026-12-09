@@ -10,7 +10,7 @@
   overflow: hidden;
   color: var(--palette-white);
   isolation: isolate;
-  animation: capture-screen-enter 420ms ease-out both;
+  animation: capture-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 @keyframes capture-screen-enter {
   from {
@@ -37,7 +37,7 @@
 @media (prefers-reduced-motion: reduce) {
   .capture-screen {
     animation-name: capture-screen-enter-reduced;
-    animation-duration: 350ms;
+    animation-duration: var(--game-screen-transition-reduced-duration);
   }
 
   .capture-screen-feedback {

@@ -1,6 +1,7 @@
 .digimon-details-screen-nickname-modal {
   display: grid;
   gap: 18px;
+  width: 100%;
 }
 
 .digimon-details-screen-nickname-modal-title {

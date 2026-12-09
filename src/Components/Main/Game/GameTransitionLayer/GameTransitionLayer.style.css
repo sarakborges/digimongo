@@ -2,6 +2,16 @@
   display: contents;
 }
 
+@keyframes game-screen-enter-reduced {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 .game-capture-transition {
   position: absolute;
   z-index: 1400;
@@ -30,7 +40,7 @@
   background: color-mix(in srgb, var(--palette-blue) 18%, var(--palette-navy));
   opacity: 1;
   pointer-events: none;
-  animation: game-screen-transition-fade 220ms ease-out forwards;
+  animation: game-screen-transition-fade var(--game-screen-transition-duration) ease-out forwards;
 }
 
 @keyframes game-screen-transition-fade {
@@ -44,7 +54,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .game-screen-transition,
+  .game-screen-transition {
+    animation-duration: var(--game-screen-transition-reduced-duration);
+  }
+
   .game-capture-transition {
     animation-duration: 220ms;
   }

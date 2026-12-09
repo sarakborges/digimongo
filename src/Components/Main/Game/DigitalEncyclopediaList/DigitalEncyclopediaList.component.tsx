@@ -1,5 +1,5 @@
-import { Input } from '../../../../DesignSystem/Input'
 import type { DigimonSpecies } from '../../../../Types'
+import { SearchField } from '../../../../DesignSystem/SearchField'
 import { DigitalEncyclopediaEntry } from '../DigitalEncyclopediaEntry'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -22,14 +22,12 @@ export function DigitalEncyclopediaList({
   return (
     <>
       <div className="digital-encyclopedia-screen-search">
-        <Input
+        <SearchField
           id="digital-encyclopedia-search"
           label={getTexts('GAME_ENCYCLOPEDIA_SEARCH_LABEL')}
-          type="search"
           value={searchTerm}
           placeholder={getTexts('GAME_ENCYCLOPEDIA_SEARCH_PLACEHOLDER')}
-          autoComplete="off"
-          onChange={(event) => onSearchChange(event.target.value)}
+          onChange={onSearchChange}
         />
       </div>
 

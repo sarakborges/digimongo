@@ -11,7 +11,7 @@
   overflow: auto;
   color: var(--palette-white);
   isolation: isolate;
-  animation: dungeon-screen-enter 360ms ease-out both;
+  animation: dungeon-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 
 .dungeon-screen-header {
@@ -81,6 +81,6 @@
 @media (prefers-reduced-motion: reduce) {
   .dungeon-screen {
     animation-name: dungeon-screen-enter-reduced;
-    animation-duration: 350ms;
+    animation-duration: var(--game-screen-transition-reduced-duration);
   }
 }

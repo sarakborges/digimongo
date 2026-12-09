@@ -1,4 +1,5 @@
 import type { FC } from 'react'
+import { FaCircleQuestion } from 'react-icons/fa6'
 
 import type { PlayerProfileStatistics } from '../../../../Types'
 
@@ -54,10 +55,19 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
         >
           <h3>{group.title}</h3>
           <dl className="player-profile-metrics-list-category-grid">
-            {group.metrics.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{numberFormatter.format(value)}</dd>
+            {group.metrics.map((metric) => (
+              <div key={metric.label}>
+                <dt>
+                  {metric.imagePath ? (
+                    <img src={metric.imagePath} alt={metric.label} />
+                  ) : (
+                    <FaCircleQuestion
+                      role="img"
+                      aria-label={metric.label}
+                    />
+                  )}
+                </dt>
+                <dd>{numberFormatter.format(metric.value)}</dd>
               </div>
             ))}
           </dl>

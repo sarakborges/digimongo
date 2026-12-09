@@ -48,7 +48,7 @@
 
   .digimon-collection-screen {
     animation-name: digimon-collection-screen-enter-reduced;
-    animation-duration: 350ms;
+    animation-duration: var(--game-screen-transition-reduced-duration);
   }
 
   .digimon-collection-entry,

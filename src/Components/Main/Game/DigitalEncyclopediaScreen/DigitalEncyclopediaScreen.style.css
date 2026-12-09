@@ -7,7 +7,7 @@
   flex-direction: column;
   overflow: hidden;
   color: var(--palette-white);
-  animation: digital-encyclopedia-screen-enter 240ms ease-out both;
+  animation: digital-encyclopedia-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 
 .digital-encyclopedia-screen-panel {
@@ -60,7 +60,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .digital-encyclopedia-screen,
+  .digital-encyclopedia-screen {
+    animation-duration: var(--game-screen-transition-reduced-duration);
+  }
+
   .digital-encyclopedia-screen-entry,
   .digital-encyclopedia-screen-panel {
     animation-duration: 160ms;

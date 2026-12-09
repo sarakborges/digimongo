@@ -10,7 +10,7 @@
   overflow: hidden;
   color: var(--palette-white);
   opacity: 1;
-  transition: opacity 700ms ease;
+  transition: opacity var(--game-screen-transition-duration) ease;
   will-change: opacity;
 }
 
@@ -20,7 +20,7 @@
 }
 
 .loading-screen:not(.loading-screen-leaving) {
-  animation: loading-screen-enter 420ms ease-out;
+  animation: loading-screen-enter var(--game-screen-enter-duration) ease-out;
 }
 
 @keyframes loading-screen-enter {
@@ -81,11 +81,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .loading-screen {
-    transition-duration: 350ms;
+    transition-duration: var(--game-screen-transition-reduced-duration);
   }
 
   .loading-screen:not(.loading-screen-leaving) {
-    animation: none;
+    animation: game-screen-enter-reduced var(--game-screen-transition-reduced-duration) ease-out;
   }
 
   .loading-screen::before {

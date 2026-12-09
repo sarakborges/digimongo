@@ -64,29 +64,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.player-profile-activity-heading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 26px 0 14px;
-}
-
-.player-profile-activity-heading span {
-  flex: 1;
-  height: 1px;
-  background: color-mix(in srgb, var(--palette-white) 20%, transparent);
-}
-
-.player-profile-activity-heading h2 {
-  margin: 0;
-  color: color-mix(in srgb, var(--palette-white) 52%, transparent);
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 0.18em;
-  text-align: center;
-  white-space: nowrap;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .player-profile-activity-experience span {
     transition-duration: 160ms;

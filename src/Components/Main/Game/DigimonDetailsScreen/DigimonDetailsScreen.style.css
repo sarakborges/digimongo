@@ -10,7 +10,7 @@
   color: var(--palette-white);
   isolation: isolate;
   touch-action: pan-y;
-  animation: digimon-details-screen-enter 420ms ease-out both;
+  animation: digimon-details-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 @keyframes digimon-details-screen-enter {
   from {
@@ -37,6 +37,6 @@
 @media (prefers-reduced-motion: reduce) {
   .digimon-details-screen {
     animation-name: digimon-details-screen-enter-reduced;
-    animation-duration: 350ms;
+    animation-duration: var(--game-screen-transition-reduced-duration);
   }
 }

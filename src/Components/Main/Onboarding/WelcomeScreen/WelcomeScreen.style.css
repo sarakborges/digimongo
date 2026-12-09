@@ -1,5 +1,5 @@
 .welcome-screen {
-  animation: welcome-screen-enter 420ms ease-out both;
+  animation: welcome-screen-enter var(--game-screen-enter-duration) ease-out both;
   position: absolute;
   inset: 0;
   display: grid;
@@ -79,6 +79,6 @@
 @media (prefers-reduced-motion: reduce) {
   .welcome-screen {
     animation-name: welcome-screen-enter-reduced;
-    animation-duration: 350ms;
+    animation-duration: var(--game-screen-transition-reduced-duration);
   }
 }
