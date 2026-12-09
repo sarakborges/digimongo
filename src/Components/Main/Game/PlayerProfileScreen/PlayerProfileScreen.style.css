@@ -9,7 +9,8 @@
   overflow: hidden;
   color: var(--palette-white);
   isolation: isolate;
-  animation: player-profile-screen-enter var(--game-screen-enter-duration) ease-out both;
+  animation: player-profile-screen-enter var(--game-screen-enter-duration)
+    ease-out both;
 }
 
 .player-profile-screen-content,

@@ -1,5 +1,5 @@
-import type { DigimonSpecies } from '../../../../Types'
 import { SearchField } from '../../../../DesignSystem/SearchField'
+import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaEntry } from '../DigitalEncyclopediaEntry'
 
 import { getTexts } from '../../../../Helpers/Language'

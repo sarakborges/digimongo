@@ -10,7 +10,8 @@
   color: var(--palette-white);
   isolation: isolate;
   touch-action: pan-y;
-  animation: digimon-details-screen-enter var(--game-screen-enter-duration) ease-out both;
+  animation: digimon-details-screen-enter var(--game-screen-enter-duration)
+    ease-out both;
 }
 @keyframes digimon-details-screen-enter {
   from {

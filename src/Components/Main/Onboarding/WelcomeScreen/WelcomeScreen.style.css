@@ -1,5 +1,6 @@
 .welcome-screen {
-  animation: welcome-screen-enter var(--game-screen-enter-duration) ease-out both;
+  animation: welcome-screen-enter var(--game-screen-enter-duration) ease-out
+    both;
   position: absolute;
   inset: 0;
   display: grid;

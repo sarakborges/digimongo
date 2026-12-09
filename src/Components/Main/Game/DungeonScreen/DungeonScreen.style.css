@@ -11,7 +11,8 @@
   overflow: auto;
   color: var(--palette-white);
   isolation: isolate;
-  animation: dungeon-screen-enter var(--game-screen-enter-duration) ease-out both;
+  animation: dungeon-screen-enter var(--game-screen-enter-duration) ease-out
+    both;
 }
 
 .dungeon-screen-header {

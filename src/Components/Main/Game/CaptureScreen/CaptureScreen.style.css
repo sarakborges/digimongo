@@ -10,7 +10,8 @@
   overflow: hidden;
   color: var(--palette-white);
   isolation: isolate;
-  animation: capture-screen-enter var(--game-screen-enter-duration) ease-out both;
+  animation: capture-screen-enter var(--game-screen-enter-duration) ease-out
+    both;
 }
 @keyframes capture-screen-enter {
   from {

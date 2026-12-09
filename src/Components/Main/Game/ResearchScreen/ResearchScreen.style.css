@@ -9,7 +9,8 @@
   overflow: hidden;
   color: var(--palette-white);
   pointer-events: auto;
-  animation: main-menu-screen-enter var(--game-screen-enter-duration) ease-out both;
+  animation: main-menu-screen-enter var(--game-screen-enter-duration) ease-out
+    both;
 }
 
 .research-screen-content {

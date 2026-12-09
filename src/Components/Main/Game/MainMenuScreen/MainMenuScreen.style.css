@@ -9,7 +9,8 @@
   padding: 44px 22px 80px;
   overflow: hidden;
   color: var(--palette-white);
-  animation: main-menu-screen-enter var(--game-screen-enter-duration) ease-out both;
+  animation: main-menu-screen-enter var(--game-screen-enter-duration) ease-out
+    both;
 }
 
 .main-menu-screen-options {

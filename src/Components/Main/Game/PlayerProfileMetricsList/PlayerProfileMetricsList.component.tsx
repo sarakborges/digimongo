@@ -1,7 +1,7 @@
 import type { FC } from 'react'
-import { FaCircleQuestion } from 'react-icons/fa6'
 
 import type { PlayerProfileStatistics } from '../../../../Types'
+import { FaCircleQuestion } from 'react-icons/fa6'
 
 import { getTextLocale } from '../../../../Helpers/Language'
 import { getPlayerProfileMetricGroups } from '../../../../Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper'
@@ -61,10 +61,7 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
                   {metric.imagePath ? (
                     <img src={metric.imagePath} alt={metric.label} />
                   ) : (
-                    <FaCircleQuestion
-                      role="img"
-                      aria-label={metric.label}
-                    />
+                    <FaCircleQuestion role="img" aria-label={metric.label} />
                   )}
                 </dt>
                 <dd>{numberFormatter.format(metric.value)}</dd>

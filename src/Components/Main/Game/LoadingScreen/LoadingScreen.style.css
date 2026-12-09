@@ -85,7 +85,8 @@
   }
 
   .loading-screen:not(.loading-screen-leaving) {
-    animation: game-screen-enter-reduced var(--game-screen-transition-reduced-duration) ease-out;
+    animation: game-screen-enter-reduced
+      var(--game-screen-transition-reduced-duration) ease-out;
   }
 
   .loading-screen::before {
