@@ -5,7 +5,7 @@
   gap: 8px;
   width: 100%;
   min-height: 60px;
-  padding: 0 10px 0 18px;
+  padding: 0;
   border: 0;
   border-radius: 0;
   color: color-mix(in srgb, var(--palette-white) 76%, transparent);

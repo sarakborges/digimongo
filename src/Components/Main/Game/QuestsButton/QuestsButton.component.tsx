@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { TbExclamationMark } from 'react-icons/tb'
+import { FaCircleExclamation } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -22,6 +22,6 @@ export const QuestsButton: FC<QuestsButtonProps> = ({ onClick }) => (
       onClick()
     }}
   >
-    <TbExclamationMark aria-hidden="true" strokeWidth={3.5} />
+    <FaCircleExclamation aria-hidden="true" />
   </Button>
 )

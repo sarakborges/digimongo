@@ -35,7 +35,7 @@
 
 .capture-rewards-list-entry strong {
   flex: 0 0 auto;
-  color: var(--palette-white);
+  color: var(--palette-cyan);
   font-size: 11px;
   font-weight: 850;
   font-variant-numeric: tabular-nums;
