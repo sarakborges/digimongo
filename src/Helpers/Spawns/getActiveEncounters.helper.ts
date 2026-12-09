@@ -1,7 +1,8 @@
 import type { DigimonEncounter, SpawnPlayerState } from '../../Types'
-import { getDigimonAttacks, normalizeDigimonAttackId } from '../Digimon'
 
 import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
+
+import { getDigimonAttacks, normalizeDigimonAttackId } from '../Digimon'
 
 export function getActiveEncounters(
   state: SpawnPlayerState,
@@ -32,8 +33,7 @@ export function getActiveEncounters(
       'charged'
     )
     const fastAttack = speciesAttacks.find(
-      (attack) =>
-        attack.id === normalizedFastAttackId && attack.type === 'fast'
+      (attack) => attack.id === normalizedFastAttackId && attack.type === 'fast'
     )
     const chargedAttack = speciesAttacks.find(
       (attack) =>

@@ -22,7 +22,7 @@ export const DIGIMON_ATTACKS = {
     name: 'San no Awa',
     type: 'charged',
     element: 'Water',
-    damage: 30,
+    damage: 28,
     cooldown: 7.5
   },
   'metal-drop': {

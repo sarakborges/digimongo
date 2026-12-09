@@ -90,11 +90,15 @@ export function readPlayerCollection(): CapturedDigimon[] {
       return (
         'cp' in digimon ||
         ('fastAttack' in digimon &&
-          typeof digimon.fastAttack === 'object' &&
-          digimon.fastAttack !== null) ||
+          (digimon.fastAttack === 'san-no-awa' ||
+            digimon.fastAttack === 'tackle' ||
+            (typeof digimon.fastAttack === 'object' &&
+              digimon.fastAttack !== null))) ||
         ('chargedAttack' in digimon &&
-          typeof digimon.chargedAttack === 'object' &&
-          digimon.chargedAttack !== null)
+          (digimon.chargedAttack === 'san-no-awa' ||
+            digimon.chargedAttack === 'tackle' ||
+            (typeof digimon.chargedAttack === 'object' &&
+              digimon.chargedAttack !== null)))
       )
     })
 

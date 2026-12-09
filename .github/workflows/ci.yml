@@ -28,18 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Inspect expected formatting
-        run: |
-          for file in \
-            src/Components/Main/Game/PlayerProfileMetricsList/PlayerProfileMetricsList.component.tsx \
-            src/Components/Main/Game/ResearchScreen/ResearchScreen.component.tsx \
-            src/Helpers/Digimon/getDigimonAttacks.helper.ts \
-            src/Helpers/Digimon/normalizeDigimonAttackId.helper.ts \
-            src/Helpers/Spawns/getActiveEncounters.helper.ts; do
-            echo "===== $file ====="
-            npx prettier "$file"
-          done
-
       - name: Check formatting
         run: npm run format:check
 

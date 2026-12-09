@@ -2,9 +2,9 @@ import type { FC } from 'react'
 import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
-import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
