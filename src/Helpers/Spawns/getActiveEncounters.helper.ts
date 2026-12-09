@@ -1,8 +1,7 @@
 import type { DigimonEncounter, SpawnPlayerState } from '../../Types'
+import { getDigimonAttacks, normalizeDigimonAttackId } from '../Digimon'
 
 import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
-
-import { getDigimonAttacks, normalizeDigimonAttackId } from '../Digimon'
 
 export function getActiveEncounters(
   state: SpawnPlayerState,
