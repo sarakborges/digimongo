@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react'
-
 import { Button } from '../../../../DesignSystem/Button'
 
 import './MainMenuScreenOption.style.css'
@@ -7,14 +5,12 @@ import './MainMenuScreenOption.style.css'
 type MainMenuScreenOptionProps = {
   title: string
   description: string
-  icon: ReactNode
   onClick: () => void
 }
 
 export function MainMenuScreenOption({
   title,
   description,
-  icon,
   onClick
 }: MainMenuScreenOptionProps) {
   return (
@@ -23,7 +19,6 @@ export function MainMenuScreenOption({
         <strong>{title}</strong>
         <span>{description}</span>
       </span>
-      <span className="main-menu-screen-option-icon">{icon}</span>
     </Button>
   )
 }
