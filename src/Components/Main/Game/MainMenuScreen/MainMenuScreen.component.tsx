@@ -1,13 +1,11 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { DigimonArtwork } from '../DigimonArtwork'
-import { MainMenuScreenOption } from '../MainMenuScreenOption'
-import { FaBookOpen, FaFlask, FaXmark } from 'react-icons/fa6'
-
-import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
+import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
+
+import { Button } from '../../../../DesignSystem/Button'
+import { MainMenuScreenOption } from '../MainMenuScreenOption'
 
 import './MainMenuScreen.style.css'
 
@@ -16,38 +14,36 @@ type MainMenuScreenProps = {
   onOpenDigimons: () => void
   onOpenEncyclopedia: () => void
   onOpenResearch: () => void
+  onOpenQuests: () => void
 }
 
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onClose,
   onOpenDigimons,
   onOpenEncyclopedia,
-  onOpenResearch
+  onOpenResearch,
+  onOpenQuests
 }) => {
   const options = [
     {
       title: getTexts('GAME_MENU_DIGIMONS_TITLE'),
       description: getTexts('GAME_MENU_DIGIMONS_DESCRIPTION'),
-      icon: (
-        <DigimonArtwork
-          src={DIGIMON_FALLBACK_ARTWORK}
-          alt=""
-          draggable={false}
-        />
-      ),
       onClick: onOpenDigimons
     },
     {
       title: getTexts('GAME_MENU_ENCYCLOPEDIA_TITLE'),
       description: getTexts('GAME_MENU_ENCYCLOPEDIA_DESCRIPTION'),
-      icon: <FaBookOpen aria-hidden="true" />,
       onClick: onOpenEncyclopedia
     },
     {
       title: getTexts('GAME_MENU_RESEARCH_TITLE'),
       description: getTexts('GAME_MENU_RESEARCH_DESCRIPTION'),
-      icon: <FaFlask aria-hidden="true" />,
       onClick: onOpenResearch
+    },
+    {
+      title: getTexts('GAME_QUESTS_TITLE'),
+      description: getTexts('GAME_MENU_QUESTS_DESCRIPTION'),
+      onClick: onOpenQuests
     }
   ]
 
@@ -65,6 +61,9 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
       >
         <FaXmark aria-hidden="true" />
       </Button>
+      <h1 className="main-menu-screen-title">
+        {getTexts('GAME_MENU_TITLE')}
+      </h1>
       <div className="main-menu-screen-options">
         {options.map((option) => (
           <MainMenuScreenOption key={option.title} {...option} />
