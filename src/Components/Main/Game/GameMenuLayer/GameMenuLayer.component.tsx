@@ -25,7 +25,6 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   onOpenDigimons,
   onOpenEncyclopedia,
   onOpenResearch,
-  onOpenQuests,
   onDismissEncyclopediaIntroduction,
   onDismissResearchIntroduction,
   onDismissQuestsIntroduction,
@@ -39,7 +38,6 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
         onOpenDigimons={onOpenDigimons}
         onOpenEncyclopedia={onOpenEncyclopedia}
         onOpenResearch={onOpenResearch}
-        onOpenQuests={onOpenQuests}
       />
     )}
     {screen === 'encyclopedia' && (

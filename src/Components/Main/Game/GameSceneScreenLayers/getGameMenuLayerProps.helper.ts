@@ -32,7 +32,6 @@ export function getGameMenuLayerProps(
     onOpenDigimons: controller.handleOpenCollection,
     onOpenEncyclopedia: controller.handleOpenEncyclopedia,
     onOpenResearch: controller.handleOpenResearch,
-    onOpenQuests: controller.handleOpenQuests,
     onDismissEncyclopediaIntroduction: () =>
       controller.markPageSeen('encyclopedia'),
     onDismissResearchIntroduction: () => controller.markPageSeen('research'),

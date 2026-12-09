@@ -19,7 +19,6 @@ export type GameMenuLayerProps = {
   onOpenDigimons: () => void
   onOpenEncyclopedia: () => void
   onOpenResearch: () => void
-  onOpenQuests: () => void
   onDismissEncyclopediaIntroduction: () => void
   onDismissResearchIntroduction: () => void
   onDismissQuestsIntroduction: () => void

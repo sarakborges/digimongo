@@ -23,7 +23,6 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
     className="quests-screen game-screen-surface"
     aria-label={getTexts('GAME_QUESTS_TITLE')}
   >
-    <h1>{getTexts('GAME_QUESTS_TITLE')}</h1>
     <div className="quests-screen-content">
       <p>{getTexts('GAME_WORK_IN_PROGRESS')}</p>
     </div>
