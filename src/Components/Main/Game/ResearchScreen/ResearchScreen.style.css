@@ -12,49 +12,6 @@
   animation: main-menu-screen-enter 240ms ease-out both;
 }
 
-.research-screen h1 {
-  margin: 0 0 22px;
-  font-size: 18px;
-  letter-spacing: 0.14em;
-}
-
-.research-screen-tabs {
-  justify-content: flex-start;
-  padding: 0;
-}
-
-.research-screen-metrics {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
-}
-
-.research-screen-metrics > div {
-  display: grid;
-  gap: 8px;
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid color-mix(in srgb, var(--palette-white) 12%, transparent);
-  background: color-mix(in srgb, var(--palette-blue) 8%, transparent);
-}
-
-.research-screen-metrics dt {
-  color: color-mix(in srgb, var(--palette-white) 65%, transparent);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.research-screen-metrics dd {
-  margin: 0;
-  color: var(--palette-cyan);
-  font-size: 20px;
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-}
-
 .research-screen-content {
   display: grid;
   flex: 1;
@@ -66,18 +23,4 @@
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.16em;
-}
-
-@media (max-width: 360px) {
-  .research-screen-metrics {
-    gap: 8px;
-  }
-
-  .research-screen-metrics > div {
-    padding: 10px;
-  }
-
-  .research-screen-metrics dt {
-    font-size: 8px;
-  }
 }

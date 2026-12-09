@@ -2,50 +2,46 @@ import type { FC } from 'react'
 import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { GameTabs, type GameTabOption } from '../GameTabs'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
-import { ResearchScreenMetrics } from '../ResearchScreenMetrics/ResearchScreenMetrics.component'
-import {
-  ResearchScreenTabs,
-  type ResearchTab
-} from '../ResearchScreenTabs/ResearchScreenTabs.component'
 import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-import '../PlayerProfileTabs/PlayerProfileTabs.style.css'
 import './ResearchScreen.style.css'
 
+type ResearchTab = 'compose' | 'patterns'
+
 type ResearchScreenProps = {
-  discoveredPatternsCount: number
-  digimonsComposed: number
   showIntroduction: boolean
   onDismissIntroduction: () => void
   onBack: () => void
 }
 
 export const ResearchScreen: FC<ResearchScreenProps> = ({
-  discoveredPatternsCount,
-  digimonsComposed,
   showIntroduction,
   onDismissIntroduction,
   onBack
 }) => {
   const [activeTab, setActiveTab] = useState<ResearchTab>('compose')
+  const tabs: GameTabOption<ResearchTab>[] = [
+    { value: 'compose', label: getTexts('GAME_RESEARCH_COMPOSE') },
+    { value: 'patterns', label: getTexts('GAME_RESEARCH_PATTERNS') }
+  ]
 
   return (
     <section
       className="research-screen game-screen-surface"
       aria-label={getTexts('GAME_RESEARCH_TITLE')}
     >
-      <header>
-        <h1>{getTexts('GAME_RESEARCH_TITLE')}</h1>
-        <ResearchScreenTabs activeTab={activeTab} onChange={setActiveTab} />
-      </header>
-      <ResearchScreenMetrics
-        discoveredPatternsCount={discoveredPatternsCount}
-        digimonsComposed={digimonsComposed}
+      <GameTabs
+        activeTab={activeTab}
+        tabs={tabs}
+        ariaLabel={getTexts('GAME_RESEARCH_TABS_LABEL')}
+        onChange={setActiveTab}
       />
       <div
+        key={activeTab}
         className="research-screen-content game-screen-tab-panel"
         role="tabpanel"
         aria-label={getTexts(

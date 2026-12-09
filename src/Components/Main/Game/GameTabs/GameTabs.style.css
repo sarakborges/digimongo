@@ -1,0 +1,70 @@
+.game-tabs {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+}
+
+.game-tab {
+  display: grid;
+  min-height: 0;
+  justify-items: center;
+  gap: 3px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  color: color-mix(in srgb, var(--palette-white) 68%, transparent);
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    text-shadow 180ms ease;
+}
+
+.game-tab-title {
+  color: inherit;
+  font-size: 17px;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+}
+
+.game-tab-subtitle {
+  color: color-mix(in srgb, var(--palette-white) 62%, transparent);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.game-tabs-separator {
+  align-self: center;
+  flex: 0 0 1px;
+  width: 1px;
+  height: 28px;
+  background: color-mix(in srgb, var(--palette-white) 24%, transparent);
+}
+
+.game-tab-active,
+.game-tab:hover {
+  color: var(--palette-cyan);
+  background: transparent;
+  box-shadow: none;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+}
+
+.game-tab:active {
+  transform: none;
+}
+
+.game-tab:focus-visible {
+  outline: 2px solid var(--palette-cyan);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-tab {
+    transition-duration: 160ms;
+  }
+}
