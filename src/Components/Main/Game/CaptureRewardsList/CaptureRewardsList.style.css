@@ -1,6 +1,6 @@
 .capture-rewards-list {
   display: grid;
-  gap: 4px;
+  gap: 12px;
   width: 100%;
   margin-top: 4px;
   text-align: left;
@@ -8,15 +8,6 @@
 
 .capture-rewards-list-category {
   display: grid;
-  gap: 3px;
-}
-
-.capture-rewards-list-category h2 {
-  margin: 0;
-  color: var(--palette-cyan);
-  font-size: 9px;
-  font-weight: 850;
-  letter-spacing: 0.14em;
 }
 
 .capture-rewards-list-entries {
