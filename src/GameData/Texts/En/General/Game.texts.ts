@@ -15,6 +15,9 @@ export const GAME_MENU_DIGIMONS_TITLE = 'DIGIMONS'
 export const GAME_MENU_DIGIMONS_DESCRIPTION = 'View your captured Digimons'
 export const GAME_MENU_ENCYCLOPEDIA_TITLE = 'DIGITAL ENCYCLOPEDIA'
 export const GAME_MENU_ENCYCLOPEDIA_DESCRIPTION = 'Browse all Digimon species'
+
+export const GAME_PLAYER_PROFILE_FIELD_METRIC_LABEL = 'FIELD · {{NAME}}'
+export const GAME_PLAYER_PROFILE_ATTRIBUTE_METRIC_LABEL = 'ATTRIBUTE · {{NAME}}'
 export const GAME_MENU_TITLE = 'MENU'
 export const GAME_MENU_QUESTS_DESCRIPTION = 'Review your objectives and quests'
 

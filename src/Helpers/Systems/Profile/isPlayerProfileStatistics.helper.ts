@@ -10,6 +10,21 @@ const DIGIMON_ATTRIBUTES: DigimonAttribute[] = [
   'None'
 ]
 
+function isCountRecord(value: unknown): value is Record<string, number> {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    !Array.isArray(value) &&
+    Object.entries(value).every(
+      ([key, count]) =>
+        key.trim().length > 0 &&
+        typeof count === 'number' &&
+        Number.isSafeInteger(count) &&
+        count >= 0
+    )
+  )
+}
+
 export function isPlayerProfileStatistics(
   value: unknown
 ): value is PlayerProfileStatistics {
@@ -18,6 +33,12 @@ export function isPlayerProfileStatistics(
   }
 
   const statistics = value as Partial<PlayerProfileStatistics>
+  const validAttributeCounts =
+    statistics.attributeCaptureCounts === undefined ||
+    (isCountRecord(statistics.attributeCaptureCounts) &&
+      Object.keys(statistics.attributeCaptureCounts).every((attribute) =>
+        DIGIMON_ATTRIBUTES.includes(attribute as DigimonAttribute)
+      ))
 
   return (
     Number.isSafeInteger(statistics.totalDigimonsCaught) &&
@@ -36,6 +57,9 @@ export function isPlayerProfileStatistics(
         typeof attribute === 'string' &&
         DIGIMON_ATTRIBUTES.includes(attribute as DigimonAttribute)
     ) &&
+    (statistics.fieldCaptureCounts === undefined ||
+      isCountRecord(statistics.fieldCaptureCounts)) &&
+    validAttributeCounts &&
     Number.isSafeInteger(statistics.digitamasHatched) &&
     Number.isSafeInteger(statistics.digitamasFound) &&
     (statistics.digimonsComposed === undefined ||

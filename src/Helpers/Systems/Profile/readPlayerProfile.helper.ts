@@ -25,6 +25,22 @@ export function readPlayerProfile(): PlayerProfile | null {
       return null
     }
 
+    const storedStatistics = parsedProfile.statistics
+    const defaultStatistics = createEmptyPlayerProfileStatistics()
+    const fieldCaptureCounts =
+      storedStatistics?.fieldCaptureCounts ??
+      Object.fromEntries(
+        (storedStatistics?.fieldsCaught ?? []).map((field) => [field, 1])
+      )
+    const attributeCaptureCounts =
+      storedStatistics?.attributeCaptureCounts ??
+      Object.fromEntries(
+        (storedStatistics?.attributesCaught ?? []).map((attribute) => [
+          attribute,
+          1
+        ])
+      )
+
     return {
       name: parsedProfile.name.trim(),
       experience: parsedProfile.experience ?? 0,
@@ -33,8 +49,10 @@ export function readPlayerProfile(): PlayerProfile | null {
       codeFragments: parsedProfile.codeFragments ?? 0,
       discoveredPatterns: parsedProfile.discoveredPatterns ?? [],
       statistics: {
-        ...createEmptyPlayerProfileStatistics(),
-        ...(parsedProfile.statistics ?? {})
+        ...defaultStatistics,
+        ...(storedStatistics ?? {}),
+        fieldCaptureCounts,
+        attributeCaptureCounts
       },
       seenPages: parsedProfile.seenPages ?? [
         ...(parsedProfile.hasSeenPoiIntroduction ? ['poi'] : []),
