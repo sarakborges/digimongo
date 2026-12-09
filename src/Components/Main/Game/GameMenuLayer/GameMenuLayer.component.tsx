@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 
-import type { DigimonSpecies, PlayerProfileStatistics } from '../../../../Types'
+import type { GameMenuLayerProps } from './GameMenuLayer.type'
 import { DigitalEncyclopediaScreen } from '../DigitalEncyclopediaScreen'
 import { MainMenuScreen } from '../MainMenuScreen'
 import { PlayerProfileScreen } from '../PlayerProfileScreen'
@@ -8,32 +8,6 @@ import { QuestsScreen } from '../QuestsScreen'
 import { ResearchScreen } from '../ResearchScreen'
 
 import './GameMenuLayer.style.css'
-
-type MenuScreen = 'menu' | 'profile' | 'encyclopedia' | 'research' | 'quests'
-
-type GameMenuLayerProps = {
-  screen: MenuScreen | null
-  speciesById: Record<string, DigimonSpecies>
-  playerName: string
-  experience: number
-  digitalEnergy: number
-  codeFragments: number
-  discoveredPatternsCount: number
-  statistics: PlayerProfileStatistics
-  showEncyclopediaIntroduction: boolean
-  showResearchIntroduction: boolean
-  showQuestsIntroduction: boolean
-  onCloseMenu: () => void
-  onOpenDigimons: () => void
-  onOpenEncyclopedia: () => void
-  onOpenResearch: () => void
-  onOpenQuests: () => void
-  onDismissEncyclopediaIntroduction: () => void
-  onDismissResearchIntroduction: () => void
-  onDismissQuestsIntroduction: () => void
-  onCloseProfile: () => void
-  onBackToMenu: () => void
-}
 
 export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   screen,
