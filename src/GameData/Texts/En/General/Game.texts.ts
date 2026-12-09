@@ -147,6 +147,9 @@ export const GAME_ENCYCLOPEDIA_SCREEN_LABEL = 'Digital Encyclopedia'
 export const GAME_ENCYCLOPEDIA_TITLE = 'DIGITAL ENCYCLOPEDIA'
 export const GAME_ENCYCLOPEDIA_DESCRIPTION =
   'Explore the known Digimon species.'
+export const GAME_ENCYCLOPEDIA_INTRODUCTION_TITLE = 'DIGITAL ENCYCLOPEDIA'
+export const GAME_ENCYCLOPEDIA_INTRODUCTION_DESCRIPTION =
+  'Browse Digimon species, including their attributes, Fields, attacks, base stats, and capture profiles.'
 export const GAME_ENCYCLOPEDIA_SEARCH_LABEL = 'Search species'
 export const GAME_ENCYCLOPEDIA_SEARCH_PLACEHOLDER = 'Search Digimon species'
 export const GAME_ENCYCLOPEDIA_SPECIES_COUNT = '{{COUNT}} SPECIES'
