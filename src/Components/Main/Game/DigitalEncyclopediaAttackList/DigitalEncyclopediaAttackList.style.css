@@ -7,3 +7,22 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+.digital-encyclopedia-screen .digimon-details-screen-attack-header,
+.digital-encyclopedia-screen .digimon-details-screen-attack {
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(0, 1fr)
+    minmax(36px, 0.65fr)
+    minmax(48px, 0.8fr);
+  column-gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.digital-encyclopedia-screen .digimon-details-screen-attack-header > span {
+  overflow: hidden;
+  font-size: 8px;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+}
