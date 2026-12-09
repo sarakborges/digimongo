@@ -1,2 +1,15 @@
 @import '../DigimonCollectionScreen/DigimonCollectionScreenSearch.style.css';
 @import '../DigimonCollectionScreen/DigimonCollectionScreenSearchClear.style.css';
+
+.digimon-collection-screen-search-field {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+}
+
+.digimon-collection-screen-search-label {
+  color: color-mix(in srgb, var(--palette-white) 86%, transparent);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+}

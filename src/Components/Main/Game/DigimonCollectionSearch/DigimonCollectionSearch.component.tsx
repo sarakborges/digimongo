@@ -16,29 +16,35 @@ export function DigimonCollectionSearch({
   onChange
 }: DigimonCollectionSearchProps) {
   return (
-    <div className="digimon-collection-screen-search">
-      <FaMagnifyingGlass aria-hidden="true" />
-      <Input
-        id="digimon-collection-search"
-        label={getTexts('GAME_COLLECTION_SEARCH_LABEL')}
-        type="search"
-        className="digimon-collection-screen-search-input"
-        value={value}
-        placeholder={getTexts('GAME_COLLECTION_SEARCH_PLACEHOLDER')}
-        autoComplete="off"
-        onChange={(event) => onChange(event.target.value)}
-      />
-      {value && (
-        <Button
-          type="button"
-          className="digimon-collection-screen-search-clear"
-          aria-label={getTexts('GAME_COLLECTION_CLEAR_SEARCH_LABEL')}
-          title={getTexts('GAME_COLLECTION_CLEAR_SEARCH_LABEL')}
-          onClick={() => onChange('')}
-        >
-          <FaXmark aria-hidden="true" />
-        </Button>
-      )}
+    <div className="digimon-collection-screen-search-field">
+      <span className="digimon-collection-screen-search-label">
+        {getTexts('GAME_COLLECTION_SEARCH_LABEL')}
+      </span>
+      <div className="digimon-collection-screen-search">
+        <FaMagnifyingGlass aria-hidden="true" />
+        <Input
+          id="digimon-collection-search"
+          label={getTexts('GAME_COLLECTION_SEARCH_LABEL')}
+          hideLabel
+          type="search"
+          className="digimon-collection-screen-search-input"
+          value={value}
+          placeholder={getTexts('GAME_COLLECTION_SEARCH_PLACEHOLDER')}
+          autoComplete="off"
+          onChange={(event) => onChange(event.target.value)}
+        />
+        {value && (
+          <Button
+            type="button"
+            className="digimon-collection-screen-search-clear"
+            aria-label={getTexts('GAME_COLLECTION_CLEAR_SEARCH_LABEL')}
+            title={getTexts('GAME_COLLECTION_CLEAR_SEARCH_LABEL')}
+            onClick={() => onChange('')}
+          >
+            <FaXmark aria-hidden="true" />
+          </Button>
+        )}
+      </div>
     </div>
   )
 }
