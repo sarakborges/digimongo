@@ -69,11 +69,17 @@ Ao acionar o botão, abrir a tela do menu principal.
 O menu pode ser uma tela organizada dentro do canvas, em vez de reproduzir literalmente o menu circular do Pokémon GO.
 
 - Mostrar título `MENU`.
-- Mostrar uma opção de navegação: **DIGIMONS**.
-- As opções do menu do jogador devem ser apresentadas apenas com texto, sem ícones decorativos.
-- A opção deve ser uma área clicável grande, com título e descrição.
-- Um botão de fechar/voltar retorna ao mapa.
-- Não exibir opções futuras, atalhos desabilitados, itens, loja, Pokédex ou configurações nesta etapa.
+- Mostrar as opções disponíveis: **DIGIMONS**, **DIGITAL ENCYCLOPEDIA**, **RESEARCH** e **QUESTS**.
+- Apresentar todas as opções apenas com texto, sem ícones decorativos.
+- Cada opção deve ser uma área clicável grande, com título e descrição.
+- O botão de fechar retorna ao mapa; voltar de uma tela secundária retorna ao menu principal.
+- Não exibir atalhos desabilitados, itens, loja ou configurações nesta etapa.
+
+Destinos do menu:
+- `DIGIMONS` abre a coleção de Digimons capturados.
+- `DIGITAL ENCYCLOPEDIA` abre o catálogo de espécies.
+- `RESEARCH` abre as abas `COMPOSE` e `PATTERNS`; ambas exibem `WORK IN PROGRESS`, sem ícones no texto. A tela mostra as métricas `PATTERNS FOUND` e `DIGIMONS COMPOSED`.
+- `QUESTS` abre a tela de quests, atualmente marcada como `WORK IN PROGRESS`.
 
 O menu não deve pausar, desmontar ou reinicializar o mapa; ele apenas coloca uma tela de navegação sobre a experiência existente.
 
@@ -253,7 +259,7 @@ Responsabilidades:
 - `Profile` system: persistir Digital Energy e Species Codes; conceder recompensas por captura e consumir recursos no treinamento.
 - `Digimon` helpers: calcular custo do Power Up por level, fora dos componentes visuais.
 - `MainMenuButton`: apresentar o botão circular no rodapé e comunicar sua ação.
-- `MainMenuScreen`: apresentar as opções disponíveis e navegar para a coleção.
+- `MainMenuScreen`: apresentar as opções disponíveis e navegar para a coleção, Enciclopédia Digital, Research e Quests.
 - `DigimonCollectionScreen`: pesquisa limpável, contagem, ordenação e grade sem cards de instâncias capturadas.
 - `game-cp`: apresentação textual única do CP.
 - `game-back-button`: posicionamento absoluto e efeitos compartilhados dos botões de voltar, fechar e desistir.
@@ -281,7 +287,7 @@ Não mover regras de domínio para CSS ou componentes visuais. Não instalar bib
 Incluído:
 
 - Botão centralizado de menu no rodapé.
-- Menu com a única opção `DIGIMONS`.
+- Menu com as opções `DIGIMONS`, `DIGITAL ENCYCLOPEDIA`, `RESEARCH` e `QUESTS`, todas sem ícones decorativos.
 - Coleção persistida existente, apresentada em grade e com pesquisa.
 - Tela de detalhes por instância.
 - Exibição do atributo da espécie/variante.
@@ -303,7 +309,7 @@ Não incluído:
 
 - [ ] O botão de menu aparece centralizado no rodapé apenas no mapa livre.
 - [ ] O botão usa um ícone de menu claro, tem estado de foco e nome acessível.
-- [ ] O botão abre uma tela de menu com apenas a opção `DIGIMONS`.
+- [ ] O botão abre uma tela intitulada `MENU` com as opções DIGIMONS, DIGITAL ENCYCLOPEDIA, RESEARCH e QUESTS, sem ícones decorativos.
 - [ ] Fechar o menu retorna ao mapa sem reinicializá-lo.
 - [ ] `DIGIMONS` abre a coleção lida de `digimongo_collection`.
 - [ ] A coleção mostra quantidade total, busca com botão X para limpar e grade de três colunas.
@@ -316,6 +322,9 @@ Não incluído:
 - [ ] A apresentação de CP é compartilhada entre captura, coleção e detalhes.
 - [ ] Voltar/fechar e desistir ficam absolutos no canto superior esquerdo e compartilham os mesmos efeitos.
 - [ ] As opções do menu do jogador não exibem ícones.
+- [ ] RESEARCH apresenta as abas COMPOSE e PATTERNS, ambas com WORK IN PROGRESS e sem ícones no texto.
+- [ ] RESEARCH apresenta as métricas PATTERNS FOUND e DIGIMONS COMPOSED.
+- [ ] QUESTS pode ser aberto pelo menu e seu botão de voltar retorna ao menu principal.
 - [ ] Pesquisa por nome funciona sem diferenciar maiúsculas/minúsculas.
 - [ ] A tela apresenta estado vazio quando a coleção está vazia ou a pesquisa não encontra resultados.
 - [ ] Selecionar um cartão abre os detalhes da instância correta.
