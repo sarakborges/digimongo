@@ -27,7 +27,7 @@ type GameMenuLayerProps = {
   onOpenDigimons: () => void
   onOpenEncyclopedia: () => void
   onOpenResearch: () => void
-  onBackToMap: () => void
+  onOpenQuests: () => void
   onDismissEncyclopediaIntroduction: () => void
   onDismissResearchIntroduction: () => void
   onDismissQuestsIntroduction: () => void
@@ -51,7 +51,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   onOpenDigimons,
   onOpenEncyclopedia,
   onOpenResearch,
-  onBackToMap,
+  onOpenQuests,
   onDismissEncyclopediaIntroduction,
   onDismissResearchIntroduction,
   onDismissQuestsIntroduction,
@@ -65,6 +65,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
         onOpenDigimons={onOpenDigimons}
         onOpenEncyclopedia={onOpenEncyclopedia}
         onOpenResearch={onOpenResearch}
+        onOpenQuests={onOpenQuests}
       />
     )}
     {screen === 'encyclopedia' && (
@@ -88,7 +89,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
       <QuestsScreen
         showIntroduction={showQuestsIntroduction}
         onDismissIntroduction={onDismissQuestsIntroduction}
-        onBack={onBackToMap}
+        onBack={onBackToMenu}
       />
     )}
     {screen === 'profile' && (
