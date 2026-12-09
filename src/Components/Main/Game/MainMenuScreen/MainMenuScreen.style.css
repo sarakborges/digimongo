@@ -12,15 +12,6 @@
   animation: main-menu-screen-enter 240ms ease-out both;
 }
 
-.main-menu-screen-title {
-  width: min(100%, 300px);
-  margin: 0 0 -12px auto;
-  color: var(--palette-white);
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-}
-
 .main-menu-screen-options {
   position: relative;
   display: flex;
