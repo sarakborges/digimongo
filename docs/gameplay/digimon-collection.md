@@ -66,20 +66,19 @@ Ao acionar o botão, abrir a tela do menu principal.
 
 ## 4. Menu principal
 
-O menu pode ser uma tela organizada dentro do canvas, em vez de reproduzir literalmente o menu circular do Pokémon GO.
+O menu é uma tela de navegação dentro do canvas do jogo.
 
-- Mostrar título `MENU`.
-- Mostrar as opções disponíveis: **DIGIMONS**, **DIGITAL ENCYCLOPEDIA**, **RESEARCH** e **QUESTS**.
-- Apresentar todas as opções apenas com texto, sem ícones decorativos.
-- Cada opção deve ser uma área clicável grande, com título e descrição.
+- Exibir somente as opções **DIGIMONS**, **DIGITAL ENCYCLOPEDIA** e **RESEARCH**, cada uma com seu ícone correspondente, título e descrição.
+- Não adicionar um título `MENU` acima das opções.
 - O botão de fechar retorna ao mapa; voltar de uma tela secundária retorna ao menu principal.
+- Não incluir `QUESTS` entre as opções do menu.
 - Não exibir atalhos desabilitados, itens, loja ou configurações nesta etapa.
 
-Destinos do menu:
+Destinos:
 - `DIGIMONS` abre a coleção de Digimons capturados.
-- `DIGITAL ENCYCLOPEDIA` abre o catálogo de espécies.
-- `RESEARCH` abre as abas `COMPOSE` e `PATTERNS`; ambas exibem `WORK IN PROGRESS`, sem ícones no texto. A tela mostra as métricas `PATTERNS FOUND` e `DIGIMONS COMPOSED`.
-- `QUESTS` abre a tela de quests, atualmente marcada como `WORK IN PROGRESS`.
+- `DIGITAL ENCYCLOPEDIA` abre o catálogo de espécies, sem cabeçalho de página ou numeração de entradas.
+- `RESEARCH` abre as abas compartilhadas `COMPOSE` e `PATTERNS`; ambas exibem somente `WORK IN PROGRESS`, sem métricas.
+- `QUESTS` permanece acessível pelo botão próprio no mapa e abre uma tela sem cabeçalho, marcada como `WORK IN PROGRESS`.
 
 O menu não deve pausar, desmontar ou reinicializar o mapa; ele apenas coloca uma tela de navegação sobre a experiência existente.
 
