@@ -4,15 +4,16 @@ import { useState } from 'react'
 import { Button } from '../../../../DesignSystem/Button'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { ResearchScreenMetrics } from '../ResearchScreenMetrics/ResearchScreenMetrics.component'
-import { ResearchScreenTabs } from '../ResearchScreenTabs/ResearchScreenTabs.component'
+import {
+  ResearchScreenTabs,
+  type ResearchTab
+} from '../ResearchScreenTabs/ResearchScreenTabs.component'
 import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import '../PlayerProfileTabs/PlayerProfileTabs.style.css'
 import './ResearchScreen.style.css'
-
-type ResearchTab = 'compose' | 'patterns'
 
 type ResearchScreenProps = {
   discoveredPatternsCount: number
