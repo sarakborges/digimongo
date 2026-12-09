@@ -1,11 +1,11 @@
 import type { FC } from 'react'
 
-import type { GameMenuLayerProps } from './GameMenuLayer.type'
 import { DigitalEncyclopediaScreen } from '../DigitalEncyclopediaScreen'
 import { MainMenuScreen } from '../MainMenuScreen'
 import { PlayerProfileScreen } from '../PlayerProfileScreen'
 import { QuestsScreen } from '../QuestsScreen'
 import { ResearchScreen } from '../ResearchScreen'
+import type { GameMenuLayerProps } from './GameMenuLayer.type'
 
 import './GameMenuLayer.style.css'
 
