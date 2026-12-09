@@ -8,9 +8,7 @@
 }
 
 .button.game-control-button.quests-button svg {
-  width: 20px;
-  height: 20px;
-  filter:
-    drop-shadow(0 1px 1px var(--palette-navy))
-    drop-shadow(0 0 4px color-mix(in srgb, var(--palette-cyan) 45%, transparent));
+  width: 17px;
+  height: 22px;
+  filter: drop-shadow(0 1px 1px var(--palette-navy));
 }
