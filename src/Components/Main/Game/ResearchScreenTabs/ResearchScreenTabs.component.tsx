@@ -2,7 +2,7 @@ import { Button } from '../../../../DesignSystem/Button'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-type ResearchTab = 'compose' | 'patterns'
+export type ResearchTab = 'compose' | 'patterns'
 
 type ResearchScreenTabsProps = {
   activeTab: ResearchTab
