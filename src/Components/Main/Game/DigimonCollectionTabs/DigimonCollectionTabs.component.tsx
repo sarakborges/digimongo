@@ -1,4 +1,5 @@
-import { GameTabs, type GameTabOption } from '../GameTabs'
+import { GameTabs } from '../GameTabs'
+import type { GameTabOption } from '../GameTabs'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 

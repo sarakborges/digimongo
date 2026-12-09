@@ -1,7 +1,9 @@
 import type { FC } from 'react'
 
 import type { PlayerProfileStatistics } from '../../../../Types'
-import { getPlayerProfileCategoryMetrics } from '../../../../Helpers/Systems/Profile/getPlayerProfileCategoryMetrics.helper'
+import {
+  getPlayerProfileCategoryMetrics
+} from '../../../../Helpers/Systems/Profile/getPlayerProfileCategoryMetrics.helper'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
@@ -24,13 +26,31 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
 }) => {
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
   const collectionMetrics = [
-    [getTexts('GAME_PLAYER_PROFILE_TOTAL_DIGIMONS_CAUGHT'), statistics.totalDigimonsCaught],
-    [getTexts('GAME_PLAYER_PROFILE_SPECIES_CAUGHT'), statistics.speciesCaught.length],
-    [getTexts('GAME_PLAYER_PROFILE_FIELDS_CAUGHT'), statistics.fieldsCaught.length],
-    [getTexts('GAME_PLAYER_PROFILE_ATTRIBUTES_CAUGHT'), statistics.attributesCaught.length],
+    [
+      getTexts('GAME_PLAYER_PROFILE_TOTAL_DIGIMONS_CAUGHT'),
+      statistics.totalDigimonsCaught
+    ],
+    [
+      getTexts('GAME_PLAYER_PROFILE_SPECIES_CAUGHT'),
+      statistics.speciesCaught.length
+    ],
+    [
+      getTexts('GAME_PLAYER_PROFILE_FIELDS_CAUGHT'),
+      statistics.fieldsCaught.length
+    ],
+    [
+      getTexts('GAME_PLAYER_PROFILE_ATTRIBUTES_CAUGHT'),
+      statistics.attributesCaught.length
+    ],
     ...getPlayerProfileCategoryMetrics(statistics),
-    [getTexts('GAME_PLAYER_PROFILE_DIGITAMAS_HATCHED'), statistics.digitamasHatched],
-    [getTexts('GAME_PLAYER_PROFILE_DIGITAMAS_FOUND'), statistics.digitamasFound]
+    [
+      getTexts('GAME_PLAYER_PROFILE_DIGITAMAS_HATCHED'),
+      statistics.digitamasHatched
+    ],
+    [
+      getTexts('GAME_PLAYER_PROFILE_DIGITAMAS_FOUND'),
+      statistics.digitamasFound
+    ]
   ] as [string, number][]
 
   const metricGroups = [

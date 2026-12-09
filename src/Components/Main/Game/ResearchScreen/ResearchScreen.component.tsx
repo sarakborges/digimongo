@@ -2,7 +2,8 @@ import type { FC } from 'react'
 import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { GameTabs, type GameTabOption } from '../GameTabs'
+import { GameTabs } from '../GameTabs'
+import type { GameTabOption } from '../GameTabs'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { FaXmark } from 'react-icons/fa6'
 

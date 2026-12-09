@@ -19,7 +19,9 @@ export function DigitalEncyclopediaDetail({
       <div className="digimon-details-screen-scroll digital-encyclopedia-screen-detail-content">
         <DigitalEncyclopediaDetailHeader species={species} />
         <DigitalEncyclopediaDetailFacts species={species} />
-        <DigitalEncyclopediaAttackList attacks={getDigimonAttacks(species.attackIds)} />
+        <DigitalEncyclopediaAttackList
+          attacks={getDigimonAttacks(species.attackIds)}
+        />
       </div>
     </div>
   )
