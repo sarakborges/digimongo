@@ -2,6 +2,8 @@ import { Button } from '../../../../DesignSystem/Button'
 import type { DigimonSpecies } from '../../../../Types'
 import { DigimonArtwork } from '../DigimonArtwork'
 
+import './DigitalEncyclopediaEntry.style.css'
+
 type DigitalEncyclopediaEntryProps = {
   species: DigimonSpecies
   index: number
