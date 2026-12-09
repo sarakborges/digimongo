@@ -22,9 +22,7 @@ export const GAME_MENU_TITLE = 'MENU'
 export const GAME_MENU_QUESTS_DESCRIPTION = 'Review your objectives and quests'
 
 // World loading and location errors
-export const GAME_LOADING_TITLE = 'Getting you to the Digital World'
-export const GAME_LOADING_DESCRIPTION =
-  'Finding your location and loading nearby points of interest.'
+export const GAME_LOADING_TITLE = 'Taking you to the Digital World'
 export const GAME_LOADING_CHECKLIST_LABEL = 'World loading progress'
 export const GAME_LOADING_LOCATION_STEP = 'Find your location'
 export const GAME_LOADING_POIS_STEP = 'Load points of interest'

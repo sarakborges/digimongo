@@ -11,13 +11,13 @@ import './QuestsScreen.style.css'
 type QuestsScreenProps = {
   showIntroduction: boolean
   onDismissIntroduction: () => void
-  onBack: () => void
+  onClose: () => void
 }
 
 export const QuestsScreen: FC<QuestsScreenProps> = ({
   showIntroduction,
   onDismissIntroduction,
-  onBack
+  onClose
 }) => (
   <section
     className="quests-screen game-screen-surface"
@@ -31,7 +31,7 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
       className="game-control-button game-back-button"
       aria-label={getTexts('GAME_CLOSE_MENU')}
       title={getTexts('GAME_CLOSE_MENU')}
-      onClick={onBack}
+      onClick={onClose}
     >
       <FaXmark aria-hidden="true" />
     </Button>

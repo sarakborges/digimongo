@@ -59,7 +59,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
       <QuestsScreen
         showIntroduction={showQuestsIntroduction}
         onDismissIntroduction={onDismissQuestsIntroduction}
-        onBack={onBackToMenu}
+        onClose={onCloseMenu}
       />
     )}
     {screen === 'profile' && (

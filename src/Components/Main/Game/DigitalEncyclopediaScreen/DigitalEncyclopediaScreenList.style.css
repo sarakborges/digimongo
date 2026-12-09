@@ -1,5 +1,5 @@
 .digital-encyclopedia-screen-search {
-  padding-bottom: 12px;
+  padding: 18px;
 }
 
 .digital-encyclopedia-screen-search .input-field {
@@ -19,7 +19,7 @@
 .digital-encyclopedia-screen-list {
   flex: 1;
   min-height: 0;
-  margin: 0 -18px;
+  margin: 0;
   padding: 0 18px 24px;
   overflow-y: auto;
   overscroll-behavior: contain;

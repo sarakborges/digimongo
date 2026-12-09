@@ -59,16 +59,25 @@ export function DigitalEncyclopediaScreen({
         )}
       </Button>
 
-      {selectedSpecies ? (
-        <DigitalEncyclopediaDetail species={selectedSpecies} />
-      ) : (
-        <DigitalEncyclopediaList
-          speciesList={speciesList}
-          searchTerm={searchTerm}
-          onSearchChange={handleSearchChange}
-          onSelectSpecies={handleSelectSpecies}
-        />
-      )}
+      <div
+        key={selectedSpecies?.id ?? 'list'}
+        className={
+          selectedSpecies
+            ? 'digital-encyclopedia-screen-panel digital-encyclopedia-screen-panel-detail'
+            : 'digital-encyclopedia-screen-panel digital-encyclopedia-screen-panel-list'
+        }
+      >
+        {selectedSpecies ? (
+          <DigitalEncyclopediaDetail species={selectedSpecies} />
+        ) : (
+          <DigitalEncyclopediaList
+            speciesList={speciesList}
+            searchTerm={searchTerm}
+            onSearchChange={handleSearchChange}
+            onSelectSpecies={handleSelectSpecies}
+          />
+        )}
+      </div>
       {showIntroduction && (
         <FirstVisitIntroductionModal
           title={getTexts('GAME_ENCYCLOPEDIA_INTRODUCTION_TITLE')}

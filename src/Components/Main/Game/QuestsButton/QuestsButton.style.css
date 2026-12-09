@@ -6,3 +6,9 @@
   pointer-events: auto;
   touch-action: manipulation;
 }
+
+.quests-button svg {
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
