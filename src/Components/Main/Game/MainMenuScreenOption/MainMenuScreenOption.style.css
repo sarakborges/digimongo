@@ -1,11 +1,10 @@
 .main-menu-screen-option {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
+  justify-content: flex-start;
   width: 100%;
   min-height: 60px;
-  padding: 0 10px 0 18px;
+  padding: 0 18px;
   border: 0;
   border-radius: 0;
   color: color-mix(in srgb, var(--palette-white) 76%, transparent);
@@ -35,29 +34,6 @@
   outline-offset: -3px;
 }
 
-.main-menu-screen-option-icon {
-  display: grid;
-  flex: 0 0 48px;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  filter: drop-shadow(
-    0 0 10px color-mix(in srgb, var(--palette-blue) 28%, transparent)
-  );
-}
-
-.main-menu-screen-option-icon img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.main-menu-screen-option-icon svg {
-  width: 24px;
-  height: 24px;
-  color: var(--palette-blue);
-}
 
 .main-menu-screen-option-copy {
   display: grid;
