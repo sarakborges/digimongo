@@ -2,6 +2,7 @@ import { Button } from '../../../../DesignSystem/Button'
 import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaDetail } from '../DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
+import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { FaArrowLeft, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -11,11 +12,15 @@ import './DigitalEncyclopediaScreen.style.css'
 
 type DigitalEncyclopediaScreenProps = {
   speciesById: Record<string, DigimonSpecies>
+  showIntroduction: boolean
+  onDismissIntroduction: () => void
   onBack: () => void
 }
 
 export function DigitalEncyclopediaScreen({
   speciesById,
+  showIntroduction,
+  onDismissIntroduction,
   onBack
 }: DigitalEncyclopediaScreenProps) {
   const {
@@ -63,6 +68,13 @@ export function DigitalEncyclopediaScreen({
           searchTerm={searchTerm}
           onSearchChange={handleSearchChange}
           onSelectSpecies={handleSelectSpecies}
+        />
+      )}
+      {showIntroduction && (
+        <FirstVisitIntroductionModal
+          title={getTexts('GAME_ENCYCLOPEDIA_INTRODUCTION_TITLE')}
+          description={getTexts('GAME_ENCYCLOPEDIA_INTRODUCTION_DESCRIPTION')}
+          onContinue={onDismissIntroduction}
         />
       )}
     </section>
