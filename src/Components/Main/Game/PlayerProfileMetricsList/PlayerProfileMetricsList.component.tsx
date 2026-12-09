@@ -23,7 +23,7 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
   statistics
 }) => {
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
-  const metricGroups = getPlayerProfileMetricGroups({
+  const { metricGroups, categoryGroups } = getPlayerProfileMetricGroups({
     digitalEnergy,
     codeFragments,
     discoveredPatternsCount,
@@ -36,7 +36,24 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
       {metricGroups.map((group) => (
         <section key={group.title} aria-label={group.title}>
           <h3>{group.title}</h3>
-          <dl>
+          <dl className="player-profile-metrics-list-summary">
+            {group.metrics.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{numberFormatter.format(value)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+      {categoryGroups.map((group) => (
+        <section
+          className="player-profile-metrics-list-category"
+          key={group.title}
+          aria-label={group.title}
+        >
+          <h3>{group.title}</h3>
+          <dl className="player-profile-metrics-list-category-grid">
             {group.metrics.map(([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>

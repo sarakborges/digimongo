@@ -16,8 +16,9 @@ export const GAME_MENU_DIGIMONS_DESCRIPTION = 'View your captured Digimons'
 export const GAME_MENU_ENCYCLOPEDIA_TITLE = 'DIGITAL ENCYCLOPEDIA'
 export const GAME_MENU_ENCYCLOPEDIA_DESCRIPTION = 'Browse all Digimon species'
 
-export const GAME_PLAYER_PROFILE_FIELD_METRIC_LABEL = 'FIELD · {{NAME}}'
-export const GAME_PLAYER_PROFILE_ATTRIBUTE_METRIC_LABEL = 'ATTRIBUTE · {{NAME}}'
+export const GAME_PLAYER_PROFILE_FIELDS_METRICS_TITLE = 'FIELDS'
+export const GAME_PLAYER_PROFILE_ATTRIBUTES_METRICS_TITLE = 'ATTRIBUTES'
+export const GAME_PLAYER_PROFILE_NO_ATTRIBUTE_METRIC_LABEL = 'NO ATTRIBUTE'
 export const GAME_MENU_TITLE = 'MENU'
 export const GAME_MENU_QUESTS_DESCRIPTION = 'Review your objectives and quests'
 
@@ -25,7 +26,7 @@ export const GAME_MENU_QUESTS_DESCRIPTION = 'Review your objectives and quests'
 export const GAME_LOADING_TITLE = 'Taking you to the Digital World'
 export const GAME_LOADING_CHECKLIST_LABEL = 'World loading progress'
 export const GAME_LOADING_LOCATION_STEP = 'Find your location'
-export const GAME_LOADING_POIS_STEP = 'Load points of interest'
+export const GAME_LOADING_POIS_STEP = 'Load access points'
 export const GAME_LOCATION_UNAVAILABLE_TITLE = 'Location unavailable'
 export const GAME_LOCATION_TRY_AGAIN = 'Try again'
 export const GAME_LOCATION_UNSUPPORTED_ERROR =
@@ -61,7 +62,7 @@ export const GAME_CAPTURE_NO_ERRORS_BONUS_LABEL = 'NO ERRORS BONUS'
 
 // Point of interest details
 export const GAME_POI_SCREEN_LABEL = '{{NAME}} details'
-export const GAME_POI_CATEGORY_LABEL = 'POINT OF INTEREST'
+export const GAME_POI_CATEGORY_LABEL = 'ACCESS POINT'
 export const GAME_DUNGEON_SCREEN_LABEL = '{{NAME}} dungeon details'
 export const GAME_DUNGEON_CATEGORY_LABEL = 'DUNGEON'
 export const GAME_POI_STATUS_AVAILABLE = 'AVAILABLE'
@@ -193,9 +194,9 @@ export const GAME_PLAYER_PROFILE_DIGITAMAS_HATCHED = 'DIGITAMAS HATCHED'
 export const GAME_PLAYER_PROFILE_DIGITAMAS_FOUND = 'DIGITAMAS FOUND'
 
 export const GAME_INTRODUCTION_CONTINUE = 'CONTINUE'
-export const GAME_POI_INTRODUCTION_TITLE = 'POINTS OF INTEREST'
+export const GAME_POI_INTRODUCTION_TITLE = 'ACCESS POINTS'
 export const GAME_POI_INTRODUCTION_DESCRIPTION =
-  'Points of interest are places in the Digital World where you can collect rewards and discover activities.'
+  'Access Points are places in the Digital World where you can collect rewards and discover activities.'
 export const GAME_DUNGEON_INTRODUCTION_TITLE = 'DUNGEONS'
 export const GAME_DUNGEON_INTRODUCTION_DESCRIPTION =
   'Dungeons are special locations with challenges and opportunities to explore. More features will be available later.'

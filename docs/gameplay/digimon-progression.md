@@ -274,7 +274,7 @@ Perfis antigos são migrados durante a leitura, usando saldo inicial zero quando
 
 ## Estatísticas de coleção no perfil
 
-As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não são derivadas da quantidade atual de itens na coleção, pois a decomposição de um Digimon não apaga o histórico de captura.
+As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não são derivadas da quantidade atual de itens na coleção, pois a decomposição de um Digimon não apaga o histórico de captura. O perfil apresenta os contadores de cada Field e Attribute em grades separadas, com um contador por categoria.
 
 - `totalDigimonsCaught`: total de capturas bem-sucedidas.
 - `speciesCaught`, `fieldsCaught` e `attributesCaught`: conjuntos sem duplicatas usados para contar espécies, Fields e Attributes distintos.
@@ -282,7 +282,7 @@ As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não 
 - `attributeCaptureCounts`: total histórico de capturas para cada Attribute efetivamente atribuído; `None` não é contabilizado.
 - `digitamasFound` e `digitamasHatched`: totais atualizados nos eventos de descoberta e incubação.
 
-Cada captura incrementa o total e os contadores de cada Field e Attribute da espécie. Decompor um Digimon não reduz essas estatísticas. Perfis anteriores à inclusão dos contadores por categoria são migrados usando uma ocorrência mínima para cada Field e Attribute já descoberto, pois a estrutura anterior armazenava somente presença, não frequência.
+Cada captura incrementa o total e os contadores de cada Field e Attribute da espécie. `None` também é um Attribute: capturas sem atributo incrementam o contador `NO ATTRIBUTE` e esse valor aparece na grade de Attributes. Decompor um Digimon não reduz essas estatísticas. Perfis antigos são migrados com uma ocorrência mínima para cada categoria descoberta; quando a lista de espécies capturadas identifica uma espécie com `attribute: None`, a migração também cria uma ocorrência mínima de `None`. Frequências históricas exatas não podem ser reconstruídas porque a estrutura anterior armazenava somente presença, não contagem.
 
 O saldo atual de Code Fragments também fica visível no perfil do jogador, separado das estatísticas acumuladas de captura.
 

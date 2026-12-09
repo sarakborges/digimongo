@@ -3,6 +3,7 @@ import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileSt
 import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 import { isPlayerProfile } from './isPlayerProfile.helper'
 
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
 
 export function readPlayerProfile(): PlayerProfile | null {
@@ -32,14 +33,33 @@ export function readPlayerProfile(): PlayerProfile | null {
       Object.fromEntries(
         (storedStatistics?.fieldsCaught ?? []).map((field) => [field, 1])
       )
-    const attributeCaptureCounts =
-      storedStatistics?.attributeCaptureCounts ??
-      Object.fromEntries(
-        (storedStatistics?.attributesCaught ?? []).map((attribute) => [
-          attribute,
-          1
-        ])
+    const attributeCaptureCounts = {
+      ...(storedStatistics?.attributeCaptureCounts ??
+        Object.fromEntries(
+          (storedStatistics?.attributesCaught ?? []).map((attribute) => [
+            attribute,
+            1
+          ])
+        ))
+    }
+    const capturedSpeciesWithoutAttribute = (
+      storedStatistics?.speciesCaught ?? []
+    ).some((speciesId) => DIGIMON_SPECIES[speciesId]?.attribute === 'None')
+    const attributesCaught = capturedSpeciesWithoutAttribute
+      ? [
+          ...new Set([
+            ...(storedStatistics?.attributesCaught ?? []),
+            'None'
+          ])
+        ]
+      : (storedStatistics?.attributesCaught ?? [])
+
+    if (capturedSpeciesWithoutAttribute) {
+      attributeCaptureCounts.None = Math.max(
+        1,
+        attributeCaptureCounts.None ?? 0
       )
+    }
 
     return {
       name: parsedProfile.name.trim(),
@@ -51,6 +71,7 @@ export function readPlayerProfile(): PlayerProfile | null {
       statistics: {
         ...defaultStatistics,
         ...(storedStatistics ?? {}),
+        attributesCaught,
         fieldCaptureCounts,
         attributeCaptureCounts
       },

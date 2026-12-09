@@ -23,7 +23,7 @@
   margin: 0;
 }
 
-.player-profile-metrics-list dl > div {
+.player-profile-metrics-list-summary > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -49,4 +49,37 @@
   font-weight: 850;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.player-profile-metrics-list-category {
+  gap: 8px;
+}
+
+.player-profile-metrics-list dl.player-profile-metrics-list-category-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.player-profile-metrics-list-category-grid > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 16%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--palette-navy) 48%, transparent);
+}
+
+.player-profile-metrics-list-category-grid dt {
+  font-size: 10px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.player-profile-metrics-list-category-grid dd {
+  color: var(--palette-cyan);
+  font-size: 14px;
 }

@@ -1,10 +1,18 @@
 import type { PlayerProfileStatistics } from '../../../Types'
 import { getTexts } from '../../Language'
-import { getPlayerProfileCategoryMetrics } from './getPlayerProfileCategoryMetrics.helper'
+import {
+  getPlayerProfileCategoryMetrics,
+  type PlayerProfileCategoryMetricGroup
+} from './getPlayerProfileCategoryMetrics.helper'
 
 export type PlayerProfileMetricGroup = {
   title: string
   metrics: [string, number][]
+}
+
+export type PlayerProfileMetricGroups = {
+  metricGroups: PlayerProfileMetricGroup[]
+  categoryGroups: PlayerProfileCategoryMetricGroup[]
 }
 
 type GetPlayerProfileMetricGroupsArgs = {
@@ -21,7 +29,7 @@ export function getPlayerProfileMetricGroups({
   discoveredPatternsCount,
   experience,
   statistics
-}: GetPlayerProfileMetricGroupsArgs): PlayerProfileMetricGroup[] {
+}: GetPlayerProfileMetricGroupsArgs): PlayerProfileMetricGroups {
   const collectionMetrics: [string, number][] = [
     [
       getTexts('GAME_PLAYER_PROFILE_TOTAL_DIGIMONS_CAUGHT'),
@@ -32,46 +40,40 @@ export function getPlayerProfileMetricGroups({
       statistics.speciesCaught.length
     ],
     [
-      getTexts('GAME_PLAYER_PROFILE_FIELDS_CAUGHT'),
-      statistics.fieldsCaught.length
-    ],
-    [
-      getTexts('GAME_PLAYER_PROFILE_ATTRIBUTES_CAUGHT'),
-      statistics.attributesCaught.length
-    ],
-    ...getPlayerProfileCategoryMetrics(statistics),
-    [
       getTexts('GAME_PLAYER_PROFILE_DIGITAMAS_HATCHED'),
       statistics.digitamasHatched
     ],
     [getTexts('GAME_PLAYER_PROFILE_DIGITAMAS_FOUND'), statistics.digitamasFound]
   ]
 
-  return [
-    {
-      title: getTexts('GAME_PLAYER_PROFILE_METRICS_RESOURCES'),
-      metrics: [
-        [getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL'), digitalEnergy],
-        [getTexts('GAME_CAPTURE_CODE_FRAGMENTS_LABEL'), codeFragments],
-        [getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_VALUE_LABEL'), experience]
-      ]
-    },
-    {
-      title: getTexts('GAME_PLAYER_PROFILE_METRICS_RESEARCH'),
-      metrics: [
-        [
-          getTexts('GAME_PLAYER_PROFILE_DISCOVERED_PATTERNS'),
-          discoveredPatternsCount
-        ],
-        [
-          getTexts('GAME_PLAYER_PROFILE_DIGIMONS_COMPOSED'),
-          statistics.digimonsComposed
+  return {
+    metricGroups: [
+      {
+        title: getTexts('GAME_PLAYER_PROFILE_METRICS_RESOURCES'),
+        metrics: [
+          [getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL'), digitalEnergy],
+          [getTexts('GAME_CAPTURE_CODE_FRAGMENTS_LABEL'), codeFragments],
+          [getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_VALUE_LABEL'), experience]
         ]
-      ]
-    },
-    {
-      title: getTexts('GAME_PLAYER_PROFILE_METRICS_COLLECTION'),
-      metrics: collectionMetrics
-    }
-  ]
+      },
+      {
+        title: getTexts('GAME_PLAYER_PROFILE_METRICS_RESEARCH'),
+        metrics: [
+          [
+            getTexts('GAME_PLAYER_PROFILE_DISCOVERED_PATTERNS'),
+            discoveredPatternsCount
+          ],
+          [
+            getTexts('GAME_PLAYER_PROFILE_DIGIMONS_COMPOSED'),
+            statistics.digimonsComposed
+          ]
+        ]
+      },
+      {
+        title: getTexts('GAME_PLAYER_PROFILE_METRICS_COLLECTION'),
+        metrics: collectionMetrics
+      }
+    ],
+    categoryGroups: getPlayerProfileCategoryMetrics(statistics)
+  }
 }

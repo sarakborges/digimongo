@@ -201,7 +201,7 @@ A leitura inválida não deve levar o jogo diretamente ao carregamento da locali
 
 ## 7. Tela de entrada no Mundo Digital
 
-A tela **TAKING YOU TO THE DIGITAL WORLD** é a etapa imediatamente posterior à existência de um perfil válido. Ela apresenta um checklist com o carregamento da localização do jogador e dos pontos de interesse (POIs) do mapa.
+A tela **TAKING YOU TO THE DIGITAL WORLD** é a etapa imediatamente posterior à existência de um perfil válido. Ela apresenta um checklist com o carregamento da localização do jogador e dos Access Points (Access Points) do mapa.
 
 ### Quando deve aparecer
 
@@ -211,12 +211,12 @@ A tela **TAKING YOU TO THE DIGITAL WORLD** é a etapa imediatamente posterior à
 ### Comportamento
 
 - Exibir indicadores giratórios nos itens do checklist enquanto cada etapa estiver em andamento. Os indicadores devem continuar girando independentemente da preferência de movimento reduzido do sistema.
-- Apresentar dois itens simples no checklist, sem cards ou contornos: **FIND YOUR LOCATION** e **LOAD POINTS OF INTEREST**.
+- Apresentar dois itens simples no checklist, sem cards ou contornos: **FIND YOUR LOCATION** e **LOAD ACCESS POINTS**.
 - Não exibir subtítulo ou descrição abaixo do título durante o carregamento. Em caso de erro, apresentar somente a mensagem de falha e a ação para tentar novamente.
 - Marcar a localização como concluída somente depois que o navegador retornar coordenadas válidas.
-- Marcar os pontos de interesse como concluídos somente depois que a fonte GeoJSON `pokestops` terminar de carregar.
+- Marcar os Access Points como concluídos somente depois que a fonte GeoJSON `pokestops` terminar de carregar.
 - Manter a tela visível até que as duas etapas estejam concluídas e o mapa esteja inicializado.
-- Se a localização falhar, mostrar a mensagem de erro e permitir uma nova tentativa. O item da localização deve indicar falha e os POIs permanecem pendentes até que exista uma posição válida.
+- Se a localização falhar, mostrar a mensagem de erro e permitir uma nova tentativa. O item da localização deve indicar falha e os Access Points permanecem pendentes até que exista uma posição válida.
 - Não exibir esta tela antes de existir um perfil válido.
 
 ## 8. Estados e transições
@@ -227,7 +227,7 @@ A tela **TAKING YOU TO THE DIGITAL WORLD** é a etapa imediatamente posterior à
 | `WELCOME`         | Perfil ausente ou inválido        | **CREATE NEW ACCOUNT** leva a `DIALOG`.                      |
 | `DIALOG`          | Jogador iniciou criação de perfil | **CONTINUE** abre `NAME_MODAL`.                              |
 | `NAME_MODAL`      | Modal aberto                      | Nome válido confirmado leva a `PREPARING_WORLD` após salvar. |
-| `PREPARING_WORLD` | Perfil válido já existe           | Carregar a localização e os pontos de interesse do mapa.     |
+| `PREPARING_WORLD` | Perfil válido já existe           | Carregar a localização e os Access Points do mapa.     |
 
 A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorrer uma transição prematura para `PREPARING_WORLD`.
 
@@ -243,9 +243,9 @@ A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorr
 - [ ] Não é possível salvar um nome vazio ou composto somente por espaços.
 - [ ] O nome é salvo em `localStorage` na chave `digimongo_profile`, como propriedade `name` de um objeto JSON.
 - [ ] **TAKING YOU TO THE DIGITAL WORLD** só aparece depois de existir um perfil válido.
-- [ ] A tela apresenta um checklist para localização e pontos de interesse.
+- [ ] A tela apresenta um checklist para localização e Access Points.
 - [ ] A localização só é marcada como concluída depois do retorno de coordenadas válidas.
-- [ ] Os pontos de interesse só são marcados como concluídos depois que a fonte GeoJSON for carregada.
+- [ ] Os Access Points só são marcados como concluídos depois que a fonte GeoJSON for carregada.
 - [ ] A tela desaparece somente após as duas etapas e a inicialização do mapa serem concluídas.
 - [ ] Em aberturas futuras, um perfil válido pula as telas de onboarding e segue para **TAKING YOU TO THE DIGITAL WORLD**.
 - [ ] Um valor ausente ou inválido no armazenamento não é tratado como perfil válido.
@@ -263,7 +263,7 @@ A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorr
 
 O perfil mantém `seenPages`, uma lista de identificadores de páginas já visitadas. Na primeira visita a uma página com introdução, o jogo exibe o modal explicativo. Ao selecionar **CONTINUE**, o identificador é adicionado à lista. Visitas posteriores não exibem novamente o modal.
 
-- POI: explica provisoriamente que pontos de interesse são locais do Mundo Digital onde o jogador pode coletar recompensas e descobrir atividades.
+- Access Point: explica provisoriamente que Access Points são locais do Mundo Digital onde o jogador pode coletar recompensas e descobrir atividades.
 - Dungeon: explica provisoriamente que dungeons são locais especiais com desafios e oportunidades de exploração; funcionalidades adicionais serão implementadas posteriormente.
 - Cada modal apresenta título, descrição e a ação **CONTINUE**. Não utiliza ícones.
 - Os identificadores atuais são `poi`, `dungeon`, `research` e `quests`.
