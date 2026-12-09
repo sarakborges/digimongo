@@ -3,9 +3,11 @@ import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
+import { ResearchScreenMetrics } from '../ResearchScreenMetrics/ResearchScreenMetrics.component'
+import { ResearchScreenTabs } from '../ResearchScreenTabs/ResearchScreenTabs.component'
 import { FaXmark } from 'react-icons/fa6'
 
-import { getTextLocale, getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '../../../../Helpers/Language'
 
 import '../PlayerProfileTabs/PlayerProfileTabs.style.css'
 import './ResearchScreen.style.css'
@@ -28,7 +30,6 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
   onBack
 }) => {
   const [activeTab, setActiveTab] = useState<ResearchTab>('compose')
-  const numberFormatter = new Intl.NumberFormat(getTextLocale())
 
   return (
     <section
@@ -37,53 +38,12 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
     >
       <header>
         <h1>{getTexts('GAME_RESEARCH_TITLE')}</h1>
-        <nav
-          className="player-profile-tabs research-screen-tabs"
-          role="tablist"
-          aria-label={getTexts('GAME_RESEARCH_TABS_LABEL')}
-        >
-          <Button
-            type="button"
-            role="tab"
-            className={
-              activeTab === 'compose'
-                ? 'player-profile-tab player-profile-tab-active'
-                : 'player-profile-tab'
-            }
-            aria-selected={activeTab === 'compose'}
-            onClick={() => setActiveTab('compose')}
-          >
-            {getTexts('GAME_RESEARCH_COMPOSE')}
-          </Button>
-          <span className="player-profile-tabs-separator" aria-hidden="true" />
-          <Button
-            type="button"
-            role="tab"
-            className={
-              activeTab === 'patterns'
-                ? 'player-profile-tab player-profile-tab-active'
-                : 'player-profile-tab'
-            }
-            aria-selected={activeTab === 'patterns'}
-            onClick={() => setActiveTab('patterns')}
-          >
-            {getTexts('GAME_RESEARCH_PATTERNS')}
-          </Button>
-        </nav>
+        <ResearchScreenTabs activeTab={activeTab} onChange={setActiveTab} />
       </header>
-      <dl
-        className="research-screen-metrics"
-        aria-label={getTexts('GAME_PLAYER_PROFILE_METRICS_RESEARCH')}
-      >
-        <div>
-          <dt>{getTexts('GAME_PLAYER_PROFILE_DISCOVERED_PATTERNS')}</dt>
-          <dd>{numberFormatter.format(discoveredPatternsCount)}</dd>
-        </div>
-        <div>
-          <dt>{getTexts('GAME_PLAYER_PROFILE_DIGIMONS_COMPOSED')}</dt>
-          <dd>{numberFormatter.format(digimonsComposed)}</dd>
-        </div>
-      </dl>
+      <ResearchScreenMetrics
+        discoveredPatternsCount={discoveredPatternsCount}
+        digimonsComposed={digimonsComposed}
+      />
       <div
         className="research-screen-content game-screen-tab-panel"
         role="tabpanel"
