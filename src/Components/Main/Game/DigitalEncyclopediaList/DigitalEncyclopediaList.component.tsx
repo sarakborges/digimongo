@@ -5,6 +5,8 @@ import { FaBookOpen } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
+import './DigitalEncyclopediaList.style.css'
+
 type DigitalEncyclopediaListProps = {
   speciesList: DigimonSpecies[]
   speciesCount: number
