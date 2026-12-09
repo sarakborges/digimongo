@@ -3,7 +3,8 @@ import type {
   PlayerProfileStatistics
 } from '../../../../Types'
 
-export type MenuScreen = 'menu' | 'profile' | 'encyclopedia' | 'research' | 'quests'
+export type MenuScreen =
+  'menu' | 'profile' | 'encyclopedia' | 'research' | 'quests'
 
 export type GameMenuLayerProps = {
   screen: MenuScreen | null
