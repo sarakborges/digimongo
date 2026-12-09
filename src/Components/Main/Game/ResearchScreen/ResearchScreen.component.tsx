@@ -5,7 +5,7 @@ import { Button } from '../../../../DesignSystem/Button'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { FaXmark } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
 import '../PlayerProfileTabs/PlayerProfileTabs.style.css'
 import './ResearchScreen.style.css'
@@ -13,17 +13,22 @@ import './ResearchScreen.style.css'
 type ResearchTab = 'compose' | 'patterns'
 
 type ResearchScreenProps = {
+  discoveredPatternsCount: number
+  digimonsComposed: number
   showIntroduction: boolean
   onDismissIntroduction: () => void
   onBack: () => void
 }
 
 export const ResearchScreen: FC<ResearchScreenProps> = ({
+  discoveredPatternsCount,
+  digimonsComposed,
   showIntroduction,
   onDismissIntroduction,
   onBack
 }) => {
   const [activeTab, setActiveTab] = useState<ResearchTab>('compose')
+  const numberFormatter = new Intl.NumberFormat(getTextLocale())
 
   return (
     <section
@@ -66,6 +71,19 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
           </Button>
         </nav>
       </header>
+      <dl
+        className="research-screen-metrics"
+        aria-label={getTexts('GAME_PLAYER_PROFILE_METRICS_RESEARCH')}
+      >
+        <div>
+          <dt>{getTexts('GAME_PLAYER_PROFILE_DISCOVERED_PATTERNS')}</dt>
+          <dd>{numberFormatter.format(discoveredPatternsCount)}</dd>
+        </div>
+        <div>
+          <dt>{getTexts('GAME_PLAYER_PROFILE_DIGIMONS_COMPOSED')}</dt>
+          <dd>{numberFormatter.format(digimonsComposed)}</dd>
+        </div>
+      </dl>
       <div
         className="research-screen-content game-screen-tab-panel"
         role="tabpanel"
