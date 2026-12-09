@@ -1,5 +1,7 @@
 import type { PlayerProfileStatistics } from '../../../Types'
+
 import { getTexts } from '../../Language'
+
 import {
   getPlayerProfileCategoryMetrics,
   type PlayerProfileCategoryMetricGroup
@@ -43,7 +45,10 @@ export function getPlayerProfileMetricGroups({
       getTexts('GAME_PLAYER_PROFILE_DIGITAMAS_HATCHED'),
       statistics.digitamasHatched
     ],
-    [getTexts('GAME_PLAYER_PROFILE_DIGITAMAS_FOUND'), statistics.digitamasFound]
+    [
+      getTexts('GAME_PLAYER_PROFILE_DIGITAMAS_FOUND'),
+      statistics.digitamasFound
+    ]
   ]
 
   return {
@@ -51,9 +56,15 @@ export function getPlayerProfileMetricGroups({
       {
         title: getTexts('GAME_PLAYER_PROFILE_METRICS_RESOURCES'),
         metrics: [
-          [getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL'), digitalEnergy],
+          [
+            getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL'),
+            digitalEnergy
+          ],
           [getTexts('GAME_CAPTURE_CODE_FRAGMENTS_LABEL'), codeFragments],
-          [getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_VALUE_LABEL'), experience]
+          [
+            getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_VALUE_LABEL'),
+            experience
+          ]
         ]
       },
       {

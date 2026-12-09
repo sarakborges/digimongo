@@ -23,7 +23,7 @@ The report is written to:
 
 ## Matching evidence
 
-Geosearch is a candidate-discovery mechanism, not proof that an image depicts a Access Point. The evaluator combines independent evidence:
+Geosearch is a candidate-discovery mechanism, not proof that an image depicts an Access Point. The evaluator combines independent evidence:
 
 - Access Point names and OSM aliases: \`official_name\`, \`alt_name\`, \`short_name\`, \`old_name\`, \`loc_name\`, \`brand\`, \`operator\`, \`network\`, and localized name tags.
 - Commons metadata: file title, image description, object name, and Commons categories.
@@ -44,13 +44,13 @@ A \`likely-match\` is still a review candidate. The pilot never assigns a photo 
 A deterministic stratified sample of 80 Access Points without existing images was checked against the complete Porto Alegre snapshot (5,728 Access Points, generated 2026-12-05), with a 100-meter search radius.
 
 | Result                                        | Access Points |
-| --------------------------------------------- | ---: |
-| At least one nearby geotagged image candidate |   43 |
-| No nearby candidates                          |   37 |
-| Access Points with a likely match                      |    2 |
-| Access Points requiring manual review                  |    7 |
-| Explicit address mismatches                   |    0 |
-| Request errors                                |    0 |
+| --------------------------------------------- | ------------: |
+| At least one nearby geotagged image candidate | 43            |
+| No nearby candidates                          | 37            |
+| Access Points with a likely match             | 2             |
+| Access Points requiring manual review         | 7             |
+| Explicit address mismatches                   | 0             |
+| Request errors                                | 0             |
 
 The two likely matches were:
 

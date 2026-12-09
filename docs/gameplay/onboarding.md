@@ -201,7 +201,7 @@ A leitura inválida não deve levar o jogo diretamente ao carregamento da locali
 
 ## 7. Tela de entrada no Mundo Digital
 
-A tela **TAKING YOU TO THE DIGITAL WORLD** é a etapa imediatamente posterior à existência de um perfil válido. Ela apresenta um checklist com o carregamento da localização do jogador e dos Access Points (Access Points) do mapa.
+A tela **TAKING YOU TO THE DIGITAL WORLD** é a etapa imediatamente posterior à existência de um perfil válido. Ela apresenta um checklist com o carregamento da localização do jogador e dos Access Points do mapa.
 
 ### Quando deve aparecer
 
@@ -227,7 +227,7 @@ A tela **TAKING YOU TO THE DIGITAL WORLD** é a etapa imediatamente posterior à
 | `WELCOME`         | Perfil ausente ou inválido        | **CREATE NEW ACCOUNT** leva a `DIALOG`.                      |
 | `DIALOG`          | Jogador iniciou criação de perfil | **CONTINUE** abre `NAME_MODAL`.                              |
 | `NAME_MODAL`      | Modal aberto                      | Nome válido confirmado leva a `PREPARING_WORLD` após salvar. |
-| `PREPARING_WORLD` | Perfil válido já existe           | Carregar a localização e os Access Points do mapa.     |
+| `PREPARING_WORLD` | Perfil válido já existe           | Carregar a localização e os Access Points do mapa.           |
 
 A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorrer uma transição prematura para `PREPARING_WORLD`.
 

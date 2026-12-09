@@ -60,7 +60,7 @@ export const GAME_CAPTURE_REWARD_EXPERIENCE = '+{{COUNT}} XP'
 export const GAME_CAPTURE_NO_ERRORS_BONUS = 'NO ERRORS +{{COUNT}} XP'
 export const GAME_CAPTURE_NO_ERRORS_BONUS_LABEL = 'NO ERRORS BONUS'
 
-// Point of interest details
+// Access Point details
 export const GAME_POI_SCREEN_LABEL = '{{NAME}} details'
 export const GAME_POI_CATEGORY_LABEL = 'ACCESS POINT'
 export const GAME_DUNGEON_SCREEN_LABEL = '{{NAME}} dungeon details'

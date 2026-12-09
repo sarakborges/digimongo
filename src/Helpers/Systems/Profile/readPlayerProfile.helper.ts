@@ -1,10 +1,11 @@
-import type { PlayerProfile } from '../../../Types'
-import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
-import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
-import { isPlayerProfile } from './isPlayerProfile.helper'
+import type { DigimonAttribute, PlayerProfile } from '../../../Types'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
+
+import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
+import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
+import { isPlayerProfile } from './isPlayerProfile.helper'
 
 export function readPlayerProfile(): PlayerProfile | null {
   if (typeof window === 'undefined') {
@@ -45,14 +46,17 @@ export function readPlayerProfile(): PlayerProfile | null {
     const capturedSpeciesWithoutAttribute = (
       storedStatistics?.speciesCaught ?? []
     ).some((speciesId) => DIGIMON_SPECIES[speciesId]?.attribute === 'None')
-    const attributesCaught = capturedSpeciesWithoutAttribute
-      ? [
-          ...new Set([
-            ...(storedStatistics?.attributesCaught ?? []),
-            'None'
-          ])
-        ]
-      : (storedStatistics?.attributesCaught ?? [])
+    const storedAttributesCaught: DigimonAttribute[] =
+      storedStatistics?.attributesCaught ?? []
+    const attributesCaught: DigimonAttribute[] =
+      capturedSpeciesWithoutAttribute
+        ? [
+            ...new Set<DigimonAttribute>([
+              ...storedAttributesCaught,
+              'None'
+            ])
+          ]
+        : storedAttributesCaught
 
     if (capturedSpeciesWithoutAttribute) {
       attributeCaptureCounts.None = Math.max(
