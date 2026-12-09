@@ -1,18 +1,24 @@
 .digital-encyclopedia-screen-detail-header {
+  display: flex;
   flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
-.digital-encyclopedia-screen-detail-attribute {
-  margin: 8px 0 0;
-  color: color-mix(in srgb, var(--palette-white) 86%, transparent);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.digital-encyclopedia-screen-detail-header .digimon-details-screen-hero {
+  width: 100%;
 }
 
 .digital-encyclopedia-screen-detail-meta {
-  margin: 5px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  width: 100%;
+  margin: 0;
   color: color-mix(in srgb, var(--palette-white) 62%, transparent);
-  font-size: 11px;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
 }
