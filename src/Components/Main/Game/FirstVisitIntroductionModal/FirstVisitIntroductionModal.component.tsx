@@ -1,6 +1,7 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { Modal } from '../../../../DesignSystem/Modal'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -15,19 +16,17 @@ type FirstVisitIntroductionModalProps = {
 export const FirstVisitIntroductionModal: FC<
   FirstVisitIntroductionModalProps
 > = ({ title, description, onContinue }) => (
-  <div
+  <Modal
+    label={title}
+    descriptionId="first-visit-introduction-description"
     className="first-visit-introduction-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="first-visit-introduction-title"
-    aria-describedby="first-visit-introduction-description"
   >
     <div className="first-visit-introduction-modal-content">
-      <h2 id="first-visit-introduction-title">{title}</h2>
+      <h2>{title}</h2>
       <p id="first-visit-introduction-description">{description}</p>
       <Button autoFocus type="button" onClick={onContinue}>
         {getTexts('GAME_INTRODUCTION_CONTINUE')}
       </Button>
     </div>
-  </div>
+  </Modal>
 )

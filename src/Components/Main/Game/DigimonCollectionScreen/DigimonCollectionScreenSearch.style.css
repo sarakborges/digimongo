@@ -76,3 +76,8 @@
 .digimon-collection-screen-search:focus-within > svg {
   color: var(--palette-blue);
 }
+
+.digimon-collection-screen-search .input-field-label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}

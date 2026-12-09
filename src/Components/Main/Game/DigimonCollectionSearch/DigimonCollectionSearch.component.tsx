@@ -21,7 +21,6 @@ export function DigimonCollectionSearch({
       <Input
         id="digimon-collection-search"
         label={getTexts('GAME_COLLECTION_SEARCH_LABEL')}
-        hideLabel
         type="search"
         className="digimon-collection-screen-search-input"
         value={value}

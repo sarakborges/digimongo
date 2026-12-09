@@ -5,65 +5,37 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 20px;
-  background: color-mix(in srgb, var(--palette-navy) 76%, transparent);
+  padding: 24px;
+  background: color-mix(in srgb, var(--palette-navy) 92%, transparent);
   backdrop-filter: blur(8px);
   animation: modal-overlay-enter 180ms ease-out both;
 }
 
 .modal-dialog {
   position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
   isolation: isolate;
   overflow: hidden;
-  width: 320px;
-  padding: 26px;
-  border: 0;
-  border-radius: 18px;
+  width: min(100%, 290px);
+  padding: 28px 22px;
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+  border-radius: 14px;
   color: var(--palette-white);
-  background:
-    radial-gradient(
-      ellipse at 88% 48%,
-      color-mix(in srgb, var(--palette-cyan) 20%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
-      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
-      var(--palette-navy)
-    );
-  box-shadow:
-    0 24px 70px color-mix(in srgb, var(--palette-navy) 45%, transparent),
-    inset 0 1px color-mix(in srgb, var(--palette-white) 8%, transparent);
-  animation: modal-dialog-enter 220ms ease-out both;
+  background: color-mix(in srgb, var(--palette-navy) 96%, transparent);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--palette-cyan) 12%, transparent);
+  animation: modal-dialog-enter 240ms ease-out both;
+}
+
+.modal-dialog h1,
+.modal-dialog h2 {
+  color: var(--palette-cyan);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .modal {
-    animation: modal-enter-reduced 300ms ease-out both;
-  }
-
+  .modal,
   .modal-dialog {
-    animation: modal-enter-reduced 350ms ease-out both;
+    animation-duration: 160ms;
   }
-}
-
-.modal-dialog::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--palette-cyan) 8%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 28px 28px;
-  content: '';
-  opacity: 0.3;
-  pointer-events: none;
 }
