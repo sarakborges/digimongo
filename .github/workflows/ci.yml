@@ -28,15 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Inspect helper formatting
-        run: |
-          npx prettier src/Helpers/Spawns/getActiveEncounters.helper.ts
-          npx prettier src/Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper.ts
-
-      - name: Compare helper formatting
-        run: |
-          diff -u src/Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper.ts <(npx prettier src/Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper.ts) || true
-
       - name: Check formatting
         run: npm run format:check
 

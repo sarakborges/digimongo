@@ -1,5 +1,4 @@
 import type { PlayerProfileStatistics } from '../../../Types'
-
 import { getTexts } from '../../Language'
 import { getPlayerProfileCategoryMetrics } from './getPlayerProfileCategoryMetrics.helper'
 
