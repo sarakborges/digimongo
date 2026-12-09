@@ -45,12 +45,12 @@ A deterministic stratified sample of 80 Access Points without existing images wa
 
 | Result                                        | Access Points |
 | --------------------------------------------- | ------------: |
-| At least one nearby geotagged image candidate | 43            |
-| No nearby candidates                          | 37            |
-| Access Points with a likely match             | 2             |
-| Access Points requiring manual review         | 7             |
-| Explicit address mismatches                   | 0             |
-| Request errors                                | 0             |
+| At least one nearby geotagged image candidate |            43 |
+| No nearby candidates                          |            37 |
+| Access Points with a likely match             |             2 |
+| Access Points requiring manual review         |             7 |
+| Explicit address mismatches                   |             0 |
+| Request errors                                |             0 |
 
 The two likely matches were:
 

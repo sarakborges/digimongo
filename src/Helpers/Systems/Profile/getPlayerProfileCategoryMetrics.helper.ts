@@ -1,5 +1,4 @@
 import type { PlayerProfileStatistics } from '../../../Types'
-
 import { getTexts } from '../../Language'
 
 export type PlayerProfileCategoryMetricGroup = {
@@ -17,12 +16,13 @@ export function getPlayerProfileCategoryMetrics(
     .filter((entry): entry is [string, number] => typeof entry[1] === 'number')
     .sort(([first], [second]) => first.localeCompare(second))
     .map(
-      ([attribute, count]) => [
-        attribute === 'None'
-          ? getTexts('GAME_PLAYER_PROFILE_NO_ATTRIBUTE_METRIC_LABEL')
-          : attribute,
-        count
-      ] as [string, number]
+      ([attribute, count]) =>
+        [
+          attribute === 'None'
+            ? getTexts('GAME_PLAYER_PROFILE_NO_ATTRIBUTE_METRIC_LABEL')
+            : attribute,
+          count
+        ] as [string, number]
     )
 
   return [

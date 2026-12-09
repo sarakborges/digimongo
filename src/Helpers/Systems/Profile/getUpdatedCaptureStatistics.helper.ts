@@ -24,9 +24,7 @@ export function getUpdatedCaptureStatistics(
     fieldsCaught: [
       ...new Set([...statistics.fieldsCaught, ...normalizedFields])
     ],
-    attributesCaught: [
-      ...new Set([...statistics.attributesCaught, attribute])
-    ],
+    attributesCaught: [...new Set([...statistics.attributesCaught, attribute])],
     fieldCaptureCounts,
     attributeCaptureCounts
   }

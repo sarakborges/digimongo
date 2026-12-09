@@ -28,24 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Format diagnostics
-        run: |
-          files=(
-            docs/research/dungeon-placement.md
-            docs/research/poi-image-geosearch-pilot.md
-            src/Helpers/Systems/Profile/getPlayerProfileCategoryMetrics.helper.ts
-            src/Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper.ts
-            src/Helpers/Systems/Profile/getPlayerProfileCategoryMetrics.helper.ts
-            src/Helpers/Systems/Profile/getUpdatedCaptureStatistics.helper.ts
-            src/Helpers/Systems/Profile/readPlayerProfile.helper.ts
-          )
-          npx prettier --write "${files[@]}"
-          for file in "${files[@]}"; do
-            echo "FORMAT_FILE_START:$file"
-            cat "$file"
-            echo "FORMAT_FILE_END:$file"
-          done
-
       - name: Check formatting
         run: npm run format:check
 
