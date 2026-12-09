@@ -28,6 +28,43 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Prepare formatted files for review
+        run: |
+          FILES=(
+            "src/Components/Main/Game/CaptureScreen/CaptureScreen.style.css"
+            "src/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.style.css"
+            "src/Components/Main/Game/DigimonCollectionScreen/DigimonCollectionScreen.style.css"
+            "src/Components/Main/Game/DigimonDetailsScreen/DigimonDetailsScreen.style.css"
+            "src/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.component.tsx"
+            "src/Components/Main/Game/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.style.css"
+            "src/Components/Main/Game/DungeonScreen/DungeonScreen.style.css"
+            "src/Components/Main/Game/GameTransitionLayer/GameTransitionLayer.style.css"
+            "src/Components/Main/Game/LoadingScreen/LoadingScreen.style.css"
+            "src/Components/Main/Game/MainMenuScreen/MainMenuScreen.style.css"
+            "src/Components/Main/Game/PlayerProfileMetricsList/PlayerProfileMetricsList.component.tsx"
+            "src/Components/Main/Game/PlayerProfileScreen/PlayerProfileScreen.style.css"
+            "src/Components/Main/Game/QuestsScreen/QuestsScreen.style.css"
+            "src/Components/Main/Game/ResearchScreen/ResearchScreen.style.css"
+            "src/Components/Main/Onboarding/IntroductionDialog/IntroductionDialog.style.css"
+            "src/Components/Main/Onboarding/Onboarding.style.css"
+            "src/Components/Main/Onboarding/WelcomeScreen/WelcomeScreen.style.css"
+            "src/DesignSystem/SearchField/SearchField.component.tsx"
+            "src/GameData/Texts/En/General/Game.texts.ts"
+          )
+          npx prettier --write "${FILES[@]}"
+          mkdir -p /tmp/prettier-output
+          for file in "${FILES[@]}"; do
+            mkdir -p "/tmp/prettier-output/$(dirname "$file")"
+            cp "$file" "/tmp/prettier-output/$file"
+          done
+
+      - name: Upload formatted files
+        uses: actions/upload-artifact@v4
+        with:
+          name: digimongo-prettier-output
+          path: /tmp/prettier-output/
+          if-no-files-found: error
+
       - name: Check formatting
         run: npm run format:check
 

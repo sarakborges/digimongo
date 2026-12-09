@@ -35,25 +35,18 @@ export function PlayerProfileStats({
   ]
 
   return (
-    <>
-      <div className="player-profile-screen-activity-heading">
-        <span aria-hidden="true" />
-        <h2>{getTexts('GAME_PLAYER_PROFILE_TOTAL_ACTIVITIES')}</h2>
-        <span aria-hidden="true" />
-      </div>
-      <dl className="player-profile-screen-stats">
-        {stats.map((stat) => (
-          <div key={stat.label}>
-            <dt>
-              <span className="player-profile-screen-stat-icon">
-                {stat.icon}
-              </span>
-              {stat.label}
-            </dt>
-            <dd>{stat.value}</dd>
-          </div>
-        ))}
-      </dl>
-    </>
+    <dl className="player-profile-screen-stats">
+      {stats.map((stat) => (
+        <div key={stat.label}>
+          <dt>
+            <span className="player-profile-screen-stat-icon">
+              {stat.icon}
+            </span>
+            {stat.label}
+          </dt>
+          <dd>{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }
