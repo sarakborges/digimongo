@@ -1,5 +1,6 @@
 import type {
   DigimonAttack,
+  DigimonAttackId,
   DigimonAttackSelection
 } from './DigimonAttack.type'
 import type { DigimonAttribute } from './DigimonAttribute.type'
@@ -31,7 +32,12 @@ export type DigimonCaptureSettings = {
 }
 
 export type DigimonStage =
-  'Fresh' | 'In-Training' | 'Rookie' | 'Champion' | 'Ultimate' | 'Mega'
+  | 'Fresh'
+  | 'In-Training'
+  | 'Rookie'
+  | 'Champion'
+  | 'Ultimate'
+  | 'Mega'
 
 export type DigimonBaseStats = {
   attack: number
@@ -52,7 +58,7 @@ export type DigimonSpecies = {
   image?: string
   attribute: DigimonAttribute
   fields: string[]
-  attacks: DigimonAttack[]
+  attackIds: DigimonAttackId[]
   baseStats: DigimonBaseStats
   codeFragmentDrop: DigimonRewardRange
   patternDropChance: number

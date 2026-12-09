@@ -11,24 +11,7 @@ export const POROMON_SPECIES = createInTrainingSpecies(
       'A small bird Digimon that can fly at low altitude. Its wings are unusual for a Baby Digimon, and its tidy nature makes it carefully maintain the feather ornament on its head.',
     referenceUrl: 'https://wikimon.net/Poromon',
     image: '/digimons/poromon.png',
-    attacks: [
-      {
-        id: 'awa',
-        name: 'Awa',
-        type: 'fast',
-        element: 'Water',
-        damage: 5,
-        cooldown: 1.8
-      },
-      {
-        id: 'pororo-breeze',
-        name: 'Pororo Breeze',
-        type: 'charged',
-        element: 'Wind',
-        damage: 31,
-        cooldown: 7.5
-      }
-    ],
+    attackIds: ['awa', 'pororo-breeze'],
     baseStats: {
       attack: 24,
       defense: 39,

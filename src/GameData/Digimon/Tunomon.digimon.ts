@@ -11,33 +11,8 @@ export const TUNOMON_SPECIES = createInTrainingSpecies(
       'A tiny Digimon whose head feeler has hardened into a horn. Playful and mischievous, it has not yet awakened its fighting instincts.',
     referenceUrl: 'https://wikimon.net/Tunomon',
     image: '/digimons/tunomon.png',
-    attacks: [
-      {
-        id: 'awa',
-        name: 'Awa',
-        type: 'fast',
-        element: 'Water',
-        damage: 5,
-        cooldown: 1.7
-      },
-      {
-        id: 'san-no-awa',
-        name: 'San no Awa',
-        type: 'charged',
-        element: 'Water',
-        damage: 26,
-        cooldown: 7.5
-      },
-      {
-        id: 'tackle',
-        name: 'Tackle',
-        type: 'charged',
-        element: 'Null',
-        damage: 30,
-        cooldown: 7
-      }
-    ],
-    baseStats: {
+  attackIds: ['awa', 'san-no-awa-charged', 'tackle-charged'],
+  baseStats: {
       attack: 26,
       defense: 40,
       stamina: 54

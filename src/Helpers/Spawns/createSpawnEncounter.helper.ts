@@ -13,7 +13,9 @@ export function createSpawnEncounter(
   }
 
   const { level, ivs } = createRandomDigimonStats()
-  const { fastAttack, chargedAttack } = getRandomDigimonAttacks(species.attacks)
+  const { fastAttack, chargedAttack } = getRandomDigimonAttacks(
+    species.attackIds
+  )
 
   return {
     id: instance.id,

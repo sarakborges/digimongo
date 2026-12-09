@@ -11,24 +11,7 @@ export const POKOMON_SPECIES = createInTrainingSpecies(
       'A nocturnal Baby Digimon that appears only on moonlit nights and is difficult to spot. It moves quickly, avoids being seen, and uses a stone-like technique that releases toxic gas.',
     referenceUrl: 'https://wikimon.net/Pokomon',
     image: '/digimons/pokomon.png',
-    attacks: [
-      {
-        id: 'tackle',
-        name: 'Tackle',
-        type: 'fast',
-        element: 'Null',
-        damage: 5,
-        cooldown: 1.6
-      },
-      {
-        id: 'sesshouseki',
-        name: 'Sesshouseki',
-        type: 'charged',
-        element: 'Dark',
-        damage: 35,
-        cooldown: 8.5
-      }
-    ],
+    attackIds: ['tackle-fast', 'sesshouseki'],
     baseStats: {
       attack: 36,
       defense: 35,

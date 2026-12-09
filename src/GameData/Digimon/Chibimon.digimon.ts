@@ -11,24 +11,7 @@ export const CHIBIMON_SPECIES = createInTrainingSpecies(
       'A Baby Dragon Digimon with a rare torso, hands, and feet. It moves by hopping, loves sweet foods, eats voraciously, and quickly falls asleep when left alone.',
     referenceUrl: 'https://wikimon.net/Chibimon',
     image: '/digimons/chibimon.png',
-    attacks: [
-      {
-        id: 'tackle',
-        name: 'Tackle',
-        type: 'fast',
-        element: 'Null',
-        damage: 5,
-        cooldown: 1.6
-      },
-      {
-        id: 'hop-attack',
-        name: 'Hop Attack',
-        type: 'charged',
-        element: 'Null',
-        damage: 30,
-        cooldown: 7.5
-      }
-    ],
+    attackIds: ['tackle-fast', 'hop-attack'],
     baseStats: {
       attack: 30,
       defense: 38,
