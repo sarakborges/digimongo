@@ -6,8 +6,7 @@ import { DigitalEncyclopediaDetailHeader } from '../DigitalEncyclopediaDetailHea
 
 import { getTexts } from '../../../../Helpers/Language'
 
-import '../DigitalEncyclopediaScreen/DigitalEncyclopediaScreenDetail.style.css'
-import '../DigitalEncyclopediaScreen/DigitalEncyclopediaScreenDetailData.style.css'
+import './DigitalEncyclopediaDetail.style.css'
 
 type DigitalEncyclopediaDetailProps = {
   species: DigimonSpecies
@@ -18,9 +17,8 @@ export function DigitalEncyclopediaDetail({
 }: DigitalEncyclopediaDetailProps) {
   return (
     <div className="digital-encyclopedia-screen-detail">
-      <DigitalEncyclopediaDetailHeader species={species} />
-
-      <div className="digital-encyclopedia-screen-detail-content">
+      <div className="digimon-details-screen-scroll digital-encyclopedia-screen-detail-content">
+        <DigitalEncyclopediaDetailHeader species={species} />
         <DigitalEncyclopediaDetailFacts species={species} />
         <DigitalEncyclopediaAttackList attacks={species.attacks} />
         <DigitalEncyclopediaCaptureProfile capture={species.capture} />
