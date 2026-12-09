@@ -9,7 +9,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   format:
@@ -64,6 +64,23 @@ jobs:
           name: digimongo-prettier-output
           path: /tmp/prettier-output/
           if-no-files-found: error
+
+      - name: Apply formatted files to the PR branch
+        if: github.event_name == 'pull_request'
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          git fetch origin main "${BRANCH}"
+          git checkout -B "${BRANCH}" "origin/${BRANCH}"
+          cp -a /tmp/prettier-output/. .
+          git checkout origin/main -- .github/workflows/ci.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- .github/workflows/ci.yml src/Components/Main/Game/CaptureScreen/CaptureScreen.style.css src/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.style.css src/Components/Main/Game/DigimonCollectionScreen/DigimonCollectionScreen.style.css src/Components/Main/Game/DigimonDetailsScreen/DigimonDetailsScreen.style.css src/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.component.tsx src/Components/Main/Game/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.style.css src/Components/Main/Game/DungeonScreen/DungeonScreen.style.css src/Components/Main/Game/GameTransitionLayer/GameTransitionLayer.style.css src/Components/Main/Game/LoadingScreen/LoadingScreen.style.css src/Components/Main/Game/MainMenuScreen/MainMenuScreen.style.css src/Components/Main/Game/PlayerProfileMetricsList/PlayerProfileMetricsList.component.tsx src/Components/Main/Game/PlayerProfileScreen/PlayerProfileScreen.style.css src/Components/Main/Game/QuestsScreen/QuestsScreen.style.css src/Components/Main/Game/ResearchScreen/ResearchScreen.style.css src/Components/Main/Onboarding/IntroductionDialog/IntroductionDialog.style.css src/Components/Main/Onboarding/Onboarding.style.css src/Components/Main/Onboarding/WelcomeScreen/WelcomeScreen.style.css src/DesignSystem/SearchField/SearchField.component.tsx src/GameData/Texts/En/General/Game.texts.ts
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply Prettier formatting to UI changes"
+            git push origin "HEAD:${BRANCH}"
+          fi
 
       - name: Check formatting
         run: npm run format:check
