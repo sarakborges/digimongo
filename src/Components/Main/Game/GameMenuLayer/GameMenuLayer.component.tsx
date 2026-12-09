@@ -20,6 +20,7 @@ type GameMenuLayerProps = {
   codeFragments: number
   discoveredPatternsCount: number
   statistics: PlayerProfileStatistics
+  showEncyclopediaIntroduction: boolean
   showResearchIntroduction: boolean
   showQuestsIntroduction: boolean
   onCloseMenu: () => void
@@ -27,6 +28,7 @@ type GameMenuLayerProps = {
   onOpenEncyclopedia: () => void
   onOpenResearch: () => void
   onBackToMap: () => void
+  onDismissEncyclopediaIntroduction: () => void
   onDismissResearchIntroduction: () => void
   onDismissQuestsIntroduction: () => void
   onCloseProfile: () => void
@@ -42,6 +44,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   codeFragments,
   discoveredPatternsCount,
   statistics,
+  showEncyclopediaIntroduction,
   showResearchIntroduction,
   showQuestsIntroduction,
   onCloseMenu,
@@ -49,6 +52,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   onOpenEncyclopedia,
   onOpenResearch,
   onBackToMap,
+  onDismissEncyclopediaIntroduction,
   onDismissResearchIntroduction,
   onDismissQuestsIntroduction,
   onCloseProfile,
@@ -66,6 +70,8 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
     {screen === 'encyclopedia' && (
       <DigitalEncyclopediaScreen
         speciesById={speciesById}
+        showIntroduction={showEncyclopediaIntroduction}
+        onDismissIntroduction={onDismissEncyclopediaIntroduction}
         onBack={onBackToMenu}
       />
     )}
