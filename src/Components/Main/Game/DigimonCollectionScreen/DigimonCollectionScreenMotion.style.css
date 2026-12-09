@@ -43,7 +43,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .digimon-collection-screen-results {
-    animation-duration: 350ms;
+    animation-duration: var(--game-screen-transition-reduced-duration);
   }
 
   .digimon-collection-screen {
