@@ -3,7 +3,7 @@ import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaDetail } from '../DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
-import { FaArrowLeft, FaXmark } from 'react-icons/fa6'
+import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
@@ -52,11 +52,7 @@ export function DigitalEncyclopediaScreen({
         }
         onClick={handleBack}
       >
-        {selectedSpecies ? (
-          <FaArrowLeft aria-hidden="true" />
-        ) : (
-          <FaXmark aria-hidden="true" />
-        )}
+        <FaXmark aria-hidden="true" />
       </Button>
 
       <div
