@@ -12,6 +12,7 @@ import type {
   PointOfInterest
 } from '../../../Types'
 
+import { ACCESS_POINTS_API_BASE_URL } from '../../../Constants/AccessPoints.constants'
 import {
   GAME_ZOOM,
   MAP_MAX_PITCH,
@@ -30,13 +31,14 @@ import {
   addPointOfInterestLayers,
   addSpawnTokenLayers,
   applyMapPalette,
+  attachMapBearingRotation,
+  createPointOfInterestMap,
+  createRemotePointOfInterestMap,
   loadDigimonTokenImages,
   registerMapDungeonClick,
   registerMapHoverInteractions,
   registerMapPointOfInterestClick,
-  attachMapBearingRotation,
-  createPointOfInterestMap,
-  startPlayerRangeAnimation,
+  startPlayerRangeAnimation
 } from '../../Map'
 
 setWorkerUrl(workerUrl)
@@ -45,6 +47,7 @@ type UseGameMapProps = {
   initialPosition: Coordinates | null
   positionRef: MutableRefObject<Coordinates | null>
   tokensRef: MutableRefObject<DigimonEncounter[]>
+  canInteractWithWorld: () => boolean
   onEncounterSelect: (encounter: DigimonEncounter) => void
   onPointOfInterestSelect: (point: PointOfInterest) => void
   onDungeonSelect: (dungeon: PointOfInterest) => void
@@ -54,6 +57,7 @@ export function useGameMap({
   initialPosition: playerPosition,
   positionRef,
   tokensRef,
+  canInteractWithWorld,
   onEncounterSelect,
   onPointOfInterestSelect,
   onDungeonSelect
@@ -140,7 +144,14 @@ export function useGameMap({
 
     resizeObserver?.observe(mapContainer)
 
-    const poiMap = createPointOfInterestMap(map, initialPosition, positionRef)
+    const poiMap = ACCESS_POINTS_API_BASE_URL
+      ? createRemotePointOfInterestMap(
+          map,
+          initialPosition,
+          positionRef,
+          canInteractWithWorld
+        )
+      : createPointOfInterestMap(map, initialPosition, positionRef)
 
     map.once('load', () => {
       for (const layer of map.getStyle().layers ?? []) {
@@ -180,31 +191,15 @@ export function useGameMap({
 
         void poiMap
           .load()
-          .then((hasPointsOfInterest) => {
-            if (mapDisposed) {
-              return
+          .then(() => {
+            if (!mapDisposed) {
+              setPointsOfInterestReady(true)
             }
-
-            if (!hasPointsOfInterest) {
-              for (const layerId of ['poi-glow', 'poi-marker']) {
-                if (map.getLayer(layerId)) {
-                  map.setLayoutProperty(layerId, 'visibility', 'none')
-                }
-              }
-            }
-
-            setPointsOfInterestReady(true)
           })
           .catch((error: unknown) => {
-            console.error('Could not load nearby POIs.', error)
+            console.error('Could not load nearby Access Points.', error)
 
             if (!mapDisposed) {
-              for (const layerId of ['poi-glow', 'poi-marker']) {
-                if (map.getLayer(layerId)) {
-                  map.setLayoutProperty(layerId, 'visibility', 'none')
-                }
-              }
-
               setPointsOfInterestReady(true)
             }
           })
@@ -219,12 +214,18 @@ export function useGameMap({
       addPlayerPositionGlowLayer(map, resolveColorToken)
       addPlayerProfileMarker(map, resolveColorToken)
 
-      registerMapHoverInteractions({ map, positionRef, tokensRef })
+      registerMapHoverInteractions({
+        map,
+        positionRef,
+        tokensRef,
+        canInteract: canInteractWithWorld
+      })
 
       registerMapPointOfInterestClick({
         map,
         positionRef,
         isClickSuppressed: mapBearingRotation.isClickSuppressed,
+        canInteract: canInteractWithWorld,
         onSelect: (point) => onPointOfInterestSelectRef.current(point)
       })
 
@@ -233,6 +234,7 @@ export function useGameMap({
         poiMap,
         isClickSuppressed: mapBearingRotation.isClickSuppressed,
         isDisposed: () => mapDisposed,
+        canInteract: canInteractWithWorld,
         onSelect: (dungeon) => onDungeonSelectRef.current(dungeon)
       })
 
@@ -242,6 +244,7 @@ export function useGameMap({
         tokensRef,
         isDisposed: () => mapDisposed,
         consumeClickSuppression: mapBearingRotation.consumeClickSuppression,
+        canInteract: canInteractWithWorld,
         onEncounterSelect: (encounter) =>
           onEncounterSelectRef.current(encounter)
       })
@@ -273,7 +276,7 @@ export function useGameMap({
       setMapReady(false)
       setPointsOfInterestReady(false)
     }
-  }, [hasInitialPosition])
+  }, [hasInitialPosition, canInteractWithWorld])
 
   return { mapContainerRef, mapRef, mapReady, pointsOfInterestReady }
 }
