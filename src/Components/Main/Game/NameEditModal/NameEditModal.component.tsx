@@ -14,6 +14,7 @@ type NameEditModalProps = {
   saveLabel: string
   cancelLabel: string
   maxLength?: number
+  required?: boolean
   onChange: (value: string) => void
   onCancel: () => void
   onSave: () => void
@@ -28,6 +29,7 @@ export function NameEditModal({
   saveLabel,
   cancelLabel,
   maxLength,
+  required,
   onChange,
   onCancel,
   onSave
@@ -50,6 +52,7 @@ export function NameEditModal({
             label={inputLabel}
             value={value}
             maxLength={maxLength}
+            required={required}
             autoComplete="off"
             autoFocus
             onChange={(event) => onChange(event.target.value)}
