@@ -5,6 +5,7 @@ import type { PlayerProfileStatistics } from '../../../../Types'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 import { GameTabs } from '../GameTabs'
+import type { GameTabOption } from '../GameTabs'
 import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -31,22 +32,20 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
   onClose
 }) => {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
+  const tabs: GameTabOption<'me' | 'friends'>[] = [
+    { value: 'me', label: getTexts('GAME_PLAYER_PROFILE_TAB_ME') },
+    { value: 'friends', label: getTexts('GAME_PLAYER_PROFILE_TAB_FRIENDS') }
+  ]
 
   return (
     <section
       className="player-profile-screen game-screen-surface"
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
     >
-      <GameTabs<'me' | 'friends'>
+      <GameTabs
         activeTab={activeTab}
+        tabs={tabs}
         ariaLabel={getTexts('GAME_PLAYER_PROFILE_LABEL')}
-        tabs={[
-          { value: 'me', label: getTexts('GAME_PLAYER_PROFILE_TAB_ME') },
-          {
-            value: 'friends',
-            label: getTexts('GAME_PLAYER_PROFILE_TAB_FRIENDS')
-          }
-        ]}
         onChange={setActiveTab}
       />
       {activeTab === 'me' ? (
