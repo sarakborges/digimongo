@@ -1,6 +1,4 @@
-import type {
-  AccessPointFeatureCollection
-} from '../../Types/AccessPointFeature.type'
+import type { AccessPointFeatureCollection } from '../../Types/AccessPointFeature.type'
 
 export async function fetchAccessPointCells(
   apiBaseUrl: string,
@@ -25,7 +23,9 @@ export async function fetchAccessPointCells(
     collection.type !== 'FeatureCollection' ||
     !Array.isArray(collection.features)
   ) {
-    throw new Error('The Access Point API returned an invalid FeatureCollection.')
+    throw new Error(
+      'The Access Point API returned an invalid FeatureCollection.'
+    )
   }
 
   return collection
