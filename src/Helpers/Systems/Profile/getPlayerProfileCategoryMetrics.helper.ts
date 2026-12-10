@@ -29,9 +29,6 @@ const digimonAttributes: DigimonAttribute[] = [
   'Data',
   'Vaccine',
   'Virus',
-  'Free',
-  'Variable',
-  'Unknown',
   'None'
 ]
 
