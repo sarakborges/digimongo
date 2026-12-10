@@ -75,8 +75,7 @@ export function startPlayerRangeAnimation({
       const rangeOpacity = 1 - easedFadeProgress
       const currentPosition = positionRef.current ?? initialPosition
       const rangeSource = map.getSource('player-range') as
-        | GeoJSONSource
-        | undefined
+        GeoJSONSource | undefined
 
       if (!canInteractWithWorld()) {
         setPointOfInterestVisibility(false)
