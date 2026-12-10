@@ -272,6 +272,10 @@ Cada definição de espécie contém `codeFragmentDrop: { min, max }`. Os limite
 
 Perfis antigos são migrados durante a leitura, usando saldo inicial zero quando `codeFragments` ainda não existe. A tela de recompensa exibe o valor sorteado na categoria CODE.
 
+## Identidade do perfil
+
+O nome do jogador é exibido preservando maiúsculas e minúsculas. O ícone de lápis ao lado do nome abre o mesmo modal de edição compartilhado com os apelidos dos Digimons. Ao salvar, o valor é normalizado com remoção de espaços externos e persistido em `profile.name`, sem substituir os demais dados do perfil. O padding superior da tela de Profile acompanha os 20 px da tela da coleção de Digimons.
+
 ## Estatísticas de coleção no perfil
 
 As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não são derivadas da quantidade atual de itens na coleção, pois a decomposição de um Digimon não apaga o histórico de captura. O perfil apresenta todos os 9 Fields do catálogo (`Dark Area`, `Dragon's Roar`, `Deep Savers`, `Jungle Troopers`, `Metal Empire`, `Nightmare Soldiers`, `Nature Spirits`, `Virus Busters` e `Wind Guardians`) e os quatro valores de Attribute usados nas métricas (`Data`, `Vaccine`, `Virus` e `None`) em listas separadas, mesmo quando a contagem é zero. Cada categoria exibe seu ícone e contador; categorias sem arte de atributo usam o ícone de fallback. Os títulos seguem os formatos `TOTAL DIGIMONS COLLECTED BY FIELDS` e `TOTAL DIGIMONS COLLECTED BY ATTRIBUTES`. Não há um cabeçalho genérico `TOTAL ACTIVITIES`; os grupos de métricas são exibidos diretamente.
