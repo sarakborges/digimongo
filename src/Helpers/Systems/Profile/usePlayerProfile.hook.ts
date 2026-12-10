@@ -37,6 +37,22 @@ export function usePlayerProfile() {
     setProfile(savedProfile)
   }
 
+  function renamePlayerName(name: string): boolean {
+    const normalizedName = name.trim()
+    if (!profile || !normalizedName) return false
+
+    try {
+      const savedProfile = writePlayerProfile({
+        ...profile,
+        name: normalizedName
+      })
+      setProfile(savedProfile)
+      return true
+    } catch {
+      return false
+    }
+  }
+
   function saveDigimonCollectionSort(
     digimonCollectionSort: DigimonCollectionSort
   ) {
@@ -241,6 +257,7 @@ export function usePlayerProfile() {
   return {
     profile,
     saveProfile,
+    renamePlayerName,
     saveDigimonCollectionSort,
     addCaptureRewards,
     collectPointOfInterestReward,
