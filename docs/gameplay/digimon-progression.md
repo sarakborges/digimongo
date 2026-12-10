@@ -274,7 +274,7 @@ Perfis antigos são migrados durante a leitura, usando saldo inicial zero quando
 
 ## Estatísticas de coleção no perfil
 
-As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não são derivadas da quantidade atual de itens na coleção, pois a decomposição de um Digimon não apaga o histórico de captura. O perfil apresenta os contadores de cada Field e Attribute em grades separadas, com um contador e o ícone correspondente por categoria. Os títulos seguem os formatos `TOTAL DIGIMONS COLLECTED BY FIELDS` e `TOTAL DIGIMONS COLLECTED BY ATTRIBUTES`. Não há um cabeçalho genérico `TOTAL ACTIVITIES`; os grupos de métricas são exibidos diretamente.
+As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não são derivadas da quantidade atual de itens na coleção, pois a decomposição de um Digimon não apaga o histórico de captura. O perfil apresenta todos os 9 Fields do catálogo (`Dark Area`, `Dragon's Roar`, `Deep Savers`, `Jungle Troopers`, `Metal Empire`, `Nightmare Soldiers`, `Nature Spirits`, `Virus Busters` e `Wind Guardians`) e todos os 7 valores de Attribute (`Data`, `Vaccine`, `Virus`, `Free`, `Variable`, `Unknown` e `None`) em listas separadas, mesmo quando a contagem é zero. Cada categoria exibe seu ícone e contador; categorias sem arte de atributo usam o ícone de fallback. Os títulos seguem os formatos `TOTAL DIGIMONS COLLECTED BY FIELDS` e `TOTAL DIGIMONS COLLECTED BY ATTRIBUTES`. Não há um cabeçalho genérico `TOTAL ACTIVITIES`; os grupos de métricas são exibidos diretamente.
 
 - `totalDigimonsCaught`: total de capturas bem-sucedidas.
 - `speciesCaught`, `fieldsCaught` e `attributesCaught`: conjuntos sem duplicatas usados para contar espécies, Fields e Attributes distintos.
