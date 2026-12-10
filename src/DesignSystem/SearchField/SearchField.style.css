@@ -6,7 +6,7 @@
   column-gap: 10px;
   width: 100%;
   min-height: 58px;
-  padding: 7px 10px 7px 13px;
+  padding: 7px 10px 0 13px;
   border: 1px solid color-mix(in srgb, var(--palette-blue) 18%, transparent);
   border-radius: 12px;
   color: color-mix(in srgb, var(--palette-white) 58%, transparent);
