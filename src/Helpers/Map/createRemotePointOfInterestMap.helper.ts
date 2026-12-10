@@ -35,19 +35,17 @@ export function createRemotePointOfInterestMap(
   let indexedPoints: IndexedPoint[] = []
   let lastPosition: Coordinates | null = null
   let lastCellSignature = ''
-  let lastUpdateCouldFetch = false
+  let lastCanFetchMissingCells = canFetchMissingCells()
   let lastFailedAt = 0
   let requestRevision = 0
 
   const updateVisiblePointOfInterests = async (center: Coordinates) => {
     const cellIds = getAccessPointCellIds(center)
-    const cellSignature = cellIds.join('|')
     const canFetch = canFetchMissingCells()
     const revision = ++requestRevision
 
     lastPosition = center
-    lastCellSignature = cellSignature
-    lastUpdateCouldFetch = canFetch
+    lastCellSignature = cellIds.join('|')
 
     let features: AccessPointFeature[]
 
@@ -95,7 +93,7 @@ export function createRemotePointOfInterestMap(
       return
     }
 
-    source.setData({
+    await source.setData({
       type: 'FeatureCollection',
       features: visiblePoints.map(({ feature, latitude, longitude }) => ({
         ...feature,
@@ -117,20 +115,25 @@ export function createRemotePointOfInterestMap(
   }
 
   const shouldUpdate = (position: Coordinates) => {
+    const canFetch = canFetchMissingCells()
+    const resumedAfterFastMovement = canFetch && !lastCanFetchMissingCells
+    lastCanFetchMissingCells = canFetch
+
+    if (!canFetch) {
+      return false
+    }
+
     const cellSignature = getAccessPointCellIds(position).join('|')
     const distanceFromLastUpdate = lastPosition
       ? getDistanceInMeters(lastPosition, position)
       : Number.POSITIVE_INFINITY
-    const speedAllowsFetch = canFetchMissingCells()
 
     return (
+      resumedAfterFastMovement ||
       lastPosition === null ||
       distanceFromLastUpdate >= ACCESS_POINT_VISIBILITY_REFRESH_METERS ||
       cellSignature !== lastCellSignature ||
-      (speedAllowsFetch && !lastUpdateCouldFetch) ||
-      (speedAllowsFetch &&
-        lastFailedAt > 0 &&
-        Date.now() - lastFailedAt >= 10000)
+      (lastFailedAt > 0 && Date.now() - lastFailedAt >= 10000)
     )
   }
 
