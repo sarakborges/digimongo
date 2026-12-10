@@ -1,6 +1,7 @@
 import { S2CellId, S2LatLng } from 'nodes2ts'
 
 import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
+
 import { ACCESS_POINT_S2_LEVEL } from '../../Constants/AccessPoints.constants'
 
 export function getAccessPointFeatureCellId(
@@ -19,9 +20,7 @@ export function getAccessPointFeatureCellId(
     return null
   }
 
-  return S2CellId.fromPoint(
-    S2LatLng.fromDegrees(latitude, longitude).toPoint()
-  )
+  return S2CellId.fromPoint(S2LatLng.fromDegrees(latitude, longitude).toPoint())
     .parentL(ACCESS_POINT_S2_LEVEL)
     .toToken()
 }
