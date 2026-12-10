@@ -34,11 +34,11 @@
 }
 
 .modal-dialog .input-field-control {
-  background: color-mix(in srgb, var(--palette-blue) 34%, var(--palette-navy));
+  background: var(--palette-blue);
 }
 
 .modal-dialog .input-field-control:focus-visible {
-  background: color-mix(in srgb, var(--palette-blue) 46%, var(--palette-navy));
+  background: color-mix(in srgb, var(--palette-blue) 82%, var(--palette-white));
   box-shadow:
     0 0 0 3px color-mix(in srgb, var(--palette-blue) 36%, transparent),
     0 0 16px color-mix(in srgb, var(--palette-blue) 16%, transparent);
