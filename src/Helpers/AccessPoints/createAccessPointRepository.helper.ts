@@ -1,4 +1,3 @@
-import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
 import { fetchAccessPointCells } from './fetchAccessPointCells.helper'
 import { fetchAccessPointDatabaseVersion } from './fetchAccessPointDatabaseVersion.helper'
 import { getCachedAccessPointCells } from './getCachedAccessPointCells.helper'
@@ -6,6 +5,8 @@ import { groupAccessPointFeaturesByCell } from './groupAccessPointFeaturesByCell
 import { openAccessPointDatabase } from './openAccessPointDatabase.helper'
 import { saveAccessPointCells } from './saveAccessPointCells.helper'
 import { synchronizeAccessPointCacheVersion } from './synchronizeAccessPointCacheVersion.helper'
+
+import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
 
 export function createAccessPointRepository(apiBaseUrl: string) {
   const memoryCache = new Map<string, AccessPointFeature[]>()
