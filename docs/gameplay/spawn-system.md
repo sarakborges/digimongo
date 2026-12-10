@@ -5,7 +5,9 @@
 
 Este documento define o comportamento desejado para o sistema de spawn do Digimon GO. Ele separa decisões de produto, referências observadas no Pokémon GO e funcionalidades que ainda não foram implementadas. A implementação deve atualizar este documento sempre que um contrato ou comportamento mudar.
 
-## 1. Objetivos
+## 1. Objetivo
+
+Na interface e na documentação funcional, os pontos geográficos são chamados de **Access Points**. Identificadores internos legados como `PointOfInterest`, `poi` e `pois.geojson` permanecem inalterados.s
 
 O sistema deve:
 
@@ -27,7 +29,7 @@ Ponto geográfico persistente que funciona como origem de encontros selvagens. P
 
 Um spawn point:
 
-- Não é um POI, PokéStop, parque ou estabelecimento.
+- Não é um Access Point, PokéStop, parque ou estabelecimento.
 - Não pertence a um jogador.
 - Não deve ser criado novamente quando o jogador se movimentar.
 - Pode permanecer ativo mesmo quando nenhum jogador estiver próximo.
@@ -89,7 +91,7 @@ Os atributos individuais do Digimon (nível, IVs e ataques) devem ser sorteados 
 
 Classificação ambiental de uma região ou ponto, derivada de dados geográficos e regras do jogo. Exemplos possíveis: urbano, floresta, água, praia, montanha e área recreativa.
 
-Habitat não deve ser inferido apenas pela proximidade de um POI. Um parque pode ser uma área de habitat, mas um PokéStop dentro dele continua sendo uma entidade independente.
+Habitat não deve ser inferido apenas pela proximidade de um Access Point. Um parque pode ser uma área de habitat, mas um PokéStop dentro dele continua sendo uma entidade independente.
 
 ### 2.7 Nest
 
@@ -161,11 +163,11 @@ Aumentar o peso de uma espécie não deve criar mais instâncias nem acelerar o 
 
 ## 5. Distribuição geográfica dos spawn points
 
-A distribuição é uma camada independente do catálogo de POIs.
+A distribuição é uma camada independente do catálogo de Access Points.
 
 ### 5.1 Arquivos locais do mundo
 
-Os dados de spawn seguem o mesmo modelo já adotado para POIs: arquivos estáticos versionados no repositório, disponibilizados pelo diretório `public/data/` e carregados pelo cliente. O jogo não consulta serviços externos nem um backend para buscar spawn points durante a execução.
+Os dados de spawn seguem o mesmo modelo já adotado para Access Points: arquivos estáticos versionados no repositório, disponibilizados pelo diretório `public/data/` e carregados pelo cliente. O jogo não consulta serviços externos nem um backend para buscar spawn points durante a execução.
 
 A estrutura está criada em `public/data/spawns/`:
 
@@ -180,7 +182,7 @@ A estrutura está criada em `public/data/spawns/`:
 
 O carregador `loadSpawnDataset` lê o manifesto e os seis arquivos, valida o formato e converte os pontos GeoJSON para os contratos `SpawnPoint`. GeoJSON é usado para geometrias; JSON, para configurações e catálogos. O jogo não instala ferramentas geoespaciais nem executa importação a cada inicialização.
 
-O primeiro conjunto geográfico será Porto Alegre, limitado pela relação municipal OSM `relation/242397`. O script `scripts/import-spawns.mjs` consulta vias/caminhos e polígonos ambientais do OpenStreetMap, recorta as amostras pelo limite municipal e grava os resultados localmente. Não copia POIs nem usa estabelecimentos como pontos de spawn. Os IDs são derivados do ID da via e da distância ao longo dela; offsets de ciclo são derivados por hash, sem aleatoriedade por sessão.
+O primeiro conjunto geográfico será Porto Alegre, limitado pela relação municipal OSM `relation/242397`. O script `scripts/import-spawns.mjs` consulta vias/caminhos e polígonos ambientais do OpenStreetMap, recorta as amostras pelo limite municipal e grava os resultados localmente. Não copia Access Points nem usa estabelecimentos como pontos de spawn. Os IDs são derivados do ID da via e da distância ao longo dela; offsets de ciclo são derivados por hash, sem aleatoriedade por sessão.
 
 O espaçamento base varia por classe de via: aproximadamente 55–70 m em caminhos e áreas pedonais, 85–150 m em vias locais e 180–300 m em vias de maior hierarquia. A amostragem é ajustada por habitat e os pontos finais passam por deduplicação com distância mínima de 35 m. Polígonos fechados de uso do solo e áreas naturais são exportados para `habitats.geojson`; áreas de água são usadas para evitar spawns dentro delas. Relações complexas de habitat que não estejam representadas como ways fechadas ainda não são incorporadas nesta primeira versão.
 
@@ -189,7 +191,7 @@ O perfil `wild-default` configura ciclos de 30 minutos com encontros disponívei
 A atualização dos dados será feita por novos arquivos/commits e uma nova versão publicada do jogo. O manifesto e as versões de perfis, pools e modificadores deverão ser atualizados quando mudanças afetarem a geração determinística.
 
 - As coordenadas dos pontos devem ser persistentes e globais.
-- POIs podem fornecer contexto ou informação de navegação, mas não criam automaticamente spawn points.
+- Access Points podem fornecer contexto ou informação de navegação, mas não criam automaticamente spawn points.
 - Parques, áreas verdes, água, edificações e padrões de ocupação podem contribuir para a classificação de habitat e densidade regional.
 - O mapa base e os dados OSM não devem ser tratados como uma lista pronta de spawn points do Pokémon GO.
 - Uma mesma região pode conter vários pontos; a distância entre eles e a densidade devem ser definidas por regras de mundo.
@@ -281,7 +283,7 @@ A mecânica de nests está implementada sobre spawn points naturais.
 
 Regras da primeira versão:
 
-- Um nest é um polígono persistente, independente dos POIs.
+- Um nest é um polígono persistente, independente dos Access Points.
 - Cada nest possui uma espécie dominante elegível durante um ciclo.
 - O bônus é aplicado somente a pontos dentro da geometria.
 - O nest não aumenta o número de ciclos nem cria pontos adicionais.
@@ -342,7 +344,7 @@ O carregador já lê os JSON/GeoJSON locais e valida o manifesto, os pontos e as
 - O dataset inicial de Porto Alegre está versionado no repositório: 31.130 spawn points e 4.158 polígonos de habitat; a base atual de nests contém 1.016 áreas elegíveis.
 - A cobertura inicial é municipal (relação OSM 242397). Outras cidades/regiões ainda precisam ser adicionadas ao importador e ao manifesto.
 - A primeira versão usa ways OSM para vias/caminhos e polígonos ambientais fechados; relações complexas de habitats ainda não são convertidas.
-- Os POIs continuam independentes e não são copiados para a base de spawns.
+- Os Access Points continuam independentes e não são copiados para a base de spawns.
 - O catálogo atual contém 21 Digimon In-Training; o pool natural usa pesos relativos definidos em `docs/gameplay/digimon-catalog.md`. O pool de migração de nests foi sincronizado com as 21 espécies e usa as mesmas faixas relativas do catálogo; sua distribuição está versionada separadamente em `nest-pools.json`.
 - A primeira versão de nests usa ways fechadas; relações OSM complexas e multipolígonos derivados de relações ainda precisam de tratamento.
 - A consulta regional percorre todos os pontos carregados; ainda não existe indexação espacial por células.

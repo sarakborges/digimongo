@@ -11,32 +11,7 @@ export const PUKAMON_SPECIES = createInTrainingSpecies(
       'A playful aquatic-dinosaur-like Digimon with seahorse-like movements. It is skittish around strangers and cannot stay long in deep, cold water.',
     referenceUrl: 'https://wikimon.net/Pukamon',
     image: '/digimons/pukamon.png',
-    attacks: [
-      {
-        id: 'awa',
-        name: 'Awa',
-        type: 'fast',
-        element: 'Water',
-        damage: 6,
-        cooldown: 1.8
-      },
-      {
-        id: 'kuuki-no-awa',
-        name: 'Kuuki no Awa',
-        type: 'charged',
-        element: 'Water',
-        damage: 26,
-        cooldown: 6.5
-      },
-      {
-        id: 'shabon-no-awa',
-        name: 'Shabon no Awa',
-        type: 'charged',
-        element: 'Water',
-        damage: 30,
-        cooldown: 7.5
-      }
-    ],
+    attackIds: ['awa', 'kuuki-no-awa', 'shabon-no-awa'],
     baseStats: {
       attack: 32,
       defense: 36,

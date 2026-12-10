@@ -26,9 +26,3 @@
     transform: translateX(0);
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .game-toast {
-    animation-duration: 120ms;
-  }
-}

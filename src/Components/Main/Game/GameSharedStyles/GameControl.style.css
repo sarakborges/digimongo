@@ -1,4 +1,3 @@
-/* Shared visual treatment for menu, sorting and back/close controls. */
 .button.game-control-button {
   display: grid;
   place-items: center;
@@ -26,11 +25,22 @@
   height: 16px;
 }
 
-.button.game-control-button:hover {
+.button.game-control-button:hover:not(.button-secondary) {
   background-color: var(--palette-blue);
   box-shadow:
     0 6px 20px color-mix(in srgb, var(--palette-navy) 46%, transparent),
     0 0 18px color-mix(in srgb, var(--palette-blue) 34%, transparent);
+}
+
+.button.game-control-button.button-secondary {
+  background-color: var(--palette-yellow);
+  box-shadow: none;
+}
+
+.button.game-control-button.button-secondary:hover {
+  background-color: var(--palette-yellow);
+  box-shadow: 0 0 14px
+    color-mix(in srgb, var(--palette-yellow) 24%, transparent);
 }
 
 .button.game-control-button:active {
@@ -42,7 +52,6 @@
   outline-offset: 3px;
 }
 
-/* Back/close controls share the visual style and use fixed screen offsets. */
 .button.game-back-button {
   position: absolute;
   z-index: 40;

@@ -10,13 +10,8 @@
   color: var(--palette-white);
   pointer-events: auto;
   touch-action: manipulation;
-  animation: main-menu-screen-enter 240ms ease-out both;
-}
-
-.quests-screen h1 {
-  margin: 0;
-  font-size: 18px;
-  letter-spacing: 0.14em;
+  animation: main-menu-screen-enter var(--game-screen-enter-duration) ease-out
+    both;
 }
 
 .quests-screen-content {

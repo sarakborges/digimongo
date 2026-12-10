@@ -1,8 +1,10 @@
-import type { DigimonAttack, DigimonAttackSelection } from '../../Types'
+import type { DigimonAttackId, DigimonAttackSelection } from '../../Types'
+import { getDigimonAttacks } from './getDigimonAttacks.helper'
 
 export function getRandomDigimonAttacks(
-  attacks: DigimonAttack[]
+  attackIds: DigimonAttackId[]
 ): DigimonAttackSelection {
+  const attacks = getDigimonAttacks(attackIds)
   const fastAttacks = attacks.filter((attack) => attack.type === 'fast')
   const chargedAttacks = attacks.filter((attack) => attack.type === 'charged')
 

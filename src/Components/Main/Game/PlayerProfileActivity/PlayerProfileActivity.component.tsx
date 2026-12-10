@@ -49,11 +49,6 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
             : `${numberFormatter.format(progress.currentLevelXp)} / ${numberFormatter.format(progress.nextLevelXp)} XP`}
         </span>
       </div>
-      <div className="player-profile-activity-heading">
-        <span aria-hidden="true" />
-        <h2>{getTexts('GAME_PLAYER_PROFILE_TOTAL_ACTIVITIES')}</h2>
-        <span aria-hidden="true" />
-      </div>
       <PlayerProfileMetricsList
         digitalEnergy={digitalEnergy}
         codeFragments={codeFragments}

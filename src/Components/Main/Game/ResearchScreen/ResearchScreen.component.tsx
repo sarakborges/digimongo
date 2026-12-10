@@ -3,11 +3,12 @@ import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
+import { GameTabs } from '../GameTabs'
+import type { GameTabOption } from '../GameTabs'
 import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-import '../PlayerProfileTabs/PlayerProfileTabs.style.css'
 import './ResearchScreen.style.css'
 
 type ResearchTab = 'compose' | 'patterns'
@@ -24,49 +25,24 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
   onBack
 }) => {
   const [activeTab, setActiveTab] = useState<ResearchTab>('compose')
+  const tabs: GameTabOption<ResearchTab>[] = [
+    { value: 'compose', label: getTexts('GAME_RESEARCH_COMPOSE') },
+    { value: 'patterns', label: getTexts('GAME_RESEARCH_PATTERNS') }
+  ]
 
   return (
     <section
       className="research-screen game-screen-surface"
       aria-label={getTexts('GAME_RESEARCH_TITLE')}
     >
-      <header>
-        <h1>{getTexts('GAME_RESEARCH_TITLE')}</h1>
-        <nav
-          className="player-profile-tabs research-screen-tabs"
-          role="tablist"
-          aria-label={getTexts('GAME_RESEARCH_TABS_LABEL')}
-        >
-          <Button
-            type="button"
-            role="tab"
-            className={
-              activeTab === 'compose'
-                ? 'player-profile-tab player-profile-tab-active'
-                : 'player-profile-tab'
-            }
-            aria-selected={activeTab === 'compose'}
-            onClick={() => setActiveTab('compose')}
-          >
-            {getTexts('GAME_RESEARCH_COMPOSE')}
-          </Button>
-          <span className="player-profile-tabs-separator" aria-hidden="true" />
-          <Button
-            type="button"
-            role="tab"
-            className={
-              activeTab === 'patterns'
-                ? 'player-profile-tab player-profile-tab-active'
-                : 'player-profile-tab'
-            }
-            aria-selected={activeTab === 'patterns'}
-            onClick={() => setActiveTab('patterns')}
-          >
-            {getTexts('GAME_RESEARCH_PATTERNS')}
-          </Button>
-        </nav>
-      </header>
+      <GameTabs
+        activeTab={activeTab}
+        tabs={tabs}
+        ariaLabel={getTexts('GAME_RESEARCH_TABS_LABEL')}
+        onChange={setActiveTab}
+      />
       <div
+        key={activeTab}
         className="research-screen-content game-screen-tab-panel"
         role="tabpanel"
         aria-label={getTexts(

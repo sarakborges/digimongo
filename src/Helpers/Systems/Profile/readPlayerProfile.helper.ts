@@ -1,8 +1,9 @@
-import type { PlayerProfile } from '../../../Types'
+import type { DigimonAttribute, PlayerProfile } from '../../../Types'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
 import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 import { isPlayerProfile } from './isPlayerProfile.helper'
 
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
 
 export function readPlayerProfile(): PlayerProfile | null {
@@ -25,6 +26,38 @@ export function readPlayerProfile(): PlayerProfile | null {
       return null
     }
 
+    const storedStatistics = parsedProfile.statistics
+    const defaultStatistics = createEmptyPlayerProfileStatistics()
+    const fieldCaptureCounts =
+      storedStatistics?.fieldCaptureCounts ??
+      Object.fromEntries(
+        (storedStatistics?.fieldsCaught ?? []).map((field) => [field, 1])
+      )
+    const attributeCaptureCounts = {
+      ...(storedStatistics?.attributeCaptureCounts ??
+        Object.fromEntries(
+          (storedStatistics?.attributesCaught ?? []).map((attribute) => [
+            attribute,
+            1
+          ])
+        ))
+    }
+    const capturedSpeciesWithoutAttribute = (
+      storedStatistics?.speciesCaught ?? []
+    ).some((speciesId) => DIGIMON_SPECIES[speciesId]?.attribute === 'None')
+    const storedAttributesCaught: DigimonAttribute[] =
+      storedStatistics?.attributesCaught ?? []
+    const attributesCaught: DigimonAttribute[] = capturedSpeciesWithoutAttribute
+      ? [...new Set<DigimonAttribute>([...storedAttributesCaught, 'None'])]
+      : storedAttributesCaught
+
+    if (capturedSpeciesWithoutAttribute) {
+      attributeCaptureCounts.None = Math.max(
+        1,
+        attributeCaptureCounts.None ?? 0
+      )
+    }
+
     return {
       name: parsedProfile.name.trim(),
       experience: parsedProfile.experience ?? 0,
@@ -33,8 +66,11 @@ export function readPlayerProfile(): PlayerProfile | null {
       codeFragments: parsedProfile.codeFragments ?? 0,
       discoveredPatterns: parsedProfile.discoveredPatterns ?? [],
       statistics: {
-        ...createEmptyPlayerProfileStatistics(),
-        ...(parsedProfile.statistics ?? {})
+        ...defaultStatistics,
+        ...(storedStatistics ?? {}),
+        attributesCaught,
+        fieldCaptureCounts,
+        attributeCaptureCounts
       },
       seenPages: parsedProfile.seenPages ?? [
         ...(parsedProfile.hasSeenPoiIntroduction ? ['poi'] : []),

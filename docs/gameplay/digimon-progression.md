@@ -272,11 +272,21 @@ Cada definição de espécie contém `codeFragmentDrop: { min, max }`. Os limite
 
 Perfis antigos são migrados durante a leitura, usando saldo inicial zero quando `codeFragments` ainda não existe. A tela de recompensa exibe o valor sorteado na categoria CODE.
 
+## Identidade do perfil
+
+O nome do jogador é exibido preservando maiúsculas e minúsculas. O ícone de lápis ao lado do nome abre o mesmo modal de edição compartilhado com os apelidos dos Digimons. Ao salvar, o valor é normalizado com remoção de espaços externos e persistido em `profile.name`, sem substituir os demais dados do perfil. O padding superior da tela de Profile acompanha os 20 px da tela da coleção de Digimons.
+
 ## Estatísticas de coleção no perfil
 
-As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não são derivadas da quantidade atual de itens na coleção, pois a decomposição de um Digimon não apaga o histórico de captura.
+As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não são derivadas da quantidade atual de itens na coleção, pois a decomposição de um Digimon não apaga o histórico de captura. O perfil apresenta todos os 9 Fields do catálogo (`Dark Area`, `Dragon's Roar`, `Deep Savers`, `Jungle Troopers`, `Metal Empire`, `Nightmare Soldiers`, `Nature Spirits`, `Virus Busters` e `Wind Guardians`) e os quatro valores de Attribute usados nas métricas (`Data`, `Vaccine`, `Virus` e `None`) em listas separadas, mesmo quando a contagem é zero. Cada categoria exibe seu ícone e contador; categorias sem arte de atributo usam o ícone de fallback. Os títulos seguem os formatos `TOTAL DIGIMONS COLLECTED BY FIELDS` e `TOTAL DIGIMONS COLLECTED BY ATTRIBUTES`. Não há um cabeçalho genérico `TOTAL ACTIVITIES`; os grupos de métricas são exibidos diretamente.
 
-A migração de perfis antigos inicializa os contadores em zero e os conjuntos como arrays vazios. Cada captura acrescenta uma unidade ao total, registra a espécie e incorpora Fields e Attributes ainda não contabilizados. Digitamas encontrados e chocados atualizam seus contadores nos respectivos eventos.
+- `totalDigimonsCaught`: total de capturas bem-sucedidas.
+- `speciesCaught`, `fieldsCaught` e `attributesCaught`: conjuntos sem duplicatas usados para contar espécies, Fields e Attributes distintos.
+- `fieldCaptureCounts`: total histórico de capturas para cada Field associado à espécie capturada.
+- `attributeCaptureCounts`: total histórico de capturas para cada Attribute, incluindo `None`, apresentado como `NO ATTRIBUTE`.
+- `digitamasFound` e `digitamasHatched`: totais atualizados nos eventos de descoberta e incubação.
+
+Cada captura incrementa o total e os contadores de cada Field e Attribute da espécie. `None` também é um Attribute: capturas sem atributo incrementam o contador `NO ATTRIBUTE` e esse valor aparece na grade de Attributes. Decompor um Digimon não reduz essas estatísticas. Perfis antigos são migrados com uma ocorrência mínima para cada categoria descoberta; quando a lista de espécies capturadas identifica uma espécie com `attribute: None`, a migração também cria uma ocorrência mínima de `None`. Frequências históricas exatas não podem ser reconstruídas porque a estrutura anterior armazenava somente presença, não contagem.
 
 O saldo atual de Code Fragments também fica visível no perfil do jogador, separado das estatísticas acumuladas de captura.
 

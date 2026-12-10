@@ -465,7 +465,7 @@ Esses sistemas devem poder evoluir sem exigir a substituição da mecânica bás
 
 Cada espécie define seu intervalo de **Code Fragments** em `codeFragmentDrop`, com valores inteiros mínimos e máximos inclusivos. A captura bem-sucedida sorteia uma quantidade dentro desse intervalo uma única vez, concede-a ao inventário global do jogador e registra a mesma quantidade na tela de recompensa.
 
-A tela agrupa os resultados em **EXP**, **CODE** e **OTHER**. A captura não gera toasts adicionais: a própria tela de recompensa apresenta os recursos concedidos. A lista de recompensas e os botões compartilham a mesma largura; um espaço maior separa a lista das ações.
+A tela agrupa os resultados em **EXP**, **CODE** e **OTHER**, mas não exibe títulos entre os grupos. As categorias são diferenciadas somente pelo espaçamento vertical. A captura não gera toasts adicionais: a própria tela de recompensa apresenta os recursos concedidos. A lista de recompensas e os botões compartilham a mesma largura; um espaço maior separa a lista das ações.
 
 ## 10. Pattern drops
 

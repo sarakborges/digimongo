@@ -2,6 +2,8 @@ import type { DigimonSpecies } from '../../../../Types'
 
 import { getTexts } from '../../../../Helpers/Language'
 
+import './DigitalEncyclopediaDetailFacts.style.css'
+
 type DigitalEncyclopediaDetailFactsProps = {
   species: DigimonSpecies
 }

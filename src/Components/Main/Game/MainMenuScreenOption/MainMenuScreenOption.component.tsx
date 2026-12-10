@@ -19,11 +19,11 @@ export function MainMenuScreenOption({
 }: MainMenuScreenOptionProps) {
   return (
     <Button type="button" className="main-menu-screen-option" onClick={onClick}>
+      <span className="main-menu-screen-option-icon">{icon}</span>
       <span className="main-menu-screen-option-copy">
         <strong>{title}</strong>
         <span>{description}</span>
       </span>
-      <span className="main-menu-screen-option-icon">{icon}</span>
     </Button>
   )
 }

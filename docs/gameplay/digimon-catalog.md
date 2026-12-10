@@ -4,9 +4,9 @@ The canonical species name is the Japanese reference romanization used by the Di
 
 ## Species records and Digital Encyclopedia
 
-Every species has an individual record under `src/GameData/Digimon/<Species>.digimon.ts`. Each record stores its Japanese name, stage, Fields, attacks, base stats, full description, and Wikimon reference URL. The Digital Encyclopedia reads these records directly; it does not need to resolve a separate description catalog.
+Every species has an individual record under `src/GameData/Digimon/<Species>.digimon.ts`. Each record stores its Japanese name, stage, Fields, `attackIds`, base stats, full description, and Wikimon reference URL. Species records contain only attack IDs; move names, types, elements, damage, and cooldowns live once in `src/GameData/Attacks/Attacks.catalog.ts`. Resolve moves through `getDigimonAttacks` rather than copying attack definitions into species data.
 
-The Digital Encyclopedia is accessible from the main menu. Its species list supports searching by name, Japanese name, stage, attribute, and Field. Selecting a species displays its artwork, canonical and Japanese names, species ID, stage, attribute, Fields, description, base stats, every defined attack with its type, element, damage, and cooldown, capture settings, and reference URL. Keep this screen data-driven: add or update species information in the individual species record rather than duplicating it in the screen or a separate catalogue.
+The Digital Encyclopedia is accessible from the main menu. Its species list supports searching by name, Japanese name, stage, attribute, and Field. Selecting a species displays its artwork, canonical name, stage, attribute, Fields, description, base stats, and the attacks referenced by its `attackIds`. Do not display a numeric list index, Japanese name, species ID, reference link, or capture profile on the Encyclopedia detail screen. Keep the screen data-driven: update species data in the species record and attack data in the central attack registry.
 
 All 21 records in this catalogue resolve to `stage: 'In-Training'` through `createInTrainingSpecies`. This catalogue pass contains no Fresh / Baby I or Rookie species.
 

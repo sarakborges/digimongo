@@ -1,9 +1,10 @@
-.digimon-details-screen-nickname-modal {
+.name-edit-modal {
   display: grid;
   gap: 18px;
+  width: 100%;
 }
 
-.digimon-details-screen-nickname-modal-title {
+.name-edit-modal-title {
   margin: 0;
   color: var(--palette-white);
   font-size: 18px;
@@ -11,7 +12,7 @@
   line-height: 1.2;
 }
 
-.digimon-details-screen-nickname-modal-controls {
+.name-edit-modal-controls {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -19,23 +20,23 @@
   width: 100%;
 }
 
-.digimon-details-screen-nickname-modal-controls .input-field {
+.name-edit-modal-controls .input-field {
   flex: 1;
   min-width: 0;
   text-align: left;
 }
 
-.digimon-details-screen-nickname-modal-controls .input-field-label {
+.name-edit-modal-controls .input-field-label {
   font-size: 10px;
 }
 
-.digimon-details-screen-nickname-modal-controls .input-field-control {
+.name-edit-modal-controls .input-field-control {
   min-height: 40px;
   padding: 0 10px;
   font-size: 14px;
 }
 
-.digimon-details-screen-nickname-modal-actions {
+.name-edit-modal-actions {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -44,7 +45,7 @@
   gap: 8px;
 }
 
-.digimon-details-screen-nickname-modal-actions .button {
+.name-edit-modal-actions .button {
   display: grid;
   place-items: center;
   width: 40px;
@@ -54,7 +55,7 @@
   border-radius: 50%;
 }
 
-.digimon-details-screen-nickname-modal-actions svg {
+.name-edit-modal-actions svg {
   width: 14px;
   height: 14px;
 }

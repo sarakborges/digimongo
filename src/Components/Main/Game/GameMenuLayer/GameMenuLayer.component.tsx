@@ -1,37 +1,13 @@
 import type { FC } from 'react'
 
-import type { DigimonSpecies, PlayerProfileStatistics } from '../../../../Types'
 import { DigitalEncyclopediaScreen } from '../DigitalEncyclopediaScreen'
 import { MainMenuScreen } from '../MainMenuScreen'
 import { PlayerProfileScreen } from '../PlayerProfileScreen'
 import { QuestsScreen } from '../QuestsScreen'
 import { ResearchScreen } from '../ResearchScreen'
+import type { GameMenuLayerProps } from './GameMenuLayer.type'
 
 import './GameMenuLayer.style.css'
-
-type MenuScreen = 'menu' | 'profile' | 'encyclopedia' | 'research' | 'quests'
-
-type GameMenuLayerProps = {
-  screen: MenuScreen | null
-  speciesById: Record<string, DigimonSpecies>
-  playerName: string
-  experience: number
-  digitalEnergy: number
-  codeFragments: number
-  discoveredPatternsCount: number
-  statistics: PlayerProfileStatistics
-  showResearchIntroduction: boolean
-  showQuestsIntroduction: boolean
-  onCloseMenu: () => void
-  onOpenDigimons: () => void
-  onOpenEncyclopedia: () => void
-  onOpenResearch: () => void
-  onBackToMap: () => void
-  onDismissResearchIntroduction: () => void
-  onDismissQuestsIntroduction: () => void
-  onCloseProfile: () => void
-  onBackToMenu: () => void
-}
 
 export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   screen,
@@ -42,15 +18,17 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   codeFragments,
   discoveredPatternsCount,
   statistics,
+  showEncyclopediaIntroduction,
   showResearchIntroduction,
   showQuestsIntroduction,
   onCloseMenu,
   onOpenDigimons,
   onOpenEncyclopedia,
   onOpenResearch,
-  onBackToMap,
+  onDismissEncyclopediaIntroduction,
   onDismissResearchIntroduction,
   onDismissQuestsIntroduction,
+  onRenamePlayerName,
   onCloseProfile,
   onBackToMenu
 }) => (
@@ -66,6 +44,8 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
     {screen === 'encyclopedia' && (
       <DigitalEncyclopediaScreen
         speciesById={speciesById}
+        showIntroduction={showEncyclopediaIntroduction}
+        onDismissIntroduction={onDismissEncyclopediaIntroduction}
         onBack={onBackToMenu}
       />
     )}
@@ -80,7 +60,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
       <QuestsScreen
         showIntroduction={showQuestsIntroduction}
         onDismissIntroduction={onDismissQuestsIntroduction}
-        onBack={onBackToMap}
+        onClose={onCloseMenu}
       />
     )}
     {screen === 'profile' && (
@@ -91,6 +71,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
         codeFragments={codeFragments}
         discoveredPatternsCount={discoveredPatternsCount}
         statistics={statistics}
+        onRenamePlayerName={onRenamePlayerName}
         onClose={onCloseProfile}
       />
     )}

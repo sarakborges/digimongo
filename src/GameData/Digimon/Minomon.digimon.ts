@@ -11,24 +11,7 @@ export const MINOMON_SPECIES = createInTrainingSpecies(
       'A Digimon that evolved from Leafmon and lives inside a tough outer shell. It hangs from high places using the ivy-like growth on its head, can float short distances, and remains calm and self-reliant.',
     referenceUrl: 'https://wikimon.net/Minomon',
     image: '/digimons/minomon.png',
-    attacks: [
-      {
-        id: 'san-no-awa',
-        name: 'San no Awa',
-        type: 'fast',
-        element: 'Water',
-        damage: 5,
-        cooldown: 1.8
-      },
-      {
-        id: 'pinecone',
-        name: 'Pinecone',
-        type: 'charged',
-        element: 'Plant',
-        damage: 34,
-        cooldown: 8
-      }
-    ],
+    attackIds: ['san-no-awa-fast', 'pinecone'],
     baseStats: {
       attack: 22,
       defense: 55,

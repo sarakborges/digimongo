@@ -6,6 +6,8 @@ export function createEmptyPlayerProfileStatistics(): PlayerProfileStatistics {
     speciesCaught: [],
     fieldsCaught: [],
     attributesCaught: [],
+    fieldCaptureCounts: {},
+    attributeCaptureCounts: {},
     digitamasHatched: 0,
     digitamasFound: 0,
     digimonsComposed: 0

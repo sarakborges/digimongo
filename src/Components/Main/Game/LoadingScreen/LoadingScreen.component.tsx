@@ -48,7 +48,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
             ? getTexts('GAME_LOCATION_UNAVAILABLE_TITLE')
             : getTexts('GAME_LOADING_TITLE')}
         </h1>
-        <p>{error || getTexts('GAME_LOADING_DESCRIPTION')}</p>
+        {error && <p>{error}</p>}
         {error && (
           <Button type="button" onClick={onRetry}>
             {getTexts('GAME_LOCATION_TRY_AGAIN')}

@@ -1,0 +1,28 @@
+import type { DigimonSpecies, PlayerProfileStatistics } from '../../../../Types'
+
+export type MenuScreen =
+  'menu' | 'profile' | 'encyclopedia' | 'research' | 'quests'
+
+export type GameMenuLayerProps = {
+  screen: MenuScreen | null
+  speciesById: Record<string, DigimonSpecies>
+  playerName: string
+  experience: number
+  digitalEnergy: number
+  codeFragments: number
+  discoveredPatternsCount: number
+  statistics: PlayerProfileStatistics
+  showEncyclopediaIntroduction: boolean
+  showResearchIntroduction: boolean
+  showQuestsIntroduction: boolean
+  onCloseMenu: () => void
+  onOpenDigimons: () => void
+  onOpenEncyclopedia: () => void
+  onOpenResearch: () => void
+  onDismissEncyclopediaIntroduction: () => void
+  onDismissResearchIntroduction: () => void
+  onDismissQuestsIntroduction: () => void
+  onRenamePlayerName: (name: string) => boolean
+  onCloseProfile: () => void
+  onBackToMenu: () => void
+}

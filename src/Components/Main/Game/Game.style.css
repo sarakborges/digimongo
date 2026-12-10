@@ -26,7 +26,7 @@
   background: var(--palette-navy);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 700ms ease;
+  transition: opacity var(--game-screen-transition-duration) ease;
 }
 
 .game-map-visible {
@@ -56,11 +56,4 @@
 
 .maplibregl-canvas {
   outline: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .loading-screen,
-  .game-map {
-    transition-duration: 350ms;
-  }
 }

@@ -1,4 +1,4 @@
-.digimon-collection-screen-search-clear:focus-visible,
+.search-field-clear:focus-visible,
 .digimon-collection-screen-sort button:focus-visible,
 .digimon-collection-entry:focus-visible {
   outline: 2px solid var(--palette-blue);

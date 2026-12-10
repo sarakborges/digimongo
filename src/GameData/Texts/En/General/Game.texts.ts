@@ -16,13 +16,19 @@ export const GAME_MENU_DIGIMONS_DESCRIPTION = 'View your captured Digimons'
 export const GAME_MENU_ENCYCLOPEDIA_TITLE = 'DIGITAL ENCYCLOPEDIA'
 export const GAME_MENU_ENCYCLOPEDIA_DESCRIPTION = 'Browse all Digimon species'
 
+export const GAME_PLAYER_PROFILE_FIELDS_METRICS_TITLE =
+  'TOTAL DIGIMONS COLLECTED BY FIELDS'
+export const GAME_PLAYER_PROFILE_ATTRIBUTES_METRICS_TITLE =
+  'TOTAL DIGIMONS COLLECTED BY ATTRIBUTES'
+export const GAME_PLAYER_PROFILE_NO_ATTRIBUTE_METRIC_LABEL = 'NO ATTRIBUTE'
+export const GAME_MENU_TITLE = 'MENU'
+export const GAME_MENU_QUESTS_DESCRIPTION = 'Review your objectives and quests'
+
 // World loading and location errors
-export const GAME_LOADING_TITLE = 'Getting you to the Digital World'
-export const GAME_LOADING_DESCRIPTION =
-  'Finding your location and loading nearby points of interest.'
+export const GAME_LOADING_TITLE = 'Taking you to the Digital World'
 export const GAME_LOADING_CHECKLIST_LABEL = 'World loading progress'
 export const GAME_LOADING_LOCATION_STEP = 'Find your location'
-export const GAME_LOADING_POIS_STEP = 'Load points of interest'
+export const GAME_LOADING_POIS_STEP = 'Load access points'
 export const GAME_LOCATION_UNAVAILABLE_TITLE = 'Location unavailable'
 export const GAME_LOCATION_TRY_AGAIN = 'Try again'
 export const GAME_LOCATION_UNSUPPORTED_ERROR =
@@ -56,9 +62,9 @@ export const GAME_CAPTURE_REWARD_EXPERIENCE = '+{{COUNT}} XP'
 export const GAME_CAPTURE_NO_ERRORS_BONUS = 'NO ERRORS +{{COUNT}} XP'
 export const GAME_CAPTURE_NO_ERRORS_BONUS_LABEL = 'NO ERRORS BONUS'
 
-// Point of interest details
+// Access Point details
 export const GAME_POI_SCREEN_LABEL = '{{NAME}} details'
-export const GAME_POI_CATEGORY_LABEL = 'POINT OF INTEREST'
+export const GAME_POI_CATEGORY_LABEL = 'ACCESS POINT'
 export const GAME_DUNGEON_SCREEN_LABEL = '{{NAME}} dungeon details'
 export const GAME_DUNGEON_CATEGORY_LABEL = 'DUNGEON'
 export const GAME_POI_STATUS_AVAILABLE = 'AVAILABLE'
@@ -112,7 +118,7 @@ export const GAME_DETAILS_DECOMPOSE_LABEL = 'Decompose {{NAME}}'
 export const GAME_DETAILS_DECOMPOSE_TITLE = 'Decompose Digimon'
 export const GAME_DETAILS_DECOMPOSE_CONFIRMATION_TITLE = 'Decompose {{NAME}}?'
 export const GAME_DETAILS_DECOMPOSE_CONFIRMATION_DESCRIPTION =
-  'This will permanently remove this Digimon from your collection.'
+  'Confirming will permanently remove this Digimon from your collection and grant +1 Species Code for its species.'
 export const GAME_DETAILS_CANCEL_DECOMPOSE_LABEL = 'Keep {{NAME}}'
 export const GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL = 'Confirm decompose {{NAME}}'
 export const GAME_DETAILS_IV_APPRAISAL_LABEL =
@@ -129,10 +135,20 @@ export const GAME_PLAYER_PROFILE_TAB_FRIENDS = 'FRIENDS'
 export const GAME_PLAYER_PROFILE_EXPERIENCE_VALUE_LABEL = 'EXPERIENCE'
 export const GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL = 'DIGITAL ENERGY'
 export const GAME_PLAYER_PROFILE_DIGIMONS_LABEL = 'DIGIMONS'
+export const GAME_PLAYER_PROFILE_TOTAL_EXPERIENCE_LABEL = 'TOTAL EXPERIENCE'
+export const GAME_PLAYER_PROFILE_TOTAL_DIGITAL_ENERGY_LABEL =
+  'COLLECTED DIGITAL ENERGY'
+export const GAME_PLAYER_PROFILE_TOTAL_CODE_FRAGMENTS_LABEL =
+  'COLLECTED CODE FRAGMENTS'
 export const GAME_PLAYER_PROFILE_LEVEL_LABEL = 'LEVEL'
 export const GAME_PLAYER_PROFILE_MAX_LEVEL = 'MAX LEVEL'
-export const GAME_PLAYER_PROFILE_TOTAL_ACTIVITIES = 'TOTAL ACTIVITIES'
 export const GAME_PLAYER_PROFILE_FRIENDS_EMPTY = 'WORK IN PROGRESS'
+export const GAME_PLAYER_PROFILE_RENAME_NAME_LABEL = 'Change player name'
+export const GAME_PLAYER_PROFILE_RENAME_NAME_TITLE = 'Change your player name'
+export const GAME_PLAYER_PROFILE_NAME_INPUT_LABEL = 'Player name'
+export const GAME_PLAYER_PROFILE_SAVE_NAME_LABEL = 'Save player name'
+export const GAME_PLAYER_PROFILE_CANCEL_NAME_LABEL =
+  'Cancel player name editing'
 
 // Digitama collection
 export const GAME_COLLECTION_DIGITAMAS_TITLE = 'DIGITAMAS'
@@ -147,6 +163,9 @@ export const GAME_ENCYCLOPEDIA_SCREEN_LABEL = 'Digital Encyclopedia'
 export const GAME_ENCYCLOPEDIA_TITLE = 'DIGITAL ENCYCLOPEDIA'
 export const GAME_ENCYCLOPEDIA_DESCRIPTION =
   'Explore the known Digimon species.'
+export const GAME_ENCYCLOPEDIA_INTRODUCTION_TITLE = 'DIGITAL ENCYCLOPEDIA'
+export const GAME_ENCYCLOPEDIA_INTRODUCTION_DESCRIPTION =
+  'Browse Digimon species, including their attributes, Fields, attacks, base stats, and capture profiles.'
 export const GAME_ENCYCLOPEDIA_SEARCH_LABEL = 'Search species'
 export const GAME_ENCYCLOPEDIA_SEARCH_PLACEHOLDER = 'Search Digimon species'
 export const GAME_ENCYCLOPEDIA_SPECIES_COUNT = '{{COUNT}} SPECIES'
@@ -187,9 +206,9 @@ export const GAME_PLAYER_PROFILE_DIGITAMAS_HATCHED = 'DIGITAMAS HATCHED'
 export const GAME_PLAYER_PROFILE_DIGITAMAS_FOUND = 'DIGITAMAS FOUND'
 
 export const GAME_INTRODUCTION_CONTINUE = 'CONTINUE'
-export const GAME_POI_INTRODUCTION_TITLE = 'POINTS OF INTEREST'
+export const GAME_POI_INTRODUCTION_TITLE = 'ACCESS POINTS'
 export const GAME_POI_INTRODUCTION_DESCRIPTION =
-  'Points of interest are places in the Digital World where you can collect rewards and discover activities.'
+  'Access Points are places in the Digital World where you can collect rewards and discover activities.'
 export const GAME_DUNGEON_INTRODUCTION_TITLE = 'DUNGEONS'
 export const GAME_DUNGEON_INTRODUCTION_DESCRIPTION =
   'Dungeons are special locations with challenges and opportunities to explore. More features will be available later.'

@@ -13,6 +13,10 @@
   --palette-white: #fff;
   --palette-red: #ef4444;
 
+  /* Shared screen motion timing */
+  --game-screen-transition-duration: 480ms;
+  --game-screen-enter-duration: 420ms;
+
   --font-family: 'Asap', sans-serif;
   font-family: var(--font-family);
   color: var(--palette-white);

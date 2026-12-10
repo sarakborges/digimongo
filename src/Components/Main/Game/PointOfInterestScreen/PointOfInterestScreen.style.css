@@ -11,7 +11,7 @@
   overflow: auto;
   color: var(--palette-white);
   isolation: isolate;
-  animation: point-of-interest-screen-enter 360ms ease-out both;
+  animation: point-of-interest-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 
 
@@ -91,8 +91,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .point-of-interest-screen {
-    animation: none;
-  }
-}

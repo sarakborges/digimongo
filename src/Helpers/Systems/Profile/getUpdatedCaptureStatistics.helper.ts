@@ -6,7 +6,16 @@ export function getUpdatedCaptureStatistics(
   fields: string[],
   attribute: DigimonAttribute
 ): PlayerProfileStatistics {
-  const normalizedFields = fields.filter((field) => field.trim().length > 0)
+  const normalizedFields = [...new Set(fields.filter((field) => field.trim()))]
+  const fieldCaptureCounts = { ...statistics.fieldCaptureCounts }
+  const attributeCaptureCounts = { ...statistics.attributeCaptureCounts }
+
+  normalizedFields.forEach((field) => {
+    fieldCaptureCounts[field] = (fieldCaptureCounts[field] ?? 0) + 1
+  })
+
+  attributeCaptureCounts[attribute] =
+    (attributeCaptureCounts[attribute] ?? 0) + 1
 
   return {
     ...statistics,
@@ -15,9 +24,8 @@ export function getUpdatedCaptureStatistics(
     fieldsCaught: [
       ...new Set([...statistics.fieldsCaught, ...normalizedFields])
     ],
-    attributesCaught:
-      attribute === 'None'
-        ? statistics.attributesCaught
-        : [...new Set([...statistics.attributesCaught, attribute])]
+    attributesCaught: [...new Set([...statistics.attributesCaught, attribute])],
+    fieldCaptureCounts,
+    attributeCaptureCounts
   }
 }

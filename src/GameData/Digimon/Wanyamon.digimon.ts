@@ -11,24 +11,7 @@ export const WANYAMON_SPECIES = createInTrainingSpecies(
       'A Digimon formed from data of small pets such as dogs and cats. It moves surprisingly fast, bonds closely when treated affectionately, and may suddenly bite after acting cute.',
     referenceUrl: 'https://wikimon.net/Wanyamon',
     image: '/digimons/wanyamon.png',
-    attacks: [
-      {
-        id: 'awa',
-        name: 'Awa',
-        type: 'fast',
-        element: 'Water',
-        damage: 5,
-        cooldown: 1.8
-      },
-      {
-        id: 'smile-fang',
-        name: 'Smile Fang',
-        type: 'charged',
-        element: 'Null',
-        damage: 32,
-        cooldown: 7.5
-      }
-    ],
+    attackIds: ['awa', 'smile-fang'],
     baseStats: {
       attack: 38,
       defense: 34,

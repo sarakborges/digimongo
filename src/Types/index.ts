@@ -2,6 +2,7 @@ export type { CaptureRewards } from './CaptureRewards.type'
 export type { DigimonAttribute } from './DigimonAttribute.type'
 export type {
   DigimonAttack,
+  DigimonAttackId,
   DigimonAttackSelection,
   DigimonAttackType
 } from './DigimonAttack.type'

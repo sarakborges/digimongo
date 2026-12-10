@@ -1,2 +1,3 @@
-@import '../DigimonCollectionScreen/DigimonCollectionScreenSearch.style.css';
-@import '../DigimonCollectionScreen/DigimonCollectionScreenSearchClear.style.css';
+.digimon-collection-screen-search-field {
+  width: 100%;
+}

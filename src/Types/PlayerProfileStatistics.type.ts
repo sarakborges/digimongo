@@ -5,6 +5,8 @@ export type PlayerProfileStatistics = {
   speciesCaught: string[]
   fieldsCaught: string[]
   attributesCaught: DigimonAttribute[]
+  fieldCaptureCounts: Record<string, number>
+  attributeCaptureCounts: Partial<Record<DigimonAttribute, number>>
   digitamasHatched: number
   digitamasFound: number
   digimonsComposed: number

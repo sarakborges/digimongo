@@ -6,7 +6,7 @@
   display: grid;
   justify-items: center;
   width: min(100%, 320px);
-  padding: 36px 26px 28px;
+  padding: 16px;
   text-align: center;
 }
 

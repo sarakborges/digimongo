@@ -19,6 +19,7 @@ type DigimonDetailsHeroProps = {
   attribute: string
   attributeImage?: string
   fields: string[]
+  showProgress?: boolean
   onRequestRename?: () => void
 }
 
@@ -31,18 +32,23 @@ export function DigimonDetailsHero({
   attribute,
   attributeImage,
   fields,
+  showProgress = true,
   onRequestRename
 }: DigimonDetailsHeroProps) {
   return (
     <section className="digimon-details-screen-hero">
-      <p className="game-cp digimon-details-screen-cp">
-        {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
-      </p>
-      <div
-        className="digimon-details-screen-cp-arc"
-        style={{ '--level-progress': levelProgress + '%' } as CSSProperties}
-        aria-hidden="true"
-      />
+      {showProgress && (
+        <>
+          <p className="game-cp digimon-details-screen-cp">
+            {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
+          </p>
+          <div
+            className="digimon-details-screen-cp-arc"
+            style={{ '--level-progress': levelProgress + '%' } as CSSProperties}
+            aria-hidden="true"
+          />
+        </>
+      )}
       <div className="digimon-details-screen-visual">
         <DigimonArtwork
           src={speciesImage}

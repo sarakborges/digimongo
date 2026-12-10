@@ -7,9 +7,15 @@ type ModalProps = {
   label: string
   children: ReactNode
   className?: string
+  descriptionId?: string
 }
 
-export function Modal({ label, children, className }: ModalProps) {
+export function Modal({
+  label,
+  children,
+  className,
+  descriptionId
+}: ModalProps) {
   return (
     <div
       className={['modal', className].filter(Boolean).join(' ')}
@@ -20,6 +26,7 @@ export function Modal({ label, children, className }: ModalProps) {
         role="dialog"
         aria-modal="true"
         aria-label={label}
+        aria-describedby={descriptionId}
       >
         {children}
       </section>

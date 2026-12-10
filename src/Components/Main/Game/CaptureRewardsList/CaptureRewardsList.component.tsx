@@ -34,7 +34,6 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
     >
       {categories.map((category) => (
         <section className="capture-rewards-list-category" key={category.label}>
-          <h2>{category.label}</h2>
           <div className="capture-rewards-list-entries">
             {category.entries.map((entry) => (
               <div className="capture-rewards-list-entry" key={entry.label}>

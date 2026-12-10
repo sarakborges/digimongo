@@ -11,32 +11,7 @@ export const TOKOMON_SPECIES = createInTrainingSpecies(
       'A tiny Digimon with limb-like protrusions beneath its body. Despite its adorable appearance and innocent nature, it may suddenly open its wide mouth and bite with densely packed fangs.',
     referenceUrl: 'https://wikimon.net/Tokomon',
     image: '/digimons/tokomon.png',
-    attacks: [
-      {
-        id: 'awa',
-        name: 'Awa',
-        type: 'fast',
-        element: 'Water',
-        damage: 5,
-        cooldown: 1.8
-      },
-      {
-        id: 'kamitsuki',
-        name: 'Kamitsuki',
-        type: 'fast',
-        element: 'Null',
-        damage: 7,
-        cooldown: 1.5
-      },
-      {
-        id: 'san-no-awa',
-        name: 'San no Awa',
-        type: 'charged',
-        element: 'Water',
-        damage: 31,
-        cooldown: 8
-      }
-    ],
+    attackIds: ['awa', 'kamitsuki', 'san-no-awa-charged'],
     baseStats: {
       attack: 38,
       defense: 31,

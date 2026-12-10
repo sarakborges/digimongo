@@ -11,24 +11,7 @@ export const HOPMON_SPECIES = createInTrainingSpecies(
       'A Baby Dragon Digimon covered in tiny scales that make it sturdier than it looks. It has overcome its timidity and developed a strong sense of justice even while young.',
     referenceUrl: 'https://wikimon.net/Hopmon',
     image: '/digimons/hopmon.png',
-    attacks: [
-      {
-        id: 'tackle',
-        name: 'Tackle',
-        type: 'fast',
-        element: 'Null',
-        damage: 5,
-        cooldown: 1.6
-      },
-      {
-        id: 'hop-hip',
-        name: 'Hop Hip',
-        type: 'charged',
-        element: 'Null',
-        damage: 32,
-        cooldown: 7.5
-      }
-    ],
+    attackIds: ['tackle-fast', 'hop-hip'],
     baseStats: {
       attack: 30,
       defense: 50,

@@ -1,4 +1,5 @@
 import type { DigimonCaptureSettings, DigimonSpecies } from '../../Types'
+import { getDigimonAttacks } from './getDigimonAttacks.helper'
 
 const IN_TRAINING_CAPTURE_SETTINGS = {
   clicksRequired: 5,
@@ -38,6 +39,17 @@ export function createInTrainingSpecies(
     definition.fields.some((field) => !field.trim())
   ) {
     throw new TypeError('In-Training species must define at least one Field.')
+  }
+
+  const attacks = getDigimonAttacks(definition.attackIds)
+
+  if (
+    !attacks.some((attack) => attack.type === 'fast') ||
+    !attacks.some((attack) => attack.type === 'charged')
+  ) {
+    throw new TypeError(
+      'In-Training species must define fast and charged attack IDs.'
+    )
   }
 
   const patternDropChance =

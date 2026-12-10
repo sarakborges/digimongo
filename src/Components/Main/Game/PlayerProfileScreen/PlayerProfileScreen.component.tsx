@@ -2,9 +2,10 @@ import { type FC, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import type { PlayerProfileStatistics } from '../../../../Types'
+import { GameTabs } from '../GameTabs'
+import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
-import { PlayerProfileTabs } from '../PlayerProfileTabs'
 import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -18,6 +19,7 @@ type PlayerProfileScreenProps = {
   codeFragments: number
   discoveredPatternsCount: number
   statistics: PlayerProfileStatistics
+  onRenamePlayerName: (name: string) => boolean
   onClose: () => void
 }
 
@@ -28,22 +30,32 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
   codeFragments,
   discoveredPatternsCount,
   statistics,
+  onRenamePlayerName,
   onClose
 }) => {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
+  const tabs: GameTabOption<'me' | 'friends'>[] = [
+    { value: 'me', label: getTexts('GAME_PLAYER_PROFILE_TAB_ME') },
+    { value: 'friends', label: getTexts('GAME_PLAYER_PROFILE_TAB_FRIENDS') }
+  ]
 
   return (
     <section
       className="player-profile-screen game-screen-surface"
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
     >
-      <PlayerProfileTabs activeTab={activeTab} onChange={setActiveTab} />
+      <GameTabs
+        activeTab={activeTab}
+        tabs={tabs}
+        ariaLabel={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+        onChange={setActiveTab}
+      />
       {activeTab === 'me' ? (
         <div
           className="player-profile-screen-content game-screen-tab-panel"
           role="tabpanel"
         >
-          <PlayerProfileIdentity name={name} />
+          <PlayerProfileIdentity name={name} onRename={onRenamePlayerName} />
           <PlayerProfileActivity
             experience={experience}
             digitalEnergy={digitalEnergy}

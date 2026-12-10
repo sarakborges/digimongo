@@ -9,7 +9,8 @@
   padding: 44px 22px 80px;
   overflow: hidden;
   color: var(--palette-white);
-  animation: main-menu-screen-enter 240ms ease-out both;
+  animation: main-menu-screen-enter var(--game-screen-enter-duration) ease-out
+    both;
 }
 
 .main-menu-screen-options {
@@ -18,7 +19,7 @@
   flex-direction: column;
   align-items: stretch;
   width: min(100%, 300px);
-  margin-left: auto;
+  margin-right: auto;
 }
 
 @keyframes main-menu-screen-enter {
@@ -28,13 +29,5 @@
 
   to {
     opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .main-menu-screen,
-  .main-menu-screen-option {
-    animation-duration: 160ms;
-    transition-duration: 160ms;
   }
 }

@@ -1,0 +1,96 @@
+.search-field {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 7px 10px 0 13px;
+  border: 1px solid color-mix(in srgb, var(--palette-blue) 18%, transparent);
+  border-radius: 12px;
+  color: color-mix(in srgb, var(--palette-white) 58%, transparent);
+  background: color-mix(in srgb, var(--palette-navy) 62%, transparent);
+  box-shadow:
+    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.search-field-icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 15px;
+  height: 15px;
+}
+
+.search-field .input-field {
+  display: contents;
+}
+
+.search-field .input-field-label {
+  grid-column: 2;
+  grid-row: 1;
+  color: color-mix(in srgb, var(--palette-white) 86%, transparent);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.search-field .input-field-control,
+.search-field .input-field-control:focus-visible {
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  color: var(--palette-white);
+  caret-color: color-mix(in srgb, var(--palette-white) 78%, transparent);
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+}
+
+.search-field .input-field-control::placeholder {
+  color: color-mix(in srgb, var(--palette-white) 48%, transparent);
+}
+
+.search-field .input-field-control::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-field .button.search-field-clear {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--palette-white);
+  background: transparent;
+  box-shadow: none;
+}
+
+.search-field .button.search-field-clear:focus-visible {
+  outline: 2px solid var(--palette-blue);
+  outline-offset: 2px;
+}
+
+.search-field:focus-within {
+  border-color: color-mix(in srgb, var(--palette-blue) 58%, transparent);
+  color: var(--palette-blue);
+  background: color-mix(in srgb, var(--palette-navy) 92%, transparent);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--palette-blue) 28%, transparent),
+    0 0 16px color-mix(in srgb, var(--palette-blue) 14%, transparent),
+    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
+}
