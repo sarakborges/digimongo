@@ -11,15 +11,19 @@ type StartPlayerRangeAnimationOptions = {
   initialPosition: Coordinates
   positionRef: MutableRefObject<Coordinates | null>
   isDisposed: () => boolean
+  canInteractWithWorld: () => boolean
   shouldUpdateNearbyPoints: (position: Coordinates) => boolean
   updateNearbyPoints: (position: Coordinates) => Promise<void>
 }
+
+const POINT_OF_INTEREST_LAYER_IDS = ['poi-glow', 'poi-marker']
 
 export function startPlayerRangeAnimation({
   map,
   initialPosition,
   positionRef,
   isDisposed,
+  canInteractWithWorld,
   shouldUpdateNearbyPoints,
   updateNearbyPoints
 }: StartPlayerRangeAnimationOptions) {
@@ -28,7 +32,21 @@ export function startPlayerRangeAnimation({
   ).matches
   let lastFrame = 0
   let animationFrame = 0
+  let nearbyPointsUpdatePending = false
   const animationStartedAt = performance.now()
+
+  const setPointOfInterestVisibility = (visible: boolean) => {
+    const visibility = visible ? 'visible' : 'none'
+
+    POINT_OF_INTEREST_LAYER_IDS.forEach((layerId) => {
+      if (
+        map.getLayer(layerId) &&
+        map.getLayoutProperty(layerId, 'visibility') !== visibility
+      ) {
+        map.setLayoutProperty(layerId, 'visibility', visibility)
+      }
+    })
+  }
 
   const animate = (timestamp: number) => {
     if (isDisposed()) {
@@ -57,12 +75,29 @@ export function startPlayerRangeAnimation({
       const rangeOpacity = 1 - easedFadeProgress
       const currentPosition = positionRef.current ?? initialPosition
       const rangeSource = map.getSource('player-range') as
-        GeoJSONSource | undefined
+        | GeoJSONSource
+        | undefined
 
-      if (shouldUpdateNearbyPoints(currentPosition)) {
-        void updateNearbyPoints(currentPosition).catch((error: unknown) => {
-          console.error('Could not update nearby POIs.', error)
-        })
+      if (!canInteractWithWorld()) {
+        setPointOfInterestVisibility(false)
+      } else if (shouldUpdateNearbyPoints(currentPosition)) {
+        nearbyPointsUpdatePending = true
+        setPointOfInterestVisibility(false)
+
+        void updateNearbyPoints(currentPosition)
+          .then(() => {
+            nearbyPointsUpdatePending = false
+
+            if (!isDisposed() && canInteractWithWorld()) {
+              setPointOfInterestVisibility(true)
+            }
+          })
+          .catch((error: unknown) => {
+            nearbyPointsUpdatePending = false
+            console.error('Could not update nearby Access Points.', error)
+          })
+      } else if (!nearbyPointsUpdatePending) {
+        setPointOfInterestVisibility(true)
       }
 
       rangeSource?.setData(
