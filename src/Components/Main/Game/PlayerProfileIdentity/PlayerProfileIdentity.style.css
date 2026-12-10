@@ -26,15 +26,39 @@
   height: 42px;
 }
 
-.player-profile-identity h1 {
+.player-profile-identity-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   max-width: 100%;
+}
+
+.player-profile-identity-name-row h1 {
+  min-width: 0;
   margin: 0;
   overflow: hidden;
   color: var(--palette-white);
   font-size: 22px;
   font-weight: 850;
   letter-spacing: 0.08em;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
   white-space: nowrap;
+}
+
+.player-profile-identity-name-row h1 span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.button.game-control-button.player-profile-identity-edit {
+  flex: 0 0 28px;
+  width: 28px;
+  min-height: 28px;
+  height: 28px;
+}
+
+.button.game-control-button.player-profile-identity-edit svg {
+  width: 11px;
+  height: 11px;
 }
