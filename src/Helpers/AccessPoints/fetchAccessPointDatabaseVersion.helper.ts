@@ -16,7 +16,9 @@ export async function fetchAccessPointDatabaseVersion(
   const version = String(payload.databaseVersion ?? '')
 
   if (!/^\d+$/.test(version)) {
-    throw new Error('The Access Point API returned an invalid database version.')
+    throw new Error(
+      'The Access Point API returned an invalid database version.'
+    )
   }
 
   return version
