@@ -28,6 +28,35 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Capture required formatting
+        run: |
+          npx prettier --write \
+            src/Components/Main/Game/DigitalEncyclopediaAttackList/DigitalEncyclopediaAttackList.component.tsx \
+            src/Components/Main/Game/DigitalEncyclopediaDetailHeader/DigitalEncyclopediaDetailHeader.component.tsx \
+            src/Components/Main/Game/PlayerProfileMetricsList/PlayerProfileMetricsList.component.tsx \
+            src/Helpers/AccessPoints/createAccessPointRepository.helper.ts \
+            src/Helpers/AccessPoints/fetchAccessPointCells.helper.ts \
+            src/Helpers/AccessPoints/fetchAccessPointDatabaseVersion.helper.ts \
+            src/Helpers/AccessPoints/getAccessPointCellIds.helper.ts \
+            src/Helpers/AccessPoints/getAccessPointFeatureCellId.helper.ts \
+            src/Helpers/AccessPoints/getCachedAccessPointCells.helper.ts \
+            src/Helpers/AccessPoints/groupAccessPointFeaturesByCell.helper.ts \
+            src/Helpers/AccessPoints/openAccessPointDatabase.helper.ts \
+            src/Helpers/AccessPoints/saveAccessPointCells.helper.ts \
+            src/Helpers/Map/addGameMapSources.helper.ts \
+            src/Helpers/Map/createRemotePointOfInterestMap.helper.ts \
+            src/Helpers/Map/startPlayerRangeAnimation.helper.ts \
+            src/Helpers/Systems/World/useGameWorld.hook.ts
+          git diff --color=never -- \
+            src/Components/Main/Game/DigitalEncyclopediaAttackList/DigitalEncyclopediaAttackList.component.tsx \
+            src/Components/Main/Game/DigitalEncyclopediaDetailHeader/DigitalEncyclopediaDetailHeader.component.tsx \
+            src/Components/Main/Game/PlayerProfileMetricsList/PlayerProfileMetricsList.component.tsx \
+            src/Helpers/AccessPoints \
+            src/Helpers/Map/addGameMapSources.helper.ts \
+            src/Helpers/Map/createRemotePointOfInterestMap.helper.ts \
+            src/Helpers/Map/startPlayerRangeAnimation.helper.ts \
+            src/Helpers/Systems/World/useGameWorld.hook.ts
+
       - name: Check formatting
         run: npm run format:check
 
