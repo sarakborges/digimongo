@@ -1,4 +1,5 @@
 import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
+
 import { ACCESS_POINT_CACHE_CELLS_STORE } from '../../Constants/AccessPoints.constants'
 
 type AccessPointCellEntry = {
@@ -24,6 +25,8 @@ export function saveAccessPointCells(
         transaction.error ?? new Error('Could not save Access Point cache.')
       )
     transaction.onabort = () =>
-      reject(transaction.error ?? new Error('Access Point cache write aborted.'))
+      reject(
+        transaction.error ?? new Error('Access Point cache write aborted.')
+      )
   })
 }
