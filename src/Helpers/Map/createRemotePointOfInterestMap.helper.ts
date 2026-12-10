@@ -1,6 +1,4 @@
 import type { Coordinates } from '../../Types'
-import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
-import { getDistanceInMeters } from '../Geo'
 import {
   createAccessPointRepository,
   getAccessPointCellIds
@@ -15,6 +13,7 @@ import {
   ACCESS_POINTS_API_BASE_URL,
   ACCESS_POINT_VISIBILITY_REFRESH_METERS
 } from '../../Constants/AccessPoints.constants'
+import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
 
 type IndexedPoint = {
   feature: AccessPointFeature
