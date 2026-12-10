@@ -22,16 +22,16 @@ export function openAccessPointDatabase(): Promise<IDBDatabase> {
       request.onupgradeneeded = () => {
         const database = request.result
 
-        if (!database.objectStoreNames.contains(ACCESS_POINT_CACHE_CELLS_STORE)) {
+        if (
+          !database.objectStoreNames.contains(ACCESS_POINT_CACHE_CELLS_STORE)
+        ) {
           database.createObjectStore(ACCESS_POINT_CACHE_CELLS_STORE, {
             keyPath: 'cellId'
           })
         }
 
         if (
-          !database.objectStoreNames.contains(
-            ACCESS_POINT_CACHE_METADATA_STORE
-          )
+          !database.objectStoreNames.contains(ACCESS_POINT_CACHE_METADATA_STORE)
         ) {
           database.createObjectStore(ACCESS_POINT_CACHE_METADATA_STORE, {
             keyPath: 'key'
