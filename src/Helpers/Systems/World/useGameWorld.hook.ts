@@ -5,13 +5,12 @@ import type {
   PlayerProfile,
   PointOfInterest
 } from '../../../Types'
-import {
-  ACCESS_POINT_MAX_GAMEPLAY_SPEED_METERS_PER_SECOND
-} from '../../../Constants/AccessPoints.constants'
-import { PLAYER_MOVE_SPEED_METERS_PER_SECOND } from '../../../Constants/Game.constants'
 import { useGameMap, usePlayerMapPosition, useSpawnTokenMap } from '../Map'
 import { usePlayerLocation, usePlayerMovement } from '../Player'
 import { useSpawnTokens } from '../Spawns'
+
+import { ACCESS_POINT_MAX_GAMEPLAY_SPEED_METERS_PER_SECOND } from '../../../Constants/AccessPoints.constants'
+import { PLAYER_MOVE_SPEED_METERS_PER_SECOND } from '../../../Constants/Game.constants'
 
 type JoystickInput = {
   x: number
@@ -38,8 +37,7 @@ export function useGameWorld({
 
   const canInteractWithWorld = useCallback(() => {
     const { x, y } = joystickInputRef.current
-    const speed =
-      Math.hypot(x, y) * PLAYER_MOVE_SPEED_METERS_PER_SECOND
+    const speed = Math.hypot(x, y) * PLAYER_MOVE_SPEED_METERS_PER_SECOND
 
     return speed <= ACCESS_POINT_MAX_GAMEPLAY_SPEED_METERS_PER_SECOND
   }, [])
