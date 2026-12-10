@@ -25,33 +25,38 @@ const fieldImagePaths: Record<string, string> = {
   'Wind Guardians': '/fields/wg.webp'
 }
 
+const digimonAttributes: DigimonAttribute[] = [
+  'Data',
+  'Vaccine',
+  'Virus',
+  'Free',
+  'Variable',
+  'Unknown',
+  'None'
+]
+
 export function getPlayerProfileCategoryMetrics(
   statistics: PlayerProfileStatistics
 ): PlayerProfileCategoryMetricGroup[] {
-  const fields = Object.entries(statistics.fieldCaptureCounts)
+  const fields = Object.entries(fieldImagePaths)
     .sort(([first], [second]) => first.localeCompare(second))
-    .map(([field, value]) => ({
+    .map(([field, imagePath]) => ({
       label: field,
-      value,
-      imagePath: fieldImagePaths[field]
+      value: statistics.fieldCaptureCounts[field] ?? 0,
+      imagePath
     }))
-  const attributes = Object.entries(statistics.attributeCaptureCounts)
-    .filter((entry): entry is [string, number] => typeof entry[1] === 'number')
-    .sort(([first], [second]) => first.localeCompare(second))
-    .map(([attribute, value]) => {
-      const presentation = getDigimonAttributePresentation(
-        attribute as DigimonAttribute
-      )
+  const attributes = digimonAttributes.map((attribute) => {
+    const presentation = getDigimonAttributePresentation(attribute)
 
-      return {
-        label:
-          attribute === 'None'
-            ? getTexts('GAME_PLAYER_PROFILE_NO_ATTRIBUTE_METRIC_LABEL')
-            : presentation.attribute,
-        value,
-        imagePath: presentation.attributeImage
-      }
-    })
+    return {
+      label:
+        attribute === 'None'
+          ? getTexts('GAME_PLAYER_PROFILE_NO_ATTRIBUTE_METRIC_LABEL')
+          : presentation.attribute,
+      value: statistics.attributeCaptureCounts[attribute] ?? 0,
+      imagePath: presentation.attributeImage
+    }
+  })
 
   return [
     {
@@ -62,5 +67,5 @@ export function getPlayerProfileCategoryMetrics(
       title: getTexts('GAME_PLAYER_PROFILE_ATTRIBUTES_METRICS_TITLE'),
       metrics: attributes
     }
-  ].filter((group) => group.metrics.length > 0)
+  ]
 }
