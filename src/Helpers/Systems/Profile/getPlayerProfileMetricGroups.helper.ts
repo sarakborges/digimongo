@@ -59,10 +59,7 @@ export function getPlayerProfileMetricGroups({
             getTexts('GAME_PLAYER_PROFILE_TOTAL_CODE_FRAGMENTS_LABEL'),
             codeFragments
           ],
-          [
-            getTexts('GAME_PLAYER_PROFILE_TOTAL_EXPERIENCE_LABEL'),
-            experience
-          ]
+          [getTexts('GAME_PLAYER_PROFILE_TOTAL_EXPERIENCE_LABEL'), experience]
         ]
       },
       {
