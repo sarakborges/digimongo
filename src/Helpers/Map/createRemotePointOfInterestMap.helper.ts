@@ -1,14 +1,20 @@
 import type { Coordinates } from '../../Types'
-import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
-import {
-  ACCESS_POINT_VISIBILITY_REFRESH_METERS,
-  ACCESS_POINTS_API_BASE_URL
-} from '../../Constants/AccessPoints.constants'
 import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
 import { getDistanceInMeters } from '../Geo'
-import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
-import { createAccessPointRepository, getAccessPointCellIds } from '../AccessPoints'
+import {
+  createAccessPointRepository,
+  getAccessPointCellIds
+} from '../AccessPoints'
+import { getDistanceInMeters } from '../Geo'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
+import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+
+import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
+
+import {
+  ACCESS_POINTS_API_BASE_URL,
+  ACCESS_POINT_VISIBILITY_REFRESH_METERS
+} from '../../Constants/AccessPoints.constants'
 
 type IndexedPoint = {
   feature: AccessPointFeature
@@ -108,9 +114,7 @@ export function createRemotePointOfInterestMap(
 
   const load = async () => {
     await repository.initialize()
-    await updateVisiblePointOfInterests(
-      positionRef.current ?? initialPosition
-    )
+    await updateVisiblePointOfInterests(positionRef.current ?? initialPosition)
     return true
   }
 
