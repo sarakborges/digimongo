@@ -9,6 +9,9 @@ import { useGameMap, usePlayerMapPosition, useSpawnTokenMap } from '../Map'
 import { usePlayerLocation, usePlayerMovement } from '../Player'
 import { useSpawnTokens } from '../Spawns'
 
+import { ACCESS_POINT_MAX_GAMEPLAY_SPEED_METERS_PER_SECOND } from '../../../Constants/AccessPoints.constants'
+import { PLAYER_MOVE_SPEED_METERS_PER_SECOND } from '../../../Constants/Game.constants'
+
 type JoystickInput = {
   x: number
   y: number
@@ -32,6 +35,13 @@ export function useGameWorld({
   const [pointOfInterestCooldownRefresh, setPointOfInterestCooldownRefresh] =
     useState(0)
 
+  const canInteractWithWorld = useCallback(() => {
+    const { x, y } = joystickInputRef.current
+    const speed = Math.hypot(x, y) * PLAYER_MOVE_SPEED_METERS_PER_SECOND
+
+    return speed <= ACCESS_POINT_MAX_GAMEPLAY_SPEED_METERS_PER_SECOND
+  }, [])
+
   const { position, setPosition, positionRef, error, retryLocation } =
     usePlayerLocation(profile !== null)
 
@@ -40,6 +50,7 @@ export function useGameWorld({
       initialPosition: position,
       positionRef,
       tokensRef,
+      canInteractWithWorld,
       onEncounterSelect,
       onPointOfInterestSelect,
       onDungeonSelect

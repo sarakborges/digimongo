@@ -9,6 +9,7 @@ type RegisterMapDungeonClickOptions = {
   poiMap: ReturnType<typeof createPointOfInterestMap>
   isClickSuppressed: () => boolean
   isDisposed: () => boolean
+  canInteract: () => boolean
   onSelect: (dungeon: PointOfInterest) => void
 }
 
@@ -17,10 +18,12 @@ export function registerMapDungeonClick({
   poiMap,
   isClickSuppressed,
   isDisposed,
+  canInteract,
   onSelect
 }: RegisterMapDungeonClickOptions) {
   map.on('click', 'dungeon-marker', async (event) => {
     if (
+      !canInteract() ||
       isClickSuppressed() ||
       map.queryRenderedFeatures(event.point, {
         layers: ['player-position-marker']
@@ -51,7 +54,7 @@ export function registerMapDungeonClick({
       poiCollection = poiMap.getCollection()
     }
 
-    if (isDisposed()) {
+    if (isDisposed() || !canInteract()) {
       return
     }
 

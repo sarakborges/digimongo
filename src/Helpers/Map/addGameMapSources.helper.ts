@@ -2,6 +2,8 @@ import type { Coordinates } from '../../Types'
 import { createPointCollection } from '../Geo'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
+import { ACCESS_POINTS_API_BASE_URL } from '../../Constants/AccessPoints.constants'
+
 export function addGameMapSources(
   map: MapLibreMap,
   initialPosition: Coordinates
@@ -18,7 +20,9 @@ export function addGameMapSources(
 
   map.addSource('pois', {
     type: 'geojson',
-    data: '/data/pois.geojson',
+    data: ACCESS_POINTS_API_BASE_URL
+      ? { type: 'FeatureCollection', features: [] }
+      : '/data/pois.geojson',
     promoteId: 'id'
   })
 

@@ -23,6 +23,7 @@ type LoadDigimonTokenImagesOptions = {
   tokensRef: MutableRefObject<DigimonEncounter[]>
   isDisposed: () => boolean
   consumeClickSuppression: () => boolean
+  canInteract: () => boolean
   onEncounterSelect: (encounter: DigimonEncounter) => void
 }
 
@@ -69,6 +70,7 @@ export async function loadDigimonTokenImages({
   tokensRef,
   isDisposed,
   consumeClickSuppression,
+  canInteract,
   onEncounterSelect
 }: LoadDigimonTokenImagesOptions) {
   const fallbackImage = await loadMapImage(DIGIMON_FALLBACK_ARTWORK)
@@ -104,6 +106,7 @@ export async function loadDigimonTokenImages({
     positionRef,
     tokensRef,
     consumeClickSuppression,
+    canInteract,
     onSelect: onEncounterSelect
   })
 
