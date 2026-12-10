@@ -134,6 +134,7 @@ export function useGameMap({
       | ((event: { sourceId?: string }) => void)
       | null = null
     let pointsOfInterestLoadStarted = false
+    let rangeAnimationStarted = false
     let stopPlayerRangeAnimation: () => void = () => undefined
     const resizeObserver =
       typeof ResizeObserver === 'undefined'
@@ -153,6 +154,23 @@ export function useGameMap({
         )
       : createPointOfInterestMap(map, initialPosition, positionRef)
 
+    const startRangeAnimation = () => {
+      if (rangeAnimationStarted || mapDisposed) {
+        return
+      }
+
+      rangeAnimationStarted = true
+      stopPlayerRangeAnimation = startPlayerRangeAnimation({
+        map,
+        initialPosition,
+        positionRef,
+        isDisposed: () => mapDisposed,
+        canInteractWithWorld,
+        shouldUpdateNearbyPoints: poiMap.shouldUpdate,
+        updateNearbyPoints: poiMap.updateVisiblePointOfInterests
+      })
+    }
+
     map.once('load', () => {
       for (const layer of map.getStyle().layers ?? []) {
         if (layer.type === 'symbol') {
@@ -161,18 +179,7 @@ export function useGameMap({
       }
 
       applyMapPalette(map, resolveColorToken)
-
       addPlayerRangeLayer(map, initialPosition, resolveColorToken)
-
-      stopPlayerRangeAnimation = startPlayerRangeAnimation({
-        map,
-        initialPosition,
-        positionRef,
-        isDisposed: () => mapDisposed,
-        shouldUpdateNearbyPoints: poiMap.shouldUpdate,
-        updateNearbyPoints: poiMap.updateVisiblePointOfInterests
-      })
-
       addGameMapSources(map, initialPosition)
 
       pointsOfInterestSourceListener = (event) => {
@@ -192,14 +199,18 @@ export function useGameMap({
         void poiMap
           .load()
           .then(() => {
-            if (!mapDisposed) {
-              setPointsOfInterestReady(true)
+            if (mapDisposed) {
+              return
             }
+
+            startRangeAnimation()
+            setPointsOfInterestReady(true)
           })
           .catch((error: unknown) => {
             console.error('Could not load nearby Access Points.', error)
 
             if (!mapDisposed) {
+              startRangeAnimation()
               setPointsOfInterestReady(true)
             }
           })
@@ -207,9 +218,7 @@ export function useGameMap({
       map.on('sourcedata', pointsOfInterestSourceListener)
 
       addPointOfInterestLayers(map, resolveColorToken)
-
       addDungeonLayers(map, resolveColorToken)
-
       addSpawnTokenLayers(map, resolveColorToken)
       addPlayerPositionGlowLayer(map, resolveColorToken)
       addPlayerProfileMarker(map, resolveColorToken)
