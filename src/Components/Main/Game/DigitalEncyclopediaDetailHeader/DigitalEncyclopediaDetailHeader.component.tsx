@@ -1,8 +1,9 @@
 import type { DigimonSpecies } from '../../../../Types'
-import { getDigimonAttributePresentation } from '../../../../Helpers/Digimon'
-import { getTexts } from '../../../../Helpers/Language'
 import { DigimonArtwork } from '../DigimonArtwork'
 import { DigimonDetailsClassification } from '../DigimonDetailsClassification'
+
+import { getDigimonAttributePresentation } from '../../../../Helpers/Digimon'
+import { getTexts } from '../../../../Helpers/Language'
 
 import '../DigimonDetailsHero/DigimonDetailsHero.style.css'
 import '../DigimonDetailsHero/DigimonDetailsHeroIdentity.style.css'
