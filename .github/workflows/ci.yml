@@ -7,55 +7,11 @@ on:
   push:
     branches:
       - main
-      - fix/encyclopedia-responsive-layout
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  normalize:
-    if: github.event_name == 'push' && !contains(github.event.head_commit.message, '[skip-autoformat]')
-    name: Sync main and format
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout feature branch
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 0
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Merge main, keeping feature changes on conflicts
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin main
-          git merge origin/main --no-edit -X ours
-
-      - name: Format and validate
-        run: |
-          npm run format
-          npm run format:check
-          npm run build
-
-      - name: Push synchronized branch
-        env:
-          BRANCH_NAME: ${{ github.ref_name }}
-        run: |
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: sync main and apply Prettier [skip-autoformat]"
-          fi
-          git push origin "HEAD:refs/heads/${BRANCH_NAME}"
-
   format:
     name: Prettier check
     runs-on: ubuntu-latest
@@ -85,6 +41,7 @@ jobs:
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
+
         with:
           node-version: 22
 
