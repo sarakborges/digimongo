@@ -1,5 +1,7 @@
 import { DigimonDecomposeModal } from '../DigimonDecomposeModal'
-import { DigimonNicknameModal } from '../DigimonNicknameModal'
+import { NameEditModal } from '../NameEditModal'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 type DigimonDetailsScreenDialogsProps = {
   displayName: string
@@ -26,10 +28,17 @@ export function DigimonDetailsScreenDialogs({
 }: DigimonDetailsScreenDialogsProps) {
   return (
     <>
-      <DigimonNicknameModal
+      <NameEditModal
         open={nicknameOpen}
-        displayName={displayName}
-        nickname={nickname}
+        title={getTexts('GAME_DETAILS_RENAME_LABEL', {
+          '{{NAME}}': displayName
+        })}
+        inputId="digimon-nickname-edit"
+        inputLabel={getTexts('GAME_DETAILS_NICKNAME_LABEL')}
+        value={nickname}
+        saveLabel={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
+        cancelLabel={getTexts('GAME_DETAILS_CANCEL_NICKNAME_LABEL')}
+        maxLength={24}
         onChange={onNicknameChange}
         onCancel={onNicknameCancel}
         onSave={onNicknameSave}
