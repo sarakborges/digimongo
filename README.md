@@ -43,6 +43,31 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 - `npm run generate:dungeons` gera `public/data/dungeons.geojson` a partir dos POIs e precisa ser executado após uma nova importação.
 - `npm run test:dungeons` valida os limites e a seleção determinística das âncoras.
 
+## Access Points e cache local
+
+A API de Access Points é opcional durante o desenvolvimento. Configure
+`VITE_ACCESS_POINTS_API_URL` no arquivo `.env` com a origem do backend,
+sem acrescentar `/api` ao final. Exemplo: `http://localhost:3000`.
+
+Quando a variável está configurada, o cliente:
+
+- Consulta a versão global do banco uma vez ao iniciar o mapa.
+- Invalida todas as células armazenadas no IndexedDB quando a versão muda.
+- Busca Access Points em células S2 nível 17, mantendo também em cache células
+  sem registros para não repetir consultas vazias.
+- Persiste as células no IndexedDB e reutiliza os dados entre sessões.
+- Não busca células ausentes enquanto a velocidade estimada do jogador exceder
+  3 m/s; o mapa atualiza os pontos quando o jogador para ou reduz a velocidade.
+- Renderiza e permite interagir somente com Access Points dentro de 80 m.
+
+Sem `VITE_ACCESS_POINTS_API_URL`, o jogo continua usando
+`public/data/pois.geojson` como fonte local. A API de Access Points não altera
+o carregamento local dos arquivos de spawn ou dungeons.
+
+O backend deve permitir a origem do frontend em sua configuração CORS. Consulte
+o README de `digimongo-backend` para migrations, importação dos dados e
+configuração da API.
+
 ## O que existe nesta primeira versão
 
 - Mapa vetorial em tela cheia com MapLibre GL e OpenFreeMap.

@@ -10,6 +10,7 @@ type RegisterMapPointOfInterestClickOptions = {
   map: MapLibreMap
   positionRef: { current: Coordinates | null }
   isClickSuppressed: () => boolean
+  canInteract: () => boolean
   onSelect: (point: PointOfInterest) => void
 }
 
@@ -17,10 +18,12 @@ export function registerMapPointOfInterestClick({
   map,
   positionRef,
   isClickSuppressed,
+  canInteract,
   onSelect
 }: RegisterMapPointOfInterestClickOptions) {
   map.on('click', 'poi-marker', (event) => {
     if (
+      !canInteract() ||
       isClickSuppressed() ||
       map.queryRenderedFeatures(event.point, {
         layers: ['player-position-marker', 'dungeon-marker']

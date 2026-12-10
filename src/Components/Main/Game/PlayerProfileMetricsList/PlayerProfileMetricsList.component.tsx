@@ -34,19 +34,43 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
     {
       title: getTexts('GAME_PLAYER_PROFILE_METRICS_RESEARCH'),
       metrics: [
-        [getTexts('GAME_PLAYER_PROFILE_DISCOVERED_PATTERNS'), discoveredPatternsCount],
-        [getTexts('GAME_PLAYER_PROFILE_DIGIMONS_COMPOSED'), statistics.digimonsComposed]
+        [
+          getTexts('GAME_PLAYER_PROFILE_DISCOVERED_PATTERNS'),
+          discoveredPatternsCount
+        ],
+        [
+          getTexts('GAME_PLAYER_PROFILE_DIGIMONS_COMPOSED'),
+          statistics.digimonsComposed
+        ]
       ]
     },
     {
       title: getTexts('GAME_PLAYER_PROFILE_METRICS_COLLECTION'),
       metrics: [
-        [getTexts('GAME_PLAYER_PROFILE_TOTAL_DIGIMONS_CAUGHT'), statistics.totalDigimonsCaught],
-        [getTexts('GAME_PLAYER_PROFILE_SPECIES_CAUGHT'), statistics.speciesCaught.length],
-        [getTexts('GAME_PLAYER_PROFILE_FIELDS_CAUGHT'), statistics.fieldsCaught.length],
-        [getTexts('GAME_PLAYER_PROFILE_ATTRIBUTES_CAUGHT'), statistics.attributesCaught.length],
-        [getTexts('GAME_PLAYER_PROFILE_DIGITAMAS_HATCHED'), statistics.digitamasHatched],
-        [getTexts('GAME_PLAYER_PROFILE_DIGITAMAS_FOUND'), statistics.digitamasFound]
+        [
+          getTexts('GAME_PLAYER_PROFILE_TOTAL_DIGIMONS_CAUGHT'),
+          statistics.totalDigimonsCaught
+        ],
+        [
+          getTexts('GAME_PLAYER_PROFILE_SPECIES_CAUGHT'),
+          statistics.speciesCaught.length
+        ],
+        [
+          getTexts('GAME_PLAYER_PROFILE_FIELDS_CAUGHT'),
+          statistics.fieldsCaught.length
+        ],
+        [
+          getTexts('GAME_PLAYER_PROFILE_ATTRIBUTES_CAUGHT'),
+          statistics.attributesCaught.length
+        ],
+        [
+          getTexts('GAME_PLAYER_PROFILE_DIGITAMAS_HATCHED'),
+          statistics.digitamasHatched
+        ],
+        [
+          getTexts('GAME_PLAYER_PROFILE_DIGITAMAS_FOUND'),
+          statistics.digitamasFound
+        ]
       ]
     }
   ] as const

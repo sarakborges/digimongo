@@ -11,14 +11,21 @@ type RegisterMapHoverInteractionsOptions = {
   map: MapLibreMap
   positionRef: MutableRefObject<Coordinates | null>
   tokensRef: MutableRefObject<DigimonEncounter[]>
+  canInteract: () => boolean
 }
 
 export function registerMapHoverInteractions({
   map,
   positionRef,
-  tokensRef
+  tokensRef,
+  canInteract
 }: RegisterMapHoverInteractionsOptions) {
   map.on('mousemove', (event) => {
+    if (!canInteract()) {
+      map.getCanvas().style.cursor = ''
+      return
+    }
+
     const currentPosition = positionRef.current
     const pointerCoordinates = {
       latitude: event.lngLat.lat,
