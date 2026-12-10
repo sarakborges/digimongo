@@ -36,6 +36,7 @@ export function getGameMenuLayerProps(
       controller.markPageSeen('encyclopedia'),
     onDismissResearchIntroduction: () => controller.markPageSeen('research'),
     onDismissQuestsIntroduction: () => controller.markPageSeen('quests'),
+    onRenamePlayerName: controller.renamePlayerName,
     onCloseProfile: controller.handleCloseProfile,
     onBackToMenu: controller.handleBackToMenu
   }
