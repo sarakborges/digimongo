@@ -1,4 +1,5 @@
 import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
+
 import { ACCESS_POINT_CACHE_CELLS_STORE } from '../../Constants/AccessPoints.constants'
 
 type CachedAccessPointCell = {
@@ -21,7 +22,9 @@ export async function getCachedAccessPointCells(
         const request = store.get(cellId)
         request.onsuccess = () => resolve(request.result ?? null)
         request.onerror = () =>
-          reject(request.error ?? new Error('Could not read Access Point cache.'))
+          reject(
+            request.error ?? new Error('Could not read Access Point cache.')
+          )
       })
   )
   const entries = await Promise.all(requests)
