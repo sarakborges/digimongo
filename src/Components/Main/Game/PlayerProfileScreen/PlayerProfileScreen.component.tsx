@@ -1,11 +1,11 @@
 import { type FC, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import type { PlayerProfileStatistics } from '../../../../Types'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
-import type { PlayerProfileStatistics } from '../../../../Types'
 import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
