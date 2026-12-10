@@ -56,25 +56,28 @@
 }
 
 .player-profile-metrics-list dl.player-profile-metrics-list-category-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
 }
 
 .player-profile-metrics-list-category-grid > div {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
-  padding: 10px;
-  border: 1px solid color-mix(in srgb, var(--palette-cyan) 16%, transparent);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--palette-navy) 48%, transparent);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .player-profile-metrics-list-category-grid dt {
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
   width: 32px;
   height: 32px;
 }
