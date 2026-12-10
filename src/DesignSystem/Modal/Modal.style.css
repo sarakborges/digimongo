@@ -44,9 +44,3 @@
     0 0 16px color-mix(in srgb, var(--palette-blue) 16%, transparent);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .modal,
-  .modal-dialog {
-    animation-duration: 160ms;
-  }
-}

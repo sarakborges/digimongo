@@ -28,8 +28,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .onboarding-transition {
-    animation-duration: var(--game-screen-transition-reduced-duration);
-  }
-}

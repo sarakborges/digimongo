@@ -90,9 +90,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .introduction-dialog {
-    animation-name: game-screen-enter-reduced;
-    animation-duration: var(--game-screen-transition-reduced-duration);
-  }
-}

@@ -60,14 +60,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .digital-encyclopedia-screen {
-    animation-duration: var(--game-screen-transition-reduced-duration);
-  }
-
-  .digital-encyclopedia-screen-entry,
-  .digital-encyclopedia-screen-panel {
-    animation-duration: 160ms;
-    transition-duration: 160ms;
-  }
-}

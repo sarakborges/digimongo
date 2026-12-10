@@ -25,23 +25,3 @@
   }
 }
 
-@keyframes capture-screen-enter-reduced {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .capture-screen {
-    animation-name: capture-screen-enter-reduced;
-    animation-duration: var(--game-screen-transition-reduced-duration);
-  }
-
-  .capture-screen-feedback {
-    animation-duration: 260ms;
-  }
-}

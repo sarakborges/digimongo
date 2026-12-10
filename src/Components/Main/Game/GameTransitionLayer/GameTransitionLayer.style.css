@@ -2,16 +2,6 @@
   display: contents;
 }
 
-@keyframes game-screen-enter-reduced {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 .game-capture-transition {
   position: absolute;
   z-index: 1400;
@@ -54,12 +44,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .game-screen-transition {
-    animation-duration: var(--game-screen-transition-reduced-duration);
-  }
-
-  .game-capture-transition {
-    animation-duration: 220ms;
-  }
-}

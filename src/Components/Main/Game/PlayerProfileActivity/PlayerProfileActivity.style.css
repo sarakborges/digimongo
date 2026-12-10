@@ -65,8 +65,3 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .player-profile-activity-experience span {
-    transition-duration: 160ms;
-  }
-}

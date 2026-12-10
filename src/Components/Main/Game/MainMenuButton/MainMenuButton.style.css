@@ -26,19 +26,3 @@
   }
 }
 
-@keyframes main-menu-button-enter-reduced {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .main-menu-button {
-    animation-name: main-menu-button-enter-reduced;
-    animation-duration: 350ms;
-  }
-}

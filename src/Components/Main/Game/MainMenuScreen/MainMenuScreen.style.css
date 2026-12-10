@@ -32,10 +32,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .main-menu-screen,
-  .main-menu-screen-option {
-    animation-duration: var(--game-screen-transition-reduced-duration);
-    transition-duration: 160ms;
-  }
-}

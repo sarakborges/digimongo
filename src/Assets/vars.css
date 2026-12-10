@@ -16,7 +16,6 @@
   /* Shared screen motion timing */
   --game-screen-transition-duration: 480ms;
   --game-screen-enter-duration: 420ms;
-  --game-screen-transition-reduced-duration: 350ms;
 
   --font-family: 'Asap', sans-serif;
   font-family: var(--font-family);

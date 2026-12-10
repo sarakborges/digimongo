@@ -55,8 +55,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .player-profile-screen {
-    animation-duration: var(--game-screen-transition-reduced-duration);
-  }
-}

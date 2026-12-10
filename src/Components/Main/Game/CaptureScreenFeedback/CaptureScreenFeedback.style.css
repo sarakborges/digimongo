@@ -34,8 +34,4 @@
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .capture-screen-feedback {
-    animation-duration: 260ms;
-  }
-}
+

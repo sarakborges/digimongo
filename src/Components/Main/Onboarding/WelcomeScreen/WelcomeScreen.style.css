@@ -67,19 +67,3 @@
   }
 }
 
-@keyframes welcome-screen-enter-reduced {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .welcome-screen {
-    animation-name: welcome-screen-enter-reduced;
-    animation-duration: var(--game-screen-transition-reduced-duration);
-  }
-}

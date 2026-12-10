@@ -8,17 +8,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .digimon-collection-screen-sort-option,
-  .digimon-collection-screen-tab {
-    transition-duration: 160ms;
-  }
-
-  .digimon-collection-screen-sort-menu {
-    animation-duration: 160ms;
-  }
-}
-
 @keyframes digimon-collection-screen-enter {
   from {
     opacity: 0;
@@ -28,37 +17,6 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes digimon-collection-screen-enter-reduced {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .digimon-collection-screen-results {
-    animation-duration: var(--game-screen-transition-reduced-duration);
-  }
-
-  .digimon-collection-screen {
-    animation-name: digimon-collection-screen-enter-reduced;
-    animation-duration: var(--game-screen-transition-reduced-duration);
-  }
-
-  .digimon-collection-entry,
-  .digimon-collection-entry-visual img,
-  .digimon-collection-screen-search,
-  .digimon-collection-screen-search input,
-  .digimon-collection-screen-search-clear,
-  .digimon-collection-screen-sort-option,
-  .digimon-collection-screen-sort-trigger {
-    transition-duration: 160ms;
   }
 }
 

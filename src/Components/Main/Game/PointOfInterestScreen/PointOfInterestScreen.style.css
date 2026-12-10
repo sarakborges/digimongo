@@ -91,9 +91,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .point-of-interest-screen {
-    animation-name: game-screen-enter-reduced;
-    animation-duration: var(--game-screen-transition-reduced-duration);
-  }
-}

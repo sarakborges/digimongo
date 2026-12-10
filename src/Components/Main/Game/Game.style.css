@@ -58,9 +58,3 @@
   outline: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .loading-screen,
-  .game-map {
-    transition-duration: var(--game-screen-transition-reduced-duration);
-  }
-}

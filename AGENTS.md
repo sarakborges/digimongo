@@ -198,7 +198,7 @@ Os imports devem manter os grupos visualmente separados por uma linha em branco.
 - Respeitar safe areas em dispositivos móveis.
 - Usar estados de foco visíveis e semântica acessível.
 - Interações de mouse e toque devem funcionar por Pointer Events quando aplicável.
-- Animações devem ter cleanup e respeitar `prefers-reduced-motion`.
+- Animações devem ter cleanup.
 - Valores dinâmicos de apresentação podem usar CSS custom properties; não espalhar estilos inline estáticos.
 - Não adicionar dependências visuais ou bibliotecas sem necessidade demonstrável.
 

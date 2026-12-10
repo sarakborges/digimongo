@@ -26,8 +26,3 @@
   letter-spacing: 0.16em;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .research-screen {
-    animation-duration: var(--game-screen-transition-reduced-duration);
-  }
-}
