@@ -61,6 +61,7 @@ export const PlayerProfileIdentity: FC<PlayerProfileIdentityProps> = ({
         inputId="player-name-edit"
         inputLabel={getTexts('GAME_PLAYER_PROFILE_NAME_INPUT_LABEL')}
         value={nameDraft}
+        required
         saveLabel={getTexts('GAME_PLAYER_PROFILE_SAVE_NAME_LABEL')}
         cancelLabel={getTexts('GAME_PLAYER_PROFILE_CANCEL_NAME_LABEL')}
         onChange={setNameDraft}
