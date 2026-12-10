@@ -1,7 +1,8 @@
 import type { Coordinates } from '../../Types'
-import { ACCESS_POINTS_API_BASE_URL } from '../../Constants/AccessPoints.constants'
 import { createPointCollection } from '../Geo'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import { ACCESS_POINTS_API_BASE_URL } from '../../Constants/AccessPoints.constants'
 
 export function addGameMapSources(
   map: MapLibreMap,
