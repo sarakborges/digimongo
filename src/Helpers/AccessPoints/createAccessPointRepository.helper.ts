@@ -9,12 +9,16 @@ import { synchronizeAccessPointCacheVersion } from './synchronizeAccessPointCach
 
 export function createAccessPointRepository(apiBaseUrl: string) {
   const memoryCache = new Map<string, AccessPointFeature[]>()
+  const inFlightCells = new Map<string, Promise<void>>()
   let database: IDBDatabase | null = null
   let initialization: Promise<void> | null = null
 
   const initialize = () => {
     if (!initialization) {
-      initialization = initializeCache()
+      initialization = initializeCache().catch((error: unknown) => {
+        initialization = null
+        throw error
+      })
     }
 
     return initialization
@@ -33,6 +37,55 @@ export function createAccessPointRepository(apiBaseUrl: string) {
     }
   }
 
+  const readCachedCells = async (cellIds: string[]) => {
+    if (!database || cellIds.length === 0) {
+      return
+    }
+
+    try {
+      const cachedCells = await getCachedAccessPointCells(database, cellIds)
+      cachedCells.forEach((features, cellId) =>
+        memoryCache.set(cellId, features)
+      )
+    } catch (error) {
+      console.warn('Could not read the Access Point cache.', error)
+      database.close()
+      database = null
+    }
+  }
+
+  const fetchCells = (cellIds: string[]) => {
+    if (cellIds.length === 0) {
+      return Promise.resolve()
+    }
+
+    const request = fetchAccessPointCells(apiBaseUrl, cellIds)
+      .then(async (collection) => {
+        const cells = groupAccessPointFeaturesByCell(
+          collection.features,
+          cellIds
+        )
+
+        cells.forEach(({ cellId, features }) =>
+          memoryCache.set(cellId, features)
+        )
+
+        if (database) {
+          try {
+            await saveAccessPointCells(database, cells)
+          } catch (error) {
+            console.warn('Could not persist the Access Point cache.', error)
+          }
+        }
+      })
+      .finally(() => {
+        cellIds.forEach((cellId) => inFlightCells.delete(cellId))
+      })
+
+    cellIds.forEach((cellId) => inFlightCells.set(cellId, request))
+    return request
+  }
+
   const loadCells = async (
     cellIds: string[],
     canFetchMissing: boolean
@@ -40,43 +93,25 @@ export function createAccessPointRepository(apiBaseUrl: string) {
     await initialize()
 
     const uncachedIds = cellIds.filter((cellId) => !memoryCache.has(cellId))
-
-    if (database && uncachedIds.length > 0) {
-      try {
-        const cachedCells = await getCachedAccessPointCells(
-          database,
-          uncachedIds
-        )
-        cachedCells.forEach((features, cellId) =>
-          memoryCache.set(cellId, features)
-        )
-      } catch (error) {
-        console.warn('Could not read the Access Point cache.', error)
-        database.close()
-        database = null
-      }
-    }
+    await readCachedCells(uncachedIds)
 
     const missingIds = cellIds.filter((cellId) => !memoryCache.has(cellId))
 
     if (canFetchMissing && missingIds.length > 0) {
-      const collection = await fetchAccessPointCells(apiBaseUrl, missingIds)
-      const cells = groupAccessPointFeaturesByCell(
-        collection.features,
-        missingIds
+      const pendingIds = missingIds.filter(
+        (cellId) => !inFlightCells.has(cellId)
       )
 
-      cells.forEach(({ cellId, features }) =>
-        memoryCache.set(cellId, features)
-      )
-
-      if (database) {
-        try {
-          await saveAccessPointCells(database, cells)
-        } catch (error) {
-          console.warn('Could not persist the Access Point cache.', error)
-        }
+      if (pendingIds.length > 0) {
+        void fetchCells(pendingIds).catch(() => undefined)
       }
+
+      await Promise.all(
+        missingIds.flatMap((cellId) => {
+          const request = inFlightCells.get(cellId)
+          return request ? [request] : []
+        })
+      )
     }
 
     return cellIds.flatMap((cellId) => memoryCache.get(cellId) ?? [])
