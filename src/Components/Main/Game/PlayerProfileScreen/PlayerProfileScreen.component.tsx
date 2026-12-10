@@ -4,7 +4,7 @@ import { Button } from '../../../../DesignSystem/Button'
 import type { PlayerProfileStatistics } from '../../../../Types'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
-import { PlayerProfileTabs } from '../PlayerProfileTabs'
+import { GameTabs } from '../GameTabs'
 import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -37,7 +37,18 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
       className="player-profile-screen game-screen-surface"
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
     >
-      <PlayerProfileTabs activeTab={activeTab} onChange={setActiveTab} />
+      <GameTabs<'me' | 'friends'>
+        activeTab={activeTab}
+        ariaLabel={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+        tabs={[
+          { value: 'me', label: getTexts('GAME_PLAYER_PROFILE_TAB_ME') },
+          {
+            value: 'friends',
+            label: getTexts('GAME_PLAYER_PROFILE_TAB_FRIENDS')
+          }
+        ]}
+        onChange={setActiveTab}
+      />
       {activeTab === 'me' ? (
         <div
           className="player-profile-screen-content game-screen-tab-panel"
