@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 
+import type { AuthSession } from './Helpers/Authentication/authenticate.helper'
 import {
   clearLegacyPlayerStorage,
   getPlayerCloudApiBaseUrl,
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
   PLAYER_CLOUD_TOKEN_STORAGE_KEY
 } from './Helpers/Systems/PlayerCloud/playerCloudStore.helper'
-
-import type { AuthSession } from './Helpers/Authentication/authenticate.helper'
 
 import { Authentication } from './Components/Main/Authentication'
 import { Game } from './Components/Main/Game'
