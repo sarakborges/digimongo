@@ -51,9 +51,9 @@ export function addDungeonLayers(
         10
       ],
       'circle-color': resolveColorToken('--palette-navy'),
-      'circle-opacity': 0.28,
-      'circle-blur': 0.6,
-      'circle-translate': [0, 3],
+      'circle-opacity': 0.48,
+      'circle-blur': 0.35,
+      'circle-translate': [0, 4],
       'circle-translate-anchor': 'viewport'
     }
   })

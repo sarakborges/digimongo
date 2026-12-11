@@ -17,7 +17,7 @@
 .point-of-interest-screen-hero {
   display: grid;
   justify-items: center;
-  gap: 12px;
+  gap: 24px;
   width: 100%;
 }
 
