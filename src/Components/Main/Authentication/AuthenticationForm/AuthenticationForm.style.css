@@ -1,19 +1,16 @@
 .authentication-form {
   display: grid;
-  gap: 20px;
+  gap: 24px;
   width: min(100%, 360px);
-  padding: 24px;
-  border: 1px solid color-mix(in srgb, var(--palette-yellow) 52%, transparent);
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--palette-blue) 12%, var(--palette-navy));
-  box-shadow: 0 0 28px color-mix(in srgb, var(--palette-cyan) 10%, transparent);
 }
 
 .authentication-form h1 {
   margin: 0;
   color: var(--palette-cyan);
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 850;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 .authentication-fields {
@@ -34,4 +31,5 @@
   margin: 0;
   color: var(--palette-cyan);
   font-size: 13px;
+  text-align: center;
 }
