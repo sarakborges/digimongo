@@ -7,13 +7,10 @@ import {
   PLAYER_CLOUD_TOKEN_STORAGE_KEY
 } from './Helpers/Systems/PlayerCloud/playerCloudStore.helper'
 
+import type { AuthSession } from './Helpers/Authentication/authenticate.helper'
+
 import { Authentication } from './Components/Main/Authentication'
 import { Game } from './Components/Main/Game'
-
-type AuthSession = {
-  access_token: string
-  refresh_token: string
-}
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
