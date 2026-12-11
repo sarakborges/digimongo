@@ -16,6 +16,7 @@ export type GameMenuLayerProps = {
   showResearchIntroduction: boolean
   showQuestsIntroduction: boolean
   onCloseMenu: () => void
+  onLogout: () => void
   onOpenDigimons: () => void
   onOpenEncyclopedia: () => void
   onOpenResearch: () => void
