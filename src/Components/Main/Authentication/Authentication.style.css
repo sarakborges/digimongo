@@ -40,11 +40,6 @@
   width: 100%;
 }
 
-.authentication-actions .button:disabled {
-  cursor: wait;
-  opacity: 0.6;
-}
-
 .authentication-message {
   margin: 0;
   color: var(--palette-cyan);
