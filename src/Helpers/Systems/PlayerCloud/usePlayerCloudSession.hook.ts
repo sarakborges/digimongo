@@ -23,17 +23,24 @@ export function usePlayerCloudSession() {
 
         if (isActive) setIsReady(true)
       } catch (error) {
-        console.error('Could not initialize the authenticated player session.', error)
+        console.error(
+          'Could not initialize the authenticated player session.',
+          error
+        )
         if (isActive) setHasError(true)
       }
     }
 
     void initialize()
-    return () => { isActive = false }
+
+    return () => {
+      isActive = false
+    }
   }, [])
 
   useEffect(() => {
     if (hasError) return
+
     return subscribePlayerCloudState(() => setIsReady(true))
   }, [hasError])
 
