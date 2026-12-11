@@ -169,9 +169,7 @@ export async function initializePlayerCloudSession(): Promise<void> {
     const token = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
 
     if (!baseUrl || !token) {
-      throw new Error(
-        'A sessão autenticada do jogador não foi encontrada.'
-      )
+      throw new Error('A sessão autenticada do jogador não foi encontrada.')
     }
 
     const response = await fetch(baseUrl + '/api/players/state', {
@@ -179,9 +177,7 @@ export async function initializePlayerCloudSession(): Promise<void> {
     })
 
     if (!response.ok) {
-      throw new Error(
-        'Player state loading failed (HTTP ' + response.status + ').'
-      )
+      throw new Error('Player state loading failed (HTTP ' + response.status + ').')
     }
 
     playerCloudState = normalizePlayerCloudState(await response.json())
