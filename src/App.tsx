@@ -1,1 +1,76 @@
-export { Game as default } from './Components/Main/Game'
+import { useCallback, useEffect, useState } from 'react'
+
+import { Authentication } from './Components/Main/Authentication'
+import { Game } from './Components/Main/Game'
+import { PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY, PLAYER_CLOUD_TOKEN_STORAGE_KEY, getPlayerCloudApiBaseUrl } from './Helpers/Systems/PlayerCloud/playerCloudStore.helper'
+
+type AuthSession = {
+  access_token: string
+  refresh_token: string
+  expires_in: number
+}
+
+export default function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [isCheckingSession, setIsCheckingSession] = useState(true)
+
+  const storeSession = useCallback((session: AuthSession) => {
+    window.localStorage.setItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY, session.access_token)
+    window.localStorage.setItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY, session.refresh_token)
+    setIsAuthenticated(true)
+  }, [])
+
+  const refreshSession = useCallback(async () => {
+    const refreshToken = window.localStorage.getItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY)
+    if (!refreshToken) return false
+
+    const response = await fetch(`${getPlayerCloudApiBaseUrl()}/api/auth/refresh`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refreshToken })
+    })
+    if (!response.ok) return false
+
+    storeSession(await response.json())
+    return true
+  }, [storeSession])
+
+  useEffect(() => {
+    let active = true
+
+    const initialize = async () => {
+      const accessToken = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
+      if (accessToken) {
+        const response = await fetch(`${getPlayerCloudApiBaseUrl()}/api/players/state`, {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        })
+        if (response.ok) {
+          if (active) setIsAuthenticated(true)
+          return
+        }
+      }
+
+      const refreshed = await refreshSession().catch(() => false)
+      if (active && !refreshed) {
+        window.localStorage.removeItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
+        window.localStorage.removeItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY)
+      }
+    }
+
+    void initialize().finally(() => {
+      if (active) setIsCheckingSession(false)
+    })
+
+    return () => { active = false }
+  }, [refreshSession])
+
+  useEffect(() => {
+    if (!isAuthenticated) return
+    const interval = window.setInterval(() => { void refreshSession() }, 45 * 60 * 1000)
+    return () => window.clearInterval(interval)
+  }, [isAuthenticated, refreshSession])
+
+  if (isCheckingSession) return null
+  if (!isAuthenticated) return <Authentication onAuthenticated={storeSession} />
+  return <Game />
+}
