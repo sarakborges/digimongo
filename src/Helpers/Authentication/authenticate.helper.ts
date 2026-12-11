@@ -1,6 +1,4 @@
-import {
-  getPlayerCloudApiBaseUrl
-} from '../Systems/PlayerCloud/playerCloudStore.helper'
+import { getPlayerCloudApiBaseUrl } from '../Systems/PlayerCloud/playerCloudStore.helper'
 
 export type AuthSession = {
   access_token: string

@@ -28,23 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Preview Prettier output
-        run: |
-          npx prettier --write \
-            src/App.tsx \
-            src/Components/Main/Authentication/Authentication.component.tsx \
-            src/Components/Main/Authentication/AuthenticationForm/AuthenticationForm.component.tsx \
-            src/Helpers/Authentication/authenticate.helper.ts \
-            src/Helpers/Systems/PlayerCloud/playerCloudStore.helper.ts \
-            src/main.tsx
-          git diff -- \
-            src/App.tsx \
-            src/Components/Main/Authentication/Authentication.component.tsx \
-            src/Components/Main/Authentication/AuthenticationForm/AuthenticationForm.component.tsx \
-            src/Helpers/Authentication/authenticate.helper.ts \
-            src/Helpers/Systems/PlayerCloud/playerCloudStore.helper.ts \
-            src/main.tsx
-
       - name: Check formatting
         run: npm run format:check
 
