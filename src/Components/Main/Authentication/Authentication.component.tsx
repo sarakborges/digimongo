@@ -6,10 +6,16 @@ import { Input } from '../../../DesignSystem/Input'
 import './Authentication.style.css'
 
 type AuthenticationProps = {
-  onAuthenticated: (session: { access_token: string; refresh_token: string }) => void
+  onAuthenticated: (session: {
+    access_token: string
+    refresh_token: string
+  }) => void
 }
 
-const API_URL = (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\/+$/, '')
+const API_URL = (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(
+  /\/+$/,
+  ''
+)
 
 export function Authentication({ onAuthenticated }: AuthenticationProps) {
   const [mode, setMode] = useState<'login' | 'register'>('login')
@@ -43,7 +49,9 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
 
       onAuthenticated(data)
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Erro de autenticação.')
+      setMessage(
+        error instanceof Error ? error.message : 'Erro de autenticação.'
+      )
     } finally {
       setIsLoading(false)
     }
