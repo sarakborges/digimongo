@@ -3,32 +3,16 @@ import { useState } from 'react'
 
 import { Button } from '../../../DesignSystem/Button'
 import { Input } from '../../../DesignSystem/Input'
+import {
+  authenticatePlayer,
+  type AuthSession
+} from '../../../Helpers/Authentication/authenticate.helper'
+import { getTexts } from '../../../Helpers/Language'
 
 import './Authentication.style.css'
 
-type AuthSession = {
-  access_token: string
-  refresh_token: string
-}
-
 type AuthenticationProps = {
   onAuthenticated: (session: AuthSession) => void
-}
-
-const API_URL = (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(
-  /\/+$/,
-  ''
-)
-
-const AUTHENTICATION_LABELS = {
-  login: {
-    submit: 'Entrar',
-    toggle: 'Ainda não tenho conta'
-  },
-  register: {
-    submit: 'Criar conta',
-    toggle: 'Já tenho uma conta'
-  }
 }
 
 export function Authentication({ onAuthenticated }: AuthenticationProps) {
@@ -38,57 +22,49 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
   const [message, setMessage] = useState('')
   const [isLoading, setIsLoading] = useState(false)
 
-  const passwordAutoComplete =
-    mode === 'login' ? 'current-password' : 'new-password'
-
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setMessage('')
     setIsLoading(true)
 
     try {
-      const response = await fetch(API_URL + '/api/auth/' + mode, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password })
-      })
-      const data = await response.json()
+      const session = await authenticatePlayer(mode, email, password)
 
-      if (!response.ok) {
-        throw new Error(data.message || 'Não foi possível autenticar.')
-      }
-
-      if (!data.access_token || !data.refresh_token) {
-        setMessage('Conta criada. Confirme seu e-mail e entre na sua conta.')
+      if (!session) {
+        setMessage(getTexts('AUTHENTICATION_CONFIRM_EMAIL'))
         setMode('login')
         return
       }
 
-      onAuthenticated(data)
+      onAuthenticated(session)
     } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : 'Erro de autenticação.'
-      )
+      const errorMessage = error instanceof Error ? error.message : ''
+      setMessage(errorMessage || getTexts('AUTHENTICATION_ERROR'))
     } finally {
       setIsLoading(false)
     }
   }
 
   function toggleMode() {
-    const nextMode = mode === 'login' ? 'register' : 'login'
-    setMode(nextMode)
+    setMode(mode === 'login' ? 'register' : 'login')
     setMessage('')
   }
 
   return (
     <main className="authentication-screen">
       <form className="authentication-form" onSubmit={submit}>
-        <h1>{mode === 'login' ? 'Entrar no Digimongo' : 'Criar conta'}</h1>
+        <h1>
+          {getTexts(
+            mode === 'login'
+              ? 'AUTHENTICATION_LOGIN_TITLE'
+              : 'AUTHENTICATION_REGISTER_TITLE'
+          )}
+        </h1>
 
         <div className="authentication-fields">
           <Input
             id="authentication-email"
-            label="E-mail"
+            label={getTexts('AUTHENTICATION_EMAIL_LABEL')}
             type="email"
             autoComplete="email"
             required
@@ -97,9 +73,11 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
           />
           <Input
             id="authentication-password"
-            label="Senha"
+            label={getTexts('AUTHENTICATION_PASSWORD_LABEL')}
             type="password"
-            autoComplete={passwordAutoComplete}
+            autoComplete={
+              mode === 'login' ? 'current-password' : 'new-password'
+            }
             minLength={8}
             required
             value={password}
@@ -114,16 +92,26 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
         )}
 
         <div className="authentication-actions">
-          <Button
-            type="submit"
-            className="authentication-submit"
-            disabled={isLoading}
-            aria-busy={isLoading}
-          >
-            {isLoading ? 'Aguarde...' : AUTHENTICATION_LABELS[mode].submit}
+          <Button type="submit" disabled={isLoading} aria-busy={isLoading}>
+            {getTexts(
+              isLoading
+                ? 'AUTHENTICATION_LOADING'
+                : mode === 'login'
+                  ? 'AUTHENTICATION_LOGIN_ACTION'
+                  : 'AUTHENTICATION_REGISTER_ACTION'
+            )}
           </Button>
-          <Button type="button" variant="secondary" onClick={toggleMode}>
-            {AUTHENTICATION_LABELS[mode].toggle}
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={toggleMode}
+            disabled={isLoading}
+          >
+            {getTexts(
+              mode === 'login'
+                ? 'AUTHENTICATION_SHOW_REGISTER'
+                : 'AUTHENTICATION_SHOW_LOGIN'
+            )}
           </Button>
         </div>
       </form>
