@@ -8,6 +8,10 @@ export type AccessPointProperties = {
   available?: boolean
   osmUrl?: string | null
   imageUrl?: string
+  imageAttribution?: string
+  imageLicense?: string
+  imageLicenseUrl?: string
+  imagePageUrl?: string
   originalCoordinates?: [number, number]
   tags?: Record<string, unknown>
 }
