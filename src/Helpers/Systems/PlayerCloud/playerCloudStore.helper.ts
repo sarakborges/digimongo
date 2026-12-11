@@ -10,7 +10,7 @@ import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.consta
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
 import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../../Constants/Spawns.constants'
 
-export const PLAYER_CLOUD_TOKEN_STORAGE_KEY = 'digimongo_player_session_token'
+export const PLAYER_CLOUD_TOKEN_STORAGE_KEY = 'digimongo_player_session_token'\nexport const PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY = 'digimongo_player_refresh_token'
 
 export type PlayerCloudState = {
   profile: PlayerProfile | null
@@ -61,108 +61,8 @@ function normalizePlayerCloudState(value: unknown): PlayerCloudState {
   }
 }
 
-function createSessionToken(): string {
-  const bytes = new Uint8Array(32)
-  window.crypto.getRandomValues(bytes)
-
-  const binary = Array.from(bytes, (byte) => String.fromCharCode(byte)).join('')
-
-  return btoa(binary)
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=+$/g, '')
-}
-
-export function getPlayerCloudApiBaseUrl(): string {
-  return (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\/+$/, '')
-}
-
-export function getPlayerCloudState(): PlayerCloudState | null {
-  return isPlayerCloudReady ? playerCloudState : null
-}
-
-export function subscribePlayerCloudState(listener: () => void) {
-  listeners.add(listener)
-
-  return () => {
-    listeners.delete(listener)
-  }
-}
-
-function notifyPlayerCloudListeners() {
-  listeners.forEach((listener) => listener())
-}
-
-function clearLegacyPlayerStorage() {
-  window.localStorage.removeItem(PLAYER_PROFILE_STORAGE_KEY)
-  window.localStorage.removeItem(PLAYER_COLLECTION_STORAGE_KEY)
-  window.localStorage.removeItem(PLAYER_DIGITAMAS_STORAGE_KEY)
-  window.localStorage.removeItem(SPAWN_PLAYER_STATE_STORAGE_KEY)
-}
-
-function scheduleRetry() {
-  if (retryTimeout !== null) return
-
-  retryTimeout = window.setTimeout(() => {
-    retryTimeout = null
-    void flushPlayerCloudState()
-  }, 30000)
-}
-
-async function flushPlayerCloudState() {
-  if (
-    !isPlayerCloudReady ||
-    isSaving ||
-    Object.keys(pendingPatch).length === 0
-  ) {
-    return
-  }
-
-  if (retryTimeout !== null) {
-    window.clearTimeout(retryTimeout)
-    retryTimeout = null
-  }
-
-  const baseUrl = getPlayerCloudApiBaseUrl()
-  const token = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
-
-  if (!baseUrl || !token) {
-    scheduleRetry()
-    return
-  }
-
-  isSaving = true
-
-  while (Object.keys(pendingPatch).length > 0) {
-    const patch = pendingPatch
-    pendingPatch = {}
-
-    try {
-      const response = await fetch(`${baseUrl}/api/players/state`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify(patch)
-      })
-
-      if (!response.ok) {
-        throw new Error(`Player state update failed (HTTP ${response.status}).`)
-      }
-    } catch (error) {
-      pendingPatch = { ...patch, ...pendingPatch }
-      console.error('Could not synchronize player state.', error)
-      scheduleRetry()
-      break
-    }
-  }
-
-  isSaving = false
-}
-
 export async function initializePlayerCloudSession(
-  initialState: PlayerCloudState
+  _initialState: PlayerCloudState
 ): Promise<void> {
   if (isPlayerCloudReady) return
   if (initializationPromise) return initializationPromise
@@ -173,46 +73,26 @@ export async function initializePlayerCloudSession(
     }
 
     const baseUrl = getPlayerCloudApiBaseUrl()
+    const token = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
 
-    if (!baseUrl) {
-      throw new Error('VITE_ACCESS_POINTS_API_URL is not configured.')
+    if (!baseUrl || !token) {
+      throw new Error('A sessão autenticada do jogador não foi encontrada.')
     }
 
-    let token = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
-
-    if (!token) {
-      token = createSessionToken()
-      window.localStorage.setItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY, token)
-    }
-
-    const response = await fetch(`${baseUrl}/api/players/session`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        token,
-        initialState: {
-          ...(initialState.profile ? { profile: initialState.profile } : {}),
-          collection: initialState.collection,
-          digitamas: initialState.digitamas,
-          spawnState: initialState.spawnState
-        }
-      })
+    const response = await fetch(`${baseUrl}/api/players/state`, {
+      headers: { Authorization: `Bearer ${token}` }
     })
 
     if (!response.ok) {
-      throw new Error(
-        `Player session initialization failed (HTTP ${response.status}).`
-      )
+      throw new Error(`Player state loading failed (HTTP ${response.status}).`)
     }
 
-    const responseData: unknown = await response.json()
-
-    playerCloudState = normalizePlayerCloudState(responseData)
+    playerCloudState = normalizePlayerCloudState(await response.json())
     isPlayerCloudReady = true
     try {
       clearLegacyPlayerStorage()
     } catch (error) {
-      console.error('Could not clear migrated local player data.', error)
+      console.error('Could not clear legacy player data.', error)
     }
 
     notifyPlayerCloudListeners()
@@ -224,18 +104,3 @@ export async function initializePlayerCloudSession(
   return initializationPromise
 }
 
-export function updatePlayerCloudSection<Section extends PlayerCloudSection>(
-  section: Section,
-  value: PlayerCloudState[Section]
-) {
-  if (!isPlayerCloudReady) {
-    throw new Error('The cloud player session is not ready.')
-  }
-
-  if (playerCloudState[section] === value) return
-
-  playerCloudState = { ...playerCloudState, [section]: value }
-  pendingPatch = { ...pendingPatch, [section]: value }
-  notifyPlayerCloudListeners()
-  void flushPlayerCloudState()
-}
