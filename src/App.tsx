@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 import { Authentication } from './Components/Main/Authentication'
 import { Game } from './Components/Main/Game'
-import { PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY, PLAYER_CLOUD_TOKEN_STORAGE_KEY, getPlayerCloudApiBaseUrl } from './Helpers/Systems/PlayerCloud/playerCloudStore.helper'
+import { PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY, PLAYER_CLOUD_TOKEN_STORAGE_KEY, clearLegacyPlayerStorage, getPlayerCloudApiBaseUrl } from './Helpers/Systems/PlayerCloud/playerCloudStore.helper'
 
 type AuthSession = {
   access_token: string
