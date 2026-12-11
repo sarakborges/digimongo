@@ -2,7 +2,12 @@ import { useCallback, useEffect, useState } from 'react'
 
 import { Authentication } from './Components/Main/Authentication'
 import { Game } from './Components/Main/Game'
-import { PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY, PLAYER_CLOUD_TOKEN_STORAGE_KEY, clearLegacyPlayerStorage, getPlayerCloudApiBaseUrl } from './Helpers/Systems/PlayerCloud/playerCloudStore.helper'
+import {
+  clearLegacyPlayerStorage,
+  getPlayerCloudApiBaseUrl,
+  PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
+  PLAYER_CLOUD_TOKEN_STORAGE_KEY
+} from './Helpers/Systems/PlayerCloud/playerCloudStore.helper'
 
 type AuthSession = {
   access_token: string
@@ -15,16 +20,22 @@ export default function App() {
   const [isCheckingSession, setIsCheckingSession] = useState(true)
 
   const storeSession = useCallback((session: AuthSession) => {
+    clearLegacyPlayerStorage()
     window.localStorage.setItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY, session.access_token)
-    window.localStorage.setItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY, session.refresh_token)
+    window.localStorage.setItem(
+      PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
+      session.refresh_token
+    )
     setIsAuthenticated(true)
   }, [])
 
   const refreshSession = useCallback(async () => {
-    const refreshToken = window.localStorage.getItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY)
+    const refreshToken = window.localStorage.getItem(
+      PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY
+    )
     if (!refreshToken) return false
 
-    const response = await fetch(`${getPlayerCloudApiBaseUrl()}/api/auth/refresh`, {
+    const response = await fetch(getPlayerCloudApiBaseUrl() + '/api/auth/refresh', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ refreshToken })
@@ -39,10 +50,12 @@ export default function App() {
     let active = true
 
     const initialize = async () => {
-      const accessToken = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
+      const accessToken = window.localStorage.getItem(
+        PLAYER_CLOUD_TOKEN_STORAGE_KEY
+      )
       if (accessToken) {
-        const response = await fetch(`${getPlayerCloudApiBaseUrl()}/api/players/state`, {
-          headers: { Authorization: `Bearer ${accessToken}` }
+        const response = await fetch(getPlayerCloudApiBaseUrl() + '/api/players/state', {
+          headers: { Authorization: 'Bearer ' + accessToken }
         })
         if (response.ok) {
           if (active) setIsAuthenticated(true)
@@ -61,16 +74,25 @@ export default function App() {
       if (active) setIsCheckingSession(false)
     })
 
-    return () => { active = false }
+    return () => {
+      active = false
+    }
   }, [refreshSession])
 
   useEffect(() => {
     if (!isAuthenticated) return
-    const interval = window.setInterval(() => { void refreshSession() }, 45 * 60 * 1000)
-    return () => window.clearInterval(interval)
+
+    const interval = window.setInterval(() => {
+      void refreshSession()
+    }, 45 * 60 * 1000)
+
+    return () => {
+      window.clearInterval(interval)
+    }
   }, [isAuthenticated, refreshSession])
 
   if (isCheckingSession) return null
   if (!isAuthenticated) return <Authentication onAuthenticated={storeSession} />
+
   return <Game />
 }
