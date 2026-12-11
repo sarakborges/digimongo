@@ -38,14 +38,11 @@ export default function App() {
     )
     if (!refreshToken) return false
 
-    const response = await fetch(
-      getPlayerCloudApiBaseUrl() + '/api/auth/refresh',
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ refreshToken })
-      }
-    )
+    const response = await fetch(getPlayerCloudApiBaseUrl() + '/api/auth/refresh', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refreshToken })
+    })
     if (!response.ok) return false
 
     storeSession(await response.json())
@@ -60,12 +57,9 @@ export default function App() {
         PLAYER_CLOUD_TOKEN_STORAGE_KEY
       )
       if (accessToken) {
-        const response = await fetch(
-          getPlayerCloudApiBaseUrl() + '/api/players/state',
-          {
-            headers: { Authorization: 'Bearer ' + accessToken }
-          }
-        )
+        const response = await fetch(getPlayerCloudApiBaseUrl() + '/api/players/state', {
+          headers: { Authorization: 'Bearer ' + accessToken }
+        })
         if (response.ok) {
           if (active) setIsAuthenticated(true)
           return
