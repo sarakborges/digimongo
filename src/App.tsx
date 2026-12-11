@@ -92,15 +92,21 @@ export default function App() {
   useEffect(() => {
     if (!isAuthenticated) return
 
-    const interval = window.setInterval(() => {
-      void refreshSession()
-        .then((refreshed) => {
-          if (!refreshed) clearSession()
-        })
-        .catch((error) => {
-          console.error('Could not refresh the authenticated session.', error)
-        })
-    }, 45 * 60 * 1000)
+    const interval = window.setInterval(
+      () => {
+        void refreshSession()
+          .then((refreshed) => {
+            if (!refreshed) clearSession()
+          })
+          .catch((error) => {
+            console.error(
+              'Could not refresh the authenticated session.',
+              error
+            )
+          })
+      },
+      45 * 60 * 1000
+    )
 
     return () => {
       window.clearInterval(interval)
