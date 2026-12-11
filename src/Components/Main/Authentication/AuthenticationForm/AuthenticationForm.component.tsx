@@ -3,6 +3,7 @@ import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
+
 import type { AuthenticationMode } from '../../../../Helpers/Authentication/authenticate.helper'
 import { getTexts } from '../../../../Helpers/Language'
 
