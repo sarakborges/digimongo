@@ -15,6 +15,7 @@ type PhotonResponse = {
 }
 
 const CITY_LOOKUP_CACHE = new Map<string, Promise<string | undefined>>()
+const LOCATION_PROPERTIES = ['city', 'locality', 'district', 'county'] as const
 
 type ReverseGeocodeCoordinates = Pick<Coordinates, 'latitude' | 'longitude'>
 
@@ -35,9 +36,10 @@ export function reverseGeocodeCity(
     lat: String(coordinates.latitude),
     lon: String(coordinates.longitude),
     lang: 'pt',
-    limit: '10',
-    layer: 'locality,city,district,county'
+    limit: '10'
   })
+
+  LOCATION_PROPERTIES.forEach((property) => parameters.append('layer', property))
 
   const lookup = fetch(
     'https://photon.komoot.io/reverse?' + parameters.toString()
@@ -50,23 +52,20 @@ export function reverseGeocodeCity(
       const result = (await response.json()) as PhotonResponse
       const features = result.features ?? []
 
-      for (const property of [
-        'city',
-        'locality',
-        'district',
-        'county'
-      ] as const) {
-        const value = features.find(
-          (feature) => feature.properties?.[property]
-        )?.properties?.[property]
+      for (const property of LOCATION_PROPERTIES) {
+        const feature = features.find(
+          (item) => item.properties?.[property]
+        )
+        const value = feature?.properties?.[property]
 
         if (value) {
           return value
         }
       }
 
-      return features.find((feature) => feature.properties?.name)?.properties
-        ?.name
+      const namedFeature = features.find((item) => item.properties?.name)
+
+      return namedFeature?.properties?.name
     })
     .then((city) => {
       if (!city) {
