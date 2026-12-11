@@ -14,11 +14,16 @@
   animation: point-of-interest-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 
+.point-of-interest-screen-hero {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 100%;
+}
 
 .point-of-interest-screen-header {
   display: grid;
   justify-items: center;
-  gap: 10px;
   width: 100%;
   text-align: center;
 }
@@ -65,7 +70,6 @@
   margin-top: auto;
 }
 
-
 .point-of-interest-screen-collect-button {
   width: 100%;
 }
@@ -79,6 +83,7 @@
 .point-of-interest-screen-collect-button:disabled:active {
   transform: none;
 }
+
 @keyframes point-of-interest-screen-enter {
   from {
     opacity: 0;
@@ -89,21 +94,4 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-
-.point-of-interest-screen-image-credit {
-  max-width: 280px;
-  margin: -16px 0 0;
-  color: var(--palette-white);
-  font-size: 10px;
-  line-height: 1.4;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.point-of-interest-screen-image-credit a {
-  color: var(--palette-blue);
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
