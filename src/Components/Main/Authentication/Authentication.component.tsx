@@ -24,6 +24,14 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
   const [message, setMessage] = useState('')
   const [isLoading, setIsLoading] = useState(false)
 
+  const passwordAutoComplete =
+    mode === 'login' ? 'current-password' : 'new-password'
+  const submitLabel = isLoading
+    ? 'Aguarde...'
+    : mode === 'login'
+      ? 'Entrar'
+      : 'Criar conta'
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setMessage('')
@@ -58,7 +66,8 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
   }
 
   function toggleMode() {
-    setMode((currentMode) => (currentMode === 'login' ? 'register' : 'login'))
+    const nextMode = mode === 'login' ? 'register' : 'login'
+    setMode(nextMode)
     setMessage('')
   }
 
@@ -81,7 +90,7 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
             id="authentication-password"
             label="Senha"
             type="password"
-            autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+            autoComplete={passwordAutoComplete}
             minLength={8}
             required
             value={password}
@@ -102,7 +111,7 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
             disabled={isLoading}
             aria-busy={isLoading}
           >
-            {isLoading ? 'Aguarde...' : mode === 'login' ? 'Entrar' : 'Criar conta'}
+            {submitLabel}
           </Button>
           <Button type="button" variant="secondary" onClick={toggleMode}>
             {mode === 'login' ? 'Ainda não tenho conta' : 'Já tenho uma conta'}
