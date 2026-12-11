@@ -1,12 +1,8 @@
 import type { CapturedDigimon } from '../../../Types'
 
-import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
+import { updatePlayerCloudSection } from '../PlayerCloud/playerCloudStore.helper'
 
 export function writePlayerCollection(collection: CapturedDigimon[]): boolean {
-  if (typeof window === 'undefined') {
-    return false
-  }
-
   try {
     const storedCollection = collection.map(
       ({ fastAttack, chargedAttack, ...digimon }) => ({
@@ -16,10 +12,7 @@ export function writePlayerCollection(collection: CapturedDigimon[]): boolean {
       })
     )
 
-    window.localStorage.setItem(
-      PLAYER_COLLECTION_STORAGE_KEY,
-      JSON.stringify(storedCollection)
-    )
+    updatePlayerCloudSection('collection', collection)
 
     return true
   } catch {

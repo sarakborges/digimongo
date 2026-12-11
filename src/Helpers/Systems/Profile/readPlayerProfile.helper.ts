@@ -5,22 +5,27 @@ import { isPlayerProfile } from './isPlayerProfile.helper'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
+import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 
 export function readPlayerProfile(): PlayerProfile | null {
-  if (typeof window === 'undefined') {
+  const cloudState = getPlayerCloudState()
+
+  if (!cloudState && typeof window === 'undefined') {
     return null
   }
 
   try {
-    const storedProfile = window.localStorage.getItem(
-      PLAYER_PROFILE_STORAGE_KEY
-    )
+    const storedProfile = cloudState
+      ? null
+      : window.localStorage.getItem(PLAYER_PROFILE_STORAGE_KEY)
 
-    if (!storedProfile) {
+    if (!cloudState && !storedProfile) {
       return null
     }
 
-    const parsedProfile: unknown = JSON.parse(storedProfile)
+    const parsedProfile: unknown = cloudState
+      ? cloudState.profile
+      : JSON.parse(storedProfile as string)
 
     if (!isPlayerProfile(parsedProfile)) {
       return null

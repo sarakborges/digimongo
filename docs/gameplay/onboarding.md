@@ -1,25 +1,23 @@
 # Fluxo de primeiro acesso e criação de perfil
 
 **Status:** especificação funcional da primeira versão  
-**Escopo:** onboarding local, sem autenticação ou backend
+**Escopo:** sessão anônima no backend, sem login humano
 
 ## 1. Objetivo
 
 Definir a experiência apresentada quando o jogador abre o Digimongo pela primeira vez, coleta seu nome e segue para o carregamento da localização.
 
-Nesta primeira versão, a criação de conta é apenas a criação de um perfil local no navegador. Não há cadastro remoto, senha, autenticação ou sincronização entre dispositivos.
-
-O perfil será salvo em `localStorage`, usando a chave `digimongo_profile`. Esse registro servirá como base para futuras informações do jogador.
+Nesta versão, o jogador não cria uma conta com e-mail ou senha. O frontend gera um token aleatório por instalação, e o backend usa esse token para restaurar uma sessão anônima. Perfil, coleção, Digitamas e estado dos encontros ficam no PostgreSQL. O token é o único dado do jogador mantido no `localStorage`; ele não permite recuperar a sessão em outro dispositivo.
 
 ## 2. Fluxo geral
 
-O fluxo depende da existência de um perfil válido no armazenamento local.
+O fluxo depende de uma sessão anônima válida e do perfil recuperado no backend.
 
 ```text
 Abertura do jogo
        |
        v
-Existe um perfil válido em localStorage?
+Existe um token de sessão em localStorage?
        |
    +---+---+
    |       |
@@ -41,7 +39,7 @@ Continue
 Modal de nome
    |
    v
-Salvar digimongo_profile
+POST /api/players/session
    |
    v
 Taking you to the Digital World
@@ -56,12 +54,12 @@ Quando o jogo não encontrar um perfil válido, deve apresentar a tela de boas-v
 3. A tela apresenta o texto **DIALOG IN PROGRESS** e a ação **CONTINUE**.
 4. Ao selecionar **CONTINUE**, abre-se o modal de nome.
 5. O jogador informa seu nome e confirma.
-6. O jogo salva o perfil em `localStorage`.
-7. Somente depois da gravação bem-sucedida, o jogo apresenta **Taking you to the Digital World** e inicia o fluxo de localização.
+6. O jogo envia o perfil inicial e os dados legados para `POST /api/players/session`.
+7. O backend persiste os dados no PostgreSQL; somente depois da resposta bem-sucedida o jogo inicia o fluxo de localização.
 
 ### 2.2 Próximas aberturas
 
-Quando `digimongo_profile` já contiver um perfil válido, o jogo não deve reapresentar Welcome, Create new account, diálogo ou modal de nome.
+Quando o token local restaurar uma sessão com perfil válido no backend, o jogo não deve reapresentar Welcome, Create new account, diálogo ou modal de nome.
 
 O fluxo deve seguir diretamente para **Taking you to the Digital World**.
 
@@ -76,7 +74,7 @@ A tela de boas-vindas é o ponto de entrada para jogadores sem perfil salvo.
 
 ### Comportamento
 
-- É exibida somente quando não existe um perfil local válido.
+- É exibida somente quando não existe uma sessão válida com perfil no backend.
 - Selecionar **CREATE NEW ACCOUNT** inicia a transição para a tela de diálogo.
 - A ação não cria imediatamente o perfil; a criação só acontece depois que o nome for informado e salvo.
 
@@ -133,71 +131,36 @@ Ao confirmar um nome válido:
 1. Normalizar o valor removendo espaços externos.
 2. Criar o objeto de perfil.
 3. Serializar o objeto como JSON.
-4. Salvar o JSON em `localStorage` com a chave `digimongo_profile`.
-5. Após confirmar a gravação, fechar o modal e avançar para **Taking you to the Digital World**.
+4. Enviar o perfil para `PATCH /api/players/state` com o token da sessão.
+5. Após a confirmação do backend, fechar o modal e avançar para **Taking you to the Digital World**.
 
-Se a gravação falhar, o jogo não deve avançar para a localização como se o perfil tivesse sido salvo. O modal deve continuar disponível e apresentar um erro compreensível.
+Se o backend não confirmar a gravação, o jogo não deve avançar para a localização como se o perfil tivesse sido salvo. O modal deve continuar disponível e apresentar um erro compreensível.
 
-## 6. Persistência local
+## 6. Persistência e sessão do jogador
 
-### Chave
+O estado de jogo é salvo no PostgreSQL do backend Digimongo. O frontend não grava mais perfil, coleção, Digitamas ou encontros no armazenamento local.
 
-```text
-digimongo_profile
-```
+### Chave local
 
-### Estrutura inicial
+A única chave de jogador mantida no navegador é `digimongo_player_session_token`. Ela contém um token aleatório de 256 bits, codificado em Base64 URL-safe. O token é enviado em `POST /api/players/session` para criar ou restaurar a sessão. O banco armazena somente o hash SHA-256 do token.
 
-O valor armazenado deve ser uma string JSON representando um objeto:
+### Estado no PostgreSQL
 
-```json
-{
-  "name": "Nome do jogador"
-}
-```
+A coluna `players.state` contém o estado JSONB do jogador:
 
-Exemplo de gravação:
+- `profile`: nome e preferências do jogador.
+- `collection`: Digimons capturados e seus dados individuais.
+- `digitamas`: Digitamas armazenados.
+- `spawnState`: encontros individuais e encontros descartados.
 
-```ts
-const profile = {
-  name: playerName.trim()
-}
+No primeiro acesso após a migração, o frontend envia os dados legados encontrados nas antigas chaves locais para `POST /api/players/session`. As chaves antigas só são removidas depois que o backend confirmar a sessão. Nas próximas inicializações, o backend devolve o estado já persistido.
 
-localStorage.setItem('digimongo_profile', JSON.stringify(profile))
-```
+As alterações são enviadas por `PATCH /api/players/state`, com o token no cabeçalho `Authorization: Bearer`. Se não houver conexão, as alterações ficam pendentes em memória e o frontend tenta sincronizar novamente; a persistência depende da conexão com o backend.
 
-### Por que armazenar um objeto
+### Limites da sessão anônima
 
-Embora o perfil tenha somente o nome nesta primeira versão, armazená-lo como objeto deixa espaço para acrescentar futuramente outras propriedades do jogador sem alterar o formato básico do armazenamento.
+O token representa uma instalação do navegador, não uma conta recuperável. Limpar os dados do site ou perder o token impede a recuperação da sessão. Não há login ou transferência de perfil entre dispositivos nesta versão.
 
-A chave `digimongo_profile` deve continuar sendo a entrada principal do perfil local. Novos dados poderão ser adicionados ao objeto conforme os sistemas forem implementados.
-
-Depois que o jogador alterar a ordenação da coleção, o objeto também pode conter a preferência `digimonCollectionSort`, com o método (`recent`, `name` ou `cp`) e a direção (`ascending` ou `descending`). Essa propriedade é opcional: perfis antigos contendo somente `name` continuam válidos, e uma preferência ausente ou inválida usa Recent/descending.
-
-Exemplo após salvar uma preferência:
-
-```json
-{
-  "name": "Nome do jogador",
-  "digimonCollectionSort": {
-    "method": "name",
-    "direction": "ascending"
-  }
-}
-```
-
-### Leitura e validação na inicialização
-
-Ao iniciar:
-
-1. Ler `digimongo_profile`.
-2. Se a chave não existir, tratar como primeiro acesso.
-3. Se existir, tentar interpretar o JSON.
-4. Considerar o perfil válido quando o valor for um objeto com `name` preenchido após normalização.
-5. Se o JSON estiver inválido ou o nome estiver ausente/vazio, não considerar o perfil válido e apresentar a tela de boas-vindas.
-6. Se `digimonCollectionSort` estiver ausente ou inválido, manter o perfil válido e usar a ordenação padrão Recent/descending.
-
-A leitura inválida não deve levar o jogo diretamente ao carregamento da localização.
 
 ## 7. Tela de entrada no Mundo Digital
 
@@ -223,17 +186,17 @@ A tela **TAKING YOU TO THE DIGITAL WORLD** é a etapa imediatamente posterior à
 
 | Estado            | Condição de entrada               | Próxima ação                                                 |
 | ----------------- | --------------------------------- | ------------------------------------------------------------ |
-| `BOOT`            | Abertura do jogo                  | Verificar `digimongo_profile`.                               |
-| `WELCOME`         | Perfil ausente ou inválido        | **CREATE NEW ACCOUNT** leva a `DIALOG`.                      |
+| `BOOT`            | Abertura do jogo                  | Restaurar sessão usando `digimongo_player_session_token` e carregar o perfil remoto.                               |
+| `WELCOME`         | Sessão ausente ou perfil remoto inválido        | **CREATE NEW ACCOUNT** leva a `DIALOG`.                      |
 | `DIALOG`          | Jogador iniciou criação de perfil | **CONTINUE** abre `NAME_MODAL`.                              |
-| `NAME_MODAL`      | Modal aberto                      | Nome válido confirmado leva a `PREPARING_WORLD` após salvar. |
-| `PREPARING_WORLD` | Perfil válido já existe           | Carregar a localização e os Access Points do mapa.           |
+| `NAME_MODAL`      | Modal aberto                      | Nome válido confirmado leva a `PREPARING_WORLD` após confirmação da API. |
+| `PREPARING_WORLD` | Perfil remoto válido já existe           | Carregar a localização e os Access Points do mapa.           |
 
-A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorrer uma transição prematura para `PREPARING_WORLD`.
+A falha ao persistir o perfil no backend mantém o jogador em `NAME_MODAL`; não deve ocorrer uma transição prematura para `PREPARING_WORLD`.
 
 ## 9. Critérios de aceite
 
-- [ ] Uma instalação sem `digimongo_profile` abre em **WELCOME TO DIGIMON GO!**.
+- [ ] Uma instalação sem token de sessão válido ou sem perfil remoto abre em **WELCOME TO DIGIMON GO!**.
 - [ ] A tela inicial apresenta **CREATE NEW ACCOUNT**.
 - [ ] Selecionar essa ação abre a tela de diálogo.
 - [ ] A tela de diálogo apresenta somente **DIALOG IN PROGRESS** e **CONTINUE**.
@@ -241,23 +204,24 @@ A falha ao persistir o perfil mantém o jogador em `NAME_MODAL`; não deve ocorr
 - [ ] Selecionar **CONTINUE** abre o modal de nome.
 - [ ] O modal apresenta texto, input e botão nessa ordem.
 - [ ] Não é possível salvar um nome vazio ou composto somente por espaços.
-- [ ] O nome é salvo em `localStorage` na chave `digimongo_profile`, como propriedade `name` de um objeto JSON.
+- [ ] O nome é persistido no PostgreSQL pela API e fica associado à sessão anônima.
 - [ ] **TAKING YOU TO THE DIGITAL WORLD** só aparece depois de existir um perfil válido.
 - [ ] A tela apresenta um checklist para localização e Access Points.
 - [ ] A localização só é marcada como concluída depois do retorno de coordenadas válidas.
 - [ ] Os Access Points só são marcados como concluídos depois que a fonte GeoJSON for carregada.
 - [ ] A tela desaparece somente após as duas etapas e a inicialização do mapa serem concluídas.
-- [ ] Em aberturas futuras, um perfil válido pula as telas de onboarding e segue para **TAKING YOU TO THE DIGITAL WORLD**.
-- [ ] Um valor ausente ou inválido no armazenamento não é tratado como perfil válido.
+- [ ] Em aberturas futuras, uma sessão válida com perfil remoto pula as telas de onboarding e segue para **TAKING YOU TO THE DIGITAL WORLD**.
+- [ ] Um token ausente/inválido ou um perfil remoto ausente não é tratado como sessão válida.
 
 ## 10. Fora do escopo desta versão
 
-- Cadastro em servidor, autenticação, senha ou e-mail.
+- Cadastro humano com e-mail, senha ou provedor externo.
+- Recuperação de sessão sem o token da instalação.
+- Transferência automática de dados entre dispositivos.
 - Múltiplos perfis no mesmo navegador.
-- Sincronização entre dispositivos.
-- Edição ou exclusão do perfil.
-- Outros dados de perfil além do nome e da preferência de ordenação da coleção documentada.
+- Edição ou exclusão da conta/sessão pelo usuário.
 - Conteúdo narrativo definitivo para o diálogo.
+
 
 ## 11. Páginas visitadas e introduções de primeira visita
 

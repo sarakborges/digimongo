@@ -1,24 +1,20 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import type {
-  Coordinates,
-  SpawnDataset,
-  SpawnPlayerState
-} from '../../../Types'
+import type { Coordinates, SpawnPlayerState } from '../../../Types'
 import { getDistanceInMeters } from '../../Geo'
 import {
-  createSpawnEncounter,
-  createStoredSpawnEncounter,
   getActiveEncounters,
   persistSpawnPlayerState,
-  pruneSpawnPlayerState,
-  readSpawnPlayerState,
-  resolveSpawnInstancesInRadius
+  readSpawnPlayerState
 } from '../../Spawns'
-import { loadSpawnDataset } from './loadSpawnDataset.helper'
+import { fetchNearbySpawnInstances } from './fetchNearbySpawnInstances.helper'
+import { mergeSpawnInstancesIntoPlayerState } from '../../Spawns/mergeSpawnInstancesIntoPlayerState.helper'
+import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 
 import {
-  SPAWN_PRELOAD_RADIUS_METERS,
+  SPAWN_QUERY_MAX_AGE_MS,
+  SPAWN_QUERY_MIN_INTERVAL_MS,
+  SPAWN_QUERY_MIN_MOVEMENT_METERS,
   SPAWN_RADIUS_METERS,
   SPAWN_REFRESH_INTERVAL_MS
 } from '../../../Constants/Game.constants'
@@ -27,29 +23,30 @@ type UseSpawnTokensProps = {
   position: Coordinates | null
 }
 
+type LastSpawnRequest = {
+  position: Coordinates
+  requestedAt: number
+}
+
 export function useSpawnTokens({ position }: UseSpawnTokensProps) {
-  const [dataset, setDataset] = useState<SpawnDataset | null>(null)
-  const [currentTime, setCurrentTime] = useState(() => Date.now())
   const [playerState, setPlayerState] =
     useState<SpawnPlayerState>(readSpawnPlayerState)
+  const [currentTime, setCurrentTime] = useState(() => Date.now())
+  const currentPositionRef = useRef(position)
+  const lastRequestRef = useRef<LastSpawnRequest | null>(null)
+  const requestControllerRef = useRef<AbortController | null>(null)
+
+  currentPositionRef.current = position
+
+  useEffect(
+    () =>
+      subscribePlayerCloudState(() => setPlayerState(readSpawnPlayerState())),
+    []
+  )
 
   useEffect(() => {
-    let isActive = true
-
-    void loadSpawnDataset()
-      .then((loadedDataset) => {
-        if (isActive) {
-          setDataset(loadedDataset)
-        }
-      })
-      .catch((error: unknown) => {
-        console.error('Could not load local spawn dataset.', error)
-      })
-
-    return () => {
-      isActive = false
-    }
-  }, [])
+    persistSpawnPlayerState(playerState)
+  }, [playerState])
 
   useEffect(() => {
     const interval = window.setInterval(
@@ -60,68 +57,76 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
     return () => window.clearInterval(interval)
   }, [])
 
-  useEffect(() => {
-    persistSpawnPlayerState(playerState)
-  }, [playerState])
+  const requestSpawnInstances = useCallback(
+    async (center: Coordinates, force = false) => {
+      const now = Date.now()
+      const lastRequest = lastRequestRef.current
 
-  const spawnInstances = useMemo(() => {
-    if (!position || !dataset) {
-      return []
-    }
+      if (lastRequest && !force) {
+        const elapsed = now - lastRequest.requestedAt
+        const distance = getDistanceInMeters(lastRequest.position, center)
 
-    try {
-      return resolveSpawnInstancesInRadius({
-        spawnPoints: dataset.spawnPoints,
-        center: position,
-        radiusMeters: SPAWN_PRELOAD_RADIUS_METERS,
-        profiles: dataset.profiles,
-        pools: dataset.pools,
-        modifiers: dataset.modifiers,
-        nests: dataset.nests,
-        nestPools: dataset.nestPools,
-        currentTime
-      })
-    } catch (error) {
-      console.error('Could not resolve local spawn instances.', error)
-      return []
-    }
-  }, [currentTime, dataset, position])
-
-  useEffect(() => {
-    const nextState = pruneSpawnPlayerState(playerState, currentTime)
-    const encounters = { ...nextState.encounters }
-    let changed = nextState !== playerState
-
-    spawnInstances.forEach((instance) => {
-      if ((nextState.dismissed[instance.id] ?? 0) > currentTime) {
-        return
+        if (
+          elapsed < SPAWN_QUERY_MIN_INTERVAL_MS ||
+          (distance < SPAWN_QUERY_MIN_MOVEMENT_METERS &&
+            elapsed < SPAWN_QUERY_MAX_AGE_MS)
+        ) {
+          return
+        }
       }
 
-      const saved = encounters[instance.id]
+      requestControllerRef.current?.abort()
+      const controller = new AbortController()
+      requestControllerRef.current = controller
+      lastRequestRef.current = { position: center, requestedAt: now }
 
-      if (
-        saved &&
-        saved.expiresAt === instance.expiresAt &&
-        saved.encounter.speciesId === instance.speciesId
-      ) {
-        return
-      }
-
-      const encounter = createSpawnEncounter(instance)
-
-      if (encounter) {
-        encounters[instance.id] = createStoredSpawnEncounter(
-          encounter,
-          instance.expiresAt
+      try {
+        const instances = await fetchNearbySpawnInstances(
+          center,
+          controller.signal
         )
-        changed = true
-      }
-    })
 
-    if (changed) {
-      setPlayerState({ ...nextState, encounters })
+        setPlayerState((currentState) =>
+          mergeSpawnInstancesIntoPlayerState(
+            currentState,
+            instances,
+            Date.now()
+          )
+        )
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === 'AbortError')) {
+          lastRequestRef.current = null
+          console.error('Could not load nearby Digimon spawns.', error)
+        }
+      } finally {
+        if (requestControllerRef.current === controller) {
+          requestControllerRef.current = null
+        }
+      }
+    },
+    []
+  )
+
+  useEffect(() => {
+    if (position) {
+      void requestSpawnInstances(position)
     }
-  }, [currentTime, playerState, spawnInstances])
+  }, [position, requestSpawnInstances])
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      const currentPosition = currentPositionRef.current
+
+      if (currentPosition) {
+        void requestSpawnInstances(currentPosition)
+      }
+    }, SPAWN_REFRESH_INTERVAL_MS)
+
+    return () => {
+      window.clearInterval(interval)
+      requestControllerRef.current?.abort()
+    }
+  }, [requestSpawnInstances])
 
   const allActiveTokens = useMemo(
     () => getActiveEncounters(playerState, currentTime),

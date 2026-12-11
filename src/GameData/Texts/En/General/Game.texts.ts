@@ -41,6 +41,9 @@ export const GAME_LOCATION_TIMEOUT_ERROR =
   'The location request took too long. Please try again.'
 export const GAME_LOCATION_GENERIC_ERROR =
   'An error occurred while retrieving your location.'
+export const GAME_PLAYER_SESSION_ERROR_TITLE = 'Player data unavailable'
+export const GAME_PLAYER_SESSION_ERROR_DESCRIPTION =
+  'The game could not connect to your player data. Check your connection and reload the game.'
 
 // Capture flow
 export const GAME_CAPTURE_SCREEN_LABEL = 'Capture {{NAME}}'

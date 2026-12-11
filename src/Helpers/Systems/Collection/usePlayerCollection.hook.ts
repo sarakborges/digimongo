@@ -1,8 +1,9 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { CapturedDigimon, DigimonEncounter } from '../../../Types'
 import { readPlayerCollection } from './readPlayerCollection.helper'
 import { writePlayerCollection } from './writePlayerCollection.helper'
+import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 
 type AddDigimonResult = {
   digimon: CapturedDigimon
@@ -13,6 +14,16 @@ export function usePlayerCollection() {
   const [collection, setCollection] =
     useState<CapturedDigimon[]>(readPlayerCollection)
   const collectionRef = useRef(collection)
+
+  useEffect(
+    () =>
+      subscribePlayerCloudState(() => {
+        const nextCollection = readPlayerCollection()
+        collectionRef.current = nextCollection
+        setCollection(nextCollection)
+      }),
+    []
+  )
 
   const addDigimon = useCallback(
     (encounter: DigimonEncounter): AddDigimonResult => {

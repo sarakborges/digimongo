@@ -1,10 +1,11 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { PlayerDigitama } from '../../../Types'
 import {
   readPlayerDigitamas,
   writePlayerDigitamas
 } from './digitamasStorage.helper'
+import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 
 type UsePlayerDigitamasProps = {
   onDigitamaFound: () => boolean
@@ -17,6 +18,16 @@ export function usePlayerDigitamas({
 }: UsePlayerDigitamasProps) {
   const [digitamas, setDigitamas] = useState(readPlayerDigitamas)
   const digitamasRef = useRef(digitamas)
+
+  useEffect(
+    () =>
+      subscribePlayerCloudState(() => {
+        const nextDigitamas = readPlayerDigitamas()
+        digitamasRef.current = nextDigitamas
+        setDigitamas(nextDigitamas)
+      }),
+    []
+  )
 
   const removeDigitamaFromCollection = useCallback((digitamaId: string) => {
     const nextDigitamas = digitamasRef.current.filter(
