@@ -9,8 +9,6 @@
     "preview": "vite preview --host 0.0.0.0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "import:pois": "node scripts/import-pois.mjs",
-    "import:pois:list": "node scripts/import-pois.mjs --list-regions",
     "import:spawns": "node scripts/import-spawns.mjs",
     "generate:dungeons": "node scripts/generate-dungeons.mjs",
     "pilot:poi-images:commons": "node scripts/pilot-commons-geosearch.mjs"

@@ -43,6 +43,37 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
           onError={screen.handleImageError}
         />
       )}
+      {point.imageAttribution && (
+        <p className="point-of-interest-screen-image-credit">
+          {point.imagePageUrl ? (
+            <a
+              href={point.imagePageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {point.imageAttribution}
+            </a>
+          ) : (
+            point.imageAttribution
+          )}
+          {point.imageLicense && (
+            <>
+              {' · '}
+              {point.imageLicenseUrl ? (
+                <a
+                  href={point.imageLicenseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {point.imageLicense}
+                </a>
+              ) : (
+                point.imageLicense
+              )}
+            </>
+          )}
+        </p>
+      )}
       <header className="point-of-interest-screen-header">
         <p className="point-of-interest-screen-eyebrow">
           {getTexts('GAME_POI_CATEGORY_LABEL')}

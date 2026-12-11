@@ -91,3 +91,19 @@
   }
 }
 
+
+.point-of-interest-screen-image-credit {
+  max-width: 280px;
+  margin: -16px 0 0;
+  color: var(--palette-white);
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.point-of-interest-screen-image-credit a {
+  color: var(--palette-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

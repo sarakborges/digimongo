@@ -6,6 +6,10 @@ export type PointOfInterest = {
   available: boolean
   osmUrl: string
   imageUrl?: string
+  imageAttribution?: string
+  imageLicense?: string
+  imageLicenseUrl?: string
+  imagePageUrl?: string
   cooldownUntil?: number
   latitude: number
   longitude: number

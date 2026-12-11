@@ -12,47 +12,13 @@ The map consumes `/data/pois.geojson` locally. It does not query an OSM service 
 
 Geofabrik's catalogue is a worldwide regional extract catalogue, not a guarantee that every city has its own extract. Where no city/state extract exists, its containing country or larger available region is imported.
 
-## Requirements
+## Generation and database synchronization
 
-- Node.js 20 or newer.
-- Project dependencies installed with `npm install`.
-
-PBF processing is handled by `@tilemaker-rs/node`, installed locally with the project. No Anaconda, Python, WSL, or globally installed Osmium Tool is required. The package provides prebuilt binaries for supported Windows, Linux, and macOS platforms.
-
-## Commands
-
-```bash
-# Import every pending worldwide region, in sequence
-npm run import:pois
-
-# Generate the dungeon distribution from the completed POI dataset
-npm run generate:dungeons
-
-# List available regions
-npm run import:pois:list
-
-# Process only one batch of regions, then stop
-npm run import:pois -- --max-regions 1
-
-# Process a region and all its descendant extracts
-npm run import:pois -- --region south-america
-
-# Refresh the Geofabrik catalogue
-npm run import:pois -- --refresh-index
-```
-
-## Progress and deduplication
-
-The importer stores its catalogue, progress and per-region results under `.cache/pois-import/`.
-
-- Completed region IDs are persisted in `state.json` and removed from the pending queue.
-- A region is marked complete only after its extracted GeoJSON has been written.
-- Interrupted PBF downloads are resumed when the server supports HTTP Range requests.
-- A failed region remains pending; rerunning the command continues with it instead of restarting completed regions.
-- OSM object IDs (`node/id`, `way/id`, `relation/id`) are the global deduplication key. Overlapping objects at regional boundaries are written once to the consolidated GeoJSON.
-- Temporary PBF files are deleted after a region is processed. The compact per-region GeoJSON files remain in the cache so the consolidated file can be rebuilt without downloading the PBFs again.
-
-The importer rebuilds `public/data/pois.geojson` after each execution/batch, using the cached regional files. Imported points start as available; gameplay cooldown state remains separate from this source dataset.
+The Geofabrik importer now lives in the `digimongo-backend` repository. Run
+`npm run db:sync:access-points` there to download regional PBF extracts, build
+the local cache and import Access Points into PostgreSQL. The frontend no longer
+contains an Access Point import script. The checked-in `pois.geojson` remains as
+a local fallback snapshot for offline map rendering.
 
 ## Dungeon distribution
 
