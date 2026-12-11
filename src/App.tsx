@@ -28,6 +28,12 @@ export default function App() {
     setIsAuthenticated(true)
   }, [])
 
+  const clearSession = useCallback(() => {
+    window.localStorage.removeItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
+    window.localStorage.removeItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY)
+    setIsAuthenticated(false)
+  }, [])
+
   const refreshSession = useCallback(async () => {
     const refreshToken = window.localStorage.getItem(
       PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY
@@ -42,7 +48,9 @@ export default function App() {
         body: JSON.stringify({ refreshToken })
       }
     )
-    if (!response.ok) return false
+
+    if (response.status === 400 || response.status === 401) return false
+    if (!response.ok) throw new Error('Não foi possível renovar a sessão.')
 
     storeSession(await response.json())
     return true
@@ -69,10 +77,7 @@ export default function App() {
       }
 
       const refreshed = await refreshSession().catch(() => false)
-      if (active && !refreshed) {
-        window.localStorage.removeItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
-        window.localStorage.removeItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY)
-      }
+      if (active && !refreshed) clearSession()
     }
 
     void initialize().finally(() => {
@@ -82,22 +87,25 @@ export default function App() {
     return () => {
       active = false
     }
-  }, [refreshSession])
+  }, [clearSession, refreshSession])
 
   useEffect(() => {
     if (!isAuthenticated) return
 
-    const interval = window.setInterval(
-      () => {
-        void refreshSession()
-      },
-      45 * 60 * 1000
-    )
+    const interval = window.setInterval(() => {
+      void refreshSession()
+        .then((refreshed) => {
+          if (!refreshed) clearSession()
+        })
+        .catch((error) => {
+          console.error('Could not refresh the authenticated session.', error)
+        })
+    }, 45 * 60 * 1000)
 
     return () => {
       window.clearInterval(interval)
     }
-  }, [isAuthenticated, refreshSession])
+  }, [clearSession, isAuthenticated, refreshSession])
 
   if (isCheckingSession) return null
   if (!isAuthenticated) return <Authentication onAuthenticated={storeSession} />
