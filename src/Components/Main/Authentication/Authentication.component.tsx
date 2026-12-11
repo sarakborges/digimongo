@@ -48,7 +48,7 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
   }
 
   return (
-    <main className="authentication-screen">
+    <main className="authentication-screen game-screen-surface">
       <AuthenticationForm
         mode={mode}
         message={message}
