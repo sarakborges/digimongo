@@ -45,6 +45,30 @@ export function addPointOfInterestLayers(
   })
 
   map.addLayer({
+    id: 'poi-shadow',
+    type: 'circle',
+    source: 'pois',
+    paint: {
+      'circle-radius': [
+        'interpolate',
+        ['linear'],
+        ['zoom'],
+        MAP_MIN_ZOOM,
+        5,
+        GAME_ZOOM,
+        7,
+        MAP_MAX_ZOOM,
+        10
+      ],
+      'circle-color': resolveColorToken('--palette-navy'),
+      'circle-opacity': 0.28,
+      'circle-blur': 0.6,
+      'circle-translate': [0, 3],
+      'circle-translate-anchor': 'viewport'
+    }
+  })
+
+  map.addLayer({
     id: 'poi-marker',
     type: 'circle',
     source: 'pois',
