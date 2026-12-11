@@ -2,9 +2,9 @@ import React from 'react'
 
 import ReactDOM from 'react-dom/client'
 
-import { getTextLanguage, getTexts } from './Helpers/Language'
-
 import App from './App'
+
+import { getTextLanguage, getTexts } from './Helpers/Language'
 
 import './Assets/main.css'
 import 'maplibre-gl/dist/maplibre-gl.css'
