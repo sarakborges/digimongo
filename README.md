@@ -39,7 +39,6 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 
 ## Dados locais
 
-- `npm run import:pois` importa e atualiza o catálogo local de pontos de interesse.
 - `npm run generate:dungeons` gera `public/data/dungeons.geojson` a partir dos POIs e precisa ser executado após uma nova importação.
 - `npm run test:dungeons` valida os limites e a seleção determinística das âncoras.
 
@@ -61,8 +60,9 @@ Quando a variável está configurada, o cliente:
 - Renderiza e permite interagir somente com Access Points dentro de 80 m.
 
 Sem `VITE_ACCESS_POINTS_API_URL`, o jogo continua usando
-`public/data/pois.geojson` como fonte local. A API de Access Points não altera
-o carregamento local dos arquivos de spawn ou dungeons.
+`public/data/pois.geojson` como fonte local. A sincronização e importação de novos
+Access Points agora são executadas pelo repositório backend, não pelo frontend.
+A API de Access Points não altera o carregamento local dos arquivos de spawn ou dungeons.
 
 O backend deve permitir a origem do frontend em sua configuração CORS. Consulte
 o README de `digimongo-backend` para migrations, importação dos dados e
