@@ -50,9 +50,15 @@ export function reverseGeocodeCity(
       const result = (await response.json()) as PhotonResponse
       const features = result.features ?? []
 
-      for (const property of ['city', 'locality', 'district', 'county'] as const) {
-        const value = features.find((feature) => feature.properties?.[property])
-          ?.properties?.[property]
+      for (const property of [
+        'city',
+        'locality',
+        'district',
+        'county'
+      ] as const) {
+        const value = features.find(
+          (feature) => feature.properties?.[property]
+        )?.properties?.[property]
 
         if (value) {
           return value
