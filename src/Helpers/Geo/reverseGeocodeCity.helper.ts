@@ -39,7 +39,9 @@ export function reverseGeocodeCity(
     limit: '10'
   })
 
-  LOCATION_PROPERTIES.forEach((property) => parameters.append('layer', property))
+  for (const property of LOCATION_PROPERTIES) {
+    parameters.append('layer', property)
+  }
 
   const lookup = fetch(
     'https://photon.komoot.io/reverse?' + parameters.toString()
