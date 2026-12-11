@@ -13,8 +13,15 @@ type GameSceneProps = {
 }
 
 export function GameScene({ controller, gameStageScale }: GameSceneProps) {
-  const { profile, position, mapContainerRef, isMapActive, saveProfile } =
-    controller
+  const {
+    profile,
+    position,
+    mapContainerRef,
+    isMapActive,
+    saveProfile,
+    playerSessionReady,
+    playerSessionError
+  } = controller
 
   return (
     <main className="game">
@@ -33,7 +40,12 @@ export function GameScene({ controller, gameStageScale }: GameSceneProps) {
         )}
 
         <div className="game-canvas">
-          {!profile ? (
+          {playerSessionError ? (
+            <div className="game-session-error" role="alert">
+              <h1>{getTexts('GAME_PLAYER_SESSION_ERROR_TITLE')}</h1>
+              <p>{getTexts('GAME_PLAYER_SESSION_ERROR_DESCRIPTION')}</p>
+            </div>
+          ) : !playerSessionReady ? null : !profile ? (
             <Onboarding onProfileCreated={saveProfile} />
           ) : (
             <>

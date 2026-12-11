@@ -19,7 +19,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 
 ## Documentação de gameplay
 
-- [Fluxo de primeiro acesso e criação de perfil](docs/gameplay/onboarding.md) — tela de boas-vindas, diálogo inicial, coleta do nome e persistência local.
+- [Fluxo de primeiro acesso e criação de perfil](docs/gameplay/onboarding.md) — tela de boas-vindas, diálogo inicial, coleta do nome e sessão anônima no backend.
 - [Sistema de spawn](docs/gameplay/spawn-system.md) — spawn points, pools, seleção ponderada, modificadores ambientais, ciclo de vida, nests e importação regional.
 - [Encontro e captura de Digimons](docs/gameplay/digimon-capture.md) — minigame, movimentação, tempo limite, parâmetros por espécie e aquisição para a coleção.
 - [Progressão do jogador e dos Digimons](docs/gameplay/digimon-progression.md) — XP, níveis individuais, atributos, IVs, cálculo de CP/HP, Codes, Power Up e Hyper Training futuro.
@@ -44,9 +44,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 
 ## Access Points e cache local
 
-A API de Access Points é opcional durante o desenvolvimento. Configure
-`VITE_ACCESS_POINTS_API_URL` no arquivo `.env` com a origem do backend,
-sem acrescentar `/api` ao final. Exemplo: `http://localhost:3000`.
+`VITE_ACCESS_POINTS_API_URL` aponta para o backend Digimongo e é necessária para sessões de jogador e consultas de spawns. Configure no arquivo `.env` com a origem do backend, sem acrescentar `/api` ao final. Exemplo: `http://localhost:3000`.
 
 Quando a variável está configurada, o cliente:
 
@@ -59,10 +57,7 @@ Quando a variável está configurada, o cliente:
   3 m/s; o mapa atualiza os pontos quando o jogador para ou reduz a velocidade.
 - Renderiza e permite interagir somente com Access Points dentro de 80 m.
 
-Sem `VITE_ACCESS_POINTS_API_URL`, o jogo continua usando
-`public/data/pois.geojson` como fonte local. A sincronização e importação de novos
-Access Points agora são executadas pelo repositório backend, não pelo frontend.
-A API de Access Points não altera o carregamento local dos arquivos de spawn ou dungeons.
+Sem `VITE_ACCESS_POINTS_API_URL`, os Access Points podem usar o GeoJSON local, mas a sessão do jogador e a consulta de spawns não funcionarão. A sincronização e a importação de Access Points e spawns são executadas pelo backend.
 
 O backend deve permitir a origem do frontend em sua configuração CORS. Consulte
 o README de `digimongo-backend` para migrations, importação dos dados e
@@ -79,21 +74,21 @@ configuração da API.
 - Rótulos, nomes de ruas e ícones de pontos de interesse removidos do mapa base.
 - Interações manuais de arrastar, zoom e rotação do mapa desativadas.
 - Círculo de alcance de 50 m acompanhando a posição virtual do personagem.
-- Onboarding de primeiro acesso com criação local de perfil; o nome do jogador é salvo em `digimongo_profile`.
+- Onboarding de primeiro acesso com sessão anônima no backend; somente o token da instalação fica no `localStorage`.
 - Carregamento da localização iniciado somente depois da existência de um perfil válido.
-- Encontros naturais consultados a partir dos arquivos JSON/GeoJSON locais em `public/data/spawns/`; o jogador não gera pontos ao se movimentar.
-- Importador de spawn points de Porto Alegre a partir de vias/caminhos e habitats do OpenStreetMap: `npm run import:spawns`.
+- Encontros naturais resolvidos no backend e consultados por região; os pontos e instâncias do mundo ficam no PostgreSQL.
+- Gerador geográfico e importador para PostgreSQL no backend: `npm run db:generate:spawns` e `npm run db:import:spawns`.
 - Encontros de Digimon renderizados como símbolos do MapLibre usando a imagem original `src/dorimon.webp` em resolução nativa.
 - Minigame de captura por pressão contínua sobre a hitbox, com barra de progresso, limite de tempo individual e suporte a mouse/toque.
 - Configuração do minigame por espécie, incluindo movimento estacionário, linear ou irregular.
-- Aquisições salvas em `digimongo_collection` e estado individual dos spawns salvo em `localStorage`; IVs e ataques permanecem estáveis durante o ciclo.
+- Perfil, coleção, Digitamas e estado individual dos encontros persistidos no PostgreSQL; o navegador mantém apenas o token anônimo da instalação.
 - Interface adaptada para celular e desktop.
 
 ## Créditos do mapa
 
 O mapa utiliza o estilo Positron do [OpenFreeMap](https://openfreemap.org/), com dados do OpenMapTiles e OpenStreetMap. Os créditos são exibidos no próprio mapa. O estilo é vetorial e permite ocultar as camadas de rótulos e ícones sem remover ruas, construções, parques ou cursos d'água.
 
-A posição GPS é lida uma única vez ao iniciar a sessão e serve apenas como ponto de partida. A movimentação posterior é inteiramente virtual e acontece pelo joystick. Os spawns são carregados dos arquivos versionados em `public/data/spawns/`; o cliente resolve os ciclos e consulta somente a região próxima. Porto Alegre é a primeira região; gere os dados com `npm run import:spawns`. O importador usa apenas Node.js, salva progresso por tile em `.cache/` e pode retomar uma importação interrompida.
+A posição GPS é lida uma única vez ao iniciar a sessão e serve apenas como ponto de partida. A movimentação posterior é virtual e acontece pelo joystick. Porto Alegre é a primeira região de spawns. O gerador e importador ficam no backend, que persiste o mundo no PostgreSQL e envia ao cliente somente instâncias próximas.
 
 ## Arquitetura do código
 

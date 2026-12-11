@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import type {
   DigimonAttribute,
@@ -16,10 +16,16 @@ import { writePlayerProfile } from './writePlayerProfile.helper'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
 import { getUpdatedCaptureStatistics } from './getUpdatedCaptureStatistics.helper'
 import { shouldDropPattern } from '../Patterns/shouldDropPattern.helper'
+import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 
 export function usePlayerProfile() {
   const [profile, setProfile] = useState<PlayerProfile | null>(
     readPlayerProfile
+  )
+
+  useEffect(
+    () => subscribePlayerCloudState(() => setProfile(readPlayerProfile())),
+    []
   )
 
   function saveProfile(name: string) {

@@ -19,7 +19,7 @@ O sistema deve:
 - Entregar os mesmos encontros e horários para jogadores que consultem a mesma região, mantendo estado individual de captura.
 - Consultar e renderizar somente a região relevante para o jogador.
 - Manter os dados geográficos e as configurações do mundo em arquivos JSON/GeoJSON locais e versionados no repositório.
-- Calcular os encontros deterministicamente no cliente a partir dos mesmos arquivos e do mesmo ciclo, sem depender de backend.
+- Calcular os encontros deterministicamente no backend a partir do dataset e do mesmo ciclo, sem depender do navegador.
 
 ## 2. Conceitos
 
@@ -165,44 +165,31 @@ Aumentar o peso de uma espécie não deve criar mais instâncias nem acelerar o 
 
 A distribuição é uma camada independente do catálogo de Access Points.
 
-### 5.1 Arquivos locais do mundo
+### 5.1 Geração e persistência do dataset
 
-Os dados de spawn seguem o mesmo modelo já adotado para Access Points: arquivos estáticos versionados no repositório, disponibilizados pelo diretório `public/data/` e carregados pelo cliente. O jogo não consulta serviços externos nem um backend para buscar spawn points durante a execução.
+Os dados geográficos são gerados e importados pelo repositório backend, não pelo bundle do frontend. O PostgreSQL é a fonte de verdade do mundo:
 
-A estrutura está criada em `public/data/spawns/`:
+- `spawn_points`: coordenadas, habitat, perfil e offset de agenda.
+- `spawn_areas`: polígonos de habitats e nests, com bounding boxes.
+- `spawn_profiles`: intervalos e duração dos ciclos.
+- `spawn_pools`: espécies elegíveis e pesos de spawn natural ou de nest.
+- `spawn_modifiers`: condições contextuais e multiplicadores/exclusões.
+- `spawn_instances`: espécie, localização, ciclo, expiração e versões da configuração usada.
 
-- `manifest.json`: versão do schema/dataset e nomes dos arquivos ativos.
-- `spawn-points.geojson`: coordenadas dos pontos e propriedades de perfil, habitat, offset e habilitação.
-- `habitats.geojson`: polígonos geográficos que classificam habitats.
-- `nests.geojson`: polígonos de nests com referência ao pool de migração.
-- `profiles.json`: intervalos, duração e associação aos pools.
-- `pools.json`: espécies elegíveis e pesos do spawn natural.
-- `nest-pools.json`: espécies elegíveis e pesos usados na rotação dos nests.
-- `modifiers.json`: regras contextuais e multiplicadores.
+O gerador `scripts/generate-spawns.mjs`, no backend, consulta o limite municipal de Porto Alegre (relação OSM `relation/242397`), vias/caminhos e polígonos ambientais do OpenStreetMap. Ele mantém cache por tile e suporta retomada. Os arquivos gerados ficam em `.cache/spawns-import/porto-alegre/dataset` e são importados por `npm run db:import:spawns -- --input-dir .cache/spawns-import/porto-alegre/dataset`.
 
-O carregador `loadSpawnDataset` lê o manifesto e os seis arquivos, valida o formato e converte os pontos GeoJSON para os contratos `SpawnPoint`. GeoJSON é usado para geometrias; JSON, para configurações e catálogos. O jogo não instala ferramentas geoespaciais nem executa importação a cada inicialização.
+O espaçamento base varia por classe de via: aproximadamente 55–70 m em caminhos e áreas pedonais, 85–150 m em vias locais e 180–300 m em vias de maior hierarquia. A amostragem é ajustada por habitat e os pontos finais passam por deduplicação com distância mínima de 35 m. Polígonos fechados de uso do solo e áreas naturais são importados como habitats; áreas de água são usadas para evitar spawns dentro delas. Relações complexas de habitat que não estejam representadas como ways fechadas ainda não são incorporadas nesta primeira versão.
 
-O primeiro conjunto geográfico será Porto Alegre, limitado pela relação municipal OSM `relation/242397`. O script `scripts/import-spawns.mjs` consulta vias/caminhos e polígonos ambientais do OpenStreetMap, recorta as amostras pelo limite municipal e grava os resultados localmente. Não copia Access Points nem usa estabelecimentos como pontos de spawn. Os IDs são derivados do ID da via e da distância ao longo dela; offsets de ciclo são derivados por hash, sem aleatoriedade por sessão.
+O perfil `wild-default` configura ciclos de 30 minutos com encontros disponíveis por 30 minutos; o pool `wild-common` contém as 21 espécies In-Training. Os perfis, pools e modificadores são mantidos como configuração do backend e importados junto com o dataset.
 
-O espaçamento base varia por classe de via: aproximadamente 55–70 m em caminhos e áreas pedonais, 85–150 m em vias locais e 180–300 m em vias de maior hierarquia. A amostragem é ajustada por habitat e os pontos finais passam por deduplicação com distância mínima de 35 m. Polígonos fechados de uso do solo e áreas naturais são exportados para `habitats.geojson`; áreas de água são usadas para evitar spawns dentro delas. Relações complexas de habitat que não estejam representadas como ways fechadas ainda não são incorporadas nesta primeira versão.
-
-O perfil `wild-default` configura ciclos de 30 minutos com encontros disponíveis por 30 minutos; o pool `wild-common` contém as 21 espécies In-Training, com pesos relativos em três faixas documentadas em [digimon-catalog.md](digimon-catalog.md). O script usa somente Node.js e `fetch` nativo, grava cache por tile em `.cache/spawns-import/porto-alegre/` e permite retomar a importação sem baixar novamente as áreas concluídas.
-
-A atualização dos dados será feita por novos arquivos/commits e uma nova versão publicada do jogo. O manifesto e as versões de perfis, pools e modificadores deverão ser atualizados quando mudanças afetarem a geração determinística.
-
-- As coordenadas dos pontos devem ser persistentes e globais.
+- As coordenadas dos pontos são persistentes e globais.
 - Access Points podem fornecer contexto ou informação de navegação, mas não criam automaticamente spawn points.
-- Parques, áreas verdes, água, edificações e padrões de ocupação podem contribuir para a classificação de habitat e densidade regional.
-- O mapa base e os dados OSM não devem ser tratados como uma lista pronta de spawn points do Pokémon GO.
-- Uma mesma região pode conter vários pontos; a distância entre eles e a densidade devem ser definidas por regras de mundo.
-- Não gerar pontos aleatórios em um círculo ao redor de cada jogador no sistema definitivo.
-- Não vincular spawn points ao GPS de quem abriu a aplicação.
+- Parques, áreas verdes, água, edificações e padrões de ocupação contribuem para a classificação de habitat e densidade regional.
+- O mapa base e os dados OSM não são tratados como uma lista pronta de spawn points do Pokémon GO.
+- Uma mesma região pode conter vários pontos; a distância entre eles e a densidade são definidas por regras de mundo.
+- O backend não gera pontos aleatórios em um círculo ao redor de cada jogador nem vincula pontos ao GPS de quem abriu a aplicação.
 
-A indexação espacial precisa permitir consultar rapidamente pontos e instâncias dentro de uma área. Células S2, H3, geohash ou uma grade própria são alternativas. Nenhuma biblioteca ou nível de célula está aprovado ainda. A estratégia deve ficar encapsulada para permitir substituição.
-
-Polígonos de habitat e nest devem ser consultados como geometrias. Não aproximar um polígono pelo centroide quando a regra depende de saber se um spawn point está dentro de seus limites.
-
-O helper `getSpawnPointsInRadius` já filtra pontos habilitados por distância geodésica em relação a um centro e raio fornecidos. Ele valida as coordenadas e o raio, mas percorre a coleção inteira. Ainda não há indexação S2/H3; a primeira distribuição regional é armazenada em um GeoJSON local e a otimização deve ser introduzida quando o volume medido justificar.
+A API consulta pontos por bounding box no PostgreSQL e refina os resultados por distância geodésica. A resposta contém somente instâncias ativas próximas do jogador, não os arquivos GeoJSON completos.
 
 ## 6. Calendário e ciclo de vida
 
@@ -214,12 +201,12 @@ Regras de implementação:
 - Atualizações de GPS não reiniciam o calendário.
 - Uma instância não muda de coordenadas nem de espécie depois de gerada.
 - A expiração é calculada a partir do ciclo e do horário atual usando os dados locais; não depende de um timer que precise permanecer ativo.
-- O cliente pode descartar instâncias expiradas da visualização e recalculá-las a partir dos mesmos arquivos locais.
+- O cliente descarta instâncias expiradas da visualização; o backend publica os novos encontros no próximo ciclo.
 - Capturar uma instância altera o estado de disponibilidade daquele jogador; não deve remover globalmente o encontro para todos os jogadores.
 - Se uma instância expirar, não deve reaparecer por causa de uma nova consulta ou do retorno do jogador à área.
 - Mudanças de temporada ou evento podem alterar a seleção dos próximos ciclos. O tratamento de instâncias que já estão ativas deve ser definido explicitamente por cada tipo de evento.
 
-O perfil local configura ciclos de 30 minutos e uma janela de encontro de 30 minutos. Cada spawn point gera um novo encontro assim que o anterior expira; a duração individual continua em 30 minutos. Esses valores são decisões de produto do Digimon GO, não parâmetros oficiais do Pokémon GO.
+O perfil local configura ciclos de 30 minutos e uma janela de encontro de 30 minutos. Cada spawn point recebe um novo encontro no próximo ciclo após o anterior expirar; a duração individual continua em 30 minutos. Esses valores são decisões de produto do Digimon GO, não parâmetros oficiais do Pokémon GO.
 
 ### 6.1 Contrato de calendário implementado
 
@@ -247,19 +234,20 @@ Toda alteração em perfil, pool ou modificador que afete a seleção deve incre
 
 A consulta da região e o alcance de interação são conceitos separados.
 
-Parâmetros provisórios já registrados para o protótipo:
+Parâmetros de gameplay:
 
-| Parâmetro                   |  Valor | Uso                                            |
-| --------------------------- | -----: | ---------------------------------------------- |
-| Alcance de exibição/seleção |   80 m | Distância máxima de interação no protótipo     |
-| Raio de pré-busca           |  150 m | Margem para carregar encontros próximos        |
-| Histerese de saída          |   85 m | Evitar entrada/saída repetida junto ao limite  |
-| Deslocamento mínimo         |   15 m | Reduzir consultas em atualizações GPS pequenas |
-| Duração de instância        | 30 min | Configuração do perfil local `wild-default`    |
+| Parâmetro                    |  Valor | Uso                                            |
+| ---------------------------- | -----: | ---------------------------------------------- |
+| Alcance de exibição/seleção  |   80 m | Distância máxima de interação                  |
+| Raio de pré-busca            |   1 km | Região carregada pela API do backend           |
+| Distância mínima de consulta |  600 m | Evitar chamadas por pequenos deslocamentos     |
+| Intervalo mínimo de consulta |   10 s | Limitar consultas durante movimento            |
+| Atualização sem movimento    |   60 s | Renovar encontros quando o jogador está parado |
+| Duração de instância         | 30 min | Perfil de backend `wild-default`               |
 
-Esses valores são decisões provisórias do Digimon GO. Não são afirmações sobre o raio ou o calendário interno do Pokémon GO.
+O hook do frontend consulta o backend em uma região de até 1 km, mas exibe e permite interagir somente com encontros dentro do alcance de 80 m. A consulta é limitada por distância e tempo; o frontend não baixa a coleção completa de pontos.
 
-O sistema de localização deve filtrar ruído de GPS e evitar consultas excessivas. A posição virtual do joystick também deve ser a referência de distância quando o jogador estiver usando movimento virtual.
+A posição virtual do joystick é a referência de distância quando o jogador estiver usando movimento virtual. O backend aceita um raio de consulta de até 1 km.
 
 ## 8. Pools e contexto de seleção
 
@@ -287,87 +275,72 @@ Regras da primeira versão:
 - Cada nest possui uma espécie dominante elegível durante um ciclo.
 - O bônus é aplicado somente a pontos dentro da geometria.
 - O nest não aumenta o número de ciclos nem cria pontos adicionais.
-- Cada nest referencia um pool em `nest-pools.json` e recebe uma espécie residente por migração determinística.
+- Cada nest referencia um pool no banco e recebe uma espécie residente por migração determinística.
 - A migração global ocorre a cada 14 dias, com períodos iniciados às quintas-feiras às 00:00 UTC.
-- A espécie é derivada do ID do nest, início do período de migração e versão do pool. Clientes com os mesmos dados calculam a mesma residente.
+- A espécie é derivada do ID do nest, início do período de migração e versão do pool. O backend calcula a mesma espécie residente para cada nest, a partir do ID, período e versão do pool.
 - Um ciclo de spawn usa o período de migração vigente no início daquele ciclo. Uma migração não altera encontros que já começaram.
 - Dentro do nest, a residente recebe 25% de chance de seleção. Os 75% restantes são resolvidos pelo pool natural sem duplicar a residente.
 - Se o pool natural não tiver outra espécie elegível, a residente é usada em 100% dos encontros para preservar a frequência de spawn.
 - A migração muda a composição dos próximos encontros, não as coordenadas, IDs ou horários dos pontos.
 
-## 10. Dados locais e estado individual
+## 10. Dados do mundo e estado individual
 
-A fonte de dados do mundo será composta por arquivos JSON/GeoJSON locais e versionados no repositório. O cliente carrega os arquivos estáticos de `public/data/spawns/` e usa os helpers de domínio para consultar os pontos próximos e resolver as instâncias ativas.
+O backend é a autoridade para o mundo de spawns. Os arquivos geográficos não são enviados ao navegador nem carregados do diretório `public/data`.
+
+O frontend consulta `GET /api/spawns/nearby?latitude=...&longitude=...&radiusMeters=...`. O backend seleciona os pontos próximos no PostgreSQL, resolve ciclo, perfil, pool ponderado, modificadores e nests de forma determinística, grava as instâncias ativas e devolve somente os encontros dentro da região solicitada. O ID da instância é estável entre jogadores e durante o ciclo.
+
+O cliente continua responsável por materializar os atributos individuais de captura que pertencem ao jogador, como IVs e ataques, no momento em que o encontro é adicionado ao seu estado. Esses dados são persistidos na seção `players.state.spawnState`, junto com capturas e encontros descartados. A captura altera a disponibilidade apenas para aquele jogador, não para o mundo.
 
 A separação é:
 
-- **Dados do mundo:** spawn points, habitats, nests, perfis, pools e modificadores ficam nos arquivos locais.
-- **Instâncias naturais:** são calculadas deterministicamente a partir dos dados, do contexto e do ciclo atual. Não precisam ser gravadas em um servidor.
-- **Estado individual:** capturas e indisponibilidade de encontros para aquele jogador ficam no armazenamento local do perfil/jogo. Capturar um encontro não altera o arquivo mundial nem remove o encontro para outros jogadores.
+- **Dados do mundo:** spawn points, habitats, nests, perfis, pools e modificadores são persistidos no PostgreSQL.
+- **Instâncias naturais:** resolvidas pelo backend, com espécie e janela estáveis para cada ponto/ciclo.
+- **Estado individual:** perfil, coleção, Digitamas e estado de encontros ficam no PostgreSQL, na linha de jogador identificada por token anônimo.
+- **Frontend:** guarda somente o token da instalação em `localStorage`; o estado restante é carregado e sincronizado pela API.
 
-Com os mesmos arquivos, versões, contexto e horário, os clientes calculam a mesma espécie e a mesma janela para um ponto. Como não há backend, o estado individual não será sincronizado automaticamente entre dispositivos ou instalações. Os arquivos locais também não devem ser apresentados como um serviço autoritativo protegido contra adulteração pelo cliente.
+Os contratos TypeScript continuam descrevendo pontos, perfis, pools, contexto, modificadores, instâncias e janelas de ciclo. Os helpers de captura continuam criando os atributos individuais do encontro, mas a seleção geográfica e de espécie deixou de ser executada pelo cliente.
 
-Contratos TypeScript criados:
-
-- `SpawnPoint`: ID, coordenadas, habitat opcional, perfil, offset de agenda e estado habilitado.
-- `SpawnProfile`: versão, pool, intervalo e duração.
-- `SpawnPool` e `SpawnPoolEntry`: versão do pool, espécies e pesos.
-- `SpawnContext` e `SpawnModifier`: condições e multiplicadores/exclusões versionados.
-- `SpawnInstance`: ID estável, ponto, espécie, coordenadas, datas, fonte, versões aplicadas e snapshot de contexto.
-- `SpawnCycleWindow`: índice, início e expiração do ciclo.
-
-Helpers de consulta e resolução:
-
-- `getSpawnPointsInRadius`: filtra pontos habilitados dentro de um raio geodésico.
-- `resolveSpawnInstances`: recebe pontos, perfis, pools, modificadores, contextos por ponto, polígonos de nests, pools de migração e um timestamp; resolve o nest que contém cada ponto e usa o habitat do ponto como padrão.
-- `resolveSpawnInstancesInRadius`: compõe a filtragem geográfica com a resolução em lote para uma região de pré-busca. O raio é fornecido pelo chamador e não é confundido com o alcance de interação.
-
-IDs de instâncias são derivados do ponto e do início do ciclo. A geração não pode depender do sorteio independente de cada navegador.
-
-O carregador já lê os JSON/GeoJSON locais e valida o manifesto, os pontos e as coleções de polígonos. A base não possui backend de spawn: os arquivos versionados são a fonte de dados do mundo.
+A sessão é anônima e vinculada ao token da instalação. Não há recuperação automática de conta nem sincronização entre dispositivos.
 
 ## 11. Estado atual do sistema
 
-### Implementado na branch `feature/spawn-nests`
+### Migração para backend
 
-- Contratos TypeScript para pontos, perfis, pools, contexto, modificadores, janelas, datasets e estado individual do jogador.
-- Seleção ponderada de espécies e aplicação de modificadores em helpers puros.
-- Cálculo determinístico das janelas de ciclo e resolução de instâncias por região.
-- Arquivos locais e versionados em `public/data/spawns/`, indexados por `manifest.json`.
-- Carregador que lê o manifesto, as FeatureCollections e os pools de migração de nests.
-- Hook conectado ao mapa: consulta pontos em um raio de pré-busca de 150 m, exibe encontros somente dentro dos 80 m de alcance e reavalia os ciclos a cada 15 segundos.
-- Nível, IVs e ataques gerados uma vez por instância e guardados no `localStorage` do jogador.
-- Capturas e fugas descartam a instância para aquele jogador até o fim de sua janela; não alteram os arquivos compartilhados.
+- Contratos TypeScript para pontos, perfis, pools, contexto, modificadores, janelas e estado individual do jogador.
+- Geração geográfica de Porto Alegre movida para `scripts/generate-spawns.mjs` no backend.
+- PostgreSQL armazena 31.130 spawn points, 4.158 polígonos de habitat e 1.016 nests após a importação inicial.
+- API de spawns resolve ciclos, pesos, modificadores e migração de nests de forma determinística.
+- Instâncias naturais são persistidas em `spawn_instances` e reutilizadas entre jogadores durante o ciclo.
+- O frontend consulta somente a região próxima e mantém o limite de interação de 80 m.
+- Perfil, coleção, Digitamas e estado individual dos encontros são persistidos em `players.state`.
+- O navegador mantém apenas o token anônimo da instalação em `localStorage`.
 
-### Limitações ainda existentes
+### Limites ainda existentes
 
-- O dataset inicial de Porto Alegre está versionado no repositório: 31.130 spawn points e 4.158 polígonos de habitat; a base atual de nests contém 1.016 áreas elegíveis.
-- A cobertura inicial é municipal (relação OSM 242397). Outras cidades/regiões ainda precisam ser adicionadas ao importador e ao manifesto.
+- A primeira cobertura é Porto Alegre (relação OSM 242397). Outras cidades/regiões ainda precisam ser adicionadas ao gerador.
 - A primeira versão usa ways OSM para vias/caminhos e polígonos ambientais fechados; relações complexas de habitats ainda não são convertidas.
-- Os Access Points continuam independentes e não são copiados para a base de spawns.
-- O catálogo atual contém 21 Digimon In-Training; o pool natural usa pesos relativos definidos em `docs/gameplay/digimon-catalog.md`. O pool de migração de nests foi sincronizado com as 21 espécies e usa as mesmas faixas relativas do catálogo; sua distribuição está versionada separadamente em `nest-pools.json`.
-- A primeira versão de nests usa ways fechadas; relações OSM complexas e multipolígonos derivados de relações ainda precisam de tratamento.
-- A consulta regional percorre todos os pontos carregados; ainda não existe indexação espacial por células.
+- Access Points continuam independentes e não são copiados para a base de spawns.
+- O catálogo atual contém 21 Digimon In-Training; os pesos dos pools são mantidos na configuração do backend.
 - Clima, período do dia, temporadas e eventos ainda não são calculados automaticamente.
-- O estado individual fica no navegador e não é sincronizado entre dispositivos ou jogadores.
+- A sessão anônima é vinculada ao token da instalação; não há recuperação de conta nem transferência entre dispositivos.
 
-O gerador aleatório local em volta do jogador foi removido. Sem coordenadas cadastradas, o sistema permanece sem encontros em vez de mostrar tokens artificiais.
+O sistema permanece sem encontros artificiais ao redor do jogador quando não existem pontos cadastrados na região consultada.
 
 ## 12. Plano de implementação
 
-A evolução será dividida em unidades pequenas:
+A migração para o backend está sendo dividida em etapas:
 
-1. [Concluído] Definir contratos de domínio para spawn points, perfis, contexto, modificadores, instâncias e dados locais.
-2. [Concluído] Implementar seleção ponderada, aplicação de modificadores contextuais e resolução determinística como funções puras.
-3. [Concluído] Separar e remover o gerador aleatório de encontros de teste ao redor do jogador.
-4. [Em andamento] Importar o primeiro dataset de Porto Alegre com `npm run import:spawns`; o script, a fonte OSM, o cache por tile e a retomada já estão implementados.
-5. [Concluído] Conectar a consulta regional e o cálculo dos ciclos ao hook do mapa. Falta validar a densidade e o comportamento após gerar o dataset municipal.
-6. Introduzir detecção de habitat, pools por período do dia, clima, temporada e evento.
-7. [Concluído] Importar polígonos elegíveis de Porto Alegre, resolver a área que contém cada spawn point e aplicar migrações determinísticas de nests.
-8. Melhorar a consulta regional com indexação espacial quando o volume do dataset justificar.
+1. [Concluído] Definir contratos de domínio para spawn points, perfis, contexto, modificadores, instâncias e dataset.
+2. [Concluído] Implementar a seleção ponderada, aplicação de modificadores contextuais e resolução determinística.
+3. [Concluído] Gerar o dataset de Porto Alegre a partir de vias e polígonos do OpenStreetMap, com cache por tile e retomada.
+4. [Implementado no backend] Criar migrations e importadores para spawn points, habitats, nests, perfis, pools e modificadores.
+5. [Implementado no backend] Resolver ciclos e espécies no servidor e persistir instâncias ativas no PostgreSQL.
+6. [Implementado no frontend] Consultar instâncias próximas pela API e manter os atributos individuais no estado remoto do jogador.
+7. Introduzir detecção de habitat, pools por período do dia, clima, temporada e evento.
+8. Melhorar a consulta regional com indexação espacial quando o volume e as métricas justificarem.
 9. Validar densidade, performance, estabilidade determinística das instâncias e experiência de exploração.
 
-Cada etapa deve manter a consulta local funcional enquanto a camada seguinte é construída. Não adicionar backend ou dependência geoespacial sem uma decisão arquitetural fundamentada.
+A migração ainda depende do deploy do backend, da aplicação das migrations e da importação inicial do dataset antes que o frontend conectado à API seja usado em produção.
 
 ## 13. Referências
 

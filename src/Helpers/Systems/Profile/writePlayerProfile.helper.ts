@@ -1,8 +1,7 @@
 import type { PlayerProfile } from '../../../Types'
+import { updatePlayerCloudSection } from '../PlayerCloud/playerCloudStore.helper'
 import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
 import { normalizePlayerCountRecord } from './normalizePlayerCountRecord.helper'
-
-import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
 
 export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
   const normalizedName = profile.name.trim()
@@ -72,10 +71,6 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     )
   )
 
-  if (typeof window === 'undefined') {
-    throw new Error('Local storage is not available.')
-  }
-
   const savedProfile: PlayerProfile = {
     ...profile,
     name: normalizedName,
@@ -85,10 +80,7 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     pointOfInterestCooldowns: normalizedPointOfInterestCooldowns
   }
 
-  window.localStorage.setItem(
-    PLAYER_PROFILE_STORAGE_KEY,
-    JSON.stringify(savedProfile)
-  )
+  updatePlayerCloudSection('profile', savedProfile)
 
   return savedProfile
 }

@@ -1,4 +1,8 @@
 import type { PlayerDigitama } from '../../../Types'
+import {
+  getPlayerCloudState,
+  updatePlayerCloudSection
+} from '../PlayerCloud/playerCloudStore.helper'
 
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
 
@@ -18,20 +22,24 @@ function isPlayerDigitama(value: unknown): value is PlayerDigitama {
 }
 
 export function readPlayerDigitamas(): PlayerDigitama[] {
-  if (typeof window === 'undefined') {
+  const cloudState = getPlayerCloudState()
+
+  if (!cloudState && typeof window === 'undefined') {
     return []
   }
 
   try {
-    const storedDigitamas = window.localStorage.getItem(
-      PLAYER_DIGITAMAS_STORAGE_KEY
-    )
+    const storedDigitamas = cloudState
+      ? null
+      : window.localStorage.getItem(PLAYER_DIGITAMAS_STORAGE_KEY)
 
-    if (!storedDigitamas) {
+    if (!cloudState && !storedDigitamas) {
       return []
     }
 
-    const parsedDigitamas: unknown = JSON.parse(storedDigitamas)
+    const parsedDigitamas: unknown = cloudState
+      ? cloudState.digitamas
+      : JSON.parse(storedDigitamas as string)
 
     return Array.isArray(parsedDigitamas)
       ? parsedDigitamas.filter(isPlayerDigitama)
@@ -44,10 +52,6 @@ export function readPlayerDigitamas(): PlayerDigitama[] {
 export function writePlayerDigitamas(
   digitamas: PlayerDigitama[]
 ): PlayerDigitama[] {
-  if (typeof window === 'undefined') {
-    throw new Error('Local storage is not available.')
-  }
-
   const normalizedDigitamas = digitamas.map((digitama) => {
     if (!isPlayerDigitama(digitama)) {
       throw new Error('Digitamas must contain an id and a valid found date.')
@@ -66,10 +70,7 @@ export function writePlayerDigitamas(
     throw new Error('Digitama ids must be unique.')
   }
 
-  window.localStorage.setItem(
-    PLAYER_DIGITAMAS_STORAGE_KEY,
-    JSON.stringify(normalizedDigitamas)
-  )
+  updatePlayerCloudSection('digitamas', normalizedDigitamas)
 
   return normalizedDigitamas
 }

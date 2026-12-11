@@ -1,0 +1,44 @@
+import type { SpawnInstance, SpawnPlayerState } from '../../Types'
+import {
+  createSpawnEncounter,
+  createStoredSpawnEncounter,
+  pruneSpawnPlayerState
+} from './index'
+
+export function mergeSpawnInstancesIntoPlayerState(
+  state: SpawnPlayerState,
+  instances: readonly SpawnInstance[],
+  currentTime: number
+): SpawnPlayerState {
+  const nextState = pruneSpawnPlayerState(state, currentTime)
+  const encounters = { ...nextState.encounters }
+  let changed = nextState !== state
+
+  instances.forEach((instance) => {
+    if ((nextState.dismissed[instance.id] ?? 0) > currentTime) {
+      return
+    }
+
+    const saved = encounters[instance.id]
+
+    if (
+      saved &&
+      saved.expiresAt === instance.expiresAt &&
+      saved.encounter.speciesId === instance.speciesId
+    ) {
+      return
+    }
+
+    const encounter = createSpawnEncounter(instance)
+
+    if (encounter) {
+      encounters[instance.id] = createStoredSpawnEncounter(
+        encounter,
+        instance.expiresAt
+      )
+      changed = true
+    }
+  })
+
+  return changed ? { ...nextState, encounters } : state
+}
