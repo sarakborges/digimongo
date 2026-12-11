@@ -1,21 +1,35 @@
-import { useState, type FormEvent } from 'react'
+import type { FormEvent } from 'react'
+import { useState } from 'react'
 
 import { Button } from '../../../DesignSystem/Button'
 import { Input } from '../../../DesignSystem/Input'
 
 import './Authentication.style.css'
 
+type AuthSession = {
+  access_token: string
+  refresh_token: string
+}
+
 type AuthenticationProps = {
-  onAuthenticated: (session: {
-    access_token: string
-    refresh_token: string
-  }) => void
+  onAuthenticated: (session: AuthSession) => void
 }
 
 const API_URL = (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(
   /\/+$/,
   ''
 )
+
+const AUTHENTICATION_LABELS = {
+  login: {
+    submit: 'Entrar',
+    toggle: 'Ainda não tenho conta'
+  },
+  register: {
+    submit: 'Criar conta',
+    toggle: 'Já tenho uma conta'
+  }
+}
 
 export function Authentication({ onAuthenticated }: AuthenticationProps) {
   const [mode, setMode] = useState<'login' | 'register'>('login')
@@ -26,11 +40,6 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
 
   const passwordAutoComplete =
     mode === 'login' ? 'current-password' : 'new-password'
-  const submitLabel = isLoading
-    ? 'Aguarde...'
-    : mode === 'login'
-      ? 'Entrar'
-      : 'Criar conta'
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -111,10 +120,10 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
             disabled={isLoading}
             aria-busy={isLoading}
           >
-            {submitLabel}
+            {isLoading ? 'Aguarde...' : AUTHENTICATION_LABELS[mode].submit}
           </Button>
           <Button type="button" variant="secondary" onClick={toggleMode}>
-            {mode === 'login' ? 'Ainda não tenho conta' : 'Já tenho uma conta'}
+            {AUTHENTICATION_LABELS[mode].toggle}
           </Button>
         </div>
       </form>
