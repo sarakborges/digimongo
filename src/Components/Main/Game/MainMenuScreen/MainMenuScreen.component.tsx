@@ -3,7 +3,7 @@ import type { FC } from 'react'
 import { Button } from '../../../../DesignSystem/Button'
 import { DigimonArtwork } from '../DigimonArtwork'
 import { MainMenuScreenOption } from '../MainMenuScreenOption'
-import { FaBookOpen, FaFlask, FaXmark } from 'react-icons/fa6'
+import { FaBookOpen, FaFlask, FaRightFromBracket, FaXmark } from 'react-icons/fa6'
 
 import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
 
@@ -13,6 +13,7 @@ import './MainMenuScreen.style.css'
 
 type MainMenuScreenProps = {
   onClose: () => void
+  onLogout: () => void
   onOpenDigimons: () => void
   onOpenEncyclopedia: () => void
   onOpenResearch: () => void
@@ -20,6 +21,7 @@ type MainMenuScreenProps = {
 
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onClose,
+  onLogout,
   onOpenDigimons,
   onOpenEncyclopedia,
   onOpenResearch
@@ -48,6 +50,12 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
       description: getTexts('GAME_MENU_RESEARCH_DESCRIPTION'),
       icon: <FaFlask aria-hidden="true" />,
       onClick: onOpenResearch
+    },
+    {
+      title: 'Sair',
+      description: 'Encerrar sessão',
+      icon: <FaRightFromBracket aria-hidden="true" />,
+      onClick: onLogout
     }
   ]
 
