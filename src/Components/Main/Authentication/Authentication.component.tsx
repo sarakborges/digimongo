@@ -9,7 +9,7 @@ type AuthenticationProps = {
   onAuthenticated: (session: { access_token: string; refresh_token: string }) => void
 }
 
-const API_URL = (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\\/+$/, '')
+const API_URL = (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\/+$/, '')
 
 export function Authentication({ onAuthenticated }: AuthenticationProps) {
   const [mode, setMode] = useState<'login' | 'register'>('login')
@@ -24,7 +24,7 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
     setIsLoading(true)
 
     try {
-      const response = await fetch(`${API_URL}/api/auth/${mode}`, {
+      const response = await fetch(\`${API_URL}/api/auth/\${mode}\`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
