@@ -14,10 +14,20 @@ type PhotonResponse = {
   features?: PhotonFeature[]
 }
 
+type LocationProperty = 'city' | 'locality' | 'district' | 'county'
+
 const CITY_LOOKUP_CACHE = new Map<string, Promise<string | undefined>>()
-const LOCATION_PROPERTIES = ['city', 'locality', 'district', 'county'] as const
 
 type ReverseGeocodeCoordinates = Pick<Coordinates, 'latitude' | 'longitude'>
+
+function getFeatureLocation(
+  features: PhotonFeature[],
+  property: LocationProperty
+) {
+  const feature = features.find((item) => item.properties?.[property])
+
+  return feature?.properties?.[property]
+}
 
 export function reverseGeocodeCity(
   coordinates: ReverseGeocodeCoordinates
@@ -39,9 +49,10 @@ export function reverseGeocodeCity(
     limit: '10'
   })
 
-  for (const property of LOCATION_PROPERTIES) {
-    parameters.append('layer', property)
-  }
+  parameters.append('layer', 'locality')
+  parameters.append('layer', 'city')
+  parameters.append('layer', 'district')
+  parameters.append('layer', 'county')
 
   const lookup = fetch(
     'https://photon.komoot.io/reverse?' + parameters.toString()
@@ -53,21 +64,19 @@ export function reverseGeocodeCity(
 
       const result = (await response.json()) as PhotonResponse
       const features = result.features ?? []
-
-      for (const property of LOCATION_PROPERTIES) {
-        const feature = features.find(
-          (item) => item.properties?.[property]
-        )
-        const value = feature?.properties?.[property]
-
-        if (value) {
-          return value
-        }
-      }
-
+      const city = getFeatureLocation(features, 'city')
+      const locality = getFeatureLocation(features, 'locality')
+      const district = getFeatureLocation(features, 'district')
+      const county = getFeatureLocation(features, 'county')
       const namedFeature = features.find((item) => item.properties?.name)
 
-      return namedFeature?.properties?.name
+      return (
+        city ??
+        locality ??
+        district ??
+        county ??
+        namedFeature?.properties?.name
+      )
     })
     .then((city) => {
       if (!city) {
