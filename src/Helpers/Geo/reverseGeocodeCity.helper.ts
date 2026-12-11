@@ -3,6 +3,9 @@ import type { Coordinates } from '../../Types'
 type PhotonFeature = {
   properties?: {
     city?: string
+    county?: string
+    district?: string
+    locality?: string
     name?: string
   }
 }
@@ -31,9 +34,9 @@ export function reverseGeocodeCity(
   const parameters = new URLSearchParams({
     lat: String(coordinates.latitude),
     lon: String(coordinates.longitude),
-    lang: 'en',
-    limit: '1',
-    layer: 'city'
+    lang: 'pt',
+    limit: '10',
+    layer: 'locality,city,district,county'
   })
 
   const lookup = fetch(
@@ -45,11 +48,19 @@ export function reverseGeocodeCity(
       }
 
       const result = (await response.json()) as PhotonResponse
-      const feature = result.features?.find(
-        (item) => item.properties?.city || item.properties?.name
-      )
+      const features = result.features ?? []
 
-      return feature?.properties?.city ?? feature?.properties?.name
+      for (const property of ['city', 'locality', 'district', 'county'] as const) {
+        const value = features.find((feature) => feature.properties?.[property])
+          ?.properties?.[property]
+
+        if (value) {
+          return value
+        }
+      }
+
+      return features.find((feature) => feature.properties?.name)?.properties
+        ?.name
     })
     .then((city) => {
       if (!city) {
