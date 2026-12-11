@@ -1,7 +1,10 @@
 import type { PlayerDigitama } from '../../../Types'
+import {
+  getPlayerCloudState,
+  updatePlayerCloudSection
+} from '../PlayerCloud/playerCloudStore.helper'
 
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
-import { getPlayerCloudState, updatePlayerCloudSection } from '../PlayerCloud/playerCloudStore.helper'
 
 function isPlayerDigitama(value: unknown): value is PlayerDigitama {
   if (!value || typeof value !== 'object') {

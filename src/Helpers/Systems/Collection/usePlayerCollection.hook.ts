@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { CapturedDigimon, DigimonEncounter } from '../../../Types'
+import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 import { readPlayerCollection } from './readPlayerCollection.helper'
 import { writePlayerCollection } from './writePlayerCollection.helper'
-import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 
 type AddDigimonResult = {
   digimon: CapturedDigimon

@@ -191,7 +191,6 @@ O perfil `wild-default` configura ciclos de 30 minutos com encontros disponívei
 
 A API consulta pontos por bounding box no PostgreSQL e refina os resultados por distância geodésica. A resposta contém somente instâncias ativas próximas do jogador, não os arquivos GeoJSON completos.
 
-
 ## 6. Calendário e ciclo de vida
 
 Cada spawn point deve ter um calendário independente da renderização do mapa. A agenda determina quando uma nova instância pode ser gerada. O ciclo de vida da instância determina por quanto tempo ela permanece disponível.
@@ -237,19 +236,18 @@ A consulta da região e o alcance de interação são conceitos separados.
 
 Parâmetros de gameplay:
 
-| Parâmetro                   | Valor | Uso |
-| --------------------------- | ----: | --- |
-| Alcance de exibição/seleção | 80 m | Distância máxima de interação |
-| Raio de pré-busca            | 1 km | Região carregada pela API do backend |
-| Distância mínima de consulta | 600 m | Evitar chamadas por pequenos deslocamentos |
-| Intervalo mínimo de consulta | 10 s | Limitar consultas durante movimento |
-| Atualização sem movimento    | 60 s | Renovar encontros quando o jogador está parado |
-| Duração de instância         | 30 min | Perfil de backend `wild-default` |
+| Parâmetro                    |  Valor | Uso                                            |
+| ---------------------------- | -----: | ---------------------------------------------- |
+| Alcance de exibição/seleção  |   80 m | Distância máxima de interação                  |
+| Raio de pré-busca            |   1 km | Região carregada pela API do backend           |
+| Distância mínima de consulta |  600 m | Evitar chamadas por pequenos deslocamentos     |
+| Intervalo mínimo de consulta |   10 s | Limitar consultas durante movimento            |
+| Atualização sem movimento    |   60 s | Renovar encontros quando o jogador está parado |
+| Duração de instância         | 30 min | Perfil de backend `wild-default`               |
 
 O hook do frontend consulta o backend em uma região de até 1 km, mas exibe e permite interagir somente com encontros dentro do alcance de 80 m. A consulta é limitada por distância e tempo; o frontend não baixa a coleção completa de pontos.
 
 A posição virtual do joystick é a referência de distância quando o jogador estiver usando movimento virtual. O backend aceita um raio de consulta de até 1 km.
-
 
 ## 8. Pools e contexto de seleção
 
@@ -304,7 +302,6 @@ Os contratos TypeScript continuam descrevendo pontos, perfis, pools, contexto, m
 
 A sessão é anônima e vinculada ao token da instalação. Não há recuperação automática de conta nem sincronização entre dispositivos.
 
-
 ## 11. Estado atual do sistema
 
 ### Migração para backend
@@ -329,7 +326,6 @@ A sessão é anônima e vinculada ao token da instalação. Não há recuperaç�
 
 O sistema permanece sem encontros artificiais ao redor do jogador quando não existem pontos cadastrados na região consultada.
 
-
 ## 12. Plano de implementação
 
 A migração para o backend está sendo dividida em etapas:
@@ -345,7 +341,6 @@ A migração para o backend está sendo dividida em etapas:
 9. Validar densidade, performance, estabilidade determinística das instâncias e experiência de exploração.
 
 A migração ainda depende do deploy do backend, da aplicação das migrations e da importação inicial do dataset antes que o frontend conectado à API seja usado em produção.
-
 
 ## 13. Referências
 

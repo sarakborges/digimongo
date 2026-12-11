@@ -1,6 +1,5 @@
 /* Screen composition inherits its visual styles from the Game container. */
 
-
 .game-session-error {
   display: flex;
   flex-direction: column;

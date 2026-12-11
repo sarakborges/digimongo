@@ -1,5 +1,4 @@
 import type { CapturedDigimon } from '../../../Types'
-
 import { updatePlayerCloudSection } from '../PlayerCloud/playerCloudStore.helper'
 
 export function writePlayerCollection(collection: CapturedDigimon[]): boolean {

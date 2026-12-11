@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { PlayerDigitama } from '../../../Types'
+import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 import {
   readPlayerDigitamas,
   writePlayerDigitamas
 } from './digitamasStorage.helper'
-import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 
 type UsePlayerDigitamasProps = {
   onDigitamaFound: () => boolean

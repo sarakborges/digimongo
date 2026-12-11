@@ -1,6 +1,7 @@
 import type { Coordinates, SpawnInstance } from '../../../Types'
-import { SPAWN_PRELOAD_RADIUS_METERS } from '../../../Constants/Game.constants'
 import { getPlayerCloudApiBaseUrl } from '../PlayerCloud/playerCloudStore.helper'
+
+import { SPAWN_PRELOAD_RADIUS_METERS } from '../../../Constants/Game.constants'
 
 function isSpawnInstance(value: unknown): value is SpawnInstance {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {

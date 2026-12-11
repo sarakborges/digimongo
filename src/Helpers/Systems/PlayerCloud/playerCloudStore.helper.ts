@@ -38,11 +38,7 @@ let retryTimeout: number | null = null
 const listeners = new Set<() => void>()
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    !Array.isArray(value)
-  )
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 function normalizePlayerCloudState(value: unknown): PlayerCloudState {
@@ -71,7 +67,10 @@ function createSessionToken(): string {
 
   const binary = Array.from(bytes, (byte) => String.fromCharCode(byte)).join('')
 
-  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '')
+  return btoa(binary)
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/g, '')
 }
 
 export function getPlayerCloudApiBaseUrl(): string {
@@ -201,7 +200,9 @@ export async function initializePlayerCloudSession(
     })
 
     if (!response.ok) {
-      throw new Error(`Player session initialization failed (HTTP ${response.status}).`)
+      throw new Error(
+        `Player session initialization failed (HTTP ${response.status}).`
+      )
     }
 
     const responseData: unknown = await response.json()

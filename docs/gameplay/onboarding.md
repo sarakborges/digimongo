@@ -161,7 +161,6 @@ As alterações são enviadas por `PATCH /api/players/state`, com o token no cab
 
 O token representa uma instalação do navegador, não uma conta recuperável. Limpar os dados do site ou perder o token impede a recuperação da sessão. Não há login ou transferência de perfil entre dispositivos nesta versão.
 
-
 ## 7. Tela de entrada no Mundo Digital
 
 A tela **TAKING YOU TO THE DIGITAL WORLD** é a etapa imediatamente posterior à existência de um perfil válido. Ela apresenta um checklist com o carregamento da localização do jogador e dos Access Points do mapa.
@@ -184,13 +183,13 @@ A tela **TAKING YOU TO THE DIGITAL WORLD** é a etapa imediatamente posterior à
 
 ## 8. Estados e transições
 
-| Estado            | Condição de entrada               | Próxima ação                                                 |
-| ----------------- | --------------------------------- | ------------------------------------------------------------ |
-| `BOOT`            | Abertura do jogo                  | Restaurar sessão usando `digimongo_player_session_token` e carregar o perfil remoto.                               |
-| `WELCOME`         | Sessão ausente ou perfil remoto inválido        | **CREATE NEW ACCOUNT** leva a `DIALOG`.                      |
-| `DIALOG`          | Jogador iniciou criação de perfil | **CONTINUE** abre `NAME_MODAL`.                              |
-| `NAME_MODAL`      | Modal aberto                      | Nome válido confirmado leva a `PREPARING_WORLD` após confirmação da API. |
-| `PREPARING_WORLD` | Perfil remoto válido já existe           | Carregar a localização e os Access Points do mapa.           |
+| Estado            | Condição de entrada                      | Próxima ação                                                                         |
+| ----------------- | ---------------------------------------- | ------------------------------------------------------------------------------------ |
+| `BOOT`            | Abertura do jogo                         | Restaurar sessão usando `digimongo_player_session_token` e carregar o perfil remoto. |
+| `WELCOME`         | Sessão ausente ou perfil remoto inválido | **CREATE NEW ACCOUNT** leva a `DIALOG`.                                              |
+| `DIALOG`          | Jogador iniciou criação de perfil        | **CONTINUE** abre `NAME_MODAL`.                                                      |
+| `NAME_MODAL`      | Modal aberto                             | Nome válido confirmado leva a `PREPARING_WORLD` após confirmação da API.             |
+| `PREPARING_WORLD` | Perfil remoto válido já existe           | Carregar a localização e os Access Points do mapa.                                   |
 
 A falha ao persistir o perfil no backend mantém o jogador em `NAME_MODAL`; não deve ocorrer uma transição prematura para `PREPARING_WORLD`.
 
@@ -221,7 +220,6 @@ A falha ao persistir o perfil no backend mantém o jogador em `NAME_MODAL`; não
 - Múltiplos perfis no mesmo navegador.
 - Edição ou exclusão da conta/sessão pelo usuário.
 - Conteúdo narrativo definitivo para o diálogo.
-
 
 ## 11. Páginas visitadas e introduções de primeira visita
 

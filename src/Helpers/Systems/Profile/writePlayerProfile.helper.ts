@@ -1,8 +1,7 @@
 import type { PlayerProfile } from '../../../Types'
+import { updatePlayerCloudSection } from '../PlayerCloud/playerCloudStore.helper'
 import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
 import { normalizePlayerCountRecord } from './normalizePlayerCountRecord.helper'
-
-import { updatePlayerCloudSection } from '../PlayerCloud/playerCloudStore.helper'
 
 export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
   const normalizedName = profile.name.trim()

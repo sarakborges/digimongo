@@ -1,10 +1,10 @@
 import type { CapturedDigimon } from '../../../Types'
 import { getDigimonAttacks, normalizeDigimonAttackId } from '../../Digimon'
+import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 import { isCapturedDigimon } from './isCapturedDigimon.helper'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
-import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 
 export function readPlayerCollection(): CapturedDigimon[] {
   const cloudState = getPlayerCloudState()

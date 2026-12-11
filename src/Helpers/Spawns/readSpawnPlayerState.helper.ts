@@ -1,8 +1,8 @@
 import type { SpawnPlayerState } from '../../Types'
+import { getPlayerCloudState } from '../Systems/PlayerCloud/playerCloudStore.helper'
 import { normalizeSpawnPlayerEncounter } from './normalizeSpawnPlayerEncounter.helper'
 
 import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../Constants/Spawns.constants'
-import { getPlayerCloudState } from '../Systems/PlayerCloud/playerCloudStore.helper'
 
 export function readSpawnPlayerState(): SpawnPlayerState {
   const emptyState: SpawnPlayerState = { encounters: {}, dismissed: {} }
@@ -18,7 +18,9 @@ export function readSpawnPlayerState(): SpawnPlayerState {
   }
 
   try {
-    const storedValue = window.localStorage.getItem(SPAWN_PLAYER_STATE_STORAGE_KEY)
+    const storedValue = window.localStorage.getItem(
+      SPAWN_PLAYER_STATE_STORAGE_KEY
+    )
 
     if (!storedValue) {
       return emptyState

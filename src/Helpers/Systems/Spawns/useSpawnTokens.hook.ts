@@ -7,9 +7,9 @@ import {
   persistSpawnPlayerState,
   readSpawnPlayerState
 } from '../../Spawns'
-import { fetchNearbySpawnInstances } from './fetchNearbySpawnInstances.helper'
 import { mergeSpawnInstancesIntoPlayerState } from '../../Spawns/mergeSpawnInstancesIntoPlayerState.helper'
 import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
+import { fetchNearbySpawnInstances } from './fetchNearbySpawnInstances.helper'
 
 import {
   SPAWN_QUERY_MAX_AGE_MS,
