@@ -14,12 +14,7 @@ export function usePlayerCloudSession() {
 
     const initialize = async () => {
       try {
-        await initializePlayerCloudSession({
-          profile: null,
-          collection: [],
-          digitamas: [],
-          spawnState: { encounters: {}, dismissed: {} }
-        })
+        await initializePlayerCloudSession()
 
         if (isActive) setIsReady(true)
       } catch (error) {
