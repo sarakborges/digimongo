@@ -1,4 +1,6 @@
-import { getPlayerCloudApiBaseUrl } from '../Systems/PlayerCloud/playerCloudStore.helper'
+import {
+  getPlayerCloudApiBaseUrl
+} from '../Systems/PlayerCloud/playerCloudStore.helper'
 
 export type AuthSession = {
   access_token: string
@@ -28,9 +30,7 @@ export async function authenticatePlayer(
       : {}
 
   if (!response.ok) {
-    throw new Error(
-      typeof data.message === 'string' ? data.message : ''
-    )
+    throw new Error(typeof data.message === 'string' ? data.message : '')
   }
 
   if (
