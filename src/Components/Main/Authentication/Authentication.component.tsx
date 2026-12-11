@@ -1,12 +1,15 @@
 import { useState, type FormEvent } from 'react'
 
+import { Button } from '../../../DesignSystem/Button'
+import { Input } from '../../../DesignSystem/Input'
+
 import './Authentication.style.css'
 
 type AuthenticationProps = {
   onAuthenticated: (session: { access_token: string; refresh_token: string }) => void
 }
 
-const API_URL = (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\/+$/, '')
+const API_URL = (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\\/+$/, '')
 
 export function Authentication({ onAuthenticated }: AuthenticationProps) {
   const [mode, setMode] = useState<'login' | 'register'>('login')
@@ -46,44 +49,58 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
     }
   }
 
+  function toggleMode() {
+    setMode((currentMode) => (currentMode === 'login' ? 'register' : 'login'))
+    setMessage('')
+  }
+
   return (
-    <section className="authentication-screen">
+    <main className="authentication-screen">
       <form className="authentication-form" onSubmit={submit}>
         <h1>{mode === 'login' ? 'Entrar no Digimongo' : 'Criar conta'}</h1>
-        <label htmlFor="authentication-email">E-mail</label>
-        <input
-          id="authentication-email"
-          type="email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-        />
-        <label htmlFor="authentication-password">Senha</label>
-        <input
-          id="authentication-password"
-          type="password"
-          autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-          minLength={8}
-          required
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-        />
-        {message && <p className="authentication-message" role="alert">{message}</p>}
-        <button type="submit" disabled={isLoading}>
-          {isLoading ? 'Aguarde...' : mode === 'login' ? 'Entrar' : 'Criar conta'}
-        </button>
-        <button
-          className="authentication-mode"
-          type="button"
-          onClick={() => {
-            setMode(mode === 'login' ? 'register' : 'login')
-            setMessage('')
-          }}
-        >
-          {mode === 'login' ? 'Ainda não tenho conta' : 'Já tenho uma conta'}
-        </button>
+
+        <div className="authentication-fields">
+          <Input
+            id="authentication-email"
+            label="E-mail"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+          />
+          <Input
+            id="authentication-password"
+            label="Senha"
+            type="password"
+            autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+            minLength={8}
+            required
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
+        </div>
+
+        {message && (
+          <p className="authentication-message" role="alert">
+            {message}
+          </p>
+        )}
+
+        <div className="authentication-actions">
+          <Button
+            type="submit"
+            className="authentication-submit"
+            disabled={isLoading}
+            aria-busy={isLoading}
+          >
+            {isLoading ? 'Aguarde...' : mode === 'login' ? 'Entrar' : 'Criar conta'}
+          </Button>
+          <Button type="button" variant="secondary" onClick={toggleMode}>
+            {mode === 'login' ? 'Ainda não tenho conta' : 'Já tenho uma conta'}
+          </Button>
+        </div>
       </form>
-    </section>
+    </main>
   )
 }
