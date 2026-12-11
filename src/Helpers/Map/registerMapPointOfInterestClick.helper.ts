@@ -69,6 +69,20 @@ export function registerMapPointOfInterestClick({
       ...(typeof properties.imageUrl === 'string' && properties.imageUrl
         ? { imageUrl: properties.imageUrl }
         : {}),
+      ...(typeof properties.imageAttribution === 'string' &&
+      properties.imageAttribution
+        ? { imageAttribution: properties.imageAttribution }
+        : {}),
+      ...(typeof properties.imageLicense === 'string' && properties.imageLicense
+        ? { imageLicense: properties.imageLicense }
+        : {}),
+      ...(typeof properties.imageLicenseUrl === 'string' &&
+      properties.imageLicenseUrl
+        ? { imageLicenseUrl: properties.imageLicenseUrl }
+        : {}),
+      ...(typeof properties.imagePageUrl === 'string' && properties.imagePageUrl
+        ? { imagePageUrl: properties.imagePageUrl }
+        : {}),
       latitude,
       longitude,
       tags: normalizePointTags(properties.tags)
