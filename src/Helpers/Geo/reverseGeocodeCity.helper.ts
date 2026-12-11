@@ -14,20 +14,9 @@ type PhotonResponse = {
   features?: PhotonFeature[]
 }
 
-type LocationProperty = 'city' | 'locality' | 'district' | 'county'
-
 const CITY_LOOKUP_CACHE = new Map<string, Promise<string | undefined>>()
 
 type ReverseGeocodeCoordinates = Pick<Coordinates, 'latitude' | 'longitude'>
-
-function getFeatureLocation(
-  features: PhotonFeature[],
-  property: LocationProperty
-) {
-  const feature = features.find((item) => item.properties?.[property])
-
-  return feature?.properties?.[property]
-}
 
 export function reverseGeocodeCity(
   coordinates: ReverseGeocodeCoordinates
@@ -49,11 +38,6 @@ export function reverseGeocodeCity(
     limit: '10'
   })
 
-  parameters.append('layer', 'locality')
-  parameters.append('layer', 'city')
-  parameters.append('layer', 'district')
-  parameters.append('layer', 'county')
-
   const lookup = fetch(
     'https://photon.komoot.io/reverse?' + parameters.toString()
   )
@@ -63,19 +47,22 @@ export function reverseGeocodeCity(
       }
 
       const result = (await response.json()) as PhotonResponse
-      const features = result.features ?? []
-      const city = getFeatureLocation(features, 'city')
-      const locality = getFeatureLocation(features, 'locality')
-      const district = getFeatureLocation(features, 'district')
-      const county = getFeatureLocation(features, 'county')
-      const namedFeature = features.find((item) => item.properties?.name)
+      const feature = result.features?.find(
+        (item) =>
+          item.properties?.city ||
+          item.properties?.locality ||
+          item.properties?.district ||
+          item.properties?.county ||
+          item.properties?.name
+      )
+      const properties = feature?.properties
 
       return (
-        city ??
-        locality ??
-        district ??
-        county ??
-        namedFeature?.properties?.name
+        properties?.city ??
+        properties?.locality ??
+        properties?.district ??
+        properties?.county ??
+        properties?.name
       )
     })
     .then((city) => {
