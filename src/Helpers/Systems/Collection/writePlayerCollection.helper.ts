@@ -12,7 +12,7 @@ export function writePlayerCollection(collection: CapturedDigimon[]): boolean {
       })
     )
 
-    updatePlayerCloudSection('collection', collection)
+    updatePlayerCloudSection('collection', storedCollection)
 
     return true
   } catch {

@@ -14,7 +14,7 @@ export const PLAYER_CLOUD_TOKEN_STORAGE_KEY = 'digimongo_player_session_token'
 
 export type PlayerCloudState = {
   profile: PlayerProfile | null
-  collection: CapturedDigimon[]
+  collection: unknown[]
   digitamas: PlayerDigitama[]
   spawnState: SpawnPlayerState
 }
