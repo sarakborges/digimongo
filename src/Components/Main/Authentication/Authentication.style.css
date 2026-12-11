@@ -13,8 +13,7 @@
   gap: 20px;
   width: min(100%, 360px);
   padding: 24px;
-  border: 1px solid
-    color-mix(in srgb, var(--palette-yellow) 52%, transparent);
+  border: 1px solid color-mix(in srgb, var(--palette-yellow) 52%, transparent);
   border-radius: 16px;
   background: color-mix(in srgb, var(--palette-blue) 12%, var(--palette-navy));
   box-shadow: 0 0 28px color-mix(in srgb, var(--palette-cyan) 10%, transparent);
