@@ -1,10 +1,9 @@
 import React from 'react'
 
+import App from './App'
 import ReactDOM from 'react-dom/client'
 
 import { getTextLanguage, getTexts } from './Helpers/Language'
-
-import { Game } from './Components/Main/Game'
 
 import './Assets/main.css'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -24,6 +23,6 @@ document
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <Game />
+    <App />
   </React.StrictMode>
 )

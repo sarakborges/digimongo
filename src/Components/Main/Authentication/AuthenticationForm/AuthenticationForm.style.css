@@ -1,0 +1,37 @@
+.authentication-form {
+  display: grid;
+  gap: 20px;
+  width: min(100%, 360px);
+  padding: 24px;
+  border: 1px solid color-mix(in srgb, var(--palette-yellow) 52%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--palette-blue) 12%, var(--palette-navy));
+  box-shadow: 0 0 28px color-mix(in srgb, var(--palette-cyan) 10%, transparent);
+}
+
+.authentication-form h1 {
+  margin: 0;
+  color: var(--palette-cyan);
+  font-size: 22px;
+  font-weight: 850;
+}
+
+.authentication-fields {
+  display: grid;
+  gap: 16px;
+}
+
+.authentication-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.authentication-actions .button {
+  width: 100%;
+}
+
+.authentication-message {
+  margin: 0;
+  color: var(--palette-cyan);
+  font-size: 13px;
+}
