@@ -1,9 +1,5 @@
 import { useEffect, useState } from 'react'
 
-import { readSpawnPlayerState } from '../../Spawns/readSpawnPlayerState.helper'
-import { readPlayerCollection } from '../Collection/readPlayerCollection.helper'
-import { readPlayerDigitamas } from '../Digitamas/digitamasStorage.helper'
-import { readPlayerProfile } from '../Profile/readPlayerProfile.helper'
 import {
   initializePlayerCloudSession,
   subscribePlayerCloudState
@@ -19,34 +15,25 @@ export function usePlayerCloudSession() {
     const initialize = async () => {
       try {
         await initializePlayerCloudSession({
-          profile: readPlayerProfile(),
-          collection: readPlayerCollection(),
-          digitamas: readPlayerDigitamas(),
-          spawnState: readSpawnPlayerState()
+          profile: null,
+          collection: [],
+          digitamas: [],
+          spawnState: { encounters: {}, dismissed: {} }
         })
 
-        if (isActive) {
-          setIsReady(true)
-        }
+        if (isActive) setIsReady(true)
       } catch (error) {
-        console.error('Could not initialize the cloud player session.', error)
-
-        if (isActive) {
-          setHasError(true)
-        }
+        console.error('Could not initialize the authenticated player session.', error)
+        if (isActive) setHasError(true)
       }
     }
 
     void initialize()
-
-    return () => {
-      isActive = false
-    }
+    return () => { isActive = false }
   }, [])
 
   useEffect(() => {
     if (hasError) return
-
     return subscribePlayerCloudState(() => setIsReady(true))
   }, [hasError])
 
