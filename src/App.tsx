@@ -5,7 +5,8 @@ import {
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
   PLAYER_CLOUD_TOKEN_STORAGE_KEY,
   clearLegacyPlayerStorage,
-  getPlayerCloudApiBaseUrl
+  getPlayerCloudApiBaseUrl,
+  resetPlayerCloudSession
 } from './Helpers/Systems/PlayerCloud/playerCloudStore.helper'
 
 import { Authentication } from './Components/Main/Authentication'
@@ -29,6 +30,7 @@ export default function App() {
   }, [])
 
   const clearSession = useCallback(() => {
+    resetPlayerCloudSession()
     window.localStorage.removeItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
     window.localStorage.removeItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY)
     setIsAuthenticated(false)
@@ -113,5 +115,5 @@ export default function App() {
   if (isCheckingSession) return null
   if (!isAuthenticated) return <Authentication onAuthenticated={storeSession} />
 
-  return <Game />
+  return <Game onLogout={clearSession} />
 }

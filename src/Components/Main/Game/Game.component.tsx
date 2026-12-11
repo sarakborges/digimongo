@@ -6,7 +6,11 @@ import { useGameController } from '../../../Helpers/Systems/Game'
 import './Game.style.css'
 import './GameSharedStyles'
 
-export function Game() {
+type GameProps = {
+  onLogout: () => void
+}
+
+export function Game({ onLogout }: GameProps) {
   const [gameStageScale, setGameStageScale] = useState(() =>
     Math.min(window.innerWidth / 360, window.innerHeight / 640)
   )
@@ -28,5 +32,11 @@ export function Game() {
     }
   }, [])
 
-  return <GameScene controller={controller} gameStageScale={gameStageScale} />
+  return (
+    <GameScene
+      controller={controller}
+      gameStageScale={gameStageScale}
+      onLogout={onLogout}
+    />
+  )
 }

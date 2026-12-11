@@ -6,7 +6,8 @@ import type { GameSceneController } from '../GameScene/GameScene.type'
 import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
 
 export function getGameMenuLayerProps(
-  controller: GameSceneController
+  controller: GameSceneController,
+  onLogout: () => void
 ): ComponentProps<typeof GameMenuLayer> {
   const { profile, activeGameScreen } = controller
   const isMenuScreen =
@@ -29,6 +30,7 @@ export function getGameMenuLayerProps(
     showResearchIntroduction: !profile.seenPages.includes('research'),
     showQuestsIntroduction: !profile.seenPages.includes('quests'),
     onCloseMenu: controller.handleCloseMenu,
+    onLogout,
     onOpenDigimons: controller.handleOpenCollection,
     onOpenEncyclopedia: controller.handleOpenEncyclopedia,
     onOpenResearch: controller.handleOpenResearch,

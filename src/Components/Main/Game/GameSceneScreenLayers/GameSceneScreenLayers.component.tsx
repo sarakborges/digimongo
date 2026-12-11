@@ -9,10 +9,12 @@ import './GameSceneScreenLayers.style.css'
 
 type GameSceneScreenLayersProps = {
   controller: GameSceneController
+  onLogout: () => void
 }
 
 export function GameSceneScreenLayers({
-  controller
+  controller,
+  onLogout
 }: GameSceneScreenLayersProps) {
   const {
     captureFlashVisible,
@@ -25,7 +27,7 @@ export function GameSceneScreenLayers({
 
   return (
     <>
-      <GameMenuLayer {...getGameMenuLayerProps(controller)} />
+      <GameMenuLayer {...getGameMenuLayerProps(controller, onLogout)} />
       <GameCollectionLayer {...getGameCollectionLayerProps(controller)} />
       <GameTransitionLayer
         captureFlashVisible={captureFlashVisible}

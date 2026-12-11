@@ -10,9 +10,14 @@ import './GameScene.style.css'
 type GameSceneProps = {
   controller: ReturnType<typeof useGameController>
   gameStageScale: number
+  onLogout: () => void
 }
 
-export function GameScene({ controller, gameStageScale }: GameSceneProps) {
+export function GameScene({
+  controller,
+  gameStageScale,
+  onLogout
+}: GameSceneProps) {
   const {
     profile,
     position,
@@ -50,7 +55,10 @@ export function GameScene({ controller, gameStageScale }: GameSceneProps) {
           ) : (
             <>
               <GameSceneWorldLayers controller={{ ...controller, profile }} />
-              <GameSceneScreenLayers controller={{ ...controller, profile }} />
+              <GameSceneScreenLayers
+                controller={{ ...controller, profile }}
+                onLogout={onLogout}
+              />
             </>
           )}
         </div>

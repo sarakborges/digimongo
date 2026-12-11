@@ -83,6 +83,19 @@ function notifyPlayerCloudListeners() {
   listeners.forEach((listener) => listener())
 }
 
+export function resetPlayerCloudSession() {
+  if (retryTimeout !== null) {
+    window.clearTimeout(retryTimeout)
+    retryTimeout = null
+  }
+
+  playerCloudState = EMPTY_PLAYER_CLOUD_STATE
+  isPlayerCloudReady = false
+  initializationPromise = null
+  pendingPatch = {}
+  notifyPlayerCloudListeners()
+}
+
 export function clearLegacyPlayerStorage() {
   window.localStorage.removeItem(PLAYER_PROFILE_STORAGE_KEY)
   window.localStorage.removeItem(PLAYER_COLLECTION_STORAGE_KEY)
