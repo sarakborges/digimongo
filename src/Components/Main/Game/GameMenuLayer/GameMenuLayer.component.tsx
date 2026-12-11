@@ -22,6 +22,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   showResearchIntroduction,
   showQuestsIntroduction,
   onCloseMenu,
+  onLogout,
   onOpenDigimons,
   onOpenEncyclopedia,
   onOpenResearch,
@@ -36,6 +37,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
     {screen === 'menu' && (
       <MainMenuScreen
         onClose={onCloseMenu}
+        onLogout={onLogout}
         onOpenDigimons={onOpenDigimons}
         onOpenEncyclopedia={onOpenEncyclopedia}
         onOpenResearch={onOpenResearch}
