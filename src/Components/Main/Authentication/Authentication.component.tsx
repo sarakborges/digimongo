@@ -24,7 +24,7 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
     setIsLoading(true)
 
     try {
-      const response = await fetch(\`${API_URL}/api/auth/\${mode}\`, {
+      const response = await fetch(API_URL + '/api/auth/' + mode, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
