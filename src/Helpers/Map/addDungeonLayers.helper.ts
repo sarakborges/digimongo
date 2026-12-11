@@ -35,6 +35,30 @@ export function addDungeonLayers(
   })
 
   map.addLayer({
+    id: 'dungeon-shadow',
+    type: 'circle',
+    source: 'dungeons',
+    paint: {
+      'circle-radius': [
+        'interpolate',
+        ['linear'],
+        ['zoom'],
+        MAP_MIN_ZOOM,
+        5,
+        GAME_ZOOM,
+        7,
+        MAP_MAX_ZOOM,
+        10
+      ],
+      'circle-color': resolveColorToken('--palette-navy'),
+      'circle-opacity': 0.48,
+      'circle-blur': 0.35,
+      'circle-translate': [0, 4],
+      'circle-translate-anchor': 'viewport'
+    }
+  })
+
+  map.addLayer({
     id: 'dungeon-marker',
     type: 'circle',
     source: 'dungeons',

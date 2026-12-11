@@ -68,6 +68,9 @@
   border: 0;
   border-radius: 5px;
   background: color-mix(in srgb, var(--palette-navy) 75%, transparent);
+  box-shadow:
+    0 5px 14px color-mix(in srgb, var(--palette-navy) 28%, transparent),
+    0 0 14px color-mix(in srgb, var(--palette-blue) 16%, transparent);
 }
 
 .player-profile-button-progress span {

@@ -6,7 +6,8 @@ import {
   MAP_MIN_ZOOM
 } from '../../Constants/Game.constants'
 
-const PLAYER_MARKER_SIZE = 76
+const PLAYER_MARKER_SIZE = 116
+const PLAYER_MARKER_RADIUS = 38
 
 export function addPlayerProfileMarker(
   map: MapLibreMap,
@@ -26,10 +27,19 @@ export function addPlayerProfileMarker(
   context.arc(
     PLAYER_MARKER_SIZE / 2,
     PLAYER_MARKER_SIZE / 2,
-    PLAYER_MARKER_SIZE / 2,
+    PLAYER_MARKER_RADIUS,
     0,
     Math.PI * 2
   )
+  context.shadowColor = 'rgba(8, 26, 53, 0.28)'
+  context.shadowBlur = 14
+  context.shadowOffsetY = 5
+  context.fill()
+  context.shadowColor = 'rgba(8, 117, 201, 0.16)'
+  context.shadowOffsetY = 0
+  context.fill()
+  context.shadowColor = 'transparent'
+  context.shadowBlur = 0
   context.fill()
 
   const userIcon = new Path2D(

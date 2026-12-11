@@ -34,50 +34,21 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
         '{{NAME}}': point.name
       })}
     >
-      {point.imageUrl && !screen.imageFailed && (
-        <img
-          className="point-of-interest-screen-image"
-          src={point.imageUrl}
-          alt={point.name}
-          loading="lazy"
-          onError={screen.handleImageError}
-        />
-      )}
-      {point.imageAttribution && (
-        <p className="point-of-interest-screen-image-credit">
-          {point.imagePageUrl ? (
-            <a
-              href={point.imagePageUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {point.imageAttribution}
-            </a>
-          ) : (
-            point.imageAttribution
-          )}
-          {point.imageLicense && (
-            <>
-              {' · '}
-              {point.imageLicenseUrl ? (
-                <a
-                  href={point.imageLicenseUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {point.imageLicense}
-                </a>
-              ) : (
-                point.imageLicense
-              )}
-            </>
-          )}
-        </p>
-      )}
-      <header className="point-of-interest-screen-header">
+      <div className="point-of-interest-screen-hero">
         <p className="point-of-interest-screen-eyebrow">
           {getTexts('GAME_POI_CATEGORY_LABEL')}
         </p>
+        {point.imageUrl && !screen.imageFailed && (
+          <img
+            className="point-of-interest-screen-image"
+            src={point.imageUrl}
+            alt={point.name}
+            loading="lazy"
+            onError={screen.handleImageError}
+          />
+        )}
+      </div>
+      <header className="point-of-interest-screen-header">
         <h1 className="point-of-interest-screen-title">{point.name}</h1>
       </header>
       <div className="point-of-interest-screen-reward">
