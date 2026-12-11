@@ -11,7 +11,8 @@ import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants
 import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../../Constants/Spawns.constants'
 
 export const PLAYER_CLOUD_TOKEN_STORAGE_KEY = 'digimongo_player_session_token'
-export const PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY = 'digimongo_player_refresh_token'
+export const PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY =
+  'digimongo_player_refresh_token'
 
 export type PlayerCloudState = {
   profile: PlayerProfile | null
@@ -63,7 +64,10 @@ function normalizePlayerCloudState(value: unknown): PlayerCloudState {
 }
 
 export function getPlayerCloudApiBaseUrl(): string {
-  return (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\/+$/, '')
+  return (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(
+    /\/+$/,
+    ''
+  )
 }
 
 export function getPlayerCloudState(): PlayerCloudState | null {
@@ -152,9 +156,7 @@ async function flushPlayerCloudState() {
   isSaving = false
 }
 
-export async function initializePlayerCloudSession(
-  _initialState: PlayerCloudState
-): Promise<void> {
+export async function initializePlayerCloudSession(): Promise<void> {
   if (isPlayerCloudReady) return
   if (initializationPromise) return initializationPromise
 
@@ -167,7 +169,9 @@ export async function initializePlayerCloudSession(
     const token = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
 
     if (!baseUrl || !token) {
-      throw new Error('A sessão autenticada do jogador não foi encontrada.')
+      throw new Error(
+        'A sessão autenticada do jogador não foi encontrada.'
+      )
     }
 
     const response = await fetch(baseUrl + '/api/players/state', {
