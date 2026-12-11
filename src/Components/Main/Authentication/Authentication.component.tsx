@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 
 import './Authentication.style.css'
 
@@ -15,7 +15,7 @@ export function Authentication({ onAuthenticated }: AuthenticationProps) {
   const [message, setMessage] = useState('')
   const [isLoading, setIsLoading] = useState(false)
 
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setMessage('')
     setIsLoading(true)
