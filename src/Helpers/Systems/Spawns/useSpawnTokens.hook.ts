@@ -8,7 +8,11 @@ import {
   readSpawnPlayerState
 } from '../../Spawns'
 import { mergeSpawnInstancesIntoPlayerState } from '../../Spawns/mergeSpawnInstancesIntoPlayerState.helper'
-import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
+import {
+  getPlayerCloudState,
+  subscribePlayerCloudState,
+  updatePlayerCloudSection
+} from '../PlayerCloud/playerCloudStore.helper'
 import { fetchNearbySpawnInstances } from './fetchNearbySpawnInstances.helper'
 
 import {
@@ -46,6 +50,10 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
 
   useEffect(() => {
     persistSpawnPlayerState(playerState)
+
+    if (getPlayerCloudState()) {
+      updatePlayerCloudSection('spawnState', playerState)
+    }
   }, [playerState])
 
   useEffect(() => {
