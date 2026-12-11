@@ -28,11 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Preview formatting
-        run: |
-          npx prettier --write src/App.tsx
-          git diff -- src/App.tsx
-
       - name: Check formatting
         run: npm run format:check
 
