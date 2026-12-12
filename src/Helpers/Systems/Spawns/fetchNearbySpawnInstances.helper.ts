@@ -1,5 +1,5 @@
 import type { Coordinates, SpawnInstance } from '../../../Types'
-import { getPlayerCloudApiBaseUrl } from '../PlayerCloud/playerCloudStore.helper'
+import { getPlayerCloudAccessToken, getPlayerCloudApiBaseUrl } from '../PlayerCloud/playerCloudStore.helper'
 
 import { SPAWN_PRELOAD_RADIUS_METERS } from '../../../Constants/Game.constants'
 
@@ -55,13 +55,20 @@ export async function fetchNearbySpawnInstances(
     throw new Error('VITE_ACCESS_POINTS_API_URL is not configured.')
   }
 
+  const token = getPlayerCloudAccessToken()
+
+  if (!token) {
+    throw new Error('A sessão autenticada do jogador não foi encontrada.')
+  }
+
   const query = new URLSearchParams({
     latitude: String(position.latitude),
     longitude: String(position.longitude),
     radiusMeters: String(SPAWN_PRELOAD_RADIUS_METERS)
   })
   const response = await fetch(`${baseUrl}/api/spawns/nearby?${query}`, {
-    signal
+    signal,
+    headers: { Authorization: 'Bearer ' + token }
   })
 
   if (!response.ok) {
