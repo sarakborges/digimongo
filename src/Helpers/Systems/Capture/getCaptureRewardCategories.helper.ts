@@ -21,6 +21,22 @@ export function getCaptureRewardCategories(
           }
         ]
       : []),
+    ...(rewards.firstSpeciesBonus > 0
+      ? [
+          {
+            label: getTexts('GAME_CAPTURE_FIRST_SPECIES_BONUS_LABEL'),
+            value: `+${numberFormatter.format(rewards.firstSpeciesBonus)} XP`
+          }
+        ]
+      : []),
+    ...(rewards.dailyBonus > 0
+      ? [
+          {
+            label: getTexts('GAME_CAPTURE_DAILY_BONUS_LABEL'),
+            value: `+${numberFormatter.format(rewards.dailyBonus)} XP`
+          }
+        ]
+      : []),
     ...(rewards.noErrorsBonus > 0
       ? [
           {
@@ -30,11 +46,6 @@ export function getCaptureRewardCategories(
         ]
       : [])
   ]
-  const totalExperience =
-    rewards.experience +
-    rewards.firstSpeciesBonus +
-    rewards.dailyBonus +
-    rewards.noErrorsBonus
   const codeEntries = [
     ...(rewards.speciesCode > 0
       ? [
