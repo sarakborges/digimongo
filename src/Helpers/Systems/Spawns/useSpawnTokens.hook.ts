@@ -52,7 +52,9 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
     persistSpawnPlayerState(playerState)
 
     if (getPlayerCloudState()) {
-      updatePlayerCloudSection('spawnState', playerState)
+      void updatePlayerCloudSection('spawnState', playerState).catch((error) => {
+        console.error('Could not synchronize player spawn state.', error)
+      })
     }
   }, [playerState])
 
