@@ -3,22 +3,23 @@ import type {
   PlayerProfile,
   SpawnPlayerState
 } from '../../../Types'
-import type { StoredCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
-import type { StoredPlayerProfile } from '../Profile/isPlayerProfile.helper'
+
+import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
+import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
+import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
+import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../../Constants/Spawns.constants'
+
 import { getTexts } from '../../Language'
 import { isCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
+import type { StoredCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
 import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
+import type { StoredPlayerProfile } from '../Profile/isPlayerProfile.helper'
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
 import { isSpawnPlayerState } from './isSpawnPlayerState.helper'
 import {
   isPlayerCloudActionResponse,
   type PlayerCloudActionResponse
 } from './isPlayerCloudActionResponse.helper'
-
-import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
-import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
-import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
-import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../../Constants/Spawns.constants'
 
 export const PLAYER_CLOUD_TOKEN_STORAGE_KEY = 'digimongo_player_session_token'
 export const PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY =
@@ -356,18 +357,11 @@ export async function performPlayerCloudAction(
   return result
 }
 
-export async function updatePlayerCloudSection(
-  section: 'profile',
+export async function updatePlayerCloudProfile(
   profile: PlayerProfile
 ): Promise<void> {
   if (!isPlayerCloudReady) {
     throw new Error('The cloud player session is not ready.')
-  }
-
-  if (section !== 'profile') {
-    throw new Error(
-      'As mutações de gameplay precisam usar uma ação do servidor.'
-    )
   }
 
   const profilePatch = {
