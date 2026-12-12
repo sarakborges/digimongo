@@ -10,17 +10,16 @@ import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants
 import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../../Constants/Spawns.constants'
 
 import { getTexts } from '../../Language'
+import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
 import { isCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
 import type { StoredCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
 import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
 import type { StoredPlayerProfile } from '../Profile/isPlayerProfile.helper'
-import { requestPlayerCloud } from './requestPlayerCloud.helper'
+import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
-import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
-import {
-  isPlayerCloudActionResponse,
-  type PlayerCloudActionResponse
-} from './isPlayerCloudActionResponse.helper'
+import { isPlayerCloudActionResponse } from './isPlayerCloudActionResponse.helper'
+import type { PlayerCloudActionResponse } from './isPlayerCloudActionResponse.helper'
+import { requestPlayerCloud } from './requestPlayerCloud.helper'
 
 export const PLAYER_CLOUD_TOKEN_STORAGE_KEY = 'digimongo_player_session_token'
 export const PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY =
@@ -36,7 +35,6 @@ export type PlayerCloudState = {
 type EditablePlayerProfile = Partial<
   Pick<PlayerProfile, 'name' | 'seenPages' | 'digimonCollectionSort'>
 >
-type PendingPlayerCloudPatch = { profile?: EditablePlayerProfile }
 
 const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
   profile: null,
@@ -48,12 +46,28 @@ const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
 let playerCloudState = EMPTY_PLAYER_CLOUD_STATE
 let isPlayerCloudReady = false
 let initializationPromise: Promise<void> | null = null
-let pendingPatch: PendingPlayerCloudPatch = {}
-let savePromise: Promise<void> | null = null
-let retryTimeout: number | null = null
-let batchDepth = 0
 
 const listeners = new Set<() => void>()
+
+const playerCloudPersistence = createPlayerCloudPersistence({
+  isReady: () => isPlayerCloudReady,
+  persistPatch: async (patch) => {
+    const baseUrl = getPlayerCloudApiBaseUrl()
+    const token = getPlayerCloudAccessToken()
+
+    if (!baseUrl || !token) {
+      throw new Error('Não foi possível conectar ao servidor do jogador.')
+    }
+
+    await requestPlayerCloud({
+      baseUrl,
+      token,
+      path: '/api/players/state',
+      method: 'PATCH',
+      body: patch
+    })
+  }
+})
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -76,7 +90,7 @@ function normalizePlayerCloudState(value: unknown): PlayerCloudState {
 }
 
 export function getPlayerCloudApiBaseUrl(): string {
-  return (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\/+$/, '')
+  return (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\\/+$/, '')
 }
 
 export function getPlayerCloudAccessToken(): string | null {
@@ -106,17 +120,10 @@ export function resetPlayerCloudSession() {
     window.removeEventListener('online', handlePlayerCloudOnline)
   }
 
-  if (retryTimeout !== null) {
-    window.clearTimeout(retryTimeout)
-    retryTimeout = null
-  }
-
+  playerCloudPersistence.reset()
   playerCloudState = EMPTY_PLAYER_CLOUD_STATE
   isPlayerCloudReady = false
   initializationPromise = null
-  pendingPatch = {}
-  savePromise = null
-  batchDepth = 0
   notifyPlayerCloudListeners()
 }
 
@@ -128,7 +135,7 @@ export function clearLegacyPlayerStorage() {
 }
 
 function handlePlayerCloudOnline() {
-  void flushPlayerCloudState().catch((error) => {
+  void playerCloudPersistence.flush().catch((error) => {
     console.error(
       'Could not synchronize player state after reconnect.',
       error
@@ -136,91 +143,14 @@ function handlePlayerCloudOnline() {
   })
 }
 
-function scheduleRetry() {
-  if (retryTimeout !== null) return
-
-  retryTimeout = window.setTimeout(() => {
-    retryTimeout = null
-    void flushPlayerCloudState().catch((error) => {
-      console.error('Could not retry player state synchronization.', error)
-    })
-  }, 30000)
-}
-
-async function flushPlayerCloudState(): Promise<void> {
-  if (!isPlayerCloudReady || Object.keys(pendingPatch).length === 0) return
-
-  if (savePromise) {
-    await savePromise
-    if (Object.keys(pendingPatch).length > 0 && retryTimeout === null) {
-      await flushPlayerCloudState()
-    }
-    return
-  }
-
-  if (retryTimeout !== null) {
-    window.clearTimeout(retryTimeout)
-    retryTimeout = null
-  }
-
-  const baseUrl = getPlayerCloudApiBaseUrl()
-  const token = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
-
-  if (!baseUrl || !token) {
-    scheduleRetry()
-    throw new Error('Não foi possível conectar ao servidor do jogador.')
-  }
-
-  savePromise = (async () => {
-    while (Object.keys(pendingPatch).length > 0) {
-      const patch = pendingPatch
-      pendingPatch = {}
-
-      try {
-        await requestPlayerCloud({
-          baseUrl,
-          token,
-          path: '/api/players/state',
-          method: 'PATCH',
-          body: patch
-        })
-      } catch (error) {
-        pendingPatch = {
-          profile: {
-            ...(patch.profile ?? {}),
-            ...(pendingPatch.profile ?? {})
-          }
-        }
-        scheduleRetry()
-        throw error
-      }
-    }
-  })()
-
-  try {
-    await savePromise
-  } finally {
-    savePromise = null
-  }
-}
-
 export async function flushPlayerCloudChanges(): Promise<void> {
-  await flushPlayerCloudState()
+  await playerCloudPersistence.flush()
 }
 
 export async function runPlayerCloudBatch<Result>(
   operation: () => Result | Promise<Result>
 ): Promise<Result> {
-  batchDepth += 1
-
-  try {
-    return await operation()
-  } finally {
-    batchDepth -= 1
-    if (batchDepth === 0) {
-      await flushPlayerCloudState()
-    }
-  }
+  return playerCloudPersistence.runBatch(operation)
 }
 
 export async function initializePlayerCloudSession(): Promise<void> {
@@ -233,7 +163,7 @@ export async function initializePlayerCloudSession(): Promise<void> {
     }
 
     const baseUrl = getPlayerCloudApiBaseUrl()
-    const token = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
+    const token = getPlayerCloudAccessToken()
 
     if (!baseUrl || !token) {
       throw new Error('A sessão autenticada do jogador não foi encontrada.')
@@ -272,16 +202,14 @@ export async function performPlayerCloudAction(
     throw new Error('The cloud player session is not ready.')
   }
 
-  if (savePromise) {
-    await savePromise
-  }
+  await playerCloudPersistence.waitForCurrentSave()
 
-  if (batchDepth > 0 || Object.keys(pendingPatch).length > 0) {
+  if (playerCloudPersistence.hasPendingChanges()) {
     throw new Error(getTexts('GAME_PLAYER_SYNC_PENDING_ERROR'))
   }
 
   const baseUrl = getPlayerCloudApiBaseUrl()
-  const token = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
+  const token = getPlayerCloudAccessToken()
 
   if (!baseUrl || !token) {
     throw new Error('Não foi possível conectar ao servidor do jogador.')
@@ -313,7 +241,7 @@ export async function updatePlayerCloudProfile(
     throw new Error('The cloud player session is not ready.')
   }
 
-  const profilePatch = {
+  const profilePatch: EditablePlayerProfile = {
     name: profile.name,
     seenPages: [...profile.seenPages],
     ...(profile.digimonCollectionSort
@@ -325,22 +253,15 @@ export async function updatePlayerCloudProfile(
         }
       : {})
   }
-  const currentProfile = playerCloudState.profile
 
   playerCloudState = {
     ...playerCloudState,
-    profile: { ...(currentProfile ?? {}), ...profile }
+    profile: { ...(playerCloudState.profile ?? {}), ...profile }
   }
-  pendingPatch = {
-    ...pendingPatch,
-    profile: {
-      ...(pendingPatch.profile ?? {}),
-      ...profilePatch
-    }
-  }
+  playerCloudPersistence.enqueueProfilePatch(profilePatch)
   notifyPlayerCloudListeners()
 
-  if (batchDepth === 0) {
-    await flushPlayerCloudState()
+  if (!playerCloudPersistence.isBatching()) {
+    await playerCloudPersistence.flush()
   }
 }
