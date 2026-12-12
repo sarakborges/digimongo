@@ -16,7 +16,7 @@ type UseGameWorldSessionProps = {
   collectPointOfInterestReward: (
     pointId: string,
     duration: number
-  ) => number | null
+  ) => Promise<number | null>
   onTransition: () => void
   onReturnToMap: () => void
   onViewCapturedDigimon: (digimonId: string) => void
