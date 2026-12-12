@@ -6,7 +6,7 @@ export const YARMON_SPECIES = createInTrainingSpecies(
     name: 'Yarmon',
     japaneseName: 'ヤーモン',
     fields: [],
-    codeFragmentDrop: { min: 3, max: 6 },
+    codeFragmentDrop: { min: 1, max: 2 },
     description:
       'A mischievous Digimon that delights in startling others by splashing them with ink. It uses the paint-like substance expelled from its mouth to cover unsuspecting playmates.',
     referenceUrl: 'https://wikimon.net/Yarmon',

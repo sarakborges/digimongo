@@ -331,7 +331,7 @@ Não incluído:
 - [ ] Os detalhes mantêm carregados o item anterior, o atual e o próximo; o arrasto acompanha o movimento horizontal e desliza para o vizinho, respeitando a ordenação, a pesquisa e os limites da coleção.
 - [ ] Os detalhes apresentam o CP ao lado do nome, sprite, atributo e data de captura centralizada abaixo do atributo.
 - [ ] O atributo vem da definição da espécie/variante, não de uma lista de tipos.
-- [ ] Dorimon aparece com atributo `Free`.
+- [ ] Dorimon aparece com atributo `None` quando a espécie não declarar um Attribute na fonte; a apresentação textual segue o rótulo `NO ATTRIBUTE`.
 - [ ] Level individual não é exibido textualmente nos detalhes; o arco circular de CP tem diâmetro ligeiramente maior que o círculo da ilustração, sobrepõe sua borda e preenche-se proporcionalmente ao level. Attack, Defense e Stamina aparecem na seção `STATS`, sem selo `IV` separado; o gradiente mantém a mesma escala de 0% a 100%, revelando apenas a porção correspondente ao IV.
 - [ ] IVs ausentes em registros antigos aparecem como 0 por meio de `digimon.ivs?.{attribute} || 0`.
 - [ ] Level e IVs são definidos na criação do token, não ao abrir a captura, e permanecem iguais se o jogador sair e voltar à captura.

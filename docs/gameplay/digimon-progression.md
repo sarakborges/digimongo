@@ -265,13 +265,29 @@ A futura implementação deverá preservar os limites de domínio:
 
 Componentes de interface não devem conter fórmulas, tabelas de CPM, tabelas de custo ou regras de recompensa.
 
-**Estado atual:** level inicial e IVs aleatórios são gerados uma vez ao criar cada token no mapa; o CP é calculado a partir dos atributos-base, IVs e CPM do level sempre que é exibido. A captura persiste level e IVs na coleção e concede 100 Digital Energy, 1 Species Code e 100 XP ao perfil do jogador. O perfil exibe nível e progresso de XP no mapa. Power Up consome os dois recursos e aumenta 0,5 nível até o máximo 50. HP exibido e Hyper Training continuam fora desta implementação.
+**Estado atual:** level inicial e IVs aleatórios são gerados uma vez ao criar cada spawn no backend; o CP é calculado a partir dos atributos-base, IVs e CPM do level sempre que é exibido. A captura persiste level e IVs na coleção e concede 100 Digital Energy, 1 Species Code, 1–2 Code Fragments e 100 XP base. A primeira captura de cada espécie concede mais 500 XP uma única vez. O primeiro evento de captura do dia concede um bônus de streak de 500 XP; no sétimo dia consecutivo, o bônus é 2500 XP. O minigame sem erros concede mais 50 XP, calculados pelo servidor a partir do booleano enviado pelo cliente. O perfil exibe nível, progresso de XP e streaks. Power Up consome Digital Energy e Species Codes e aumenta 0,5 nível até o máximo 50. HP exibido e Hyper Training continuam fora desta implementação.
 
 ## 8.1 Code Fragments por espécie
 
-Cada definição de espécie contém `codeFragmentDrop: { min, max }`. Os limites são inteiros inclusivos, configurados por espécie. O resultado é sorteado apenas no momento da captura bem-sucedida e somado ao saldo global `codeFragments` no perfil persistido no backend.
+Cada definição de espécie contém `codeFragmentDrop: { min, max }`. Os limites são inteiros inclusivos, configurados por espécie. Para o catálogo atual de 21 Digimons In-Training, todas as espécies usam `min: 1` e `max: 2`. O resultado é sorteado no backend apenas no momento da captura bem-sucedida e somado ao saldo global `codeFragments` no perfil persistido.
 
 Perfis antigos são migrados durante a leitura, usando saldo inicial zero quando `codeFragments` ainda não existe. A tela de recompensa exibe o valor sorteado na categoria CODE.
+
+## 8.2 Bônus de primeira captura e streaks diários
+
+As recompensas de XP possuem bônus adicionais calculados no backend:
+
+- Cada captura bem-sucedida concede 100 XP base.
+- A primeira captura de cada espécie pelo jogador concede um bônus único de 500 XP.
+- A captura sem erros concede 50 XP adicionais. O frontend envia somente o booleano `noErrors`; o backend calcula o valor.
+- O primeiro evento de captura de cada dia concede 500 XP de streak.
+- No sétimo dia consecutivo de atividade de captura, o bônus diário é de 2500 XP. O ciclo se repete a cada sete dias consecutivos.
+- Capturas adicionais no mesmo dia não concedem outro bônus diário.
+
+Os streaks de captura e de Access Points são independentes. A data é calculada no fuso `America/Sao_Paulo`. Um dia sem atividade reinicia o streak no próximo evento.
+
+O streak de captura concede bônus de XP, mas não adiciona Digital Energy além das 100 unidades base de cada captura. O streak de Access Points também concede Digital Energy; sua regra está descrita em `access-points.md`.
+
 
 ## Identidade do perfil
 
