@@ -15,7 +15,8 @@ const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   patternDiscovered: false,
   experience: 0,
   firstSpeciesBonus: 0,
-  dailyBonus: 0
+  dailyBonus: 0,
+  noErrorsBonus: 0
 }
 
 type CaptureActionResult = {
@@ -42,11 +43,12 @@ export function useGameCaptureSuccess({
   const [isSavingCapture, setIsSavingCapture] = useState(false)
   const [captureSaveError, setCaptureSaveError] = useState<string | null>(null)
   const pendingSpawnIdRef = useRef<string | null>(null)
+  const pendingNoErrorsRef = useRef(false)
 
-  const saveCapture = useCallback(async (spawnId: string) => {
+  const saveCapture = useCallback(async (spawnId: string, noErrors: boolean) => {
     const result = await performPlayerCloudAction<CaptureActionResult>(
       '/api/players/captures',
-      { spawnId }
+      { spawnId, noErrors }
     )
 
     setLastCapturedDigimon(result.digimon)
@@ -55,17 +57,18 @@ export function useGameCaptureSuccess({
   }, [])
 
   const handleCaptureSuccess = useCallback(
-    async (encounter: DigimonEncounter) => {
+    async (encounter: DigimonEncounter, noErrors: boolean) => {
       if (isSavingCapture || pendingSpawnIdRef.current) return
 
       pendingSpawnIdRef.current = encounter.id
+      pendingNoErrorsRef.current = noErrors
       setPendingSpeciesId(encounter.speciesId)
       setCaptureFlashVisible(true)
       setIsSavingCapture(true)
       setCaptureSaveError(null)
 
       try {
-        await saveCapture(encounter.id)
+        await saveCapture(encounter.id, noErrors)
       } catch (error) {
         console.error('Could not save the captured Digimon.', error)
         setCaptureSaveError(
@@ -89,7 +92,7 @@ export function useGameCaptureSuccess({
     setCaptureSaveError(null)
 
     try {
-      await saveCapture(spawnId)
+      await saveCapture(spawnId, pendingNoErrorsRef.current)
     } catch (error) {
       console.error('Could not retry the captured Digimon save.', error)
       setCaptureSaveError(
@@ -109,6 +112,7 @@ export function useGameCaptureSuccess({
     setCaptureSaveError(null)
     setCaptureFlashVisible(false)
     pendingSpawnIdRef.current = null
+    pendingNoErrorsRef.current = false
   }, [])
 
   const handleCaptureFlashEnd = useCallback(() => {
