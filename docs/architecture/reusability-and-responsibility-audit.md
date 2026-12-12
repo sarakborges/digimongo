@@ -522,3 +522,58 @@ A comparação de contratos não identificou divergência de payload para as aç
 4. Localizar mensagens de erro do servidor no cliente.
 5. Atualizar README, documentos de captura/progressão/coleção, pesquisa de spawn e dungeon, e este histórico de auditoria.
 6. Fortalecer CI com smoke test de módulos e, quando acordado, testes de contrato e validação funcional de navegador.
+
+
+## 11. Resultado das correções após a auditoria integral
+
+**HEAD revisado:** `f724cce8e5d4167cb5c22fba77f622c10a1dc6b6`  
+**Data:** 2026-12-12  
+**PR frontend:** #48, aberto e mergeável.  
+**PR backend:** #11, aberto e mergeável.
+
+Esta seção atualiza o estado dos achados da seção 10. Os itens abaixo deixam de ser pendências abertas quando marcados como resolvidos.
+
+### P0 — resolvido
+
+- **Fields vazios no catálogo:** commit `db31d41b7991fac5fc11d40d64675679ca223de2`. `createInTrainingSpecies` aceita `fields: []`, em conformidade com as nove espécies que não declaram Field. Entradas vazias dentro de uma lista com valores continuam sendo rejeitadas. O atributo `None` permanece independente de Field.
+
+### P1 — resolvido
+
+- **Transição do pré-onboarding:** commits `e24255dd82b37ec363f893cc8ceed0999d429139` e `956b67cd9e453844a4e90c7785c36858f068c717`. O fluxo pré-autenticação consome `useScreenTransition` e `ScreenTransition`, preservando as escolhas Sign in/Create account e o destino após o diálogo. O componente foi movido para `PreAuthenticationOnboarding/`.
+- **Container e ownership de CSS do onboarding:** `OnboardingFrame` centraliza a raiz visual e importa sua própria folha de estilos. Onboarding de nome e pré-onboarding compõem o mesmo container, sem importar CSS da tela vizinha. `Onboarding.style.css` e o arquivo antigo de pré-onboarding foram removidos.
+- **Recompensas de Access Point:** commits `25a1e157fe6af12fa6f105631c5e1ad369e554bb` e `706cedcbae4285838e1ffdfb534d38a90da41cf8`. Foi criado o contrato tipado `AccessPointInteractionResult`; o helper valida `cooldownUntil), XP base, bônus diário e Digital Energy. A resposta é propagada até o controle visual, que apresenta somente valores confirmados pelo servidor. O estado remoto do jogador continua sendo a fonte de verdade do cooldown.
+- **Localização de erros de gameplay:** commit `f724cce8e5d4167cb5c22fba77f622c10a1dc6b6`. Captura e Access Point apresentam as mensagens `GAME_CAPTURE_SAVE_ERROR` e `GAME_POI_SAVE_ERROR` do catálogo. Os detalhes técnicos continuam no log, mas as mensagens internas do servidor não são mais exibidas diretamente ao jogador.
+
+### Documentação atualizada
+
+- README: link para `dungeon-placement.md`, minigame sem cronômetro e referência de Access Points — commit `d9fafc375e868093c9f430852130b384d1132368`.
+- Captura e progressão: recompensas documentadas conforme o contrato real (Species Code, Code Fragments, Energy, XP e Pattern); materiais de atributo/Field identificados como futuros — commits `68fe9879040910c39f30284736c36984b6b94b82` e `b466b530f004f67fbb00c7f15c021f26293df84a`.
+- Coleção: fonte de verdade remota, persistência de nickname/ordenação e atributo atual de Dorimon alinhados — commit `774966a330f5b6fed75159bddb0e102fa05e4975`.
+- Spawn: protótipo local marcado como histórico e estado atual alinhado ao backend/PostgreSQL — commit `efc95230c391c347718d93cbf7db3cd7a8a75f03`.
+- Dungeons: pipeline de Access Points atribuído ao backend e comando de teste inexistente removido — commit `b1d50c3c36b0b5542e42e7ed0173a1bc0467dcbc`.
+- Spawn funcional: erro de digitação corrigido — commit `17173ed734adbd3e4fe420ea2b3b114479372186`.
+- Documentos de captura e progressão formatados segundo Prettier — commit `882f4eb7fa874632420bb2ab46a094053352c5cb`.
+
+### Validação final do frontend
+
+No HEAD `f724cce`, o GitHub Actions concluiu com sucesso:
+
+- `Production build`: success.
+- `Prettier check`: success.
+
+Verificações adicionais:
+
+- Os links relativos dos 17 arquivos Markdown rastreados foram verificados; nenhum destino quebrado foi encontrado.
+- As 21 espécies e suas configurações de Fields/ataques foram comparadas com o catálogo de gameplay do backend; não foi identificada divergência nas definições revisadas.
+- Os 98 componentes e as 105 folhas CSS permanecem abaixo de 100 linhas.
+- Não foram encontrados `any` nem `export default` nos componentes; também não foram encontrados seletores BEM nas folhas CSS revisadas.
+- Os contratos de captura, Access Point, decomposição, Power Up, nickname e PATCH de preferências foram conferidos entre frontend e backend; os payloads e a autoridade do servidor estão alinhados.
+
+### Pendências que permanecem
+
+1. **Validação em navegador/dispositivo:** GPS, MapLibre, gestos, interrupção de transições, feedback de captura e Access Point ainda precisam de validação funcional real. Build não comprova esses comportamentos.
+2. **Testes automatizados:** o frontend não possui script de teste ou lint no `package.json`. O CI executa somente build de produção e Prettier; não há cobertura automatizada de comportamento runtime.
+3. **Player cloud store:** continua sendo a fachada de sessão/cache/listeners/orquestração, com transporte HTTP e fila de persistência extraídos. Não foi encontrada outra fronteira independente que justifique uma divisão adicional.
+4. **Backend #11:** os contratos foram revisados estaticamente, mas o PR backend continua aberto e deve ser integrado antes de tratar o PR frontend #48 como pronto para produção. Os checks do frontend não substituem validação transacional ou de banco no backend.
+
+Nenhum merge, rebase, force-push ou deploy foi realizado.
