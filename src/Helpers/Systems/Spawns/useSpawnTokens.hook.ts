@@ -151,10 +151,6 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
 
       if (!savedEncounter) return
 
-      await performPlayerCloudAction('/api/spawns/dismiss', {
-        spawnId: encounterId
-      })
-
       setPlayerState((currentState) => {
         const encounters = { ...currentState.encounters }
         delete encounters[encounterId]
@@ -168,6 +164,14 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
           }
         }
       })
+
+      try {
+        await performPlayerCloudAction('/api/spawns/dismiss', {
+          spawnId: encounterId
+        })
+      } catch (error) {
+        console.error('Could not persist the dismissed spawn.', error)
+      }
     },
     [playerState]
   )
