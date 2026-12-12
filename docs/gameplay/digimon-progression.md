@@ -169,6 +169,7 @@ Cada definição de espécie contém `codeFragmentDrop: { min, max }`. Os limite
 Codes de atributo e de Field/família são possibilidades de design, mas não são recompensas implementadas no contrato atual de captura. Não presumir que uma espécie conceda esses materiais nem apresentá-los no inventário até que as regras, os dados e os endpoints sejam definidos.
 
 A terminologia geral de recursos continua sendo **Codes**. Não usar o prefixo “Digi” nem o termo “Chips”. “Code Fragments” é um recurso separado de Species Codes e de Digital Energy.
+
 ## 6. Hyper Training — funcionalidade futura
 
 Os IVs são gerados na captura, mas não serão necessariamente imutáveis para sempre. Está prevista uma mecânica futura de **Hyper Training**, baseada no Pokémon GO.

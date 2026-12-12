@@ -294,6 +294,7 @@ O backend calcula e persiste esses valores na mesma transação da captura. A te
 Codes de atributo e de Field/família não fazem parte do contrato implementado atualmente. Os exemplos e propostas dessas categorias não devem ser tratados como recompensas disponíveis até que exista configuração e suporte explícito no backend e na interface.
 
 Digital Energy não é um Code e não varia conforme a espécie. Uma captura fracassada ou cancelada não concede instância nem recompensas.
+
 ### Persistência da coleção
 
 A coleção, o perfil e as recompensas são persistidos no backend e associados à conta autenticada. O servidor identifica o jogador pelo access token; o cliente não envia o ID do usuário nem calcula recompensas.
