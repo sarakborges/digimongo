@@ -68,8 +68,14 @@ export function useGameCaptureSuccess({
       const species = DIGIMON_SPECIES[encounter.speciesId]
       const codeFragments = result.persisted
         ? getRandomIntegerBetween(
-            Math.max(1, Math.ceil(species.codeFragmentDrop.min / 2)),
-            Math.max(1, Math.ceil(species.codeFragmentDrop.max / 2))
+            Math.max(
+              1,
+              Math.ceil(species.codeFragmentDrop.min / 2)
+            ),
+            Math.max(
+              1,
+              Math.ceil(species.codeFragmentDrop.max / 2)
+            )
           )
         : 0
       const rewardResult = result.persisted
