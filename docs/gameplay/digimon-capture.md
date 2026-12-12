@@ -303,7 +303,6 @@ O encontro mantém os dados de gameplay gerados no nascimento do spawn. Level, I
 
 A tela de sucesso apenas apresenta o resultado confirmado pelo servidor. Repetir a mesma captura não pode gerar uma segunda instância nem duplicar recompensas.
 
-
 ## 9. Resultado de falha
 
 A tentativa falha quando um erro dispara a chance progressiva de fuga.
