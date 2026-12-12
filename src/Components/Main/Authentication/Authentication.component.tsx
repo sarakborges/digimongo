@@ -47,7 +47,9 @@ export function Authentication({
   }
 
   function toggleMode() {
-    setMode((currentMode) => (currentMode === 'login' ? 'register' : 'login'))
+    setMode((currentMode) =>
+      currentMode === 'login' ? 'register' : 'login'
+    )
     setMessage('')
   }
 

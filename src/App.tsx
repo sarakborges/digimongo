@@ -131,7 +131,10 @@ export default function App() {
             if (!refreshed) clearSession()
           })
           .catch((error) => {
-            console.error('Could not refresh the authenticated session.', error)
+            console.error(
+              'Could not refresh the authenticated session.',
+              error
+            )
           })
       },
       45 * 60 * 1000
