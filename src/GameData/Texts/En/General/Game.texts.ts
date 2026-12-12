@@ -82,6 +82,9 @@ export const GAME_POI_ADDRESS_LABEL = 'ADDRESS'
 export const GAME_POI_BACK_LABEL = 'Back to map'
 export const GAME_POI_REWARD_EXPERIENCE = '+{{COUNT}} XP'
 export const GAME_POI_COLLECT_REWARD = 'COLLECT REWARD'
+export const GAME_POI_SAVING = 'SAVING REWARD...'
+export const GAME_POI_SAVE_ERROR = 'Could not save the reward. Try again.'
+export const GAME_POI_RETRY = 'Retry saving reward'
 export const GAME_POI_COOLDOWN_REMAINING = 'RECHARGING · {{TIME}}'
 
 // Main menu and collection
