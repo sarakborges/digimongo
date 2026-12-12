@@ -10,8 +10,7 @@
   overflow: hidden;
   color: var(--palette-white);
   isolation: isolate;
-  animation: player-profile-screen-enter var(--game-screen-enter-duration)
-    ease-out both;
+  animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 
 .player-profile-screen > .game-screen-tab-panel {
@@ -30,11 +29,3 @@
   scrollbar-width: thin;
 }
 
-@keyframes player-profile-screen-enter {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
