@@ -32,6 +32,11 @@ export function useDigimonDetailsScreenDialogs({
     setNicknameOpen(false)
   }
 
+  const handleNicknameChange = (value: string) => {
+    nicknameOperation.reset()
+    setNickname(value)
+  }
+
   const saveNickname = async () => {
     const succeeded = await nicknameOperation.run(() =>
       onRename(digimon.id, nickname)
@@ -72,7 +77,7 @@ export function useDigimonDetailsScreenDialogs({
     nicknameOpen,
     decomposeOpen,
     nickname,
-    setNickname,
+    setNickname: handleNicknameChange,
     openNickname,
     cancelNickname,
     saveNickname,
