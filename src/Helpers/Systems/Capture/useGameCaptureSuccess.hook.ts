@@ -39,7 +39,7 @@ type UseGameCaptureSuccessProps = {
     firstSpeciesBonus: number
     dailyBonus: number
   } | null
-  removeEncounter: (encounterId: string) => void
+  removeEncounter: (encounterId: string) => Promise<void>
   updateDigimonCity: (digimonId: string, city: string) => boolean
   onClearEncounter: () => void
 }
@@ -70,7 +70,7 @@ export function useGameCaptureSuccess({
   const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
 
   const handleCaptureSuccess = useCallback(
-    (encounter: DigimonEncounter, noErrors: boolean) => {
+    async (encounter: DigimonEncounter, noErrors: boolean) => {
       const result = addDigimon(encounter)
       const noErrorsBonus = noErrors ? PLAYER_XP_NO_ERRORS_BONUS : 0
       const species = DIGIMON_SPECIES[encounter.speciesId]
@@ -103,7 +103,7 @@ export function useGameCaptureSuccess({
             }
           : EMPTY_CAPTURE_REWARDS
       )
-      removeEncounter(encounter.id)
+      await removeEncounter(encounter.id)
       setLastCapturedDigimon(result.digimon)
       setCaptureFlashVisible(true)
 
