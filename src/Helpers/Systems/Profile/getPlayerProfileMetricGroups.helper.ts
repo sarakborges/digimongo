@@ -16,16 +16,12 @@ export type PlayerProfileMetricGroups = {
 }
 
 type GetPlayerProfileMetricGroupsArgs = {
-  digitalEnergy: number
-  codeFragments: number
   discoveredPatternsCount: number
   experience: number
   statistics: PlayerProfileStatistics
 }
 
 export function getPlayerProfileMetricGroups({
-  digitalEnergy,
-  codeFragments,
   discoveredPatternsCount,
   experience,
   statistics
@@ -51,14 +47,6 @@ export function getPlayerProfileMetricGroups({
       {
         title: getTexts('GAME_PLAYER_PROFILE_METRICS_RESOURCES'),
         metrics: [
-          [
-            getTexts('GAME_PLAYER_PROFILE_TOTAL_DIGITAL_ENERGY_LABEL'),
-            digitalEnergy
-          ],
-          [
-            getTexts('GAME_PLAYER_PROFILE_TOTAL_CODE_FRAGMENTS_LABEL'),
-            codeFragments
-          ],
           [getTexts('GAME_PLAYER_PROFILE_TOTAL_EXPERIENCE_LABEL'), experience]
         ]
       },

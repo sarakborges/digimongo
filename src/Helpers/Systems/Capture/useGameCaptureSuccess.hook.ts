@@ -31,8 +31,8 @@ type UseGameCaptureSuccessProps = {
     codeFragmentReward?: number,
     fields?: string[],
     attribute?: DigimonSpecies['attribute'],
-    patternDropChance?: number
-  ) => { patternDiscovered: boolean } | null
+    patternDropChance?: number,
+  ) => { patternDiscovered: boolean; bonusExperience: number } | null
   removeEncounter: (encounterId: string) => void
   updateDigimonCity: (digimonId: string, city: string) => boolean
   onClearEncounter: () => void
@@ -52,7 +52,7 @@ export function useGameCaptureSuccess({
   addCaptureRewards,
   removeEncounter,
   updateDigimonCity,
-  onClearEncounter
+  onClearEncounter,
 }: UseGameCaptureSuccessProps) {
   const [lastCapturedDigimon, setLastCapturedDigimon] =
     useState<CapturedDigimon | null>(null)
@@ -67,10 +67,7 @@ export function useGameCaptureSuccess({
       const noErrorsBonus = noErrors ? PLAYER_XP_NO_ERRORS_BONUS : 0
       const species = DIGIMON_SPECIES[encounter.speciesId]
       const codeFragments = result.persisted
-        ? getRandomIntegerBetween(
-            species.codeFragmentDrop.min,
-            species.codeFragmentDrop.max
-          )
+        ? getRandomIntegerBetween(1, 2)
         : 0
       const rewardResult = result.persisted
         ? addCaptureRewards(
@@ -91,7 +88,8 @@ export function useGameCaptureSuccess({
               speciesCode: 1,
               codeFragments,
               patternDiscovered: rewardResult.patternDiscovered,
-              experience: PLAYER_XP_PER_CAPTURE,
+              experience:
+                PLAYER_XP_PER_CAPTURE + rewardResult.bonusExperience,
               noErrorsBonus
             }
           : EMPTY_CAPTURE_REWARDS

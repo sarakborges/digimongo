@@ -1,7 +1,10 @@
 import { type FC, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import type { PlayerProfileStatistics } from '../../../../Types'
+import type {
+  PlayerDailyStreaks,
+  PlayerProfileStatistics
+} from '../../../../Types'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
@@ -19,6 +22,7 @@ type PlayerProfileScreenProps = {
   codeFragments: number
   discoveredPatternsCount: number
   statistics: PlayerProfileStatistics
+  dailyStreaks: PlayerDailyStreaks
   onRenamePlayerName: (name: string) => boolean
   onClose: () => void
 }
@@ -30,6 +34,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
   codeFragments,
   discoveredPatternsCount,
   statistics,
+  dailyStreaks,
   onRenamePlayerName,
   onClose
 }) => {
@@ -62,6 +67,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
             codeFragments={codeFragments}
             discoveredPatternsCount={discoveredPatternsCount}
             statistics={statistics}
+            dailyStreaks={dailyStreaks}
           />
         </div>
       ) : (

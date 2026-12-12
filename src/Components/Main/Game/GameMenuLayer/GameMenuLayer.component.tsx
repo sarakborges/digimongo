@@ -18,6 +18,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   codeFragments,
   discoveredPatternsCount,
   statistics,
+  dailyStreaks,
   showEncyclopediaIntroduction,
   showResearchIntroduction,
   showQuestsIntroduction,
@@ -73,6 +74,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
         codeFragments={codeFragments}
         discoveredPatternsCount={discoveredPatternsCount}
         statistics={statistics}
+        dailyStreaks={dailyStreaks}
         onRenamePlayerName={onRenamePlayerName}
         onClose={onCloseProfile}
       />

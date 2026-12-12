@@ -26,6 +26,10 @@ export function getGameMenuLayerProps(
     codeFragments: profile.codeFragments,
     discoveredPatternsCount: profile.discoveredPatterns.length,
     statistics: profile.statistics,
+    dailyStreaks: profile.dailyStreaks ?? {
+      captures: { lastDate: '', days: 0 },
+      accessPoints: { lastDate: '', days: 0 }
+    },
     showEncyclopediaIntroduction: !profile.seenPages.includes('encyclopedia'),
     showResearchIntroduction: !profile.seenPages.includes('research'),
     showQuestsIntroduction: !profile.seenPages.includes('quests'),
