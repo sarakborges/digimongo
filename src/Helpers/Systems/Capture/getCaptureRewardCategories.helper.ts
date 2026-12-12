@@ -30,6 +30,11 @@ export function getCaptureRewardCategories(
         ]
       : [])
   ]
+  const totalExperience =
+    rewards.experience +
+    rewards.firstSpeciesBonus +
+    rewards.dailyBonus +
+    rewards.noErrorsBonus
   const codeEntries = [
     ...(rewards.speciesCode > 0
       ? [
