@@ -22,9 +22,9 @@ export type GameCollectionLayerProps = {
   onSelect: (digimon: CapturedDigimon) => void
   onVisibleIdsChange: (ids: string[]) => void
   onSortPreferencesChange: (sort: DigimonCollectionSort) => void
-  onTrain: () => void
-  onRename: (digimonId: string, nickname: string) => void
+  onTrain: () => Promise<boolean>
+  onRename: (digimonId: string, nickname: string) => Promise<boolean>
   onBackFromDetails: () => void
-  onDecompose: () => void
+  onDecompose: () => Promise<boolean>
   onNavigate: (direction: -1 | 1) => void
 }

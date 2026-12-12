@@ -20,7 +20,7 @@ type DigimonTrainingPanelProps = {
   species?: DigimonSpecies
   digitalEnergy: number
   speciesCodeCount: number
-  onTrain: () => void
+  onTrain: () => Promise<boolean>
 }
 
 export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({

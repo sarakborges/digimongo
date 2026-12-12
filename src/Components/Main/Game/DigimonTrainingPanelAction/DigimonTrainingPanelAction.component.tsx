@@ -6,7 +6,7 @@ import './DigimonTrainingPanelAction.style.css'
 type DigimonTrainingPanelActionProps = {
   canTrain: boolean
   buttonLabel: string
-  onTrain: () => void
+  onTrain: () => Promise<boolean>
 }
 
 export function DigimonTrainingPanelAction({

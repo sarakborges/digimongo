@@ -74,9 +74,10 @@ export function useGameCollection({
     [updateDigimonNickname]
   )
 
-  const handleTrain = useCallback(async () => {
-    if (!selectedDigimon) return
-    await powerUpDigimon(selectedDigimon.id)
+  const handleTrain = useCallback(async (): Promise<boolean> => {
+    if (!selectedDigimon) return false
+
+    return powerUpDigimon(selectedDigimon.id)
   }, [powerUpDigimon, selectedDigimon])
 
   const handleNavigate = useCallback(
@@ -89,14 +90,15 @@ export function useGameCollection({
     [selectedIndex, visibleDigimonIds]
   )
 
-  const handleDecompose = useCallback(async () => {
-    if (!selectedDigimon) return
+  const handleDecompose = useCallback(async (): Promise<boolean> => {
+    if (!selectedDigimon) return false
 
     const succeeded = await decomposeDigimon(selectedDigimon.id)
-    if (!succeeded) return
+    if (!succeeded) return false
 
     setSelectedDigimonId(null)
     onAfterDecompose()
+    return true
   }, [decomposeDigimon, onAfterDecompose, selectedDigimon])
 
   return {

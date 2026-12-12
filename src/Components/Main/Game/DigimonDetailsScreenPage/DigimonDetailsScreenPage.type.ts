@@ -6,6 +6,6 @@ export type DigimonDetailsScreenPageProps = {
   idSuffix: string
   digitalEnergy: number
   speciesCodes: Record<string, number>
-  onTrain: () => void
+  onTrain: () => Promise<boolean>
   onRequestRename?: () => void
 }

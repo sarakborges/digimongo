@@ -4,8 +4,8 @@ import type { CapturedDigimon } from '../../../Types'
 
 type UseDigimonDetailsScreenDialogsProps = {
   digimon: CapturedDigimon
-  onRename: (digimonId: string, nickname: string) => void
-  onDecompose: () => void
+  onRename: (digimonId: string, nickname: string) => Promise<boolean>
+  onDecompose: () => Promise<boolean>
 }
 
 export function useDigimonDetailsScreenDialogs({

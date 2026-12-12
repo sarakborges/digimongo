@@ -12,7 +12,7 @@ type DigimonDetailsCarouselPageProps = {
   speciesCodes: Record<string, number>
   pageStyle: CSSProperties
   interactionClass: string
-  onTrain: () => void
+  onTrain: () => Promise<boolean>
   onRequestRename?: () => void
   onTransitionEnd?: TransitionEventHandler<HTMLDivElement>
 }

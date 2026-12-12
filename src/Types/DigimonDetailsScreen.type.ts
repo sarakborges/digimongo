@@ -25,10 +25,10 @@ export type DigimonDetailsScreenProps = {
   digitalEnergy: number
   speciesCodes: Record<string, number>
   onBack: () => void
-  onDecompose: () => void
+  onDecompose: () => Promise<boolean>
   onNavigate: (direction: DigimonDetailsScreenSwipeDirection) => void
-  onTrain: () => void
-  onRename: (digimonId: string, nickname: string) => void
+  onTrain: () => Promise<boolean>
+  onRename: (digimonId: string, nickname: string) => Promise<boolean>
   canNavigatePrevious: boolean
   canNavigateNext: boolean
 }
