@@ -34,8 +34,11 @@ export function usePointOfInterestScreen({
 
   useEffect(() => {
     setImageFailed(false)
-    pendingIdempotencyKey.current = null
   }, [point.id, point.imageUrl])
+
+  useEffect(() => {
+    pendingIdempotencyKey.current = null
+  }, [point.id])
 
   const handleCollectReward = async () => {
     if (isSavingRef.current) return
@@ -43,12 +46,12 @@ export function usePointOfInterestScreen({
     isSavingRef.current = true
     setIsSaving(true)
     setSaveError(null)
-    pendingIdempotencyKey.current ??= window.crypto.randomUUID()
+    const idempotencyKey =
+      pendingIdempotencyKey.current ?? window.crypto.randomUUID()
+    pendingIdempotencyKey.current = idempotencyKey
 
     try {
-      const savedCooldown = await onCollectReward(
-        pendingIdempotencyKey.current
-      )
+      const savedCooldown = await onCollectReward(idempotencyKey)
 
       if (!savedCooldown) {
         throw new Error(getTexts('GAME_POI_SAVE_ERROR'))
@@ -76,12 +79,12 @@ export function usePointOfInterestScreen({
     isSavingRef.current = true
     setIsSaving(true)
     setSaveError(null)
-    pendingIdempotencyKey.current ??= window.crypto.randomUUID()
+    const idempotencyKey =
+      pendingIdempotencyKey.current ?? window.crypto.randomUUID()
+    pendingIdempotencyKey.current = idempotencyKey
 
     try {
-      const savedCooldown = await onCollectReward(
-        pendingIdempotencyKey.current
-      )
+      const savedCooldown = await onCollectReward(idempotencyKey)
 
       if (!savedCooldown) {
         throw new Error(getTexts('GAME_POI_SAVE_ERROR'))
