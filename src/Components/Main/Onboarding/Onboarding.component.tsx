@@ -2,12 +2,11 @@ import type { FC } from 'react'
 
 import { ScreenTransition } from '../../Global/ScreenTransition'
 import { IntroductionDialog } from './IntroductionDialog'
+import { OnboardingFrame } from './OnboardingFrame'
 import { PlayerNameModal } from './PlayerNameModal'
 import { WelcomeScreen } from './WelcomeScreen'
 
 import { useOnboardingFlow } from '../../../Helpers/Systems/Onboarding'
-
-import './Onboarding.style.css'
 
 type OnboardingProps = {
   onProfileCreated: (name: string) => void | Promise<void>
@@ -21,7 +20,7 @@ export const Onboarding: FC<OnboardingProps> = ({
   const flow = useOnboardingFlow({ onProfileCreated, startAtName })
 
   return (
-    <section className="onboarding">
+    <OnboardingFrame>
       {!flow.nameModalVisible &&
         (flow.stage === 'welcome' ? (
           <WelcomeScreen onCreateAccount={flow.handleCreateAccount} />
@@ -42,6 +41,6 @@ export const Onboarding: FC<OnboardingProps> = ({
         blocksInteraction
         onTransitionEnd={flow.handleScreenTransitionEnd}
       />
-    </section>
+    </OnboardingFrame>
   )
 }

@@ -1,11 +1,12 @@
 import { useState } from 'react'
 
-import { IntroductionDialog } from './IntroductionDialog'
-import { WelcomeScreen } from './WelcomeScreen'
+import { ScreenTransition } from '../../../Global/ScreenTransition'
+import { IntroductionDialog } from '../IntroductionDialog'
+import { OnboardingFrame } from '../OnboardingFrame'
+import { WelcomeScreen } from '../WelcomeScreen'
 
-import type { AuthenticationMode } from '../../../Helpers/Authentication/authenticate.helper'
-
-import './Onboarding.style.css'
+import type { AuthenticationMode } from '../../../../Helpers/Authentication/authenticate.helper'
+import { useScreenTransition } from '../../../../Helpers/Systems/Navigation'
 
 type PreAuthenticationOnboardingProps = {
   onComplete: (mode: AuthenticationMode) => void
@@ -17,14 +18,17 @@ export function PreAuthenticationOnboarding({
   const [showIntroduction, setShowIntroduction] = useState(false)
   const [authenticationMode, setAuthenticationMode] =
     useState<AuthenticationMode>('login')
+  const { transitionKey, triggerTransition, completeTransition } =
+    useScreenTransition()
 
   function handleAuthenticationStart(mode: AuthenticationMode) {
     setAuthenticationMode(mode)
     setShowIntroduction(true)
+    triggerTransition()
   }
 
   return (
-    <section className="onboarding">
+    <OnboardingFrame>
       {showIntroduction ? (
         <IntroductionDialog
           speaker={{ name: 'GENNAI' }}
@@ -36,6 +40,11 @@ export function PreAuthenticationOnboarding({
           onCreateAccount={() => handleAuthenticationStart('register')}
         />
       )}
-    </section>
+      <ScreenTransition
+        transitionKey={transitionKey}
+        blocksInteraction
+        onTransitionEnd={completeTransition}
+      />
+    </OnboardingFrame>
   )
 }
