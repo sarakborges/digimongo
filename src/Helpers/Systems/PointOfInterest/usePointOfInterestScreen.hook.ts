@@ -71,37 +71,6 @@ export function usePointOfInterestScreen({
     }
   }
 
-  const handleRetry = async () => {
-    if (isSavingRef.current) return
-
-    isSavingRef.current = true
-    setIsSaving(true)
-    setSaveError(null)
-    const idempotencyKey =
-      pendingIdempotencyKey.current ?? window.crypto.randomUUID()
-    pendingIdempotencyKey.current = idempotencyKey
-
-    try {
-      const savedCooldown = await onCollectReward(idempotencyKey)
-
-      if (!savedCooldown) {
-        throw new Error(getTexts('GAME_POI_SAVE_ERROR'))
-      }
-
-      setLocalCooldownUntil(savedCooldown)
-      setNow(Date.now())
-      pendingIdempotencyKey.current = null
-    } catch (error) {
-      console.error('Could not retry Access Point reward save.', error)
-      setSaveError(
-        error instanceof Error ? error.message : getTexts('GAME_POI_SAVE_ERROR')
-      )
-    } finally {
-      isSavingRef.current = false
-      setIsSaving(false)
-    }
-  }
-
   return {
     imageFailed,
     cooldownRemainingMs,
