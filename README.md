@@ -28,6 +28,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 
 ## Documentação de arquitetura
 
+- [Auditoria de arquitetura, reutilização e responsabilidades](docs/architecture/reusability-and-responsibility-audit.md) — descobertas, prioridades e plano de reimplementação do PR #48.
 - [Localização de textos](docs/localization.md) — catálogos por idioma, uso de `getTexts` e formatação por localidade.
 - [Paleta de cores](docs/color-palette.md) — cores-base compartilhadas entre interface e mapa.
 
