@@ -83,7 +83,11 @@ export function usePlayerProfile() {
     fields: string[] = [],
     attribute: DigimonAttribute = 'None',
     patternDropChance = 0
-  ): { patternDiscovered: boolean; bonusExperience: number } | null {
+  ): {
+    patternDiscovered: boolean
+    firstSpeciesBonus: number
+    dailyBonus: number
+  } | null {
     if (
       !profile ||
       !speciesId.trim() ||
@@ -106,9 +110,10 @@ export function usePlayerProfile() {
     const dailyProgress = getDailyActivityProgress(
       profile.dailyStreaks?.captures
     )
-    const bonusExperience =
-      (isFirstSpeciesCapture ? FIRST_SPECIES_CAPTURE_BONUS_XP : 0) +
-      dailyProgress.bonusExperience
+    const firstSpeciesBonus = isFirstSpeciesCapture
+      ? FIRST_SPECIES_CAPTURE_BONUS_XP
+      : 0
+    const dailyBonus = dailyProgress.bonusExperience
     const patternDiscovered =
       !profile.discoveredPatterns.includes(speciesId) &&
       shouldDropPattern(patternDropChance)
@@ -123,7 +128,8 @@ export function usePlayerProfile() {
           profile.experience +
           PLAYER_XP_PER_CAPTURE +
           noErrorsBonus +
-          bonusExperience,
+          firstSpeciesBonus +
+          dailyBonus,
         digitalEnergy: profile.digitalEnergy + digitalEnergyReward,
         speciesCodes: {
           ...profile.speciesCodes,
@@ -146,7 +152,7 @@ export function usePlayerProfile() {
       })
 
       setProfile(savedProfile)
-      return { patternDiscovered, bonusExperience }
+      return { patternDiscovered, firstSpeciesBonus, dailyBonus }
     } catch {
       return null
     }
