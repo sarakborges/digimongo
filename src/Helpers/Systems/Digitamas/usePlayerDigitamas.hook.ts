@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import {
   performPlayerCloudAction,
@@ -19,38 +19,35 @@ export function usePlayerDigitamas() {
     []
   )
 
-  const consumeDigitama = useCallback(
-    async (
-      action: 'remove' | 'hatch',
-      digitamaId: string
-    ): Promise<boolean> => {
-      if (!digitamaId.trim()) return false
+  async function consumeDigitama(
+    action: 'remove' | 'hatch',
+    digitamaId: string
+  ): Promise<boolean> {
+    if (!digitamaId.trim()) return false
 
-      const actionKey = action + ':' + digitamaId
-      if (inFlightActions.current.has(actionKey)) return false
+    const actionKey = action + ':' + digitamaId
+    if (inFlightActions.current.has(actionKey)) return false
 
-      inFlightActions.current.add(actionKey)
-      const idempotencyKey =
-        pendingActionKeys.current.get(actionKey) ?? window.crypto.randomUUID()
-      pendingActionKeys.current.set(actionKey, idempotencyKey)
+    inFlightActions.current.add(actionKey)
+    const existingKey = pendingActionKeys.current.get(actionKey)
+    const idempotencyKey = existingKey ?? window.crypto.randomUUID()
+    pendingActionKeys.current.set(actionKey, idempotencyKey)
 
-      try {
-        await performPlayerCloudAction(
-          '/api/players/digitamas/' + action,
-          { digitamaId },
-          idempotencyKey
-        )
-        pendingActionKeys.current.delete(actionKey)
-        return true
-      } catch (error) {
-        console.error('Player Digitama action failed.', error)
-        return false
-      } finally {
-        inFlightActions.current.delete(actionKey)
-      }
-    },
-    []
-  )
+    try {
+      await performPlayerCloudAction(
+        '/api/players/digitamas/' + action,
+        { digitamaId },
+        idempotencyKey
+      )
+      pendingActionKeys.current.delete(actionKey)
+      return true
+    } catch (error) {
+      console.error('Player Digitama action failed.', error)
+      return false
+    } finally {
+      inFlightActions.current.delete(actionKey)
+    }
+  }
 
   return {
     digitamas,
