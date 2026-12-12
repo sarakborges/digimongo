@@ -5,10 +5,18 @@ import type {
   SpawnPlayerState
 } from '../../../Types'
 
-import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
-import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
-import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
-import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../../Constants/Spawns.constants'
+import {
+  PLAYER_COLLECTION_STORAGE_KEY
+} from '../../../Constants/Collection.constants'
+import {
+  PLAYER_DIGITAMAS_STORAGE_KEY
+} from '../../../Constants/Digitama.constants'
+import {
+  PLAYER_PROFILE_STORAGE_KEY
+} from '../../../Constants/Profile.constants'
+import {
+  SPAWN_PLAYER_STATE_STORAGE_KEY
+} from '../../../Constants/Spawns.constants'
 
 export const PLAYER_CLOUD_TOKEN_STORAGE_KEY = 'digimongo_player_session_token'
 export const PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY =
