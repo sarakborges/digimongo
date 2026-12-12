@@ -4,5 +4,5 @@ export {
   getPlayerCloudState,
   resetPlayerCloudSession,
   subscribePlayerCloudState,
-  updatePlayerCloudSection
+  updatePlayerCloudProfile
 } from './playerCloudStore.helper'
