@@ -71,22 +71,24 @@ export function useGameCaptureSuccess({
   )
   const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
   const [isSavingCapture, setIsSavingCapture] = useState(false)
-  const [captureSaveError, setCaptureSaveError] = useState(false)
+  const [captureSaveError, setCaptureSaveError] = useState<string | null>(null)
   const pendingDigimonRef = useRef<CapturedDigimon | null>(null)
   const pendingEncounterRef = useRef<DigimonEncounter | null>(null)
 
-  const finishCapture = useCallback(
-    (digimon: CapturedDigimon) => {
-      setLastCapturedDigimon(digimon)
-      setCaptureSaveError(false)
-      setCaptureFlashVisible(true)
+  const finishCapture = useCallback((digimon: CapturedDigimon) => {
+    setLastCapturedDigimon(digimon)
+    setCaptureSaveError(null)
+    setCaptureFlashVisible(true)
+  }, [])
 
+  const updateCapturedDigimonCity = useCallback(
+    (digimon: CapturedDigimon) => {
       const encounter = pendingEncounterRef.current
-      if (encounter && !encounter.city) {
-        void reverseGeocodeCity(encounter, getTextLanguage()).then((city) => {
-          if (city) updateDigimonCity(digimon.id, city)
-        })
-      }
+      if (!encounter || encounter.city) return
+
+      void reverseGeocodeCity(encounter, getTextLanguage()).then((city) => {
+        if (city) updateDigimonCity(digimon.id, city)
+      })
     },
     [updateDigimonCity]
   )
@@ -96,10 +98,14 @@ export function useGameCaptureSuccess({
       if (isSavingCapture || lastCapturedDigimon) return
 
       setIsSavingCapture(true)
-      setCaptureSaveError(false)
+      setCaptureSaveError(null)
       pendingEncounterRef.current = encounter
 
       try {
+        const captureResult: { digimon: CapturedDigimon | null } = {
+          digimon: null
+        }
+
         if (!pendingDigimonRef.current) {
           await runPlayerCloudBatch(async () => {
             const result = addDigimon(encounter)
@@ -121,6 +127,7 @@ export function useGameCaptureSuccess({
               : null
 
             pendingDigimonRef.current = result.digimon
+            captureResult.digimon = result.digimon
             setLastCaptureRewards(
               rewardResult
                 ? {
@@ -135,18 +142,24 @@ export function useGameCaptureSuccess({
                   }
                 : EMPTY_CAPTURE_REWARDS
             )
+            finishCapture(result.digimon)
             await removeEncounter(encounter.id)
           })
         } else {
           await flushPlayerCloudChanges()
         }
 
-        const savedDigimon = pendingDigimonRef.current
+        const savedDigimon = (pendingDigimonRef.current ||
+          captureResult.digimon) as CapturedDigimon | null
         if (!savedDigimon) throw new Error('Captured Digimon data is missing.')
-        finishCapture(savedDigimon)
+        updateCapturedDigimonCity(savedDigimon)
       } catch (error) {
         console.error('Could not save the captured Digimon.', error)
-        setCaptureSaveError(true)
+        setCaptureSaveError(
+          error instanceof Error
+            ? error.message
+            : 'Não foi possível salvar a captura.'
+        )
       } finally {
         setIsSavingCapture(false)
       }
@@ -156,6 +169,7 @@ export function useGameCaptureSuccess({
       addDigimon,
       finishCapture,
       flushPlayerCloudChanges,
+      updateCapturedDigimonCity,
       isSavingCapture,
       lastCapturedDigimon,
       removeEncounter
@@ -166,20 +180,24 @@ export function useGameCaptureSuccess({
     if (!pendingDigimonRef.current || isSavingCapture) return
 
     setIsSavingCapture(true)
-    setCaptureSaveError(false)
+    setCaptureSaveError(null)
 
     try {
       await flushPlayerCloudChanges()
       const savedDigimon = pendingDigimonRef.current
       if (!savedDigimon) throw new Error('Captured Digimon data is missing.')
-      finishCapture(savedDigimon)
+      updateCapturedDigimonCity(savedDigimon)
     } catch (error) {
       console.error('Could not retry the captured Digimon save.', error)
-      setCaptureSaveError(true)
+      setCaptureSaveError(
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível salvar a captura.'
+      )
     } finally {
       setIsSavingCapture(false)
     }
-  }, [finishCapture, flushPlayerCloudChanges, isSavingCapture])
+  }, [flushPlayerCloudChanges, isSavingCapture, updateCapturedDigimonCity])
 
   const clearLastCapture = useCallback(() => {
     setLastCapturedDigimon(null)

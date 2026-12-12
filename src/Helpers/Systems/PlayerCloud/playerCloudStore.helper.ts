@@ -157,8 +157,23 @@ async function flushPlayerCloudState(): Promise<void> {
         })
 
         if (!response.ok) {
+          const responseBody = await response.text()
+          let detail = responseBody
+
+          try {
+            const parsedBody = JSON.parse(responseBody)
+            detail = Array.isArray(parsedBody.message)
+              ? parsedBody.message.join('; ')
+              : parsedBody.message || parsedBody.error || responseBody
+          } catch {
+            // Keep the original response text when the server did not return JSON.
+          }
+
           throw new Error(
-            'Player state update failed (HTTP ' + response.status + ').'
+            'Player state update failed (HTTP ' +
+              response.status +
+              ')' +
+              (detail ? ': ' + detail : '.')
           )
         }
       } catch (error) {

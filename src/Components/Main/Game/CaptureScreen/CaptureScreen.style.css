@@ -14,54 +14,6 @@
     both;
 }
 
-.capture-screen-save-state,
-.capture-screen-save-error {
-  position: absolute;
-  z-index: 2;
-  inset: 50% 32px auto;
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  transform: translateY(-50%);
-  text-align: center;
-}
-
-.capture-screen-save-state {
-  color: var(--palette-cyan);
-  font-weight: 800;
-  letter-spacing: 0.12em;
-}
-
-.capture-screen-spinner {
-  width: 42px;
-  height: 42px;
-  border: 4px solid color-mix(in srgb, var(--palette-cyan) 25%, transparent);
-  border-top-color: var(--palette-cyan);
-  border-radius: 50%;
-  animation: capture-screen-spin 0.8s linear infinite;
-}
-
-.capture-screen-save-error p {
-  margin: 0;
-  color: var(--palette-white);
-  font-weight: 700;
-}
-
-.capture-screen-retry-button {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border-radius: 50%;
-}
-
-@keyframes capture-screen-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @keyframes capture-screen-enter {
   from {
     opacity: 0;

@@ -52,3 +52,47 @@
     transform: translateY(0) scale(1);
   }
 }
+
+.capture-success-screen-save-state,
+.capture-success-screen-save-error {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.capture-success-screen-save-state {
+  color: var(--palette-cyan);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.capture-success-screen-spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid color-mix(in srgb, var(--palette-cyan) 25%, transparent);
+  border-top-color: var(--palette-cyan);
+  border-radius: 50%;
+  animation: capture-success-screen-spin 0.8s linear infinite;
+}
+
+.capture-success-screen-save-error p {
+  margin: 0;
+  color: var(--palette-white);
+  font-weight: 700;
+}
+
+.capture-success-screen-retry-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+@keyframes capture-success-screen-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -18,7 +18,7 @@ export function usePointOfInterestScreen({
   const [now, setNow] = useState(() => Date.now())
   const [imageFailed, setImageFailed] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
-  const [saveError, setSaveError] = useState(false)
+  const [saveError, setSaveError] = useState<string | null>(null)
   const [localCooldownUntil, setLocalCooldownUntil] = useState(0)
   const pendingCooldownUntilRef = useRef(0)
   const cooldownUntil = Math.max(point.cooldownUntil ?? 0, localCooldownUntil)
@@ -41,7 +41,7 @@ export function usePointOfInterestScreen({
     if (isSaving) return
 
     setIsSaving(true)
-    setSaveError(false)
+    setSaveError(null)
     pendingCooldownUntilRef.current = Date.now() + POINT_OF_INTEREST_COOLDOWN_MS
 
     try {
@@ -53,7 +53,11 @@ export function usePointOfInterestScreen({
       setNow(Date.now())
     } catch (error) {
       console.error('Could not save Access Point reward.', error)
-      setSaveError(true)
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível salvar a recompensa.'
+      )
     } finally {
       setIsSaving(false)
     }
@@ -63,7 +67,7 @@ export function usePointOfInterestScreen({
     if (isSaving) return
 
     setIsSaving(true)
-    setSaveError(false)
+    setSaveError(null)
 
     try {
       await flushPlayerCloudChanges()
@@ -71,7 +75,11 @@ export function usePointOfInterestScreen({
       setNow(Date.now())
     } catch (error) {
       console.error('Could not retry Access Point reward save.', error)
-      setSaveError(true)
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível salvar a recompensa.'
+      )
     } finally {
       setIsSaving(false)
     }
