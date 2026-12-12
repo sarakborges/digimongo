@@ -1,5 +1,4 @@
 import type { PlayerProfile } from '../../../Types'
-import { updatePlayerCloudSection } from '../PlayerCloud/playerCloudStore.helper'
 import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
 import { normalizePlayerCountRecord } from './normalizePlayerCountRecord.helper'
 
@@ -71,7 +70,7 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     )
   )
 
-  const savedProfile: PlayerProfile = {
+  return {
     ...profile,
     name: normalizedName,
     speciesCodes: normalizedSpeciesCodes,
@@ -79,10 +78,4 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     seenPages: [...new Set(profile.seenPages)],
     pointOfInterestCooldowns: normalizedPointOfInterestCooldowns
   }
-
-  void updatePlayerCloudSection('profile', savedProfile).catch((error) => {
-    console.error('Could not synchronize player profile.', error)
-  })
-
-  return savedProfile
 }

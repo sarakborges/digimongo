@@ -16,7 +16,9 @@ type UseDigimonCollectionScreenProps = {
   speciesById: Record<string, DigimonSpecies>
   sortPreferences?: DigimonCollectionSort
   onVisibleDigimonIdsChange: (ids: string[]) => void
-  onSortPreferencesChange: (preferences: DigimonCollectionSort) => void
+  onSortPreferencesChange: (
+    preferences: DigimonCollectionSort
+  ) => void | Promise<void>
 }
 
 const getSortLabel = (method: DigimonCollectionSortMethod) => {
@@ -149,19 +151,23 @@ export function useDigimonCollectionScreen({
   }, [onVisibleDigimonIdsChange, visibleDigimons])
 
   const handleSortMethodChange = useCallback(
-    (method: DigimonCollectionSortMethod) => {
-      if (method === sortMethod) {
-        const nextDirection =
-          sortDirection === 'ascending' ? 'descending' : 'ascending'
-        setSortDirection(nextDirection)
-        onSortPreferencesChange({ method, direction: nextDirection })
-        return
-      }
+    async (method: DigimonCollectionSortMethod) => {
+      const nextDirection =
+        method === sortMethod
+          ? sortDirection === 'ascending'
+            ? 'descending'
+            : 'ascending'
+          : method === 'name'
+            ? 'ascending'
+            : 'descending'
 
-      const nextDirection = method === 'name' ? 'ascending' : 'descending'
-      setSortMethod(method)
-      setSortDirection(nextDirection)
-      onSortPreferencesChange({ method, direction: nextDirection })
+      try {
+        await onSortPreferencesChange({ method, direction: nextDirection })
+        setSortMethod(method)
+        setSortDirection(nextDirection)
+      } catch (error) {
+        console.error('Could not save Digimon collection sort preferences.', error)
+      }
     },
     [onSortPreferencesChange, sortDirection, sortMethod]
   )

@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
 
 import type { DigimonCollectionSort, PlayerProfile } from '../../../Types'
-import { readPlayerProfile } from './readPlayerProfile.helper'
-import { writePlayerProfile } from './writePlayerProfile.helper'
+import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
-import {
-  flushPlayerCloudChanges,
-  subscribePlayerCloudState
-} from '../PlayerCloud/playerCloudStore.helper'
+import { readPlayerProfile } from './readPlayerProfile.helper'
+import { persistPlayerProfile } from './persistPlayerProfile.helper'
+import { writePlayerProfile } from './writePlayerProfile.helper'
 
 export function usePlayerProfile() {
   const [profile, setProfile] = useState<PlayerProfile | null>(
@@ -31,7 +29,7 @@ export function usePlayerProfile() {
       seenPages: []
     })
 
-    await flushPlayerCloudChanges()
+    await persistPlayerProfile(savedProfile)
     setProfile(savedProfile)
   }
 
@@ -44,7 +42,7 @@ export function usePlayerProfile() {
         ...profile,
         name: normalizedName
       })
-      await flushPlayerCloudChanges()
+      await persistPlayerProfile(savedProfile)
       setProfile(savedProfile)
       return true
     } catch {
@@ -52,9 +50,9 @@ export function usePlayerProfile() {
     }
   }
 
-  function saveDigimonCollectionSort(
+  async function saveDigimonCollectionSort(
     digimonCollectionSort: DigimonCollectionSort
-  ) {
+  ): Promise<void> {
     if (!profile) return
 
     const savedProfile = writePlayerProfile({
@@ -62,16 +60,19 @@ export function usePlayerProfile() {
       digimonCollectionSort
     })
 
+    await persistPlayerProfile(savedProfile)
     setProfile(savedProfile)
   }
 
-  function markPageSeen(pageId: string): boolean {
+  async function markPageSeen(pageId: string): Promise<boolean> {
     if (!profile || !pageId.trim()) return false
+
     try {
       const savedProfile = writePlayerProfile({
         ...profile,
         seenPages: [...profile.seenPages, pageId]
       })
+      await persistPlayerProfile(savedProfile)
       setProfile(savedProfile)
       return true
     } catch {
