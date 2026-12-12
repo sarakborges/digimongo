@@ -12,7 +12,7 @@ type UseGameWorldInteractionsProps = {
   collectPointOfInterestReward: (
     pointId: string,
     cooldownDurationMs: number
-  ) => number | null
+  ) => Promise<number | null>
   onTransition: () => void
 }
 
@@ -73,25 +73,22 @@ export function useGameWorldInteractions({
     setSelectedEncounter(null)
   }, [])
 
-  const handleCollectPointOfInterestReward = useCallback(() => {
-    if (!selectedPointOfInterest) {
-      return
-    }
+  const handleCollectPointOfInterestReward = useCallback(async () => {
+    if (!selectedPointOfInterest) return null
 
-    const cooldownUntil = collectPointOfInterestReward(
-      selectedPointOfInterest.id,
+    const pointId = selectedPointOfInterest.id
+    const cooldownUntil = await collectPointOfInterestReward(
+      pointId,
       cooldownDurationMs
     )
 
-    if (!cooldownUntil) {
-      return
+    if (cooldownUntil) {
+      setSelectedPointOfInterest((current) =>
+        current?.id === pointId ? { ...current, cooldownUntil } : current
+      )
     }
 
-    setSelectedPointOfInterest((current) =>
-      current?.id === selectedPointOfInterest.id
-        ? { ...current, cooldownUntil }
-        : current
-    )
+    return cooldownUntil
   }, [
     collectPointOfInterestReward,
     cooldownDurationMs,
