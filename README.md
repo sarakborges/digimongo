@@ -24,6 +24,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 - [Encontro e captura de Digimons](docs/gameplay/digimon-capture.md) — minigame, movimentação, tempo limite, parâmetros por espécie e aquisição para a coleção.
 - [Progressão do jogador e dos Digimons](docs/gameplay/digimon-progression.md) — XP, níveis individuais, atributos, IVs, cálculo de CP/HP, Codes, Power Up e Hyper Training futuro.
 - [Menu, coleção e detalhes dos Digimons](docs/gameplay/digimon-collection.md) — navegação principal, grade de capturados, pesquisa, atributos da espécie e IVs na tela de detalhes.
+- [Access Points](docs/gameplay/access-points.md) — presença, consulta, alcance, cooldown, recompensas e idempotência.
 - [Catálogo de Digimons In-Training](docs/gameplay/digimon-catalog.md) — nomes japoneses, Fields, descrições de referência e balanceamento do catálogo.
 
 ## Documentação de arquitetura
@@ -35,7 +36,7 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 ## Pesquisa de referência
 
 - [Sistema de mapa e spawns do Pokémon GO](docs/research/pokemon-go-spawn-system.md) — pesquisa técnica sobre distribuição, biomas, pools, eventos, alcance e nests.
-- [Posicionamento de ginásios no Pokémon GO](docs/research/pokemon-go-dungeon-placement.md) — referência S2 e regra adotada para gerar o dataset local de ginásios.
+- [Posicionamento de ginásios no Pokémon GO](docs/research/dungeon-placement.md) — referência S2 e regra adotada para gerar o dataset local de dungeons.
 - [Níveis dos Pokémon e cálculo de CP no Pokémon GO](docs/research/pokemon-go-levels-and-cp.md) — progressão do Treinador, nível individual, CPM, fórmula de CP, IVs e possíveis referências para a progressão de Digimons.
 
 ## Dados locais
@@ -79,7 +80,7 @@ configuração da API.
 - Encontros naturais resolvidos no backend e consultados por região; os pontos e instâncias do mundo ficam no PostgreSQL.
 - Gerador geográfico e importador para PostgreSQL no backend: `npm run db:generate:spawns` e `npm run db:import:spawns`.
 - Encontros de Digimon renderizados como símbolos do MapLibre usando os assets originais de `public/digimons/`.
-- Minigame de captura por cliques/toques sobre a hitbox, com quantidade de acertos e limite de tempo individual configuráveis por espécie.
+- Minigame de captura por cliques/toques sobre a hitbox, com quantidade de acertos, chance de fuga e padrão de movimento configuráveis por espécie, sem cronômetro.
 - Configuração do minigame por espécie, incluindo movimento estacionário, linear ou irregular.
 - Perfil, coleção, Digitamas e estado individual dos encontros persistidos no PostgreSQL; o navegador mantém os access/refresh tokens da conta autenticada.
 - Interface adaptada para celular e desktop.
