@@ -1,5 +1,5 @@
 export type { CaptureRewards } from './CaptureRewards.type'
-export type { DailyActivityStreak } from './DailyActivityStreak.type'
+export type { DailyActivityStreak, PlayerDailyStreaks } from './DailyActivityStreak.type'
 export type { DigimonAttribute } from './DigimonAttribute.type'
 export type {
   DigimonAttack,
