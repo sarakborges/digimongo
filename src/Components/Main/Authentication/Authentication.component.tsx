@@ -12,11 +12,15 @@ import { getTexts } from '../../../Helpers/Language'
 import './Authentication.style.css'
 
 type AuthenticationProps = {
+  initialMode?: AuthenticationMode
   onAuthenticated: (session: AuthSession) => void
 }
 
-export function Authentication({ onAuthenticated }: AuthenticationProps) {
-  const [mode, setMode] = useState<AuthenticationMode>('login')
+export function Authentication({
+  initialMode = 'login',
+  onAuthenticated
+}: AuthenticationProps) {
+  const [mode, setMode] = useState<AuthenticationMode>(initialMode)
   const [message, setMessage] = useState('')
   const [isLoading, setIsLoading] = useState(false)
 

@@ -7,12 +7,12 @@
 
 Na primeira abertura, a aplicação apresenta a introdução antes de solicitar login ou cadastro. O estado é controlado pela chave local `digimongo_first_interaction_completed`.
 
-1. Exibir **WELCOME TO DIGIMON GO!** e a ação **CREATE NEW ACCOUNT**.
-2. A ação abre a tela de diálogo com **DIALOG IN PROGRESS** e **CONTINUE**.
-3. **CONTINUE** conclui a primeira interação e abre a tela de autenticação.
+1. Exibir **WELCOME TO DIGIMON GO!** com as ações **SIGN IN** e **CREATE NEW ACCOUNT**.
+2. A escolha define o modo inicial de autenticação e abre o diálogo com **DIALOG STILL IN DEVELOPMENT** e **CONTINUE**.
+3. **CONTINUE** conclui a primeira interação e abre a tela de autenticação no modo escolhido.
 4. Essa etapa não cria conta nem perfil de jogador.
 
-Nas próximas aberturas, a introdução não é reapresentada depois que a chave local tiver sido marcada como concluída.
+Nas próximas aberturas, a introdução não é reapresentada depois que a chave local tiver sido marcada como concluída. Quando a autenticação é aberta diretamente em uma sessão posterior, o modo inicial é **SIGN IN**.
 
 ## 2. Cadastro e login
 
@@ -86,14 +86,14 @@ A tela **TAKING YOU TO THE DIGITAL WORLD** é apresentada depois que a sessão a
 
 ## 6. Estados e transições
 
-| Estado              | Condição de entrada                        | Próxima ação                                      |
-| ------------------- | ------------------------------------------ | ------------------------------------------------- |
-| `FIRST_INTERACTION` | Primeira abertura sem introdução concluída | Welcome → Dialog → Authentication                 |
-| `AUTHENTICATION`    | Usuário sem sessão válida                  | Login ou cadastro                                 |
-| `SESSION_RESTORE`   | Tokens encontrados                         | Validar access token ou renovar com refresh token |
-| `PROFILE_NAME`      | Sessão válida, perfil sem nome             | Solicitar nome e aguardar confirmação da API      |
-| `PREPARING_WORLD`   | Sessão e perfil válidos                    | Carregar localização e Access Points              |
-| `GAME`              | Mundo inicializado                         | Entrar no mapa                                    |
+| Estado              | Condição de entrada                         | Próxima ação                                      |
+| ------------------- | ------------------------------------------- | ------------------------------------------------- |
+| `FIRST_INTERACTION` | Primeira abertura sem introdução concluída | Welcome → Dialog → Authentication no modo escolhido |
+| `AUTHENTICATION`    | Usuário sem sessão válida                   | Login ou cadastro                                 |
+| `SESSION_RESTORE`   | Tokens encontrados                          | Validar access token ou renovar com refresh token |
+| `PROFILE_NAME`      | Sessão válida, perfil sem nome               | Solicitar nome e aguardar confirmação da API      |
+| `PREPARING_WORLD`   | Sessão e perfil válidos                      | Carregar localização e Access Points              |
+| `GAME`              | Mundo inicializado                           | Entrar no mapa                                    |
 
 A falha ao salvar o nome mantém o jogador em `PROFILE_NAME`. A falha de autenticação ou restauração mantém o jogador fora do jogo.
 
@@ -111,7 +111,7 @@ Cada página mantém seu próprio estado de visita. O `PATCH /api/players/state`
 ## 8. Critérios de aceite
 
 - [ ] A primeira interação aparece antes da autenticação e é exibida apenas uma vez por instalação.
-- [ ] Depois da introdução, o jogador pode cadastrar-se ou entrar com e-mail e senha.
+- [ ] A tela Welcome permite escolher Sign in ou Create account e preserva a escolha até abrir a autenticação.
 - [ ] A sessão é armazenada com access token e refresh token.
 - [ ] Uma sessão válida é restaurada sem reapresentar a introdução ou o login.
 - [ ] Quando o access token não é aceito, o frontend tenta renová-lo usando o refresh token.

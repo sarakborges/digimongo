@@ -48,8 +48,15 @@
     0 0 28px color-mix(in srgb, var(--palette-cyan) 30%, transparent);
 }
 
-.welcome-screen-create-account {
+.welcome-screen-actions {
+  display: grid;
+  gap: 12px;
   width: 280px;
+}
+
+.welcome-screen-sign-in,
+.welcome-screen-create-account {
+  width: 100%;
   min-height: 52px;
   border-radius: 8px;
   letter-spacing: 0.055em;

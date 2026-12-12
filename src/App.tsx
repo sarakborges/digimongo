@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 
-import type { AuthSession } from './Helpers/Authentication/authenticate.helper'
+import type {
+  AuthSession,
+  AuthenticationMode
+} from './Helpers/Authentication/authenticate.helper'
 import {
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
   PLAYER_CLOUD_TOKEN_STORAGE_KEY,
@@ -19,16 +22,22 @@ const FIRST_INTERACTION_STORAGE_KEY = 'digimongo_first_interaction_completed'
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isCheckingSession, setIsCheckingSession] = useState(true)
+  const [initialAuthenticationMode, setInitialAuthenticationMode] =
+    useState<AuthenticationMode>('login')
   const [hasCompletedFirstInteraction, setHasCompletedFirstInteraction] =
     useState(
       () =>
         window.localStorage.getItem(FIRST_INTERACTION_STORAGE_KEY) === 'true'
     )
 
-  const completeFirstInteraction = useCallback(() => {
-    window.localStorage.setItem(FIRST_INTERACTION_STORAGE_KEY, 'true')
-    setHasCompletedFirstInteraction(true)
-  }, [])
+  const completeFirstInteraction = useCallback(
+    (mode: AuthenticationMode) => {
+      window.localStorage.setItem(FIRST_INTERACTION_STORAGE_KEY, 'true')
+      setInitialAuthenticationMode(mode)
+      setHasCompletedFirstInteraction(true)
+    },
+    []
+  )
 
   const storeSession = useCallback((session: AuthSession) => {
     clearLegacyPlayerStorage()
@@ -138,7 +147,10 @@ export default function App() {
     <GameViewport>
       {!isAuthenticated ? (
         hasCompletedFirstInteraction ? (
-          <Authentication onAuthenticated={storeSession} />
+          <Authentication
+            initialMode={initialAuthenticationMode}
+            onAuthenticated={storeSession}
+          />
         ) : (
           <PreAuthenticationOnboarding onComplete={completeFirstInteraction} />
         )
