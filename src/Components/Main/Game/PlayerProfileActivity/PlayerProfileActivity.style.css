@@ -64,3 +64,49 @@
   font-weight: 750;
   font-variant-numeric: tabular-nums;
 }
+
+.player-profile-activity-resources,
+.player-profile-activity-streaks {
+  display: grid;
+  gap: 0;
+  margin: -12px 0 0;
+}
+
+.player-profile-activity-resources {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.player-profile-activity-resources > div,
+.player-profile-activity-streaks > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--palette-white) 10%, transparent);
+}
+
+.player-profile-activity-resources dt,
+.player-profile-activity-streaks dt {
+  color: color-mix(in srgb, var(--palette-white) 72%, transparent);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+}
+
+.player-profile-activity-resources dd,
+.player-profile-activity-streaks dd {
+  margin: 0;
+  color: var(--palette-cyan);
+  font-size: 15px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.player-profile-activity-streaks > div {
+  min-height: 42px;
+}
