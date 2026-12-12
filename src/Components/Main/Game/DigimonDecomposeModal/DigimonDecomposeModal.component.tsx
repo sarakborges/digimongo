@@ -63,18 +63,18 @@ export function DigimonDecomposeModal({
           </Button>
           {!hasError && (
             <Button
-            type="button"
-            className="game-control-button"
-            aria-label={getTexts('GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL', {
-              '{{NAME}}': displayName
-            })}
-            title={getTexts('GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL', {
-              '{{NAME}}': displayName
-            })}
-            onClick={onConfirm}
-            disabled={isSaving}
-          >
-            <FaCheck aria-hidden="true" />
+              type="button"
+              className="game-control-button"
+              aria-label={getTexts('GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL', {
+                '{{NAME}}': displayName
+              })}
+              title={getTexts('GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL', {
+                '{{NAME}}': displayName
+              })}
+              onClick={onConfirm}
+              disabled={isSaving}
+            >
+              <FaCheck aria-hidden="true" />
             </Button>
           )}
         </div>
