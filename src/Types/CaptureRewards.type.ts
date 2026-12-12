@@ -4,5 +4,7 @@ export type CaptureRewards = {
   codeFragments: number
   patternDiscovered: boolean
   experience: number
+  firstSpeciesBonus: number
+  dailyBonus: number
   noErrorsBonus: number
 }
