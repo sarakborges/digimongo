@@ -1,4 +1,5 @@
-import { type FC, useState } from 'react'
+import { useState } from 'react'
+import type { FC } from 'react'
 
 import { DigimonArtwork } from '../DigimonArtwork'
 import { GameScreenBackButton } from '../GameScreenBackButton'
@@ -10,9 +11,7 @@ import {
   FaRightFromBracket
 } from 'react-icons/fa6'
 
-import {
-  DIGIMON_FALLBACK_ARTWORK
-} from '../../../../Constants/Digimon.constants'
+import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
 
 import { getTexts } from '../../../../Helpers/Language'
 
