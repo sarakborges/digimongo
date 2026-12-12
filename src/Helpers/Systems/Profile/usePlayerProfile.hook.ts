@@ -17,7 +17,10 @@ import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileSt
 import { getUpdatedCaptureStatistics } from './getUpdatedCaptureStatistics.helper'
 import { getDailyActivityProgress } from './getDailyActivityProgress.helper'
 import { shouldDropPattern } from '../Patterns/shouldDropPattern.helper'
-import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
+import {
+  runPlayerCloudBatch,
+  subscribePlayerCloudState
+} from '../PlayerCloud/playerCloudStore.helper'
 
 const FIRST_SPECIES_CAPTURE_BONUS_XP = 500
 
@@ -193,10 +196,10 @@ export function usePlayerProfile() {
     }
   }
 
-  function collectPointOfInterestReward(
+  async function collectPointOfInterestReward(
     pointId: string,
     cooldownDurationMs: number
-  ): number | null {
+  ): Promise<number | null> {
     const normalizedPointId = pointId.trim()
 
     if (
@@ -221,7 +224,7 @@ export function usePlayerProfile() {
       profile.dailyStreaks?.accessPoints
     )
 
-    try {
+    await runPlayerCloudBatch(() => {
       const savedProfile = writePlayerProfile({
         ...profile,
         experience:
@@ -244,10 +247,9 @@ export function usePlayerProfile() {
       })
 
       setProfile(savedProfile)
-      return cooldownUntil
-    } catch {
-      return null
-    }
+    })
+
+    return cooldownUntil
   }
 
   function addSpeciesCode(speciesId: string, quantity = 1): boolean {
