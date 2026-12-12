@@ -20,6 +20,11 @@ export function DigimonTrainingPanelAction({
 }: DigimonTrainingPanelActionProps) {
   const operation = useAsyncOperation()
 
+  const handleTrain = () => operation.run(onTrain)
+  const handleRetry = async () => {
+    await operation.retry()
+  }
+
   if (operation.isRunning || operation.hasError) {
     return (
       <AsyncOperationFeedback
@@ -31,9 +36,7 @@ export function DigimonTrainingPanelAction({
             : null
         }
         retryLabel={getTexts('GAME_DETAILS_ACTION_RETRY')}
-        onRetry={async () => {
-          await operation.retry()
-        }}
+        onRetry={handleRetry}
       />
     )
   }
@@ -43,7 +46,7 @@ export function DigimonTrainingPanelAction({
       type="button"
       className="digimon-training-panel-button"
       disabled={!canTrain}
-      onClick={() => operation.run(onTrain)}
+      onClick={handleTrain}
       aria-label={buttonLabel}
     >
       {canTrain && <FaArrowUp aria-hidden="true" />}
