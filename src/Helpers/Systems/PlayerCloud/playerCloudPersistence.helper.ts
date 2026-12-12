@@ -18,12 +18,22 @@ export function createPlayerCloudPersistence({
   let savePromise: Promise<void> | null = null
   let retryTimeout: number | null = null
   let batchDepth = 0
+  let sessionVersion = 0
 
-  function scheduleRetry() {
-    if (retryTimeout !== null || typeof window === 'undefined') return
+  function scheduleRetry(version: number) {
+    if (
+      retryTimeout !== null ||
+      typeof window === 'undefined' ||
+      version !== sessionVersion
+    ) {
+      return
+    }
 
     retryTimeout = window.setTimeout(() => {
       retryTimeout = null
+
+      if (version !== sessionVersion) return
+
       void flush().catch((error) => {
         console.error('Could not retry player state synchronization.', error)
       })
@@ -31,10 +41,15 @@ export function createPlayerCloudPersistence({
   }
 
   async function flush(): Promise<void> {
+    const version = sessionVersion
+
     if (!isReady() || Object.keys(pendingPatch).length === 0) return
 
     if (savePromise) {
       await savePromise
+
+      if (version !== sessionVersion) return
+
       if (Object.keys(pendingPatch).length > 0 && retryTimeout === null) {
         await flush()
       }
@@ -46,30 +61,39 @@ export function createPlayerCloudPersistence({
       retryTimeout = null
     }
 
-    savePromise = (async () => {
-      while (Object.keys(pendingPatch).length > 0) {
+    const currentSavePromise = (async () => {
+      while (
+        version === sessionVersion &&
+        Object.keys(pendingPatch).length > 0
+      ) {
         const patch = pendingPatch
         pendingPatch = {}
 
         try {
           await persistPatch(patch)
         } catch (error) {
-          pendingPatch = {
-            profile: {
-              ...(patch.profile ?? {}),
-              ...(pendingPatch.profile ?? {})
+          if (version === sessionVersion) {
+            pendingPatch = {
+              profile: {
+                ...(patch.profile ?? {}),
+                ...(pendingPatch.profile ?? {})
+              }
             }
+            scheduleRetry(version)
           }
-          scheduleRetry()
           throw error
         }
       }
     })()
 
+    savePromise = currentSavePromise
+
     try {
-      await savePromise
+      await currentSavePromise
     } finally {
-      savePromise = null
+      if (savePromise === currentSavePromise) {
+        savePromise = null
+      }
     }
   }
 
@@ -83,7 +107,8 @@ export function createPlayerCloudPersistence({
   }
 
   async function waitForCurrentSave(): Promise<void> {
-    if (savePromise) await savePromise
+    const currentSave = savePromise
+    if (currentSave) await currentSave
   }
 
   function hasPendingChanges() {
@@ -97,19 +122,25 @@ export function createPlayerCloudPersistence({
   async function runBatch<Result>(
     operation: () => Result | Promise<Result>
   ): Promise<Result> {
+    const version = sessionVersion
     batchDepth += 1
 
     try {
       return await operation()
     } finally {
-      batchDepth -= 1
-      if (batchDepth === 0) {
-        await flush()
+      if (version === sessionVersion) {
+        batchDepth -= 1
+
+        if (batchDepth === 0) {
+          await flush()
+        }
       }
     }
   }
 
   function reset() {
+    sessionVersion += 1
+
     if (retryTimeout !== null && typeof window !== 'undefined') {
       window.clearTimeout(retryTimeout)
     }

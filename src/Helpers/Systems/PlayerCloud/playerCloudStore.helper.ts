@@ -51,6 +51,7 @@ const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
 let playerCloudState = EMPTY_PLAYER_CLOUD_STATE
 let isPlayerCloudReady = false
 let initializationPromise: Promise<void> | null = null
+let playerCloudSessionVersion = 0
 
 const listeners = new Set<() => void>()
 
@@ -125,6 +126,7 @@ export function resetPlayerCloudSession() {
     window.removeEventListener('online', handlePlayerCloudOnline)
   }
 
+  playerCloudSessionVersion += 1
   playerCloudPersistence.reset()
   playerCloudState = EMPTY_PLAYER_CLOUD_STATE
   isPlayerCloudReady = false
@@ -159,7 +161,8 @@ export async function initializePlayerCloudSession(): Promise<void> {
   if (isPlayerCloudReady) return
   if (initializationPromise) return initializationPromise
 
-  initializationPromise = (async () => {
+  const sessionVersion = playerCloudSessionVersion
+  const initialization = (async () => {
     if (typeof window === 'undefined') {
       throw new Error('A browser is required to initialize the player session.')
     }
@@ -177,6 +180,8 @@ export async function initializePlayerCloudSession(): Promise<void> {
       path: '/api/players/state'
     })
 
+    if (sessionVersion !== playerCloudSessionVersion) return
+
     playerCloudState = normalizePlayerCloudState(state)
     isPlayerCloudReady = true
 
@@ -188,11 +193,17 @@ export async function initializePlayerCloudSession(): Promise<void> {
 
     notifyPlayerCloudListeners()
     window.addEventListener('online', handlePlayerCloudOnline)
-  })().finally(() => {
-    initializationPromise = null
-  })
+  })()
 
-  return initializationPromise
+  initializationPromise = initialization
+
+  try {
+    await initialization
+  } finally {
+    if (initializationPromise === initialization) {
+      initializationPromise = null
+    }
+  }
 }
 
 export async function performPlayerCloudAction(
@@ -204,7 +215,13 @@ export async function performPlayerCloudAction(
     throw new Error('The cloud player session is not ready.')
   }
 
+  const sessionVersion = playerCloudSessionVersion
+
   await playerCloudPersistence.waitForCurrentSave()
+
+  if (sessionVersion !== playerCloudSessionVersion || !isPlayerCloudReady) {
+    throw new Error('The player session changed while the action was running.')
+  }
 
   if (playerCloudPersistence.hasPendingChanges()) {
     throw new Error(getTexts('GAME_PLAYER_SYNC_PENDING_ERROR'))
@@ -225,6 +242,10 @@ export async function performPlayerCloudAction(
     body,
     idempotencyKey
   })
+
+  if (sessionVersion !== playerCloudSessionVersion || !isPlayerCloudReady) {
+    throw new Error('The player session changed while the action was running.')
+  }
 
   if (!isPlayerCloudActionResponse(result)) {
     throw new Error('O servidor retornou um estado de jogador inválido.')
