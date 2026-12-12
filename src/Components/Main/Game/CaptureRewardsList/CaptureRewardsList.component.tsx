@@ -16,6 +16,7 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
   rewards,
   species
 }) => {
+  const numberFormatter = new Intl.NumberFormat(getTextLocale())
   const categories = getCaptureRewardCategories(
     rewards,
     species,
