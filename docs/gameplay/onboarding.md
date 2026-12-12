@@ -86,14 +86,14 @@ A tela **TAKING YOU TO THE DIGITAL WORLD** é apresentada depois que a sessão a
 
 ## 6. Estados e transições
 
-| Estado | Condição de entrada | Próxima ação |
-| --- | --- | --- |
-| `FIRST_INTERACTION` | Primeira abertura sem introdução concluída | Welcome → Dialog → Authentication |
-| `AUTHENTICATION` | Usuário sem sessão válida | Login ou cadastro |
-| `SESSION_RESTORE` | Tokens encontrados | Validar access token ou renovar com refresh token |
-| `PROFILE_NAME` | Sessão válida, perfil sem nome | Solicitar nome e aguardar confirmação da API |
-| `PREPARING_WORLD` | Sessão e perfil válidos | Carregar localização e Access Points |
-| `GAME` | Mundo inicializado | Entrar no mapa |
+| Estado              | Condição de entrada                        | Próxima ação                                      |
+| ------------------- | ------------------------------------------ | ------------------------------------------------- |
+| `FIRST_INTERACTION` | Primeira abertura sem introdução concluída | Welcome → Dialog → Authentication                 |
+| `AUTHENTICATION`    | Usuário sem sessão válida                  | Login ou cadastro                                 |
+| `SESSION_RESTORE`   | Tokens encontrados                         | Validar access token ou renovar com refresh token |
+| `PROFILE_NAME`      | Sessão válida, perfil sem nome             | Solicitar nome e aguardar confirmação da API      |
+| `PREPARING_WORLD`   | Sessão e perfil válidos                    | Carregar localização e Access Points              |
+| `GAME`              | Mundo inicializado                         | Entrar no mapa                                    |
 
 A falha ao salvar o nome mantém o jogador em `PROFILE_NAME`. A falha de autenticação ou restauração mantém o jogador fora do jogo.
 
