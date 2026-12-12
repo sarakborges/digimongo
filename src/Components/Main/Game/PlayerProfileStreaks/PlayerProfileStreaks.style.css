@@ -1,0 +1,46 @@
+.player-profile-streaks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: -12px;
+}
+
+.player-profile-streak {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--palette-white) 10%, transparent);
+}
+
+.player-profile-streak h3 {
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 94%, transparent);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+}
+
+.player-profile-streak-spheres {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.player-profile-streak-spheres svg {
+  width: 10px;
+  height: 10px;
+}
+
+.player-profile-streak-sphere-active {
+  color: var(--palette-white);
+  filter: drop-shadow(
+    0 0 4px color-mix(in srgb, var(--palette-white) 42%, transparent)
+  );
+}
+
+.player-profile-streak-sphere-inactive {
+  color: color-mix(in srgb, var(--palette-white) 28%, transparent);
+  filter: none;
+}
