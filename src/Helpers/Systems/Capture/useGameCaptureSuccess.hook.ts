@@ -14,8 +14,7 @@ const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   patternDiscovered: false,
   experience: 0,
   firstSpeciesBonus: 0,
-  dailyBonus: 0,
-  noErrorsBonus: 0
+  dailyBonus: 0
 }
 
 type CaptureActionResult = {
@@ -55,7 +54,7 @@ export function useGameCaptureSuccess({
   }, [])
 
   const handleCaptureSuccess = useCallback(
-    async (encounter: DigimonEncounter, _noErrors: boolean) => {
+    async (encounter: DigimonEncounter) => {
       if (isSavingCapture || pendingSpawnIdRef.current) return
 
       pendingSpawnIdRef.current = encounter.id
