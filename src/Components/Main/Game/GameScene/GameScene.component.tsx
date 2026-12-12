@@ -24,6 +24,7 @@ export function GameScene({
     mapContainerRef,
     isMapActive,
     saveProfile,
+    renamePlayerName,
     playerSessionReady,
     playerSessionError
   } = controller
@@ -50,8 +51,20 @@ export function GameScene({
               <h1>{getTexts('GAME_PLAYER_SESSION_ERROR_TITLE')}</h1>
               <p>{getTexts('GAME_PLAYER_SESSION_ERROR_DESCRIPTION')}</p>
             </div>
-          ) : !playerSessionReady ? null : !profile ? (
-            <Onboarding onProfileCreated={saveProfile} />
+          ) : !playerSessionReady ? null : !profile?.name?.trim() ? (
+            <Onboarding
+              onProfileCreated={(name) => {
+                if (profile) {
+                  if (!renamePlayerName(name)) {
+                    throw new Error('Could not save the player name.')
+                  }
+                  return
+                }
+
+                saveProfile(name)
+              }}
+              startAtName
+            />
           ) : (
             <>
               <GameSceneWorldLayers controller={{ ...controller, profile }} />

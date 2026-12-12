@@ -1,16 +1,12 @@
 .capture-rewards-list {
   display: grid;
-  gap: 12px;
+  gap: 8px;
   width: 100%;
   margin-top: 4px;
   text-align: left;
 }
 
-.capture-rewards-list-category {
-  display: grid;
-}
-
-.capture-rewards-list-entries {
+.capture-rewards-list-experience {
   display: grid;
   gap: 3px;
 }
@@ -46,7 +42,11 @@
   display: grid;
   justify-items: center;
   gap: 3px;
-  padding-bottom: 8px;
+  padding: 8px 0;
+  border-top:
+    1px solid color-mix(in srgb, var(--palette-white) 24%, transparent);
+  border-bottom:
+    1px solid color-mix(in srgb, var(--palette-white) 24%, transparent);
   text-align: center;
 }
 
@@ -62,4 +62,37 @@
   font-size: 20px;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
+}
+
+.capture-rewards-list-resources {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.capture-rewards-list-resource {
+  display: grid;
+  flex: 1 1 0;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+  text-align: center;
+}
+
+.capture-rewards-list-resource span {
+  overflow: hidden;
+  max-width: 100%;
+  color: color-mix(in srgb, var(--palette-white) 82%, transparent);
+  font-size: 8px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.capture-rewards-list-resource strong {
+  color: var(--palette-cyan);
+  font-size: 11px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }

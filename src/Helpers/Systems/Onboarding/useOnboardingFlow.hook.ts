@@ -6,13 +6,17 @@ type OnboardingStage = 'welcome' | 'dialog'
 
 type UseOnboardingFlowProps = {
   onProfileCreated: (name: string) => void
+  startAtName?: boolean
 }
 
 export function useOnboardingFlow({
-  onProfileCreated
+  onProfileCreated,
+  startAtName = false
 }: UseOnboardingFlowProps) {
-  const [stage, setStage] = useState<OnboardingStage>('welcome')
-  const [nameModalVisible, setNameModalVisible] = useState(false)
+  const [stage, setStage] = useState<OnboardingStage>(
+    startAtName ? 'dialog' : 'welcome'
+  )
+  const [nameModalVisible, setNameModalVisible] = useState(startAtName)
   const [profileError, setProfileError] = useState('')
   const [screenTransitionKey, setScreenTransitionKey] = useState(0)
   const [pendingProfileName, setPendingProfileName] = useState<string | null>(
