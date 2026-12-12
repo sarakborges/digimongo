@@ -1,9 +1,8 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../../DesignSystem/Button'
-import { FaRotate } from 'react-icons/fa6'
-
 import { getTexts } from '../../../../../Helpers/Language'
+import { AsyncOperationFeedback } from '../../../../Global/AsyncOperationFeedback'
 
 import './PointOfInterestRewardControls.style.css'
 
@@ -29,26 +28,13 @@ export const PointOfInterestRewardControls: FC<
   handleRetry
 }) => (
   <div className="point-of-interest-screen-reward">
-    {isSaving && (
-      <div className="point-of-interest-screen-save-state" role="status">
-        <span className="point-of-interest-screen-spinner" aria-hidden="true" />
-        <span>{getTexts('GAME_POI_SAVING')}</span>
-      </div>
-    )}
-    {saveError && !isSaving && (
-      <div className="point-of-interest-screen-save-error" role="alert">
-        <p>{saveError}</p>
-        <Button
-          type="button"
-          className="point-of-interest-screen-retry-button"
-          aria-label={getTexts('GAME_POI_RETRY')}
-          title={getTexts('GAME_POI_RETRY')}
-          onClick={handleRetry}
-        >
-          <FaRotate aria-hidden="true" />
-        </Button>
-      </div>
-    )}
+    <AsyncOperationFeedback
+      isSaving={isSaving}
+      savingMessage={getTexts('GAME_POI_SAVING')}
+      errorMessage={saveError}
+      retryLabel={getTexts('GAME_POI_RETRY')}
+      onRetry={handleRetry}
+    />
     {!isSaving && !saveError && (
       <Button
         type="button"

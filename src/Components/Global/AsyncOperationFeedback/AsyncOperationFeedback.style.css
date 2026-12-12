@@ -1,0 +1,42 @@
+.async-operation-feedback {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.async-operation-feedback[role='status'] {
+  color: var(--palette-cyan);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.async-operation-feedback-error {
+  margin: 0;
+  color: var(--palette-white);
+  font-weight: 700;
+}
+
+.async-operation-feedback-spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid color-mix(in srgb, var(--palette-cyan) 25%, transparent);
+  border-top-color: var(--palette-cyan);
+  border-radius: 50%;
+  animation: async-operation-feedback-spin 0.8s linear infinite;
+}
+
+.async-operation-feedback-retry {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+@keyframes async-operation-feedback-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
