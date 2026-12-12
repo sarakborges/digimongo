@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import type { PointOfInterest } from '../../../Types'
+import { getTexts } from '../../Language'
 import { formatCooldownRemaining } from './formatCooldownRemaining.helper'
 
 type UsePointOfInterestScreenProps = {
@@ -43,7 +44,7 @@ export function usePointOfInterestScreen({
       const savedCooldown = await onCollectReward()
 
       if (!savedCooldown) {
-        throw new Error('Access Point reward was not saved.')
+        throw new Error(getTexts('GAME_POI_SAVE_ERROR'))
       }
 
       setLocalCooldownUntil(savedCooldown)
@@ -53,7 +54,7 @@ export function usePointOfInterestScreen({
       setSaveError(
         error instanceof Error
           ? error.message
-          : 'Não foi possível salvar a recompensa.'
+          : getTexts('GAME_POI_SAVE_ERROR')
       )
     } finally {
       setIsSaving(false)
@@ -70,7 +71,7 @@ export function usePointOfInterestScreen({
       const savedCooldown = await onCollectReward()
 
       if (!savedCooldown) {
-        throw new Error('Access Point reward was not saved.')
+        throw new Error(getTexts('GAME_POI_SAVE_ERROR'))
       }
 
       setLocalCooldownUntil(savedCooldown)
@@ -80,7 +81,7 @@ export function usePointOfInterestScreen({
       setSaveError(
         error instanceof Error
           ? error.message
-          : 'Não foi possível salvar a recompensa.'
+          : getTexts('GAME_POI_SAVE_ERROR')
       )
     } finally {
       setIsSaving(false)
