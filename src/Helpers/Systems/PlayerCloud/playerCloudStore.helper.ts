@@ -34,7 +34,7 @@ let playerCloudState = EMPTY_PLAYER_CLOUD_STATE
 let isPlayerCloudReady = false
 let initializationPromise: Promise<void> | null = null
 let pendingPatch: Partial<PlayerCloudState> = {}
-let isSaving = false
+let savePromise: Promise<void> | null = null
 let retryTimeout: number | null = null
 
 const listeners = new Set<() => void>()
@@ -112,12 +112,14 @@ function scheduleRetry() {
   }, 30000)
 }
 
-async function flushPlayerCloudState() {
-  if (
-    !isPlayerCloudReady ||
-    isSaving ||
-    Object.keys(pendingPatch).length === 0
-  ) {
+async function flushPlayerCloudState(): Promise<void> {
+  if (!isPlayerCloudReady || Object.keys(pendingPatch).length === 0) return
+
+  if (savePromise) {
+    await savePromise
+    if (Object.keys(pendingPatch).length > 0 && retryTimeout === null) {
+      await flushPlayerCloudState()
+    }
     return
   }
 
@@ -134,36 +136,40 @@ async function flushPlayerCloudState() {
     return
   }
 
-  isSaving = true
+  savePromise = (async () => {
+    while (Object.keys(pendingPatch).length > 0) {
+      const patch = pendingPatch
+      pendingPatch = {}
 
-  while (Object.keys(pendingPatch).length > 0) {
-    const patch = pendingPatch
-    pendingPatch = {}
+      try {
+        const response = await fetch(baseUrl + '/api/players/state', {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer ' + token
+          },
+          body: JSON.stringify(patch)
+        })
 
-    try {
-      const response = await fetch(baseUrl + '/api/players/state', {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: 'Bearer ' + token
-        },
-        body: JSON.stringify(patch)
-      })
-
-      if (!response.ok) {
-        throw new Error(
-          'Player state update failed (HTTP ' + response.status + ').'
-        )
+        if (!response.ok) {
+          throw new Error(
+            'Player state update failed (HTTP ' + response.status + ').'
+          )
+        }
+      } catch (error) {
+        pendingPatch = { ...patch, ...pendingPatch }
+        console.error('Could not synchronize player state.', error)
+        scheduleRetry()
+        break
       }
-    } catch (error) {
-      pendingPatch = { ...patch, ...pendingPatch }
-      console.error('Could not synchronize player state.', error)
-      scheduleRetry()
-      break
     }
-  }
+  })()
 
-  isSaving = false
+  try {
+    await savePromise
+  } finally {
+    savePromise = null
+  }
 }
 
 export async function initializePlayerCloudSession(): Promise<void> {
@@ -210,7 +216,7 @@ export async function initializePlayerCloudSession(): Promise<void> {
   return initializationPromise
 }
 
-export function updatePlayerCloudSection<Section extends PlayerCloudSection>(
+export async function updatePlayerCloudSection<Section extends PlayerCloudSection>(
   section: Section,
   value: PlayerCloudState[Section]
 ) {
@@ -218,10 +224,13 @@ export function updatePlayerCloudSection<Section extends PlayerCloudSection>(
     throw new Error('The cloud player session is not ready.')
   }
 
-  if (playerCloudState[section] === value) return
+  if (playerCloudState[section] === value) {
+    await flushPlayerCloudState()
+    return
+  }
 
   playerCloudState = { ...playerCloudState, [section]: value }
   pendingPatch = { ...pendingPatch, [section]: value }
   notifyPlayerCloudListeners()
-  void flushPlayerCloudState()
+  await flushPlayerCloudState()
 }
