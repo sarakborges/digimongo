@@ -80,7 +80,9 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
     pointOfInterestCooldowns: normalizedPointOfInterestCooldowns
   }
 
-  updatePlayerCloudSection('profile', savedProfile)
+  void updatePlayerCloudSection('profile', savedProfile).catch((error) => {
+    console.error('Could not synchronize player profile.', error)
+  })
 
   return savedProfile
 }
