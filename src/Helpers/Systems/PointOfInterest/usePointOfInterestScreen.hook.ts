@@ -6,7 +6,7 @@ import { formatCooldownRemaining } from './formatCooldownRemaining.helper'
 
 type UsePointOfInterestScreenProps = {
   point: PointOfInterest
-  onCollectReward: (idempotencyKey: string) => Promise<number | null>
+  onCollectReward: (idempotencyKey: string) => Promise<void>
 }
 
 export function usePointOfInterestScreen({
@@ -17,10 +17,9 @@ export function usePointOfInterestScreen({
   const [imageFailed, setImageFailed] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
-  const [localCooldownUntil, setLocalCooldownUntil] = useState(0)
   const pendingIdempotencyKey = useRef<string | null>(null)
   const isSavingRef = useRef(false)
-  const cooldownUntil = Math.max(point.cooldownUntil ?? 0, localCooldownUntil)
+  const cooldownUntil = point.cooldownUntil ?? 0
   const cooldownRemainingMs = Math.max(cooldownUntil - now, 0)
   const isCoolingDown = cooldownRemainingMs > 0
 
@@ -51,13 +50,7 @@ export function usePointOfInterestScreen({
     pendingIdempotencyKey.current = idempotencyKey
 
     try {
-      const savedCooldown = await onCollectReward(idempotencyKey)
-
-      if (!savedCooldown) {
-        throw new Error(getTexts('GAME_POI_SAVE_ERROR'))
-      }
-
-      setLocalCooldownUntil(savedCooldown)
+      await onCollectReward(idempotencyKey)
       setNow(Date.now())
       pendingIdempotencyKey.current = null
     } catch (error) {

@@ -48,6 +48,13 @@ export function GameSceneWorldLayers({
     handleViewCapturedDigimon,
     handleSuccessReturn
   } = controller
+  const pointOfInterest = selectedPointOfInterest
+    ? {
+        ...selectedPointOfInterest,
+        cooldownUntil:
+          profile.pointOfInterestCooldowns?.[selectedPointOfInterest.id]
+      }
+    : null
 
   return (
     <>
@@ -71,7 +78,7 @@ export function GameSceneWorldLayers({
       />
 
       <GamePointLayer
-        pointOfInterest={selectedPointOfInterest}
+        pointOfInterest={pointOfInterest}
         dungeon={selectedDungeon}
         showPoiIntroduction={!profile.seenPages.includes('poi')}
         showDungeonIntroduction={!profile.seenPages.includes('dungeon')}

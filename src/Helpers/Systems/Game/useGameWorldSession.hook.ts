@@ -16,7 +16,7 @@ export function useGameWorldSession({
   onReturnToMap,
   onViewCapturedDigimon
 }: UseGameWorldSessionProps) {
-  const interactions = useGameWorldInteractions({ profile, onTransition })
+  const interactions = useGameWorldInteractions({ onTransition })
   const map = useGameWorld({
     profile,
     onEncounterSelect: interactions.handleEncounterSelect,

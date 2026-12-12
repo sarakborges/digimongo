@@ -1,19 +1,13 @@
 import { useCallback, useState } from 'react'
 
-import type {
-  DigimonEncounter,
-  PlayerProfile,
-  PointOfInterest
-} from '../../../Types'
+import type { DigimonEncounter, PointOfInterest } from '../../../Types'
 import { collectPointOfInterestReward } from './collectPointOfInterestReward.helper'
 
 type UseGameWorldInteractionsProps = {
-  profile: PlayerProfile | null
   onTransition: () => void
 }
 
 export function useGameWorldInteractions({
-  profile,
   onTransition
 }: UseGameWorldInteractionsProps) {
   const [selectedEncounter, setSelectedEncounter] =
@@ -25,16 +19,10 @@ export function useGameWorldInteractions({
 
   const handlePointOfInterestSelect = useCallback(
     (point: PointOfInterest) => {
-      const cooldownUntil =
-        profile?.pointOfInterestCooldowns?.[point.id] ?? undefined
-
-      setSelectedPointOfInterest({
-        ...point,
-        ...(cooldownUntil ? { cooldownUntil } : {})
-      })
+      setSelectedPointOfInterest(point)
       onTransition()
     },
-    [onTransition, profile?.pointOfInterestCooldowns]
+    [onTransition]
   )
 
   const handleClosePointOfInterest = useCallback(() => {
@@ -69,21 +57,12 @@ export function useGameWorldInteractions({
 
   const handleCollectPointOfInterestReward = useCallback(
     async (idempotencyKey: string) => {
-      if (!selectedPointOfInterest) return null
+      if (!selectedPointOfInterest) return
 
-      const pointId = selectedPointOfInterest.id
-      const cooldownUntil = await collectPointOfInterestReward(
-        pointId,
+      await collectPointOfInterestReward(
+        selectedPointOfInterest.id,
         idempotencyKey
       )
-
-      if (cooldownUntil) {
-        setSelectedPointOfInterest((current) =>
-          current?.id === pointId ? { ...current, cooldownUntil } : current
-        )
-      }
-
-      return cooldownUntil
     },
     [selectedPointOfInterest]
   )

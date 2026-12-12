@@ -7,7 +7,7 @@ type CollectPointOfInterestRewardResult = {
 export async function collectPointOfInterestReward(
   pointId: string,
   idempotencyKey: string
-): Promise<number> {
+): Promise<void> {
   const normalizedPointId = pointId.trim()
 
   if (!normalizedPointId) {
@@ -21,9 +21,7 @@ export async function collectPointOfInterestReward(
       idempotencyKey
     )
 
-  if (!Number.isSafeInteger(result.cooldownUntil)) {
+  if (!Number.isSafeInteger(result.cooldownUntil) || result.cooldownUntil <= 0) {
     throw new Error('The server returned an invalid Access Point cooldown.')
   }
-
-  return result.cooldownUntil
 }

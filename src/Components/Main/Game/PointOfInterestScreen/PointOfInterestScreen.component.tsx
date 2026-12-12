@@ -15,7 +15,7 @@ type PointOfInterestScreenProps = {
   point: PointOfInterest
   showIntroduction: boolean
   onDismissIntroduction: () => void
-  onCollectReward: (idempotencyKey: string) => Promise<number | null>
+  onCollectReward: (idempotencyKey: string) => Promise<void>
   onClose: () => void
 }
 
