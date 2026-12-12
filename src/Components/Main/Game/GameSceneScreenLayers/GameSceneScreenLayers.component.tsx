@@ -22,6 +22,7 @@ export function GameSceneScreenLayers({
     screenTransitionKey,
     completeTransition,
     levelUpLevel,
+    activeGameScreen,
     dismissLevelUp
   } = controller
 
