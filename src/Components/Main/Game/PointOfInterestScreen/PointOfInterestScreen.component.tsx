@@ -1,13 +1,16 @@
 import type { FC } from 'react'
 
-import { FaXmark } from 'react-icons/fa6'
-
 import { Button } from '../../../../DesignSystem/Button'
-import { getTexts } from '../../../../Helpers/Language'
-import { usePointOfInterestScreen } from '../../../../Helpers/Systems/PointOfInterest'
-import type { PointOfInterest } from '../../../../Types'
+import type {
+  AccessPointInteractionResult,
+  PointOfInterest
+} from '../../../../Types'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { PointOfInterestRewardControls } from './PointOfInterestRewardControls'
+import { FaXmark } from 'react-icons/fa6'
+
+import { getTexts } from '../../../../Helpers/Language'
+import { usePointOfInterestScreen } from '../../../../Helpers/Systems/PointOfInterest'
 
 import './PointOfInterestScreen.style.css'
 
@@ -15,7 +18,9 @@ type PointOfInterestScreenProps = {
   point: PointOfInterest
   showIntroduction: boolean
   onDismissIntroduction: () => void
-  onCollectReward: (idempotencyKey: string) => Promise<void>
+  onCollectReward: (
+    idempotencyKey: string
+  ) => Promise<AccessPointInteractionResult>
   onClose: () => void
 }
 

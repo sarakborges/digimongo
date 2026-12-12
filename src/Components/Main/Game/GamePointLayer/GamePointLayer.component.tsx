@@ -1,6 +1,9 @@
 import type { FC } from 'react'
 
-import type { PointOfInterest } from '../../../../Types'
+import type {
+  AccessPointInteractionResult,
+  PointOfInterest
+} from '../../../../Types'
 import { DungeonScreen } from '../DungeonScreen'
 import { PointOfInterestScreen } from '../PointOfInterestScreen'
 
@@ -11,7 +14,9 @@ type GamePointLayerProps = {
   dungeon: PointOfInterest | null
   showPoiIntroduction: boolean
   showDungeonIntroduction: boolean
-  onCollectReward: (idempotencyKey: string) => Promise<void>
+  onCollectReward: (
+    idempotencyKey: string
+  ) => Promise<AccessPointInteractionResult>
   onDismissPoiIntroduction: () => void
   onDismissDungeonIntroduction: () => void
   onClosePointOfInterest: () => void
