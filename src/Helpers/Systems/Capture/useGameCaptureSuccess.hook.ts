@@ -6,6 +6,7 @@ import type {
   DigimonEncounter
 } from '../../../Types'
 import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
+import { getTexts } from '../../Language'
 
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   digitalEnergy: 0,
@@ -70,7 +71,7 @@ export function useGameCaptureSuccess({
         setCaptureSaveError(
           error instanceof Error
             ? error.message
-            : 'Não foi possível salvar a captura.'
+            : getTexts('GAME_CAPTURE_SAVE_ERROR')
         )
       } finally {
         setIsSavingCapture(false)
