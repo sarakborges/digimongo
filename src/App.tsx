@@ -30,6 +30,8 @@ export default function App() {
 
   const storeSession = useCallback((session: AuthSession) => {
     clearLegacyPlayerStorage()
+    window.localStorage.setItem(FIRST_INTERACTION_STORAGE_KEY, 'true')
+    setHasCompletedFirstInteraction(true)
     window.localStorage.setItem(
       PLAYER_CLOUD_TOKEN_STORAGE_KEY,
       session.access_token
@@ -85,7 +87,11 @@ export default function App() {
           }
         )
         if (response.ok) {
-          if (active) setIsAuthenticated(true)
+          window.localStorage.setItem(FIRST_INTERACTION_STORAGE_KEY, 'true')
+          if (active) {
+            setHasCompletedFirstInteraction(true)
+            setIsAuthenticated(true)
+          }
           return
         }
       }
