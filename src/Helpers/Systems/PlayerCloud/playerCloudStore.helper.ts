@@ -69,6 +69,12 @@ export function getPlayerCloudApiBaseUrl(): string {
   return (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\/+$/, '')
 }
 
+export function getPlayerCloudAccessToken(): string | null {
+  if (typeof window === 'undefined') return null
+
+  return window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
+}
+
 export function getPlayerCloudState(): PlayerCloudState | null {
   return isPlayerCloudReady ? playerCloudState : null
 }
