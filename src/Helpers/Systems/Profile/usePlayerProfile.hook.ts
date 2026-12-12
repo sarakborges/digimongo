@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 
-import type { DigimonCollectionSort, PlayerProfile } from '../../../Types'
+import type {
+  DigimonCollectionSort,
+  DigimonTrainingCost,
+  PlayerProfile
+} from '../../../Types'
 import { readPlayerProfile } from './readPlayerProfile.helper'
 import { writePlayerProfile } from './writePlayerProfile.helper'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
@@ -77,6 +81,27 @@ export function usePlayerProfile() {
     }
   }
 
+  function updateDigitamaStatistic(
+    statistic: 'digitamasFound' | 'digitamasHatched'
+  ): boolean {
+    if (!profile) return false
+
+    try {
+      const savedProfile = writePlayerProfile({
+        ...profile,
+        statistics: {
+          ...profile.statistics,
+          [statistic]: profile.statistics[statistic] + 1
+        }
+      })
+
+      setProfile(savedProfile)
+      return true
+    } catch {
+      return false
+    }
+  }
+
   async function collectPointOfInterestReward(
     pointId: string,
     idempotencyKey: string
@@ -89,15 +114,66 @@ export function usePlayerProfile() {
 
     const result = await performPlayerCloudAction<{
       cooldownUntil: number
-    }>(
-      '/api/players/access-points/interactions',
-      { accessPointId: normalizedPointId },
-      idempotencyKey
-    )
+    }>('/api/players/access-points/interactions', {
+      accessPointId: normalizedPointId
+    }, idempotencyKey)
 
     return Number.isSafeInteger(result.cooldownUntil)
       ? result.cooldownUntil
       : null
+  }
+
+  function addSpeciesCode(speciesId: string, quantity = 1): boolean {
+    if (!profile || !speciesId.trim() || !Number.isSafeInteger(quantity) || quantity <= 0) {
+      return false
+    }
+
+    try {
+      const savedProfile = writePlayerProfile({
+        ...profile,
+        speciesCodes: {
+          ...profile.speciesCodes,
+          [speciesId]: (profile.speciesCodes[speciesId] ?? 0) + quantity
+        }
+      })
+
+      setProfile(savedProfile)
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  function spendTrainingResources(
+    speciesId: string,
+    cost: DigimonTrainingCost
+  ): boolean {
+    if (!profile || !speciesId.trim()) return false
+
+    const speciesCodeCount = profile.speciesCodes[speciesId] ?? 0
+
+    if (
+      profile.digitalEnergy < cost.digitalEnergy ||
+      speciesCodeCount < cost.speciesCode
+    ) {
+      return false
+    }
+
+    try {
+      const savedProfile = writePlayerProfile({
+        ...profile,
+        digitalEnergy: profile.digitalEnergy - cost.digitalEnergy,
+        speciesCodes: {
+          ...profile.speciesCodes,
+          [speciesId]: speciesCodeCount - cost.speciesCode
+        }
+      })
+
+      setProfile(savedProfile)
+      return true
+    } catch {
+      return false
+    }
   }
 
   return {
@@ -106,6 +182,10 @@ export function usePlayerProfile() {
     renamePlayerName,
     saveDigimonCollectionSort,
     collectPointOfInterestReward,
+    addSpeciesCode,
+    spendTrainingResources,
+    recordDigitamaFound: () => updateDigitamaStatistic('digitamasFound'),
+    recordDigitamaHatched: () => updateDigitamaStatistic('digitamasHatched'),
     markPoiIntroductionSeen: () => markPageSeen('poi'),
     markDungeonIntroductionSeen: () => markPageSeen('dungeon'),
     markPageSeen

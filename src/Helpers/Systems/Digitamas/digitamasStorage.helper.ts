@@ -49,28 +49,3 @@ export function readPlayerDigitamas(): PlayerDigitama[] {
   }
 }
 
-export function writePlayerDigitamas(
-  digitamas: PlayerDigitama[]
-): PlayerDigitama[] {
-  const normalizedDigitamas = digitamas.map((digitama) => {
-    if (!isPlayerDigitama(digitama)) {
-      throw new Error('Digitamas must contain an id and a valid found date.')
-    }
-
-    return {
-      id: digitama.id.trim(),
-      foundAt: digitama.foundAt
-    }
-  })
-
-  if (
-    new Set(normalizedDigitamas.map(({ id }) => id)).size !==
-    normalizedDigitamas.length
-  ) {
-    throw new Error('Digitama ids must be unique.')
-  }
-
-  updatePlayerCloudSection('digitamas', normalizedDigitamas)
-
-  return normalizedDigitamas
-}

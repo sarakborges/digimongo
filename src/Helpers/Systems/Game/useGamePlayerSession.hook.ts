@@ -16,11 +16,9 @@ export function useGamePlayerSession({
   const collectionState = usePlayerCollection()
   const collectionActions = useGameCollection({
     collection: collectionState.collection,
-    updateDigimonLevel: collectionState.updateDigimonLevel,
+    powerUpDigimon: collectionState.powerUpDigimon,
     updateDigimonNickname: collectionState.updateDigimonNickname,
-    removeDigimon: collectionState.removeDigimon,
-    addSpeciesCode: profileState.addSpeciesCode,
-    spendTrainingResources: profileState.spendTrainingResources,
+    decomposeDigimon: collectionState.decomposeDigimon,
     openDetails,
     onAfterDecompose
   })

@@ -23,6 +23,9 @@ export type PlayerCloudState = {
 }
 
 type PlayerCloudSection = keyof PlayerCloudState
+type EditablePlayerProfile = Pick<PlayerProfile, 'name' | 'seenPages'> &
+  Partial<Pick<PlayerProfile, 'digimonCollectionSort'>>
+type PendingPlayerCloudPatch = { profile?: EditablePlayerProfile }
 
 const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
   profile: null,
@@ -34,7 +37,7 @@ const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
 let playerCloudState = EMPTY_PLAYER_CLOUD_STATE
 let isPlayerCloudReady = false
 let initializationPromise: Promise<void> | null = null
-let pendingPatch: Partial<PlayerCloudState> = {}
+let pendingPatch: PendingPlayerCloudPatch = {}
 let savePromise: Promise<void> | null = null
 let retryTimeout: number | null = null
 let batchDepth = 0
@@ -184,7 +187,12 @@ async function flushPlayerCloudState(): Promise<void> {
           )
         }
       } catch (error) {
-        pendingPatch = { ...patch, ...pendingPatch }
+        pendingPatch = {
+          profile: {
+            ...(patch.profile ?? {}),
+            ...(pendingPatch.profile ?? {})
+          }
+        }
         scheduleRetry()
         throw error
       }
@@ -343,7 +351,9 @@ export async function updatePlayerCloudSection<
   }
 
   if (section !== 'profile') {
-    throw new Error('As mutações de gameplay precisam usar uma ação do servidor.')
+    throw new Error(
+      'As mutações de gameplay precisam usar uma ação do servidor.'
+    )
   }
 
   const profile = value as PlayerProfile
@@ -351,7 +361,11 @@ export async function updatePlayerCloudSection<
     name: profile.name,
     seenPages: [...profile.seenPages],
     ...(profile.digimonCollectionSort
-      ? { digimonCollectionSort: { method: profile.digimonCollectionSort.method } }
+      ? {
+          digimonCollectionSort: {
+            method: profile.digimonCollectionSort.method
+          }
+        }
       : {})
   }
   const currentProfile = playerCloudState.profile ?? ({} as PlayerProfile)
@@ -363,9 +377,9 @@ export async function updatePlayerCloudSection<
   pendingPatch = {
     ...pendingPatch,
     profile: {
-      ...((pendingPatch.profile as PlayerProfile | null) ?? {}),
+      ...(pendingPatch.profile ?? {}),
       ...profilePatch
-    } as PlayerProfile
+    }
   }
   notifyPlayerCloudListeners()
 
