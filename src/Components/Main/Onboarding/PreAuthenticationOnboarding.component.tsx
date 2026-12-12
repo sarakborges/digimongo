@@ -5,6 +5,8 @@ import type { AuthenticationMode } from '../../../Helpers/Authentication/authent
 import { IntroductionDialog } from './IntroductionDialog'
 import { WelcomeScreen } from './WelcomeScreen'
 
+import './Onboarding.style.css'
+
 type PreAuthenticationOnboardingProps = {
   onComplete: (mode: AuthenticationMode) => void
 }

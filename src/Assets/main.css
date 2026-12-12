@@ -2,6 +2,7 @@
 
 @import url('./vars.css');
 @import url('./reset.css');
+@import url('./gameScreenSurface.css');
 
 body {
   background: var(--palette-navy);

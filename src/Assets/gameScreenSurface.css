@@ -1,4 +1,4 @@
-/* Shared background glow and grid for every game screen. */
+/* Shared surface and screen motion used across authenticated and entry screens. */
 .game-screen-surface {
   isolation: isolate;
   background:
@@ -48,5 +48,15 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes game-screen-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }

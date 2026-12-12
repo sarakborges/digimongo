@@ -10,7 +10,7 @@
   color: var(--palette-white);
   pointer-events: auto;
   touch-action: manipulation;
-  animation: main-menu-screen-enter var(--game-screen-enter-duration) ease-out
+  animation: game-screen-enter var(--game-screen-enter-duration) ease-out
     both;
 }
 
