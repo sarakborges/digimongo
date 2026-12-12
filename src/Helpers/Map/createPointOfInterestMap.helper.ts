@@ -137,6 +137,6 @@ export function createPointOfInterestMap(
     shouldUpdate: (position: Coordinates) =>
       collection !== null &&
       (!lastPosition || getDistanceInMeters(lastPosition, position) >= 0.25),
-    dispose: () => undefined
+    dispose: (): void => undefined
   }
 }
