@@ -52,15 +52,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
       <header className="point-of-interest-screen-header">
         <h1 className="point-of-interest-screen-title">{point.name}</h1>
       </header>
-      <PointOfInterestRewardControls
-        isSaving={screen.isSaving}
-        saveError={screen.saveError}
-        isAvailable={screen.isAvailable}
-        cooldownRemainingMs={screen.cooldownRemainingMs}
-        remainingTime={screen.remainingTime}
-        onCollectReward={screen.handleCollectReward}
-        onRetry={screen.handleRetry}
-      />
+      <PointOfInterestRewardControls {...screen} />
       {!screen.isSaving && !screen.saveError && (
           <Button
             type="button"
