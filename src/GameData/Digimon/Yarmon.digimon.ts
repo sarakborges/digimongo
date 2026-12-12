@@ -5,7 +5,7 @@ export const YARMON_SPECIES = createInTrainingSpecies(
     id: 'yarmon',
     name: 'Yarmon',
     japaneseName: 'ヤーモン',
-    fields: ['Nightmare Soldiers'],
+    fields: [],
     codeFragmentDrop: { min: 3, max: 6 },
     description:
       'A mischievous Digimon that delights in startling others by splashing them with ink. It uses the paint-like substance expelled from its mouth to cover unsuspecting playmates.',
