@@ -2,13 +2,12 @@ import { useGameCaptureFlow } from '../Capture'
 import { useGameWorld, useGameWorldInteractions } from '../World'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
-import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
 
 type UseGameWorldSessionProps = {
   profile: Parameters<typeof useGameWorld>[0]['profile']
   collectPointOfInterestReward: (
     pointId: string,
-    duration: number
+    idempotencyKey: string
   ) => Promise<number | null>
   onTransition: () => void
   onReturnToMap: () => void
@@ -24,7 +23,6 @@ export function useGameWorldSession({
 }: UseGameWorldSessionProps) {
   const interactions = useGameWorldInteractions({
     profile,
-    cooldownDurationMs: POINT_OF_INTEREST_COOLDOWN_MS,
     collectPointOfInterestReward,
     onTransition
   })
