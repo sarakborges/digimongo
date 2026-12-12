@@ -58,15 +58,20 @@ As fontes abaixo são comunitárias. A fonte mais antiga é útil para a descri�
 
 ### Base de dados existente
 
-O Digimon GO já possui uma base de Access Points importada do OpenStreetMap:
+O dataset versionado de Access Points usado como entrada do gerador está em
+`public/data/pois.geojson`. Cada feature possui um identificador derivado do
+objeto OSM (`node/...`, `way/...` ou `relation/...`), nome, categorias,
+coordenadas e URL do objeto de origem; a imagem é opcional.
 
-- O importador é `scripts/import-pois.mjs`.
-- A saída consolidada é `public/data/pois.geojson`.
-- O importador percorre regiões do catálogo Geofabrik e grava Access Points como features GeoJSON.
-- Cada feature possui um identificador derivado do objeto OSM (`node/...`, `way/...` ou `relation/...`), nome, categorias, coordenadas e URL do objeto de origem; imagem é opcional.
-- Os Access Points já servem como localizações estáveis no mapa e não devem ser recriados ou reposicionados pelo sistema de dungeons.
+A importação e atualização da base de Access Points pertencem ao pipeline do
+repositório backend. O frontend não possui `scripts/import-pois.mjs`; nesta
+branch, o gerador de dungeons apenas lê o snapshot GeoJSON de entrada e grava
+`public/data/dungeons.geojson`.
 
-Os pontos importados são a base de localização. Não é necessário inventar coordenadas novas nem usar spawn points de Digimon como âncoras de dungeon.
+Os Access Points servem como localizações estáveis no mapa e não devem ser
+recriados ou reposicionados pelo sistema de dungeons. A geração de dungeons
+seleciona pontos já existentes, sem inventar coordenadas novas nem usar spawn
+points de Digimon como âncoras.
 
 ### Regra equivalente recomendada
 
@@ -149,7 +154,7 @@ O gerador utiliza `nodes2ts` 4.0.2, uma implementação TypeScript de S2 sem dep
 ### Comandos e dados produzidos
 
 - `npm run generate:dungeons`: lê `public/data/pois.geojson` e gera `public/data/dungeons.geojson`.
-- `npm run test:dungeons`: executa os testes de seleção usando o test runner nativo do Node.js.
+- Não há script `test:dungeons` configurado no `package.json` do frontend; a seleção ainda não possui uma suíte automatizada própria.
 - `--input` e `--output`: permitem informar caminhos alternativos para entrada e saída.
 
 O GeoJSON de dungeons contém somente os Access Points selecionados, mantendo o ID de origem em `poiId`, o ID de célula em `poiCellId` e `dungeonCellId`, e a versão do algoritmo. As coordenadas vêm de `originalCoordinates` quando disponível; caso contrário, usam as coordenadas do ponto GeoJSON. O arquivo registra a contagem de entrada, Access Points válidos, células elegíveis e dungeons por faixa de densidade. Reimportar Access Points não executa o gerador automaticamente: gere novamente o dataset depois de concluir a importação.
