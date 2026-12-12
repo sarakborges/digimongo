@@ -3,9 +3,6 @@ import type { Coordinates } from '../../Types'
 type PhotonFeature = {
   properties?: {
     city?: string
-    county?: string
-    district?: string
-    locality?: string
     name?: string
   }
 }
@@ -14,9 +11,75 @@ type PhotonResponse = {
   features?: PhotonFeature[]
 }
 
+type NominatimResponse = {
+  address?: {
+    city?: string
+    municipality?: string
+    town?: string
+    village?: string
+  }
+}
+
 const CITY_LOOKUP_CACHE = new Map<string, Promise<string | undefined>>()
 
 type ReverseGeocodeCoordinates = Pick<Coordinates, 'latitude' | 'longitude'>
+
+async function getPhotonCity(
+  coordinates: ReverseGeocodeCoordinates
+): Promise<string | undefined> {
+  const parameters = new URLSearchParams({
+    lat: String(coordinates.latitude),
+    lon: String(coordinates.longitude),
+    lang: 'pt',
+    limit: '5',
+    layer: 'city'
+  })
+  const response = await fetch(
+    'https://photon.komoot.io/reverse?' + parameters.toString()
+  )
+
+  if (!response.ok) {
+    return undefined
+  }
+
+  const result = (await response.json()) as PhotonResponse
+  const cityFeature = result.features?.find(
+    (feature) =>
+      feature.properties?.city || feature.properties?.name
+  )
+
+  return cityFeature?.properties?.city ?? cityFeature?.properties?.name
+}
+
+async function getNominatimCity(
+  coordinates: ReverseGeocodeCoordinates
+): Promise<string | undefined> {
+  const parameters = new URLSearchParams({
+    lat: String(coordinates.latitude),
+    lon: String(coordinates.longitude),
+    format: 'jsonv2',
+    addressdetails: '1',
+    zoom: '10',
+    'accept-language': 'pt-BR'
+  })
+  const response = await fetch(
+    'https://nominatim.openstreetmap.org/reverse?' + parameters.toString()
+  )
+
+  if (!response.ok) {
+    return undefined
+  }
+
+  const result = (await response.json()) as NominatimResponse
+  const address = result.address
+
+  return (
+    address?.city ??
+    address?.municipality ??
+    address?.town ??
+    address?.village
+  )
+}
 
 export function reverseGeocodeCity(
   coordinates: ReverseGeocodeCoordinates
@@ -31,50 +94,16 @@ export function reverseGeocodeCity(
     return cachedLookup
   }
 
-  const parameters = new URLSearchParams({
-    lat: String(coordinates.latitude),
-    lon: String(coordinates.longitude),
-    lang: 'pt',
-    limit: '10'
-  })
-
-  const lookup = fetch(
-    'https://photon.komoot.io/reverse?' + parameters.toString()
-  )
-    .then(async (response) => {
-      if (!response.ok) {
-        return undefined
-      }
-
-      const result = (await response.json()) as PhotonResponse
-      const feature = result.features?.find(
-        (item) =>
-          item.properties?.city ||
-          item.properties?.locality ||
-          item.properties?.district ||
-          item.properties?.county ||
-          item.properties?.name
-      )
-      const properties = feature?.properties
-
-      return (
-        properties?.city ??
-        properties?.locality ??
-        properties?.district ??
-        properties?.county ??
-        properties?.name
-      )
-    })
+  const lookup = getPhotonCity(coordinates)
+    .catch(() => undefined)
+    .then((city) => city ?? getNominatimCity(coordinates))
+    .catch(() => undefined)
     .then((city) => {
       if (!city) {
         CITY_LOOKUP_CACHE.delete(cacheKey)
       }
 
       return city
-    })
-    .catch(() => {
-      CITY_LOOKUP_CACHE.delete(cacheKey)
-      return undefined
     })
 
   CITY_LOOKUP_CACHE.set(cacheKey, lookup)
