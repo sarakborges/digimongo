@@ -30,6 +30,8 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
 }) => {
   const progress = getPlayerExperienceProgress(experience)
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
+  const currentExperience = numberFormatter.format(progress.currentLevelXp)
+  const nextExperience = numberFormatter.format(progress.nextLevelXp)
 
   return (
     <section className="player-profile-activity">
