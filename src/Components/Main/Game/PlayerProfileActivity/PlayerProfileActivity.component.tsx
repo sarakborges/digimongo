@@ -53,7 +53,7 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
         <span className="player-profile-activity-experience-value">
           {progress.level >= 50
             ? getTexts('GAME_PLAYER_PROFILE_MAX_LEVEL')
-            : `${numberFormatter.format(progress.currentLevelXp)} / ${numberFormatter.format(progress.nextLevelXp)} XP`}
+            : `${currentExperience} / ${nextExperience} XP`}
         </span>
       </div>
       <dl className="player-profile-activity-resources">
