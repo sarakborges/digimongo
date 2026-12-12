@@ -577,7 +577,6 @@ Verificações adicionais:
 
 Nenhum merge, rebase, force-push ou deploy foi realizado.
 
-
 ## 12. Revalidação da reutilização e componentização
 
 **HEAD revisado:** `6cbce536fde7007720661e1079fdd2f7e5e04425`  
