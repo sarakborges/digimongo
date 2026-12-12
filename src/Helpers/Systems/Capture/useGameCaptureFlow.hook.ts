@@ -20,7 +20,11 @@ type AddCaptureRewards = (
   fields?: string[],
   attribute?: DigimonSpecies['attribute'],
   patternDropChance?: number
-) => { patternDiscovered: boolean; bonusExperience: number } | null
+) => {
+  patternDiscovered: boolean
+  firstSpeciesBonus: number
+  dailyBonus: number
+} | null
 
 type UseGameCaptureFlowProps = {
   addDigimon: (encounter: DigimonEncounter) => AddDigimonResult
