@@ -1,13 +1,12 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
 import type {
   AccessPointInteractionResult,
   PointOfInterest
 } from '../../../../Types'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
+import { GameScreenBackButton } from '../GameScreenBackButton'
 import { PointOfInterestRewardControls } from './PointOfInterestRewardControls'
-import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { usePointOfInterestScreen } from '../../../../Helpers/Systems/PointOfInterest'
@@ -59,15 +58,10 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
       </header>
       <PointOfInterestRewardControls {...screen} />
       {!screen.isSaving && !screen.saveError && (
-        <Button
-          type="button"
-          className="game-control-button game-back-button"
-          aria-label={getTexts('GAME_POI_BACK_LABEL')}
-          title={getTexts('GAME_POI_BACK_LABEL')}
+        <GameScreenBackButton
+          ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
           onClick={onClose}
-        >
-          <FaXmark aria-hidden="true" />
-        </Button>
+        />
       )}
       {showIntroduction && (
         <FirstVisitIntroductionModal

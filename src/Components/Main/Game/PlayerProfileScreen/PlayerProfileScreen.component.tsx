@@ -1,16 +1,15 @@
 import { type FC, useState } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
 import type {
   PlayerDailyStreaks,
   PlayerProfileStatistics
 } from '../../../../Types'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
+import { GameScreenBackButton } from '../GameScreenBackButton'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileFriends } from '../PlayerProfileFriends'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
-import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -74,15 +73,10 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
       ) : (
         <PlayerProfileFriends />
       )}
-      <Button
-        type="button"
-        className="game-control-button game-back-button"
-        aria-label={getTexts('GAME_CLOSE_MENU')}
-        title={getTexts('GAME_CLOSE_MENU')}
+      <GameScreenBackButton
+        ariaLabel={getTexts('GAME_CLOSE_MENU')}
         onClick={onClose}
-      >
-        <FaXmark aria-hidden="true" />
-      </Button>
+      />
     </section>
   )
 }

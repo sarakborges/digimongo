@@ -1,11 +1,9 @@
 import type { FC } from 'react'
-import { FaXmark } from 'react-icons/fa6'
-
-import { Button } from '../../../../DesignSystem/Button'
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigimonCollectionScreen } from '../../../../Helpers/Systems/Collection'
 import { DigimonCollectionScreenContent } from '../DigimonCollectionScreenContent'
 import { DigimonCollectionSortLayer } from '../DigimonCollectionSortLayer'
+import { GameScreenBackButton } from '../GameScreenBackButton'
 import type { DigimonCollectionScreenProps } from './DigimonCollectionScreen.type'
 
 import './DigimonCollectionScreen.style.css'
@@ -41,15 +39,10 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       aria-label={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
       aria-hidden={hidden}
     >
-      <Button
-        type="button"
-        className="game-control-button game-back-button"
-        aria-label={getTexts('UI_BACK_TO_MENU')}
-        title={getTexts('UI_BACK_TO_MENU')}
+      <GameScreenBackButton
+        ariaLabel={getTexts('UI_BACK_TO_MENU')}
         onClick={onBack}
-      >
-        <FaXmark aria-hidden="true" />
-      </Button>
+      />
 
       <DigimonCollectionScreenContent
         activeTab={screen.activeTab}

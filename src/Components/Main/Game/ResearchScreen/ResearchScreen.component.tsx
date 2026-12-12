@@ -1,11 +1,10 @@
 import type { FC } from 'react'
 import { useState } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
-import { FaXmark } from 'react-icons/fa6'
+import { GameScreenBackButton } from '../GameScreenBackButton'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -53,15 +52,10 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
       >
         <p>{getTexts('GAME_WORK_IN_PROGRESS')}</p>
       </div>
-      <Button
-        type="button"
-        className="game-control-button game-back-button"
-        aria-label={getTexts('GAME_CLOSE_MENU')}
-        title={getTexts('GAME_CLOSE_MENU')}
+      <GameScreenBackButton
+        ariaLabel={getTexts('GAME_CLOSE_MENU')}
         onClick={onBack}
-      >
-        <FaXmark aria-hidden="true" />
-      </Button>
+      />
       {showIntroduction && (
         <FirstVisitIntroductionModal
           title={getTexts('GAME_RESEARCH_INTRODUCTION_TITLE')}

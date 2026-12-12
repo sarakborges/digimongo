@@ -1,9 +1,8 @@
-import { Button } from '../../../../DesignSystem/Button'
 import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaDetail } from '../DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
+import { GameScreenBackButton } from '../GameScreenBackButton'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
-import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
@@ -37,23 +36,14 @@ export function DigitalEncyclopediaScreen({
       className="digital-encyclopedia-screen game-screen-surface"
       aria-label={getTexts('GAME_ENCYCLOPEDIA_SCREEN_LABEL')}
     >
-      <Button
-        type="button"
-        className="game-control-button game-back-button"
-        aria-label={
-          selectedSpecies
-            ? getTexts('GAME_ENCYCLOPEDIA_LIST_BACK_LABEL')
-            : getTexts('GAME_ENCYCLOPEDIA_BACK_LABEL')
-        }
-        title={
+      <GameScreenBackButton
+        ariaLabel={
           selectedSpecies
             ? getTexts('GAME_ENCYCLOPEDIA_LIST_BACK_LABEL')
             : getTexts('GAME_ENCYCLOPEDIA_BACK_LABEL')
         }
         onClick={handleBack}
-      >
-        <FaXmark aria-hidden="true" />
-      </Button>
+      />
 
       <div
         key={selectedSpecies?.id ?? 'list'}

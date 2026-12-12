@@ -1,7 +1,8 @@
 import { Button } from '../../../../DesignSystem/Button'
-import { FaTrashCan, FaXmark } from 'react-icons/fa6'
+import { FaTrashCan } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
+import { GameScreenBackButton } from '../GameScreenBackButton'
 
 import './DigimonDetailsScreenActions.style.css'
 
@@ -18,15 +19,11 @@ export function DigimonDetailsScreenActions({
 }: DigimonDetailsScreenActionsProps) {
   return (
     <>
-      <Button
-        type="button"
-        className="game-control-button game-back-button"
-        aria-label={getTexts('GAME_DETAILS_BACK_LABEL')}
+      <GameScreenBackButton
+        ariaLabel={getTexts('GAME_DETAILS_BACK_LABEL')}
         title={getTexts('UI_BACK_TO_COLLECTION')}
         onClick={onBack}
-      >
-        <FaXmark aria-hidden="true" />
-      </Button>
+      />
       <Button
         type="button"
         className="game-control-button digimon-details-screen-decompose"

@@ -1,9 +1,8 @@
 import { type FC, useEffect, useState } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
 import type { PointOfInterest } from '../../../../Types'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
-import { FaXmark } from 'react-icons/fa6'
+import { GameScreenBackButton } from '../GameScreenBackButton'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -50,15 +49,10 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({
         </p>
         <h1 className="dungeon-screen-title">{point.name}</h1>
       </header>
-      <Button
-        type="button"
-        className="game-control-button game-back-button"
-        aria-label={getTexts('GAME_POI_BACK_LABEL')}
-        title={getTexts('GAME_POI_BACK_LABEL')}
+      <GameScreenBackButton
+        ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
         onClick={onClose}
-      >
-        <FaXmark aria-hidden="true" />
-      </Button>
+      />
       {showIntroduction && (
         <FirstVisitIntroductionModal
           title={getTexts('GAME_DUNGEON_INTRODUCTION_TITLE')}
