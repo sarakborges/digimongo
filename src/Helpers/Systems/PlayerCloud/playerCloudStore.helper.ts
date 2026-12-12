@@ -19,12 +19,12 @@ import {
   isPlayerProfile,
   type StoredPlayerProfile
 } from '../Profile/isPlayerProfile.helper'
-import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
-import { isPlayerDigitama } from './isPlayerDigitama.helper'
 import {
   isPlayerCloudActionResponse,
   type PlayerCloudActionResponse
 } from './isPlayerCloudActionResponse.helper'
+import { isPlayerDigitama } from './isPlayerDigitama.helper'
+import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
 import { requestPlayerCloud } from './requestPlayerCloud.helper'
 
 export const PLAYER_CLOUD_TOKEN_STORAGE_KEY = 'digimongo_player_session_token'

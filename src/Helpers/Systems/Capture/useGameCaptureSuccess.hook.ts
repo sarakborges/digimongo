@@ -7,8 +7,8 @@ import type {
 } from '../../../Types'
 import { getTexts } from '../../Language'
 import { readPlayerCollection } from '../Collection/readPlayerCollection.helper'
-import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
 import { isCaptureActionResult } from './isCaptureActionResult.helper'
+import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
 
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   digitalEnergy: 0,
@@ -56,7 +56,9 @@ export function useGameCaptureSuccess({
       )
 
       if (!digimon) {
-        throw new Error('O Digimon capturado não foi encontrado no estado do jogador.')
+        throw new Error(
+          'O Digimon capturado não foi encontrado no estado do jogador.'
+        )
       }
 
       setLastCapturedDigimon(digimon)

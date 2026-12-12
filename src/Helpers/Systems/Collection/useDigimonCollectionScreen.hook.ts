@@ -166,7 +166,10 @@ export function useDigimonCollectionScreen({
         setSortMethod(method)
         setSortDirection(nextDirection)
       } catch (error) {
-        console.error('Could not save Digimon collection sort preferences.', error)
+        console.error(
+          'Could not save Digimon collection sort preferences.',
+          error
+        )
       }
     },
     [onSortPreferencesChange, sortDirection, sortMethod]

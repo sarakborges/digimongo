@@ -25,7 +25,6 @@ export function isPlayerDailyStreaks(
   const streaks = value as Record<string, unknown>
 
   return (
-    isDailyStreak(streaks.captures) &&
-    isDailyStreak(streaks.accessPoints)
+    isDailyStreak(streaks.captures) && isDailyStreak(streaks.accessPoints)
   )
 }
