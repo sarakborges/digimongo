@@ -67,10 +67,7 @@ export function useGameCaptureSuccess({
       const noErrorsBonus = noErrors ? PLAYER_XP_NO_ERRORS_BONUS : 0
       const species = DIGIMON_SPECIES[encounter.speciesId]
       const codeFragments = result.persisted
-        ? getRandomIntegerBetween(
-            Math.max(1, Math.ceil(species.codeFragmentDrop.min / 2)),
-            Math.max(1, Math.ceil(species.codeFragmentDrop.max / 2))
-          )
+        ? getRandomIntegerBetween(1, 2)
         : 0
       const rewardResult = result.persisted
         ? addCaptureRewards(
