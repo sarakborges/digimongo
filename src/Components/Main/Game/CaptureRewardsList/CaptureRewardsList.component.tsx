@@ -24,6 +24,29 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
     species,
     getTextLocale()
   )
+  const experienceEntries =
+    categories.find(
+      ({ label }) => label === getTexts('GAME_CAPTURE_REWARDS_CATEGORY_EXP')
+    )?.entries ?? []
+  const codeEntries =
+    categories.find(
+      ({ label }) => label === getTexts('GAME_CAPTURE_REWARDS_CATEGORY_CODE')
+    )?.entries ?? []
+  const otherEntries =
+    categories.find(
+      ({ label }) => label === getTexts('GAME_CAPTURE_REWARDS_CATEGORY_OTHER')
+    )?.entries ?? []
+  const resourceEntries = [
+    ...codeEntries,
+    ...otherEntries.filter(
+      ({ label }) =>
+        label !== getTexts('GAME_CAPTURE_PATTERN_DISCOVERED_LABEL')
+    )
+  ]
+  const additionalEntries = otherEntries.filter(
+    ({ label }) =>
+      label === getTexts('GAME_CAPTURE_PATTERN_DISCOVERED_LABEL')
+  )
 
   if (categories.length === 0) {
     return null
@@ -35,6 +58,16 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
       aria-label={getTexts('GAME_CAPTURE_REWARDS_LABEL')}
       role="status"
     >
+      {experienceEntries.length > 0 && (
+        <div className="capture-rewards-list-experience">
+          {experienceEntries.map((entry) => (
+            <div className="capture-rewards-list-entry" key={entry.label}>
+              <span>{entry.label}</span>
+              <strong>{entry.value}</strong>
+            </div>
+          ))}
+        </div>
+      )}
       <div className="capture-rewards-list-total">
         <span>{getTexts('GAME_CAPTURE_TOTAL_EXP_LABEL')}</span>
         <strong>
@@ -46,17 +79,21 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
           )} XP
         </strong>
       </div>
-      {categories.map((category) => (
-        <section className="capture-rewards-list-category" key={category.label}>
-          <div className="capture-rewards-list-entries">
-            {category.entries.map((entry) => (
-              <div className="capture-rewards-list-entry" key={entry.label}>
-                <span>{entry.label}</span>
-                <strong>{entry.value}</strong>
-              </div>
-            ))}
-          </div>
-        </section>
+      {resourceEntries.length > 0 && (
+        <div className="capture-rewards-list-resources">
+          {resourceEntries.map((entry) => (
+            <div className="capture-rewards-list-resource" key={entry.label}>
+              <span>{entry.label}</span>
+              <strong>{entry.value}</strong>
+            </div>
+          ))}
+        </div>
+      )}
+      {additionalEntries.map((entry) => (
+        <div className="capture-rewards-list-entry" key={entry.label}>
+          <span>{entry.label}</span>
+          <strong>{entry.value}</strong>
+        </div>
       ))}
     </div>
   )
