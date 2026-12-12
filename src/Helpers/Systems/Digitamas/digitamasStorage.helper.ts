@@ -1,8 +1,5 @@
 import type { PlayerDigitama } from '../../../Types'
-import {
-  getPlayerCloudState,
-  updatePlayerCloudSection
-} from '../PlayerCloud/playerCloudStore.helper'
+import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
 
@@ -48,4 +45,3 @@ export function readPlayerDigitamas(): PlayerDigitama[] {
     return []
   }
 }
-

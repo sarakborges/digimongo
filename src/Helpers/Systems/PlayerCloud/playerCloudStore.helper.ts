@@ -23,8 +23,9 @@ export type PlayerCloudState = {
 }
 
 type PlayerCloudSection = keyof PlayerCloudState
-type EditablePlayerProfile = Pick<PlayerProfile, 'name' | 'seenPages'> &
-  Partial<Pick<PlayerProfile, 'digimonCollectionSort'>>
+type EditablePlayerProfile = Partial<
+  Pick<PlayerProfile, 'name' | 'seenPages' | 'digimonCollectionSort'>
+>
 type PendingPlayerCloudPatch = { profile?: EditablePlayerProfile }
 
 const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
