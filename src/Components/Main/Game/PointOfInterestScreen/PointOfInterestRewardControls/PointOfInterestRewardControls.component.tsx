@@ -1,8 +1,7 @@
 import type { FC } from 'react'
 
-import { FaRotate } from 'react-icons/fa6'
-
 import { Button } from '../../../../../DesignSystem/Button'
+import { FaRotate } from 'react-icons/fa6'
 import { getTexts } from '../../../../../Helpers/Language'
 
 import './PointOfInterestRewardControls.style.css'
