@@ -13,8 +13,8 @@ type PointOfInterestRewardControlsProps = {
   isAvailable: boolean
   cooldownRemainingMs: number
   remainingTime: string
-  onCollectReward: () => Promise<void>
-  onRetry: () => Promise<void>
+  handleCollectReward: () => Promise<void>
+  handleRetry: () => Promise<void>
 }
 
 export const PointOfInterestRewardControls: FC<
@@ -25,8 +25,8 @@ export const PointOfInterestRewardControls: FC<
   isAvailable,
   cooldownRemainingMs,
   remainingTime,
-  onCollectReward,
-  onRetry
+  handleCollectReward,
+  handleRetry
 }) => (
   <div className="point-of-interest-screen-reward">
     {isSaving && (
@@ -43,7 +43,7 @@ export const PointOfInterestRewardControls: FC<
           className="point-of-interest-screen-retry-button"
           aria-label={getTexts('GAME_POI_RETRY')}
           title={getTexts('GAME_POI_RETRY')}
-          onClick={onRetry}
+          onClick={handleRetry}
         >
           <FaRotate aria-hidden="true" />
         </Button>
@@ -54,7 +54,7 @@ export const PointOfInterestRewardControls: FC<
         type="button"
         className="point-of-interest-screen-collect-button"
         disabled={!isAvailable}
-        onClick={onCollectReward}
+        onClick={handleCollectReward}
       >
         {isAvailable
           ? getTexts('GAME_POI_COLLECT_REWARD')
