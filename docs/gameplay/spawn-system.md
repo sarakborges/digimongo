@@ -7,7 +7,7 @@ Este documento define o comportamento desejado para o sistema de spawn do Digimo
 
 ## 1. Objetivo
 
-Na interface e na documentação funcional, os pontos geográficos são chamados de **Access Points**. Identificadores internos legados como `PointOfInterest`, `poi` e `pois.geojson` permanecem inalterados.s
+Na interface e na documentação funcional, os pontos geográficos são chamados de **Access Points**. Identificadores internos legados como `PointOfInterest`, `poi` e `pois.geojson` permanecem inalterados.
 
 O sistema deve:
 
