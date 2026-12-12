@@ -22,10 +22,7 @@ export function LogoutConfirmationModal({
   const title = getTexts('GAME_MENU_LOGOUT_CONFIRMATION_TITLE')
 
   return (
-    <Modal
-      label={title}
-      descriptionId="logout-confirmation-description"
-    >
+    <Modal label={title} descriptionId="logout-confirmation-description">
       <div className="logout-confirmation-modal">
         <h2>{title}</h2>
         <p id="logout-confirmation-description">

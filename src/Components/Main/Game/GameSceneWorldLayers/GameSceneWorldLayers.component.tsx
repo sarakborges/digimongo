@@ -39,6 +39,9 @@ export function GameSceneWorldLayers({
     selectedSpecies,
     capturedSpecies,
     lastCaptureRewards,
+    isSavingCapture,
+    captureSaveError,
+    retryCaptureSave,
     handleCaptureSuccess,
     handleCaptureFlee,
     handleCaptureExit,
@@ -84,7 +87,10 @@ export function GameSceneWorldLayers({
         encounterSpecies={selectedSpecies ?? undefined}
         capturedSpecies={capturedSpecies ?? undefined}
         rewards={lastCaptureRewards}
+        isSavingCapture={isSavingCapture}
+        captureSaveError={captureSaveError}
         onCaptureSuccess={handleCaptureSuccess}
+        onRetryCaptureSave={retryCaptureSave}
         onCaptureFlee={handleCaptureFlee}
         onCaptureExit={handleCaptureExit}
         onViewDigimon={handleViewCapturedDigimon}

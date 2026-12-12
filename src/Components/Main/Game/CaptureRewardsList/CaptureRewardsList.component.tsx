@@ -3,9 +3,7 @@ import type { FC } from 'react'
 import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-import {
-  getCaptureRewardCategories
-} from '../../../../Helpers/Systems/Capture/getCaptureRewardCategories.helper'
+import { getCaptureRewardCategories } from '../../../../Helpers/Systems/Capture/getCaptureRewardCategories.helper'
 
 import './CaptureRewardsList.style.css'
 
@@ -69,12 +67,14 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
       <div className="capture-rewards-list-total">
         <span>{getTexts('GAME_CAPTURE_TOTAL_EXP_LABEL')}</span>
         <strong>
-          +{numberFormatter.format(
+          +
+          {numberFormatter.format(
             rewards.experience +
               rewards.firstSpeciesBonus +
               rewards.dailyBonus +
               rewards.noErrorsBonus
-          )} XP
+          )}{' '}
+          XP
         </strong>
       </div>
       {resourceEntries.length > 0 && (

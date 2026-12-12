@@ -2,7 +2,7 @@ import type { FC } from 'react'
 
 import type {
   PlayerDailyStreaks,
-  PlayerProfileStatistics,
+  PlayerProfileStatistics
 } from '../../../../Types'
 import { PlayerProfileMetricsList } from '../PlayerProfileMetricsList'
 import { PlayerProfileStreaks } from '../PlayerProfileStreaks'
@@ -27,7 +27,7 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
   codeFragments,
   discoveredPatternsCount,
   statistics,
-  dailyStreaks,
+  dailyStreaks
 }) => {
   const progress = getPlayerExperienceProgress(experience)
   const numberFormatter = new Intl.NumberFormat(getTextLocale())

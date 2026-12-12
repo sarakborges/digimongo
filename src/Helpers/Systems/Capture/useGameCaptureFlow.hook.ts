@@ -29,7 +29,7 @@ type AddCaptureRewards = (
 type UseGameCaptureFlowProps = {
   addDigimon: (encounter: DigimonEncounter) => AddDigimonResult
   addCaptureRewards: AddCaptureRewards
-  removeEncounter: (encounterId: string) => void
+  removeEncounter: (encounterId: string) => Promise<void>
   updateDigimonCity: (digimonId: string, city: string) => boolean
   onTransition: () => void
   onClearEncounter: () => void
@@ -83,6 +83,9 @@ export function useGameCaptureFlow({
     lastCapturedDigimon,
     lastCaptureRewards: captureSuccess.lastCaptureRewards,
     captureFlashVisible: captureSuccess.captureFlashVisible,
+    isSavingCapture: captureSuccess.isSavingCapture,
+    captureSaveError: captureSuccess.captureSaveError,
+    retryCaptureSave: captureSuccess.retryCaptureSave,
     handleCaptureSuccess: captureSuccess.handleCaptureSuccess,
     handleCaptureFlee,
     handleCaptureExit,

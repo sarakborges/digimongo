@@ -43,10 +43,10 @@
   justify-items: center;
   gap: 3px;
   padding: 8px 0;
-  border-top:
-    1px solid color-mix(in srgb, var(--palette-white) 24%, transparent);
-  border-bottom:
-    1px solid color-mix(in srgb, var(--palette-white) 24%, transparent);
+  border-top: 1px solid
+    color-mix(in srgb, var(--palette-white) 24%, transparent);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--palette-white) 24%, transparent);
   text-align: center;
 }
 
