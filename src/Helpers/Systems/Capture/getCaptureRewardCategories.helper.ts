@@ -37,14 +37,6 @@ export function getCaptureRewardCategories(
           }
         ]
       : []),
-    ...(rewards.noErrorsBonus > 0
-      ? [
-          {
-            label: getTexts('GAME_CAPTURE_NO_ERRORS_BONUS_LABEL'),
-            value: `+${numberFormatter.format(rewards.noErrorsBonus)} XP`
-          }
-        ]
-      : [])
   ]
   const codeEntries = [
     ...(rewards.speciesCode > 0
