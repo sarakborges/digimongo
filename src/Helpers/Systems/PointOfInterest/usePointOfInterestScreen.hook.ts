@@ -79,7 +79,7 @@ export function usePointOfInterestScreen({
     saveError,
     remainingTime: formatCooldownRemaining(cooldownRemainingMs),
     handleCollectReward,
-    handleRetry,
+    handleRetry: handleCollectReward,
     handleImageError: () => setImageFailed(true)
   }
 }
