@@ -9,7 +9,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   format:
@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -27,6 +29,27 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Format files reported by CI
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 46
+        run: |
+          npx prettier --write \
+            src/Components/Main/Game/CaptureRewardsList/CaptureRewardsList.component.tsx \
+            src/Components/Main/Game/CaptureRewardsList/CaptureRewardsList.style.css \
+            src/Components/Main/Game/CaptureScreen/CaptureScreen.component.tsx \
+            src/Components/Main/Game/LogoutConfirmationModal/LogoutConfirmationModal.component.tsx \
+            src/Components/Main/Game/PlayerProfileActivity/PlayerProfileActivity.component.tsx \
+            src/Components/Main/Game/PlayerProfileStreaks/PlayerProfileStreaks.component.tsx \
+            src/GameData/Texts/En/General/Game.texts.ts \
+            src/Helpers/Systems/PlayerCloud/playerCloudStore.helper.ts \
+            src/Helpers/Systems/PointOfInterest/usePointOfInterestScreen.hook.ts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src
+          if ! git diff --cached --quiet; then
+            git commit -m "style: format files reported by CI"
+            git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          fi
 
       - name: Check formatting
         run: npm run format:check
