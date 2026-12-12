@@ -1,5 +1,6 @@
 import type { FC } from 'react'
 
+import { ScreenTransition } from '../../Global/ScreenTransition'
 import { IntroductionDialog } from './IntroductionDialog'
 import { PlayerNameModal } from './PlayerNameModal'
 import { WelcomeScreen } from './WelcomeScreen'
@@ -36,16 +37,11 @@ export const Onboarding: FC<OnboardingProps> = ({
           onSubmit={flow.handleProfileSubmit}
         />
       )}
-      {flow.screenTransitionKey > 0 && (
-        <div
-          key={flow.screenTransitionKey}
-          className="onboarding-transition"
-          aria-hidden="true"
-          onAnimationEnd={(event) =>
-            flow.handleScreenTransitionEnd(event, flow.screenTransitionKey)
-          }
-        />
-      )}
+      <ScreenTransition
+        transitionKey={flow.screenTransitionKey}
+        blocksInteraction
+        onTransitionEnd={flow.handleScreenTransitionEnd}
+      />
     </section>
   )
 }
