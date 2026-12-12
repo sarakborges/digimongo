@@ -14,6 +14,7 @@ import { isCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
 import type { StoredCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
 import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
 import type { StoredPlayerProfile } from '../Profile/isPlayerProfile.helper'
+import { requestPlayerCloud } from './requestPlayerCloud.helper'
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
 import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
 import {
@@ -176,35 +177,13 @@ async function flushPlayerCloudState(): Promise<void> {
       pendingPatch = {}
 
       try {
-        const response = await fetch(baseUrl + '/api/players/state', {
+        await requestPlayerCloud({
+          baseUrl,
+          token,
+          path: '/api/players/state',
           method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: 'Bearer ' + token
-          },
-          body: JSON.stringify(patch)
+          body: patch
         })
-
-        if (!response.ok) {
-          const responseBody = await response.text()
-          let detail = responseBody
-
-          try {
-            const parsedBody = JSON.parse(responseBody)
-            detail = Array.isArray(parsedBody.message)
-              ? parsedBody.message.join('; ')
-              : parsedBody.message || parsedBody.error || responseBody
-          } catch {
-            // Keep the original response text when the server did not return JSON.
-          }
-
-          throw new Error(
-            'Player state update failed (HTTP ' +
-              response.status +
-              ')' +
-              (detail ? ': ' + detail : '.')
-          )
-        }
       } catch (error) {
         pendingPatch = {
           profile: {
@@ -260,17 +239,13 @@ export async function initializePlayerCloudSession(): Promise<void> {
       throw new Error('A sessão autenticada do jogador não foi encontrada.')
     }
 
-    const response = await fetch(baseUrl + '/api/players/state', {
-      headers: { Authorization: 'Bearer ' + token }
+    const state = await requestPlayerCloud({
+      baseUrl,
+      token,
+      path: '/api/players/state'
     })
 
-    if (!response.ok) {
-      throw new Error(
-        'Player state loading failed (HTTP ' + response.status + ').'
-      )
-    }
-
-    playerCloudState = normalizePlayerCloudState(await response.json())
+    playerCloudState = normalizePlayerCloudState(state)
     isPlayerCloudReady = true
 
     try {
@@ -312,38 +287,14 @@ export async function performPlayerCloudAction(
     throw new Error('Não foi possível conectar ao servidor do jogador.')
   }
 
-  const response = await fetch(baseUrl + path, {
+  const result = await requestPlayerCloud({
+    baseUrl,
+    token,
+    path,
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: 'Bearer ' + token,
-      ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {})
-    },
-    body: JSON.stringify(body)
+    body,
+    idempotencyKey
   })
-
-  if (!response.ok) {
-    const responseBody = await response.text()
-    let detail = responseBody
-
-    try {
-      const parsedBody = JSON.parse(responseBody)
-      detail = Array.isArray(parsedBody.message)
-        ? parsedBody.message.join('; ')
-        : parsedBody.message || parsedBody.error || responseBody
-    } catch {
-      // Keep the original response text when the server did not return JSON.
-    }
-
-    throw new Error(
-      'Player action failed (HTTP ' +
-        response.status +
-        ')' +
-        (detail ? ': ' + detail : '.')
-    )
-  }
-
-  const result: unknown = await response.json()
 
   if (!isPlayerCloudActionResponse(result)) {
     throw new Error('O servidor retornou um estado de jogador inválido.')
