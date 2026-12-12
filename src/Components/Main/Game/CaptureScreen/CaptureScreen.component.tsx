@@ -55,7 +55,11 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   })
 
   const isPersisting = minigame.status === 'success'
-  const captureScreenClassName = `capture-screen capture-screen-${minigame.status} game-screen-surface`
+  const captureScreenClassName = [
+    'capture-screen',
+    `capture-screen-${minigame.status}`,
+    'game-screen-surface'
+  ].join(' ')
 
   return (
     <section
