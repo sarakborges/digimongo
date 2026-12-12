@@ -3,29 +3,28 @@ import type {
   PlayerProfile,
   SpawnPlayerState
 } from '../../../Types'
+import { getTexts } from '../../Language'
+import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
+import {
+  type StoredCapturedDigimon,
+  isCapturedDigimon
+} from '../Collection/isCapturedDigimon.helper'
+import {
+  type StoredPlayerProfile,
+  isPlayerProfile
+} from '../Profile/isPlayerProfile.helper'
+import {
+  type PlayerCloudActionResponse,
+  isPlayerCloudActionResponse
+} from './isPlayerCloudActionResponse.helper'
+import { isPlayerDigitama } from './isPlayerDigitama.helper'
+import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
+import { requestPlayerCloud } from './requestPlayerCloud.helper'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
 import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../../Constants/Spawns.constants'
-
-import { getTexts } from '../../Language'
-import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
-import {
-  isCapturedDigimon,
-  type StoredCapturedDigimon
-} from '../Collection/isCapturedDigimon.helper'
-import {
-  isPlayerProfile,
-  type StoredPlayerProfile
-} from '../Profile/isPlayerProfile.helper'
-import {
-  isPlayerCloudActionResponse,
-  type PlayerCloudActionResponse
-} from './isPlayerCloudActionResponse.helper'
-import { isPlayerDigitama } from './isPlayerDigitama.helper'
-import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
-import { requestPlayerCloud } from './requestPlayerCloud.helper'
 
 export const PLAYER_CLOUD_TOKEN_STORAGE_KEY = 'digimongo_player_session_token'
 export const PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY =
@@ -142,10 +141,7 @@ export function clearLegacyPlayerStorage() {
 
 function handlePlayerCloudOnline() {
   void playerCloudPersistence.flush().catch((error) => {
-    console.error(
-      'Could not synchronize player state after reconnect.',
-      error
-    )
+    console.error('Could not synchronize player state after reconnect.', error)
   })
 }
 

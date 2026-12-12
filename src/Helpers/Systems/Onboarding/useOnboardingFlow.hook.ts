@@ -1,7 +1,8 @@
 import { useState } from 'react'
 
-import { getTexts } from '../../../Helpers/Language'
 import { useScreenTransition } from '../Navigation'
+
+import { getTexts } from '../../../Helpers/Language'
 
 type OnboardingStage = 'welcome' | 'dialog'
 
