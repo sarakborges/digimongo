@@ -36,6 +36,7 @@ let initializationPromise: Promise<void> | null = null
 let pendingPatch: Partial<PlayerCloudState> = {}
 let savePromise: Promise<void> | null = null
 let retryTimeout: number | null = null
+let batchDepth = 0
 
 const listeners = new Set<() => void>()
 
@@ -64,7 +65,7 @@ function normalizePlayerCloudState(value: unknown): PlayerCloudState {
 }
 
 export function getPlayerCloudApiBaseUrl(): string {
-  return (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\/+$/, '')
+  return (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\\/+$/, '')
 }
 
 export function getPlayerCloudState(): PlayerCloudState | null {
@@ -93,6 +94,8 @@ export function resetPlayerCloudSession() {
   isPlayerCloudReady = false
   initializationPromise = null
   pendingPatch = {}
+  savePromise = null
+  batchDepth = 0
   notifyPlayerCloudListeners()
 }
 
@@ -108,7 +111,9 @@ function scheduleRetry() {
 
   retryTimeout = window.setTimeout(() => {
     retryTimeout = null
-    void flushPlayerCloudState()
+    void flushPlayerCloudState().catch((error) => {
+      console.error('Could not retry player state synchronization.', error)
+    })
   }, 30000)
 }
 
@@ -133,7 +138,7 @@ async function flushPlayerCloudState(): Promise<void> {
 
   if (!baseUrl || !token) {
     scheduleRetry()
-    return
+    throw new Error('Não foi possível conectar ao servidor do jogador.')
   }
 
   savePromise = (async () => {
@@ -158,9 +163,8 @@ async function flushPlayerCloudState(): Promise<void> {
         }
       } catch (error) {
         pendingPatch = { ...patch, ...pendingPatch }
-        console.error('Could not synchronize player state.', error)
         scheduleRetry()
-        break
+        throw error
       }
     }
   })()
@@ -169,6 +173,25 @@ async function flushPlayerCloudState(): Promise<void> {
     await savePromise
   } finally {
     savePromise = null
+  }
+}
+
+export async function flushPlayerCloudChanges(): Promise<void> {
+  await flushPlayerCloudState()
+}
+
+export async function runPlayerCloudBatch<Result>(
+  operation: () => Result | Promise<Result>
+): Promise<Result> {
+  batchDepth += 1
+
+  try {
+    return await operation()
+  } finally {
+    batchDepth -= 1
+    if (batchDepth === 0) {
+      await flushPlayerCloudState()
+    }
   }
 }
 
@@ -208,7 +231,11 @@ export async function initializePlayerCloudSession(): Promise<void> {
     }
 
     notifyPlayerCloudListeners()
-    window.addEventListener('online', () => void flushPlayerCloudState())
+    window.addEventListener('online', () => {
+      void flushPlayerCloudState().catch((error) => {
+        console.error('Could not synchronize player state after reconnect.', error)
+      })
+    })
   })().finally(() => {
     initializationPromise = null
   })
@@ -224,13 +251,13 @@ export async function updatePlayerCloudSection<Section extends PlayerCloudSectio
     throw new Error('The cloud player session is not ready.')
   }
 
-  if (playerCloudState[section] === value) {
-    await flushPlayerCloudState()
-    return
+  if (playerCloudState[section] !== value) {
+    playerCloudState = { ...playerCloudState, [section]: value }
+    pendingPatch = { ...pendingPatch, [section]: value }
+    notifyPlayerCloudListeners()
   }
 
-  playerCloudState = { ...playerCloudState, [section]: value }
-  pendingPatch = { ...pendingPatch, [section]: value }
-  notifyPlayerCloudListeners()
-  await flushPlayerCloudState()
+  if (batchDepth === 0) {
+    await flushPlayerCloudState()
+  }
 }
