@@ -8,7 +8,10 @@ import type {
 } from '../../../Types'
 import { reverseGeocodeCity } from '../../Geo'
 import { getTextLanguage } from '../../Language'
-import { flushPlayerCloudChanges, runPlayerCloudBatch } from '../PlayerCloud/playerCloudStore.helper'
+import {
+  flushPlayerCloudChanges,
+  runPlayerCloudBatch
+} from '../PlayerCloud/playerCloudStore.helper'
 import { getRandomIntegerBetween } from './getRandomIntegerBetween.helper'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
@@ -176,7 +179,7 @@ export function useGameCaptureSuccess({
     } finally {
       setIsSavingCapture(false)
     }
-  }, [finishCapture, isSavingCapture])
+  }, [finishCapture, flushPlayerCloudChanges, isSavingCapture])
 
   const clearLastCapture = useCallback(() => {
     setLastCapturedDigimon(null)
