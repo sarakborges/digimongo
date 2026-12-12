@@ -104,7 +104,7 @@ export function usePlayerProfile() {
 
   async function collectPointOfInterestReward(
     pointId: string,
-    _cooldownDurationMs: number
+    idempotencyKey: string
   ): Promise<number | null> {
     const normalizedPointId = pointId.trim()
 
@@ -116,7 +116,7 @@ export function usePlayerProfile() {
       cooldownUntil: number
     }>('/api/players/access-points/interactions', {
       accessPointId: normalizedPointId
-    })
+    }, idempotencyKey)
 
     return Number.isSafeInteger(result.cooldownUntil)
       ? result.cooldownUntil
