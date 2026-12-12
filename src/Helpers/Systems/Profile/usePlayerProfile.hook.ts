@@ -6,7 +6,6 @@ import { writePlayerProfile } from './writePlayerProfile.helper'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
 import {
   flushPlayerCloudChanges,
-  performPlayerCloudAction,
   subscribePlayerCloudState
 } from '../PlayerCloud/playerCloudStore.helper'
 
@@ -80,35 +79,11 @@ export function usePlayerProfile() {
     }
   }
 
-  async function collectPointOfInterestReward(
-    pointId: string,
-    idempotencyKey: string
-  ): Promise<number | null> {
-    const normalizedPointId = pointId.trim()
-
-    if (!profile || !normalizedPointId) {
-      return null
-    }
-
-    const result = await performPlayerCloudAction<{
-      cooldownUntil: number
-    }>(
-      '/api/players/access-points/interactions',
-      { accessPointId: normalizedPointId },
-      idempotencyKey
-    )
-
-    return Number.isSafeInteger(result.cooldownUntil)
-      ? result.cooldownUntil
-      : null
-  }
-
   return {
     profile,
     saveProfile,
     renamePlayerName,
     saveDigimonCollectionSort,
-    collectPointOfInterestReward,
     markPoiIntroductionSeen: () => markPageSeen('poi'),
     markDungeonIntroductionSeen: () => markPageSeen('dungeon'),
     markPageSeen

@@ -5,10 +5,6 @@ import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 
 type UseGameWorldSessionProps = {
   profile: Parameters<typeof useGameWorld>[0]['profile']
-  collectPointOfInterestReward: (
-    pointId: string,
-    idempotencyKey: string
-  ) => Promise<number | null>
   onTransition: () => void
   onReturnToMap: () => void
   onViewCapturedDigimon: (digimonId: string) => void
@@ -16,16 +12,11 @@ type UseGameWorldSessionProps = {
 
 export function useGameWorldSession({
   profile,
-  collectPointOfInterestReward,
   onTransition,
   onReturnToMap,
   onViewCapturedDigimon
 }: UseGameWorldSessionProps) {
-  const interactions = useGameWorldInteractions({
-    profile,
-    collectPointOfInterestReward,
-    onTransition
-  })
+  const interactions = useGameWorldInteractions({ profile, onTransition })
   const map = useGameWorld({
     profile,
     onEncounterSelect: interactions.handleEncounterSelect,

@@ -16,7 +16,6 @@ export function useGameController() {
   })
   const world = useGameWorldSession({
     profile: cloudSession.isReady ? player.profile : null,
-    collectPointOfInterestReward: player.collectPointOfInterestReward,
     onTransition: navigation.triggerTransition,
     onReturnToMap: navigation.handleReturnToMap,
     onViewCapturedDigimon: player.handleOpenFromMap

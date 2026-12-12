@@ -5,19 +5,15 @@ import type {
   PlayerProfile,
   PointOfInterest
 } from '../../../Types'
+import { collectPointOfInterestReward } from './collectPointOfInterestReward.helper'
 
 type UseGameWorldInteractionsProps = {
   profile: PlayerProfile | null
-  collectPointOfInterestReward: (
-    pointId: string,
-    idempotencyKey: string
-  ) => Promise<number | null>
   onTransition: () => void
 }
 
 export function useGameWorldInteractions({
   profile,
-  collectPointOfInterestReward,
   onTransition
 }: UseGameWorldInteractionsProps) {
   const [selectedEncounter, setSelectedEncounter] =
@@ -89,7 +85,7 @@ export function useGameWorldInteractions({
 
       return cooldownUntil
     },
-    [collectPointOfInterestReward, selectedPointOfInterest]
+    [selectedPointOfInterest]
   )
 
   return {
