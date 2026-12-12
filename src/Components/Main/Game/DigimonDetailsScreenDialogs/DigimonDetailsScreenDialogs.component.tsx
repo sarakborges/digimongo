@@ -1,3 +1,4 @@
+import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
 import { DigimonDecomposeModal } from '../DigimonDecomposeModal'
 import { NameEditModal } from '../NameEditModal'
 
@@ -11,8 +12,14 @@ type DigimonDetailsScreenDialogsProps = {
   onNicknameChange: (value: string) => void
   onNicknameCancel: () => void
   onNicknameSave: () => void
+  nicknameIsSaving: boolean
+  nicknameHasError: boolean
+  onRetryNicknameSave: () => Promise<void>
   onDecomposeCancel: () => void
   onDecomposeConfirm: () => void
+  decomposeIsSaving: boolean
+  decomposeHasError: boolean
+  onRetryDecompose: () => Promise<void>
 }
 
 export function DigimonDetailsScreenDialogs({
@@ -23,8 +30,14 @@ export function DigimonDetailsScreenDialogs({
   onNicknameChange,
   onNicknameCancel,
   onNicknameSave,
+  nicknameIsSaving,
+  nicknameHasError,
+  onRetryNicknameSave,
   onDecomposeCancel,
-  onDecomposeConfirm
+  onDecomposeConfirm,
+  decomposeIsSaving,
+  decomposeHasError,
+  onRetryDecompose
 }: DigimonDetailsScreenDialogsProps) {
   return (
     <>
@@ -42,12 +55,41 @@ export function DigimonDetailsScreenDialogs({
         onChange={onNicknameChange}
         onCancel={onNicknameCancel}
         onSave={onNicknameSave}
+        isSaving={nicknameIsSaving}
+        operationFeedback={
+          <AsyncOperationFeedback
+            isSaving={nicknameIsSaving}
+            savingMessage={getTexts('GAME_DETAILS_ACTION_SAVING')}
+            errorMessage={
+              nicknameHasError
+                ? getTexts('GAME_DETAILS_ACTION_SAVE_ERROR')
+                : null
+            }
+            retryLabel={getTexts('GAME_DETAILS_ACTION_RETRY')}
+            onRetry={async () => onRetryNicknameSave()}
+          />
+        }
       />
       <DigimonDecomposeModal
         open={decomposeOpen}
         displayName={displayName}
         onCancel={onDecomposeCancel}
         onConfirm={onDecomposeConfirm}
+        isSaving={decomposeIsSaving}
+        hasError={decomposeHasError}
+        operationFeedback={
+          <AsyncOperationFeedback
+            isSaving={decomposeIsSaving}
+            savingMessage={getTexts('GAME_DETAILS_ACTION_SAVING')}
+            errorMessage={
+              decomposeHasError
+                ? getTexts('GAME_DETAILS_ACTION_SAVE_ERROR')
+                : null
+            }
+            retryLabel={getTexts('GAME_DETAILS_ACTION_RETRY')}
+            onRetry={onRetryDecompose}
+          />
+        }
       />
     </>
   )

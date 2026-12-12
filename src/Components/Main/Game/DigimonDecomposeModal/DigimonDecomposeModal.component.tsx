@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import { Button } from '../../../../DesignSystem/Button'
 import { Modal } from '../../../../DesignSystem/Modal'
 import { FaCheck, FaXmark } from 'react-icons/fa6'
@@ -11,13 +13,19 @@ type DigimonDecomposeModalProps = {
   displayName: string
   onCancel: () => void
   onConfirm: () => void
+  operationFeedback?: ReactNode
+  isSaving?: boolean
+  hasError?: boolean
 }
 
 export function DigimonDecomposeModal({
   open,
   displayName,
   onCancel,
-  onConfirm
+  onConfirm,
+  operationFeedback,
+  isSaving = false,
+  hasError = false
 }: DigimonDecomposeModalProps) {
   if (!open) return null
 
@@ -36,6 +44,7 @@ export function DigimonDecomposeModal({
         <p className="digimon-details-screen-decompose-modal-description">
           {getTexts('GAME_DETAILS_DECOMPOSE_CONFIRMATION_DESCRIPTION')}
         </p>
+        {operationFeedback}
         <div className="digimon-details-screen-decompose-modal-actions">
           <Button
             type="button"
@@ -48,10 +57,11 @@ export function DigimonDecomposeModal({
               '{{NAME}}': displayName
             })}
             onClick={onCancel}
+            disabled={isSaving}
           >
             <FaXmark aria-hidden="true" />
           </Button>
-          <Button
+          {!hasError && <Button
             type="button"
             className="game-control-button"
             aria-label={getTexts('GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL', {
@@ -61,9 +71,10 @@ export function DigimonDecomposeModal({
               '{{NAME}}': displayName
             })}
             onClick={onConfirm}
+            disabled={isSaving}
           >
             <FaCheck aria-hidden="true" />
-          </Button>
+          </Button>}
         </div>
       </div>
     </Modal>
