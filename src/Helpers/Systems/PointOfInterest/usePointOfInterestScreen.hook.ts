@@ -65,9 +65,7 @@ export function usePointOfInterestScreen({
       pendingIdempotencyKey.current = null
     } catch (error) {
       console.error('Could not save Access Point reward.', error)
-      setSaveError(
-        error instanceof Error ? error.message : getTexts('GAME_POI_SAVE_ERROR')
-      )
+      setSaveError(getTexts('GAME_POI_SAVE_ERROR'))
     } finally {
       isSavingRef.current = false
       setIsSaving(false)

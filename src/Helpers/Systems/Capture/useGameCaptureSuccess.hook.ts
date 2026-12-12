@@ -83,11 +83,7 @@ export function useGameCaptureSuccess({
         await saveCapture(encounter.id, noErrors)
       } catch (error) {
         console.error('Could not save the captured Digimon.', error)
-        setCaptureSaveError(
-          error instanceof Error
-            ? error.message
-            : getTexts('GAME_CAPTURE_SAVE_ERROR')
-        )
+        setCaptureSaveError(getTexts('GAME_CAPTURE_SAVE_ERROR'))
       } finally {
         setIsSavingCapture(false)
       }
@@ -107,11 +103,7 @@ export function useGameCaptureSuccess({
       await saveCapture(spawnId, pendingNoErrorsRef.current)
     } catch (error) {
       console.error('Could not retry the captured Digimon save.', error)
-      setCaptureSaveError(
-        error instanceof Error
-          ? error.message
-          : getTexts('GAME_CAPTURE_SAVE_ERROR')
-      )
+      setCaptureSaveError(getTexts('GAME_CAPTURE_SAVE_ERROR'))
     } finally {
       setIsSavingCapture(false)
     }
