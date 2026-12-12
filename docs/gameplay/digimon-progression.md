@@ -288,7 +288,6 @@ Os streaks de captura e de Access Points são independentes. A data é calculada
 
 O streak de captura concede bônus de XP, mas não adiciona Digital Energy além das 100 unidades base de cada captura. O streak de Access Points também concede Digital Energy; sua regra está descrita em `access-points.md`.
 
-
 ## Identidade do perfil
 
 O nome do jogador é exibido preservando maiúsculas e minúsculas. O ícone de lápis ao lado do nome abre o mesmo modal de edição compartilhado com os apelidos dos Digimons. Ao salvar, o valor é normalizado com remoção de espaços externos e persistido em `profile.name`, sem substituir os demais dados do perfil. O padding superior da tela de Profile acompanha os 20 px da tela da coleção de Digimons.
