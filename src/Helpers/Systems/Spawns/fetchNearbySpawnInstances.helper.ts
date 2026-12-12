@@ -1,5 +1,8 @@
 import type { Coordinates, SpawnInstance } from '../../../Types'
-import { getPlayerCloudAccessToken, getPlayerCloudApiBaseUrl } from '../PlayerCloud/playerCloudStore.helper'
+import {
+  getPlayerCloudAccessToken,
+  getPlayerCloudApiBaseUrl
+} from '../PlayerCloud/playerCloudStore.helper'
 
 import { SPAWN_PRELOAD_RADIUS_METERS } from '../../../Constants/Game.constants'
 
