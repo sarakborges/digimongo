@@ -33,7 +33,7 @@ export function GameSceneScreenLayers({
       <GameTransitionLayer
         captureFlashVisible={captureFlashVisible}
         screenTransitionKey={screenTransitionKey}
-        levelUpLevel={levelUpLevel}
+        levelUpLevel={activeGameScreen === 'map' ? levelUpLevel : null}
         onCaptureFlashEnd={handleCaptureFlashEnd}
         onTransitionEnd={completeTransition}
         onCloseLevelUp={dismissLevelUp}
