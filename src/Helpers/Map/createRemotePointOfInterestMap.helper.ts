@@ -3,9 +3,9 @@ import {
   createAccessPointRepository,
   getAccessPointCellIds
 } from '../AccessPoints'
+import { recordPlayerWorldPresence } from '../AccessPoints/recordPlayerWorldPresence.helper'
 import { getDistanceInMeters } from '../Geo'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
-import { recordPlayerWorldPresence } from '../AccessPoints/recordPlayerWorldPresence.helper'
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 
 import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
