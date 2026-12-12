@@ -1,0 +1,105 @@
+.world-point-screen {
+  pointer-events: auto;
+  position: absolute;
+  z-index: 1200;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 88px 22px 84px;
+  overflow: auto;
+  color: var(--palette-white);
+  isolation: isolate;
+  animation: world-point-screen-enter var(--game-screen-enter-duration) ease-out both;
+}
+
+.world-point-screen-hero {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.world-point-screen-header {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+.world-point-screen-dungeon .world-point-screen-header {
+  gap: 10px;
+}
+
+.world-point-screen-eyebrow {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.2em;
+}
+
+.world-point-screen-access-point .world-point-screen-eyebrow {
+  color: var(--palette-blue);
+}
+
+.world-point-screen-dungeon .world-point-screen-eyebrow {
+  color: var(--palette-lilac);
+}
+
+.world-point-screen-title {
+  max-width: 100%;
+  margin: 0;
+  color: var(--palette-white);
+  font-size: 29px;
+  font-weight: 850;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.world-point-screen-access-point .world-point-screen-title {
+  text-shadow: 0 0 18px
+    color-mix(in srgb, var(--palette-blue) 24%, transparent);
+}
+
+.world-point-screen-dungeon .world-point-screen-title {
+  text-shadow: 0 0 18px
+    color-mix(in srgb, var(--palette-lilac) 24%, transparent);
+}
+
+.world-point-screen-image {
+  display: block;
+  flex: 0 0 auto;
+  width: 224px;
+  height: auto;
+  aspect-ratio: 1;
+  border: 3px solid;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.world-point-screen-access-point .world-point-screen-image {
+  border-color: color-mix(in srgb, var(--palette-blue) 54%, transparent);
+  box-shadow:
+    0 0 0 8px color-mix(in srgb, var(--palette-blue) 9%, transparent),
+    0 0 28px color-mix(in srgb, var(--palette-blue) 24%, transparent);
+}
+
+.world-point-screen-dungeon .world-point-screen-image {
+  border-color: color-mix(in srgb, var(--palette-lilac) 54%, transparent);
+  box-shadow:
+    0 0 0 8px color-mix(in srgb, var(--palette-lilac) 9%, transparent),
+    0 0 28px color-mix(in srgb, var(--palette-lilac) 24%, transparent);
+}
+
+@keyframes world-point-screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

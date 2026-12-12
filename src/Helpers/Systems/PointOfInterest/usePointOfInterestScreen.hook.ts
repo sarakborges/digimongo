@@ -19,7 +19,6 @@ export function usePointOfInterestScreen({
   onCollectReward
 }: UsePointOfInterestScreenProps) {
   const [now, setNow] = useState(() => Date.now())
-  const [imageFailed, setImageFailed] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
   const [rewards, setRewards] = useState<
@@ -38,10 +37,6 @@ export function usePointOfInterestScreen({
 
     return () => window.clearInterval(interval)
   }, [isCoolingDown])
-
-  useEffect(() => {
-    setImageFailed(false)
-  }, [point.id, point.imageUrl])
 
   useEffect(() => {
     pendingIdempotencyKey.current = null
@@ -73,7 +68,6 @@ export function usePointOfInterestScreen({
   }
 
   return {
-    imageFailed,
     cooldownRemainingMs,
     isAvailable: point.available && !isCoolingDown,
     isSaving,
@@ -81,7 +75,6 @@ export function usePointOfInterestScreen({
     rewards,
     remainingTime: formatCooldownRemaining(cooldownRemainingMs),
     handleCollectReward,
-    handleRetry: handleCollectReward,
-    handleImageError: () => setImageFailed(true)
+    handleRetry: handleCollectReward
   }
 }

@@ -1,12 +1,11 @@
-import { type FC, useEffect, useState } from 'react'
+import type { FC } from 'react'
 
 import type { PointOfInterest } from '../../../../Types'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { WorldPointScreen } from '../WorldPointScreen'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-import './DungeonScreen.style.css'
 
 type DungeonScreenProps = {
   point: PointOfInterest
@@ -20,46 +19,26 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({
   showIntroduction,
   onDismissIntroduction,
   onClose
-}) => {
-  const [imageFailed, setImageFailed] = useState(false)
-
-  useEffect(() => {
-    setImageFailed(false)
-  }, [point.id, point.imageUrl])
-
-  return (
-    <section
-      className="dungeon-screen game-screen-surface"
-      aria-label={getTexts('GAME_DUNGEON_SCREEN_LABEL', {
-        '{{NAME}}': point.name
-      })}
-    >
-      {point.imageUrl && !imageFailed && (
-        <img
-          className="dungeon-screen-image"
-          src={point.imageUrl}
-          alt={point.name}
-          loading="lazy"
-          onError={() => setImageFailed(true)}
-        />
-      )}
-      <header className="dungeon-screen-header">
-        <p className="dungeon-screen-eyebrow">
-          {getTexts('GAME_DUNGEON_CATEGORY_LABEL')}
-        </p>
-        <h1 className="dungeon-screen-title">{point.name}</h1>
-      </header>
-      <GameScreenBackButton
-        ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
-        onClick={onClose}
+}) => (
+  <WorldPointScreen
+    variant="dungeon"
+    ariaLabel={getTexts('GAME_DUNGEON_SCREEN_LABEL', {
+      '{{NAME}}': point.name
+    })}
+    categoryLabel={getTexts('GAME_DUNGEON_CATEGORY_LABEL')}
+    name={point.name}
+    imageUrl={point.imageUrl}
+  >
+    <GameScreenBackButton
+      ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
+      onClick={onClose}
+    />
+    {showIntroduction && (
+      <FirstVisitIntroductionModal
+        title={getTexts('GAME_DUNGEON_INTRODUCTION_TITLE')}
+        description={getTexts('GAME_DUNGEON_INTRODUCTION_DESCRIPTION')}
+        onContinue={onDismissIntroduction}
       />
-      {showIntroduction && (
-        <FirstVisitIntroductionModal
-          title={getTexts('GAME_DUNGEON_INTRODUCTION_TITLE')}
-          description={getTexts('GAME_DUNGEON_INTRODUCTION_DESCRIPTION')}
-          onContinue={onDismissIntroduction}
-        />
-      )}
-    </section>
-  )
-}
+    )}
+  </WorldPointScreen>
+)

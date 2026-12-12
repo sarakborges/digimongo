@@ -7,11 +7,10 @@ import type {
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { PointOfInterestRewardControls } from './PointOfInterestRewardControls'
+import { WorldPointScreen } from '../WorldPointScreen'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { usePointOfInterestScreen } from '../../../../Helpers/Systems/PointOfInterest'
-
-import './PointOfInterestScreen.style.css'
 
 type PointOfInterestScreenProps = {
   point: PointOfInterest
@@ -33,29 +32,15 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   const screen = usePointOfInterestScreen({ point, onCollectReward })
 
   return (
-    <section
-      className="point-of-interest-screen game-screen-surface"
-      aria-label={getTexts('GAME_POI_SCREEN_LABEL', {
+    <WorldPointScreen
+      variant="access-point"
+      ariaLabel={getTexts('GAME_POI_SCREEN_LABEL', {
         '{{NAME}}': point.name
       })}
+      categoryLabel={getTexts('GAME_POI_CATEGORY_LABEL')}
+      name={point.name}
+      imageUrl={point.imageUrl}
     >
-      <div className="point-of-interest-screen-hero">
-        <p className="point-of-interest-screen-eyebrow">
-          {getTexts('GAME_POI_CATEGORY_LABEL')}
-        </p>
-        {point.imageUrl && !screen.imageFailed && (
-          <img
-            className="point-of-interest-screen-image"
-            src={point.imageUrl}
-            alt={point.name}
-            loading="lazy"
-            onError={screen.handleImageError}
-          />
-        )}
-      </div>
-      <header className="point-of-interest-screen-header">
-        <h1 className="point-of-interest-screen-title">{point.name}</h1>
-      </header>
       <PointOfInterestRewardControls {...screen} />
       {!screen.isSaving && !screen.saveError && (
         <GameScreenBackButton
@@ -70,6 +55,6 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
           onContinue={onDismissIntroduction}
         />
       )}
-    </section>
+    </WorldPointScreen>
   )
 }
