@@ -264,7 +264,8 @@ export async function initializePlayerCloudSession(): Promise<void> {
 
 export async function performPlayerCloudAction<Result>(
   path: string,
-  body: Record<string, string>
+  body: Record<string, string>,
+  idempotencyKey?: string
 ): Promise<Result> {
   if (!isPlayerCloudReady) {
     throw new Error('The cloud player session is not ready.')
@@ -289,7 +290,8 @@ export async function performPlayerCloudAction<Result>(
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: 'Bearer ' + token
+      Authorization: 'Bearer ' + token,
+      ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {})
     },
     body: JSON.stringify(body)
   })
