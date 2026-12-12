@@ -24,6 +24,7 @@ export function GameScene({
     mapContainerRef,
     isMapActive,
     saveProfile,
+    renamePlayerName,
     playerSessionReady,
     playerSessionError
   } = controller
