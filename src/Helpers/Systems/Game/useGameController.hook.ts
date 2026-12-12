@@ -16,9 +16,6 @@ export function useGameController() {
   })
   const world = useGameWorldSession({
     profile: cloudSession.isReady ? player.profile : null,
-    addDigimon: player.addDigimon,
-    addCaptureRewards: player.addCaptureRewards,
-    updateDigimonCity: player.updateDigimonCity,
     collectPointOfInterestReward: player.collectPointOfInterestReward,
     onTransition: navigation.triggerTransition,
     onReturnToMap: navigation.handleReturnToMap,

@@ -261,6 +261,66 @@ export async function initializePlayerCloudSession(): Promise<void> {
   return initializationPromise
 }
 
+export async function performPlayerCloudAction<Result>(
+  path: string,
+  body: Record<string, string>
+): Promise<Result> {
+  if (!isPlayerCloudReady) {
+    throw new Error('The cloud player session is not ready.')
+  }
+
+  await flushPlayerCloudState()
+
+  const baseUrl = getPlayerCloudApiBaseUrl()
+  const token = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
+
+  if (!baseUrl || !token) {
+    throw new Error('Não foi possível conectar ao servidor do jogador.')
+  }
+
+  const response = await fetch(baseUrl + path, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + token
+    },
+    body: JSON.stringify(body)
+  })
+
+  if (!response.ok) {
+    const responseBody = await response.text()
+    let detail = responseBody
+
+    try {
+      const parsedBody = JSON.parse(responseBody)
+      detail = Array.isArray(parsedBody.message)
+        ? parsedBody.message.join('; ')
+        : parsedBody.message || parsedBody.error || responseBody
+    } catch {
+      // Keep the original response text when the server did not return JSON.
+    }
+
+    throw new Error(
+      'Player action failed (HTTP ' +
+        response.status +
+        ')' +
+        (detail ? ': ' + detail : '.')
+    )
+  }
+
+  const result: unknown = await response.json()
+
+  if (!isRecord(result) || !isRecord(result.state)) {
+    throw new Error('O servidor retornou um estado de jogador inválido.')
+  }
+
+  playerCloudState = normalizePlayerCloudState(result.state)
+  pendingPatch = {}
+  notifyPlayerCloudListeners()
+
+  return result as Result
+}
+
 export async function updatePlayerCloudSection<
   Section extends PlayerCloudSection
 >(section: Section, value: PlayerCloudState[Section]) {

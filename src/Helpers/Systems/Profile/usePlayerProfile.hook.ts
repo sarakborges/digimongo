@@ -1,28 +1,17 @@
 import { useEffect, useState } from 'react'
 
 import type {
-  DigimonAttribute,
   DigimonCollectionSort,
   DigimonTrainingCost,
   PlayerProfile
 } from '../../../Types'
-import {
-  PLAYER_XP_NO_ERRORS_BONUS,
-  PLAYER_XP_PER_CAPTURE,
-  PLAYER_XP_PER_POINT_OF_INTEREST
-} from '../../../Constants/PlayerProgression.constants'
 import { readPlayerProfile } from './readPlayerProfile.helper'
 import { writePlayerProfile } from './writePlayerProfile.helper'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
-import { getUpdatedCaptureStatistics } from './getUpdatedCaptureStatistics.helper'
-import { getDailyActivityProgress } from './getDailyActivityProgress.helper'
-import { shouldDropPattern } from '../Patterns/shouldDropPattern.helper'
 import {
-  runPlayerCloudBatch,
+  performPlayerCloudAction,
   subscribePlayerCloudState
 } from '../PlayerCloud/playerCloudStore.helper'
-
-const FIRST_SPECIES_CAPTURE_BONUS_XP = 500
 
 export function usePlayerProfile() {
   const [profile, setProfile] = useState<PlayerProfile | null>(
@@ -78,89 +67,6 @@ export function usePlayerProfile() {
     setProfile(savedProfile)
   }
 
-  function addCaptureRewards(
-    speciesId: string,
-    digitalEnergyReward: number,
-    noErrorsBonus = 0,
-    codeFragmentReward = 0,
-    fields: string[] = [],
-    attribute: DigimonAttribute = 'None',
-    patternDropChance = 0
-  ): {
-    patternDiscovered: boolean
-    firstSpeciesBonus: number
-    dailyBonus: number
-  } | null {
-    if (
-      !profile ||
-      !speciesId.trim() ||
-      !Number.isSafeInteger(digitalEnergyReward) ||
-      digitalEnergyReward < 0 ||
-      !Number.isSafeInteger(noErrorsBonus) ||
-      noErrorsBonus < 0 ||
-      noErrorsBonus > PLAYER_XP_NO_ERRORS_BONUS ||
-      !Number.isSafeInteger(codeFragmentReward) ||
-      codeFragmentReward < 0 ||
-      !Number.isFinite(patternDropChance) ||
-      patternDropChance < 0 ||
-      patternDropChance > 1
-    ) {
-      return null
-    }
-
-    const isFirstSpeciesCapture =
-      !profile.statistics.speciesCaught.includes(speciesId)
-    const dailyProgress = getDailyActivityProgress(
-      profile.dailyStreaks?.captures
-    )
-    const firstSpeciesBonus = isFirstSpeciesCapture
-      ? FIRST_SPECIES_CAPTURE_BONUS_XP
-      : 0
-    const dailyBonus = dailyProgress.bonusExperience
-    const patternDiscovered =
-      !profile.discoveredPatterns.includes(speciesId) &&
-      shouldDropPattern(patternDropChance)
-
-    try {
-      const savedProfile = writePlayerProfile({
-        ...profile,
-        discoveredPatterns: patternDiscovered
-          ? [...profile.discoveredPatterns, speciesId]
-          : profile.discoveredPatterns,
-        experience:
-          profile.experience +
-          PLAYER_XP_PER_CAPTURE +
-          noErrorsBonus +
-          firstSpeciesBonus +
-          dailyBonus,
-        digitalEnergy: profile.digitalEnergy + digitalEnergyReward,
-        speciesCodes: {
-          ...profile.speciesCodes,
-          [speciesId]: (profile.speciesCodes[speciesId] ?? 0) + 1
-        },
-        codeFragments: profile.codeFragments + codeFragmentReward,
-        dailyStreaks: {
-          captures: dailyProgress.streak,
-          accessPoints: profile.dailyStreaks?.accessPoints ?? {
-            lastDate: '',
-            days: 0
-          }
-        },
-        statistics: getUpdatedCaptureStatistics(
-          profile.statistics,
-          speciesId,
-          fields,
-          attribute
-        )
-      })
-
-      setProfile(savedProfile)
-      return { patternDiscovered, firstSpeciesBonus, dailyBonus }
-    } catch {
-      return null
-    }
-  }
-
   function markPageSeen(pageId: string): boolean {
     if (!profile || !pageId.trim()) return false
     try {
@@ -198,58 +104,23 @@ export function usePlayerProfile() {
 
   async function collectPointOfInterestReward(
     pointId: string,
-    cooldownDurationMs: number
+    _cooldownDurationMs: number
   ): Promise<number | null> {
     const normalizedPointId = pointId.trim()
 
-    if (
-      !profile ||
-      !normalizedPointId ||
-      !Number.isSafeInteger(cooldownDurationMs) ||
-      cooldownDurationMs <= 0
-    ) {
+    if (!profile || !normalizedPointId) {
       return null
     }
 
-    const now = Date.now()
-    const currentCooldown =
-      profile.pointOfInterestCooldowns?.[normalizedPointId] ?? 0
-
-    if (currentCooldown > now) return null
-
-    const cooldownUntil = now + cooldownDurationMs
-    if (!Number.isSafeInteger(cooldownUntil)) return null
-
-    const dailyProgress = getDailyActivityProgress(
-      profile.dailyStreaks?.accessPoints
-    )
-
-    await runPlayerCloudBatch(() => {
-      const savedProfile = writePlayerProfile({
-        ...profile,
-        experience:
-          profile.experience +
-          PLAYER_XP_PER_POINT_OF_INTEREST +
-          dailyProgress.bonusExperience,
-        digitalEnergy:
-          profile.digitalEnergy + dailyProgress.bonusDigitalEnergy,
-        dailyStreaks: {
-          captures: profile.dailyStreaks?.captures ?? {
-            lastDate: '',
-            days: 0
-          },
-          accessPoints: dailyProgress.streak
-        },
-        pointOfInterestCooldowns: {
-          ...profile.pointOfInterestCooldowns,
-          [normalizedPointId]: cooldownUntil
-        }
-      })
-
-      setProfile(savedProfile)
+    const result = await performPlayerCloudAction<{
+      cooldownUntil: number
+    }>('/api/players/access-points/interactions', {
+      accessPointId: normalizedPointId
     })
 
-    return cooldownUntil
+    return Number.isSafeInteger(result.cooldownUntil)
+      ? result.cooldownUntil
+      : null
   }
 
   function addSpeciesCode(speciesId: string, quantity = 1): boolean {
@@ -310,7 +181,6 @@ export function usePlayerProfile() {
     saveProfile,
     renamePlayerName,
     saveDigimonCollectionSort,
-    addCaptureRewards,
     collectPointOfInterestReward,
     addSpeciesCode,
     spendTrainingResources,

@@ -1,14 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import type { CapturedDigimon, DigimonEncounter } from '../../../Types'
+import type { CapturedDigimon } from '../../../Types'
 import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 import { readPlayerCollection } from './readPlayerCollection.helper'
 import { writePlayerCollection } from './writePlayerCollection.helper'
-
-type AddDigimonResult = {
-  digimon: CapturedDigimon
-  persisted: boolean
-}
 
 export function usePlayerCollection() {
   const [collection, setCollection] =
@@ -22,33 +17,6 @@ export function usePlayerCollection() {
         collectionRef.current = nextCollection
         setCollection(nextCollection)
       }),
-    []
-  )
-
-  const addDigimon = useCallback(
-    (encounter: DigimonEncounter): AddDigimonResult => {
-      const capturedAt = Date.now()
-      const capturedDigimon: CapturedDigimon = {
-        id: `${encounter.id}-${capturedAt}`,
-        speciesId: encounter.speciesId,
-        name: encounter.name,
-        capturedAt,
-        level: encounter.level,
-        ivs: { ...encounter.ivs },
-        fastAttack: { ...encounter.fastAttack },
-        chargedAttack: { ...encounter.chargedAttack },
-        ...(encounter.city ? { city: encounter.city } : {})
-      }
-      const nextCollection = [...collectionRef.current, capturedDigimon]
-
-      collectionRef.current = nextCollection
-      setCollection(nextCollection)
-
-      return {
-        digimon: capturedDigimon,
-        persisted: writePlayerCollection(nextCollection)
-      }
-    },
     []
   )
 
@@ -106,39 +74,6 @@ export function usePlayerCollection() {
     []
   )
 
-  const updateDigimonCity = useCallback(
-    (digimonId: string, city: string): boolean => {
-      const normalizedCity = city.trim()
-      const currentDigimon = collectionRef.current.find(
-        (digimon) => digimon.id === digimonId
-      )
-
-      if (
-        !currentDigimon ||
-        !normalizedCity ||
-        currentDigimon.city === normalizedCity
-      ) {
-        return false
-      }
-
-      const nextCollection = collectionRef.current.map((digimon) =>
-        digimon.id === digimonId
-          ? { ...digimon, city: normalizedCity }
-          : digimon
-      )
-
-      if (!writePlayerCollection(nextCollection)) {
-        return false
-      }
-
-      collectionRef.current = nextCollection
-      setCollection(nextCollection)
-
-      return true
-    },
-    []
-  )
-
   const updateDigimonLevel = useCallback(
     (digimonId: string, level: number): boolean => {
       if (
@@ -176,10 +111,8 @@ export function usePlayerCollection() {
 
   return {
     collection,
-    addDigimon,
     removeDigimon,
     updateDigimonLevel,
-    updateDigimonNickname,
-    updateDigimonCity
+    updateDigimonNickname
   }
 }

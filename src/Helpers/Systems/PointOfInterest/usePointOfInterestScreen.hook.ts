@@ -1,10 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import type { PointOfInterest } from '../../../Types'
-import { flushPlayerCloudChanges } from '../PlayerCloud/playerCloudStore.helper'
 import { formatCooldownRemaining } from './formatCooldownRemaining.helper'
-
-import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
 
 type UsePointOfInterestScreenProps = {
   point: PointOfInterest
@@ -20,7 +17,6 @@ export function usePointOfInterestScreen({
   const [isSaving, setIsSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
   const [localCooldownUntil, setLocalCooldownUntil] = useState(0)
-  const pendingCooldownUntilRef = useRef(0)
   const cooldownUntil = Math.max(point.cooldownUntil ?? 0, localCooldownUntil)
   const cooldownRemainingMs = Math.max(cooldownUntil - now, 0)
   const isCoolingDown = cooldownRemainingMs > 0
@@ -42,13 +38,14 @@ export function usePointOfInterestScreen({
 
     setIsSaving(true)
     setSaveError(null)
-    pendingCooldownUntilRef.current = Date.now() + POINT_OF_INTEREST_COOLDOWN_MS
 
     try {
       const savedCooldown = await onCollectReward()
+
       if (!savedCooldown) {
         throw new Error('Access Point reward was not saved.')
       }
+
       setLocalCooldownUntil(savedCooldown)
       setNow(Date.now())
     } catch (error) {
@@ -70,8 +67,13 @@ export function usePointOfInterestScreen({
     setSaveError(null)
 
     try {
-      await flushPlayerCloudChanges()
-      setLocalCooldownUntil(pendingCooldownUntilRef.current)
+      const savedCooldown = await onCollectReward()
+
+      if (!savedCooldown) {
+        throw new Error('Access Point reward was not saved.')
+      }
+
+      setLocalCooldownUntil(savedCooldown)
       setNow(Date.now())
     } catch (error) {
       console.error('Could not retry Access Point reward save.', error)
