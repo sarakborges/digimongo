@@ -304,3 +304,12 @@ Os demais itens da auditoria original não foram alterados pelos commits acima. 
 ### Validação desta reimplementação
 
 Os metadados do PR #48 confirmam que ele permanece aberto e aponta para o HEAD revisado. Não foram reportados status checks para os commits consultados. O ambiente desta execução não possui checkout local nem dependências instaladas; a tentativa de obter o repositório diretamente falhou por indisponibilidade de DNS. Portanto, `npm run format:check` e `npm run build` ainda não foram executados, e nenhum resultado foi presumido.
+
+### P1 — revalidação e progresso
+
+- **Feedback assíncrono de captura e Access Point — resolvido no commit `fec2e950ecb835eaceace1dd8e49f215efd6d03e`.** Ambos compõem `Components/Global/AsyncOperationFeedback` para estado de salvamento, spinner, mensagem de erro e retry. Textos, callbacks, ações de sucesso e regras de domínio continuam nos consumidores.
+- **Progresso de nível e aba Friends do perfil — resolvido no commit desta atualização.** `PlayerProfileActivity` compõe `PlayerProfileLevelProgress`; `PlayerProfileScreen` compõe `PlayerProfileFriends`. Os estilos repetidos foram removidos das telas consumidoras e a classe da aba Friends foi escopada ao componente.
+
+Os demais itens P1/P2 permanecem pendentes de revalidação no HEAD: ownership de CSS entre telas, fronteiras de domínio, responsabilidades do cloud store, fonte de verdade do cooldown, persistência assíncrona, lifecycle dos listeners, validação dos contratos de tipos, localização, ordenação de imports e atualização documental. Não assumir que o código atual mantém todos os detalhes do snapshot inicial.
+
+A validação local continua indisponível neste ambiente: não há checkout do repositório nem dependências instaladas; `npm run format:check` e `npm run build` não foram executados. Nenhum status check foi informado pelo GitHub para o commit de feedback assíncrono.

@@ -4,11 +4,11 @@ import type {
   PlayerDailyStreaks,
   PlayerProfileStatistics
 } from '../../../../Types'
+import { getTextLocale, getTexts } from '../../../../Helpers/Language'
+
+import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'
 import { PlayerProfileMetricsList } from '../PlayerProfileMetricsList'
 import { PlayerProfileStreaks } from '../PlayerProfileStreaks'
-
-import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-import { getPlayerExperienceProgress } from '../../../../Helpers/Progression/getPlayerExperienceProgress.helper'
 
 import './PlayerProfileActivity.style.css'
 
@@ -29,34 +29,11 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
   statistics,
   dailyStreaks
 }) => {
-  const progress = getPlayerExperienceProgress(experience)
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
-  const currentExperience = numberFormatter.format(progress.currentLevelXp)
-  const nextExperience = numberFormatter.format(progress.nextLevelXp)
 
   return (
     <section className="player-profile-activity">
-      <div className="player-profile-activity-level">
-        <div className="player-profile-activity-level-heading">
-          <span>{getTexts('GAME_PLAYER_PROFILE_LEVEL_LABEL')}</span>
-          <strong>{progress.level}</strong>
-        </div>
-        <div
-          className="player-profile-activity-experience"
-          role="progressbar"
-          aria-label={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
-          aria-valuemin={0}
-          aria-valuemax={Math.max(progress.nextLevelXp, 1)}
-          aria-valuenow={progress.currentLevelXp}
-        >
-          <span style={{ transform: `scaleX(${progress.progress})` }} />
-        </div>
-        <span className="player-profile-activity-experience-value">
-          {progress.level >= 50
-            ? getTexts('GAME_PLAYER_PROFILE_MAX_LEVEL')
-            : `${currentExperience} / ${nextExperience} XP`}
-        </span>
-      </div>
+      <PlayerProfileLevelProgress experience={experience} />
       <dl className="player-profile-activity-resources">
         <div>
           <dt>{getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL')}</dt>

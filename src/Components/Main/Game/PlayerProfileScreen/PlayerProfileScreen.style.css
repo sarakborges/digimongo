@@ -14,8 +14,7 @@
     ease-out both;
 }
 
-.player-profile-screen-content,
-.player-profile-screen-friends {
+.player-profile-screen > .game-screen-tab-panel {
   flex: 1;
   margin-top: 16px;
   min-height: 0;
@@ -29,21 +28,6 @@
   overscroll-behavior-y: contain;
   padding-bottom: 60px;
   scrollbar-width: thin;
-}
-
-.player-profile-screen-friends {
-  display: grid;
-  place-items: center;
-  padding: 20px 20px 88px;
-  color: color-mix(in srgb, var(--palette-white) 70%, transparent);
-  text-align: center;
-}
-
-.player-profile-screen-friends p {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 850;
-  letter-spacing: 0.12em;
 }
 
 @keyframes player-profile-screen-enter {
