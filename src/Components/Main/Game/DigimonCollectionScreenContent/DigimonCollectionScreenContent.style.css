@@ -1,1 +1,11 @@
-/* Content styling is owned by the composed collection sections. */
+.digimon-collection-screen-results {
+  flex: 1;
+  min-height: 0;
+  margin-right: -22px;
+  padding-right: 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: color-mix(in srgb, var(--palette-blue) 42%, transparent)
+    transparent;
+  scrollbar-width: thin;
+}

@@ -1,3 +1,6 @@
-@import '../DigimonCollectionScreen/DigimonCollectionScreenSortControls.style.css';
-@import '../DigimonCollectionScreen/DigimonCollectionScreenSortMenu.style.css';
-@import '../DigimonCollectionScreen/DigimonCollectionScreenMotion.style.css';
+.digimon-collection-screen-sort {
+  position: absolute;
+  z-index: 1100;
+  inset: 0;
+  pointer-events: none;
+}

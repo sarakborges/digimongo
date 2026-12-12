@@ -1,6 +1,7 @@
 import type { PlayerDigitama } from '../../../../Types'
-
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
+
+import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 
 import './DigitamaCollectionList.style.css'
 
@@ -13,10 +14,10 @@ export function DigitamaCollectionList({
 }: DigitamaCollectionListProps) {
   if (digitamas.length === 0) {
     return (
-      <div className="digimon-collection-screen-empty">
-        <h2>{getTexts('GAME_COLLECTION_NO_DIGITAMAS_TITLE')}</h2>
-        <p>{getTexts('GAME_COLLECTION_NO_DIGITAMAS_DESCRIPTION')}</p>
-      </div>
+      <DigimonCollectionEmptyState
+        title={getTexts('GAME_COLLECTION_NO_DIGITAMAS_TITLE')}
+        description={getTexts('GAME_COLLECTION_NO_DIGITAMAS_DESCRIPTION')}
+      />
     )
   }
 
