@@ -20,10 +20,7 @@ export function usePointOfInterestScreen({
   const [saveError, setSaveError] = useState(false)
   const [localCooldownUntil, setLocalCooldownUntil] = useState(0)
   const pendingCooldownUntilRef = useRef(0)
-  const cooldownUntil = Math.max(
-    point.cooldownUntil ?? 0,
-    localCooldownUntil
-  )
+  const cooldownUntil = Math.max(point.cooldownUntil ?? 0, localCooldownUntil)
   const cooldownRemainingMs = Math.max(cooldownUntil - now, 0)
   const isCoolingDown = cooldownRemainingMs > 0
 
@@ -44,7 +41,8 @@ export function usePointOfInterestScreen({
 
     setIsSaving(true)
     setSaveError(false)
-    pendingCooldownUntilRef.current = Date.now() + POINT_OF_INTEREST_COOLDOWN_MS
+    pendingCooldownUntilRef.current =
+      Date.now() + POINT_OF_INTEREST_COOLDOWN_MS
 
     try {
       const savedCooldown = await onCollectReward()
