@@ -5,11 +5,15 @@ import type {
 } from '../../../Types'
 import type { StoredCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
 import type { StoredPlayerProfile } from '../Profile/isPlayerProfile.helper'
+import { getTexts } from '../../Language'
 import { isCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
 import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
-import { getTexts } from '../../Language'
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
 import { isSpawnPlayerState } from './isSpawnPlayerState.helper'
+import {
+  isPlayerCloudActionResponse,
+  type PlayerCloudActionResponse
+} from './isPlayerCloudActionResponse.helper'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
@@ -285,11 +289,11 @@ export async function initializePlayerCloudSession(): Promise<void> {
   return initializationPromise
 }
 
-export async function performPlayerCloudAction<Result>(
+export async function performPlayerCloudAction(
   path: string,
   body: Record<string, string | number | boolean>,
   idempotencyKey?: string
-): Promise<Result> {
+): Promise<PlayerCloudActionResponse> {
   if (!isPlayerCloudReady) {
     throw new Error('The cloud player session is not ready.')
   }
@@ -342,19 +346,20 @@ export async function performPlayerCloudAction<Result>(
 
   const result: unknown = await response.json()
 
-  if (!isRecord(result) || !isRecord(result.state)) {
+  if (!isPlayerCloudActionResponse(result)) {
     throw new Error('O servidor retornou um estado de jogador inválido.')
   }
 
   playerCloudState = normalizePlayerCloudState(result.state)
   notifyPlayerCloudListeners()
 
-  return result as Result
+  return result
 }
 
-export async function updatePlayerCloudSection<
-  Section extends keyof PlayerCloudState
->(section: Section, value: PlayerCloudState[Section]) {
+export async function updatePlayerCloudSection(
+  section: 'profile',
+  profile: PlayerProfile
+): Promise<void> {
   if (!isPlayerCloudReady) {
     throw new Error('The cloud player session is not ready.')
   }
@@ -365,7 +370,6 @@ export async function updatePlayerCloudSection<
     )
   }
 
-  const profile = value as PlayerProfile
   const profilePatch = {
     name: profile.name,
     seenPages: [...profile.seenPages],
@@ -378,11 +382,11 @@ export async function updatePlayerCloudSection<
         }
       : {})
   }
-  const currentProfile = playerCloudState.profile ?? ({} as PlayerProfile)
+  const currentProfile = playerCloudState.profile
 
   playerCloudState = {
     ...playerCloudState,
-    profile: { ...currentProfile, ...profilePatch }
+    profile: { ...(currentProfile ?? {}), ...profile }
   }
   pendingPatch = {
     ...pendingPatch,

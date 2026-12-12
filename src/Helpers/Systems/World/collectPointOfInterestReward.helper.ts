@@ -1,9 +1,5 @@
 import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
 
-type CollectPointOfInterestRewardResult = {
-  cooldownUntil: number
-}
-
 export async function collectPointOfInterestReward(
   pointId: string,
   idempotencyKey: string
@@ -14,14 +10,17 @@ export async function collectPointOfInterestReward(
     throw new Error('An Access Point ID is required.')
   }
 
-  const result =
-    await performPlayerCloudAction<CollectPointOfInterestRewardResult>(
-      '/api/players/access-points/interactions',
-      { accessPointId: normalizedPointId },
-      idempotencyKey
-    )
+  const result = await performPlayerCloudAction(
+    '/api/players/access-points/interactions',
+    { accessPointId: normalizedPointId },
+    idempotencyKey
+  )
 
-  if (!Number.isSafeInteger(result.cooldownUntil) || result.cooldownUntil <= 0) {
+  if (
+    typeof result.cooldownUntil !== 'number' ||
+    !Number.isSafeInteger(result.cooldownUntil) ||
+    result.cooldownUntil <= 0
+  ) {
     throw new Error('The server returned an invalid Access Point cooldown.')
   }
 }

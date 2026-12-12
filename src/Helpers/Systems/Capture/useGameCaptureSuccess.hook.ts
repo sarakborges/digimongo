@@ -6,7 +6,9 @@ import type {
   DigimonEncounter
 } from '../../../Types'
 import { getTexts } from '../../Language'
+import { readPlayerCollection } from '../Collection/readPlayerCollection.helper'
 import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
+import { isCaptureActionResult } from './isCaptureActionResult.helper'
 
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   digitalEnergy: 0,
@@ -17,13 +19,6 @@ const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   firstSpeciesBonus: 0,
   dailyBonus: 0,
   noErrorsBonus: 0
-}
-
-type CaptureActionResult = {
-  digimon: CapturedDigimon
-  rewards: CaptureRewards
-  state: unknown
-  replayed: boolean
 }
 
 type UseGameCaptureSuccessProps = {
@@ -47,12 +42,24 @@ export function useGameCaptureSuccess({
 
   const saveCapture = useCallback(
     async (spawnId: string, noErrors: boolean) => {
-      const result = await performPlayerCloudAction<CaptureActionResult>(
+      const result = await performPlayerCloudAction(
         '/api/players/captures',
         { spawnId, noErrors }
       )
 
-      setLastCapturedDigimon(result.digimon)
+      if (!isCaptureActionResult(result)) {
+        throw new Error('O servidor retornou uma resposta de captura inválida.')
+      }
+
+      const digimon = readPlayerCollection().find(
+        (entry) => entry.id === result.digimon.id
+      )
+
+      if (!digimon) {
+        throw new Error('O Digimon capturado não foi encontrado no estado do jogador.')
+      }
+
+      setLastCapturedDigimon(digimon)
       setLastCaptureRewards(result.rewards)
       setCaptureSaveError(null)
     },
@@ -101,7 +108,7 @@ export function useGameCaptureSuccess({
       setCaptureSaveError(
         error instanceof Error
           ? error.message
-          : 'Não foi possível salvar a captura.'
+          : getTexts('GAME_CAPTURE_SAVE_ERROR')
       )
     } finally {
       setIsSavingCapture(false)
