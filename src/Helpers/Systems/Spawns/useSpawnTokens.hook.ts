@@ -2,16 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import type { Coordinates, SpawnPlayerState } from '../../../Types'
 import { getDistanceInMeters } from '../../Geo'
-import {
-  getActiveEncounters,
-  persistSpawnPlayerState,
-  readSpawnPlayerState
-} from '../../Spawns'
+import { getActiveEncounters, readSpawnPlayerState } from '../../Spawns'
 import { mergeSpawnInstancesIntoPlayerState } from '../../Spawns/mergeSpawnInstancesIntoPlayerState.helper'
 import {
-  getPlayerCloudState,
-  subscribePlayerCloudState,
-  updatePlayerCloudSection
+  performPlayerCloudAction,
+  subscribePlayerCloudState
 } from '../PlayerCloud/playerCloudStore.helper'
 import { fetchNearbySpawnInstances } from './fetchNearbySpawnInstances.helper'
 
@@ -44,21 +39,15 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
 
   useEffect(
     () =>
-      subscribePlayerCloudState(() => setPlayerState(readSpawnPlayerState())),
+      subscribePlayerCloudState(() => {
+        const remoteState = readSpawnPlayerState()
+        setPlayerState((currentState) => ({
+          ...remoteState,
+          encounters: currentState.encounters
+        }))
+      }),
     []
   )
-
-  useEffect(() => {
-    persistSpawnPlayerState(playerState)
-
-    if (getPlayerCloudState()) {
-      void updatePlayerCloudSection('spawnState', playerState).catch(
-        (error) => {
-          console.error('Could not synchronize player spawn state.', error)
-        }
-      )
-    }
-  }, [playerState])
 
   useEffect(() => {
     const interval = window.setInterval(
@@ -162,23 +151,23 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
 
       if (!savedEncounter) return
 
-      const nextState: SpawnPlayerState = {
-        encounters: Object.fromEntries(
-          Object.entries(playerState.encounters).filter(
-            ([id]) => id !== encounterId
-          )
-        ),
-        dismissed: {
-          ...playerState.dismissed,
-          [encounterId]: savedEncounter.expiresAt
+      await performPlayerCloudAction('/api/spawns/dismiss', {
+        spawnId: encounterId
+      })
+
+      setPlayerState((currentState) => {
+        const encounters = { ...currentState.encounters }
+        delete encounters[encounterId]
+
+        return {
+          ...currentState,
+          encounters,
+          dismissed: {
+            ...currentState.dismissed,
+            [encounterId]: savedEncounter.expiresAt
+          }
         }
-      }
-
-      setPlayerState(nextState)
-
-      if (getPlayerCloudState()) {
-        await updatePlayerCloudSection('spawnState', nextState)
-      }
+      })
     },
     [playerState]
   )

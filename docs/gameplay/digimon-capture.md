@@ -303,6 +303,8 @@ O encontro mantém os dados de gameplay gerados no nascimento do spawn. Level, I
 
 A posição é atualizada pelo mapa a cada 15 segundos e quando o jogador retorna à aba do jogo. A coleta de Access Points exige a mesma posição recente e distância máxima de 80 metros.
 
+Quando um encontro foge durante o minigame, o frontend envia `POST /api/spawns/dismiss` com `spawnId`. O backend valida se o spawn foi apresentado à conta, registra o descarte até a expiração, deixa de retorná-lo em consultas seguintes e rejeita tentativas diretas de captura daquele spawn. O estado é persistido no backend, não no `localStorage` nem pelo PATCH genérico.
+
 A tela de sucesso apenas apresenta o resultado confirmado pelo servidor. Repetir a mesma captura não pode gerar uma segunda instância nem duplicar recompensas.
 
 ## 9. Resultado de falha

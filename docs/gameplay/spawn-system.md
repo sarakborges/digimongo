@@ -289,14 +289,15 @@ O backend é a autoridade para o mundo de spawns. Os arquivos geográficos não 
 
 O frontend consulta `GET /api/spawns/nearby?latitude=...&longitude=...&radiusMeters=...`. O backend seleciona os pontos próximos no PostgreSQL, resolve ciclo, perfil, pool ponderado, modificadores e nests de forma determinística, grava as instâncias ativas e devolve somente os encontros dentro da região solicitada. O ID da instância é estável entre jogadores e durante o ciclo.
 
-O backend gera os atributos individuais do encontro — level, IVs, ataque rápido e ataque carregado — de forma determinística a partir do ID da instância e os persiste em `spawn_instances.encounter_data`. O mesmo encontro mantém os mesmos atributos para todos os jogadores durante o ciclo. O estado individual de cada jogador em `players.state.spawnState` guarda os encontros descartados; as capturas e recompensas são persistidas pelo backend. A captura altera a disponibilidade apenas para aquele jogador, não para o mundo.
+O backend gera os atributos individuais do encontro — level, IVs, ataque rápido e ataque carregado — de forma determinística a partir do ID da instância e os persiste em `spawn_instances.encounter_data`. O mesmo encontro mantém os mesmos atributos para todos os jogadores durante o ciclo. O estado individual de cada jogador em `players.state.spawnState` guarda os encontros descartados. Ao fugir de um encontro, o frontend chama `POST /api/spawns/dismiss`; o backend valida se o spawn foi apresentado àquela conta e registra seu descarte até a expiração. A consulta de spawns ignora descartes ainda válidos, e a captura rejeita um spawn descartado. Os encontros ativos recebidos pela API são apenas um cache em memória no frontend. As capturas e recompensas são persistidas pelo backend. A captura e o descarte alteram a disponibilidade apenas para aquele jogador, não para o mundo.
 
 A separação é:
 
 - **Dados do mundo:** spawn points, habitats, nests, perfis, pools e modificadores são persistidos no PostgreSQL.
 - **Instâncias naturais:** resolvidas pelo backend, com espécie e janela estáveis para cada ponto/ciclo.
-- **Estado individual:** perfil, coleção e estado de encontros ficam em `players.state`, associado ao usuário autenticado.
-- **Frontend:** guarda access token e refresh token no `localStorage`; o restante do estado do jogador é carregado e sincronizado pela API.
+- **Estado individual:** perfil, coleção e encontros descartados ficam em `players.state`, associados ao usuário autenticado.
+- **Cache de encontros ativos:** o frontend mantém somente em memória os spawns recebidos por `GET /api/spawns/nearby`; eles são buscados novamente ao iniciar ou atualizar a região.
+- **Frontend:** guarda access token e refresh token no `localStorage`; não persiste `spawnState` localmente nem o envia pelo PATCH genérico.
 
 Os contratos TypeScript descrevem pontos, perfis, pools, contexto, modificadores, instâncias e janelas de ciclo. A seleção geográfica, a espécie e os atributos individuais do encontro são resolvidos e persistidos pelo backend; o frontend apenas apresenta os dados recebidos.
 
