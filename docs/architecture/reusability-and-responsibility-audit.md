@@ -576,3 +576,47 @@ Verificações adicionais:
 4. **Backend #11:** os contratos foram revisados estaticamente, mas o PR backend continua aberto e deve ser integrado antes de tratar o PR frontend #48 como pronto para produção. Os checks do frontend não substituem validação transacional ou de banco no backend.
 
 Nenhum merge, rebase, force-push ou deploy foi realizado.
+
+
+## 12. Revalidação da reutilização e componentização
+
+**HEAD revisado:** `6cbce536fde7007720661e1079fdd2f7e5e04425`  
+**Data:** 2026-12-12  
+**PR frontend:** #48, aberto e mergeável.  
+**PR backend:** #11, aberto e mergeável; continua sendo dependência funcional do #48.
+
+### Contratos transversais confirmados
+
+- `GameViewport` é o único responsável pela escala 360×640 e envolve autenticação, pré-onboarding e jogo. O componente `Game` não recalcula nem duplica essa escala.
+- Jogo e pré-autenticação usam o mesmo hook `useScreenTransition` e o mesmo componente `ScreenTransition`. Os estados de navegação continuam separados por domínio; não há motivo para um controlador global.
+- Autenticação inicial oferece entrar ou criar conta. O modo escolhido atravessa o diálogo e é entregue à tela de autenticação; o fluxo de nome permanece pós-autenticação, condicionado à ausência de nome no perfil.
+- `AsyncOperationFeedback` fornece o mesmo estado visual de salvamento, erro e retry para captura e coleta de Access Point.
+- Perfil reutiliza `PlayerProfileLevelProgress` e `PlayerProfileFriends`; Research e Quests reutilizam `GameWorkInProgress` para a mensagem compartilhada.
+- Authentication, MainMenu, Digital Encyclopedia e PlayerProfile usam a animação comum `game-screen-enter`. Keyframes equivalentes foram removidos das folhas específicas.
+
+### Correções realizadas nesta rodada
+
+- `WorldPointScreen.style.css`: variáveis de acento compartilhadas entre Access Point e Dungeon e redução da folha para menos de 100 linhas, preservando `pointer-events: auto`.
+- `DigimonCollectionTabs`: regras de cabeçalho e heading movidas para a folha do próprio componente; removida a importação da folha da tela-pai.
+- As folhas CSS ativas alteradas no PR foram verificadas quanto a `@import` entre componentes; nenhuma dependência cruzada permaneceu.
+- Os componentes e folhas CSS ativos alterados no PR foram contados. Todos respeitam o limite de 100 linhas; maior componente: 90 linhas; maior folha CSS: 94 linhas. Caminhos removidos pelo PR foram excluídos dessa contagem.
+- A verificação de ownership também confirmou que os estilos de entrada da Enciclopédia ficam nos componentes correspondentes, sem duplicação ativa do seletor de entrada.
+
+### Commits desta rodada
+
+- `5db5e7c`, `d3e0139`: consolidam os estilos compartilhados de Access Point/Dungeon e preservam a interação.
+- `6b9f85e`, `626835f`, `c9985fa`: ajustes de formatação nos arquivos modificados.
+- `788cbca`: move os estilos das tabs para o componente proprietário.
+- `930be1c`: corrige a formatação final do import do MainMenu.
+- `549c5ed`, `6cbce53`: correção de formatação após a extração de `GameWorkInProgress` e a reutilização da animação compartilhada.
+
+### Validação
+
+No HEAD `6cbce536fde7007720661e1079fdd2f7e5e04425`, o GitHub Actions concluiu com sucesso:
+
+- `Production build`: success.
+- `Prettier check`: success.
+
+A validação continua sendo estática e de build. GPS, MapLibre, gestos, interrupção de animações e fluxos reais de captura/Access Point ainda precisam de teste em navegador/dispositivo. Não foram executados testes automatizados de comportamento; o projeto não possui script de testes configurado.
+
+Nenhum merge, rebase, force-push ou deploy foi realizado.
