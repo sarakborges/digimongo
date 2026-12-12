@@ -1,11 +1,11 @@
 import type { FC } from 'react'
 
-import { useOnboardingFlow } from '../../../Helpers/Systems/Onboarding'
-
 import { ScreenTransition } from '../../Global/ScreenTransition'
 import { IntroductionDialog } from './IntroductionDialog'
 import { PlayerNameModal } from './PlayerNameModal'
 import { WelcomeScreen } from './WelcomeScreen'
+
+import { useOnboardingFlow } from '../../../Helpers/Systems/Onboarding'
 
 import './Onboarding.style.css'
 

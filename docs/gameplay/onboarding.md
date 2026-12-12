@@ -86,7 +86,7 @@ A tela **TAKING YOU TO THE DIGITAL WORLD** é apresentada depois que a sessão a
 
 ## 6. Estados e transições
 
-| Estado              | Condição de entrada                        | Próxima ação                                         |
+| Estado              | Condição de entrada                        | Próxima ação                                        |
 | ------------------- | ------------------------------------------ | --------------------------------------------------- |
 | `FIRST_INTERACTION` | Primeira abertura sem introdução concluída | Welcome → Dialog → Authentication no modo escolhido |
 | `AUTHENTICATION`    | Usuário sem sessão válida                  | Login ou cadastro                                   |
