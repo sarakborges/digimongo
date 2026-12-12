@@ -7,8 +7,8 @@ import type {
 } from '../../../Types'
 import { getTexts } from '../../Language'
 import { readPlayerCollection } from '../Collection/readPlayerCollection.helper'
-import { isCaptureActionResult } from './isCaptureActionResult.helper'
 import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
+import { isCaptureActionResult } from './isCaptureActionResult.helper'
 
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   digitalEnergy: 0,

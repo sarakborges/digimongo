@@ -15,7 +15,9 @@ export function normalizeSpawnPlayerState(value: unknown): SpawnPlayerState {
         Object.entries(value.encounters).flatMap(([spawnId, encounter]) => {
           const normalized = normalizeSpawnPlayerEncounter(encounter)
 
-          return spawnId.trim() && normalized ? [[spawnId, normalized]] : []
+          return spawnId.trim() && normalized
+            ? [[spawnId, normalized]]
+            : []
         })
       )
     : {}
