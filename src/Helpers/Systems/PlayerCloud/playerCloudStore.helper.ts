@@ -96,7 +96,7 @@ function normalizePlayerCloudState(value: unknown): PlayerCloudState {
 }
 
 export function getPlayerCloudApiBaseUrl(): string {
-  return (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\\/+$/, '')
+  return (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\/+$/, '')
 }
 
 export function getPlayerCloudAccessToken(): string | null {
