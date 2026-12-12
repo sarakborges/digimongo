@@ -31,7 +31,7 @@ type UseGameCaptureSuccessProps = {
     codeFragmentReward?: number,
     fields?: string[],
     attribute?: DigimonSpecies['attribute'],
-    patternDropChance?: number
+    patternDropChance?: number,
   ) => { patternDiscovered: boolean; bonusExperience: number } | null
   removeEncounter: (encounterId: string) => void
   updateDigimonCity: (digimonId: string, city: string) => boolean
@@ -52,7 +52,7 @@ export function useGameCaptureSuccess({
   addCaptureRewards,
   removeEncounter,
   updateDigimonCity,
-  onClearEncounter
+  onClearEncounter,
 }: UseGameCaptureSuccessProps) {
   const [lastCapturedDigimon, setLastCapturedDigimon] =
     useState<CapturedDigimon | null>(null)
