@@ -32,6 +32,17 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
       aria-label={getTexts('GAME_CAPTURE_REWARDS_LABEL')}
       role="status"
     >
+      <div className="capture-rewards-list-total">
+        <span>{getTexts('GAME_CAPTURE_TOTAL_EXP_LABEL')}</span>
+        <strong>
+          +{numberFormatter.format(
+            rewards.experience +
+              rewards.firstSpeciesBonus +
+              rewards.dailyBonus +
+              rewards.noErrorsBonus
+          )} XP
+        </strong>
+      </div>
       {categories.map((category) => (
         <section className="capture-rewards-list-category" key={category.label}>
           <div className="capture-rewards-list-entries">
