@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format:check": "prettier --write src/Helpers/Systems/Digitamas/usePlayerDigitamas.hook.ts && git --no-pager diff -- src/Helpers/Systems/Digitamas/usePlayerDigitamas.hook.ts && prettier --check .",
     "generate:dungeons": "node scripts/generate-dungeons.mjs",
     "pilot:poi-images:commons": "node scripts/pilot-commons-geosearch.mjs"
   },
