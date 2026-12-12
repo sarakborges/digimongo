@@ -1,4 +1,4 @@
-import type { DigimonSpecies, PlayerProfileStatistics } from '../../../../Types'
+import type { DigimonSpecies, PlayerDailyStreaks, PlayerProfileStatistics } from '../../../../Types'
 
 export type MenuScreen =
   'menu' | 'profile' | 'encyclopedia' | 'research' | 'quests'
@@ -12,6 +12,7 @@ export type GameMenuLayerProps = {
   codeFragments: number
   discoveredPatternsCount: number
   statistics: PlayerProfileStatistics
+  dailyStreaks: PlayerDailyStreaks
   showEncyclopediaIntroduction: boolean
   showResearchIntroduction: boolean
   showQuestsIntroduction: boolean
