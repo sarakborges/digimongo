@@ -36,7 +36,7 @@ export function getCaptureRewardCategories(
             value: `+${numberFormatter.format(rewards.dailyBonus)} XP`
           }
         ]
-      : []),
+      : [])
   ]
   const codeEntries = [
     ...(rewards.speciesCode > 0
