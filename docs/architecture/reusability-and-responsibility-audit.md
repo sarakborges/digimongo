@@ -523,7 +523,6 @@ A comparação de contratos não identificou divergência de payload para as aç
 5. Atualizar README, documentos de captura/progressão/coleção, pesquisa de spawn e dungeon, e este histórico de auditoria.
 6. Fortalecer CI com smoke test de módulos e, quando acordado, testes de contrato e validação funcional de navegador.
 
-
 ## 11. Resultado das correções após a auditoria integral
 
 **HEAD revisado:** `f724cce8e5d4167cb5c22fba77f622c10a1dc6b6`  

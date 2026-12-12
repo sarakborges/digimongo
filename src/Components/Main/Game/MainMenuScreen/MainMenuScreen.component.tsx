@@ -10,7 +10,9 @@ import {
   FaRightFromBracket
 } from 'react-icons/fa6'
 
-import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
+import {
+  DIGIMON_FALLBACK_ARTWORK
+} from '../../../../Constants/Digimon.constants'
 
 import { getTexts } from '../../../../Helpers/Language'
 
