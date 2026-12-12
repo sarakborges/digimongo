@@ -70,7 +70,8 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
           +
           {numberFormatter.format(
             rewards.experience +
-              rewards.firstSpeciesBonus + rewards.dailyBonus
+              rewards.firstSpeciesBonus +
+              rewards.dailyBonus
           )}{' '}
           XP
         </strong>
