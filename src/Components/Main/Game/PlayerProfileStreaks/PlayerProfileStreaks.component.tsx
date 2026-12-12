@@ -27,7 +27,10 @@ export function PlayerProfileStreaks({
     <section className="player-profile-streaks" aria-label={getTexts('GAME_PLAYER_PROFILE_STREAKS_TITLE')}>
       {streaks.map(({ label, days }) => (
         <div className="player-profile-streak" key={label}>
-          <h3>{label}</h3>
+          <h3>
+            <span>WEEKLY</span>
+            <span>{label.replace('WEEKLY ', '')}</span>
+          </h3>
           <div
             className="player-profile-streak-spheres"
             role="img"
