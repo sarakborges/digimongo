@@ -85,7 +85,6 @@ export function useGameNotifications({
         })
       )
       const isCaptureReward =
-        digitalEnergyGained > 0 ||
         codeFragmentsGained > 0 ||
         speciesCodeGains.some(({ gained }) => gained > 0)
 
