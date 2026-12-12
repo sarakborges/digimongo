@@ -20,7 +20,8 @@ export default function App() {
   const [isCheckingSession, setIsCheckingSession] = useState(true)
   const [hasCompletedFirstInteraction, setHasCompletedFirstInteraction] =
     useState(
-      () => window.localStorage.getItem(FIRST_INTERACTION_STORAGE_KEY) === 'true'
+      () =>
+        window.localStorage.getItem(FIRST_INTERACTION_STORAGE_KEY) === 'true'
     )
 
   const completeFirstInteraction = useCallback(() => {
