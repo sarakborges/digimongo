@@ -5,11 +5,7 @@ import { DigimonArtwork } from '../DigimonArtwork'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { LogoutConfirmationModal } from '../LogoutConfirmationModal'
 import { MainMenuScreenOption } from '../MainMenuScreenOption'
-import {
-  FaBookOpen,
-  FaFlask,
-  FaRightFromBracket
-} from 'react-icons/fa6'
+import { FaBookOpen, FaFlask, FaRightFromBracket } from 'react-icons/fa6'
 
 import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
 
