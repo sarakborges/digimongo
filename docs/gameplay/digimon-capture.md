@@ -299,7 +299,9 @@ Consulte [Progressão do jogador e dos Digimons](digimon-progression.md) para os
 
 A coleção, o perfil e as recompensas são persistidos no backend e associados à conta autenticada. O servidor identifica o jogador pelo access token; o cliente não envia o ID do usuário nem calcula recompensas.
 
-O encontro mantém os dados de gameplay gerados no nascimento do spawn. Level, IVs e ataques apresentados no mapa são os mesmos persistidos na instância capturada. A captura envia somente o identificador do spawn; o backend valida sua disponibilidade e aplica a aquisição e as recompensas na mesma operação.
+O encontro mantém os dados de gameplay gerados no nascimento do spawn. Level, IVs e ataques apresentados no mapa são os mesmos persistidos na instância capturada. A captura envia o identificador do spawn e o booleano `noErrors`, que informa se o minigame terminou sem erros. O backend valida se o spawn foi entregue à conta, continua ativo e está a até 80 metros da última posição registrada nos 45 segundos anteriores. O valor do bônus é calculado no servidor: quando `noErrors` é verdadeiro, são concedidos 50 XP adicionais. O cliente não envia quantidades nem calcula recompensas.
+
+A posição é atualizada pelo mapa a cada 15 segundos e quando o jogador retorna à aba do jogo. A coleta de Access Points exige a mesma posição recente e distância máxima de 80 metros.
 
 A tela de sucesso apenas apresenta o resultado confirmado pelo servidor. Repetir a mesma captura não pode gerar uma segunda instância nem duplicar recompensas.
 
@@ -427,10 +429,9 @@ Esses sistemas devem poder evoluir sem exigir a substituição da mecânica bás
 
 ## 14. Limitações conhecidas
 
-- O servidor valida se o spawn existe e continua ativo, mas ainda não confirma que ele foi previamente apresentado àquela conta nem valida a distância real entre jogador e spawn.
-- A coleta de Access Points também precisa de validação de proximidade no backend; conhecer o identificador não deve ser suficiente para coletar.
+- A posição vem da geolocalização do navegador/dispositivo. O backend verifica a idade e a distância informadas, mas um cliente modificado ou uma ferramenta de localização falsa pode enviar coordenadas adulteradas. A validação reduz ações acidentais ou tentativas baseadas apenas em IDs, mas não é prova criptográfica da presença física.
+- O booleano `noErrors` também é informado pelo cliente. O backend calcula e concede os 50 XP quando recebe `true`, mas não consegue auditar o minigame executado no navegador.
 - O endpoint genérico `PATCH /api/players/state` ainda aceita `profile`, `collection`, `digitamas` e `spawnState` enviados pelo cliente. A autoridade do servidor está garantida apenas nas ações já migradas; as demais mutações precisam de endpoints de domínio ou de uma lista restrita de campos editáveis.
-- O minigame é executado no cliente. Como a requisição de captura envia somente o identificador do spawn, o backend não recebe evidências verificáveis de que a tentativa terminou sem erros; por isso não existe bônus de XP condicionado a esse resultado.
 - A tela de coleção e seus detalhes continuam sendo responsabilidades próprias da experiência de coleção; a tela de sucesso apresenta apenas a instância e as recompensas da captura.
 
 ## 15. Fora do escopo desta versão
