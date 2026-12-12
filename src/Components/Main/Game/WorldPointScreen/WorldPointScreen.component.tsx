@@ -28,9 +28,7 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
     `world-point-screen-${variant}`,
     'game-screen-surface'
   ].join(' ')
-  const category = (
-    <p className="world-point-screen-eyebrow">{categoryLabel}</p>
-  )
+  const category = <p className="world-point-screen-eyebrow">{categoryLabel}</p>
   const image = imageVisible && (
     <img
       className="world-point-screen-image"
