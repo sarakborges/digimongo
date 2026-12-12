@@ -69,6 +69,8 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
       </dl>
       <PlayerProfileStreaks dailyStreaks={dailyStreaks} />
       <PlayerProfileMetricsList
+        codeFragments={codeFragments}
+        digitalEnergy={digitalEnergy}
         discoveredPatternsCount={discoveredPatternsCount}
         experience={experience}
         statistics={statistics}
