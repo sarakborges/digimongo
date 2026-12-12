@@ -1,6 +1,5 @@
 import { useCallback } from 'react'
 
-import type { DigimonEncounter } from '../../../Types'
 import { useGameCaptureSuccess } from './useGameCaptureSuccess.hook'
 
 type UseGameCaptureFlowProps = {
