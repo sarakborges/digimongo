@@ -429,6 +429,7 @@ Esses sistemas devem poder evoluir sem exigir a substituição da mecânica bás
 
 - O servidor valida se o spawn existe e continua ativo, mas ainda não confirma que ele foi previamente apresentado àquela conta nem valida a distância real entre jogador e spawn.
 - A coleta de Access Points também precisa de validação de proximidade no backend; conhecer o identificador não deve ser suficiente para coletar.
+- O endpoint genérico `PATCH /api/players/state` ainda aceita `profile`, `collection`, `digitamas` e `spawnState` enviados pelo cliente. A autoridade do servidor está garantida apenas nas ações já migradas; as demais mutações precisam de endpoints de domínio ou de uma lista restrita de campos editáveis.
 - O minigame é executado no cliente. Como a requisição de captura envia somente o identificador do spawn, o backend não recebe evidências verificáveis de que a tentativa terminou sem erros; por isso não existe bônus de XP condicionado a esse resultado.
 - A tela de coleção e seus detalhes continuam sendo responsabilidades próprias da experiência de coleção; a tela de sucesso apresenta apenas a instância e as recompensas da captura.
 
@@ -448,7 +449,7 @@ Cada espécie define seu intervalo de **Code Fragments** em `codeFragmentDrop`, 
 
 A tela agrupa os resultados em **EXP**, **CODE** e **OTHER**, mas não exibe títulos entre os grupos. As categorias são diferenciadas somente pelo espaçamento vertical. A captura não gera toasts adicionais: a própria tela de recompensa apresenta os recursos concedidos. A lista de recompensas e os botões compartilham a mesma largura; um espaço maior separa a lista das ações.
 
-## 10. Pattern drops
+## 17. Pattern drops
 
 Cada espécie possui `patternDropChance`, uma probabilidade entre `0` e `1`. O valor padrão inicial das espécies é **0.05 (5%)**, podendo ser ajustado individualmente na definição de cada Digimon.
 
