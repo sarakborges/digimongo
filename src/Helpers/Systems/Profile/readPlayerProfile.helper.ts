@@ -82,6 +82,10 @@ export function readPlayerProfile(): PlayerProfile | null {
         ...(parsedProfile.hasSeenDungeonIntroduction ? ['dungeon'] : [])
       ],
       pointOfInterestCooldowns: parsedProfile.pointOfInterestCooldowns ?? {},
+      dailyStreaks: parsedProfile.dailyStreaks ?? {
+        captures: { lastDate: '', days: 0 },
+        accessPoints: { lastDate: '', days: 0 }
+      },
       ...(isDigimonCollectionSort(parsedProfile.digimonCollectionSort)
         ? {
             digimonCollectionSort: {

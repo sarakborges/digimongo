@@ -15,8 +15,11 @@ import { readPlayerProfile } from './readPlayerProfile.helper'
 import { writePlayerProfile } from './writePlayerProfile.helper'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
 import { getUpdatedCaptureStatistics } from './getUpdatedCaptureStatistics.helper'
+import { getDailyActivityProgress } from './getDailyActivityProgress.helper'
 import { shouldDropPattern } from '../Patterns/shouldDropPattern.helper'
 import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
+
+const FIRST_SPECIES_CAPTURE_BONUS_XP = 500
 
 export function usePlayerProfile() {
   const [profile, setProfile] = useState<PlayerProfile | null>(
@@ -80,7 +83,7 @@ export function usePlayerProfile() {
     fields: string[] = [],
     attribute: DigimonAttribute = 'None',
     patternDropChance = 0
-  ): { patternDiscovered: boolean } | null {
+  ): { patternDiscovered: boolean; bonusExperience: number } | null {
     if (
       !profile ||
       !speciesId.trim() ||
@@ -98,6 +101,14 @@ export function usePlayerProfile() {
       return null
     }
 
+    const isFirstSpeciesCapture =
+      !profile.statistics.speciesCaught.includes(speciesId)
+    const dailyProgress = getDailyActivityProgress(
+      profile.dailyStreaks?.captures
+    )
+    const bonusExperience =
+      (isFirstSpeciesCapture ? FIRST_SPECIES_CAPTURE_BONUS_XP : 0) +
+      dailyProgress.bonusExperience
     const patternDiscovered =
       !profile.discoveredPatterns.includes(speciesId) &&
       shouldDropPattern(patternDropChance)
@@ -109,13 +120,23 @@ export function usePlayerProfile() {
           ? [...profile.discoveredPatterns, speciesId]
           : profile.discoveredPatterns,
         experience:
-          profile.experience + PLAYER_XP_PER_CAPTURE + noErrorsBonus,
+          profile.experience +
+          PLAYER_XP_PER_CAPTURE +
+          noErrorsBonus +
+          bonusExperience,
         digitalEnergy: profile.digitalEnergy + digitalEnergyReward,
         speciesCodes: {
           ...profile.speciesCodes,
           [speciesId]: (profile.speciesCodes[speciesId] ?? 0) + 1
         },
         codeFragments: profile.codeFragments + codeFragmentReward,
+        dailyStreaks: {
+          captures: dailyProgress.streak,
+          accessPoints: profile.dailyStreaks?.accessPoints ?? {
+            lastDate: '',
+            days: 0
+          }
+        },
         statistics: getUpdatedCaptureStatistics(
           profile.statistics,
           speciesId,
@@ -125,7 +146,7 @@ export function usePlayerProfile() {
       })
 
       setProfile(savedProfile)
-      return { patternDiscovered }
+      return { patternDiscovered, bonusExperience }
     } catch {
       return null
     }
@@ -190,10 +211,26 @@ export function usePlayerProfile() {
     const cooldownUntil = now + cooldownDurationMs
     if (!Number.isSafeInteger(cooldownUntil)) return null
 
+    const dailyProgress = getDailyActivityProgress(
+      profile.dailyStreaks?.accessPoints
+    )
+
     try {
       const savedProfile = writePlayerProfile({
         ...profile,
-        experience: profile.experience + PLAYER_XP_PER_POINT_OF_INTEREST,
+        experience:
+          profile.experience +
+          PLAYER_XP_PER_POINT_OF_INTEREST +
+          dailyProgress.bonusExperience,
+        digitalEnergy:
+          profile.digitalEnergy + dailyProgress.bonusDigitalEnergy,
+        dailyStreaks: {
+          captures: profile.dailyStreaks?.captures ?? {
+            lastDate: '',
+            days: 0
+          },
+          accessPoints: dailyProgress.streak
+        },
         pointOfInterestCooldowns: {
           ...profile.pointOfInterestCooldowns,
           [normalizedPointId]: cooldownUntil
