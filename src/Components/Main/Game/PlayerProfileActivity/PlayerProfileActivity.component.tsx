@@ -5,6 +5,7 @@ import type {
   PlayerProfileStatistics,
 } from '../../../../Types'
 import { PlayerProfileMetricsList } from '../PlayerProfileMetricsList'
+import { PlayerProfileStreaks } from '../PlayerProfileStreaks'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 import { getPlayerExperienceProgress } from '../../../../Helpers/Progression/getPlayerExperienceProgress.helper'
@@ -66,24 +67,7 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
           <dd>{numberFormatter.format(codeFragments)}</dd>
         </div>
       </dl>
-      <dl className="player-profile-activity-streaks">
-        <div>
-          <dt>{getTexts('GAME_PLAYER_PROFILE_CAPTURE_STREAK')}</dt>
-          <dd>
-            {getTexts('GAME_PLAYER_PROFILE_STREAK_DAYS', {
-              '{{COUNT}}': numberFormatter.format(dailyStreaks.captures.days),
-            })}
-          </dd>
-        </div>
-        <div>
-          <dt>{getTexts('GAME_PLAYER_PROFILE_ACCESS_POINT_STREAK')}</dt>
-          <dd>
-            {getTexts('GAME_PLAYER_PROFILE_STREAK_DAYS', {
-              '{{COUNT}}': numberFormatter.format(dailyStreaks.accessPoints.days),
-            })}
-          </dd>
-        </div>
-      </dl>
+      <PlayerProfileStreaks dailyStreaks={dailyStreaks} />
       <PlayerProfileMetricsList
         discoveredPatternsCount={discoveredPatternsCount}
         experience={experience}
