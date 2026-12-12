@@ -1,13 +1,13 @@
 import { useState } from 'react'
 
-import { AuthenticationForm } from './AuthenticationForm'
-
 import {
   type AuthSession,
   type AuthenticationMode,
   authenticatePlayer
 } from '../../../Helpers/Authentication/authenticate.helper'
 import { getTexts } from '../../../Helpers/Language'
+
+import { AuthenticationForm } from './AuthenticationForm'
 
 import './Authentication.style.css'
 

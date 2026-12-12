@@ -284,3 +284,23 @@ Cada etapa deve ser pequena, revisável e registrada em commit próprio. Não mi
 Esta revisão foi estática, baseada na árvore e nos arquivos acessíveis no commit indicado, nas diretrizes `AGENTS.md`, nos documentos e nos metadados/diffs dos PRs. Não foram executados build, lint, testes, nem validação manual em navegador nesta etapa. As conclusões sobre comportamento dinâmico devem ser confirmadas durante a implementação e validação.
 
 A auditoria não altera código de produto e não substitui uma revisão de segurança ou de regras transacionais do backend.
+
+## 8. Revalidação do branch após o início da reimplementação
+
+**HEAD revisado:** `7e2f67c4497fa47fe471d8f05896fc7b07224d69` em 2026-12-12. As observações das seções anteriores registram o snapshot originalmente auditado; os status abaixo são a atualização para o estado atual do PR #48.
+
+### P0 — status
+
+- **Viewport compartilhado — resolvido antes desta reimplementação.** `App.tsx` monta `PreAuthenticationOnboarding`, `Authentication` e `Game` dentro do mesmo `GameViewport`. A escala e o palco 360×640 estão concentrados em `Components/Global/GameViewport`; `Game` não recalcula nem monta um segundo viewport.
+- **Transições compartilhadas — resolvido no commit `5fae39b0d8fe505226a3d8ef2622d7d26047d269`.** `useGameNavigation` e `useOnboardingFlow` consomem `useScreenTransition`; o overlay e a conclusão da animação são implementados por `Components/Global/ScreenTransition`. A animação de flash da captura permanece separada porque representa outro comportamento, não uma transição de tela.
+- **Escolha inicial de autenticação — resolvido no commit `7e2f67c4497fa47fe471d8f05896fc7b07224d69`.** Welcome oferece Sign in e Create account, a escolha é preservada até Authentication, e o formulário existente continua responsável por autenticar e alternar os modos. O texto do alternador foi atualizado para “Don't have an account yet?”. Após logout, o modo inicial volta a Sign in.
+
+A seleção do estágio de cada fluxo continua pertencendo ao domínio correspondente. O que foi centralizado é o comportamento transversal de transição, não uma máquina de estados global que precisaria conhecer as etapas específicas de onboarding e gameplay.
+
+### P1/P2 — estado da revisão
+
+Os demais itens da auditoria original não foram alterados pelos commits acima. Permanecem como pendências de revisão/implementação, mas precisam ser revalidados contra o HEAD antes de assumir que a evidência e os caminhos ainda são idênticos: feedback assíncrono, composição de componentes de perfil, ownership de CSS, limites entre domínios, cloud store, cooldown, persistência, listeners, contratos de tipos, localização, imports, limites de tamanho e documentação restante.
+
+### Validação desta reimplementação
+
+Os metadados do PR #48 confirmam que ele permanece aberto e aponta para o HEAD revisado. Não foram reportados status checks para os commits consultados. O ambiente desta execução não possui checkout local nem dependências instaladas; a tentativa de obter o repositório diretamente falhou por indisponibilidade de DNS. Portanto, `npm run format:check` e `npm run build` ainda não foram executados, e nenhum resultado foi presumido.

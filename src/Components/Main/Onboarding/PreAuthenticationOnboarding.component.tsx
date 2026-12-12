@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
+import type { AuthenticationMode } from '../../../Helpers/Authentication/authenticate.helper'
+
 import { IntroductionDialog } from './IntroductionDialog'
 import { WelcomeScreen } from './WelcomeScreen'
-
-import type { AuthenticationMode } from '../../../Helpers/Authentication/authenticate.helper'
 
 type PreAuthenticationOnboardingProps = {
   onComplete: (mode: AuthenticationMode) => void

@@ -1,8 +1,8 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-
 import { getTexts } from '../../../../Helpers/Language'
+
+import { Button } from '../../../../DesignSystem/Button'
 
 import './WelcomeScreen.style.css'
 

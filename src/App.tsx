@@ -58,6 +58,7 @@ export default function App() {
     resetPlayerCloudSession()
     window.localStorage.removeItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
     window.localStorage.removeItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY)
+    setInitialAuthenticationMode('login')
     setIsAuthenticated(false)
   }, [])
 
