@@ -275,7 +275,7 @@ A instância preserva, no mínimo:
 - Identificador da espécie.
 - Nome apresentado no encontro.
 - Data/hora da aquisição.
-- Level e IVs individuais sorteados quando o token foi criado no mapa.
+- Level, IVs individuais e ataques sorteados e persistidos pelo servidor quando o spawn é criado.
 
 O CP exibido durante a captura e na coleção é derivado no momento da apresentação a partir dos atributos-base da espécie, do level e dos IVs. Ele não integra o objeto do encontro nem o registro persistido da coleção.
 
@@ -295,32 +295,14 @@ As quantidades e categorias devem ser lidas da configuração de recompensa da e
 
 Consulte [Progressão do jogador e dos Digimons](digimon-progression.md) para os exemplos de Dorumon e Agumon e a nomenclatura de Codes.
 
-### Persistência local da coleção
+### Persistência da coleção
 
-A coleção é salva separadamente do perfil, usando a chave `digimongo_collection` no `localStorage`. O valor é um array JSON de instâncias adquiridas.
+A coleção, o perfil e as recompensas são persistidos no backend e associados à conta autenticada. O servidor identifica o jogador pelo access token; o cliente não envia o ID do usuário nem calcula recompensas.
 
-Exemplo:
+O encontro mantém os dados de gameplay gerados no nascimento do spawn. Level, IVs e ataques apresentados no mapa são os mesmos persistidos na instância capturada. A captura envia somente o identificador do spawn; o backend valida sua disponibilidade e aplica a aquisição e as recompensas na mesma operação.
 
-```json
-[
-  {
-    "id": "encounter-id-1733333333333",
-    "speciesId": "dorimon",
-    "name": "Dorimon",
-    "capturedAt": 1733333333333,
-    "level": 12.5,
-    "ivs": {
-      "attack": 8,
-      "defense": 11,
-      "stamina": 4
-    }
-  }
-]
-```
+A tela de sucesso apenas apresenta o resultado confirmado pelo servidor. Repetir a mesma captura não pode gerar uma segunda instância nem duplicar recompensas.
 
-Se o navegador não permitir a gravação, a instância continua disponível na sessão atual, mas não sobreviverá ao recarregamento. A confirmação deve informar quando a aquisição ficou salva apenas para a sessão.
-
-A persistência é local ao navegador e não representa sincronização com servidor ou entre dispositivos.
 
 ## 9. Resultado de falha
 
@@ -444,12 +426,12 @@ Em etapas futuras, o jogo poderá acrescentar:
 
 Esses sistemas devem poder evoluir sem exigir a substituição da mecânica básica de encontro e captura descrita aqui.
 
-## 14. Limitações conhecidas do protótipo
+## 14. Limitações conhecidas
 
-- Os encontros do mapa ainda são gerados localmente como tokens de teste e não possuem persistência global.
-- Ao recarregar o jogo, os encontros de teste são regenerados; portanto, um encontro já capturado pode ser representado novamente em outra sessão.
-- A coleção do jogador é persistida localmente, mas não há conta remota ou sincronização entre dispositivos.
-- A interface de coleção ainda não foi implementada; a tela de sucesso identifica o Digimon capturado, sem exibir contagem ou mensagem adicional de coleção.
+- O servidor valida se o spawn existe e continua ativo, mas ainda não confirma que ele foi previamente apresentado àquela conta nem valida a distância real entre jogador e spawn.
+- A coleta de Access Points também precisa de validação de proximidade no backend; conhecer o identificador não deve ser suficiente para coletar.
+- O minigame é executado no cliente. Como a requisição de captura envia somente o identificador do spawn, o backend não recebe evidências verificáveis de que a tentativa terminou sem erros; por isso não existe bônus de XP condicionado a esse resultado.
+- A tela de coleção e seus detalhes continuam sendo responsabilidades próprias da experiência de coleção; a tela de sucesso apresenta apenas a instância e as recompensas da captura.
 
 ## 15. Fora do escopo desta versão
 
