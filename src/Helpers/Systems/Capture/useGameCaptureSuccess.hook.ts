@@ -7,6 +7,7 @@ import type {
   DigimonSpecies
 } from '../../../Types'
 import { reverseGeocodeCity } from '../../Geo'
+import { getTextLanguage } from '../../Language'
 import { getRandomIntegerBetween } from './getRandomIntegerBetween.helper'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
@@ -100,7 +101,7 @@ export function useGameCaptureSuccess({
       setCaptureFlashVisible(true)
 
       if (!encounter.city && result.persisted) {
-        void reverseGeocodeCity(encounter).then((city) => {
+        void reverseGeocodeCity(encounter, getTextLanguage()).then((city) => {
           if (city) updateDigimonCity(result.digimon.id, city)
         })
       }
