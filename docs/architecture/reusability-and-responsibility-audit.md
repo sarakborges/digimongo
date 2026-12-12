@@ -619,3 +619,31 @@ No HEAD `6cbce536fde7007720661e1079fdd2f7e5e04425`, o GitHub Actions concluiu co
 A validação continua sendo estática e de build. GPS, MapLibre, gestos, interrupção de animações e fluxos reais de captura/Access Point ainda precisam de teste em navegador/dispositivo. Não foram executados testes automatizados de comportamento; o projeto não possui script de testes configurado.
 
 Nenhum merge, rebase, force-push ou deploy foi realizado.
+
+
+## 13. Ações assíncronas de coleção sem feedback de falha
+
+**HEAD revisado:** `d99966f1a60c138e4570cacc8002d7266e7c0779`  
+**Data:** 2026-12-12  
+**Estado:** pendente de correção nesta rodada.
+
+### Evidências
+
+- `usePlayerCollection` executa nickname, Power Up e decomposição no backend. Em caso de erro, registra no console e retorna somente `false`.
+- `useGameCollection.handleTrain` aguarda o resultado de Power Up, mas não propaga sucesso/falha para a tela nem mantém estado de operação.
+- `useGameCollection.handleDecompose` mantém o detalhe aberto quando a ação falha, mas não apresenta mensagem nem retry.
+- `useDigimonDetailsScreenDialogs.saveNickname` declara `onRename` como `void`, não aguarda a Promise real, e fecha o modal mesmo quando o backend retorna falha.
+- `confirmDecompose` fecha a confirmação antes de aguardar a resposta do backend.
+- `DigimonTrainingPanelAction` só conhece disponibilidade de recursos; não recebe estado de salvamento nem erro da ação.
+
+### Impacto
+
+As ações de coleção passaram a depender do backend, mas o jogador não recebe feedback quando uma operação falha. O modal de nickname é fechado antes da confirmação do servidor, e a confirmação de decomposição também desaparece antes de conhecer o resultado. Power Up não apresenta estado de carregamento, erro ou retry. A chave de idempotência de decomposição/Power Up é preservada internamente após falha, mas a interface não permite ao jogador acionar a repetição explicitamente.
+
+### Diretriz de implementação
+
+- Propagar contratos assíncronos booleanos de nickname, Power Up e decomposição até os pontos de apresentação, sem converter Promise em `void`.
+- Manter diálogos abertos até a confirmação do servidor; em falha, informar e permitir retry.
+- Reutilizar `AsyncOperationFeedback` para spinner, erro e botão de retry, sem duplicar markup ou CSS.
+- Manter a mesma chave de idempotência durante a repetição de uma ação que falhou; gerar nova chave somente após sucesso ou para uma nova ação.
+- Não otimizar localmente recursos, level ou coleção; a resposta autoritativa do backend continua sendo a fonte de verdade.
