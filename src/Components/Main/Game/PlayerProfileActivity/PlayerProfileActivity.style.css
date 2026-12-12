@@ -72,9 +72,10 @@
   margin: -12px 0 0;
 }
 
-.player-profile-activity-resources {
+.player-profile-activity-resources,
+.player-profile-activity-streaks {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  column-gap: 12px;
 }
 
 .player-profile-activity-resources > div,
