@@ -201,7 +201,9 @@ export async function initializePlayerCloudSession(): Promise<void> {
 
   initializationPromise = (async () => {
     if (typeof window === 'undefined') {
-      throw new Error('A browser is required to initialize the player session.')
+      throw new Error(
+        'A browser is required to initialize the player session.'
+      )
     }
 
     const baseUrl = getPlayerCloudApiBaseUrl()
@@ -233,7 +235,10 @@ export async function initializePlayerCloudSession(): Promise<void> {
     notifyPlayerCloudListeners()
     window.addEventListener('online', () => {
       void flushPlayerCloudState().catch((error) => {
-        console.error('Could not synchronize player state after reconnect.', error)
+        console.error(
+          'Could not synchronize player state after reconnect.',
+          error
+        )
       })
     })
   })().finally(() => {
@@ -243,10 +248,9 @@ export async function initializePlayerCloudSession(): Promise<void> {
   return initializationPromise
 }
 
-export async function updatePlayerCloudSection<Section extends PlayerCloudSection>(
-  section: Section,
-  value: PlayerCloudState[Section]
-) {
+export async function updatePlayerCloudSection<
+  Section extends PlayerCloudSection
+>(section: Section, value: PlayerCloudState[Section]) {
   if (!isPlayerCloudReady) {
     throw new Error('The cloud player session is not ready.')
   }
