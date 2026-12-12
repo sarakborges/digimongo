@@ -1,2 +1,38 @@
-@import '../DigimonDetailsScreenPage/DigimonDetailsScreenPage.style.css';
-@import '../DigitalEncyclopediaScreen/DigitalEncyclopediaScreenDetail.style.css';
+.digital-encyclopedia-screen-detail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.digital-encyclopedia-screen-section {
+  margin-bottom: 32px;
+  padding: 0 16px;
+}
+
+.digital-encyclopedia-screen-section h2,
+.digital-encyclopedia-screen-section .digimon-details-screen-card-title {
+  margin: 0 0 4px;
+  color: color-mix(in srgb, var(--palette-white) 94%, transparent);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+}
+
+.digital-encyclopedia-screen-reference {
+  display: block;
+  margin: 0 16px;
+  padding: 14px 0 4px;
+  border-top: 1px solid
+    color-mix(in srgb, var(--palette-white) 12%, transparent);
+  color: var(--palette-cyan);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+}
+
+.digital-encyclopedia-screen-reference:hover,
+.digital-encyclopedia-screen-reference:focus-visible {
+  text-decoration: underline;
+}
