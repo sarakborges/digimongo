@@ -1,3 +1,5 @@
+import './DigimonCollectionEmptyState.style.css'
+
 type DigimonCollectionEmptyStateProps = {
   title: string
   description: string
@@ -23,5 +25,3 @@ export function DigimonCollectionEmptyState({
     </div>
   )
 }
-
-import './DigimonCollectionEmptyState.style.css'
