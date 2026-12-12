@@ -365,3 +365,161 @@ O CI do commit `8d414899e173c054a711e61e36c3aec7746808a9` concluiu com sucesso o
 - `Prettier check`: success.
 
 O PR #48 permanece aberto e marcado como mergeável. Nenhum merge, rebase, force-push ou deploy foi realizado.
+
+
+## 10. Auditoria integral do repositório
+
+**HEAD revisado:** `42112c1b479fe840d522e47452a5ca8e69147a9b`  
+**Data:** 2026-12-12  
+**Base normativa:** `AGENTS.md`, documentação de arquitetura, documentos de gameplay, pesquisa e contratos do backend #11.  
+**Escopo estático:** 641 arquivos rastreados; 465 arquivos TypeScript em `src`, incluindo 98 componentes e 105 folhas CSS. A revisão cobriu os contratos dos fluxos de onboarding, captura, spawns, Access Points, perfil, coleção, persistência e ações do jogador.
+
+Esta seção atualiza e corrige afirmações das seções anteriores que não correspondem mais ao HEAD. A revisão foi feita contra os arquivos da branch e os arquivos alterados pelo backend #11. Não houve execução de navegador ou teste automatizado nesta etapa.
+
+### P0 — bloqueador de inicialização: catálogo de espécies lança exceção
+
+**Evidência:**
+
+- `src/Helpers/Digimon/createInTrainingSpecies.helper.ts` rejeita `definition.fields.length === 0` e lança `TypeError`.
+- Todas as 21 espécies cadastradas passam por essa fábrica.
+- Nove espécies declaram `fields: []`, entre elas Budmon, Chocomon, Dorimon, Gummymon, Minomon, Pokomon, Tanemon, Tunomon e Yarmon.
+- `src/GameData/Digimon/index.ts` importa estaticamente o catálogo completo. `src/Constants/Digimon.constants.ts` reexporta esse catálogo, e o caminho de composição do Game importa `DIGIMON_SPECIES`.
+
+**Impacto:** a avaliação do módulo da primeira espécie importada, Budmon, executa a fábrica e lança uma exceção antes da inicialização do React. O build TypeScript/Vite não detecta esse erro de avaliação em runtime. O contrato de catálogo documenta que espécies sem Field devem manter a lista vazia; a validação atual contradiz esse contrato.
+
+**Correção necessária:** permitir uma lista de Fields vazia e continuar rejeitando valores vazios/inválidos quando houver entradas. Preservar `attribute: 'None'` como dado distinto de Field. Adicionar uma verificação de inicialização/importação no conjunto de validações automatizadas quando houver infraestrutura adequada.
+
+### P1 — fluxo pré-autenticação não reutiliza o sistema de transição
+
+**Evidência:**
+
+- `App.tsx` apresenta `PreAuthenticationOnboarding` antes de Authentication.
+- `PreAuthenticationOnboarding.component.tsx` mantém sua própria etapa com `useState` e alterna Welcome/IntroductionDialog sem consumir `useOnboardingFlow`, `useScreenTransition` ou `ScreenTransition`.
+- `Onboarding.component.tsx`, usado para a nomeação do perfil depois da autenticação, consome `useOnboardingFlow` e `ScreenTransition`.
+- O pré-onboarding importa `./Onboarding.style.css` diretamente, embora esse estilo pertença ao componente vizinho `Onboarding`. O arquivo também não tem diretório, folha de estilo e barrel próprios conforme a estrutura de componentes do `AGENTS.md`.
+
+**Impacto:** o fluxo pré-autenticação efetivamente apresentado ao jogador tem implementação de estado/transição distinta e dependência de CSS de outra tela. A afirmação da seção 9 de que o pré-onboarding importa estilo próprio e consome o sistema de transição compartilhado está incorreta.
+
+**Diretriz:** compartilhar a infraestrutura de transição com o fluxo pré-autenticação e manter as etapas específicas de autenticação em seu domínio. Mover o componente para diretório próprio e declarar explicitamente o estilo que possui ou extrair o estilo de raiz para um módulo compartilhado real. Não duplicar a máquina inteira de onboarding nem criar wrappers sem responsabilidade.
+
+### P1 — feedback de recompensa de Access Point não corresponde à especificação
+
+**Evidência:**
+
+- `docs/gameplay/access-points.md` determina que a resposta inclua estado, recompensas e `cooldownUntil`, e que a interface apresente a recompensa ao jogador.
+- O backend #11 retorna `state`, `rewards`, `cooldownUntil` e `replayed`.
+- `collectPointOfInterestReward.helper.ts` valida `cooldownUntil`, mas retorna `void` e não propaga os campos de recompensa.
+- `PointOfInterestScreen` e `PointOfInterestRewardControls` exibem saving/erro/retry, botão de coleta e cooldown. Não há apresentação dos valores de XP ou Digital Energy recebidos.
+
+**Impacto:** o estado do perfil é atualizado, mas os detalhes da recompensa concedida não são apresentados conforme o contrato escrito.
+
+**Diretriz:** preservar a única requisição e o estado autoritativo do servidor; propagar o resultado validado da ação até a interface e apresentar as recompensas previstas, sem recalculá-las no frontend. Alternativamente, se a decisão de produto for mostrar somente o saldo atualizado no perfil, atualizar a documentação para não prometer um resumo de recompensa.
+
+### P2 — erros remotos ignoram a localização da interface
+
+**Evidência:**
+
+- `requestPlayerCloud.helper.ts` lê `message` ou `error` da resposta HTTP e os inclui literalmente no `Error` lançado.
+- As operações de captura e Access Point repassam `error.message` ao `AsyncOperationFeedback`, que o apresenta diretamente.
+- O backend #11 devolve mensagens de domínio em português, enquanto o catálogo da interface pode estar em outro idioma. A própria requisição também cria mensagens literais em inglês/português para algumas falhas de sessão/rede.
+
+**Impacto:** o texto visível depende do idioma usado pelo servidor ou do idioma incidental da mensagem técnica, em vez de seguir o catálogo ativo.
+
+**Diretriz:** mapear códigos/status de erro para chaves de `getTexts` no cliente. Não mostrar mensagens técnicas ou texto arbitrário do backend diretamente ao jogador. Manter detalhes técnicos em logging.
+
+### P2 — documentação funcional e README divergentes
+
+**README.md**
+
+- O link da pesquisa de dungeons aponta para `docs/research/pokemon-go-dungeon-placement.md`; o arquivo existente é `docs/research/dungeon-placement.md`.
+- A descrição do minigame afirma que há limite de tempo configurável por espécie. `docs/gameplay/digimon-capture.md` e a implementação definem que não há cronômetro ou limite de tempo.
+- Falta um link para `docs/gameplay/access-points.md` na lista de documentos de gameplay.
+
+**docs/research/pokemon-go-spawn-system.md**
+
+- A seção “Protótipo atual do Digimongo” ainda descreve oito tokens gerados no cliente num disco de 50 m, sem backend, persistência ou sincronização.
+- As seções atuais de `docs/gameplay/spawn-system.md` e o backend descrevem spawn points persistentes, instâncias no PostgreSQL e resolução no servidor.
+
+A seção antiga deve ser marcada como histórico de protótipo ou substituída pelo estado atual; não pode permanecer como descrição do sistema em produção.
+
+**docs/research/dungeon-placement.md**
+
+- Atribui a importação de Access Points a `scripts/import-pois.mjs`, arquivo que não existe no frontend atual; a importação está no backend.
+- Menciona `npm run test:dungeons`, script ausente no `package.json`.
+- O gerador frontend efetivamente existente é `scripts/generate-dungeons.mjs`, que lê e grava GeoJSON local e aceita `--input` e `--output`.
+
+**docs/gameplay/digimon-collection.md**
+
+- Seções antigas dizem que preferências de ordenação e apelidos são salvos em `localStorage` (`digimongo_profile` e `digimongo_collection`), enquanto a seção 7 e a implementação atual definem `players.state` no backend como fonte de verdade.
+- A seção de atributo classifica Dorimon como `Free`, enquanto a fábrica de espécies atual e o catálogo In-Training definem `attribute: 'None'` para essas espécies.
+- Atualizar as descrições antigas sem remover a compatibilidade de leitura que ainda seja realmente necessária.
+
+**docs/gameplay/digimon-capture.md e docs/gameplay/digimon-progression.md**
+
+- As seções iniciais descrevem Codes de atributo e de Field/família como recompensas atuais.
+- O contrato atualmente implementado pelo backend e apresentado pela tela de recompensa é: 1 Species Code, 1–2 Code Fragments por espécie, 100 Digital Energy e recompensas de XP/Pattern definidas no servidor. Não há campos de recompensa de atributo ou Field no contrato `CaptureRewards`.
+- As seções históricas devem ser marcadas explicitamente como proposta/futuro ou atualizadas para não contradizer a seção de estado implementado.
+
+**docs/gameplay/spawn-system.md**
+
+- Há um erro de digitação no primeiro parágrafo (`inalterados.s`).
+- A descrição atual do backend/PostgreSQL está alinhada em linhas gerais com a implementação.
+
+**Este documento de auditoria**
+
+- A seção 9 registra HEAD `8d414899...`, anterior ao HEAD desta revisão.
+- A seção 9 descreve incorretamente o CSS do pré-onboarding como próprio e não identifica que o fluxo pré-autenticação não consome a transição compartilhada.
+- Esta seção 10 prevalece para esses itens.
+
+### P2 — regras de CI e validação
+
+**Verificado:**
+
+- `package.json` disponibiliza build, Prettier e scripts de geração/piloto; não há scripts de teste ou lint.
+- `.github/workflows/ci.yml` executa somente `npm run format:check` e `npm run build`.
+- O CI confirma compilação e formatação, mas não executa a aplicação, não importa o catálogo num processo de smoke test e não percorre fluxos no navegador.
+
+**Impacto:** o erro de avaliação de módulo em P0 pode passar pelo CI existente. Não há proteção automatizada de inicialização nem testes de integração dos contratos no frontend.
+
+**Diretriz:** incluir um smoke test de importação do catálogo e testes dos contratos de normalização/ações quando a estratégia de testes for definida. A validação de browser continua necessária para GPS, MapLibre, gestos, transições e ações assíncronas.
+
+### Estrutura e conformidade — itens confirmados
+
+- Os 98 arquivos `.component.tsx` e as 105 folhas `.css` estão abaixo do limite de 100 linhas do `AGENTS.md`.
+- Não foi encontrado `any` nem `export default` nos 98 componentes.
+- Não foram encontrados seletores BEM com `__` ou `--` nas folhas CSS revisadas.
+- As convenções de nomes e diretórios de Helpers, hooks, Types, Constants e GameData estão alinhadas em geral com o `AGENTS.md`.
+- A exceção de tamanho antiga para `GameSceneScreenLayers` está desatualizada: o componente está abaixo do limite.
+- Cinco componentes não têm folha CSS própria; quatro são módulos de composição sem estilo exclusivo e não precisam de arquivos vazios. O desvio real identificado é `PreAuthenticationOnboarding`, que usa CSS pertencente a outra tela e não tem diretório próprio.
+- Há sete folhas CSS auxiliares sem componente homônimo. Elas exigem revisão de ownership dos consumidores antes de qualquer remoção; não foram classificadas automaticamente como violações, pois podem representar estilos compartilhados de subpartes.
+
+### PR backend #11 — contratos revisados
+
+A revisão dos endpoints e dos consumidores frontend confirmou, para os fluxos analisados:
+
+- O jogador é identificado no servidor pelo access token; o frontend não envia `playerId`.
+- Captura usa uma única chamada com `spawnId` e `noErrors`; a deduplicação é por jogador/spawn no backend, sem exigir `Idempotency-Key` na captura.
+- Access Point usa uma única chamada com `accessPointId` e `Idempotency-Key`; cooldown, distância, recompensas e state são resolvidos no backend.
+- Decompose e Power Up usam ações autenticadas com chave de idempotência; custo, remoção, consumo de recursos e mudança de level são transacionais no servidor.
+- Alteração de nickname modifica somente o nickname da instância.
+- `PATCH /api/players/state` está restrito a preferências editáveis; coleção, Digitamas, spawn state e recompensas não são aceitos por esse endpoint.
+- A validação de presença e alcance usa registro recente (45 segundos) e raio de 80 m. O frontend envia a localização em intervalo compatível.
+
+A comparação de contratos não identificou divergência de payload para as ações acima. A apresentação da recompensa de Access Point e a localização de mensagens de erro permanecem pendências do frontend.
+
+### Estado da revisão e validação
+
+- Frontend PR #48: aberto, branch revisada no HEAD indicado.
+- Backend PR #11: aberto e continua sendo dependência do frontend.
+- O CI consultado para o HEAD `42112c1` concluiu com sucesso os jobs disponíveis de `Production build` e `Prettier check`. Isso não equivale a validação funcional em runtime.
+- Nenhum teste automatizado ou browser smoke test foi executado nesta auditoria.
+- Nenhum merge, rebase, force-push ou deploy foi realizado.
+
+### Ordem recomendada de correção
+
+1. Corrigir a validação de Fields vazios e adicionar proteção de inicialização do catálogo.
+2. Corrigir o fluxo pré-autenticação para compartilhar a transição e dar ownership claro ao CSS.
+3. Fazer a UI de Access Point consumir e apresentar as recompensas validadas.
+4. Localizar mensagens de erro do servidor no cliente.
+5. Atualizar README, documentos de captura/progressão/coleção, pesquisa de spawn e dungeon, e este histórico de auditoria.
+6. Fortalecer CI com smoke test de módulos e, quando acordado, testes de contrato e validação funcional de navegador.
