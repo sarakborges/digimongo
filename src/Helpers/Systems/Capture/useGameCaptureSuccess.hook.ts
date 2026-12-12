@@ -138,7 +138,9 @@ export function useGameCaptureSuccess({
           await flushPlayerCloudChanges()
         }
 
-        finishCapture(pendingDigimonRef.current)
+        const savedDigimon = pendingDigimonRef.current
+        if (!savedDigimon) throw new Error('Captured Digimon data is missing.')
+        finishCapture(savedDigimon)
       } catch (error) {
         console.error('Could not save the captured Digimon.', error)
         setCaptureSaveError(true)
@@ -165,7 +167,9 @@ export function useGameCaptureSuccess({
 
     try {
       await flushPlayerCloudChanges()
-      finishCapture(pendingDigimonRef.current)
+      const savedDigimon = pendingDigimonRef.current
+      if (!savedDigimon) throw new Error('Captured Digimon data is missing.')
+      finishCapture(savedDigimon)
     } catch (error) {
       console.error('Could not retry the captured Digimon save.', error)
       setCaptureSaveError(true)
