@@ -2,6 +2,7 @@ import type { FC } from 'react'
 
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameWorkInProgress } from '../GameWorkInProgress'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -23,7 +24,7 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
     aria-label={getTexts('GAME_QUESTS_TITLE')}
   >
     <div className="quests-screen-content">
-      <p>{getTexts('GAME_WORK_IN_PROGRESS')}</p>
+      <GameWorkInProgress />
     </div>
     <GameScreenBackButton
       ariaLabel={getTexts('GAME_CLOSE_MENU')}

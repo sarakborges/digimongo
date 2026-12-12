@@ -4,6 +4,7 @@ import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
+import { GameWorkInProgress } from '../GameWorkInProgress'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -49,7 +50,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
             : 'GAME_RESEARCH_PATTERNS'
         )}
       >
-        <p>{getTexts('GAME_WORK_IN_PROGRESS')}</p>
+        <GameWorkInProgress />
       </div>
       <GameScreenBackButton
         ariaLabel={getTexts('GAME_CLOSE_MENU')}
