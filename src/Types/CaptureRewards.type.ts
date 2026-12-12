@@ -6,4 +6,5 @@ export type CaptureRewards = {
   experience: number
   firstSpeciesBonus: number
   dailyBonus: number
+  noErrorsBonus: number
 }
