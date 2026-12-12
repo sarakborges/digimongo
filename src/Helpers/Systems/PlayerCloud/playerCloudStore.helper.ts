@@ -15,7 +15,7 @@ import type { StoredCapturedDigimon } from '../Collection/isCapturedDigimon.help
 import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
 import type { StoredPlayerProfile } from '../Profile/isPlayerProfile.helper'
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
-import { isSpawnPlayerState } from './isSpawnPlayerState.helper'
+import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
 import {
   isPlayerCloudActionResponse,
   type PlayerCloudActionResponse
@@ -70,9 +70,7 @@ function normalizePlayerCloudState(value: unknown): PlayerCloudState {
     digitamas: Array.isArray(storedState.digitamas)
       ? storedState.digitamas.filter(isPlayerDigitama)
       : [],
-    spawnState: isSpawnPlayerState(storedState.spawnState)
-      ? storedState.spawnState
-      : { encounters: {}, dismissed: {} }
+    spawnState: normalizeSpawnPlayerState(storedState.spawnState)
   }
 }
 
