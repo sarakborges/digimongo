@@ -4,7 +4,7 @@ import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 import {
-  getCaptureRewardCategories,
+  getCaptureRewardCategories
 } from '../../../../Helpers/Systems/Capture/getCaptureRewardCategories.helper'
 
 import './CaptureRewardsList.style.css'
