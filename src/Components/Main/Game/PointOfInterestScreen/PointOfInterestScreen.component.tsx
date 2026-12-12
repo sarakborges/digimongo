@@ -15,7 +15,7 @@ type PointOfInterestScreenProps = {
   point: PointOfInterest
   showIntroduction: boolean
   onDismissIntroduction: () => void
-  onCollectReward: () => Promise<number | null>
+  onCollectReward: (idempotencyKey: string) => Promise<number | null>
   onClose: () => void
 }
 
@@ -53,23 +53,6 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
         <h1 className="point-of-interest-screen-title">{point.name}</h1>
       </header>
       <PointOfInterestRewardControls {...screen} />
-      {!screen.isSaving && !screen.saveError && (
-          <Button
-            type="button"
-            className="point-of-interest-screen-collect-button"
-            disabled={!screen.isAvailable}
-            onClick={screen.handleCollectReward}
-          >
-            {screen.isAvailable
-              ? getTexts('GAME_POI_COLLECT_REWARD')
-              : screen.cooldownRemainingMs > 0
-                ? getTexts('GAME_POI_COOLDOWN_REMAINING', {
-                    '{{TIME}}': screen.remainingTime
-                  })
-                : getTexts('GAME_POI_STATUS_UNAVAILABLE')}
-          </Button>
-        )}
-      </div>
       {!screen.isSaving && !screen.saveError && (
         <Button
           type="button"
