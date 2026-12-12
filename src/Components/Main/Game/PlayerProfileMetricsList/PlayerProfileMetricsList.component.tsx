@@ -9,18 +9,24 @@ import { getPlayerProfileMetricGroups } from '../../../../Helpers/Systems/Profil
 import './PlayerProfileMetricsList.style.css'
 
 type PlayerProfileMetricsListProps = {
+  codeFragments: number
+  digitalEnergy: number
   discoveredPatternsCount: number
   experience: number
   statistics: PlayerProfileStatistics
 }
 
 export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
+  codeFragments,
+  digitalEnergy,
   discoveredPatternsCount,
   experience,
   statistics
 }) => {
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
   const { metricGroups, categoryGroups } = getPlayerProfileMetricGroups({
+    codeFragments,
+    digitalEnergy,
     discoveredPatternsCount,
     experience,
     statistics
