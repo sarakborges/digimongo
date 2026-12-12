@@ -4,7 +4,6 @@ import type {
   PlayerProfile,
   SpawnPlayerState
 } from '../../../Types'
-
 import { getTexts } from '../../Language'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
