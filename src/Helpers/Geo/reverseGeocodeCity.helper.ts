@@ -1,14 +1,12 @@
 import type { Coordinates } from '../../Types'
 
-type PhotonFeature = {
-  properties?: {
-    city?: string
-    name?: string
-  }
-}
-
 type PhotonResponse = {
-  features?: PhotonFeature[]
+  features?: {
+    properties?: {
+      city?: string
+      name?: string
+    }
+  }[]
 }
 
 type NominatimResponse = {
@@ -31,23 +29,21 @@ async function getPhotonCity(
     lat: String(coordinates.latitude),
     lon: String(coordinates.longitude),
     lang: 'pt',
-    limit: '5',
+    limit: '1',
     layer: 'city'
   })
-  const response = await fetch(
-    'https://photon.komoot.io/reverse?' + parameters.toString()
-  )
+  const url = 'https://photon.komoot.io/reverse?' + parameters.toString()
+  const response = await fetch(url)
 
   if (!response.ok) {
     return undefined
   }
 
   const result = (await response.json()) as PhotonResponse
-  const cityFeature = result.features?.find(
-    (feature) => feature.properties?.city || feature.properties?.name
-  )
+  const feature = result.features?.[0]
+  const city = feature?.properties?.city ?? feature?.properties?.name
 
-  return cityFeature?.properties?.city ?? cityFeature?.properties?.name
+  return city
 }
 
 async function getNominatimCity(
@@ -61,9 +57,9 @@ async function getNominatimCity(
     zoom: '10',
     'accept-language': 'pt-BR'
   })
-  const response = await fetch(
+  const url =
     'https://nominatim.openstreetmap.org/reverse?' + parameters.toString()
-  )
+  const response = await fetch(url)
 
   if (!response.ok) {
     return undefined
@@ -71,13 +67,13 @@ async function getNominatimCity(
 
   const result = (await response.json()) as NominatimResponse
   const address = result.address
-
-  return (
+  const city =
     address?.city ??
     address?.municipality ??
     address?.town ??
     address?.village
-  )
+
+  return city
 }
 
 export function reverseGeocodeCity(
