@@ -11,14 +11,20 @@ import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../../Constants/Spawns.consta
 
 import { getTexts } from '../../Language'
 import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
-import { isCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
-import type { StoredCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
-import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
-import type { StoredPlayerProfile } from '../Profile/isPlayerProfile.helper'
+import {
+  isCapturedDigimon,
+  type StoredCapturedDigimon
+} from '../Collection/isCapturedDigimon.helper'
+import {
+  isPlayerProfile,
+  type StoredPlayerProfile
+} from '../Profile/isPlayerProfile.helper'
 import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
-import { isPlayerCloudActionResponse } from './isPlayerCloudActionResponse.helper'
-import type { PlayerCloudActionResponse } from './isPlayerCloudActionResponse.helper'
+import {
+  isPlayerCloudActionResponse,
+  type PlayerCloudActionResponse
+} from './isPlayerCloudActionResponse.helper'
 import { requestPlayerCloud } from './requestPlayerCloud.helper'
 
 export const PLAYER_CLOUD_TOKEN_STORAGE_KEY = 'digimongo_player_session_token'
