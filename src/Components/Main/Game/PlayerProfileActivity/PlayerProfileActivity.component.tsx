@@ -1,6 +1,9 @@
 import type { FC } from 'react'
 
-import type { PlayerDailyStreaks, PlayerProfileStatistics } from '../../../../Types'
+import type {
+  PlayerDailyStreaks,
+  PlayerProfileStatistics
+} from '../../../../Types'
 import { PlayerProfileMetricsList } from '../PlayerProfileMetricsList'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
@@ -64,11 +67,19 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
       <dl className="player-profile-activity-streaks">
         <div>
           <dt>{getTexts('GAME_PLAYER_PROFILE_CAPTURE_STREAK')}</dt>
-          <dd>{getTexts('GAME_PLAYER_PROFILE_STREAK_DAYS', { '{{COUNT}}': numberFormatter.format(dailyStreaks.captures.days) })}</dd>
+          <dd>
+            {getTexts('GAME_PLAYER_PROFILE_STREAK_DAYS', {
+              '{{COUNT}}': numberFormatter.format(dailyStreaks.captures.days)
+            })}
+          </dd>
         </div>
         <div>
           <dt>{getTexts('GAME_PLAYER_PROFILE_ACCESS_POINT_STREAK')}</dt>
-          <dd>{getTexts('GAME_PLAYER_PROFILE_STREAK_DAYS', { '{{COUNT}}': numberFormatter.format(dailyStreaks.accessPoints.days) })}</dd>
+          <dd>
+            {getTexts('GAME_PLAYER_PROFILE_STREAK_DAYS', {
+              '{{COUNT}}': numberFormatter.format(dailyStreaks.accessPoints.days)
+            })}
+          </dd>
         </div>
       </dl>
       <PlayerProfileMetricsList
