@@ -620,29 +620,40 @@ A validação continua sendo estática e de build. GPS, MapLibre, gestos, interr
 
 Nenhum merge, rebase, force-push ou deploy foi realizado.
 
-## 13. Ações assíncronas de coleção sem feedback de falha
+## 13. Ações assíncronas de coleção — resolvido
 
-**HEAD revisado:** `d99966f1a60c138e4570cacc8002d7266e7c0779`  
+**HEAD revisado:** `492dae7bcc7a37a767700be74e734a34bc6f83fc`  
 **Data:** 2026-12-12  
-**Estado:** pendente de correção nesta rodada.
+**PR frontend:** #48, aberto e mergeável.  
+**PR backend:** #11, aberto e mergeável; permanece dependência funcional do #48.
 
-### Evidências
+### Correções aplicadas
 
-- `usePlayerCollection` executa nickname, Power Up e decomposição no backend. Em caso de erro, registra no console e retorna somente `false`.
-- `useGameCollection.handleTrain` aguarda o resultado de Power Up, mas não propaga sucesso/falha para a tela nem mantém estado de operação.
-- `useGameCollection.handleDecompose` mantém o detalhe aberto quando a ação falha, mas não apresenta mensagem nem retry.
-- `useDigimonDetailsScreenDialogs.saveNickname` declara `onRename` como `void`, não aguarda a Promise real, e fecha o modal mesmo quando o backend retorna falha.
-- `confirmDecompose` fecha a confirmação antes de aguardar a resposta do backend.
-- `DigimonTrainingPanelAction` só conhece disponibilidade de recursos; não recebe estado de salvamento nem erro da ação.
+- Criado o hook reutilizável `useAsyncOperation`, responsável por estado de execução, prevenção de chamadas concorrentes, erro e repetição da mesma operação.
+- Os contratos de nickname, Power Up e decomposição propagam `Promise<boolean>` de ponta a ponta, sem descartar o resultado assíncrono.
+- O modal de nickname só fecha após confirmação do backend. Em falha, apresenta o componente comum `AsyncOperationFeedback` com mensagem localizada e retry.
+- O modal de decomposição permanece aberto enquanto a ação está em andamento; em falha, apresenta erro e retry. A confirmação só fecha após sucesso.
+- Power Up substitui temporariamente o botão por `AsyncOperationFeedback`; em falha, o jogador pode repetir a operação.
+- O retry de Power Up/decomposição reutiliza a mesma closure. O hook `usePlayerCollection` mantém a mesma chave de idempotência após falha e só a descarta após sucesso.
+- Ao editar o nickname depois de uma falha, a operação antiga é invalidada; uma nova submissão usa o valor atual e não repete um payload obsoleto.
+- Nenhum recurso, level ou item é atualizado otimisticamente no frontend. A atualização visual continua derivada do estado autoritativo devolvido pelo backend.
 
-### Impacto
+### Commits
 
-As ações de coleção passaram a depender do backend, mas o jogador não recebe feedback quando uma operação falha. O modal de nickname é fechado antes da confirmação do servidor, e a confirmação de decomposição também desaparece antes de conhecer o resultado. Power Up não apresenta estado de carregamento, erro ou retry. A chave de idempotência de decomposição/Power Up é preservada internamente após falha, mas a interface não permite ao jogador acionar a repetição explicitamente.
+- `f615a86`: cria `useAsyncOperation`.
+- `9e5373c`: propaga os contratos assíncronos booleanos.
+- `c8785a8`: integra feedback e retry nos modais de nickname/decomposição.
+- `e062fac`: integra feedback e retry ao Power Up.
+- `492dae7`: invalida o retry antigo quando o nickname é editado após falha.
+- `c80f41b`: aplica o formato Prettier produzido pelo runner e restaura o workflow de CI à configuração original.
 
-### Diretriz de implementação
+### Validação
 
-- Propagar contratos assíncronos booleanos de nickname, Power Up e decomposição até os pontos de apresentação, sem converter Promise em `void`.
-- Manter diálogos abertos até a confirmação do servidor; em falha, informar e permitir retry.
-- Reutilizar `AsyncOperationFeedback` para spinner, erro e botão de retry, sem duplicar markup ou CSS.
-- Manter a mesma chave de idempotência durante a repetição de uma ação que falhou; gerar nova chave somente após sucesso ou para uma nova ação.
-- Não otimizar localmente recursos, level ou coleção; a resposta autoritativa do backend continua sendo a fonte de verdade.
+No HEAD `492dae7bcc7a37a767700be74e734a34bc6f83fc`, o GitHub Actions CI #983 concluiu com sucesso:
+
+- `Production build`: success.
+- `Prettier check`: success.
+
+A validação de build/formatting não substitui teste real de fluxo. A interação com o backend em rede instável, os estados de loading/error/retry, o comportamento de swipe durante uma ação e a consistência visual dos modais ainda precisam de validação em navegador/dispositivo. O frontend segue sem script de testes automatizados.
+
+Nenhum merge, rebase, force-push ou deploy foi realizado.
