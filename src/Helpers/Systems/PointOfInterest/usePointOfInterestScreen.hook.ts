@@ -63,9 +63,7 @@ export function usePointOfInterestScreen({
     } catch (error) {
       console.error('Could not save Access Point reward.', error)
       setSaveError(
-        error instanceof Error
-          ? error.message
-          : getTexts('GAME_POI_SAVE_ERROR')
+        error instanceof Error ? error.message : getTexts('GAME_POI_SAVE_ERROR')
       )
     } finally {
       isSavingRef.current = false
@@ -96,9 +94,7 @@ export function usePointOfInterestScreen({
     } catch (error) {
       console.error('Could not retry Access Point reward save.', error)
       setSaveError(
-        error instanceof Error
-          ? error.message
-          : getTexts('GAME_POI_SAVE_ERROR')
+        error instanceof Error ? error.message : getTexts('GAME_POI_SAVE_ERROR')
       )
     } finally {
       isSavingRef.current = false
