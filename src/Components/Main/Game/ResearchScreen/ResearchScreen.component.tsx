@@ -1,10 +1,9 @@
-import type { FC } from 'react'
-import { useState } from 'react'
+import { type FC, useState } from 'react'
 
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
+import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
-import { GameScreenBackButton } from '../GameScreenBackButton'
 
 import { getTexts } from '../../../../Helpers/Language'
 

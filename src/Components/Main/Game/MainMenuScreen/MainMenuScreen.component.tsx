@@ -1,10 +1,9 @@
-import { useState } from 'react'
-import type { FC } from 'react'
+import { type FC, useState } from 'react'
 
 import { DigimonArtwork } from '../DigimonArtwork'
+import { GameScreenBackButton } from '../GameScreenBackButton'
 import { LogoutConfirmationModal } from '../LogoutConfirmationModal'
 import { MainMenuScreenOption } from '../MainMenuScreenOption'
-import { GameScreenBackButton } from '../GameScreenBackButton'
 import {
   FaBookOpen,
   FaFlask,

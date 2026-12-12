@@ -1,8 +1,9 @@
 import { Button } from '../../../../DesignSystem/Button'
 import { FaTrashCan } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonDetailsScreenActions.style.css'
 

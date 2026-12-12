@@ -23,6 +23,11 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
 }) => {
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null)
   const imageVisible = Boolean(imageUrl) && failedImageUrl !== imageUrl
+  const className = [
+    'world-point-screen',
+    `world-point-screen-${variant}`,
+    'game-screen-surface'
+  ].join(' ')
   const category = (
     <p className="world-point-screen-eyebrow">{categoryLabel}</p>
   )
@@ -37,10 +42,7 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   )
 
   return (
-    <section
-      className={`world-point-screen world-point-screen-${variant} game-screen-surface`}
-      aria-label={ariaLabel}
-    >
+    <section className={className} aria-label={ariaLabel}>
       {variant === 'access-point' ? (
         <div className="world-point-screen-hero">
           {category}

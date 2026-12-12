@@ -1,6 +1,5 @@
-import { FaXmark } from 'react-icons/fa6'
-
 import { Button } from '../../../../DesignSystem/Button'
+import { FaXmark } from 'react-icons/fa6'
 
 type GameScreenBackButtonProps = {
   ariaLabel: string

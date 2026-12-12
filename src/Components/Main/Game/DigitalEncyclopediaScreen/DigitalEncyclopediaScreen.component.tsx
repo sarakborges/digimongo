@@ -1,8 +1,8 @@
 import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaDetail } from '../DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
-import { GameScreenBackButton } from '../GameScreenBackButton'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
+import { GameScreenBackButton } from '../GameScreenBackButton'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
