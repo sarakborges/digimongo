@@ -313,3 +313,55 @@ Os metadados do PR #48 confirmam que ele permanece aberto e aponta para o HEAD r
 Os demais itens P1/P2 permanecem pendentes de revalidação no HEAD: ownership de CSS entre telas, fronteiras de domínio, responsabilidades do cloud store, fonte de verdade do cooldown, persistência assíncrona, lifecycle dos listeners, validação dos contratos de tipos, localização, ordenação de imports e atualização documental. Não assumir que o código atual mantém todos os detalhes do snapshot inicial.
 
 A validação local continua indisponível neste ambiente: não há checkout do repositório nem dependências instaladas; `npm run format:check` e `npm run build` não foram executados. Nenhum status check foi informado pelo GitHub para o commit de feedback assíncrono.
+
+## 9. Revalidação após as refatorações
+
+**HEAD revisado:** `8d414899e173c054a711e61e36c3aec7746808a9`  
+**Data:** 2026-12-12  
+**PR:** [Frontend #48](https://github.com/sarakborges/digimongo/pull/48), ainda aberto e mergeável.  
+**Dependência:** [Backend #11](https://github.com/sarakborges/digimongo-backend/pull/11), ainda aberto.
+
+As seções 3 a 8 preservam o diagnóstico histórico do snapshot original. Esta seção substitui os status parciais registrados anteriormente e descreve o estado atual.
+
+### P0 — concluído
+
+- **Viewport compartilhado:** já existia no branch antes da reimplementação. `App.tsx` monta onboarding pré-autenticação, Authentication e Game dentro de `GameViewport`; não foi criado um segundo cálculo de escala no Game.
+- **Transições compartilhadas:** `useScreenTransition` centraliza a chave, o disparo e a conclusão; `ScreenTransition` centraliza o overlay/animação. `useGameNavigation` e `useOnboardingFlow` consomem o mesmo comportamento. O flash da captura permanece separado porque não é uma transição de tela.
+- **Escolha inicial de autenticação:** Welcome permite Sign in e Create account; a escolha segue para `Authentication.initialMode`. O formulário existente continua responsável pelas operações de login/cadastro. Logout reabre em Sign in.
+
+### P1 — concluído
+
+- **Feedback assíncrono:** captura e Access Point usam `AsyncOperationFeedback` para saving, erro e retry. As mensagens e os callbacks continuam específicos dos seus domínios.
+- **Reutilização no perfil:** `PlayerProfileActivity` compõe `PlayerProfileLevelProgress`; `PlayerProfileScreen` compõe `PlayerProfileFriends`.
+- **Ownership de CSS:** superfície e animação comuns estão em `src/Assets/gameScreenSurface.css`. O onboarding pré-autenticação importa seu estilo raiz diretamente. Research e Quests não dependem mais do CSS do Main Menu. Collection e Digital Encyclopedia passaram a manter seus estilos nos componentes consumidores; as folhas obsoletas/duplicadas foram removidas.
+- **Fronteira Profile/World:** a coleta de Access Point foi movida de `usePlayerProfile` para o helper do sistema World.
+- **Cooldown:** o timestamp confirmado permanece em `profile.pointOfInterestCooldowns[pointId]`. A tela deriva somente o tempo restante; não mantém cópia local ou no objeto selecionado.
+- **Persistência explícita:** `writePlayerProfile` valida/normaliza sem realizar I/O. `persistPlayerProfile` expõe a Promise; os chamadores relevantes aguardam o resultado e tratam falhas.
+- **Listener de rede:** o listener `online` tem referência estável e é removido no reset da sessão.
+- **Concorrência entre sessões:** o commit `8d414899e173c054a711e61e36c3aec7746808a9` adiciona versão de sessão à fila de persistência e às operações de leitura/ação. Um PATCH antigo que falha após logout não pode reintroduzir dados na fila nova; uma resposta tardia de inicialização ou de ação não pode substituir o estado da sessão atual.
+- **Separação do cloud store:** transporte HTTP e coordenação de persistência foram extraídos para `requestPlayerCloud.helper.ts` e `playerCloudPersistence.helper.ts`. O store continua sendo a fachada de estado/cache da sessão e coordena normalização, listeners e ações.
+
+### P2 — concluído ou parcialmente concluído
+
+- **Validação de dados externos:** o estado remoto valida perfil, coleção, Digitamas e encontros; a normalização de spawns descarta entradas inválidas individualmente e preserva dismissals válidos. A resposta comum de ação precisa conter estado válido. Captura e Access Point também validam seus campos específicos (`digimon/rewards/replayed` e `cooldownUntil`).
+- **Respostas de outras ações:** decomposição, Power Up e alteração de apelido consomem o estado autoritativo retornado e não dependem de um payload específico adicional na interface atual. Caso a UI passe a consumir dados de recompensa/custo individuais, criar validadores específicos para essas respostas antes de usá-las.
+- **Localização identificada na auditoria:** WEEKLY foi separado do nome da streak e XP passou a usar uma mensagem parametrizada. O fallback de erro de captura usa `getTexts`.
+- **Composição de camadas:** `GameSceneWorldLayers` foi reduzido a uma raiz de composição, usando helpers para montar as props das camadas de World, POI e Capture. Isso removeu a exceção de 101 linhas identificada originalmente nesse arquivo.
+- **Imports e formatação:** os arquivos alterados foram formatados com Prettier 3.10.2 e o plugin de ordenação de imports 6.0.2, conforme o `.prettierrc.js` do projeto.
+- **Documentação:** README e onboarding foram atualizados para autenticação por e-mail/senha, escolha inicial de modo e comportamento de mapa/captura correspondente ao código atual.
+
+### Pendências e limites desta revisão
+
+1. **Cloud store:** responsabilidades de transporte e fila foram separadas, mas `playerCloudStore.helper.ts` ainda mantém a fachada de sessão, cache normalizado, listeners e coordenação das ações. Não dividir mais apenas para reduzir linhas; qualquer nova extração deve representar uma responsabilidade independente e um contrato usado por mais de um consumidor ou que possa ser alterado/testado isoladamente.
+2. **Contrato backend #11:** antes de integrar, revisar em conjunto as respostas e transações de captura, Access Point, decompose e power-up, resolução de usuário pelo access token e idempotência. A refatoração frontend não substitui essa revisão.
+3. **Verificação funcional em navegador:** build e formatação passaram, mas esta etapa não incluiu teste manual de todos os fluxos em dispositivo/navegador.
+4. **Testes automatizados:** o repositório não tem script de testes configurado no `package.json`; não foi criada infraestrutura de testes nesta etapa.
+
+### Validação no HEAD revisado
+
+O CI do commit `8d414899e173c054a711e61e36c3aec7746808a9` concluiu com sucesso os dois jobs disponíveis:
+
+- `Production build`: success.
+- `Prettier check`: success.
+
+O PR #48 permanece aberto e marcado como mergeável. Nenhum merge, rebase, force-push ou deploy foi realizado.
