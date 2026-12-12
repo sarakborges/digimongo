@@ -96,6 +96,10 @@ function notifyPlayerCloudListeners() {
 }
 
 export function resetPlayerCloudSession() {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('online', handlePlayerCloudOnline)
+  }
+
   if (retryTimeout !== null) {
     window.clearTimeout(retryTimeout)
     retryTimeout = null
@@ -115,6 +119,15 @@ export function clearLegacyPlayerStorage() {
   window.localStorage.removeItem(PLAYER_COLLECTION_STORAGE_KEY)
   window.localStorage.removeItem(PLAYER_DIGITAMAS_STORAGE_KEY)
   window.localStorage.removeItem(SPAWN_PLAYER_STATE_STORAGE_KEY)
+}
+
+function handlePlayerCloudOnline() {
+  void flushPlayerCloudState().catch((error) => {
+    console.error(
+      'Could not synchronize player state after reconnect.',
+      error
+    )
+  })
 }
 
 function scheduleRetry() {
@@ -262,14 +275,7 @@ export async function initializePlayerCloudSession(): Promise<void> {
     }
 
     notifyPlayerCloudListeners()
-    window.addEventListener('online', () => {
-      void flushPlayerCloudState().catch((error) => {
-        console.error(
-          'Could not synchronize player state after reconnect.',
-          error
-        )
-      })
-    })
+    window.addEventListener('online', handlePlayerCloudOnline)
   })().finally(() => {
     initializationPromise = null
   })
