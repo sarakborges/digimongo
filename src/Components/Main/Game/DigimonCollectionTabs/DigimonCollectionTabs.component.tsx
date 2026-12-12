@@ -38,8 +38,8 @@ export function DigimonCollectionTabs({
   ]
 
   return (
-    <header className="digimon-collection-screen-header">
-      <div className="digimon-collection-screen-heading">
+    <header className="digimon-collection-tabs-header">
+      <div className="digimon-collection-tabs-heading">
         <GameTabs
           activeTab={activeTab}
           tabs={tabs}

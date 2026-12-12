@@ -1,1 +1,13 @@
-@import '../DigimonCollectionScreen/DigimonCollectionScreen.style.css';
+.digimon-collection-tabs-header {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-height: 42px;
+}
+
+.digimon-collection-tabs-heading {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+}
