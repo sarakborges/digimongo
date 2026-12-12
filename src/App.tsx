@@ -11,10 +11,22 @@ import {
 
 import { Authentication } from './Components/Main/Authentication'
 import { Game } from './Components/Main/Game'
+import { PreAuthenticationOnboarding } from './Components/Main/Onboarding'
+
+const FIRST_INTERACTION_STORAGE_KEY = 'digimongo_first_interaction_completed'
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isCheckingSession, setIsCheckingSession] = useState(true)
+  const [hasCompletedFirstInteraction, setHasCompletedFirstInteraction] =
+    useState(
+      () => window.localStorage.getItem(FIRST_INTERACTION_STORAGE_KEY) === 'true'
+    )
+
+  const completeFirstInteraction = useCallback(() => {
+    window.localStorage.setItem(FIRST_INTERACTION_STORAGE_KEY, 'true')
+    setHasCompletedFirstInteraction(true)
+  }, [])
 
   const storeSession = useCallback((session: AuthSession) => {
     clearLegacyPlayerStorage()
@@ -113,7 +125,13 @@ export default function App() {
   }, [clearSession, isAuthenticated, refreshSession])
 
   if (isCheckingSession) return null
-  if (!isAuthenticated) return <Authentication onAuthenticated={storeSession} />
+  if (!isAuthenticated) {
+    return hasCompletedFirstInteraction ? (
+      <Authentication onAuthenticated={storeSession} />
+    ) : (
+      <PreAuthenticationOnboarding onComplete={completeFirstInteraction} />
+    )
+  }
 
   return <Game onLogout={clearSession} />
 }
