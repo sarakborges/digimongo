@@ -89,15 +89,17 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
           </Button>
         )}
       </div>
-      <Button
-        type="button"
-        className="game-control-button game-back-button"
-        aria-label={getTexts('GAME_POI_BACK_LABEL')}
-        title={getTexts('GAME_POI_BACK_LABEL')}
-        onClick={onClose}
-      >
-        <FaXmark aria-hidden="true" />
-      </Button>
+      {!screen.isSaving && !screen.saveError && (
+        <Button
+          type="button"
+          className="game-control-button game-back-button"
+          aria-label={getTexts('GAME_POI_BACK_LABEL')}
+          title={getTexts('GAME_POI_BACK_LABEL')}
+          onClick={onClose}
+        >
+          <FaXmark aria-hidden="true" />
+        </Button>
+      )}
       {showIntroduction && (
         <FirstVisitIntroductionModal
           title={getTexts('GAME_POI_INTRODUCTION_TITLE')}
