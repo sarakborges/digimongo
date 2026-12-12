@@ -45,16 +45,19 @@ export function useGameCaptureSuccess({
   const pendingSpawnIdRef = useRef<string | null>(null)
   const pendingNoErrorsRef = useRef(false)
 
-  const saveCapture = useCallback(async (spawnId: string, noErrors: boolean) => {
-    const result = await performPlayerCloudAction<CaptureActionResult>(
-      '/api/players/captures',
-      { spawnId, noErrors }
-    )
+  const saveCapture = useCallback(
+    async (spawnId: string, noErrors: boolean) => {
+      const result = await performPlayerCloudAction<CaptureActionResult>(
+        '/api/players/captures',
+        { spawnId, noErrors }
+      )
 
-    setLastCapturedDigimon(result.digimon)
-    setLastCaptureRewards(result.rewards)
-    setCaptureSaveError(null)
-  }, [])
+      setLastCapturedDigimon(result.digimon)
+      setLastCaptureRewards(result.rewards)
+      setCaptureSaveError(null)
+    },
+    []
+  )
 
   const handleCaptureSuccess = useCallback(
     async (encounter: DigimonEncounter, noErrors: boolean) => {
