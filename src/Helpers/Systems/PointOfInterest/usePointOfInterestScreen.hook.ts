@@ -1,12 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 
-import type { PointOfInterest } from '../../../Types'
+import type {
+  AccessPointInteractionResult,
+  PointOfInterest
+} from '../../../Types'
 import { getTexts } from '../../Language'
 import { formatCooldownRemaining } from './formatCooldownRemaining.helper'
 
 type UsePointOfInterestScreenProps = {
   point: PointOfInterest
-  onCollectReward: (idempotencyKey: string) => Promise<void>
+  onCollectReward: (
+    idempotencyKey: string
+  ) => Promise<AccessPointInteractionResult>
 }
 
 export function usePointOfInterestScreen({
@@ -17,6 +22,9 @@ export function usePointOfInterestScreen({
   const [imageFailed, setImageFailed] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
+  const [rewards, setRewards] = useState<
+    AccessPointInteractionResult['rewards'] | null
+  >(null)
   const pendingIdempotencyKey = useRef<string | null>(null)
   const isSavingRef = useRef(false)
   const cooldownUntil = point.cooldownUntil ?? 0
@@ -37,6 +45,7 @@ export function usePointOfInterestScreen({
 
   useEffect(() => {
     pendingIdempotencyKey.current = null
+    setRewards(null)
   }, [point.id])
 
   const handleCollectReward = async () => {
@@ -50,7 +59,8 @@ export function usePointOfInterestScreen({
     pendingIdempotencyKey.current = idempotencyKey
 
     try {
-      await onCollectReward(idempotencyKey)
+      const result = await onCollectReward(idempotencyKey)
+      setRewards(result.rewards)
       setNow(Date.now())
       pendingIdempotencyKey.current = null
     } catch (error) {
@@ -70,6 +80,7 @@ export function usePointOfInterestScreen({
     isAvailable: point.available && !isCoolingDown,
     isSaving,
     saveError,
+    rewards,
     remainingTime: formatCooldownRemaining(cooldownRemainingMs),
     handleCollectReward,
     handleRetry: handleCollectReward,

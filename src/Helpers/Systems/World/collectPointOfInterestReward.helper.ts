@@ -1,9 +1,14 @@
+import type { AccessPointInteractionResult } from '../../../Types'
 import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
+
+function isNonNegativeSafeInteger(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
+}
 
 export async function collectPointOfInterestReward(
   pointId: string,
   idempotencyKey: string
-): Promise<void> {
+): Promise<AccessPointInteractionResult> {
   const normalizedPointId = pointId.trim()
 
   if (!normalizedPointId) {
@@ -15,12 +20,34 @@ export async function collectPointOfInterestReward(
     { accessPointId: normalizedPointId },
     idempotencyKey
   )
+  const rewards = result.rewards
 
   if (
-    typeof result.cooldownUntil !== 'number' ||
-    !Number.isSafeInteger(result.cooldownUntil) ||
-    result.cooldownUntil <= 0
+    !isNonNegativeSafeInteger(result.cooldownUntil) ||
+    result.cooldownUntil === 0 ||
+    typeof rewards !== 'object' ||
+    rewards === null ||
+    Array.isArray(rewards)
   ) {
-    throw new Error('The server returned an invalid Access Point cooldown.')
+    throw new Error('The server returned invalid Access Point rewards.')
+  }
+
+  const rewardValues = rewards as Record<string, unknown>
+
+  if (
+    !isNonNegativeSafeInteger(rewardValues.experience) ||
+    !isNonNegativeSafeInteger(rewardValues.dailyBonus) ||
+    !isNonNegativeSafeInteger(rewardValues.digitalEnergy)
+  ) {
+    throw new Error('The server returned invalid Access Point rewards.')
+  }
+
+  return {
+    cooldownUntil: result.cooldownUntil,
+    rewards: {
+      experience: rewardValues.experience,
+      dailyBonus: rewardValues.dailyBonus,
+      digitalEnergy: rewardValues.digitalEnergy
+    }
   }
 }

@@ -1,6 +1,10 @@
 import { useCallback, useState } from 'react'
 
-import type { DigimonEncounter, PointOfInterest } from '../../../Types'
+import type {
+  AccessPointInteractionResult,
+  DigimonEncounter,
+  PointOfInterest
+} from '../../../Types'
 import { collectPointOfInterestReward } from './collectPointOfInterestReward.helper'
 
 type UseGameWorldInteractionsProps = {
@@ -56,10 +60,12 @@ export function useGameWorldInteractions({
   }, [])
 
   const handleCollectPointOfInterestReward = useCallback(
-    async (idempotencyKey: string) => {
-      if (!selectedPointOfInterest) return
+    async (idempotencyKey: string): Promise<AccessPointInteractionResult> => {
+      if (!selectedPointOfInterest) {
+        throw new Error('No Access Point is selected.')
+      }
 
-      await collectPointOfInterestReward(
+      return collectPointOfInterestReward(
         selectedPointOfInterest.id,
         idempotencyKey
       )

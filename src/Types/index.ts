@@ -1,3 +1,7 @@
+export type {
+  AccessPointInteractionResult,
+  AccessPointRewards
+} from './AccessPointInteraction.type'
 export type { CaptureRewards } from './CaptureRewards.type'
 export type {
   DailyActivityStreak,
