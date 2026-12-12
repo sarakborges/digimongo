@@ -26,7 +26,7 @@ Coleção de Digimons
 Detalhes do Digimon
 ```
 
-A implementação deve reutilizar a coleção local existente. Não criar uma segunda fonte de dados nem alterar a mecânica de captura para introduzir esta navegação.
+A coleção pertence ao estado remoto do jogador em `players.state.collection`. As telas devem consumir essa fonte de verdade, sem criar uma segunda coleção local nem alterar a mecânica de captura para introduzir esta navegação.
 
 ## 2. Referência visual e princípios
 
@@ -75,6 +75,7 @@ O menu é uma tela de navegação dentro do canvas do jogo.
 - Não exibir atalhos desabilitados, itens, loja ou configurações nesta etapa.
 
 Destinos:
+
 - `DIGIMONS` abre a coleção de Digimons capturados.
 - `DIGITAL ENCYCLOPEDIA` abre o catálogo de espécies, sem cabeçalho de página ou numeração de entradas.
 - `RESEARCH` abre as abas compartilhadas `COMPOSE` e `PATTERNS`; ambas exibem somente `WORK IN PROGRESS`, sem métricas.
@@ -107,7 +108,7 @@ A opção `DIGIMONS` abre uma tela de coleção contendo as instâncias retornad
 - O sprite da coleção é 25% menor que a dimensão anterior.
 - O CP usa a classe compartilhada `game-cp`, evitando padrões diferentes entre telas.
 - A ordem inicial é captura mais recente primeiro (`capturedAt` descendente).
-- A preferência atual de ordenação (método e direção) é salva em `digimonCollectionSort` dentro do perfil local `digimongo_profile`. Ao abrir a coleção, restaurar essa preferência; perfis antigos sem o campo usam Recent/descending.
+- A preferência de ordenação (método e direção) é salva em `profile.digimonCollectionSort` no estado remoto do jogador. Ao abrir a coleção, restaurar essa preferência; perfis sem o campo usam Recent/descending.
 - O botão no canto inferior direito abre a ordenação Recent, Name ou CP; seu ícone representa o método atual e a seta no canto indica a direção. Cada opção tem fundo próprio, sem borda. A lista não possui título nem card. Clicar no método já selecionado inverte a direção; não existe controle separado de direção. Selecionar um método mantém o menu aberto.
 - A barra de rolagem fica na margem externa, afastada da última coluna.
 - Usar `id` da instância como chave; nunca usar `speciesId` como chave, pois várias instâncias da mesma espécie podem existir.
@@ -151,7 +152,7 @@ O CP deve permanecer legível e visualmente associado ao nome apresentado. A ilu
   pelo centro vertical. O painel compartilhado não possui borda, usa padding de
   16 px e apresenta inputs com fundo azul para manter o contraste.
 - Salvar um valor vazio remove o apelido e restaura o nome da espécie.
-- O apelido pertence à instância capturada, é persistido em `nickname` dentro de `digimongo_collection` e não altera o cadastro da espécie.
+- O apelido pertence à instância capturada, é persistido em `nickname` na coleção remota por uma ação autenticada do backend e não altera o cadastro da espécie.
 - A busca da coleção considera o apelido e o nome da espécie; a ordenação por nome considera o nome exibido.
 
 ### 6.2 Atributo da espécie
@@ -170,7 +171,7 @@ Atributos previstos:
 
 O atributo deve ser um campo explícito da definição da espécie/variante e deve ser exibido com a etiqueta `ATTRIBUTE`.
 
-Exemplo: o Dorimon atualmente cadastrado é classificado como **Free**, conforme [Digimon Database — Dorimon](https://www.digimondb.com/digimon/dorimon). Não classificar Dorimon como Data apenas por semelhança de nome com DORUmon.
+No catálogo In-Training atual, Dorimon declara `attribute: 'None'` e é apresentado como `NO ATTRIBUTE`. Não classificar Dorimon como Data apenas por semelhança de nome com DORUmon.
 
 Uma variante com atributo próprio deve apontar para a definição correspondente. Não deduzir o atributo pelo nome, estágio ou campo/família.
 
@@ -189,7 +190,7 @@ Exibir três valores diretamente na seção `STATS` da tela de detalhes. O level
 - O componente deve tolerar instâncias antigas ou Digimons que ainda não possuam `ivs`.
 - Quando o campo não existir, exibir zero usando exatamente o fallback no ponto de leitura: `digimon.ivs?.attack || 0`, `digimon.ivs?.defense || 0` e `digimon.ivs?.stamina || 0`.
 - Novos tokens recebem level aleatório entre 1 e 30, em passos de 0,5, e IVs independentes entre 0 e 15. Os valores são definidos na geração do token, permanecem iguais ao sair e reabrir sua captura e são persistidos na coleção após uma captura bem-sucedida.
-- A estrutura de dados deve tipar `ivs` como opcional para manter compatibilidade com registros já salvos em `localStorage`.
+- A estrutura de dados deve tipar `ivs` como opcional para manter compatibilidade com instâncias antigas retornadas pelo backend que ainda não possuam esse campo.
 
 ### 6.4 Informações não disponíveis
 
@@ -236,7 +237,7 @@ A implementação precisa:
 - Derivar o CP a cada exibição a partir dos atributos-base da espécie, level e IVs. Registros legados sem level exibem `CP —` até que tenham os dados necessários para o cálculo.
 - Preservar o formato dos registros remotos e a compatibilidade de instâncias antigas; não usar `localStorage` como fonte de verdade da coleção.
 
-A definição de espécie atualmente disponível é Dorimon; seu atributo é `Free`. Para espécies ainda não cadastradas, o componente deve possuir um fallback visual seguro para a imagem, mas não inventar um atributo.
+O catálogo atual contém 21 espécies In-Training; elas declaram `attribute: 'None'` quando não há atributo definido no cadastro. Para espécies desconhecidas, o componente deve possuir fallback visual seguro para a imagem, mas não inventar um atributo.
 
 ## 8. Arquitetura e responsabilidades
 
@@ -349,9 +350,9 @@ Não incluído:
 - [ ] Power Up consome os dois recursos, persiste o novo level e respeita o limite 50.
 - [ ] Power Up fica desabilitado quando falta qualquer um dos recursos ou o Digimon já está no level máximo.
 - [ ] O ícone de lápis abre um modal para definir, editar e limpar o apelido de
-  uma instância; o campo de entrada não substitui o nome nos detalhes.
+      uma instância; o campo de entrada não substitui o nome nos detalhes.
 - [ ] O input e os botões de salvar/cancelar no modal ficam centralizados
-  verticalmente entre si.
+      verticalmente entre si.
 - [ ] O apelido persiste após recarregar a aplicação e substitui o nome da espécie na coleção e nos detalhes; sem apelido, o nome da espécie é exibido.
 - [ ] Nenhuma ação sem suporte (favoritar, digivolver, transferir) é apresentada como funcional.
 - [ ] Build e `npm run format:check` passam.
@@ -363,7 +364,6 @@ Não incluído:
 ### Nota sobre o padrão de CP
 
 A branch atual ainda não contém uma tela ou componente de batalha. Para evitar introduzir um padrão visual sem referência disponível, o CP foi extraído para a classe compartilhada `game-cp`, reutilizando o formato textual `(CP N)` já usado na captura. A futura tela de batalha deverá reutilizar esse mesmo padrão.
-
 
 ## Estatísticas acumuladas do perfil
 
