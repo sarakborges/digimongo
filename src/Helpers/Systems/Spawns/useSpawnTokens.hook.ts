@@ -152,26 +152,32 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
     [allActiveTokens, position]
   )
 
-  const removeEncounter = useCallback((encounterId: string) => {
-    setPlayerState((currentState) => {
-      const savedEncounter = currentState.encounters[encounterId]
+  const removeEncounter = useCallback(
+    async (encounterId: string) => {
+      const savedEncounter = playerState.encounters[encounterId]
 
-      if (!savedEncounter) {
-        return currentState
-      }
+      if (!savedEncounter) return
 
-      const encounters = { ...currentState.encounters }
-      delete encounters[encounterId]
-
-      return {
-        encounters,
+      const nextState: SpawnPlayerState = {
+        encounters: Object.fromEntries(
+          Object.entries(playerState.encounters).filter(
+            ([id]) => id !== encounterId
+          )
+        ),
         dismissed: {
-          ...currentState.dismissed,
+          ...playerState.dismissed,
           [encounterId]: savedEncounter.expiresAt
         }
       }
-    })
-  }, [])
+
+      setPlayerState(nextState)
+
+      if (getPlayerCloudState()) {
+        await updatePlayerCloudSection('spawnState', nextState)
+      }
+    },
+    [playerState]
+  )
 
   return { nearbyTokens, removeEncounter }
 }
