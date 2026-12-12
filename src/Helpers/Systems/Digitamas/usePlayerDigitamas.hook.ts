@@ -53,7 +53,6 @@ export function usePlayerDigitamas() {
     digitamas,
     removeDigitama: (digitamaId: string) =>
       consumeDigitama('remove', digitamaId),
-    hatchDigitama: (digitamaId: string) =>
-      consumeDigitama('hatch', digitamaId)
+    hatchDigitama: (digitamaId: string) => consumeDigitama('hatch', digitamaId)
   }
 }
