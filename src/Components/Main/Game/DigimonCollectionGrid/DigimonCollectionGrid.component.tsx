@@ -1,13 +1,13 @@
+import { Button } from '../../../../DesignSystem/Button'
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import { DigimonArtwork } from '../DigimonArtwork'
+import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
+
 import {
   getDigimonCp,
   getDigimonDisplayName
 } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
-
-import { Button } from '../../../../DesignSystem/Button'
-import { DigimonArtwork } from '../DigimonArtwork'
-import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 
 import './DigimonCollectionGrid.style.css'
 

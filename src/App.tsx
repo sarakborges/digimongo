@@ -30,14 +30,11 @@ export default function App() {
         window.localStorage.getItem(FIRST_INTERACTION_STORAGE_KEY) === 'true'
     )
 
-  const completeFirstInteraction = useCallback(
-    (mode: AuthenticationMode) => {
-      window.localStorage.setItem(FIRST_INTERACTION_STORAGE_KEY, 'true')
-      setInitialAuthenticationMode(mode)
-      setHasCompletedFirstInteraction(true)
-    },
-    []
-  )
+  const completeFirstInteraction = useCallback((mode: AuthenticationMode) => {
+    window.localStorage.setItem(FIRST_INTERACTION_STORAGE_KEY, 'true')
+    setInitialAuthenticationMode(mode)
+    setHasCompletedFirstInteraction(true)
+  }, [])
 
   const storeSession = useCallback((session: AuthSession) => {
     clearLegacyPlayerStorage()
@@ -131,10 +128,7 @@ export default function App() {
             if (!refreshed) clearSession()
           })
           .catch((error) => {
-            console.error(
-              'Could not refresh the authenticated session.',
-              error
-            )
+            console.error('Could not refresh the authenticated session.', error)
           })
       },
       45 * 60 * 1000

@@ -1,7 +1,7 @@
 import type { FC } from 'react'
-import { FaRotate } from 'react-icons/fa6'
 
 import { Button } from '../../../DesignSystem/Button'
+import { FaRotate } from 'react-icons/fa6'
 
 import './AsyncOperationFeedback.style.css'
 
@@ -25,10 +25,7 @@ export const AsyncOperationFeedback: FC<AsyncOperationFeedbackProps> = ({
   if (isSaving) {
     return (
       <div className="async-operation-feedback" role="status">
-        <span
-          className="async-operation-feedback-spinner"
-          aria-hidden="true"
-        />
+        <span className="async-operation-feedback-spinner" aria-hidden="true" />
         <span>{savingMessage}</span>
       </div>
     )

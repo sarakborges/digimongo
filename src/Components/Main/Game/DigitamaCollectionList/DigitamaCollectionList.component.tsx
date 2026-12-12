@@ -1,7 +1,7 @@
 import type { PlayerDigitama } from '../../../../Types'
-import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
+
+import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
 import './DigitamaCollectionList.style.css'
 
