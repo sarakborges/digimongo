@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import type { PointOfInterest } from '../../../Types'
 import { getTexts } from '../../Language'
@@ -6,7 +6,7 @@ import { formatCooldownRemaining } from './formatCooldownRemaining.helper'
 
 type UsePointOfInterestScreenProps = {
   point: PointOfInterest
-  onCollectReward: () => Promise<number | null>
+  onCollectReward: (idempotencyKey: string) => Promise<number | null>
 }
 
 export function usePointOfInterestScreen({
@@ -18,6 +18,8 @@ export function usePointOfInterestScreen({
   const [isSaving, setIsSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
   const [localCooldownUntil, setLocalCooldownUntil] = useState(0)
+  const pendingIdempotencyKey = useRef<string | null>(null)
+  const isSavingRef = useRef(false)
   const cooldownUntil = Math.max(point.cooldownUntil ?? 0, localCooldownUntil)
   const cooldownRemainingMs = Math.max(cooldownUntil - now, 0)
   const isCoolingDown = cooldownRemainingMs > 0
@@ -32,16 +34,21 @@ export function usePointOfInterestScreen({
 
   useEffect(() => {
     setImageFailed(false)
+    pendingIdempotencyKey.current = null
   }, [point.id, point.imageUrl])
 
   const handleCollectReward = async () => {
-    if (isSaving) return
+    if (isSavingRef.current) return
 
+    isSavingRef.current = true
     setIsSaving(true)
     setSaveError(null)
+    pendingIdempotencyKey.current ??= window.crypto.randomUUID()
 
     try {
-      const savedCooldown = await onCollectReward()
+      const savedCooldown = await onCollectReward(
+        pendingIdempotencyKey.current
+      )
 
       if (!savedCooldown) {
         throw new Error(getTexts('GAME_POI_SAVE_ERROR'))
@@ -49,6 +56,7 @@ export function usePointOfInterestScreen({
 
       setLocalCooldownUntil(savedCooldown)
       setNow(Date.now())
+      pendingIdempotencyKey.current = null
     } catch (error) {
       console.error('Could not save Access Point reward.', error)
       setSaveError(
@@ -57,18 +65,23 @@ export function usePointOfInterestScreen({
           : getTexts('GAME_POI_SAVE_ERROR')
       )
     } finally {
+      isSavingRef.current = false
       setIsSaving(false)
     }
   }
 
   const handleRetry = async () => {
-    if (isSaving) return
+    if (isSavingRef.current) return
 
+    isSavingRef.current = true
     setIsSaving(true)
     setSaveError(null)
+    pendingIdempotencyKey.current ??= window.crypto.randomUUID()
 
     try {
-      const savedCooldown = await onCollectReward()
+      const savedCooldown = await onCollectReward(
+        pendingIdempotencyKey.current
+      )
 
       if (!savedCooldown) {
         throw new Error(getTexts('GAME_POI_SAVE_ERROR'))
@@ -76,6 +89,7 @@ export function usePointOfInterestScreen({
 
       setLocalCooldownUntil(savedCooldown)
       setNow(Date.now())
+      pendingIdempotencyKey.current = null
     } catch (error) {
       console.error('Could not retry Access Point reward save.', error)
       setSaveError(
@@ -84,6 +98,7 @@ export function usePointOfInterestScreen({
           : getTexts('GAME_POI_SAVE_ERROR')
       )
     } finally {
+      isSavingRef.current = false
       setIsSaving(false)
     }
   }
