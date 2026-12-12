@@ -44,8 +44,7 @@ async function getPhotonCity(
 
   const result = (await response.json()) as PhotonResponse
   const cityFeature = result.features?.find(
-    (feature) =>
-      feature.properties?.city || feature.properties?.name
+    (feature) => feature.properties?.city || feature.properties?.name
   )
 
   return cityFeature?.properties?.city ?? cityFeature?.properties?.name
