@@ -431,7 +431,9 @@ Esses sistemas devem poder evoluir sem exigir a substituição da mecânica bás
 
 - A posição vem da geolocalização do navegador/dispositivo. O backend verifica a idade e a distância informadas, mas um cliente modificado ou uma ferramenta de localização falsa pode enviar coordenadas adulteradas. A validação reduz ações acidentais ou tentativas baseadas apenas em IDs, mas não é prova criptográfica da presença física.
 - O booleano `noErrors` também é informado pelo cliente. O backend calcula e concede os 50 XP quando recebe `true`, mas não consegue auditar o minigame executado no navegador.
-- O endpoint genérico `PATCH /api/players/state` ainda aceita `profile`, `collection`, `digitamas` e `spawnState` enviados pelo cliente. A autoridade do servidor está garantida apenas nas ações já migradas; as demais mutações precisam de endpoints de domínio ou de uma lista restrita de campos editáveis.
+- O `PATCH /api/players/state` aceita somente preferências do perfil: nome, ordenação da coleção e páginas de introdução vistas. Coleção, recursos, nível dos Digimons, Digitamas, estatísticas e estado dos spawns não são aceitos nesse endpoint.
+- Decomposição, Power Up, alteração de apelido e remoção/incubação de Digitamas usam ações autenticadas de domínio. O backend valida a propriedade da instância e persiste as alterações em transações. Cada operação com efeitos de gameplay usa chave de idempotência.
+- A criação de Digitamas não é uma mutação livre do cliente. O inventário só poderá receber novas Digitamas por uma futura recompensa/origem validada no servidor; nenhum endpoint de descoberta arbitrária foi criado.
 - A tela de coleção e seus detalhes continuam sendo responsabilidades próprias da experiência de coleção; a tela de sucesso apresenta apenas a instância e as recompensas da captura.
 
 ## 15. Fora do escopo desta versão

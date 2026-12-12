@@ -24,10 +24,7 @@ export function useGamePlayerSession({
     openDetails,
     onAfterDecompose
   })
-  const digitamaState = usePlayerDigitamas({
-    onDigitamaFound: profileState.recordDigitamaFound,
-    onDigitamaHatched: profileState.recordDigitamaHatched
-  })
+  const digitamaState = usePlayerDigitamas()
   const notifications = useGameNotifications({
     profile: profileState.profile,
     digitamas: digitamaState.digitamas

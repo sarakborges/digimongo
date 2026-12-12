@@ -1,88 +1,62 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import type { PlayerDigitama } from '../../../Types'
-import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 import {
-  readPlayerDigitamas,
-  writePlayerDigitamas
-} from './digitamasStorage.helper'
+  performPlayerCloudAction,
+  subscribePlayerCloudState
+} from '../PlayerCloud/playerCloudStore.helper'
+import { readPlayerDigitamas } from './digitamasStorage.helper'
 
-type UsePlayerDigitamasProps = {
-  onDigitamaFound: () => boolean
-  onDigitamaHatched: () => boolean
-}
-
-export function usePlayerDigitamas({
-  onDigitamaFound,
-  onDigitamaHatched
-}: UsePlayerDigitamasProps) {
+export function usePlayerDigitamas() {
   const [digitamas, setDigitamas] = useState(readPlayerDigitamas)
-  const digitamasRef = useRef(digitamas)
+  const pendingActionKeys = useRef(new Map<string, string>())
+  const inFlightActions = useRef(new Set<string>())
 
   useEffect(
     () =>
       subscribePlayerCloudState(() => {
-        const nextDigitamas = readPlayerDigitamas()
-        digitamasRef.current = nextDigitamas
-        setDigitamas(nextDigitamas)
+        setDigitamas(readPlayerDigitamas())
       }),
     []
   )
 
-  const removeDigitamaFromCollection = useCallback((digitamaId: string) => {
-    const nextDigitamas = digitamasRef.current.filter(
-      ({ id }) => id !== digitamaId
-    )
+  const consumeDigitama = useCallback(
+    async (
+      action: 'remove' | 'hatch',
+      digitamaId: string
+    ): Promise<boolean> => {
+      if (!digitamaId.trim()) return false
 
-    if (nextDigitamas.length === digitamasRef.current.length) return false
+      const actionKey = action + ':' + digitamaId
+      if (inFlightActions.current.has(actionKey)) return false
 
-    try {
-      const savedDigitamas = writePlayerDigitamas(nextDigitamas)
-      digitamasRef.current = savedDigitamas
-      setDigitamas(savedDigitamas)
-      return true
-    } catch {
-      return false
-    }
-  }, [])
-
-  const addDigitama = useCallback(
-    (digitama: PlayerDigitama): boolean => {
-      if (digitamasRef.current.some(({ id }) => id === digitama.id)) {
-        return false
-      }
+      inFlightActions.current.add(actionKey)
+      const idempotencyKey =
+        pendingActionKeys.current.get(actionKey) ?? window.crypto.randomUUID()
+      pendingActionKeys.current.set(actionKey, idempotencyKey)
 
       try {
-        const nextDigitamas = writePlayerDigitamas([
-          ...digitamasRef.current,
-          digitama
-        ])
-
-        digitamasRef.current = nextDigitamas
-        setDigitamas(nextDigitamas)
-        onDigitamaFound()
+        await performPlayerCloudAction(
+          '/api/players/digitamas/' + action,
+          { digitamaId },
+          idempotencyKey
+        )
+        pendingActionKeys.current.delete(actionKey)
         return true
-      } catch {
+      } catch (error) {
+        console.error('Player Digitama action failed.', error)
         return false
+      } finally {
+        inFlightActions.current.delete(actionKey)
       }
     },
-    [onDigitamaFound]
-  )
-
-  const hatchDigitama = useCallback(
-    (digitamaId: string): boolean => {
-      if (!removeDigitamaFromCollection(digitamaId)) return false
-
-      onDigitamaHatched()
-      return true
-    },
-    [onDigitamaHatched, removeDigitamaFromCollection]
+    []
   )
 
   return {
     digitamas,
-    addDigitama,
-    removeDigitama: removeDigitamaFromCollection,
-    hatchDigitama
+    removeDigitama: (digitamaId: string) =>
+      consumeDigitama('remove', digitamaId),
+    hatchDigitama: (digitamaId: string) =>
+      consumeDigitama('hatch', digitamaId)
   }
 }

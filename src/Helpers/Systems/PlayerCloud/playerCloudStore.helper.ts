@@ -342,11 +342,32 @@ export async function updatePlayerCloudSection<
     throw new Error('The cloud player session is not ready.')
   }
 
-  if (playerCloudState[section] !== value) {
-    playerCloudState = { ...playerCloudState, [section]: value }
-    pendingPatch = { ...pendingPatch, [section]: value }
-    notifyPlayerCloudListeners()
+  if (section !== 'profile') {
+    throw new Error('As mutações de gameplay precisam usar uma ação do servidor.')
   }
+
+  const profile = value as PlayerProfile
+  const profilePatch = {
+    name: profile.name,
+    seenPages: [...profile.seenPages],
+    ...(profile.digimonCollectionSort
+      ? { digimonCollectionSort: { method: profile.digimonCollectionSort.method } }
+      : {})
+  }
+  const currentProfile = playerCloudState.profile ?? ({} as PlayerProfile)
+
+  playerCloudState = {
+    ...playerCloudState,
+    profile: { ...currentProfile, ...profilePatch }
+  }
+  pendingPatch = {
+    ...pendingPatch,
+    profile: {
+      ...((pendingPatch.profile as PlayerProfile | null) ?? {}),
+      ...profilePatch
+    } as PlayerProfile
+  }
+  notifyPlayerCloudListeners()
 
   if (batchDepth === 0) {
     await flushPlayerCloudState()
