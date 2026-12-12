@@ -1,12 +1,10 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
 import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
 import { CaptureScreenArena } from '../CaptureScreenArena'
 import { CaptureScreenFailureResult } from '../CaptureScreenFailureResult'
 import { CaptureScreenHeader } from '../CaptureScreenHeader'
 import { CaptureScreenInstructions } from '../CaptureScreenInstructions'
-import { FaRotate } from 'react-icons/fa6'
 
 import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
@@ -21,10 +19,7 @@ import './CaptureScreen.style.css'
 type CaptureScreenProps = {
   encounter: DigimonEncounter
   species: DigimonSpecies
-  isSavingCapture: boolean
-  captureSaveError: boolean
   onSuccess: (encounter: DigimonEncounter, noErrors: boolean) => void
-  onRetryCaptureSave: () => void
   onFlee: (encounterId: string) => void
   onExit: () => void
 }
@@ -32,10 +27,7 @@ type CaptureScreenProps = {
 export const CaptureScreen: FC<CaptureScreenProps> = ({
   encounter,
   species,
-  isSavingCapture,
-  captureSaveError,
   onSuccess,
-  onRetryCaptureSave,
   onFlee,
   onExit
 }) => {
@@ -83,26 +75,6 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
         onPointerDown={minigame.handleArenaPointerDown}
       />
       <CaptureScreenInstructions />
-      {isPersisting && isSavingCapture && (
-        <div className="capture-screen-save-state" role="status">
-          <span className="capture-screen-spinner" aria-hidden="true" />
-          <span>{getTexts('GAME_CAPTURE_SAVING')}</span>
-        </div>
-      )}
-      {isPersisting && captureSaveError && !isSavingCapture && (
-        <div className="capture-screen-save-error" role="alert">
-          <p>{getTexts('GAME_CAPTURE_SAVE_ERROR')}</p>
-          <Button
-            type="button"
-            className="capture-screen-retry-button"
-            aria-label={getTexts('GAME_CAPTURE_RETRY')}
-            title={getTexts('GAME_CAPTURE_RETRY')}
-            onClick={onRetryCaptureSave}
-          >
-            <FaRotate aria-hidden="true" />
-          </Button>
-        </div>
-      )}
       {minigame.status === 'failed' && failure.failureTransitionComplete && (
         <CaptureScreenFailureResult
           resultRef={failure.resultRef}

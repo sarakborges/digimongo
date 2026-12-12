@@ -60,7 +60,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
         )}
         {screen.saveError && !screen.isSaving && (
           <div className="point-of-interest-screen-save-error" role="alert">
-            <p>{getTexts('GAME_POI_SAVE_ERROR')}</p>
+            <p>{screen.saveError || getTexts('GAME_POI_SAVE_ERROR')}</p>
             <Button
               type="button"
               className="point-of-interest-screen-retry-button"
