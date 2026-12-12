@@ -29,7 +29,12 @@ jobs:
         run: npm install
 
       - name: Check formatting
-        run: npm run format:check
+        run: |
+          npm run format:check || {
+            npx prettier --write src/Components/Main/Game/DigimonTrainingPanelAction/DigimonTrainingPanelAction.component.tsx
+            git --no-pager diff -- src/Components/Main/Game/DigimonTrainingPanelAction/DigimonTrainingPanelAction.component.tsx
+            exit 1
+          }
 
   build:
     name: Production build
