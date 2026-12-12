@@ -118,20 +118,18 @@ frequência de `watchPosition` depende do dispositivo, navegador, permissões e
 condições de GPS; a aplicação deve filtrar atualizações por deslocamento e
 tempo.
 
-## Protótipo atual do Digimongo
+## Protótipo histórico do Digimongo (substituído)
 
-- O cliente gera oito tokens de teste em um disco de até 50 m ao redor da
-  primeira posição GPS válida.
-- A distribuição radial usa `sqrt(random) * 50 m` e ângulo uniforme.
-- As coordenadas permanecem fixas durante a sessão.
-- O círculo visual de alcance acompanha o jogador, expande até 50 m, pulsa e
-  desaparece antes de reiniciar.
-- Tokens só aparecem e podem ser selecionados dentro do raio de 50 m.
-- Cada token recebe level e IVs ao ser criado. Esses valores permanecem
-  estáveis enquanto o token existir na sessão.
-- O CP é derivado dos atributos-base, level e IVs; não é armazenado.
-- Ainda não há persistência, backend, agenda global de spawn ou sincronização
-  entre jogadores.
+O primeiro protótipo gerava oito tokens de teste no cliente, distribuídos em um
+raio de 50 m a partir da primeira posição GPS. Level e IVs eram mantidos durante
+a sessão, mas não existiam persistência, agenda global ou sincronização entre
+jogadores.
+
+**Esse fluxo não é a implementação atual.** Foi substituído pelo sistema
+autoritativo descrito em [Sistema de spawn](../gameplay/spawn-system.md): os
+pontos e as instâncias de spawn são persistidos no backend, e o cliente consulta
+e apresenta os encontros retornados pelo servidor. O raio de 50 m deste
+protótipo não deve ser usado como regra atual de alcance.
 
 ## Perspectiva e controles da câmera
 
@@ -154,10 +152,28 @@ Pokémon GO, sem alterar coordenadas ou regras de alcance. Os limites de zoom
 As pegadas dos edifícios permanecem planas; atributos de altura dos tiles não
 são usados para criar volume. A paleta digital existente é preservada.
 
-## Limitações e próximos passos
+## Estado atual e limites da pesquisa
 
-A geração atual é apenas um protótipo local. A evolução para spawns reais exige
-pontos persistentes, indexação geográfica, agenda global de encontros e
-sincronização no servidor. Os valores comunitários citados nesta pesquisa
-devem ser tratados como referências sujeitas a mudanças, não como contratos
-permanentes do Pokémon GO.
+O protótipo local descrito acima foi substituído por um sistema de spawn
+autoritativo no backend:
+
+- Spawn points, áreas, perfis, pools, modificadores e instâncias pertencem ao
+  modelo persistido no PostgreSQL.
+- O backend gera e agenda encontros estáveis, incluindo espécie, localização,
+  expiração e dados individuais de gameplay.
+- O cliente consulta as instâncias ativas da região e apresenta os resultados;
+  não cria tokens naturais a partir do GPS nem sorteia novamente level, IVs ou
+  ataques a cada render.
+- A captura valida no servidor a instância apresentada ao jogador e persiste a
+  aquisição e as recompensas.
+
+A especificação funcional atual está em
+[docs/gameplay/spawn-system.md](../gameplay/spawn-system.md). Esta pesquisa
+continua servindo como referência de comportamento observado no Pokémon GO;
+valores comunitários e observações de terceiros não substituem os contratos
+implementados no Digimongo.
+
+Alguns contextos previstos, como clima, horário, temporada e eventos, ainda
+dependem de provedores próprios para alimentar os modificadores do backend.
+Não presumir que a mera existência da estrutura de modificadores significa que
+todos esses dados já são obtidos automaticamente.
