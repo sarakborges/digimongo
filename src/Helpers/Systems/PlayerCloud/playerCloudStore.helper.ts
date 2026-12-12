@@ -269,8 +269,6 @@ export async function performPlayerCloudAction<Result>(
     throw new Error('The cloud player session is not ready.')
   }
 
-  await flushPlayerCloudState()
-
   const baseUrl = getPlayerCloudApiBaseUrl()
   const token = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
 
