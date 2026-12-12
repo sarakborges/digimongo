@@ -68,10 +68,7 @@ async function getNominatimCity(
   const result = (await response.json()) as NominatimResponse
   const address = result.address
   const city =
-    address?.city ??
-    address?.municipality ??
-    address?.town ??
-    address?.village
+    address?.city ?? address?.municipality ?? address?.town ?? address?.village
 
   return city
 }
