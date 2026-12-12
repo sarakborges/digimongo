@@ -11,9 +11,11 @@ export function writePlayerCollection(collection: CapturedDigimon[]): boolean {
       })
     )
 
-    void updatePlayerCloudSection('collection', storedCollection).catch((error) => {
-      console.error('Could not synchronize player collection.', error)
-    })
+    void updatePlayerCloudSection('collection', storedCollection).catch(
+      (error) => {
+        console.error('Could not synchronize player collection.', error)
+      }
+    )
 
     return true
   } catch {
