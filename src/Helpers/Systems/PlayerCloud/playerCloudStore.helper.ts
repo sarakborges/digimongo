@@ -270,7 +270,7 @@ export async function initializePlayerCloudSession(): Promise<void> {
 
 export async function performPlayerCloudAction<Result>(
   path: string,
-  body: Record<string, string>,
+  body: Record<string, string | number | boolean>,
   idempotencyKey?: string
 ): Promise<Result> {
   if (!isPlayerCloudReady) {
