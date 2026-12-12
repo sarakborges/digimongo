@@ -1,8 +1,9 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { getTexts } from '../../../../Helpers/Language'
 import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
+import { getTexts } from '../../../../Helpers/Language'
+
+import { Button } from '../../../../DesignSystem/Button'
 import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
 import { CaptureRewardsList } from '../CaptureRewardsList'
 

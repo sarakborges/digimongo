@@ -25,7 +25,10 @@ export const AsyncOperationFeedback: FC<AsyncOperationFeedbackProps> = ({
   if (isSaving) {
     return (
       <div className="async-operation-feedback" role="status">
-        <span className="async-operation-feedback-spinner" aria-hidden="true" />
+        <span
+          className="async-operation-feedback-spinner"
+          aria-hidden="true"
+        />
         <span>{savingMessage}</span>
       </div>
     )
