@@ -1,18 +1,18 @@
 import { type FC, useState } from 'react'
-import { FaXmark } from 'react-icons/fa6'
 
+import { Button } from '../../../../DesignSystem/Button'
 import type {
   PlayerDailyStreaks,
   PlayerProfileStatistics
 } from '../../../../Types'
-import { getTexts } from '../../../../Helpers/Language'
-
-import { Button } from '../../../../DesignSystem/Button'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileFriends } from '../PlayerProfileFriends'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
+import { FaXmark } from 'react-icons/fa6'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './PlayerProfileScreen.style.css'
 

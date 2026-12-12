@@ -1,8 +1,9 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../../DesignSystem/Button'
-import { getTexts } from '../../../../../Helpers/Language'
 import { AsyncOperationFeedback } from '../../../../Global/AsyncOperationFeedback'
+
+import { getTexts } from '../../../../../Helpers/Language'
 
 import './PointOfInterestRewardControls.style.css'
 

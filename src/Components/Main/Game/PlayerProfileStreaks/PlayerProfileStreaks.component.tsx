@@ -1,6 +1,6 @@
+import type { PlayerDailyStreaks } from '../../../../Types'
 import { FaCircle } from 'react-icons/fa6'
 
-import type { PlayerDailyStreaks } from '../../../../Types'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './PlayerProfileStreaks.style.css'

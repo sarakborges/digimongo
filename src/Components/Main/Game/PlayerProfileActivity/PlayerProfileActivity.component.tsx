@@ -4,11 +4,11 @@ import type {
   PlayerDailyStreaks,
   PlayerProfileStatistics
 } from '../../../../Types'
-import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-
 import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'
 import { PlayerProfileMetricsList } from '../PlayerProfileMetricsList'
 import { PlayerProfileStreaks } from '../PlayerProfileStreaks'
+
+import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
 import './PlayerProfileActivity.style.css'
 
