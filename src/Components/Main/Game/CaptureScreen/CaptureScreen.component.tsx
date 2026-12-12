@@ -91,7 +91,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           <Button
             type="button"
             className="capture-screen-retry-button"
-            aria-label={getTexts('UI_RETRY')}
+            aria-label={getTexts('GAME_CAPTURE_RETRY')}
             title={getTexts('UI_RETRY')}
             onClick={onRetryCaptureSave}
           >
