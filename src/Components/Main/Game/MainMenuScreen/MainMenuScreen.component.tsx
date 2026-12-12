@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { DigimonArtwork } from '../DigimonArtwork'
+import { LogoutConfirmationModal } from '../LogoutConfirmationModal'
 import { MainMenuScreenOption } from '../MainMenuScreenOption'
 import {
   FaBookOpen,
@@ -31,6 +33,7 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onOpenEncyclopedia,
   onOpenResearch
 }) => {
+  const [logoutConfirmationOpen, setLogoutConfirmationOpen] = useState(false)
   const options = [
     {
       title: getTexts('GAME_MENU_DIGIMONS_TITLE'),
@@ -57,10 +60,10 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
       onClick: onOpenResearch
     },
     {
-      title: 'Sair',
-      description: 'Encerrar sessão',
+      title: getTexts('GAME_MENU_LOGOUT_TITLE'),
+      description: getTexts('GAME_MENU_LOGOUT_DESCRIPTION'),
       icon: <FaRightFromBracket aria-hidden="true" />,
-      onClick: onLogout
+      onClick: () => setLogoutConfirmationOpen(true)
     }
   ]
 
@@ -83,6 +86,11 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
           <MainMenuScreenOption key={option.title} {...option} />
         ))}
       </div>
+      <LogoutConfirmationModal
+        open={logoutConfirmationOpen}
+        onCancel={() => setLogoutConfirmationOpen(false)}
+        onConfirm={onLogout}
+      />
     </section>
   )
 }
