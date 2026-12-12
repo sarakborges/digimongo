@@ -4,7 +4,7 @@ import { isDigimonIVs } from './isDigimonIVs.helper'
 
 type StoredAttackReference = DigimonAttack | string
 
-type StoredCapturedDigimon = Omit<
+export type StoredCapturedDigimon = Omit<
   CapturedDigimon,
   'fastAttack' | 'chargedAttack'
 > & {

@@ -1,10 +1,15 @@
 import type {
-  CapturedDigimon,
   PlayerDigitama,
   PlayerProfile,
   SpawnPlayerState
 } from '../../../Types'
+import type { StoredCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
+import type { StoredPlayerProfile } from '../Profile/isPlayerProfile.helper'
+import { isCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
+import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
 import { getTexts } from '../../Language'
+import { isPlayerDigitama } from './isPlayerDigitama.helper'
+import { isSpawnPlayerState } from './isSpawnPlayerState.helper'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
@@ -16,13 +21,12 @@ export const PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY =
   'digimongo_player_refresh_token'
 
 export type PlayerCloudState = {
-  profile: PlayerProfile | null
-  collection: unknown[]
+  profile: StoredPlayerProfile | null
+  collection: StoredCapturedDigimon[]
   digitamas: PlayerDigitama[]
   spawnState: SpawnPlayerState
 }
 
-type PlayerCloudSection = keyof PlayerCloudState
 type EditablePlayerProfile = Partial<
   Pick<PlayerProfile, 'name' | 'seenPages' | 'digimonCollectionSort'>
 >
@@ -54,17 +58,15 @@ function normalizePlayerCloudState(value: unknown): PlayerCloudState {
   const storedState = isRecord(response.state) ? response.state : response
 
   return {
-    profile: isRecord(storedState.profile)
-      ? (storedState.profile as unknown as PlayerProfile)
-      : null,
+    profile: isPlayerProfile(storedState.profile) ? storedState.profile : null,
     collection: Array.isArray(storedState.collection)
-      ? (storedState.collection as CapturedDigimon[])
+      ? storedState.collection.filter(isCapturedDigimon)
       : [],
     digitamas: Array.isArray(storedState.digitamas)
-      ? (storedState.digitamas as PlayerDigitama[])
+      ? storedState.digitamas.filter(isPlayerDigitama)
       : [],
-    spawnState: isRecord(storedState.spawnState)
-      ? (storedState.spawnState as unknown as SpawnPlayerState)
+    spawnState: isSpawnPlayerState(storedState.spawnState)
+      ? storedState.spawnState
       : { encounters: {}, dismissed: {} }
   }
 }
@@ -351,7 +353,7 @@ export async function performPlayerCloudAction<Result>(
 }
 
 export async function updatePlayerCloudSection<
-  Section extends PlayerCloudSection
+  Section extends keyof PlayerCloudState
 >(section: Section, value: PlayerCloudState[Section]) {
   if (!isPlayerCloudReady) {
     throw new Error('The cloud player session is not ready.')

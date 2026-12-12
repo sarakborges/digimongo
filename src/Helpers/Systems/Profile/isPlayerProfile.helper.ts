@@ -1,7 +1,7 @@
 import type { PlayerProfile } from '../../../Types'
 import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
 
-type StoredPlayerProfile = Omit<
+export type StoredPlayerProfile = Omit<
   PlayerProfile,
   | 'experience'
   | 'digitalEnergy'
