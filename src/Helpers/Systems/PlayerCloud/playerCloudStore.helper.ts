@@ -9,6 +9,7 @@ import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.con
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
 import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
 import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../../Constants/Spawns.constants'
+import { getTexts } from '../../Language'
 
 export const PLAYER_CLOUD_TOKEN_STORAGE_KEY = 'digimongo_player_session_token'
 export const PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY =
@@ -269,6 +270,14 @@ export async function performPlayerCloudAction<Result>(
     throw new Error('The cloud player session is not ready.')
   }
 
+  if (savePromise) {
+    await savePromise
+  }
+
+  if (batchDepth > 0 || Object.keys(pendingPatch).length > 0) {
+    throw new Error(getTexts('GAME_PLAYER_SYNC_PENDING_ERROR'))
+  }
+
   const baseUrl = getPlayerCloudApiBaseUrl()
   const token = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
 
@@ -313,7 +322,6 @@ export async function performPlayerCloudAction<Result>(
   }
 
   playerCloudState = normalizePlayerCloudState(result.state)
-  pendingPatch = {}
   notifyPlayerCloudListeners()
 
   return result as Result
