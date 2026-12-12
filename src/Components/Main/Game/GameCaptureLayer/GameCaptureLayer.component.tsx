@@ -15,7 +15,10 @@ type GameCaptureLayerProps = {
   encounterSpecies?: DigimonSpecies
   capturedSpecies?: DigimonSpecies
   rewards: CaptureRewards
+  isSavingCapture: boolean
+  captureSaveError: boolean
   onCaptureSuccess: (encounter: DigimonEncounter, noErrors: boolean) => void
+  onRetryCaptureSave: () => void
   onCaptureFlee: (encounterId: string) => void
   onCaptureExit: () => void
   onViewDigimon: () => void
@@ -27,7 +30,10 @@ export const GameCaptureLayer: FC<GameCaptureLayerProps> = ({
   encounterSpecies,
   capturedSpecies,
   rewards,
+  isSavingCapture,
+  captureSaveError,
   onCaptureSuccess,
+  onRetryCaptureSave,
   onCaptureFlee,
   onCaptureExit,
   onViewDigimon,
@@ -38,7 +44,10 @@ export const GameCaptureLayer: FC<GameCaptureLayerProps> = ({
       <CaptureScreen
         encounter={encounter}
         species={encounterSpecies}
+        isSavingCapture={isSavingCapture}
+        captureSaveError={captureSaveError}
         onSuccess={onCaptureSuccess}
+        onRetryCaptureSave={onRetryCaptureSave}
         onFlee={onCaptureFlee}
         onExit={onCaptureExit}
       />
