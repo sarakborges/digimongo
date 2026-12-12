@@ -11,7 +11,7 @@ type GamePointLayerProps = {
   dungeon: PointOfInterest | null
   showPoiIntroduction: boolean
   showDungeonIntroduction: boolean
-  onCollectReward: () => void
+  onCollectReward: () => Promise<number | null>
   onDismissPoiIntroduction: () => void
   onDismissDungeonIntroduction: () => void
   onClosePointOfInterest: () => void
