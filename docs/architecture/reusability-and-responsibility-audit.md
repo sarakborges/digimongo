@@ -287,7 +287,7 @@ A auditoria não altera código de produto e não substitui uma revisão de segu
 
 ## 8. Revalidação do branch após o início da reimplementação
 
-**HEAD revisado:** `7e2f67c4497fa47fe471d8f05896fc7b07224d69` em 2026-12-12. As observações das seções anteriores registram o snapshot originalmente auditado; os status abaixo são a atualização para o estado atual do PR #48.
+**Estado funcional revisado:** `63b5e2e1d0aae55d2157c5e5972e4a01d324a67b` em 2026-12-12. As observações das seções anteriores registram o snapshot originalmente auditado; os status abaixo são a atualização para o estado atual do PR #48.
 
 ### P0 — status
 
