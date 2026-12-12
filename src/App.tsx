@@ -9,6 +9,7 @@ import {
   resetPlayerCloudSession
 } from './Helpers/Systems/PlayerCloud/playerCloudStore.helper'
 
+import { GameViewport } from './Components/Global/GameViewport'
 import { Authentication } from './Components/Main/Authentication'
 import { Game } from './Components/Main/Game'
 import { PreAuthenticationOnboarding } from './Components/Main/Onboarding'
@@ -132,13 +133,18 @@ export default function App() {
   }, [clearSession, isAuthenticated, refreshSession])
 
   if (isCheckingSession) return null
-  if (!isAuthenticated) {
-    return hasCompletedFirstInteraction ? (
-      <Authentication onAuthenticated={storeSession} />
-    ) : (
-      <PreAuthenticationOnboarding onComplete={completeFirstInteraction} />
-    )
-  }
 
-  return <Game onLogout={clearSession} />
+  return (
+    <GameViewport>
+      {!isAuthenticated ? (
+        hasCompletedFirstInteraction ? (
+          <Authentication onAuthenticated={storeSession} />
+        ) : (
+          <PreAuthenticationOnboarding onComplete={completeFirstInteraction} />
+        )
+      ) : (
+        <Game onLogout={clearSession} />
+      )}
+    </GameViewport>
+  )
 }
