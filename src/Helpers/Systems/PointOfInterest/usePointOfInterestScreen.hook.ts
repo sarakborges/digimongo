@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 
 import type { PointOfInterest } from '../../../Types'
-import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
+import {
+  POINT_OF_INTEREST_COOLDOWN_MS
+} from '../../../Constants/Game.constants'
 import { flushPlayerCloudChanges } from '../PlayerCloud/playerCloudStore.helper'
 import { formatCooldownRemaining } from './formatCooldownRemaining.helper'
 
