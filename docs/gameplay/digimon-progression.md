@@ -106,7 +106,7 @@ HP = max(10, floor(S * CPM(level)))
 
 O resultado de CP e HP é calculado, não aumentado por um valor fixo por Power Up. O CPM deve corresponder ao nível individual, incluindo os meios-níveis, e o cálculo deve usar dados de CPM consistentes com a referência técnica do Pokémon GO.
 
-A fórmula matemática é a mesma; os atributos-base serão próprios de cada espécie e forma de Digimon, definidos pelo balanceamento do Digimongo. Dorimon usa atributos-base de Attack 80, Defense 50 e Stamina 70.
+A fórmula matemática é a mesma; os atributos-base são próprios de cada espécie e forma de Digimon, definidos pelo balanceamento do Digimongo. Dorimon usa atributos-base de Attack 40, Defense 38 e Stamina 56, conforme o catálogo de espécies.
 
 O CP é exclusivamente derivado: não é armazenado em `DigimonEncounter` nem em `CapturedDigimon`. Cada apresentação calcula o valor usando os atributos-base da espécie, o level e os IVs da instância. Assim, alterar os atributos-base atualiza automaticamente o CP exibido de todas as instâncias daquela espécie. Apenas level e IVs individuais são persistidos.
 

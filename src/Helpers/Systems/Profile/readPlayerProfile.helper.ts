@@ -5,27 +5,16 @@ import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 import { isPlayerProfile } from './isPlayerProfile.helper'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
-import { PLAYER_PROFILE_STORAGE_KEY } from '../../../Constants/Profile.constants'
 
 export function readPlayerProfile(): PlayerProfile | null {
   const cloudState = getPlayerCloudState()
 
-  if (!cloudState && typeof window === 'undefined') {
+  if (!cloudState) {
     return null
   }
 
   try {
-    const storedProfile = cloudState
-      ? null
-      : window.localStorage.getItem(PLAYER_PROFILE_STORAGE_KEY)
-
-    if (!cloudState && !storedProfile) {
-      return null
-    }
-
-    const parsedProfile: unknown = cloudState
-      ? cloudState.profile
-      : JSON.parse(storedProfile as string)
+    const parsedProfile: unknown = cloudState.profile
 
     if (!isPlayerProfile(parsedProfile)) {
       return null
