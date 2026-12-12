@@ -5,8 +5,8 @@ import type {
   CapturedDigimon,
   DigimonEncounter
 } from '../../../Types'
-import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
 import { getTexts } from '../../Language'
+import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
 
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   digitalEnergy: 0,
