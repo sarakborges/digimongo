@@ -28,10 +28,8 @@ Princípios aplicados:
 
 Consulta aos PRs dos repositórios frontend e backend em 2026-12-12:
 
-| Repositório | PR | Estado | Finalidade |
-|---|---|---|---|
-| `digimongo` | [#48](https://github.com/sarakborges/digimongo/pull/48) | Aberto | Migrar captura, Access Points, coleção e Digitamas para ações autoritativas do backend |
-| `digimongo-backend` | [#11](https://github.com/sarakborges/digimongo-backend/pull/11) | Aberto | Implementar ações de gameplay transacionais e restringir PATCH de estado |
+- Frontend `digimongo`, [PR #48](https://github.com/sarakborges/digimongo/pull/48) — aberto. Migra captura, Access Points, coleção e Digitamas para ações autoritativas do backend.
+- Backend `digimongo-backend`, [PR #11](https://github.com/sarakborges/digimongo-backend/pull/11) — aberto. Implementa ações de gameplay transacionais e restringe o PATCH de estado.
 
 O PR frontend #48 declara dependência do backend #11. Não foram encontrados outros PRs abertos nesses dois repositórios na consulta realizada.
 
