@@ -279,22 +279,21 @@ A instância preserva, no mínimo:
 
 O CP exibido durante a captura e na coleção é derivado no momento da apresentação a partir dos atributos-base da espécie, do level e dos IVs. Ele não integra o objeto do encontro nem o registro persistido da coleção.
 
-### Recompensa da captura: Digimon e Codes
+### Recompensa da captura: Digimon, Codes e progressão
 
-Além de adicionar a instância capturada à coleção, uma captura bem-sucedida também concede recursos ao perfil do jogador.
+Uma captura bem-sucedida adiciona a instância à coleção e concede as recompensas calculadas pelo backend:
 
-- Sempre concede exatamente **1 Code da espécie** capturada.
-- Sempre concede **100 Digital Energy**, recurso global compartilhado pelo jogador.
-- Pode conceder Codes do atributo da forma/variante capturada, em quantidade definida por um intervalo específico do Digimon.
-- Pode conceder Codes de campo/família, também com quantidade definida por Digimon.
-- Os Codes são recompensas adicionais; não substituem a aquisição do Digimon.
-- O nome geral da categoria é **Codes**. Não usar o prefixo “Digi” nem o termo “Chips”.
-- Digital Energy não é um Code e não varia conforme a espécie; seu saldo fica no perfil do jogador.
+- **1 Species Code** da espécie capturada.
+- **1–2 Code Fragments**, sorteados no intervalo inclusivo definido por `codeFragmentDrop` na configuração da espécie. Todas as 21 espécies In-Training atuais usam esse intervalo.
+- **100 Digital Energy**, adicionadas ao saldo global do perfil.
+- **100 XP base**, além dos bônus de primeira captura da espécie, atividade diária e captura sem erros descritos em [Progressão do jogador e dos Digimons](digimon-progression.md).
+- Uma chance de descobrir o Pattern da espécie, caso ainda não tenha sido descoberto.
 
-As quantidades e categorias devem ser lidas da configuração de recompensa da espécie/forma. A tela de sucesso apenas apresenta os resultados já calculados; não sorteia recompensas. No protótipo atual, o resultado exibido inclui 100 Digital Energy e 1 Species Code. Uma captura fracassada ou cancelada não concede recompensas.
+O backend calcula e persiste esses valores na mesma transação da captura. A tela de sucesso apresenta o resultado retornado; não sorteia nem recalcula recompensas. Repetir a captura não pode conceder recursos novamente.
 
-Consulte [Progressão do jogador e dos Digimons](digimon-progression.md) para os exemplos de Dorumon e Agumon e a nomenclatura de Codes.
+Codes de atributo e de Field/família não fazem parte do contrato implementado atualmente. Os exemplos e propostas dessas categorias não devem ser tratados como recompensas disponíveis até que exista configuração e suporte explícito no backend e na interface.
 
+Digital Energy não é um Code e não varia conforme a espécie. Uma captura fracassada ou cancelada não concede instância nem recompensas.
 ### Persistência da coleção
 
 A coleção, o perfil e as recompensas são persistidos no backend e associados à conta autenticada. O servidor identifica o jogador pelo access token; o cliente não envia o ID do usuário nem calcula recompensas.
