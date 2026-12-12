@@ -2,7 +2,7 @@ import type { FC } from 'react'
 
 import type {
   PlayerDailyStreaks,
-  PlayerProfileStatistics
+  PlayerProfileStatistics,
 } from '../../../../Types'
 import { PlayerProfileMetricsList } from '../PlayerProfileMetricsList'
 
@@ -26,7 +26,7 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
   codeFragments,
   discoveredPatternsCount,
   statistics,
-  dailyStreaks
+  dailyStreaks,
 }) => {
   const progress = getPlayerExperienceProgress(experience)
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
@@ -71,7 +71,7 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
           <dt>{getTexts('GAME_PLAYER_PROFILE_CAPTURE_STREAK')}</dt>
           <dd>
             {getTexts('GAME_PLAYER_PROFILE_STREAK_DAYS', {
-              '{{COUNT}}': numberFormatter.format(dailyStreaks.captures.days)
+              '{{COUNT}}': numberFormatter.format(dailyStreaks.captures.days),
             })}
           </dd>
         </div>
@@ -79,7 +79,7 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
           <dt>{getTexts('GAME_PLAYER_PROFILE_ACCESS_POINT_STREAK')}</dt>
           <dd>
             {getTexts('GAME_PLAYER_PROFILE_STREAK_DAYS', {
-              '{{COUNT}}': numberFormatter.format(dailyStreaks.accessPoints.days)
+              '{{COUNT}}': numberFormatter.format(dailyStreaks.accessPoints.days),
             })}
           </dd>
         </div>
