@@ -1,4 +1,5 @@
 .world-point-screen {
+  pointer-events: auto;
   position: absolute;
   z-index: 1200;
   inset: 0;
