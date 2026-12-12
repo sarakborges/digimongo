@@ -1,6 +1,6 @@
 # Progressão do jogador e dos Digimons
 
-**Status:** atualizado em 2026-12-05.  
+**Status:** atualizado em 2026-12-12.  
 **Escopo:** níveis, XP, atributos, CP, Digital Energy, Codes, Power Up e diretrizes para Hyper Training futuro.
 
 Este documento registra as decisões atuais para a progressão do Digimongo. A pesquisa de referência do Pokémon GO está em [pokemon-go-levels-and-cp.md](../research/pokemon-go-levels-and-cp.md).
