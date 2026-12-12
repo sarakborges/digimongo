@@ -51,7 +51,6 @@ export function useGameCaptureSuccess({
 
     setLastCapturedDigimon(result.digimon)
     setLastCaptureRewards(result.rewards)
-    setCaptureFlashVisible(true)
     setCaptureSaveError(null)
   }, [])
 
@@ -61,6 +60,7 @@ export function useGameCaptureSuccess({
 
       pendingSpawnIdRef.current = encounter.id
       setPendingSpeciesId(encounter.speciesId)
+      setCaptureFlashVisible(true)
       setIsSavingCapture(true)
       setCaptureSaveError(null)
 
