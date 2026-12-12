@@ -75,17 +75,17 @@ export function useGameWorldInteractions({
     async (idempotencyKey: string) => {
       if (!selectedPointOfInterest) return null
 
-    const pointId = selectedPointOfInterest.id
-    const cooldownUntil = await collectPointOfInterestReward(
-      pointId,
-      idempotencyKey
-    )
-
-    if (cooldownUntil) {
-      setSelectedPointOfInterest((current) =>
-        current?.id === pointId ? { ...current, cooldownUntil } : current
+      const pointId = selectedPointOfInterest.id
+      const cooldownUntil = await collectPointOfInterestReward(
+        pointId,
+        idempotencyKey
       )
-    }
+
+      if (cooldownUntil) {
+        setSelectedPointOfInterest((current) =>
+          current?.id === pointId ? { ...current, cooldownUntil } : current
+        )
+      }
 
       return cooldownUntil
     },
