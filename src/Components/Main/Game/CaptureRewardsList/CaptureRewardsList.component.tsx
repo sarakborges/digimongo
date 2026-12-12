@@ -4,7 +4,7 @@ import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 import {
-  getCaptureRewardCategories
+  getCaptureRewardCategories,
 } from '../../../../Helpers/Systems/Capture/getCaptureRewardCategories.helper'
 
 import './CaptureRewardsList.style.css'
@@ -39,13 +39,11 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
   const resourceEntries = [
     ...codeEntries,
     ...otherEntries.filter(
-      ({ label }) =>
-        label !== getTexts('GAME_CAPTURE_PATTERN_DISCOVERED_LABEL')
+      ({ label }) => label !== getTexts('GAME_CAPTURE_PATTERN_DISCOVERED_LABEL')
     )
   ]
   const additionalEntries = otherEntries.filter(
-    ({ label }) =>
-      label === getTexts('GAME_CAPTURE_PATTERN_DISCOVERED_LABEL')
+    ({ label }) => label === getTexts('GAME_CAPTURE_PATTERN_DISCOVERED_LABEL')
   )
 
   if (categories.length === 0) {
