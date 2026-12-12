@@ -51,7 +51,7 @@ export function GameScene({
               <p>{getTexts('GAME_PLAYER_SESSION_ERROR_DESCRIPTION')}</p>
             </div>
           ) : !playerSessionReady ? null : !profile ? (
-            <Onboarding onProfileCreated={saveProfile} />
+            <Onboarding onProfileCreated={saveProfile} startAtName />
           ) : (
             <>
               <GameSceneWorldLayers controller={{ ...controller, profile }} />
