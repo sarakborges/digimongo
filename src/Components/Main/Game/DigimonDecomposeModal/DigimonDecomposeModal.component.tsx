@@ -61,7 +61,8 @@ export function DigimonDecomposeModal({
           >
             <FaXmark aria-hidden="true" />
           </Button>
-          {!hasError && <Button
+          {!hasError && (
+            <Button
             type="button"
             className="game-control-button"
             aria-label={getTexts('GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL', {
@@ -74,7 +75,8 @@ export function DigimonDecomposeModal({
             disabled={isSaving}
           >
             <FaCheck aria-hidden="true" />
-          </Button>}
+            </Button>
+          )}
         </div>
       </div>
     </Modal>

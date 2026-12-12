@@ -620,7 +620,6 @@ A validação continua sendo estática e de build. GPS, MapLibre, gestos, interr
 
 Nenhum merge, rebase, force-push ou deploy foi realizado.
 
-
 ## 13. Ações assíncronas de coleção sem feedback de falha
 
 **HEAD revisado:** `d99966f1a60c138e4570cacc8002d7266e7c0779`  
