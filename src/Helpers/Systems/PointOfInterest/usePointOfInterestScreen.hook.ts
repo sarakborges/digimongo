@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 
 import type { PointOfInterest } from '../../../Types'
-import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
 import { flushPlayerCloudChanges } from '../PlayerCloud/playerCloudStore.helper'
 import { formatCooldownRemaining } from './formatCooldownRemaining.helper'
+
+import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
 
 type UsePointOfInterestScreenProps = {
   point: PointOfInterest
@@ -41,8 +42,7 @@ export function usePointOfInterestScreen({
 
     setIsSaving(true)
     setSaveError(false)
-    pendingCooldownUntilRef.current =
-      Date.now() + POINT_OF_INTEREST_COOLDOWN_MS
+    pendingCooldownUntilRef.current = Date.now() + POINT_OF_INTEREST_COOLDOWN_MS
 
     try {
       const savedCooldown = await onCollectReward()

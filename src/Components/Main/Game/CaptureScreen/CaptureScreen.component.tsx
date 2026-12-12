@@ -1,9 +1,13 @@
 import type { FC } from 'react'
 
-import { FaRotate } from 'react-icons/fa6'
-
 import { Button } from '../../../../DesignSystem/Button'
 import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
+import { CaptureScreenArena } from '../CaptureScreenArena'
+import { CaptureScreenFailureResult } from '../CaptureScreenFailureResult'
+import { CaptureScreenHeader } from '../CaptureScreenHeader'
+import { CaptureScreenInstructions } from '../CaptureScreenInstructions'
+import { FaRotate } from 'react-icons/fa6'
+
 import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
 import {
@@ -11,10 +15,6 @@ import {
   useCaptureMinigame,
   useCaptureSuccess
 } from '../../../../Helpers/Systems/Capture'
-import { CaptureScreenArena } from '../CaptureScreenArena'
-import { CaptureScreenFailureResult } from '../CaptureScreenFailureResult'
-import { CaptureScreenHeader } from '../CaptureScreenHeader'
-import { CaptureScreenInstructions } from '../CaptureScreenInstructions'
 
 import './CaptureScreen.style.css'
 
@@ -50,7 +50,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     encounter,
     status: minigame.status,
     noErrors: minigame.noErrors,
-    onSuccess,
+    onSuccess
   })
 
   const isPersisting = minigame.status === 'success'

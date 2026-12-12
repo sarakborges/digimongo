@@ -201,9 +201,7 @@ export async function initializePlayerCloudSession(): Promise<void> {
 
   initializationPromise = (async () => {
     if (typeof window === 'undefined') {
-      throw new Error(
-        'A browser is required to initialize the player session.'
-      )
+      throw new Error('A browser is required to initialize the player session.')
     }
 
     const baseUrl = getPlayerCloudApiBaseUrl()

@@ -1,7 +1,6 @@
-import { FaCheck, FaXmark } from 'react-icons/fa6'
-
 import { Button } from '../../../../DesignSystem/Button'
 import { Modal } from '../../../../DesignSystem/Modal'
+import { FaCheck, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
