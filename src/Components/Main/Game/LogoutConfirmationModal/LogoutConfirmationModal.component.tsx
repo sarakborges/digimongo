@@ -1,6 +1,7 @@
+import { FaCheck, FaXmark } from 'react-icons/fa6'
+
 import { Button } from '../../../../DesignSystem/Button'
 import { Modal } from '../../../../DesignSystem/Modal'
-import { FaCheck, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -22,10 +23,7 @@ export function LogoutConfirmationModal({
   const title = getTexts('GAME_MENU_LOGOUT_CONFIRMATION_TITLE')
 
   return (
-    <Modal
-      label={title}
-      descriptionId="logout-confirmation-description"
-    >
+    <Modal label={title} descriptionId="logout-confirmation-description">
       <div className="logout-confirmation-modal">
         <h2>{title}</h2>
         <p id="logout-confirmation-description">
