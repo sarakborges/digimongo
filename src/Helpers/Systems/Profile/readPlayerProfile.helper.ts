@@ -89,7 +89,12 @@ export function readPlayerProfile(): PlayerProfile | null {
       ...(isDigimonCollectionSort(parsedProfile.digimonCollectionSort)
         ? {
             digimonCollectionSort: {
-              method: parsedProfile.digimonCollectionSort.method
+              method: parsedProfile.digimonCollectionSort.method,
+              direction:
+                parsedProfile.digimonCollectionSort.direction ??
+                (parsedProfile.digimonCollectionSort.method === 'name'
+                  ? 'ascending'
+                  : 'descending')
             }
           }
         : {})

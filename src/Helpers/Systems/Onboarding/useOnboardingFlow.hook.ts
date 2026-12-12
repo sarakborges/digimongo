@@ -5,7 +5,7 @@ import { getTexts } from '../../../Helpers/Language'
 type OnboardingStage = 'welcome' | 'dialog'
 
 type UseOnboardingFlowProps = {
-  onProfileCreated: (name: string) => void
+  onProfileCreated: (name: string) => void | Promise<void>
   startAtName?: boolean
 }
 
@@ -39,7 +39,7 @@ export function useOnboardingFlow({
     setScreenTransitionKey((current) => current + 1)
   }
 
-  function handleScreenTransitionEnd(
+  async function handleScreenTransitionEnd(
     event: AnimationEvent<HTMLDivElement>,
     transitionKey: number
   ) {
@@ -56,7 +56,7 @@ export function useOnboardingFlow({
     if (pendingProfileName === null) return
 
     try {
-      onProfileCreated(pendingProfileName)
+      await onProfileCreated(pendingProfileName)
       setProfileError('')
       setNameModalVisible(false)
     } catch {

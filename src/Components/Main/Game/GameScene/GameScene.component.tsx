@@ -53,15 +53,15 @@ export function GameScene({
             </div>
           ) : !playerSessionReady ? null : !profile?.name?.trim() ? (
             <Onboarding
-              onProfileCreated={(name) => {
+              onProfileCreated={async (name) => {
                 if (profile) {
-                  if (!renamePlayerName(name)) {
+                  if (!(await renamePlayerName(name))) {
                     throw new Error('Could not save the player name.')
                   }
                   return
                 }
 
-                saveProfile(name)
+                await saveProfile(name)
               }}
               startAtName
             />

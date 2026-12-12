@@ -9,7 +9,7 @@ import { useOnboardingFlow } from '../../../Helpers/Systems/Onboarding'
 import './Onboarding.style.css'
 
 type OnboardingProps = {
-  onProfileCreated: (name: string) => void
+  onProfileCreated: (name: string) => void | Promise<void>
   startAtName?: boolean
 }
 

@@ -364,7 +364,8 @@ export async function updatePlayerCloudSection<
     ...(profile.digimonCollectionSort
       ? {
           digimonCollectionSort: {
-            method: profile.digimonCollectionSort.method
+            method: profile.digimonCollectionSort.method,
+            direction: profile.digimonCollectionSort.direction
           }
         }
       : {})

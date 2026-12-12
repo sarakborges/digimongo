@@ -5,6 +5,7 @@ import { readPlayerProfile } from './readPlayerProfile.helper'
 import { writePlayerProfile } from './writePlayerProfile.helper'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
 import {
+  flushPlayerCloudChanges,
   performPlayerCloudAction,
   subscribePlayerCloudState
 } from '../PlayerCloud/playerCloudStore.helper'
@@ -19,7 +20,7 @@ export function usePlayerProfile() {
     []
   )
 
-  function saveProfile(name: string) {
+  async function saveProfile(name: string): Promise<void> {
     const savedProfile = writePlayerProfile({
       name,
       experience: 0,
@@ -31,10 +32,11 @@ export function usePlayerProfile() {
       seenPages: []
     })
 
+    await flushPlayerCloudChanges()
     setProfile(savedProfile)
   }
 
-  function renamePlayerName(name: string): boolean {
+  async function renamePlayerName(name: string): Promise<boolean> {
     const normalizedName = name.trim()
     if (!profile || !normalizedName) return false
 
@@ -43,6 +45,7 @@ export function usePlayerProfile() {
         ...profile,
         name: normalizedName
       })
+      await flushPlayerCloudChanges()
       setProfile(savedProfile)
       return true
     } catch {

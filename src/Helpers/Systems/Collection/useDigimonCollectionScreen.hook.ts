@@ -46,7 +46,8 @@ export function useDigimonCollectionScreen({
   )
   const [sortDirection, setSortDirection] =
     useState<DigimonCollectionSortDirection>(
-      sortPreferences?.method === 'name' ? 'ascending' : 'descending'
+      sortPreferences?.direction ??
+        (sortPreferences?.method === 'name' ? 'ascending' : 'descending')
     )
   const [sortMenuOpen, setSortMenuOpen] = useState(false)
   const [sortMenuClosing, setSortMenuClosing] = useState(false)
@@ -150,17 +151,19 @@ export function useDigimonCollectionScreen({
   const handleSortMethodChange = useCallback(
     (method: DigimonCollectionSortMethod) => {
       if (method === sortMethod) {
-        setSortDirection((current) =>
-          current === 'ascending' ? 'descending' : 'ascending'
-        )
+        const nextDirection =
+          sortDirection === 'ascending' ? 'descending' : 'ascending'
+        setSortDirection(nextDirection)
+        onSortPreferencesChange({ method, direction: nextDirection })
         return
       }
 
+      const nextDirection = method === 'name' ? 'ascending' : 'descending'
       setSortMethod(method)
-      setSortDirection(method === 'name' ? 'ascending' : 'descending')
-      onSortPreferencesChange({ method })
+      setSortDirection(nextDirection)
+      onSortPreferencesChange({ method, direction: nextDirection })
     },
-    [onSortPreferencesChange, sortMethod]
+    [onSortPreferencesChange, sortDirection, sortMethod]
   )
   const handleSortMenuAnimationEnd = useCallback(
     (event: AnimationEvent<HTMLDivElement>) => {
