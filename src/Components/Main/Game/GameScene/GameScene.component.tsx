@@ -1,9 +1,9 @@
-import { getTexts } from '../../../../Helpers/Language'
-import type { useGameController } from '../../../../Helpers/Systems/Game'
-
 import { Onboarding } from '../../Onboarding'
 import { GameSceneScreenLayers } from '../GameSceneScreenLayers'
 import { GameSceneWorldLayers } from '../GameSceneWorldLayers'
+
+import { getTexts } from '../../../../Helpers/Language'
+import type { useGameController } from '../../../../Helpers/Systems/Game'
 
 import './GameScene.style.css'
 
