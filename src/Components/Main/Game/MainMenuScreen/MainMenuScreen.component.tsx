@@ -1,5 +1,9 @@
 import { type FC, useState } from 'react'
 
+import { DigimonArtwork } from '../DigimonArtwork'
+import { GameScreenBackButton } from '../GameScreenBackButton'
+import { LogoutConfirmationModal } from '../LogoutConfirmationModal'
+import { MainMenuScreenOption } from '../MainMenuScreenOption'
 import {
   FaBookOpen,
   FaFlask,
@@ -9,11 +13,6 @@ import {
 import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-import { DigimonArtwork } from '../DigimonArtwork'
-import { GameScreenBackButton } from '../GameScreenBackButton'
-import { LogoutConfirmationModal } from '../LogoutConfirmationModal'
-import { MainMenuScreenOption } from '../MainMenuScreenOption'
 
 import './MainMenuScreen.style.css'
 
