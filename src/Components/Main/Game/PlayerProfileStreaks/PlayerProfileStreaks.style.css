@@ -22,6 +22,10 @@
   letter-spacing: 0.08em;
 }
 
+.player-profile-streak h3 span {
+  display: block;
+}
+
 .player-profile-streak-spheres {
   display: flex;
   align-items: center;
