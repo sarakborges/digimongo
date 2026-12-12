@@ -135,67 +135,40 @@ A distribuição entre Attack, Defense e Stamina não altera a classificação q
 
 ## 5. Captura e recompensa de Codes
 
-Uma captura bem-sucedida concede três recompensas independentes:
+Uma captura bem-sucedida adiciona uma instância à coleção e concede recursos ao perfil do jogador. O backend calcula e persiste todas as recompensas na mesma transação.
 
-1. **O Digimon capturado:** uma nova instância é adicionada à coleção do jogador.
-2. **Digital Energy:** 100 unidades são adicionadas ao saldo global do perfil.
-3. **Codes:** o jogador recebe 1 Species Code e, quando configurado para a espécie/variante, Codes de atributo e de campo/família.
+### 5.1 Recompensas implementadas
 
-Os recursos são adicionais à aquisição do Digimon. O perfil mantém Digital Energy separadamente do inventário de Codes.
+| Recompensa     | Quantidade e regra                                                                                        |
+| -------------- | --------------------------------------------------------------------------------------------------------- |
+| Species Code   | Exatamente 1 Code da espécie capturada por captura bem-sucedida.                                          |
+| Code Fragments | Quantidade inteira inclusiva entre 1 e 2 para cada espécie In-Training atual.                             |
+| Digital Energy | 100 unidades por captura, adicionadas ao saldo global do perfil.                                          |
+| XP base        | 100 XP por captura bem-sucedida.                                                                          |
+| Bônus de XP    | Bônus por primeira captura da espécie, streak diário e captura sem erros; regras detalhadas na seção 8.2. |
+| Pattern        | Chance configurada na espécie, verificada somente se o Pattern ainda não tiver sido descoberto.           |
 
-### 5.1 Categorias de Codes
+A resposta da ação contém os valores efetivamente concedidos. A interface apresenta esses valores sem calcular recompensas nem alterar saldos por conta própria.
 
-Cada recompensa pode combinar três categorias de Code:
+### 5.2 Code Fragments por espécie
 
-| Categoria             | Origem                                                            | Regra                                                                                         |
-| --------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Code de espécie       | Espécie específica capturada                                      | Quantidade fixa de **1** por captura bem-sucedida. Exemplo: Dorumon Code.                     |
-| Code de atributo      | Atributo da forma/variante capturada, como Data, Vaccine ou Virus | Quantidade variável definida individualmente por Digimon. Exemplos: Data Code e Vaccine Code. |
-| Code de campo/família | Campo ou família temática, como Nature Spirits                    | Quantidade variável definida individualmente por Digimon. Exemplo: Nature Spirits Code.       |
-
-O nome geral da categoria de recursos é **Codes**. Cada recurso usa o nome da espécie, atributo ou campo seguido de “Code”. Isso evita confundir o inventário com o atributo canônico Data.
-
-### 5.2 Exemplos de recompensas por captura
-
-As quantidades dos intervalos são inteiros inclusivos. Por exemplo, 1–3 significa que uma captura concede 1, 2 ou 3 unidades daquela categoria.
-
-| Digimon capturado | Code de espécie |  Code de atributo |    Code de campo/família |
-| ----------------- | --------------: | ----------------: | -----------------------: |
-| Dorumon           |  1 Dorumon Code |    1–3 Data Codes | 1–2 Nature Spirits Codes |
-| Agumon            |   1 Agumon Code | 2–5 Vaccine Codes | 2–3 Nature Spirits Codes |
-
-Esses exemplos definem a estrutura e os intervalos iniciais informados para as duas espécies. Não devem ser generalizados para todas as espécies: cada Digimon terá sua própria configuração de recompensas.
-
-Os exemplos usam Dorumon com atributo Data e Agumon com atributo Vaccine. Os dois possuem associação com Nature Spirits. Algumas espécies e variantes podem possuir mais de um atributo ou campo; a configuração deve se referir à forma/variante efetivamente encontrada e declarar explicitamente quais materiais ela concede. Não presumir que todo campo associado ao Digimon gera recompensa.
+Cada definição de espécie contém `codeFragmentDrop: { min, max }`. Os limites são inteiros inclusivos e pertencem à configuração de cada espécie. Para as 21 espécies In-Training atuais, ambos os valores são `1` e `2`. O backend sorteia a quantidade apenas durante uma captura bem-sucedida e soma o resultado ao saldo global `codeFragments` do perfil.
 
 ### 5.3 Regras de concessão
 
-- O Code específico da espécie é sempre concedido exatamente uma vez por captura bem-sucedida.
-- Cada captura bem-sucedida também concede 100 Digital Energy ao perfil do jogador.
-- Cada categoria de atributo e de campo listada na configuração concede uma quantidade aleatória dentro do intervalo inclusivo definido.
-- Uma categoria não configurada para aquele Digimon não é concedida.
-- A regra de recompensa pertence ao domínio de captura/recompensas, não à tela de sucesso.
-- Os resultados devem ser calculados uma vez por captura e persistidos no perfil; reabrir a tela de sucesso não pode gerar Digital Energy ou Codes adicionais.
-- A captura fracassada ou cancelada não concede Digimon nem Codes.
-- No balanceamento inicial, Power Up consome apenas Digital Energy e Species Code. Codes de atributo e de campo/família não são custos de treinamento.
+- O Species Code da espécie capturada é sempre concedido exatamente uma vez por captura bem-sucedida.
+- Cada captura bem-sucedida também concede 100 Digital Energy e 100 XP base.
+- Code Fragments são sorteados no intervalo inclusivo definido pela espécie; no catálogo atual, o intervalo é de 1 a 2.
+- O bônus de primeira captura, o streak diário, o bônus por captura sem erros e a descoberta de Pattern são calculados pelo backend.
+- A tela de recompensa apresenta o resultado confirmado pelo servidor. Reabrir a tela ou repetir uma requisição não pode duplicar recompensas.
+- Uma captura fracassada ou cancelada não concede instância, Codes, Digital Energy ou XP.
+- Power Up consome somente Digital Energy e Species Code da espécie. Code Fragments não são custos de treinamento.
 
-### 5.4 Nomenclatura dos Codes
+### 5.4 Categorias futuras
 
-O nome geral da categoria de recursos é **Codes**. O nome de cada Code é formado pela origem do recurso seguido de “Code”:
+Codes de atributo e de Field/família são possibilidades de design, mas não são recompensas implementadas no contrato atual de captura. Não presumir que uma espécie conceda esses materiais nem apresentá-los no inventário até que as regras, os dados e os endpoints sejam definidos.
 
-- **Dorumon Code:** recurso específico de Dorumon.
-- **Agumon Code:** recurso específico de Agumon.
-- **Data Code:** recurso associado ao atributo Data.
-- **Vaccine Code:** recurso associado ao atributo Vaccine.
-- **Nature Spirits Code:** recurso associado ao campo Nature Spirits.
-
-Não usar o prefixo “Digi” nem o termo “Chips”. “Data” continua sendo o nome de um atributo; o item correspondente é chamado **Data Code**.
-
-Referências de classificação para os exemplos:
-
-- [DORUmon — atributo Data e campo Nature Spirits](https://www.digimondb.com/digimon/dorumon)
-- [Agumon — atributo Vaccine e campos associados](https://digidex.gg/digimon/agumon)
-
+A terminologia geral de recursos continua sendo **Codes**. Não usar o prefixo “Digi” nem o termo “Chips”. “Code Fragments” é um recurso separado de Species Codes e de Digital Energy.
 ## 6. Hyper Training — funcionalidade futura
 
 Os IVs são gerados na captura, mas não serão necessariamente imutáveis para sempre. Está prevista uma mecânica futura de **Hyper Training**, baseada no Pokémon GO.
