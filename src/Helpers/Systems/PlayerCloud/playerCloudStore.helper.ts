@@ -4,6 +4,7 @@ import type {
   PlayerProfile,
   SpawnPlayerState
 } from '../../../Types'
+import { getTexts } from '../../Language'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
@@ -22,6 +23,10 @@ export type PlayerCloudState = {
 }
 
 type PlayerCloudSection = keyof PlayerCloudState
+type EditablePlayerProfile = Partial<
+  Pick<PlayerProfile, 'name' | 'seenPages' | 'digimonCollectionSort'>
+>
+type PendingPlayerCloudPatch = { profile?: EditablePlayerProfile }
 
 const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
   profile: null,
@@ -33,7 +38,7 @@ const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
 let playerCloudState = EMPTY_PLAYER_CLOUD_STATE
 let isPlayerCloudReady = false
 let initializationPromise: Promise<void> | null = null
-let pendingPatch: Partial<PlayerCloudState> = {}
+let pendingPatch: PendingPlayerCloudPatch = {}
 let savePromise: Promise<void> | null = null
 let retryTimeout: number | null = null
 let batchDepth = 0
@@ -66,6 +71,12 @@ function normalizePlayerCloudState(value: unknown): PlayerCloudState {
 
 export function getPlayerCloudApiBaseUrl(): string {
   return (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\/+$/, '')
+}
+
+export function getPlayerCloudAccessToken(): string | null {
+  if (typeof window === 'undefined') return null
+
+  return window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
 }
 
 export function getPlayerCloudState(): PlayerCloudState | null {
@@ -177,7 +188,12 @@ async function flushPlayerCloudState(): Promise<void> {
           )
         }
       } catch (error) {
-        pendingPatch = { ...patch, ...pendingPatch }
+        pendingPatch = {
+          profile: {
+            ...(patch.profile ?? {}),
+            ...(pendingPatch.profile ?? {})
+          }
+        }
         scheduleRetry()
         throw error
       }
@@ -261,6 +277,73 @@ export async function initializePlayerCloudSession(): Promise<void> {
   return initializationPromise
 }
 
+export async function performPlayerCloudAction<Result>(
+  path: string,
+  body: Record<string, string | number | boolean>,
+  idempotencyKey?: string
+): Promise<Result> {
+  if (!isPlayerCloudReady) {
+    throw new Error('The cloud player session is not ready.')
+  }
+
+  if (savePromise) {
+    await savePromise
+  }
+
+  if (batchDepth > 0 || Object.keys(pendingPatch).length > 0) {
+    throw new Error(getTexts('GAME_PLAYER_SYNC_PENDING_ERROR'))
+  }
+
+  const baseUrl = getPlayerCloudApiBaseUrl()
+  const token = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
+
+  if (!baseUrl || !token) {
+    throw new Error('Não foi possível conectar ao servidor do jogador.')
+  }
+
+  const response = await fetch(baseUrl + path, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + token,
+      ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {})
+    },
+    body: JSON.stringify(body)
+  })
+
+  if (!response.ok) {
+    const responseBody = await response.text()
+    let detail = responseBody
+
+    try {
+      const parsedBody = JSON.parse(responseBody)
+      detail = Array.isArray(parsedBody.message)
+        ? parsedBody.message.join('; ')
+        : parsedBody.message || parsedBody.error || responseBody
+    } catch {
+      // Keep the original response text when the server did not return JSON.
+    }
+
+    throw new Error(
+      'Player action failed (HTTP ' +
+        response.status +
+        ')' +
+        (detail ? ': ' + detail : '.')
+    )
+  }
+
+  const result: unknown = await response.json()
+
+  if (!isRecord(result) || !isRecord(result.state)) {
+    throw new Error('O servidor retornou um estado de jogador inválido.')
+  }
+
+  playerCloudState = normalizePlayerCloudState(result.state)
+  notifyPlayerCloudListeners()
+
+  return result as Result
+}
+
 export async function updatePlayerCloudSection<
   Section extends PlayerCloudSection
 >(section: Section, value: PlayerCloudState[Section]) {
@@ -268,11 +351,39 @@ export async function updatePlayerCloudSection<
     throw new Error('The cloud player session is not ready.')
   }
 
-  if (playerCloudState[section] !== value) {
-    playerCloudState = { ...playerCloudState, [section]: value }
-    pendingPatch = { ...pendingPatch, [section]: value }
-    notifyPlayerCloudListeners()
+  if (section !== 'profile') {
+    throw new Error(
+      'As mutações de gameplay precisam usar uma ação do servidor.'
+    )
   }
+
+  const profile = value as PlayerProfile
+  const profilePatch = {
+    name: profile.name,
+    seenPages: [...profile.seenPages],
+    ...(profile.digimonCollectionSort
+      ? {
+          digimonCollectionSort: {
+            method: profile.digimonCollectionSort.method,
+            direction: profile.digimonCollectionSort.direction
+          }
+        }
+      : {})
+  }
+  const currentProfile = playerCloudState.profile ?? ({} as PlayerProfile)
+
+  playerCloudState = {
+    ...playerCloudState,
+    profile: { ...currentProfile, ...profilePatch }
+  }
+  pendingPatch = {
+    ...pendingPatch,
+    profile: {
+      ...(pendingPatch.profile ?? {}),
+      ...profilePatch
+    }
+  }
+  notifyPlayerCloudListeners()
 
   if (batchDepth === 0) {
     await flushPlayerCloudState()

@@ -23,7 +23,7 @@ type PlayerProfileScreenProps = {
   discoveredPatternsCount: number
   statistics: PlayerProfileStatistics
   dailyStreaks: PlayerDailyStreaks
-  onRenamePlayerName: (name: string) => boolean
+  onRenamePlayerName: (name: string) => boolean | Promise<boolean>
   onClose: () => void
 }
 

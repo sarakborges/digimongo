@@ -7,9 +7,14 @@ export function isDigimonCollectionSort(
     return false
   }
 
-  return (
+  const hasValidMethod =
     value.method === 'recent' ||
     value.method === 'name' ||
     value.method === 'cp'
-  )
+  const hasValidDirection =
+    !('direction' in value) ||
+    value.direction === 'ascending' ||
+    value.direction === 'descending'
+
+  return hasValidMethod && hasValidDirection
 }

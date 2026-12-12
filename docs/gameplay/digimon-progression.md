@@ -1,6 +1,6 @@
 # Progressão do jogador e dos Digimons
 
-**Status:** atualizado em 2026-12-05.  
+**Status:** atualizado em 2026-12-12.  
 **Escopo:** níveis, XP, atributos, CP, Digital Energy, Codes, Power Up e diretrizes para Hyper Training futuro.
 
 Este documento registra as decisões atuais para a progressão do Digimongo. A pesquisa de referência do Pokémon GO está em [pokemon-go-levels-and-cp.md](../research/pokemon-go-levels-and-cp.md).
@@ -14,7 +14,8 @@ Este documento registra as decisões atuais para a progressão do Digimongo. A p
 - Não implementar o bônus de Best Buddy.
 - Usar **Codes** no lugar dos doces do Pokémon GO para fortalecer Digimons.
 - A captura concede a instância do Digimon à coleção e também recompensa o jogador com Codes de espécie, atributo e campo/família.
-- Os IVs de cada instância são definidos na captura. Uma mecânica futura de Hyper Training poderá aprimorá-los.
+- Level, IVs e ataques do encontro são gerados e persistidos no servidor quando o spawn é criado. A captura transfere exatamente esses dados para a coleção, sem novo sorteio.
+- Uma mecânica futura de Hyper Training poderá aprimorar os IVs.
 
 ## 2. Progressão do jogador
 
@@ -32,7 +33,7 @@ Implementação inicial:
 
 O nível do jogador e o nível de um Digimon são progressões distintas. O XP da conta não deve ser confundido com a experiência ou o fortalecimento de uma instância individual.
 
-O perfil local do jogador armazena o saldo global de **Digital Energy** e o inventário de **Species Codes**, separado por espécie. Perfis antigos são migrados na leitura com saldo zero e inventário vazio, preservando o nome e as preferências já salvas.
+O perfil do jogador, persistido no backend, armazena o saldo global de **Digital Energy** e o inventário de **Species Codes**, separado por espécie. Perfis antigos são migrados na leitura com saldo zero e inventário vazio, preservando o nome e as preferências já salvas.
 
 ## 3. Nível individual do Digimon
 
@@ -268,7 +269,7 @@ Componentes de interface não devem conter fórmulas, tabelas de CPM, tabelas de
 
 ## 8.1 Code Fragments por espécie
 
-Cada definição de espécie contém `codeFragmentDrop: { min, max }`. Os limites são inteiros inclusivos, configurados por espécie. O resultado é sorteado apenas no momento da captura bem-sucedida e somado ao saldo global `codeFragments` no perfil local.
+Cada definição de espécie contém `codeFragmentDrop: { min, max }`. Os limites são inteiros inclusivos, configurados por espécie. O resultado é sorteado apenas no momento da captura bem-sucedida e somado ao saldo global `codeFragments` no perfil persistido no backend.
 
 Perfis antigos são migrados durante a leitura, usando saldo inicial zero quando `codeFragments` ainda não existe. A tela de recompensa exibe o valor sorteado na categoria CODE.
 
@@ -288,7 +289,7 @@ As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não 
 
 Cada captura incrementa o total e os contadores de cada Field e Attribute da espécie. `None` também é um Attribute: capturas sem atributo incrementam o contador `NO ATTRIBUTE` e esse valor aparece na grade de Attributes. Decompor um Digimon não reduz essas estatísticas. Perfis antigos são migrados com uma ocorrência mínima para cada categoria descoberta; quando a lista de espécies capturadas identifica uma espécie com `attribute: None`, a migração também cria uma ocorrência mínima de `None`. Frequências históricas exatas não podem ser reconstruídas porque a estrutura anterior armazenava somente presença, não contagem.
 
-O saldo atual de Code Fragments também fica visível no perfil do jogador, separado das estatísticas acumuladas de captura.
+O saldo atual de Code Fragments também fica visível no perfil do jogador, separado das estatísticas acumuladas de captura, e é persistido no backend.
 
 ## 8. Patterns descobertos
 

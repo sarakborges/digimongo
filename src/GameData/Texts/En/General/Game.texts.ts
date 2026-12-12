@@ -85,6 +85,8 @@ export const GAME_POI_COLLECT_REWARD = 'COLLECT REWARD'
 export const GAME_POI_SAVING = 'SAVING REWARD...'
 export const GAME_POI_SAVE_ERROR = 'Could not save the reward. Try again.'
 export const GAME_POI_RETRY = 'Retry saving reward'
+export const GAME_PLAYER_SYNC_PENDING_ERROR =
+  'Recent player changes are still syncing. Try again.'
 export const GAME_POI_COOLDOWN_REMAINING = 'RECHARGING · {{TIME}}'
 
 // Main menu and collection
@@ -215,6 +217,7 @@ export const GAME_CAPTURE_REWARDS_CATEGORY_EXP = 'EXP'
 export const GAME_CAPTURE_REWARDS_CATEGORY_CODE = 'CODE'
 export const GAME_CAPTURE_REWARDS_CATEGORY_OTHER = 'OTHER'
 export const GAME_CAPTURE_CODE_FRAGMENTS_LABEL = 'CODE FRAGMENTS'
+export const GAME_CAPTURE_DIGITAL_ENERGY_LABEL = 'DIGITAL ENERGY'
 
 export const GAME_PLAYER_PROFILE_TOTAL_DIGIMONS_CAUGHT = 'TOTAL DIGIMONS CAUGHT'
 export const GAME_PLAYER_PROFILE_SPECIES_CAUGHT = 'DIGIMON SPECIES CAUGHT'

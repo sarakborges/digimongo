@@ -84,7 +84,7 @@ O menu não deve pausar, desmontar ou reinicializar o mapa; ele apenas coloca um
 
 ## 5. Coleção de Digimons
 
-A opção `DIGIMONS` abre uma tela de coleção contendo todas as instâncias salvas em `digimongo_collection`.
+A opção `DIGIMONS` abre uma tela de coleção contendo as instâncias retornadas pelo estado remoto do jogador em `players.state.collection`.
 
 ### 5.1 Cabeçalho e pesquisa
 
@@ -203,7 +203,7 @@ Na implementação atual, não exibir:
 
 A seção de treinamento permite aumentar o level em 0,5 até o máximo 50. O botão Power Up fica desabilitado quando o jogador não possui Digital Energy ou Species Codes suficientes. A previsão mostra o CP recalculado para o próximo level; o CP continua derivado e não é persistido.
 
-O botão flutuante com ícone de lixeira, no canto inferior direito, remove apenas a instância selecionada da coleção local, concede +1 Species Code da própria espécie e retorna à listagem. Nenhum outro recurso é concedido.
+O botão flutuante com ícone de lixeira, no canto inferior direito, envia a instância selecionada para `POST /api/players/digimons/decompose`. O backend remove a instância e concede exatamente +1 Species Code da própria espécie na mesma transação. A listagem é atualizada com o estado retornado pelo servidor.
 
 ### 6.5 Navegação
 
@@ -218,11 +218,11 @@ O botão flutuante com ícone de lixeira, no canto inferior direito, remove apen
 
 ## 7. Contrato de dados e compatibilidade
 
-A fonte de verdade continua sendo `usePlayerCollection`, que lê e grava `digimongo_collection`.
+A fonte de verdade é `players.state.collection` no backend. `usePlayerCollection` lê a coleção do estado remoto e executa mutações por ações autenticadas de domínio.
 
-A preferência de ordenação da interface pertence ao perfil local (`digimongo_profile.digimonCollectionSort`), não aos registros individuais da coleção. Persistir o método (`recent`, `name` ou `cp`) e a direção (`ascending` ou `descending`) juntos, sem substituir o nome do jogador ou outros campos do perfil.
+A preferência de ordenação pertence a `profile.digimonCollectionSort` no estado remoto do jogador, não aos registros individuais da coleção. Persistir método (`recent`, `name` ou `cp`) e direção (`ascending` ou `descending`) juntos, sem substituir o nome ou os demais campos do perfil.
 
-O mesmo perfil armazena `digitalEnergy` e `speciesCodes` (quantidade de Species Codes por ID de espécie). Perfis antigos sem esses campos são migrados em memória para `digitalEnergy: 0` e `speciesCodes: {}`, sem perder o nome ou a ordenação.
+O perfil remoto armazena `digitalEnergy` e `speciesCodes` (quantidade de Species Codes por ID de espécie). Na leitura, campos ausentes recebem os valores padrão `digitalEnergy: 0` e `speciesCodes: {}`.
 
 A implementação precisa:
 
@@ -234,7 +234,7 @@ A implementação precisa:
 - Validar IVs presentes ao ler registros persistidos, sem rejeitar registros antigos nos quais `ivs` não existe.
 - Preservar nome, ID, data de captura, level e IVs existentes. O CP não é persistido; qualquer campo `cp` de registros antigos é descartado na leitura.
 - Derivar o CP a cada exibição a partir dos atributos-base da espécie, level e IVs. Registros legados sem level exibem `CP —` até que tenham os dados necessários para o cálculo.
-- Não mudar o formato/chave do armazenamento nem perder registros existentes.
+- Preservar o formato dos registros remotos e a compatibilidade de instâncias antigas; não usar `localStorage` como fonte de verdade da coleção.
 
 A definição de espécie atualmente disponível é Dorimon; seu atributo é `Free`. Para espécies ainda não cadastradas, o componente deve possuir um fallback visual seguro para a imagem, mas não inventar um atributo.
 
@@ -293,7 +293,7 @@ Incluído:
 - Exibição do atributo da espécie/variante.
 - Exibição direta dos três IVs, com fallback 0 para valores ausentes.
 - Training com Power Up, Digital Energy, Species Codes e CP previsto.
-- Recompensas iniciais de captura e migração compatível do perfil local.
+- Recompensas iniciais de captura e persistência do perfil e da coleção no backend.
 
 Não incluído:
 
@@ -303,7 +303,7 @@ Não incluído:
 - Favoritos, transferência, tags e filtros avançados.
 - Codes de atributo e de campo/família como custo do Power Up.
 - Digivolução, batalhas e habilidades.
-- Migração para backend ou sincronização entre dispositivos.
+- Migração automática de dados legados locais para novas contas.
 
 ## 11. Critérios de aceite
 
@@ -311,12 +311,12 @@ Não incluído:
 - [ ] O botão usa um ícone de menu claro, tem estado de foco e nome acessível.
 - [ ] O botão abre uma tela intitulada `MENU` com as opções DIGIMONS, DIGITAL ENCYCLOPEDIA, RESEARCH e QUESTS, sem ícones decorativos.
 - [ ] Fechar o menu retorna ao mapa sem reinicializá-lo.
-- [ ] `DIGIMONS` abre a coleção lida de `digimongo_collection`.
+- [ ] `DIGIMONS` abre a coleção carregada de `GET /api/players/state`.
 - [ ] A coleção mostra quantidade total, busca com botão X para limpar e grade de três colunas.
 - [ ] Cada entrada sem card mostra CP, sprite 25% menor e nome.
 - [ ] A coleção lista múltiplas instâncias da mesma espécie sem colisão de chave.
 - [ ] A ordenação inclui Recent, Name e CP, com direção crescente e decrescente.
-- [ ] Método e direção da ordenação são salvos no perfil e restaurados ao reabrir a coleção ou recarregar o jogo; perfis antigos sem preferência usam Recent/descending.
+- [ ] Método e direção da ordenação são salvos em `profile.digimonCollectionSort` no backend e restaurados ao reabrir a coleção ou recarregar o jogo; perfis antigos sem preferência usam Recent/descending.
 - [ ] O ícone do botão de ordenação corresponde ao método selecionado.
 - [ ] A barra de rolagem fica na margem externa, separada das criaturas.
 - [ ] A apresentação de CP é compartilhada entre captura, coleção e detalhes.

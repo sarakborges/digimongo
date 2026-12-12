@@ -1,233 +1,132 @@
-# Fluxo de primeiro acesso e criação de perfil
+# Primeiro acesso, autenticação e criação de perfil
 
-**Status:** especificação funcional da primeira versão  
-**Escopo:** sessão anônima no backend, sem login humano
+**Status:** fluxo implementado com autenticação por e-mail e senha.  
+**Escopo:** introdução antes do login, cadastro/autenticação, perfil remoto e entrada no Mundo Digital.
 
-## 1. Objetivo
+## 1. Primeira interação antes da autenticação
 
-Definir a experiência apresentada quando o jogador abre o Digimongo pela primeira vez, coleta seu nome e segue para o carregamento da localização.
+Na primeira abertura, a aplicação apresenta a introdução antes de solicitar login ou cadastro. O estado é controlado pela chave local `digimongo_first_interaction_completed`.
 
-Nesta versão, o jogador não cria uma conta com e-mail ou senha. O frontend gera um token aleatório por instalação, e o backend usa esse token para restaurar uma sessão anônima. Perfil, coleção, Digitamas e estado dos encontros ficam no PostgreSQL. O token é o único dado do jogador mantido no `localStorage`; ele não permite recuperar a sessão em outro dispositivo.
+1. Exibir **WELCOME TO DIGIMON GO!** e a ação **CREATE NEW ACCOUNT**.
+2. A ação abre a tela de diálogo com **DIALOG IN PROGRESS** e **CONTINUE**.
+3. **CONTINUE** conclui a primeira interação e abre a tela de autenticação.
+4. Essa etapa não cria conta nem perfil de jogador.
 
-## 2. Fluxo geral
+Nas próximas aberturas, a introdução não é reapresentada depois que a chave local tiver sido marcada como concluída.
 
-O fluxo depende de uma sessão anônima válida e do perfil recuperado no backend.
+## 2. Cadastro e login
 
-```text
-Abertura do jogo
-       |
-       v
-Existe um token de sessão em localStorage?
-       |
-   +---+---+
-   |       |
-  Não     Sim
-   |       |
-   v       v
-Welcome   Taking you to the Digital World
-   |
-   v
-Create new account
-   |
-   v
-Tela de diálogo
-   |
-   v
-Continue
-   |
-   v
-Modal de nome
-   |
-   v
-POST /api/players/session
-   |
-   v
-Taking you to the Digital World
-```
+A autenticação é feita por e-mail e senha antes de entrar no jogo.
 
-### 2.1 Primeiro acesso
+- Cadastro: `POST /api/auth/register`.
+- Login: `POST /api/auth/login`.
+- O e-mail precisa ser válido e a senha deve ter pelo menos 8 caracteres.
+- O backend encaminha as credenciais ao Supabase Auth.
+- O fluxo esperado de cadastro retorna uma sessão imediatamente, sem exigir confirmação por e-mail. Se o provedor não devolver tokens, a interface apresenta o estado de confirmação de e-mail.
 
-Quando o jogo não encontrar um perfil válido, deve apresentar a tela de boas-vindas.
+Após autenticar, o frontend armazena:
 
-1. O jogador seleciona **Create new account**.
-2. O jogo faz a transição para a tela de diálogo.
-3. A tela apresenta o texto **DIALOG IN PROGRESS** e a ação **CONTINUE**.
-4. Ao selecionar **CONTINUE**, abre-se o modal de nome.
-5. O jogador informa seu nome e confirma.
-6. O jogo envia o perfil inicial e os dados legados para `POST /api/players/session`.
-7. O backend persiste os dados no PostgreSQL; somente depois da resposta bem-sucedida o jogo inicia o fluxo de localização.
+- `access_token` em `digimongo_player_session_token`.
+- `refresh_token` em `digimongo_player_refresh_token`.
 
-### 2.2 Próximas aberturas
+O `access_token` é enviado no cabeçalho `Authorization: Bearer` às rotas protegidas. Ele possui expiração; a aplicação renova a sessão por `POST /api/auth/refresh` com o refresh token. A renovação ocorre na inicialização quando o access token não é aceito e periodicamente durante uma sessão ativa.
 
-Quando o token local restaurar uma sessão com perfil válido no backend, o jogo não deve reapresentar Welcome, Create new account, diálogo ou modal de nome.
+Ao sair, a aplicação limpa os dois tokens e o estado remoto mantido em memória.
 
-O fluxo deve seguir diretamente para **Taking you to the Digital World**.
+## 3. Primeiro acesso ao jogo e nome do jogador
 
-## 3. Tela de boas-vindas
+Depois da autenticação, o frontend carrega `GET /api/players/state`.
 
-A tela de boas-vindas é o ponto de entrada para jogadores sem perfil salvo.
+- Se o perfil remoto já tiver um nome válido, o fluxo de nome é ignorado.
+- Se o perfil não tiver nome, o jogo abre diretamente o modal de nome. Não reapresenta as telas Welcome e Dialog.
+- O nome é normalizado removendo espaços externos e deve conter de 1 a 24 caracteres.
+- O cliente envia o nome por `PATCH /api/players/state`.
+- O modal só fecha e o fluxo só avança depois que a API confirmar o salvamento.
+- Em caso de falha, o jogador permanece no modal e recebe uma mensagem de erro.
 
-### Conteúdo
+O perfil inicial é criado com o nome e os valores padrão de progressão. O cliente não define saldos, XP, códigos, estatísticas ou inventário.
 
-- Título: **WELCOME TO DIGIMON GO!**
-- Ação principal: **CREATE NEW ACCOUNT**
+## 4. Persistência e autoridade do backend
 
-### Comportamento
+O PostgreSQL é a fonte de verdade dos dados do jogador. A linha em `players` é associada ao usuário autenticado identificado pelo access token.
 
-- É exibida somente quando não existe uma sessão válida com perfil no backend.
-- Selecionar **CREATE NEW ACCOUNT** inicia a transição para a tela de diálogo.
-- A ação não cria imediatamente o perfil; a criação só acontece depois que o nome for informado e salvo.
+A coluna `players.state` contém:
 
-## 4. Tela de diálogo
-
-A tela de diálogo funciona como uma breve introdução antes da coleta do nome.
-
-### Referência visual
-
-A composição deve se inspirar nas telas de diálogo de missões do Professor em Pokémon GO, usando a imagem fornecida como referência de direção visual:
-
-[Referência — Pokémon GO: Genetic Mastery, Step 1](https://storage.ghost.io/c/8d/80/8d800d5e-1ad8-4bcc-9fab-90c909a44a39/content/images/2026/07/pokemon-go-genetic-mastery-step-1.webp)
-
-A referência orienta o estilo geral da apresentação e da interação. Não é uma instrução para copiar assets, personagens ou identidade visual de Pokémon GO.
-
-### Conteúdo da primeira versão
-
-- Texto único: **DIALOG IN PROGRESS**
-- Ação textual: **CONTINUE**
-
-Não haverá múltiplas falas, escolhas, ramificações ou sequência de diálogos nesta etapa.
-
-### Comportamento visual e interação
-
-- A tela deve seguir a linguagem visual das telas de diálogo/quest da referência.
-- **CONTINUE** deve parecer uma ação textual, não um botão convencional com grande fundo ou contorno.
-- A ação deve ficar na parte inferior da tela.
-- Não usar **SKIP**: a ação desta etapa é **CONTINUE**.
-- Selecionar **CONTINUE** abre o modal de nome.
-
-## 5. Modal de nome do jogador
-
-O modal coleta a única informação necessária para criar o perfil inicial.
-
-### Conteúdo e ordem
-
-1. Um texto solicitando o nome do jogador.
-2. Um campo de texto para digitação.
-3. Um botão para confirmar e salvar.
-
-O texto exato da solicitação e o rótulo final do botão ainda podem ser definidos durante a implementação visual.
-
-### Validação
-
-- O campo deve ser obrigatório.
-- Espaços no início e no fim devem ser removidos antes de salvar.
-- Um valor vazio, inclusive composto somente por espaços, não pode ser salvo.
-- Não há, nesta especificação, uma decisão final sobre limite máximo de caracteres.
-
-### Confirmação
-
-Ao confirmar um nome válido:
-
-1. Normalizar o valor removendo espaços externos.
-2. Criar o objeto de perfil.
-3. Serializar o objeto como JSON.
-4. Enviar o perfil para `PATCH /api/players/state` com o token da sessão.
-5. Após a confirmação do backend, fechar o modal e avançar para **Taking you to the Digital World**.
-
-Se o backend não confirmar a gravação, o jogo não deve avançar para a localização como se o perfil tivesse sido salvo. O modal deve continuar disponível e apresentar um erro compreensível.
-
-## 6. Persistência e sessão do jogador
-
-O estado de jogo é salvo no PostgreSQL do backend Digimongo. O frontend não grava mais perfil, coleção, Digitamas ou encontros no armazenamento local.
-
-### Chave local
-
-A única chave de jogador mantida no navegador é `digimongo_player_session_token`. Ela contém um token aleatório de 256 bits, codificado em Base64 URL-safe. O token é enviado em `POST /api/players/session` para criar ou restaurar a sessão. O banco armazena somente o hash SHA-256 do token.
-
-### Estado no PostgreSQL
-
-A coluna `players.state` contém o estado JSONB do jogador:
-
-- `profile`: nome e preferências do jogador.
+- `profile`: nome, recursos, XP, estatísticas, streaks e preferências.
 - `collection`: Digimons capturados e seus dados individuais.
-- `digitamas`: Digitamas armazenados.
 - `spawnState`: encontros individuais e encontros descartados.
 
-No primeiro acesso após a migração, o frontend envia os dados legados encontrados nas antigas chaves locais para `POST /api/players/session`. As chaves antigas só são removidas depois que o backend confirmar a sessão. Nas próximas inicializações, o backend devolve o estado já persistido.
+O estado é carregado por `GET /api/players/state`. O `PATCH /api/players/state` aceita exclusivamente preferências editáveis do perfil:
 
-As alterações são enviadas por `PATCH /api/players/state`, com o token no cabeçalho `Authorization: Bearer`. Se não houver conexão, as alterações ficam pendentes em memória e o frontend tenta sincronizar novamente; a persistência depende da conexão com o backend.
+- `profile.name`.
+- `profile.seenPages`, com os IDs `poi`, `dungeon`, `research` e `quests`.
+- `profile.digimonCollectionSort.method` e `profile.digimonCollectionSort.direction`.
 
-### Limites da sessão anônima
+Coleção, níveis, XP, Digital Energy, Codes, estatísticas, streaks, cooldowns e estado dos spawns não podem ser sobrescritos pelo PATCH. Essas alterações usam ações de domínio autenticadas:
 
-O token representa uma instalação do navegador, não uma conta recuperável. Limpar os dados do site ou perder o token impede a recuperação da sessão. Não há login ou transferência de perfil entre dispositivos nesta versão.
+- `POST /api/players/captures`: captura um spawn e calcula as recompensas no servidor.
+- `POST /api/players/access-points/interactions`: coleta um Access Point.
+- `POST /api/players/digimons/decompose`: decompõe uma instância e concede 1 Species Code.
+- `POST /api/players/digimons/power-up`: valida custos, consome recursos e aumenta o nível em 0,5.
+- `POST /api/players/digimons/nickname`: altera somente o apelido da instância.
 
-## 7. Tela de entrada no Mundo Digital
+As ações com consumo ou concessão de recursos usam `Idempotency-Key` para que uma repetição de requisição não duplique efeitos.
 
-A tela **TAKING YOU TO THE DIGITAL WORLD** é a etapa imediatamente posterior à existência de um perfil válido. Ela apresenta um checklist com o carregamento da localização do jogador e dos Access Points do mapa.
+Ao autenticar uma conta, o frontend limpa as antigas chaves locais de perfil, coleção e estado de spawn. Não há restauração ou migração automática do progresso local antigo para a nova conta.
 
-### Quando deve aparecer
+## 5. Tela de entrada no Mundo Digital
 
-- Depois que um novo perfil tiver sido gravado com sucesso; ou
-- Na inicialização de uma sessão futura, quando um perfil válido já estiver salvo.
+A tela **TAKING YOU TO THE DIGITAL WORLD** é apresentada depois que a sessão autenticada e o perfil com nome válido estiverem disponíveis. Ela acompanha a preparação da localização e dos Access Points.
 
-### Comportamento
+- Apresentar **FIND YOUR LOCATION** e **LOAD ACCESS POINTS**.
+- Marcar cada etapa como concluída somente depois que a operação correspondente terminar com sucesso.
+- Se a localização falhar, mostrar a mensagem de erro e permitir uma nova tentativa.
+- Manter a tela até que a localização, os Access Points e a inicialização do mapa estejam concluídos.
+- Não avançar para o mapa se a sessão ou o perfil remoto não puderem ser carregados.
 
-- Exibir indicadores giratórios nos itens do checklist enquanto cada etapa estiver em andamento. Os indicadores devem continuar girando independentemente da preferência de movimento reduzido do sistema.
-- Apresentar dois itens simples no checklist, sem cards ou contornos: **FIND YOUR LOCATION** e **LOAD ACCESS POINTS**.
-- Não exibir subtítulo ou descrição abaixo do título durante o carregamento. Em caso de erro, apresentar somente a mensagem de falha e a ação para tentar novamente.
-- Marcar a localização como concluída somente depois que o navegador retornar coordenadas válidas.
-- Marcar os Access Points como concluídos somente depois que a fonte GeoJSON `pokestops` terminar de carregar.
-- Manter a tela visível até que as duas etapas estejam concluídas e o mapa esteja inicializado.
-- Se a localização falhar, mostrar a mensagem de erro e permitir uma nova tentativa. O item da localização deve indicar falha e os Access Points permanecem pendentes até que exista uma posição válida.
-- Não exibir esta tela antes de existir um perfil válido.
+## 6. Estados e transições
 
-## 8. Estados e transições
+| Estado              | Condição de entrada                        | Próxima ação                                      |
+| ------------------- | ------------------------------------------ | ------------------------------------------------- |
+| `FIRST_INTERACTION` | Primeira abertura sem introdução concluída | Welcome → Dialog → Authentication                 |
+| `AUTHENTICATION`    | Usuário sem sessão válida                  | Login ou cadastro                                 |
+| `SESSION_RESTORE`   | Tokens encontrados                         | Validar access token ou renovar com refresh token |
+| `PROFILE_NAME`      | Sessão válida, perfil sem nome             | Solicitar nome e aguardar confirmação da API      |
+| `PREPARING_WORLD`   | Sessão e perfil válidos                    | Carregar localização e Access Points              |
+| `GAME`              | Mundo inicializado                         | Entrar no mapa                                    |
 
-| Estado            | Condição de entrada                      | Próxima ação                                                                         |
-| ----------------- | ---------------------------------------- | ------------------------------------------------------------------------------------ |
-| `BOOT`            | Abertura do jogo                         | Restaurar sessão usando `digimongo_player_session_token` e carregar o perfil remoto. |
-| `WELCOME`         | Sessão ausente ou perfil remoto inválido | **CREATE NEW ACCOUNT** leva a `DIALOG`.                                              |
-| `DIALOG`          | Jogador iniciou criação de perfil        | **CONTINUE** abre `NAME_MODAL`.                                                      |
-| `NAME_MODAL`      | Modal aberto                             | Nome válido confirmado leva a `PREPARING_WORLD` após confirmação da API.             |
-| `PREPARING_WORLD` | Perfil remoto válido já existe           | Carregar a localização e os Access Points do mapa.                                   |
+A falha ao salvar o nome mantém o jogador em `PROFILE_NAME`. A falha de autenticação ou restauração mantém o jogador fora do jogo.
 
-A falha ao persistir o perfil no backend mantém o jogador em `NAME_MODAL`; não deve ocorrer uma transição prematura para `PREPARING_WORLD`.
+## 7. Páginas visitadas e introduções de primeira visita
 
-## 9. Critérios de aceite
+O perfil mantém `seenPages`, uma lista de identificadores de páginas já visitadas. Ao selecionar **CONTINUE** em uma introdução, o identificador correspondente é adicionado ao perfil remoto.
 
-- [ ] Uma instalação sem token de sessão válido ou sem perfil remoto abre em **WELCOME TO DIGIMON GO!**.
-- [ ] A tela inicial apresenta **CREATE NEW ACCOUNT**.
-- [ ] Selecionar essa ação abre a tela de diálogo.
-- [ ] A tela de diálogo apresenta somente **DIALOG IN PROGRESS** e **CONTINUE**.
-- [ ] **CONTINUE** aparece na parte inferior e tem tratamento visual de ação textual.
-- [ ] Selecionar **CONTINUE** abre o modal de nome.
-- [ ] O modal apresenta texto, input e botão nessa ordem.
-- [ ] Não é possível salvar um nome vazio ou composto somente por espaços.
-- [ ] O nome é persistido no PostgreSQL pela API e fica associado à sessão anônima.
-- [ ] **TAKING YOU TO THE DIGITAL WORLD** só aparece depois de existir um perfil válido.
-- [ ] A tela apresenta um checklist para localização e Access Points.
-- [ ] A localização só é marcada como concluída depois do retorno de coordenadas válidas.
-- [ ] Os Access Points só são marcados como concluídos depois que a fonte GeoJSON for carregada.
-- [ ] A tela desaparece somente após as duas etapas e a inicialização do mapa serem concluídas.
-- [ ] Em aberturas futuras, uma sessão válida com perfil remoto pula as telas de onboarding e segue para **TAKING YOU TO THE DIGITAL WORLD**.
-- [ ] Um token ausente/inválido ou um perfil remoto ausente não é tratado como sessão válida.
+- Access Point: `poi`.
+- Dungeon: `dungeon`.
+- Research: `research`.
+- Quests: `quests`.
 
-## 10. Fora do escopo desta versão
+Cada página mantém seu próprio estado de visita. O `PATCH /api/players/state` valida esses quatro identificadores e não aceita outros valores.
 
-- Cadastro humano com e-mail, senha ou provedor externo.
-- Recuperação de sessão sem o token da instalação.
-- Transferência automática de dados entre dispositivos.
-- Múltiplos perfis no mesmo navegador.
-- Edição ou exclusão da conta/sessão pelo usuário.
-- Conteúdo narrativo definitivo para o diálogo.
+## 8. Critérios de aceite
 
-## 11. Páginas visitadas e introduções de primeira visita
+- [ ] A primeira interação aparece antes da autenticação e é exibida apenas uma vez por instalação.
+- [ ] Depois da introdução, o jogador pode cadastrar-se ou entrar com e-mail e senha.
+- [ ] A sessão é armazenada com access token e refresh token.
+- [ ] Uma sessão válida é restaurada sem reapresentar a introdução ou o login.
+- [ ] Quando o access token não é aceito, o frontend tenta renová-lo usando o refresh token.
+- [ ] Uma conta sem nome remoto abre diretamente o modal de nome após autenticar.
+- [ ] O modal só fecha depois da confirmação bem-sucedida de `PATCH /api/players/state`.
+- [ ] Falhas de persistência mantêm o modal aberto e exibem erro.
+- [ ] O backend identifica o jogador pelo usuário autenticado; o cliente não envia ID de jogador.
+- [ ] O PATCH aceita somente nome, preferências de ordenação e IDs de páginas visitadas permitidos.
+- [ ] Coleção, progressão, recursos, estatísticas e estado dos spawns são atualizados por ações de domínio.
+- [ ] Logout remove access token, refresh token e estado remoto em memória.
+- [ ] O loading do Mundo Digital só começa com sessão e perfil válidos.
 
-O perfil mantém `seenPages`, uma lista de identificadores de páginas já visitadas. Na primeira visita a uma página com introdução, o jogo exibe o modal explicativo. Ao selecionar **CONTINUE**, o identificador é adicionado à lista. Visitas posteriores não exibem novamente o modal.
+## 9. Fora do escopo
 
-- Access Point: explica provisoriamente que Access Points são locais do Mundo Digital onde o jogador pode coletar recompensas e descobrir atividades.
-- Dungeon: explica provisoriamente que dungeons são locais especiais com desafios e oportunidades de exploração; funcionalidades adicionais serão implementadas posteriormente.
-- Cada modal apresenta título, descrição e a ação **CONTINUE**. Não utiliza ícones.
-- Os identificadores atuais são `poi`, `dungeon`, `research` e `quests`.
-- Cada página mantém seu próprio estado de visita; ver uma página não marca as demais como vistas.
-- Perfis antigos são migrados: `hasSeenPoiIntroduction` e `hasSeenDungeonIntroduction` são convertidos para `poi` e `dungeon` em `seenPages`, sem perder os demais dados.
+- Migração automática dos dados de sessões anônimas antigas para contas novas.
+- Transferência de progresso entre contas.
+- Recuperação de senha e gerenciamento de e-mail.
+- Funcionalidades de gameplay de Digitamas, ainda não implementadas.

@@ -275,7 +275,7 @@ A instância preserva, no mínimo:
 - Identificador da espécie.
 - Nome apresentado no encontro.
 - Data/hora da aquisição.
-- Level e IVs individuais sorteados quando o token foi criado no mapa.
+- Level, IVs individuais e ataques sorteados e persistidos pelo servidor quando o spawn é criado.
 
 O CP exibido durante a captura e na coleção é derivado no momento da apresentação a partir dos atributos-base da espécie, do level e dos IVs. Ele não integra o objeto do encontro nem o registro persistido da coleção.
 
@@ -295,32 +295,15 @@ As quantidades e categorias devem ser lidas da configuração de recompensa da e
 
 Consulte [Progressão do jogador e dos Digimons](digimon-progression.md) para os exemplos de Dorumon e Agumon e a nomenclatura de Codes.
 
-### Persistência local da coleção
+### Persistência da coleção
 
-A coleção é salva separadamente do perfil, usando a chave `digimongo_collection` no `localStorage`. O valor é um array JSON de instâncias adquiridas.
+A coleção, o perfil e as recompensas são persistidos no backend e associados à conta autenticada. O servidor identifica o jogador pelo access token; o cliente não envia o ID do usuário nem calcula recompensas.
 
-Exemplo:
+O encontro mantém os dados de gameplay gerados no nascimento do spawn. Level, IVs e ataques apresentados no mapa são os mesmos persistidos na instância capturada. A captura envia o identificador do spawn e o booleano `noErrors`, que informa se o minigame terminou sem erros. O backend valida se o spawn foi entregue à conta, continua ativo e está a até 80 metros da última posição registrada nos 45 segundos anteriores. O valor do bônus é calculado no servidor: quando `noErrors` é verdadeiro, são concedidos 50 XP adicionais. O cliente não envia quantidades nem calcula recompensas.
 
-```json
-[
-  {
-    "id": "encounter-id-1733333333333",
-    "speciesId": "dorimon",
-    "name": "Dorimon",
-    "capturedAt": 1733333333333,
-    "level": 12.5,
-    "ivs": {
-      "attack": 8,
-      "defense": 11,
-      "stamina": 4
-    }
-  }
-]
-```
+A posição é atualizada pelo mapa a cada 15 segundos e quando o jogador retorna à aba do jogo. A coleta de Access Points exige a mesma posição recente e distância máxima de 80 metros.
 
-Se o navegador não permitir a gravação, a instância continua disponível na sessão atual, mas não sobreviverá ao recarregamento. A confirmação deve informar quando a aquisição ficou salva apenas para a sessão.
-
-A persistência é local ao navegador e não representa sincronização com servidor ou entre dispositivos.
+A tela de sucesso apenas apresenta o resultado confirmado pelo servidor. Repetir a mesma captura não pode gerar uma segunda instância nem duplicar recompensas.
 
 ## 9. Resultado de falha
 
@@ -444,12 +427,14 @@ Em etapas futuras, o jogo poderá acrescentar:
 
 Esses sistemas devem poder evoluir sem exigir a substituição da mecânica básica de encontro e captura descrita aqui.
 
-## 14. Limitações conhecidas do protótipo
+## 14. Limitações conhecidas
 
-- Os encontros do mapa ainda são gerados localmente como tokens de teste e não possuem persistência global.
-- Ao recarregar o jogo, os encontros de teste são regenerados; portanto, um encontro já capturado pode ser representado novamente em outra sessão.
-- A coleção do jogador é persistida localmente, mas não há conta remota ou sincronização entre dispositivos.
-- A interface de coleção ainda não foi implementada; a tela de sucesso identifica o Digimon capturado, sem exibir contagem ou mensagem adicional de coleção.
+- A posição vem da geolocalização do navegador/dispositivo. O backend verifica a idade e a distância informadas, mas um cliente modificado ou uma ferramenta de localização falsa pode enviar coordenadas adulteradas. A validação reduz ações acidentais ou tentativas baseadas apenas em IDs, mas não é prova criptográfica da presença física.
+- O booleano `noErrors` também é informado pelo cliente. O backend calcula e concede os 50 XP quando recebe `true`, mas não consegue auditar o minigame executado no navegador.
+- O `PATCH /api/players/state` aceita somente preferências do perfil: nome, ordenação da coleção e páginas de introdução vistas. Coleção, recursos, nível dos Digimons, Digitamas, estatísticas e estado dos spawns não são aceitos nesse endpoint.
+- Decomposição, Power Up, alteração de apelido e remoção/incubação de Digitamas usam ações autenticadas de domínio. O backend valida a propriedade da instância e persiste as alterações em transações. Cada operação com efeitos de gameplay usa chave de idempotência.
+- A criação de Digitamas não é uma mutação livre do cliente. O inventário só poderá receber novas Digitamas por uma futura recompensa/origem validada no servidor; nenhum endpoint de descoberta arbitrária foi criado.
+- A tela de coleção e seus detalhes continuam sendo responsabilidades próprias da experiência de coleção; a tela de sucesso apresenta apenas a instância e as recompensas da captura.
 
 ## 15. Fora do escopo desta versão
 
@@ -467,7 +452,7 @@ Cada espécie define seu intervalo de **Code Fragments** em `codeFragmentDrop`, 
 
 A tela agrupa os resultados em **EXP**, **CODE** e **OTHER**, mas não exibe títulos entre os grupos. As categorias são diferenciadas somente pelo espaçamento vertical. A captura não gera toasts adicionais: a própria tela de recompensa apresenta os recursos concedidos. A lista de recompensas e os botões compartilham a mesma largura; um espaço maior separa a lista das ações.
 
-## 10. Pattern drops
+## 17. Pattern drops
 
 Cada espécie possui `patternDropChance`, uma probabilidade entre `0` e `1`. O valor padrão inicial das espécies é **0.05 (5%)**, podendo ser ajustado individualmente na definição de cada Digimon.
 

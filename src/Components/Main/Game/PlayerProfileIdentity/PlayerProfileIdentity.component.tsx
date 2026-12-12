@@ -10,7 +10,7 @@ import './PlayerProfileIdentity.style.css'
 
 type PlayerProfileIdentityProps = {
   name: string
-  onRename: (name: string) => boolean
+  onRename: (name: string) => boolean | Promise<boolean>
 }
 
 export const PlayerProfileIdentity: FC<PlayerProfileIdentityProps> = ({
@@ -30,8 +30,8 @@ export const PlayerProfileIdentity: FC<PlayerProfileIdentityProps> = ({
     setRenameModalOpen(false)
   }
 
-  function saveRename() {
-    if (onRename(nameDraft)) {
+  async function saveRename() {
+    if (await onRename(nameDraft)) {
       setRenameModalOpen(false)
     }
   }

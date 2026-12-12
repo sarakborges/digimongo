@@ -289,18 +289,18 @@ O backend é a autoridade para o mundo de spawns. Os arquivos geográficos não 
 
 O frontend consulta `GET /api/spawns/nearby?latitude=...&longitude=...&radiusMeters=...`. O backend seleciona os pontos próximos no PostgreSQL, resolve ciclo, perfil, pool ponderado, modificadores e nests de forma determinística, grava as instâncias ativas e devolve somente os encontros dentro da região solicitada. O ID da instância é estável entre jogadores e durante o ciclo.
 
-O cliente continua responsável por materializar os atributos individuais de captura que pertencem ao jogador, como IVs e ataques, no momento em que o encontro é adicionado ao seu estado. Esses dados são persistidos na seção `players.state.spawnState`, junto com capturas e encontros descartados. A captura altera a disponibilidade apenas para aquele jogador, não para o mundo.
+O backend gera os atributos individuais do encontro — level, IVs, ataque rápido e ataque carregado — de forma determinística a partir do ID da instância e os persiste em `spawn_instances.encounter_data`. O mesmo encontro mantém os mesmos atributos para todos os jogadores durante o ciclo. O estado individual de cada jogador em `players.state.spawnState` guarda os encontros descartados; as capturas e recompensas são persistidas pelo backend. A captura altera a disponibilidade apenas para aquele jogador, não para o mundo.
 
 A separação é:
 
 - **Dados do mundo:** spawn points, habitats, nests, perfis, pools e modificadores são persistidos no PostgreSQL.
 - **Instâncias naturais:** resolvidas pelo backend, com espécie e janela estáveis para cada ponto/ciclo.
-- **Estado individual:** perfil, coleção, Digitamas e estado de encontros ficam no PostgreSQL, na linha de jogador identificada por token anônimo.
-- **Frontend:** guarda somente o token da instalação em `localStorage`; o estado restante é carregado e sincronizado pela API.
+- **Estado individual:** perfil, coleção e estado de encontros ficam em `players.state`, associado ao usuário autenticado.
+- **Frontend:** guarda access token e refresh token no `localStorage`; o restante do estado do jogador é carregado e sincronizado pela API.
 
-Os contratos TypeScript continuam descrevendo pontos, perfis, pools, contexto, modificadores, instâncias e janelas de ciclo. Os helpers de captura continuam criando os atributos individuais do encontro, mas a seleção geográfica e de espécie deixou de ser executada pelo cliente.
+Os contratos TypeScript descrevem pontos, perfis, pools, contexto, modificadores, instâncias e janelas de ciclo. A seleção geográfica, a espécie e os atributos individuais do encontro são resolvidos e persistidos pelo backend; o frontend apenas apresenta os dados recebidos.
 
-A sessão é anônima e vinculada ao token da instalação. Não há recuperação automática de conta nem sincronização entre dispositivos.
+A sessão é vinculada à conta autenticada. Ao entrar com a mesma conta em outro dispositivo, o estado do jogador é carregado do backend.
 
 ## 11. Estado atual do sistema
 
@@ -312,8 +312,8 @@ A sessão é anônima e vinculada ao token da instalação. Não há recuperaç�
 - API de spawns resolve ciclos, pesos, modificadores e migração de nests de forma determinística.
 - Instâncias naturais são persistidas em `spawn_instances` e reutilizadas entre jogadores durante o ciclo.
 - O frontend consulta somente a região próxima e mantém o limite de interação de 80 m.
-- Perfil, coleção, Digitamas e estado individual dos encontros são persistidos em `players.state`.
-- O navegador mantém apenas o token anônimo da instalação em `localStorage`.
+- Perfil, coleção e estado individual dos encontros são persistidos em `players.state`, associados à conta autenticada.
+- O navegador mantém access token e refresh token em `localStorage`; os dados de gameplay permanecem no backend.
 
 ### Limites ainda existentes
 
@@ -322,7 +322,7 @@ A sessão é anônima e vinculada ao token da instalação. Não há recuperaç�
 - Access Points continuam independentes e não são copiados para a base de spawns.
 - O catálogo atual contém 21 Digimon In-Training; os pesos dos pools são mantidos na configuração do backend.
 - Clima, período do dia, temporadas e eventos ainda não são calculados automaticamente.
-- A sessão anônima é vinculada ao token da instalação; não há recuperação de conta nem transferência entre dispositivos.
+- O access token possui expiração e é renovado pelo frontend usando o refresh token.
 
 O sistema permanece sem encontros artificiais ao redor do jogador quando não existem pontos cadastrados na região consultada.
 
@@ -340,7 +340,7 @@ A migração para o backend está sendo dividida em etapas:
 8. Melhorar a consulta regional com indexação espacial quando o volume e as métricas justificarem.
 9. Validar densidade, performance, estabilidade determinística das instâncias e experiência de exploração.
 
-A migração ainda depende do deploy do backend, da aplicação das migrations e da importação inicial do dataset antes que o frontend conectado à API seja usado em produção.
+A entrada em produção ainda depende do merge/deploy dos PRs, da aplicação das migrations pendentes e da importação inicial do dataset.
 
 ## 13. Referências
 

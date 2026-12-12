@@ -1,31 +1,24 @@
 import { useCallback, useMemo, useState } from 'react'
 
 import type { CapturedDigimon } from '../../../Types'
-import { getDigimonTrainingCost } from '../../Digimon'
-
-import { DIGIMON_TRAINING_LEVEL_STEP } from '../../../Constants/Progression.constants'
 
 type UseGameCollectionProps = {
   collection: CapturedDigimon[]
-  updateDigimonLevel: (digimonId: string, level: number) => boolean
-  updateDigimonNickname: (digimonId: string, nickname: string) => boolean
-  removeDigimon: (digimonId: string) => boolean
-  addSpeciesCode: (speciesId: string) => boolean
-  spendTrainingResources: (
-    speciesId: string,
-    cost: { digitalEnergy: number; speciesCode: number }
-  ) => boolean
+  powerUpDigimon: (digimonId: string) => Promise<boolean>
+  updateDigimonNickname: (
+    digimonId: string,
+    nickname: string
+  ) => Promise<boolean>
+  decomposeDigimon: (digimonId: string) => Promise<boolean>
   openDetails: (destination: 'map' | 'collection') => void
   onAfterDecompose: () => void
 }
 
 export function useGameCollection({
   collection,
-  updateDigimonLevel,
+  powerUpDigimon,
   updateDigimonNickname,
-  removeDigimon,
-  addSpeciesCode,
-  spendTrainingResources,
+  decomposeDigimon,
   openDetails,
   onAfterDecompose
 }: UseGameCollectionProps) {
@@ -76,62 +69,35 @@ export function useGameCollection({
   )
 
   const handleRename = useCallback(
-    (digimonId: string, nickname: string) => {
-      updateDigimonNickname(digimonId, nickname)
-    },
+    (digimonId: string, nickname: string) =>
+      updateDigimonNickname(digimonId, nickname),
     [updateDigimonNickname]
   )
 
-  const handleTrain = useCallback(() => {
-    if (!selectedDigimon) {
-      return
-    }
-
-    const currentLevel = selectedDigimon.level ?? 1
-    const trainingCost = getDigimonTrainingCost(currentLevel)
-
-    if (!trainingCost) {
-      return
-    }
-
-    const nextLevel = currentLevel + DIGIMON_TRAINING_LEVEL_STEP
-
-    if (!updateDigimonLevel(selectedDigimon.id, nextLevel)) {
-      return
-    }
-
-    if (!spendTrainingResources(selectedDigimon.speciesId, trainingCost)) {
-      updateDigimonLevel(selectedDigimon.id, currentLevel)
-    }
-  }, [selectedDigimon, spendTrainingResources, updateDigimonLevel])
+  const handleTrain = useCallback(async () => {
+    if (!selectedDigimon) return
+    await powerUpDigimon(selectedDigimon.id)
+  }, [powerUpDigimon, selectedDigimon])
 
   const handleNavigate = useCallback(
     (direction: -1 | 1) => {
-      if (selectedIndex < 0) {
-        return
-      }
+      if (selectedIndex < 0) return
 
       const nextId = visibleDigimonIds[selectedIndex + direction]
-
-      if (nextId) {
-        setSelectedDigimonId(nextId)
-      }
+      if (nextId) setSelectedDigimonId(nextId)
     },
     [selectedIndex, visibleDigimonIds]
   )
 
-  const handleDecompose = useCallback(() => {
-    if (!selectedDigimon) {
-      return
-    }
+  const handleDecompose = useCallback(async () => {
+    if (!selectedDigimon) return
 
-    if (removeDigimon(selectedDigimon.id)) {
-      addSpeciesCode(selectedDigimon.speciesId)
-    }
+    const succeeded = await decomposeDigimon(selectedDigimon.id)
+    if (!succeeded) return
 
     setSelectedDigimonId(null)
     onAfterDecompose()
-  }, [addSpeciesCode, onAfterDecompose, removeDigimon, selectedDigimon])
+  }, [decomposeDigimon, onAfterDecompose, selectedDigimon])
 
   return {
     selectedDigimon,
