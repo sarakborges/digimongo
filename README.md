@@ -41,7 +41,6 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 ## Dados locais
 
 - `npm run generate:dungeons` gera `public/data/dungeons.geojson` a partir dos POIs e precisa ser executado após uma nova importação.
-- 
 
 ## Access Points e cache local
 
