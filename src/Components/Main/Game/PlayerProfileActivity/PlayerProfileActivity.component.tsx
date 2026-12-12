@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 
-import type { PlayerProfileStatistics } from '../../../../Types'
+import type { PlayerDailyStreaks, PlayerProfileStatistics } from '../../../../Types'
 import { PlayerProfileMetricsList } from '../PlayerProfileMetricsList'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
@@ -14,6 +14,7 @@ type PlayerProfileActivityProps = {
   codeFragments: number
   discoveredPatternsCount: number
   statistics: PlayerProfileStatistics
+  dailyStreaks: PlayerDailyStreaks
 }
 
 export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
@@ -21,7 +22,8 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
   digitalEnergy,
   codeFragments,
   discoveredPatternsCount,
-  statistics
+  statistics,
+  dailyStreaks
 }) => {
   const progress = getPlayerExperienceProgress(experience)
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
@@ -49,9 +51,27 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
             : `${numberFormatter.format(progress.currentLevelXp)} / ${numberFormatter.format(progress.nextLevelXp)} XP`}
         </span>
       </div>
+      <dl className="player-profile-activity-resources">
+        <div>
+          <dt>{getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL')}</dt>
+          <dd>{numberFormatter.format(digitalEnergy)}</dd>
+        </div>
+        <div>
+          <dt>{getTexts('GAME_PLAYER_PROFILE_CODE_FRAGMENTS_LABEL')}</dt>
+          <dd>{numberFormatter.format(codeFragments)}</dd>
+        </div>
+      </dl>
+      <dl className="player-profile-activity-streaks">
+        <div>
+          <dt>{getTexts('GAME_PLAYER_PROFILE_CAPTURE_STREAK')}</dt>
+          <dd>{getTexts('GAME_PLAYER_PROFILE_STREAK_DAYS', { '{{COUNT}}': numberFormatter.format(dailyStreaks.captures.days) })}</dd>
+        </div>
+        <div>
+          <dt>{getTexts('GAME_PLAYER_PROFILE_ACCESS_POINT_STREAK')}</dt>
+          <dd>{getTexts('GAME_PLAYER_PROFILE_STREAK_DAYS', { '{{COUNT}}': numberFormatter.format(dailyStreaks.accessPoints.days) })}</dd>
+        </div>
+      </dl>
       <PlayerProfileMetricsList
-        digitalEnergy={digitalEnergy}
-        codeFragments={codeFragments}
         discoveredPatternsCount={discoveredPatternsCount}
         experience={experience}
         statistics={statistics}
