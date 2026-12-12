@@ -1,7 +1,10 @@
 import { type FC, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import type { PlayerDailyStreaks, PlayerProfileStatistics } from '../../../../Types'
+import type {
+  PlayerDailyStreaks,
+  PlayerProfileStatistics
+} from '../../../../Types'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
