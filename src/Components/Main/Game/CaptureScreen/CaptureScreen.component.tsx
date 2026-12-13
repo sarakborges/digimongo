@@ -20,7 +20,7 @@ type CaptureScreenProps = {
   encounter: DigimonEncounter
   species: DigimonSpecies
   onSuccess: (encounter: DigimonEncounter, noErrors: boolean) => void
-  onFlee: (encounterId: string) => void
+  onFlee: (encounterId: string) => Promise<boolean>
   onExit: () => void
 }
 
@@ -80,6 +80,9 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           resultRef={failure.resultRef}
           messageRef={failure.messageRef}
           actionRef={failure.actionRef}
+          isSavingDismissal={failure.isSavingDismissal}
+          dismissSaveError={failure.dismissSaveError}
+          onRetryDismissal={failure.retryFlee}
           onExit={onExit}
         />
       )}
