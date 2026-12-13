@@ -63,6 +63,10 @@ export const GAME_CAPTURE_FAILURE_DESCRIPTION =
 export const GAME_CAPTURE_SUCCESS_TITLE = 'DATA CAUGHT!'
 export const GAME_CAPTURE_SAVING = 'SAVING CAPTURE...'
 export const GAME_CAPTURE_SAVE_ERROR = 'Could not save the capture. Try again.'
+export const GAME_CAPTURE_DISMISS_SAVING = 'SAVING ESCAPE...'
+export const GAME_CAPTURE_DISMISS_SAVE_ERROR =
+  'Could not save the Digimon escape. Try again.'
+export const GAME_CAPTURE_DISMISS_RETRY = 'Retry saving Digimon escape'
 export const GAME_CAPTURE_RETRY = 'Retry saving capture'
 export const GAME_CAPTURE_REWARD_EXPERIENCE = '+{{COUNT}} XP'
 export const GAME_CAPTURE_NO_ERRORS_BONUS = 'NO ERRORS +{{COUNT}} XP'
