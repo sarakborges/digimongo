@@ -658,7 +658,6 @@ A validação de build/formatting não substitui teste real de fluxo. A interaç
 
 Nenhum merge, rebase, force-push ou deploy foi realizado.
 
-
 ## 14. Revisão funcional complementar do backend PR #11
 
 **Backend HEAD revisado:** `61a2833bf2a07e54737847a642997e5b15d84bba`  
