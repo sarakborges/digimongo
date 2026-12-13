@@ -31,10 +31,12 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
   const [playerState, setPlayerState] =
     useState<SpawnPlayerState>(readSpawnPlayerState)
   const [currentTime, setCurrentTime] = useState(() => Date.now())
+  const playerStateRef = useRef(playerState)
   const currentPositionRef = useRef(position)
   const lastRequestRef = useRef<LastSpawnRequest | null>(null)
   const requestControllerRef = useRef<AbortController | null>(null)
 
+  playerStateRef.current = playerState
   currentPositionRef.current = position
 
   useEffect(
@@ -145,11 +147,15 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
     [allActiveTokens, position]
   )
 
-  const removeEncounter = useCallback(
-    async (encounterId: string) => {
-      const savedEncounter = playerState.encounters[encounterId]
+  const removeEncounter = useCallback(async (encounterId: string) => {
+    const savedEncounter = playerStateRef.current.encounters[encounterId]
 
-      if (!savedEncounter) return
+    if (!savedEncounter) return true
+
+    try {
+      await performPlayerCloudAction('/api/spawns/dismiss', {
+        spawnId: encounterId
+      })
 
       setPlayerState((currentState) => {
         const encounters = { ...currentState.encounters }
@@ -165,16 +171,12 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
         }
       })
 
-      try {
-        await performPlayerCloudAction('/api/spawns/dismiss', {
-          spawnId: encounterId
-        })
-      } catch (error) {
-        console.error('Could not persist the dismissed spawn.', error)
-      }
-    },
-    [playerState]
-  )
+      return true
+    } catch (error) {
+      console.error('Could not persist the dismissed spawn.', error)
+      return false
+    }
+  }, [])
 
   return { nearbyTokens, removeEncounter }
 }
