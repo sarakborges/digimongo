@@ -660,7 +660,7 @@ Nenhum merge, rebase, force-push ou deploy foi realizado.
 
 ## 14. Revisão funcional complementar do backend PR #11
 
-**Backend HEAD revisado:** `49a37a4f04eb69e31b5dccfc4856d5ca41807a39`  
+**Backend HEAD revisado:** `87c08271a7ab4475be243d614660f41d2df3b52f`  
 **Data:** 2026-12-13  
 **PR backend:** #11, aberto e mergeável.
 
