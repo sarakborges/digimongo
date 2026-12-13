@@ -47,9 +47,11 @@ export function CaptureScreenFailureResult({
           retryLabel={getTexts('GAME_CAPTURE_DISMISS_RETRY')}
           onRetry={onRetryDismissal}
         />
-        <Button type="button" onClick={onExit}>
-          {getTexts('UI_RETURN_TO_MAP')}
-        </Button>
+        {!isSavingDismissal && (
+          <Button type="button" onClick={onExit}>
+            {getTexts('UI_RETURN_TO_MAP')}
+          </Button>
+        )}
       </div>
     </div>
   )
