@@ -691,7 +691,7 @@ O pipeline não executa testes automatizados nem aplica migrations a um banco de
 
 ### Pendências não visuais
 
-1. **Falha ao persistir fuga:** `useSpawnTokens.removeEncounter` remove o encontro localmente antes de confirmar `POST /api/spawns/dismiss`; quando a chamada falha, só registra o erro no console. Não há retry visível, e o encontro pode reaparecer após recarregar a sessão. A correção precisa integrar o resultado/retry ao fluxo de fuga.
+1. **Falha ao persistir fuga — resolvida:** `useSpawnTokens.removeEncounter` agora aguarda a confirmação de `POST /api/spawns/dismiss` antes de remover o encontro local. A ação retorna `Promise<boolean>` até `useCaptureFailureFlow`; em falha, `AsyncOperationFeedback` exibe erro e retry, reutilizando a mesma operação. Commit frontend `beab6297` a `b4ba73f6`. O retry pode ser repetido com segurança porque o descarte do spawn é idempotente.
 2. **Testes de integração:** captura, cooldown, idempotência, Power Up, decomposição, nickname, proximidade e concorrência ainda precisam ser exercitados contra um banco de teste. As migrations 008–011 também não foram executadas nesta revisão.
 3. **Concentração de responsabilidades:** `GameplayActionsService` reúne captura, Access Point, decomposição, Power Up, nickname e infraestrutura comum de lock/idempotência em uma classe extensa. É um candidato a separação por domínio; não foi refatorado nesta rodada porque o repositório não possui testes de integração para proteger uma mudança estrutural desse tamanho.
 
