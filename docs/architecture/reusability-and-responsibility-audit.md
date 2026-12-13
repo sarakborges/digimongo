@@ -681,18 +681,18 @@ Nenhum merge, rebase, force-push ou deploy foi realizado.
 
 ### Validação automatizada
 
-No backend HEAD `61a2833bf2a07e54737847a642997e5b15d84bba`, GitHub Actions CI #174 concluiu com sucesso:
+No backend HEAD `87c08271a7ab4475be243d614660f41d2df3b52f`, GitHub Actions CI #185 concluiu com sucesso:
 
 - `npm run format:check`.
 - Verificações `node --check` dos seis scripts de importação/geração.
 - `npm run build` (NestJS).
 
-O pipeline não executa testes automatizados nem aplica migrations a um banco de validação. Não foi executada validação transacional contra banco real.
+O CI anterior #174 também havia passado no código pré-refatoração. O pipeline não executa testes automatizados nem aplica migrations a um banco de validação. Não foi executada validação transacional contra banco real.
 
 ### Pendências não visuais
 
 1. **Falha ao persistir fuga — resolvida:** `useSpawnTokens.removeEncounter` agora aguarda a confirmação de `POST /api/spawns/dismiss` antes de remover o encontro local. A ação retorna `Promise<boolean>` até `useCaptureFailureFlow`; em falha, `AsyncOperationFeedback` exibe erro e retry, reutilizando a mesma operação. Commit frontend `beab6297` a `b4ba73f6`. O retry pode ser repetido com segurança porque o descarte do spawn é idempotente.
 2. **Testes de integração:** captura, cooldown, idempotência, Power Up, decomposição, nickname, proximidade e concorrência ainda precisam ser exercitados contra um banco de teste. As migrations 008–011 também não foram executadas nesta revisão.
-3. **Concentração de responsabilidades — resolvida estruturalmente:** `GameplayActionsService` foi reduzido a uma fachada de delegação. As ações foram separadas em `PlayerCaptureActionsService`, `PlayerAccessPointActionsService` e `PlayerDigimonActionsService`. O acesso transacional comum (lock do jogador e recibos de idempotência) ficou em `PlayerGameplayRepository`; normalização do estado e validação da chave ficaram em `player-gameplay.helper.ts`. Os endpoints, os nomes dos métodos usados pelo controller, as transações e as regras de negócio foram preservados. Commits backend: `150d665`, `0552954`, `d36118a`, `1c2f631`, `c766c58`, `33f5550`, `35a9e8a` e `49a37a4`.
+3. **Concentração de responsabilidades — resolvida estruturalmente:** `GameplayActionsService` foi reduzido a uma fachada de delegação. As ações foram separadas em `PlayerCaptureActionsService`, `PlayerAccessPointActionsService` e `PlayerDigimonActionsService`. O acesso transacional comum (lock do jogador e recibos de idempotência) ficou em `PlayerGameplayRepository`; normalização do estado e validação da chave ficaram em `player-gameplay.helper.ts`. Os endpoints, os nomes dos métodos usados pelo controller, as transações e as regras de negócio foram preservados. Commits backend: `150d665`, `0552954`, `d36118a`, `1c2f631`, `c766c58`, `33f5550`, `35a9e8a`, `49a37a4`, `240e287` e `87c0827`.
 
 PR #48 e PR #11 permanecem abertos. Nenhum merge, rebase, force-push ou deploy foi realizado.
