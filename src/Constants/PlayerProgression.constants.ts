@@ -1,6 +1,5 @@
 export const PLAYER_MAX_LEVEL = 80
 export const PLAYER_XP_PER_CAPTURE = 100
-export const PLAYER_XP_NO_ERRORS_BONUS = 50
 export const PLAYER_XP_PER_POINT_OF_INTEREST = 50
 
 export const PLAYER_LEVEL_TOTAL_XP = [

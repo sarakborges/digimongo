@@ -1,5 +1,7 @@
 import { useCallback, useState } from 'react'
 
+import { useScreenTransition } from './useScreenTransition.hook'
+
 type GameScreen =
   | 'map'
   | 'menu'
@@ -14,22 +16,22 @@ type DetailsReturnDestination = 'map' | 'collection'
 
 export function useGameNavigation() {
   const [activeGameScreen, setActiveGameScreen] = useState<GameScreen>('map')
-  const [screenTransitionKey, setScreenTransitionKey] = useState(0)
   const [detailsReturnDestination, setDetailsReturnDestination] =
     useState<DetailsReturnDestination>('collection')
-
-  const triggerTransition = useCallback(() => {
-    setScreenTransitionKey((value) => value + 1)
-  }, [])
+  const {
+    transitionKey: screenTransitionKey,
+    triggerTransition,
+    completeTransition
+  } = useScreenTransition()
 
   const transitionTo = useCallback(
     (screen: GameScreen) => {
       if (screen === 'menu' && screenTransitionKey > 0) return
 
       setActiveGameScreen(screen)
-      setScreenTransitionKey((value) => value + 1)
+      triggerTransition()
     },
-    [screenTransitionKey]
+    [screenTransitionKey, triggerTransition]
   )
 
   const openDetails = useCallback(
@@ -44,10 +46,6 @@ export function useGameNavigation() {
     () => transitionTo(detailsReturnDestination),
     [detailsReturnDestination, transitionTo]
   )
-
-  const completeTransition = useCallback((key: number) => {
-    setScreenTransitionKey((value) => (value === key ? 0 : value))
-  }, [])
 
   const handleOpenMenu = useCallback(() => transitionTo('menu'), [transitionTo])
   const handleReturnToMap = useCallback(

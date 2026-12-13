@@ -1,11 +1,13 @@
-import { type AnimationEvent, useState } from 'react'
+import { useState } from 'react'
+
+import { useScreenTransition } from '../Navigation'
 
 import { getTexts } from '../../../Helpers/Language'
 
 type OnboardingStage = 'welcome' | 'dialog'
 
 type UseOnboardingFlowProps = {
-  onProfileCreated: (name: string) => void
+  onProfileCreated: (name: string) => void | Promise<void>
   startAtName?: boolean
 }
 
@@ -18,45 +20,42 @@ export function useOnboardingFlow({
   )
   const [nameModalVisible, setNameModalVisible] = useState(startAtName)
   const [profileError, setProfileError] = useState('')
-  const [screenTransitionKey, setScreenTransitionKey] = useState(0)
   const [pendingProfileName, setPendingProfileName] = useState<string | null>(
     null
   )
+  const {
+    transitionKey: screenTransitionKey,
+    triggerTransition,
+    completeTransition
+  } = useScreenTransition()
 
   function handleCreateAccount() {
     setStage('dialog')
-    setScreenTransitionKey((current) => current + 1)
+    triggerTransition()
   }
 
   function handleContinueIntroduction() {
     setNameModalVisible(true)
-    setScreenTransitionKey((current) => current + 1)
+    triggerTransition()
   }
 
   function handleProfileSubmit(name: string) {
     setProfileError('')
     setPendingProfileName(name)
-    setScreenTransitionKey((current) => current + 1)
+    triggerTransition()
   }
 
-  function handleScreenTransitionEnd(
-    event: AnimationEvent<HTMLDivElement>,
-    transitionKey: number
-  ) {
-    if (
-      event.target !== event.currentTarget ||
-      transitionKey !== screenTransitionKey ||
-      screenTransitionKey === 0
-    ) {
+  async function handleScreenTransitionEnd(transitionKey: number) {
+    if (transitionKey !== screenTransitionKey || screenTransitionKey === 0) {
       return
     }
 
-    setScreenTransitionKey(0)
+    completeTransition(transitionKey)
 
     if (pendingProfileName === null) return
 
     try {
-      onProfileCreated(pendingProfileName)
+      await onProfileCreated(pendingProfileName)
       setProfileError('')
       setNameModalVisible(false)
     } catch {

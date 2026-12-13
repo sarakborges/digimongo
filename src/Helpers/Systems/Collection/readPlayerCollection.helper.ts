@@ -3,28 +3,17 @@ import { getDigimonAttacks, normalizeDigimonAttackId } from '../../Digimon'
 import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 import { isCapturedDigimon } from './isCapturedDigimon.helper'
 
-import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 
 export function readPlayerCollection(): CapturedDigimon[] {
   const cloudState = getPlayerCloudState()
 
-  if (!cloudState && typeof window === 'undefined') {
+  if (!cloudState) {
     return []
   }
 
   try {
-    const storedCollection = cloudState
-      ? null
-      : window.localStorage.getItem(PLAYER_COLLECTION_STORAGE_KEY)
-
-    if (!cloudState && !storedCollection) {
-      return []
-    }
-
-    const parsedCollection: unknown = cloudState
-      ? cloudState.collection
-      : JSON.parse(storedCollection as string)
+    const parsedCollection: unknown = cloudState.collection
 
     if (!Array.isArray(parsedCollection)) {
       return []

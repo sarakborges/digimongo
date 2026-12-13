@@ -1,9 +1,25 @@
 import type {
-  CapturedDigimon,
   PlayerDigitama,
   PlayerProfile,
   SpawnPlayerState
 } from '../../../Types'
+import { getTexts } from '../../Language'
+import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
+import {
+  type StoredCapturedDigimon,
+  isCapturedDigimon
+} from '../Collection/isCapturedDigimon.helper'
+import {
+  type StoredPlayerProfile,
+  isPlayerProfile
+} from '../Profile/isPlayerProfile.helper'
+import {
+  type PlayerCloudActionResponse,
+  isPlayerCloudActionResponse
+} from './isPlayerCloudActionResponse.helper'
+import { isPlayerDigitama } from './isPlayerDigitama.helper'
+import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
+import { requestPlayerCloud } from './requestPlayerCloud.helper'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
@@ -15,13 +31,15 @@ export const PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY =
   'digimongo_player_refresh_token'
 
 export type PlayerCloudState = {
-  profile: PlayerProfile | null
-  collection: unknown[]
+  profile: StoredPlayerProfile | null
+  collection: StoredCapturedDigimon[]
   digitamas: PlayerDigitama[]
   spawnState: SpawnPlayerState
 }
 
-type PlayerCloudSection = keyof PlayerCloudState
+type EditablePlayerProfile = Partial<
+  Pick<PlayerProfile, 'name' | 'seenPages' | 'digimonCollectionSort'>
+>
 
 const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
   profile: null,
@@ -33,12 +51,29 @@ const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
 let playerCloudState = EMPTY_PLAYER_CLOUD_STATE
 let isPlayerCloudReady = false
 let initializationPromise: Promise<void> | null = null
-let pendingPatch: Partial<PlayerCloudState> = {}
-let savePromise: Promise<void> | null = null
-let retryTimeout: number | null = null
-let batchDepth = 0
+let playerCloudSessionVersion = 0
 
 const listeners = new Set<() => void>()
+
+const playerCloudPersistence = createPlayerCloudPersistence({
+  isReady: () => isPlayerCloudReady,
+  persistPatch: async (patch) => {
+    const baseUrl = getPlayerCloudApiBaseUrl()
+    const token = getPlayerCloudAccessToken()
+
+    if (!baseUrl || !token) {
+      throw new Error('Não foi possível conectar ao servidor do jogador.')
+    }
+
+    await requestPlayerCloud({
+      baseUrl,
+      token,
+      path: '/api/players/state',
+      method: 'PATCH',
+      body: patch
+    })
+  }
+})
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -49,23 +84,25 @@ function normalizePlayerCloudState(value: unknown): PlayerCloudState {
   const storedState = isRecord(response.state) ? response.state : response
 
   return {
-    profile: isRecord(storedState.profile)
-      ? (storedState.profile as unknown as PlayerProfile)
-      : null,
+    profile: isPlayerProfile(storedState.profile) ? storedState.profile : null,
     collection: Array.isArray(storedState.collection)
-      ? (storedState.collection as CapturedDigimon[])
+      ? storedState.collection.filter(isCapturedDigimon)
       : [],
     digitamas: Array.isArray(storedState.digitamas)
-      ? (storedState.digitamas as PlayerDigitama[])
+      ? storedState.digitamas.filter(isPlayerDigitama)
       : [],
-    spawnState: isRecord(storedState.spawnState)
-      ? (storedState.spawnState as unknown as SpawnPlayerState)
-      : { encounters: {}, dismissed: {} }
+    spawnState: normalizeSpawnPlayerState(storedState.spawnState)
   }
 }
 
 export function getPlayerCloudApiBaseUrl(): string {
   return (import.meta.env.VITE_ACCESS_POINTS_API_URL ?? '').replace(/\/+$/, '')
+}
+
+export function getPlayerCloudAccessToken(): string | null {
+  if (typeof window === 'undefined') return null
+
+  return window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
 }
 
 export function getPlayerCloudState(): PlayerCloudState | null {
@@ -85,17 +122,15 @@ function notifyPlayerCloudListeners() {
 }
 
 export function resetPlayerCloudSession() {
-  if (retryTimeout !== null) {
-    window.clearTimeout(retryTimeout)
-    retryTimeout = null
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('online', handlePlayerCloudOnline)
   }
 
+  playerCloudSessionVersion += 1
+  playerCloudPersistence.reset()
   playerCloudState = EMPTY_PLAYER_CLOUD_STATE
   isPlayerCloudReady = false
   initializationPromise = null
-  pendingPatch = {}
-  savePromise = null
-  batchDepth = 0
   notifyPlayerCloudListeners()
 }
 
@@ -106,137 +141,48 @@ export function clearLegacyPlayerStorage() {
   window.localStorage.removeItem(SPAWN_PLAYER_STATE_STORAGE_KEY)
 }
 
-function scheduleRetry() {
-  if (retryTimeout !== null) return
-
-  retryTimeout = window.setTimeout(() => {
-    retryTimeout = null
-    void flushPlayerCloudState().catch((error) => {
-      console.error('Could not retry player state synchronization.', error)
-    })
-  }, 30000)
-}
-
-async function flushPlayerCloudState(): Promise<void> {
-  if (!isPlayerCloudReady || Object.keys(pendingPatch).length === 0) return
-
-  if (savePromise) {
-    await savePromise
-    if (Object.keys(pendingPatch).length > 0 && retryTimeout === null) {
-      await flushPlayerCloudState()
-    }
-    return
-  }
-
-  if (retryTimeout !== null) {
-    window.clearTimeout(retryTimeout)
-    retryTimeout = null
-  }
-
-  const baseUrl = getPlayerCloudApiBaseUrl()
-  const token = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
-
-  if (!baseUrl || !token) {
-    scheduleRetry()
-    throw new Error('Não foi possível conectar ao servidor do jogador.')
-  }
-
-  savePromise = (async () => {
-    while (Object.keys(pendingPatch).length > 0) {
-      const patch = pendingPatch
-      pendingPatch = {}
-
-      try {
-        const response = await fetch(baseUrl + '/api/players/state', {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: 'Bearer ' + token
-          },
-          body: JSON.stringify(patch)
-        })
-
-        if (!response.ok) {
-          const responseBody = await response.text()
-          let detail = responseBody
-
-          try {
-            const parsedBody = JSON.parse(responseBody)
-            detail = Array.isArray(parsedBody.message)
-              ? parsedBody.message.join('; ')
-              : parsedBody.message || parsedBody.error || responseBody
-          } catch {
-            // Keep the original response text when the server did not return JSON.
-          }
-
-          throw new Error(
-            'Player state update failed (HTTP ' +
-              response.status +
-              ')' +
-              (detail ? ': ' + detail : '.')
-          )
-        }
-      } catch (error) {
-        pendingPatch = { ...patch, ...pendingPatch }
-        scheduleRetry()
-        throw error
-      }
-    }
-  })()
-
-  try {
-    await savePromise
-  } finally {
-    savePromise = null
-  }
+function handlePlayerCloudOnline() {
+  void playerCloudPersistence.flush().catch((error) => {
+    console.error('Could not synchronize player state after reconnect.', error)
+  })
 }
 
 export async function flushPlayerCloudChanges(): Promise<void> {
-  await flushPlayerCloudState()
+  await playerCloudPersistence.flush()
 }
 
 export async function runPlayerCloudBatch<Result>(
   operation: () => Result | Promise<Result>
 ): Promise<Result> {
-  batchDepth += 1
-
-  try {
-    return await operation()
-  } finally {
-    batchDepth -= 1
-    if (batchDepth === 0) {
-      await flushPlayerCloudState()
-    }
-  }
+  return playerCloudPersistence.runBatch(operation)
 }
 
 export async function initializePlayerCloudSession(): Promise<void> {
   if (isPlayerCloudReady) return
   if (initializationPromise) return initializationPromise
 
-  initializationPromise = (async () => {
+  const sessionVersion = playerCloudSessionVersion
+  const initialization = (async () => {
     if (typeof window === 'undefined') {
       throw new Error('A browser is required to initialize the player session.')
     }
 
     const baseUrl = getPlayerCloudApiBaseUrl()
-    const token = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
+    const token = getPlayerCloudAccessToken()
 
     if (!baseUrl || !token) {
       throw new Error('A sessão autenticada do jogador não foi encontrada.')
     }
 
-    const response = await fetch(baseUrl + '/api/players/state', {
-      headers: { Authorization: 'Bearer ' + token }
+    const state = await requestPlayerCloud({
+      baseUrl,
+      token,
+      path: '/api/players/state'
     })
 
-    if (!response.ok) {
-      throw new Error(
-        'Player state loading failed (HTTP ' + response.status + ').'
-      )
-    }
+    if (sessionVersion !== playerCloudSessionVersion) return
 
-    playerCloudState = normalizePlayerCloudState(await response.json())
+    playerCloudState = normalizePlayerCloudState(state)
     isPlayerCloudReady = true
 
     try {
@@ -246,35 +192,99 @@ export async function initializePlayerCloudSession(): Promise<void> {
     }
 
     notifyPlayerCloudListeners()
-    window.addEventListener('online', () => {
-      void flushPlayerCloudState().catch((error) => {
-        console.error(
-          'Could not synchronize player state after reconnect.',
-          error
-        )
-      })
-    })
-  })().finally(() => {
-    initializationPromise = null
-  })
+    window.addEventListener('online', handlePlayerCloudOnline)
+  })()
 
-  return initializationPromise
+  initializationPromise = initialization
+
+  try {
+    await initialization
+  } finally {
+    if (initializationPromise === initialization) {
+      initializationPromise = null
+    }
+  }
 }
 
-export async function updatePlayerCloudSection<
-  Section extends PlayerCloudSection
->(section: Section, value: PlayerCloudState[Section]) {
+export async function performPlayerCloudAction(
+  path: string,
+  body: Record<string, string | number | boolean>,
+  idempotencyKey?: string
+): Promise<PlayerCloudActionResponse> {
   if (!isPlayerCloudReady) {
     throw new Error('The cloud player session is not ready.')
   }
 
-  if (playerCloudState[section] !== value) {
-    playerCloudState = { ...playerCloudState, [section]: value }
-    pendingPatch = { ...pendingPatch, [section]: value }
-    notifyPlayerCloudListeners()
+  const sessionVersion = playerCloudSessionVersion
+
+  await playerCloudPersistence.waitForCurrentSave()
+
+  if (sessionVersion !== playerCloudSessionVersion || !isPlayerCloudReady) {
+    throw new Error('The player session changed while the action was running.')
   }
 
-  if (batchDepth === 0) {
-    await flushPlayerCloudState()
+  if (playerCloudPersistence.hasPendingChanges()) {
+    throw new Error(getTexts('GAME_PLAYER_SYNC_PENDING_ERROR'))
+  }
+
+  const baseUrl = getPlayerCloudApiBaseUrl()
+  const token = getPlayerCloudAccessToken()
+
+  if (!baseUrl || !token) {
+    throw new Error('Não foi possível conectar ao servidor do jogador.')
+  }
+
+  const result = await requestPlayerCloud({
+    baseUrl,
+    token,
+    path,
+    method: 'POST',
+    body,
+    idempotencyKey
+  })
+
+  if (sessionVersion !== playerCloudSessionVersion || !isPlayerCloudReady) {
+    throw new Error('The player session changed while the action was running.')
+  }
+
+  if (!isPlayerCloudActionResponse(result)) {
+    throw new Error('O servidor retornou um estado de jogador inválido.')
+  }
+
+  playerCloudState = normalizePlayerCloudState(result.state)
+  notifyPlayerCloudListeners()
+
+  return result
+}
+
+export async function updatePlayerCloudProfile(
+  profile: PlayerProfile
+): Promise<void> {
+  if (!isPlayerCloudReady) {
+    throw new Error('The cloud player session is not ready.')
+  }
+
+  const profilePatch: EditablePlayerProfile = {
+    name: profile.name,
+    seenPages: [...profile.seenPages],
+    ...(profile.digimonCollectionSort
+      ? {
+          digimonCollectionSort: {
+            method: profile.digimonCollectionSort.method,
+            direction: profile.digimonCollectionSort.direction
+          }
+        }
+      : {})
+  }
+
+  playerCloudState = {
+    ...playerCloudState,
+    profile: { ...(playerCloudState.profile ?? {}), ...profile }
+  }
+  playerCloudPersistence.enqueueProfilePatch(profilePatch)
+  notifyPlayerCloudListeners()
+
+  if (!playerCloudPersistence.isBatching()) {
+    await playerCloudPersistence.flush()
   }
 }

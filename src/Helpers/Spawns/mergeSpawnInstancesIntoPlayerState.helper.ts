@@ -21,10 +21,19 @@ export function mergeSpawnInstancesIntoPlayerState(
 
     const saved = encounters[instance.id]
 
+    const encounterData = instance.encounter
+
     if (
       saved &&
+      encounterData &&
       saved.expiresAt === instance.expiresAt &&
-      saved.encounter.speciesId === instance.speciesId
+      saved.encounter.speciesId === instance.speciesId &&
+      saved.encounter.level === encounterData.level &&
+      saved.encounter.ivs.attack === encounterData.ivs.attack &&
+      saved.encounter.ivs.defense === encounterData.ivs.defense &&
+      saved.encounter.ivs.stamina === encounterData.ivs.stamina &&
+      saved.encounter.fastAttackId === encounterData.fastAttack.id &&
+      saved.encounter.chargedAttackId === encounterData.chargedAttack.id
     ) {
       return
     }

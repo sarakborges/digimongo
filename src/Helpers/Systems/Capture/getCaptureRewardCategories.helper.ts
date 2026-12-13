@@ -70,7 +70,7 @@ export function getCaptureRewardCategories(
     ...(rewards.digitalEnergy > 0
       ? [
           {
-            label: 'DIGITAL ENERGY',
+            label: getTexts('GAME_CAPTURE_DIGITAL_ENERGY_LABEL'),
             value: `+${numberFormatter.format(rewards.digitalEnergy)}`
           }
         ]

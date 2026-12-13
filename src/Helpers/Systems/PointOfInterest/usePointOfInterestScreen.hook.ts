@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 
-import type { PointOfInterest } from '../../../Types'
-import { flushPlayerCloudChanges } from '../PlayerCloud/playerCloudStore.helper'
+import type {
+  AccessPointInteractionResult,
+  PointOfInterest
+} from '../../../Types'
+import { getTexts } from '../../Language'
 import { formatCooldownRemaining } from './formatCooldownRemaining.helper'
-
-import { POINT_OF_INTEREST_COOLDOWN_MS } from '../../../Constants/Game.constants'
 
 type UsePointOfInterestScreenProps = {
   point: PointOfInterest
-  onCollectReward: () => Promise<number | null>
+  onCollectReward: (
+    idempotencyKey: string
+  ) => Promise<AccessPointInteractionResult>
 }
 
 export function usePointOfInterestScreen({
@@ -16,12 +19,14 @@ export function usePointOfInterestScreen({
   onCollectReward
 }: UsePointOfInterestScreenProps) {
   const [now, setNow] = useState(() => Date.now())
-  const [imageFailed, setImageFailed] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
-  const [localCooldownUntil, setLocalCooldownUntil] = useState(0)
-  const pendingCooldownUntilRef = useRef(0)
-  const cooldownUntil = Math.max(point.cooldownUntil ?? 0, localCooldownUntil)
+  const [rewards, setRewards] = useState<
+    AccessPointInteractionResult['rewards'] | null
+  >(null)
+  const pendingIdempotencyKey = useRef<string | null>(null)
+  const isSavingRef = useRef(false)
+  const cooldownUntil = point.cooldownUntil ?? 0
   const cooldownRemainingMs = Math.max(cooldownUntil - now, 0)
   const isCoolingDown = cooldownRemainingMs > 0
 
@@ -34,66 +39,42 @@ export function usePointOfInterestScreen({
   }, [isCoolingDown])
 
   useEffect(() => {
-    setImageFailed(false)
-  }, [point.id, point.imageUrl])
+    pendingIdempotencyKey.current = null
+    setRewards(null)
+  }, [point.id])
 
   const handleCollectReward = async () => {
-    if (isSaving) return
+    if (isSavingRef.current) return
 
+    isSavingRef.current = true
     setIsSaving(true)
     setSaveError(null)
-    pendingCooldownUntilRef.current = Date.now() + POINT_OF_INTEREST_COOLDOWN_MS
+    const idempotencyKey =
+      pendingIdempotencyKey.current ?? window.crypto.randomUUID()
+    pendingIdempotencyKey.current = idempotencyKey
 
     try {
-      const savedCooldown = await onCollectReward()
-      if (!savedCooldown) {
-        throw new Error('Access Point reward was not saved.')
-      }
-      setLocalCooldownUntil(savedCooldown)
+      const result = await onCollectReward(idempotencyKey)
+      setRewards(result.rewards)
       setNow(Date.now())
+      pendingIdempotencyKey.current = null
     } catch (error) {
       console.error('Could not save Access Point reward.', error)
-      setSaveError(
-        error instanceof Error
-          ? error.message
-          : 'Não foi possível salvar a recompensa.'
-      )
+      setSaveError(getTexts('GAME_POI_SAVE_ERROR'))
     } finally {
-      setIsSaving(false)
-    }
-  }
-
-  const handleRetry = async () => {
-    if (isSaving) return
-
-    setIsSaving(true)
-    setSaveError(null)
-
-    try {
-      await flushPlayerCloudChanges()
-      setLocalCooldownUntil(pendingCooldownUntilRef.current)
-      setNow(Date.now())
-    } catch (error) {
-      console.error('Could not retry Access Point reward save.', error)
-      setSaveError(
-        error instanceof Error
-          ? error.message
-          : 'Não foi possível salvar a recompensa.'
-      )
-    } finally {
+      isSavingRef.current = false
       setIsSaving(false)
     }
   }
 
   return {
-    imageFailed,
     cooldownRemainingMs,
     isAvailable: point.available && !isCoolingDown,
     isSaving,
     saveError,
+    rewards,
     remainingTime: formatCooldownRemaining(cooldownRemainingMs),
     handleCollectReward,
-    handleRetry,
-    handleImageError: () => setImageFailed(true)
+    handleRetry: handleCollectReward
   }
 }

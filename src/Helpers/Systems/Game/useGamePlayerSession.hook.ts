@@ -16,18 +16,13 @@ export function useGamePlayerSession({
   const collectionState = usePlayerCollection()
   const collectionActions = useGameCollection({
     collection: collectionState.collection,
-    updateDigimonLevel: collectionState.updateDigimonLevel,
+    powerUpDigimon: collectionState.powerUpDigimon,
     updateDigimonNickname: collectionState.updateDigimonNickname,
-    removeDigimon: collectionState.removeDigimon,
-    addSpeciesCode: profileState.addSpeciesCode,
-    spendTrainingResources: profileState.spendTrainingResources,
+    decomposeDigimon: collectionState.decomposeDigimon,
     openDetails,
     onAfterDecompose
   })
-  const digitamaState = usePlayerDigitamas({
-    onDigitamaFound: profileState.recordDigitamaFound,
-    onDigitamaHatched: profileState.recordDigitamaHatched
-  })
+  const digitamaState = usePlayerDigitamas()
   const notifications = useGameNotifications({
     profile: profileState.profile,
     digitamas: digitamaState.digitamas

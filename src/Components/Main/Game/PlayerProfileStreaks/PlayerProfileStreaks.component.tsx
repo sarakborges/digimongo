@@ -31,8 +31,8 @@ export function PlayerProfileStreaks({
       {streaks.map(({ label, days }) => (
         <div className="player-profile-streak" key={label}>
           <h3>
-            <span>WEEKLY</span>
-            <span>{label.replace('WEEKLY ', '')}</span>
+            <span>{getTexts('GAME_PLAYER_PROFILE_STREAK_WEEKLY')}</span>
+            <span>{label}</span>
           </h3>
           <div
             className="player-profile-streak-spheres"

@@ -19,28 +19,29 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 
 ## Documentação de gameplay
 
-- [Fluxo de primeiro acesso e criação de perfil](docs/gameplay/onboarding.md) — tela de boas-vindas, diálogo inicial, coleta do nome e sessão anônima no backend.
+- [Fluxo de primeiro acesso e criação de perfil](docs/gameplay/onboarding.md) — tela de boas-vindas, escolha entre login/cadastro, autenticação por e-mail e senha e criação de perfil.
 - [Sistema de spawn](docs/gameplay/spawn-system.md) — spawn points, pools, seleção ponderada, modificadores ambientais, ciclo de vida, nests e importação regional.
 - [Encontro e captura de Digimons](docs/gameplay/digimon-capture.md) — minigame, movimentação, tempo limite, parâmetros por espécie e aquisição para a coleção.
 - [Progressão do jogador e dos Digimons](docs/gameplay/digimon-progression.md) — XP, níveis individuais, atributos, IVs, cálculo de CP/HP, Codes, Power Up e Hyper Training futuro.
 - [Menu, coleção e detalhes dos Digimons](docs/gameplay/digimon-collection.md) — navegação principal, grade de capturados, pesquisa, atributos da espécie e IVs na tela de detalhes.
+- [Access Points](docs/gameplay/access-points.md) — presença, consulta, alcance, cooldown, recompensas e idempotência.
 - [Catálogo de Digimons In-Training](docs/gameplay/digimon-catalog.md) — nomes japoneses, Fields, descrições de referência e balanceamento do catálogo.
 
 ## Documentação de arquitetura
 
+- [Auditoria de arquitetura, reutilização e responsabilidades](docs/architecture/reusability-and-responsibility-audit.md) — descobertas, prioridades e plano de reimplementação do PR #48.
 - [Localização de textos](docs/localization.md) — catálogos por idioma, uso de `getTexts` e formatação por localidade.
 - [Paleta de cores](docs/color-palette.md) — cores-base compartilhadas entre interface e mapa.
 
 ## Pesquisa de referência
 
 - [Sistema de mapa e spawns do Pokémon GO](docs/research/pokemon-go-spawn-system.md) — pesquisa técnica sobre distribuição, biomas, pools, eventos, alcance e nests.
-- [Posicionamento de ginásios no Pokémon GO](docs/research/pokemon-go-dungeon-placement.md) — referência S2 e regra adotada para gerar o dataset local de ginásios.
+- [Posicionamento de ginásios no Pokémon GO](docs/research/dungeon-placement.md) — referência S2 e regra adotada para gerar o dataset local de dungeons.
 - [Níveis dos Pokémon e cálculo de CP no Pokémon GO](docs/research/pokemon-go-levels-and-cp.md) — progressão do Treinador, nível individual, CPM, fórmula de CP, IVs e possíveis referências para a progressão de Digimons.
 
 ## Dados locais
 
 - `npm run generate:dungeons` gera `public/data/dungeons.geojson` a partir dos POIs e precisa ser executado após uma nova importação.
-- `npm run test:dungeons` valida os limites e a seleção determinística das âncoras.
 
 ## Access Points e cache local
 
@@ -69,19 +70,19 @@ configuração da API.
 - Estilo visual do mapa inspirado no Mundo Digital, usando a mesma paleta compartilhada de 10 cores-base da interface.
 - Solicitação de uma única posição GPS ao abrir o jogo; essa coordenada é somente o ponto inicial da sessão.
 - Movimento do personagem controlado por joystick virtual, com suporte a toque e mouse.
-- O personagem se move pelo mapa a uma velocidade máxima de 3 m/s, enquanto a câmera acompanha seu deslocamento e mantém o zoom 18.
+- O personagem se move pelo mapa a uma velocidade máxima de 100 m/s, enquanto a câmera acompanha seu deslocamento e mantém o zoom 17.
 - Mapa criado somente após a primeira coordenada GPS válida e exibido após o marcador do jogador ser adicionado.
 - Rótulos, nomes de ruas e ícones de pontos de interesse removidos do mapa base.
-- Interações manuais de arrastar, zoom e rotação do mapa desativadas.
-- Círculo de alcance de 50 m acompanhando a posição virtual do personagem.
-- Onboarding de primeiro acesso com sessão anônima no backend; somente o token da instalação fica no `localStorage`.
+- Arrastar para deslocar o mapa está desativado; zoom é permitido e o arrasto horizontal altera a rotação do mapa.
+- Círculo de alcance de 80 m acompanhando a posição virtual do personagem.
+- Onboarding de primeiro acesso com escolha entre Sign in e Create account; autenticação por e-mail e senha com access token e refresh token armazenados no `localStorage`.
 - Carregamento da localização iniciado somente depois da existência de um perfil válido.
 - Encontros naturais resolvidos no backend e consultados por região; os pontos e instâncias do mundo ficam no PostgreSQL.
 - Gerador geográfico e importador para PostgreSQL no backend: `npm run db:generate:spawns` e `npm run db:import:spawns`.
-- Encontros de Digimon renderizados como símbolos do MapLibre usando a imagem original `src/dorimon.webp` em resolução nativa.
-- Minigame de captura por pressão contínua sobre a hitbox, com barra de progresso, limite de tempo individual e suporte a mouse/toque.
+- Encontros de Digimon renderizados como símbolos do MapLibre usando os assets originais de `public/digimons/`.
+- Minigame de captura por cliques/toques sobre a hitbox, com quantidade de acertos, chance de fuga e padrão de movimento configuráveis por espécie, sem cronômetro.
 - Configuração do minigame por espécie, incluindo movimento estacionário, linear ou irregular.
-- Perfil, coleção, Digitamas e estado individual dos encontros persistidos no PostgreSQL; o navegador mantém apenas o token anônimo da instalação.
+- Perfil, coleção, Digitamas e estado individual dos encontros persistidos no PostgreSQL; o navegador mantém os access/refresh tokens da conta autenticada.
 - Interface adaptada para celular e desktop.
 
 ## Créditos do mapa
@@ -95,7 +96,7 @@ A posição GPS é lida uma única vez ao iniciar a sessão e serve apenas como 
 A aplicação segue uma separação por responsabilidade, inspirada na organização do projeto Into the Digital World:
 
 - `Components/Main`: composição da experiência e ponto de entrada do jogo.
-- `Components/DesignSystem`: componentes visuais reutilizáveis e independentes de uma tela específica.
+- `src/DesignSystem`: componentes visuais reutilizáveis e independentes de uma tela específica.
 - `Components/<Component>`: componentes de interface com seus estilos colocados junto ao componente.
 - `Constants` e `Types`: configurações e contratos de domínio compartilhados.
 - `Helpers/Geo` e `Helpers/Map`: operações geográficas e utilitários de apresentação/interação do mapa.

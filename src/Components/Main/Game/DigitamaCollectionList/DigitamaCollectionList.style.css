@@ -1,1 +1,32 @@
-@import '../DigimonCollectionScreen/DigimonCollectionScreenEmptyAndDigitamas.style.css';
+.digimon-collection-screen-digitama-list {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 8px 2px 84px;
+}
+
+.digimon-collection-screen-digitama-entry {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  color: var(--palette-white);
+}
+
+.digimon-collection-screen-digitama-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.digimon-collection-screen-digitama-copy strong {
+  color: var(--palette-white);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.digimon-collection-screen-digitama-copy > span {
+  color: color-mix(in srgb, var(--palette-white) 65%, transparent);
+  font-size: 10px;
+  font-weight: 700;
+}

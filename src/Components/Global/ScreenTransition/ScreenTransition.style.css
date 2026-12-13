@@ -1,0 +1,24 @@
+.screen-transition {
+  position: absolute;
+  z-index: 1500;
+  inset: 0;
+  background: color-mix(in srgb, var(--palette-blue) 18%, var(--palette-navy));
+  opacity: 1;
+  pointer-events: none;
+  animation: screen-transition-fade var(--game-screen-transition-duration)
+    ease-out forwards;
+}
+
+.screen-transition-blocking {
+  pointer-events: auto;
+}
+
+@keyframes screen-transition-fade {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}

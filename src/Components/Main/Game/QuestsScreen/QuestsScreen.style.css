@@ -10,19 +10,11 @@
   color: var(--palette-white);
   pointer-events: auto;
   touch-action: manipulation;
-  animation: main-menu-screen-enter var(--game-screen-enter-duration) ease-out
-    both;
+  animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 
 .quests-screen-content {
   display: grid;
   flex: 1;
   place-items: center;
-}
-
-.quests-screen-content p {
-  color: color-mix(in srgb, var(--palette-white) 58%, transparent);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
 }

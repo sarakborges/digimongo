@@ -1,4 +1,5 @@
-import type { DigimonEncounter, SpawnPlayerEncounter } from '../../Types'
+import type { SpawnPlayerEncounter } from '../../Types'
+import { isDigimonIVs } from '../Systems/Collection/isDigimonIVs.helper'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -23,7 +24,8 @@ export function normalizeSpawnPlayerEncounter(
     !isRecord(value) ||
     !isRecord(value.encounter) ||
     typeof value.expiresAt !== 'number' ||
-    !Number.isFinite(value.expiresAt)
+    !Number.isFinite(value.expiresAt) ||
+    value.expiresAt <= 0
   ) {
     return null
   }
@@ -41,7 +43,7 @@ export function normalizeSpawnPlayerEncounter(
     typeof encounter.name !== 'string' ||
     typeof encounter.level !== 'number' ||
     !Number.isFinite(encounter.level) ||
-    !isRecord(encounter.ivs) ||
+    !isDigimonIVs(encounter.ivs) ||
     typeof encounter.latitude !== 'number' ||
     !Number.isFinite(encounter.latitude) ||
     typeof encounter.longitude !== 'number' ||
@@ -57,7 +59,7 @@ export function normalizeSpawnPlayerEncounter(
     speciesId: encounter.speciesId,
     name: encounter.name,
     level: encounter.level,
-    ivs: encounter.ivs as DigimonEncounter['ivs'],
+    ivs: encounter.ivs,
     latitude: encounter.latitude,
     longitude: encounter.longitude,
     fastAttackId,

@@ -20,16 +20,14 @@
   animation: none;
 }
 
-.digimon-collection-screen-header {
-  display: grid;
-  align-items: center;
-  justify-items: center;
-  min-height: 42px;
-}
+@keyframes digimon-collection-screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 
-.digimon-collection-screen-heading {
-  display: grid;
-  justify-items: center;
-  gap: 3px;
-  min-width: 0;
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

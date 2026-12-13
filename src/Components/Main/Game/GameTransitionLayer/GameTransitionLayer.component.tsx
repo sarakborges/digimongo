@@ -1,5 +1,4 @@
-import type { FC } from 'react'
-
+import { ScreenTransition } from '../../../Global/ScreenTransition'
 import { LevelUpModal } from '../LevelUpModal'
 
 import './GameTransitionLayer.style.css'
@@ -13,34 +12,30 @@ type GameTransitionLayerProps = {
   onCloseLevelUp: () => void
 }
 
-export const GameTransitionLayer: FC<GameTransitionLayerProps> = ({
+export function GameTransitionLayer({
   captureFlashVisible,
   screenTransitionKey,
   levelUpLevel,
   onCaptureFlashEnd,
   onTransitionEnd,
   onCloseLevelUp
-}) => (
-  <div className="game-transition-layer">
-    {captureFlashVisible && (
-      <div
-        className="game-capture-transition"
-        aria-hidden="true"
-        onAnimationEnd={onCaptureFlashEnd}
+}: GameTransitionLayerProps) {
+  return (
+    <div className="game-transition-layer">
+      {captureFlashVisible && (
+        <div
+          className="game-capture-transition"
+          aria-hidden="true"
+          onAnimationEnd={onCaptureFlashEnd}
+        />
+      )}
+      <ScreenTransition
+        transitionKey={screenTransitionKey}
+        onTransitionEnd={onTransitionEnd}
       />
-    )}
-
-    {screenTransitionKey > 0 && (
-      <div
-        key={screenTransitionKey}
-        className="game-screen-transition"
-        aria-hidden="true"
-        onAnimationEnd={() => onTransitionEnd(screenTransitionKey)}
-      />
-    )}
-
-    {levelUpLevel !== null && (
-      <LevelUpModal level={levelUpLevel} onClose={onCloseLevelUp} />
-    )}
-  </div>
-)
+      {levelUpLevel !== null && (
+        <LevelUpModal level={levelUpLevel} onClose={onCloseLevelUp} />
+      )}
+    </div>
+  )
+}

@@ -19,7 +19,7 @@ type GameCaptureLayerProps = {
   captureSaveError: string | null
   onCaptureSuccess: (encounter: DigimonEncounter, noErrors: boolean) => void
   onRetryCaptureSave: () => void
-  onCaptureFlee: (encounterId: string) => void
+  onCaptureFlee: (encounterId: string) => Promise<boolean>
   onCaptureExit: () => void
   onViewDigimon: () => void
   onReturnToMap: () => void

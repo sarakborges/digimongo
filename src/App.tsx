@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 
-import type { AuthSession } from './Helpers/Authentication/authenticate.helper'
+import type {
+  AuthSession,
+  AuthenticationMode
+} from './Helpers/Authentication/authenticate.helper'
 import {
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
   PLAYER_CLOUD_TOKEN_STORAGE_KEY,
@@ -9,6 +12,7 @@ import {
   resetPlayerCloudSession
 } from './Helpers/Systems/PlayerCloud/playerCloudStore.helper'
 
+import { GameViewport } from './Components/Global/GameViewport'
 import { Authentication } from './Components/Main/Authentication'
 import { Game } from './Components/Main/Game'
 import { PreAuthenticationOnboarding } from './Components/Main/Onboarding'
@@ -18,14 +22,17 @@ const FIRST_INTERACTION_STORAGE_KEY = 'digimongo_first_interaction_completed'
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isCheckingSession, setIsCheckingSession] = useState(true)
+  const [initialAuthenticationMode, setInitialAuthenticationMode] =
+    useState<AuthenticationMode>('login')
   const [hasCompletedFirstInteraction, setHasCompletedFirstInteraction] =
     useState(
       () =>
         window.localStorage.getItem(FIRST_INTERACTION_STORAGE_KEY) === 'true'
     )
 
-  const completeFirstInteraction = useCallback(() => {
+  const completeFirstInteraction = useCallback((mode: AuthenticationMode) => {
     window.localStorage.setItem(FIRST_INTERACTION_STORAGE_KEY, 'true')
+    setInitialAuthenticationMode(mode)
     setHasCompletedFirstInteraction(true)
   }, [])
 
@@ -48,6 +55,7 @@ export default function App() {
     resetPlayerCloudSession()
     window.localStorage.removeItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
     window.localStorage.removeItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY)
+    setInitialAuthenticationMode('login')
     setIsAuthenticated(false)
   }, [])
 
@@ -132,13 +140,21 @@ export default function App() {
   }, [clearSession, isAuthenticated, refreshSession])
 
   if (isCheckingSession) return null
-  if (!isAuthenticated) {
-    return hasCompletedFirstInteraction ? (
-      <Authentication onAuthenticated={storeSession} />
-    ) : (
-      <PreAuthenticationOnboarding onComplete={completeFirstInteraction} />
-    )
-  }
 
-  return <Game onLogout={clearSession} />
+  return (
+    <GameViewport>
+      {!isAuthenticated ? (
+        hasCompletedFirstInteraction ? (
+          <Authentication
+            initialMode={initialAuthenticationMode}
+            onAuthenticated={storeSession}
+          />
+        ) : (
+          <PreAuthenticationOnboarding onComplete={completeFirstInteraction} />
+        )
+      ) : (
+        <Game onLogout={clearSession} />
+      )}
+    </GameViewport>
+  )
 }

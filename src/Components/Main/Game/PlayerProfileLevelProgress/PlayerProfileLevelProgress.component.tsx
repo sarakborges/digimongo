@@ -32,10 +32,10 @@ export function PlayerProfileLevelProgress({
       <span className="player-profile-screen-experience-value">
         {progress.level >= 50
           ? getTexts('GAME_PLAYER_PROFILE_MAX_LEVEL')
-          : numberFormatter.format(progress.currentLevelXp) +
-            ' / ' +
-            numberFormatter.format(progress.nextLevelXp) +
-            ' XP'}
+          : getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_PROGRESS_VALUE', {
+              '{{CURRENT}}': numberFormatter.format(progress.currentLevelXp),
+              '{{NEXT}}': numberFormatter.format(progress.nextLevelXp)
+            })}
       </span>
     </div>
   )

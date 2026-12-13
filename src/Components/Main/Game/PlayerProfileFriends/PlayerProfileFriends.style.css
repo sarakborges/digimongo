@@ -1,4 +1,4 @@
-.player-profile-screen-friends {
+.player-profile-friends {
   display: grid;
   flex: 1;
   place-items: center;
@@ -8,7 +8,7 @@
   text-align: center;
 }
 
-.player-profile-screen-friends p {
+.player-profile-friends p {
   margin: 0;
   font-size: 13px;
   font-weight: 850;

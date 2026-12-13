@@ -16,7 +16,9 @@ type UseDigimonCollectionScreenProps = {
   speciesById: Record<string, DigimonSpecies>
   sortPreferences?: DigimonCollectionSort
   onVisibleDigimonIdsChange: (ids: string[]) => void
-  onSortPreferencesChange: (preferences: DigimonCollectionSort) => void
+  onSortPreferencesChange: (
+    preferences: DigimonCollectionSort
+  ) => void | Promise<void>
 }
 
 const getSortLabel = (method: DigimonCollectionSortMethod) => {
@@ -46,7 +48,8 @@ export function useDigimonCollectionScreen({
   )
   const [sortDirection, setSortDirection] =
     useState<DigimonCollectionSortDirection>(
-      sortPreferences?.method === 'name' ? 'ascending' : 'descending'
+      sortPreferences?.direction ??
+        (sortPreferences?.method === 'name' ? 'ascending' : 'descending')
     )
   const [sortMenuOpen, setSortMenuOpen] = useState(false)
   const [sortMenuClosing, setSortMenuClosing] = useState(false)
@@ -148,19 +151,28 @@ export function useDigimonCollectionScreen({
   }, [onVisibleDigimonIdsChange, visibleDigimons])
 
   const handleSortMethodChange = useCallback(
-    (method: DigimonCollectionSortMethod) => {
-      if (method === sortMethod) {
-        setSortDirection((current) =>
-          current === 'ascending' ? 'descending' : 'ascending'
-        )
-        return
-      }
+    async (method: DigimonCollectionSortMethod) => {
+      const nextDirection =
+        method === sortMethod
+          ? sortDirection === 'ascending'
+            ? 'descending'
+            : 'ascending'
+          : method === 'name'
+            ? 'ascending'
+            : 'descending'
 
-      setSortMethod(method)
-      setSortDirection(method === 'name' ? 'ascending' : 'descending')
-      onSortPreferencesChange({ method })
+      try {
+        await onSortPreferencesChange({ method, direction: nextDirection })
+        setSortMethod(method)
+        setSortDirection(nextDirection)
+      } catch (error) {
+        console.error(
+          'Could not save Digimon collection sort preferences.',
+          error
+        )
+      }
     },
-    [onSortPreferencesChange, sortMethod]
+    [onSortPreferencesChange, sortDirection, sortMethod]
   )
   const handleSortMenuAnimationEnd = useCallback(
     (event: AnimationEvent<HTMLDivElement>) => {

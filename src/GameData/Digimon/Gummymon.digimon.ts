@@ -5,8 +5,8 @@ export const GUMMYMON_SPECIES = createInTrainingSpecies(
     id: 'gummymon',
     name: 'Gummymon',
     japaneseName: 'グミモン',
-    fields: ['Wind Guardians'],
-    codeFragmentDrop: { min: 2, max: 5 },
+    fields: [],
+    codeFragmentDrop: { min: 1, max: 2 },
     description:
       'An energetic, cheerful Digimon with a soft, unstable body and hardened horn tips. It intimidates opponents with headbutts and can spit adhesive bubbles.',
     referenceUrl: 'https://wikimon.net/Gummymon',

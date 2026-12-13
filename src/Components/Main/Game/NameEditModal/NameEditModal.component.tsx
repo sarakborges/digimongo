@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import { Modal } from '../../../../DesignSystem/Modal'
@@ -18,6 +20,8 @@ type NameEditModalProps = {
   onChange: (value: string) => void
   onCancel: () => void
   onSave: () => void
+  operationFeedback?: ReactNode
+  isSaving?: boolean
 }
 
 export function NameEditModal({
@@ -32,7 +36,9 @@ export function NameEditModal({
   required,
   onChange,
   onCancel,
-  onSave
+  onSave,
+  operationFeedback,
+  isSaving = false
 }: NameEditModalProps) {
   if (!open) return null
 
@@ -55,8 +61,10 @@ export function NameEditModal({
             required={required}
             autoComplete="off"
             autoFocus
+            disabled={isSaving}
             onChange={(event) => onChange(event.target.value)}
           />
+          {operationFeedback}
           <div className="name-edit-modal-actions">
             <Button
               type="button"
@@ -65,12 +73,14 @@ export function NameEditModal({
               aria-label={cancelLabel}
               title={cancelLabel}
               onClick={onCancel}
+              disabled={isSaving}
             >
               <FaXmark aria-hidden="true" />
             </Button>
             <Button
               type="submit"
               className="game-control-button"
+              disabled={isSaving}
               aria-label={saveLabel}
               title={saveLabel}
             >

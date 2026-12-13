@@ -16,7 +16,6 @@ export function CaptureSuccessRewards({
 }: CaptureSuccessRewardsProps) {
   const hasRewards =
     rewards.experience > 0 ||
-    rewards.noErrorsBonus > 0 ||
     rewards.digitalEnergy > 0 ||
     rewards.speciesCode > 0
 
@@ -39,15 +38,6 @@ export function CaptureSuccessRewards({
             </span>
           </span>
           <strong>+{numberFormatter.format(rewards.experience)} XP</strong>
-        </div>
-      )}
-      {rewards.noErrorsBonus > 0 && (
-        <div className="capture-success-screen-reward">
-          <span className="capture-success-screen-reward-label">
-            <FaStar aria-hidden="true" />
-            <span>{getTexts('GAME_CAPTURE_NO_ERRORS_BONUS_LABEL')}</span>
-          </span>
-          <strong>+{numberFormatter.format(rewards.noErrorsBonus)} XP</strong>
         </div>
       )}
       {rewards.digitalEnergy > 0 && (

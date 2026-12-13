@@ -1,15 +1,15 @@
 import { type FC, useState } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
 import type {
   PlayerDailyStreaks,
   PlayerProfileStatistics
 } from '../../../../Types'
+import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
+import { PlayerProfileFriends } from '../PlayerProfileFriends'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
-import { FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -23,7 +23,7 @@ type PlayerProfileScreenProps = {
   discoveredPatternsCount: number
   statistics: PlayerProfileStatistics
   dailyStreaks: PlayerDailyStreaks
-  onRenamePlayerName: (name: string) => boolean
+  onRenamePlayerName: (name: string) => boolean | Promise<boolean>
   onClose: () => void
 }
 
@@ -71,22 +71,12 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
           />
         </div>
       ) : (
-        <div
-          className="player-profile-screen-friends game-screen-tab-panel"
-          role="tabpanel"
-        >
-          <p>{getTexts('GAME_PLAYER_PROFILE_FRIENDS_EMPTY')}</p>
-        </div>
+        <PlayerProfileFriends />
       )}
-      <Button
-        type="button"
-        className="game-control-button game-back-button"
-        aria-label={getTexts('GAME_CLOSE_MENU')}
-        title={getTexts('GAME_CLOSE_MENU')}
+      <GameScreenBackButton
+        ariaLabel={getTexts('GAME_CLOSE_MENU')}
         onClick={onClose}
-      >
-        <FaXmark aria-hidden="true" />
-      </Button>
+      />
     </section>
   )
 }

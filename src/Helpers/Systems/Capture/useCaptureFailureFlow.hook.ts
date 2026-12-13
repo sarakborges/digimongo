@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 
+import { useAsyncOperation } from '../AsyncOperation'
 import { animateCaptureFailureResult } from './animateCaptureFailureResult.helper'
 import { animateDigimonEscape } from './animateDigimonEscape.helper'
 
@@ -8,7 +9,7 @@ type UseCaptureFailureFlowProps = {
   encounterId: string
   status: 'active' | 'success' | 'failed'
   targetRef: RefObject<HTMLDivElement | null>
-  onFlee: (encounterId: string) => void
+  onFlee: (encounterId: string) => Promise<boolean>
 }
 
 export function useCaptureFailureFlow({
@@ -19,6 +20,14 @@ export function useCaptureFailureFlow({
 }: UseCaptureFailureFlowProps) {
   const [failureTransitionComplete, setFailureTransitionComplete] =
     useState(false)
+  const dismissalOperation = useAsyncOperation()
+  const persistFlee = useCallback(
+    () => dismissalOperation.run(() => onFlee(encounterId)),
+    [dismissalOperation.run, encounterId, onFlee]
+  )
+  const retryFlee = useCallback(async () => {
+    await dismissalOperation.retry()
+  }, [dismissalOperation.retry])
   const resultRef = useRef<HTMLDivElement | null>(null)
   const messageRef = useRef<HTMLDivElement | null>(null)
   const actionRef = useRef<HTMLDivElement | null>(null)
@@ -28,8 +37,8 @@ export function useCaptureFailureFlow({
 
     const target = targetRef.current
     if (!target) {
-      onFlee(encounterId)
       setFailureTransitionComplete(true)
+      void persistFlee()
       return
     }
 
@@ -42,8 +51,8 @@ export function useCaptureFailureFlow({
     animation.finished
       .then(() => {
         if (!effectActive) return
-        onFlee(encounterId)
         setFailureTransitionComplete(true)
+        void persistFlee()
       })
       .catch(() => {})
 
@@ -51,7 +60,7 @@ export function useCaptureFailureFlow({
       effectActive = false
       animation.cancel()
     }
-  }, [encounterId, onFlee, status, targetRef])
+  }, [persistFlee, status, targetRef])
 
   useEffect(() => {
     if (!failureTransitionComplete) return
@@ -73,6 +82,9 @@ export function useCaptureFailureFlow({
 
   return {
     failureTransitionComplete,
+    isSavingDismissal: dismissalOperation.isRunning,
+    dismissSaveError: dismissalOperation.hasError,
+    retryFlee,
     resultRef,
     messageRef,
     actionRef

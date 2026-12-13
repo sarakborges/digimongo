@@ -1,25 +1,8 @@
 import type { PlayerDigitama } from '../../../Types'
-import {
-  getPlayerCloudState,
-  updatePlayerCloudSection
-} from '../PlayerCloud/playerCloudStore.helper'
+import { isPlayerDigitama } from '../PlayerCloud/isPlayerDigitama.helper'
+import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
-
-function isPlayerDigitama(value: unknown): value is PlayerDigitama {
-  if (!value || typeof value !== 'object') {
-    return false
-  }
-
-  const digitama = value as Partial<PlayerDigitama>
-
-  return (
-    typeof digitama.id === 'string' &&
-    digitama.id.trim().length > 0 &&
-    Number.isSafeInteger(digitama.foundAt) &&
-    (digitama.foundAt ?? 0) > 0
-  )
-}
 
 export function readPlayerDigitamas(): PlayerDigitama[] {
   const cloudState = getPlayerCloudState()
@@ -47,30 +30,4 @@ export function readPlayerDigitamas(): PlayerDigitama[] {
   } catch {
     return []
   }
-}
-
-export function writePlayerDigitamas(
-  digitamas: PlayerDigitama[]
-): PlayerDigitama[] {
-  const normalizedDigitamas = digitamas.map((digitama) => {
-    if (!isPlayerDigitama(digitama)) {
-      throw new Error('Digitamas must contain an id and a valid found date.')
-    }
-
-    return {
-      id: digitama.id.trim(),
-      foundAt: digitama.foundAt
-    }
-  })
-
-  if (
-    new Set(normalizedDigitamas.map(({ id }) => id)).size !==
-    normalizedDigitamas.length
-  ) {
-    throw new Error('Digitama ids must be unique.')
-  }
-
-  updatePlayerCloudSection('digitamas', normalizedDigitamas)
-
-  return normalizedDigitamas
 }

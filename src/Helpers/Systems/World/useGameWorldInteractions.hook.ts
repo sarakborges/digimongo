@@ -1,25 +1,17 @@
 import { useCallback, useState } from 'react'
 
 import type {
+  AccessPointInteractionResult,
   DigimonEncounter,
-  PlayerProfile,
   PointOfInterest
 } from '../../../Types'
+import { collectPointOfInterestReward } from './collectPointOfInterestReward.helper'
 
 type UseGameWorldInteractionsProps = {
-  profile: PlayerProfile | null
-  cooldownDurationMs: number
-  collectPointOfInterestReward: (
-    pointId: string,
-    cooldownDurationMs: number
-  ) => Promise<number | null>
   onTransition: () => void
 }
 
 export function useGameWorldInteractions({
-  profile,
-  cooldownDurationMs,
-  collectPointOfInterestReward,
   onTransition
 }: UseGameWorldInteractionsProps) {
   const [selectedEncounter, setSelectedEncounter] =
@@ -31,16 +23,10 @@ export function useGameWorldInteractions({
 
   const handlePointOfInterestSelect = useCallback(
     (point: PointOfInterest) => {
-      const cooldownUntil =
-        profile?.pointOfInterestCooldowns?.[point.id] ?? undefined
-
-      setSelectedPointOfInterest({
-        ...point,
-        ...(cooldownUntil ? { cooldownUntil } : {})
-      })
+      setSelectedPointOfInterest(point)
       onTransition()
     },
-    [onTransition, profile?.pointOfInterestCooldowns]
+    [onTransition]
   )
 
   const handleClosePointOfInterest = useCallback(() => {
@@ -73,27 +59,19 @@ export function useGameWorldInteractions({
     setSelectedEncounter(null)
   }, [])
 
-  const handleCollectPointOfInterestReward = useCallback(async () => {
-    if (!selectedPointOfInterest) return null
+  const handleCollectPointOfInterestReward = useCallback(
+    async (idempotencyKey: string): Promise<AccessPointInteractionResult> => {
+      if (!selectedPointOfInterest) {
+        throw new Error('No Access Point is selected.')
+      }
 
-    const pointId = selectedPointOfInterest.id
-    const cooldownUntil = await collectPointOfInterestReward(
-      pointId,
-      cooldownDurationMs
-    )
-
-    if (cooldownUntil) {
-      setSelectedPointOfInterest((current) =>
-        current?.id === pointId ? { ...current, cooldownUntil } : current
+      return collectPointOfInterestReward(
+        selectedPointOfInterest.id,
+        idempotencyKey
       )
-    }
-
-    return cooldownUntil
-  }, [
-    collectPointOfInterestReward,
-    cooldownDurationMs,
-    selectedPointOfInterest
-  ])
+    },
+    [selectedPointOfInterest]
+  )
 
   return {
     selectedEncounter,

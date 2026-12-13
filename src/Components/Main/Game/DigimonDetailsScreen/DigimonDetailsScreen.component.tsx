@@ -82,8 +82,14 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         onNicknameChange={dialogs.setNickname}
         onNicknameCancel={dialogs.cancelNickname}
         onNicknameSave={dialogs.saveNickname}
+        nicknameIsSaving={dialogs.nicknameIsSaving}
+        nicknameHasError={dialogs.nicknameHasError}
+        onRetryNicknameSave={dialogs.retryNicknameSave}
         onDecomposeCancel={dialogs.cancelDecompose}
         onDecomposeConfirm={dialogs.confirmDecompose}
+        decomposeIsSaving={dialogs.decomposeIsSaving}
+        decomposeHasError={dialogs.decomposeHasError}
+        onRetryDecompose={dialogs.retryDecompose}
       />
     </section>
   )

@@ -274,6 +274,7 @@ export function useGameMap({
 
     return () => {
       mapDisposed = true
+      poiMap.dispose()
       stopPlayerRangeAnimation()
       mapBearingRotation.cleanup()
       resizeObserver?.disconnect()

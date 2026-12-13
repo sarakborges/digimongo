@@ -6,7 +6,7 @@ export const CHIBIMON_SPECIES = createInTrainingSpecies(
     name: 'Chibimon',
     japaneseName: 'チビモン',
     fields: ["Dragon's Roar"],
-    codeFragmentDrop: { min: 2, max: 5 },
+    codeFragmentDrop: { min: 1, max: 2 },
     description:
       'A Baby Dragon Digimon with a rare torso, hands, and feet. It moves by hopping, loves sweet foods, eats voraciously, and quickly falls asleep when left alone.',
     referenceUrl: 'https://wikimon.net/Chibimon',

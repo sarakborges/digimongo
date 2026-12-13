@@ -1,6 +1,6 @@
 # Progressão do jogador e dos Digimons
 
-**Status:** atualizado em 2026-12-05.  
+**Status:** atualizado em 2026-12-12.  
 **Escopo:** níveis, XP, atributos, CP, Digital Energy, Codes, Power Up e diretrizes para Hyper Training futuro.
 
 Este documento registra as decisões atuais para a progressão do Digimongo. A pesquisa de referência do Pokémon GO está em [pokemon-go-levels-and-cp.md](../research/pokemon-go-levels-and-cp.md).
@@ -14,7 +14,8 @@ Este documento registra as decisões atuais para a progressão do Digimongo. A p
 - Não implementar o bônus de Best Buddy.
 - Usar **Codes** no lugar dos doces do Pokémon GO para fortalecer Digimons.
 - A captura concede a instância do Digimon à coleção e também recompensa o jogador com Codes de espécie, atributo e campo/família.
-- Os IVs de cada instância são definidos na captura. Uma mecânica futura de Hyper Training poderá aprimorá-los.
+- Level, IVs e ataques do encontro são gerados e persistidos no servidor quando o spawn é criado. A captura transfere exatamente esses dados para a coleção, sem novo sorteio.
+- Uma mecânica futura de Hyper Training poderá aprimorar os IVs.
 
 ## 2. Progressão do jogador
 
@@ -32,7 +33,7 @@ Implementação inicial:
 
 O nível do jogador e o nível de um Digimon são progressões distintas. O XP da conta não deve ser confundido com a experiência ou o fortalecimento de uma instância individual.
 
-O perfil local do jogador armazena o saldo global de **Digital Energy** e o inventário de **Species Codes**, separado por espécie. Perfis antigos são migrados na leitura com saldo zero e inventário vazio, preservando o nome e as preferências já salvas.
+O perfil do jogador, persistido no backend, armazena o saldo global de **Digital Energy** e o inventário de **Species Codes**, separado por espécie. Perfis antigos são migrados na leitura com saldo zero e inventário vazio, preservando o nome e as preferências já salvas.
 
 ## 3. Nível individual do Digimon
 
@@ -105,7 +106,7 @@ HP = max(10, floor(S * CPM(level)))
 
 O resultado de CP e HP é calculado, não aumentado por um valor fixo por Power Up. O CPM deve corresponder ao nível individual, incluindo os meios-níveis, e o cálculo deve usar dados de CPM consistentes com a referência técnica do Pokémon GO.
 
-A fórmula matemática é a mesma; os atributos-base serão próprios de cada espécie e forma de Digimon, definidos pelo balanceamento do Digimongo. Dorimon usa atributos-base de Attack 80, Defense 50 e Stamina 70.
+A fórmula matemática é a mesma; os atributos-base são próprios de cada espécie e forma de Digimon, definidos pelo balanceamento do Digimongo. Dorimon usa atributos-base de Attack 40, Defense 38 e Stamina 56, conforme o catálogo de espécies.
 
 O CP é exclusivamente derivado: não é armazenado em `DigimonEncounter` nem em `CapturedDigimon`. Cada apresentação calcula o valor usando os atributos-base da espécie, o level e os IVs da instância. Assim, alterar os atributos-base atualiza automaticamente o CP exibido de todas as instâncias daquela espécie. Apenas level e IVs individuais são persistidos.
 
@@ -134,66 +135,40 @@ A distribuição entre Attack, Defense e Stamina não altera a classificação q
 
 ## 5. Captura e recompensa de Codes
 
-Uma captura bem-sucedida concede três recompensas independentes:
+Uma captura bem-sucedida adiciona uma instância à coleção e concede recursos ao perfil do jogador. O backend calcula e persiste todas as recompensas na mesma transação.
 
-1. **O Digimon capturado:** uma nova instância é adicionada à coleção do jogador.
-2. **Digital Energy:** 100 unidades são adicionadas ao saldo global do perfil.
-3. **Codes:** o jogador recebe 1 Species Code e, quando configurado para a espécie/variante, Codes de atributo e de campo/família.
+### 5.1 Recompensas implementadas
 
-Os recursos são adicionais à aquisição do Digimon. O perfil mantém Digital Energy separadamente do inventário de Codes.
+| Recompensa     | Quantidade e regra                                                                                        |
+| -------------- | --------------------------------------------------------------------------------------------------------- |
+| Species Code   | Exatamente 1 Code da espécie capturada por captura bem-sucedida.                                          |
+| Code Fragments | Quantidade inteira inclusiva entre 1 e 2 para cada espécie In-Training atual.                             |
+| Digital Energy | 100 unidades por captura, adicionadas ao saldo global do perfil.                                          |
+| XP base        | 100 XP por captura bem-sucedida.                                                                          |
+| Bônus de XP    | Bônus por primeira captura da espécie, streak diário e captura sem erros; regras detalhadas na seção 8.2. |
+| Pattern        | Chance configurada na espécie, verificada somente se o Pattern ainda não tiver sido descoberto.           |
 
-### 5.1 Categorias de Codes
+A resposta da ação contém os valores efetivamente concedidos. A interface apresenta esses valores sem calcular recompensas nem alterar saldos por conta própria.
 
-Cada recompensa pode combinar três categorias de Code:
+### 5.2 Code Fragments por espécie
 
-| Categoria             | Origem                                                            | Regra                                                                                         |
-| --------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Code de espécie       | Espécie específica capturada                                      | Quantidade fixa de **1** por captura bem-sucedida. Exemplo: Dorumon Code.                     |
-| Code de atributo      | Atributo da forma/variante capturada, como Data, Vaccine ou Virus | Quantidade variável definida individualmente por Digimon. Exemplos: Data Code e Vaccine Code. |
-| Code de campo/família | Campo ou família temática, como Nature Spirits                    | Quantidade variável definida individualmente por Digimon. Exemplo: Nature Spirits Code.       |
-
-O nome geral da categoria de recursos é **Codes**. Cada recurso usa o nome da espécie, atributo ou campo seguido de “Code”. Isso evita confundir o inventário com o atributo canônico Data.
-
-### 5.2 Exemplos de recompensas por captura
-
-As quantidades dos intervalos são inteiros inclusivos. Por exemplo, 1–3 significa que uma captura concede 1, 2 ou 3 unidades daquela categoria.
-
-| Digimon capturado | Code de espécie |  Code de atributo |    Code de campo/família |
-| ----------------- | --------------: | ----------------: | -----------------------: |
-| Dorumon           |  1 Dorumon Code |    1–3 Data Codes | 1–2 Nature Spirits Codes |
-| Agumon            |   1 Agumon Code | 2–5 Vaccine Codes | 2–3 Nature Spirits Codes |
-
-Esses exemplos definem a estrutura e os intervalos iniciais informados para as duas espécies. Não devem ser generalizados para todas as espécies: cada Digimon terá sua própria configuração de recompensas.
-
-Os exemplos usam Dorumon com atributo Data e Agumon com atributo Vaccine. Os dois possuem associação com Nature Spirits. Algumas espécies e variantes podem possuir mais de um atributo ou campo; a configuração deve se referir à forma/variante efetivamente encontrada e declarar explicitamente quais materiais ela concede. Não presumir que todo campo associado ao Digimon gera recompensa.
+Cada definição de espécie contém `codeFragmentDrop: { min, max }`. Os limites são inteiros inclusivos e pertencem à configuração de cada espécie. Para as 21 espécies In-Training atuais, ambos os valores são `1` e `2`. O backend sorteia a quantidade apenas durante uma captura bem-sucedida e soma o resultado ao saldo global `codeFragments` do perfil.
 
 ### 5.3 Regras de concessão
 
-- O Code específico da espécie é sempre concedido exatamente uma vez por captura bem-sucedida.
-- Cada captura bem-sucedida também concede 100 Digital Energy ao perfil do jogador.
-- Cada categoria de atributo e de campo listada na configuração concede uma quantidade aleatória dentro do intervalo inclusivo definido.
-- Uma categoria não configurada para aquele Digimon não é concedida.
-- A regra de recompensa pertence ao domínio de captura/recompensas, não à tela de sucesso.
-- Os resultados devem ser calculados uma vez por captura e persistidos no perfil; reabrir a tela de sucesso não pode gerar Digital Energy ou Codes adicionais.
-- A captura fracassada ou cancelada não concede Digimon nem Codes.
-- No balanceamento inicial, Power Up consome apenas Digital Energy e Species Code. Codes de atributo e de campo/família não são custos de treinamento.
+- O Species Code da espécie capturada é sempre concedido exatamente uma vez por captura bem-sucedida.
+- Cada captura bem-sucedida também concede 100 Digital Energy e 100 XP base.
+- Code Fragments são sorteados no intervalo inclusivo definido pela espécie; no catálogo atual, o intervalo é de 1 a 2.
+- O bônus de primeira captura, o streak diário, o bônus por captura sem erros e a descoberta de Pattern são calculados pelo backend.
+- A tela de recompensa apresenta o resultado confirmado pelo servidor. Reabrir a tela ou repetir uma requisição não pode duplicar recompensas.
+- Uma captura fracassada ou cancelada não concede instância, Codes, Digital Energy ou XP.
+- Power Up consome somente Digital Energy e Species Code da espécie. Code Fragments não são custos de treinamento.
 
-### 5.4 Nomenclatura dos Codes
+### 5.4 Categorias futuras
 
-O nome geral da categoria de recursos é **Codes**. O nome de cada Code é formado pela origem do recurso seguido de “Code”:
+Codes de atributo e de Field/família são possibilidades de design, mas não são recompensas implementadas no contrato atual de captura. Não presumir que uma espécie conceda esses materiais nem apresentá-los no inventário até que as regras, os dados e os endpoints sejam definidos.
 
-- **Dorumon Code:** recurso específico de Dorumon.
-- **Agumon Code:** recurso específico de Agumon.
-- **Data Code:** recurso associado ao atributo Data.
-- **Vaccine Code:** recurso associado ao atributo Vaccine.
-- **Nature Spirits Code:** recurso associado ao campo Nature Spirits.
-
-Não usar o prefixo “Digi” nem o termo “Chips”. “Data” continua sendo o nome de um atributo; o item correspondente é chamado **Data Code**.
-
-Referências de classificação para os exemplos:
-
-- [DORUmon — atributo Data e campo Nature Spirits](https://www.digimondb.com/digimon/dorumon)
-- [Agumon — atributo Vaccine e campos associados](https://digidex.gg/digimon/agumon)
+A terminologia geral de recursos continua sendo **Codes**. Não usar o prefixo “Digi” nem o termo “Chips”. “Code Fragments” é um recurso separado de Species Codes e de Digital Energy.
 
 ## 6. Hyper Training — funcionalidade futura
 
@@ -264,13 +239,28 @@ A futura implementação deverá preservar os limites de domínio:
 
 Componentes de interface não devem conter fórmulas, tabelas de CPM, tabelas de custo ou regras de recompensa.
 
-**Estado atual:** level inicial e IVs aleatórios são gerados uma vez ao criar cada token no mapa; o CP é calculado a partir dos atributos-base, IVs e CPM do level sempre que é exibido. A captura persiste level e IVs na coleção e concede 100 Digital Energy, 1 Species Code e 100 XP ao perfil do jogador. O perfil exibe nível e progresso de XP no mapa. Power Up consome os dois recursos e aumenta 0,5 nível até o máximo 50. HP exibido e Hyper Training continuam fora desta implementação.
+**Estado atual:** level inicial e IVs aleatórios são gerados uma vez ao criar cada spawn no backend; o CP é calculado a partir dos atributos-base, IVs e CPM do level sempre que é exibido. A captura persiste level e IVs na coleção e concede 100 Digital Energy, 1 Species Code, 1–2 Code Fragments e 100 XP base. A primeira captura de cada espécie concede mais 500 XP uma única vez. O primeiro evento de captura do dia concede um bônus de streak de 500 XP; no sétimo dia consecutivo, o bônus é 2500 XP. O minigame sem erros concede mais 50 XP, calculados pelo servidor a partir do booleano enviado pelo cliente. O perfil exibe nível, progresso de XP e streaks. Power Up consome Digital Energy e Species Codes e aumenta 0,5 nível até o máximo 50. HP exibido e Hyper Training continuam fora desta implementação.
 
 ## 8.1 Code Fragments por espécie
 
-Cada definição de espécie contém `codeFragmentDrop: { min, max }`. Os limites são inteiros inclusivos, configurados por espécie. O resultado é sorteado apenas no momento da captura bem-sucedida e somado ao saldo global `codeFragments` no perfil local.
+Cada definição de espécie contém `codeFragmentDrop: { min, max }`. Os limites são inteiros inclusivos, configurados por espécie. Para o catálogo atual de 21 Digimons In-Training, todas as espécies usam `min: 1` e `max: 2`. O resultado é sorteado no backend apenas no momento da captura bem-sucedida e somado ao saldo global `codeFragments` no perfil persistido.
 
 Perfis antigos são migrados durante a leitura, usando saldo inicial zero quando `codeFragments` ainda não existe. A tela de recompensa exibe o valor sorteado na categoria CODE.
+
+## 8.2 Bônus de primeira captura e streaks diários
+
+As recompensas de XP possuem bônus adicionais calculados no backend:
+
+- Cada captura bem-sucedida concede 100 XP base.
+- A primeira captura de cada espécie pelo jogador concede um bônus único de 500 XP.
+- A captura sem erros concede 50 XP adicionais. O frontend envia somente o booleano `noErrors`; o backend calcula o valor.
+- O primeiro evento de captura de cada dia concede 500 XP de streak.
+- No sétimo dia consecutivo de atividade de captura, o bônus diário é de 2500 XP. O ciclo se repete a cada sete dias consecutivos.
+- Capturas adicionais no mesmo dia não concedem outro bônus diário.
+
+Os streaks de captura e de Access Points são independentes. A data é calculada no fuso `America/Sao_Paulo`. Um dia sem atividade reinicia o streak no próximo evento.
+
+O streak de captura concede bônus de XP, mas não adiciona Digital Energy além das 100 unidades base de cada captura. O streak de Access Points também concede Digital Energy; sua regra está descrita em `access-points.md`.
 
 ## Identidade do perfil
 
@@ -288,7 +278,7 @@ As estatísticas acumuladas são persistidas em `profile.statistics`. Elas não 
 
 Cada captura incrementa o total e os contadores de cada Field e Attribute da espécie. `None` também é um Attribute: capturas sem atributo incrementam o contador `NO ATTRIBUTE` e esse valor aparece na grade de Attributes. Decompor um Digimon não reduz essas estatísticas. Perfis antigos são migrados com uma ocorrência mínima para cada categoria descoberta; quando a lista de espécies capturadas identifica uma espécie com `attribute: None`, a migração também cria uma ocorrência mínima de `None`. Frequências históricas exatas não podem ser reconstruídas porque a estrutura anterior armazenava somente presença, não contagem.
 
-O saldo atual de Code Fragments também fica visível no perfil do jogador, separado das estatísticas acumuladas de captura.
+O saldo atual de Code Fragments também fica visível no perfil do jogador, separado das estatísticas acumuladas de captura, e é persistido no backend.
 
 ## 8. Patterns descobertos
 

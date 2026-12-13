@@ -1,6 +1,7 @@
 import { Button } from '../../../../DesignSystem/Button'
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 import { DigimonArtwork } from '../DigimonArtwork'
+import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 
 import {
   getDigimonCp,
@@ -24,29 +25,21 @@ export function DigimonCollectionGrid({
   onSelect
 }: DigimonCollectionGridProps) {
   if (digimons.length === 0) {
+    const hasNoResults = collectionCount > 0
     return (
-      <div
-        className={[
-          'digimon-collection-screen-empty',
-          collectionCount > 0
-            ? 'digimon-collection-screen-empty-no-results'
-            : ''
-        ]
-          .filter(Boolean)
-          .join(' ')}
-      >
-        {collectionCount === 0 ? (
-          <>
-            <h2>{getTexts('GAME_COLLECTION_NO_DIGIMONS_TITLE')}</h2>
-            <p>{getTexts('GAME_COLLECTION_NO_DIGIMONS_DESCRIPTION')}</p>
-          </>
-        ) : (
-          <>
-            <h2>{getTexts('GAME_COLLECTION_NO_RESULTS_TITLE')}</h2>
-            <p>{getTexts('GAME_COLLECTION_NO_RESULTS_DESCRIPTION')}</p>
-          </>
+      <DigimonCollectionEmptyState
+        title={getTexts(
+          hasNoResults
+            ? 'GAME_COLLECTION_NO_RESULTS_TITLE'
+            : 'GAME_COLLECTION_NO_DIGIMONS_TITLE'
         )}
-      </div>
+        description={getTexts(
+          hasNoResults
+            ? 'GAME_COLLECTION_NO_RESULTS_DESCRIPTION'
+            : 'GAME_COLLECTION_NO_DIGIMONS_DESCRIPTION'
+        )}
+        noResults={hasNoResults}
+      />
     )
   }
 

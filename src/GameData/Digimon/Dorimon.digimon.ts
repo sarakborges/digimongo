@@ -5,8 +5,8 @@ export const DORIMON_SPECIES = createInTrainingSpecies(
     id: 'dorimon',
     name: 'Dorimon',
     japaneseName: 'ドリモン',
-    fields: ['Nature Spirits'],
-    codeFragmentDrop: { min: 2, max: 5 },
+    fields: [],
+    codeFragmentDrop: { min: 1, max: 2 },
     description:
       'A wild Lesser Digimon built for straight-line speed. It dislikes domestication and may charge recklessly at anything that approaches; its hardened ears act like horns.',
     referenceUrl: 'https://wikimon.net/Dorimon',

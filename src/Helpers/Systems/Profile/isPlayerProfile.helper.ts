@@ -1,7 +1,9 @@
 import type { PlayerProfile } from '../../../Types'
+import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
+import { isPlayerDailyStreaks } from './isPlayerDailyStreaks.helper'
 import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
 
-type StoredPlayerProfile = Omit<
+export type StoredPlayerProfile = Omit<
   PlayerProfile,
   | 'experience'
   | 'digitalEnergy'
@@ -45,7 +47,7 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
       profile[key] === undefined ||
       (typeof profile[key] === 'number' &&
         Number.isSafeInteger(profile[key]) &&
-        (profile[key] as number) >= 0)
+        profile[key] >= 0)
   )
   const validDiscoveredPatterns =
     profile.discoveredPatterns === undefined ||
@@ -87,6 +89,12 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
       profile.seenPages.every(
         (page) => typeof page === 'string' && page.trim().length > 0
       ))
+  const validCollectionSort =
+    profile.digimonCollectionSort === undefined ||
+    isDigimonCollectionSort(profile.digimonCollectionSort)
+  const validDailyStreaks =
+    profile.dailyStreaks === undefined ||
+    isPlayerDailyStreaks(profile.dailyStreaks)
   const validIntroductionFlags =
     (profile.hasSeenPoiIntroduction === undefined ||
       typeof profile.hasSeenPoiIntroduction === 'boolean') &&
@@ -100,6 +108,8 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
     validCooldowns &&
     validStatistics &&
     validSeenPages &&
+    validCollectionSort &&
+    validDailyStreaks &&
     validIntroductionFlags
   )
 }
