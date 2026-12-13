@@ -657,3 +657,43 @@ No HEAD `492dae7bcc7a37a767700be74e734a34bc6f83fc`, o GitHub Actions CI #983 con
 A validação de build/formatting não substitui teste real de fluxo. A interação com o backend em rede instável, os estados de loading/error/retry, o comportamento de swipe durante uma ação e a consistência visual dos modais ainda precisam de validação em navegador/dispositivo. O frontend segue sem script de testes automatizados.
 
 Nenhum merge, rebase, force-push ou deploy foi realizado.
+
+
+## 14. Revisão funcional complementar do backend PR #11
+
+**Backend HEAD revisado:** `61a2833bf2a07e54737847a642997e5b15d84bba`  
+**Data:** 2026-12-13  
+**PR backend:** #11, aberto e mergeável.
+
+### Problemas encontrados e corrigidos
+
+- **Cooldown de Access Point:** uma tentativa nova durante o cooldown copiava o resultado da coleta anterior para uma nova chave de idempotência e devolvia as recompensas antigas com `replayed: true`. O frontend interpretava isso como sucesso. Agora a tentativa nova recebe conflito e não cria recibo; uma repetição da chave de uma coleta realmente concluída continua retornando o resultado original. Commit `340455f6`.
+- **Preferências nulas:** `@IsOptional()` ignorava tanto `undefined` quanto `null`, permitindo gravar valores incompatíveis com o contrato, como `profile.name = null`. O DTO agora ignora somente propriedades ausentes e valida/rejeita valores nulos. Commit `e4c2468f`.
+- **Geocodificação antes da elegibilidade:** a captura consultava Photon/Nominatim antes de verificar se o spawn havia sido apresentado à conta e se a posição recente estava dentro de 80 metros. A pré-validação agora evita chamadas externas para spawns não apresentados, sem posição recente ou fora de alcance. A transação ainda repete as validações definitivas. Commit `02d0fa91`.
+- **Escrita desnecessária na linha do jogador:** `resolvePlayerId` fazia um UPSERT que atualizava a linha mesmo quando o jogador já existia. Como presença e consulta de spawns são recorrentes, isso criava escrita e lock desnecessários. Agora faz leitura primeiro e só cria o registro quando necessário. Commit `61a2833b`.
+- **Descrição do PR:** removida a afirmação incorreta de que endpoints de remoção/incubação de Digitamas estavam incluídos. Essas ações não fazem parte do PR #11.
+
+### Conferência de dados e contratos
+
+- Os IDs, Fields e listas de ataques das 21 espécies In-Training do frontend foram comparados com `GAMEPLAY_SPECIES`; não foi encontrada divergência nos dados revisados.
+- A geração de level de 1 a 30 em incrementos de 0,5 corresponde à especificação de progressão. Não foi alterada.
+- Os payloads de captura, Access Point, presença, nickname, decomposição, Power Up e atualização de preferências foram conferidos entre os dois repositórios.
+- A validação de proximidade usa a última posição registrada nos 45 segundos anteriores e o limite de 80 metros, conforme as especificações de captura e Access Points.
+
+### Validação automatizada
+
+No backend HEAD `61a2833bf2a07e54737847a642997e5b15d84bba`, GitHub Actions CI #174 concluiu com sucesso:
+
+- `npm run format:check`.
+- Verificações `node --check` dos seis scripts de importação/geração.
+- `npm run build` (NestJS).
+
+O pipeline não executa testes automatizados nem aplica migrations a um banco de validação. Não foi executada validação transacional contra banco real.
+
+### Pendências não visuais
+
+1. **Falha ao persistir fuga:** `useSpawnTokens.removeEncounter` remove o encontro localmente antes de confirmar `POST /api/spawns/dismiss`; quando a chamada falha, só registra o erro no console. Não há retry visível, e o encontro pode reaparecer após recarregar a sessão. A correção precisa integrar o resultado/retry ao fluxo de fuga.
+2. **Testes de integração:** captura, cooldown, idempotência, Power Up, decomposição, nickname, proximidade e concorrência ainda precisam ser exercitados contra um banco de teste. As migrations 008–011 também não foram executadas nesta revisão.
+3. **Concentração de responsabilidades:** `GameplayActionsService` reúne captura, Access Point, decomposição, Power Up, nickname e infraestrutura comum de lock/idempotência em uma classe extensa. É um candidato a separação por domínio; não foi refatorado nesta rodada porque o repositório não possui testes de integração para proteger uma mudança estrutural desse tamanho.
+
+PR #48 e PR #11 permanecem abertos. Nenhum merge, rebase, force-push ou deploy foi realizado.
