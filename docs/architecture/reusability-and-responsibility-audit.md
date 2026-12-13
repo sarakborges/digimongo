@@ -660,7 +660,7 @@ Nenhum merge, rebase, force-push ou deploy foi realizado.
 
 ## 14. Revisão funcional complementar do backend PR #11
 
-**Backend HEAD revisado:** `61a2833bf2a07e54737847a642997e5b15d84bba`  
+**Backend HEAD revisado:** `49a37a4f04eb69e31b5dccfc4856d5ca41807a39`  
 **Data:** 2026-12-13  
 **PR backend:** #11, aberto e mergeável.
 
@@ -693,6 +693,6 @@ O pipeline não executa testes automatizados nem aplica migrations a um banco de
 
 1. **Falha ao persistir fuga — resolvida:** `useSpawnTokens.removeEncounter` agora aguarda a confirmação de `POST /api/spawns/dismiss` antes de remover o encontro local. A ação retorna `Promise<boolean>` até `useCaptureFailureFlow`; em falha, `AsyncOperationFeedback` exibe erro e retry, reutilizando a mesma operação. Commit frontend `beab6297` a `b4ba73f6`. O retry pode ser repetido com segurança porque o descarte do spawn é idempotente.
 2. **Testes de integração:** captura, cooldown, idempotência, Power Up, decomposição, nickname, proximidade e concorrência ainda precisam ser exercitados contra um banco de teste. As migrations 008–011 também não foram executadas nesta revisão.
-3. **Concentração de responsabilidades:** `GameplayActionsService` reúne captura, Access Point, decomposição, Power Up, nickname e infraestrutura comum de lock/idempotência em uma classe extensa. É um candidato a separação por domínio; não foi refatorado nesta rodada porque o repositório não possui testes de integração para proteger uma mudança estrutural desse tamanho.
+3. **Concentração de responsabilidades — resolvida estruturalmente:** `GameplayActionsService` foi reduzido a uma fachada de delegação. As ações foram separadas em `PlayerCaptureActionsService`, `PlayerAccessPointActionsService` e `PlayerDigimonActionsService`. O acesso transacional comum (lock do jogador e recibos de idempotência) ficou em `PlayerGameplayRepository`; normalização do estado e validação da chave ficaram em `player-gameplay.helper.ts`. Os endpoints, os nomes dos métodos usados pelo controller, as transações e as regras de negócio foram preservados. Commits backend: `150d665`, `0552954`, `d36118a`, `1c2f631`, `c766c58`, `33f5550`, `35a9e8a` e `49a37a4`.
 
 PR #48 e PR #11 permanecem abertos. Nenhum merge, rebase, force-push ou deploy foi realizado.
