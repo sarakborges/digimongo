@@ -52,7 +52,6 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
 
               await saveProfile(name)
             }}
-            startAtName
           />
         ) : (
           <>

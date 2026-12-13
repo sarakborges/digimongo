@@ -1,18 +1,18 @@
 # Primeiro acesso, autenticação e criação de perfil
 
 **Status:** fluxo implementado com autenticação por e-mail e senha.  
-**Escopo:** introdução antes do login, cadastro/autenticação, perfil remoto e entrada no Mundo Digital.
+**Escopo:** entrada, autenticação, introdução pós-autenticação, perfil remoto e entrada no Mundo Digital.
 
-## 1. Primeira interação antes da autenticação
+## 1. Tela inicial e autenticação
 
-Na primeira abertura, a aplicação apresenta a introdução antes de solicitar login ou cadastro. O estado é controlado pela chave local `digimongo_first_interaction_completed`.
+Quando não existe uma sessão autenticada válida, a aplicação apresenta a tela Welcome com as ações **SIGN IN** e **CREATE NEW ACCOUNT**.
 
-1. Exibir **WELCOME TO DIGIMON GO!** com as ações **SIGN IN** e **CREATE NEW ACCOUNT**.
-2. A escolha define o modo inicial de autenticação e abre o diálogo com **DIALOG STILL IN DEVELOPMENT** e **CONTINUE**.
-3. **CONTINUE** conclui a primeira interação e abre a tela de autenticação no modo escolhido.
-4. Essa etapa não cria conta nem perfil de jogador.
+- **SIGN IN** abre diretamente o formulário de login.
+- **CREATE NEW ACCOUNT** abre diretamente o formulário de cadastro.
+- A escolha define o modo inicial do formulário; não há introdução intermediária antes da autenticação.
+- A tela Welcome é apresentada novamente sempre que o jogador não estiver autenticado. Não existe uma chave persistente de primeira interação.
 
-Nas próximas aberturas, a introdução não é reapresentada depois que a chave local tiver sido marcada como concluída. Quando a autenticação é aberta diretamente em uma sessão posterior, o modo inicial é **SIGN IN**.
+Se já houver uma sessão válida, a aplicação restaura a sessão e segue para o jogo sem solicitar login novamente.
 
 ## 2. Cadastro e login
 
@@ -31,14 +31,15 @@ Após autenticar, o frontend armazena:
 
 O `access_token` é enviado no cabeçalho `Authorization: Bearer` às rotas protegidas. Ele possui expiração; a aplicação renova a sessão por `POST /api/auth/refresh` com o refresh token. A renovação ocorre na inicialização quando o access token não é aceito e periodicamente durante uma sessão ativa.
 
-Ao sair, a aplicação limpa os dois tokens e o estado remoto mantido em memória.
+Ao sair, a aplicação limpa os dois tokens e o estado remoto mantido em memória. Na próxima abertura, sem uma sessão válida, a tela Welcome é apresentada novamente.
 
 ## 3. Primeiro acesso ao jogo e nome do jogador
 
 Depois da autenticação, o frontend carrega `GET /api/players/state`.
 
-- Se o perfil remoto já tiver um nome válido, o fluxo de nome é ignorado.
-- Se o perfil não tiver nome, o jogo abre diretamente o modal de nome. Não reapresenta as telas Welcome e Dialog.
+- Se o perfil remoto já tiver um nome válido, o jogador prossegue diretamente para a preparação do Mundo Digital.
+- Se o perfil não tiver nome, o jogo apresenta a introdução do Gennai.
+- Ao selecionar **CONTINUE** na introdução, o jogo abre o modal para definir o nome.
 - O nome é normalizado removendo espaços externos e deve conter de 1 a 24 caracteres.
 - O cliente envia o nome por `PATCH /api/players/state`.
 - O modal só fecha e o fluxo só avança depois que a API confirmar o salvamento.
@@ -86,16 +87,17 @@ A tela **TAKING YOU TO THE DIGITAL WORLD** é apresentada depois que a sessão a
 
 ## 6. Estados e transições
 
-| Estado              | Condição de entrada                        | Próxima ação                                        |
-| ------------------- | ------------------------------------------ | --------------------------------------------------- |
-| `FIRST_INTERACTION` | Primeira abertura sem introdução concluída | Welcome → Dialog → Authentication no modo escolhido |
-| `AUTHENTICATION`    | Usuário sem sessão válida                  | Login ou cadastro                                   |
-| `SESSION_RESTORE`   | Tokens encontrados                         | Validar access token ou renovar com refresh token   |
-| `PROFILE_NAME`      | Sessão válida, perfil sem nome             | Solicitar nome e aguardar confirmação da API        |
-| `PREPARING_WORLD`   | Sessão e perfil válidos                    | Carregar localização e Access Points                |
-| `GAME`              | Mundo inicializado                         | Entrar no mapa                                      |
+| Estado | Condição de entrada | Próxima ação |
+| --- | --- | --- |
+| `WELCOME` | Não existe sessão válida | Escolher Sign In ou Sign Up |
+| `AUTHENTICATION` | Jogador escolhe uma opção na tela Welcome | Enviar login ou cadastro |
+| `SESSION_RESTORE` | Existem tokens de sessão | Validar access token ou renovar com refresh token |
+| `PROFILE_INTRODUCTION` | Sessão válida e perfil sem nome | Exibir introdução do Gennai |
+| `PROFILE_NAME` | Jogador continua a introdução | Solicitar nome e aguardar confirmação da API |
+| `PREPARING_WORLD` | Sessão e perfil com nome válidos | Carregar localização e Access Points |
+| `GAME` | Mundo inicializado | Entrar no mapa |
 
-A falha ao salvar o nome mantém o jogador em `PROFILE_NAME`. A falha de autenticação ou restauração mantém o jogador fora do jogo.
+A falha ao salvar o nome mantém o jogador em `PROFILE_NAME`. A falha de autenticação ou restauração mantém o jogador fora do jogo e retorna à tela Welcome.
 
 ## 7. Páginas visitadas e introduções de primeira visita
 
@@ -110,12 +112,15 @@ Cada página mantém seu próprio estado de visita. O `PATCH /api/players/state`
 
 ## 8. Critérios de aceite
 
-- [ ] A primeira interação aparece antes da autenticação e é exibida apenas uma vez por instalação.
-- [ ] A tela Welcome permite escolher Sign in ou Create account e preserva a escolha até abrir a autenticação.
+- [ ] Sem sessão válida, a aplicação sempre apresenta a tela Welcome.
+- [ ] Sign In abre diretamente o formulário de login.
+- [ ] Sign Up abre diretamente o formulário de cadastro.
+- [ ] Não existe chave de localStorage para controlar a exibição da tela Welcome.
 - [ ] A sessão é armazenada com access token e refresh token.
-- [ ] Uma sessão válida é restaurada sem reapresentar a introdução ou o login.
+- [ ] Uma sessão válida é restaurada sem reapresentar o login.
 - [ ] Quando o access token não é aceito, o frontend tenta renová-lo usando o refresh token.
-- [ ] Uma conta sem nome remoto abre diretamente o modal de nome após autenticar.
+- [ ] Uma conta sem nome remoto apresenta a introdução do Gennai depois da autenticação.
+- [ ] O botão Continue da introdução abre o modal de nome.
 - [ ] O modal só fecha depois da confirmação bem-sucedida de `PATCH /api/players/state`.
 - [ ] Falhas de persistência mantêm o modal aberto e exibem erro.
 - [ ] O backend identifica o jogador pelo usuário autenticado; o cliente não envia ID de jogador.

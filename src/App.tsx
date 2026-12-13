@@ -17,29 +17,20 @@ import { Authentication } from './Components/Main/Authentication'
 import { Game } from './Components/Main/Game'
 import { PreAuthenticationOnboarding } from './Components/Main/Onboarding'
 
-const FIRST_INTERACTION_STORAGE_KEY = 'digimongo_first_interaction_completed'
-
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isCheckingSession, setIsCheckingSession] = useState(true)
+  const [isAuthenticationVisible, setIsAuthenticationVisible] = useState(false)
   const [initialAuthenticationMode, setInitialAuthenticationMode] =
     useState<AuthenticationMode>('login')
-  const [hasCompletedFirstInteraction, setHasCompletedFirstInteraction] =
-    useState(
-      () =>
-        window.localStorage.getItem(FIRST_INTERACTION_STORAGE_KEY) === 'true'
-    )
 
-  const completeFirstInteraction = useCallback((mode: AuthenticationMode) => {
-    window.localStorage.setItem(FIRST_INTERACTION_STORAGE_KEY, 'true')
+  const beginAuthentication = useCallback((mode: AuthenticationMode) => {
     setInitialAuthenticationMode(mode)
-    setHasCompletedFirstInteraction(true)
+    setIsAuthenticationVisible(true)
   }, [])
 
   const storeSession = useCallback((session: AuthSession) => {
     clearLegacyPlayerStorage()
-    window.localStorage.setItem(FIRST_INTERACTION_STORAGE_KEY, 'true')
-    setHasCompletedFirstInteraction(true)
     window.localStorage.setItem(
       PLAYER_CLOUD_TOKEN_STORAGE_KEY,
       session.access_token
@@ -48,6 +39,7 @@ export default function App() {
       PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
       session.refresh_token
     )
+    setIsAuthenticationVisible(false)
     setIsAuthenticated(true)
   }, [])
 
@@ -56,6 +48,7 @@ export default function App() {
     window.localStorage.removeItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
     window.localStorage.removeItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY)
     setInitialAuthenticationMode('login')
+    setIsAuthenticationVisible(false)
     setIsAuthenticated(false)
   }, [])
 
@@ -96,11 +89,7 @@ export default function App() {
           }
         )
         if (response.ok) {
-          window.localStorage.setItem(FIRST_INTERACTION_STORAGE_KEY, 'true')
-          if (active) {
-            setHasCompletedFirstInteraction(true)
-            setIsAuthenticated(true)
-          }
+          if (active) setIsAuthenticated(true)
           return
         }
       }
@@ -144,13 +133,13 @@ export default function App() {
   return (
     <GameViewport>
       {!isAuthenticated ? (
-        hasCompletedFirstInteraction ? (
+        isAuthenticationVisible ? (
           <Authentication
             initialMode={initialAuthenticationMode}
             onAuthenticated={storeSession}
           />
         ) : (
-          <PreAuthenticationOnboarding onComplete={completeFirstInteraction} />
+          <PreAuthenticationOnboarding onComplete={beginAuthentication} />
         )
       ) : (
         <Game onLogout={clearSession} />
