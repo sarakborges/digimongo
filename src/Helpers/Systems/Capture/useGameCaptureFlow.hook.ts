@@ -3,7 +3,7 @@ import { useCallback } from 'react'
 import { useGameCaptureSuccess } from './useGameCaptureSuccess.hook'
 
 type UseGameCaptureFlowProps = {
-  removeEncounter: (encounterId: string) => Promise<void>
+  removeEncounter: (encounterId: string) => Promise<boolean>
   onTransition: () => void
   onClearEncounter: () => void
   onViewCapturedDigimon: (digimonId: string) => void
