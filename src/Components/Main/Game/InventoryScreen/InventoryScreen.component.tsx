@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { ITEM_CATALOG, ITEM_CATEGORIES } from '../../../../GameData/Items'
-import { DigimonCollectionEmptyState' from '../DigimonCollectionEmptyState'
+import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { InventoryCategory } from '../InventoryCategory'
 
