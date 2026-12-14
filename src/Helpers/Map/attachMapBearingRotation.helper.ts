@@ -8,7 +8,6 @@ type PointerStart = {
 }
 
 type MapBearingRotation = {
-  isClickSuppressed: () => boolean
   consumeClickSuppression: () => boolean
   cleanup: () => void
 }
@@ -19,7 +18,7 @@ export function attachMapBearingRotation(map: MapLibreMap): MapBearingRotation {
 
   let pointerStart: PointerStart | null = null
   let isDragging = false
-  let suppressNextTokenClick = false
+  let suppressNextMapClick = false
   let clickSuppressionTimeout: number | null = null
 
   const handlePointerDown = (event: PointerEvent) => {
@@ -29,6 +28,12 @@ export function attachMapBearingRotation(map: MapLibreMap): MapBearingRotation {
     ) {
       return
     }
+
+    if (clickSuppressionTimeout !== null) {
+      window.clearTimeout(clickSuppressionTimeout)
+      clickSuppressionTimeout = null
+    }
+    suppressNextMapClick = false
 
     pointerStart = {
       id: event.pointerId,
@@ -55,7 +60,7 @@ export function attachMapBearingRotation(map: MapLibreMap): MapBearingRotation {
       }
 
       isDragging = true
-      suppressNextTokenClick = true
+      suppressNextMapClick = true
     }
 
     map.setBearing(map.getBearing() + deltaX * 0.5)
@@ -74,12 +79,14 @@ export function attachMapBearingRotation(map: MapLibreMap): MapBearingRotation {
       canvas.releasePointerCapture(event.pointerId)
     }
 
+    if (!isDragging) return
+
     if (clickSuppressionTimeout !== null) {
       window.clearTimeout(clickSuppressionTimeout)
     }
 
     clickSuppressionTimeout = window.setTimeout(() => {
-      suppressNextTokenClick = false
+      suppressNextMapClick = false
       clickSuppressionTimeout = null
     }, 300)
   }
@@ -90,13 +97,18 @@ export function attachMapBearingRotation(map: MapLibreMap): MapBearingRotation {
   canvas.addEventListener('pointercancel', handlePointerEnd)
 
   return {
-    isClickSuppressed: () => suppressNextTokenClick,
     consumeClickSuppression: () => {
-      if (!suppressNextTokenClick) {
+      if (!suppressNextMapClick) {
         return false
       }
 
-      suppressNextTokenClick = false
+      suppressNextMapClick = false
+
+      if (clickSuppressionTimeout !== null) {
+        window.clearTimeout(clickSuppressionTimeout)
+        clickSuppressionTimeout = null
+      }
+
       return true
     },
     cleanup: () => {
