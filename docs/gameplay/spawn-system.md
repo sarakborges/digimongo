@@ -236,14 +236,14 @@ A consulta da região e o alcance de interação são conceitos separados.
 
 Parâmetros de gameplay:
 
-| Parâmetro                    |  Valor | Uso                                            |
-| ---------------------------- | -----: | ---------------------------------------------- |
-| Alcance de exibição/seleção  |   80 m | Distância máxima de interação                  |
-| Raio de pré-busca            |   1 km | Região carregada pela API do backend           |
-| Distância mínima de atualização | 600 m | Atualizar o snapshot após deslocamento       |
-| Intervalo mínimo de atualização |  10 s | Limitar atualizações durante movimento       |
-| Atualização sem movimento       |  60 s | Renovar encontros quando o jogador está parado |
-| Duração de instância         | 30 min | Perfil de backend `wild-default`               |
+| Parâmetro                       |  Valor | Uso                                               |
+| ------------------------------- | -----: | ------------------------------------------------- |
+| Alcance de exibição/seleção     |   80 m | Distância máxima de interação                     |
+| Raio de pré-busca               |   1 km | Região pré-carregada pela API do backend          |
+| Distância mínima de atualização |  600 m | Atualizar o snapshot após deslocamento            |
+| Intervalo mínimo de atualização |   10 s | Limitar atualizações durante movimento            |
+| Atualização sem movimento       |   60 s | Renovar encontros quando o jogador está parado    |
+| Duração de instância            | 30 min | Perfil do backend `wild-default`                 |
 
 O frontend mantém uma conexão WebSocket autenticada com o backend e envia a posição atual a cada 5 segundos. O backend envia um snapshot inicial e renova os encontros quando o jogador se desloca pelo menos 600 m (com intervalo mínimo de 10 segundos) ou quando o snapshot chega a 60 segundos de idade. O raio de pré-busca do snapshot é de até 1 km; a interface exibe e permite interagir somente com encontros dentro dos 80 m.
 
