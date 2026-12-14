@@ -17,6 +17,7 @@ type StartPlayerRangeAnimationOptions = {
 }
 
 const POINT_OF_INTEREST_LAYER_IDS = ['poi-glow', 'poi-marker']
+const PLAYER_RANGE_ANIMATION_FRAME_INTERVAL_MS = 66
 
 export function startPlayerRangeAnimation({
   map,
@@ -53,7 +54,7 @@ export function startPlayerRangeAnimation({
       return
     }
 
-    if (timestamp - lastFrame >= 33) {
+    if (timestamp - lastFrame >= PLAYER_RANGE_ANIMATION_FRAME_INTERVAL_MS) {
       const animationDuration = prefersReducedMotion ? 2600 : 1800
       const expansionDuration = prefersReducedMotion ? 1800 : 1200
       const pulseDuration = prefersReducedMotion ? 0 : 180
