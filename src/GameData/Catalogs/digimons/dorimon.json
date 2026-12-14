@@ -10,11 +10,7 @@
   "description": "A wild Lesser Digimon built for straight-line speed. It dislikes domestication and may charge recklessly at anything that approaches; its hardened ears act like horns.",
   "referenceUrl": "https://wikimon.net/Dorimon",
   "image": "/digimons/dorimon.png",
-  "attackIds": [
-    "charge",
-    "san-no-awa-fast",
-    "metal-drop"
-  ],
+  "attackIds": ["charge", "san-no-awa-fast", "metal-drop"],
   "baseStats": {
     "attack": 40,
     "defense": 38,

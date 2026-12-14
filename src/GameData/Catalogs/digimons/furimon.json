@@ -10,10 +10,7 @@
   "description": "A curious Digimon with a hardened neck frill that can fold around its body as protective armor.",
   "referenceUrl": "https://wikimon.net/Frimon",
   "image": "/digimons/furimon.png",
-  "attackIds": [
-    "kamitsuki",
-    "shippo-binta"
-  ],
+  "attackIds": ["kamitsuki", "shippo-binta"],
   "baseStats": {
     "attack": 40,
     "defense": 43,

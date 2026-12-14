@@ -10,10 +10,7 @@
   "description": "An artificially created, four-legged Digimon that forms strong attachments to people.",
   "referenceUrl": "https://wikimon.net/Xiaomon",
   "image": "/digimons/shaomon.png",
-  "attackIds": [
-    "charge",
-    "tummo"
-  ],
+  "attackIds": ["charge", "tummo"],
   "baseStats": {
     "attack": 40,
     "defense": 42,

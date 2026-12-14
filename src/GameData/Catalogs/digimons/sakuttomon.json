@@ -10,10 +10,7 @@
   "description": "A small blade-wielding Digimon with two cutting edges and improved balance from its newly developed feet.",
   "referenceUrl": "https://wikimon.net/Sakuttomon",
   "image": "/digimons/sakuttomon.png",
-  "attackIds": [
-    "kamitsuki",
-    "sakusaku"
-  ],
+  "attackIds": ["kamitsuki", "sakusaku"],
   "baseStats": {
     "attack": 46,
     "defense": 39,

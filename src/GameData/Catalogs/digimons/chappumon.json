@@ -10,10 +10,7 @@
   "description": "An aquatic Digimon found only in clear waters, where it spends much of its time floating at the surface.",
   "referenceUrl": "https://wikimon.net/Chapmon",
   "image": "/digimons/chappumon.png",
-  "attackIds": [
-    "awa",
-    "foam-shower"
-  ],
+  "attackIds": ["awa", "foam-shower"],
   "baseStats": {
     "attack": 36,
     "defense": 45,
