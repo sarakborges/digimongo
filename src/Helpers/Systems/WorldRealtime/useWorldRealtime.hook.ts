@@ -19,7 +19,7 @@ type RealtimeMessage = {
   code?: string
 }
 
-const POSITION_SYNC_INTERVAL_MS = 15000
+const POSITION_SYNC_INTERVAL_MS = 5000
 
 export function useWorldRealtime({
   enabled,
