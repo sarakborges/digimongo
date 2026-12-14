@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { getTexts } from '../../../../Helpers/Language'
 import {
   PLAYER_CLOUD_REQUEST_FINISHED_EVENT,
   PLAYER_CLOUD_REQUEST_STARTED_EVENT
@@ -58,7 +59,7 @@ export function GameRequestOverlay({ enabled }: GameRequestOverlayProps) {
       className={`game-request-overlay game-request-overlay-${phase}`}
       role="status"
       aria-live="polite"
-      aria-label="A request is being processed"
+      aria-label={getTexts('GAME_REQUEST_OVERLAY_LABEL')}
       onAnimationEnd={handleAnimationEnd}
     >
       <span className="game-request-overlay-spinner" aria-hidden="true" />

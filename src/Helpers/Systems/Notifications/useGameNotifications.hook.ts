@@ -5,6 +5,11 @@ import { getTexts } from '../../Language'
 import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperienceProgress.helper'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+import {
+  FRIEND_REQUEST_RECEIVED_EVENT,
+  FRIEND_REQUEST_STATUS_EVENT
+} from '../../../Constants/Friends.constants'
+import { PLAYER_CLOUD_REQUEST_FAILED_EVENT } from '../PlayerCloud/requestPlayerCloud.helper'
 
 type PreviousPlayerRewards = Pick<
   PlayerProfile,
@@ -47,6 +52,39 @@ export function useGameNotifications({
   const dismissLevelUp = useCallback(() => {
     setLevelUpLevel(null)
   }, [])
+
+  useEffect(() => {
+    const handleRequestFailed = () => {
+      enqueueGameToast(getTexts('GAME_REQUEST_FAILED_TOAST'))
+    }
+    const handleFriendRequestReceived = (event: Event) => {
+      const detail = (event as CustomEvent<{ requesterName?: string }>).detail
+      enqueueGameToast(
+        getTexts('GAME_FRIENDS_NEW_REQUEST_TOAST', {
+          '{{NAME}}':
+            detail.requesterName || getTexts('GAME_FRIENDS_UNKNOWN_PLAYER')
+        })
+      )
+    }
+    const handleFriendRequestStatus = (event: Event) => {
+      const detail = (event as CustomEvent<{ status?: string }>).detail
+      if (detail.status === 'accepted') {
+        enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_ACCEPTED_NOTIFICATION'))
+      } else if (detail.status === 'rejected') {
+        enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION'))
+      }
+    }
+
+    window.addEventListener(PLAYER_CLOUD_REQUEST_FAILED_EVENT, handleRequestFailed)
+    window.addEventListener(FRIEND_REQUEST_RECEIVED_EVENT, handleFriendRequestReceived)
+    window.addEventListener(FRIEND_REQUEST_STATUS_EVENT, handleFriendRequestStatus)
+
+    return () => {
+      window.removeEventListener(PLAYER_CLOUD_REQUEST_FAILED_EVENT, handleRequestFailed)
+      window.removeEventListener(FRIEND_REQUEST_RECEIVED_EVENT, handleFriendRequestReceived)
+      window.removeEventListener(FRIEND_REQUEST_STATUS_EVENT, handleFriendRequestStatus)
+    }
+  }, [enqueueGameToast])
 
   useEffect(() => {
     if (!profile) {
@@ -160,6 +198,7 @@ export function useGameNotifications({
     gameToasts,
     dismissGameToast,
     levelUpLevel,
-    dismissLevelUp
+    dismissLevelUp,
+    enqueueGameToast
   }
 }

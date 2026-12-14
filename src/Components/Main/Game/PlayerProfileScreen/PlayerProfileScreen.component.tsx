@@ -24,6 +24,7 @@ type PlayerProfileScreenProps = {
   statistics: PlayerProfileStatistics
   dailyStreaks: PlayerDailyStreaks
   onRenamePlayerName: (name: string) => boolean | Promise<boolean>
+  onToast: (message: string) => void
   onClose: () => void
 }
 
@@ -36,6 +37,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
   statistics,
   dailyStreaks,
   onRenamePlayerName,
+  onToast,
   onClose
 }) => {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
@@ -71,7 +73,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
           />
         </div>
       ) : (
-        <PlayerProfileFriends />
+        <PlayerProfileFriends onToast={onToast} />
       )}
       <GameScreenBackButton
         ariaLabel={getTexts('GAME_CLOSE_MENU')}
