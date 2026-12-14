@@ -25,7 +25,7 @@ export function registerSpawnTokenSelection({
   onSelect
 }: RegisterSpawnTokenSelectionOptions) {
   map.on('click', 'spawn-token-art', (event) => {
-    if (!canInteract() || consumeClickSuppression()) {
+    if (consumeClickSuppression() || !canInteract()) {
       return
     }
 

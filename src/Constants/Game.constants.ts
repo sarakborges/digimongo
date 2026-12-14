@@ -6,7 +6,6 @@ export const MAP_PITCH = 55
 export const MAP_MAX_PITCH = 60
 export const SPAWN_RADIUS_METERS = 80
 export const SPAWN_REFRESH_INTERVAL_MS = 5000
-export const SPAWN_QUERY_MIN_MOVEMENT_METERS = 600
 export const PLAYER_MOVE_SPEED_METERS_PER_SECOND = 100
 export const JOYSTICK_MAX_OFFSET = 34
 export const MIN_WILD_DIGIMON_LEVEL = 1
