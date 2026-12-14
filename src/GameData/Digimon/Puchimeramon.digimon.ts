@@ -5,7 +5,7 @@ export const PUCHIMERAMON_SPECIES = createInTrainingSpecies(
     id: 'puchimeramon',
     name: 'Puchimeramon',
     japaneseName: 'プチメラモン',
-    fields: [],
+    fields: ['Nightmare Soldiers'],
     codeFragmentDrop: { min: 1, max: 2 },
     description:
       'A tiny fire Digimon whose intensely burning Digicore keeps its body ablaze and gives it a wild temperament.',
