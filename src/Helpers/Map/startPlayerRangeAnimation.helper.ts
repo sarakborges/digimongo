@@ -12,6 +12,7 @@ type StartPlayerRangeAnimationOptions = {
   positionRef: MutableRefObject<Coordinates | null>
   isDisposed: () => boolean
   canInteractWithWorld: () => boolean
+  isDungeonMapReady: () => boolean
   shouldUpdateNearbyPoints: (position: Coordinates) => boolean
   updateNearbyPoints: (position: Coordinates) => Promise<void>
 }
@@ -33,6 +34,7 @@ export function startPlayerRangeAnimation({
   positionRef,
   isDisposed,
   canInteractWithWorld,
+  isDungeonMapReady,
   shouldUpdateNearbyPoints,
   updateNearbyPoints
 }: StartPlayerRangeAnimationOptions) {
@@ -45,9 +47,11 @@ export function startPlayerRangeAnimation({
   const animationStartedAt = performance.now()
 
   const setWorldMarkerVisibility = (visible: boolean) => {
-    const visibility = visible ? 'visible' : 'none'
-
     WORLD_MARKER_LAYER_IDS.forEach((layerId) => {
+      const shouldShow =
+        visible && (!layerId.startsWith('dungeon-') || isDungeonMapReady())
+      const visibility = shouldShow ? 'visible' : 'none'
+
       if (
         map.getLayer(layerId) &&
         map.getLayoutProperty(layerId, 'visibility') !== visibility

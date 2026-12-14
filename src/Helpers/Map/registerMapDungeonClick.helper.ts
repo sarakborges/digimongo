@@ -75,11 +75,7 @@ export function registerMapDungeonClick({
 
     const latestPosition = positionRef.current
 
-    if (
-      isDisposed() ||
-      !canInteract() ||
-      !latestPosition
-    ) {
+    if (isDisposed() || !canInteract() || !latestPosition) {
       return
     }
 

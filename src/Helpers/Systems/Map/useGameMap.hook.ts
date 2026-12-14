@@ -135,6 +135,8 @@ export function useGameMap({
       | ((event: { sourceId?: string }) => void)
       | null = null
     let pointsOfInterestLoadStarted = false
+    let dungeonMapLoadStarted = false
+    let dungeonMapReady = false
     let rangeAnimationStarted = false
     let stopPlayerRangeAnimation: () => void = () => undefined
     const resizeObserver =
@@ -169,6 +171,7 @@ export function useGameMap({
         positionRef,
         isDisposed: () => mapDisposed,
         canInteractWithWorld,
+        isDungeonMapReady: () => dungeonMapReady,
         shouldUpdateNearbyPoints: (position) =>
           poiMap.shouldUpdate(position) || dungeonMap.shouldUpdate(position),
         updateNearbyPoints: async (position) => {
@@ -192,39 +195,67 @@ export function useGameMap({
       addGameMapSources(map, initialPosition)
 
       pointsOfInterestSourceListener = (event) => {
-        if (
-          mapDisposed ||
-          pointsOfInterestLoadStarted ||
-          (event.sourceId !== 'pois' && event.sourceId !== 'dungeons') ||
-          !map.isSourceLoaded('pois') ||
-          !map.isSourceLoaded('dungeons')
-        ) {
+        if (mapDisposed) {
           return
         }
 
-        pointsOfInterestLoadStarted = true
-        void Promise.all([poiMap.load(), dungeonMap.load()])
-          .then(() => {
-            if (mapDisposed) {
-              return
-            }
+        if (
+          event.sourceId === 'pois' &&
+          !pointsOfInterestLoadStarted &&
+          map.isSourceLoaded('pois')
+        ) {
+          pointsOfInterestLoadStarted = true
+          void poiMap
+            .load()
+            .then(() => {
+              if (mapDisposed) {
+                return
+              }
 
-            startRangeAnimation()
-            setPointsOfInterestReady(true)
-          })
-          .catch((error: unknown) => {
-            console.error('Could not load nearby world markers.', error)
-
-            if (!mapDisposed) {
               startRangeAnimation()
               setPointsOfInterestReady(true)
-            }
-          })
+            })
+            .catch((error: unknown) => {
+              console.error('Could not load nearby Access Points.', error)
+
+              if (!mapDisposed) {
+                startRangeAnimation()
+                setPointsOfInterestReady(true)
+              }
+            })
+        }
+
+        if (
+          event.sourceId === 'dungeons' &&
+          !dungeonMapLoadStarted &&
+          map.isSourceLoaded('dungeons')
+        ) {
+          dungeonMapLoadStarted = true
+          void dungeonMap
+            .load()
+            .then(() => {
+              if (!mapDisposed) {
+                dungeonMapReady = true
+              }
+            })
+            .catch((error: unknown) => {
+              console.error('Could not load nearby dungeons.', error)
+            })
+        }
       }
       map.on('sourcedata', pointsOfInterestSourceListener)
+      pointsOfInterestSourceListener({ sourceId: 'pois' })
+      pointsOfInterestSourceListener({ sourceId: 'dungeons' })
 
       addPointOfInterestLayers(map, resolveColorToken)
       addDungeonLayers(map, resolveColorToken)
+      for (const layerId of [
+        'dungeon-glow',
+        'dungeon-shadow',
+        'dungeon-marker'
+      ]) {
+        map.setLayoutProperty(layerId, 'visibility', 'none')
+      }
       addSpawnTokenLayers(map, resolveColorToken)
       addPlayerPositionGlowLayer(map, resolveColorToken)
       addPlayerProfileMarker(map, resolveColorToken)
