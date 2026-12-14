@@ -5,9 +5,9 @@
 
 ## 1. Consulta e apresentação
 
-Os Access Points são locais persistentes do mundo. A consulta ao backend retorna os pontos da região solicitada; o frontend mantém as células em cache no IndexedDB e só busca células ausentes ou uma nova versão do catálogo. A lista estática de pontos não precisa de uma conexão em tempo real.
+Os Access Points são locais persistentes do mundo. A descoberta no mapa usa o snapshot unificado enviado pela conexão WebSocket autenticada. Não há uma chamada REST separada para buscar células de Access Points nem uma carga independente do GeoJSON de Dungeons.
 
-Enquanto a experiência do mapa está ativa, o cliente mantém uma conexão WebSocket autenticada em `/api/realtime`. A posição mais recente é enviada pela conexão a cada 5 segundos. O backend grava a presença quando se passam 15 segundos ou quando o jogador se desloca pelo menos 40 metros (respeitando um intervalo mínimo de 5 segundos). Os snapshots de spawns usam um limite separado de deslocamento/idade. Isso mantém a posição usada nas coletas atualizada sem chamadas REST periódicas separadas.
+Enquanto a experiência do mapa está ativa, o cliente mantém uma conexão WebSocket autenticada em `/api/realtime` e envia a posição a cada 5 segundos. Na primeira posição, o backend obtém Access Points e Dungeons em uma consulta ao catálogo e resolve os Spawns. Quando qualquer conjunto precisa ser atualizado, envia uma única mensagem `world.snapshot` contendo `accessPoints`, `dungeons` e `spawns`. Access Points e Dungeons são renovados quando muda a região S2; Spawns são renovados após 600 metros de deslocamento (intervalo mínimo de 10 segundos) ou quando o snapshot chega a 60 segundos. A presença é gravada a cada 15 segundos ou após 40 metros, respeitando o intervalo mínimo de 5 segundos.
 
 A conexão é autenticada com o access token da sessão. Quando ela cai ou atinge a duração máxima da Function na Vercel, o cliente reconecta com backoff e envia a posição atual novamente. A presença e os encontros continuam persistidos no PostgreSQL; o backend não depende do estado em memória da conexão.
 
@@ -15,7 +15,7 @@ A conexão é autenticada com o access token da sessão. Quando ela cai ou ating
 
 Access Points, Dungeons e encontros Digimon seguem o mesmo raio de visibilidade e interação de 80 metros. A posição real do marcador é usada para validar o clique. Os três tipos de marcador ficam ocultos enquanto a velocidade do jogador ultrapassa o limite de interação do mundo (3 m/s), e gestos de rotação do mapa não devem disparar seleções.
 
-A origem dos dados permanece específica de cada entidade: Access Points usam células em cache no IndexedDB, Dungeons usam o catálogo geográfico local e Spawns recebem snapshots pelo WebSocket. Essa diferença não altera as regras de visibilidade e interação.
+Embora os dados tenham origens e regras de domínio distintas, o mapa recebe os três conjuntos no mesmo `world.snapshot`. O backend deriva Dungeons deterministicamente dos Access Points nas células S2 de nível 14 e mantém os conjuntos não alterados em cache na sessão WebSocket.
 
 ## 2. Condições de coleta
 
