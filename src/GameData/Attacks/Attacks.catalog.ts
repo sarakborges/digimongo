@@ -217,7 +217,7 @@ export const DIGIMON_ATTACKS = {
     damage: 32,
     cooldown: 7.5
   },
-  'tummo': {
+  tummo: {
     id: 'tummo',
     name: 'Tummo',
     type: 'charged',
@@ -313,7 +313,7 @@ export const DIGIMON_ATTACKS = {
     damage: 33,
     cooldown: 8
   },
-  'mikkomi': {
+  mikkomi: {
     id: 'mikkomi',
     name: 'Mikkomi',
     type: 'charged',
@@ -345,12 +345,12 @@ export const DIGIMON_ATTACKS = {
     damage: 34,
     cooldown: 8
   },
-  'sakusaku': {
+  sakusaku: {
     id: 'sakusaku',
     name: 'Sakusaku',
     type: 'charged',
     element: 'Steel',
     damage: 35,
     cooldown: 8
-  },
+  }
 } satisfies Record<DigimonAttackId, DigimonAttack>
