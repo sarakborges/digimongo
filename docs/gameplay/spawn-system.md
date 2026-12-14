@@ -296,7 +296,7 @@ A separação é:
 - **Dados do mundo:** spawn points, habitats, nests, perfis, pools e modificadores são persistidos no PostgreSQL.
 - **Instâncias naturais:** resolvidas pelo backend, com espécie e janela estáveis para cada ponto/ciclo.
 - **Estado individual:** perfil, coleção e encontros descartados ficam em `players.state`, associados ao usuário autenticado.
-- **Cache de encontros ativos:** o frontend mantém somente em memória os spawns recebidos por `GET /api/spawns/nearby`; eles são buscados novamente ao iniciar ou atualizar a região.
+- **Cache de encontros ativos:** o frontend mantém somente em memória os spawns recebidos por `spawns.snapshot` no WebSocket; reconectar cria uma nova sessão e solicita um snapshot atualizado.
 - **Frontend:** guarda access token e refresh token no `localStorage`; não persiste `spawnState` localmente nem o envia pelo PATCH genérico.
 
 Os contratos TypeScript descrevem pontos, perfis, pools, contexto, modificadores, instâncias e janelas de ciclo. A seleção geográfica, a espécie e os atributos individuais do encontro são resolvidos e persistidos pelo backend; o frontend apenas apresenta os dados recebidos.
