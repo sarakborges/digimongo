@@ -135,13 +135,11 @@ The Digimon Reference Book describes Baby II / In-Training Digimon as unable to 
 | Wanyamon     |     38 |      34 |      56 |
 | Yarmon       |     30 |      36 |      55 |
 
-
-
 The `attribute` field remains `None` for this stage. The move assignment to `fast` or `charged`, element, damage, cooldown, IVs, and CP are Digimon GO game rules, not official values.
 
 ## Spawn distribution
 
-The natural `wild-common` pool now includes all 21 In-Training species. Weights are relative values, not percentages or official rarity data:
+The natural `wild-common` pool now includes all 38 In-Training species. Weights are relative values, not percentages or official rarity data:
 
 - Weight **4**: Dorimon, Koromon, Tokomon, Nyaromon, Chibimon, Poromon, Upamon.
 - Weight **2**: Tunomon, Pyocomon, Mochimon, Tanemon, Pukamon, Gigimon, Gummymon, Minomon, Wanyamon, Budmon.
@@ -175,45 +173,45 @@ Species Fields are recorded only when Wikimon's species profile explicitly lists
 
 O valor abaixo é o campo **Field** do perfil de cada espécie na Wikimon. O travessão indica que o perfil consultado não declara um Field; não se deve inferir um campo pela linha evolutiva, habitat ou tipo.
 
-| Espécie             | Field          |
-| ------------------- | -------------- |
-| Baumon              | —              |
-| Bibimon              | —              |
-| Bosamon              | —              |
-| Budmon              | —              |
-| Chappumon            | —              |
-| Chicchimon           | —              |
-| Chibimon (Chicomon) | Dragon's Roar  |
-| Chocomon            | —              |
-| Dorimon             | —              |
-| Furafimon            | —              |
-| Furimon              | —              |
-| Gigimon             | Dragon's Roar  |
-| Gummymon            | —              |
-| Hopmon              | Metal Empire   |
-| Kapurimon            | Metal Empire, Nightmare Soldiers |
-| Koromon             | Virus Busters  |
-| Minomon             | —              |
-| Mochimon            | Nature Spirits |
-| Nyaromon            | Virus Busters  |
-| Munmon              | —              |
-| Pokomon             | —              |
-| Kyokyomon            | —              |
-| Pagumon             | —              |
-| Poromon             | Wind Guardians |
-| Puchimeramon         | Nightmare Soldiers |
-| Pukamon             | Deep Savers    |
-| Pusurimon            | —              |
-| Puyoyomon            | —              |
-| Pyocomon            | Wind Guardians |
-| Sakuttomon           | —              |
-| Shaomon              | —              |
-| Tanemon             | —              |
-| Tokomon             | Virus Busters  |
-| Tsumemon             | —              |
-| Tunomon             | —              |
-| Upamon              | Deep Savers    |
-| Wanyamon            | Nature Spirits |
-| Yarmon              | —              |
+| Espécie             | Field                            |
+| ------------------- | -------------------------------- |
+| Baumon              | —                                |
+| Bibimon             | —                                |
+| Bosamon             | —                                |
+| Budmon              | —                                |
+| Chappumon           | —                                |
+| Chicchimon          | —                                |
+| Chibimon (Chicomon) | Dragon's Roar                    |
+| Chocomon            | —                                |
+| Dorimon             | —                                |
+| Furafimon           | —                                |
+| Furimon             | —                                |
+| Gigimon             | Dragon's Roar                    |
+| Gummymon            | —                                |
+| Hopmon              | Metal Empire                     |
+| Kapurimon           | Metal Empire, Nightmare Soldiers |
+| Koromon             | Virus Busters                    |
+| Kyokyomon           | —                                |
+| Minomon             | —                                |
+| Mochimon            | Nature Spirits                   |
+| Munmon              | —                                |
+| Nyaromon            | Virus Busters                    |
+| Pagumon             | —                                |
+| Pokomon             | —                                |
+| Poromon             | Wind Guardians                   |
+| Puchimeramon        | Nightmare Soldiers               |
+| Pukamon             | Deep Savers                      |
+| Pusurimon           | —                                |
+| Puyoyomon           | —                                |
+| Pyocomon            | Wind Guardians                   |
+| Sakuttomon          | —                                |
+| Shaomon             | —                                |
+| Tanemon             | —                                |
+| Tokomon             | Virus Busters                    |
+| Tsumemon            | —                                |
+| Tunomon             | —                                |
+| Upamon              | Deep Savers                      |
+| Wanyamon            | Nature Spirits                   |
+| Yarmon              | —                                |
 
 Referências: perfis individuais da [Wikimon](https://wikimon.net/Field), incluindo [Chicomon](https://wikimon.net/Chicomon), [Gigimon](https://wikimon.net/Gigimon), [Hopmon](https://wikimon.net/Hopmon), [Koromon](https://wikimon.net/Koromon), [Mochimon](https://wikimon.net/Mochimon), [Nyaromon](https://wikimon.net/Nyaromon), [Poromon](https://wikimon.net/Poromon), [Pukamon](https://wikimon.net/Pukamon), [Pyocomon](https://wikimon.net/Pyocomon), [Tokomon](https://wikimon.net/Tokomon), [Upamon](https://wikimon.net/Upamon) e [Wanyamon](https://wikimon.net/Wanyamon).
