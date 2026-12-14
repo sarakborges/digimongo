@@ -1,12 +1,13 @@
 import { useMemo } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { getTexts } from '../../../../Helpers/Language'
-import { usePlayerInventory } from '../../../../Helpers/Systems/Inventory'
-import { ITEM_CATALOG, ITEM_CATEGORIES } from '../../../../GameData/Items'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { InventoryCategory } from '../InventoryCategory'
+
+import { ITEM_CATALOG, ITEM_CATEGORIES } from '../../../../GameData/Items'
+import { getTexts } from '../../../../Helpers/Language'
+import { usePlayerInventory } from '../../../../Helpers/Systems/Inventory'
 
 import './InventoryScreen.style.css'
 
@@ -22,7 +23,9 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
     )
 
     return ITEM_CATEGORIES.filter((category) => category.enabled !== false)
-      .sort((first, second) => (first.sortOrder ?? 0) - (second.sortOrder ?? 0))
+      .sort(
+        (first, second) => (first.sortOrder ?? 0) - (second.sortOrder ?? 0)
+      )
       .map((category) => ({
         category,
         items: ITEM_CATALOG.filter(
@@ -31,7 +34,10 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
             item.categoryId === category.id &&
             (quantities.get(item.id) ?? 0) > 0
         )
-          .sort((first, second) => (first.sortOrder ?? 0) - (second.sortOrder ?? 0))
+          .sort(
+            (first, second) =>
+              (first.sortOrder ?? 0) - (second.sortOrder ?? 0)
+          )
           .map((item) => ({
             ...item,
             quantity: quantities.get(item.id) ?? 0

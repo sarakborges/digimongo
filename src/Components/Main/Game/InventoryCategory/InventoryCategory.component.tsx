@@ -1,4 +1,5 @@
 import type { CatalogItem, ItemCategory } from '../../../../Types'
+
 import { InventoryItem } from '../InventoryItem'
 
 import './InventoryCategory.style.css'

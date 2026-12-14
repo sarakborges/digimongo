@@ -1,6 +1,8 @@
 import type { CatalogItem } from '../../../../Types'
-import { getTexts } from '../../../../Helpers/Language'
+
 import { FaBoxOpen, FaGift } from 'react-icons/fa6'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './InventoryItem.style.css'
 
