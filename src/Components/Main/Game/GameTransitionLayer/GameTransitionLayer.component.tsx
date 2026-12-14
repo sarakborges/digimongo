@@ -1,6 +1,6 @@
 import { ScreenTransition } from '../../../Global/ScreenTransition'
-import { LevelUpModal } from '../LevelUpModal'
 import { GameRequestOverlay } from '../GameRequestOverlay'
+import { LevelUpModal } from '../LevelUpModal'
 
 import './GameTransitionLayer.style.css'
 

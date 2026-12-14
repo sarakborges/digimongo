@@ -1,10 +1,12 @@
 import { type FormEvent, useState } from 'react'
 
+import { FaUserPlus } from 'react-icons/fa6'
+
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
-import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
+
 import { getTexts } from '../../../../Helpers/Language'
-import { FaUserPlus } from 'react-icons/fa6'
+import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerFriendAdd.style.css'
 

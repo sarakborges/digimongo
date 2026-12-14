@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+
 import { getTexts } from '../../../../Helpers/Language'
 import {
   PLAYER_CLOUD_REQUEST_FINISHED_EVENT,
@@ -39,8 +40,14 @@ export function GameRequestOverlay({ enabled }: GameRequestOverlayProps) {
     window.addEventListener(PLAYER_CLOUD_REQUEST_FINISHED_EVENT, handleFinish)
 
     return () => {
-      window.removeEventListener(PLAYER_CLOUD_REQUEST_STARTED_EVENT, handleStart)
-      window.removeEventListener(PLAYER_CLOUD_REQUEST_FINISHED_EVENT, handleFinish)
+      window.removeEventListener(
+        PLAYER_CLOUD_REQUEST_STARTED_EVENT,
+        handleStart
+      )
+      window.removeEventListener(
+        PLAYER_CLOUD_REQUEST_FINISHED_EVENT,
+        handleFinish
+      )
     }
   }, [])
 

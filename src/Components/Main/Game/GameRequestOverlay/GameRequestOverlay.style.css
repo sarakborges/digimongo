@@ -10,11 +10,13 @@
 }
 
 .game-request-overlay-entering {
-  animation: game-request-overlay-enter var(--game-screen-transition-duration) ease-out both;
+  animation: game-request-overlay-enter var(--game-screen-transition-duration)
+    ease-out both;
 }
 
 .game-request-overlay-exiting {
-  animation: game-request-overlay-exit var(--game-screen-transition-duration) ease-out both;
+  animation: game-request-overlay-exit var(--game-screen-transition-duration)
+    ease-out both;
 }
 
 .game-request-overlay-spinner {
