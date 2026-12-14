@@ -9,7 +9,7 @@ import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
 type RegisterMapPointOfInterestClickOptions = {
   map: MapLibreMap
   positionRef: { current: Coordinates | null }
-  consumeClickSuppression: () => boolean
+  isClickSuppressed: () => boolean
   canInteract: () => boolean
   onSelect: (point: PointOfInterest) => void
 }
@@ -17,13 +17,13 @@ type RegisterMapPointOfInterestClickOptions = {
 export function registerMapPointOfInterestClick({
   map,
   positionRef,
-  consumeClickSuppression,
+  isClickSuppressed,
   canInteract,
   onSelect
 }: RegisterMapPointOfInterestClickOptions) {
   map.on('click', 'poi-marker', (event) => {
     if (
-      consumeClickSuppression() ||
+      isClickSuppressed() ||
       !canInteract() ||
       map.queryRenderedFeatures(event.point, {
         layers: ['player-position-marker', 'dungeon-marker']

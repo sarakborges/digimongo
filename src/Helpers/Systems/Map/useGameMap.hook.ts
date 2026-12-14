@@ -233,7 +233,7 @@ export function useGameMap({
       registerMapPointOfInterestClick({
         map,
         positionRef,
-        consumeClickSuppression: mapBearingRotation.consumeClickSuppression,
+        isClickSuppressed: mapBearingRotation.isClickSuppressed,
         canInteract: canInteractWithWorld,
         onSelect: (point) => onPointOfInterestSelectRef.current(point)
       })
@@ -241,7 +241,7 @@ export function useGameMap({
       registerMapDungeonClick({
         map,
         poiMap,
-        consumeClickSuppression: mapBearingRotation.consumeClickSuppression,
+        isClickSuppressed: mapBearingRotation.isClickSuppressed,
         isDisposed: () => mapDisposed,
         canInteract: canInteractWithWorld,
         onSelect: (dungeon) => onDungeonSelectRef.current(dungeon)
@@ -252,7 +252,7 @@ export function useGameMap({
         positionRef,
         tokensRef,
         isDisposed: () => mapDisposed,
-        consumeClickSuppression: mapBearingRotation.consumeClickSuppression,
+        isClickSuppressed: mapBearingRotation.isClickSuppressed,
         canInteract: canInteractWithWorld,
         onEncounterSelect: (encounter) =>
           onEncounterSelectRef.current(encounter)

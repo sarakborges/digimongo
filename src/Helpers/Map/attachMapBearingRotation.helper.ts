@@ -8,7 +8,7 @@ type PointerStart = {
 }
 
 type MapBearingRotation = {
-  consumeClickSuppression: () => boolean
+  isClickSuppressed: () => boolean
   cleanup: () => void
 }
 
@@ -97,20 +97,7 @@ export function attachMapBearingRotation(map: MapLibreMap): MapBearingRotation {
   canvas.addEventListener('pointercancel', handlePointerEnd)
 
   return {
-    consumeClickSuppression: () => {
-      if (!suppressNextMapClick) {
-        return false
-      }
-
-      suppressNextMapClick = false
-
-      if (clickSuppressionTimeout !== null) {
-        window.clearTimeout(clickSuppressionTimeout)
-        clickSuppressionTimeout = null
-      }
-
-      return true
-    },
+    isClickSuppressed: () => suppressNextMapClick,
     cleanup: () => {
       canvas.removeEventListener('pointerdown', handlePointerDown)
       canvas.removeEventListener('pointermove', handlePointerMove)

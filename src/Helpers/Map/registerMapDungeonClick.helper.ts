@@ -7,7 +7,7 @@ import type { Map as MapLibreMap } from 'maplibre-gl'
 type RegisterMapDungeonClickOptions = {
   map: MapLibreMap
   poiMap: ReturnType<typeof createPointOfInterestMap>
-  consumeClickSuppression: () => boolean
+  isClickSuppressed: () => boolean
   isDisposed: () => boolean
   canInteract: () => boolean
   onSelect: (dungeon: PointOfInterest) => void
@@ -16,14 +16,14 @@ type RegisterMapDungeonClickOptions = {
 export function registerMapDungeonClick({
   map,
   poiMap,
-  consumeClickSuppression,
+  isClickSuppressed,
   isDisposed,
   canInteract,
   onSelect
 }: RegisterMapDungeonClickOptions) {
   map.on('click', 'dungeon-marker', async (event) => {
     if (
-      consumeClickSuppression() ||
+      isClickSuppressed() ||
       !canInteract() ||
       map.queryRenderedFeatures(event.point, {
         layers: ['player-position-marker']
