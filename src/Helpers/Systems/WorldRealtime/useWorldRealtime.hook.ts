@@ -183,6 +183,15 @@ export function useWorldRealtime({
           return
         }
 
+        if (message.type === 'friends.request.cancelled') {
+          window.dispatchEvent(
+            new CustomEvent(FRIEND_REQUEST_STATUS_EVENT, {
+              detail: { status: 'cancelled' }
+            })
+          )
+          return
+        }
+
         if (message.type === 'error') {
           console.warn('World realtime synchronization failed:', message.code)
         }

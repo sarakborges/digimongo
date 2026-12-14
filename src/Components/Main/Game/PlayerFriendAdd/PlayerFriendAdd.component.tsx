@@ -38,7 +38,7 @@ export function PlayerFriendAdd({
           placeholder={getTexts('GAME_FRIENDS_FRIEND_CODE_PLACEHOLDER')}
           inputMode="numeric"
           autoComplete="off"
-          maxLength={20}
+          maxLength={12}
           disabled={disabled}
           onChange={(event) =>
             setDraft(event.target.value.replace(/\D/g, '').slice(0, 12))

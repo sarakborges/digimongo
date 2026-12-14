@@ -309,5 +309,7 @@ export const GAME_FRIENDS_REQUEST_ACCEPTED_NOTIFICATION =
   'Your friend request was accepted'
 export const GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION =
   'Your friend request was declined'
+export const GAME_FRIENDS_REQUEST_CANCELLED_NOTIFICATION =
+  'A friend request was removed'
 export const GAME_REQUEST_FAILED_TOAST = 'Action failed. Try again.'
 export const GAME_REQUEST_OVERLAY_LABEL = 'Processing request'

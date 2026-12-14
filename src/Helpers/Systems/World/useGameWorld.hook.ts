@@ -150,7 +150,7 @@ export function useGameWorld({
   )
 
   useWorldRealtime({
-    enabled: profile !== null && position !== null,
+    enabled: profile !== null,
     position,
     onWorldSnapshot: handleWorldSnapshot
   })
