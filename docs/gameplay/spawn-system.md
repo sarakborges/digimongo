@@ -236,14 +236,14 @@ A consulta da região e o alcance de interação são conceitos separados.
 
 Parâmetros de gameplay:
 
-| Parâmetro                       |  Valor | Uso                                               |
-| ------------------------------- | -----: | ------------------------------------------------- |
-| Alcance de exibição/seleção     |   80 m | Distância máxima de interação                     |
-| Raio de pré-busca               |   1 km | Região pré-carregada pela API do backend          |
-| Distância mínima de atualização |  600 m | Atualizar o snapshot após deslocamento            |
-| Intervalo mínimo de atualização |   10 s | Limitar atualizações durante movimento            |
-| Atualização sem movimento       |   60 s | Renovar encontros quando o jogador está parado    |
-| Duração de instância            | 30 min | Perfil do backend `wild-default`                 |
+Parâmetros de gameplay:
+
+- **Alcance de exibição/seleção:** 80 m, distância máxima de interação.
+- **Raio de pré-busca:** até 1 km, região carregada pelo backend.
+- **Deslocamento mínimo para atualização:** 600 m.
+- **Intervalo mínimo entre atualizações:** 10 s.
+- **Atualização sem movimento:** 60 s.
+- **Duração de instância:** 30 min, conforme o perfil `wild-default`.
 
 O frontend mantém uma conexão WebSocket autenticada com o backend e envia a posição atual a cada 5 segundos. O backend envia um snapshot inicial e renova os encontros quando o jogador se desloca pelo menos 600 m (com intervalo mínimo de 10 segundos) ou quando o snapshot chega a 60 segundos de idade. O raio de pré-busca do snapshot é de até 1 km; a interface exibe e permite interagir somente com encontros dentro dos 80 m.
 
@@ -289,7 +289,7 @@ O backend é a autoridade para o mundo de spawns. Os arquivos geográficos não 
 
 O frontend recebe os snapshots de mundo por `spawns.snapshot` na conexão WebSocket autenticada. O backend seleciona os pontos próximos no PostgreSQL, resolve ciclo, perfil, pool ponderado, modificadores e nests de forma determinística, grava as instâncias ativas e envia somente os encontros dentro do raio de pré-busca. O ID da instância é estável entre jogadores e durante o ciclo.
 
-O backend gera os atributos individuais do encontro — level, IVs, ataque rápido e ataque carregado — de forma determinística a partir do ID da instância e os persiste em `spawn_instances.encounter_data`. O mesmo encontro mantém os mesmos atributos para todos os jogadores durante o ciclo. O estado individual de cada jogador em `players.state.spawnState` guarda os encontros descartados. Ao fugir de um encontro, o frontend chama `POST /api/spawns/dismiss`; o backend valida se o spawn foi apresentado àquela conta e registra seu descarte até a expiração. A consulta de spawns ignora descartes ainda válidos, e a captura rejeita um spawn descartado. Os encontros ativos recebidos pela API são apenas um cache em memória no frontend. As capturas e recompensas são persistidas pelo backend. A captura e o descarte alteram a disponibilidade apenas para aquele jogador, não para o mundo.
+O backend gera os atributos individuais do encontro — level, IVs, ataque rápido e ataque carregado — de forma determinística a partir do ID da instância e os persiste em `spawn_instances.encounter_data`. O mesmo encontro mantém os mesmos atributos para todos os jogadores durante o ciclo. O estado individual de cada jogador em `players.state.spawnState` guarda os encontros descartados. Ao fugir de um encontro, o frontend chama `POST /api/spawns/dismiss`; o backend valida se o spawn foi apresentado àquela conta e registra seu descarte até a expiração. A consulta de spawns ignora descartes ainda válidos, e a captura rejeita um spawn descartado. Os encontros ativos recebidos pelo WebSocket são apenas um cache em memória no frontend. As capturas e recompensas são persistidas pelo backend. A captura e o descarte alteram a disponibilidade apenas para aquele jogador, não para o mundo.
 
 A separação é:
 
@@ -312,7 +312,7 @@ A sessão é vinculada à conta autenticada. Ao entrar com a mesma conta em outr
 - PostgreSQL armazena 31.130 spawn points, 4.158 polígonos de habitat e 1.016 nests após a importação inicial.
 - API de spawns resolve ciclos, pesos, modificadores e migração de nests de forma determinística.
 - Instâncias naturais são persistidas em `spawn_instances` e reutilizadas entre jogadores durante o ciclo.
-- O frontend consulta somente a região próxima e mantém o limite de interação de 80 m.
+- O frontend recebe snapshots do WebSocket, consulta a região de pré-busca e mantém o limite de interação de 80 m.
 - Perfil, coleção e estado individual dos encontros são persistidos em `players.state`, associados à conta autenticada.
 - O navegador mantém access token e refresh token em `localStorage`; os dados de gameplay permanecem no backend.
 
