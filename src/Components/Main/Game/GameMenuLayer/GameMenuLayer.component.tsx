@@ -1,6 +1,7 @@
 import type { FC } from 'react'
 
 import { DigitalEncyclopediaScreen } from '../DigitalEncyclopediaScreen'
+import { InventoryScreen } from '../InventoryScreen'
 import { MainMenuScreen } from '../MainMenuScreen'
 import { PlayerProfileScreen } from '../PlayerProfileScreen'
 import { QuestsScreen } from '../QuestsScreen'
@@ -25,6 +26,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   onCloseMenu,
   onLogout,
   onOpenDigimons,
+  onOpenInventory,
   onOpenEncyclopedia,
   onOpenResearch,
   onDismissEncyclopediaIntroduction,
@@ -40,10 +42,12 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
         onClose={onCloseMenu}
         onLogout={onLogout}
         onOpenDigimons={onOpenDigimons}
+        onOpenInventory={onOpenInventory}
         onOpenEncyclopedia={onOpenEncyclopedia}
         onOpenResearch={onOpenResearch}
       />
     )}
+    {screen === 'inventory' && <InventoryScreen onBack={onBackToMenu} />}
     {screen === 'encyclopedia' && (
       <DigitalEncyclopediaScreen
         speciesById={speciesById}

@@ -13,6 +13,8 @@ export const GAME_LEVEL_UP_CLOSE = 'Close level up modal'
 export const GAME_TOASTS_LABEL = 'Game notifications'
 export const GAME_MENU_DIGIMONS_TITLE = 'DIGIMONS'
 export const GAME_MENU_DIGIMONS_DESCRIPTION = 'View your captured Digimons'
+export const GAME_MENU_INVENTORY_TITLE = 'INVENTORY'
+export const GAME_MENU_INVENTORY_DESCRIPTION = 'View your collected items'
 export const GAME_MENU_ENCYCLOPEDIA_TITLE = 'DIGITAL ENCYCLOPEDIA'
 export const GAME_MENU_ENCYCLOPEDIA_DESCRIPTION = 'Browse all Digimon species'
 
@@ -98,6 +100,18 @@ export const GAME_POI_COOLDOWN_REMAINING = 'RECHARGING · {{TIME}}'
 
 // Main menu and collection
 export const GAME_COLLECTION_SCREEN_LABEL = 'Captured Digimons'
+export const GAME_INVENTORY_SCREEN_LABEL = 'Item inventory'
+export const GAME_INVENTORY_TITLE = 'INVENTORY'
+export const GAME_INVENTORY_BACK_LABEL = 'Back to main menu'
+export const GAME_INVENTORY_LOADING = 'LOADING INVENTORY...'
+export const GAME_INVENTORY_ERROR_TITLE = 'INVENTORY UNAVAILABLE'
+export const GAME_INVENTORY_ERROR_DESCRIPTION =
+  'Could not load your items. Check your connection and try again.'
+export const GAME_INVENTORY_RETRY = 'RETRY'
+export const GAME_INVENTORY_NO_ITEMS_TITLE = 'NO ITEMS YET'
+export const GAME_INVENTORY_NO_ITEMS_DESCRIPTION =
+  'Collect rewards from Access Points to fill your inventory.'
+export const GAME_INVENTORY_ITEM_QUANTITY_LABEL = '{{COUNT}} ITEMS OWNED'
 export const GAME_COLLECTION_TITLE = 'DIGIMONS'
 export const GAME_COLLECTION_CAPTURED_COUNT = '{{COUNT}} CAPTURED'
 export const GAME_COLLECTION_SEARCH_PLACEHOLDER = 'Search Digimons'

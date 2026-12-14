@@ -5,7 +5,12 @@ import { DigimonArtwork } from '../DigimonArtwork'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { LogoutConfirmationModal } from '../LogoutConfirmationModal'
 import { MainMenuScreenOption } from '../MainMenuScreenOption'
-import { FaBookOpen, FaFlask, FaRightFromBracket } from 'react-icons/fa6'
+import {
+  FaBookOpen,
+  FaBoxOpen,
+  FaFlask,
+  FaRightFromBracket
+} from 'react-icons/fa6'
 
 import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
 
@@ -17,6 +22,7 @@ type MainMenuScreenProps = {
   onClose: () => void
   onLogout: () => void
   onOpenDigimons: () => void
+  onOpenInventory: () => void
   onOpenEncyclopedia: () => void
   onOpenResearch: () => void
 }
@@ -25,6 +31,7 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onClose,
   onLogout,
   onOpenDigimons,
+  onOpenInventory,
   onOpenEncyclopedia,
   onOpenResearch
 }) => {
@@ -41,6 +48,12 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
         />
       ),
       onClick: onOpenDigimons
+    },
+    {
+      title: getTexts('GAME_MENU_INVENTORY_TITLE'),
+      description: getTexts('GAME_MENU_INVENTORY_DESCRIPTION'),
+      icon: <FaBoxOpen aria-hidden="true" />,
+      onClick: onOpenInventory
     },
     {
       title: getTexts('GAME_MENU_ENCYCLOPEDIA_TITLE'),
