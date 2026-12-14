@@ -5,15 +5,11 @@
 
 ## 1. Consulta e apresentação
 
-Os Access Points são locais persistentes do mundo. A consulta ao backend retorna os pontos da região solicitada; o frontend não calcula recompensas nem altera o inventário por conta própria.
+Os Access Points são locais persistentes do mundo. A consulta ao backend retorna os pontos da região solicitada; o frontend mantém as células em cache no IndexedDB e só busca células ausentes ou uma nova versão do catálogo. A lista estática de pontos não precisa de uma conexão em tempo real.
 
-O mapa informa a posição do jogador ao backend:
+Enquanto a experiência do mapa está ativa, o cliente mantém uma conexão WebSocket autenticada em `/api/realtime`. A posição mais recente é enviada pela conexão a cada 15 segundos. O backend registra presença e envia snapshots de spawns pela mesma conexão, sem chamadas REST periódicas separadas para presença e spawns.
 
-- Na inicialização da experiência de mapa.
-- A cada 15 segundos enquanto o mapa está ativo.
-- Quando o jogador retorna à aba do jogo.
-
-A posição é associada à conta autenticada e armazenada com o horário de registro.
+A conexão é autenticada com o access token da sessão. Quando ela cai ou atinge a duração máxima da Function na Vercel, o cliente reconecta com backoff e envia a posição atual novamente. A presença e os encontros continuam persistidos no PostgreSQL; o backend não depende do estado em memória da conexão.
 
 ## 2. Condições de coleta
 
@@ -56,4 +52,4 @@ O backend valida a distância usando as coordenadas reportadas pelo navegador. I
 
 A resposta da ação contém o estado atualizado do jogador, as recompensas e o timestamp `cooldownUntil`. O frontend atualiza o estado remoto a partir dessa resposta e apresenta a recompensa ao jogador.
 
-A interface não deve incrementar recursos nem calcular cooldown localmente como fonte de verdade.
+A interface não deve incrementar recursos nem calcular cooldown localmente como fonte de verdade. A conexão WebSocket é somente o canal de presença e sincronização de mundo; coleta, captura e demais ações transacionais continuam usando endpoints autenticados com as validações e chaves de idempotência existentes.

@@ -24,9 +24,8 @@ export function useGameWorldInteractions({
   const handlePointOfInterestSelect = useCallback(
     (point: PointOfInterest) => {
       setSelectedPointOfInterest(point)
-      onTransition()
     },
-    [onTransition]
+    []
   )
 
   const handleClosePointOfInterest = useCallback(() => {
@@ -37,9 +36,8 @@ export function useGameWorldInteractions({
   const handleDungeonSelect = useCallback(
     (dungeon: PointOfInterest) => {
       setSelectedDungeon(dungeon)
-      onTransition()
     },
-    [onTransition]
+    []
   )
 
   const handleCloseDungeon = useCallback(() => {
