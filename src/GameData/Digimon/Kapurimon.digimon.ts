@@ -5,7 +5,7 @@ export const KAPURIMON_SPECIES = createInTrainingSpecies(
     id: 'kapurimon',
     name: 'Kapurimon',
     japaneseName: 'カプリモン',
-    fields: ['Metal Empire'],
+    fields: ['Metal Empire', 'Nightmare Soldiers'],
     codeFragmentDrop: { min: 1, max: 2 },
     description:
       'A tiny Digimon wearing a metallic helmet whose antennae receive radio waves and sound, compensating for weak eyesight.',
