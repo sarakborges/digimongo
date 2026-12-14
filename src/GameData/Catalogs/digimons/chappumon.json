@@ -1,0 +1,30 @@
+{
+  "id": "chappumon",
+  "name": "Chappumon",
+  "japaneseName": "チャップモン",
+  "fields": [],
+  "codeFragmentDrop": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "An aquatic Digimon found only in clear waters, where it spends much of its time floating at the surface.",
+  "referenceUrl": "https://wikimon.net/Chapmon",
+  "image": "/digimons/chappumon.png",
+  "attackIds": ["awa", "foam-shower"],
+  "baseStats": {
+    "attack": 36,
+    "defense": 45,
+    "stamina": 60
+  },
+  "stage": "In-Training",
+  "attribute": "None",
+  "patternDropChance": 0.05,
+  "capture": {
+    "clicksRequired": 5,
+    "missEscapeChanceIncrease": 0.1,
+    "movementPattern": "stationary",
+    "movementSpeed": 0,
+    "hitboxWidth": 164,
+    "hitboxHeight": 164
+  }
+}

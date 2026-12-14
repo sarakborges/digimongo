@@ -1,0 +1,30 @@
+{
+  "id": "chicchimon",
+  "name": "Chicchimon",
+  "japaneseName": "チッチモン",
+  "fields": [],
+  "codeFragmentDrop": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "A fluffy yellow chick Digimon that cannot fly yet and gets around by hopping while flapping its tiny wings.",
+  "referenceUrl": "https://wikimon.net/Chicchimon",
+  "image": "/digimons/chicchimon.png",
+  "attackIds": ["san-no-awa-fast", "petit-holy-flare"],
+  "baseStats": {
+    "attack": 38,
+    "defense": 40,
+    "stamina": 58
+  },
+  "stage": "In-Training",
+  "attribute": "None",
+  "patternDropChance": 0.05,
+  "capture": {
+    "clicksRequired": 5,
+    "missEscapeChanceIncrease": 0.1,
+    "movementPattern": "vertical",
+    "movementSpeed": 18,
+    "hitboxWidth": 164,
+    "hitboxHeight": 164
+  }
+}

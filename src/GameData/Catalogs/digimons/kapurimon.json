@@ -1,0 +1,30 @@
+{
+  "id": "kapurimon",
+  "name": "Kapurimon",
+  "japaneseName": "カプリモン",
+  "fields": ["Metal Empire", "Nightmare Soldiers"],
+  "codeFragmentDrop": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "A tiny Digimon wearing a metallic helmet whose antennae receive radio waves and sound, compensating for weak eyesight.",
+  "referenceUrl": "https://wikimon.net/Caprimon",
+  "image": "/digimons/kapurimon.png",
+  "attackIds": ["charge", "howling-hertz"],
+  "baseStats": {
+    "attack": 42,
+    "defense": 46,
+    "stamina": 50
+  },
+  "stage": "In-Training",
+  "attribute": "None",
+  "patternDropChance": 0.05,
+  "capture": {
+    "clicksRequired": 5,
+    "missEscapeChanceIncrease": 0.1,
+    "movementPattern": "stationary",
+    "movementSpeed": 0,
+    "hitboxWidth": 164,
+    "hitboxHeight": 164
+  }
+}

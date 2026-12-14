@@ -1,28 +1,4 @@
-import { createInTrainingSpecies } from '../../Helpers/Digimon/createInTrainingSpecies.helper'
+import type { DigimonSpecies } from '../../Types'
+import species from '../Catalogs/digimons/mochimon.json'
 
-export const MOCHIMON_SPECIES = createInTrainingSpecies(
-  {
-    id: 'mochimon',
-    name: 'Mochimon',
-    japaneseName: 'モチモン',
-    fields: ['Nature Spirits'],
-    codeFragmentDrop: { min: 1, max: 2 },
-    description:
-      'A soft-bodied Digimon with elastic skin and small protrusions beneath its body for movement. It is highly intelligent, understands human speech, and uses elastic bubbles to restrain foes.',
-    referenceUrl: 'https://wikimon.net/Mochimon',
-    image: '/digimons/mochimon.png',
-    attackIds: ['awa', 'shinshukusei-no-aru-awa'],
-    baseStats: {
-      attack: 30,
-      defense: 48,
-      stamina: 59
-    }
-  },
-  {
-    movementPattern: 'unpredictable',
-    movementSpeed: 16,
-    movementSpeedRange: { min: 12, max: 18 },
-    movementFrequency: 2.1,
-    movementPauseDuration: { min: 1.6, max: 2.8 }
-  }
-)
+export const MOCHIMON_SPECIES = species as DigimonSpecies

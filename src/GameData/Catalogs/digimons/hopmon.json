@@ -1,0 +1,30 @@
+{
+  "id": "hopmon",
+  "name": "Hopmon",
+  "japaneseName": "ホップモン",
+  "fields": ["Metal Empire"],
+  "codeFragmentDrop": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "A Baby Dragon Digimon covered in tiny scales that make it sturdier than it looks. It has overcome its timidity and developed a strong sense of justice even while young.",
+  "referenceUrl": "https://wikimon.net/Hopmon",
+  "image": "/digimons/hopmon.png",
+  "attackIds": ["tackle-fast", "hop-hip"],
+  "baseStats": {
+    "attack": 30,
+    "defense": 50,
+    "stamina": 56
+  },
+  "stage": "In-Training",
+  "attribute": "None",
+  "patternDropChance": 0.05,
+  "capture": {
+    "clicksRequired": 5,
+    "missEscapeChanceIncrease": 0.1,
+    "movementPattern": "horizontal",
+    "movementSpeed": 20,
+    "hitboxWidth": 164,
+    "hitboxHeight": 164
+  }
+}
