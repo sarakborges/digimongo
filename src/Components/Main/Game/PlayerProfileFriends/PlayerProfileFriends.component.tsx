@@ -25,14 +25,17 @@ export function PlayerProfileFriends({ onToast }: PlayerProfileFriendsProps) {
     { value: 'add', label: getTexts('GAME_FRIENDS_TAB_ADD') }
   ]
 
-  async function addFriend(friendCode: string) {
+  async function addFriend(friendCode: string): Promise<boolean> {
     try {
       if (await friends.sendFriendRequest(friendCode)) {
         onToast(getTexts('GAME_FRIENDS_REQUEST_SENT_TOAST'))
+        return true
       }
     } catch {
       // The shared request handler displays the failure toast.
     }
+
+    return false
   }
 
   async function acceptRequest(requestId: string) {

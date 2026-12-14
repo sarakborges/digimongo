@@ -11,7 +11,7 @@ import './PlayerFriendAdd.style.css'
 type PlayerFriendAddProps = {
   friendCode: string
   disabled: boolean
-  onAdd: (friendCode: string) => void
+  onAdd: (friendCode: string) => Promise<boolean>
 }
 
 export function PlayerFriendAdd({
@@ -21,11 +21,10 @@ export function PlayerFriendAdd({
 }: PlayerFriendAddProps) {
   const [draft, setDraft] = useState('')
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (draft.length !== 12 || disabled) return
-    onAdd(draft)
-    setDraft('')
+    if (await onAdd(draft)) setDraft('')
   }
 
   return (
@@ -38,7 +37,7 @@ export function PlayerFriendAdd({
           placeholder={getTexts('GAME_FRIENDS_FRIEND_CODE_PLACEHOLDER')}
           inputMode="numeric"
           autoComplete="off"
-          maxLength={12}
+          maxLength={20}
           disabled={disabled}
           onChange={(event) =>
             setDraft(event.target.value.replace(/\D/g, '').slice(0, 12))
