@@ -1,5 +1,6 @@
 export { usePlayerCloudSession } from './usePlayerCloudSession.hook'
 export {
+  getPlayerCloudAccessToken,
   getPlayerCloudApiBaseUrl,
   getPlayerCloudState,
   resetPlayerCloudSession,
