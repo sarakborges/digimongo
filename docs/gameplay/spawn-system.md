@@ -240,14 +240,14 @@ Parâmetros de gameplay:
 | ---------------------------- | -----: | ---------------------------------------------- |
 | Alcance de exibição/seleção  |   80 m | Distância máxima de interação                  |
 | Raio de pré-busca            |   1 km | Região carregada pela API do backend           |
-| Distância mínima de consulta |  600 m | Evitar chamadas por pequenos deslocamentos     |
-| Intervalo mínimo de consulta |   10 s | Limitar consultas durante movimento            |
-| Atualização sem movimento    |   60 s | Renovar encontros quando o jogador está parado |
+| Distância mínima de atualização | 600 m | Atualizar o snapshot após deslocamento       |
+| Intervalo mínimo de atualização |  10 s | Limitar atualizações durante movimento       |
+| Atualização sem movimento       |  60 s | Renovar encontros quando o jogador está parado |
 | Duração de instância         | 30 min | Perfil de backend `wild-default`               |
 
-O hook do frontend consulta o backend em uma região de até 1 km, mas exibe e permite interagir somente com encontros dentro do alcance de 80 m. A consulta é limitada por distância e tempo; o frontend não baixa a coleção completa de pontos.
+O frontend mantém uma conexão WebSocket autenticada com o backend e envia a posição atual a cada 5 segundos. O backend envia um snapshot inicial e renova os encontros quando o jogador se desloca pelo menos 600 m (com intervalo mínimo de 10 segundos) ou quando o snapshot chega a 60 segundos de idade. O raio de pré-busca do snapshot é de até 1 km; a interface exibe e permite interagir somente com encontros dentro dos 80 m.
 
-A posição virtual do joystick é a referência de distância quando o jogador estiver usando movimento virtual. O backend aceita um raio de consulta de até 1 km.
+A posição virtual do joystick é a referência de distância quando o jogador estiver usando movimento virtual. A conexão não substitui os endpoints transacionais de captura e descarte.
 
 ## 8. Pools e contexto de seleção
 
@@ -287,7 +287,7 @@ Regras da primeira versão:
 
 O backend é a autoridade para o mundo de spawns. Os arquivos geográficos não são enviados ao navegador nem carregados do diretório `public/data`.
 
-O frontend consulta `GET /api/spawns/nearby?latitude=...&longitude=...&radiusMeters=...`. O backend seleciona os pontos próximos no PostgreSQL, resolve ciclo, perfil, pool ponderado, modificadores e nests de forma determinística, grava as instâncias ativas e devolve somente os encontros dentro da região solicitada. O ID da instância é estável entre jogadores e durante o ciclo.
+O frontend recebe os snapshots de mundo por `spawns.snapshot` na conexão WebSocket autenticada. O backend seleciona os pontos próximos no PostgreSQL, resolve ciclo, perfil, pool ponderado, modificadores e nests de forma determinística, grava as instâncias ativas e envia somente os encontros dentro do raio de pré-busca. O ID da instância é estável entre jogadores e durante o ciclo.
 
 O backend gera os atributos individuais do encontro — level, IVs, ataque rápido e ataque carregado — de forma determinística a partir do ID da instância e os persiste em `spawn_instances.encounter_data`. O mesmo encontro mantém os mesmos atributos para todos os jogadores durante o ciclo. O estado individual de cada jogador em `players.state.spawnState` guarda os encontros descartados. Ao fugir de um encontro, o frontend chama `POST /api/spawns/dismiss`; o backend valida se o spawn foi apresentado àquela conta e registra seu descarte até a expiração. A consulta de spawns ignora descartes ainda válidos, e a captura rejeita um spawn descartado. Os encontros ativos recebidos pela API são apenas um cache em memória no frontend. As capturas e recompensas são persistidas pelo backend. A captura e o descarte alteram a disponibilidade apenas para aquele jogador, não para o mundo.
 

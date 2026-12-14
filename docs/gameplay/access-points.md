@@ -11,6 +11,12 @@ Enquanto a experiência do mapa está ativa, o cliente mantém uma conexão WebS
 
 A conexão é autenticada com o access token da sessão. Quando ela cai ou atinge a duração máxima da Function na Vercel, o cliente reconecta com backoff e envia a posição atual novamente. A presença e os encontros continuam persistidos no PostgreSQL; o backend não depende do estado em memória da conexão.
 
+## 1.1. Visibilidade e interação no mapa
+
+Access Points, Dungeons e encontros Digimon seguem o mesmo raio de visibilidade e interação de 80 metros. A posição real do marcador é usada para validar o clique. Os três tipos de marcador ficam ocultos enquanto a velocidade do jogador ultrapassa o limite de interação do mundo (3 m/s), e gestos de rotação do mapa não devem disparar seleções.
+
+A origem dos dados permanece específica de cada entidade: Access Points usam células em cache no IndexedDB, Dungeons usam o catálogo geográfico local e Spawns recebem snapshots pelo WebSocket. Essa diferença não altera as regras de visibilidade e interação.
+
 ## 2. Condições de coleta
 
 A coleta é realizada por `POST /api/players/access-points/interactions`.
