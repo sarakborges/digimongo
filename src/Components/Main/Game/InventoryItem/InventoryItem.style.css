@@ -1,0 +1,52 @@
+.inventory-item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 10px 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--palette-blue) 24%, transparent);
+}
+
+.inventory-item-icon {
+  display: grid;
+  width: 38px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
+  border-radius: 10px;
+  color: var(--palette-cyan);
+  background: color-mix(in srgb, var(--palette-blue) 12%, transparent);
+  font-size: 17px;
+}
+
+.inventory-item-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inventory-item-copy h3,
+.inventory-item-copy p {
+  margin: 0;
+}
+
+.inventory-item-copy h3 {
+  color: var(--palette-white);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.inventory-item-copy p {
+  color: color-mix(in srgb, var(--palette-white) 68%, transparent);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.inventory-item-quantity {
+  color: var(--palette-yellow);
+  font-size: 14px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
