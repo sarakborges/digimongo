@@ -5,8 +5,9 @@ import type { GameTabOption } from '../GameTabs'
 import { PlayerFriendAdd } from '../PlayerFriendAdd'
 import { PlayerFriendRequests } from '../PlayerFriendRequests'
 import { PlayerFriendsList } from '../PlayerFriendsList'
-import { usePlayerFriends } from '../../../../Helpers/Systems/Friends'
+
 import { getTexts } from '../../../../Helpers/Language'
+import { usePlayerFriends } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerProfileFriends.style.css'
 
@@ -69,7 +70,10 @@ export function PlayerProfileFriends({ onToast }: PlayerProfileFriendsProps) {
   }
 
   return (
-    <div className="player-profile-friends game-screen-tab-panel" role="tabpanel">
+    <div
+      className="player-profile-friends game-screen-tab-panel"
+      role="tabpanel"
+    >
       <GameTabs
         activeTab={activeTab}
         tabs={tabs}

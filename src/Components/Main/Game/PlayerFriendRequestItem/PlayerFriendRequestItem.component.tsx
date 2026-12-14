@@ -1,8 +1,11 @@
-import { Button } from '../../../../DesignSystem/Button'
-import type { PlayerFriendRequest } from '../../../../Types'
-import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
-import { getTexts } from '../../../../Helpers/Language'
 import { FaCheck, FaTrash, FaXmark } from 'react-icons/fa6'
+
+import type { PlayerFriendRequest } from '../../../../Types'
+
+import { Button } from '../../../../DesignSystem/Button'
+
+import { getTexts } from '../../../../Helpers/Language'
+import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerFriendRequestItem.style.css'
 

@@ -1,6 +1,7 @@
 import type { PlayerFriend } from '../../../../Types'
-import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
+
 import { getTexts } from '../../../../Helpers/Language'
+import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerFriendsList.style.css'
 
@@ -10,7 +11,11 @@ type PlayerFriendsListProps = {
 
 export function PlayerFriendsList({ friends }: PlayerFriendsListProps) {
   if (friends.length === 0) {
-    return <p className="player-friends-empty">{getTexts('GAME_FRIENDS_LIST_EMPTY')}</p>
+    return (
+      <p className="player-friends-empty">
+        {getTexts('GAME_FRIENDS_LIST_EMPTY')}
+      </p>
+    )
   }
 
   return (
