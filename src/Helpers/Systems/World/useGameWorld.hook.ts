@@ -8,6 +8,7 @@ import type {
 import { useGameMap, usePlayerMapPosition, useSpawnTokenMap } from '../Map'
 import { usePlayerLocation, usePlayerMovement } from '../Player'
 import { useSpawnTokens } from '../Spawns'
+import { useWorldRealtime } from '../WorldRealtime'
 
 import { ACCESS_POINT_MAX_GAMEPLAY_SPEED_METERS_PER_SECOND } from '../../../Constants/AccessPoints.constants'
 import { PLAYER_MOVE_SPEED_METERS_PER_SECOND } from '../../../Constants/Game.constants'
@@ -130,7 +131,15 @@ export function useGameWorld({
     pointOfInterestCooldownRefresh
   ])
 
-  const { nearbyTokens, removeEncounter } = useSpawnTokens({ position })
+  const { nearbyTokens, removeEncounter, syncSpawnInstances } = useSpawnTokens({
+    position
+  })
+
+  useWorldRealtime({
+    enabled: profile !== null && position !== null,
+    position,
+    onSpawnsSnapshot: syncSpawnInstances
+  })
 
   useSpawnTokenMap({ tokens: nearbyTokens, mapRef, mapReady, tokensRef })
 
