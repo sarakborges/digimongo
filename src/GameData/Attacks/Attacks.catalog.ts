@@ -216,7 +216,7 @@ export const DIGIMON_ATTACKS = {
     element: 'Dark',
     damage: 32,
     cooldown: 7.5
-  }
+  },
   'tummo': {
     id: 'tummo',
     name: 'Tummo',
