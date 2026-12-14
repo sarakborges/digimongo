@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 
 import type { Coordinates, WorldSnapshot } from '../../../Types'
-
 import {
   getPlayerCloudAccessToken,
   getPlayerCloudApiBaseUrl
@@ -9,9 +8,9 @@ import {
 import { parseWorldSnapshot } from './parseWorldSnapshot.helper'
 
 import {
+  FRIENDS_UPDATED_EVENT,
   FRIEND_REQUEST_RECEIVED_EVENT,
-  FRIEND_REQUEST_STATUS_EVENT,
-  FRIENDS_UPDATED_EVENT
+  FRIEND_REQUEST_STATUS_EVENT
 } from '../../../Constants/Friends.constants'
 
 type UseWorldRealtimeProps = {

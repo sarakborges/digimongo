@@ -1,9 +1,8 @@
 import { type FormEvent, useState } from 'react'
 
-import { FaUserPlus } from 'react-icons/fa6'
-
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
+import { FaUserPlus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'

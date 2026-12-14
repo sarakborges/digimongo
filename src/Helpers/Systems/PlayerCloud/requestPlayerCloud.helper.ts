@@ -14,9 +14,7 @@ export const PLAYER_CLOUD_REQUEST_FAILED_EVENT = 'digimongo:request-failed'
 function dispatchRequestEvent(name: string, requestId: string) {
   if (typeof window === 'undefined') return
 
-  window.dispatchEvent(
-    new CustomEvent(name, { detail: { requestId } })
-  )
+  window.dispatchEvent(new CustomEvent(name, { detail: { requestId } }))
 }
 
 export async function requestPlayerCloud({

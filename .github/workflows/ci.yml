@@ -28,11 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Temporary Prettier output for friends changes
-        run: |
-          npx prettier --write src/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.component.tsx src/Components/Main/Game/PlayerFriendRequestItem/PlayerFriendRequestItem.component.tsx src/Components/Main/Game/PlayerFriendRequests/PlayerFriendRequests.component.tsx src/Helpers/Systems/Friends/usePlayerFriends.hook.ts src/Helpers/Systems/Notifications/useGameNotifications.hook.ts src/Helpers/Systems/PlayerCloud/requestPlayerCloud.helper.ts src/Helpers/Systems/WorldRealtime/useWorldRealtime.hook.ts
-          git diff -- src/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.component.tsx src/Components/Main/Game/PlayerFriendRequestItem/PlayerFriendRequestItem.component.tsx src/Components/Main/Game/PlayerFriendRequests/PlayerFriendRequests.component.tsx src/Helpers/Systems/Friends/usePlayerFriends.hook.ts src/Helpers/Systems/Notifications/useGameNotifications.hook.ts src/Helpers/Systems/PlayerCloud/requestPlayerCloud.helper.ts src/Helpers/Systems/WorldRealtime/useWorldRealtime.hook.ts
-
       - name: Check formatting
         run: npm run format:check
 

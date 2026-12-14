@@ -1,8 +1,6 @@
-import { FaCheck, FaTrash, FaXmark } from 'react-icons/fa6'
-
-import type { PlayerFriendRequest } from '../../../../Types'
-
 import { Button } from '../../../../DesignSystem/Button'
+import type { PlayerFriendRequest } from '../../../../Types'
+import { FaCheck, FaTrash, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
