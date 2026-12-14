@@ -1,28 +1,4 @@
-import { createInTrainingSpecies } from '../../Helpers/Digimon/createInTrainingSpecies.helper'
+import type { DigimonSpecies } from '../../Types'
+import species from '../Catalogs/digimons/nyaromon.json'
 
-export const NYAROMON_SPECIES = createInTrainingSpecies(
-  {
-    id: 'nyaromon',
-    name: 'Nyaromon',
-    japaneseName: 'ニャロモン',
-    fields: ['Virus Busters'],
-    codeFragmentDrop: { min: 1, max: 2 },
-    description:
-      'A cat-like Digimon that is curious, capricious, and sometimes lonely. Its tail attack has never been known to make an opponent flinch.',
-    referenceUrl: 'https://wikimon.net/Nyaromon',
-    image: '/digimons/nyaromon.png',
-    attackIds: ['awa', 'fox-tail'],
-    baseStats: {
-      attack: 26,
-      defense: 38,
-      stamina: 56
-    }
-  },
-  {
-    movementPattern: 'unpredictable',
-    movementSpeed: 30,
-    movementSpeedRange: { min: 22, max: 34 },
-    movementFrequency: 1,
-    movementPauseDuration: { min: 0.5, max: 1.3 }
-  }
-)
+export const NYAROMON_SPECIES = species as DigimonSpecies

@@ -1,25 +1,4 @@
-import { createInTrainingSpecies } from '../../Helpers/Digimon/createInTrainingSpecies.helper'
+import type { DigimonSpecies } from '../../Types'
+import species from '../Catalogs/digimons/pukamon.json'
 
-export const PUKAMON_SPECIES = createInTrainingSpecies(
-  {
-    id: 'pukamon',
-    name: 'Pukamon',
-    japaneseName: 'プカモン',
-    fields: ['Deep Savers'],
-    codeFragmentDrop: { min: 1, max: 2 },
-    description:
-      'A playful aquatic-dinosaur-like Digimon with seahorse-like movements. It is skittish around strangers and cannot stay long in deep, cold water.',
-    referenceUrl: 'https://wikimon.net/Pukamon',
-    image: '/digimons/pukamon.png',
-    attackIds: ['awa', 'kuuki-no-awa', 'shabon-no-awa'],
-    baseStats: {
-      attack: 32,
-      defense: 36,
-      stamina: 59
-    }
-  },
-  {
-    movementPattern: 'horizontal',
-    movementSpeed: 17
-  }
-)
+export const PUKAMON_SPECIES = species as DigimonSpecies

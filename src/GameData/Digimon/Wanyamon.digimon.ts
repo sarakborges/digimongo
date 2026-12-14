@@ -1,28 +1,4 @@
-import { createInTrainingSpecies } from '../../Helpers/Digimon/createInTrainingSpecies.helper'
+import type { DigimonSpecies } from '../../Types'
+import species from '../Catalogs/digimons/wanyamon.json'
 
-export const WANYAMON_SPECIES = createInTrainingSpecies(
-  {
-    id: 'wanyamon',
-    name: 'Wanyamon',
-    japaneseName: 'ワニャモン',
-    fields: ['Nature Spirits'],
-    codeFragmentDrop: { min: 1, max: 2 },
-    description:
-      'A Digimon formed from data of small pets such as dogs and cats. It moves surprisingly fast, bonds closely when treated affectionately, and may suddenly bite after acting cute.',
-    referenceUrl: 'https://wikimon.net/Wanyamon',
-    image: '/digimons/wanyamon.png',
-    attackIds: ['awa', 'smile-fang'],
-    baseStats: {
-      attack: 38,
-      defense: 34,
-      stamina: 56
-    }
-  },
-  {
-    movementPattern: 'unpredictable',
-    movementSpeed: 36,
-    movementSpeedRange: { min: 30, max: 40 },
-    movementFrequency: 0.9,
-    movementPauseDuration: { min: 0.35, max: 0.85 }
-  }
-)
+export const WANYAMON_SPECIES = species as DigimonSpecies

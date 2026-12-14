@@ -1,19 +1,4 @@
-import { createInTrainingSpecies } from '../../Helpers/Digimon/createInTrainingSpecies.helper'
+import type { DigimonSpecies } from '../../Types'
+import species from '../Catalogs/digimons/chocomon.json'
 
-export const CHOCOMON_SPECIES = createInTrainingSpecies({
-  id: 'chocomon',
-  name: 'Chocomon',
-  japaneseName: 'チョコモン',
-  fields: [],
-  codeFragmentDrop: { min: 1, max: 2 },
-  description:
-    'A docile Digimon closely bonded with the energetic Gummymon. The pair usually act together and become weak when separated; Chocomon attacks by spitting adhesive bubbles.',
-  referenceUrl: 'https://wikimon.net/Chocomon',
-  image: '/digimons/chocomon.png',
-  attackIds: ['san-no-awa-fast', 'double-bobble'],
-  baseStats: {
-    attack: 22,
-    defense: 43,
-    stamina: 59
-  }
-})
+export const CHOCOMON_SPECIES = species as DigimonSpecies
