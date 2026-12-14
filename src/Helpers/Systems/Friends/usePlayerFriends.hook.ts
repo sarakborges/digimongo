@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { PlayerFriendsState } from '../../../Types'
-import { FRIENDS_UPDATED_EVENT } from '../../../Constants/Friends.constants'
+
 import {
   getPlayerCloudAccessToken,
   getPlayerCloudApiBaseUrl
 } from '../PlayerCloud/playerCloudStore.helper'
 import { requestPlayerCloud } from '../PlayerCloud/requestPlayerCloud.helper'
+
+import { FRIENDS_UPDATED_EVENT } from '../../../Constants/Friends.constants'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)

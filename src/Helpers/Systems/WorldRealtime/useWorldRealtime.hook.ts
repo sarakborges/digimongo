@@ -1,16 +1,18 @@
 import { useEffect, useRef } from 'react'
 
 import type { Coordinates, WorldSnapshot } from '../../../Types'
-import {
-  FRIENDS_UPDATED_EVENT,
-  FRIEND_REQUEST_RECEIVED_EVENT,
-  FRIEND_REQUEST_STATUS_EVENT
-} from '../../../Constants/Friends.constants'
+
 import {
   getPlayerCloudAccessToken,
   getPlayerCloudApiBaseUrl
 } from '../PlayerCloud/playerCloudStore.helper'
 import { parseWorldSnapshot } from './parseWorldSnapshot.helper'
+
+import {
+  FRIEND_REQUEST_RECEIVED_EVENT,
+  FRIEND_REQUEST_STATUS_EVENT,
+  FRIENDS_UPDATED_EVENT
+} from '../../../Constants/Friends.constants'
 
 type UseWorldRealtimeProps = {
   enabled: boolean

@@ -303,8 +303,11 @@ export const GAME_FRIENDS_REQUEST_SENT_TOAST = 'Friend request sent'
 export const GAME_FRIENDS_REQUEST_ACCEPTED_TOAST = 'Friend request accepted'
 export const GAME_FRIENDS_REQUEST_REJECTED_TOAST = 'Friend request declined'
 export const GAME_FRIENDS_REQUEST_REMOVED_TOAST = 'Friend request removed'
-export const GAME_FRIENDS_NEW_REQUEST_TOAST = '{{NAME}} sent you a friend request'
-export const GAME_FRIENDS_REQUEST_ACCEPTED_NOTIFICATION = 'Your friend request was accepted'
-export const GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION = 'Your friend request was declined'
+export const GAME_FRIENDS_NEW_REQUEST_TOAST =
+  '{{NAME}} sent you a friend request'
+export const GAME_FRIENDS_REQUEST_ACCEPTED_NOTIFICATION =
+  'Your friend request was accepted'
+export const GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION =
+  'Your friend request was declined'
 export const GAME_REQUEST_FAILED_TOAST = 'Action failed. Try again.'
 export const GAME_REQUEST_OVERLAY_LABEL = 'Processing request'
