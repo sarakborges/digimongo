@@ -33,6 +33,7 @@ import {
   applyMapPalette,
   attachMapBearingRotation,
   createPointOfInterestMap,
+  createDungeonMap,
   createRemotePointOfInterestMap,
   loadDigimonTokenImages,
   registerMapDungeonClick,
@@ -154,6 +155,8 @@ export function useGameMap({
         )
       : createPointOfInterestMap(map, initialPosition, positionRef)
 
+    const dungeonMap = createDungeonMap(map, initialPosition, positionRef)
+
     const startRangeAnimation = () => {
       if (rangeAnimationStarted || mapDisposed) {
         return
@@ -166,8 +169,14 @@ export function useGameMap({
         positionRef,
         isDisposed: () => mapDisposed,
         canInteractWithWorld,
-        shouldUpdateNearbyPoints: poiMap.shouldUpdate,
-        updateNearbyPoints: poiMap.updateVisiblePointOfInterests
+        shouldUpdateNearbyPoints: (position) =>
+          poiMap.shouldUpdate(position) || dungeonMap.shouldUpdate(position),
+        updateNearbyPoints: async (position) => {
+          await Promise.all([
+            poiMap.updateVisiblePointOfInterests(position),
+            dungeonMap.updateVisibleDungeons(position)
+          ])
+        }
       })
     }
 
@@ -186,18 +195,15 @@ export function useGameMap({
         if (
           mapDisposed ||
           pointsOfInterestLoadStarted ||
-          event.sourceId !== 'pois' ||
-          !map.isSourceLoaded('pois')
+          (event.sourceId !== 'pois' && event.sourceId !== 'dungeons') ||
+          !map.isSourceLoaded('pois') ||
+          !map.isSourceLoaded('dungeons')
         ) {
           return
         }
 
         pointsOfInterestLoadStarted = true
-        map.off('sourcedata', pointsOfInterestSourceListener!)
-        pointsOfInterestSourceListener = null
-
-        void poiMap
-          .load()
+        void Promise.all([poiMap.load(), dungeonMap.load()])
           .then(() => {
             if (mapDisposed) {
               return
@@ -207,7 +213,7 @@ export function useGameMap({
             setPointsOfInterestReady(true)
           })
           .catch((error: unknown) => {
-            console.error('Could not load nearby Access Points.', error)
+            console.error('Could not load nearby world markers.', error)
 
             if (!mapDisposed) {
               startRangeAnimation()
@@ -243,6 +249,7 @@ export function useGameMap({
         poiMap,
         isClickSuppressed: mapBearingRotation.isClickSuppressed,
         isDisposed: () => mapDisposed,
+        positionRef,
         canInteract: canInteractWithWorld,
         onSelect: (dungeon) => onDungeonSelectRef.current(dungeon)
       })
@@ -275,6 +282,7 @@ export function useGameMap({
     return () => {
       mapDisposed = true
       poiMap.dispose()
+      dungeonMap.dispose()
       stopPlayerRangeAnimation()
       mapBearingRotation.cleanup()
       resizeObserver?.disconnect()

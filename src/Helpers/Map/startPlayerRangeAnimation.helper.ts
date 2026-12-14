@@ -16,7 +16,15 @@ type StartPlayerRangeAnimationOptions = {
   updateNearbyPoints: (position: Coordinates) => Promise<void>
 }
 
-const POINT_OF_INTEREST_LAYER_IDS = ['poi-glow', 'poi-marker']
+const WORLD_MARKER_LAYER_IDS = [
+  'poi-glow',
+  'poi-marker',
+  'dungeon-glow',
+  'dungeon-shadow',
+  'dungeon-marker',
+  'spawn-token-glow',
+  'spawn-token-art'
+]
 const PLAYER_RANGE_ANIMATION_FRAME_INTERVAL_MS = 66
 
 export function startPlayerRangeAnimation({
@@ -36,10 +44,10 @@ export function startPlayerRangeAnimation({
   let nearbyPointsUpdatePending = false
   const animationStartedAt = performance.now()
 
-  const setPointOfInterestVisibility = (visible: boolean) => {
+  const setWorldMarkerVisibility = (visible: boolean) => {
     const visibility = visible ? 'visible' : 'none'
 
-    POINT_OF_INTEREST_LAYER_IDS.forEach((layerId) => {
+    WORLD_MARKER_LAYER_IDS.forEach((layerId) => {
       if (
         map.getLayer(layerId) &&
         map.getLayoutProperty(layerId, 'visibility') !== visibility
@@ -79,25 +87,25 @@ export function startPlayerRangeAnimation({
         GeoJSONSource | undefined
 
       if (!canInteractWithWorld()) {
-        setPointOfInterestVisibility(false)
+        setWorldMarkerVisibility(false)
       } else if (shouldUpdateNearbyPoints(currentPosition)) {
         nearbyPointsUpdatePending = true
-        setPointOfInterestVisibility(false)
+        setWorldMarkerVisibility(false)
 
         void updateNearbyPoints(currentPosition)
           .then(() => {
             nearbyPointsUpdatePending = false
 
             if (!isDisposed() && canInteractWithWorld()) {
-              setPointOfInterestVisibility(true)
+              setWorldMarkerVisibility(true)
             }
           })
           .catch((error: unknown) => {
             nearbyPointsUpdatePending = false
-            console.error('Could not update nearby Access Points.', error)
+            console.error('Could not update nearby world markers.', error)
           })
       } else if (!nearbyPointsUpdatePending) {
-        setPointOfInterestVisibility(true)
+        setWorldMarkerVisibility(true)
       }
 
       rangeSource?.setData(

@@ -76,13 +76,8 @@ export function registerSpawnTokenSelection({
       return
     }
 
-    const clickCoordinates = {
-      latitude: event.lngLat.lat,
-      longitude: event.lngLat.lng
-    }
-
     if (
-      getDistanceInMeters(currentPosition, clickCoordinates) >
+      getDistanceInMeters(currentPosition, { latitude, longitude }) >
       SPAWN_RADIUS_METERS
     ) {
       return
