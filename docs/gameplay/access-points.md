@@ -7,7 +7,7 @@
 
 Os Access Points são locais persistentes do mundo. A consulta ao backend retorna os pontos da região solicitada; o frontend mantém as células em cache no IndexedDB e só busca células ausentes ou uma nova versão do catálogo. A lista estática de pontos não precisa de uma conexão em tempo real.
 
-Enquanto a experiência do mapa está ativa, o cliente mantém uma conexão WebSocket autenticada em `/api/realtime`. A posição mais recente é enviada pela conexão a cada 5 segundos. O backend grava a presença no máximo a cada 15 segundos e envia snapshots de spawns pela mesma conexão quando há deslocamento relevante ou o snapshot envelhece, sem chamadas REST periódicas separadas para presença e spawns.
+Enquanto a experiência do mapa está ativa, o cliente mantém uma conexão WebSocket autenticada em `/api/realtime`. A posição mais recente é enviada pela conexão a cada 5 segundos. O backend grava a presença quando se passam 15 segundos ou quando o jogador se desloca pelo menos 40 metros (respeitando um intervalo mínimo de 5 segundos). Os snapshots de spawns usam um limite separado de deslocamento/idade. Isso mantém a posição usada nas coletas atualizada sem chamadas REST periódicas separadas.
 
 A conexão é autenticada com o access token da sessão. Quando ela cai ou atinge a duração máxima da Function na Vercel, o cliente reconecta com backoff e envia a posição atual novamente. A presença e os encontros continuam persistidos no PostgreSQL; o backend não depende do estado em memória da conexão.
 
