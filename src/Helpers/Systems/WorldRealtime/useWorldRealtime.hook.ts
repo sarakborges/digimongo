@@ -137,7 +137,9 @@ export function useWorldRealtime({
           if (snapshot) {
             onWorldSnapshotRef.current(snapshot)
           } else {
-            console.warn('The realtime server returned an invalid world snapshot.')
+            console.warn(
+              'The realtime server returned an invalid world snapshot.'
+            )
           }
 
           return

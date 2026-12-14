@@ -43,10 +43,13 @@ export function parseWorldSnapshot(value: unknown): WorldSnapshot | null {
   }
 
   const hasValidAccessPoints = value.accessPoints.features.every(
-    (feature) => typeof feature.properties.id === 'string'
+    (feature) =>
+      isRecord(feature.properties) &&
+      typeof feature.properties.id === 'string'
   )
   const hasValidDungeons = value.dungeons.features.every(
     (feature) =>
+      isRecord(feature.properties) &&
       typeof feature.properties.dungeonId === 'string' &&
       typeof feature.properties.poiId === 'string'
   )

@@ -3,7 +3,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type {
   DigimonEncounter,
   PlayerProfile,
-  PointOfInterest
+  PointOfInterest,
+  WorldSnapshot
 } from '../../../Types'
 import { useGameMap, usePlayerMapPosition, useSpawnTokenMap } from '../Map'
 import { usePlayerLocation, usePlayerMovement } from '../Player'
@@ -46,7 +47,13 @@ export function useGameWorld({
   const { position, setPosition, positionRef, error, retryLocation } =
     usePlayerLocation(profile !== null)
 
-  const { mapContainerRef, mapRef, mapReady, pointsOfInterestReady, applyWorldSnapshot } =
+  const {
+    mapContainerRef,
+    mapRef,
+    mapReady,
+    pointsOfInterestReady,
+    applyWorldSnapshot
+  } =
     useGameMap({
       initialPosition: position,
       positionRef,
@@ -136,7 +143,7 @@ export function useGameWorld({
   })
 
   const handleWorldSnapshot = useCallback(
-    (snapshot: import('../../../Types/WorldSnapshot.type').WorldSnapshot) => {
+    (snapshot: WorldSnapshot) => {
       applyWorldSnapshot(snapshot)
       syncSpawnInstances(snapshot.spawns)
     },
