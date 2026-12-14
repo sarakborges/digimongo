@@ -8,6 +8,7 @@ type GameScreen =
   | 'collection'
   | 'details'
   | 'profile'
+  | 'inventory'
   | 'encyclopedia'
   | 'research'
   | 'quests'
@@ -60,6 +61,10 @@ export function useGameNavigation() {
     () => transitionTo('collection'),
     [transitionTo]
   )
+  const handleOpenInventory = useCallback(
+    () => transitionTo('inventory'),
+    [transitionTo]
+  )
   const handleOpenEncyclopedia = useCallback(
     () => transitionTo('encyclopedia'),
     [transitionTo]
@@ -88,6 +93,7 @@ export function useGameNavigation() {
     handleReturnToMap,
     handleOpenProfile,
     handleOpenCollection,
+    handleOpenInventory,
     handleOpenEncyclopedia,
     handleOpenResearch,
     handleOpenQuests,

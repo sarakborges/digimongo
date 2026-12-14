@@ -1,5 +1,6 @@
 import type {
   PlayerDigitama,
+  PlayerInventoryItem,
   PlayerProfile,
   SpawnPlayerState
 } from '../../../Types'
@@ -18,7 +19,9 @@ import {
   isPlayerCloudActionResponse
 } from './isPlayerCloudActionResponse.helper'
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
+import { mergePlayerInventoryRewards } from './mergePlayerInventoryRewards.helper'
 import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
+import { readPlayerInventoryItems } from './readPlayerInventoryItems.helper'
 import { requestPlayerCloud } from './requestPlayerCloud.helper'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
@@ -30,10 +33,14 @@ export const PLAYER_CLOUD_TOKEN_STORAGE_KEY = 'digimongo_player_session_token'
 export const PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY =
   'digimongo_player_refresh_token'
 
+type PlayerInventoryStatus = 'loading' | 'ready' | 'error'
+
 export type PlayerCloudState = {
   profile: StoredPlayerProfile | null
   collection: StoredCapturedDigimon[]
   digitamas: PlayerDigitama[]
+  inventory: PlayerInventoryItem[]
+  inventoryStatus: PlayerInventoryStatus
   spawnState: SpawnPlayerState
 }
 
@@ -45,6 +52,8 @@ const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
   profile: null,
   collection: [],
   digitamas: [],
+  inventory: [],
+  inventoryStatus: 'loading',
   spawnState: { encounters: {}, dismissed: {} }
 }
 
@@ -91,6 +100,8 @@ function normalizePlayerCloudState(value: unknown): PlayerCloudState {
     digitamas: Array.isArray(storedState.digitamas)
       ? storedState.digitamas.filter(isPlayerDigitama)
       : [],
+    inventory: [],
+    inventoryStatus: 'loading',
     spawnState: normalizeSpawnPlayerState(storedState.spawnState)
   }
 }
@@ -174,15 +185,35 @@ export async function initializePlayerCloudSession(): Promise<void> {
       throw new Error('A sessão autenticada do jogador não foi encontrada.')
     }
 
-    const state = await requestPlayerCloud({
+    const inventoryRequest = requestPlayerCloud({
       baseUrl,
       token,
-      path: '/api/players/state'
+      path: '/api/players/inventory'
     })
+      .then((response) => ({
+        items: readPlayerInventoryItems(response),
+        status: 'ready' as const
+      }))
+      .catch((error) => {
+        console.error('Could not load player inventory.', error)
+        return { items: [], status: 'error' as const }
+      })
+    const [state, inventory] = await Promise.all([
+      requestPlayerCloud({
+        baseUrl,
+        token,
+        path: '/api/players/state'
+      }),
+      inventoryRequest
+    ])
 
     if (sessionVersion !== playerCloudSessionVersion) return
 
-    playerCloudState = normalizePlayerCloudState(state)
+    playerCloudState = {
+      ...normalizePlayerCloudState(state),
+      inventory: inventory.items,
+      inventoryStatus: inventory.status
+    }
     isPlayerCloudReady = true
 
     try {
@@ -251,7 +282,19 @@ export async function performPlayerCloudAction(
     throw new Error('O servidor retornou um estado de jogador inválido.')
   }
 
-  playerCloudState = normalizePlayerCloudState(result.state)
+  const currentInventory = playerCloudState.inventory
+  const updatedInventory = mergePlayerInventoryRewards(
+    currentInventory,
+    result.rewards
+  )
+  playerCloudState = {
+    ...normalizePlayerCloudState(result.state),
+    inventory: updatedInventory,
+    inventoryStatus:
+      updatedInventory === currentInventory
+        ? playerCloudState.inventoryStatus
+        : 'ready'
+  }
   notifyPlayerCloudListeners()
 
   return result

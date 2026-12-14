@@ -5,7 +5,7 @@ import type {
 } from '../../../../Types'
 
 export type MenuScreen =
-  'menu' | 'profile' | 'encyclopedia' | 'research' | 'quests'
+  'menu' | 'profile' | 'inventory' | 'encyclopedia' | 'research' | 'quests'
 
 export type GameMenuLayerProps = {
   screen: MenuScreen | null
@@ -23,6 +23,7 @@ export type GameMenuLayerProps = {
   onCloseMenu: () => void
   onLogout: () => void
   onOpenDigimons: () => void
+  onOpenInventory: () => void
   onOpenEncyclopedia: () => void
   onOpenResearch: () => void
   onDismissEncyclopediaIntroduction: () => void

@@ -13,6 +13,7 @@ export function getGameMenuLayerProps(
   const isMenuScreen =
     activeGameScreen === 'menu' ||
     activeGameScreen === 'profile' ||
+    activeGameScreen === 'inventory' ||
     activeGameScreen === 'encyclopedia' ||
     activeGameScreen === 'research' ||
     activeGameScreen === 'quests'
@@ -36,6 +37,7 @@ export function getGameMenuLayerProps(
     onCloseMenu: controller.handleCloseMenu,
     onLogout,
     onOpenDigimons: controller.handleOpenCollection,
+    onOpenInventory: controller.handleOpenInventory,
     onOpenEncyclopedia: controller.handleOpenEncyclopedia,
     onOpenResearch: controller.handleOpenResearch,
     onDismissEncyclopediaIntroduction: () =>
