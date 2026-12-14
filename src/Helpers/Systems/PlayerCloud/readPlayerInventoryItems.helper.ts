@@ -4,7 +4,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-export function readPlayerInventoryItems(value: unknown): PlayerInventoryItem[] {
+export function readPlayerInventoryItems(
+  value: unknown
+): PlayerInventoryItem[] {
   if (!isRecord(value) || !Array.isArray(value.items)) {
     throw new Error('The player inventory response is invalid.')
   }
