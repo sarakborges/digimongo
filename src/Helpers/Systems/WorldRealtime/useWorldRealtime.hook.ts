@@ -1,21 +1,23 @@
 import { useEffect, useRef } from 'react'
 
-import type { Coordinates, SpawnInstance } from '../../../Types'
+import type { Coordinates, WorldSnapshot } from '../../../Types'
 import {
   getPlayerCloudAccessToken,
   getPlayerCloudApiBaseUrl
 } from '../PlayerCloud/playerCloudStore.helper'
-import { parseWorldSpawnSnapshot } from './parseWorldSpawnSnapshot.helper'
+import { parseWorldSnapshot } from './parseWorldSnapshot.helper'
 
 type UseWorldRealtimeProps = {
   enabled: boolean
   position: Coordinates | null
-  onSpawnsSnapshot: (instances: readonly SpawnInstance[]) => void
+  onWorldSnapshot: (snapshot: WorldSnapshot) => void
 }
 
 type RealtimeMessage = {
   type?: string
-  instances?: unknown
+  accessPoints?: unknown
+  dungeons?: unknown
+  spawns?: unknown
   code?: string
 }
 
@@ -24,13 +26,13 @@ const POSITION_SYNC_INTERVAL_MS = 5000
 export function useWorldRealtime({
   enabled,
   position,
-  onSpawnsSnapshot
+  onWorldSnapshot
 }: UseWorldRealtimeProps) {
   const positionRef = useRef(position)
-  const onSpawnsSnapshotRef = useRef(onSpawnsSnapshot)
+  const onWorldSnapshotRef = useRef(onWorldSnapshot)
 
   positionRef.current = position
-  onSpawnsSnapshotRef.current = onSpawnsSnapshot
+  onWorldSnapshotRef.current = onWorldSnapshot
 
   useEffect(() => {
     if (!enabled) return
@@ -129,10 +131,15 @@ export function useWorldRealtime({
           return
         }
 
-        if (message.type === 'spawns.snapshot') {
-          onSpawnsSnapshotRef.current(
-            parseWorldSpawnSnapshot(message.instances)
-          )
+        if (message.type === 'world.snapshot') {
+          const snapshot = parseWorldSnapshot(message)
+
+          if (snapshot) {
+            onWorldSnapshotRef.current(snapshot)
+          } else {
+            console.warn('The realtime server returned an invalid world snapshot.')
+          }
+
           return
         }
 

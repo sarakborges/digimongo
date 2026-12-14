@@ -46,7 +46,7 @@ export function useGameWorld({
   const { position, setPosition, positionRef, error, retryLocation } =
     usePlayerLocation(profile !== null)
 
-  const { mapContainerRef, mapRef, mapReady, pointsOfInterestReady } =
+  const { mapContainerRef, mapRef, mapReady, pointsOfInterestReady, applyWorldSnapshot } =
     useGameMap({
       initialPosition: position,
       positionRef,
@@ -135,10 +135,18 @@ export function useGameWorld({
     position
   })
 
+  const handleWorldSnapshot = useCallback(
+    (snapshot: import('../../../Types/WorldSnapshot.type').WorldSnapshot) => {
+      applyWorldSnapshot(snapshot)
+      syncSpawnInstances(snapshot.spawns)
+    },
+    [applyWorldSnapshot, syncSpawnInstances]
+  )
+
   useWorldRealtime({
     enabled: profile !== null && position !== null,
     position,
-    onSpawnsSnapshot: syncSpawnInstances
+    onWorldSnapshot: handleWorldSnapshot
   })
 
   useSpawnTokenMap({ tokens: nearbyTokens, mapRef, mapReady, tokensRef })

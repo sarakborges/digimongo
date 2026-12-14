@@ -67,3 +67,4 @@ export type {
 } from './SpawnDataset.type'
 
 export type { PlayerDigitama } from './Digitama.type'
+export type { WorldSnapshot, DungeonFeatureCollection, DungeonMapFeatureProperties } from './WorldSnapshot.type'
