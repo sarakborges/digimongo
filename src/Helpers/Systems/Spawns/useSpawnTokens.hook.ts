@@ -54,11 +54,7 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
   const syncSpawnInstances = useCallback(
     (instances: readonly SpawnInstance[]) => {
       setPlayerState((currentState) =>
-        mergeSpawnInstancesIntoPlayerState(
-          currentState,
-          instances,
-          Date.now()
-        )
+        mergeSpawnInstancesIntoPlayerState(currentState, instances, Date.now())
       )
     },
     []

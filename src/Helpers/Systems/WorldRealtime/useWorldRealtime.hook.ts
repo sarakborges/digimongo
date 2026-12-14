@@ -1,12 +1,11 @@
 import { useEffect, useRef } from 'react'
 
 import type { Coordinates, SpawnInstance } from '../../../Types'
-import { parseWorldSpawnSnapshot } from './parseWorldSpawnSnapshot.helper'
-
 import {
   getPlayerCloudAccessToken,
   getPlayerCloudApiBaseUrl
 } from '../PlayerCloud/playerCloudStore.helper'
+import { parseWorldSpawnSnapshot } from './parseWorldSpawnSnapshot.helper'
 
 type UseWorldRealtimeProps = {
   enabled: boolean
@@ -103,9 +102,7 @@ export function useWorldRealtime({
       connection.addEventListener('open', () => {
         if (!active || socket !== connection) return
 
-        connection.send(
-          JSON.stringify({ type: 'authenticate', accessToken })
-        )
+        connection.send(JSON.stringify({ type: 'authenticate', accessToken }))
       })
 
       connection.addEventListener('message', (event) => {

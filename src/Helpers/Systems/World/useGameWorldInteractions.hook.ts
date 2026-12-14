@@ -21,24 +21,18 @@ export function useGameWorldInteractions({
   const [selectedDungeon, setSelectedDungeon] =
     useState<PointOfInterest | null>(null)
 
-  const handlePointOfInterestSelect = useCallback(
-    (point: PointOfInterest) => {
-      setSelectedPointOfInterest(point)
-    },
-    []
-  )
+  const handlePointOfInterestSelect = useCallback((point: PointOfInterest) => {
+    setSelectedPointOfInterest(point)
+  }, [])
 
   const handleClosePointOfInterest = useCallback(() => {
     setSelectedPointOfInterest(null)
     onTransition()
   }, [onTransition])
 
-  const handleDungeonSelect = useCallback(
-    (dungeon: PointOfInterest) => {
-      setSelectedDungeon(dungeon)
-    },
-    []
-  )
+  const handleDungeonSelect = useCallback((dungeon: PointOfInterest) => {
+    setSelectedDungeon(dungeon)
+  }, [])
 
   const handleCloseDungeon = useCallback(() => {
     setSelectedDungeon(null)
