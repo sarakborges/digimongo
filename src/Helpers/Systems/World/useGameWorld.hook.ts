@@ -53,8 +53,7 @@ export function useGameWorld({
     mapReady,
     pointsOfInterestReady,
     applyWorldSnapshot
-  } =
-    useGameMap({
+  } = useGameMap({
       initialPosition: position,
       positionRef,
       tokensRef,

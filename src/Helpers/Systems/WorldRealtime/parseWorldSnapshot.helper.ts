@@ -59,7 +59,8 @@ export function parseWorldSnapshot(value: unknown): WorldSnapshot | null {
   }
 
   return {
-    accessPoints: value.accessPoints as unknown as WorldSnapshot['accessPoints'],
+    accessPoints:
+      value.accessPoints as unknown as WorldSnapshot['accessPoints'],
     dungeons: value.dungeons as unknown as WorldSnapshot['dungeons'],
     spawns: parseWorldSpawnSnapshot(value.spawns)
   }
