@@ -73,7 +73,9 @@ export function useGameNotifications({
       } else if (detail.status === 'rejected') {
         enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION'))
       } else if (detail.status === 'cancelled') {
-        enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_CANCELLED_NOTIFICATION'))
+        enqueueGameToast(
+          getTexts('GAME_FRIENDS_REQUEST_CANCELLED_NOTIFICATION')
+        )
       }
     }
 

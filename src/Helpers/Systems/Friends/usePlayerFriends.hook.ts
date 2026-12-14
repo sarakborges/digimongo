@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { PlayerFriendsState } from '../../../Types'
-
 import {
   getPlayerCloudAccessToken,
   getPlayerCloudApiBaseUrl
