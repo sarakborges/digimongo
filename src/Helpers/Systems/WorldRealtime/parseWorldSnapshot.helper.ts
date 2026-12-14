@@ -1,5 +1,6 @@
-import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
 import { parseWorldSpawnSnapshot } from './parseWorldSpawnSnapshot.helper'
+
+import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
 
 type RecordValue = Record<string, unknown>
 
@@ -44,8 +45,7 @@ export function parseWorldSnapshot(value: unknown): WorldSnapshot | null {
 
   const hasValidAccessPoints = value.accessPoints.features.every(
     (feature) =>
-      isRecord(feature.properties) &&
-      typeof feature.properties.id === 'string'
+      isRecord(feature.properties) && typeof feature.properties.id === 'string'
   )
   const hasValidDungeons = value.dungeons.features.every(
     (feature) =>

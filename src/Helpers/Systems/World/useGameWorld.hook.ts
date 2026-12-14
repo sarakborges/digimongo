@@ -54,14 +54,14 @@ export function useGameWorld({
     pointsOfInterestReady,
     applyWorldSnapshot
   } = useGameMap({
-      initialPosition: position,
-      positionRef,
-      tokensRef,
-      canInteractWithWorld,
-      onEncounterSelect,
-      onPointOfInterestSelect,
-      onDungeonSelect
-    })
+    initialPosition: position,
+    positionRef,
+    tokensRef,
+    canInteractWithWorld,
+    onEncounterSelect,
+    onPointOfInterestSelect,
+    onDungeonSelect
+  })
 
   const pointOfInterestCooldowns = profile?.pointOfInterestCooldowns ?? {}
 
