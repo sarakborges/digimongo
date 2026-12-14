@@ -49,7 +49,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
         retryLabel={getTexts('GAME_CAPTURE_RETRY')}
         onRetry={onRetry}
       />
-      {!isSaving && !saveError && (
+      {!saveError && (
         <div className="capture-success-screen-actions">
           <Button
             autoFocus

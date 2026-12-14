@@ -15,21 +15,11 @@ type AsyncOperationFeedbackProps = {
 
 export const AsyncOperationFeedback: FC<AsyncOperationFeedbackProps> = ({
   isSaving,
-  savingMessage,
   errorMessage,
   retryLabel,
   onRetry
 }) => {
-  if (!isSaving && !errorMessage) return null
-
-  if (isSaving) {
-    return (
-      <div className="async-operation-feedback" role="status">
-        <span className="async-operation-feedback-spinner" aria-hidden="true" />
-        <span>{savingMessage}</span>
-      </div>
-    )
-  }
+  if (isSaving || !errorMessage) return null
 
   return (
     <div className="async-operation-feedback" role="alert">

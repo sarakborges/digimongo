@@ -42,7 +42,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
       imageUrl={point.imageUrl}
     >
       <PointOfInterestRewardControls {...screen} />
-      {!screen.isSaving && !screen.saveError && (
+      {!screen.saveError && (
         <GameScreenBackButton
           ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
           onClick={onClose}
