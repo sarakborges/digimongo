@@ -1,44 +1,78 @@
 import type { DigimonSpecies } from '../../Types'
+import { BAUMON_SPECIES } from './Baumon.digimon'
+import { BIBIMON_SPECIES } from './Bibimon.digimon'
+import { BOSAMON_SPECIES } from './Bosamon.digimon'
 import { BUDMON_SPECIES } from './Budmon.digimon'
+import { CHAPPUMON_SPECIES } from './Chappumon.digimon'
 import { CHIBIMON_SPECIES } from './Chibimon.digimon'
+import { CHICCHIMON_SPECIES } from './Chicchimon.digimon'
 import { CHOCOMON_SPECIES } from './Chocomon.digimon'
 import { DORIMON_SPECIES } from './Dorimon.digimon'
+import { FURAFIMON_SPECIES } from './Furafimon.digimon'
+import { FURIMON_SPECIES } from './Furimon.digimon'
 import { GIGIMON_SPECIES } from './Gigimon.digimon'
 import { GUMMYMON_SPECIES } from './Gummymon.digimon'
 import { HOPMON_SPECIES } from './Hopmon.digimon'
+import { KAPURIMON_SPECIES } from './Kapurimon.digimon'
 import { KOROMON_SPECIES } from './Koromon.digimon'
+import { KYOKYOMON_SPECIES } from './Kyokyomon.digimon'
 import { MINOMON_SPECIES } from './Minomon.digimon'
 import { MOCHIMON_SPECIES } from './Mochimon.digimon'
+import { MUNMON_SPECIES } from './Munmon.digimon'
 import { NYAROMON_SPECIES } from './Nyaromon.digimon'
+import { PAGUMON_SPECIES } from './Pagumon.digimon'
 import { POKOMON_SPECIES } from './Pokomon.digimon'
 import { POROMON_SPECIES } from './Poromon.digimon'
+import { PUCHIMERAMON_SPECIES } from './Puchimeramon.digimon'
 import { PUKAMON_SPECIES } from './Pukamon.digimon'
+import { PUSURIMON_SPECIES } from './Pusurimon.digimon'
+import { PUYOYOMON_SPECIES } from './Puyoyomon.digimon'
 import { PYOCOMON_SPECIES } from './Pyocomon.digimon'
+import { SAKUTTOMON_SPECIES } from './Sakuttomon.digimon'
+import { SHAOMON_SPECIES } from './Shaomon.digimon'
 import { TANEMON_SPECIES } from './Tanemon.digimon'
 import { TOKOMON_SPECIES } from './Tokomon.digimon'
+import { TSUMEMON_SPECIES } from './Tsumemon.digimon'
 import { TUNOMON_SPECIES } from './Tunomon.digimon'
 import { UPAMON_SPECIES } from './Upamon.digimon'
 import { WANYAMON_SPECIES } from './Wanyamon.digimon'
 import { YARMON_SPECIES } from './Yarmon.digimon'
 
 export {
+  BAUMON_SPECIES,
+  BIBIMON_SPECIES,
+  BOSAMON_SPECIES,
   BUDMON_SPECIES,
+  CHAPPUMON_SPECIES,
   CHIBIMON_SPECIES,
+  CHICCHIMON_SPECIES,
   CHOCOMON_SPECIES,
   DORIMON_SPECIES,
+  FURAFIMON_SPECIES,
+  FURIMON_SPECIES,
   GIGIMON_SPECIES,
   GUMMYMON_SPECIES,
   HOPMON_SPECIES,
+  KAPURIMON_SPECIES,
   KOROMON_SPECIES,
+  KYOKYOMON_SPECIES,
   MINOMON_SPECIES,
   MOCHIMON_SPECIES,
+  MUNMON_SPECIES,
   NYAROMON_SPECIES,
+  PAGUMON_SPECIES,
   POKOMON_SPECIES,
   POROMON_SPECIES,
+  PUCHIMERAMON_SPECIES,
   PUKAMON_SPECIES,
+  PUSURIMON_SPECIES,
+  PUYOYOMON_SPECIES,
   PYOCOMON_SPECIES,
+  SAKUTTOMON_SPECIES,
+  SHAOMON_SPECIES,
   TANEMON_SPECIES,
   TOKOMON_SPECIES,
+  TSUMEMON_SPECIES,
   TUNOMON_SPECIES,
   UPAMON_SPECIES,
   WANYAMON_SPECIES,
@@ -46,23 +80,40 @@ export {
 }
 
 export const DIGIMON_SPECIES: Record<string, DigimonSpecies> = {
+  [BAUMON_SPECIES.id]: BAUMON_SPECIES,
+  [BIBIMON_SPECIES.id]: BIBIMON_SPECIES,
+  [BOSAMON_SPECIES.id]: BOSAMON_SPECIES,
   [BUDMON_SPECIES.id]: BUDMON_SPECIES,
+  [CHAPPUMON_SPECIES.id]: CHAPPUMON_SPECIES,
   [CHIBIMON_SPECIES.id]: CHIBIMON_SPECIES,
+  [CHICCHIMON_SPECIES.id]: CHICCHIMON_SPECIES,
   [CHOCOMON_SPECIES.id]: CHOCOMON_SPECIES,
   [DORIMON_SPECIES.id]: DORIMON_SPECIES,
+  [FURAFIMON_SPECIES.id]: FURAFIMON_SPECIES,
+  [FURIMON_SPECIES.id]: FURIMON_SPECIES,
   [GIGIMON_SPECIES.id]: GIGIMON_SPECIES,
   [GUMMYMON_SPECIES.id]: GUMMYMON_SPECIES,
   [HOPMON_SPECIES.id]: HOPMON_SPECIES,
+  [KAPURIMON_SPECIES.id]: KAPURIMON_SPECIES,
   [KOROMON_SPECIES.id]: KOROMON_SPECIES,
+  [KYOKYOMON_SPECIES.id]: KYOKYOMON_SPECIES,
   [MINOMON_SPECIES.id]: MINOMON_SPECIES,
   [MOCHIMON_SPECIES.id]: MOCHIMON_SPECIES,
+  [MUNMON_SPECIES.id]: MUNMON_SPECIES,
   [NYAROMON_SPECIES.id]: NYAROMON_SPECIES,
+  [PAGUMON_SPECIES.id]: PAGUMON_SPECIES,
   [POKOMON_SPECIES.id]: POKOMON_SPECIES,
   [POROMON_SPECIES.id]: POROMON_SPECIES,
+  [PUCHIMERAMON_SPECIES.id]: PUCHIMERAMON_SPECIES,
   [PUKAMON_SPECIES.id]: PUKAMON_SPECIES,
+  [PUSURIMON_SPECIES.id]: PUSURIMON_SPECIES,
+  [PUYOYOMON_SPECIES.id]: PUYOYOMON_SPECIES,
   [PYOCOMON_SPECIES.id]: PYOCOMON_SPECIES,
+  [SAKUTTOMON_SPECIES.id]: SAKUTTOMON_SPECIES,
+  [SHAOMON_SPECIES.id]: SHAOMON_SPECIES,
   [TANEMON_SPECIES.id]: TANEMON_SPECIES,
   [TOKOMON_SPECIES.id]: TOKOMON_SPECIES,
+  [TSUMEMON_SPECIES.id]: TSUMEMON_SPECIES,
   [TUNOMON_SPECIES.id]: TUNOMON_SPECIES,
   [UPAMON_SPECIES.id]: UPAMON_SPECIES,
   [WANYAMON_SPECIES.id]: WANYAMON_SPECIES,

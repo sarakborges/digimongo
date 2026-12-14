@@ -87,15 +87,15 @@ A tela **TAKING YOU TO THE DIGITAL WORLD** é apresentada depois que a sessão a
 
 ## 6. Estados e transições
 
-| Estado | Condição de entrada | Próxima ação |
-| --- | --- | --- |
-| `WELCOME` | Não existe sessão válida | Escolher Sign In ou Sign Up |
-| `AUTHENTICATION` | Jogador escolhe uma opção na tela Welcome | Enviar login ou cadastro |
-| `SESSION_RESTORE` | Existem tokens de sessão | Validar access token ou renovar com refresh token |
-| `PROFILE_INTRODUCTION` | Sessão válida e perfil sem nome | Exibir introdução do Gennai |
-| `PROFILE_NAME` | Jogador continua a introdução | Solicitar nome e aguardar confirmação da API |
-| `PREPARING_WORLD` | Sessão e perfil com nome válidos | Carregar localização e Access Points |
-| `GAME` | Mundo inicializado | Entrar no mapa |
+| Estado                 | Condição de entrada                       | Próxima ação                                      |
+| ---------------------- | ----------------------------------------- | ------------------------------------------------- |
+| `WELCOME`              | Não existe sessão válida                  | Escolher Sign In ou Sign Up                       |
+| `AUTHENTICATION`       | Jogador escolhe uma opção na tela Welcome | Enviar login ou cadastro                          |
+| `SESSION_RESTORE`      | Existem tokens de sessão                  | Validar access token ou renovar com refresh token |
+| `PROFILE_INTRODUCTION` | Sessão válida e perfil sem nome           | Exibir introdução do Gennai                       |
+| `PROFILE_NAME`         | Jogador continua a introdução             | Solicitar nome e aguardar confirmação da API      |
+| `PREPARING_WORLD`      | Sessão e perfil com nome válidos          | Carregar localização e Access Points              |
+| `GAME`                 | Mundo inicializado                        | Entrar no mapa                                    |
 
 A falha ao salvar o nome mantém o jogador em `PROFILE_NAME`. A falha de autenticação ou restauração mantém o jogador fora do jogo e retorna à tela Welcome.
 

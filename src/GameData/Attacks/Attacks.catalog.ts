@@ -216,5 +216,141 @@ export const DIGIMON_ATTACKS = {
     element: 'Dark',
     damage: 32,
     cooldown: 7.5
+  },
+  tummo: {
+    id: 'tummo',
+    name: 'Tummo',
+    type: 'charged',
+    element: 'Null',
+    damage: 34,
+    cooldown: 8
+  },
+  'nail-scratch': {
+    id: 'nail-scratch',
+    name: 'Nail Scratch',
+    type: 'charged',
+    element: 'Dark',
+    damage: 34,
+    cooldown: 8
+  },
+  'chisana-kaendan': {
+    id: 'chisana-kaendan',
+    name: 'Chisana Kaendan',
+    type: 'charged',
+    element: 'Fire',
+    damage: 36,
+    cooldown: 8.5
+  },
+  'doku-no-awa': {
+    id: 'doku-no-awa',
+    name: 'Doku no Awa',
+    type: 'charged',
+    element: 'Plant',
+    damage: 32,
+    cooldown: 8
+  },
+  'moonlight-bubble': {
+    id: 'moonlight-bubble',
+    name: 'Moonlight Bubble',
+    type: 'charged',
+    element: 'Water',
+    damage: 33,
+    cooldown: 8
+  },
+  'metal-straw': {
+    id: 'metal-straw',
+    name: 'Metal Straw',
+    type: 'charged',
+    element: 'Steel',
+    damage: 33,
+    cooldown: 8
+  },
+  'shippo-binta': {
+    id: 'shippo-binta',
+    name: 'Shippo Binta',
+    type: 'charged',
+    element: 'Null',
+    damage: 32,
+    cooldown: 7.5
+  },
+  'birdy-head': {
+    id: 'birdy-head',
+    name: 'Birdy Head',
+    type: 'charged',
+    element: 'Wind',
+    damage: 34,
+    cooldown: 8
+  },
+  'petit-holy-flare': {
+    id: 'petit-holy-flare',
+    name: 'Petit Holy Flare',
+    type: 'charged',
+    element: 'Null',
+    damage: 36,
+    cooldown: 8
+  },
+  'foam-shower': {
+    id: 'foam-shower',
+    name: 'Foam Shower',
+    type: 'charged',
+    element: 'Water',
+    damage: 31,
+    cooldown: 7.5
+  },
+  'howling-hertz': {
+    id: 'howling-hertz',
+    name: 'Howling Hertz',
+    type: 'charged',
+    element: 'Electricity',
+    damage: 35,
+    cooldown: 8
+  },
+  'puppy-spark': {
+    id: 'puppy-spark',
+    name: 'Puppy Spark',
+    type: 'charged',
+    element: 'Electricity',
+    damage: 33,
+    cooldown: 8
+  },
+  mikkomi: {
+    id: 'mikkomi',
+    name: 'Mikkomi',
+    type: 'charged',
+    element: 'Null',
+    damage: 31,
+    cooldown: 7.5
+  },
+  'minimal-flash': {
+    id: 'minimal-flash',
+    name: 'Minimal Flash',
+    type: 'charged',
+    element: 'Electricity',
+    damage: 34,
+    cooldown: 8
+  },
+  'chikuchiku-rolling': {
+    id: 'chikuchiku-rolling',
+    name: 'Chikuchiku Rolling',
+    type: 'charged',
+    element: 'Null',
+    damage: 36,
+    cooldown: 8.5
+  },
+  'zone-pachipachi': {
+    id: 'zone-pachipachi',
+    name: 'Zone Pachipachi',
+    type: 'charged',
+    element: 'Electricity',
+    damage: 34,
+    cooldown: 8
+  },
+  sakusaku: {
+    id: 'sakusaku',
+    name: 'Sakusaku',
+    type: 'charged',
+    element: 'Steel',
+    damage: 35,
+    cooldown: 8
   }
 } satisfies Record<DigimonAttackId, DigimonAttack>
