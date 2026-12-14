@@ -1,5 +1,4 @@
 import type { CatalogItem, ItemCategory } from '../../../../Types'
-
 import { InventoryItem } from '../InventoryItem'
 
 import './InventoryCategory.style.css'
@@ -11,10 +10,7 @@ type InventoryCategoryProps = {
   items: OwnedCatalogItem[]
 }
 
-export function InventoryCategory({
-  category,
-  items
-}: InventoryCategoryProps) {
+export function InventoryCategory({ category, items }: InventoryCategoryProps) {
   return (
     <section className="inventory-category">
       <h2>{category.name}</h2>
