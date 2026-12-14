@@ -1,0 +1,46 @@
+name: Import Digimon artwork
+
+on:
+  push:
+    branches:
+      - feature/import-17-in-training-digimon
+    paths:
+      - .github/workflows/import-digimon-artwork.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: digimon-artwork-import
+  cancel-in-progress: false
+
+jobs:
+  import-artwork:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout import branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install image processor
+        run: npm install --no-save --package-lock=false sharp
+
+      - name: Download and process official Wikimon artwork
+        run: node scripts/import-digimon-artwork.mjs
+
+      - name: Commit valid PNG assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/digimons/*.png
+          git diff --cached --quiet && exit 0
+          git commit -m "Import valid transparent Digimon artwork"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
