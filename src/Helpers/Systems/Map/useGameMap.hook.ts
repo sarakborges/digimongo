@@ -1,10 +1,6 @@
 import { type MutableRefObject, useCallback, useEffect, useRef, useState } from 'react'
 
-import {
-  Map as MapLibreMap,
-  setWorkerUrl,
-  type GeoJSONSource
-} from 'maplibre-gl'
+import { Map as MapLibreMap, setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
 import type {
@@ -207,20 +203,10 @@ export function useGameMap({
 
       if (ACCESS_POINTS_API_BASE_URL) {
         worldSnapshotHandlerRef.current = async (snapshot) => {
-          const poiSource = map.getSource('pois') as GeoJSONSource | undefined
-          const dungeonSource = map.getSource('dungeons') as
-            | GeoJSONSource
-            | undefined
-
-          if (!poiSource || !dungeonSource) {
-            throw new Error('World map sources are unavailable.')
-          }
-
           await Promise.all([
-            poiSource.setData(snapshot.accessPoints),
-            dungeonSource.setData(snapshot.dungeons)
+            poiMap.load(snapshot.accessPoints),
+            dungeonMap.load(snapshot.dungeons)
           ])
-          await Promise.all([poiMap.load(), dungeonMap.load()])
 
           if (mapDisposed) {
             return

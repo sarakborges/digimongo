@@ -71,20 +71,22 @@ export function createDungeonMap(
     })
   }
 
-  const load = async () => {
+  const load = async (incomingCollection?: PointCollection) => {
     const source = map.getSource('dungeons') as GeoJSONSource | undefined
 
     if (!source) {
       throw new Error('The dungeon map source is unavailable.')
     }
 
-    const sourceData = await source.getData()
+    const sourceData = incomingCollection ?? (await source.getData())
 
     if (sourceData.type !== 'FeatureCollection') {
       return false
     }
 
     collection = sourceData
+    lastPosition = null
+    lastVisibleIds = null
     indexedPoints = sourceData.features.flatMap((feature) => {
       if (!feature.geometry || feature.geometry.type !== 'Point') {
         return []
