@@ -34,6 +34,7 @@ export function usePlayerMovement({
     let animationFrame = 0
     let previousFrameTime = 0
     let stateSyncElapsed = 0
+    let wasMoving = false
 
     const movePlayer = (timestamp: number) => {
       if (previousFrameTime === 0) previousFrameTime = timestamp
@@ -44,11 +45,12 @@ export function usePlayerMovement({
       previousFrameTime = timestamp
 
       const input = joystickInputRef.current
+
       if (Math.abs(input.x) > 0.01 || Math.abs(input.y) > 0.01) {
+        wasMoving = true
         const currentPosition = positionRef.current
 
         if (currentPosition) {
-          // Convert the screen-relative joystick direction back into geographic axes.
           const bearingRadians = (-map.getBearing() * Math.PI) / 180
           const screenRight = input.x
           const screenUp = -input.y
@@ -72,12 +74,18 @@ export function usePlayerMovement({
           })
 
           stateSyncElapsed += deltaSeconds
-          if (stateSyncElapsed >= 0.05) {
+
+          if (stateSyncElapsed >= 0.25) {
             setPosition(nextPosition)
             stateSyncElapsed = 0
           }
         }
       } else {
+        if (wasMoving && positionRef.current) {
+          setPosition(positionRef.current)
+        }
+
+        wasMoving = false
         stateSyncElapsed = 0
       }
 

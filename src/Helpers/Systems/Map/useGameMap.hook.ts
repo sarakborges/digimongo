@@ -1,8 +1,9 @@
-import { type MutableRefObject, useEffect, useRef, useState } from 'react'
+import { type MutableRefObject, useCallback, useEffect, useRef, useState } from 'react'
 
 import {
   Map as MapLibreMap,
-  setWorkerUrl
+  setWorkerUrl,
+  type GeoJSONSource
 } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
@@ -11,6 +12,7 @@ import type {
   DigimonEncounter,
   PointOfInterest
 } from '../../../Types'
+import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
 
 import { ACCESS_POINTS_API_BASE_URL } from '../../../Constants/AccessPoints.constants'
 import {
@@ -33,7 +35,7 @@ import {
   applyMapPalette,
   attachMapBearingRotation,
   createPointOfInterestMap,
-  createRemotePointOfInterestMap,
+  createDungeonMap,
   loadDigimonTokenImages,
   registerMapDungeonClick,
   registerMapHoverInteractions,
@@ -64,12 +66,29 @@ export function useGameMap({
 }: UseGameMapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
+  const worldSnapshotHandlerRef = useRef<
+    ((snapshot: WorldSnapshot) => Promise<void>) | null
+  >(null)
+  const pendingWorldSnapshotRef = useRef<WorldSnapshot | null>(null)
   const onEncounterSelectRef = useRef(onEncounterSelect)
   const onPointOfInterestSelectRef = useRef(onPointOfInterestSelect)
   const onDungeonSelectRef = useRef(onDungeonSelect)
   const [mapReady, setMapReady] = useState(false)
   const [pointsOfInterestReady, setPointsOfInterestReady] = useState(false)
   const hasInitialPosition = playerPosition !== null
+
+  const applyWorldSnapshot = useCallback((snapshot: WorldSnapshot) => {
+    const handler = worldSnapshotHandlerRef.current
+
+    if (handler) {
+      void handler(snapshot).catch((error: unknown) => {
+        console.error('Could not apply the world snapshot.', error)
+      })
+      return
+    }
+
+    pendingWorldSnapshotRef.current = snapshot
+  }, [])
 
   useEffect(() => {
     onEncounterSelectRef.current = onEncounterSelect
@@ -134,6 +153,8 @@ export function useGameMap({
       | ((event: { sourceId?: string }) => void)
       | null = null
     let pointsOfInterestLoadStarted = false
+    let dungeonMapLoadStarted = false
+    let dungeonMapReady = false
     let rangeAnimationStarted = false
     let stopPlayerRangeAnimation: () => void = () => undefined
     const resizeObserver =
@@ -145,14 +166,9 @@ export function useGameMap({
 
     resizeObserver?.observe(mapContainer)
 
-    const poiMap = ACCESS_POINTS_API_BASE_URL
-      ? createRemotePointOfInterestMap(
-          map,
-          initialPosition,
-          positionRef,
-          canInteractWithWorld
-        )
-      : createPointOfInterestMap(map, initialPosition, positionRef)
+    const poiMap = createPointOfInterestMap(map, initialPosition, positionRef)
+
+    const dungeonMap = createDungeonMap(map, initialPosition, positionRef)
 
     const startRangeAnimation = () => {
       if (rangeAnimationStarted || mapDisposed) {
@@ -166,8 +182,15 @@ export function useGameMap({
         positionRef,
         isDisposed: () => mapDisposed,
         canInteractWithWorld,
-        shouldUpdateNearbyPoints: poiMap.shouldUpdate,
-        updateNearbyPoints: poiMap.updateVisiblePointOfInterests
+        isDungeonMapReady: () => dungeonMapReady,
+        shouldUpdateNearbyPoints: (position) =>
+          poiMap.shouldUpdate(position) || dungeonMap.shouldUpdate(position),
+        updateNearbyPoints: async (position) => {
+          await Promise.all([
+            poiMap.updateVisiblePointOfInterests(position),
+            dungeonMap.updateVisibleDungeons(position)
+          ])
+        }
       })
     }
 
@@ -182,43 +205,102 @@ export function useGameMap({
       addPlayerRangeLayer(map, initialPosition, resolveColorToken)
       addGameMapSources(map, initialPosition)
 
-      pointsOfInterestSourceListener = (event) => {
-        if (
-          mapDisposed ||
-          pointsOfInterestLoadStarted ||
-          event.sourceId !== 'pois' ||
-          !map.isSourceLoaded('pois')
-        ) {
-          return
+      if (ACCESS_POINTS_API_BASE_URL) {
+        worldSnapshotHandlerRef.current = async (snapshot) => {
+          const poiSource = map.getSource('pois') as GeoJSONSource | undefined
+          const dungeonSource = map.getSource('dungeons') as
+            | GeoJSONSource
+            | undefined
+
+          if (!poiSource || !dungeonSource) {
+            throw new Error('World map sources are unavailable.')
+          }
+
+          await Promise.all([
+            poiSource.setData(snapshot.accessPoints),
+            dungeonSource.setData(snapshot.dungeons)
+          ])
+          await Promise.all([poiMap.load(), dungeonMap.load()])
+
+          if (mapDisposed) {
+            return
+          }
+
+          dungeonMapReady = true
+          startRangeAnimation()
+          setPointsOfInterestReady(true)
         }
 
-        pointsOfInterestLoadStarted = true
-        map.off('sourcedata', pointsOfInterestSourceListener!)
-        pointsOfInterestSourceListener = null
+        const pendingSnapshot = pendingWorldSnapshotRef.current
 
-        void poiMap
-          .load()
-          .then(() => {
-            if (mapDisposed) {
-              return
-            }
+        if (pendingSnapshot) {
+          pendingWorldSnapshotRef.current = null
+          void worldSnapshotHandlerRef.current(pendingSnapshot)
+        }
+      } else {
+        pointsOfInterestSourceListener = (event) => {
+          if (mapDisposed) {
+            return
+          }
 
-            startRangeAnimation()
-            setPointsOfInterestReady(true)
-          })
-          .catch((error: unknown) => {
-            console.error('Could not load nearby Access Points.', error)
+          if (
+            event.sourceId === 'pois' &&
+            !pointsOfInterestLoadStarted &&
+            map.isSourceLoaded('pois')
+          ) {
+            pointsOfInterestLoadStarted = true
+            void poiMap
+              .load()
+              .then(() => {
+                if (mapDisposed) {
+                  return
+                }
 
-            if (!mapDisposed) {
-              startRangeAnimation()
-              setPointsOfInterestReady(true)
-            }
-          })
+                startRangeAnimation()
+                setPointsOfInterestReady(true)
+              })
+              .catch((error: unknown) => {
+                console.error('Could not load nearby Access Points.', error)
+
+                if (!mapDisposed) {
+                  startRangeAnimation()
+                  setPointsOfInterestReady(true)
+                }
+              })
+          }
+
+          if (
+            event.sourceId === 'dungeons' &&
+            !dungeonMapLoadStarted &&
+            map.isSourceLoaded('dungeons')
+          ) {
+            dungeonMapLoadStarted = true
+            void dungeonMap
+              .load()
+              .then(() => {
+                if (!mapDisposed) {
+                  dungeonMapReady = true
+                }
+              })
+              .catch((error: unknown) => {
+                console.error('Could not load nearby dungeons.', error)
+              })
+          }
+        }
+        map.on('sourcedata', pointsOfInterestSourceListener)
+        pointsOfInterestSourceListener({ sourceId: 'pois' })
+        pointsOfInterestSourceListener({ sourceId: 'dungeons' })
       }
-      map.on('sourcedata', pointsOfInterestSourceListener)
 
       addPointOfInterestLayers(map, resolveColorToken)
       addDungeonLayers(map, resolveColorToken)
+      for (const layerId of [
+        'dungeon-glow',
+        'dungeon-shadow',
+        'dungeon-marker'
+      ]) {
+        map.setLayoutProperty(layerId, 'visibility', 'none')
+      }
       addSpawnTokenLayers(map, resolveColorToken)
       addPlayerPositionGlowLayer(map, resolveColorToken)
       addPlayerProfileMarker(map, resolveColorToken)
@@ -243,6 +325,7 @@ export function useGameMap({
         poiMap,
         isClickSuppressed: mapBearingRotation.isClickSuppressed,
         isDisposed: () => mapDisposed,
+        positionRef,
         canInteract: canInteractWithWorld,
         onSelect: (dungeon) => onDungeonSelectRef.current(dungeon)
       })
@@ -252,7 +335,7 @@ export function useGameMap({
         positionRef,
         tokensRef,
         isDisposed: () => mapDisposed,
-        consumeClickSuppression: mapBearingRotation.consumeClickSuppression,
+        isClickSuppressed: mapBearingRotation.isClickSuppressed,
         canInteract: canInteractWithWorld,
         onEncounterSelect: (encounter) =>
           onEncounterSelectRef.current(encounter)
@@ -274,7 +357,10 @@ export function useGameMap({
 
     return () => {
       mapDisposed = true
+      worldSnapshotHandlerRef.current = null
+      pendingWorldSnapshotRef.current = null
       poiMap.dispose()
+      dungeonMap.dispose()
       stopPlayerRangeAnimation()
       mapBearingRotation.cleanup()
       resizeObserver?.disconnect()
@@ -288,5 +374,5 @@ export function useGameMap({
     }
   }, [hasInitialPosition, canInteractWithWorld])
 
-  return { mapContainerRef, mapRef, mapReady, pointsOfInterestReady }
+  return { mapContainerRef, mapRef, mapReady, pointsOfInterestReady, applyWorldSnapshot }
 }

@@ -12,11 +12,21 @@ type StartPlayerRangeAnimationOptions = {
   positionRef: MutableRefObject<Coordinates | null>
   isDisposed: () => boolean
   canInteractWithWorld: () => boolean
+  isDungeonMapReady: () => boolean
   shouldUpdateNearbyPoints: (position: Coordinates) => boolean
   updateNearbyPoints: (position: Coordinates) => Promise<void>
 }
 
-const POINT_OF_INTEREST_LAYER_IDS = ['poi-glow', 'poi-marker']
+const WORLD_MARKER_LAYER_IDS = [
+  'poi-glow',
+  'poi-marker',
+  'dungeon-glow',
+  'dungeon-shadow',
+  'dungeon-marker',
+  'spawn-token-glow',
+  'spawn-token-art'
+]
+const PLAYER_RANGE_ANIMATION_FRAME_INTERVAL_MS = 66
 
 export function startPlayerRangeAnimation({
   map,
@@ -24,6 +34,7 @@ export function startPlayerRangeAnimation({
   positionRef,
   isDisposed,
   canInteractWithWorld,
+  isDungeonMapReady,
   shouldUpdateNearbyPoints,
   updateNearbyPoints
 }: StartPlayerRangeAnimationOptions) {
@@ -35,10 +46,12 @@ export function startPlayerRangeAnimation({
   let nearbyPointsUpdatePending = false
   const animationStartedAt = performance.now()
 
-  const setPointOfInterestVisibility = (visible: boolean) => {
-    const visibility = visible ? 'visible' : 'none'
+  const setWorldMarkerVisibility = (visible: boolean) => {
+    WORLD_MARKER_LAYER_IDS.forEach((layerId) => {
+      const shouldShow =
+        visible && (!layerId.startsWith('dungeon-') || isDungeonMapReady())
+      const visibility = shouldShow ? 'visible' : 'none'
 
-    POINT_OF_INTEREST_LAYER_IDS.forEach((layerId) => {
       if (
         map.getLayer(layerId) &&
         map.getLayoutProperty(layerId, 'visibility') !== visibility
@@ -53,7 +66,7 @@ export function startPlayerRangeAnimation({
       return
     }
 
-    if (timestamp - lastFrame >= 33) {
+    if (timestamp - lastFrame >= PLAYER_RANGE_ANIMATION_FRAME_INTERVAL_MS) {
       const animationDuration = prefersReducedMotion ? 2600 : 1800
       const expansionDuration = prefersReducedMotion ? 1800 : 1200
       const pulseDuration = prefersReducedMotion ? 0 : 180
@@ -78,25 +91,25 @@ export function startPlayerRangeAnimation({
         GeoJSONSource | undefined
 
       if (!canInteractWithWorld()) {
-        setPointOfInterestVisibility(false)
+        setWorldMarkerVisibility(false)
       } else if (shouldUpdateNearbyPoints(currentPosition)) {
         nearbyPointsUpdatePending = true
-        setPointOfInterestVisibility(false)
+        setWorldMarkerVisibility(false)
 
         void updateNearbyPoints(currentPosition)
           .then(() => {
             nearbyPointsUpdatePending = false
 
             if (!isDisposed() && canInteractWithWorld()) {
-              setPointOfInterestVisibility(true)
+              setWorldMarkerVisibility(true)
             }
           })
           .catch((error: unknown) => {
             nearbyPointsUpdatePending = false
-            console.error('Could not update nearby Access Points.', error)
+            console.error('Could not update nearby world markers.', error)
           })
       } else if (!nearbyPointsUpdatePending) {
-        setPointOfInterestVisibility(true)
+        setWorldMarkerVisibility(true)
       }
 
       rangeSource?.setData(

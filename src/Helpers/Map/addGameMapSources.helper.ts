@@ -28,7 +28,9 @@ export function addGameMapSources(
 
   map.addSource('dungeons', {
     type: 'geojson',
-    data: '/data/dungeons.geojson',
+    data: ACCESS_POINTS_API_BASE_URL
+      ? { type: 'FeatureCollection', features: [] }
+      : '/data/dungeons.geojson',
     promoteId: 'dungeonId'
   })
 }

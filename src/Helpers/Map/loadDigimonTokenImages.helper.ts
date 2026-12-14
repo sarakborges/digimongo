@@ -22,7 +22,7 @@ type LoadDigimonTokenImagesOptions = {
   positionRef: MutableRefObject<Coordinates | null>
   tokensRef: MutableRefObject<DigimonEncounter[]>
   isDisposed: () => boolean
-  consumeClickSuppression: () => boolean
+  isClickSuppressed: () => boolean
   canInteract: () => boolean
   onEncounterSelect: (encounter: DigimonEncounter) => void
 }
@@ -69,7 +69,7 @@ export async function loadDigimonTokenImages({
   positionRef,
   tokensRef,
   isDisposed,
-  consumeClickSuppression,
+  isClickSuppressed,
   canInteract,
   onEncounterSelect
 }: LoadDigimonTokenImagesOptions) {
@@ -105,7 +105,7 @@ export async function loadDigimonTokenImages({
     map,
     positionRef,
     tokensRef,
-    consumeClickSuppression,
+    isClickSuppressed,
     canInteract,
     onSelect: onEncounterSelect
   })

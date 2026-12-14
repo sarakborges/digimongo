@@ -1,11 +1,17 @@
-import type { PointOfInterest } from '../../Types'
+import type { MutableRefObject } from 'react'
+
+import type { Coordinates, PointOfInterest } from '../../Types'
+import { getDistanceInMeters } from '../Geo'
 import { createPointOfInterestMap } from './createPointOfInterestMap.helper'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import { normalizePointTags } from './normalizePointTags.helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
+import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
+
 type RegisterMapDungeonClickOptions = {
   map: MapLibreMap
+  positionRef: MutableRefObject<Coordinates | null>
   poiMap: ReturnType<typeof createPointOfInterestMap>
   isClickSuppressed: () => boolean
   isDisposed: () => boolean
@@ -15,6 +21,7 @@ type RegisterMapDungeonClickOptions = {
 
 export function registerMapDungeonClick({
   map,
+  positionRef,
   poiMap,
   isClickSuppressed,
   isDisposed,
@@ -23,8 +30,8 @@ export function registerMapDungeonClick({
 }: RegisterMapDungeonClickOptions) {
   map.on('click', 'dungeon-marker', async (event) => {
     if (
-      !canInteract() ||
       isClickSuppressed() ||
+      !canInteract() ||
       map.queryRenderedFeatures(event.point, {
         layers: ['player-position-marker']
       }).length > 0
@@ -42,8 +49,20 @@ export function registerMapDungeonClick({
 
     const dungeonProperties = feature.properties ?? {}
     const poiId = String(dungeonProperties.poiId ?? '')
+    const dungeonCoordinates =
+      normalizePointCoordinates(dungeonProperties.originalCoordinates) ??
+      normalizePointCoordinates(feature.geometry.coordinates)
+    const currentPosition = positionRef.current
 
-    if (!poiId) {
+    if (
+      !poiId ||
+      !dungeonCoordinates ||
+      !currentPosition ||
+      getDistanceInMeters(currentPosition, {
+        latitude: dungeonCoordinates[1],
+        longitude: dungeonCoordinates[0]
+      }) > SPAWN_RADIUS_METERS
+    ) {
       return
     }
 
@@ -54,7 +73,9 @@ export function registerMapDungeonClick({
       poiCollection = poiMap.getCollection()
     }
 
-    if (isDisposed() || !canInteract()) {
+    const latestPosition = positionRef.current
+
+    if (isDisposed() || !canInteract() || !latestPosition) {
       return
     }
 
@@ -69,7 +90,13 @@ export function registerMapDungeonClick({
         : null) ??
       normalizePointCoordinates(feature.geometry.coordinates)
 
-    if (!poiCoordinates) {
+    if (
+      !poiCoordinates ||
+      getDistanceInMeters(latestPosition, {
+        latitude: poiCoordinates[1],
+        longitude: poiCoordinates[0]
+      }) > SPAWN_RADIUS_METERS
+    ) {
       return
     }
 

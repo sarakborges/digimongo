@@ -1,4 +1,4 @@
-import type { FC } from 'react'
+import { memo } from 'react'
 
 import type { GameToast } from '../../../../Types'
 import { GameToastStack } from '../GameToastStack'
@@ -30,7 +30,7 @@ type GameWorldOverlayProps = {
   onOpenQuests: () => void
 }
 
-export const GameWorldOverlay: FC<GameWorldOverlayProps> = ({
+export const GameWorldOverlay = memo(function GameWorldOverlay({
   isMapActive,
   loadingFinished,
   error,
@@ -47,36 +47,38 @@ export const GameWorldOverlay: FC<GameWorldOverlayProps> = ({
   onOpenMenu,
   onOpenProfile,
   onOpenQuests
-}) => (
-  <div className="game-world-overlay">
-    {isMapActive && <Joystick onInputChange={onJoystickInput} />}
+}: GameWorldOverlayProps) {
+  return (
+    <div className="game-world-overlay">
+      {isMapActive && <Joystick onInputChange={onJoystickInput} />}
 
-    {loadingFinished && (
-      <MapAttribution visible={isMapActive}>
-        <GameToastStack toasts={toasts} onDismiss={onDismissToast} />
-      </MapAttribution>
-    )}
+      {loadingFinished && (
+        <MapAttribution visible={isMapActive}>
+          <GameToastStack toasts={toasts} onDismiss={onDismissToast} />
+        </MapAttribution>
+      )}
 
-    {!loadingFinished && (
-      <LoadingScreen
-        error={error}
-        locationReady={locationReady}
-        mapReady={mapReady}
-        pointsOfInterestReady={pointsOfInterestReady}
-        onRetry={onRetryLocation}
-        onFinished={onLoadingFinished}
-      />
-    )}
+      {!loadingFinished && (
+        <LoadingScreen
+          error={error}
+          locationReady={locationReady}
+          mapReady={mapReady}
+          pointsOfInterestReady={pointsOfInterestReady}
+          onRetry={onRetryLocation}
+          onFinished={onLoadingFinished}
+        />
+      )}
 
-    {isMapActive && <MainMenuButton onClick={onOpenMenu} />}
-    {isMapActive && <QuestsButton onClick={onOpenQuests} />}
+      {isMapActive && <MainMenuButton onClick={onOpenMenu} />}
+      {isMapActive && <QuestsButton onClick={onOpenQuests} />}
 
-    {isMapActive && (
-      <PlayerProfileButton
-        name={profileName}
-        experience={experience}
-        onClick={onOpenProfile}
-      />
-    )}
-  </div>
-)
+      {isMapActive && (
+        <PlayerProfileButton
+          name={profileName}
+          experience={experience}
+          onClick={onOpenProfile}
+        />
+      )}
+    </div>
+  )
+})

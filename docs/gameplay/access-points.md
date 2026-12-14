@@ -5,15 +5,17 @@
 
 ## 1. Consulta e apresentação
 
-Os Access Points são locais persistentes do mundo. A consulta ao backend retorna os pontos da região solicitada; o frontend não calcula recompensas nem altera o inventário por conta própria.
+Os Access Points são locais persistentes do mundo. A descoberta no mapa usa o snapshot unificado enviado pela conexão WebSocket autenticada. Não há uma chamada REST separada para buscar células de Access Points nem uma carga independente do GeoJSON de Dungeons.
 
-O mapa informa a posição do jogador ao backend:
+Enquanto a experiência do mapa está ativa, o cliente mantém uma conexão WebSocket autenticada em `/api/realtime` e envia a posição a cada 5 segundos. Na primeira posição, o backend obtém Access Points e Dungeons em uma consulta ao catálogo e resolve os Spawns. Quando qualquer conjunto precisa ser atualizado, envia uma única mensagem `world.snapshot` contendo `accessPoints`, `dungeons` e `spawns`. Access Points e Dungeons são renovados quando muda a região S2; Spawns são renovados após 600 metros de deslocamento (intervalo mínimo de 10 segundos) ou quando o snapshot chega a 60 segundos. A presença é gravada a cada 15 segundos ou após 40 metros, respeitando o intervalo mínimo de 5 segundos.
 
-- Na inicialização da experiência de mapa.
-- A cada 15 segundos enquanto o mapa está ativo.
-- Quando o jogador retorna à aba do jogo.
+A conexão é autenticada com o access token da sessão. Quando ela cai ou atinge a duração máxima da Function na Vercel, o cliente reconecta com backoff e envia a posição atual novamente. A presença e os encontros continuam persistidos no PostgreSQL; o backend não depende do estado em memória da conexão.
 
-A posição é associada à conta autenticada e armazenada com o horário de registro.
+## 1.1. Visibilidade e interação no mapa
+
+Access Points, Dungeons e encontros Digimon seguem o mesmo raio de visibilidade e interação de 80 metros. A posição real do marcador é usada para validar o clique. Os três tipos de marcador ficam ocultos enquanto a velocidade do jogador ultrapassa o limite de interação do mundo (3 m/s), e gestos de rotação do mapa não devem disparar seleções.
+
+Embora os dados tenham origens e regras de domínio distintas, o mapa recebe os três conjuntos no mesmo `world.snapshot`. O backend deriva Dungeons deterministicamente dos Access Points nas células S2 de nível 14 e mantém os conjuntos não alterados em cache na sessão WebSocket.
 
 ## 2. Condições de coleta
 
@@ -56,4 +58,4 @@ O backend valida a distância usando as coordenadas reportadas pelo navegador. I
 
 A resposta da ação contém o estado atualizado do jogador, as recompensas e o timestamp `cooldownUntil`. O frontend atualiza o estado remoto a partir dessa resposta e apresenta a recompensa ao jogador.
 
-A interface não deve incrementar recursos nem calcular cooldown localmente como fonte de verdade.
+A interface não deve incrementar recursos nem calcular cooldown localmente como fonte de verdade. A conexão WebSocket é somente o canal de presença e sincronização de mundo; coleta, captura e demais ações transacionais continuam usando endpoints autenticados com as validações e chaves de idempotência existentes.

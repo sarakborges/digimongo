@@ -23,8 +23,8 @@ export function registerMapPointOfInterestClick({
 }: RegisterMapPointOfInterestClickOptions) {
   map.on('click', 'poi-marker', (event) => {
     if (
-      !canInteract() ||
       isClickSuppressed() ||
+      !canInteract() ||
       map.queryRenderedFeatures(event.point, {
         layers: ['player-position-marker', 'dungeon-marker']
       }).length > 0

@@ -11,7 +11,7 @@ type RegisterSpawnTokenSelectionOptions = {
   map: MapLibreMap
   positionRef: MutableRefObject<Coordinates | null>
   tokensRef: MutableRefObject<DigimonEncounter[]>
-  consumeClickSuppression: () => boolean
+  isClickSuppressed: () => boolean
   canInteract: () => boolean
   onSelect: (encounter: DigimonEncounter) => void
 }
@@ -20,12 +20,12 @@ export function registerSpawnTokenSelection({
   map,
   positionRef,
   tokensRef,
-  consumeClickSuppression,
+  isClickSuppressed,
   canInteract,
   onSelect
 }: RegisterSpawnTokenSelectionOptions) {
   map.on('click', 'spawn-token-art', (event) => {
-    if (!canInteract() || consumeClickSuppression()) {
+    if (!canInteract() || isClickSuppressed()) {
       return
     }
 
@@ -76,13 +76,8 @@ export function registerSpawnTokenSelection({
       return
     }
 
-    const clickCoordinates = {
-      latitude: event.lngLat.lat,
-      longitude: event.lngLat.lng
-    }
-
     if (
-      getDistanceInMeters(currentPosition, clickCoordinates) >
+      getDistanceInMeters(currentPosition, { latitude, longitude }) >
       SPAWN_RADIUS_METERS
     ) {
       return

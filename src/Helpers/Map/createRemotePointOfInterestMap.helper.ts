@@ -3,7 +3,6 @@ import {
   createAccessPointRepository,
   getAccessPointCellIds
 } from '../AccessPoints'
-import { recordPlayerWorldPresence } from '../AccessPoints/recordPlayerWorldPresence.helper'
 import { getDistanceInMeters } from '../Geo'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
@@ -45,24 +44,6 @@ export function createRemotePointOfInterestMap(
   let lastFailedAt = 0
   let requestRevision = 0
   let isDisposed = false
-  let presenceInterval: number | null = null
-  let presenceRequest: Promise<void> | null = null
-
-  const updatePlayerPresence = async () => {
-    if (isDisposed || presenceRequest) return presenceRequest
-
-    const position = positionRef.current ?? initialPosition
-    presenceRequest = recordPlayerWorldPresence(position)
-      .catch((error) => {
-        console.warn('Could not update authenticated player location.', error)
-      })
-      .finally(() => {
-        presenceRequest = null
-      })
-
-    return presenceRequest
-  }
-
   const updateVisiblePointOfInterests = async (center: Coordinates) => {
     const cellIds = getAccessPointCellIds(center)
     const canFetch = canFetchMissingCells()
@@ -81,7 +62,7 @@ export function createRemotePointOfInterestMap(
       throw error
     }
 
-    if (revision !== requestRevision) {
+    if (isDisposed || revision !== requestRevision) {
       return
     }
 
@@ -133,34 +114,12 @@ export function createRemotePointOfInterestMap(
   const load = async () => {
     await repository.initialize()
     await updateVisiblePointOfInterests(positionRef.current ?? initialPosition)
-    await updatePlayerPresence()
-
-    if (presenceInterval === null) {
-      presenceInterval = window.setInterval(() => {
-        void updatePlayerPresence()
-      }, 15000)
-    }
-
-    document.addEventListener('visibilitychange', handleVisibilityChange)
-
     return true
-  }
-
-  const handleVisibilityChange = () => {
-    if (!document.hidden) {
-      void updatePlayerPresence()
-    }
   }
 
   const dispose = () => {
     isDisposed = true
-
-    if (presenceInterval !== null) {
-      window.clearInterval(presenceInterval)
-      presenceInterval = null
-    }
-
-    document.removeEventListener('visibilitychange', handleVisibilityChange)
+    requestRevision += 1
   }
 
   const shouldUpdate = (position: Coordinates) => {
