@@ -4,7 +4,7 @@ import type { PlayerInventoryItem } from '../../../Types'
 import {
   getPlayerCloudAccessToken,
   getPlayerCloudApiBaseUrl
-} from '../PlayerCloud/playerCloudStore.helper'
+} from '../PlayerCloud'
 import { requestPlayerCloud } from '../PlayerCloud/requestPlayerCloud.helper'
 
 type InventoryStatus = 'loading' | 'ready' | 'error'

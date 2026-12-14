@@ -111,7 +111,7 @@ export const GAME_INVENTORY_RETRY = 'RETRY'
 export const GAME_INVENTORY_NO_ITEMS_TITLE = 'NO ITEMS YET'
 export const GAME_INVENTORY_NO_ITEMS_DESCRIPTION =
   'Collect rewards from Access Points to fill your inventory.'
-export const GAME_INVENTORY_ITEM_QUANTITY_LABEL = '{{COUNT}} ITEMS OWNED'
+export const GAME_INVENTORY_ITEM_QUANTITY_LABEL = 'Quantity: {{COUNT}}'
 export const GAME_COLLECTION_TITLE = 'DIGIMONS'
 export const GAME_COLLECTION_CAPTURED_COUNT = '{{COUNT}} CAPTURED'
 export const GAME_COLLECTION_SEARCH_PLACEHOLDER = 'Search Digimons'
