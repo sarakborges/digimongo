@@ -1,5 +1,4 @@
-import type { CatalogItem, ItemCategory } from '../../Types/ItemCatalog.type'
-
+import type { CatalogItem, ItemCategory } from '../../Types'
 import categories from '../Catalogs/item-categories.json'
 import items from '../Catalogs/items.json'
 
