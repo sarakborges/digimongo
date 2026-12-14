@@ -107,7 +107,6 @@ export const GAME_INVENTORY_LOADING = 'LOADING INVENTORY...'
 export const GAME_INVENTORY_ERROR_TITLE = 'INVENTORY UNAVAILABLE'
 export const GAME_INVENTORY_ERROR_DESCRIPTION =
   'Could not load your items. Check your connection and try again.'
-export const GAME_INVENTORY_RETRY = 'RETRY'
 export const GAME_INVENTORY_NO_ITEMS_TITLE = 'NO ITEMS YET'
 export const GAME_INVENTORY_NO_ITEMS_DESCRIPTION =
   'Collect rewards from Access Points to fill your inventory.'

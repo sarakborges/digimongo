@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
 import { ITEM_CATALOG, ITEM_CATEGORIES } from '../../../../GameData/Items'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenBackButton } from '../GameScreenBackButton'
@@ -66,9 +65,6 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
         <div className="inventory-screen-status" role="alert">
           <h2>{getTexts('GAME_INVENTORY_ERROR_TITLE')}</h2>
           <p>{getTexts('GAME_INVENTORY_ERROR_DESCRIPTION')}</p>
-          <Button type="button" onClick={inventory.retry}>
-            {getTexts('GAME_INVENTORY_RETRY')}
-          </Button>
         </div>
       )}
 
