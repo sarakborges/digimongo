@@ -3,10 +3,12 @@ import type {
   DigimonSpecies,
   PlayerDigitama
 } from '../../../../Types'
+import type { GameTabOption } from '../GameTabs'
 import { DigimonCollectionGrid } from '../DigimonCollectionGrid'
 import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
 import { DigimonCollectionTabs } from '../DigimonCollectionTabs'
 import { DigitamaCollectionList } from '../DigitamaCollectionList'
+import { GameTabsCarousel } from '../GameTabsCarousel'
 
 import './DigimonCollectionScreenContent.style.css'
 
@@ -35,6 +37,11 @@ export function DigimonCollectionScreenContent({
   onSearchChange,
   onSelect
 }: DigimonCollectionScreenContentProps) {
+  const tabs: GameTabOption<'digimons' | 'digitamas'>[] = [
+    { value: 'digimons', label: 'DIGIMONS' },
+    { value: 'digitamas', label: 'DIGITAMAS' }
+  ]
+
   return (
     <>
       <DigimonCollectionTabs
@@ -44,25 +51,30 @@ export function DigimonCollectionScreenContent({
         onChange={onTabChange}
       />
 
-      {activeTab === 'digimons' && (
-        <DigimonCollectionSearch value={searchTerm} onChange={onSearchChange} />
-      )}
-
-      <div
-        key={activeTab}
-        className="digimon-collection-screen-results game-screen-tab-panel"
-      >
-        {activeTab === 'digimons' ? (
-          <DigimonCollectionGrid
-            digimons={visibleDigimons}
-            collectionCount={collectionCount}
-            speciesById={speciesById}
-            onSelect={onSelect}
-          />
-        ) : (
-          <DigitamaCollectionList digitamas={digitamas} />
-        )}
-      </div>
+      <GameTabsCarousel
+        activeTab={activeTab}
+        tabs={tabs}
+        ariaLabel="Collection sections"
+        onChange={onTabChange}
+        pageClassName="digimon-collection-screen-results game-screen-tab-panel"
+        content={{
+          digimons: (
+            <>
+              <DigimonCollectionSearch
+                value={searchTerm}
+                onChange={onSearchChange}
+              />
+              <DigimonCollectionGrid
+                digimons={visibleDigimons}
+                collectionCount={collectionCount}
+                speciesById={speciesById}
+                onSelect={onSelect}
+              />
+            </>
+          ),
+          digitamas: <DigitamaCollectionList digitamas={digitamas} />
+        }}
+      />
     </>
   )
 }

@@ -13,20 +13,22 @@
   animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 
-.player-profile-screen > .game-screen-tab-panel {
+.player-profile-screen > .game-tabs-carousel {
   flex: 1;
   margin-top: 16px;
   min-height: 0;
 }
 
-.player-profile-screen > .player-profile-friends-carousel {
-  flex: 1;
-  margin-top: 16px;
+.player-profile-screen-tab-panel {
+  display: flex;
+  flex-direction: column;
   min-height: 0;
 }
 
 .player-profile-screen-content {
   display: flex;
+  flex: 1;
+  min-height: 0;
   flex-direction: column;
   overflow-x: hidden;
   overflow-y: auto;

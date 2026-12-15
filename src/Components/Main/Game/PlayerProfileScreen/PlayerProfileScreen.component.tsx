@@ -7,6 +7,7 @@ import type {
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
+import { GameTabsCarousel } from '../GameTabsCarousel'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import {
   type PlayerFriendsTab,
@@ -79,28 +80,38 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
           </div>
         )}
       </header>
-      {activeTab === 'me' ? (
-        <div
-          className="player-profile-screen-content game-screen-tab-panel"
-          role="tabpanel"
-        >
-          <PlayerProfileIdentity name={name} onRename={onRenamePlayerName} />
-          <PlayerProfileActivity
-            experience={experience}
-            digitalEnergy={digitalEnergy}
-            codeFragments={codeFragments}
-            discoveredPatternsCount={discoveredPatternsCount}
-            statistics={statistics}
-            dailyStreaks={dailyStreaks}
-          />
-        </div>
-      ) : (
-        <PlayerProfileFriends
-          activeTab={activeFriendsTab}
-          onTabChange={setActiveFriendsTab}
-          onToast={onToast}
-        />
-      )}
+      <GameTabsCarousel
+        activeTab={activeTab}
+        tabs={tabs}
+        ariaLabel={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+        onChange={setActiveTab}
+        pageClassName="player-profile-screen-tab-panel game-screen-tab-panel"
+        content={{
+          me: (
+            <div className="player-profile-screen-content">
+              <PlayerProfileIdentity
+                name={name}
+                onRename={onRenamePlayerName}
+              />
+              <PlayerProfileActivity
+                experience={experience}
+                digitalEnergy={digitalEnergy}
+                codeFragments={codeFragments}
+                discoveredPatternsCount={discoveredPatternsCount}
+                statistics={statistics}
+                dailyStreaks={dailyStreaks}
+              />
+            </div>
+          ),
+          friends: (
+            <PlayerProfileFriends
+              activeTab={activeFriendsTab}
+              onTabChange={setActiveFriendsTab}
+              onToast={onToast}
+            />
+          )
+        }}
+      />
       <GameScreenBackButton
         ariaLabel={getTexts('GAME_CLOSE_MENU')}
         onClick={onClose}

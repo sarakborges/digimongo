@@ -4,6 +4,7 @@ import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
+import { GameTabsCarousel } from '../GameTabsCarousel'
 import { GameWorkInProgress } from '../GameWorkInProgress'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -40,18 +41,17 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
         ariaLabel={getTexts('GAME_RESEARCH_TABS_LABEL')}
         onChange={setActiveTab}
       />
-      <div
-        key={activeTab}
-        className="research-screen-content game-screen-tab-panel"
-        role="tabpanel"
-        aria-label={getTexts(
-          activeTab === 'compose'
-            ? 'GAME_RESEARCH_COMPOSE'
-            : 'GAME_RESEARCH_PATTERNS'
-        )}
-      >
-        <GameWorkInProgress />
-      </div>
+      <GameTabsCarousel
+        activeTab={activeTab}
+        tabs={tabs}
+        ariaLabel={getTexts('GAME_RESEARCH_TABS_LABEL')}
+        onChange={setActiveTab}
+        pageClassName="research-screen-content game-screen-tab-panel"
+        content={{
+          compose: <GameWorkInProgress />,
+          patterns: <GameWorkInProgress />
+        }}
+      />
       <GameScreenBackButton
         ariaLabel={getTexts('GAME_CLOSE_MENU')}
         onClick={onBack}

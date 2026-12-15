@@ -2,7 +2,8 @@ import type { PlayerFriendsTab } from '../../../../Types'
 import { PlayerFriendAdd } from '../PlayerFriendAdd'
 import { PlayerFriendRequests } from '../PlayerFriendRequests'
 import { PlayerFriendsList } from '../PlayerFriendsList'
-import { PlayerProfileFriendsCarousel } from '../PlayerProfileFriendsCarousel'
+import { GameTabsCarousel } from '../GameTabsCarousel'
+import type { GameTabOption } from '../GameTabs'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerFriends } from '../../../../Helpers/Systems/Friends'
@@ -67,11 +68,21 @@ export function PlayerProfileFriends({
     }
   }
 
+  const tabs: GameTabOption<PlayerFriendsTab>[] = [
+    { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
+    { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },
+    { value: 'add', label: getTexts('GAME_FRIENDS_TAB_ADD') }
+  ]
+
   return (
-    <PlayerProfileFriendsCarousel
-      activeTab={activeTab}
-      onChange={onTabChange}
-      content={{
+    <div className="player-profile-friends">
+      <GameTabsCarousel
+        activeTab={activeTab}
+        tabs={tabs}
+        ariaLabel={getTexts('GAME_FRIENDS_TABS_LABEL')}
+        onChange={onTabChange}
+        pageClassName="player-profile-friends-tab-panel"
+        content={{
         list: <PlayerFriendsList friends={friends.friends?.friends ?? []} />,
         requests: (
           <PlayerFriendRequests
@@ -90,7 +101,8 @@ export function PlayerProfileFriends({
             onAdd={addFriend}
           />
         )
-      }}
-    />
+        }}
+      />
+    </div>
   )
 }
