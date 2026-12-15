@@ -48,6 +48,6 @@ export function isCaptureActionResult(
     isPlayerProfile(value.profile) &&
     typeof value.spawnExpiresAt === 'number' &&
     Number.isSafeInteger(value.spawnExpiresAt) &&
-    value.spawnExpiresAt >= 0 &&
+    value.spawnExpiresAt >= 0
   )
 }
