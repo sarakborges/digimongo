@@ -74,16 +74,14 @@ export function registerMapPointOfInterestClick({
       properties.imageAttribution
         ? { imageAttribution: properties.imageAttribution }
         : {}),
-      ...(typeof properties.imageLicense === 'string' &&
-      properties.imageLicense
+      ...(typeof properties.imageLicense === 'string' && properties.imageLicense
         ? { imageLicense: properties.imageLicense }
         : {}),
       ...(typeof properties.imageLicenseUrl === 'string' &&
       properties.imageLicenseUrl
         ? { imageLicenseUrl: properties.imageLicenseUrl }
         : {}),
-      ...(typeof properties.imagePageUrl === 'string' &&
-      properties.imagePageUrl
+      ...(typeof properties.imagePageUrl === 'string' && properties.imagePageUrl
         ? { imagePageUrl: properties.imagePageUrl }
         : {}),
       latitude,
