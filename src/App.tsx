@@ -44,7 +44,12 @@ function isAccessTokenExpiring(accessToken: string) {
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [isCheckingSession, setIsCheckingSession] = useState(true)
+  const [isCheckingSession, setIsCheckingSession] = useState(() =>
+    Boolean(
+      window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY) ||
+        window.localStorage.getItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY)
+    )
+  )
   const [isAuthenticationVisible, setIsAuthenticationVisible] = useState(false)
   const [initialAuthenticationMode, setInitialAuthenticationMode] =
     useState<AuthenticationMode>('login')
