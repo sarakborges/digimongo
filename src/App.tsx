@@ -164,6 +164,7 @@ export default function App() {
         <LoadingScreen
           error=""
           locationReady={false}
+          playerSessionReady={false}
           mapReady={false}
           pointsOfInterestReady={false}
           onRetry={() => undefined}
