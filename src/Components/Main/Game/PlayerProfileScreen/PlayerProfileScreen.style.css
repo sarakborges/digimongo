@@ -28,3 +28,19 @@
   padding-bottom: 60px;
   scrollbar-width: thin;
 }
+
+.player-profile-screen-header {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.player-profile-screen-subtabs .game-tab-title {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.player-profile-screen-subtabs .game-tabs-separator {
+  height: 18px;
+}
