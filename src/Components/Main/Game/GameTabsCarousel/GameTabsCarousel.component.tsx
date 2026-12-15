@@ -1,11 +1,4 @@
-import {
-  type CSSProperties,
-  type PointerEvent as ReactPointerEvent,
-  type ReactNode,
-  type TransitionEvent as ReactTransitionEvent,
-  useRef,
-  useState
-} from 'react'
+import * as React from 'react'
 
 import type { GameTabOption } from '../GameTabs'
 
@@ -38,7 +31,7 @@ type DragStart = {
 type GameTabsCarouselProps<T extends string> = {
   activeTab: T
   tabs: GameTabOption<T>[]
-  content: Record<T, ReactNode>
+  content: Record<T, React.ReactNode>
   ariaLabel: string
   onChange: (tab: T) => void
   pageClassName?: string
@@ -57,11 +50,11 @@ export function GameTabsCarousel<T extends string>({
   const activeIndex = tabs.findIndex((tab) => tab.value === activeTab)
   const previousTab = tabs[activeIndex - 1]?.value
   const nextTab = tabs[activeIndex + 1]?.value
-  const dragStartRef = useRef<DragStart | null>(null)
+  const dragStartRef = React.useRef<DragStart | null>(null)
   const [carouselState, setCarouselState] =
-    useState<CarouselState | null>(null)
+    React.useState<CarouselState | null>(null)
 
-  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (carouselState !== null) return
     if (event.pointerType === 'mouse' && event.button !== 0) return
 
@@ -88,7 +81,7 @@ export function GameTabsCarousel<T extends string>({
     event.currentTarget.setPointerCapture(event.pointerId)
   }
 
-  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     const start = dragStartRef.current
     if (!start || start.pointerId !== event.pointerId) return
 
@@ -107,7 +100,7 @@ export function GameTabsCarousel<T extends string>({
     })
   }
 
-  const handlePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
     const start = dragStartRef.current
     dragStartRef.current = null
     if (!start || start.pointerId !== event.pointerId) return
@@ -149,7 +142,7 @@ export function GameTabsCarousel<T extends string>({
   }
 
   const handleTransitionEnd = (
-    event: ReactTransitionEvent<HTMLDivElement>
+    event: React.TransitionEvent<HTMLDivElement>
   ) => {
     if (
       event.target !== event.currentTarget ||
@@ -165,7 +158,7 @@ export function GameTabsCarousel<T extends string>({
     setCarouselState(null)
   }
 
-  const pageStyle: CSSProperties = {
+  const pageStyle: React.CSSProperties = {
     transform: 'translate3d(' + (carouselState?.offsetX ?? 0) + 'px, 0, 0)'
   }
   const interactionClass =
