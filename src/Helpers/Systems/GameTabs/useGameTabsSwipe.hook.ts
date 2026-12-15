@@ -47,12 +47,9 @@ export function useGameTabsSwipe<T extends string>({
       if (!(target instanceof Element)) return
 
       const control = target.closest(
-        'button, input, textarea, select, a, [contenteditable="true"]'
+        'input, textarea, select, a, [contenteditable="true"], [role="dialog"]'
       )
-      if (
-        (control && !control.matches('[role="tab"]')) ||
-        target.closest('[data-game-tabs-swipe]') !== surface
-      ) {
+      if (control || target.closest('[data-game-tabs-swipe]') !== surface) {
         return
       }
 
@@ -75,6 +72,8 @@ export function useGameTabsSwipe<T extends string>({
       if (Math.abs(deltaX) < 56 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) {
         return
       }
+
+      event.preventDefault()
 
       const values = tabValuesRef.current
       const activeIndex = values.indexOf(activeTabRef.current)
