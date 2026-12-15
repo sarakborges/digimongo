@@ -6,7 +6,6 @@ import type {
 } from '../../../Types'
 import { getTexts } from '../../Language'
 import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
-import { createEmptyPlayerProfileStatistics } from '../Profile/createEmptyPlayerProfileStatistics.helper'
 import {
   type CaptureActionResult,
   isCaptureActionResult
@@ -15,6 +14,7 @@ import {
   type StoredCapturedDigimon,
   isCapturedDigimon
 } from '../Collection/isCapturedDigimon.helper'
+import { createEmptyPlayerProfileStatistics } from '../Profile/createEmptyPlayerProfileStatistics.helper'
 import {
   type StoredPlayerProfile,
   isPlayerProfile
