@@ -24,6 +24,7 @@ import {
   isPlayerProfile
 } from '../Profile/isPlayerProfile.helper'
 import { parseWorldSnapshot } from '../WorldRealtime/parseWorldSnapshot.helper'
+import { parseWorldSnapshot } from '../WorldRealtime/parseWorldSnapshot.helper'
 import { PlayerCloudRequestError } from './PlayerCloudRequestError.helper'
 import {
   type PlayerCloudActionResponse,
@@ -264,8 +265,7 @@ export async function initializePlayerCloudSession(
     playerCloudState = {
       ...nextState,
       inventory,
-      inventoryStatus:
-        response.inventoryStatus === 'error' ? 'error' : 'ready',
+      inventoryStatus: response.inventoryStatus === 'error' ? 'error' : 'ready',
       friends
     }
     initialWorldSnapshot = worldSnapshot
