@@ -212,4 +212,5 @@ The franchise defines Fields using habitat, Type, ecology, and behavior, and rec
 | Upamon              | Deep Savers                      | Reference                                     |
 | Wanyamon            | Nature Spirits                   | Reference                                     |
 | Yarmon              | Nightmare Soldiers               | Best-fit: impish, mischievous Digimon         |
+
 The Field definitions and their scope follow [Wikimon's Field reference](https://wikimon.net/Field). Individual species profiles are linked by each record's `referenceUrl`.
