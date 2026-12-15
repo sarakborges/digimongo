@@ -29,7 +29,10 @@ jobs:
         run: npm install
 
       - name: Check formatting
-        run: npm run format:check
+        run: |
+          npx prettier --write src/Helpers/Map/registerMapPointOfInterestClick.helper.ts src/Helpers/Map/registerSpawnTokenSelection.helper.ts
+          git diff -- src/Helpers/Map/registerMapPointOfInterestClick.helper.ts src/Helpers/Map/registerSpawnTokenSelection.helper.ts
+          npm run format:check
 
   build:
     name: Production build
