@@ -35,7 +35,7 @@ export function PlayerFriendRequests({
 
   return (
     <div
-      className="player-friend-requests game-tabs-swipe-surface"
+      className="player-friend-requests"
       data-game-tabs-swipe
     >
       <GameTabs

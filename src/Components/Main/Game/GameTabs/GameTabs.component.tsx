@@ -1,6 +1,7 @@
 import { Fragment, useRef } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 
 import './GameTabs.style.css'
@@ -33,12 +34,7 @@ export function GameTabs<T extends string>({
   })
 
   return (
-    <nav
-      ref={tabsRef}
-      className="game-tabs"
-      role="tablist"
-      aria-label={ariaLabel}
-    >
+    <nav ref={tabsRef} className="game-tabs" role="tablist" aria-label={ariaLabel}>
       {tabs.map((tab, index) => (
         <Fragment key={tab.value}>
           <Button

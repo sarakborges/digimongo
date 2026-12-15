@@ -1,4 +1,4 @@
-.game-tabs-swipe-surface {
+[data-game-tabs-swipe] {
   touch-action: pan-y;
   overscroll-behavior-x: contain;
 }

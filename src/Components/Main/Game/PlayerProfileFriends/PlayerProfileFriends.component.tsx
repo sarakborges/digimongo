@@ -34,7 +34,7 @@ export function PlayerProfileFriends({ onToast }: PlayerProfileFriendsProps) {
 
   return (
     <div
-      className="player-profile-friends game-screen-tab-panel game-tabs-swipe-surface"
+      className="player-profile-friends game-screen-tab-panel"
       data-game-tabs-swipe
       role="tabpanel"
     >

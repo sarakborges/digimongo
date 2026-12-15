@@ -32,7 +32,6 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       className={[
         'digimon-collection-screen',
         'game-screen-surface',
-        'game-tabs-swipe-surface',
         hidden ? 'digimon-collection-screen-hidden' : ''
       ]
         .filter(Boolean)

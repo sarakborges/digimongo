@@ -5,7 +5,9 @@ type UsePlayerFriendActionsProps = {
   onToast: (message: string) => void
 }
 
-export function usePlayerFriendActions({ onToast }: UsePlayerFriendActionsProps) {
+export function usePlayerFriendActions({
+  onToast
+}: UsePlayerFriendActionsProps) {
   const friends = usePlayerFriends()
 
   async function addFriend(friendCode: string): Promise<boolean> {
