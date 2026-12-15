@@ -58,8 +58,9 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
           <LoadingScreen
             error={locationError}
             locationReady={locationReady}
+            playerSessionReady={playerSessionReady}
             mapReady={mapReady}
-            pointsOfInterestReady={playerSessionReady && pointsOfInterestReady}
+            pointsOfInterestReady={pointsOfInterestReady}
             onRetry={retryLocation}
             onFinished={handleLoadingFinished}
           />
