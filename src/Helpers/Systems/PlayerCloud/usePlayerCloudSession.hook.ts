@@ -44,7 +44,10 @@ export function usePlayerCloudSession() {
   useEffect(() => {
     const handleFriendsUpdated = () => {
       void refreshPlayerFriendsState().catch((error) => {
-        console.error('Could not refresh friends after a realtime update.', error)
+        console.error(
+          'Could not refresh friends after a realtime update.',
+          error
+        )
       })
     }
 

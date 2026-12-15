@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   getPlayerCloudState,
   performPlayerFriendsAction,
-  refreshPlayerFriendsState,
   subscribePlayerCloudState
 } from '../PlayerCloud/playerCloudStore.helper'
 
