@@ -1,11 +1,11 @@
 import type { DigimonSpecies } from '../../../../Types'
-import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
-import { getTexts } from '../../../../Helpers/Language'
 import { DigitalEncyclopediaDetail } from '../DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 
+import { getTexts } from '../../../../Helpers/Language'
+import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
 import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
 
 import './DigitalEncyclopediaScreen.style.css'

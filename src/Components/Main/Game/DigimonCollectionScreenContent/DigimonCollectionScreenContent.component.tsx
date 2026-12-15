@@ -3,11 +3,11 @@ import type {
   DigimonSpecies,
   PlayerDigitama
 } from '../../../../Types'
-import type { GameTabOption } from '../GameTabs'
 import { DigimonCollectionGrid } from '../DigimonCollectionGrid'
 import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
 import { DigimonCollectionTabs } from '../DigimonCollectionTabs'
 import { DigitamaCollectionList } from '../DigitamaCollectionList'
+import type { GameTabOption } from '../GameTabs'
 import { GameTabsCarousel } from '../GameTabsCarousel'
 
 import { getTexts } from '../../../../Helpers/Language'
