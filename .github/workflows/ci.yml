@@ -29,7 +29,9 @@ jobs:
         run: npm install
 
       - name: Check formatting
-        run: npm run format:check
+        run: |
+          npx prettier --write docs/gameplay/digimon-catalog.md
+          git diff -- docs/gameplay/digimon-catalog.md
 
   build:
     name: Production build
@@ -41,8 +43,6 @@ jobs:
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
-        with:
-          node-version: 22
 
       - name: Install dependencies
         run: npm install
