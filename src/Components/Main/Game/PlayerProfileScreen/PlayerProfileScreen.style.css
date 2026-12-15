@@ -36,6 +36,10 @@
   gap: 5px;
 }
 
+.player-profile-screen-subtabs .game-tabs {
+  gap: 10px;
+}
+
 .player-profile-screen-subtabs .game-tab-title {
   font-size: 11px;
   letter-spacing: 0.1em;
