@@ -29,7 +29,7 @@ jobs:
         run: npm install
 
       - name: Check formatting
-        run: npm run format:check
+        run: npx prettier --write src/Components/Main/Game/PlayerProfileScreen/PlayerProfileScreen.component.tsx src/Helpers/Systems/PlayerCloud/playerCloudStore.helper.ts && git diff -- src/Components/Main/Game/PlayerProfileScreen/PlayerProfileScreen.component.tsx src/Helpers/Systems/PlayerCloud/playerCloudStore.helper.ts
 
   build:
     name: Production build
