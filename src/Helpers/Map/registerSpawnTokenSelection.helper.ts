@@ -2,8 +2,7 @@ import type { MutableRefObject } from 'react'
 
 import type { Coordinates, DigimonEncounter } from '../../Types'
 import { getDistanceInMeters } from '../Geo'
-import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
-import { isInsideCircle } from './isInsideCircle.helper'
+import { getMarkerHit } from './getMarkerHit.helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
 import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
@@ -25,53 +24,48 @@ export function registerSpawnTokenSelection({
   canInteract,
   onSelect
 }: RegisterSpawnTokenSelectionOptions) {
-  map.on('click', 'spawn-token-art', (event) => {
-    if (
-      !canInteract() ||
-      isClickSuppressed() ||
-      getTopmostMapInteractionLayer(map, event.point) !== 'spawn-token-art'
-    ) {
+  map.on('click', (event) => {
+    if (!canInteract() || isClickSuppressed()) {
       return
     }
 
     const currentPosition = positionRef.current
-    const feature = event.features?.find(
-      (item) => item.geometry.type === 'Point'
-    )
-
-    if (!currentPosition || !feature || feature.geometry.type !== 'Point') {
-      return
-    }
-
-    const encounterId = feature.properties?.id
-
-    if (typeof encounterId !== 'string') {
-      return
-    }
-
-    const encounter = tokensRef.current.find(
-      (token) => token.id === encounterId
-    )
-
-    if (!encounter) {
-      return
-    }
-
-    const [longitude, latitude] = feature.geometry.coordinates
-    const markerPoint = map.project([longitude, latitude])
     const clickPoint: [number, number] = [event.point.x, event.point.y]
 
-    if (!isInsideCircle([markerPoint.x, markerPoint.y], clickPoint, 26)) {
-      return
-    }
-
     if (
-      getDistanceInMeters(currentPosition, { latitude, longitude }) >
-      SPAWN_RADIUS_METERS
+      !currentPosition ||
+      getMarkerHit(map, clickPoint, currentPosition, tokensRef.current) !==
+        'token'
     ) {
       return
     }
 
-    onSelect(encounter)
+    let selectedEncounter: DigimonEncounter | null = null
+    let nearestDistance = 26 * 26
+
+    for (const encounter of tokensRef.current) {
+      const markerPoint = map.project([
+        encounter.longitude,
+        encounter.latitude
+      ])
+      const deltaX = markerPoint.x - event.point.x
+      const deltaY = markerPoint.y - event.point.y
+      const distance = deltaX * deltaX + deltaY * deltaY
+
+      if (distance <= nearestDistance) {
+        nearestDistance = distance
+        selectedEncounter = encounter
+      }
+    }
+
+    if (
+      !selectedEncounter ||
+      getDistanceInMeters(currentPosition, selectedEncounter) >
+        SPAWN_RADIUS_METERS
+    ) {
+      return
+    }
+
+    onSelect(selectedEncounter)
   })
 }
