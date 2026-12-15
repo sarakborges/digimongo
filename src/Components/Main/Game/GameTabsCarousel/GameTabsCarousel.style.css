@@ -11,6 +11,7 @@
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
+  touch-action: pan-y;
 }
 
 .game-tabs-carousel::-webkit-scrollbar {
