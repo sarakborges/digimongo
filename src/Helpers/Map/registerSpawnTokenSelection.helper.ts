@@ -2,8 +2,8 @@ import type { MutableRefObject } from 'react'
 
 import type { Coordinates, DigimonEncounter } from '../../Types'
 import { getDistanceInMeters } from '../Geo'
-import { isInsideCircle } from './isInsideCircle.helper'
 import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
+import { isInsideCircle } from './isInsideCircle.helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
 import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
