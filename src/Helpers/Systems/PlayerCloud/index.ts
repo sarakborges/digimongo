@@ -6,6 +6,7 @@ export {
   getPlayerCloudApiBaseUrl,
   getPlayerCloudState,
   performPlayerCaptureAction,
+  performPlayerFriendsRequest,
   resetPlayerCloudSession,
   subscribePlayerCloudState,
   updatePlayerCloudProfile
