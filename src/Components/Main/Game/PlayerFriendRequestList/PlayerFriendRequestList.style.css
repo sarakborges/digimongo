@@ -19,6 +19,9 @@
 
 .player-friend-request-list-items {
   display: grid;
+  flex: 1;
+  min-height: 0;
   gap: 9px;
+  align-content: start;
   overflow-y: auto;
 }

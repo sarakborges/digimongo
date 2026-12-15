@@ -29,11 +29,3 @@
   letter-spacing: 0.12em;
 }
 
-.player-friends-empty {
-  margin: auto;
-  color: color-mix(in srgb, var(--palette-white) 66%, transparent);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-align: center;
-}
