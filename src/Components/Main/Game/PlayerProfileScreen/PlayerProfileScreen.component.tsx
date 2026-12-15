@@ -8,7 +8,7 @@ import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
-import { PlayerProfileFriends } from '../PlayerProfileFriends'
+import { PlayerProfileFriends, type PlayerFriendsTab } from '../PlayerProfileFriends'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -41,6 +41,12 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
   onClose
 }) => {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
+  const [activeFriendsTab, setActiveFriendsTab] = useState<PlayerFriendsTab>('list')
+  const friendsTabs: GameTabOption<PlayerFriendsTab>[] = [
+    { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
+    { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },
+    { value: 'add', label: getTexts('GAME_FRIENDS_TAB_ADD') }
+  ]
   const tabs: GameTabOption<'me' | 'friends'>[] = [
     { value: 'me', label: getTexts('GAME_PLAYER_PROFILE_TAB_ME') },
     { value: 'friends', label: getTexts('GAME_PLAYER_PROFILE_TAB_FRIENDS') }
@@ -51,12 +57,24 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
       className="player-profile-screen game-screen-surface"
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
     >
-      <GameTabs
-        activeTab={activeTab}
-        tabs={tabs}
-        ariaLabel={getTexts('GAME_PLAYER_PROFILE_LABEL')}
-        onChange={setActiveTab}
-      />
+      <header className="player-profile-screen-header">
+        <GameTabs
+          activeTab={activeTab}
+          tabs={tabs}
+          ariaLabel={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+          onChange={setActiveTab}
+        />
+        {activeTab === 'friends' && (
+          <div className="player-profile-screen-subtabs">
+            <GameTabs
+              activeTab={activeFriendsTab}
+              tabs={friendsTabs}
+              ariaLabel={getTexts('GAME_FRIENDS_TABS_LABEL')}
+              onChange={setActiveFriendsTab}
+            />
+          </div>
+        )}
+      </header>
       {activeTab === 'me' ? (
         <div
           className="player-profile-screen-content game-screen-tab-panel"
@@ -73,7 +91,10 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
           />
         </div>
       ) : (
-        <PlayerProfileFriends onToast={onToast} />
+        <PlayerProfileFriends
+          activeTab={activeFriendsTab}
+          onToast={onToast}
+        />
       )}
       <GameScreenBackButton
         ariaLabel={getTexts('GAME_CLOSE_MENU')}
