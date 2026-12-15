@@ -6,19 +6,25 @@
 }
 
 .player-friend-add-form {
-  display: grid;
-  gap: 12px;
-}
-
-.player-friend-add-form .button {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  width: 100%;
+  align-items: end;
+  gap: 10px;
 }
 
-.player-friend-add-form .button svg {
+.player-friend-add-form .search-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.button.game-control-button.player-friend-add-submit {
+  flex: 0 0 38px;
+  width: 38px;
+  min-height: 38px;
+  height: 38px;
+  padding: 0;
+}
+
+.player-friend-add-submit svg {
   width: 14px;
   height: 14px;
 }
