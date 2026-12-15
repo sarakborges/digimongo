@@ -6,6 +6,7 @@ import type {
 } from '../../../Types'
 import { getTexts } from '../../Language'
 import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
+import { createEmptyPlayerProfileStatistics } from '../Profile/createEmptyPlayerProfileStatistics.helper'
 import {
   type CaptureActionResult,
   isCaptureActionResult
@@ -109,8 +110,15 @@ function normalizePlayerProfile(value: unknown): StoredPlayerProfile | null {
   if (!isRecord(value)) return null
 
   const dailyStreaks = isRecord(value.dailyStreaks) ? value.dailyStreaks : {}
+  const storedStatistics = isRecord(value.statistics)
+    ? value.statistics
+    : {}
   const profile = {
     ...value,
+    statistics: {
+      ...createEmptyPlayerProfileStatistics(),
+      ...storedStatistics
+    },
     dailyStreaks: {
       captures: normalizeDailyStreak(dailyStreaks.captures),
       accessPoints: normalizeDailyStreak(dailyStreaks.accessPoints)
