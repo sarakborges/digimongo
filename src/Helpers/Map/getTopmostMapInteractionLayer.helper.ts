@@ -11,9 +11,13 @@ export function getTopmostMapInteractionLayer(
   map: MapLibreMap,
   point: { x: number; y: number }
 ): string | null {
-  const feature = map.queryRenderedFeatures(point, {
+  const features = map.queryRenderedFeatures(point, {
     layers: INTERACTIVE_MAP_LAYERS
-  })[0]
+  })
 
-  return feature?.layer.id ?? null
+  return (
+    INTERACTIVE_MAP_LAYERS.find((layerId) =>
+      features.some((feature) => feature.layer.id === layerId)
+    ) ?? null
+  )
 }
