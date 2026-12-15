@@ -2,7 +2,7 @@
   "id": "tunomon",
   "name": "Tunomon",
   "japaneseName": "ツノモン",
-  "fields": [],
+  "fields": ["Nature Spirits"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2

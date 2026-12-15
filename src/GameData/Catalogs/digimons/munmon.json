@@ -2,7 +2,7 @@
   "id": "munmon",
   "name": "Munmon",
   "japaneseName": "ムンモン",
-  "fields": [],
+  "fields": ["Unknown"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2

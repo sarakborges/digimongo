@@ -88,7 +88,9 @@ Canonical Japanese romanization takes precedence over localized dub spellings:
 
 ## Fields
 
-Fields are copied only when the reference profile identifies one. An empty `fields` array means no Field is listed by the source; do not infer it from appearance, partner line, or evolution family.
+Every species record must have at least one Field; empty `fields` arrays are not allowed in the game catalogue. Preserve a Field explicitly listed by a reference source. When a source does not list one, assign the closest existing Field using the species profile's own design, habitat, type, and ecology. Do not derive a Field solely from a partner, an evolution route, or a shared species line.
+
+The franchise's Field system allows some Digimon to have no canonical Field. This game catalogue still requires a value for every species, so inferred assignments are gameplay classifications rather than claims that the Digimon Reference Book explicitly lists that Field. Use `Unknown` only when none of the other Field definitions is a defensible match.
 
 ## Base-stat balance
 
@@ -166,51 +168,49 @@ Additional references for the imported species: [Xiaomon](https://wikimon.net/Xi
 
 ### Field verification
 
-Species Fields are recorded only when Wikimon's species profile explicitly lists a Field. Chicomon (displayed in-game as Chibimon) is assigned Dragon's Roar. Species whose Wikimon profiles do not list a Field retain an empty array; game-specific species groups and habitat descriptions are not treated as Fields.
+The franchise defines Fields using habitat, Type, ecology, and behavior, and recognizes that a species may be associated with multiple Fields or none. The game catalogue requires one or more values for each species. The table distinguishes Fields stated by reference material from best-fit gameplay classifications assigned from the species' own profile. Best-fit values are not presented as explicit Reference Book listings.
 
-## Fields verificados por espécie
+## Fields por espécie
 
-O valor abaixo é o campo **Field** do perfil de cada espécie na Wikimon. O travessão indica que o perfil consultado não declara um Field; não se deve inferir um campo pela linha evolutiva, habitat ou tipo.
+| Species | Field | Basis |
+| --- | --- | --- |
+| Baumon | Nature Spirits | Best-fit: quadruped, furred beast |
+| Bibimon | Nature Spirits | Best-fit: four-legged beast |
+| Bosamon | Nature Spirits | Best-fit: long-eared beast |
+| Budmon | Jungle Troopers | Best-fit: Plant Digimon |
+| Chappumon | Deep Savers | Best-fit: aquatic habitat |
+| Chibimon (Chicomon) | Dragon's Roar | Reference |
+| Chicchimon | Wind Guardians | Best-fit: bird |
+| Chocomon | Nature Spirits | Best-fit: small beast-like Digimon |
+| Dorimon | Nature Spirits | Best-fit: wild, beast-like Digimon |
+| Furafimon | Wind Guardians | Best-fit: small forest bird |
+| Furimon | Nature Spirits | Best-fit: small beast-like Digimon |
+| Gigimon | Dragon's Roar | Reference |
+| Gummymon | Nature Spirits | Best-fit: lesser beast |
+| Hopmon | Metal Empire | Reference |
+| Kapurimon | Metal Empire, Nightmare Soldiers | Reference |
+| Koromon | Virus Busters | Reference |
+| Kyokyomon | Unknown | Best-fit: no clear Field match |
+| Minomon | Jungle Troopers | Best-fit: insect-like, plant-dwelling Digimon |
+| Mochimon | Nature Spirits | Reference |
+| Munmon | Unknown | Best-fit: unusual, moonlit droplet Digimon |
+| Nyaromon | Virus Busters | Reference |
+| Pagumon | Nightmare Soldiers | Best-fit: devil-themed Digimon |
+| Pokomon | Nature Spirits | Best-fit: fox-like beast |
+| Poromon | Wind Guardians | Reference |
+| Puchimeramon | Nightmare Soldiers | Reference |
+| Pukamon | Deep Savers | Reference |
+| Pusurimon | Nature Spirits | Best-fit: quadruped beast |
+| Puyoyomon | Deep Savers | Best-fit: jellyfish-like aquatic Digimon |
+| Pyocomon | Wind Guardians | Reference |
+| Sakuttomon | Unknown | Best-fit: unusual living blade |
+| Shaomon | Nature Spirits | Best-fit: quadruped Digimon |
+| Tanemon | Jungle Troopers | Best-fit: Plant Digimon |
+| Tokomon | Virus Busters | Reference |
+| Tsumemon | Jungle Troopers | Best-fit: insect-like Digimon |
+| Tunomon | Nature Spirits | Best-fit: small beast-like Digimon |
+| Upamon | Deep Savers | Reference |
+| Wanyamon | Nature Spirits | Reference |
+| Yarmon | Nightmare Soldiers | Best-fit: impish, mischievous Digimon |
 
-| Espécie             | Field                            |
-| ------------------- | -------------------------------- |
-| Baumon              | —                                |
-| Bibimon             | —                                |
-| Bosamon             | —                                |
-| Budmon              | —                                |
-| Chappumon           | —                                |
-| Chicchimon          | —                                |
-| Chibimon (Chicomon) | Dragon's Roar                    |
-| Chocomon            | —                                |
-| Dorimon             | —                                |
-| Furafimon           | —                                |
-| Furimon             | —                                |
-| Gigimon             | Dragon's Roar                    |
-| Gummymon            | —                                |
-| Hopmon              | Metal Empire                     |
-| Kapurimon           | Metal Empire, Nightmare Soldiers |
-| Koromon             | Virus Busters                    |
-| Kyokyomon           | —                                |
-| Minomon             | —                                |
-| Mochimon            | Nature Spirits                   |
-| Munmon              | —                                |
-| Nyaromon            | Virus Busters                    |
-| Pagumon             | —                                |
-| Pokomon             | —                                |
-| Poromon             | Wind Guardians                   |
-| Puchimeramon        | Nightmare Soldiers               |
-| Pukamon             | Deep Savers                      |
-| Pusurimon           | —                                |
-| Puyoyomon           | —                                |
-| Pyocomon            | Wind Guardians                   |
-| Sakuttomon          | —                                |
-| Shaomon             | —                                |
-| Tanemon             | —                                |
-| Tokomon             | Virus Busters                    |
-| Tsumemon            | —                                |
-| Tunomon             | —                                |
-| Upamon              | Deep Savers                      |
-| Wanyamon            | Nature Spirits                   |
-| Yarmon              | —                                |
-
-Referências: perfis individuais da [Wikimon](https://wikimon.net/Field), incluindo [Chicomon](https://wikimon.net/Chicomon), [Gigimon](https://wikimon.net/Gigimon), [Hopmon](https://wikimon.net/Hopmon), [Koromon](https://wikimon.net/Koromon), [Mochimon](https://wikimon.net/Mochimon), [Nyaromon](https://wikimon.net/Nyaromon), [Poromon](https://wikimon.net/Poromon), [Pukamon](https://wikimon.net/Pukamon), [Pyocomon](https://wikimon.net/Pyocomon), [Tokomon](https://wikimon.net/Tokomon), [Upamon](https://wikimon.net/Upamon) e [Wanyamon](https://wikimon.net/Wanyamon).
+The Field definitions and their scope follow [Wikimon's Field reference](https://wikimon.net/Field). Individual species profiles are linked by each record's `referenceUrl`.

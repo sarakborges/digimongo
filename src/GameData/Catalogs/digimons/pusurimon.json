@@ -2,7 +2,7 @@
   "id": "pusurimon",
   "name": "Pusurimon",
   "japaneseName": "プスリモン",
-  "fields": [],
+  "fields": ["Nature Spirits"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2

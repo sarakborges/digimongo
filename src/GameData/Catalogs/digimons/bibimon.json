@@ -2,7 +2,7 @@
   "id": "bibimon",
   "name": "Bibimon",
   "japaneseName": "ビビモン",
-  "fields": [],
+  "fields": ["Nature Spirits"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2

@@ -2,7 +2,7 @@
   "id": "chicchimon",
   "name": "Chicchimon",
   "japaneseName": "チッチモン",
-  "fields": [],
+  "fields": ["Wind Guardians"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
