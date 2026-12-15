@@ -33,6 +33,7 @@ import { mergePlayerInventoryRewards } from './mergePlayerInventoryRewards.helpe
 import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
 import { readPlayerInventoryItems } from './readPlayerInventoryItems.helper'
 import { requestPlayerCloud } from './requestPlayerCloud.helper'
+import { parseWorldSnapshot } from '../WorldRealtime/parseWorldSnapshot.helper'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
@@ -254,7 +255,7 @@ export async function initializePlayerCloudSession(
     const friends = normalizePlayerFriendsState(response.friends)
     const worldSnapshot = parseWorldSnapshot(response.world)
 
-    if (!friends || !worldSnapshot) {
+    if (!worldSnapshot) {
       throw new Error('The player bootstrap response is incomplete.')
     }
 
@@ -263,7 +264,8 @@ export async function initializePlayerCloudSession(
     playerCloudState = {
       ...nextState,
       inventory,
-      inventoryStatus: 'ready',
+      inventoryStatus:
+        response.inventoryStatus === 'error' ? 'error' : 'ready',
       friends
     }
     initialWorldSnapshot = worldSnapshot
