@@ -69,9 +69,7 @@ export function GameTabsCarousel<T extends string>({
               className={[
                 'game-tabs-carousel-panel',
                 pageClassName
-              ]
-                .filter(Boolean)
-                .join(' ')}
+              ].filter(Boolean).join(' ')}
             >
               {content[tab.value]}
             </div>
