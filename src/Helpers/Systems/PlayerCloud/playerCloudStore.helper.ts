@@ -14,7 +14,9 @@ import {
   type StoredCapturedDigimon,
   isCapturedDigimon
 } from '../Collection/isCapturedDigimon.helper'
-import { createEmptyPlayerProfileStatistics } from '../Profile/createEmptyPlayerProfileStatistics.helper'
+import {
+  createEmptyPlayerProfileStatistics
+} from '../Profile/createEmptyPlayerProfileStatistics.helper'
 import {
   type StoredPlayerProfile,
   isPlayerProfile
