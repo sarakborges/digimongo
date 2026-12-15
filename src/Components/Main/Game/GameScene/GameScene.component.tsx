@@ -1,7 +1,7 @@
 import { Onboarding } from '../../Onboarding'
-import { LoadingScreen } from '../LoadingScreen'
 import { GameSceneScreenLayers } from '../GameSceneScreenLayers'
 import { GameSceneWorldLayers } from '../GameSceneWorldLayers'
+import { LoadingScreen } from '../LoadingScreen'
 
 import { getTexts } from '../../../../Helpers/Language'
 import type { useGameController } from '../../../../Helpers/Systems/Game'

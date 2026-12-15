@@ -28,9 +28,8 @@ type LoadDigimonTokenImagesOptions = {
 }
 
 function addDigimonTokenArtLayer(map: MapLibreMap) {
-  map.addLayer(
-    {
-      id: 'spawn-token-art',
+  map.addLayer({
+    id: 'spawn-token-art',
       type: 'symbol',
       source: 'spawn-tokens',
       layout: {
@@ -59,8 +58,7 @@ function addDigimonTokenArtLayer(map: MapLibreMap) {
           duration: 200
         }
       }
-    }
-  )
+  })
 }
 
 export async function loadDigimonTokenImages({

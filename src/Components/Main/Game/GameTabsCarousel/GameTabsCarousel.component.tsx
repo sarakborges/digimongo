@@ -1,12 +1,24 @@
-import type {
-  CSSProperties,
-  PointerEvent as ReactPointerEvent,
-  ReactNode,
-  TransitionEvent as ReactTransitionEvent
+import {
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+  type TransitionEvent as ReactTransitionEvent,
+  useRef,
+  useState
 } from 'react'
-import { useRef, useState } from 'react'
 
 import type { GameTabOption } from '../GameTabs'
+
+const INTERACTIVE_TARGET_SELECTOR = [
+  'button',
+  'a',
+  'input',
+  'textarea',
+  'select',
+  '[role="button"]',
+  '[role="dialog"]',
+  '.modal'
+].join(', ')
 
 type SwipeDirection = -1 | 1
 
@@ -61,9 +73,7 @@ export function GameTabsCarousel<T extends string>({
 
     if (
       event.target instanceof Element &&
-      event.target.closest(
-        'button, a, input, textarea, select, [role="button"], [role="dialog"], .modal'
-      )
+      event.target.closest(INTERACTIVE_TARGET_SELECTOR)
     ) {
       return
     }
@@ -174,9 +184,13 @@ export function GameTabsCarousel<T extends string>({
       .filter(Boolean)
       .join(' ')
 
+  const carouselClassName = ['game-tabs-carousel', className]
+    .filter(Boolean)
+    .join(' ')
+
   return (
     <div
-      className={['game-tabs-carousel', className].filter(Boolean).join(' ')}
+      className={carouselClassName}
       aria-label={ariaLabel}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}

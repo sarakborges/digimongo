@@ -16,6 +16,9 @@ export function GameSceneScreenLayers({
   controller,
   onLogout
 }: GameSceneScreenLayersProps) {
+  const suppressRequestOverlay =
+    controller.activeGameScreen === 'encyclopedia' ||
+    controller.activeGameScreen === 'research'
   const {
     captureFlashVisible,
     loadingFinished,
@@ -38,10 +41,7 @@ export function GameSceneScreenLayers({
         isSavingCapture={isSavingCapture}
         screenTransitionKey={screenTransitionKey}
         levelUpLevel={activeGameScreen === 'map' ? levelUpLevel : null}
-        suppressRequestOverlay={
-          activeGameScreen === 'encyclopedia' ||
-          activeGameScreen === 'research'
-        }
+        suppressRequestOverlay={suppressRequestOverlay}
         onCaptureFlashEnd={handleCaptureFlashEnd}
         onTransitionEnd={completeTransition}
         onCloseLevelUp={dismissLevelUp}
