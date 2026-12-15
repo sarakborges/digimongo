@@ -23,6 +23,7 @@ export function GameTabsCarousel<T extends string>({
 }: GameTabsCarouselProps<T>) {
   const carouselRef = React.useRef<HTMLDivElement | null>(null)
   const programmaticScrollRef = React.useRef(false)
+  const scrollSelectedTabRef = React.useRef<T | null>(null)
   const activeIndex = tabs.findIndex((tab) => tab.value === activeTab)
   const carouselClassName = className
     ? 'game-tabs-carousel ' + className
@@ -32,6 +33,11 @@ export function GameTabsCarousel<T extends string>({
     : 'game-tabs-carousel-panel'
 
   React.useEffect(() => {
+    if (scrollSelectedTabRef.current === activeTab) {
+      scrollSelectedTabRef.current = null
+      return
+    }
+
     const carousel = carouselRef.current
     if (!carousel || activeIndex < 0) return
 
@@ -49,7 +55,7 @@ export function GameTabsCarousel<T extends string>({
       window.clearTimeout(timeout)
       programmaticScrollRef.current = false
     }
-  }, [activeIndex])
+  }, [activeIndex, activeTab])
 
   const handleScroll = (event: React.UIEvent<HTMLDivElement>) => {
     if (programmaticScrollRef.current) return
@@ -60,7 +66,12 @@ export function GameTabsCarousel<T extends string>({
     const nextIndex = Math.round(carousel.scrollLeft / carousel.clientWidth)
     const nextTab = tabs[nextIndex]?.value
 
-    if (nextTab !== undefined && nextTab !== activeTab) {
+    if (
+      nextTab !== undefined &&
+      nextTab !== activeTab &&
+      scrollSelectedTabRef.current !== nextTab
+    ) {
+      scrollSelectedTabRef.current = nextTab
       onChange(nextTab)
     }
   }
@@ -83,9 +94,7 @@ export function GameTabsCarousel<T extends string>({
             aria-label={tab.label}
             aria-hidden={!isActive}
           >
-            <div className={panelClassName}>
-              {content[tab.value]}
-            </div>
+            <div className={panelClassName}>{content[tab.value]}</div>
           </section>
         )
       })}
