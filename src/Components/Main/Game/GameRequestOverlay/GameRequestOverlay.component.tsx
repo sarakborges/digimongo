@@ -13,9 +13,13 @@ type OverlayPhase = 'entering' | 'active' | 'exiting' | null
 
 type GameRequestOverlayProps = {
   enabled: boolean
+  forceVisible?: boolean
 }
 
-export function GameRequestOverlay({ enabled }: GameRequestOverlayProps) {
+export function GameRequestOverlay({
+  enabled,
+  forceVisible = false
+}: GameRequestOverlayProps) {
   const requestsRef = useRef(new Set<string>())
   const [phase, setPhase] = useState<OverlayPhase>(null)
 
@@ -59,11 +63,13 @@ export function GameRequestOverlay({ enabled }: GameRequestOverlayProps) {
     }
   }
 
-  if (!enabled || phase === null) return null
+  const visiblePhase = forceVisible ? 'active' : phase
+
+  if (!enabled || visiblePhase === null) return null
 
   return (
     <div
-      className={`game-request-overlay game-request-overlay-${phase}`}
+      className={`game-request-overlay game-request-overlay-${visiblePhase}`}
       role="status"
       aria-live="polite"
       aria-label={getTexts('GAME_REQUEST_OVERLAY_LABEL')}

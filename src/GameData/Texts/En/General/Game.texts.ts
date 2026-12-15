@@ -182,6 +182,10 @@ export const GAME_PLAYER_PROFILE_NAME_INPUT_LABEL = 'Player name'
 export const GAME_PLAYER_PROFILE_SAVE_NAME_LABEL = 'Save player name'
 export const GAME_PLAYER_PROFILE_CANCEL_NAME_LABEL =
   'Cancel player name editing'
+export const GAME_PLAYER_PROFILE_NAME_TAKEN =
+  'That player name is already in use. Choose another one.'
+export const GAME_PLAYER_PROFILE_NAME_SAVE_ERROR =
+  'The player name could not be saved. Please try again.'
 
 // Digitama collection
 export const GAME_COLLECTION_DIGITAMAS_TITLE = 'DIGITAMAS'

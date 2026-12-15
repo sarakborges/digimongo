@@ -1,3 +1,14 @@
+export class PlayerCloudRequestError extends Error {
+  constructor(readonly status: number, message: string) {
+    super(message)
+    this.name = 'PlayerCloudRequestError'
+  }
+}
+
+export function isPlayerCloudConflictError(error: unknown): boolean {
+  return error instanceof PlayerCloudRequestError && error.status === 409
+}
+
 type PlayerCloudRequest = {
   baseUrl: string
   token: string
@@ -52,7 +63,8 @@ export async function requestPlayerCloud({
         // Keep the original response text when the server did not return JSON.
       }
 
-      throw new Error(
+      throw new PlayerCloudRequestError(
+        response.status,
         'Player cloud request failed (HTTP ' +
           response.status +
           ')' +

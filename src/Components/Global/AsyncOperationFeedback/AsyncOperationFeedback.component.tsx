@@ -7,7 +7,7 @@ import './AsyncOperationFeedback.style.css'
 
 type AsyncOperationFeedbackProps = {
   isSaving: boolean
-  savingMessage: string
+  savingMessage?: string
   errorMessage: string | null
   retryLabel: string
   onRetry: () => void | Promise<void>

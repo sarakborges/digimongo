@@ -19,7 +19,10 @@ import {
 } from './isPlayerCloudActionResponse.helper'
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
 import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
-import { requestPlayerCloud } from './requestPlayerCloud.helper'
+import {
+  PlayerCloudRequestError,
+  requestPlayerCloud
+} from './requestPlayerCloud.helper'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
@@ -277,6 +280,7 @@ export async function updatePlayerCloudProfile(
       : {})
   }
 
+  const previousProfile = playerCloudState.profile
   playerCloudState = {
     ...playerCloudState,
     profile: { ...(playerCloudState.profile ?? {}), ...profile }
@@ -285,6 +289,20 @@ export async function updatePlayerCloudProfile(
   notifyPlayerCloudListeners()
 
   if (!playerCloudPersistence.isBatching()) {
-    await playerCloudPersistence.flush()
+    try {
+      await playerCloudPersistence.flush()
+    } catch (error) {
+      const isClientError =
+        error instanceof PlayerCloudRequestError &&
+        error.status >= 400 &&
+        error.status < 500
+
+      if (isClientError) {
+        playerCloudState = { ...playerCloudState, profile: previousProfile }
+        notifyPlayerCloudListeners()
+      }
+
+      throw error
+    }
   }
 }
