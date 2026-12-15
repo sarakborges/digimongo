@@ -1,9 +1,5 @@
-import { useState } from 'react'
-
 import type { PlayerFriendRequest } from '../../../../Types'
-import { GameTabs } from '../GameTabs'
-import type { GameTabOption } from '../GameTabs'
-import { PlayerFriendRequestItem } from '../PlayerFriendRequestItem'
+import { PlayerFriendRequestList } from '../PlayerFriendRequestList'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -26,44 +22,28 @@ export function PlayerFriendRequests({
   onReject,
   onCancel
 }: PlayerFriendRequestsProps) {
-  const [activeTab, setActiveTab] = useState<'received' | 'sent'>('received')
-  const tabs: GameTabOption<'received' | 'sent'>[] = [
-    { value: 'received', label: getTexts('GAME_FRIENDS_REQUESTS_RECEIVED') },
-    { value: 'sent', label: getTexts('GAME_FRIENDS_REQUESTS_SENT') }
-  ]
-  const requests = activeTab === 'received' ? received : sent
-
   return (
     <div className="player-friend-requests">
-      <GameTabs
-        activeTab={activeTab}
-        tabs={tabs}
-        ariaLabel={getTexts('GAME_FRIENDS_REQUESTS_TABS_LABEL')}
-        onChange={setActiveTab}
+      <PlayerFriendRequestList
+        title={getTexts('GAME_FRIENDS_REQUESTS_RECEIVED')}
+        emptyMessage={getTexts('GAME_FRIENDS_RECEIVED_EMPTY')}
+        requests={received}
+        mode="received"
+        disabled={disabled}
+        onAccept={onAccept}
+        onReject={onReject}
+        onCancel={onCancel}
       />
-      <div className="player-friend-requests-list">
-        {requests.length === 0 ? (
-          <p className="player-friends-empty">
-            {getTexts(
-              activeTab === 'received'
-                ? 'GAME_FRIENDS_RECEIVED_EMPTY'
-                : 'GAME_FRIENDS_SENT_EMPTY'
-            )}
-          </p>
-        ) : (
-          requests.map((request) => (
-            <PlayerFriendRequestItem
-              key={request.id}
-              request={request}
-              mode={activeTab}
-              disabled={disabled}
-              onAccept={onAccept}
-              onReject={onReject}
-              onCancel={onCancel}
-            />
-          ))
-        )}
-      </div>
+      <PlayerFriendRequestList
+        title={getTexts('GAME_FRIENDS_REQUESTS_SENT')}
+        emptyMessage={getTexts('GAME_FRIENDS_SENT_EMPTY')}
+        requests={sent}
+        mode="sent"
+        disabled={disabled}
+        onAccept={onAccept}
+        onReject={onReject}
+        onCancel={onCancel}
+      />
     </div>
   )
 }
