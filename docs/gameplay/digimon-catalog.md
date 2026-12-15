@@ -172,45 +172,44 @@ The franchise defines Fields using habitat, Type, ecology, and behavior, and rec
 
 ## Fields por espécie
 
-| Species | Field | Basis |
-| --- | --- | --- |
-| Baumon | Nature Spirits | Best-fit: quadruped, furred beast |
-| Bibimon | Nature Spirits | Best-fit: four-legged beast |
-| Bosamon | Nature Spirits | Best-fit: long-eared beast |
-| Budmon | Jungle Troopers | Best-fit: Plant Digimon |
-| Chappumon | Deep Savers | Best-fit: aquatic habitat |
-| Chibimon (Chicomon) | Dragon's Roar | Reference |
-| Chicchimon | Wind Guardians | Best-fit: bird |
-| Chocomon | Nature Spirits | Best-fit: small beast-like Digimon |
-| Dorimon | Nature Spirits | Best-fit: wild, beast-like Digimon |
-| Furafimon | Wind Guardians | Best-fit: small forest bird |
-| Furimon | Nature Spirits | Best-fit: small beast-like Digimon |
-| Gigimon | Dragon's Roar | Reference |
-| Gummymon | Nature Spirits | Best-fit: lesser beast |
-| Hopmon | Metal Empire | Reference |
-| Kapurimon | Metal Empire, Nightmare Soldiers | Reference |
-| Koromon | Virus Busters | Reference |
-| Kyokyomon | Unknown | Best-fit: no clear Field match |
-| Minomon | Jungle Troopers | Best-fit: insect-like, plant-dwelling Digimon |
-| Mochimon | Nature Spirits | Reference |
-| Munmon | Unknown | Best-fit: unusual, moonlit droplet Digimon |
-| Nyaromon | Virus Busters | Reference |
-| Pagumon | Nightmare Soldiers | Best-fit: devil-themed Digimon |
-| Pokomon | Nature Spirits | Best-fit: fox-like beast |
-| Poromon | Wind Guardians | Reference |
-| Puchimeramon | Nightmare Soldiers | Reference |
-| Pukamon | Deep Savers | Reference |
-| Pusurimon | Nature Spirits | Best-fit: quadruped beast |
-| Puyoyomon | Deep Savers | Best-fit: jellyfish-like aquatic Digimon |
-| Pyocomon | Wind Guardians | Reference |
-| Sakuttomon | Unknown | Best-fit: unusual living blade |
-| Shaomon | Nature Spirits | Best-fit: quadruped Digimon |
-| Tanemon | Jungle Troopers | Best-fit: Plant Digimon |
-| Tokomon | Virus Busters | Reference |
-| Tsumemon | Jungle Troopers | Best-fit: insect-like Digimon |
-| Tunomon | Nature Spirits | Best-fit: small beast-like Digimon |
-| Upamon | Deep Savers | Reference |
-| Wanyamon | Nature Spirits | Reference |
-| Yarmon | Nightmare Soldiers | Best-fit: impish, mischievous Digimon |
-
+| Species             | Field                            | Basis                                         |
+| ------------------- | -------------------------------- | --------------------------------------------- |
+| Baumon              | Nature Spirits                   | Best-fit: quadruped, furred beast             |
+| Bibimon             | Nature Spirits                   | Best-fit: four-legged beast                   |
+| Bosamon             | Nature Spirits                   | Best-fit: long-eared beast                    |
+| Budmon              | Jungle Troopers                  | Best-fit: Plant Digimon                       |
+| Chappumon           | Deep Savers                      | Best-fit: aquatic habitat                     |
+| Chibimon (Chicomon) | Dragon's Roar                    | Reference                                     |
+| Chicchimon          | Wind Guardians                   | Best-fit: bird                                |
+| Chocomon            | Nature Spirits                   | Best-fit: small beast-like Digimon            |
+| Dorimon             | Nature Spirits                   | Best-fit: wild, beast-like Digimon            |
+| Furafimon           | Wind Guardians                   | Best-fit: small forest bird                   |
+| Furimon             | Nature Spirits                   | Best-fit: small beast-like Digimon            |
+| Gigimon             | Dragon's Roar                    | Reference                                     |
+| Gummymon            | Nature Spirits                   | Best-fit: lesser beast                        |
+| Hopmon              | Metal Empire                     | Reference                                     |
+| Kapurimon           | Metal Empire, Nightmare Soldiers | Reference                                     |
+| Koromon             | Virus Busters                    | Reference                                     |
+| Kyokyomon           | Unknown                          | Best-fit: no clear Field match                |
+| Minomon             | Jungle Troopers                  | Best-fit: insect-like, plant-dwelling Digimon |
+| Mochimon            | Nature Spirits                   | Reference                                     |
+| Munmon              | Unknown                          | Best-fit: unusual, moonlit droplet Digimon    |
+| Nyaromon            | Virus Busters                    | Reference                                     |
+| Pagumon             | Nightmare Soldiers               | Best-fit: devil-themed Digimon                |
+| Pokomon             | Nature Spirits                   | Best-fit: fox-like beast                      |
+| Poromon             | Wind Guardians                   | Reference                                     |
+| Puchimeramon        | Nightmare Soldiers               | Reference                                     |
+| Pukamon             | Deep Savers                      | Reference                                     |
+| Pusurimon           | Nature Spirits                   | Best-fit: quadruped beast                     |
+| Puyoyomon           | Deep Savers                      | Best-fit: jellyfish-like aquatic Digimon      |
+| Pyocomon            | Wind Guardians                   | Reference                                     |
+| Sakuttomon          | Unknown                          | Best-fit: unusual living blade                |
+| Shaomon             | Nature Spirits                   | Best-fit: quadruped Digimon                   |
+| Tanemon             | Jungle Troopers                  | Best-fit: Plant Digimon                       |
+| Tokomon             | Virus Busters                    | Reference                                     |
+| Tsumemon            | Jungle Troopers                  | Best-fit: insect-like Digimon                 |
+| Tunomon             | Nature Spirits                   | Best-fit: small beast-like Digimon            |
+| Upamon              | Deep Savers                      | Reference                                     |
+| Wanyamon            | Nature Spirits                   | Reference                                     |
+| Yarmon              | Nightmare Soldiers               | Best-fit: impish, mischievous Digimon         |
 The Field definitions and their scope follow [Wikimon's Field reference](https://wikimon.net/Field). Individual species profiles are linked by each record's `referenceUrl`.
