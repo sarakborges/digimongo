@@ -7,7 +7,6 @@ import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
 export type CaptureActionResult = {
   digimon: StoredCapturedDigimon
   rewards: CaptureRewards
-  replayed: boolean
   profile: StoredPlayerProfile
   spawnExpiresAt: number
 }
@@ -50,6 +49,5 @@ export function isCaptureActionResult(
     typeof value.spawnExpiresAt === 'number' &&
     Number.isSafeInteger(value.spawnExpiresAt) &&
     value.spawnExpiresAt >= 0 &&
-    typeof value.replayed === 'boolean'
   )
 }

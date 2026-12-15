@@ -301,6 +301,8 @@ A coleção, o perfil e as recompensas são persistidos no backend e associados 
 
 O encontro mantém os dados de gameplay gerados no nascimento do spawn. Level, IVs e ataques apresentados no mapa são os mesmos persistidos na instância capturada. A captura envia o identificador do spawn e o booleano `noErrors`, que informa se o minigame terminou sem erros. O backend valida se o spawn foi entregue à conta e se a última posição registrada nos 45 segundos anteriores está a até 80 metros. Após a expiração, uma instância já apresentada ainda pode ser finalizada por uma tolerância de 5 minutos; nesse período, ela não volta a aparecer nos snapshots do mundo. O valor do bônus é calculado no servidor: quando `noErrors` é verdadeiro, são concedidos 50 XP adicionais. O cliente não envia quantidades nem calcula recompensas.
 
+A resposta de `POST /api/players/captures` contém somente `digimon` (a nova instância), `rewards` (o resumo para a tela de sucesso), `profile` (o perfil atualizado) e `spawnExpiresAt` (o vencimento usado para descartar o encontro localmente). A rota não devolve `state` nem a coleção completa; o frontend insere o novo Digimon no estado local, preservando os demais registros já carregados.
+
 A posição é atualizada pelo mapa a cada 15 segundos e quando o jogador retorna à aba do jogo. A coleta de Access Points exige a mesma posição recente e distância máxima de 80 metros.
 
 Quando um encontro foge durante o minigame, o frontend envia `POST /api/spawns/dismiss` com `spawnId`. O backend valida se o spawn foi apresentado à conta, registra o descarte até a expiração, deixa de retorná-lo em consultas seguintes e rejeita tentativas diretas de captura daquele spawn. O estado é persistido no backend, não no `localStorage` nem pelo PATCH genérico.
