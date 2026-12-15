@@ -22,19 +22,32 @@ export function GameTabsCarousel<T extends string>({
   className = ''
 }: GameTabsCarouselProps<T>) {
   const carouselRef = React.useRef<HTMLDivElement | null>(null)
+  const programmaticScrollRef = React.useRef(false)
   const activeIndex = tabs.findIndex((tab) => tab.value === activeTab)
 
   React.useEffect(() => {
     const carousel = carouselRef.current
     if (!carousel || activeIndex < 0) return
 
-    carousel.scrollTo({
-      left: activeIndex * carousel.clientWidth,
-      behavior: 'smooth'
-    })
+    const targetLeft = activeIndex * carousel.clientWidth
+    if (Math.abs(carousel.scrollLeft - targetLeft) < 1) return
+
+    programmaticScrollRef.current = true
+    carousel.scrollTo({ left: targetLeft, behavior: 'smooth' })
+
+    const timeout = window.setTimeout(() => {
+      programmaticScrollRef.current = false
+    }, 500)
+
+    return () => {
+      window.clearTimeout(timeout)
+      programmaticScrollRef.current = false
+    }
   }, [activeIndex])
 
   const handleScroll = (event: React.UIEvent<HTMLDivElement>) => {
+    if (programmaticScrollRef.current) return
+
     const carousel = event.currentTarget
     if (carousel.clientWidth === 0) return
 
