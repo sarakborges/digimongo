@@ -24,6 +24,12 @@ export function GameTabsCarousel<T extends string>({
   const carouselRef = React.useRef<HTMLDivElement | null>(null)
   const programmaticScrollRef = React.useRef(false)
   const activeIndex = tabs.findIndex((tab) => tab.value === activeTab)
+  const carouselClassName = className
+    ? 'game-tabs-carousel ' + className
+    : 'game-tabs-carousel'
+  const panelClassName = pageClassName
+    ? 'game-tabs-carousel-panel ' + pageClassName
+    : 'game-tabs-carousel-panel'
 
   React.useEffect(() => {
     const carousel = carouselRef.current
@@ -62,7 +68,7 @@ export function GameTabsCarousel<T extends string>({
   return (
     <div
       ref={carouselRef}
-      className={['game-tabs-carousel', className].filter(Boolean).join(' ')}
+      className={carouselClassName}
       aria-label={ariaLabel}
       onScroll={handleScroll}
     >
@@ -77,12 +83,7 @@ export function GameTabsCarousel<T extends string>({
             aria-label={tab.label}
             aria-hidden={!isActive}
           >
-            <div
-              className={[
-                'game-tabs-carousel-panel',
-                pageClassName
-              ].filter(Boolean).join(' ')}
-            >
+            <div className={panelClassName}>
               {content[tab.value]}
             </div>
           </section>
