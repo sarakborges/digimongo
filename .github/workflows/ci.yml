@@ -31,6 +31,23 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
+      - name: Print Prettier output for changed files
+        if: always()
+        run: |
+          npx prettier --write \
+            src/Components/Main/Game/GameTabs/GameTabs.component.tsx \
+            src/Components/Main/Game/PlayerProfileFriends/PlayerProfileFriends.component.tsx \
+            src/Components/Main/Game/PlayerFriendRequests/PlayerFriendRequests.component.tsx \
+            src/Helpers/Systems/GameTabs/useGameTabsSwipe.hook.ts
+          for file in \
+            src/Components/Main/Game/GameTabs/GameTabs.component.tsx \
+            src/Components/Main/Game/PlayerProfileFriends/PlayerProfileFriends.component.tsx \
+            src/Components/Main/Game/PlayerFriendRequests/PlayerFriendRequests.component.tsx \
+            src/Helpers/Systems/GameTabs/useGameTabsSwipe.hook.ts; do
+            printf '\\n===== %s =====\\n' "$file"
+            cat "$file"
+          done
+
   build:
     name: Production build
     runs-on: ubuntu-latest
