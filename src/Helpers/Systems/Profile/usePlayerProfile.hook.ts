@@ -27,7 +27,11 @@ export function usePlayerProfile() {
       codeFragments: 0,
       discoveredPatterns: [],
       statistics: createEmptyPlayerProfileStatistics(),
-      seenPages: []
+      seenPages: [],
+      dailyStreaks: {
+        captures: { lastDate: '', days: 0 },
+        accessPoints: { lastDate: '', days: 0 }
+      }
     })
 
     await persistPlayerProfile(savedProfile)
