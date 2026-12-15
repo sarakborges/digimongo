@@ -316,7 +316,6 @@ export function useGameMap({
         poiMap,
         isClickSuppressed: mapBearingRotation.isClickSuppressed,
         isDisposed: () => mapDisposed,
-        positionRef,
         canInteract: canInteractWithWorld,
         onSelect: (dungeon) => onDungeonSelectRef.current(dungeon)
       })
