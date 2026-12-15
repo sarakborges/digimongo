@@ -81,7 +81,13 @@ export function DigitalEncyclopediaScreen({
           >
             {previousSpecies && (
               <div
-                className="digital-encyclopedia-screen-detail-page digital-encyclopedia-screen-detail-page-previous"
+                className={[
+                  'digital-encyclopedia-screen-detail-page',
+                  'digital-encyclopedia-screen-detail-page-previous',
+                  carousel.interactionClass
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
                 style={carousel.pageStyle}
                 aria-hidden="true"
               >
@@ -103,7 +109,13 @@ export function DigitalEncyclopediaScreen({
             </div>
             {nextSpecies && (
               <div
-                className="digital-encyclopedia-screen-detail-page digital-encyclopedia-screen-detail-page-next"
+                className={[
+                  'digital-encyclopedia-screen-detail-page',
+                  'digital-encyclopedia-screen-detail-page-next',
+                  carousel.interactionClass
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
                 style={carousel.pageStyle}
                 aria-hidden="true"
               >
