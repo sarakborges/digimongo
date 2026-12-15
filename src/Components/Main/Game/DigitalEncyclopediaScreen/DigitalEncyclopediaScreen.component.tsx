@@ -1,10 +1,11 @@
 import type { DigimonSpecies } from '../../../../Types'
+import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
+import { getTexts } from '../../../../Helpers/Language'
 import { DigitalEncyclopediaDetail } from '../DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 
-import { getTexts } from '../../../../Helpers/Language'
 import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
 
 import './DigitalEncyclopediaScreen.style.css'
@@ -31,6 +32,24 @@ export function DigitalEncyclopediaScreen({
     handleSelectSpecies
   } = useDigitalEncyclopedia(speciesById, onBack)
 
+  const selectedIndex = selectedSpecies
+    ? speciesList.findIndex((species) => species.id === selectedSpecies.id)
+    : -1
+  const previousSpecies =
+    selectedIndex > 0 ? speciesList[selectedIndex - 1] : undefined
+  const nextSpecies =
+    selectedIndex >= 0 && selectedIndex < speciesList.length - 1
+      ? speciesList[selectedIndex + 1]
+      : undefined
+  const carousel = useDigimonDetailsCarousel({
+    canNavigatePrevious: previousSpecies !== undefined,
+    canNavigateNext: nextSpecies !== undefined,
+    onNavigate: (direction) => {
+      const nextSpecies = speciesList[selectedIndex + direction]
+      if (nextSpecies) handleSelectSpecies(nextSpecies.id)
+    }
+  })
+
   return (
     <section
       className="digital-encyclopedia-screen game-screen-surface"
@@ -46,7 +65,6 @@ export function DigitalEncyclopediaScreen({
       />
 
       <div
-        key={selectedSpecies?.id ?? 'list'}
         className={
           selectedSpecies
             ? 'digital-encyclopedia-screen-panel digital-encyclopedia-screen-panel-detail'
@@ -54,7 +72,45 @@ export function DigitalEncyclopediaScreen({
         }
       >
         {selectedSpecies ? (
-          <DigitalEncyclopediaDetail species={selectedSpecies} />
+          <div
+            className="digital-encyclopedia-screen-detail-carousel"
+            onPointerDown={carousel.handlePointerDown}
+            onPointerMove={carousel.handlePointerMove}
+            onPointerUp={carousel.handlePointerUp}
+            onPointerCancel={carousel.handlePointerCancel}
+          >
+            {previousSpecies && (
+              <div
+                className="digital-encyclopedia-screen-detail-page digital-encyclopedia-screen-detail-page-previous"
+                style={carousel.pageStyle}
+                aria-hidden="true"
+              >
+                <DigitalEncyclopediaDetail species={previousSpecies} />
+              </div>
+            )}
+            <div
+              className={[
+                'digital-encyclopedia-screen-detail-page',
+                'digital-encyclopedia-screen-detail-page-current',
+                carousel.interactionClass
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              style={carousel.pageStyle}
+              onTransitionEnd={carousel.handleTransitionEnd}
+            >
+              <DigitalEncyclopediaDetail species={selectedSpecies} />
+            </div>
+            {nextSpecies && (
+              <div
+                className="digital-encyclopedia-screen-detail-page digital-encyclopedia-screen-detail-page-next"
+                style={carousel.pageStyle}
+                aria-hidden="true"
+              >
+                <DigitalEncyclopediaDetail species={nextSpecies} />
+              </div>
+            )}
+          </div>
         ) : (
           <DigitalEncyclopediaList
             speciesList={speciesList}
