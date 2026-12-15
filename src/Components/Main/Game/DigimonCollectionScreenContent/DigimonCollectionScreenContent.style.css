@@ -1,5 +1,8 @@
 .digimon-collection-screen-results {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: 16px;
   min-height: 0;
   margin-right: -22px;
   padding-right: 22px;
