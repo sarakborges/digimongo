@@ -8,3 +8,10 @@
   overflow: hidden;
   color: var(--palette-white);
 }
+
+.player-profile-friends > .player-friends-list,
+.player-profile-friends > .player-friend-requests,
+.player-profile-friends > .player-friend-add {
+  flex: 1;
+  min-height: 0;
+}
