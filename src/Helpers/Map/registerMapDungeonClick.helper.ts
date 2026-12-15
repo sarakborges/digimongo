@@ -7,7 +7,6 @@ import type {
 } from '../../Types'
 import { getDistanceInMeters } from '../Geo'
 import { createPointOfInterestMap } from './createPointOfInterestMap.helper'
-import { getMarkerHit } from './getMarkerHit.helper'
 import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import { normalizePointTags } from './normalizePointTags.helper'
@@ -29,7 +28,6 @@ type RegisterMapDungeonClickOptions = {
 export function registerMapDungeonClick({
   map,
   positionRef,
-  tokensRef,
   poiMap,
   isClickSuppressed,
   isDisposed,
@@ -38,14 +36,11 @@ export function registerMapDungeonClick({
 }: RegisterMapDungeonClickOptions) {
   map.on('click', async (event) => {
     const currentPosition = positionRef.current
-    const clickPoint: [number, number] = [event.point.x, event.point.y]
 
     if (
       isClickSuppressed() ||
       !canInteract() ||
       !currentPosition ||
-      getMarkerHit(map, clickPoint, currentPosition, tokensRef.current) ===
-        'token' ||
       getTopmostMapInteractionLayer(map, event.point) !== 'dungeon-marker'
     ) {
       return
