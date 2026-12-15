@@ -1,4 +1,5 @@
 export { getMarkerHit } from './getMarkerHit.helper'
+export { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 export { attachMapBearingRotation } from './attachMapBearingRotation.helper'
 export { isInsideCircle } from './isInsideCircle.helper'
 export { applyMapPalette } from './applyMapPalette.helper'
