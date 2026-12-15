@@ -9,9 +9,21 @@
   color: var(--palette-white);
 }
 
-.player-profile-friends > .player-friends-list,
-.player-profile-friends > .player-friend-requests,
-.player-profile-friends > .player-friend-add {
+.player-profile-friends > .game-tabs-carousel {
+  flex: 1;
+  min-height: 0;
+}
+
+.player-profile-friends-tab-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.player-profile-friends-tab-panel > .player-friends-list,
+.player-profile-friends-tab-panel > .player-friend-requests,
+.player-profile-friends-tab-panel > .player-friend-add,
+.player-profile-friends-tab-panel > .digimon-collection-empty-state {
   flex: 1;
   min-height: 0;
 }

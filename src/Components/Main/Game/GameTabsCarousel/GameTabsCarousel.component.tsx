@@ -1,4 +1,9 @@
-import type { CSSProperties, PointerEvent, ReactNode, TransitionEvent } from 'react'
+import type {
+  CSSProperties,
+  PointerEvent as ReactPointerEvent,
+  ReactNode,
+  TransitionEvent as ReactTransitionEvent
+} from 'react'
 import { useRef, useState } from 'react'
 
 import type { GameTabOption } from '../GameTabs'
@@ -43,15 +48,17 @@ export function GameTabsCarousel<T extends string>({
   const dragStartRef = useRef<DragStart | null>(null)
   const [carouselState, setCarouselState] = useState<CarouselState | null>(null)
 
-  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (carouselState !== null) return
     if (event.pointerType === 'mouse' && event.button !== 0) return
+
     if (
       event.target instanceof Element &&
       event.target.closest('.game-tabs-carousel') !== event.currentTarget
     ) {
       return
     }
+
     if (
       event.target instanceof Element &&
       event.target.closest(
@@ -70,7 +77,7 @@ export function GameTabsCarousel<T extends string>({
     event.currentTarget.setPointerCapture(event.pointerId)
   }
 
-  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     const start = dragStartRef.current
     if (!start || start.pointerId !== event.pointerId) return
 
@@ -80,7 +87,8 @@ export function GameTabsCarousel<T extends string>({
       return
     }
 
-    const canNavigate = deltaX < 0 ? nextTab !== undefined : previousTab !== undefined
+    const canNavigate =
+      deltaX < 0 ? nextTab !== undefined : previousTab !== undefined
     setCarouselState({
       offsetX: canNavigate ? deltaX : deltaX * 0.15,
       direction: null,
@@ -88,7 +96,7 @@ export function GameTabsCarousel<T extends string>({
     })
   }
 
-  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
+  const handlePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
     const start = dragStartRef.current
     dragStartRef.current = null
     if (!start || start.pointerId !== event.pointerId) return
@@ -98,7 +106,8 @@ export function GameTabsCarousel<T extends string>({
     const isHorizontalSwipe =
       Math.abs(deltaX) >= 70 && Math.abs(deltaX) >= Math.abs(deltaY) * 1.25
     const direction: SwipeDirection = deltaX < 0 ? 1 : -1
-    const canNavigate = direction === 1 ? nextTab !== undefined : previousTab !== undefined
+    const canNavigate =
+      direction === 1 ? nextTab !== undefined : previousTab !== undefined
 
     if (isHorizontalSwipe && canNavigate) {
       setCarouselState({
@@ -128,7 +137,9 @@ export function GameTabsCarousel<T extends string>({
     )
   }
 
-  const handleTransitionEnd = (event: TransitionEvent<HTMLDivElement>) => {
+  const handleTransitionEnd = (
+    event: ReactTransitionEvent<HTMLDivElement>
+  ) => {
     if (
       event.target !== event.currentTarget ||
       event.propertyName !== 'transform' ||
@@ -153,10 +164,20 @@ export function GameTabsCarousel<T extends string>({
         ? 'game-tabs-carousel-page-settling'
         : ''
 
+  const getPageClassName = (position: string) =>
+    [
+      'game-tabs-carousel-page',
+      'game-tabs-carousel-page-' + position,
+      pageClassName,
+      interactionClass
+    ]
+      .filter(Boolean)
+      .join(' ')
+
   return (
     <div
       className={['game-tabs-carousel', className].filter(Boolean).join(' ')}
-      data-tablist-label={ariaLabel}
+      aria-label={ariaLabel}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -164,14 +185,7 @@ export function GameTabsCarousel<T extends string>({
     >
       {previousTab !== undefined && (
         <div
-          className={[
-            'game-tabs-carousel-page',
-            'game-tabs-carousel-page-previous',
-            pageClassName,
-            interactionClass
-          ]
-            .filter(Boolean)
-            .join(' ')}
+          className={getPageClassName('previous')}
           style={pageStyle}
           aria-hidden="true"
         >
@@ -179,14 +193,7 @@ export function GameTabsCarousel<T extends string>({
         </div>
       )}
       <div
-        className={[
-          'game-tabs-carousel-page',
-          'game-tabs-carousel-page-current',
-          pageClassName,
-          interactionClass
-        ]
-          .filter(Boolean)
-          .join(' ')}
+        className={getPageClassName('current')}
         style={pageStyle}
         onTransitionEnd={handleTransitionEnd}
         role="tabpanel"
@@ -196,14 +203,7 @@ export function GameTabsCarousel<T extends string>({
       </div>
       {nextTab !== undefined && (
         <div
-          className={[
-            'game-tabs-carousel-page',
-            'game-tabs-carousel-page-next',
-            pageClassName,
-            interactionClass
-          ]
-            .filter(Boolean)
-            .join(' ')}
+          className={getPageClassName('next')}
           style={pageStyle}
           aria-hidden="true"
         >

@@ -83,24 +83,26 @@ export function PlayerProfileFriends({
         onChange={onTabChange}
         pageClassName="player-profile-friends-tab-panel"
         content={{
-        list: <PlayerFriendsList friends={friends.friends?.friends ?? []} />,
-        requests: (
-          <PlayerFriendRequests
-            sent={friends.friends?.sentRequests ?? []}
-            received={friends.friends?.receivedRequests ?? []}
-            disabled={friends.isBusy}
-            onAccept={acceptRequest}
-            onReject={rejectRequest}
-            onCancel={cancelRequest}
-          />
-        ),
-        add: (
-          <PlayerFriendAdd
-            friendCode={friends.friends?.friendCode ?? ''}
-            disabled={friends.isBusy}
-            onAdd={addFriend}
-          />
-        )
+          list: (
+            <PlayerFriendsList friends={friends.friends?.friends ?? []} />
+          ),
+          requests: (
+            <PlayerFriendRequests
+              sent={friends.friends?.sentRequests ?? []}
+              received={friends.friends?.receivedRequests ?? []}
+              disabled={friends.isBusy}
+              onAccept={acceptRequest}
+              onReject={rejectRequest}
+              onCancel={cancelRequest}
+            />
+          ),
+          add: (
+            <PlayerFriendAdd
+              friendCode={friends.friends?.friendCode ?? ''}
+              disabled={friends.isBusy}
+              onAdd={addFriend}
+            />
+          )
         }}
       />
     </div>
