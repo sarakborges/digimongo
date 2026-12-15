@@ -34,7 +34,12 @@ export function GameTabs<T extends string>({
   })
 
   return (
-    <nav ref={tabsRef} className="game-tabs" role="tablist" aria-label={ariaLabel}>
+    <nav
+      ref={tabsRef}
+      className="game-tabs"
+      role="tablist"
+      aria-label={ariaLabel}
+    >
       {tabs.map((tab, index) => (
         <Fragment key={tab.value}>
           <Button

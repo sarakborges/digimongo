@@ -72,10 +72,7 @@ export function useGameTabsSwipe<T extends string>({
       const deltaX = event.clientX - start.x
       const deltaY = event.clientY - start.y
 
-      if (
-        Math.abs(deltaX) < 56 ||
-        Math.abs(deltaX) <= Math.abs(deltaY) * 1.2
-      ) {
+      if (Math.abs(deltaX) < 56 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) {
         return
       }
 

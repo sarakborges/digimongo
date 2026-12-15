@@ -19,13 +19,8 @@ type PlayerProfileFriendsProps = {
 
 export function PlayerProfileFriends({ onToast }: PlayerProfileFriendsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
-  const {
-    friends,
-    addFriend,
-    acceptRequest,
-    rejectRequest,
-    cancelRequest
-  } = usePlayerFriendActions({ onToast })
+  const { friends, addFriend, acceptRequest, rejectRequest, cancelRequest } =
+    usePlayerFriendActions({ onToast })
   const tabs: GameTabOption<PlayerFriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
     { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },
