@@ -5,6 +5,10 @@ function isNonNegativeSafeInteger(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
 export async function collectPointOfInterestReward(
   pointId: string,
   idempotencyKey: string
@@ -25,29 +29,51 @@ export async function collectPointOfInterestReward(
   if (
     !isNonNegativeSafeInteger(result.cooldownUntil) ||
     result.cooldownUntil === 0 ||
-    typeof rewards !== 'object' ||
-    rewards === null ||
-    Array.isArray(rewards)
+    !isRecord(rewards)
   ) {
     throw new Error('The server returned invalid Access Point rewards.')
   }
-
-  const rewardValues = rewards as Record<string, unknown>
 
   if (
-    !isNonNegativeSafeInteger(rewardValues.experience) ||
-    !isNonNegativeSafeInteger(rewardValues.dailyBonus) ||
-    !isNonNegativeSafeInteger(rewardValues.digitalEnergy)
+    !isNonNegativeSafeInteger(rewards.experience) ||
+    !isNonNegativeSafeInteger(rewards.dailyBonus) ||
+    !isNonNegativeSafeInteger(rewards.digitalEnergy)
   ) {
     throw new Error('The server returned invalid Access Point rewards.')
   }
+
+  const rawItems = rewards.items
+  if (rawItems !== undefined && !Array.isArray(rawItems)) {
+    throw new Error('The server returned invalid Access Point item rewards.')
+  }
+
+  const items: unknown[] = Array.isArray(rawItems) ? rawItems : []
+  const itemRewards = items.map((item) => {
+    if (
+      !isRecord(item) ||
+      typeof item.itemId !== 'string' ||
+      !item.itemId.trim() ||
+      !isNonNegativeSafeInteger(item.quantity) ||
+      item.quantity === 0 ||
+      !isNonNegativeSafeInteger(item.totalQuantity)
+    ) {
+      throw new Error('The server returned invalid Access Point item rewards.')
+    }
+
+    return {
+      itemId: item.itemId,
+      quantity: item.quantity,
+      totalQuantity: item.totalQuantity
+    }
+  })
 
   return {
     cooldownUntil: result.cooldownUntil,
     rewards: {
-      experience: rewardValues.experience,
-      dailyBonus: rewardValues.dailyBonus,
-      digitalEnergy: rewardValues.digitalEnergy
+      experience: rewards.experience,
+      dailyBonus: rewards.dailyBonus,
+      digitalEnergy: rewards.digitalEnergy,
+      items: itemRewards
     }
   }
 }

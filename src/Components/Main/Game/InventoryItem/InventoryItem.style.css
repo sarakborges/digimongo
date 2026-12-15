@@ -6,7 +6,7 @@
   min-height: 76px;
   padding: 10px 2px;
   border-bottom: 1px solid
-    color-mix(in srgb, var(--palette-blue) 24%, transparent);
+    color-mix(in srgb, var(--palette-cyan) 28%, transparent);
 }
 
 .inventory-item-icon {
@@ -46,7 +46,7 @@
 }
 
 .inventory-item-quantity {
-  color: var(--palette-yellow);
+  color: var(--palette-cyan);
   font-size: 14px;
   font-weight: 850;
   font-variant-numeric: tabular-nums;

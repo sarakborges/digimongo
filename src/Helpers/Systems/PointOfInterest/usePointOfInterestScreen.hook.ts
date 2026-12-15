@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { ITEM_CATALOG } from '../../../GameData/Items'
 import type {
   AccessPointInteractionResult,
   PointOfInterest
 } from '../../../Types'
-import { getTexts } from '../../Language'
+import { getTextLocale, getTexts } from '../../Language'
 import { formatCooldownRemaining } from './formatCooldownRemaining.helper'
 
 type UsePointOfInterestScreenProps = {
@@ -12,18 +13,17 @@ type UsePointOfInterestScreenProps = {
   onCollectReward: (
     idempotencyKey: string
   ) => Promise<AccessPointInteractionResult>
+  onToast: (message: string) => void
 }
 
 export function usePointOfInterestScreen({
   point,
-  onCollectReward
+  onCollectReward,
+  onToast
 }: UsePointOfInterestScreenProps) {
   const [now, setNow] = useState(() => Date.now())
   const [isSaving, setIsSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
-  const [rewards, setRewards] = useState<
-    AccessPointInteractionResult['rewards'] | null
-  >(null)
   const pendingIdempotencyKey = useRef<string | null>(null)
   const isSavingRef = useRef(false)
   const cooldownUntil = point.cooldownUntil ?? 0
@@ -40,7 +40,6 @@ export function usePointOfInterestScreen({
 
   useEffect(() => {
     pendingIdempotencyKey.current = null
-    setRewards(null)
   }, [point.id])
 
   const handleCollectReward = async () => {
@@ -55,7 +54,47 @@ export function usePointOfInterestScreen({
 
     try {
       const result = await onCollectReward(idempotencyKey)
-      setRewards(result.rewards)
+      const numberFormatter = new Intl.NumberFormat(getTextLocale())
+
+      if (result.rewards.experience > 0) {
+        onToast(
+          getTexts('GAME_POI_REWARD_EXPERIENCE', {
+            '{{COUNT}}': numberFormatter.format(result.rewards.experience)
+          })
+        )
+      }
+
+      if (result.rewards.dailyBonus > 0) {
+        onToast(
+          getTexts('GAME_POI_REWARD_DAILY_BONUS', {
+            '{{COUNT}}': numberFormatter.format(result.rewards.dailyBonus)
+          })
+        )
+      }
+
+      if (result.rewards.digitalEnergy > 0) {
+        onToast(
+          getTexts('GAME_POI_REWARD_DIGITAL_ENERGY', {
+            '{{COUNT}}': numberFormatter.format(result.rewards.digitalEnergy)
+          })
+        )
+      }
+
+      result.rewards.items.forEach((reward) => {
+        const item = ITEM_CATALOG.find(
+          (catalogItem) => catalogItem.id === reward.itemId
+        )
+
+        if (!item || reward.quantity <= 0) return
+
+        onToast(
+          getTexts('GAME_POI_REWARD_ITEM', {
+            '{{COUNT}}': numberFormatter.format(reward.quantity),
+            '{{NAME}}': item.name.toUpperCase()
+          })
+        )
+      })
+
       setNow(Date.now())
       pendingIdempotencyKey.current = null
     } catch (error) {
@@ -72,7 +111,6 @@ export function usePointOfInterestScreen({
     isAvailable: point.available && !isCoolingDown,
     isSaving,
     saveError,
-    rewards,
     remainingTime: formatCooldownRemaining(cooldownRemainingMs),
     handleCollectReward,
     handleRetry: handleCollectReward

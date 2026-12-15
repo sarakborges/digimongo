@@ -32,10 +32,12 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       className={[
         'digimon-collection-screen',
         'game-screen-surface',
+        'game-tabs-swipe-surface',
         hidden ? 'digimon-collection-screen-hidden' : ''
       ]
         .filter(Boolean)
         .join(' ')}
+      data-game-tabs-swipe
       aria-label={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
       aria-hidden={hidden}
     >

@@ -1,7 +1,6 @@
 .inventory-category {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
 .inventory-category h2 {

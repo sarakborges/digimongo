@@ -48,7 +48,8 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
 
   return (
     <section
-      className="player-profile-screen game-screen-surface"
+      className="player-profile-screen game-screen-surface game-tabs-swipe-surface"
+      data-game-tabs-swipe
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
     >
       <GameTabs

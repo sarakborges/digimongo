@@ -58,4 +58,6 @@ O backend valida a distância usando as coordenadas reportadas pelo navegador. I
 
 A resposta da ação contém o estado atualizado do jogador, as recompensas e o timestamp `cooldownUntil`. O frontend atualiza o estado remoto a partir dessa resposta e apresenta a recompensa ao jogador.
 
+As recompensas são apresentadas por notificações temporárias (toasts) no jogo. A tela do Access Point não mantém uma lista de recompensas após a coleta. Recompensas de itens, como Gifts, também são apresentadas em toast com nome e quantidade.
+
 A interface não deve incrementar recursos nem calcular cooldown localmente como fonte de verdade. A conexão WebSocket é somente o canal de presença e sincronização de mundo; coleta, captura e demais ações transacionais continuam usando endpoints autenticados com as validações e chaves de idempotência existentes.

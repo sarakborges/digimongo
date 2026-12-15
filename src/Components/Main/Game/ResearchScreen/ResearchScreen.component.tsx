@@ -31,7 +31,8 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
 
   return (
     <section
-      className="research-screen game-screen-surface"
+      className="research-screen game-screen-surface game-tabs-swipe-surface"
+      data-game-tabs-swipe
       aria-label={getTexts('GAME_RESEARCH_TITLE')}
     >
       <GameTabs

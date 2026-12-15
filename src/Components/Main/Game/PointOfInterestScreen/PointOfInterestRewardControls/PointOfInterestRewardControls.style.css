@@ -19,21 +19,3 @@
 .point-of-interest-screen-collect-button:disabled:active {
   transform: none;
 }
-
-.point-of-interest-screen-reward-result {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  width: 100%;
-  padding: 12px 0;
-  border-top: 1px solid
-    color-mix(in srgb, var(--palette-white) 24%, transparent);
-}
-
-.point-of-interest-screen-reward-result strong {
-  color: var(--palette-cyan);
-  font-size: 12px;
-  font-weight: 850;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
