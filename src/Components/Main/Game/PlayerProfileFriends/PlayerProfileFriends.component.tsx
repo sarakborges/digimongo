@@ -1,7 +1,3 @@
-import { useState } from 'react'
-
-import { GameTabs } from '../GameTabs'
-import type { GameTabOption } from '../GameTabs'
 import { PlayerFriendAdd } from '../PlayerFriendAdd'
 import { PlayerFriendRequests } from '../PlayerFriendRequests'
 import { PlayerFriendsList } from '../PlayerFriendsList'
@@ -11,20 +7,18 @@ import { usePlayerFriends } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerProfileFriends.style.css'
 
-type PlayerFriendsTab = 'list' | 'requests' | 'add'
+export type PlayerFriendsTab = 'list' | 'requests' | 'add'
 
 type PlayerProfileFriendsProps = {
+  activeTab: PlayerFriendsTab
   onToast: (message: string) => void
 }
 
-export function PlayerProfileFriends({ onToast }: PlayerProfileFriendsProps) {
-  const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
+export function PlayerProfileFriends({
+  activeTab,
+  onToast
+}: PlayerProfileFriendsProps) {
   const friends = usePlayerFriends()
-  const tabs: GameTabOption<PlayerFriendsTab>[] = [
-    { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
-    { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },
-    { value: 'add', label: getTexts('GAME_FRIENDS_TAB_ADD') }
-  ]
 
   async function addFriend(friendCode: string): Promise<boolean> {
     try {
@@ -74,12 +68,6 @@ export function PlayerProfileFriends({ onToast }: PlayerProfileFriendsProps) {
       className="player-profile-friends game-screen-tab-panel"
       role="tabpanel"
     >
-      <GameTabs
-        activeTab={activeTab}
-        tabs={tabs}
-        ariaLabel={getTexts('GAME_FRIENDS_TABS_LABEL')}
-        onChange={setActiveTab}
-      />
       {activeTab === 'list' && (
         <PlayerFriendsList friends={friends.friends?.friends ?? []} />
       )}
