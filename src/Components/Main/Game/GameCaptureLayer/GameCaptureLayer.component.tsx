@@ -50,11 +50,10 @@ export const GameCaptureLayer: FC<GameCaptureLayerProps> = ({
       />
     )}
 
-    {capturedSpecies && (
+    {capturedSpecies && !isSavingCapture && (
       <CaptureSuccessScreen
         species={capturedSpecies}
         rewards={rewards}
-        isSaving={isSavingCapture}
         saveError={captureSaveError}
         onRetry={onRetryCaptureSave}
         onViewDigimon={onViewDigimon}

@@ -10,3 +10,6 @@ export const ONBOARDING_PLAYER_NAME_LABEL = 'Player name'
 export const ONBOARDING_PLAYER_NAME_PLACEHOLDER = 'Enter your name'
 export const ONBOARDING_PROFILE_SAVE_ERROR =
   'Your profile could not be saved. Please try again.'
+
+export const ONBOARDING_PLAYER_NAME_TAKEN =
+  'That player name is already in use. Choose another one.'

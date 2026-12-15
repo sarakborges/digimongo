@@ -1,4 +1,5 @@
 import type { PlayerProfile } from '../../../Types'
+import { PlayerCloudRequestError } from './PlayerCloudRequestError.helper'
 
 type EditablePlayerProfile = Partial<
   Pick<PlayerProfile, 'name' | 'seenPages' | 'digimonCollectionSort'>
@@ -73,13 +74,24 @@ export function createPlayerCloudPersistence({
           await persistPatch(patch)
         } catch (error) {
           if (version === sessionVersion) {
-            pendingPatch = {
-              profile: {
-                ...(patch.profile ?? {}),
-                ...(pendingPatch.profile ?? {})
+            const isClientError =
+              error instanceof PlayerCloudRequestError &&
+              error.status >= 400 &&
+              error.status < 500
+
+            if (isClientError) {
+              if (Object.keys(pendingPatch).length > 0) {
+                scheduleRetry(version)
               }
+            } else {
+              pendingPatch = {
+                profile: {
+                  ...(patch.profile ?? {}),
+                  ...(pendingPatch.profile ?? {})
+                }
+              }
+              scheduleRetry(version)
             }
-            scheduleRetry(version)
           }
           throw error
         }

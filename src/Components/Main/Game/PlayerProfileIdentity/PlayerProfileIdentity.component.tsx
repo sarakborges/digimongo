@@ -5,6 +5,7 @@ import { NameEditModal } from '../NameEditModal'
 import { FaPencil, FaUser } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
+import { isPlayerCloudConflictError } from '../../../../Helpers/Systems/PlayerCloud'
 
 import './PlayerProfileIdentity.style.css'
 
@@ -19,20 +20,37 @@ export const PlayerProfileIdentity: FC<PlayerProfileIdentityProps> = ({
 }) => {
   const [renameModalOpen, setRenameModalOpen] = useState(false)
   const [nameDraft, setNameDraft] = useState(name)
+  const [renameError, setRenameError] = useState('')
 
   function openRenameModal() {
     setNameDraft(name)
+    setRenameError('')
     setRenameModalOpen(true)
   }
 
   function cancelRename() {
     setNameDraft(name)
+    setRenameError('')
     setRenameModalOpen(false)
   }
 
   async function saveRename() {
-    if (await onRename(nameDraft)) {
-      setRenameModalOpen(false)
+    setRenameError('')
+
+    try {
+      if (await onRename(nameDraft)) {
+        setRenameModalOpen(false)
+      } else {
+        setRenameError(getTexts('GAME_PLAYER_PROFILE_NAME_SAVE_ERROR'))
+      }
+    } catch (error) {
+      setRenameError(
+        getTexts(
+          isPlayerCloudConflictError(error)
+            ? 'GAME_PLAYER_PROFILE_NAME_TAKEN'
+            : 'GAME_PLAYER_PROFILE_NAME_SAVE_ERROR'
+        )
+      )
     }
   }
 
@@ -64,9 +82,19 @@ export const PlayerProfileIdentity: FC<PlayerProfileIdentityProps> = ({
         required
         saveLabel={getTexts('GAME_PLAYER_PROFILE_SAVE_NAME_LABEL')}
         cancelLabel={getTexts('GAME_PLAYER_PROFILE_CANCEL_NAME_LABEL')}
-        onChange={setNameDraft}
+        onChange={(value) => {
+          setNameDraft(value)
+          setRenameError('')
+        }}
         onCancel={cancelRename}
         onSave={saveRename}
+        operationFeedback={
+          renameError ? (
+            <p className="player-profile-identity-error" role="alert">
+              {renameError}
+            </p>
+          ) : null
+        }
       />
     </section>
   )

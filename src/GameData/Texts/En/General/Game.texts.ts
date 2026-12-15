@@ -293,3 +293,72 @@ export const GAME_QUESTS_INTRODUCTION_DESCRIPTION =
 export const GAME_PLAYER_PROFILE_METRICS_RESOURCES = 'PROGRESSION'
 export const GAME_PLAYER_PROFILE_METRICS_RESEARCH = 'RESEARCH'
 export const GAME_PLAYER_PROFILE_METRICS_COLLECTION = 'COLLECTION'
+
+// Player name validation and friends
+export const GAME_PLAYER_PROFILE_NAME_TAKEN =
+  'That player name is already in use. Choose another one.'
+
+export const GAME_PLAYER_PROFILE_NAME_SAVE_ERROR =
+  'The player name could not be saved. Please try again.'
+
+// Digitama collection
+
+export const GAME_FRIENDS_TABS_LABEL = 'Friend sections'
+
+export const GAME_FRIENDS_TAB_LIST = 'FRIENDS LIST'
+
+export const GAME_FRIENDS_TAB_REQUESTS = 'FRIEND REQUESTS'
+
+export const GAME_FRIENDS_TAB_ADD = 'ADD FRIEND'
+
+export const GAME_FRIENDS_REQUESTS_TABS_LABEL = 'Friend request status'
+
+export const GAME_FRIENDS_REQUESTS_RECEIVED = 'RECEIVED'
+
+export const GAME_FRIENDS_REQUESTS_SENT = 'SENT'
+
+export const GAME_FRIENDS_LIST_EMPTY = 'NO FRIENDS YET'
+
+export const GAME_FRIENDS_RECEIVED_EMPTY = 'NO RECEIVED REQUESTS'
+
+export const GAME_FRIENDS_SENT_EMPTY = 'NO SENT REQUESTS'
+
+export const GAME_FRIENDS_FRIEND_CODE_LABEL = 'FRIEND CODE'
+
+export const GAME_FRIENDS_FRIEND_CODE_PLACEHOLDER = 'ENTER 12-DIGIT CODE'
+
+export const GAME_FRIENDS_YOUR_FRIEND_CODE = 'YOUR FRIEND CODE'
+
+export const GAME_FRIENDS_ADD_BUTTON = 'ADD FRIEND'
+
+export const GAME_FRIENDS_ACCEPT_REQUEST_LABEL = 'Accept friend request'
+
+export const GAME_FRIENDS_REJECT_REQUEST_LABEL = 'Reject friend request'
+
+export const GAME_FRIENDS_REMOVE_REQUEST_LABEL = 'Remove friend request'
+
+export const GAME_FRIENDS_UNKNOWN_PLAYER = 'Unknown player'
+
+export const GAME_FRIENDS_REQUEST_SENT_TOAST = 'Friend request sent'
+
+export const GAME_FRIENDS_REQUEST_ACCEPTED_TOAST = 'Friend request accepted'
+
+export const GAME_FRIENDS_REQUEST_REJECTED_TOAST = 'Friend request declined'
+
+export const GAME_FRIENDS_REQUEST_REMOVED_TOAST = 'Friend request removed'
+
+export const GAME_FRIENDS_NEW_REQUEST_TOAST =
+  '{{NAME}} sent you a friend request'
+
+export const GAME_FRIENDS_REQUEST_ACCEPTED_NOTIFICATION =
+  'Your friend request was accepted'
+
+export const GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION =
+  'Your friend request was declined'
+
+export const GAME_FRIENDS_REQUEST_CANCELLED_NOTIFICATION =
+  'A friend request was removed'
+
+export const GAME_REQUEST_FAILED_TOAST = 'Action failed. Try again.'
+
+export const GAME_REQUEST_OVERLAY_LABEL = 'Processing request'

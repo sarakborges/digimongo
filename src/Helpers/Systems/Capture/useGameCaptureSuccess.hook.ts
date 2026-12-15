@@ -7,7 +7,7 @@ import type {
 } from '../../../Types'
 import { getTexts } from '../../Language'
 import { readPlayerCollection } from '../Collection/readPlayerCollection.helper'
-import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
+import { performPlayerCaptureAction } from '../PlayerCloud/playerCloudStore.helper'
 import { isCaptureActionResult } from './isCaptureActionResult.helper'
 
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
@@ -42,10 +42,7 @@ export function useGameCaptureSuccess({
 
   const saveCapture = useCallback(
     async (spawnId: string, noErrors: boolean) => {
-      const result = await performPlayerCloudAction('/api/players/captures', {
-        spawnId,
-        noErrors
-      })
+      const result = await performPlayerCaptureAction(spawnId, noErrors)
 
       if (!isCaptureActionResult(result)) {
         throw new Error('O servidor retornou uma resposta de captura inválida.')

@@ -12,7 +12,6 @@ import './CaptureSuccessScreen.style.css'
 type CaptureSuccessScreenProps = {
   species: DigimonSpecies
   rewards: CaptureRewards
-  isSaving: boolean
   saveError: string | null
   onRetry: () => void
   onViewDigimon: () => void
@@ -22,7 +21,6 @@ type CaptureSuccessScreenProps = {
 export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   species,
   rewards,
-  isSaving,
   saveError,
   onRetry,
   onViewDigimon,
@@ -32,25 +30,28 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
     className="capture-success-screen game-screen-surface"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="capture-success-screen-title"
+    aria-label={saveError ?? getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
   >
     <div className="capture-success-screen-content">
-      <p
-        id="capture-success-screen-title"
-        className="capture-success-screen-result"
-      >
-        {getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
-      </p>
-      <CaptureRewardsList species={species} rewards={rewards} />
+      {!saveError && (
+        <>
+          <p
+            id="capture-success-screen-title"
+            className="capture-success-screen-result"
+          >
+            {getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
+          </p>
+          <CaptureRewardsList species={species} rewards={rewards} />
+        </>
+      )}
       <AsyncOperationFeedback
-        isSaving={isSaving}
-        savingMessage={getTexts('GAME_CAPTURE_SAVING')}
+        isSaving={false}
         errorMessage={saveError}
         retryLabel={getTexts('GAME_CAPTURE_RETRY')}
         onRetry={onRetry}
       />
-      {!isSaving && !saveError && (
-        <div className="capture-success-screen-actions">
+      <div className="capture-success-screen-actions">
+        {!saveError && (
           <Button
             autoFocus
             type="button"
@@ -59,16 +60,16 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
           >
             {getTexts('UI_VIEW_DIGIMON')}
           </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            className="capture-success-screen-button"
-            onClick={onReturnToMap}
-          >
-            {getTexts('UI_RETURN_TO_MAP')}
-          </Button>
-        </div>
-      )}
+        )}
+        <Button
+          type="button"
+          variant="secondary"
+          className="capture-success-screen-button"
+          onClick={onReturnToMap}
+        >
+          {getTexts('UI_RETURN_TO_MAP')}
+        </Button>
+      </div>
     </div>
   </section>
 )

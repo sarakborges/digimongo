@@ -7,6 +7,10 @@ import type {
 import { getTexts } from '../../Language'
 import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
 import {
+  type CaptureActionResult,
+  isCaptureActionResult
+} from '../Capture/isCaptureActionResult.helper'
+import {
   type StoredCapturedDigimon,
   isCapturedDigimon
 } from '../Collection/isCapturedDigimon.helper'
@@ -14,6 +18,7 @@ import {
   type StoredPlayerProfile,
   isPlayerProfile
 } from '../Profile/isPlayerProfile.helper'
+import { PlayerCloudRequestError } from './PlayerCloudRequestError.helper'
 import {
   type PlayerCloudActionResponse,
   isPlayerCloudActionResponse
@@ -88,12 +93,39 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
+function normalizeDailyStreak(value: unknown) {
+  const streak = isRecord(value) ? value : {}
+
+  return {
+    lastDate: typeof streak.lastDate === 'string' ? streak.lastDate : '',
+    days:
+      Number.isSafeInteger(streak.days) && Number(streak.days) >= 0
+        ? Number(streak.days)
+        : 0
+  }
+}
+
+function normalizePlayerProfile(value: unknown): StoredPlayerProfile | null {
+  if (!isRecord(value)) return null
+
+  const dailyStreaks = isRecord(value.dailyStreaks) ? value.dailyStreaks : {}
+  const profile = {
+    ...value,
+    dailyStreaks: {
+      captures: normalizeDailyStreak(dailyStreaks.captures),
+      accessPoints: normalizeDailyStreak(dailyStreaks.accessPoints)
+    }
+  }
+
+  return isPlayerProfile(profile) ? profile : null
+}
+
 function normalizePlayerCloudState(value: unknown): PlayerCloudState {
   const response = isRecord(value) ? value : {}
   const storedState = isRecord(response.state) ? response.state : response
 
   return {
-    profile: isPlayerProfile(storedState.profile) ? storedState.profile : null,
+    profile: normalizePlayerProfile(storedState.profile),
     collection: Array.isArray(storedState.collection)
       ? storedState.collection.filter(isCapturedDigimon)
       : [],
@@ -237,11 +269,11 @@ export async function initializePlayerCloudSession(): Promise<void> {
   }
 }
 
-export async function performPlayerCloudAction(
+async function requestPlayerCloudAction(
   path: string,
   body: Record<string, string | number | boolean>,
   idempotencyKey?: string
-): Promise<PlayerCloudActionResponse> {
+): Promise<unknown> {
   if (!isPlayerCloudReady) {
     throw new Error('The cloud player session is not ready.')
   }
@@ -278,6 +310,16 @@ export async function performPlayerCloudAction(
     throw new Error('The player session changed while the action was running.')
   }
 
+  return result
+}
+
+export async function performPlayerCloudAction(
+  path: string,
+  body: Record<string, string | number | boolean>,
+  idempotencyKey?: string
+): Promise<PlayerCloudActionResponse> {
+  const result = await requestPlayerCloudAction(path, body, idempotencyKey)
+
   if (!isPlayerCloudActionResponse(result)) {
     throw new Error('O servidor retornou um estado de jogador inválido.')
   }
@@ -294,6 +336,46 @@ export async function performPlayerCloudAction(
       updatedInventory === currentInventory
         ? playerCloudState.inventoryStatus
         : 'ready'
+  }
+  notifyPlayerCloudListeners()
+
+  return result
+}
+
+export async function performPlayerCaptureAction(
+  spawnId: string,
+  noErrors: boolean
+): Promise<CaptureActionResult> {
+  const result = await requestPlayerCloudAction('/api/players/captures', {
+    spawnId,
+    noErrors
+  })
+
+  if (!isCaptureActionResult(result)) {
+    throw new Error('O servidor retornou uma resposta de captura inválida.')
+  }
+
+  const encounters = { ...playerCloudState.spawnState.encounters }
+  const localSpawnExpiry = encounters[spawnId]?.expiresAt
+  delete encounters[spawnId]
+
+  const dismissed = { ...playerCloudState.spawnState.dismissed }
+  const spawnExpiresAt = result.spawnExpiresAt || localSpawnExpiry
+
+  if (spawnExpiresAt) {
+    dismissed[spawnId] = spawnExpiresAt
+  }
+
+  playerCloudState = {
+    ...playerCloudState,
+    profile: result.profile,
+    collection: [
+      ...playerCloudState.collection.filter(
+        (digimon) => digimon.id !== result.digimon.id
+      ),
+      result.digimon
+    ],
+    spawnState: { encounters, dismissed }
   }
   notifyPlayerCloudListeners()
 
@@ -320,6 +402,7 @@ export async function updatePlayerCloudProfile(
       : {})
   }
 
+  const previousProfile = playerCloudState.profile
   playerCloudState = {
     ...playerCloudState,
     profile: { ...(playerCloudState.profile ?? {}), ...profile }
@@ -328,6 +411,20 @@ export async function updatePlayerCloudProfile(
   notifyPlayerCloudListeners()
 
   if (!playerCloudPersistence.isBatching()) {
-    await playerCloudPersistence.flush()
+    try {
+      await playerCloudPersistence.flush()
+    } catch (error) {
+      const isClientError =
+        error instanceof PlayerCloudRequestError &&
+        error.status >= 400 &&
+        error.status < 500
+
+      if (isClientError) {
+        playerCloudState = { ...playerCloudState, profile: previousProfile }
+        notifyPlayerCloudListeners()
+      }
+
+      throw error
+    }
   }
 }

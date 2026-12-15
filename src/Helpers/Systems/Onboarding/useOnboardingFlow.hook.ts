@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { useScreenTransition } from '../Navigation'
+import { isPlayerCloudConflictError } from '../PlayerCloud'
 
 import { getTexts } from '../../../Helpers/Language'
 
@@ -46,8 +47,14 @@ export function useOnboardingFlow({
       await onProfileCreated(pendingProfileName)
       setProfileError('')
       setNameModalVisible(false)
-    } catch {
-      setProfileError(getTexts('ONBOARDING_PROFILE_SAVE_ERROR'))
+    } catch (error) {
+      setProfileError(
+        getTexts(
+          isPlayerCloudConflictError(error)
+            ? 'ONBOARDING_PLAYER_NAME_TAKEN'
+            : 'ONBOARDING_PROFILE_SAVE_ERROR'
+        )
+      )
     } finally {
       setPendingProfileName(null)
     }

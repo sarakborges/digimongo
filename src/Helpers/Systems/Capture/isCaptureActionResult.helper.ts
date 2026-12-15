@@ -1,12 +1,14 @@
 import type { CaptureRewards } from '../../../Types'
 import type { StoredCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
 import { isCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
+import type { StoredPlayerProfile } from '../Profile/isPlayerProfile.helper'
+import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
 
 export type CaptureActionResult = {
   digimon: StoredCapturedDigimon
   rewards: CaptureRewards
-  replayed: boolean
-  state: Record<string, unknown>
+  profile: StoredPlayerProfile
+  spawnExpiresAt: number
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -41,9 +43,11 @@ export function isCaptureActionResult(
 ): value is CaptureActionResult {
   return (
     isRecord(value) &&
-    isRecord(value.state) &&
     isCapturedDigimon(value.digimon) &&
     isCaptureRewards(value.rewards) &&
-    typeof value.replayed === 'boolean'
+    isPlayerProfile(value.profile) &&
+    typeof value.spawnExpiresAt === 'number' &&
+    Number.isSafeInteger(value.spawnExpiresAt) &&
+    value.spawnExpiresAt >= 0
   )
 }

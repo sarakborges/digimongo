@@ -69,7 +69,7 @@ export const PointOfInterestRewardControls: FC<
         retryLabel={getTexts('GAME_POI_RETRY')}
         onRetry={handleRetry}
       />
-      {!isSaving && !saveError && (
+      {!saveError && (
         <Button
           type="button"
           className="point-of-interest-screen-collect-button"

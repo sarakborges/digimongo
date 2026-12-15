@@ -1,0 +1,46 @@
+.player-friend-add {
+  display: grid;
+  align-content: start;
+  gap: 28px;
+  width: 100%;
+}
+
+.player-friend-add-form {
+  display: grid;
+  gap: 12px;
+}
+
+.player-friend-add-form .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+}
+
+.player-friend-add-form .button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.player-friend-add-own-code {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding: 18px 12px;
+  border-top: 1px solid color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+}
+
+.player-friend-add-own-code span {
+  color: color-mix(in srgb, var(--palette-white) 72%, transparent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.player-friend-add-own-code strong {
+  color: var(--palette-cyan);
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
