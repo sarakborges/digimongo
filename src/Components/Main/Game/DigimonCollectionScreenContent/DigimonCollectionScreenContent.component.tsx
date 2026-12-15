@@ -3,13 +3,14 @@ import type {
   DigimonSpecies,
   PlayerDigitama
 } from '../../../../Types'
-import { getTexts } from '../../../../Helpers/Language'
 import type { GameTabOption } from '../GameTabs'
-import { GameTabsCarousel } from '../GameTabsCarousel'
 import { DigimonCollectionGrid } from '../DigimonCollectionGrid'
 import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
 import { DigimonCollectionTabs } from '../DigimonCollectionTabs'
 import { DigitamaCollectionList } from '../DigitamaCollectionList'
+import { GameTabsCarousel } from '../GameTabsCarousel'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonCollectionScreenContent.style.css'
 
