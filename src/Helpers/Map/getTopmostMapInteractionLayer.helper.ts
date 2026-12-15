@@ -2,6 +2,9 @@ import type { Map as MapLibreMap } from 'maplibre-gl'
 
 const INTERACTIVE_MAP_LAYERS = [
   'spawn-token-art',
+  'spawn-token-fallback-core',
+  'spawn-token-fallback-body',
+  'spawn-token-fallback-outline',
   'dungeon-marker',
   'poi-marker',
   'player-position-marker'
