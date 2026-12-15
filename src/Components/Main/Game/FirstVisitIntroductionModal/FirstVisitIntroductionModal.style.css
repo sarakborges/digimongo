@@ -28,3 +28,16 @@
 .first-visit-introduction-modal-content button {
   width: 100%;
 }
+
+.first-visit-introduction-modal-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.first-visit-introduction-modal-actions .button {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 10px;
+}
