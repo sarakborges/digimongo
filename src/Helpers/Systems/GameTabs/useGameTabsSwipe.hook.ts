@@ -123,7 +123,9 @@ export function useGameTabsSwipe<T extends string>({
       if (
         target instanceof Element &&
         target.closest('[data-game-tabs-swipe]') === pendingClick.surface &&
-        event.composedPath().includes(pendingClick.target)
+        (event.composedPath().includes(pendingClick.target) ||
+          pendingClick.target.contains(target) ||
+          target.contains(pendingClick.target))
       ) {
         event.preventDefault()
         event.stopPropagation()
