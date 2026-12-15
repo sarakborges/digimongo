@@ -58,7 +58,8 @@ export function GameTabsCarousel<T extends string>({
   const previousTab = tabs[activeIndex - 1]?.value
   const nextTab = tabs[activeIndex + 1]?.value
   const dragStartRef = useRef<DragStart | null>(null)
-  const [carouselState, setCarouselState] = useState<CarouselState | null>(null)
+  const [carouselState, setCarouselState] =
+    useState<CarouselState | null>(null)
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (carouselState !== null) return

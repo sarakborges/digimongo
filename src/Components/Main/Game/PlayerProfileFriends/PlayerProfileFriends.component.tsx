@@ -83,9 +83,7 @@ export function PlayerProfileFriends({
         onChange={onTabChange}
         pageClassName="player-profile-friends-tab-panel"
         content={{
-          list: (
-            <PlayerFriendsList friends={friends.friends?.friends ?? []} />
-          ),
+          list: <PlayerFriendsList friends={friends.friends?.friends ?? []} />,
           requests: (
             <PlayerFriendRequests
               sent={friends.friends?.sentRequests ?? []}
