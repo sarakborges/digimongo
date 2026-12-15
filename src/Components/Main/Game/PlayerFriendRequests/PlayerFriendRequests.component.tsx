@@ -26,7 +26,8 @@ export function PlayerFriendRequests({
     <div className="player-friend-requests">
       <PlayerFriendRequestList
         title={getTexts('GAME_FRIENDS_REQUESTS_RECEIVED')}
-        emptyMessage={getTexts('GAME_FRIENDS_RECEIVED_EMPTY')}
+        emptyTitle={getTexts('GAME_FRIENDS_RECEIVED_EMPTY_TITLE')}
+        emptyDescription={getTexts('GAME_FRIENDS_RECEIVED_EMPTY_DESCRIPTION')}
         requests={received}
         mode="received"
         disabled={disabled}
@@ -36,7 +37,8 @@ export function PlayerFriendRequests({
       />
       <PlayerFriendRequestList
         title={getTexts('GAME_FRIENDS_REQUESTS_SENT')}
-        emptyMessage={getTexts('GAME_FRIENDS_SENT_EMPTY')}
+        emptyTitle={getTexts('GAME_FRIENDS_SENT_EMPTY_TITLE')}
+        emptyDescription={getTexts('GAME_FRIENDS_SENT_EMPTY_DESCRIPTION')}
         requests={sent}
         mode="sent"
         disabled={disabled}

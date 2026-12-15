@@ -1,4 +1,5 @@
 import { Onboarding } from '../../Onboarding'
+import { LoadingScreen } from '../LoadingScreen'
 import { GameSceneScreenLayers } from '../GameSceneScreenLayers'
 import { GameSceneWorldLayers } from '../GameSceneWorldLayers'
 
@@ -40,7 +41,16 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
             <h1>{getTexts('GAME_PLAYER_SESSION_ERROR_TITLE')}</h1>
             <p>{getTexts('GAME_PLAYER_SESSION_ERROR_DESCRIPTION')}</p>
           </div>
-        ) : !playerSessionReady ? null : !profile?.name?.trim() ? (
+        ) : !playerSessionReady ? (
+          <LoadingScreen
+            error=""
+            locationReady={false}
+            mapReady={false}
+            pointsOfInterestReady={false}
+            onRetry={() => undefined}
+            onFinished={() => undefined}
+          />
+        ) : !profile?.name?.trim() ? (
           <Onboarding
             onProfileCreated={async (name) => {
               if (profile) {

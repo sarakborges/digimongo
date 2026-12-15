@@ -81,21 +81,41 @@ export default function App() {
       const accessToken = window.localStorage.getItem(
         PLAYER_CLOUD_TOKEN_STORAGE_KEY
       )
+      let accessTokenCheckFailed = false
+
       if (accessToken) {
-        const response = await fetch(
-          getPlayerCloudApiBaseUrl() + '/api/players/state',
-          {
-            headers: { Authorization: 'Bearer ' + accessToken }
+        try {
+          const response = await fetch(
+            getPlayerCloudApiBaseUrl() + '/api/players/state',
+            {
+              headers: { Authorization: 'Bearer ' + accessToken }
+            }
+          )
+
+          if (response.ok) {
+            if (active) setIsAuthenticated(true)
+            return
           }
-        )
-        if (response.ok) {
-          if (active) setIsAuthenticated(true)
-          return
+        } catch (error) {
+          accessTokenCheckFailed = true
+          console.error('Could not validate the stored player session.', error)
         }
       }
 
-      const refreshed = await refreshSession().catch(() => false)
-      if (active && !refreshed) clearSession()
+      const refreshed = await refreshSession().catch((error) => {
+        console.error('Could not refresh the stored player session.', error)
+        return null
+      })
+
+      if (!active) return
+      if (refreshed) return
+
+      if ((refreshed === null || accessTokenCheckFailed) && accessToken) {
+        setIsAuthenticated(true)
+        return
+      }
+
+      clearSession()
     }
 
     void initialize().finally(() => {

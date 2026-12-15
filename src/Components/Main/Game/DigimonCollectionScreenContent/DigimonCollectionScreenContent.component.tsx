@@ -3,6 +3,7 @@ import type {
   DigimonSpecies,
   PlayerDigitama
 } from '../../../../Types'
+import { getTexts } from '../../../../Helpers/Language'
 import type { GameTabOption } from '../GameTabs'
 import { DigimonCollectionGrid } from '../DigimonCollectionGrid'
 import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
@@ -38,8 +39,11 @@ export function DigimonCollectionScreenContent({
   onSelect
 }: DigimonCollectionScreenContentProps) {
   const tabs: GameTabOption<'digimons' | 'digitamas'>[] = [
-    { value: 'digimons', label: 'DIGIMONS' },
-    { value: 'digitamas', label: 'DIGITAMAS' }
+    { value: 'digimons', label: getTexts('GAME_COLLECTION_TITLE') },
+    {
+      value: 'digitamas',
+      label: getTexts('GAME_COLLECTION_DIGITAMAS_TITLE')
+    }
   ]
 
   return (
@@ -54,7 +58,7 @@ export function DigimonCollectionScreenContent({
       <GameTabsCarousel
         activeTab={activeTab}
         tabs={tabs}
-        ariaLabel="Collection sections"
+        ariaLabel={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
         onChange={onTabChange}
         pageClassName="digimon-collection-screen-results game-screen-tab-panel"
         content={{
