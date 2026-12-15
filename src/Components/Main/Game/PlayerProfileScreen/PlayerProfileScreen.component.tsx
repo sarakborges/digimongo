@@ -9,8 +9,8 @@ import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import {
-  PlayerProfileFriends,
-  type PlayerFriendsTab
+  type PlayerFriendsTab,
+  PlayerProfileFriends
 } from '../PlayerProfileFriends'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 
@@ -44,9 +44,8 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
   onClose
 }) => {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
-  const [activeFriendsTab, setActiveFriendsTab] = useState<PlayerFriendsTab>(
-    'list'
-  )
+  const [activeFriendsTab, setActiveFriendsTab] =
+    useState<PlayerFriendsTab>('list')
   const friendsTabs: GameTabOption<PlayerFriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
     { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },
@@ -96,10 +95,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
           />
         </div>
       ) : (
-        <PlayerProfileFriends
-          activeTab={activeFriendsTab}
-          onToast={onToast}
-        />
+        <PlayerProfileFriends activeTab={activeFriendsTab} onToast={onToast} />
       )}
       <GameScreenBackButton
         ariaLabel={getTexts('GAME_CLOSE_MENU')}
