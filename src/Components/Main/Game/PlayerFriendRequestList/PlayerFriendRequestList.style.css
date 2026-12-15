@@ -1,0 +1,30 @@
+.player-friend-request-list {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+}
+
+.player-friend-request-list h2 {
+  margin: 0;
+  padding-bottom: 7px;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+  color: var(--palette-cyan);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.player-friend-request-list-items {
+  display: grid;
+  gap: 9px;
+}
+
+.player-friend-request-list-empty {
+  margin: 0;
+  padding: 8px 0;
+  color: color-mix(in srgb, var(--palette-white) 66%, transparent);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
