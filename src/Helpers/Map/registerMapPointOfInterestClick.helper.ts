@@ -2,6 +2,7 @@ import type { Coordinates, PointOfInterest } from '../../Types'
 import { getDistanceInMeters } from '../Geo'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import { normalizePointTags } from './normalizePointTags.helper'
+import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
 import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
@@ -25,9 +26,7 @@ export function registerMapPointOfInterestClick({
     if (
       isClickSuppressed() ||
       !canInteract() ||
-      map.queryRenderedFeatures(event.point, {
-        layers: ['player-position-marker', 'dungeon-marker']
-      }).length > 0
+      getTopmostMapInteractionLayer(map, event.point) !== 'poi-marker'
     ) {
       return
     }
