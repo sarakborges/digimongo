@@ -3,6 +3,7 @@ import type { MutableRefObject } from 'react'
 import type { Coordinates, DigimonEncounter } from '../../Types'
 import { getDistanceInMeters } from '../Geo'
 import { getMarkerHit } from './getMarkerHit.helper'
+import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
 import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
@@ -44,19 +45,10 @@ export function registerMapHoverInteractions({
           tokensRef.current
         )
       : null
-    const pointOfInterestHit =
-      isInsideSpawnRadius &&
-      map.queryRenderedFeatures(event.point, {
-        layers: ['poi-marker']
-      }).length > 0
-    const dungeonHit =
-      map.queryRenderedFeatures(event.point, {
-        layers: ['dungeon-marker']
-      }).length > 0
-    const playerMarkerHit =
-      map.queryRenderedFeatures(event.point, {
-        layers: ['player-position-marker']
-      }).length > 0
+    const topmostLayer = getTopmostMapInteractionLayer(map, event.point)
+    const pointOfInterestHit = topmostLayer === 'poi-marker'
+    const dungeonHit = topmostLayer === 'dungeon-marker'
+    const playerMarkerHit = topmostLayer === 'player-position-marker'
 
     map.getCanvas().style.cursor =
       !playerMarkerHit &&
