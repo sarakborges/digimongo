@@ -65,6 +65,7 @@ export function PlayerProfileFriends({
 
   return (
     <div
+      key={activeTab}
       className="player-profile-friends game-screen-tab-panel"
       role="tabpanel"
     >
