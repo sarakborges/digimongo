@@ -144,6 +144,7 @@ function normalizePlayerCloudState(value: unknown): PlayerCloudState {
       : [],
     inventory: [],
     inventoryStatus: 'loading',
+    friends: null,
     spawnState: normalizeSpawnPlayerState(storedState.spawnState)
   }
 }
@@ -357,7 +358,8 @@ export async function performPlayerCloudAction(
     inventoryStatus:
       updatedInventory === currentInventory
         ? playerCloudState.inventoryStatus
-        : 'ready'
+        : 'ready',
+    friends: playerCloudState.friends
   }
   notifyPlayerCloudListeners()
 
