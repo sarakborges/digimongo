@@ -1,11 +1,12 @@
 import type { PlayerFriendsTab } from '../../../../Types'
-import { PlayerFriendAdd } from '../PlayerFriendAdd'
-import { PlayerProfileFriendsCarousel } from '../PlayerProfileFriendsCarousel'
-import { PlayerFriendRequests } from '../PlayerFriendRequests'
-import { PlayerFriendsList } from '../PlayerFriendsList'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerFriends } from '../../../../Helpers/Systems/Friends'
+
+import { PlayerFriendAdd } from '../PlayerFriendAdd'
+import { PlayerFriendRequests } from '../PlayerFriendRequests'
+import { PlayerFriendsList } from '../PlayerFriendsList'
+import { PlayerProfileFriendsCarousel } from '../PlayerProfileFriendsCarousel'
 
 import './PlayerProfileFriends.style.css'
 

@@ -95,7 +95,11 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
           />
         </div>
       ) : (
-        <PlayerProfileFriends activeTab={activeFriendsTab} onToast={onToast} />
+        <PlayerProfileFriends
+          activeTab={activeFriendsTab}
+          onTabChange={setActiveFriendsTab}
+          onToast={onToast}
+        />
       )}
       <GameScreenBackButton
         ariaLabel={getTexts('GAME_CLOSE_MENU')}

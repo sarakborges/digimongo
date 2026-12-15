@@ -6,8 +6,6 @@ import {
   useState
 } from 'react'
 
-import type { PlayerFriendsTab } from '../../../Types'
-
 type SwipeDirection = -1 | 1
 
 type CarouselState = {

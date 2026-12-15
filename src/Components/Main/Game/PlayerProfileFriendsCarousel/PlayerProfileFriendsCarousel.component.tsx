@@ -40,7 +40,9 @@ export function PlayerProfileFriendsCarousel({
     >
       {previousTab && (
         <div
-          className={pageClass + ' ' + pageClass + '-previous ' + carousel.interactionClass}
+          className={
+            pageClass + ' ' + pageClass + '-previous ' + carousel.interactionClass
+          }
           style={carousel.pageStyle}
           aria-hidden="true"
         >
@@ -48,7 +50,9 @@ export function PlayerProfileFriendsCarousel({
         </div>
       )}
       <div
-        className={pageClass + ' ' + pageClass + '-current ' + carousel.interactionClass}
+        className={
+          pageClass + ' ' + pageClass + '-current ' + carousel.interactionClass
+        }
         style={carousel.pageStyle}
         onTransitionEnd={carousel.handleTransitionEnd}
         role="tabpanel"
@@ -57,7 +61,9 @@ export function PlayerProfileFriendsCarousel({
       </div>
       {nextTab && (
         <div
-          className={pageClass + ' ' + pageClass + '-next ' + carousel.interactionClass}
+          className={
+            pageClass + ' ' + pageClass + '-next ' + carousel.interactionClass
+          }
           style={carousel.pageStyle}
           aria-hidden="true"
         >
