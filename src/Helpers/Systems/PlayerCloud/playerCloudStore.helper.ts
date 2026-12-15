@@ -1,9 +1,11 @@
 import type {
+  Coordinates,
   PlayerDigitama,
   PlayerFriendsState,
   PlayerInventoryItem,
   PlayerProfile,
-  SpawnPlayerState
+  SpawnPlayerState,
+  WorldSnapshot
 } from '../../../Types'
 import { getTexts } from '../../Language'
 import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
@@ -28,6 +30,7 @@ import {
 } from './isPlayerCloudActionResponse.helper'
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
 import { mergePlayerInventoryRewards } from './mergePlayerInventoryRewards.helper'
+import { parseWorldSnapshot } from '../WorldRealtime/parseWorldSnapshot.helper'
 import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
 import { readPlayerInventoryItems } from './readPlayerInventoryItems.helper'
 import { requestPlayerCloud } from './requestPlayerCloud.helper'
@@ -69,7 +72,8 @@ const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
 
 let playerCloudState = EMPTY_PLAYER_CLOUD_STATE
 let isPlayerCloudReady = false
-let initializationPromise: Promise<void> | null = null
+let initializationPromise: Promise<WorldSnapshot> | null = null
+let initialWorldSnapshot: WorldSnapshot | null = null
 let playerCloudSessionVersion = 0
 
 const listeners = new Set<() => void>()
@@ -185,6 +189,7 @@ export function resetPlayerCloudSession() {
   playerCloudState = EMPTY_PLAYER_CLOUD_STATE
   isPlayerCloudReady = false
   initializationPromise = null
+  initialWorldSnapshot = null
   notifyPlayerCloudListeners()
 }
 
@@ -211,12 +216,14 @@ export async function runPlayerCloudBatch<Result>(
   return playerCloudPersistence.runBatch(operation)
 }
 
-export async function initializePlayerCloudSession(): Promise<void> {
-  if (isPlayerCloudReady) return
+export async function initializePlayerCloudSession(
+  position: Coordinates
+): Promise<WorldSnapshot> {
+  if (isPlayerCloudReady && initialWorldSnapshot) return initialWorldSnapshot
   if (initializationPromise) return initializationPromise
 
   const sessionVersion = playerCloudSessionVersion
-  const initialization = (async () => {
+  const initialization = (async (): Promise<WorldSnapshot> => {
     if (typeof window === 'undefined') {
       throw new Error('A browser is required to initialize the player session.')
     }
@@ -228,47 +235,39 @@ export async function initializePlayerCloudSession(): Promise<void> {
       throw new Error('A sessão autenticada do jogador não foi encontrada.')
     }
 
-    const inventoryRequest = requestPlayerCloud({
+    const response = await requestPlayerCloud({
       baseUrl,
       token,
-      path: '/api/players/inventory'
+      path: '/api/players/bootstrap',
+      method: 'POST',
+      body: {
+        latitude: position.latitude,
+        longitude: position.longitude
+      }
     })
-      .then((response) => ({
-        items: readPlayerInventoryItems(response),
-        status: 'ready' as const
-      }))
-      .catch((error) => {
-        console.error('Could not load player inventory.', error)
-        return { items: [], status: 'error' as const }
-      })
-    const friendsRequest = requestPlayerCloud({
-      baseUrl,
-      token,
-      path: '/api/players/friends'
-    })
-      .then((response) => normalizePlayerFriendsState(response))
-      .catch((error) => {
-        console.error('Could not load player friends.', error)
-        return null
-      })
-    const [state, inventory, friends] = await Promise.all([
-      requestPlayerCloud({
-        baseUrl,
-        token,
-        path: '/api/players/state'
-      }),
-      inventoryRequest,
-      friendsRequest
-    ])
 
-    if (sessionVersion !== playerCloudSessionVersion) return
+    if (!isRecord(response)) {
+      throw new Error('The player bootstrap response is invalid.')
+    }
+
+    const nextState = normalizePlayerCloudState({ state: response.state })
+    const inventory = readPlayerInventoryItems(response.inventory)
+    const friends = normalizePlayerFriendsState(response.friends)
+    const worldSnapshot = parseWorldSnapshot(response.world)
+
+    if (!friends || !worldSnapshot) {
+      throw new Error('The player bootstrap response is incomplete.')
+    }
+
+    if (sessionVersion !== playerCloudSessionVersion) return worldSnapshot
 
     playerCloudState = {
-      ...normalizePlayerCloudState(state),
-      inventory: inventory.items,
-      inventoryStatus: inventory.status,
+      ...nextState,
+      inventory,
+      inventoryStatus: 'ready',
       friends
     }
+    initialWorldSnapshot = worldSnapshot
     isPlayerCloudReady = true
 
     try {
@@ -279,12 +278,14 @@ export async function initializePlayerCloudSession(): Promise<void> {
 
     notifyPlayerCloudListeners()
     window.addEventListener('online', handlePlayerCloudOnline)
+
+    return worldSnapshot
   })()
 
   initializationPromise = initialization
 
   try {
-    await initialization
+    return await initialization
   } finally {
     if (initializationPromise === initialization) {
       initializationPromise = null

@@ -15,7 +15,32 @@ import {
 import { GameViewport } from './Components/Global/GameViewport'
 import { Authentication } from './Components/Main/Authentication'
 import { Game } from './Components/Main/Game'
+import { LoadingScreen } from './Components/Main/Game/LoadingScreen'
 import { PreAuthenticationOnboarding } from './Components/Main/Onboarding'
+
+function isAccessTokenExpiring(accessToken: string) {
+  try {
+    const payload = accessToken.split('.')[1]
+    if (!payload) return true
+
+    const base64 = payload.replace(/-/g, '+').replace(/_/g, '/')
+    const paddedBase64 = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=')
+    const binary = window.atob(paddedBase64)
+    const bytes = Uint8Array.from(binary, (character) =>
+      character.charCodeAt(0)
+    )
+    const claims = JSON.parse(new TextDecoder().decode(bytes)) as {
+      exp?: unknown
+    }
+
+    return (
+      typeof claims.exp !== 'number' ||
+      claims.exp * 1000 <= Date.now() + 60 * 1000
+    )
+  } catch {
+    return true
+  }
+}
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
@@ -81,25 +106,10 @@ export default function App() {
       const accessToken = window.localStorage.getItem(
         PLAYER_CLOUD_TOKEN_STORAGE_KEY
       )
-      let accessTokenCheckFailed = false
 
-      if (accessToken) {
-        try {
-          const response = await fetch(
-            getPlayerCloudApiBaseUrl() + '/api/players/state',
-            {
-              headers: { Authorization: 'Bearer ' + accessToken }
-            }
-          )
-
-          if (response.ok) {
-            if (active) setIsAuthenticated(true)
-            return
-          }
-        } catch (error) {
-          accessTokenCheckFailed = true
-          console.error('Could not validate the stored player session.', error)
-        }
+      if (accessToken && !isAccessTokenExpiring(accessToken)) {
+        if (active) setIsAuthenticated(true)
+        return
       }
 
       const refreshed = await refreshSession().catch((error) => {
@@ -110,7 +120,7 @@ export default function App() {
       if (!active) return
       if (refreshed) return
 
-      if ((refreshed === null || accessTokenCheckFailed) && accessToken) {
+      if (refreshed === null && accessToken) {
         setIsAuthenticated(true)
         return
       }
@@ -148,7 +158,20 @@ export default function App() {
     }
   }, [clearSession, isAuthenticated, refreshSession])
 
-  if (isCheckingSession) return null
+  if (isCheckingSession) {
+    return (
+      <GameViewport>
+        <LoadingScreen
+          error=""
+          locationReady={false}
+          mapReady={false}
+          pointsOfInterestReady={false}
+          onRetry={() => undefined}
+          onFinished={() => undefined}
+        />
+      </GameViewport>
+    )
+  }
 
   return (
     <GameViewport>

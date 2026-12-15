@@ -1,22 +1,27 @@
 import { useEffect, useState } from 'react'
 
-import {
-  initializePlayerCloudSession,
-  subscribePlayerCloudState
-} from './playerCloudStore.helper'
+import type { Coordinates, WorldSnapshot } from '../../../Types'
+import { initializePlayerCloudSession } from './playerCloudStore.helper'
 
-export function usePlayerCloudSession() {
+export function usePlayerCloudSession(position: Coordinates | null) {
   const [isReady, setIsReady] = useState(false)
   const [hasError, setHasError] = useState(false)
+  const [initialWorldSnapshot, setInitialWorldSnapshot] =
+    useState<WorldSnapshot | null>(null)
 
   useEffect(() => {
+    if (!position || isReady || hasError) return
+
     let isActive = true
 
     const initialize = async () => {
       try {
-        await initializePlayerCloudSession()
+        const snapshot = await initializePlayerCloudSession(position)
 
-        if (isActive) setIsReady(true)
+        if (isActive) {
+          setInitialWorldSnapshot(snapshot)
+          setIsReady(true)
+        }
       } catch (error) {
         console.error(
           'Could not initialize the authenticated player session.',
@@ -31,13 +36,7 @@ export function usePlayerCloudSession() {
     return () => {
       isActive = false
     }
-  }, [])
+  }, [hasError, isReady, position])
 
-  useEffect(() => {
-    if (hasError) return
-
-    return subscribePlayerCloudState(() => setIsReady(true))
-  }, [hasError])
-
-  return { isReady, hasError }
+  return { isReady, hasError, initialWorldSnapshot }
 }

@@ -22,12 +22,19 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
     saveProfile,
     renamePlayerName,
     playerSessionReady,
-    playerSessionError
+    playerSessionError,
+    locationReady,
+    locationError,
+    retryLocation,
+    mapReady,
+    pointsOfInterestReady,
+    loadingFinished,
+    handleLoadingFinished
   } = controller
 
   return (
     <main className="game">
-      {profile && position && (
+      {position && (
         <div
           ref={mapContainerRef}
           className={`game-map ${isMapActive ? 'game-map-visible' : ''}`}
@@ -41,14 +48,20 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
             <h1>{getTexts('GAME_PLAYER_SESSION_ERROR_TITLE')}</h1>
             <p>{getTexts('GAME_PLAYER_SESSION_ERROR_DESCRIPTION')}</p>
           </div>
-        ) : !playerSessionReady ? (
+        ) : (
+          !playerSessionReady ||
+          !locationReady ||
+          !mapReady ||
+          !pointsOfInterestReady ||
+          !loadingFinished
+        ) ? (
           <LoadingScreen
-            error=""
-            locationReady={false}
-            mapReady={false}
-            pointsOfInterestReady={false}
-            onRetry={() => undefined}
-            onFinished={() => undefined}
+            error={locationError}
+            locationReady={locationReady}
+            mapReady={mapReady}
+            pointsOfInterestReady={playerSessionReady && pointsOfInterestReady}
+            onRetry={retryLocation}
+            onFinished={handleLoadingFinished}
           />
         ) : !profile?.name?.trim() ? (
           <Onboarding

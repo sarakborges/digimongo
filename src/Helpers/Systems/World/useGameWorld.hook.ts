@@ -7,7 +7,8 @@ import type {
   WorldSnapshot
 } from '../../../Types'
 import { useGameMap, usePlayerMapPosition, useSpawnTokenMap } from '../Map'
-import { usePlayerLocation, usePlayerMovement } from '../Player'
+import { usePlayerMovement } from '../Player'
+import type { usePlayerLocation } from '../Player'
 import { useSpawnTokens } from '../Spawns'
 import { useWorldRealtime } from '../WorldRealtime'
 
@@ -21,6 +22,8 @@ type JoystickInput = {
 
 type UseGameWorldProps = {
   profile: PlayerProfile | null
+  location: ReturnType<typeof usePlayerLocation>
+  initialWorldSnapshot: WorldSnapshot | null
   onEncounterSelect: (encounter: DigimonEncounter) => void
   onPointOfInterestSelect: (point: PointOfInterest) => void
   onDungeonSelect: (dungeon: PointOfInterest) => void
@@ -28,6 +31,8 @@ type UseGameWorldProps = {
 
 export function useGameWorld({
   profile,
+  location,
+  initialWorldSnapshot,
   onEncounterSelect,
   onPointOfInterestSelect,
   onDungeonSelect
@@ -44,8 +49,7 @@ export function useGameWorld({
     return speed <= ACCESS_POINT_MAX_GAMEPLAY_SPEED_METERS_PER_SECOND
   }, [])
 
-  const { position, setPosition, positionRef, error, retryLocation } =
-    usePlayerLocation(profile !== null)
+  const { position, setPosition, positionRef, error, retryLocation } = location
 
   const {
     mapContainerRef,
@@ -148,6 +152,12 @@ export function useGameWorld({
     },
     [applyWorldSnapshot, syncSpawnInstances]
   )
+
+  useEffect(() => {
+    if (initialWorldSnapshot) {
+      handleWorldSnapshot(initialWorldSnapshot)
+    }
+  }, [handleWorldSnapshot, initialWorldSnapshot])
 
   useWorldRealtime({
     enabled: profile !== null,

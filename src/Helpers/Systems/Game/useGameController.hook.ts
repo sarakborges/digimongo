@@ -2,12 +2,14 @@ import { useCallback, useState } from 'react'
 
 import { useGameNavigation } from '../Navigation'
 import { usePlayerCloudSession } from '../PlayerCloud'
+import { usePlayerLocation } from '../Player'
 import { useGamePlayerSession } from './useGamePlayerSession.hook'
 import { useGameWorldSession } from './useGameWorldSession.hook'
 
 export function useGameController() {
   const [loadingFinished, setLoadingFinished] = useState(false)
-  const cloudSession = usePlayerCloudSession()
+  const location = usePlayerLocation()
+  const cloudSession = usePlayerCloudSession(location.position)
   const navigation = useGameNavigation()
   const player = useGamePlayerSession({
     onAfterDecompose: () =>
@@ -16,6 +18,8 @@ export function useGameController() {
   })
   const world = useGameWorldSession({
     profile: cloudSession.isReady ? player.profile : null,
+    location,
+    initialWorldSnapshot: cloudSession.initialWorldSnapshot,
     onTransition: navigation.triggerTransition,
     onReturnToMap: navigation.handleReturnToMap,
     onViewCapturedDigimon: player.handleOpenFromMap
@@ -41,6 +45,9 @@ export function useGameController() {
     loadingFinished,
     playerSessionReady: cloudSession.isReady,
     playerSessionError: cloudSession.hasError,
+    locationReady: location.position !== null,
+    locationError: location.error,
+    retryLocation: location.retryLocation,
     handleLoadingFinished,
     isMapActive
   }
