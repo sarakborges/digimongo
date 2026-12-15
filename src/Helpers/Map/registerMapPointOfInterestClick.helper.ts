@@ -1,6 +1,10 @@
 import type { MutableRefObject } from 'react'
 
-import type { Coordinates, DigimonEncounter, PointOfInterest } from '../../Types'
+import type {
+  Coordinates,
+  DigimonEncounter,
+  PointOfInterest
+} from '../../Types'
 import { getDistanceInMeters } from '../Geo'
 import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
