@@ -43,10 +43,7 @@ export function registerSpawnTokenSelection({
     let nearestDistance = 26 * 26
 
     for (const encounter of tokensRef.current) {
-      const markerPoint = map.project([
-        encounter.longitude,
-        encounter.latitude
-      ])
+      const markerPoint = map.project([encounter.longitude, encounter.latitude])
       const deltaX = markerPoint.x - event.point.x
       const deltaY = markerPoint.y - event.point.y
       const distance = deltaX * deltaX + deltaY * deltaY
