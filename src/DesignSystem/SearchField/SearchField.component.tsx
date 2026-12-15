@@ -1,3 +1,5 @@
+import type { InputHTMLAttributes } from 'react'
+
 import { Button } from '../Button'
 import { Input } from '../Input'
 import { FaMagnifyingGlass, FaXmark } from 'react-icons/fa6'
@@ -12,7 +14,7 @@ type SearchFieldProps = {
   onChange: (value: string) => void
   onClear?: () => void
   clearLabel?: string
-  inputMode?: React.InputHTMLAttributes<HTMLInputElement>['inputMode']
+  inputMode?: InputHTMLAttributes<HTMLInputElement>['inputMode']
   maxLength?: number
 }
 
