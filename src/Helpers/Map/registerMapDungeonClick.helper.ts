@@ -5,6 +5,7 @@ import { getDistanceInMeters } from '../Geo'
 import { createPointOfInterestMap } from './createPointOfInterestMap.helper'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import { normalizePointTags } from './normalizePointTags.helper'
+import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
 import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
@@ -32,9 +33,7 @@ export function registerMapDungeonClick({
     if (
       isClickSuppressed() ||
       !canInteract() ||
-      map.queryRenderedFeatures(event.point, {
-        layers: ['player-position-marker']
-      }).length > 0
+      getTopmostMapInteractionLayer(map, event.point) !== 'dungeon-marker'
     ) {
       return
     }
