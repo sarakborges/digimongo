@@ -1,11 +1,13 @@
 import type { MutableRefObject } from 'react'
 
-import type { Coordinates, DigimonEncounter } from '../../Types'
-import { getDistanceInMeters } from '../Geo'
-import { getMarkerHit } from './getMarkerHit.helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
+import type { Coordinates, DigimonEncounter } from '../../Types'
+
 import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
+
+import { getDistanceInMeters } from '../Geo'
+import { getMarkerHit } from './getMarkerHit.helper'
 
 type RegisterSpawnTokenSelectionOptions = {
   map: MapLibreMap
