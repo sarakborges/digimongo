@@ -9,7 +9,7 @@ import './LoadingScreen.style.css'
 type LoadingScreenProps = {
   error: string
   locationReady: boolean
-  playerSessionReady: boolean
+  playerSessionReady?: boolean
   mapReady: boolean
   pointsOfInterestReady: boolean
   onRetry: () => void
@@ -19,7 +19,7 @@ type LoadingScreenProps = {
 export const LoadingScreen: FC<LoadingScreenProps> = ({
   error,
   locationReady,
-  playerSessionReady,
+  playerSessionReady = true,
   mapReady,
   pointsOfInterestReady,
   onRetry,
