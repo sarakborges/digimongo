@@ -2,6 +2,8 @@ import * as React from 'react'
 
 import type { GameTabOption } from '../GameTabs'
 
+import './GameTabsCarousel.style.css'
+
 type GameTabsCarouselProps<T extends string> = {
   activeTab: T
   tabs: GameTabOption<T>[]
