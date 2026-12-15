@@ -1,8 +1,8 @@
 import type { Coordinates, PointOfInterest } from '../../Types'
 import { getDistanceInMeters } from '../Geo'
+import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import { normalizePointTags } from './normalizePointTags.helper'
-import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
 import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
@@ -72,14 +72,16 @@ export function registerMapPointOfInterestClick({
       properties.imageAttribution
         ? { imageAttribution: properties.imageAttribution }
         : {}),
-      ...(typeof properties.imageLicense === 'string' && properties.imageLicense
+      ...(typeof properties.imageLicense === 'string' &&
+      properties.imageLicense
         ? { imageLicense: properties.imageLicense }
         : {}),
       ...(typeof properties.imageLicenseUrl === 'string' &&
       properties.imageLicenseUrl
         ? { imageLicenseUrl: properties.imageLicenseUrl }
         : {}),
-      ...(typeof properties.imagePageUrl === 'string' && properties.imagePageUrl
+      ...(typeof properties.imagePageUrl === 'string' &&
+      properties.imagePageUrl
         ? { imagePageUrl: properties.imagePageUrl }
         : {}),
       latitude,
