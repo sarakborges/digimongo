@@ -1,1 +1,4 @@
-export { PlayerProfileFriends, type PlayerFriendsTab } from './PlayerProfileFriends.component'
+export {
+  PlayerProfileFriends,
+  type PlayerFriendsTab
+} from './PlayerProfileFriends.component'
