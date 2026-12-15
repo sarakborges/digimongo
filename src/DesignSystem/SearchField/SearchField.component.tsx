@@ -12,6 +12,8 @@ type SearchFieldProps = {
   onChange: (value: string) => void
   onClear?: () => void
   clearLabel?: string
+  inputMode?: React.InputHTMLAttributes<HTMLInputElement>['inputMode']
+  maxLength?: number
 }
 
 export function SearchField({
@@ -21,7 +23,9 @@ export function SearchField({
   placeholder,
   onChange,
   onClear,
-  clearLabel
+  clearLabel,
+  inputMode,
+  maxLength
 }: SearchFieldProps) {
   return (
     <div className="search-field">
@@ -34,6 +38,8 @@ export function SearchField({
         value={value}
         placeholder={placeholder}
         autoComplete="off"
+        inputMode={inputMode}
+        maxLength={maxLength}
         onChange={(event) => onChange(event.target.value)}
       />
       {value && onClear && (
