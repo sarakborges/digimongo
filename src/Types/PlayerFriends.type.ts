@@ -16,3 +16,5 @@ export type PlayerFriendsState = {
   sentRequests: PlayerFriendRequest[]
   receivedRequests: PlayerFriendRequest[]
 }
+
+export type PlayerFriendsTab = 'list' | 'requests' | 'add'

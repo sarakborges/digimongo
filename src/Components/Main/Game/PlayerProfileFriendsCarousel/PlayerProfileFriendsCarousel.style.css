@@ -1,0 +1,45 @@
+.player-profile-friends-carousel {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.player-profile-friends-carousel-page {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.player-profile-friends-carousel-page-previous {
+  left: -100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.player-profile-friends-carousel-page-current {
+  left: 0;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.player-profile-friends-carousel-page-next {
+  left: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.player-profile-friends-carousel-page-dragging {
+  transition: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.player-profile-friends-carousel-page-settling {
+  transition: transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}

@@ -19,6 +19,12 @@
   min-height: 0;
 }
 
+.player-profile-screen > .player-profile-friends-carousel {
+  flex: 1;
+  margin-top: 16px;
+  min-height: 0;
+}
+
 .player-profile-screen-content {
   display: flex;
   flex-direction: column;

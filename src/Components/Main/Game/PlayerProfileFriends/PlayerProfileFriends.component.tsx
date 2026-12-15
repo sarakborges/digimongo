@@ -1,4 +1,6 @@
+import type { PlayerFriendsTab } from '../../../../Types'
 import { PlayerFriendAdd } from '../PlayerFriendAdd'
+import { PlayerProfileFriendsCarousel } from '../PlayerProfileFriendsCarousel'
 import { PlayerFriendRequests } from '../PlayerFriendRequests'
 import { PlayerFriendsList } from '../PlayerFriendsList'
 
@@ -7,15 +9,17 @@ import { usePlayerFriends } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerProfileFriends.style.css'
 
-export type PlayerFriendsTab = 'list' | 'requests' | 'add'
+export type { PlayerFriendsTab } from '../../../../Types'
 
 type PlayerProfileFriendsProps = {
   activeTab: PlayerFriendsTab
+  onTabChange: (tab: PlayerFriendsTab) => void
   onToast: (message: string) => void
 }
 
 export function PlayerProfileFriends({
   activeTab,
+  onTabChange,
   onToast
 }: PlayerProfileFriendsProps) {
   const friends = usePlayerFriends()
@@ -64,31 +68,29 @@ export function PlayerProfileFriends({
   }
 
   return (
-    <div
-      key={activeTab}
-      className="player-profile-friends game-screen-tab-panel"
-      role="tabpanel"
-    >
-      {activeTab === 'list' && (
-        <PlayerFriendsList friends={friends.friends?.friends ?? []} />
-      )}
-      {activeTab === 'requests' && (
-        <PlayerFriendRequests
-          sent={friends.friends?.sentRequests ?? []}
-          received={friends.friends?.receivedRequests ?? []}
-          disabled={friends.isBusy}
-          onAccept={acceptRequest}
-          onReject={rejectRequest}
-          onCancel={cancelRequest}
-        />
-      )}
-      {activeTab === 'add' && (
-        <PlayerFriendAdd
-          friendCode={friends.friends?.friendCode ?? ''}
-          disabled={friends.isBusy}
-          onAdd={addFriend}
-        />
-      )}
-    </div>
+    <PlayerProfileFriendsCarousel
+      activeTab={activeTab}
+      onChange={onTabChange}
+      content={{
+        list: <PlayerFriendsList friends={friends.friends?.friends ?? []} />,
+        requests: (
+          <PlayerFriendRequests
+            sent={friends.friends?.sentRequests ?? []}
+            received={friends.friends?.receivedRequests ?? []}
+            disabled={friends.isBusy}
+            onAccept={acceptRequest}
+            onReject={rejectRequest}
+            onCancel={cancelRequest}
+          />
+        ),
+        add: (
+          <PlayerFriendAdd
+            friendCode={friends.friends?.friendCode ?? ''}
+            disabled={friends.isBusy}
+            onAdd={addFriend}
+          />
+        )
+      }}
+    />
   )
 }

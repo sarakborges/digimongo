@@ -38,7 +38,8 @@ export type { PlayerProfile } from './PlayerProfile.type'
 export type {
   PlayerFriend,
   PlayerFriendRequest,
-  PlayerFriendsState
+  PlayerFriendsState,
+  PlayerFriendsTab
 } from './PlayerFriends.type'
 export type { PlayerProfileStatistics } from './PlayerProfileStatistics.type'
 export type { PointOfInterest } from './PointOfInterest.type'
