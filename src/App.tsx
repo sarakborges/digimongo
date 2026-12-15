@@ -42,13 +42,21 @@ function isAccessTokenExpiring(accessToken: string) {
   }
 }
 
+function hasStoredPlayerSession() {
+  const accessToken = window.localStorage.getItem(
+    PLAYER_CLOUD_TOKEN_STORAGE_KEY
+  )
+  const refreshToken = window.localStorage.getItem(
+    PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY
+  )
+
+  return Boolean(accessToken || refreshToken)
+}
+
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [isCheckingSession, setIsCheckingSession] = useState(() =>
-    Boolean(
-      window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY) ||
-        window.localStorage.getItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY)
-    )
+  const [isCheckingSession, setIsCheckingSession] = useState(
+    hasStoredPlayerSession
   )
   const [isAuthenticationVisible, setIsAuthenticationVisible] = useState(false)
   const [initialAuthenticationMode, setInitialAuthenticationMode] =
