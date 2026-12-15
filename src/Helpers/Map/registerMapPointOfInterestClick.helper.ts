@@ -7,7 +7,9 @@ import type {
 } from '../../Types'
 import { getDistanceInMeters } from '../Geo'
 import { getMarkerHit } from './getMarkerHit.helper'
-import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
+import {
+  getTopmostMapInteractionLayer
+} from './getTopmostMapInteractionLayer.helper'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import { normalizePointTags } from './normalizePointTags.helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
@@ -34,21 +36,24 @@ export function registerMapPointOfInterestClick({
   map.on('click', (event) => {
     const currentPosition = positionRef.current
     const clickPoint: [number, number] = [event.point.x, event.point.y]
+    const markerHit = currentPosition
+      ? getMarkerHit(map, clickPoint, currentPosition, tokensRef.current)
+      : null
 
     if (
       isClickSuppressed() ||
       !canInteract() ||
       !currentPosition ||
-      getMarkerHit(map, clickPoint, currentPosition, tokensRef.current) ===
-        'token' ||
+      markerHit === 'token' ||
       getTopmostMapInteractionLayer(map, event.point) !== 'poi-marker'
     ) {
       return
     }
 
-    const feature = map
-      .queryRenderedFeatures(event.point, { layers: ['poi-marker'] })
-      .find((item) => item.geometry.type === 'Point')
+    const features = map.queryRenderedFeatures(event.point, {
+      layers: ['poi-marker']
+    })
+    const feature = features.find((item) => item.geometry.type === 'Point')
 
     if (!feature || feature.geometry.type !== 'Point') {
       return
