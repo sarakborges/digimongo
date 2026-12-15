@@ -14,16 +14,24 @@ type OverlayPhase = 'entering' | 'active' | 'exiting' | null
 type GameRequestOverlayProps = {
   enabled: boolean
   forceVisible?: boolean
+  suppressed?: boolean
 }
 
 export function GameRequestOverlay({
   enabled,
-  forceVisible = false
+  forceVisible = false,
+  suppressed = false
 }: GameRequestOverlayProps) {
   const requestsRef = useRef(new Set<string>())
   const [phase, setPhase] = useState<OverlayPhase>(null)
 
   useEffect(() => {
+    if (suppressed) {
+      requestsRef.current.clear()
+      setPhase(null)
+      return
+    }
+
     const handleStart = (event: Event) => {
       const { requestId } = (event as RequestEvent).detail
       if (!requestId || requestsRef.current.has(requestId)) return
@@ -53,7 +61,7 @@ export function GameRequestOverlay({
         handleFinish
       )
     }
-  }, [])
+  }, [suppressed])
 
   function handleAnimationEnd() {
     if (phase === 'exiting' && requestsRef.current.size === 0) {
@@ -65,7 +73,7 @@ export function GameRequestOverlay({
 
   const visiblePhase = forceVisible ? 'active' : phase
 
-  if (!enabled || visiblePhase === null) return null
+  if (!enabled || suppressed || visiblePhase === null) return null
 
   return (
     <div

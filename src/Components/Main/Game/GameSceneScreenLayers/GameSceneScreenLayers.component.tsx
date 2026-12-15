@@ -38,6 +38,7 @@ export function GameSceneScreenLayers({
         isSavingCapture={isSavingCapture}
         screenTransitionKey={screenTransitionKey}
         levelUpLevel={activeGameScreen === 'map' ? levelUpLevel : null}
+        suppressRequestOverlay={activeGameScreen === 'encyclopedia'}
         onCaptureFlashEnd={handleCaptureFlashEnd}
         onTransitionEnd={completeTransition}
         onCloseLevelUp={dismissLevelUp}

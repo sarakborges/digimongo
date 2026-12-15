@@ -10,6 +10,7 @@ type GameTransitionLayerProps = {
   isSavingCapture: boolean
   screenTransitionKey: number
   levelUpLevel: number | null
+  suppressRequestOverlay: boolean
   onCaptureFlashEnd: () => void
   onTransitionEnd: (transitionKey: number) => void
   onCloseLevelUp: () => void
@@ -21,6 +22,7 @@ export function GameTransitionLayer({
   isSavingCapture,
   screenTransitionKey,
   levelUpLevel,
+  suppressRequestOverlay,
   onCaptureFlashEnd,
   onTransitionEnd,
   onCloseLevelUp
@@ -41,6 +43,7 @@ export function GameTransitionLayer({
       <GameRequestOverlay
         enabled={loadingFinished}
         forceVisible={isSavingCapture}
+        suppressed={suppressRequestOverlay}
       />
       {levelUpLevel !== null && (
         <LevelUpModal level={levelUpLevel} onClose={onCloseLevelUp} />

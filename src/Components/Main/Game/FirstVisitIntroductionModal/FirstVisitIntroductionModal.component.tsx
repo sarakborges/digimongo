@@ -11,12 +11,11 @@ type FirstVisitIntroductionModalProps = {
   title: string
   description: string
   onContinue: () => void
-  onBack?: () => void
 }
 
 export const FirstVisitIntroductionModal: FC<
   FirstVisitIntroductionModalProps
-> = ({ title, description, onContinue, onBack }) => (
+> = ({ title, description, onContinue }) => (
   <Modal
     label={title}
     descriptionId="first-visit-introduction-description"
@@ -25,16 +24,9 @@ export const FirstVisitIntroductionModal: FC<
     <div className="first-visit-introduction-modal-content">
       <h2>{title}</h2>
       <p id="first-visit-introduction-description">{description}</p>
-      <div className="first-visit-introduction-modal-actions">
-        {onBack && (
-          <Button type="button" variant="secondary" onClick={onBack}>
-            {getTexts('UI_BACK_TO_MENU')}
-          </Button>
-        )}
-        <Button autoFocus type="button" onClick={onContinue}>
-          {getTexts('GAME_INTRODUCTION_CONTINUE')}
-        </Button>
-      </div>
+      <Button autoFocus type="button" onClick={onContinue}>
+        {getTexts('GAME_INTRODUCTION_CONTINUE')}
+      </Button>
     </div>
   </Modal>
 )
