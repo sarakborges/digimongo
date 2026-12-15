@@ -15,6 +15,7 @@ import {
   type StoredCapturedDigimon,
   isCapturedDigimon
 } from '../Collection/isCapturedDigimon.helper'
+import { normalizePlayerFriendsState } from '../Friends/normalizePlayerFriendsState.helper'
 import { createEmptyPlayerProfileStatistics } from '../Profile/createEmptyPlayerProfileStatistics.helper'
 import {
   type StoredPlayerProfile,
@@ -29,9 +30,6 @@ import { isPlayerDigitama } from './isPlayerDigitama.helper'
 import { mergePlayerInventoryRewards } from './mergePlayerInventoryRewards.helper'
 import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
 import { readPlayerInventoryItems } from './readPlayerInventoryItems.helper'
-import {
-  normalizePlayerFriendsState
-} from '../Friends/normalizePlayerFriendsState.helper'
 import { requestPlayerCloud } from './requestPlayerCloud.helper'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
