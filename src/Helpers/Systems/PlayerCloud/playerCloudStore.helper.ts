@@ -1,5 +1,6 @@
 import type {
   PlayerDigitama,
+  PlayerFriendsState,
   PlayerInventoryItem,
   PlayerProfile,
   SpawnPlayerState
@@ -48,6 +49,7 @@ export type PlayerCloudState = {
   inventory: PlayerInventoryItem[]
   inventoryStatus: PlayerInventoryStatus
   spawnState: SpawnPlayerState
+  friends: PlayerFriendsState | null
 }
 
 type EditablePlayerProfile = Partial<
@@ -60,7 +62,8 @@ const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
   digitamas: [],
   inventory: [],
   inventoryStatus: 'loading',
-  spawnState: { encounters: {}, dismissed: {} }
+  spawnState: { encounters: {}, dismissed: {} },
+  friends: null
 }
 
 let playerCloudState = EMPTY_PLAYER_CLOUD_STATE
@@ -92,6 +95,23 @@ const playerCloudPersistence = createPlayerCloudPersistence({
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+
+function normalizePlayerFriendsState(
+  value: unknown
+): PlayerFriendsState | null {
+  if (
+    !isRecord(value) ||
+    typeof value.friendCode !== 'string' ||
+    !Array.isArray(value.friends) ||
+    !Array.isArray(value.sentRequests) ||
+    !Array.isArray(value.receivedRequests)
+  ) {
+    return null
+  }
+
+  return value as unknown as PlayerFriendsState
 }
 
 function normalizeDailyStreak(value: unknown) {
@@ -140,7 +160,8 @@ function normalizePlayerCloudState(value: unknown): PlayerCloudState {
       : [],
     inventory: [],
     inventoryStatus: 'loading',
-    spawnState: normalizeSpawnPlayerState(storedState.spawnState)
+    spawnState: normalizeSpawnPlayerState(storedState.spawnState),
+    friends: normalizePlayerFriendsState(response.friends ?? storedState.friends)
   }
 }
 
@@ -331,12 +352,15 @@ export async function performPlayerCloudAction(
   }
 
   const currentInventory = playerCloudState.inventory
+  const currentFriends = playerCloudState.friends
   const updatedInventory = mergePlayerInventoryRewards(
     currentInventory,
     result.rewards
   )
+  const updatedState = normalizePlayerCloudState(result.state)
   playerCloudState = {
-    ...normalizePlayerCloudState(result.state),
+    ...updatedState,
+    friends: updatedState.friends ?? currentFriends,
     inventory: updatedInventory,
     inventoryStatus:
       updatedInventory === currentInventory
@@ -346,6 +370,55 @@ export async function performPlayerCloudAction(
   notifyPlayerCloudListeners()
 
   return result
+}
+
+
+export async function performPlayerFriendsAction(
+  path: string,
+  body: Record<string, string | number | boolean>
+): Promise<PlayerFriendsState> {
+  const result = await requestPlayerCloudAction(path, body)
+  const friends = normalizePlayerFriendsState(result)
+
+  if (!friends) {
+    throw new Error('O servidor retornou dados de amigos inválidos.')
+  }
+
+  playerCloudState = { ...playerCloudState, friends }
+  notifyPlayerCloudListeners()
+
+  return friends
+}
+
+export async function refreshPlayerFriendsState(): Promise<void> {
+  if (!isPlayerCloudReady) return
+
+  const sessionVersion = playerCloudSessionVersion
+  const baseUrl = getPlayerCloudApiBaseUrl()
+  const token = getPlayerCloudAccessToken()
+
+  if (!baseUrl || !token) {
+    throw new Error('Authenticated player session is unavailable.')
+  }
+
+  const response = await requestPlayerCloud({
+    baseUrl,
+    token,
+    path: '/api/players/friends'
+  })
+
+  if (sessionVersion !== playerCloudSessionVersion || !isPlayerCloudReady) {
+    return
+  }
+
+  const friends = normalizePlayerFriendsState(response)
+
+  if (!friends) {
+    throw new Error('O servidor retornou dados de amigos inválidos.')
+  }
+
+  playerCloudState = { ...playerCloudState, friends }
+  notifyPlayerCloudListeners()
 }
 
 export async function performPlayerCaptureAction(

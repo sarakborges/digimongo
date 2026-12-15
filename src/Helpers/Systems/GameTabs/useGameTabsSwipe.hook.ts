@@ -4,6 +4,13 @@ type PointerStart = {
   pointerId: number
   x: number
   y: number
+  target: Element
+}
+
+type SuppressedClick = {
+  target: Element
+  surface: HTMLElement
+  expiresAt: number
 }
 
 type UseGameTabsSwipeProps<T extends string> = {
@@ -20,6 +27,7 @@ export function useGameTabsSwipe<T extends string>({
   elementRef
 }: UseGameTabsSwipeProps<T>) {
   const pointerStart = useRef<PointerStart | null>(null)
+  const suppressedClick = useRef<SuppressedClick | null>(null)
   const activeTabRef = useRef(activeTab)
   const tabValuesRef = useRef(tabValues)
   const onChangeRef = useRef(onChange)
@@ -36,27 +44,27 @@ export function useGameTabsSwipe<T extends string>({
     if (!surface || tabValuesRef.current.length < 2) return
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (
-        !event.isPrimary ||
-        (event.pointerType !== 'touch' && event.pointerType !== 'pen')
-      ) {
+      if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) {
         return
       }
 
       const target = event.target
       if (!(target instanceof Element)) return
 
-      const control = target.closest(
-        'input, textarea, select, a, [contenteditable="true"], [role="dialog"]'
-      )
-      if (control || target.closest('[data-game-tabs-swipe]') !== surface) {
+      if (
+        target.closest(
+          'input, textarea, select, a, [contenteditable="true"], [role="dialog"]'
+        ) ||
+        target.closest('[data-game-tabs-swipe]') !== surface
+      ) {
         return
       }
 
       pointerStart.current = {
         pointerId: event.pointerId,
         x: event.clientX,
-        y: event.clientY
+        y: event.clientY,
+        target
       }
     }
 
@@ -69,11 +77,9 @@ export function useGameTabsSwipe<T extends string>({
       const deltaX = event.clientX - start.x
       const deltaY = event.clientY - start.y
 
-      if (Math.abs(deltaX) < 56 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) {
+      if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) {
         return
       }
-
-      event.preventDefault()
 
       const values = tabValuesRef.current
       const activeIndex = values.indexOf(activeTabRef.current)
@@ -83,9 +89,15 @@ export function useGameTabsSwipe<T extends string>({
       )
       const nextTab = values[nextIndex]
 
-      if (nextTab !== undefined && nextIndex !== activeIndex) {
-        onChangeRef.current(nextTab)
+      if (nextTab === undefined || nextIndex === activeIndex) return
+
+      event.preventDefault()
+      suppressedClick.current = {
+        target: start.target,
+        surface,
+        expiresAt: Date.now() + 500
       }
+      onChangeRef.current(nextTab)
     }
 
     const handlePointerCancel = (event: PointerEvent) => {
@@ -94,15 +106,40 @@ export function useGameTabsSwipe<T extends string>({
       }
     }
 
-    surface.addEventListener('pointerdown', handlePointerDown)
-    window.addEventListener('pointerup', handlePointerUp)
-    window.addEventListener('pointercancel', handlePointerCancel)
+    const handleClick = (event: MouseEvent) => {
+      const pendingClick = suppressedClick.current
+
+      if (!pendingClick) return
+
+      if (Date.now() > pendingClick.expiresAt) {
+        suppressedClick.current = null
+        return
+      }
+
+      const target = event.target
+      if (
+        target instanceof Element &&
+        target.closest('[data-game-tabs-swipe]') === pendingClick.surface &&
+        event.composedPath().includes(pendingClick.target)
+      ) {
+        event.preventDefault()
+        event.stopPropagation()
+        suppressedClick.current = null
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown, true)
+    document.addEventListener('pointerup', handlePointerUp, true)
+    document.addEventListener('pointercancel', handlePointerCancel, true)
+    document.addEventListener('click', handleClick, true)
 
     return () => {
-      surface.removeEventListener('pointerdown', handlePointerDown)
-      window.removeEventListener('pointerup', handlePointerUp)
-      window.removeEventListener('pointercancel', handlePointerCancel)
+      document.removeEventListener('pointerdown', handlePointerDown, true)
+      document.removeEventListener('pointerup', handlePointerUp, true)
+      document.removeEventListener('pointercancel', handlePointerCancel, true)
+      document.removeEventListener('click', handleClick, true)
       pointerStart.current = null
+      suppressedClick.current = null
     }
   }, [elementRef])
 }
