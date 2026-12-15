@@ -2,25 +2,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 14px;
-  min-height: 0;
-}
-
-.player-friend-requests .game-tabs {
-  flex: 0 0 auto;
-  gap: 24px;
-}
-
-.player-friend-requests .game-tab-title {
-  font-size: 12px;
-  letter-spacing: 0.12em;
-}
-
-.player-friend-requests-list {
-  display: grid;
-  align-content: start;
-  gap: 9px;
-  flex: 1;
+  gap: 22px;
   min-height: 0;
   overflow-y: auto;
   padding-bottom: 12px;
