@@ -1,12 +1,7 @@
 import type { MutableRefObject } from 'react'
 
-import type {
-  Coordinates,
-  DigimonEncounter,
-  PointOfInterest
-} from '../../Types'
+import type { Coordinates, DigimonEncounter, PointOfInterest } from '../../Types'
 import { getDistanceInMeters } from '../Geo'
-import { getMarkerHit } from './getMarkerHit.helper'
 import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import { normalizePointTags } from './normalizePointTags.helper'
@@ -26,23 +21,17 @@ type RegisterMapPointOfInterestClickOptions = {
 export function registerMapPointOfInterestClick({
   map,
   positionRef,
-  tokensRef,
   isClickSuppressed,
   canInteract,
   onSelect
 }: RegisterMapPointOfInterestClickOptions) {
   map.on('click', (event) => {
     const currentPosition = positionRef.current
-    const clickPoint: [number, number] = [event.point.x, event.point.y]
-    const markerHit = currentPosition
-      ? getMarkerHit(map, clickPoint, currentPosition, tokensRef.current)
-      : null
 
     if (
       isClickSuppressed() ||
       !canInteract() ||
       !currentPosition ||
-      markerHit === 'token' ||
       getTopmostMapInteractionLayer(map, event.point) !== 'poi-marker'
     ) {
       return
@@ -95,7 +84,8 @@ export function registerMapPointOfInterestClick({
       properties.imageLicenseUrl
         ? { imageLicenseUrl: properties.imageLicenseUrl }
         : {}),
-      ...(typeof properties.imagePageUrl === 'string' && properties.imagePageUrl
+      ...(typeof properties.imagePageUrl === 'string' &&
+      properties.imagePageUrl
         ? { imagePageUrl: properties.imagePageUrl }
         : {}),
       latitude,
