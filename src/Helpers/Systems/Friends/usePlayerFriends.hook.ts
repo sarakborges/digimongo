@@ -7,8 +7,6 @@ import {
   subscribePlayerCloudState
 } from '../PlayerCloud/playerCloudStore.helper'
 
-import { FRIENDS_UPDATED_EVENT } from '../../../Constants/Friends.constants'
-
 export function usePlayerFriends() {
   const [friends, setFriends] = useState(
     () => getPlayerCloudState()?.friends ?? null
@@ -23,23 +21,6 @@ export function usePlayerFriends() {
       }),
     []
   )
-
-  useEffect(() => {
-    const handleFriendsUpdated = () => {
-      void refreshPlayerFriendsState().catch((error) => {
-        console.error(
-          'Could not refresh friends after a realtime update.',
-          error
-        )
-      })
-    }
-
-    window.addEventListener(FRIENDS_UPDATED_EVENT, handleFriendsUpdated)
-
-    return () => {
-      window.removeEventListener(FRIENDS_UPDATED_EVENT, handleFriendsUpdated)
-    }
-  }, [])
 
   const runAction = useCallback(
     async (
