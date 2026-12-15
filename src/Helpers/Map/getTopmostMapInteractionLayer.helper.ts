@@ -9,7 +9,7 @@ const INTERACTIVE_MAP_LAYERS = [
 
 export function getTopmostMapInteractionLayer(
   map: MapLibreMap,
-  point: { x: number; y: number }
+  point: ReturnType<MapLibreMap['project']>
 ): string | null {
   const features = map.queryRenderedFeatures(point, {
     layers: INTERACTIVE_MAP_LAYERS
