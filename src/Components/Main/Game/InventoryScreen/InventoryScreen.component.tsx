@@ -51,10 +51,6 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
         ariaLabel={getTexts('GAME_INVENTORY_BACK_LABEL')}
         onClick={onBack}
       />
-      <header className="inventory-screen-heading">
-        <h1>{getTexts('GAME_INVENTORY_TITLE')}</h1>
-      </header>
-
       {inventory.status === 'loading' && (
         <p className="inventory-screen-status" role="status">
           {getTexts('GAME_INVENTORY_LOADING')}
