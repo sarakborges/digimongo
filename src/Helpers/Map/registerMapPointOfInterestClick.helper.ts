@@ -23,10 +23,12 @@ export function registerMapPointOfInterestClick({
   onSelect
 }: RegisterMapPointOfInterestClickOptions) {
   map.on('click', 'poi-marker', (event) => {
+    const topmostLayer = getTopmostMapInteractionLayer(map, event.point)
+
     if (
       isClickSuppressed() ||
       !canInteract() ||
-      getTopmostMapInteractionLayer(map, event.point) !== 'poi-marker'
+      topmostLayer !== 'poi-marker'
     ) {
       return
     }
