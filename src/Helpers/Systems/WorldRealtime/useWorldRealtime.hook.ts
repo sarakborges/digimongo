@@ -154,7 +154,10 @@ export function useWorldRealtime({
 
         if (message.type?.startsWith('friends.request.')) {
           void performPlayerFriendsRequest('', undefined).catch((error) => {
-            console.error('Could not refresh friends after a realtime update.', error)
+            console.error(
+              'Could not refresh friends after a realtime update.',
+              error
+            )
           })
         }
 
