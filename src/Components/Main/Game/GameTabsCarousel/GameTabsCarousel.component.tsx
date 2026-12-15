@@ -1,32 +1,7 @@
 import * as React from 'react'
+import { useEffect, useRef } from 'react'
 
 import type { GameTabOption } from '../GameTabs'
-
-const INTERACTIVE_TARGET_SELECTOR = [
-  'button',
-  'a',
-  'input',
-  'textarea',
-  'select',
-  '[role="button"]',
-  '[role="dialog"]',
-  '.modal'
-].join(', ')
-
-type SwipeDirection = -1 | 1
-
-type CarouselState = {
-  offsetX: number
-  direction: SwipeDirection | null
-  status: 'dragging' | 'settling'
-}
-
-type DragStart = {
-  x: number
-  y: number
-  width: number
-  pointerId: number
-}
 
 type GameTabsCarouselProps<T extends string> = {
   activeTab: T
@@ -47,177 +22,62 @@ export function GameTabsCarousel<T extends string>({
   pageClassName = '',
   className = ''
 }: GameTabsCarouselProps<T>) {
+  const carouselRef = useRef<HTMLDivElement | null>(null)
   const activeIndex = tabs.findIndex((tab) => tab.value === activeTab)
-  const previousTab = tabs[activeIndex - 1]?.value
-  const nextTab = tabs[activeIndex + 1]?.value
-  const dragStartRef = React.useRef<DragStart | null>(null)
-  const [carouselState, setCarouselState] =
-    React.useState<CarouselState | null>(null)
 
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (carouselState !== null) return
-    if (event.pointerType === 'mouse' && event.button !== 0) return
+  useEffect(() => {
+    const carousel = carouselRef.current
+    if (!carousel || activeIndex < 0) return
 
-    if (
-      event.target instanceof Element &&
-      event.target.closest('.game-tabs-carousel') !== event.currentTarget
-    ) {
-      return
-    }
-
-    if (
-      event.target instanceof Element &&
-      event.target.closest(INTERACTIVE_TARGET_SELECTOR)
-    ) {
-      return
-    }
-
-    dragStartRef.current = {
-      x: event.clientX,
-      y: event.clientY,
-      width: event.currentTarget.getBoundingClientRect().width,
-      pointerId: event.pointerId
-    }
-    event.currentTarget.setPointerCapture(event.pointerId)
-  }
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    const start = dragStartRef.current
-    if (!start || start.pointerId !== event.pointerId) return
-
-    const deltaX = event.clientX - start.x
-    const deltaY = event.clientY - start.y
-    if (Math.abs(deltaX) < 10 || Math.abs(deltaX) < Math.abs(deltaY) * 1.15) {
-      return
-    }
-
-    const canNavigate =
-      deltaX < 0 ? nextTab !== undefined : previousTab !== undefined
-    setCarouselState({
-      offsetX: canNavigate ? deltaX : deltaX * 0.15,
-      direction: null,
-      status: 'dragging'
+    carousel.scrollTo({
+      left: activeIndex * carousel.clientWidth,
+      behavior: 'smooth'
     })
-  }
+  }, [activeIndex])
 
-  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
-    const start = dragStartRef.current
-    dragStartRef.current = null
-    if (!start || start.pointerId !== event.pointerId) return
+  const handleScroll = (event: React.UIEvent<HTMLDivElement>) => {
+    const carousel = event.currentTarget
+    if (carousel.clientWidth === 0) return
 
-    const deltaX = event.clientX - start.x
-    const deltaY = event.clientY - start.y
-    const isHorizontalSwipe =
-      Math.abs(deltaX) >= 70 && Math.abs(deltaX) >= Math.abs(deltaY) * 1.25
-    const direction: SwipeDirection = deltaX < 0 ? 1 : -1
-    const canNavigate =
-      direction === 1 ? nextTab !== undefined : previousTab !== undefined
+    const nextIndex = Math.round(carousel.scrollLeft / carousel.clientWidth)
+    const nextTab = tabs[nextIndex]?.value
 
-    if (isHorizontalSwipe && canNavigate) {
-      setCarouselState({
-        offsetX: direction === 1 ? -start.width : start.width,
-        direction,
-        status: 'settling'
-      })
-      return
-    }
-
-    if (carouselState?.status === 'dragging') {
-      setCarouselState({
-        ...carouselState,
-        offsetX: 0,
-        direction: null,
-        status: 'settling'
-      })
+    if (nextTab !== undefined && nextTab !== activeTab) {
+      onChange(nextTab)
     }
   }
-
-  const handlePointerCancel = () => {
-    dragStartRef.current = null
-    setCarouselState((current) =>
-      current?.status === 'dragging'
-        ? { ...current, offsetX: 0, direction: null, status: 'settling' }
-        : current
-    )
-  }
-
-  const handleTransitionEnd = (
-    event: React.TransitionEvent<HTMLDivElement>
-  ) => {
-    if (
-      event.target !== event.currentTarget ||
-      event.propertyName !== 'transform' ||
-      carouselState?.status !== 'settling'
-    ) {
-      return
-    }
-
-    const nextIndex = activeIndex + (carouselState.direction ?? 0)
-    const nextValue = tabs[nextIndex]?.value
-    if (nextValue !== undefined) onChange(nextValue)
-    setCarouselState(null)
-  }
-
-  const pageStyle: React.CSSProperties = {
-    transform: 'translate3d(' + (carouselState?.offsetX ?? 0) + 'px, 0, 0)'
-  }
-  const interactionClass =
-    carouselState?.status === 'dragging'
-      ? 'game-tabs-carousel-page-dragging'
-      : carouselState?.status === 'settling'
-        ? 'game-tabs-carousel-page-settling'
-        : ''
-
-  const getPageClassName = (position: string) =>
-    [
-      'game-tabs-carousel-page',
-      'game-tabs-carousel-page-' + position,
-      pageClassName,
-      interactionClass
-    ]
-      .filter(Boolean)
-      .join(' ')
-
-  const carouselClassName = ['game-tabs-carousel', className]
-    .filter(Boolean)
-    .join(' ')
 
   return (
     <div
-      className={carouselClassName}
+      ref={carouselRef}
+      className={['game-tabs-carousel', className].filter(Boolean).join(' ')}
       aria-label={ariaLabel}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerCancel}
+      onScroll={handleScroll}
     >
-      {previousTab !== undefined && (
-        <div
-          className={getPageClassName('previous')}
-          style={pageStyle}
-          aria-hidden="true"
-        >
-          {content[previousTab]}
-        </div>
-      )}
-      <div
-        className={getPageClassName('current')}
-        style={pageStyle}
-        onTransitionEnd={handleTransitionEnd}
-        role="tabpanel"
-        aria-label={tabs[activeIndex]?.label ?? ariaLabel}
-      >
-        {content[activeTab]}
-      </div>
-      {nextTab !== undefined && (
-        <div
-          className={getPageClassName('next')}
-          style={pageStyle}
-          aria-hidden="true"
-        >
-          {content[nextTab]}
-        </div>
-      )}
+      {tabs.map((tab) => {
+        const isActive = tab.value === activeTab
+
+        return (
+          <section
+            key={tab.value}
+            className="game-tabs-carousel-page"
+            role="tabpanel"
+            aria-label={tab.label}
+            aria-hidden={!isActive}
+          >
+            <div
+              className={[
+                'game-tabs-carousel-panel',
+                pageClassName
+              ]
+                .filter(Boolean)
+                .join(' ')}
+            >
+              {content[tab.value]}
+            </div>
+          </section>
+        )
+      })}
     </div>
   )
 }
