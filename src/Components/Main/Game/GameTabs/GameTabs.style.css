@@ -1,3 +1,8 @@
+[data-game-tabs-swipe] {
+  touch-action: pan-y;
+  overscroll-behavior-x: contain;
+}
+
 .game-tabs {
   display: flex;
   align-items: stretch;

@@ -36,6 +36,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       ]
         .filter(Boolean)
         .join(' ')}
+      data-game-tabs-swipe
       aria-label={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
       aria-hidden={hidden}
     >

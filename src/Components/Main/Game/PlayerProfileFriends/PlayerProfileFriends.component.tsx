@@ -7,7 +7,7 @@ import { PlayerFriendRequests } from '../PlayerFriendRequests'
 import { PlayerFriendsList } from '../PlayerFriendsList'
 
 import { getTexts } from '../../../../Helpers/Language'
-import { usePlayerFriends } from '../../../../Helpers/Systems/Friends'
+import { usePlayerFriendActions } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerProfileFriends.style.css'
 
@@ -19,59 +19,18 @@ type PlayerProfileFriendsProps = {
 
 export function PlayerProfileFriends({ onToast }: PlayerProfileFriendsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
-  const friends = usePlayerFriends()
+  const { friends, addFriend, acceptRequest, rejectRequest, cancelRequest } =
+    usePlayerFriendActions({ onToast })
   const tabs: GameTabOption<PlayerFriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
     { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },
     { value: 'add', label: getTexts('GAME_FRIENDS_TAB_ADD') }
   ]
 
-  async function addFriend(friendCode: string): Promise<boolean> {
-    try {
-      if (await friends.sendFriendRequest(friendCode)) {
-        onToast(getTexts('GAME_FRIENDS_REQUEST_SENT_TOAST'))
-        return true
-      }
-    } catch {
-      // The shared request handler displays the failure toast.
-    }
-
-    return false
-  }
-
-  async function acceptRequest(requestId: string) {
-    try {
-      if (await friends.acceptFriendRequest(requestId)) {
-        onToast(getTexts('GAME_FRIENDS_REQUEST_ACCEPTED_TOAST'))
-      }
-    } catch {
-      // The shared request handler displays the failure toast.
-    }
-  }
-
-  async function rejectRequest(requestId: string) {
-    try {
-      if (await friends.rejectFriendRequest(requestId)) {
-        onToast(getTexts('GAME_FRIENDS_REQUEST_REJECTED_TOAST'))
-      }
-    } catch {
-      // The shared request handler displays the failure toast.
-    }
-  }
-
-  async function cancelRequest(requestId: string) {
-    try {
-      if (await friends.cancelFriendRequest(requestId)) {
-        onToast(getTexts('GAME_FRIENDS_REQUEST_REMOVED_TOAST'))
-      }
-    } catch {
-      // The shared request handler displays the failure toast.
-    }
-  }
-
   return (
     <div
       className="player-profile-friends game-screen-tab-panel"
+      data-game-tabs-swipe
       role="tabpanel"
     >
       <GameTabs

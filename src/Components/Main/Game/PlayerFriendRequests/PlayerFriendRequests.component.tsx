@@ -34,7 +34,7 @@ export function PlayerFriendRequests({
   const requests = activeTab === 'received' ? received : sent
 
   return (
-    <div className="player-friend-requests">
+    <div className="player-friend-requests" data-game-tabs-swipe>
       <GameTabs
         activeTab={activeTab}
         tabs={tabs}
