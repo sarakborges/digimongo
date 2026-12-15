@@ -27,25 +27,26 @@ export function DigitalEncyclopediaScreen({
     searchTerm,
     selectedSpecies,
     speciesList,
+    allSpeciesList,
     handleBack,
     handleSearchChange,
     handleSelectSpecies
   } = useDigitalEncyclopedia(speciesById, onBack)
 
   const selectedIndex = selectedSpecies
-    ? speciesList.findIndex((species) => species.id === selectedSpecies.id)
+    ? allSpeciesList.findIndex((species) => species.id === selectedSpecies.id)
     : -1
   const previousSpecies =
-    selectedIndex > 0 ? speciesList[selectedIndex - 1] : undefined
+    selectedIndex > 0 ? allSpeciesList[selectedIndex - 1] : undefined
   const nextSpecies =
-    selectedIndex >= 0 && selectedIndex < speciesList.length - 1
-      ? speciesList[selectedIndex + 1]
+    selectedIndex >= 0 && selectedIndex < allSpeciesList.length - 1
+      ? allSpeciesList[selectedIndex + 1]
       : undefined
   const carousel = useDigimonDetailsCarousel({
     canNavigatePrevious: previousSpecies !== undefined,
     canNavigateNext: nextSpecies !== undefined,
     onNavigate: (direction) => {
-      const nextSpecies = speciesList[selectedIndex + direction]
+      const nextSpecies = allSpeciesList[selectedIndex + direction]
       if (nextSpecies) handleSelectSpecies(nextSpecies.id)
     }
   })
