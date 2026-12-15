@@ -1,5 +1,4 @@
 import type { PlayerFriendsTab } from '../../../../Types'
-
 import { PlayerFriendAdd } from '../PlayerFriendAdd'
 import { PlayerFriendRequests } from '../PlayerFriendRequests'
 import { PlayerFriendsList } from '../PlayerFriendsList'

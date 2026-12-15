@@ -29,9 +29,7 @@ jobs:
         run: npm install
 
       - name: Check formatting
-        run: |
-          npx prettier --write src/Components/Main/Game/PlayerProfileFriends/PlayerProfileFriends.component.tsx
-          git diff -- src/Components/Main/Game/PlayerProfileFriends/PlayerProfileFriends.component.tsx
+        run: npm run format:check
 
   build:
     name: Production build
@@ -43,6 +41,8 @@ jobs:
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
       - name: Install dependencies
         run: npm install
