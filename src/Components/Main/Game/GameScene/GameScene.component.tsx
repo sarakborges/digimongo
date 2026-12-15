@@ -31,6 +31,12 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
     loadingFinished,
     handleLoadingFinished
   } = controller
+  const isLoading =
+    !playerSessionReady ||
+    !locationReady ||
+    !mapReady ||
+    !pointsOfInterestReady ||
+    !loadingFinished
 
   return (
     <main className="game">
@@ -48,11 +54,7 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
             <h1>{getTexts('GAME_PLAYER_SESSION_ERROR_TITLE')}</h1>
             <p>{getTexts('GAME_PLAYER_SESSION_ERROR_DESCRIPTION')}</p>
           </div>
-        ) : !playerSessionReady ||
-          !locationReady ||
-          !mapReady ||
-          !pointsOfInterestReady ||
-          !loadingFinished ? (
+        ) : isLoading ? (
           <LoadingScreen
             error={locationError}
             locationReady={locationReady}

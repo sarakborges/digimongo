@@ -30,8 +30,8 @@ import {
 } from './isPlayerCloudActionResponse.helper'
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
 import { parseWorldSnapshot } from '../WorldRealtime/parseWorldSnapshot.helper'
-import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
 import { mergePlayerInventoryRewards } from './mergePlayerInventoryRewards.helper'
+import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
 import { readPlayerInventoryItems } from './readPlayerInventoryItems.helper'
 import { requestPlayerCloud } from './requestPlayerCloud.helper'
 
