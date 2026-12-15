@@ -1,11 +1,13 @@
 import type { PlayerFriendRequest } from '../../../../Types'
+import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { PlayerFriendRequestItem } from '../PlayerFriendRequestItem'
 
 import './PlayerFriendRequestList.style.css'
 
 type PlayerFriendRequestListProps = {
   title: string
-  emptyMessage: string
+  emptyTitle: string
+  emptyDescription: string
   requests: PlayerFriendRequest[]
   mode: 'sent' | 'received'
   disabled: boolean
@@ -16,7 +18,8 @@ type PlayerFriendRequestListProps = {
 
 export function PlayerFriendRequestList({
   title,
-  emptyMessage,
+  emptyTitle,
+  emptyDescription,
   requests,
   mode,
   disabled,
@@ -26,23 +29,28 @@ export function PlayerFriendRequestList({
 }: PlayerFriendRequestListProps) {
   return (
     <section className="player-friend-request-list" aria-label={title}>
-      <h2>{title}</h2>
       {requests.length === 0 ? (
-        <p className="player-friend-request-list-empty">{emptyMessage}</p>
+        <DigimonCollectionEmptyState
+          title={emptyTitle}
+          description={emptyDescription}
+        />
       ) : (
-        <div className="player-friend-request-list-items">
-          {requests.map((request) => (
-            <PlayerFriendRequestItem
-              key={request.id}
-              request={request}
-              mode={mode}
-              disabled={disabled}
-              onAccept={onAccept}
-              onReject={onReject}
-              onCancel={onCancel}
-            />
-          ))}
-        </div>
+        <>
+          <h2>{title}</h2>
+          <div className="player-friend-request-list-items">
+            {requests.map((request) => (
+              <PlayerFriendRequestItem
+                key={request.id}
+                request={request}
+                mode={mode}
+                disabled={disabled}
+                onAccept={onAccept}
+                onReject={onReject}
+                onCancel={onCancel}
+              />
+            ))}
+          </div>
+        </>
       )}
     </section>
   )

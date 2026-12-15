@@ -318,10 +318,19 @@ export const GAME_FRIENDS_REQUESTS_RECEIVED = 'RECEIVED'
 export const GAME_FRIENDS_REQUESTS_SENT = 'SENT'
 
 export const GAME_FRIENDS_LIST_EMPTY = 'NO FRIENDS YET'
+export const GAME_FRIENDS_LIST_EMPTY_TITLE = 'NO FRIENDS YET'
+export const GAME_FRIENDS_LIST_EMPTY_DESCRIPTION =
+  'Add a friend using their Friend Code to get started.'
 
 export const GAME_FRIENDS_RECEIVED_EMPTY = 'NO RECEIVED REQUESTS'
+export const GAME_FRIENDS_RECEIVED_EMPTY_TITLE = 'NO RECEIVED REQUESTS'
+export const GAME_FRIENDS_RECEIVED_EMPTY_DESCRIPTION =
+  'New friend requests will appear here.'
 
 export const GAME_FRIENDS_SENT_EMPTY = 'NO SENT REQUESTS'
+export const GAME_FRIENDS_SENT_EMPTY_TITLE = 'NO SENT REQUESTS'
+export const GAME_FRIENDS_SENT_EMPTY_DESCRIPTION =
+  'Friend requests you send will appear here.'
 
 export const GAME_FRIENDS_FRIEND_CODE_LABEL = 'Friend code'
 

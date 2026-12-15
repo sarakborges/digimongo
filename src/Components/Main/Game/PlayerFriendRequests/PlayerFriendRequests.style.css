@@ -1,6 +1,7 @@
 .player-friend-requests {
   display: flex;
   flex: 1;
+  flex: 1;
   flex-direction: column;
   gap: 22px;
   min-height: 0;
