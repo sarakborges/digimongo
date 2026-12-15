@@ -30,6 +30,11 @@ jobs:
 
       - name: Check formatting
         run: npm run format:check
+      - name: Print formatter output
+        if: always()
+        run: |
+          npx prettier --write src/Helpers/Systems/PlayerCloud/usePlayerCloudSession.hook.ts
+          cat src/Helpers/Systems/PlayerCloud/usePlayerCloudSession.hook.ts
 
   build:
     name: Production build
