@@ -38,7 +38,7 @@ export function PlayerFriendAdd({
           placeholder={getTexts('GAME_FRIENDS_FRIEND_CODE_PLACEHOLDER')}
           inputMode="numeric"
           maxLength={12}
-          onChange={(value) => setDraft(value.replace(/\\D/g, '').slice(0, 12))}
+          onChange={(value) => setDraft(value.replace(/\D/g, '').slice(0, 12))}
         />
         <Button
           type="submit"
