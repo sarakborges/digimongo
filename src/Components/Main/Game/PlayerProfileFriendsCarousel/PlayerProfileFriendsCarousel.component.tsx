@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 
 import type { PlayerFriendsTab } from '../../../../Types'
+
 import { PLAYER_FRIENDS_TABS } from '../../../../Constants/Friends.constants'
+
 import { usePlayerFriendsCarousel } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerProfileFriendsCarousel.style.css'
@@ -41,7 +43,11 @@ export function PlayerProfileFriendsCarousel({
       {previousTab && (
         <div
           className={
-            pageClass + ' ' + pageClass + '-previous ' + carousel.interactionClass
+            pageClass +
+            ' ' +
+            pageClass +
+            '-previous ' +
+            carousel.interactionClass
           }
           style={carousel.pageStyle}
           aria-hidden="true"
