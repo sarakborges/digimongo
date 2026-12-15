@@ -3,6 +3,7 @@ import type { MutableRefObject } from 'react'
 import type { Coordinates, DigimonEncounter } from '../../Types'
 import { getDistanceInMeters } from '../Geo'
 import { isInsideCircle } from './isInsideCircle.helper'
+import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
 import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
@@ -25,22 +26,10 @@ export function registerSpawnTokenSelection({
   onSelect
 }: RegisterSpawnTokenSelectionOptions) {
   map.on('click', 'spawn-token-art', (event) => {
-    if (!canInteract() || isClickSuppressed()) {
-      return
-    }
-
     if (
-      map.queryRenderedFeatures(event.point, {
-        layers: ['player-position-marker']
-      }).length > 0
-    ) {
-      return
-    }
-
-    if (
-      map.queryRenderedFeatures(event.point, {
-        layers: ['poi-marker', 'dungeon-marker']
-      }).length > 0
+      !canInteract() ||
+      isClickSuppressed() ||
+      getTopmostMapInteractionLayer(map, event.point) !== 'spawn-token-art'
     ) {
       return
     }
