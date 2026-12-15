@@ -1,5 +1,5 @@
 import type { PlayerProfile } from '../../../Types'
-import { PlayerCloudRequestError } from './requestPlayerCloud.helper'
+import { PlayerCloudRequestError } from './PlayerCloudRequestError.helper'
 
 type EditablePlayerProfile = Partial<
   Pick<PlayerProfile, 'name' | 'seenPages' | 'digimonCollectionSort'>

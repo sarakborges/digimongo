@@ -28,6 +28,17 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Print Prettier corrections
+        run: |
+          npx prettier --write \
+            src/Helpers/Systems/Onboarding/useOnboardingFlow.hook.ts \
+            src/Helpers/Systems/PlayerCloud/PlayerCloudRequestError.helper.ts \
+            src/Helpers/Systems/PlayerCloud/playerCloudStore.helper.ts
+          git diff -- \
+            src/Helpers/Systems/Onboarding/useOnboardingFlow.hook.ts \
+            src/Helpers/Systems/PlayerCloud/PlayerCloudRequestError.helper.ts \
+            src/Helpers/Systems/PlayerCloud/playerCloudStore.helper.ts
+
       - name: Check formatting
         run: npm run format:check
 

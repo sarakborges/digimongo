@@ -5,7 +5,7 @@ import { NameEditModal } from '../NameEditModal'
 import { FaPencil, FaUser } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-import { isPlayerCloudConflictError } from '../../../../Helpers/Systems/PlayerCloud/requestPlayerCloud.helper'
+import { isPlayerCloudConflictError } from '../../../../Helpers/Systems/PlayerCloud'
 
 import './PlayerProfileIdentity.style.css'
 
