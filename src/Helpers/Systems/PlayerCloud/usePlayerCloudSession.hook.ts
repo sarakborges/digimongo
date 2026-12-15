@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 
-import { FRIENDS_UPDATED_EVENT } from '../../../Constants/Friends.constants'
 import {
   initializePlayerCloudSession,
   refreshPlayerFriendsState,
   subscribePlayerCloudState
 } from './playerCloudStore.helper'
+
+import { FRIENDS_UPDATED_EVENT } from '../../../Constants/Friends.constants'
 
 export function usePlayerCloudSession() {
   const [isReady, setIsReady] = useState(false)
