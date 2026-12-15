@@ -29,7 +29,9 @@ import { isPlayerDigitama } from './isPlayerDigitama.helper'
 import { mergePlayerInventoryRewards } from './mergePlayerInventoryRewards.helper'
 import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
 import { readPlayerInventoryItems } from './readPlayerInventoryItems.helper'
-import { normalizePlayerFriendsState } from '../Friends/normalizePlayerFriendsState.helper'
+import {
+  normalizePlayerFriendsState
+} from '../Friends/normalizePlayerFriendsState.helper'
 import { requestPlayerCloud } from './requestPlayerCloud.helper'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
