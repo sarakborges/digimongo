@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 import type { DigimonCollectionSort, PlayerProfile } from '../../../Types'
 import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
+import { isPlayerCloudConflictError } from '../PlayerCloud/requestPlayerCloud.helper'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
 import { readPlayerProfile } from './readPlayerProfile.helper'
 import { persistPlayerProfile } from './persistPlayerProfile.helper'
@@ -45,7 +46,8 @@ export function usePlayerProfile() {
       await persistPlayerProfile(savedProfile)
       setProfile(savedProfile)
       return true
-    } catch {
+    } catch (error) {
+      if (isPlayerCloudConflictError(error)) throw error
       return false
     }
   }

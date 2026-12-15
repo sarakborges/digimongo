@@ -204,6 +204,7 @@ Regras de implementação:
 - O cliente descarta instâncias expiradas da visualização; o backend publica os novos encontros no próximo ciclo.
 - Capturar uma instância altera o estado de disponibilidade daquele jogador; não deve remover globalmente o encontro para todos os jogadores.
 - Se uma instância expirar, não deve reaparecer por causa de uma nova consulta ou do retorno do jogador à área.
+- Instâncias expiradas permanecem persistidas por mais 5 minutos para permitir que uma captura de um encontro já apresentado seja finalizada. Essa tolerância é exclusiva do endpoint transacional de captura: instâncias expiradas continuam fora dos snapshots e da exibição do mapa. Após a tolerância, o backend remove a instância e seus registros de apresentação.
 - Mudanças de temporada ou evento podem alterar a seleção dos próximos ciclos. O tratamento de instâncias que já estão ativas deve ser definido explicitamente por cada tipo de evento.
 
 O perfil local configura ciclos de 30 minutos e uma janela de encontro de 30 minutos. Cada spawn point recebe um novo encontro no próximo ciclo após o anterior expirar; a duração individual continua em 30 minutos. Esses valores são decisões de produto do Digimon GO, não parâmetros oficiais do Pokémon GO.

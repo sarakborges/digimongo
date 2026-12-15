@@ -18,6 +18,8 @@ export function GameSceneScreenLayers({
 }: GameSceneScreenLayersProps) {
   const {
     captureFlashVisible,
+    loadingFinished,
+    isSavingCapture,
     handleCaptureFlashEnd,
     screenTransitionKey,
     completeTransition,
@@ -32,6 +34,8 @@ export function GameSceneScreenLayers({
       <GameCollectionLayer {...getGameCollectionLayerProps(controller)} />
       <GameTransitionLayer
         captureFlashVisible={captureFlashVisible}
+        loadingFinished={loadingFinished}
+        isSavingCapture={isSavingCapture}
         screenTransitionKey={screenTransitionKey}
         levelUpLevel={activeGameScreen === 'map' ? levelUpLevel : null}
         onCaptureFlashEnd={handleCaptureFlashEnd}

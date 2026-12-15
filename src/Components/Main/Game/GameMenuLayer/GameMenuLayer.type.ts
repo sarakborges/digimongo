@@ -30,6 +30,7 @@ export type GameMenuLayerProps = {
   onDismissResearchIntroduction: () => void
   onDismissQuestsIntroduction: () => void
   onRenamePlayerName: (name: string) => boolean | Promise<boolean>
+  onToast: (message: string) => void
   onCloseProfile: () => void
   onBackToMenu: () => void
 }

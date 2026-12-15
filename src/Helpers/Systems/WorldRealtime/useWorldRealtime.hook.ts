@@ -7,6 +7,12 @@ import {
 } from '../PlayerCloud/playerCloudStore.helper'
 import { parseWorldSnapshot } from './parseWorldSnapshot.helper'
 
+import {
+  FRIENDS_UPDATED_EVENT,
+  FRIEND_REQUEST_RECEIVED_EVENT,
+  FRIEND_REQUEST_STATUS_EVENT
+} from '../../../Constants/Friends.constants'
+
 type UseWorldRealtimeProps = {
   enabled: boolean
   position: Coordinates | null
@@ -19,6 +25,7 @@ type RealtimeMessage = {
   dungeons?: unknown
   spawns?: unknown
   code?: string
+  requesterName?: string
 }
 
 const POSITION_SYNC_INTERVAL_MS = 5000
@@ -142,6 +149,46 @@ export function useWorldRealtime({
             )
           }
 
+          return
+        }
+
+        if (message.type?.startsWith('friends.request.')) {
+          window.dispatchEvent(new Event(FRIENDS_UPDATED_EVENT))
+        }
+
+        if (message.type === 'friends.request.created') {
+          window.dispatchEvent(
+            new CustomEvent(FRIEND_REQUEST_RECEIVED_EVENT, {
+              detail: { requesterName: message.requesterName }
+            })
+          )
+          return
+        }
+
+        if (message.type === 'friends.request.accepted') {
+          window.dispatchEvent(
+            new CustomEvent(FRIEND_REQUEST_STATUS_EVENT, {
+              detail: { status: 'accepted' }
+            })
+          )
+          return
+        }
+
+        if (message.type === 'friends.request.rejected') {
+          window.dispatchEvent(
+            new CustomEvent(FRIEND_REQUEST_STATUS_EVENT, {
+              detail: { status: 'rejected' }
+            })
+          )
+          return
+        }
+
+        if (message.type === 'friends.request.cancelled') {
+          window.dispatchEvent(
+            new CustomEvent(FRIEND_REQUEST_STATUS_EVENT, {
+              detail: { status: 'cancelled' }
+            })
+          )
           return
         }
 

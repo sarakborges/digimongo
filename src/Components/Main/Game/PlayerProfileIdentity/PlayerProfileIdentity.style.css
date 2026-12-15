@@ -62,3 +62,11 @@
   width: 11px;
   height: 11px;
 }
+
+.player-profile-identity-error {
+  margin: 0;
+  color: var(--palette-cyan);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+}
