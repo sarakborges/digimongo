@@ -38,7 +38,10 @@ export function GameTransitionLayer({
         transitionKey={screenTransitionKey}
         onTransitionEnd={onTransitionEnd}
       />
-      <GameRequestOverlay enabled={loadingFinished} forceVisible={isSavingCapture} />
+      <GameRequestOverlay
+        enabled={loadingFinished}
+        forceVisible={isSavingCapture}
+      />
       {levelUpLevel !== null && (
         <LevelUpModal level={levelUpLevel} onClose={onCloseLevelUp} />
       )}

@@ -63,13 +63,10 @@ export async function requestPlayerCloud({
         // Keep the original response text when the server did not return JSON.
       }
 
-      throw new PlayerCloudRequestError(
-        response.status,
-        'Player cloud request failed (HTTP ' +
-          response.status +
-          ')' +
-          (detail ? ': ' + detail : '.')
-      )
+      const message = `Player cloud request failed (HTTP ${response.status})${
+        detail ? `: ${detail}` : '.'
+      }`
+      throw new PlayerCloudRequestError(response.status, message)
     }
 
     const responseBody = await response.text()

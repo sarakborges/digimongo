@@ -7,11 +7,13 @@ import type {
 import { getTexts } from '../../Language'
 import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
 import {
+  type CaptureActionResult,
+  isCaptureActionResult
+} from '../Capture/isCaptureActionResult.helper'
+import {
   type StoredCapturedDigimon,
   isCapturedDigimon
 } from '../Collection/isCapturedDigimon.helper'
-import type { CaptureActionResult } from '../Capture/isCaptureActionResult.helper'
-import { isCaptureActionResult } from '../Capture/isCaptureActionResult.helper'
 import {
   type StoredPlayerProfile,
   isPlayerProfile
