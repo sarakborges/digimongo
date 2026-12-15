@@ -1,5 +1,4 @@
 import * as React from 'react'
-import { useEffect, useRef } from 'react'
 
 import type { GameTabOption } from '../GameTabs'
 
@@ -22,10 +21,10 @@ export function GameTabsCarousel<T extends string>({
   pageClassName = '',
   className = ''
 }: GameTabsCarouselProps<T>) {
-  const carouselRef = useRef<HTMLDivElement | null>(null)
+  const carouselRef = React.useRef<HTMLDivElement | null>(null)
   const activeIndex = tabs.findIndex((tab) => tab.value === activeTab)
 
-  useEffect(() => {
+  React.useEffect(() => {
     const carousel = carouselRef.current
     if (!carousel || activeIndex < 0) return
 
