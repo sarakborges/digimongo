@@ -1,5 +1,12 @@
-import type { Coordinates, PointOfInterest } from '../../Types'
+import type { MutableRefObject } from 'react'
+
+import type {
+  Coordinates,
+  DigimonEncounter,
+  PointOfInterest
+} from '../../Types'
 import { getDistanceInMeters } from '../Geo'
+import { getMarkerHit } from './getMarkerHit.helper'
 import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import { normalizePointTags } from './normalizePointTags.helper'
@@ -9,7 +16,8 @@ import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
 
 type RegisterMapPointOfInterestClickOptions = {
   map: MapLibreMap
-  positionRef: { current: Coordinates | null }
+  positionRef: MutableRefObject<Coordinates | null>
+  tokensRef: MutableRefObject<DigimonEncounter[]>
   isClickSuppressed: () => boolean
   canInteract: () => boolean
   onSelect: (point: PointOfInterest) => void
@@ -18,24 +26,29 @@ type RegisterMapPointOfInterestClickOptions = {
 export function registerMapPointOfInterestClick({
   map,
   positionRef,
+  tokensRef,
   isClickSuppressed,
   canInteract,
   onSelect
 }: RegisterMapPointOfInterestClickOptions) {
-  map.on('click', 'poi-marker', (event) => {
-    const topmostLayer = getTopmostMapInteractionLayer(map, event.point)
+  map.on('click', (event) => {
+    const currentPosition = positionRef.current
+    const clickPoint: [number, number] = [event.point.x, event.point.y]
 
     if (
       isClickSuppressed() ||
       !canInteract() ||
-      topmostLayer !== 'poi-marker'
+      !currentPosition ||
+      getMarkerHit(map, clickPoint, currentPosition, tokensRef.current) ===
+        'token' ||
+      getTopmostMapInteractionLayer(map, event.point) !== 'poi-marker'
     ) {
       return
     }
 
-    const feature = event.features?.find(
-      (item) => item.geometry.type === 'Point'
-    )
+    const feature = map
+      .queryRenderedFeatures(event.point, { layers: ['poi-marker'] })
+      .find((item) => item.geometry.type === 'Point')
 
     if (!feature || feature.geometry.type !== 'Point') {
       return
@@ -48,12 +61,10 @@ export function registerMapPointOfInterestClick({
     const [longitude, latitude] =
       originalCoordinates ?? feature.geometry.coordinates
     const id = properties.id ?? feature.id
-    const currentPosition = positionRef.current
 
     if (
       id === undefined ||
       id === null ||
-      !currentPosition ||
       getDistanceInMeters(currentPosition, { latitude, longitude }) >
         SPAWN_RADIUS_METERS
     ) {
@@ -74,14 +85,16 @@ export function registerMapPointOfInterestClick({
       properties.imageAttribution
         ? { imageAttribution: properties.imageAttribution }
         : {}),
-      ...(typeof properties.imageLicense === 'string' && properties.imageLicense
+      ...(typeof properties.imageLicense === 'string' &&
+      properties.imageLicense
         ? { imageLicense: properties.imageLicense }
         : {}),
       ...(typeof properties.imageLicenseUrl === 'string' &&
       properties.imageLicenseUrl
         ? { imageLicenseUrl: properties.imageLicenseUrl }
         : {}),
-      ...(typeof properties.imagePageUrl === 'string' && properties.imagePageUrl
+      ...(typeof properties.imagePageUrl === 'string' &&
+      properties.imagePageUrl
         ? { imagePageUrl: properties.imagePageUrl }
         : {}),
       latitude,
