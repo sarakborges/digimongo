@@ -69,6 +69,7 @@ export function DigitalEncyclopediaScreen({
           title={getTexts('GAME_ENCYCLOPEDIA_INTRODUCTION_TITLE')}
           description={getTexts('GAME_ENCYCLOPEDIA_INTRODUCTION_DESCRIPTION')}
           onContinue={onDismissIntroduction}
+          onBack={onBack}
         />
       )}
     </section>
