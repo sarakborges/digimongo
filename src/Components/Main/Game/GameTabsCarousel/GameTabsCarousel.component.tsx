@@ -108,7 +108,10 @@ export function GameTabsCarousel<T extends string>({
     const deltaX = touch.clientX - start.x
     const deltaY = touch.clientY - start.y
 
-    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) {
+    if (
+      Math.abs(deltaX) < 48 ||
+      Math.abs(deltaX) < Math.abs(deltaY) * 1.2
+    ) {
       return
     }
 
@@ -116,6 +119,7 @@ export function GameTabsCarousel<T extends string>({
     const nextTab = tabs[nextIndex]?.value
 
     if (nextTab !== undefined) {
+      event.preventDefault()
       onChange(nextTab)
     }
   }
