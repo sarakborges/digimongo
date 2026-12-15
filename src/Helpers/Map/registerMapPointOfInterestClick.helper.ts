@@ -1,20 +1,18 @@
 import type { MutableRefObject } from 'react'
 
-import type { Map as MapLibreMap } from 'maplibre-gl'
-
 import type {
   Coordinates,
   DigimonEncounter,
   PointOfInterest
 } from '../../Types'
-
-import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
-
 import { getDistanceInMeters } from '../Geo'
 import { getMarkerHit } from './getMarkerHit.helper'
 import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import { normalizePointTags } from './normalizePointTags.helper'
+import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
 
 type RegisterMapPointOfInterestClickOptions = {
   map: MapLibreMap
