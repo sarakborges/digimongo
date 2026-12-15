@@ -3,12 +3,12 @@ import { useEffect, useRef } from 'react'
 import type { Coordinates, WorldSnapshot } from '../../../Types'
 import {
   getPlayerCloudAccessToken,
-  getPlayerCloudApiBaseUrl
+  getPlayerCloudApiBaseUrl,
+  performPlayerFriendsRequest
 } from '../PlayerCloud/playerCloudStore.helper'
 import { parseWorldSnapshot } from './parseWorldSnapshot.helper'
 
 import {
-  FRIENDS_UPDATED_EVENT,
   FRIEND_REQUEST_RECEIVED_EVENT,
   FRIEND_REQUEST_STATUS_EVENT
 } from '../../../Constants/Friends.constants'
@@ -153,7 +153,9 @@ export function useWorldRealtime({
         }
 
         if (message.type?.startsWith('friends.request.')) {
-          window.dispatchEvent(new Event(FRIENDS_UPDATED_EVENT))
+          void performPlayerFriendsRequest('', undefined).catch((error) => {
+            console.error('Could not refresh friends after a realtime update.', error)
+          })
         }
 
         if (message.type === 'friends.request.created') {
