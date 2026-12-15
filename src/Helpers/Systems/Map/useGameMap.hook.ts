@@ -203,18 +203,20 @@ export function useGameMap({
 
       if (ACCESS_POINTS_API_BASE_URL) {
         worldSnapshotHandlerRef.current = async (snapshot) => {
-          await Promise.all([
-            poiMap.load(snapshot.accessPoints),
-            dungeonMap.load(snapshot.dungeons)
-          ])
-
-          if (mapDisposed) {
-            return
+          try {
+            await Promise.all([
+              poiMap.load(snapshot.accessPoints),
+              dungeonMap.load(snapshot.dungeons)
+            ])
+          } catch (error) {
+            console.error('Could not load nearby Access Points and dungeons.', error)
+          } finally {
+            if (!mapDisposed) {
+              dungeonMapReady = true
+              startRangeAnimation()
+              setPointsOfInterestReady(true)
+            }
           }
-
-          dungeonMapReady = true
-          startRangeAnimation()
-          setPointsOfInterestReady(true)
         }
 
         const pendingSnapshot = pendingWorldSnapshotRef.current
@@ -278,6 +280,8 @@ export function useGameMap({
         pointsOfInterestSourceListener({ sourceId: 'dungeons' })
       }
 
+      addPlayerPositionGlowLayer(map, resolveColorToken)
+      addPlayerProfileMarker(map, resolveColorToken)
       addPointOfInterestLayers(map, resolveColorToken)
       addDungeonLayers(map, resolveColorToken)
       for (const layerId of [
@@ -288,8 +292,6 @@ export function useGameMap({
         map.setLayoutProperty(layerId, 'visibility', 'none')
       }
       addSpawnTokenLayers(map, resolveColorToken)
-      addPlayerPositionGlowLayer(map, resolveColorToken)
-      addPlayerProfileMarker(map, resolveColorToken)
 
       registerMapHoverInteractions({
         map,
