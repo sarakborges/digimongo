@@ -44,7 +44,10 @@ export function useGameTabsSwipe<T extends string>({
     if (!surface || tabValuesRef.current.length < 2) return
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) {
+      if (
+        !event.isPrimary ||
+        (event.pointerType === 'mouse' && event.button !== 0)
+      ) {
         return
       }
 

@@ -30,20 +30,6 @@ jobs:
 
       - name: Check formatting
         run: npm run format:check
-      - name: Print Prettier output for current changes
-        if: always()
-        run: |
-          npx prettier --write \
-            src/Helpers/Systems/PlayerCloud/playerCloudStore.helper.ts \
-            src/Helpers/Systems/Friends/usePlayerFriends.hook.ts \
-            src/Helpers/Systems/GameTabs/useGameTabsSwipe.hook.ts
-          for file in \
-            src/Helpers/Systems/PlayerCloud/playerCloudStore.helper.ts \
-            src/Helpers/Systems/Friends/usePlayerFriends.hook.ts \
-            src/Helpers/Systems/GameTabs/useGameTabsSwipe.hook.ts; do
-            printf '\\n===== %s =====\\n' "$file"
-            cat "$file"
-          done
 
   build:
     name: Production build

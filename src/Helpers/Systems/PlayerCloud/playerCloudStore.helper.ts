@@ -97,7 +97,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-
 function normalizePlayerFriendsState(
   value: unknown
 ): PlayerFriendsState | null {
@@ -161,7 +160,9 @@ function normalizePlayerCloudState(value: unknown): PlayerCloudState {
     inventory: [],
     inventoryStatus: 'loading',
     spawnState: normalizeSpawnPlayerState(storedState.spawnState),
-    friends: normalizePlayerFriendsState(response.friends ?? storedState.friends)
+    friends: normalizePlayerFriendsState(
+      response.friends ?? storedState.friends
+    )
   }
 }
 
@@ -371,7 +372,6 @@ export async function performPlayerCloudAction(
 
   return result
 }
-
 
 export async function performPlayerFriendsAction(
   path: string,
