@@ -1,8 +1,13 @@
 import type { MutableRefObject } from 'react'
 
-import type { Coordinates, PointOfInterest } from '../../Types'
+import type {
+  Coordinates,
+  DigimonEncounter,
+  PointOfInterest
+} from '../../Types'
 import { getDistanceInMeters } from '../Geo'
 import { createPointOfInterestMap } from './createPointOfInterestMap.helper'
+import { getMarkerHit } from './getMarkerHit.helper'
 import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import { normalizePointTags } from './normalizePointTags.helper'
@@ -13,6 +18,7 @@ import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
 type RegisterMapDungeonClickOptions = {
   map: MapLibreMap
   positionRef: MutableRefObject<Coordinates | null>
+  tokensRef: MutableRefObject<DigimonEncounter[]>
   poiMap: ReturnType<typeof createPointOfInterestMap>
   isClickSuppressed: () => boolean
   isDisposed: () => boolean
@@ -23,24 +29,31 @@ type RegisterMapDungeonClickOptions = {
 export function registerMapDungeonClick({
   map,
   positionRef,
+  tokensRef,
   poiMap,
   isClickSuppressed,
   isDisposed,
   canInteract,
   onSelect
 }: RegisterMapDungeonClickOptions) {
-  map.on('click', 'dungeon-marker', async (event) => {
+  map.on('click', async (event) => {
+    const currentPosition = positionRef.current
+    const clickPoint: [number, number] = [event.point.x, event.point.y]
+
     if (
       isClickSuppressed() ||
       !canInteract() ||
+      !currentPosition ||
+      getMarkerHit(map, clickPoint, currentPosition, tokensRef.current) ===
+        'token' ||
       getTopmostMapInteractionLayer(map, event.point) !== 'dungeon-marker'
     ) {
       return
     }
 
-    const feature = event.features?.find(
-      (item) => item.geometry.type === 'Point'
-    )
+    const feature = map
+      .queryRenderedFeatures(event.point, { layers: ['dungeon-marker'] })
+      .find((item) => item.geometry.type === 'Point')
 
     if (!feature || feature.geometry.type !== 'Point') {
       return
@@ -51,12 +64,10 @@ export function registerMapDungeonClick({
     const dungeonCoordinates =
       normalizePointCoordinates(dungeonProperties.originalCoordinates) ??
       normalizePointCoordinates(feature.geometry.coordinates)
-    const currentPosition = positionRef.current
 
     if (
       !poiId ||
       !dungeonCoordinates ||
-      !currentPosition ||
       getDistanceInMeters(currentPosition, {
         latitude: dungeonCoordinates[1],
         longitude: dungeonCoordinates[0]
