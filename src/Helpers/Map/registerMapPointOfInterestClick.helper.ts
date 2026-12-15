@@ -1,8 +1,6 @@
 import type { Coordinates, PointOfInterest } from '../../Types'
 import { getDistanceInMeters } from '../Geo'
-import {
-  getTopmostMapInteractionLayer
-} from './getTopmostMapInteractionLayer.helper'
+import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import { normalizePointTags } from './normalizePointTags.helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
