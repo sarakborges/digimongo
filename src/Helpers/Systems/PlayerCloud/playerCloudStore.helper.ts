@@ -1,5 +1,6 @@
 import type {
   PlayerDigitama,
+  PlayerFriendsState,
   PlayerInventoryItem,
   PlayerProfile,
   SpawnPlayerState
@@ -28,6 +29,7 @@ import { isPlayerDigitama } from './isPlayerDigitama.helper'
 import { mergePlayerInventoryRewards } from './mergePlayerInventoryRewards.helper'
 import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
 import { readPlayerInventoryItems } from './readPlayerInventoryItems.helper'
+import { normalizePlayerFriendsState } from '../Friends/normalizePlayerFriendsState.helper'
 import { requestPlayerCloud } from './requestPlayerCloud.helper'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
@@ -47,6 +49,7 @@ export type PlayerCloudState = {
   digitamas: PlayerDigitama[]
   inventory: PlayerInventoryItem[]
   inventoryStatus: PlayerInventoryStatus
+  friends: PlayerFriendsState | null
   spawnState: SpawnPlayerState
 }
 
@@ -60,6 +63,7 @@ const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
   digitamas: [],
   inventory: [],
   inventoryStatus: 'loading',
+  friends: null,
   spawnState: { encounters: {}, dismissed: {} }
 }
 
@@ -236,13 +240,24 @@ export async function initializePlayerCloudSession(): Promise<void> {
         console.error('Could not load player inventory.', error)
         return { items: [], status: 'error' as const }
       })
-    const [state, inventory] = await Promise.all([
+    const friendsRequest = requestPlayerCloud({
+      baseUrl,
+      token,
+      path: '/api/players/friends'
+    })
+      .then((response) => normalizePlayerFriendsState(response))
+      .catch((error) => {
+        console.error('Could not load player friends.', error)
+        return null
+      })
+    const [state, inventory, friends] = await Promise.all([
       requestPlayerCloud({
         baseUrl,
         token,
         path: '/api/players/state'
       }),
-      inventoryRequest
+      inventoryRequest,
+      friendsRequest
     ])
 
     if (sessionVersion !== playerCloudSessionVersion) return
@@ -250,7 +265,8 @@ export async function initializePlayerCloudSession(): Promise<void> {
     playerCloudState = {
       ...normalizePlayerCloudState(state),
       inventory: inventory.items,
-      inventoryStatus: inventory.status
+      inventoryStatus: inventory.status,
+      friends
     }
     isPlayerCloudReady = true
 
@@ -346,6 +362,40 @@ export async function performPlayerCloudAction(
   notifyPlayerCloudListeners()
 
   return result
+}
+
+export async function performPlayerFriendsRequest(
+  path: string,
+  body?: Record<string, string>
+): Promise<PlayerFriendsState> {
+  if (!isPlayerCloudReady) {
+    throw new Error('The cloud player session is not ready.')
+  }
+
+  const baseUrl = getPlayerCloudApiBaseUrl()
+  const token = getPlayerCloudAccessToken()
+
+  if (!baseUrl || !token) {
+    throw new Error('Não foi possível conectar ao servidor do jogador.')
+  }
+
+  const response = await requestPlayerCloud({
+    baseUrl,
+    token,
+    path: '/api/players/friends' + path,
+    method: body === undefined ? 'GET' : 'POST',
+    body
+  })
+  const friends = normalizePlayerFriendsState(response)
+
+  if (!friends) {
+    throw new Error('O servidor retornou uma lista de amigos inválida.')
+  }
+
+  playerCloudState = { ...playerCloudState, friends }
+  notifyPlayerCloudListeners()
+
+  return friends
 }
 
 export async function performPlayerCaptureAction(
