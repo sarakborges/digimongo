@@ -6,6 +6,7 @@ import type {
   PointOfInterest
 } from '../../Types'
 import { getDistanceInMeters } from '../Geo'
+import { getMarkerHit } from './getMarkerHit.helper'
 import { getTopmostMapInteractionLayer } from './getTopmostMapInteractionLayer.helper'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import { normalizePointTags } from './normalizePointTags.helper'
@@ -25,17 +26,23 @@ type RegisterMapPointOfInterestClickOptions = {
 export function registerMapPointOfInterestClick({
   map,
   positionRef,
+  tokensRef,
   isClickSuppressed,
   canInteract,
   onSelect
 }: RegisterMapPointOfInterestClickOptions) {
   map.on('click', (event) => {
     const currentPosition = positionRef.current
+    const clickPoint: [number, number] = [event.point.x, event.point.y]
+    const markerHit = currentPosition
+      ? getMarkerHit(map, clickPoint, currentPosition, tokensRef.current)
+      : null
 
     if (
       isClickSuppressed() ||
       !canInteract() ||
       !currentPosition ||
+      markerHit === 'token' ||
       getTopmostMapInteractionLayer(map, event.point) !== 'poi-marker'
     ) {
       return
