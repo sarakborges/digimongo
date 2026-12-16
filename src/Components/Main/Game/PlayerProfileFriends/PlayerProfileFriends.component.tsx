@@ -1,14 +1,14 @@
 import { useState } from 'react'
 
+import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
+import { usePlayerFriendActions } from '../../../../Helpers/Systems/Friends'
+
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerFriendAdd } from '../PlayerFriendAdd'
 import { PlayerFriendRequests } from '../PlayerFriendRequests'
 import { PlayerFriendsList } from '../PlayerFriendsList'
-
-import { getTexts } from '../../../../Helpers/Language'
-import { usePlayerFriendActions } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerProfileFriends.style.css'
 

@@ -1,12 +1,13 @@
 import { useState } from 'react'
 
-import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 import type { PlayerFriendRequest } from '../../../../Types'
+
+import { getTexts } from '../../../../Helpers/Language'
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
+
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerFriendRequestItem } from '../PlayerFriendRequestItem'
-
-import { getTexts } from '../../../../Helpers/Language'
 
 import './PlayerFriendRequests.style.css'
 
