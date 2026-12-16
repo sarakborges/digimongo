@@ -29,7 +29,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   })
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
-    tabValues: ['digimons', 'digitamas'],
+    tabValues: ['digimons', 'digitamas'] as const,
     onChange: screen.setActiveTab
   })
 
