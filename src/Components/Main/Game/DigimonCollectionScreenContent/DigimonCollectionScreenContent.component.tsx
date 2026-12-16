@@ -1,7 +1,4 @@
-import type {
-  CSSProperties,
-  TransitionEventHandler
-} from 'react'
+import type { CSSProperties, TransitionEventHandler } from 'react'
 
 import type {
   CapturedDigimon,

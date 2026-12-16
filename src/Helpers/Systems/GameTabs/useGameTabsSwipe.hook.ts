@@ -34,8 +34,9 @@ export function useGameTabsSwipe<T extends string>({
   onNavigate
 }: UseGameTabsSwipeProps<T>) {
   const dragStartRef = useRef<GameTabsDragStart | null>(null)
-  const [swipeState, setSwipeState] =
-    useState<GameTabsSwipeState<T> | null>(null)
+  const [swipeState, setSwipeState] = useState<GameTabsSwipeState<T> | null>(
+    null
+  )
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
     if (swipeState !== null) return
@@ -129,9 +130,7 @@ export function useGameTabsSwipe<T extends string>({
     )
   }
 
-  const handleTransitionEnd = (
-    event: ReactTransitionEvent<HTMLDivElement>
-  ) => {
+  const handleTransitionEnd = (event: ReactTransitionEvent<HTMLDivElement>) => {
     if (
       event.target !== event.currentTarget ||
       event.propertyName !== 'transform' ||

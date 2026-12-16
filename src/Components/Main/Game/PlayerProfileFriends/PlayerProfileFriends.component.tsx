@@ -7,8 +7,8 @@ import { PlayerFriendRequests } from '../PlayerFriendRequests'
 import { PlayerFriendsList } from '../PlayerFriendsList'
 
 import { getTexts } from '../../../../Helpers/Language'
-import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 import { usePlayerFriendActions } from '../../../../Helpers/Systems/Friends'
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 
 import './PlayerProfileFriends.style.css'
 

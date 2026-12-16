@@ -28,19 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Print Prettier formatting diff
-        run: |
-          npx prettier --write \
-            src/Components/Main/Game/DigimonCollectionScreenContent/DigimonCollectionScreenContent.component.tsx \
-            src/Components/Main/Game/GameTabs/GameTabsSwipePages.component.tsx \
-            src/Components/Main/Game/PlayerProfileFriends/PlayerProfileFriends.component.tsx \
-            src/Helpers/Systems/GameTabs/useGameTabsSwipe.hook.ts
-          git diff -- \
-            src/Components/Main/Game/DigimonCollectionScreenContent/DigimonCollectionScreenContent.component.tsx \
-            src/Components/Main/Game/GameTabs/GameTabsSwipePages.component.tsx \
-            src/Components/Main/Game/PlayerProfileFriends/PlayerProfileFriends.component.tsx \
-            src/Helpers/Systems/GameTabs/useGameTabsSwipe.hook.ts
-
       - name: Check formatting
         run: npm run format:check
 

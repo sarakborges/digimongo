@@ -1,8 +1,4 @@
-import type {
-  CSSProperties,
-  ReactNode,
-  TransitionEventHandler
-} from 'react'
+import type { CSSProperties, ReactNode, TransitionEventHandler } from 'react'
 
 import './GameTabsSwipePages.style.css'
 
