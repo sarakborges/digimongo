@@ -1,33 +1,23 @@
-import { type RefObject, useEffect, useRef } from 'react'
+import { type PointerEvent as ReactPointerEvent, useRef } from 'react'
 
 type PointerStart = {
-  pointerId: number
   x: number
   y: number
-  target: Element
-}
-
-type SuppressedClick = {
-  target: Element
-  surface: HTMLElement
-  expiresAt: number
+  pointerId: number
 }
 
 type UseGameTabsSwipeProps<T extends string> = {
   activeTab: T
-  tabValues: T[]
+  tabValues: readonly T[]
   onChange: (tab: T) => void
-  elementRef: RefObject<HTMLElement | null>
 }
 
 export function useGameTabsSwipe<T extends string>({
   activeTab,
   tabValues,
-  onChange,
-  elementRef
+  onChange
 }: UseGameTabsSwipeProps<T>) {
-  const pointerStart = useRef<PointerStart | null>(null)
-  const suppressedClick = useRef<SuppressedClick | null>(null)
+  const pointerStartRef = useRef<PointerStart | null>(null)
   const activeTabRef = useRef(activeTab)
   const tabValuesRef = useRef(tabValues)
   const onChangeRef = useRef(onChange)
@@ -36,115 +26,61 @@ export function useGameTabsSwipe<T extends string>({
   tabValuesRef.current = tabValues
   onChangeRef.current = onChange
 
-  useEffect(() => {
-    const surface = elementRef.current?.closest<HTMLElement>(
-      '[data-game-tabs-swipe]'
-    )
+  const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
 
-    if (!surface || tabValuesRef.current.length < 2) return
+    const target = event.target
+    if (!(target instanceof Element)) return
 
-    const handlePointerDown = (event: PointerEvent) => {
-      if (
-        !event.isPrimary ||
-        (event.pointerType === 'mouse' && event.button !== 0)
-      ) {
-        return
-      }
-
-      const target = event.target
-      if (!(target instanceof Element)) return
-
-      if (
-        target.closest(
-          'input, textarea, select, a, [contenteditable="true"], [role="dialog"]'
-        ) ||
-        target.closest('[data-game-tabs-swipe]') !== surface
-      ) {
-        return
-      }
-
-      pointerStart.current = {
-        pointerId: event.pointerId,
-        x: event.clientX,
-        y: event.clientY,
-        target
-      }
+    if (
+      target.closest(
+        'button, a, input, textarea, select, [role="button"], [role="dialog"], .modal'
+      ) ||
+      target.closest('[data-game-tabs-swipe]') !== event.currentTarget
+    ) {
+      return
     }
 
-    const handlePointerUp = (event: PointerEvent) => {
-      const start = pointerStart.current
-      pointerStart.current = null
-
-      if (!start || start.pointerId !== event.pointerId) return
-
-      const deltaX = event.clientX - start.x
-      const deltaY = event.clientY - start.y
-
-      if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) {
-        return
-      }
-
-      const values = tabValuesRef.current
-      const activeIndex = values.indexOf(activeTabRef.current)
-      const nextIndex = Math.max(
-        0,
-        Math.min(values.length - 1, activeIndex + (deltaX < 0 ? 1 : -1))
-      )
-      const nextTab = values[nextIndex]
-
-      if (nextTab === undefined || nextIndex === activeIndex) return
-
-      event.preventDefault()
-      suppressedClick.current = {
-        target: start.target,
-        surface,
-        expiresAt: Date.now() + 500
-      }
-      onChangeRef.current(nextTab)
+    pointerStartRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      pointerId: event.pointerId
     }
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
 
-    const handlePointerCancel = (event: PointerEvent) => {
-      if (pointerStart.current?.pointerId === event.pointerId) {
-        pointerStart.current = null
-      }
+  const handlePointerUp = (event: ReactPointerEvent<HTMLElement>) => {
+    const start = pointerStartRef.current
+    pointerStartRef.current = null
+    if (!start || start.pointerId !== event.pointerId) return
+
+    const deltaX = event.clientX - start.x
+    const deltaY = event.clientY - start.y
+    const isHorizontalSwipe =
+      Math.abs(deltaX) >= 70 && Math.abs(deltaX) >= Math.abs(deltaY) * 1.25
+
+    if (!isHorizontalSwipe) return
+
+    const values = tabValuesRef.current
+    const activeIndex = values.indexOf(activeTabRef.current)
+    if (activeIndex === -1) return
+
+    const nextIndex = activeIndex + (deltaX < 0 ? 1 : -1)
+    const nextTab = values[nextIndex]
+    if (nextTab === undefined) return
+
+    onChangeRef.current(nextTab)
+  }
+
+  const handlePointerCancel = (event: ReactPointerEvent<HTMLElement>) => {
+    if (pointerStartRef.current?.pointerId === event.pointerId) {
+      pointerStartRef.current = null
     }
+  }
 
-    const handleClick = (event: MouseEvent) => {
-      const pendingClick = suppressedClick.current
-
-      if (!pendingClick) return
-
-      if (Date.now() > pendingClick.expiresAt) {
-        suppressedClick.current = null
-        return
-      }
-
-      const target = event.target
-      if (
-        target instanceof Element &&
-        target.closest('[data-game-tabs-swipe]') === pendingClick.surface &&
-        (event.composedPath().includes(pendingClick.target) ||
-          pendingClick.target.contains(target) ||
-          target.contains(pendingClick.target))
-      ) {
-        event.preventDefault()
-        event.stopPropagation()
-        suppressedClick.current = null
-      }
-    }
-
-    document.addEventListener('pointerdown', handlePointerDown, true)
-    document.addEventListener('pointerup', handlePointerUp, true)
-    document.addEventListener('pointercancel', handlePointerCancel, true)
-    document.addEventListener('click', handleClick, true)
-
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown, true)
-      document.removeEventListener('pointerup', handlePointerUp, true)
-      document.removeEventListener('pointercancel', handlePointerCancel, true)
-      document.removeEventListener('click', handleClick, true)
-      pointerStart.current = null
-      suppressedClick.current = null
-    }
-  }, [elementRef])
+  return {
+    handlePointerDown,
+    handlePointerUp,
+    handlePointerCancel
+  }
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 import type { PlayerFriendRequest } from '../../../../Types'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
@@ -32,9 +33,20 @@ export function PlayerFriendRequests({
     { value: 'sent', label: getTexts('GAME_FRIENDS_REQUESTS_SENT') }
   ]
   const requests = activeTab === 'received' ? received : sent
+  const swipe = useGameTabsSwipe({
+    activeTab,
+    tabValues: tabs.map((tab) => tab.value),
+    onChange: setActiveTab
+  })
 
   return (
-    <div className="player-friend-requests" data-game-tabs-swipe>
+    <div
+      className="player-friend-requests"
+      data-game-tabs-swipe
+      onPointerDown={swipe.handlePointerDown}
+      onPointerUp={swipe.handlePointerUp}
+      onPointerCancel={swipe.handlePointerCancel}
+    >
       <GameTabs
         activeTab={activeTab}
         tabs={tabs}

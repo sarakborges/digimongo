@@ -4,6 +4,7 @@ import type {
   PlayerDailyStreaks,
   PlayerProfileStatistics
 } from '../../../../Types'
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
@@ -45,11 +46,19 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
     { value: 'me', label: getTexts('GAME_PLAYER_PROFILE_TAB_ME') },
     { value: 'friends', label: getTexts('GAME_PLAYER_PROFILE_TAB_FRIENDS') }
   ]
+  const swipe = useGameTabsSwipe({
+    activeTab,
+    tabValues: tabs.map((tab) => tab.value),
+    onChange: setActiveTab
+  })
 
   return (
     <section
       className="player-profile-screen game-screen-surface"
       data-game-tabs-swipe
+      onPointerDown={swipe.handlePointerDown}
+      onPointerUp={swipe.handlePointerUp}
+      onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
     >
       <GameTabs

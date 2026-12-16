@@ -1,5 +1,6 @@
 import { type FC, useState } from 'react'
 
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameTabs } from '../GameTabs'
@@ -28,11 +29,19 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
     { value: 'compose', label: getTexts('GAME_RESEARCH_COMPOSE') },
     { value: 'patterns', label: getTexts('GAME_RESEARCH_PATTERNS') }
   ]
+  const swipe = useGameTabsSwipe({
+    activeTab,
+    tabValues: tabs.map((tab) => tab.value),
+    onChange: setActiveTab
+  })
 
   return (
     <section
       className="research-screen game-screen-surface"
       data-game-tabs-swipe
+      onPointerDown={swipe.handlePointerDown}
+      onPointerUp={swipe.handlePointerUp}
+      onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_RESEARCH_TITLE')}
     >
       <GameTabs
