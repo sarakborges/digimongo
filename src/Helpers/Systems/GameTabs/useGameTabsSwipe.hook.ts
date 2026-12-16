@@ -50,9 +50,10 @@ export function useGameTabsSwipe<T extends string>({
     )
       return
 
-    const swipeViewport =
-      event.currentTarget.querySelector<HTMLElement>('.game-tabs-swipe-pages') ??
-      event.currentTarget
+    const swipePageContainer = event.currentTarget.querySelector<HTMLElement>(
+      '.game-tabs-swipe-pages'
+    )
+    const swipeViewport = swipePageContainer ?? event.currentTarget
 
     dragStartRef.current = {
       x: event.clientX,
