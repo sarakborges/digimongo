@@ -30,7 +30,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
     tabValues: ['digimons', 'digitamas'] as const,
-    onChange: screen.setActiveTab
+    onNavigate: screen.setActiveTab
   })
 
   return (
@@ -44,6 +44,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         .join(' ')}
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
+      onPointerMove={swipe.handlePointerMove}
       onPointerUp={swipe.handlePointerUp}
       onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
@@ -62,6 +63,9 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         visibleDigimons={screen.visibleDigimons}
         digitamas={digitamas}
         speciesById={speciesById}
+        pageStyle={swipe.pageStyle}
+        interactionClass={swipe.interactionClass}
+        onTransitionEnd={swipe.handleTransitionEnd}
         onTabChange={screen.setActiveTab}
         onSearchChange={screen.setSearchTerm}
         onSelect={onSelect}

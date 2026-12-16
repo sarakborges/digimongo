@@ -1,86 +1,167 @@
-import { type PointerEvent as ReactPointerEvent, useRef } from 'react'
+import {
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+  type TransitionEvent as ReactTransitionEvent,
+  useRef,
+  useState
+} from 'react'
 
-type PointerStart = {
+type GameTabsSwipeDirection = -1 | 1
+
+type GameTabsSwipeState<T extends string> = {
+  offsetX: number
+  direction: GameTabsSwipeDirection | null
+  targetTab: T | null
+  status: 'dragging' | 'settling'
+}
+
+type GameTabsDragStart = {
   x: number
   y: number
+  width: number
   pointerId: number
 }
 
 type UseGameTabsSwipeProps<T extends string> = {
   activeTab: T
   tabValues: readonly T[]
-  onChange: (tab: T) => void
+  onNavigate: (tab: T) => void
 }
 
 export function useGameTabsSwipe<T extends string>({
   activeTab,
   tabValues,
-  onChange
+  onNavigate
 }: UseGameTabsSwipeProps<T>) {
-  const pointerStartRef = useRef<PointerStart | null>(null)
-  const activeTabRef = useRef(activeTab)
-  const tabValuesRef = useRef(tabValues)
-  const onChangeRef = useRef(onChange)
-
-  activeTabRef.current = activeTab
-  tabValuesRef.current = tabValues
-  onChangeRef.current = onChange
+  const dragStartRef = useRef<GameTabsDragStart | null>(null)
+  const [swipeState, setSwipeState] =
+    useState<GameTabsSwipeState<T> | null>(null)
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
+    if (swipeState !== null) return
     if (event.pointerType === 'mouse' && event.button !== 0) return
-
-    const target = event.target
-    if (!(target instanceof Element)) return
-
     if (
-      target.closest(
+      event.target instanceof Element &&
+      (event.target.closest(
         'button, a, input, textarea, select, [role="button"], [role="dialog"], .modal'
       ) ||
-      target.closest('[data-game-tabs-swipe]') !== event.currentTarget
-    ) {
+        event.target.closest('[data-game-tabs-swipe]') !== event.currentTarget)
+    )
       return
-    }
 
-    pointerStartRef.current = {
+    dragStartRef.current = {
       x: event.clientX,
       y: event.clientY,
+      width: event.currentTarget.getBoundingClientRect().width,
       pointerId: event.pointerId
     }
     event.currentTarget.setPointerCapture(event.pointerId)
   }
 
+  const handlePointerMove = (event: ReactPointerEvent<HTMLElement>) => {
+    const start = dragStartRef.current
+    if (!start || start.pointerId !== event.pointerId) return
+
+    const deltaX = event.clientX - start.x
+    const deltaY = event.clientY - start.y
+    if (Math.abs(deltaX) < 10 || Math.abs(deltaX) < Math.abs(deltaY) * 1.15) {
+      return
+    }
+
+    const direction: GameTabsSwipeDirection = deltaX < 0 ? 1 : -1
+    const activeIndex = tabValues.indexOf(activeTab)
+    const canNavigate = tabValues[activeIndex + direction] !== undefined
+
+    setSwipeState({
+      offsetX: canNavigate ? deltaX : deltaX * 0.15,
+      direction: null,
+      targetTab: null,
+      status: 'dragging'
+    })
+  }
+
   const handlePointerUp = (event: ReactPointerEvent<HTMLElement>) => {
-    const start = pointerStartRef.current
-    pointerStartRef.current = null
+    const start = dragStartRef.current
+    dragStartRef.current = null
     if (!start || start.pointerId !== event.pointerId) return
 
     const deltaX = event.clientX - start.x
     const deltaY = event.clientY - start.y
     const isHorizontalSwipe =
       Math.abs(deltaX) >= 70 && Math.abs(deltaX) >= Math.abs(deltaY) * 1.25
+    const direction: GameTabsSwipeDirection = deltaX < 0 ? 1 : -1
+    const activeIndex = tabValues.indexOf(activeTab)
+    const targetTab = tabValues[activeIndex + direction]
 
-    if (!isHorizontalSwipe) return
+    if (isHorizontalSwipe && targetTab !== undefined) {
+      setSwipeState({
+        offsetX: direction === 1 ? -start.width : start.width,
+        direction,
+        targetTab,
+        status: 'settling'
+      })
+      return
+    }
 
-    const values = tabValuesRef.current
-    const activeIndex = values.indexOf(activeTabRef.current)
-    if (activeIndex === -1) return
-
-    const nextIndex = activeIndex + (deltaX < 0 ? 1 : -1)
-    const nextTab = values[nextIndex]
-    if (nextTab === undefined) return
-
-    onChangeRef.current(nextTab)
-  }
-
-  const handlePointerCancel = (event: ReactPointerEvent<HTMLElement>) => {
-    if (pointerStartRef.current?.pointerId === event.pointerId) {
-      pointerStartRef.current = null
+    if (swipeState?.status === 'dragging') {
+      setSwipeState({
+        ...swipeState,
+        offsetX: 0,
+        direction: null,
+        targetTab: null,
+        status: 'settling'
+      })
     }
   }
 
+  const handlePointerCancel = () => {
+    dragStartRef.current = null
+    setSwipeState((current) =>
+      current?.status === 'dragging'
+        ? {
+            ...current,
+            offsetX: 0,
+            direction: null,
+            targetTab: null,
+            status: 'settling'
+          }
+        : current
+    )
+  }
+
+  const handleTransitionEnd = (
+    event: ReactTransitionEvent<HTMLDivElement>
+  ) => {
+    if (
+      event.target !== event.currentTarget ||
+      event.propertyName !== 'transform' ||
+      swipeState?.status !== 'settling'
+    )
+      return
+
+    if (swipeState.targetTab !== null) {
+      onNavigate(swipeState.targetTab)
+    }
+    setSwipeState(null)
+  }
+
+  const pageStyle: CSSProperties = {
+    transform: 'translate3d(' + (swipeState?.offsetX ?? 0) + 'px, 0, 0)'
+  }
+  const interactionClass =
+    swipeState?.status === 'dragging'
+      ? 'game-tabs-swipe-page-dragging'
+      : swipeState?.status === 'settling'
+        ? 'game-tabs-swipe-page-settling'
+        : ''
+
   return {
     handlePointerDown,
+    handlePointerMove,
     handlePointerUp,
-    handlePointerCancel
+    handlePointerCancel,
+    handleTransitionEnd,
+    pageStyle,
+    interactionClass
   }
 }

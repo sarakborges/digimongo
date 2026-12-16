@@ -16,6 +16,11 @@
   letter-spacing: 0.12em;
 }
 
+.player-friend-requests > .game-tabs-swipe-pages {
+  flex: 1;
+  min-height: 0;
+}
+
 .player-friend-requests-list {
   display: grid;
   align-content: start;

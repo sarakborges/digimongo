@@ -1,4 +1,9 @@
 import type {
+  CSSProperties,
+  TransitionEventHandler
+} from 'react'
+
+import type {
   CapturedDigimon,
   DigimonSpecies,
   PlayerDigitama
@@ -7,8 +12,11 @@ import { DigimonCollectionGrid } from '../DigimonCollectionGrid'
 import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
 import { DigimonCollectionTabs } from '../DigimonCollectionTabs'
 import { DigitamaCollectionList } from '../DigitamaCollectionList'
+import { GameTabsSwipePages } from '../GameTabs'
 
 import './DigimonCollectionScreenContent.style.css'
+
+const collectionTabValues = ['digimons', 'digitamas'] as const
 
 type DigimonCollectionScreenContentProps = {
   activeTab: 'digimons' | 'digitamas'
@@ -18,6 +26,9 @@ type DigimonCollectionScreenContentProps = {
   visibleDigimons: CapturedDigimon[]
   digitamas: PlayerDigitama[]
   speciesById: Record<string, DigimonSpecies>
+  pageStyle: CSSProperties
+  interactionClass: string
+  onTransitionEnd: TransitionEventHandler<HTMLDivElement>
   onTabChange: (tab: 'digimons' | 'digitamas') => void
   onSearchChange: (value: string) => void
   onSelect: (digimon: CapturedDigimon) => void
@@ -31,6 +42,9 @@ export function DigimonCollectionScreenContent({
   visibleDigimons,
   digitamas,
   speciesById,
+  pageStyle,
+  interactionClass,
+  onTransitionEnd,
   onTabChange,
   onSearchChange,
   onSelect
@@ -43,26 +57,35 @@ export function DigimonCollectionScreenContent({
         digitamaCount={digitamaCount}
         onChange={onTabChange}
       />
-
-      {activeTab === 'digimons' && (
-        <DigimonCollectionSearch value={searchTerm} onChange={onSearchChange} />
-      )}
-
-      <div
-        key={activeTab}
-        className="digimon-collection-screen-results game-screen-tab-panel"
-      >
-        {activeTab === 'digimons' ? (
-          <DigimonCollectionGrid
-            digimons={visibleDigimons}
-            collectionCount={collectionCount}
-            speciesById={speciesById}
-            onSelect={onSelect}
-          />
-        ) : (
-          <DigitamaCollectionList digitamas={digitamas} />
+      <GameTabsSwipePages
+        activeTab={activeTab}
+        tabValues={collectionTabValues}
+        pageStyle={pageStyle}
+        interactionClass={interactionClass}
+        onTransitionEnd={onTransitionEnd}
+        renderTab={(tab) => (
+          <div className="digimon-collection-tab-page">
+            {tab === 'digimons' && (
+              <DigimonCollectionSearch
+                value={searchTerm}
+                onChange={onSearchChange}
+              />
+            )}
+            <div className="digimon-collection-screen-results game-screen-tab-panel">
+              {tab === 'digimons' ? (
+                <DigimonCollectionGrid
+                  digimons={visibleDigimons}
+                  collectionCount={collectionCount}
+                  speciesById={speciesById}
+                  onSelect={onSelect}
+                />
+              ) : (
+                <DigitamaCollectionList digitamas={digitamas} />
+              )}
+            </div>
+          </div>
         )}
-      </div>
+      />
     </>
   )
 }

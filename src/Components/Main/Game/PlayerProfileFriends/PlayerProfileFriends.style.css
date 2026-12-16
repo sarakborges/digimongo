@@ -19,9 +19,12 @@
   letter-spacing: 0.1em;
 }
 
-.player-profile-friends > .player-friends-list,
-.player-profile-friends > .player-friend-requests,
-.player-profile-friends > .player-friend-add {
+.player-profile-friends > .game-tabs-swipe-pages {
+  flex: 1;
+  min-height: 0;
+}
+
+.player-profile-friends .game-tabs-swipe-page > * {
   flex: 1;
   min-height: 0;
 }
