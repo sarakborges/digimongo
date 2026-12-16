@@ -1,13 +1,13 @@
 import { type FC, useState } from 'react'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
-
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { GameWorkInProgress } from '../GameWorkInProgress'
+
+import { getTexts } from '../../../../Helpers/Language'
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 
 import './ResearchScreen.style.css'
 

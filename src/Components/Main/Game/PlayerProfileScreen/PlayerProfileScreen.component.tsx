@@ -5,15 +5,15 @@ import type {
   PlayerProfileStatistics
 } from '../../../../Types'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
-
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileFriends } from '../PlayerProfileFriends'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
+
+import { getTexts } from '../../../../Helpers/Language'
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 
 import './PlayerProfileScreen.style.css'
 
