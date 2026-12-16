@@ -4,7 +4,6 @@ import type {
   PlayerDailyStreaks,
   PlayerProfileStatistics
 } from '../../../../Types'
-
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
