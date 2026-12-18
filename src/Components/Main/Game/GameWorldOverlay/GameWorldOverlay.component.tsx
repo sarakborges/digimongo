@@ -16,6 +16,7 @@ type GameWorldOverlayProps = {
   loadingFinished: boolean
   error: string
   locationReady: boolean
+  playerSessionReady: boolean
   mapReady: boolean
   pointsOfInterestReady: boolean
   profileName: string
@@ -35,6 +36,7 @@ export const GameWorldOverlay = memo(function GameWorldOverlay({
   loadingFinished,
   error,
   locationReady,
+  playerSessionReady,
   mapReady,
   pointsOfInterestReady,
   profileName,
@@ -62,6 +64,7 @@ export const GameWorldOverlay = memo(function GameWorldOverlay({
         <LoadingScreen
           error={error}
           locationReady={locationReady}
+          playerSessionReady={playerSessionReady}
           mapReady={mapReady}
           pointsOfInterestReady={pointsOfInterestReady}
           onRetry={onRetryLocation}
