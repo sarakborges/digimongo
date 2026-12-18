@@ -56,18 +56,13 @@ export function usePointOfInterestScreen({
       const result = await onCollectReward(idempotencyKey)
       const numberFormatter = new Intl.NumberFormat(getTextLocale())
 
-      if (result.rewards.experience > 0) {
+      const totalExperience =
+        result.rewards.experience + result.rewards.dailyBonus
+
+      if (totalExperience > 0) {
         onToast(
           getTexts('GAME_POI_REWARD_EXPERIENCE', {
-            '{{COUNT}}': numberFormatter.format(result.rewards.experience)
-          })
-        )
-      }
-
-      if (result.rewards.dailyBonus > 0) {
-        onToast(
-          getTexts('GAME_POI_REWARD_DAILY_BONUS', {
-            '{{COUNT}}': numberFormatter.format(result.rewards.dailyBonus)
+            '{{COUNT}}': numberFormatter.format(totalExperience)
           })
         )
       }
