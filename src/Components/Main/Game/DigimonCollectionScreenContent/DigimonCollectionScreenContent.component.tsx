@@ -17,6 +17,7 @@ const collectionTabValues = ['digimons', 'digitamas'] as const
 
 type DigimonCollectionScreenContentProps = {
   activeTab: 'digimons' | 'digitamas'
+  displayFormat: 'table' | 'list'
   collectionCount: number
   digitamaCount: number
   searchTerm: string
@@ -33,6 +34,7 @@ type DigimonCollectionScreenContentProps = {
 
 export function DigimonCollectionScreenContent({
   activeTab,
+  displayFormat,
   collectionCount,
   digitamaCount,
   searchTerm,
@@ -75,6 +77,7 @@ export function DigimonCollectionScreenContent({
                   collectionCount={collectionCount}
                   speciesById={speciesById}
                   onSelect={onSelect}
+                  displayFormat={displayFormat}
                 />
               ) : (
                 <DigitamaCollectionList digitamas={digitamas} />

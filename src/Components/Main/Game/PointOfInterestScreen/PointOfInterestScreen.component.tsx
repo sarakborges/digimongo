@@ -42,6 +42,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
       categoryLabel={getTexts('GAME_POI_CATEGORY_LABEL')}
       name={point.name}
       imageUrl={point.imageUrl}
+      available={screen.isAvailable}
     >
       <PointOfInterestRewardControls {...screen} />
       {!screen.saveError && (

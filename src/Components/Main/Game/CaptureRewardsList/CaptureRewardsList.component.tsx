@@ -40,11 +40,13 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
       ({ label }) => label !== getTexts('GAME_CAPTURE_PATTERN_DISCOVERED_LABEL')
     )
   ]
-  const additionalEntries = otherEntries.filter(
-    ({ label }) => label === getTexts('GAME_CAPTURE_PATTERN_DISCOVERED_LABEL')
-  )
+  const totalExperience =
+    rewards.experience +
+    rewards.firstSpeciesBonus +
+    rewards.dailyBonus +
+    rewards.noErrorsBonus
 
-  if (categories.length === 0) {
+  if (categories.length === 0 && !rewards.patternDiscovered) {
     return null
   }
 
@@ -64,19 +66,12 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
           ))}
         </div>
       )}
-      <div className="capture-rewards-list-total">
-        <span>{getTexts('GAME_CAPTURE_TOTAL_EXP_LABEL')}</span>
-        <strong>
-          +
-          {numberFormatter.format(
-            rewards.experience +
-              rewards.firstSpeciesBonus +
-              rewards.dailyBonus +
-              rewards.noErrorsBonus
-          )}{' '}
-          XP
-        </strong>
-      </div>
+      {totalExperience > 0 && (
+        <div className="capture-rewards-list-total">
+          <span>{getTexts('GAME_CAPTURE_TOTAL_EXP_LABEL')}</span>
+          <strong>+{numberFormatter.format(totalExperience)} XP</strong>
+        </div>
+      )}
       {resourceEntries.length > 0 && (
         <div className="capture-rewards-list-resources">
           {resourceEntries.map((entry) => (
@@ -87,12 +82,13 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
           ))}
         </div>
       )}
-      {additionalEntries.map((entry) => (
-        <div className="capture-rewards-list-entry" key={entry.label}>
-          <span>{entry.label}</span>
-          <strong>{entry.value}</strong>
+      {rewards.patternDiscovered && (
+        <div className="capture-rewards-list-pattern">
+          {getTexts('GAME_CAPTURE_PATTERN_ACQUIRED', {
+            '{{NAME}}': species.name
+          })}
         </div>
-      ))}
+      )}
     </div>
   )
 }

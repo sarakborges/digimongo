@@ -32,7 +32,7 @@ export function LogoutConfirmationModal({
           <Button
             type="button"
             variant="secondary"
-            className="game-control-button"
+            size="control"
             aria-label={getTexts('GAME_MENU_LOGOUT_CANCEL_LABEL')}
             title={getTexts('GAME_MENU_LOGOUT_CANCEL_LABEL')}
             onClick={onCancel}
@@ -41,7 +41,7 @@ export function LogoutConfirmationModal({
           </Button>
           <Button
             type="button"
-            className="game-control-button"
+            size="control"
             aria-label={getTexts('GAME_MENU_LOGOUT_CONFIRM_LABEL')}
             title={getTexts('GAME_MENU_LOGOUT_CONFIRM_LABEL')}
             onClick={onConfirm}

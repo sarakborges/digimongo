@@ -1,4 +1,4 @@
-import { Button } from '../../../../DesignSystem/Button'
+import { GameListItem } from '../../../../DesignSystem/GameListItem'
 import type { DigimonSpecies } from '../../../../Types'
 import { DigimonArtwork } from '../DigimonArtwork'
 
@@ -14,12 +14,8 @@ export function DigitalEncyclopediaEntry({
   onSelect
 }: DigitalEncyclopediaEntryProps) {
   return (
-    <Button
-      className="digital-encyclopedia-screen-entry"
-      type="button"
-      onClick={() => onSelect(species.id)}
-    >
-      <span className="digital-encyclopedia-screen-entry-artwork">
+    <GameListItem ariaLabel={species.name} onClick={() => onSelect(species.id)}>
+      <span className="game-list-item-leading">
         <DigimonArtwork
           src={species.image}
           alt=""
@@ -27,11 +23,16 @@ export function DigitalEncyclopediaEntry({
           draggable={false}
         />
       </span>
-      <span className="digital-encyclopedia-screen-entry-copy">
-        <strong>{species.name}</strong>
-        <span>{species.stage}</span>
+      <span className="game-list-item-copy">
+        <strong className="game-list-item-title">{species.name}</strong>
+        <span className="game-list-item-description">{species.stage}</span>
       </span>
-      <span className="digital-encyclopedia-screen-entry-arrow">›</span>
-    </Button>
+      <span
+        className="game-list-item-trailing digital-encyclopedia-screen-entry-arrow"
+        aria-hidden="true"
+      >
+        ›
+      </span>
+    </GameListItem>
   )
 }

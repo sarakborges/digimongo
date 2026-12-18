@@ -1,0 +1,11 @@
+.digimon-collection-screen-list {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.digimon-collection-screen-list-arrow {
+  color: var(--palette-blue);
+  font-size: 23px;
+  line-height: 1;
+}

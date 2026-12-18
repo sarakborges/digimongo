@@ -8,9 +8,9 @@
   transform: translateX(-50%);
 }
 
-.button.game-control-button.main-menu-button:active,
-.button.game-control-button.main-menu-button:focus,
-.button.game-control-button.main-menu-button:focus-visible {
+.button.main-menu-button:active,
+.button.main-menu-button:focus,
+.button.main-menu-button:focus-visible {
   transform: translateX(-50%);
 }
 

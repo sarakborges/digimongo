@@ -2,7 +2,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   width: 100%;
   min-width: 0;
   min-height: 0;
@@ -12,28 +12,15 @@
 
 .player-friend-add-form {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
-  min-width: 0;
-}
-
-.player-friend-add-form .input-field {
-  width: 100%;
-  min-width: 0;
-}
-
-.player-friend-add-form .button {
-  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 9px;
+  gap: 8px;
   width: 100%;
+  min-width: 0;
 }
 
-.player-friend-add-form .button svg {
-  width: 14px;
-  height: 14px;
+.player-friend-add-input {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .player-friend-add-own-code {
@@ -41,11 +28,13 @@
   justify-items: center;
   gap: 9px;
   width: 100%;
-  margin-top: auto;
-  padding: 18px 12px;
-  border: 1px solid color-mix(in srgb, var(--palette-cyan) 18%, transparent);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--palette-blue) 15%, var(--palette-navy));
+  margin-top: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: 14px;
+  color: var(--palette-white);
+  background: color-mix(in srgb, var(--palette-navy) 96%, transparent);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--palette-cyan) 12%, transparent);
   text-align: center;
 }
 
@@ -66,18 +55,5 @@
 }
 
 .button.player-friend-add-copy {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
   width: 100%;
-  min-height: 36px;
-  padding: 7px 12px;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-}
-
-.player-friend-add-copy svg {
-  width: 13px;
-  height: 13px;
 }

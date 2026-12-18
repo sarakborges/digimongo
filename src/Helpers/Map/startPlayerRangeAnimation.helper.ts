@@ -19,6 +19,7 @@ type StartPlayerRangeAnimationOptions = {
 
 const WORLD_MARKER_LAYER_IDS = [
   'poi-glow',
+  'poi-shadow',
   'poi-marker',
   'dungeon-glow',
   'dungeon-shadow',

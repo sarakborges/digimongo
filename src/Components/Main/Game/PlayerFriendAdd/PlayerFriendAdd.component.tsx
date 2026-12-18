@@ -2,7 +2,7 @@ import { type FormEvent, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
-import { FaCopy, FaUserPlus } from 'react-icons/fa6'
+import { FaUserPlus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
@@ -42,22 +42,32 @@ export function PlayerFriendAdd({
   return (
     <div className="player-friend-add">
       <form className="player-friend-add-form" onSubmit={handleSubmit}>
-        <Input
-          id="player-friend-code"
-          label={getTexts('GAME_FRIENDS_FRIEND_CODE_LABEL')}
-          value={draft}
-          placeholder={getTexts('GAME_FRIENDS_FRIEND_CODE_PLACEHOLDER')}
-          inputMode="numeric"
-          autoComplete="off"
-          maxLength={12}
-          disabled={disabled}
-          onChange={(event) =>
-            setDraft(event.target.value.replace(/\D/g, '').slice(0, 12))
-          }
-        />
-        <Button type="submit" disabled={disabled || draft.length !== 12}>
+        <div className="player-friend-add-input">
+          <Input
+            id="player-friend-code"
+            label={getTexts('GAME_FRIENDS_FRIEND_CODE_LABEL')}
+            value={draft}
+            type="text"
+            placeholder={getTexts('GAME_FRIENDS_FRIEND_CODE_PLACEHOLDER')}
+            inputMode="numeric"
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            maxLength={12}
+            disabled={disabled}
+            onChange={(event) =>
+              setDraft(event.target.value.replace(/\D/g, '').slice(0, 12))
+            }
+          />
+        </div>
+        <Button
+          type="submit"
+          size="control"
+          aria-label={getTexts('GAME_FRIENDS_ADD_BUTTON')}
+          title={getTexts('GAME_FRIENDS_ADD_BUTTON')}
+          disabled={disabled || draft.length !== 12}
+        >
           <FaUserPlus aria-hidden="true" />
-          {getTexts('GAME_FRIENDS_ADD_BUTTON')}
         </Button>
       </form>
       <section className="player-friend-add-own-code">
@@ -65,12 +75,10 @@ export function PlayerFriendAdd({
         <strong>{formatFriendCode(friendCode)}</strong>
         <Button
           type="button"
-          variant="secondary"
           className="player-friend-add-copy"
           disabled={!friendCode}
           onClick={handleCopyFriendCode}
         >
-          <FaCopy aria-hidden="true" />
           {getTexts('GAME_FRIENDS_COPY_FRIEND_CODE')}
         </Button>
       </section>

@@ -1,14 +1,40 @@
 .input-field {
   display: grid;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 10px;
   width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  padding: 7px 10px 7px 13px;
+  border: 1px solid color-mix(in srgb, var(--palette-blue) 18%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--palette-navy) 62%, transparent);
+  box-shadow:
+    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.input-field-has-icon {
+  grid-template-columns: 16px minmax(0, 1fr) auto;
 }
 
 .input-field-label {
+  grid-column: 1;
+  grid-row: 1;
   color: color-mix(in srgb, var(--palette-white) 86%, transparent);
-  font-size: 13px;
+  font-size: 10px;
   font-weight: 650;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.08em;
+}
+
+.input-field-has-icon .input-field-label {
+  grid-column: 2;
 }
 
 .input-field-label-hidden {
@@ -23,35 +49,70 @@
   border: 0;
 }
 
+.input-field-icon {
+  display: grid;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  color: color-mix(in srgb, var(--palette-white) 58%, transparent);
+}
+
+.input-field-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
 .input-field-control {
+  grid-column: 1;
+  grid-row: 2;
   width: 100%;
-  min-height: 48px;
-  padding: 0 14px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: 0;
   outline: none;
   color: var(--palette-white);
-  caret-color: var(--palette-blue);
-  background: color-mix(in srgb, var(--palette-navy) 82%, transparent);
-  box-shadow:
-    0 4px 12px color-mix(in srgb, var(--palette-navy) 22%, transparent),
-    inset 0 1px color-mix(in srgb, var(--palette-white) 3%, transparent);
+  caret-color: color-mix(in srgb, var(--palette-white) 78%, transparent);
+  background: transparent;
+  box-shadow: none;
   font: inherit;
-  transition:
-    background-color 180ms ease,
-    box-shadow 180ms ease,
-    caret-color 180ms ease;
+  font-size: 13px;
+  text-transform: none;
+}
+
+.input-field-has-icon .input-field-control {
+  grid-column: 2;
 }
 
 .input-field-control::placeholder {
-  color: color-mix(in srgb, var(--palette-white) 54%, transparent);
+  color: color-mix(in srgb, var(--palette-white) 48%, transparent);
 }
 
-.input-field-control:focus-visible {
-  background-color: color-mix(in srgb, var(--palette-navy) 96%, transparent);
+.input-field-control::-webkit-search-cancel-button {
+  display: none;
+}
+
+.input-field-trailing {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.input-field-has-icon .input-field-trailing {
+  grid-column: 3;
+}
+
+.input-field:focus-within {
+  border-color: color-mix(in srgb, var(--palette-blue) 58%, transparent);
+  background: color-mix(in srgb, var(--palette-navy) 92%, transparent);
   box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--palette-blue) 32%, transparent),
-    0 0 16px color-mix(in srgb, var(--palette-blue) 12%, transparent),
-    0 4px 12px color-mix(in srgb, var(--palette-navy) 22%, transparent),
-    inset 0 1px color-mix(in srgb, var(--palette-white) 3%, transparent);
+    0 0 0 2px color-mix(in srgb, var(--palette-blue) 28%, transparent),
+    0 0 16px color-mix(in srgb, var(--palette-blue) 14%, transparent),
+    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
 }

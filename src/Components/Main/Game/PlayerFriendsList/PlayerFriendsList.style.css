@@ -1,36 +1,19 @@
 .player-friends-list {
-  display: grid;
-  align-content: start;
-  gap: 10px;
-  width: 100%;
-  min-width: 0;
+  flex: 1;
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   padding-bottom: 12px;
 }
 
-.player-friends-list-item {
-  display: grid;
-  gap: 5px;
-  width: 100%;
-  min-width: 0;
-  padding: 13px 14px;
-  border: 1px solid color-mix(in srgb, var(--palette-cyan) 18%, transparent);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--palette-blue) 15%, var(--palette-navy));
-}
-
-.player-friends-list-item strong {
-  color: var(--palette-white);
-  font-size: 14px;
-  font-weight: 800;
-  overflow-wrap: anywhere;
-}
-
-.player-friends-list-item span {
+.player-friends-list-avatar {
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
+  border-radius: 50%;
   color: var(--palette-cyan);
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 0.12em;
+  background: color-mix(in srgb, var(--palette-blue) 12%, transparent);
+}
+
+.player-friends-list-avatar svg {
+  width: 20px;
+  height: 20px;
 }

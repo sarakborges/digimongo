@@ -22,6 +22,7 @@ import {
   type StoredPlayerProfile,
   isPlayerProfile
 } from '../Profile/isPlayerProfile.helper'
+import { normalizeDailyActivityStreak } from '../Profile/normalizeDailyActivityStreak.helper'
 import { queryClient } from '../Query/queryClient.helper'
 import { parseWorldSnapshot } from '../WorldRealtime/parseWorldSnapshot.helper'
 import {
@@ -111,18 +112,6 @@ function normalizePlayerFriendsState(
   return value as unknown as PlayerFriendsState
 }
 
-function normalizeDailyStreak(value: unknown) {
-  const streak = isRecord(value) ? value : {}
-
-  return {
-    lastDate: typeof streak.lastDate === 'string' ? streak.lastDate : '',
-    days:
-      Number.isSafeInteger(streak.days) && Number(streak.days) >= 0
-        ? Number(streak.days)
-        : 0
-  }
-}
-
 function normalizePlayerProfile(value: unknown): StoredPlayerProfile | null {
   if (!isRecord(value)) return null
 
@@ -135,8 +124,8 @@ function normalizePlayerProfile(value: unknown): StoredPlayerProfile | null {
       ...storedStatistics
     },
     dailyStreaks: {
-      captures: normalizeDailyStreak(dailyStreaks.captures),
-      accessPoints: normalizeDailyStreak(dailyStreaks.accessPoints)
+      captures: normalizeDailyActivityStreak(dailyStreaks.captures),
+      accessPoints: normalizeDailyActivityStreak(dailyStreaks.accessPoints)
     }
   }
 

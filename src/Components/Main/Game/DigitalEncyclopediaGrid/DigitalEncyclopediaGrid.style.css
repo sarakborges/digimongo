@@ -1,0 +1,53 @@
+.digital-encyclopedia-screen-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: start;
+  gap: 12px;
+  min-height: 0;
+  margin-right: -18px;
+  padding: 0 18px 84px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.button.digital-encyclopedia-screen-grid-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-height: 112px;
+  padding: 8px 4px;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--palette-white) 12%, transparent);
+  border-radius: 0;
+  text-align: center;
+}
+
+.digital-encyclopedia-screen-grid-artwork {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+}
+
+.digital-encyclopedia-screen-grid-artwork img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.digital-encyclopedia-screen-grid-entry strong {
+  color: var(--palette-white);
+  font-size: 10px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.digital-encyclopedia-screen-grid-entry > span:last-child {
+  color: color-mix(in srgb, var(--palette-white) 60%, transparent);
+  font-size: 9px;
+}

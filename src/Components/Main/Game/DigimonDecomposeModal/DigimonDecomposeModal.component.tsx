@@ -49,7 +49,7 @@ export function DigimonDecomposeModal({
           <Button
             type="button"
             variant="secondary"
-            className="game-control-button"
+            size="control"
             aria-label={getTexts('GAME_DETAILS_CANCEL_DECOMPOSE_LABEL', {
               '{{NAME}}': displayName
             })}
@@ -64,7 +64,7 @@ export function DigimonDecomposeModal({
           {!hasError && (
             <Button
               type="button"
-              className="game-control-button"
+              size="control"
               aria-label={getTexts('GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL', {
                 '{{NAME}}': displayName
               })}

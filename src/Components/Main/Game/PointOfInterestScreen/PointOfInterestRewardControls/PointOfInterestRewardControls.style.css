@@ -9,13 +9,3 @@
 .point-of-interest-screen-collect-button {
   width: 100%;
 }
-
-.point-of-interest-screen-collect-button:disabled {
-  opacity: 0.5;
-  box-shadow: none;
-  cursor: not-allowed;
-}
-
-.point-of-interest-screen-collect-button:disabled:active {
-  transform: none;
-}

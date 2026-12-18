@@ -10,7 +10,7 @@ export function addDungeonLayers(
   map: MapLibreMap,
   resolveColorToken: (token: string) => string
 ) {
-  const dungeonColor = resolveColorToken('--palette-lilac')
+  const dungeonColor = resolveColorToken('--palette-yellow')
 
   map.addLayer({
     id: 'dungeon-glow',

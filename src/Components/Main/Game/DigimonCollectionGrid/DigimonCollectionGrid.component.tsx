@@ -2,6 +2,7 @@ import { Button } from '../../../../DesignSystem/Button'
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 import { DigimonArtwork } from '../DigimonArtwork'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
+import { DigimonCollectionList } from '../DigimonCollectionList'
 
 import {
   getDigimonCp,
@@ -16,13 +17,15 @@ type DigimonCollectionGridProps = {
   collectionCount: number
   speciesById: Record<string, DigimonSpecies>
   onSelect: (digimon: CapturedDigimon) => void
+  displayFormat: 'table' | 'list'
 }
 
 export function DigimonCollectionGrid({
   digimons,
   collectionCount,
   speciesById,
-  onSelect
+  onSelect,
+  displayFormat
 }: DigimonCollectionGridProps) {
   if (digimons.length === 0) {
     const hasNoResults = collectionCount > 0
@@ -39,6 +42,16 @@ export function DigimonCollectionGrid({
             : 'GAME_COLLECTION_NO_DIGIMONS_DESCRIPTION'
         )}
         noResults={hasNoResults}
+      />
+    )
+  }
+
+  if (displayFormat === 'list') {
+    return (
+      <DigimonCollectionList
+        digimons={digimons}
+        speciesById={speciesById}
+        onSelect={onSelect}
       />
     )
   }

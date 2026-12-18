@@ -28,7 +28,8 @@ export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
     >
       <div className="player-profile-button-control">
         <Button
-          className="game-control-button player-profile-button-avatar"
+          size="control"
+          className="player-profile-button-avatar"
           type="button"
           aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
           title={getTexts('GAME_PLAYER_PROFILE_LABEL')}

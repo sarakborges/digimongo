@@ -74,14 +74,6 @@ export function getCaptureRewardCategories(
             value: `+${numberFormatter.format(rewards.digitalEnergy)}`
           }
         ]
-      : []),
-    ...(rewards.patternDiscovered
-      ? [
-          {
-            label: getTexts('GAME_CAPTURE_PATTERN_DISCOVERED_LABEL'),
-            value: getTexts('GAME_CAPTURE_PATTERN_DISCOVERED_VALUE')
-          }
-        ]
       : [])
   ]
 

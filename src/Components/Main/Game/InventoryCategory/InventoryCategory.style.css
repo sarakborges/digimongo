@@ -20,5 +20,18 @@
   flex-direction: column;
   margin: 0;
   padding: 0;
-  list-style: none;
+}
+
+.inventory-category-items-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 10px;
+}
+
+.inventory-category-items-table .inventory-item {
+  min-height: 128px;
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
 }

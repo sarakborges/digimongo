@@ -1,53 +1,11 @@
-.player-friend-request-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px;
-  border: 1px solid color-mix(in srgb, var(--palette-cyan) 18%, transparent);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--palette-blue) 15%, var(--palette-navy));
-}
-
-.player-friend-request-item-identity {
-  display: grid;
-  min-width: 0;
-  gap: 5px;
-}
-
-.player-friend-request-item-identity strong {
-  overflow: hidden;
-  color: var(--palette-white);
-  font-size: 13px;
-  font-weight: 800;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.player-friend-request-item-identity span {
-  color: var(--palette-cyan);
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 0.1em;
-}
-
-.player-friend-request-item-actions {
-  display: flex;
-  flex: 0 0 auto;
-  gap: 6px;
-}
-
-.player-friend-request-action {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  min-height: 34px;
-  height: 34px;
-  padding: 0;
+.player-friend-request-avatar {
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
   border-radius: 50%;
+  color: var(--palette-cyan);
+  background: color-mix(in srgb, var(--palette-blue) 12%, transparent);
 }
 
-.player-friend-request-action svg {
-  width: 12px;
-  height: 12px;
+.player-friend-request-avatar svg {
+  width: 20px;
+  height: 20px;
 }

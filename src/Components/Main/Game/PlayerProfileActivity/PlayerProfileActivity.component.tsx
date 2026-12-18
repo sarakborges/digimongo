@@ -8,8 +8,6 @@ import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'
 import { PlayerProfileMetricsList } from '../PlayerProfileMetricsList'
 import { PlayerProfileStreaks } from '../PlayerProfileStreaks'
 
-import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-
 import './PlayerProfileActivity.style.css'
 
 type PlayerProfileActivityProps = {
@@ -29,21 +27,9 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
   statistics,
   dailyStreaks
 }) => {
-  const numberFormatter = new Intl.NumberFormat(getTextLocale())
-
   return (
     <section className="player-profile-activity">
       <PlayerProfileLevelProgress experience={experience} />
-      <dl className="player-profile-activity-resources">
-        <div>
-          <dt>{getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL')}</dt>
-          <dd>{numberFormatter.format(digitalEnergy)}</dd>
-        </div>
-        <div>
-          <dt>{getTexts('GAME_PLAYER_PROFILE_CODE_FRAGMENTS_LABEL')}</dt>
-          <dd>{numberFormatter.format(codeFragments)}</dd>
-        </div>
-      </dl>
       <PlayerProfileStreaks dailyStreaks={dailyStreaks} />
       <PlayerProfileMetricsList
         codeFragments={codeFragments}

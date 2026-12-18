@@ -22,7 +22,8 @@ export const LevelUpModal: FC<LevelUpModalProps> = ({ level, onClose }) => (
       <strong className="level-up-modal-level">{level}</strong>
       <Button
         type="button"
-        className="game-control-button level-up-modal-close"
+        size="control"
+        className="level-up-modal-close"
         aria-label={getTexts('GAME_LEVEL_UP_CLOSE')}
         title={getTexts('GAME_LEVEL_UP_CLOSE')}
         onClick={onClose}
