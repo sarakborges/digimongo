@@ -4,8 +4,9 @@ import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
 
-export function readPlayerDigitamas(): PlayerDigitama[] {
-  const cloudState = getPlayerCloudState()
+export function readPlayerDigitamas(
+  cloudState = getPlayerCloudState()
+): PlayerDigitama[] {
 
   if (!cloudState && typeof window === 'undefined') {
     return []
