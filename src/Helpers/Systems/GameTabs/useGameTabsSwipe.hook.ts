@@ -78,8 +78,9 @@ export function useGameTabsSwipe<T extends string>({
     const surface = surfaceRef.current
     if (!surface) return false
 
-    const swipePageContainer =
-      surface.querySelector<HTMLElement>('.game-tabs-swipe-pages')
+    const swipePageContainer = surface.querySelector<HTMLElement>(
+      '.game-tabs-swipe-pages'
+    )
     const swipeViewport = swipePageContainer ?? surface
     const width = swipeViewport.getBoundingClientRect().width
     if (width === 0) return false
