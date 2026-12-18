@@ -69,7 +69,7 @@ export function NameEditModal({
             <Button
               type="button"
               variant="secondary"
-              className="game-control-button"
+              size="control"
               aria-label={cancelLabel}
               title={cancelLabel}
               onClick={onCancel}
@@ -79,7 +79,7 @@ export function NameEditModal({
             </Button>
             <Button
               type="submit"
-              className="game-control-button"
+              size="control"
               disabled={isSaving}
               aria-label={saveLabel}
               title={saveLabel}

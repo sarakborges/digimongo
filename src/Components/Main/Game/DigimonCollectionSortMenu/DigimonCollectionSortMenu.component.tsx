@@ -80,7 +80,7 @@ export function DigimonCollectionSortMenu({
       </div>
       <Button
         type="button"
-        className="game-control-button game-back-button digimon-collection-screen-sort-close"
+        size="control" className="game-back-button digimon-collection-screen-sort-close"
         aria-label={getTexts('UI_BACK_TO_MENU')}
         title={getTexts('UI_BACK_TO_MENU')}
         onClick={onClose}

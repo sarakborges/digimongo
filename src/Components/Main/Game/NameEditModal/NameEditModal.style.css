@@ -44,18 +44,3 @@
   justify-content: flex-end;
   gap: 8px;
 }
-
-.name-edit-modal-actions .button {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  min-height: 40px;
-  height: 40px;
-  padding: 0;
-  border-radius: 50%;
-}
-
-.name-edit-modal-actions svg {
-  width: 14px;
-  height: 14px;
-}
