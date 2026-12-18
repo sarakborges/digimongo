@@ -1,5 +1,8 @@
+import { useState } from 'react'
+
 import { Button } from '../../../../DesignSystem/Button'
 import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
+import { DigimonTrainingConfirmationModal } from '../DigimonTrainingConfirmationModal'
 import { FaArrowUp } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -19,8 +22,12 @@ export function DigimonTrainingPanelAction({
   onTrain
 }: DigimonTrainingPanelActionProps) {
   const operation = useAsyncOperation()
+  const [confirmationOpen, setConfirmationOpen] = useState(false)
 
-  const handleTrain = () => operation.run(onTrain)
+  const handleTrain = () => {
+    setConfirmationOpen(false)
+    void operation.run(onTrain)
+  }
   const handleRetry = async () => {
     await operation.retry()
   }
@@ -40,15 +47,22 @@ export function DigimonTrainingPanelAction({
   }
 
   return (
-    <Button
-      type="button"
-      className="digimon-training-panel-button"
-      disabled={!canTrain}
-      onClick={handleTrain}
-      aria-label={buttonLabel}
-    >
-      {canTrain && <FaArrowUp aria-hidden="true" />}
-      <span className="digimon-training-panel-button-label">{buttonLabel}</span>
-    </Button>
+    <>
+      <Button
+        type="button"
+        className="digimon-training-panel-button"
+        disabled={!canTrain}
+        onClick={() => setConfirmationOpen(true)}
+        aria-label={buttonLabel}
+      >
+        {canTrain && <FaArrowUp aria-hidden="true" />}
+        <span className="digimon-training-panel-button-label">{buttonLabel}</span>
+      </Button>
+      <DigimonTrainingConfirmationModal
+        open={confirmationOpen}
+        onCancel={() => setConfirmationOpen(false)}
+        onConfirm={handleTrain}
+      />
+    </>
   )
 }

@@ -173,6 +173,12 @@ export const GAME_DETAILS_IV_APPRAISAL_LABEL =
   'IV appraisal: {{COUNT}} of 3 stars'
 export const GAME_DETAILS_IV_ARIA_LABEL = '{{STAT}} IV'
 
+export const GAME_TRAINING_CONFIRMATION_TITLE = 'POWER UP THIS DIGIMON?'
+export const GAME_TRAINING_CONFIRMATION_DESCRIPTION =
+  'Confirm to spend the Digital Energy and Species Code shown above and increase this Digimon’s level.'
+export const GAME_TRAINING_CANCEL_LABEL = 'Cancel Power Up'
+export const GAME_TRAINING_CONFIRM_LABEL = 'Confirm Power Up'
+
 export const GAME_CAPTURE_REWARDS_LABEL = 'Capture rewards'
 export const GAME_CAPTURE_REWARD_DIGITAL_ENERGY = '+{{COUNT}} DIGITAL ENERGY'
 export const GAME_CAPTURE_REWARD_SPECIES_CODE = '+{{COUNT}} {{NAME}} CODE'
