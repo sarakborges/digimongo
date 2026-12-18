@@ -9,7 +9,6 @@ import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 export function readPlayerProfile(
   cloudState = getPlayerCloudState()
 ): PlayerProfile | null {
-
   if (!cloudState) {
     return null
   }
