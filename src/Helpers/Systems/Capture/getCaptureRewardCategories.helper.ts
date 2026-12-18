@@ -74,7 +74,7 @@ export function getCaptureRewardCategories(
             value: `+${numberFormatter.format(rewards.digitalEnergy)}`
           }
         ]
-      : []),
+      : [])
   ]
 
   return [

@@ -26,7 +26,8 @@ export function DigimonDetailsScreenActions({
       />
       <Button
         type="button"
-        size="control" className="digimon-details-screen-decompose"
+        size="control"
+        className="digimon-details-screen-decompose"
         aria-label={getTexts('GAME_DETAILS_DECOMPOSE_LABEL', {
           '{{NAME}}': displayName
         })}

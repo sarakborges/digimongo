@@ -1,14 +1,14 @@
-import { FaArrowDownWideShort, FaArrowDownAZ } from 'react-icons/fa6'
-
 import { GameListControls } from '../../../../DesignSystem/GameListControls'
-import { getTexts } from '../../../../Helpers/Language'
-import { usePlayerInventory } from '../../../../Helpers/Systems/Inventory'
-import { useInventoryScreen } from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
-import { usePlayerProfile } from '../../../../Helpers/Systems/Profile'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { InventoryCategory } from '../InventoryCategory'
 import { InventoryResources } from '../InventoryResources'
+import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
+
+import { getTexts } from '../../../../Helpers/Language'
+import { usePlayerInventory } from '../../../../Helpers/Systems/Inventory'
+import { useInventoryScreen } from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
+import { usePlayerProfile } from '../../../../Helpers/Systems/Profile'
 
 import './InventoryScreen.style.css'
 

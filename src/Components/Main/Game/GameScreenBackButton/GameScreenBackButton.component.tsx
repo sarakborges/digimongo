@@ -15,7 +15,8 @@ export function GameScreenBackButton({
   return (
     <Button
       type="button"
-      size="control" className="game-back-button"
+      size="control"
+      className="game-back-button"
       aria-label={ariaLabel}
       title={title}
       onClick={onClick}

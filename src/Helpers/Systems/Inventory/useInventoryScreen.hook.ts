@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react'
 
-import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
-
 import { ITEM_CATALOG, ITEM_CATEGORIES } from '../../../GameData/Items'
 import type { CatalogItem, ItemCategory } from '../../../Types'
 import { getTextLocale } from '../../Language'
+import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
 
 type OwnedItem = CatalogItem & { quantity: number }
 type OwnedCategory = { category: ItemCategory; items: OwnedItem[] }
@@ -18,8 +17,7 @@ export function useInventoryScreen(
     'digimongo.items.display-format'
   )
   const [sortMethod, setSortMethod] = useState<InventorySortMethod>('name')
-  const [sortDirection, setSortDirection] =
-    useState<SortDirection>('ascending')
+  const [sortDirection, setSortDirection] = useState<SortDirection>('ascending')
 
   const categories = useMemo<OwnedCategory[]>(() => {
     const quantities = new Map(

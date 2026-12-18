@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { FaList, FaTableCells } from 'react-icons/fa6'
 
 import { Button } from '../Button'
+import { FaList, FaTableCells } from 'react-icons/fa6'
 
 import './GameListControls.style.css'
 
@@ -37,7 +37,9 @@ export function GameListControls({
 }: GameListControlsProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const controlsRef = useRef<HTMLDivElement | null>(null)
-  const selectedOption = sortOptions.find((option) => option.value === sortValue)
+  const selectedOption = sortOptions.find(
+    (option) => option.value === sortValue
+  )
 
   useEffect(() => {
     if (!menuOpen) return
@@ -72,7 +74,11 @@ export function GameListControls({
         title={viewButtonLabel}
         onClick={() => onFormatChange(format === 'table' ? 'list' : 'table')}
       >
-        {format === 'table' ? <FaList aria-hidden="true" /> : <FaTableCells aria-hidden="true" />}
+        {format === 'table' ? (
+          <FaList aria-hidden="true" />
+        ) : (
+          <FaTableCells aria-hidden="true" />
+        )}
       </Button>
       <Button
         type="button"
@@ -113,7 +119,10 @@ export function GameListControls({
               <span>{option.icon}</span>
               <span>{option.label}</span>
               {option.value === sortValue && (
-                <span className="game-list-controls-option-direction" aria-hidden="true">
+                <span
+                  className="game-list-controls-option-direction"
+                  aria-hidden="true"
+                >
                   {sortDirection === 'ascending' ? '↑' : '↓'}
                 </span>
               )}

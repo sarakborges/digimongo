@@ -45,9 +45,7 @@ export function Input({
         className={['input-field-control', className].filter(Boolean).join(' ')}
         {...rest}
       />
-      {trailing && (
-        <span className="input-field-trailing">{trailing}</span>
-      )}
+      {trailing && <span className="input-field-trailing">{trailing}</span>}
     </div>
   )
 }

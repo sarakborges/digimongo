@@ -27,7 +27,8 @@ export function DigimonCollectionSortTrigger({
   return (
     <Button
       type="button"
-      size="control" className="digimon-collection-screen-sort-trigger"
+      size="control"
+      className="digimon-collection-screen-sort-trigger"
       aria-label={getTexts('GAME_COLLECTION_SORT_BUTTON_LABEL', {
         '{{METHOD}}': sortLabel,
         '{{DIRECTION}}': sortDirectionLabel

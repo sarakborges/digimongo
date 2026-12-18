@@ -22,6 +22,7 @@ import {
   type StoredPlayerProfile,
   isPlayerProfile
 } from '../Profile/isPlayerProfile.helper'
+import { normalizeDailyActivityStreak } from '../Profile/normalizeDailyActivityStreak.helper'
 import { queryClient } from '../Query/queryClient.helper'
 import { parseWorldSnapshot } from '../WorldRealtime/parseWorldSnapshot.helper'
 import {
@@ -36,7 +37,6 @@ import {
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
 import { mergePlayerInventoryRewards } from './mergePlayerInventoryRewards.helper'
 import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
-import { normalizeDailyActivityStreak } from '../Profile/normalizeDailyActivityStreak.helper'
 import { readPlayerInventoryItems } from './readPlayerInventoryItems.helper'
 import { requestPlayerCloud } from './requestPlayerCloud.helper'
 

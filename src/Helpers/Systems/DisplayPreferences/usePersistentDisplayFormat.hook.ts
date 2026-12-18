@@ -4,7 +4,9 @@ export type DisplayFormat = 'list' | 'table'
 
 function readDisplayFormat(storageKey: string): DisplayFormat {
   try {
-    return window.localStorage.getItem(storageKey) === 'table' ? 'table' : 'list'
+    return window.localStorage.getItem(storageKey) === 'table'
+      ? 'table'
+      : 'list'
   } catch {
     return 'list'
   }

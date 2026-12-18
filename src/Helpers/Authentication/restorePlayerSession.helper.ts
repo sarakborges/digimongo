@@ -1,9 +1,9 @@
-import type { AuthSession } from './authenticate.helper'
 import {
-  getPlayerCloudApiBaseUrl,
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
-  PLAYER_CLOUD_TOKEN_STORAGE_KEY
+  PLAYER_CLOUD_TOKEN_STORAGE_KEY,
+  getPlayerCloudApiBaseUrl
 } from '../Systems/PlayerCloud/playerCloudStore.helper'
+import type { AuthSession } from './authenticate.helper'
 
 type PlayerSessionRestoreResult = {
   isAuthenticated: boolean
@@ -25,7 +25,9 @@ function isAuthSession(value: unknown): value is AuthSession {
 }
 
 async function restoreStoredPlayerSession(): Promise<PlayerSessionRestoreResult> {
-  const accessToken = window.localStorage.getItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
+  const accessToken = window.localStorage.getItem(
+    PLAYER_CLOUD_TOKEN_STORAGE_KEY
+  )
   const refreshToken = window.localStorage.getItem(
     PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY
   )

@@ -57,7 +57,10 @@ export function DigimonCollectionList({
                 {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
               </span>
             </span>
-            <span className="game-list-item-trailing digimon-collection-screen-list-arrow" aria-hidden="true">
+            <span
+              className="game-list-item-trailing digimon-collection-screen-list-arrow"
+              aria-hidden="true"
+            >
               ›
             </span>
           </GameListItem>

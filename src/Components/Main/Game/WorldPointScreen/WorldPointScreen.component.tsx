@@ -32,7 +32,9 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
       ? 'world-point-screen-unavailable'
       : '',
     'game-screen-surface'
-  ].filter(Boolean).join(' ')
+  ]
+    .filter(Boolean)
+    .join(' ')
   const category = <p className="world-point-screen-eyebrow">{categoryLabel}</p>
   const image = imageVisible && (
     <img

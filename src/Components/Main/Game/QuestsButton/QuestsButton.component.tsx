@@ -14,7 +14,8 @@ type QuestsButtonProps = {
 export const QuestsButton: FC<QuestsButtonProps> = ({ onClick }) => (
   <Button
     type="button"
-    size="control" className="quests-button"
+    size="control"
+    className="quests-button"
     aria-label={getTexts('GAME_OPEN_QUESTS')}
     title={getTexts('GAME_OPEN_QUESTS')}
     onClick={(event) => {

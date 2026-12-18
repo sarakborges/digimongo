@@ -25,7 +25,10 @@ export function PlayerFriendsList({ friends }: PlayerFriendsListProps) {
   return (
     <div className="player-friends-list" role="list">
       {friends.map((friend) => (
-        <GameListItem key={friend.friendCode} className="player-friends-list-item">
+        <GameListItem
+          key={friend.friendCode}
+          className="player-friends-list-item"
+        >
           <span className="game-list-item-leading player-friends-list-avatar">
             <FaUser aria-hidden="true" />
           </span>

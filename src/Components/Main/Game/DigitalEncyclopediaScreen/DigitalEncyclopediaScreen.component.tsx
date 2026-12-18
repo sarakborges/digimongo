@@ -1,10 +1,10 @@
-import type { DigimonSpecies } from '../../../../Types'
 import { GameListControls } from '../../../../DesignSystem/GameListControls'
-import { FaArrowDownAZ, FaLayerGroup, FaShieldHalved } from 'react-icons/fa6'
+import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaDetail } from '../DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { FaArrowDownAZ, FaLayerGroup, FaShieldHalved } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'

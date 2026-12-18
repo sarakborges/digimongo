@@ -14,10 +14,7 @@ export function DigitalEncyclopediaEntry({
   onSelect
 }: DigitalEncyclopediaEntryProps) {
   return (
-    <GameListItem
-      ariaLabel={species.name}
-      onClick={() => onSelect(species.id)}
-    >
+    <GameListItem ariaLabel={species.name} onClick={() => onSelect(species.id)}>
       <span className="game-list-item-leading">
         <DigimonArtwork
           src={species.image}
@@ -30,7 +27,10 @@ export function DigitalEncyclopediaEntry({
         <strong className="game-list-item-title">{species.name}</strong>
         <span className="game-list-item-description">{species.stage}</span>
       </span>
-      <span className="game-list-item-trailing digital-encyclopedia-screen-entry-arrow" aria-hidden="true">
+      <span
+        className="game-list-item-trailing digital-encyclopedia-screen-entry-arrow"
+        aria-hidden="true"
+      >
         ›
       </span>
     </GameListItem>

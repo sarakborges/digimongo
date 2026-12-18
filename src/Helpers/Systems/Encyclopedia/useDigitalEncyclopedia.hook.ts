@@ -1,9 +1,8 @@
 import { useCallback, useMemo, useState } from 'react'
 
-import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
-
 import type { DigimonSpecies } from '../../../Types'
 import { getTextLocale } from '../../Language'
+import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
 
 type EncyclopediaSortMethod = 'name' | 'stage' | 'attribute'
 type SortDirection = 'ascending' | 'descending'
@@ -13,7 +12,9 @@ export function useDigitalEncyclopedia(
   onBack: () => void
 ) {
   const [searchTerm, setSearchTerm] = useState('')
-  const [selectedSpeciesId, setSelectedSpeciesId] = useState<string | null>(null)
+  const [selectedSpeciesId, setSelectedSpeciesId] = useState<string | null>(
+    null
+  )
   const [viewFormat, setViewFormat] = usePersistentDisplayFormat(
     'digimongo.encyclopedia.display-format'
   )

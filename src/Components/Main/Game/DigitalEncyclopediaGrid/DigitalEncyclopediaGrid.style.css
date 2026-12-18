@@ -21,7 +21,8 @@
   width: 100%;
   min-height: 112px;
   padding: 8px 4px;
-  border-bottom: 1px solid color-mix(in srgb, var(--palette-white) 12%, transparent);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--palette-white) 12%, transparent);
   border-radius: 0;
   text-align: center;
 }

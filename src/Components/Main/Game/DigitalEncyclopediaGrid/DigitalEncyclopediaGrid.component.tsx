@@ -16,7 +16,11 @@ export function DigitalEncyclopediaGrid({
   return (
     <div className="digital-encyclopedia-screen-grid" role="list">
       {speciesList.map((species) => (
-        <div className="digital-encyclopedia-screen-grid-item" role="listitem" key={species.id}>
+        <div
+          className="digital-encyclopedia-screen-grid-item"
+          role="listitem"
+          key={species.id}
+        >
           <Button
             type="button"
             variant="ghost"
@@ -25,7 +29,12 @@ export function DigitalEncyclopediaGrid({
             onClick={() => onSelectSpecies(species.id)}
           >
             <span className="digital-encyclopedia-screen-grid-artwork">
-              <DigimonArtwork src={species.image} alt="" loading="lazy" draggable={false} />
+              <DigimonArtwork
+                src={species.image}
+                alt=""
+                loading="lazy"
+                draggable={false}
+              />
             </span>
             <strong>{species.name}</strong>
             <span>{species.stage}</span>

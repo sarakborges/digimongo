@@ -36,9 +36,7 @@ export function InventoryResources({
     <section className="inventory-resources">
       <h2>{getTexts('GAME_INVENTORY_RESOURCES_TITLE')}</h2>
       <ul
-        className={
-          displayFormat === 'table' ? 'inventory-resources-table' : ''
-        }
+        className={displayFormat === 'table' ? 'inventory-resources-table' : ''}
       >
         {resources.map((resource) => (
           <li key={resource.id}>
