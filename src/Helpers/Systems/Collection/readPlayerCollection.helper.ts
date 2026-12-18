@@ -5,8 +5,9 @@ import { isCapturedDigimon } from './isCapturedDigimon.helper'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 
-export function readPlayerCollection(): CapturedDigimon[] {
-  const cloudState = getPlayerCloudState()
+export function readPlayerCollection(
+  cloudState = getPlayerCloudState()
+): CapturedDigimon[] {
 
   if (!cloudState) {
     return []
