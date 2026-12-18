@@ -41,7 +41,7 @@ export function usePlayerCloudSession(position: Coordinates | null) {
     return () => {
       isActive = false
     }
-  }, [cloudState, hasError, position])
+  }, [hasError, position])
 
   useEffect(() => {
     const handleFriendsUpdated = () => {
