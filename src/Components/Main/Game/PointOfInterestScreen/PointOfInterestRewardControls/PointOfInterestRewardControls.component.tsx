@@ -41,6 +41,7 @@ export const PointOfInterestRewardControls: FC<
         <Button
           type="button"
           className="point-of-interest-screen-collect-button"
+          variant={isAvailable ? 'primary' : 'violet'}
           disabled={!isAvailable}
           onClick={handleCollectReward}
         >

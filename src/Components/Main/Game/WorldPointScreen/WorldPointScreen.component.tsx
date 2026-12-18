@@ -11,6 +11,7 @@ type WorldPointScreenProps = {
   name: string
   imageUrl?: string
   children?: ReactNode
+  available?: boolean
 }
 
 export const WorldPointScreen: FC<WorldPointScreenProps> = ({
@@ -19,15 +20,19 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   categoryLabel,
   name,
   imageUrl,
-  children
+  children,
+  available = true
 }) => {
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null)
   const imageVisible = Boolean(imageUrl) && failedImageUrl !== imageUrl
   const className = [
     'world-point-screen',
     `world-point-screen-${variant}`,
+    variant === 'access-point' && !available
+      ? 'world-point-screen-unavailable'
+      : '',
     'game-screen-surface'
-  ].join(' ')
+  ].filter(Boolean).join(' ')
   const category = <p className="world-point-screen-eyebrow">{categoryLabel}</p>
   const image = imageVisible && (
     <img

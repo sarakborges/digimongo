@@ -19,8 +19,12 @@
   --world-point-screen-accent: var(--palette-blue);
 }
 
+.world-point-screen-unavailable {
+  --world-point-screen-accent: var(--palette-violet);
+}
+
 .world-point-screen-dungeon {
-  --world-point-screen-accent: var(--palette-lilac);
+  --world-point-screen-accent: var(--palette-yellow);
 }
 
 .world-point-screen-hero {
