@@ -1,5 +1,7 @@
 import { useCallback, useState } from 'react'
 
+import { useMutation } from '@tanstack/react-query'
+
 import type {
   AccessPointInteractionResult,
   DigimonEncounter,
@@ -20,6 +22,17 @@ export function useGameWorldInteractions({
     useState<PointOfInterest | null>(null)
   const [selectedDungeon, setSelectedDungeon] =
     useState<PointOfInterest | null>(null)
+  const { mutateAsync: collectReward } = useMutation({
+    mutationKey: ['player-cloud', 'access-point'],
+    mutationFn: ({
+      pointId,
+      idempotencyKey
+    }: {
+      pointId: string
+      idempotencyKey: string
+    }) => collectPointOfInterestReward(pointId, idempotencyKey),
+    retry: false
+  })
 
   const handlePointOfInterestSelect = useCallback((point: PointOfInterest) => {
     setSelectedPointOfInterest(point)
@@ -57,12 +70,12 @@ export function useGameWorldInteractions({
         throw new Error('No Access Point is selected.')
       }
 
-      return collectPointOfInterestReward(
-        selectedPointOfInterest.id,
+      return collectReward({
+        pointId: selectedPointOfInterest.id,
         idempotencyKey
-      )
+      })
     },
-    [selectedPointOfInterest]
+    [collectReward, selectedPointOfInterest]
   )
 
   return {
