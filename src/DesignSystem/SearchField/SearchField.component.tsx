@@ -1,3 +1,5 @@
+import type { InputHTMLAttributes } from 'react'
+
 import { Button } from '../Button'
 import { Input } from '../Input'
 import { FaMagnifyingGlass, FaXmark } from 'react-icons/fa6'
@@ -12,6 +14,11 @@ type SearchFieldProps = {
   onChange: (value: string) => void
   onClear?: () => void
   clearLabel?: string
+  showIcon?: boolean
+  inputProps?: Pick<
+    InputHTMLAttributes<HTMLInputElement>,
+    'inputMode' | 'maxLength' | 'autoComplete' | 'disabled'
+  >
 }
 
 export function SearchField({
@@ -21,11 +28,19 @@ export function SearchField({
   placeholder,
   onChange,
   onClear,
-  clearLabel
+  clearLabel,
+  showIcon = true,
+  inputProps
 }: SearchFieldProps) {
   return (
-    <div className="search-field">
-      <FaMagnifyingGlass className="search-field-icon" aria-hidden="true" />
+    <div
+      className={
+        showIcon ? 'search-field' : 'search-field search-field-no-icon'
+      }
+    >
+      {showIcon && (
+        <FaMagnifyingGlass className="search-field-icon" aria-hidden="true" />
+      )}
       <Input
         id={id}
         label={label}
@@ -35,6 +50,7 @@ export function SearchField({
         placeholder={placeholder}
         autoComplete="off"
         onChange={(event) => onChange(event.target.value)}
+        {...inputProps}
       />
       {value && onClear && (
         <Button

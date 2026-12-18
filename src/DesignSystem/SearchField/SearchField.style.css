@@ -20,6 +20,10 @@
     box-shadow 180ms ease;
 }
 
+.search-field-no-icon {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
 .search-field-icon {
   grid-column: 1;
   grid-row: 1 / span 2;
@@ -39,6 +43,10 @@
   letter-spacing: 0.08em;
 }
 
+.search-field-no-icon .input-field-label {
+  grid-column: 1;
+}
+
 .search-field .input-field-control,
 .search-field .input-field-control:focus-visible {
   grid-column: 2;
@@ -55,6 +63,11 @@
   background: transparent;
   box-shadow: none;
   font-size: 13px;
+}
+
+.search-field-no-icon .input-field-control,
+.search-field-no-icon .input-field-control:focus-visible {
+  grid-column: 1;
 }
 
 .search-field .input-field-control::placeholder {
@@ -77,6 +90,10 @@
   color: var(--palette-white);
   background: transparent;
   box-shadow: none;
+}
+
+.search-field-no-icon .button.search-field-clear {
+  grid-column: 2;
 }
 
 .search-field .button.search-field-clear:focus-visible {
