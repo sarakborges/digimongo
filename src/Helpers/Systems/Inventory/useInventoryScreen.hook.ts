@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 
+import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
+
 import { ITEM_CATALOG, ITEM_CATEGORIES } from '../../../GameData/Items'
 import type { CatalogItem, ItemCategory } from '../../../Types'
 import { getTextLocale } from '../../Language'
@@ -12,7 +14,9 @@ type SortDirection = 'ascending' | 'descending'
 export function useInventoryScreen(
   inventory: { itemId: string; quantity: number }[]
 ) {
-  const [displayFormat, setDisplayFormat] = useState<'table' | 'list'>('table')
+  const [displayFormat, setDisplayFormat] = usePersistentDisplayFormat(
+    'digimongo.items.display-format'
+  )
   const [sortMethod, setSortMethod] = useState<InventorySortMethod>('name')
   const [sortDirection, setSortDirection] =
     useState<SortDirection>('ascending')
