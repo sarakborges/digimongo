@@ -14,21 +14,6 @@
     both;
 }
 
-.inventory-screen-heading {
-  display: grid;
-  align-items: center;
-  justify-items: center;
-  min-height: 42px;
-}
-
-.inventory-screen-heading h1 {
-  margin: 0;
-  color: var(--palette-white);
-  font-size: 15px;
-  font-weight: 850;
-  letter-spacing: 0.12em;
-}
-
 .inventory-screen-content {
   display: flex;
   flex: 1;

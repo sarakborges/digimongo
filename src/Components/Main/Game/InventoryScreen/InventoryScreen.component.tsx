@@ -7,6 +7,8 @@ import { InventoryCategory } from '../InventoryCategory'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerInventory } from '../../../../Helpers/Systems/Inventory'
+import { usePlayerProfile } from '../../../../Helpers/Systems/Profile'
+import { InventoryResources } from '../InventoryResources'
 
 import './InventoryScreen.style.css'
 
@@ -16,6 +18,7 @@ type InventoryScreenProps = {
 
 export function InventoryScreen({ onBack }: InventoryScreenProps) {
   const inventory = usePlayerInventory()
+  const { profile } = usePlayerProfile()
   const ownedCategories = useMemo(() => {
     const quantities = new Map(
       inventory.items.map((item) => [item.itemId, item.quantity])
@@ -51,9 +54,6 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
         ariaLabel={getTexts('GAME_INVENTORY_BACK_LABEL')}
         onClick={onBack}
       />
-      <header className="inventory-screen-heading">
-        <h1>{getTexts('GAME_INVENTORY_TITLE')}</h1>
-      </header>
 
       {inventory.status === 'loading' && (
         <p className="inventory-screen-status" role="status">
@@ -71,6 +71,10 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
       {inventory.status === 'ready' &&
         (ownedCategories.length > 0 ? (
           <div className="inventory-screen-content">
+            <InventoryResources
+              digitalEnergy={profile?.digitalEnergy ?? 0}
+              codeFragments={profile?.codeFragments ?? 0}
+            />
             {ownedCategories.map(({ category, items }) => (
               <InventoryCategory
                 key={category.id}
@@ -80,10 +84,16 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
             ))}
           </div>
         ) : (
-          <DigimonCollectionEmptyState
+          <>
+            <InventoryResources
+              digitalEnergy={profile?.digitalEnergy ?? 0}
+              codeFragments={profile?.codeFragments ?? 0}
+            />
+            <DigimonCollectionEmptyState
             title={getTexts('GAME_INVENTORY_NO_ITEMS_TITLE')}
-            description={getTexts('GAME_INVENTORY_NO_ITEMS_DESCRIPTION')}
-          />
+              description={getTexts('GAME_INVENTORY_NO_ITEMS_DESCRIPTION')}
+            />
+          </>
         ))}
     </section>
   )
