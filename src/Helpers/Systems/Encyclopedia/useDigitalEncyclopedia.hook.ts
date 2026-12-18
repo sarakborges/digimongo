@@ -3,23 +3,43 @@ import { useCallback, useMemo, useState } from 'react'
 import type { DigimonSpecies } from '../../../Types'
 import { getTextLocale } from '../../Language'
 
+type EncyclopediaSortMethod = 'name' | 'stage' | 'attribute'
+type SortDirection = 'ascending' | 'descending'
+
 export function useDigitalEncyclopedia(
   speciesById: Record<string, DigimonSpecies>,
   onBack: () => void
 ) {
   const [searchTerm, setSearchTerm] = useState('')
-  const [selectedSpeciesId, setSelectedSpeciesId] = useState<string | null>(
-    null
-  )
+  const [selectedSpeciesId, setSelectedSpeciesId] = useState<string | null>(null)
+  const [viewFormat, setViewFormat] = useState<'table' | 'list'>('table')
+  const [sortMethod, setSortMethod] = useState<EncyclopediaSortMethod>('name')
+  const [sortDirection, setSortDirection] = useState<SortDirection>('ascending')
 
   const allSpeciesList = useMemo(
     () =>
-      Object.values(speciesById).sort((left, right) =>
-        left.name.localeCompare(right.name, getTextLocale(), {
-          sensitivity: 'base'
-        })
-      ),
-    [speciesById]
+      Object.values(speciesById).sort((left, right) => {
+        const leftValue =
+          sortMethod === 'stage'
+            ? left.stage
+            : sortMethod === 'attribute'
+              ? left.attribute
+              : left.name
+        const rightValue =
+          sortMethod === 'stage'
+            ? right.stage
+            : sortMethod === 'attribute'
+              ? right.attribute
+              : right.name
+        const comparison = leftValue.localeCompare(
+          rightValue,
+          getTextLocale(),
+          { numeric: true, sensitivity: 'base' }
+        )
+
+        return sortDirection === 'ascending' ? comparison : -comparison
+      }),
+    [sortDirection, sortMethod, speciesById]
   )
   const speciesList = useMemo(() => {
     const normalizedSearch = searchTerm
@@ -52,14 +72,34 @@ export function useDigitalEncyclopedia(
 
     onBack()
   }, [onBack, selectedSpecies])
+  const handleSortChange = useCallback(
+    (method: string) => {
+      const nextMethod = method as EncyclopediaSortMethod
+      if (nextMethod === sortMethod) {
+        setSortDirection((current) =>
+          current === 'ascending' ? 'descending' : 'ascending'
+        )
+        return
+      }
+
+      setSortMethod(nextMethod)
+      setSortDirection('ascending')
+    },
+    [sortMethod]
+  )
 
   return {
     searchTerm,
     selectedSpecies,
     speciesList,
     allSpeciesList,
+    viewFormat,
+    setViewFormat,
+    sortMethod,
+    sortDirection,
     handleBack,
     handleSearchChange: setSearchTerm,
-    handleSelectSpecies: setSelectedSpeciesId
+    handleSelectSpecies: setSelectedSpeciesId,
+    handleSortChange
   }
 }
