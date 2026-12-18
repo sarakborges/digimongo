@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { SearchField } from '../../../../DesignSystem/SearchField'
+import { Input } from '../../../../DesignSystem/Input'
 import { FaUserPlus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -43,20 +43,20 @@ export function PlayerFriendAdd({
     <div className="player-friend-add">
       <form className="player-friend-add-form" onSubmit={handleSubmit}>
         <div className="player-friend-add-input">
-          <SearchField
+          <Input
             id="player-friend-code"
             label={getTexts('GAME_FRIENDS_FRIEND_CODE_LABEL')}
             value={draft}
+            type="text"
             placeholder={getTexts('GAME_FRIENDS_FRIEND_CODE_PLACEHOLDER')}
-            showIcon={false}
-            inputProps={{
-              inputMode: 'numeric',
-              autoComplete: 'off',
-              maxLength: 12,
-              disabled
-            }}
-            onChange={(value) =>
-              setDraft(value.replace(/\D/g, '').slice(0, 12))
+            inputMode="numeric"
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            maxLength={12}
+            disabled={disabled}
+            onChange={(event) =>
+              setDraft(event.target.value.replace(/\D/g, '').slice(0, 12))
             }
           />
         </div>

@@ -26,16 +26,6 @@
   text-align: left;
 }
 
-.name-edit-modal-controls .input-field-label {
-  font-size: 10px;
-}
-
-.name-edit-modal-controls .input-field-control {
-  min-height: 40px;
-  padding: 0 10px;
-  font-size: 14px;
-}
-
 .name-edit-modal-actions {
   display: flex;
   flex: 0 0 auto;

@@ -43,13 +43,17 @@
   text-align: left;
 }
 
-.modal-dialog .input-field-control {
+.modal-dialog .input-field {
   background: var(--palette-blue);
 }
 
-.modal-dialog .input-field-control:focus-visible {
+.modal-dialog .input-field:focus-within {
   background: color-mix(in srgb, var(--palette-blue) 82%, var(--palette-white));
   box-shadow:
     0 0 0 3px color-mix(in srgb, var(--palette-blue) 36%, transparent),
     0 0 16px color-mix(in srgb, var(--palette-blue) 16%, transparent);
+}
+
+.modal-dialog .input-field-control {
+  background: transparent;
 }

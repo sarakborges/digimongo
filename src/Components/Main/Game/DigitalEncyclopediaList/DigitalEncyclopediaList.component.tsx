@@ -1,5 +1,6 @@
-import { SearchField } from '../../../../DesignSystem/SearchField'
+import { Input } from '../../../../DesignSystem/Input'
 import type { DigimonSpecies } from '../../../../Types'
+import { FaMagnifyingGlass } from 'react-icons/fa6'
 import { DigitalEncyclopediaEntry } from '../DigitalEncyclopediaEntry'
 import { DigitalEncyclopediaGrid } from '../DigitalEncyclopediaGrid'
 
@@ -25,12 +26,14 @@ export function DigitalEncyclopediaList({
   return (
     <>
       <div className="digital-encyclopedia-screen-search">
-        <SearchField
+        <Input
           id="digital-encyclopedia-search"
           label={getTexts('GAME_ENCYCLOPEDIA_SEARCH_LABEL')}
+          icon={<FaMagnifyingGlass aria-hidden="true" />}
+          type="search"
           value={searchTerm}
           placeholder={getTexts('GAME_ENCYCLOPEDIA_SEARCH_PLACEHOLDER')}
-          onChange={onSearchChange}
+          onChange={(event) => onSearchChange(event.target.value)}
         />
       </div>
 
