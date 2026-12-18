@@ -36,6 +36,7 @@ import {
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
 import { mergePlayerInventoryRewards } from './mergePlayerInventoryRewards.helper'
 import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
+import { normalizeDailyActivityStreak } from '../Profile/normalizeDailyActivityStreak.helper'
 import { readPlayerInventoryItems } from './readPlayerInventoryItems.helper'
 import { requestPlayerCloud } from './requestPlayerCloud.helper'
 
@@ -111,18 +112,6 @@ function normalizePlayerFriendsState(
   return value as unknown as PlayerFriendsState
 }
 
-function normalizeDailyStreak(value: unknown) {
-  const streak = isRecord(value) ? value : {}
-
-  return {
-    lastDate: typeof streak.lastDate === 'string' ? streak.lastDate : '',
-    days:
-      Number.isSafeInteger(streak.days) && Number(streak.days) >= 0
-        ? Number(streak.days)
-        : 0
-  }
-}
-
 function normalizePlayerProfile(value: unknown): StoredPlayerProfile | null {
   if (!isRecord(value)) return null
 
@@ -135,8 +124,8 @@ function normalizePlayerProfile(value: unknown): StoredPlayerProfile | null {
       ...storedStatistics
     },
     dailyStreaks: {
-      captures: normalizeDailyStreak(dailyStreaks.captures),
-      accessPoints: normalizeDailyStreak(dailyStreaks.accessPoints)
+      captures: normalizeDailyActivityStreak(dailyStreaks.captures),
+      accessPoints: normalizeDailyActivityStreak(dailyStreaks.accessPoints)
     }
   }
 
