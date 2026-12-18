@@ -5,9 +5,13 @@
 
 .game-tabs {
   display: flex;
+  flex: 0 0 auto;
+  align-self: flex-start;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 16px;
+  width: max-content;
+  max-width: 100%;
 }
 
 .game-tab {
