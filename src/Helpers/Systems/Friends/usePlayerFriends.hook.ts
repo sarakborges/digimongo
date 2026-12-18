@@ -53,6 +53,8 @@ export function usePlayerFriends() {
     rejectFriendRequest: (requestId: string) =>
       runAction('reject', { requestId }),
     cancelFriendRequest: (requestId: string) =>
-      runAction('cancel', { requestId })
+      runAction('cancel', { requestId }),
+    removeFriend: (friendshipId: string) =>
+      runAction('remove', { friendshipId })
   }
 }

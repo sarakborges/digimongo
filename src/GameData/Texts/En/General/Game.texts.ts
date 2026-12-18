@@ -173,12 +173,6 @@ export const GAME_DETAILS_IV_APPRAISAL_LABEL =
   'IV appraisal: {{COUNT}} of 3 stars'
 export const GAME_DETAILS_IV_ARIA_LABEL = '{{STAT}} IV'
 
-export const GAME_TRAINING_CONFIRMATION_TITLE = 'POWER UP THIS DIGIMON?'
-export const GAME_TRAINING_CONFIRMATION_DESCRIPTION =
-  'Confirm to spend the Digital Energy and Species Code shown above and increase this Digimon’s level.'
-export const GAME_TRAINING_CANCEL_LABEL = 'Cancel Power Up'
-export const GAME_TRAINING_CONFIRM_LABEL = 'Confirm Power Up'
-
 export const GAME_CAPTURE_REWARDS_LABEL = 'Capture rewards'
 export const GAME_CAPTURE_REWARD_DIGITAL_ENERGY = '+{{COUNT}} DIGITAL ENERGY'
 export const GAME_CAPTURE_REWARD_SPECIES_CODE = '+{{COUNT}} {{NAME}} CODE'
@@ -386,6 +380,9 @@ export const GAME_FRIENDS_REQUEST_REJECTED_TOAST = 'Friend request declined'
 
 export const GAME_FRIENDS_REQUEST_REMOVED_TOAST = 'Friend request removed'
 
+export const GAME_FRIENDS_FRIEND_REMOVED_TOAST = 'Friend removed'
+export const GAME_FRIENDS_REMOVE_FRIEND_LABEL = 'Remove {{NAME}} from friends'
+
 export const GAME_FRIENDS_NEW_REQUEST_TOAST =
   '{{NAME}} sent you a friend request'
 
@@ -397,6 +394,9 @@ export const GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION =
 
 export const GAME_FRIENDS_REQUEST_CANCELLED_NOTIFICATION =
   'A friend request was removed'
+
+export const GAME_FRIENDS_REMOVED_NOTIFICATION =
+  'A player removed you from their friends list'
 
 export const GAME_REQUEST_FAILED_TOAST = 'Action failed. Try again.'
 

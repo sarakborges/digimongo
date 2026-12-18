@@ -76,6 +76,8 @@ export function useGameNotifications({
         enqueueGameToast(
           getTexts('GAME_FRIENDS_REQUEST_CANCELLED_NOTIFICATION')
         )
+      } else if (detail.status === 'removed') {
+        enqueueGameToast(getTexts('GAME_FRIENDS_REMOVED_NOTIFICATION'))
       }
     }
 

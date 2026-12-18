@@ -24,7 +24,14 @@ export function PlayerProfileFriends({
   onBoundarySwipe
 }: PlayerProfileFriendsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
-  const { friends, addFriend, acceptRequest, rejectRequest, cancelRequest } =
+  const {
+    friends,
+    addFriend,
+    acceptRequest,
+    rejectRequest,
+    cancelRequest,
+    removeFriend
+  } =
     usePlayerFriendActions({ onToast })
   const tabs: GameTabOption<PlayerFriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
@@ -63,7 +70,11 @@ export function PlayerProfileFriends({
         onTransitionEnd={swipe.handleTransitionEnd}
         renderTab={(tab) =>
           tab === 'list' ? (
-            <PlayerFriendsList friends={friends.friends?.friends ?? []} />
+            <PlayerFriendsList
+              friends={friends.friends?.friends ?? []}
+              disabled={friends.isBusy}
+              onRemove={removeFriend}
+            />
           ) : tab === 'requests' ? (
             <PlayerFriendRequests
               onBoundarySwipe={swipe.handleBoundarySwipe}

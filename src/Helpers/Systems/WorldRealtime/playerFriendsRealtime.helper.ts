@@ -1,5 +1,10 @@
 export type PlayerFriendsRealtimeAction =
-  'list' | 'send' | 'accept' | 'reject' | 'cancel'
+  | 'list'
+  | 'send'
+  | 'accept'
+  | 'reject'
+  | 'cancel'
+  | 'remove'
 
 type PendingFriendsAction = {
   resolve: (friends: unknown) => void
