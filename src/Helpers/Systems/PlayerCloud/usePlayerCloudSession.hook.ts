@@ -5,17 +5,18 @@ import {
   initializePlayerCloudSession,
   refreshPlayerFriendsState
 } from './playerCloudStore.helper'
+import { usePlayerCloudState } from './usePlayerCloudState.hook'
 
 import { FRIENDS_UPDATED_EVENT } from '../../../Constants/Friends.constants'
 
 export function usePlayerCloudSession(position: Coordinates | null) {
-  const [isReady, setIsReady] = useState(false)
   const [hasError, setHasError] = useState(false)
   const [initialWorldSnapshot, setInitialWorldSnapshot] =
     useState<WorldSnapshot | null>(null)
+  const { data: cloudState } = usePlayerCloudState()
 
   useEffect(() => {
-    if (!position || isReady || hasError) return
+    if (!position || cloudState !== undefined || hasError) return
 
     let isActive = true
 
@@ -25,7 +26,6 @@ export function usePlayerCloudSession(position: Coordinates | null) {
 
         if (isActive) {
           setInitialWorldSnapshot(snapshot)
-          setIsReady(true)
         }
       } catch (error) {
         console.error(
@@ -41,7 +41,7 @@ export function usePlayerCloudSession(position: Coordinates | null) {
     return () => {
       isActive = false
     }
-  }, [hasError, isReady, position])
+  }, [cloudState, hasError, position])
 
   useEffect(() => {
     const handleFriendsUpdated = () => {
@@ -60,5 +60,9 @@ export function usePlayerCloudSession(position: Coordinates | null) {
     }
   }, [])
 
-  return { isReady, hasError, initialWorldSnapshot }
+  return {
+    isReady: cloudState !== undefined,
+    hasError,
+    initialWorldSnapshot
+  }
 }

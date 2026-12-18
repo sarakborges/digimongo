@@ -9,6 +9,7 @@ import { getTexts } from '../../Language'
 import { readPlayerCollection } from '../Collection/readPlayerCollection.helper'
 import { performPlayerCaptureAction } from '../PlayerCloud/playerCloudStore.helper'
 import { isCaptureActionResult } from './isCaptureActionResult.helper'
+import { useMutation } from '@tanstack/react-query'
 
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   digitalEnergy: 0,
@@ -19,6 +20,11 @@ const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   firstSpeciesBonus: 0,
   dailyBonus: 0,
   noErrorsBonus: 0
+}
+
+type SaveCaptureVariables = {
+  spawnId: string
+  noErrors: boolean
 }
 
 type UseGameCaptureSuccessProps = {
@@ -39,10 +45,16 @@ export function useGameCaptureSuccess({
   const [captureSaveError, setCaptureSaveError] = useState<string | null>(null)
   const pendingSpawnIdRef = useRef<string | null>(null)
   const pendingNoErrorsRef = useRef(false)
+  const { mutateAsync: saveCaptureMutation } = useMutation({
+    mutationKey: ['player-cloud', 'capture'],
+    mutationFn: ({ spawnId, noErrors }: SaveCaptureVariables) =>
+      performPlayerCaptureAction(spawnId, noErrors),
+    retry: false
+  })
 
   const saveCapture = useCallback(
     async (spawnId: string, noErrors: boolean) => {
-      const result = await performPlayerCaptureAction(spawnId, noErrors)
+      const result = await saveCaptureMutation({ spawnId, noErrors })
 
       if (!isCaptureActionResult(result)) {
         throw new Error('O servidor retornou uma resposta de captura inválida.')
@@ -62,7 +74,7 @@ export function useGameCaptureSuccess({
       setLastCaptureRewards(result.rewards)
       setCaptureSaveError(null)
     },
-    []
+    [saveCaptureMutation]
   )
 
   const handleCaptureSuccess = useCallback(

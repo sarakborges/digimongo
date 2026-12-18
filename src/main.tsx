@@ -1,9 +1,11 @@
 import React from 'react'
 
 import App from './App'
+import { QueryClientProvider } from '@tanstack/react-query'
 import ReactDOM from 'react-dom/client'
 
 import { getTextLanguage, getTexts } from './Helpers/Language'
+import { queryClient } from './Helpers/Systems/Query/queryClient.helper'
 
 import './Assets/main.css'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -23,6 +25,8 @@ document
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <QueryClientProvider client={queryClient}>
+      <App />
+    </QueryClientProvider>
   </React.StrictMode>
 )

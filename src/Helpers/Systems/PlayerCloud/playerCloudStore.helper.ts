@@ -22,6 +22,7 @@ import {
   type StoredPlayerProfile,
   isPlayerProfile
 } from '../Profile/isPlayerProfile.helper'
+import { queryClient } from '../Query/queryClient.helper'
 import { parseWorldSnapshot } from '../WorldRealtime/parseWorldSnapshot.helper'
 import {
   type PlayerFriendsRealtimeAction,
@@ -46,6 +47,7 @@ import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../../Constants/Spawns.consta
 export const PLAYER_CLOUD_TOKEN_STORAGE_KEY = 'digimongo_player_session_token'
 export const PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY =
   'digimongo_player_refresh_token'
+export const PLAYER_CLOUD_STATE_QUERY_KEY = ['player-cloud', 'state'] as const
 
 type PlayerInventoryStatus = 'loading' | 'ready' | 'error'
 
@@ -63,18 +65,6 @@ type EditablePlayerProfile = Partial<
   Pick<PlayerProfile, 'name' | 'seenPages' | 'digimonCollectionSort'>
 >
 
-const EMPTY_PLAYER_CLOUD_STATE: PlayerCloudState = {
-  profile: null,
-  collection: [],
-  digitamas: [],
-  inventory: [],
-  inventoryStatus: 'loading',
-  spawnState: { encounters: {}, dismissed: {} },
-  friends: null
-}
-
-let playerCloudState = EMPTY_PLAYER_CLOUD_STATE
-let isPlayerCloudReady = false
 let initializationPromise: Promise<WorldSnapshot> | null = null
 let initialWorldSnapshot: WorldSnapshot | null = null
 let playerCloudSessionVersion = 0
@@ -82,7 +72,7 @@ let playerCloudSessionVersion = 0
 const listeners = new Set<() => void>()
 
 const playerCloudPersistence = createPlayerCloudPersistence({
-  isReady: () => isPlayerCloudReady,
+  isReady: () => getPlayerCloudState() !== null,
   persistPatch: async (patch) => {
     const baseUrl = getPlayerCloudApiBaseUrl()
     const token = getPlayerCloudAccessToken()
@@ -185,7 +175,45 @@ export function getPlayerCloudAccessToken(): string | null {
 }
 
 export function getPlayerCloudState(): PlayerCloudState | null {
-  return isPlayerCloudReady ? playerCloudState : null
+  return (
+    queryClient.getQueryData<PlayerCloudState>(PLAYER_CLOUD_STATE_QUERY_KEY) ??
+    null
+  )
+}
+
+function setPlayerCloudState(state: PlayerCloudState) {
+  queryClient.setQueryData(PLAYER_CLOUD_STATE_QUERY_KEY, state)
+}
+
+function requirePlayerCloudState(): PlayerCloudState {
+  const state = getPlayerCloudState()
+
+  if (!state) {
+    throw new Error('The cloud player session is not ready.')
+  }
+
+  return state
+}
+
+export function getPlayerCloudStateQueryOptions() {
+  return {
+    queryKey: PLAYER_CLOUD_STATE_QUERY_KEY,
+    queryFn: async () => {
+      const state = getPlayerCloudState()
+
+      if (!state) {
+        throw new Error('The cloud player session is not ready.')
+      }
+
+      return state
+    },
+    enabled: getPlayerCloudState() !== null,
+    staleTime: Infinity,
+    gcTime: Infinity,
+    retry: false,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false
+  } as const
 }
 
 export function subscribePlayerCloudState(listener: () => void) {
@@ -207,8 +235,10 @@ export function resetPlayerCloudSession() {
 
   playerCloudSessionVersion += 1
   playerCloudPersistence.reset()
-  playerCloudState = EMPTY_PLAYER_CLOUD_STATE
-  isPlayerCloudReady = false
+  queryClient.removeQueries({
+    queryKey: PLAYER_CLOUD_STATE_QUERY_KEY,
+    exact: true
+  })
   initializationPromise = null
   initialWorldSnapshot = null
   notifyPlayerCloudListeners()
@@ -240,7 +270,7 @@ export async function runPlayerCloudBatch<Result>(
 export async function initializePlayerCloudSession(
   position: Coordinates
 ): Promise<WorldSnapshot> {
-  if (isPlayerCloudReady && initialWorldSnapshot) return initialWorldSnapshot
+  if (getPlayerCloudState() && initialWorldSnapshot) return initialWorldSnapshot
   if (initializationPromise) return initializationPromise
 
   const sessionVersion = playerCloudSessionVersion
@@ -282,14 +312,13 @@ export async function initializePlayerCloudSession(
 
     if (sessionVersion !== playerCloudSessionVersion) return worldSnapshot
 
-    playerCloudState = {
+    setPlayerCloudState({
       ...nextState,
       inventory,
       inventoryStatus: response.inventoryStatus === 'error' ? 'error' : 'ready',
       friends
-    }
+    })
     initialWorldSnapshot = worldSnapshot
-    isPlayerCloudReady = true
 
     try {
       clearLegacyPlayerStorage()
@@ -319,7 +348,7 @@ async function requestPlayerCloudAction(
   body: Record<string, string | number | boolean>,
   idempotencyKey?: string
 ): Promise<unknown> {
-  if (!isPlayerCloudReady) {
+  if (!getPlayerCloudState()) {
     throw new Error('The cloud player session is not ready.')
   }
 
@@ -327,7 +356,7 @@ async function requestPlayerCloudAction(
 
   await playerCloudPersistence.waitForCurrentSave()
 
-  if (sessionVersion !== playerCloudSessionVersion || !isPlayerCloudReady) {
+  if (sessionVersion !== playerCloudSessionVersion || !getPlayerCloudState()) {
     throw new Error('The player session changed while the action was running.')
   }
 
@@ -351,7 +380,7 @@ async function requestPlayerCloudAction(
     idempotencyKey
   })
 
-  if (sessionVersion !== playerCloudSessionVersion || !isPlayerCloudReady) {
+  if (sessionVersion !== playerCloudSessionVersion || !getPlayerCloudState()) {
     throw new Error('The player session changed while the action was running.')
   }
 
@@ -369,22 +398,23 @@ export async function performPlayerCloudAction(
     throw new Error('O servidor retornou um estado de jogador inválido.')
   }
 
-  const currentInventory = playerCloudState.inventory
-  const currentFriends = playerCloudState.friends
+  const currentState = requirePlayerCloudState()
+  const currentInventory = currentState.inventory
+  const currentFriends = currentState.friends
   const updatedInventory = mergePlayerInventoryRewards(
     currentInventory,
     result.rewards
   )
   const updatedState = normalizePlayerCloudState(result.state)
-  playerCloudState = {
+  setPlayerCloudState({
     ...updatedState,
     friends: updatedState.friends ?? currentFriends,
     inventory: updatedInventory,
     inventoryStatus:
       updatedInventory === currentInventory
-        ? playerCloudState.inventoryStatus
+        ? currentState.inventoryStatus
         : 'ready'
-  }
+  })
   notifyPlayerCloudListeners()
 
   return result
@@ -401,19 +431,20 @@ export async function performPlayerFriendsAction(
     throw new Error('O servidor retornou dados de amigos inválidos.')
   }
 
-  playerCloudState = { ...playerCloudState, friends }
+  const currentState = requirePlayerCloudState()
+  setPlayerCloudState({ ...currentState, friends })
   notifyPlayerCloudListeners()
 
   return friends
 }
 
 export async function refreshPlayerFriendsState(): Promise<void> {
-  if (!isPlayerCloudReady) return
+  if (!getPlayerCloudState()) return
 
   const sessionVersion = playerCloudSessionVersion
   const response = await performPlayerFriendsRealtimeAction('list')
 
-  if (sessionVersion !== playerCloudSessionVersion || !isPlayerCloudReady) {
+  if (sessionVersion !== playerCloudSessionVersion || !getPlayerCloudState()) {
     return
   }
 
@@ -423,7 +454,8 @@ export async function refreshPlayerFriendsState(): Promise<void> {
     throw new Error('O servidor retornou dados de amigos inválidos.')
   }
 
-  playerCloudState = { ...playerCloudState, friends }
+  const currentState = requirePlayerCloudState()
+  setPlayerCloudState({ ...currentState, friends })
   notifyPlayerCloudListeners()
 }
 
@@ -440,28 +472,29 @@ export async function performPlayerCaptureAction(
     throw new Error('O servidor retornou uma resposta de captura inválida.')
   }
 
-  const encounters = { ...playerCloudState.spawnState.encounters }
+  const currentState = requirePlayerCloudState()
+  const encounters = { ...currentState.spawnState.encounters }
   const localSpawnExpiry = encounters[spawnId]?.expiresAt
   delete encounters[spawnId]
 
-  const dismissed = { ...playerCloudState.spawnState.dismissed }
+  const dismissed = { ...currentState.spawnState.dismissed }
   const spawnExpiresAt = result.spawnExpiresAt || localSpawnExpiry
 
   if (spawnExpiresAt) {
     dismissed[spawnId] = spawnExpiresAt
   }
 
-  playerCloudState = {
-    ...playerCloudState,
+  setPlayerCloudState({
+    ...currentState,
     profile: result.profile,
     collection: [
-      ...playerCloudState.collection.filter(
+      ...currentState.collection.filter(
         (digimon) => digimon.id !== result.digimon.id
       ),
       result.digimon
     ],
     spawnState: { encounters, dismissed }
-  }
+  })
   notifyPlayerCloudListeners()
 
   return result
@@ -470,9 +503,7 @@ export async function performPlayerCaptureAction(
 export async function updatePlayerCloudProfile(
   profile: PlayerProfile
 ): Promise<void> {
-  if (!isPlayerCloudReady) {
-    throw new Error('The cloud player session is not ready.')
-  }
+  const currentState = requirePlayerCloudState()
 
   const profilePatch: EditablePlayerProfile = {
     name: profile.name,
@@ -487,11 +518,11 @@ export async function updatePlayerCloudProfile(
       : {})
   }
 
-  const previousProfile = playerCloudState.profile
-  playerCloudState = {
-    ...playerCloudState,
-    profile: { ...(playerCloudState.profile ?? {}), ...profile }
-  }
+  const previousProfile = currentState.profile
+  setPlayerCloudState({
+    ...currentState,
+    profile: { ...(currentState.profile ?? {}), ...profile }
+  })
   playerCloudPersistence.enqueueProfilePatch(profilePatch)
   notifyPlayerCloudListeners()
 
@@ -505,7 +536,8 @@ export async function updatePlayerCloudProfile(
         error.status < 500
 
       if (isClientError) {
-        playerCloudState = { ...playerCloudState, profile: previousProfile }
+        const latestState = requirePlayerCloudState()
+        setPlayerCloudState({ ...latestState, profile: previousProfile })
         notifyPlayerCloudListeners()
       }
 
