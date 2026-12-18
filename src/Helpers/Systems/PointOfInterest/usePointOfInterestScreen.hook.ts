@@ -56,19 +56,32 @@ export function usePointOfInterestScreen({
       const result = await onCollectReward(idempotencyKey)
       const numberFormatter = new Intl.NumberFormat(getTextLocale())
 
-      const totalExperience =
-        result.rewards.experience + result.rewards.dailyBonus
+      const notifiedRewards = new Set<string>()
+      const notifyReward = (message: string) => {
+        if (notifiedRewards.has(message)) return
 
-      if (totalExperience > 0) {
-        onToast(
+        notifiedRewards.add(message)
+        onToast(message)
+      }
+
+      if (result.rewards.experience > 0) {
+        notifyReward(
           getTexts('GAME_POI_REWARD_EXPERIENCE', {
-            '{{COUNT}}': numberFormatter.format(totalExperience)
+            '{{COUNT}}': numberFormatter.format(result.rewards.experience)
+          })
+        )
+      }
+
+      if (result.rewards.dailyBonus > 0) {
+        notifyReward(
+          getTexts('GAME_POI_REWARD_DAILY_BONUS', {
+            '{{COUNT}}': numberFormatter.format(result.rewards.dailyBonus)
           })
         )
       }
 
       if (result.rewards.digitalEnergy > 0) {
-        onToast(
+        notifyReward(
           getTexts('GAME_POI_REWARD_DIGITAL_ENERGY', {
             '{{COUNT}}': numberFormatter.format(result.rewards.digitalEnergy)
           })
@@ -82,7 +95,7 @@ export function usePointOfInterestScreen({
 
         if (!item || reward.quantity <= 0) return
 
-        onToast(
+        notifyReward(
           getTexts('GAME_POI_REWARD_ITEM', {
             '{{COUNT}}': numberFormatter.format(reward.quantity),
             '{{NAME}}': item.name.toUpperCase()
