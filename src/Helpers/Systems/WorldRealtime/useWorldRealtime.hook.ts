@@ -3,9 +3,15 @@ import { useEffect, useRef } from 'react'
 import type { Coordinates, WorldSnapshot } from '../../../Types'
 import {
   getPlayerCloudAccessToken,
-  getPlayerCloudApiBaseUrl
+  getPlayerCloudApiBaseUrl,
+  refreshPlayerFriendsState
 } from '../PlayerCloud/playerCloudStore.helper'
 import { parseWorldSnapshot } from './parseWorldSnapshot.helper'
+import {
+  clearWorldRealtimeConnection,
+  consumePlayerFriendsRealtimeMessage,
+  setWorldRealtimeConnection
+} from './playerFriendsRealtime.helper'
 
 import {
   FRIENDS_UPDATED_EVENT,
@@ -107,6 +113,7 @@ export function useWorldRealtime({
 
       const connection = new WebSocket(socketUrl)
       socket = connection
+      setWorldRealtimeConnection(connection, false)
 
       connection.addEventListener('open', () => {
         if (!active || socket !== connection) return
@@ -126,8 +133,11 @@ export function useWorldRealtime({
           return
         }
 
+        if (consumePlayerFriendsRealtimeMessage(message)) return
+
         if (message.type === 'authenticated') {
           authenticated = true
+          setWorldRealtimeConnection(connection, true)
           reconnectDelay = 1000
           sendPosition()
           clearPositionInterval()
@@ -153,6 +163,12 @@ export function useWorldRealtime({
         }
 
         if (message.type?.startsWith('friends.request.')) {
+          void refreshPlayerFriendsState().catch((error) => {
+            console.error(
+              'Could not refresh friends after a realtime update.',
+              error
+            )
+          })
           window.dispatchEvent(new Event(FRIENDS_UPDATED_EVENT))
         }
 
@@ -198,6 +214,7 @@ export function useWorldRealtime({
       })
 
       connection.addEventListener('close', () => {
+        clearWorldRealtimeConnection(connection)
         if (socket === connection) socket = null
         authenticated = false
         clearPositionInterval()
@@ -244,7 +261,10 @@ export function useWorldRealtime({
       window.removeEventListener('online', handleOnline)
       window.removeEventListener('offline', handleOffline)
       document.removeEventListener('visibilitychange', handleVisibilityChange)
-      socket?.close(1000, 'World session ended')
+      if (socket) {
+        clearWorldRealtimeConnection(socket)
+        socket.close(1000, 'World session ended')
+      }
       socket = null
     }
   }, [enabled])

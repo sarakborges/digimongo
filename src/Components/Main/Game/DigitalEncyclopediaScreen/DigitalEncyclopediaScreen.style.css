@@ -14,6 +14,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  min-width: 0;
   min-height: 0;
 }
 
@@ -23,6 +24,61 @@
 
 .digital-encyclopedia-screen-panel-detail {
   animation: digital-encyclopedia-screen-detail-enter 220ms ease-out both;
+}
+
+.digital-encyclopedia-screen-detail-carousel {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.digital-encyclopedia-screen-detail-page {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.digital-encyclopedia-screen-detail-page > * {
+  flex: 1;
+  min-height: 0;
+}
+
+.digital-encyclopedia-screen-detail-page-previous {
+  left: -100%;
+  z-index: 1;
+}
+
+.digital-encyclopedia-screen-detail-page-current {
+  left: 0;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.digital-encyclopedia-screen-detail-page-next {
+  left: 100%;
+  z-index: 1;
+}
+
+.digimon-details-screen-page-dragging {
+  transition: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.digimon-details-screen-page-settling {
+  transition: transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @keyframes digital-encyclopedia-screen-list-enter {

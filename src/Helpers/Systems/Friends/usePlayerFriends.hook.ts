@@ -5,6 +5,7 @@ import {
   performPlayerFriendsAction,
   subscribePlayerCloudState
 } from '../PlayerCloud/playerCloudStore.helper'
+import type { PlayerFriendsRealtimeAction } from '../WorldRealtime/playerFriendsRealtime.helper'
 
 export function usePlayerFriends() {
   const [friends, setFriends] = useState(
@@ -23,8 +24,8 @@ export function usePlayerFriends() {
 
   const runAction = useCallback(
     async (
-      path: string,
-      body: Record<string, string | number | boolean> = {}
+      action: Exclude<PlayerFriendsRealtimeAction, 'list'>,
+      body: Record<string, string> = {}
     ): Promise<boolean> => {
       if (isBusyRef.current) return false
 
@@ -32,7 +33,7 @@ export function usePlayerFriends() {
       setIsBusy(true)
 
       try {
-        await performPlayerFriendsAction('/api/players/friends' + path, body)
+        await performPlayerFriendsAction(action, body)
         return true
       } finally {
         isBusyRef.current = false
@@ -46,12 +47,12 @@ export function usePlayerFriends() {
     friends,
     isBusy,
     sendFriendRequest: (friendCode: string) =>
-      runAction('/requests', { friendCode }),
+      runAction('send', { friendCode }),
     acceptFriendRequest: (requestId: string) =>
-      runAction('/requests/' + requestId + '/accept'),
+      runAction('accept', { requestId }),
     rejectFriendRequest: (requestId: string) =>
-      runAction('/requests/' + requestId + '/reject'),
+      runAction('reject', { requestId }),
     cancelFriendRequest: (requestId: string) =>
-      runAction('/requests/' + requestId + '/cancel')
+      runAction('cancel', { requestId })
   }
 }

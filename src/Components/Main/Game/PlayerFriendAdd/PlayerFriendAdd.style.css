@@ -1,13 +1,26 @@
 .player-friend-add {
-  display: grid;
-  align-content: start;
-  gap: 28px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
   width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 12px;
 }
 
 .player-friend-add-form {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.player-friend-add-form .input-field {
+  width: 100%;
+  min-width: 0;
 }
 
 .player-friend-add-form .button {
@@ -27,15 +40,21 @@
   display: grid;
   justify-items: center;
   gap: 9px;
+  width: 100%;
+  margin-top: auto;
   padding: 18px 12px;
-  border-top: 1px solid color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 18%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--palette-blue) 15%, var(--palette-navy));
+  text-align: center;
 }
 
 .player-friend-add-own-code span {
   color: color-mix(in srgb, var(--palette-white) 72%, transparent);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
 }
 
 .player-friend-add-own-code strong {
@@ -43,4 +62,22 @@
   font-size: 19px;
   font-weight: 900;
   letter-spacing: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+.button.player-friend-add-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.player-friend-add-copy svg {
+  width: 13px;
+  height: 13px;
 }

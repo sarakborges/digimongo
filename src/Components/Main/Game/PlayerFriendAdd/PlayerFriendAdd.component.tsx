@@ -2,7 +2,7 @@ import { type FormEvent, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
-import { FaUserPlus } from 'react-icons/fa6'
+import { FaCopy, FaUserPlus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
@@ -13,12 +13,14 @@ type PlayerFriendAddProps = {
   friendCode: string
   disabled: boolean
   onAdd: (friendCode: string) => Promise<boolean>
+  onToast: (message: string) => void
 }
 
 export function PlayerFriendAdd({
   friendCode,
   disabled,
-  onAdd
+  onAdd,
+  onToast
 }: PlayerFriendAddProps) {
   const [draft, setDraft] = useState('')
 
@@ -26,6 +28,15 @@ export function PlayerFriendAdd({
     event.preventDefault()
     if (draft.length !== 12 || disabled) return
     if (await onAdd(draft)) setDraft('')
+  }
+
+  async function handleCopyFriendCode() {
+    try {
+      await navigator.clipboard.writeText(friendCode)
+      onToast(getTexts('GAME_FRIENDS_CODE_COPIED_TOAST'))
+    } catch {
+      onToast(getTexts('GAME_FRIENDS_CODE_COPY_FAILED_TOAST'))
+    }
   }
 
   return (
@@ -49,10 +60,20 @@ export function PlayerFriendAdd({
           {getTexts('GAME_FRIENDS_ADD_BUTTON')}
         </Button>
       </form>
-      <div className="player-friend-add-own-code">
+      <section className="player-friend-add-own-code">
         <span>{getTexts('GAME_FRIENDS_YOUR_FRIEND_CODE')}</span>
         <strong>{formatFriendCode(friendCode)}</strong>
-      </div>
+        <Button
+          type="button"
+          variant="secondary"
+          className="player-friend-add-copy"
+          disabled={!friendCode}
+          onClick={handleCopyFriendCode}
+        >
+          <FaCopy aria-hidden="true" />
+          {getTexts('GAME_FRIENDS_COPY_FRIEND_CODE')}
+        </Button>
+      </section>
     </div>
   )
 }

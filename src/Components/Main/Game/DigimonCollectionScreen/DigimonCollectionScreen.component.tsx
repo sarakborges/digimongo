@@ -1,6 +1,7 @@
 import type { FC } from 'react'
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigimonCollectionScreen } from '../../../../Helpers/Systems/Collection'
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 import { DigimonCollectionScreenContent } from '../DigimonCollectionScreenContent'
 import { DigimonCollectionSortLayer } from '../DigimonCollectionSortLayer'
 import { GameScreenBackButton } from '../GameScreenBackButton'
@@ -26,6 +27,11 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
     onVisibleDigimonIdsChange,
     onSortPreferencesChange
   })
+  const swipe = useGameTabsSwipe({
+    activeTab: screen.activeTab,
+    tabValues: ['digimons', 'digitamas'] as const,
+    onNavigate: screen.setActiveTab
+  })
 
   return (
     <section
@@ -37,6 +43,10 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         .filter(Boolean)
         .join(' ')}
       data-game-tabs-swipe
+      onPointerDown={swipe.handlePointerDown}
+      onPointerMove={swipe.handlePointerMove}
+      onPointerUp={swipe.handlePointerUp}
+      onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
       aria-hidden={hidden}
     >
@@ -53,6 +63,9 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         visibleDigimons={screen.visibleDigimons}
         digitamas={digitamas}
         speciesById={speciesById}
+        pageStyle={swipe.pageStyle}
+        interactionClass={swipe.interactionClass}
+        onTransitionEnd={swipe.handleTransitionEnd}
         onTabChange={screen.setActiveTab}
         onSearchChange={screen.setSearchTerm}
         onSelect={onSelect}

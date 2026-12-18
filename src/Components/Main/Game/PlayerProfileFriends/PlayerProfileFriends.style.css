@@ -3,6 +3,8 @@
   flex: 1;
   flex-direction: column;
   gap: 18px;
+  width: 100%;
+  min-width: 0;
   min-height: 0;
   padding: 18px 20px 88px;
   overflow: hidden;
@@ -10,18 +12,44 @@
 }
 
 .player-profile-friends > .game-tabs {
+  display: flex;
   flex: 0 0 auto;
-  gap: 13px;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.player-profile-friends > .game-tabs .game-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 4px 2px;
 }
 
 .player-profile-friends > .game-tabs .game-tab-title {
-  font-size: 12px;
-  letter-spacing: 0.1em;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
-.player-profile-friends > .player-friends-list,
-.player-profile-friends > .player-friend-requests,
-.player-profile-friends > .player-friend-add {
-  flex: 1;
+.player-profile-friends > .game-tabs .game-tabs-separator {
+  flex: 0 0 1px;
+  height: 20px;
+}
+
+.player-profile-friends > .game-tabs-swipe-pages {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.player-profile-friends .game-tabs-swipe-page > * {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
   min-height: 0;
 }

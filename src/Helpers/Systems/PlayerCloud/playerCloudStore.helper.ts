@@ -20,6 +20,10 @@ import {
   type StoredPlayerProfile,
   isPlayerProfile
 } from '../Profile/isPlayerProfile.helper'
+import {
+  type PlayerFriendsRealtimeAction,
+  performPlayerFriendsRealtimeAction
+} from '../WorldRealtime/playerFriendsRealtime.helper'
 import { PlayerCloudRequestError } from './PlayerCloudRequestError.helper'
 import {
   type PlayerCloudActionResponse,
@@ -374,10 +378,10 @@ export async function performPlayerCloudAction(
 }
 
 export async function performPlayerFriendsAction(
-  path: string,
-  body: Record<string, string | number | boolean>
+  action: Exclude<PlayerFriendsRealtimeAction, 'list'>,
+  body: Record<string, string> = {}
 ): Promise<PlayerFriendsState> {
-  const result = await requestPlayerCloudAction(path, body)
+  const result = await performPlayerFriendsRealtimeAction(action, body)
   const friends = normalizePlayerFriendsState(result)
 
   if (!friends) {
@@ -394,18 +398,7 @@ export async function refreshPlayerFriendsState(): Promise<void> {
   if (!isPlayerCloudReady) return
 
   const sessionVersion = playerCloudSessionVersion
-  const baseUrl = getPlayerCloudApiBaseUrl()
-  const token = getPlayerCloudAccessToken()
-
-  if (!baseUrl || !token) {
-    throw new Error('Authenticated player session is unavailable.')
-  }
-
-  const response = await requestPlayerCloud({
-    baseUrl,
-    token,
-    path: '/api/players/friends'
-  })
+  const response = await performPlayerFriendsRealtimeAction('list')
 
   if (sessionVersion !== playerCloudSessionVersion || !isPlayerCloudReady) {
     return

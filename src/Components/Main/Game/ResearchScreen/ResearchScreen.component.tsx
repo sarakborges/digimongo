@@ -2,11 +2,12 @@ import { type FC, useState } from 'react'
 
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
-import { GameTabs } from '../GameTabs'
+import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { GameWorkInProgress } from '../GameWorkInProgress'
 
 import { getTexts } from '../../../../Helpers/Language'
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 
 import './ResearchScreen.style.css'
 
@@ -28,11 +29,21 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
     { value: 'compose', label: getTexts('GAME_RESEARCH_COMPOSE') },
     { value: 'patterns', label: getTexts('GAME_RESEARCH_PATTERNS') }
   ]
+  const tabValues = tabs.map((tab) => tab.value)
+  const swipe = useGameTabsSwipe({
+    activeTab,
+    tabValues,
+    onNavigate: setActiveTab
+  })
 
   return (
     <section
       className="research-screen game-screen-surface"
       data-game-tabs-swipe
+      onPointerDown={swipe.handlePointerDown}
+      onPointerMove={swipe.handlePointerMove}
+      onPointerUp={swipe.handlePointerUp}
+      onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_RESEARCH_TITLE')}
     >
       <GameTabs
@@ -41,18 +52,26 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
         ariaLabel={getTexts('GAME_RESEARCH_TABS_LABEL')}
         onChange={setActiveTab}
       />
-      <div
-        key={activeTab}
-        className="research-screen-content game-screen-tab-panel"
-        role="tabpanel"
-        aria-label={getTexts(
-          activeTab === 'compose'
-            ? 'GAME_RESEARCH_COMPOSE'
-            : 'GAME_RESEARCH_PATTERNS'
+      <GameTabsSwipePages
+        activeTab={activeTab}
+        tabValues={tabValues}
+        pageStyle={swipe.pageStyle}
+        interactionClass={swipe.interactionClass}
+        onTransitionEnd={swipe.handleTransitionEnd}
+        renderTab={(tab) => (
+          <div
+            className="research-screen-content game-screen-tab-panel"
+            role="tabpanel"
+            aria-label={getTexts(
+              tab === 'compose'
+                ? 'GAME_RESEARCH_COMPOSE'
+                : 'GAME_RESEARCH_PATTERNS'
+            )}
+          >
+            <GameWorkInProgress />
+          </div>
         )}
-      >
-        <GameWorkInProgress />
-      </div>
+      />
       <GameScreenBackButton
         ariaLabel={getTexts('GAME_CLOSE_MENU')}
         onClick={onBack}

@@ -13,9 +13,12 @@
   animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 
-.player-profile-screen > .game-screen-tab-panel {
-  flex: 1;
+.player-profile-screen > .game-tabs-swipe-pages {
   margin-top: 16px;
+}
+
+.player-profile-screen .game-tabs-swipe-page > .game-screen-tab-panel {
+  flex: 1;
   min-height: 0;
 }
 
