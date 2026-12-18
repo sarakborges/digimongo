@@ -4,6 +4,7 @@ import type {
   AuthSession,
   AuthenticationMode
 } from './Helpers/Authentication/authenticate.helper'
+import { restorePlayerSession } from './Helpers/Authentication/restorePlayerSession.helper'
 import {
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
   PLAYER_CLOUD_TOKEN_STORAGE_KEY,
