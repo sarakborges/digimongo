@@ -13,6 +13,7 @@ import './PlayerFriendRequests.style.css'
 type PlayerFriendRequestsProps = {
   sent: PlayerFriendRequest[]
   received: PlayerFriendRequest[]
+  onBoundarySwipe: (direction: -1 | 1) => boolean
   disabled: boolean
   onAccept: (requestId: string) => void
   onReject: (requestId: string) => void
@@ -22,6 +23,7 @@ type PlayerFriendRequestsProps = {
 export function PlayerFriendRequests({
   sent,
   received,
+  onBoundarySwipe,
   disabled,
   onAccept,
   onReject,
@@ -36,7 +38,8 @@ export function PlayerFriendRequests({
   const swipe = useGameTabsSwipe({
     activeTab,
     tabValues,
-    onNavigate: setActiveTab
+    onNavigate: setActiveTab,
+    onBoundarySwipe
   })
 
   return (

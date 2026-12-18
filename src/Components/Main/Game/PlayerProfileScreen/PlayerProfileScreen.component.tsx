@@ -95,7 +95,10 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
               />
             </div>
           ) : (
-            <PlayerProfileFriends onToast={onToast} />
+            <PlayerProfileFriends
+              onToast={onToast}
+              onBoundarySwipe={swipe.handleBoundarySwipe}
+            />
           )
         }
       />
