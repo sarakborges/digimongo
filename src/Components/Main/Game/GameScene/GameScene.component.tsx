@@ -23,7 +23,7 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
     renamePlayerName,
     playerSessionReady,
     playerSessionError,
-    locationError,
+    error,
     retryLocation,
     mapReady,
     pointsOfInterestReady,
@@ -55,7 +55,7 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
           </div>
         ) : isLoading ? (
           <LoadingScreen
-            error={locationError}
+            error={error}
             locationReady={position !== null}
             playerSessionReady={playerSessionReady}
             mapReady={mapReady}
