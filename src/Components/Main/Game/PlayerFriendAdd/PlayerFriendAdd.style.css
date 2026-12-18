@@ -2,7 +2,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   width: 100%;
   min-width: 0;
   min-height: 0;
@@ -12,28 +12,77 @@
 
 .player-friend-add-form {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
-  min-width: 0;
-}
-
-.player-friend-add-form .input-field {
-  width: 100%;
-  min-width: 0;
-}
-
-.player-friend-add-form .button {
-  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 9px;
+  gap: 8px;
   width: 100%;
+  min-width: 0;
 }
 
-.player-friend-add-form .button svg {
-  width: 14px;
-  height: 14px;
+.player-friend-add-input {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  padding: 7px 13px 0;
+  border: 1px solid color-mix(in srgb, var(--palette-blue) 18%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--palette-navy) 62%, transparent);
+  box-shadow:
+    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.player-friend-add-input .input-field {
+  display: contents;
+}
+
+.player-friend-add-input .input-field-label {
+  grid-column: 1;
+  grid-row: 1;
+  color: color-mix(in srgb, var(--palette-white) 86%, transparent);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.player-friend-add-input .input-field-control,
+.player-friend-add-input .input-field-control:focus-visible {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  color: var(--palette-white);
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+  text-transform: none;
+}
+
+.player-friend-add-input .input-field-control::placeholder {
+  color: color-mix(in srgb, var(--palette-white) 48%, transparent);
+}
+
+.player-friend-add-input:focus-within {
+  border-color: color-mix(in srgb, var(--palette-blue) 58%, transparent);
+  background: color-mix(in srgb, var(--palette-navy) 92%, transparent);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--palette-blue) 28%, transparent),
+    0 0 16px color-mix(in srgb, var(--palette-blue) 14%, transparent),
+    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
 }
 
 .player-friend-add-own-code {
@@ -41,11 +90,11 @@
   justify-items: center;
   gap: 9px;
   width: 100%;
-  margin-top: auto;
-  padding: 18px 12px;
-  border: 1px solid color-mix(in srgb, var(--palette-cyan) 18%, transparent);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--palette-blue) 15%, var(--palette-navy));
+  margin-top: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--palette-navy) 96%, transparent);
   text-align: center;
 }
 
@@ -66,18 +115,8 @@
 }
 
 .button.player-friend-add-copy {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
   width: 100%;
-  min-height: 36px;
-  padding: 7px 12px;
+  min-height: 40px;
   font-size: 11px;
   letter-spacing: 0.08em;
-}
-
-.player-friend-add-copy svg {
-  width: 13px;
-  height: 13px;
 }

@@ -324,12 +324,12 @@ export const GAME_FRIENDS_RECEIVED_EMPTY = 'NO RECEIVED REQUESTS'
 
 export const GAME_FRIENDS_SENT_EMPTY = 'NO SENT REQUESTS'
 
-export const GAME_FRIENDS_FRIEND_CODE_LABEL = 'FRIEND CODE'
+export const GAME_FRIENDS_FRIEND_CODE_LABEL = 'Friend Code'
 
-export const GAME_FRIENDS_FRIEND_CODE_PLACEHOLDER = 'ENTER 12-DIGIT CODE'
+export const GAME_FRIENDS_FRIEND_CODE_PLACEHOLDER = 'Enter 12-digit code'
 
 export const GAME_FRIENDS_YOUR_FRIEND_CODE = 'YOUR FRIEND CODE'
-export const GAME_FRIENDS_COPY_FRIEND_CODE = 'COPY FRIEND CODE'
+export const GAME_FRIENDS_COPY_FRIEND_CODE = 'Copy Friend Code'
 export const GAME_FRIENDS_CODE_COPIED_TOAST = 'Friend Code copied'
 export const GAME_FRIENDS_CODE_COPY_FAILED_TOAST = 'Could not copy Friend Code'
 export const GAME_FRIENDS_LIST_EMPTY_TITLE = 'NO FRIENDS YET'
@@ -342,7 +342,7 @@ export const GAME_FRIENDS_SENT_EMPTY_TITLE = 'NO SENT REQUESTS'
 export const GAME_FRIENDS_SENT_EMPTY_DESCRIPTION =
   'Friend requests you send will appear here.'
 
-export const GAME_FRIENDS_ADD_BUTTON = 'ADD FRIEND'
+export const GAME_FRIENDS_ADD_BUTTON = 'Add friend'
 
 export const GAME_FRIENDS_ACCEPT_REQUEST_LABEL = 'Accept friend request'
 

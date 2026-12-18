@@ -12,24 +12,23 @@
 .player-friend-requests .game-tabs {
   display: flex;
   flex: 0 0 auto;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
-  width: 100%;
+  width: auto;
   min-width: 0;
 }
 
 .player-friend-requests .game-tab {
-  flex: 1 1 0;
+  flex: 0 0 auto;
   min-width: 0;
-  padding: 4px 2px;
+  padding: 4px 0;
 }
 
 .player-friend-requests .game-tab-title {
   font-size: 11px;
   line-height: 1.2;
   letter-spacing: 0.08em;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
   text-align: center;
 }
 
@@ -46,7 +45,7 @@
 
 .player-friend-requests-list {
   display: grid;
-  align-content: start;
+  align-content: stretch;
   gap: 9px;
   flex: 1 1 auto;
   width: 100%;
@@ -55,4 +54,9 @@
   overflow-y: auto;
   overflow-x: hidden;
   padding-bottom: 12px;
+}
+
+.player-friend-requests-list > .digimon-collection-empty-state {
+  height: 100%;
+  min-height: 100%;
 }

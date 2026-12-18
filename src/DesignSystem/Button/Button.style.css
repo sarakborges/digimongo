@@ -1,5 +1,8 @@
 .button {
-  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
   padding: 0 22px;
   border: 0;
   border-radius: 12px;
@@ -52,4 +55,20 @@
   background-color: var(--palette-yellow);
   box-shadow: 0 0 14px
     color-mix(in srgb, var(--palette-yellow) 24%, transparent);
+}
+
+.button-control {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.button-control svg {
+  width: 16px;
+  height: 16px;
 }
