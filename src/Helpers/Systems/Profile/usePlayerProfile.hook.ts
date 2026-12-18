@@ -1,22 +1,22 @@
-import { useEffect, useState } from 'react'
+import { useMemo } from 'react'
+
+import { useMutation } from '@tanstack/react-query'
 
 import type { DigimonCollectionSort, PlayerProfile } from '../../../Types'
-import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
-import { isPlayerCloudConflictError } from '../PlayerCloud'
+import { isPlayerCloudConflictError, usePlayerCloudState } from '../PlayerCloud'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
-import { readPlayerProfile } from './readPlayerProfile.helper'
 import { persistPlayerProfile } from './persistPlayerProfile.helper'
+import { readPlayerProfile } from './readPlayerProfile.helper'
 import { writePlayerProfile } from './writePlayerProfile.helper'
 
 export function usePlayerProfile() {
-  const [profile, setProfile] = useState<PlayerProfile | null>(
-    readPlayerProfile
-  )
-
-  useEffect(
-    () => subscribePlayerCloudState(() => setProfile(readPlayerProfile())),
-    []
-  )
+  const { data: cloudState } = usePlayerCloudState()
+  const { mutateAsync: saveProfileMutation } = useMutation({
+    mutationKey: ['player-cloud', 'profile'],
+    mutationFn: persistPlayerProfile,
+    retry: false
+  })
+  const profile = useMemo(() => readPlayerProfile(cloudState), [cloudState])
 
   async function saveProfile(name: string): Promise<void> {
     const savedProfile = writePlayerProfile({
@@ -34,8 +34,7 @@ export function usePlayerProfile() {
       }
     })
 
-    await persistPlayerProfile(savedProfile)
-    setProfile(savedProfile)
+    await saveProfileMutation(savedProfile)
   }
 
   async function renamePlayerName(name: string): Promise<boolean> {
@@ -47,8 +46,7 @@ export function usePlayerProfile() {
         ...profile,
         name: normalizedName
       })
-      await persistPlayerProfile(savedProfile)
-      setProfile(savedProfile)
+      await saveProfileMutation(savedProfile)
       return true
     } catch (error) {
       if (isPlayerCloudConflictError(error)) throw error
@@ -66,8 +64,7 @@ export function usePlayerProfile() {
       digimonCollectionSort
     })
 
-    await persistPlayerProfile(savedProfile)
-    setProfile(savedProfile)
+    await saveProfileMutation(savedProfile)
   }
 
   async function markPageSeen(pageId: string): Promise<boolean> {
@@ -78,8 +75,7 @@ export function usePlayerProfile() {
         ...profile,
         seenPages: [...profile.seenPages, pageId]
       })
-      await persistPlayerProfile(savedProfile)
-      setProfile(savedProfile)
+      await saveProfileMutation(savedProfile)
       return true
     } catch {
       return false
