@@ -30,7 +30,7 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
             '{{COUNT}}': String(item.quantity)
           })}
         >
-          ×{item.quantity}
+          x{item.quantity}
         </span>
       </div>
     )
@@ -52,7 +52,7 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
             '{{COUNT}}': String(item.quantity)
           })}
         >
-          ×{item.quantity}
+          x{item.quantity}
         </span>
       </span>
     </GameListItem>
