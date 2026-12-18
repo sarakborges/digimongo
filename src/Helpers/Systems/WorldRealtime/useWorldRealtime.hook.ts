@@ -60,6 +60,7 @@ export function useWorldRealtime({
     let positionInterval: number | null = null
     let reconnectDelay = 1000
     let authenticated = false
+    let hasAnnouncedBootstrapSnapshot = false
 
     const clearPositionInterval = () => {
       if (positionInterval !== null) {
@@ -82,8 +83,15 @@ export function useWorldRealtime({
       }
 
       currentSocket.send(
-        JSON.stringify({ type: 'position', ...currentPosition })
+        JSON.stringify({
+          type: 'position',
+          ...currentPosition,
+          ...(!hasAnnouncedBootstrapSnapshot
+            ? { bootstrapSnapshotLoaded: true }
+            : {})
+        })
       )
+      hasAnnouncedBootstrapSnapshot = true
     }
 
     const scheduleReconnect = () => {
@@ -111,6 +119,7 @@ export function useWorldRealtime({
       const socketUrl = new URL('/api/realtime', baseUrl)
       socketUrl.protocol = socketUrl.protocol === 'https:' ? 'wss:' : 'ws:'
 
+      hasAnnouncedBootstrapSnapshot = false
       const connection = new WebSocket(socketUrl)
       socket = connection
       setWorldRealtimeConnection(connection, false)
