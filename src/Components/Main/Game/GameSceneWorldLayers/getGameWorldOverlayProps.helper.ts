@@ -12,6 +12,7 @@ export function getGameWorldOverlayProps(
     loadingFinished: controller.loadingFinished,
     error: controller.error,
     locationReady: controller.position !== null,
+    playerSessionReady: controller.playerSessionReady,
     mapReady: controller.mapReady,
     pointsOfInterestReady: controller.pointsOfInterestReady,
     profileName: controller.profile.name,
