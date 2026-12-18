@@ -28,11 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Inspect Prettier output
-        run: |
-          npx prettier --write src/Helpers/Systems/Capture/useGameCaptureSuccess.hook.ts src/Helpers/Systems/Collection/readPlayerCollection.helper.ts src/Helpers/Systems/Digitamas/digitamasStorage.helper.ts src/Helpers/Systems/Digitamas/usePlayerDigitamas.hook.ts src/Helpers/Systems/PlayerCloud/usePlayerCloudActionMutation.hook.ts src/Helpers/Systems/PlayerCloud/usePlayerCloudState.hook.ts src/Helpers/Systems/Profile/readPlayerProfile.helper.ts src/Helpers/Systems/Spawns/useSpawnTokens.hook.ts src/Helpers/Systems/World/useGameWorldInteractions.hook.ts
-          git diff -- src/Helpers/Systems/Capture/useGameCaptureSuccess.hook.ts src/Helpers/Systems/Collection/readPlayerCollection.helper.ts src/Helpers/Systems/Digitamas/digitamasStorage.helper.ts src/Helpers/Systems/Digitamas/usePlayerDigitamas.hook.ts src/Helpers/Systems/PlayerCloud/usePlayerCloudActionMutation.hook.ts src/Helpers/Systems/PlayerCloud/usePlayerCloudState.hook.ts src/Helpers/Systems/Profile/readPlayerProfile.helper.ts src/Helpers/Systems/Spawns/useSpawnTokens.hook.ts src/Helpers/Systems/World/useGameWorldInteractions.hook.ts
-
       - name: Check formatting
         run: npm run format:check
 
