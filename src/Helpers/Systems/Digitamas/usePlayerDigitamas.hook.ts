@@ -1,17 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useMemo } from 'react'
 
-import { subscribePlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
+import { usePlayerCloudState } from '../PlayerCloud'
 import { readPlayerDigitamas } from './digitamasStorage.helper'
 
 export function usePlayerDigitamas() {
-  const [digitamas, setDigitamas] = useState(readPlayerDigitamas)
-
-  useEffect(
-    () =>
-      subscribePlayerCloudState(() => {
-        setDigitamas(readPlayerDigitamas())
-      }),
-    []
+  const { data: cloudState } = usePlayerCloudState()
+  const digitamas = useMemo(
+    () => readPlayerDigitamas(cloudState),
+    [cloudState]
   )
 
   return { digitamas }
