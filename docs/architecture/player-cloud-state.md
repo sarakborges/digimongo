@@ -1,0 +1,36 @@
+# Player cloud state and world bootstrap
+
+## Initial session
+
+The game waits for the player's first GPS position before initializing the authenticated cloud session. It sends one authenticated request:
+
+`POST /api/players/bootstrap`
+
+The request contains the starting latitude and longitude. The backend resolves the player identity from the access token and returns the initial player state, inventory, friends, and world snapshot together. The player state is returned at the response root; the world snapshot contains Access Points, dungeons, and nearby spawns.
+
+The client normalizes the player state, inventory, and friends, stores the initial world snapshot, and applies it to the map after the map sources are ready. The first realtime position message marks the bootstrap snapshot as already loaded so the WebSocket does not fetch the same initial world again.
+
+The loading screen remains active until the location, player session, map art, and initial points of interest are ready.
+
+## State cache
+
+TanStack Query owns the authenticated player-state cache under:
+
+`['player-cloud', 'state']`
+
+The cache is memory-only. It is not persisted to local storage or IndexedDB, and the logout/session reset removes the query entry. Profile, collection, Digitamas, and session hooks read from the same query instead of maintaining mirrored copies of the cloud state.
+
+Mutations update the cached player state from authoritative server responses. Automatic mutation retries are disabled; retryable gameplay actions keep their idempotency key for an explicit retry. Editable profile fields continue to use the existing batching and offline synchronization queue.
+
+## Realtime updates and spatial caching
+
+The authenticated WebSocket remains responsible for world snapshots, player presence, and friend actions/notifications. Friend list refreshes are requested over the same socket.
+
+The Access Point repository continues to own spatial-cell memory caching, in-flight request deduplication, and versioned IndexedDB persistence. The TanStack Query cache does not duplicate that spatial cache.
+
+## Boundaries
+
+- Do not fetch `/api/players/state` and `/api/players/inventory` separately during the initial session when the bootstrap endpoint is available.
+- Do not fetch the initial world snapshot again over realtime after the bootstrap payload has already been applied.
+- Do not add a second query cache around the Access Point spatial repository.
+- Keep the authenticated player cache in memory only and clear it when the player session ends.

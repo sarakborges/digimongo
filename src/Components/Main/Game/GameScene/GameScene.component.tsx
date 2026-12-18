@@ -1,6 +1,7 @@
 import { Onboarding } from '../../Onboarding'
 import { GameSceneScreenLayers } from '../GameSceneScreenLayers'
 import { GameSceneWorldLayers } from '../GameSceneWorldLayers'
+import { LoadingScreen } from '../LoadingScreen'
 
 import { getTexts } from '../../../../Helpers/Language'
 import type { useGameController } from '../../../../Helpers/Systems/Game'
@@ -21,12 +22,24 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
     saveProfile,
     renamePlayerName,
     playerSessionReady,
-    playerSessionError
+    playerSessionError,
+    error,
+    retryLocation,
+    mapReady,
+    pointsOfInterestReady,
+    loadingFinished,
+    handleLoadingFinished
   } = controller
+  const isLoading =
+    !playerSessionReady ||
+    !position ||
+    !mapReady ||
+    !pointsOfInterestReady ||
+    !loadingFinished
 
   return (
     <main className="game">
-      {profile && position && (
+      {position && (
         <div
           ref={mapContainerRef}
           className={`game-map ${isMapActive ? 'game-map-visible' : ''}`}
@@ -40,7 +53,17 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
             <h1>{getTexts('GAME_PLAYER_SESSION_ERROR_TITLE')}</h1>
             <p>{getTexts('GAME_PLAYER_SESSION_ERROR_DESCRIPTION')}</p>
           </div>
-        ) : !playerSessionReady ? null : !profile?.name?.trim() ? (
+        ) : isLoading ? (
+          <LoadingScreen
+            error={error}
+            locationReady={position !== null}
+            playerSessionReady={playerSessionReady}
+            mapReady={mapReady}
+            pointsOfInterestReady={pointsOfInterestReady}
+            onRetry={retryLocation}
+            onFinished={handleLoadingFinished}
+          />
+        ) : !profile?.name?.trim() ? (
           <Onboarding
             onProfileCreated={async (name) => {
               if (profile) {

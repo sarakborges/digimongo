@@ -9,6 +9,7 @@ import './LoadingScreen.style.css'
 type LoadingScreenProps = {
   error: string
   locationReady: boolean
+  playerSessionReady: boolean
   mapReady: boolean
   pointsOfInterestReady: boolean
   onRetry: () => void
@@ -18,12 +19,14 @@ type LoadingScreenProps = {
 export const LoadingScreen: FC<LoadingScreenProps> = ({
   error,
   locationReady,
+  playerSessionReady,
   mapReady,
   pointsOfInterestReady,
   onRetry,
   onFinished
 }) => {
-  const isReady = locationReady && mapReady && pointsOfInterestReady
+  const isReady =
+    locationReady && playerSessionReady && mapReady && pointsOfInterestReady
 
   function handleTransitionEnd(event: TransitionEvent<HTMLElement>) {
     if (event.propertyName === 'opacity' && isReady) {

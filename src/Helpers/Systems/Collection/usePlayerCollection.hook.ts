@@ -1,25 +1,20 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef } from 'react'
 
-import type { CapturedDigimon } from '../../../Types'
 import {
-  performPlayerCloudAction,
-  subscribePlayerCloudState
-} from '../PlayerCloud/playerCloudStore.helper'
+  usePlayerCloudActionMutation,
+  usePlayerCloudState
+} from '../PlayerCloud'
 import { readPlayerCollection } from './readPlayerCollection.helper'
 
 export function usePlayerCollection() {
-  const [collection, setCollection] =
-    useState<CapturedDigimon[]>(readPlayerCollection)
+  const { data: cloudState } = usePlayerCloudState()
+  const { mutateAsync: runPlayerAction } = usePlayerCloudActionMutation()
+  const collection = useMemo(
+    () => readPlayerCollection(cloudState),
+    [cloudState]
+  )
   const pendingActionKeys = useRef(new Map<string, string>())
   const inFlightActions = useRef(new Set<string>())
-
-  useEffect(
-    () =>
-      subscribePlayerCloudState(() => {
-        setCollection(readPlayerCollection())
-      }),
-    []
-  )
 
   const runIdempotentAction = useCallback(
     async (
@@ -37,7 +32,7 @@ export function usePlayerCollection() {
       pendingActionKeys.current.set(actionKey, idempotencyKey)
 
       try {
-        await performPlayerCloudAction(path, body, idempotencyKey)
+        await runPlayerAction({ path, body, idempotencyKey })
         pendingActionKeys.current.delete(actionKey)
         return true
       } catch (error) {
@@ -47,7 +42,7 @@ export function usePlayerCollection() {
         inFlightActions.current.delete(actionKey)
       }
     },
-    []
+    [runPlayerAction]
   )
 
   const decomposeDigimon = useCallback(
@@ -75,9 +70,9 @@ export function usePlayerCollection() {
   const updateDigimonNickname = useCallback(
     async (digimonId: string, nickname: string): Promise<boolean> => {
       try {
-        await performPlayerCloudAction('/api/players/digimons/nickname', {
-          digimonId,
-          nickname
+        await runPlayerAction({
+          path: '/api/players/digimons/nickname',
+          body: { digimonId, nickname }
         })
         return true
       } catch (error) {
@@ -85,7 +80,7 @@ export function usePlayerCollection() {
         return false
       }
     },
-    []
+    [runPlayerAction]
   )
 
   return {

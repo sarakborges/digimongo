@@ -1,25 +1,32 @@
 import { useEffect, useState } from 'react'
 
+import type { Coordinates, WorldSnapshot } from '../../../Types'
 import {
   initializePlayerCloudSession,
-  refreshPlayerFriendsState,
-  subscribePlayerCloudState
+  refreshPlayerFriendsState
 } from './playerCloudStore.helper'
+import { usePlayerCloudState } from './usePlayerCloudState.hook'
 
 import { FRIENDS_UPDATED_EVENT } from '../../../Constants/Friends.constants'
 
-export function usePlayerCloudSession() {
-  const [isReady, setIsReady] = useState(false)
+export function usePlayerCloudSession(position: Coordinates | null) {
   const [hasError, setHasError] = useState(false)
+  const [initialWorldSnapshot, setInitialWorldSnapshot] =
+    useState<WorldSnapshot | null>(null)
+  const { data: cloudState } = usePlayerCloudState()
 
   useEffect(() => {
+    if (!position || cloudState !== undefined || hasError) return
+
     let isActive = true
 
     const initialize = async () => {
       try {
-        await initializePlayerCloudSession()
+        const snapshot = await initializePlayerCloudSession(position)
 
-        if (isActive) setIsReady(true)
+        if (isActive) {
+          setInitialWorldSnapshot(snapshot)
+        }
       } catch (error) {
         console.error(
           'Could not initialize the authenticated player session.',
@@ -34,13 +41,7 @@ export function usePlayerCloudSession() {
     return () => {
       isActive = false
     }
-  }, [])
-
-  useEffect(() => {
-    if (hasError) return
-
-    return subscribePlayerCloudState(() => setIsReady(true))
-  }, [hasError])
+  }, [hasError, position])
 
   useEffect(() => {
     const handleFriendsUpdated = () => {
@@ -59,5 +60,9 @@ export function usePlayerCloudSession() {
     }
   }, [])
 
-  return { isReady, hasError }
+  return {
+    isReady: cloudState !== undefined,
+    hasError,
+    initialWorldSnapshot
+  }
 }
