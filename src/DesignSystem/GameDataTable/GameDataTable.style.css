@@ -1,0 +1,14 @@
+.game-data-table {
+  display: grid;
+  grid-template-columns: repeat(
+    var(--game-data-table-columns),
+    minmax(0, 1fr)
+  );
+  align-content: start;
+  gap: var(--game-data-table-gap);
+  min-width: 0;
+}
+
+.game-data-table-item {
+  min-width: 0;
+}

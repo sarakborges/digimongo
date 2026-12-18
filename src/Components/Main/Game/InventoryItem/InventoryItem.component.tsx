@@ -16,7 +16,7 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
 
   if (displayFormat === 'table') {
     return (
-      <div className="inventory-item inventory-item-table" role="listitem">
+      <div className="inventory-item inventory-item-table">
         <span className="inventory-item-icon" aria-hidden="true">
           <ItemIcon />
         </span>

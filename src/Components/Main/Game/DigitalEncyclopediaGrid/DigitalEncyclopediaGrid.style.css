@@ -1,9 +1,6 @@
 .digital-encyclopedia-screen-grid {
-  display: grid;
   flex: 1;
-  grid-template-columns: repeat(3, 1fr);
   align-content: start;
-  gap: 12px;
   min-height: 0;
   margin-right: -18px;
   padding: 0 18px 84px 0;
