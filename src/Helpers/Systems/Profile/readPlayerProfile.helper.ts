@@ -6,8 +6,9 @@ import { isPlayerProfile } from './isPlayerProfile.helper'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 
-export function readPlayerProfile(): PlayerProfile | null {
-  const cloudState = getPlayerCloudState()
+export function readPlayerProfile(
+  cloudState = getPlayerCloudState()
+): PlayerProfile | null {
 
   if (!cloudState) {
     return null
