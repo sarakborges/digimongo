@@ -14,7 +14,7 @@
 .modal-dialog {
   position: relative;
   display: grid;
-  justify-items: center;
+  justify-items: stretch;
   gap: 18px;
   isolation: isolate;
   overflow: hidden;
@@ -25,12 +25,22 @@
   color: var(--palette-white);
   background: color-mix(in srgb, var(--palette-navy) 96%, transparent);
   box-shadow: 0 0 28px color-mix(in srgb, var(--palette-cyan) 12%, transparent);
+  text-align: left;
   animation: modal-dialog-enter 240ms ease-out both;
 }
 
 .modal-dialog h1,
 .modal-dialog h2 {
+  width: 100%;
+  margin: 0;
   color: var(--palette-cyan);
+  text-align: left;
+}
+
+.modal-dialog p {
+  width: 100%;
+  margin: 0;
+  text-align: left;
 }
 
 .modal-dialog .input-field-control {
