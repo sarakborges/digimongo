@@ -71,13 +71,13 @@
   z-index: 1;
 }
 
-.digital-encyclopedia-screen-detail-page-dragging {
+.digimon-details-screen-page-dragging {
   transition: none;
   user-select: none;
   will-change: transform;
 }
 
-.digital-encyclopedia-screen-detail-page-settling {
+.digimon-details-screen-page-settling {
   transition: transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
