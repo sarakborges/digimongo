@@ -69,3 +69,42 @@
   font-weight: 850;
   font-variant-numeric: tabular-nums;
 }
+
+.inventory-resources-table {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.inventory-resources-table li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 128px;
+  padding: 12px 8px;
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
+  text-align: center;
+}
+
+.inventory-resources-table .inventory-resources-icon {
+  width: 38px;
+}
+
+.inventory-resources-table .inventory-resources-copy {
+  align-items: center;
+}
+
+.inventory-resources-table .inventory-resources-copy strong {
+  font-size: 11px;
+}
+
+.inventory-resources-table .inventory-resources-copy span {
+  font-size: 9px;
+}
+
+.inventory-resources-table li b {
+  margin-top: auto;
+}

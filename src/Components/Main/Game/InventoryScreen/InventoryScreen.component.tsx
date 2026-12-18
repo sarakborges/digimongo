@@ -1,8 +1,9 @@
-import { useMemo } from 'react'
+import { FaArrowDownWideShort, FaArrowDownAZ } from 'react-icons/fa6'
 
-import { ITEM_CATALOG, ITEM_CATEGORIES } from '../../../../GameData/Items'
+import { GameListControls } from '../../../../DesignSystem/GameListControls'
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerInventory } from '../../../../Helpers/Systems/Inventory'
+import { useInventoryScreen } from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
 import { usePlayerProfile } from '../../../../Helpers/Systems/Profile'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenBackButton } from '../GameScreenBackButton'
@@ -18,31 +19,27 @@ type InventoryScreenProps = {
 export function InventoryScreen({ onBack }: InventoryScreenProps) {
   const inventory = usePlayerInventory()
   const { profile } = usePlayerProfile()
-  const ownedCategories = useMemo(() => {
-    const quantities = new Map(
-      inventory.items.map((item) => [item.itemId, item.quantity])
-    )
-
-    return ITEM_CATEGORIES.filter((category) => category.enabled !== false)
-      .sort((first, second) => (first.sortOrder ?? 0) - (second.sortOrder ?? 0))
-      .map((category) => ({
-        category,
-        items: ITEM_CATALOG.filter(
-          (item) =>
-            item.enabled !== false &&
-            item.categoryId === category.id &&
-            (quantities.get(item.id) ?? 0) > 0
-        )
-          .sort(
-            (first, second) => (first.sortOrder ?? 0) - (second.sortOrder ?? 0)
-          )
-          .map((item) => ({
-            ...item,
-            quantity: quantities.get(item.id) ?? 0
-          }))
-      }))
-      .filter((category) => category.items.length > 0)
-  }, [inventory.items])
+  const screen = useInventoryScreen(inventory.items)
+  const sortOptions = [
+    {
+      value: 'name',
+      label: getTexts('GAME_INVENTORY_SORT_NAME'),
+      icon: <FaArrowDownAZ aria-hidden="true" />
+    },
+    {
+      value: 'quantity',
+      label: getTexts('GAME_INVENTORY_SORT_QUANTITY'),
+      icon: <FaArrowDownWideShort aria-hidden="true" />
+    }
+  ]
+  const sortLabel =
+    sortOptions.find((option) => option.value === screen.sortMethod)?.label ??
+    getTexts('GAME_INVENTORY_SORT_NAME')
+  const sortDirectionLabel = getTexts(
+    screen.sortDirection === 'ascending'
+      ? 'GAME_COLLECTION_SORT_ASCENDING'
+      : 'GAME_COLLECTION_SORT_DESCENDING'
+  )
 
   return (
     <section
@@ -72,13 +69,15 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
           <InventoryResources
             digitalEnergy={profile?.digitalEnergy ?? 0}
             codeFragments={profile?.codeFragments ?? 0}
+            displayFormat={screen.displayFormat}
           />
-          {ownedCategories.length > 0 ? (
-            ownedCategories.map(({ category, items }) => (
+          {screen.categories.length > 0 ? (
+            screen.categories.map(({ category, items }) => (
               <InventoryCategory
                 key={category.id}
                 category={category}
                 items={items}
+                displayFormat={screen.displayFormat}
               />
             ))
           ) : (
@@ -88,6 +87,29 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
             />
           )}
         </div>
+      )}
+
+      {inventory.status === 'ready' && (
+        <GameListControls
+          format={screen.displayFormat}
+          sortValue={screen.sortMethod}
+          sortDirection={screen.sortDirection}
+          sortOptions={sortOptions}
+          sortMenuLabel={getTexts('GAME_INVENTORY_SORT_MENU_LABEL')}
+          sortButtonLabel={getTexts('GAME_COLLECTION_SORT_BUTTON_LABEL', {
+            '{{METHOD}}': sortLabel,
+            '{{DIRECTION}}': sortDirectionLabel
+          })}
+          viewButtonLabel={getTexts('GAME_COLLECTION_VIEW_BUTTON_LABEL', {
+            '{{FORMAT}}': getTexts(
+              screen.displayFormat === 'table'
+                ? 'GAME_COLLECTION_VIEW_LIST'
+                : 'GAME_COLLECTION_VIEW_TABLE'
+            )
+          })}
+          onFormatChange={screen.setDisplayFormat}
+          onSortChange={screen.handleSortChange}
+        />
       )}
     </section>
   )

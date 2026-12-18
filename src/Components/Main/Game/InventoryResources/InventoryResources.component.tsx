@@ -7,11 +7,13 @@ import './InventoryResources.style.css'
 type InventoryResourcesProps = {
   digitalEnergy: number
   codeFragments: number
+  displayFormat: 'table' | 'list'
 }
 
 export function InventoryResources({
   digitalEnergy,
-  codeFragments
+  codeFragments,
+  displayFormat
 }: InventoryResourcesProps) {
   const resources = [
     {
@@ -33,7 +35,11 @@ export function InventoryResources({
   return (
     <section className="inventory-resources">
       <h2>{getTexts('GAME_INVENTORY_RESOURCES_TITLE')}</h2>
-      <ul>
+      <ul
+        className={
+          displayFormat === 'table' ? 'inventory-resources-table' : ''
+        }
+      >
         {resources.map((resource) => (
           <li key={resource.id}>
             <span className="inventory-resources-icon">{resource.icon}</span>

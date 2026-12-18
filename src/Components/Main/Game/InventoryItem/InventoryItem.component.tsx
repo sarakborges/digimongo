@@ -8,10 +8,33 @@ import './InventoryItem.style.css'
 
 type InventoryItemProps = {
   item: CatalogItem & { quantity: number }
+  displayFormat: 'table' | 'list'
 }
 
-export function InventoryItem({ item }: InventoryItemProps) {
+export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
   const ItemIcon = item.id === 'gift' ? FaGift : FaBoxOpen
+
+  if (displayFormat === 'table') {
+    return (
+      <div className="inventory-item inventory-item-table" role="listitem">
+        <span className="inventory-item-icon" aria-hidden="true">
+          <ItemIcon />
+        </span>
+        <div className="inventory-item-copy">
+          <h3>{item.name}</h3>
+          <p>{item.description}</p>
+        </div>
+        <span
+          className="inventory-item-quantity"
+          aria-label={getTexts('GAME_INVENTORY_ITEM_QUANTITY_LABEL', {
+            '{{COUNT}}': String(item.quantity)
+          })}
+        >
+          ×{item.quantity}
+        </span>
+      </div>
+    )
+  }
 
   return (
     <GameListItem className="inventory-item">
