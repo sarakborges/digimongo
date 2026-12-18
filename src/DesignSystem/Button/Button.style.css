@@ -57,6 +57,17 @@
     color-mix(in srgb, var(--palette-yellow) 24%, transparent);
 }
 
+.button-ghost,
+.button-ghost:hover {
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+}
+
+.button-ghost:active {
+  transform: none;
+}
+
 .button-control {
   display: grid;
   place-items: center;

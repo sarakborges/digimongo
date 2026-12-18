@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import type { PlayerFriendRequest } from '../../../../Types'
+import { GameListItem } from '../../../../DesignSystem/GameListItem'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
@@ -68,20 +69,22 @@ export function PlayerFriendRequests({
           const requests = tab === 'received' ? received : sent
 
           return (
-            <div className="player-friend-requests-list">
+            <div className="player-friend-requests-list" role="list">
               {requests.length === 0 ? (
-                <DigimonCollectionEmptyState
-                  title={getTexts(
-                    tab === 'received'
-                      ? 'GAME_FRIENDS_RECEIVED_EMPTY_TITLE'
-                      : 'GAME_FRIENDS_SENT_EMPTY_TITLE'
-                  )}
-                  description={getTexts(
-                    tab === 'received'
-                      ? 'GAME_FRIENDS_RECEIVED_EMPTY_DESCRIPTION'
-                      : 'GAME_FRIENDS_SENT_EMPTY_DESCRIPTION'
-                  )}
-                />
+                <div className="player-friend-requests-empty" role="listitem">
+                  <DigimonCollectionEmptyState
+                    title={getTexts(
+                      tab === 'received'
+                        ? 'GAME_FRIENDS_RECEIVED_EMPTY_TITLE'
+                        : 'GAME_FRIENDS_SENT_EMPTY_TITLE'
+                    )}
+                    description={getTexts(
+                      tab === 'received'
+                        ? 'GAME_FRIENDS_RECEIVED_EMPTY_DESCRIPTION'
+                        : 'GAME_FRIENDS_SENT_EMPTY_DESCRIPTION'
+                    )}
+                  />
+                </div>
               ) : (
                 requests.map((request) => (
                   <PlayerFriendRequestItem

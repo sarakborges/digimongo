@@ -1,5 +1,7 @@
+import { GameListItem } from '../../../../DesignSystem/GameListItem'
 import type { PlayerFriend } from '../../../../Types'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
+import { FaUser } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
@@ -21,12 +23,19 @@ export function PlayerFriendsList({ friends }: PlayerFriendsListProps) {
   }
 
   return (
-    <div className="player-friends-list">
+    <div className="player-friends-list" role="list">
       {friends.map((friend) => (
-        <article className="player-friends-list-item" key={friend.friendCode}>
-          <strong>{friend.name}</strong>
-          <span>{formatFriendCode(friend.friendCode)}</span>
-        </article>
+        <GameListItem key={friend.friendCode} className="player-friends-list-item">
+          <span className="game-list-item-leading player-friends-list-avatar">
+            <FaUser aria-hidden="true" />
+          </span>
+          <span className="game-list-item-copy">
+            <strong className="game-list-item-title">{friend.name}</strong>
+            <span className="game-list-item-description">
+              {formatFriendCode(friend.friendCode)}
+            </span>
+          </span>
+        </GameListItem>
       ))}
     </div>
   )

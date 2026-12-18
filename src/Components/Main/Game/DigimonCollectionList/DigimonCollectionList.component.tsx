@@ -1,4 +1,4 @@
-import { Button } from '../../../../DesignSystem/Button'
+import { GameListItem } from '../../../../DesignSystem/GameListItem'
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 import { DigimonArtwork } from '../DigimonArtwork'
 
@@ -22,18 +22,16 @@ export function DigimonCollectionList({
   onSelect
 }: DigimonCollectionListProps) {
   return (
-    <div className="digimon-collection-screen-list">
+    <div className="digimon-collection-screen-list" role="list">
       {digimons.map((digimon) => {
         const species = speciesById[digimon.speciesId]
         const cp = getDigimonCp(species, digimon)
         const displayName = getDigimonDisplayName(digimon, species)
 
         return (
-          <Button
+          <GameListItem
             key={digimon.id}
-            type="button"
-            className="digimon-collection-screen-list-entry"
-            aria-label={
+            ariaLabel={
               cp === null
                 ? getTexts('GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL', {
                     '{{NAME}}': displayName
@@ -45,7 +43,7 @@ export function DigimonCollectionList({
             }
             onClick={() => onSelect(digimon)}
           >
-            <span className="digimon-collection-screen-list-artwork">
+            <span className="game-list-item-leading">
               <DigimonArtwork
                 src={species?.image}
                 alt=""
@@ -53,14 +51,16 @@ export function DigimonCollectionList({
                 draggable={false}
               />
             </span>
-            <span className="digimon-collection-screen-list-copy">
-              <strong>{displayName}</strong>
-              <span>{getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}</span>
+            <span className="game-list-item-copy">
+              <strong className="game-list-item-title">{displayName}</strong>
+              <span className="game-list-item-description">
+                {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
+              </span>
             </span>
-            <span className="digimon-collection-screen-list-arrow" aria-hidden="true">
+            <span className="game-list-item-trailing digimon-collection-screen-list-arrow" aria-hidden="true">
               ›
             </span>
-          </Button>
+          </GameListItem>
         )
       })}
     </div>

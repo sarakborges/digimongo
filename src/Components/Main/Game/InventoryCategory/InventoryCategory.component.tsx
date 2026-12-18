@@ -14,11 +14,11 @@ export function InventoryCategory({ category, items }: InventoryCategoryProps) {
   return (
     <section className="inventory-category">
       <h2>{category.name}</h2>
-      <ul className="inventory-category-items">
+      <div className="inventory-category-items" role="list">
         {items.map((item) => (
           <InventoryItem key={item.id} item={item} />
         ))}
-      </ul>
+      </div>
     </section>
   )
 }

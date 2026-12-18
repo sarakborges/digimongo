@@ -32,7 +32,7 @@ export function DigitalEncyclopediaList({
       </div>
 
       {speciesList.length > 0 ? (
-        <div className="digital-encyclopedia-screen-list">
+        <div className="digital-encyclopedia-screen-list" role="list">
           {speciesList.map((species) => (
             <DigitalEncyclopediaEntry
               key={species.id}

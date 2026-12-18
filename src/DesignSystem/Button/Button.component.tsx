@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, FC } from 'react'
 import './Button.style.css'
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary'
+  variant?: 'primary' | 'secondary' | 'ghost'
   size?: 'default' | 'control'
 }
 
@@ -18,6 +18,7 @@ export const Button: FC<ButtonProps> = ({
     className={[
       'button',
       variant === 'secondary' && 'button-secondary',
+      variant === 'ghost' && 'button-ghost',
       size === 'control' && 'button-control',
       className
     ]
