@@ -1,3 +1,4 @@
+import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -35,20 +36,38 @@ export function InventoryResources({
   return (
     <section className="inventory-resources">
       <h2>{getTexts('GAME_INVENTORY_RESOURCES_TITLE')}</h2>
-      <ul
-        className={displayFormat === 'table' ? 'inventory-resources-table' : ''}
-      >
-        {resources.map((resource) => (
-          <li key={resource.id}>
-            <span className="inventory-resources-icon">{resource.icon}</span>
-            <div className="inventory-resources-copy">
-              <strong>{resource.label}</strong>
-              <span>{resource.description}</span>
+      {displayFormat === 'table' ? (
+        <GameDataTable
+          items={resources}
+          getKey={(resource) => resource.id}
+          columns={2}
+          gap={10}
+          className="inventory-resources-table"
+          renderItem={(resource) => (
+            <div className="inventory-resources-table-item">
+              <span className="inventory-resources-icon">{resource.icon}</span>
+              <div className="inventory-resources-copy">
+                <strong>{resource.label}</strong>
+                <span>{resource.description}</span>
+              </div>
+              <b>{resource.quantity.toLocaleString()}</b>
             </div>
-            <b>{resource.quantity.toLocaleString()}</b>
-          </li>
-        ))}
-      </ul>
+          )}
+        />
+      ) : (
+        <ul>
+          {resources.map((resource) => (
+            <li key={resource.id}>
+              <span className="inventory-resources-icon">{resource.icon}</span>
+              <div className="inventory-resources-copy">
+                <strong>{resource.label}</strong>
+                <span>{resource.description}</span>
+              </div>
+              <b>{resource.quantity.toLocaleString()}</b>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   )
 }
