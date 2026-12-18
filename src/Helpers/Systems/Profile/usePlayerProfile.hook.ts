@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 
 import { useMutation } from '@tanstack/react-query'
 
-import type { DigimonCollectionSort, PlayerProfile } from '../../../Types'
+import type { DigimonCollectionSort } from '../../../Types'
 import { isPlayerCloudConflictError, usePlayerCloudState } from '../PlayerCloud'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
 import { persistPlayerProfile } from './persistPlayerProfile.helper'
