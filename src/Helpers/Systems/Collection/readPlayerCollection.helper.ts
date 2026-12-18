@@ -8,7 +8,6 @@ import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 export function readPlayerCollection(
   cloudState = getPlayerCloudState()
 ): CapturedDigimon[] {
-
   if (!cloudState) {
     return []
   }
