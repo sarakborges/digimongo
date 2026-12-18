@@ -5,10 +5,7 @@ import { readPlayerDigitamas } from './digitamasStorage.helper'
 
 export function usePlayerDigitamas() {
   const { data: cloudState } = usePlayerCloudState()
-  const digitamas = useMemo(
-    () => readPlayerDigitamas(cloudState),
-    [cloudState]
-  )
+  const digitamas = useMemo(() => readPlayerDigitamas(cloudState), [cloudState])
 
   return { digitamas }
 }
