@@ -1,13 +1,12 @@
 import { useCallback, useState } from 'react'
 
-import { useMutation } from '@tanstack/react-query'
-
 import type {
   AccessPointInteractionResult,
   DigimonEncounter,
   PointOfInterest
 } from '../../../Types'
 import { collectPointOfInterestReward } from './collectPointOfInterestReward.helper'
+import { useMutation } from '@tanstack/react-query'
 
 type UseGameWorldInteractionsProps = {
   onTransition: () => void
