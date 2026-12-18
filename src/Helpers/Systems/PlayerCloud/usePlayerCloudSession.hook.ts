@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 
-import { refreshPlayerFriendsState } from './playerCloudStore.helper'
+import {
+  initializePlayerCloudSession,
+  refreshPlayerFriendsState
+} from './playerCloudStore.helper'
 import { usePlayerCloudState } from './usePlayerCloudState.hook'
-import { initializePlayerCloudSession } from './playerCloudStore.helper'
 
 import { FRIENDS_UPDATED_EVENT } from '../../../Constants/Friends.constants'
 
