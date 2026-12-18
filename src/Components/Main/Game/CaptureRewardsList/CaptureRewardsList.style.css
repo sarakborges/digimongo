@@ -39,15 +39,16 @@
 }
 
 .capture-rewards-list-total {
-  display: grid;
-  justify-items: center;
-  gap: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding: 8px 0;
   border-top: 1px solid
     color-mix(in srgb, var(--palette-white) 24%, transparent);
   border-bottom: 1px solid
     color-mix(in srgb, var(--palette-white) 24%, transparent);
-  text-align: center;
+  text-align: left;
 }
 
 .capture-rewards-list-total span {
