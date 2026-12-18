@@ -1,5 +1,4 @@
 .main-menu-button {
-  animation: main-menu-button-enter 360ms ease-out both;
   pointer-events: auto;
   position: absolute;
   z-index: 40;
@@ -12,16 +11,4 @@
 .button.main-menu-button:focus,
 .button.main-menu-button:focus-visible {
   transform: translateX(-50%);
-}
-
-@keyframes main-menu-button-enter {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 10px) scale(0.94);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(-50%) scale(1);
-  }
 }

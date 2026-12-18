@@ -8,16 +8,16 @@
 .button.game-list-controls-view,
 .button.game-list-controls-sort {
   position: absolute;
-  bottom: 18px;
+  right: 18px;
   pointer-events: auto;
 }
 
 .button.game-list-controls-view {
-  left: 18px;
+  bottom: 68px;
 }
 
 .button.game-list-controls-sort {
-  right: 18px;
+  bottom: 18px;
 }
 
 .game-list-controls-direction {

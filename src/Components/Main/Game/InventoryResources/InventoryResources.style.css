@@ -1,7 +1,6 @@
 .inventory-resources {
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
 .inventory-resources h2 {
@@ -32,6 +31,10 @@
   padding: 10px 2px;
   border-bottom: 1px solid
     color-mix(in srgb, var(--palette-cyan) 28%, transparent);
+}
+
+.inventory-resources li:last-child {
+  border-bottom: 0;
 }
 
 .inventory-resources-icon {
