@@ -271,7 +271,7 @@ export async function initializePlayerCloudSession(
       throw new Error('The player bootstrap response is invalid.')
     }
 
-    const nextState = normalizePlayerCloudState({ state: response.state })
+    const nextState = normalizePlayerCloudState(response)
     const inventory = readPlayerInventoryItems(response.inventory)
     const friends = normalizePlayerFriendsState(response.friends)
     const worldSnapshot = parseWorldSnapshot(response.world)
