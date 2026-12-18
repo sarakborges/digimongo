@@ -11,6 +11,11 @@ type GameDataTableProps<Item> = {
   className?: string
 }
 
+type GameDataTableStyle = CSSProperties & {
+  '--game-data-table-columns': 2 | 3
+  '--game-data-table-gap': string
+}
+
 export function GameDataTable<Item>({
   items,
   getKey,
@@ -19,10 +24,10 @@ export function GameDataTable<Item>({
   gap = 12,
   className
 }: GameDataTableProps<Item>) {
-  const style = {
+  const style: GameDataTableStyle = {
     '--game-data-table-columns': columns,
     '--game-data-table-gap': `${gap}px`
-  } as CSSProperties
+  }
 
   return (
     <div
