@@ -285,8 +285,7 @@ export async function initializePlayerCloudSession(
     playerCloudState = {
       ...nextState,
       inventory,
-      inventoryStatus:
-        response.inventoryStatus === 'error' ? 'error' : 'ready',
+      inventoryStatus: response.inventoryStatus === 'error' ? 'error' : 'ready',
       friends
     }
     initialWorldSnapshot = worldSnapshot
