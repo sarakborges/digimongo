@@ -2,7 +2,9 @@
   "id": "tsumemon",
   "name": "Tsumemon",
   "japaneseName": "ツメモン",
-  "fields": [],
+  "fields": [
+    "Nightmare Soldiers"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -10,7 +12,10 @@
   "description": "A clawed, tentacled Digimon that consumes data rapidly and can destabilize the Network.",
   "referenceUrl": "https://wikimon.net/Tsumemon",
   "image": "/digimons/tsumemon.png",
-  "attackIds": ["kamitsuki", "nail-scratch"],
+  "attackIds": [
+    "kamitsuki",
+    "nail-scratch"
+  ],
   "baseStats": {
     "attack": 42,
     "defense": 38,

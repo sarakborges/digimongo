@@ -2,7 +2,9 @@
   "id": "bibimon",
   "name": "Bibimon",
   "japaneseName": "ビビモン",
-  "fields": [],
+  "fields": [
+    "Nature Spirits"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -10,7 +12,10 @@
   "description": "An energetic and mischievous Digimon that is still learning to coordinate its four legs and often tumbles while running.",
   "referenceUrl": "https://wikimon.net/Bibimon",
   "image": "/digimons/bibimon.png",
-  "attackIds": ["charge", "minimal-flash"],
+  "attackIds": [
+    "charge",
+    "minimal-flash"
+  ],
   "baseStats": {
     "attack": 42,
     "defense": 37,

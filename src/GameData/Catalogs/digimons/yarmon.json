@@ -2,7 +2,9 @@
   "id": "yarmon",
   "name": "Yarmon",
   "japaneseName": "ヤーモン",
-  "fields": [],
+  "fields": [
+    "Nightmare Soldiers"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -10,7 +12,10 @@
   "description": "A mischievous Digimon that delights in startling others by splashing them with ink. It uses the paint-like substance expelled from its mouth to cover unsuspecting playmates.",
   "referenceUrl": "https://wikimon.net/Yarmon",
   "image": "/digimons/yarmon.png",
-  "attackIds": ["paint-splash", "rolling-black"],
+  "attackIds": [
+    "paint-splash",
+    "rolling-black"
+  ],
   "baseStats": {
     "attack": 30,
     "defense": 36,

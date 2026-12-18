@@ -2,7 +2,9 @@
   "id": "pagumon",
   "name": "Pagumon",
   "japaneseName": "パグモン",
-  "fields": [],
+  "fields": [
+    "Nightmare Soldiers"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -10,7 +12,10 @@
   "description": "A mischievous small Digimon that uses the ear-like growths on its head to fly close to the ground and tease others.",
   "referenceUrl": "https://wikimon.net/Pagumon",
   "image": "/digimons/pagumon.png",
-  "attackIds": ["awa", "doku-no-awa"],
+  "attackIds": [
+    "awa",
+    "doku-no-awa"
+  ],
   "baseStats": {
     "attack": 39,
     "defense": 38,

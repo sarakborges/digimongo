@@ -2,7 +2,9 @@
   "id": "kyokyomon",
   "name": "Kyokyomon",
   "japaneseName": "キョキョモン",
-  "fields": [],
+  "fields": [
+    "Dragon's Roar"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -10,7 +12,10 @@
   "description": "A long-bodied Digimon that can stretch dramatically when angered, striking forward with a sudden extension.",
   "referenceUrl": "https://wikimon.net/Kyokyomon",
   "image": "/digimons/kyokyomon.png",
-  "attackIds": ["tackle-fast", "metal-straw"],
+  "attackIds": [
+    "tackle-fast",
+    "metal-straw"
+  ],
   "baseStats": {
     "attack": 42,
     "defense": 40,
