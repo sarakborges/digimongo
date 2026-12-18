@@ -77,37 +77,40 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
     [allActiveTokens, position]
   )
 
-  const removeEncounter = useCallback(async (encounterId: string) => {
-    const savedEncounter = playerStateRef.current.encounters[encounterId]
+  const removeEncounter = useCallback(
+    async (encounterId: string) => {
+      const savedEncounter = playerStateRef.current.encounters[encounterId]
 
-    if (!savedEncounter) return true
+      if (!savedEncounter) return true
 
-    try {
-      await runPlayerAction({
-        path: '/api/spawns/dismiss',
-        body: { spawnId: encounterId }
-      })
+      try {
+        await runPlayerAction({
+          path: '/api/spawns/dismiss',
+          body: { spawnId: encounterId }
+        })
 
-      setPlayerState((currentState) => {
-        const encounters = { ...currentState.encounters }
-        delete encounters[encounterId]
+        setPlayerState((currentState) => {
+          const encounters = { ...currentState.encounters }
+          delete encounters[encounterId]
 
-        return {
-          ...currentState,
-          encounters,
-          dismissed: {
-            ...currentState.dismissed,
-            [encounterId]: savedEncounter.expiresAt
+          return {
+            ...currentState,
+            encounters,
+            dismissed: {
+              ...currentState.dismissed,
+              [encounterId]: savedEncounter.expiresAt
+            }
           }
-        }
-      })
+        })
 
-      return true
-    } catch (error) {
-      console.error('Could not persist the dismissed spawn.', error)
-      return false
-    }
-  }, [runPlayerAction])
+        return true
+      } catch (error) {
+        console.error('Could not persist the dismissed spawn.', error)
+        return false
+      }
+    },
+    [runPlayerAction]
+  )
 
   return { nearbyTokens, removeEncounter, syncSpawnInstances }
 }
