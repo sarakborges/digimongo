@@ -1,7 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
 
-import { useMutation } from '@tanstack/react-query'
-
 import type {
   CaptureRewards,
   CapturedDigimon,
@@ -11,6 +9,7 @@ import { getTexts } from '../../Language'
 import { readPlayerCollection } from '../Collection/readPlayerCollection.helper'
 import { performPlayerCaptureAction } from '../PlayerCloud/playerCloudStore.helper'
 import { isCaptureActionResult } from './isCaptureActionResult.helper'
+import { useMutation } from '@tanstack/react-query'
 
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   digitalEnergy: 0,
