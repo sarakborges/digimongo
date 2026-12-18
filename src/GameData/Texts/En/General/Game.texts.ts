@@ -154,6 +154,12 @@ export const GAME_DETAILS_ACTION_SAVING = 'Saving Digimon changes...'
 export const GAME_DETAILS_ACTION_SAVE_ERROR =
   'Could not save this Digimon action. Try again.'
 export const GAME_DETAILS_ACTION_RETRY = 'Retry Digimon action'
+export const GAME_TRAINING_CONFIRMATION_TITLE = 'POWER UP THIS DIGIMON?'
+export const GAME_TRAINING_CONFIRMATION_DESCRIPTION =
+  'Confirm to spend the Digital Energy and Species Code shown above and increase this Digimon’s level.'
+export const GAME_TRAINING_CANCEL_LABEL = 'Cancel Power Up'
+export const GAME_TRAINING_CONFIRM_LABEL = 'Confirm Power Up'
+
 export const GAME_DETAILS_CANCEL_NICKNAME_LABEL = 'Cancel nickname editing'
 export const GAME_DETAILS_BACK_LABEL = 'Back to Digimon collection'
 export const GAME_DETAILS_ATTRIBUTE_LABEL = 'ATTRIBUTE'
