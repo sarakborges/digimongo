@@ -12,11 +12,14 @@ export const GAME_LEVEL_UP_TITLE = 'LEVEL UP!'
 export const GAME_LEVEL_UP_CLOSE = 'Close level up modal'
 export const GAME_TOASTS_LABEL = 'Game notifications'
 export const GAME_MENU_DIGIMONS_TITLE = 'DIGIMONS'
-export const GAME_MENU_DIGIMONS_DESCRIPTION =\n  'View, sort, and manage the Digimon in your collection'
+export const GAME_MENU_DIGIMONS_DESCRIPTION =
+  'View, sort, and manage the Digimon in your collection'
 export const GAME_MENU_INVENTORY_TITLE = 'ITEMS'
-export const GAME_MENU_INVENTORY_DESCRIPTION =\n  'Check your resources, gifts, and collected items'
+export const GAME_MENU_INVENTORY_DESCRIPTION =
+  'Check your resources, gifts, and collected items'
 export const GAME_MENU_ENCYCLOPEDIA_TITLE = 'DIGITAL ENCYCLOPEDIA'
-export const GAME_MENU_ENCYCLOPEDIA_DESCRIPTION =\n  'Explore Digimon species, attributes, Fields, and attacks'
+export const GAME_MENU_ENCYCLOPEDIA_DESCRIPTION =
+  'Explore Digimon species, attributes, Fields, and attacks'
 
 export const GAME_PLAYER_PROFILE_FIELDS_METRICS_TITLE =
   'TOTAL DIGIMONS COLLECTED BY FIELDS'
@@ -249,8 +252,10 @@ export const GAME_CAPTURE_REWARDS_CATEGORY_OTHER = 'OTHER'
 export const GAME_CAPTURE_CODE_FRAGMENTS_LABEL = 'CODE FRAGMENTS'
 export const GAME_CAPTURE_DIGITAL_ENERGY_LABEL = 'DIGITAL ENERGY'
 export const GAME_INVENTORY_RESOURCES_TITLE = 'RESOURCES'
-export const GAME_INVENTORY_DIGITAL_ENERGY_DESCRIPTION =\n  'Energy used to power up your Digimon.'
-export const GAME_INVENTORY_CODE_FRAGMENTS_DESCRIPTION =\n  'Fragments used to create and develop Digimon codes.'
+export const GAME_INVENTORY_DIGITAL_ENERGY_DESCRIPTION =
+  'Energy used to power up your Digimon.'
+export const GAME_INVENTORY_CODE_FRAGMENTS_DESCRIPTION =
+  'Fragments used to create and develop Digimon codes.'
 
 export const GAME_PLAYER_PROFILE_TOTAL_DIGIMONS_CAUGHT = 'TOTAL DIGIMONS CAUGHT'
 export const GAME_PLAYER_PROFILE_SPECIES_CAUGHT = 'DIGIMON SPECIES CAUGHT'
@@ -272,7 +277,8 @@ export const GAME_CAPTURE_PATTERN_DISCOVERED_VALUE = 'DISCOVERED'
 export const GAME_PLAYER_PROFILE_DISCOVERED_PATTERNS = 'PATTERNS FOUND'
 
 export const GAME_MENU_RESEARCH_TITLE = 'RESEARCH'
-export const GAME_MENU_RESEARCH_DESCRIPTION =\n  'Review discoveries and future ways to develop your Digimon'
+export const GAME_MENU_RESEARCH_DESCRIPTION =
+  'Review discoveries and future ways to develop your Digimon'
 export const GAME_MENU_LOGOUT_TITLE = 'LOG OUT'
 export const GAME_MENU_LOGOUT_DESCRIPTION = 'End the current account session'
 export const GAME_MENU_LOGOUT_CONFIRMATION_TITLE = 'LOG OUT?'
