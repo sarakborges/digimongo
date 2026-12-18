@@ -78,24 +78,12 @@ export default function App() {
     let active = true
 
     const initialize = async () => {
-      const accessToken = window.localStorage.getItem(
-        PLAYER_CLOUD_TOKEN_STORAGE_KEY
-      )
-      if (accessToken) {
-        const response = await fetch(
-          getPlayerCloudApiBaseUrl() + '/api/players/state',
-          {
-            headers: { Authorization: 'Bearer ' + accessToken }
-          }
-        )
-        if (response.ok) {
-          if (active) setIsAuthenticated(true)
-          return
-        }
-      }
+      const result = await restorePlayerSession()
 
-      const refreshed = await refreshSession().catch(() => false)
-      if (active && !refreshed) clearSession()
+      if (!active) return
+      if (result.session) storeSession(result.session)
+      else if (result.shouldClear) clearSession()
+      else if (result.isAuthenticated) setIsAuthenticated(true)
     }
 
     void initialize().finally(() => {
@@ -105,7 +93,7 @@ export default function App() {
     return () => {
       active = false
     }
-  }, [clearSession, refreshSession])
+  }, [clearSession, refreshSession, storeSession])
 
   useEffect(() => {
     if (!isAuthenticated) return
