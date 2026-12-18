@@ -19,7 +19,7 @@ export function addPointOfInterestLayers(
     'case',
     ['==', poiAvailable, true],
     resolveColorToken('--palette-blue'),
-    resolveColorToken('--palette-red')
+    resolveColorToken('--palette-violet')
   ]
 
   map.addLayer({
