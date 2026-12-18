@@ -1,13 +1,12 @@
 import { useMemo } from 'react'
 
 import { ITEM_CATALOG, ITEM_CATEGORIES } from '../../../../GameData/Items'
-import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
-import { GameScreenBackButton } from '../GameScreenBackButton'
-import { InventoryCategory } from '../InventoryCategory'
-
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerInventory } from '../../../../Helpers/Systems/Inventory'
 import { usePlayerProfile } from '../../../../Helpers/Systems/Profile'
+import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
+import { GameScreenBackButton } from '../GameScreenBackButton'
+import { InventoryCategory } from '../InventoryCategory'
 import { InventoryResources } from '../InventoryResources'
 
 import './InventoryScreen.style.css'
@@ -68,33 +67,28 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
         </div>
       )}
 
-      {inventory.status === 'ready' &&
-        (ownedCategories.length > 0 ? (
-          <div className="inventory-screen-content">
-            <InventoryResources
-              digitalEnergy={profile?.digitalEnergy ?? 0}
-              codeFragments={profile?.codeFragments ?? 0}
-            />
-            {ownedCategories.map(({ category, items }) => (
+      {inventory.status === 'ready' && (
+        <div className="inventory-screen-content">
+          <InventoryResources
+            digitalEnergy={profile?.digitalEnergy ?? 0}
+            codeFragments={profile?.codeFragments ?? 0}
+          />
+          {ownedCategories.length > 0 ? (
+            ownedCategories.map(({ category, items }) => (
               <InventoryCategory
                 key={category.id}
                 category={category}
                 items={items}
               />
-            ))}
-          </div>
-        ) : (
-          <>
-            <InventoryResources
-              digitalEnergy={profile?.digitalEnergy ?? 0}
-              codeFragments={profile?.codeFragments ?? 0}
-            />
+            ))
+          ) : (
             <DigimonCollectionEmptyState
-            title={getTexts('GAME_INVENTORY_NO_ITEMS_TITLE')}
+              title={getTexts('GAME_INVENTORY_NO_ITEMS_TITLE')}
               description={getTexts('GAME_INVENTORY_NO_ITEMS_DESCRIPTION')}
             />
-          </>
-        ))}
+          )}
+        </div>
+      )}
     </section>
   )
 }
