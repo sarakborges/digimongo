@@ -1,7 +1,6 @@
 import { useState } from 'react'
 
 import type { PlayerFriendRequest } from '../../../../Types'
-import { GameListItem } from '../../../../DesignSystem/GameListItem'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'

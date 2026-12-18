@@ -8,8 +8,6 @@ import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'
 import { PlayerProfileMetricsList } from '../PlayerProfileMetricsList'
 import { PlayerProfileStreaks } from '../PlayerProfileStreaks'
 
-import { getTexts } from '../../../../Helpers/Language'
-
 import './PlayerProfileActivity.style.css'
 
 type PlayerProfileActivityProps = {

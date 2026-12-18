@@ -2,7 +2,7 @@ import { Input } from '../../../../DesignSystem/Input'
 import type { DigimonSpecies } from '../../../../Types'
 import { FaMagnifyingGlass } from 'react-icons/fa6'
 import { DigitalEncyclopediaEntry } from '../DigitalEncyclopediaEntry'
-import { DigitalEncyclopediaGrid } from '../DigitalEncyclopediaGrid'
+import { DigitalEncyclopediaGrid } from '../DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
 
 import { getTexts } from '../../../../Helpers/Language'
 
