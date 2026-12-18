@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
 import type { PlayerFriendRequest } from '../../../../Types'
+import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
-import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { PlayerFriendRequestItem } from '../PlayerFriendRequestItem'
 
 import { getTexts } from '../../../../Helpers/Language'

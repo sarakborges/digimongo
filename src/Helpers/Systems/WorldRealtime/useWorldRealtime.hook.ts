@@ -6,12 +6,12 @@ import {
   getPlayerCloudApiBaseUrl,
   refreshPlayerFriendsState
 } from '../PlayerCloud/playerCloudStore.helper'
+import { parseWorldSnapshot } from './parseWorldSnapshot.helper'
 import {
   clearWorldRealtimeConnection,
   consumePlayerFriendsRealtimeMessage,
   setWorldRealtimeConnection
 } from './playerFriendsRealtime.helper'
-import { parseWorldSnapshot } from './parseWorldSnapshot.helper'
 
 import {
   FRIENDS_UPDATED_EVENT,
