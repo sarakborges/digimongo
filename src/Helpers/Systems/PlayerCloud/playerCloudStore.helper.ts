@@ -20,6 +20,7 @@ import {
   type StoredPlayerProfile,
   isPlayerProfile
 } from '../Profile/isPlayerProfile.helper'
+import { queryClient } from '../Query/queryClient.helper'
 import {
   type PlayerFriendsRealtimeAction,
   performPlayerFriendsRealtimeAction
@@ -43,6 +44,7 @@ import { SPAWN_PLAYER_STATE_STORAGE_KEY } from '../../../Constants/Spawns.consta
 export const PLAYER_CLOUD_TOKEN_STORAGE_KEY = 'digimongo_player_session_token'
 export const PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY =
   'digimongo_player_refresh_token'
+export const PLAYER_CLOUD_STATE_QUERY_KEY = ['player-cloud', 'state'] as const
 
 type PlayerInventoryStatus = 'loading' | 'ready' | 'error'
 
@@ -181,7 +183,31 @@ export function getPlayerCloudAccessToken(): string | null {
 }
 
 export function getPlayerCloudState(): PlayerCloudState | null {
-  return isPlayerCloudReady ? playerCloudState : null
+  return (
+    queryClient.getQueryData<PlayerCloudState>(PLAYER_CLOUD_STATE_QUERY_KEY) ??
+    null
+  )
+}
+
+export function getPlayerCloudStateQueryOptions() {
+  return {
+    queryKey: PLAYER_CLOUD_STATE_QUERY_KEY,
+    queryFn: async () => {
+      const state = getPlayerCloudState()
+
+      if (!state) {
+        throw new Error('The cloud player session is not ready.')
+      }
+
+      return state
+    },
+    enabled: getPlayerCloudState() !== null,
+    staleTime: Infinity,
+    gcTime: Infinity,
+    retry: false,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false
+  } as const
 }
 
 export function subscribePlayerCloudState(listener: () => void) {
@@ -193,6 +219,15 @@ export function subscribePlayerCloudState(listener: () => void) {
 }
 
 function notifyPlayerCloudListeners() {
+  if (isPlayerCloudReady) {
+    queryClient.setQueryData(PLAYER_CLOUD_STATE_QUERY_KEY, playerCloudState)
+  } else {
+    queryClient.removeQueries({
+      queryKey: PLAYER_CLOUD_STATE_QUERY_KEY,
+      exact: true
+    })
+  }
+
   listeners.forEach((listener) => listener())
 }
 
