@@ -9,9 +9,9 @@ import { getDistanceInMeters } from '../../Geo'
 import { getActiveEncounters, readSpawnPlayerState } from '../../Spawns'
 import { mergeSpawnInstancesIntoPlayerState } from '../../Spawns/mergeSpawnInstancesIntoPlayerState.helper'
 import {
-  performPlayerCloudAction,
-  subscribePlayerCloudState
-} from '../PlayerCloud/playerCloudStore.helper'
+  subscribePlayerCloudState,
+  usePlayerCloudActionMutation
+} from '../PlayerCloud'
 
 import {
   SPAWN_RADIUS_METERS,
@@ -23,6 +23,7 @@ type UseSpawnTokensProps = {
 }
 
 export function useSpawnTokens({ position }: UseSpawnTokensProps) {
+  const { mutateAsync: runPlayerAction } = usePlayerCloudActionMutation()
   const [playerState, setPlayerState] =
     useState<SpawnPlayerState>(readSpawnPlayerState)
   const [currentTime, setCurrentTime] = useState(() => Date.now())
@@ -82,8 +83,9 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
     if (!savedEncounter) return true
 
     try {
-      await performPlayerCloudAction('/api/spawns/dismiss', {
-        spawnId: encounterId
+      await runPlayerAction({
+        path: '/api/spawns/dismiss',
+        body: { spawnId: encounterId }
       })
 
       setPlayerState((currentState) => {
@@ -105,7 +107,7 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
       console.error('Could not persist the dismissed spawn.', error)
       return false
     }
-  }, [])
+  }, [runPlayerAction])
 
   return { nearbyTokens, removeEncounter, syncSpawnInstances }
 }
