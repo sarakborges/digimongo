@@ -2,6 +2,7 @@ import type { FC } from 'react'
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigimonCollectionScreen } from '../../../../Helpers/Systems/Collection'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
+import { DigimonCollectionDisplayTrigger } from '../DigimonCollectionDisplayTrigger'
 import { DigimonCollectionScreenContent } from '../DigimonCollectionScreenContent'
 import { DigimonCollectionSortLayer } from '../DigimonCollectionSortLayer'
 import { GameScreenBackButton } from '../GameScreenBackButton'
@@ -57,6 +58,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
 
       <DigimonCollectionScreenContent
         activeTab={screen.activeTab}
+        displayFormat={screen.displayFormat}
         collectionCount={collection.length}
         digitamaCount={digitamas.length}
         searchTerm={screen.searchTerm}
@@ -72,7 +74,12 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       />
 
       {screen.activeTab === 'digimons' && (
-        <DigimonCollectionSortLayer
+        <>
+          <DigimonCollectionDisplayTrigger
+            format={screen.displayFormat}
+            onToggle={screen.toggleDisplayFormat}
+          />
+          <DigimonCollectionSortLayer
           open={screen.sortMenuOpen}
           closing={screen.sortMenuClosing}
           menuRef={screen.sortMenuRef}
@@ -87,7 +94,8 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
             screen.setSortMenuOpen(true)
           }}
           onClose={() => screen.setSortMenuClosing(true)}
-        />
+          />
+        </>
       )}
     </section>
   )

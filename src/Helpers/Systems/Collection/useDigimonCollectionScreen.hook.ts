@@ -40,6 +40,7 @@ export function useDigimonCollectionScreen({
   onSortPreferencesChange
 }: UseDigimonCollectionScreenProps) {
   const [searchTerm, setSearchTerm] = useState('')
+  const [displayFormat, setDisplayFormat] = useState<'table' | 'list'>('table')
   const [activeTab, setActiveTab] = useState<'digimons' | 'digitamas'>(
     'digimons'
   )
@@ -189,6 +190,9 @@ export function useDigimonCollectionScreen({
   return {
     searchTerm,
     setSearchTerm,
+    displayFormat,
+    toggleDisplayFormat: () =>
+      setDisplayFormat((current) => (current === 'table' ? 'list' : 'table')),
     activeTab,
     setActiveTab,
     sortMethod,
