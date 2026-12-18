@@ -52,7 +52,7 @@ export function PlayerFriendAdd({
           maxLength={12}
           disabled={disabled}
           onChange={(event) =>
-            setDraft(event.target.value.replace(/\\D/g, '').slice(0, 12))
+            setDraft(event.target.value.replace(/\D/g, '').slice(0, 12))
           }
         />
         <Button type="submit" disabled={disabled || draft.length !== 12}>
