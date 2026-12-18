@@ -12,33 +12,34 @@ export function useDigitalEncyclopedia(
     null
   )
 
+  const allSpeciesList = useMemo(
+    () =>
+      Object.values(speciesById).sort((left, right) =>
+        left.name.localeCompare(right.name, getTextLocale(), {
+          sensitivity: 'base'
+        })
+      ),
+    [speciesById]
+  )
   const speciesList = useMemo(() => {
     const normalizedSearch = searchTerm
       .trim()
       .toLocaleLowerCase(getTextLocale())
 
-    return Object.values(speciesById)
-      .filter((species) => {
-        if (!normalizedSearch) {
-          return true
-        }
+    if (!normalizedSearch) return allSpeciesList
 
-        return [
-          species.name,
-          species.japaneseName,
-          species.stage,
-          species.attribute,
-          ...species.fields
-        ].some((value) =>
-          value.toLocaleLowerCase(getTextLocale()).includes(normalizedSearch)
-        )
-      })
-      .sort((left, right) =>
-        left.name.localeCompare(right.name, getTextLocale(), {
-          sensitivity: 'base'
-        })
+    return allSpeciesList.filter((species) =>
+      [
+        species.name,
+        species.japaneseName,
+        species.stage,
+        species.attribute,
+        ...species.fields
+      ].some((value) =>
+        value.toLocaleLowerCase(getTextLocale()).includes(normalizedSearch)
       )
-  }, [searchTerm, speciesById])
+    )
+  }, [allSpeciesList, searchTerm])
 
   const selectedSpecies = selectedSpeciesId
     ? speciesById[selectedSpeciesId]
@@ -56,6 +57,7 @@ export function useDigitalEncyclopedia(
     searchTerm,
     selectedSpecies,
     speciesList,
+    allSpeciesList,
     handleBack,
     handleSearchChange: setSearchTerm,
     handleSelectSpecies: setSelectedSpeciesId

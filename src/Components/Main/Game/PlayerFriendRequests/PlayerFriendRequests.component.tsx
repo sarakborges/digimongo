@@ -3,6 +3,7 @@ import { useState } from 'react'
 import type { PlayerFriendRequest } from '../../../../Types'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
+import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { PlayerFriendRequestItem } from '../PlayerFriendRequestItem'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -69,13 +70,18 @@ export function PlayerFriendRequests({
           return (
             <div className="player-friend-requests-list">
               {requests.length === 0 ? (
-                <p className="player-friends-empty">
-                  {getTexts(
+                <DigimonCollectionEmptyState
+                  title={getTexts(
                     tab === 'received'
-                      ? 'GAME_FRIENDS_RECEIVED_EMPTY'
-                      : 'GAME_FRIENDS_SENT_EMPTY'
+                      ? 'GAME_FRIENDS_RECEIVED_EMPTY_TITLE'
+                      : 'GAME_FRIENDS_SENT_EMPTY_TITLE'
                   )}
-                </p>
+                  description={getTexts(
+                    tab === 'received'
+                      ? 'GAME_FRIENDS_RECEIVED_EMPTY_DESCRIPTION'
+                      : 'GAME_FRIENDS_SENT_EMPTY_DESCRIPTION'
+                  )}
+                />
               ) : (
                 requests.map((request) => (
                   <PlayerFriendRequestItem

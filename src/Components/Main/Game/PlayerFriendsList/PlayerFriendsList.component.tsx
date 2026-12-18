@@ -1,4 +1,5 @@
 import type { PlayerFriend } from '../../../../Types'
+import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
@@ -12,9 +13,10 @@ type PlayerFriendsListProps = {
 export function PlayerFriendsList({ friends }: PlayerFriendsListProps) {
   if (friends.length === 0) {
     return (
-      <p className="player-friends-empty">
-        {getTexts('GAME_FRIENDS_LIST_EMPTY')}
-      </p>
+      <DigimonCollectionEmptyState
+        title={getTexts('GAME_FRIENDS_LIST_EMPTY_TITLE')}
+        description={getTexts('GAME_FRIENDS_LIST_EMPTY_DESCRIPTION')}
+      />
     )
   }
 

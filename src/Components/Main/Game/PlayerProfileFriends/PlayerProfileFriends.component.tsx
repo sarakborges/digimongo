@@ -79,6 +79,7 @@ export function PlayerProfileFriends({
               friendCode={friends.friends?.friendCode ?? ''}
               disabled={friends.isBusy}
               onAdd={addFriend}
+              onToast={onToast}
             />
           )
         }
