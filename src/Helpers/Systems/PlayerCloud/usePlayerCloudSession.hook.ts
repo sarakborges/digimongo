@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react'
 
-import {
-  initializePlayerCloudSession,
-  refreshPlayerFriendsState,
-  subscribePlayerCloudState
-} from './playerCloudStore.helper'
+import { refreshPlayerFriendsState } from './playerCloudStore.helper'
+import { usePlayerCloudState } from './usePlayerCloudState.hook'
+import { initializePlayerCloudSession } from './playerCloudStore.helper'
 
 import { FRIENDS_UPDATED_EVENT } from '../../../Constants/Friends.constants'
 
 export function usePlayerCloudSession() {
-  const [isReady, setIsReady] = useState(false)
   const [hasError, setHasError] = useState(false)
+  const { data: cloudState } = usePlayerCloudState()
 
   useEffect(() => {
     let isActive = true
@@ -18,8 +16,6 @@ export function usePlayerCloudSession() {
     const initialize = async () => {
       try {
         await initializePlayerCloudSession()
-
-        if (isActive) setIsReady(true)
       } catch (error) {
         console.error(
           'Could not initialize the authenticated player session.',
@@ -35,12 +31,6 @@ export function usePlayerCloudSession() {
       isActive = false
     }
   }, [])
-
-  useEffect(() => {
-    if (hasError) return
-
-    return subscribePlayerCloudState(() => setIsReady(true))
-  }, [hasError])
 
   useEffect(() => {
     const handleFriendsUpdated = () => {
@@ -59,5 +49,5 @@ export function usePlayerCloudSession() {
     }
   }, [])
 
-  return { isReady, hasError }
+  return { isReady: cloudState !== undefined, hasError }
 }
