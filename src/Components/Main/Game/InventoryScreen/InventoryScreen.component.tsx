@@ -41,7 +41,9 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
 
       {inventory.status === 'error' && (
         <div className="inventory-screen-status" role="alert">
-          <h2 className="game-ui-heading">{getTexts('GAME_INVENTORY_ERROR_TITLE')}</h2>
+          <h2 className="game-ui-heading">
+            {getTexts('GAME_INVENTORY_ERROR_TITLE')}
+          </h2>
           <p>{getTexts('GAME_INVENTORY_ERROR_DESCRIPTION')}</p>
         </div>
       )}

@@ -9,6 +9,7 @@ import {
   DIGIMON_FALLBACK_ARTWORK,
   DIGIMON_SPECIES
 } from '../../Constants/Digimon.constants'
+
 const DIGIMON_MAP_SPRITE_PIXEL_RATIO = 3
 
 type LoadDigimonTokenImagesOptions = {
