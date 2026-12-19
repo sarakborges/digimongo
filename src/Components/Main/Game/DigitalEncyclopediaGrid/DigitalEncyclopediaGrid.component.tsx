@@ -23,11 +23,11 @@ export function DigitalEncyclopediaGrid({
           <Button
             type="button"
             variant="ghost"
-            className="digital-encyclopedia-screen-grid-entry"
+            className="game-data-table-entry"
             aria-label={species.name}
             onClick={() => onSelectSpecies(species.id)}
           >
-            <span className="digital-encyclopedia-screen-grid-artwork">
+            <span className="game-data-table-entry-visual">
               <DigimonArtwork
                 src={species.image}
                 alt=""
@@ -35,8 +35,14 @@ export function DigitalEncyclopediaGrid({
                 draggable={false}
               />
             </span>
-            <strong>{species.name}</strong>
-            <span>{species.stage}</span>
+            <span className="game-data-table-entry-copy">
+              <strong className="game-data-table-entry-title">
+                {species.name}
+              </strong>
+              <span className="game-data-table-entry-meta">
+                {species.stage}
+              </span>
+            </span>
           </Button>
         )}
       />

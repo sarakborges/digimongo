@@ -2,45 +2,8 @@
   flex: 1;
   min-height: 0;
   margin-inline: calc(-1 * var(--space-6));
-  padding: 1px var(--space-6) 60px;
+  padding: var(--space-3) var(--space-6) 60px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-}
-
-.button.digital-encyclopedia-screen-grid-entry {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--space-1);
-  width: 100%;
-  min-height: 112px;
-  color: var(--palette-white);
-  text-align: center;
-}
-
-.digital-encyclopedia-screen-grid-artwork {
-  display: grid;
-  width: 54px;
-  height: 54px;
-  place-items: center;
-}
-
-.digital-encyclopedia-screen-grid-artwork img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.digital-encyclopedia-screen-grid-entry strong {
-  color: var(--palette-white);
-  font-size: var(--font-size-xs);
-  font-weight: 800;
-  text-align: center;
-}
-
-.digital-encyclopedia-screen-grid-entry > span:last-child {
-  color: color-mix(in srgb, var(--palette-white) 60%, transparent);
-  font-size: var(--font-size-xs);
 }

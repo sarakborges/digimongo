@@ -70,7 +70,7 @@ export function DigimonCollectionGrid({
           <Button
             type="button"
             variant="ghost"
-            className="digimon-collection-entry"
+            className="game-data-table-entry digimon-collection-entry"
             aria-label={
               cp === null
                 ? getTexts('GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL', {
@@ -83,10 +83,10 @@ export function DigimonCollectionGrid({
             }
             onClick={() => onSelect(digimon)}
           >
-            <span className="game-cp digimon-collection-entry-cp">
+            <span className="game-data-table-entry-meta digimon-collection-entry-cp">
               {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
             </span>
-            <span className="digimon-collection-entry-visual">
+            <span className="game-data-table-entry-visual digimon-collection-entry-visual">
               <DigimonArtwork
                 src={species?.image}
                 alt=""
@@ -94,7 +94,9 @@ export function DigimonCollectionGrid({
                 draggable={false}
               />
             </span>
-            <span className="digimon-collection-entry-name">{displayName}</span>
+            <strong className="game-data-table-entry-title">
+              {displayName}
+            </strong>
           </Button>
         )
       }}
