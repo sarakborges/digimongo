@@ -43,8 +43,10 @@
   --letter-spacing-wider: 0.12em;
   --line-height-tight: 1.2;
   --line-height-normal: 1.4;
+  --shadow-surface: 0 0 28px color-mix(in srgb, var(--palette-cyan) 12%, transparent);
 
   /* Shared component dimensions */
+  --control-height-small: 32px;
   --control-height: 40px;
   --input-height: 56px;
   --list-item-height: 64px;

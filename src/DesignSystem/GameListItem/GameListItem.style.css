@@ -1,8 +1,8 @@
 .game-list-item {
   width: 100%;
   min-width: 0;
-  min-height: 64px;
-  border-bottom: 1px solid
+  min-height: var(--list-item-height);
+  border-bottom: var(--border-width) solid
     color-mix(in srgb, var(--palette-white) 10%, transparent);
 }
 
@@ -14,11 +14,11 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 10px;
+  gap: var(--space-2);
   width: 100%;
   min-width: 0;
-  min-height: 64px;
-  padding: 7px 4px;
+  min-height: var(--list-item-height);
+  padding: var(--space-2) 0;
   border: 0;
   border-radius: 0;
   text-align: left;
@@ -26,10 +26,10 @@
 
 .game-list-item-leading {
   display: grid;
-  flex: 0 0 46px;
+  flex: 0 0 var(--list-item-icon-size);
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: var(--list-item-icon-size);
+  height: var(--list-item-icon-size);
 }
 
 .game-list-item-leading img,
@@ -43,16 +43,16 @@
 .game-list-item-copy {
   display: grid;
   flex: 1;
-  gap: 4px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
 .game-list-item-title {
   overflow: hidden;
   color: var(--palette-white);
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -60,8 +60,8 @@
 .game-list-item-description {
   overflow: hidden;
   color: color-mix(in srgb, var(--palette-white) 58%, transparent);
-  font-size: 10px;
-  line-height: 1.4;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
   text-overflow: ellipsis;
 }
 
@@ -70,5 +70,5 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--space-2);
 }

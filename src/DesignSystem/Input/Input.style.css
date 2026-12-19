@@ -3,13 +3,14 @@
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: auto auto;
   align-items: center;
-  column-gap: 10px;
+  column-gap: var(--space-2);
   width: 100%;
   min-width: 0;
-  min-height: 58px;
-  padding: 7px 10px 0 13px;
-  border: 1px solid color-mix(in srgb, var(--palette-blue) 18%, transparent);
-  border-radius: 12px;
+  min-height: var(--input-height);
+  padding: var(--space-2) var(--space-3) 0;
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--palette-blue) 18%, transparent);
+  border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--palette-navy) 62%, transparent);
   box-shadow:
     0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
@@ -21,16 +22,16 @@
 }
 
 .input-field-has-icon {
-  grid-template-columns: 16px minmax(0, 1fr) auto;
+  grid-template-columns: var(--icon-size-sm) minmax(0, 1fr) auto;
 }
 
 .input-field-label {
   grid-column: 1;
   grid-row: 1;
   color: color-mix(in srgb, var(--palette-white) 86%, transparent);
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   font-weight: 650;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--letter-spacing-wide);
 }
 
 .input-field-has-icon .input-field-label {
@@ -53,15 +54,15 @@
   display: grid;
   grid-column: 1;
   grid-row: 1 / span 2;
-  width: 16px;
-  height: 16px;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
   place-items: center;
   color: color-mix(in srgb, var(--palette-white) 58%, transparent);
 }
 
 .input-field-icon svg {
-  width: 15px;
-  height: 15px;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
 }
 
 .input-field-control {
@@ -69,7 +70,7 @@
   grid-row: 2;
   width: 100%;
   min-width: 0;
-  min-height: 32px;
+  min-height: var(--control-height-small);
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -79,7 +80,7 @@
   background: transparent;
   box-shadow: none;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--font-size-md);
   text-transform: none;
 }
 
