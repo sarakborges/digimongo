@@ -3,8 +3,8 @@ import { useState } from 'react'
 import { Button } from '../../../../DesignSystem/Button'
 import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
 import {
-  DigimonTrainingConfirmationModal,
-  type DigimonTrainingConfirmationDetails
+  type DigimonTrainingConfirmationDetails,
+  DigimonTrainingConfirmationModal
 } from '../DigimonTrainingConfirmationModal'
 import { FaArrowUp } from 'react-icons/fa6'
 
