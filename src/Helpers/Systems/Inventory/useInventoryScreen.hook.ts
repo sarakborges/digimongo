@@ -1,12 +1,11 @@
 import { createElement, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 
-import { FaBolt, FaMicrochip } from 'react-icons/fa6'
-
 import { ITEM_CATALOG, ITEM_CATEGORIES } from '../../../GameData/Items'
 import type { CatalogItem, ItemCategory } from '../../../Types'
 import { getTextLocale, getTexts } from '../../Language'
 import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
+import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
 type OwnedItem = CatalogItem & {
   quantity: number

@@ -44,9 +44,7 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
 
   return (
     <GameListItem className="inventory-item">
-      <span className="game-list-item-leading inventory-item-icon">
-        {icon}
-      </span>
+      <span className="game-list-item-leading inventory-item-icon">{icon}</span>
       <span className="game-list-item-copy">
         <strong className="game-list-item-title">{item.name}</strong>
         <span className="game-list-item-description">{item.description}</span>
