@@ -6,25 +6,16 @@ import type {
   GameToast,
   PlayerProfile
 } from '../../../Types'
+import { getTexts } from '../../Language'
+import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperienceProgress.helper'
+import { PLAYER_CLOUD_REQUEST_FAILED_EVENT } from '../PlayerCloud/requestPlayerCloud.helper'
+import { getAccessPointRewardToastMessages } from './getAccessPointRewardToastMessages.helper'
+import { getDigimonDecomposeRewardToastMessages } from './getDigimonDecomposeRewardToastMessages.helper'
 
 import {
   FRIEND_REQUEST_RECEIVED_EVENT,
   FRIEND_REQUEST_STATUS_EVENT
 } from '../../../Constants/Friends.constants'
-
-import { getTexts } from '../../Language'
-import {
-  getPlayerExperienceProgress
-} from '../../Progression/getPlayerExperienceProgress.helper'
-import {
-  PLAYER_CLOUD_REQUEST_FAILED_EVENT
-} from '../PlayerCloud/requestPlayerCloud.helper'
-import {
-  getAccessPointRewardToastMessages
-} from './getAccessPointRewardToastMessages.helper'
-import {
-  getDigimonDecomposeRewardToastMessages
-} from './getDigimonDecomposeRewardToastMessages.helper'
 
 type UseGameNotificationsProps = {
   profile: PlayerProfile | null
@@ -86,13 +77,9 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
     const handleFriendRequestStatus = (event: Event) => {
       const detail = (event as CustomEvent<{ status?: string }>).detail
       if (detail.status === 'accepted') {
-        enqueueGameToast(
-          getTexts('GAME_FRIENDS_REQUEST_ACCEPTED_NOTIFICATION')
-        )
+        enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_ACCEPTED_NOTIFICATION'))
       } else if (detail.status === 'rejected') {
-        enqueueGameToast(
-          getTexts('GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION')
-        )
+        enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION'))
       } else if (detail.status === 'cancelled') {
         enqueueGameToast(
           getTexts('GAME_FRIENDS_REQUEST_CANCELLED_NOTIFICATION')
