@@ -1,20 +1,20 @@
 .player-profile-metrics-list {
   display: grid;
-  gap: 24px;
+  gap: var(--space-6);
   margin: 0;
 }
 
 .player-profile-metrics-list section {
   display: grid;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .player-profile-metrics-list h3 {
   margin: 0;
   color: var(--palette-blue);
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   font-weight: 900;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--letter-spacing-wider);
 }
 
 .player-profile-metrics-list dl {
@@ -27,9 +27,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 48px;
-  padding: 8px 0;
+  padding: var(--space-2) 0;
   border-bottom: 1px solid
     color-mix(in srgb, var(--palette-white) 10%, transparent);
 }
@@ -37,35 +37,35 @@
 .player-profile-metrics-list dt {
   min-width: 0;
   color: color-mix(in srgb, var(--palette-white) 78%, transparent);
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
 }
 
 .player-profile-metrics-list dd {
   margin: 0;
   color: var(--palette-cyan);
-  font-size: 15px;
+  font-size: var(--font-size-lg);
   font-weight: 850;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .player-profile-metrics-list-category {
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .player-profile-metrics-list dl.player-profile-metrics-list-category-grid {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
+  gap: var(--space-3) var(--space-4);
 }
 
 .player-profile-metrics-list-category-grid > div {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
   padding: 0;
   border: 0;
@@ -93,5 +93,5 @@
 
 .player-profile-metrics-list-category-grid dd {
   color: var(--palette-cyan);
-  font-size: 14px;
+  font-size: var(--font-size-md);
 }
