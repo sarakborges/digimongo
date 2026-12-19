@@ -6,20 +6,17 @@ import type {
 } from '../../../Types'
 import { getTexts } from '../../Language'
 import { formatCooldownRemaining } from './formatCooldownRemaining.helper'
-import { showAccessPointRewardToasts } from './showAccessPointRewardToasts.helper'
 
 type UsePointOfInterestScreenProps = {
   point: PointOfInterest
   onCollectReward: (
     idempotencyKey: string
   ) => Promise<AccessPointInteractionResult>
-  onToast: (message: string) => void
 }
 
 export function usePointOfInterestScreen({
   point,
-  onCollectReward,
-  onToast
+  onCollectReward
 }: UsePointOfInterestScreenProps) {
   const [now, setNow] = useState(() => Date.now())
   const [isSaving, setIsSaving] = useState(false)
@@ -67,7 +64,6 @@ export function usePointOfInterestScreen({
 
     try {
       const result = await onCollectReward(idempotencyKey)
-      showAccessPointRewardToasts(result, onToast)
       setCollectedCooldownUntil(result.cooldownUntil)
       setNow(Date.now())
       pendingIdempotencyKey.current = null
