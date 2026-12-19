@@ -1,25 +1,29 @@
 .digimon-details-screen-attack-list {
   display: grid;
   gap: 10px;
+  min-width: 0;
 }
 
 .digimon-details-screen-attack-header,
 .digimon-details-screen-attack {
   display: grid;
-  grid-template-columns: 87px 67px 66px 80px;
+  grid-template-columns:
+    minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.2fr);
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
 .digimon-details-screen-attack-header {
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   padding-bottom: 7px;
 }
 
 .digimon-details-screen-attack-header > span {
   min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
