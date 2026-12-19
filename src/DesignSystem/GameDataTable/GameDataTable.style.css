@@ -1,4 +1,7 @@
 .game-data-table {
+  --game-data-table-columns: 3;
+  --game-data-table-gap: 12px;
+
   display: grid;
   grid-template-columns: repeat(var(--game-data-table-columns), minmax(0, 1fr));
   align-content: start;

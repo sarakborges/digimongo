@@ -19,8 +19,6 @@ export function DigitalEncyclopediaGrid({
       <GameDataTable
         items={speciesList}
         getKey={(species) => species.id}
-        columns={3}
-        gap={12}
         renderItem={(species) => (
           <Button
             type="button"

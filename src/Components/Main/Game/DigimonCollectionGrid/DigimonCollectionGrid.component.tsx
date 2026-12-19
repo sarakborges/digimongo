@@ -61,7 +61,6 @@ export function DigimonCollectionGrid({
     <GameDataTable
       items={digimons}
       getKey={(digimon) => digimon.id}
-      gap={24}
       renderItem={(digimon) => {
         const species = speciesById[digimon.speciesId]
         const cp = getDigimonCp(species, digimon)
