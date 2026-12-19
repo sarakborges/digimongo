@@ -1,12 +1,12 @@
 .digimon-details-screen-decompose-modal {
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .digimon-details-screen-decompose-modal-description {
   margin: 0;
   color: color-mix(in srgb, var(--palette-white) 78%, transparent);
-  font-size: 13px;
+  font-size: var(--font-size-md);
   line-height: 1.5;
 }
 
@@ -14,5 +14,5 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--space-2);
 }

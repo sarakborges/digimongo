@@ -1,8 +1,8 @@
 .digimon-collection-screen-digitama-list {
   display: grid;
   align-content: start;
-  gap: 16px;
-  padding: 8px 2px 84px;
+  gap: var(--space-4);
+  padding: var(--space-2) 2px 84px;
 }
 
 .digimon-collection-screen-digitama-entry {
@@ -14,19 +14,19 @@
 
 .digimon-collection-screen-digitama-copy {
   display: grid;
-  gap: 4px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
 .digimon-collection-screen-digitama-copy strong {
   color: var(--palette-white);
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   font-weight: 850;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--letter-spacing-wider);
 }
 
 .digimon-collection-screen-digitama-copy > span {
   color: color-mix(in srgb, var(--palette-white) 65%, transparent);
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   font-weight: 700;
 }

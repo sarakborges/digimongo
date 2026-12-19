@@ -13,23 +13,23 @@
 
 .digital-encyclopedia-screen-section h2,
 .digital-encyclopedia-screen-section .digimon-details-screen-card-title {
-  margin: 0 0 4px;
+  margin: 0 0 var(--space-1);
   color: color-mix(in srgb, var(--palette-white) 94%, transparent);
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   font-weight: 850;
-  letter-spacing: 0.13em;
+  letter-spacing: var(--letter-spacing-wider);
 }
 
 .digital-encyclopedia-screen-reference {
   display: block;
   margin: 0;
-  padding: 14px 0 4px;
+  padding: var(--space-3) 0 var(--space-1);
   border-top: 1px solid
     color-mix(in srgb, var(--palette-white) 12%, transparent);
   color: var(--palette-cyan);
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   font-weight: 900;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--letter-spacing-wider);
   text-decoration: none;
 }
 
