@@ -5,10 +5,10 @@
   height: 46px;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   color: var(--palette-cyan);
   background: color-mix(in srgb, var(--palette-blue) 12%, transparent);
-  font-size: 18px;
+  font-size: var(--font-size-xl);
 }
 
 .inventory-item-icon svg {
@@ -18,7 +18,7 @@
 
 .inventory-item-quantity {
   color: var(--palette-cyan);
-  font-size: 14px;
+  font-size: var(--font-size-md);
   font-weight: 850;
   font-variant-numeric: tabular-nums;
 }
@@ -27,7 +27,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   text-align: center;
 }
 
@@ -47,21 +47,21 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
-  gap: 6px;
+  gap: var(--space-1);
   width: 100%;
 }
 
 .inventory-item-table h3 {
   margin: 0;
   color: var(--palette-white);
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   font-weight: 800;
   text-align: center;
   text-transform: none;
 }
 
 .inventory-item-table .inventory-item-quantity {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
 }
 
 .inventory-item .game-list-item-description {

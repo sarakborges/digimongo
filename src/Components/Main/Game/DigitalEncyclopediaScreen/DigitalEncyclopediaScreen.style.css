@@ -5,7 +5,7 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: 20px 22px 16px;
+  padding: var(--space-4) var(--space-6) var(--space-4);
   overflow: hidden;
   color: var(--palette-white);
   animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
@@ -20,7 +20,7 @@
 }
 
 .digital-encyclopedia-screen-panel-list {
-  gap: 12px;
+  gap: var(--space-3);
   animation: digital-encyclopedia-screen-list-enter 220ms ease-out both;
 }
 

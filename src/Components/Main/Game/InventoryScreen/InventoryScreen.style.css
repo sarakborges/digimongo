@@ -5,8 +5,8 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 20px 22px 16px;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6) var(--space-4);
   overflow: hidden;
   color: var(--palette-white);
   isolation: isolate;
@@ -19,9 +19,9 @@
   flex: 1;
   min-height: 0;
   flex-direction: column;
-  gap: 22px;
-  margin-right: -22px;
-  padding: 1px 22px 60px 1px;
+  gap: var(--space-6);
+  margin-right: calc(-1 * var(--space-6));
+  padding: 1px var(--space-6) 60px 1px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: color-mix(in srgb, var(--palette-blue) 42%, transparent)
@@ -35,7 +35,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: var(--space-3);
   margin: 0;
   text-align: center;
 }
@@ -48,15 +48,15 @@
 
 .inventory-screen-status h2 {
   color: var(--palette-white);
-  font-size: 14px;
+  font-size: var(--font-size-md);
   font-weight: 850;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--letter-spacing-wider);
 }
 
 .inventory-screen-status p,
 .inventory-screen-status {
   color: color-mix(in srgb, var(--palette-white) 76%, transparent);
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   line-height: 1.5;
 }
 
