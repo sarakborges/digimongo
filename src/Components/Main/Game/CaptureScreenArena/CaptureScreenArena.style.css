@@ -5,7 +5,7 @@
   margin-bottom: 32px;
   overflow: hidden;
   border: 0;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   background:
     radial-gradient(
       ellipse at 50% 42%,
