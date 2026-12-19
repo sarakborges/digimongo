@@ -1,7 +1,5 @@
-import type {
-  AccessPointInteractionResult,
-  DigimonDecomposeActionResult
-} from './index'
+import type { AccessPointInteractionResult } from './AccessPointInteraction.type'
+import type { DigimonDecomposeActionResult } from './DigimonDecomposeActionResult.type'
 
 export type GameNotification =
   | { type: 'access-point-rewards'; result: AccessPointInteractionResult }
