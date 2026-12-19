@@ -1,9 +1,10 @@
 .player-friends-list {
   flex: 1;
   min-height: 0;
+  margin-inline: -12px;
+  padding: 0 12px 12px;
   overflow-y: auto;
   overflow-x: hidden;
-  padding-bottom: 12px;
 }
 
 .player-friends-list-avatar {
