@@ -1,10 +1,12 @@
+import type { ReactNode } from 'react'
+
 import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
 import type { CatalogItem, ItemCategory } from '../../../../Types'
 import { InventoryItem } from '../InventoryItem'
 
 import './InventoryCategory.style.css'
 
-type OwnedCatalogItem = CatalogItem & { quantity: number; icon?: React.ReactNode }
+type OwnedCatalogItem = CatalogItem & { quantity: number; icon?: ReactNode }
 
 type InventoryCategoryProps = {
   category: ItemCategory
