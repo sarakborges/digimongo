@@ -60,18 +60,6 @@
   text-transform: uppercase;
 }
 
-.capture-rewards-list-total-copy {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.capture-rewards-list-total-copy small {
-  color: color-mix(in srgb, var(--palette-white) 62%, transparent);
-  font-size: var(--font-size-xs);
-  font-weight: 700;
-  letter-spacing: var(--letter-spacing-wide);
-}
-
 .capture-rewards-list-total strong {
   color: var(--palette-cyan);
   font-size: var(--font-size-xl);
