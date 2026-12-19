@@ -2,18 +2,18 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
   min-width: 0;
   min-height: 0;
-  margin-inline: -28px;
-  padding: 28px 28px 40px;
+  margin-inline: calc(-1 * var(--space-6));
+  padding: var(--space-6) var(--space-6) 40px;
   overflow-y: auto;
 }
 
 .player-friend-add-form {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   width: 100%;
   min-width: 0;
 }
@@ -26,7 +26,7 @@
 .player-friend-add-own-code {
   display: grid;
   justify-items: center;
-  gap: 9px;
+  gap: var(--space-2);
   width: 100%;
   margin-block: auto;
   color: var(--palette-white);
@@ -35,17 +35,17 @@
 
 .player-friend-add-own-code span {
   color: color-mix(in srgb, var(--palette-white) 72%, transparent);
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--letter-spacing-wide);
   text-align: center;
 }
 
 .player-friend-add-own-code strong {
   color: var(--palette-cyan);
-  font-size: 19px;
+  font-size: var(--font-size-xl);
   font-weight: 900;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--letter-spacing-wider);
   overflow-wrap: anywhere;
 }
 

@@ -3,9 +3,9 @@
   flex: 0 0 250px;
   justify-items: center;
   align-content: center;
-  gap: 15px;
+  gap: var(--space-4);
   min-height: 220px;
-  padding: 12px 18px 24px;
+  padding: var(--space-3) var(--space-4) var(--space-6);
   color: var(--palette-white);
 }
 
@@ -30,7 +30,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: var(--space-2);
   max-width: 100%;
 }
 
@@ -39,9 +39,9 @@
   margin: 0;
   overflow: hidden;
   color: var(--palette-white);
-  font-size: 22px;
+  font-size: var(--font-size-2xl);
   font-weight: 850;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--letter-spacing-wide);
   white-space: nowrap;
 }
 
@@ -66,7 +66,7 @@
 .player-profile-identity-error {
   margin: 0;
   color: var(--palette-cyan);
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   font-weight: 700;
   text-align: left;
 }

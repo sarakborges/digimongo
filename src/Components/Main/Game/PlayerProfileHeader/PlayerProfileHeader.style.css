@@ -3,13 +3,13 @@
   flex: 0 0 250px;
   place-items: center;
   min-height: 220px;
-  padding: 12px 18px 24px;
+  padding: var(--space-3) var(--space-4) var(--space-6);
 }
 
 .player-profile-screen-identity {
   display: grid;
   justify-items: center;
-  gap: 15px;
+  gap: var(--space-4);
   width: 100%;
   color: var(--palette-white);
 }
@@ -43,9 +43,9 @@
   margin: 0;
   overflow: hidden;
   color: var(--palette-white);
-  font-size: 22px;
+  font-size: var(--font-size-2xl);
   font-weight: 850;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--letter-spacing-wide);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
