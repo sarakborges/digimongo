@@ -4,7 +4,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: var(--space-6);
   text-align: center;
 }
 
@@ -13,7 +13,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: var(--space-4);
   background: color-mix(in srgb, var(--palette-navy) 82%, transparent);
   opacity: 0;
   backdrop-filter: blur(12px);
@@ -21,14 +21,14 @@
 
 .capture-screen-failure-message {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
   opacity: 0;
 }
 
 .capture-screen-failure-message h2 {
   margin: 0;
   color: var(--palette-white);
-  font-size: 30px;
+  font-size: var(--font-size-2xl);
   font-weight: 850;
   line-height: 1.15;
 }
@@ -36,6 +36,6 @@
 .capture-screen-failure-message p {
   margin: 0;
   color: color-mix(in srgb, var(--palette-white) 78%, transparent);
-  font-size: 13px;
+  font-size: var(--font-size-md);
   line-height: 1.4;
 }
