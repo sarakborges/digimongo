@@ -5,8 +5,10 @@ import {
   usePlayerCloudActionMutation,
   usePlayerCloudState
 } from '../PlayerCloud'
+import {
+  isDigimonDecomposeActionResult
+} from './isDigimonDecomposeActionResult.helper'
 import { readPlayerCollection } from './readPlayerCollection.helper'
-import { isDigimonDecomposeActionResult } from './isDigimonDecomposeActionResult.helper'
 
 type UsePlayerCollectionProps = {
   notifyDecomposeRewards: (result: DigimonDecomposeActionResult) => void
