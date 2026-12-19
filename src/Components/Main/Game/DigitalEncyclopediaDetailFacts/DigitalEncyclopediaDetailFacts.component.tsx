@@ -32,15 +32,15 @@ export function DigitalEncyclopediaDetailFacts({
       <section className="digital-encyclopedia-screen-section">
         <h2>{getTexts('GAME_ENCYCLOPEDIA_BASE_STATS_LABEL')}</h2>
         <div className="digital-encyclopedia-screen-stats">
-          <div>
+          <div className="game-card">
             <span>{getTexts('DIGIMON_STAT_ATTACK')}</span>
             <strong>{species.baseStats.attack}</strong>
           </div>
-          <div>
+          <div className="game-card">
             <span>{getTexts('DIGIMON_STAT_DEFENSE')}</span>
             <strong>{species.baseStats.defense}</strong>
           </div>
-          <div>
+          <div className="game-card">
             <span>{getTexts('DIGIMON_STAT_STAMINA')}</span>
             <strong>{species.baseStats.stamina}</strong>
           </div>
