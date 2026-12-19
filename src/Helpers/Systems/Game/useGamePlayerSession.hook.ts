@@ -24,8 +24,7 @@ export function useGamePlayerSession({
   })
   const digitamaState = usePlayerDigitamas()
   const notifications = useGameNotifications({
-    profile: profileState.profile,
-    digitamas: digitamaState.digitamas
+    profile: profileState.profile
   })
 
   return {
