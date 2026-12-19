@@ -12,7 +12,9 @@ type UsePlayerCollectionProps = {
   notifyGameEvent: (notification: GameNotification) => void
 }
 
-export function usePlayerCollection({ notifyGameEvent }: UsePlayerCollectionProps) {
+export function usePlayerCollection({
+  notifyGameEvent
+}: UsePlayerCollectionProps) {
   const { data: cloudState } = usePlayerCloudState()
   const { mutateAsync: runPlayerAction } = usePlayerCloudActionMutation()
   const collection = useMemo(
