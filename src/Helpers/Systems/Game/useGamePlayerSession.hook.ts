@@ -1,5 +1,4 @@
-import { useGameCollection } from '../Collection/useGameCollection.hook'
-import { usePlayerCollection } from '../Collection/usePlayerCollection.hook'
+import { useGameCollection, usePlayerCollection } from '../Collection'
 import { usePlayerDigitamas } from '../Digitamas'
 import { useGameNotifications } from '../Notifications'
 import { usePlayerProfile } from '../Profile'
