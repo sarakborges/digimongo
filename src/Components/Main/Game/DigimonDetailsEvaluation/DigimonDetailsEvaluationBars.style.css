@@ -1,36 +1,36 @@
 .digimon-details-screen-iv-list {
   display: grid;
-  gap: 13px;
+  gap: var(--space-3);
 }
 
 .digimon-details-screen-iv {
   display: grid;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .digimon-details-screen-iv-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .digimon-details-screen-iv-heading > span {
   color: var(--palette-white);
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   font-weight: 850;
 }
 
 .digimon-details-screen-iv-heading strong {
   color: var(--palette-white);
-  font-size: 13px;
+  font-size: var(--font-size-md);
   font-weight: 850;
   font-variant-numeric: tabular-nums;
 }
 
 .digimon-details-screen-iv-heading small {
   color: color-mix(in srgb, var(--palette-white) 70%, transparent);
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   font-weight: 600;
 }
 
