@@ -19,13 +19,11 @@ export function DigitalEncyclopediaGrid({
       <GameDataTable
         items={speciesList}
         getKey={(species) => species.id}
-        columns={3}
-        gap={12}
         renderItem={(species) => (
           <Button
             type="button"
             variant="ghost"
-            className="digital-encyclopedia-screen-grid-entry game-card"
+            className="digital-encyclopedia-screen-grid-entry"
             aria-label={species.name}
             onClick={() => onSelectSpecies(species.id)}
           >

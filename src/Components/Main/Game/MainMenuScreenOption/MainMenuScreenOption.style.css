@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 8px;
+  gap: var(--space-2);
   width: 100%;
   min-height: 60px;
   padding: 0;
@@ -62,19 +62,19 @@
 .main-menu-screen-option-copy {
   display: grid;
   justify-items: start;
-  gap: 5px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
 .main-menu-screen-option-copy strong {
   color: inherit;
-  font-size: 13px;
+  font-size: var(--font-size-md);
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--letter-spacing-wider);
 }
 
 .main-menu-screen-option-copy span {
   color: color-mix(in srgb, var(--palette-white) 64%, transparent);
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   line-height: 1.35;
 }

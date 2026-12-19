@@ -1,9 +1,9 @@
 .digimon-details-screen-ivs,
 .digimon-details-screen-attacks {
   display: grid;
-  gap: 14px;
+  gap: var(--space-3);
   margin-bottom: 40px;
-  padding: 0 16px;
+  padding: 0 var(--space-4);
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -14,22 +14,22 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .digimon-details-screen-card-title {
   margin: 0;
   color: color-mix(in srgb, var(--palette-white) 94%, transparent);
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   font-weight: 850;
-  letter-spacing: 0.13em;
+  letter-spacing: var(--letter-spacing-wider);
 }
 
 .digimon-details-screen-appraisal {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-1);
 }
 
 .digimon-details-screen-appraisal svg {

@@ -1,6 +1,6 @@
 .game-work-in-progress {
   color: color-mix(in srgb, var(--palette-white) 58%, transparent);
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--letter-spacing-wider);
 }

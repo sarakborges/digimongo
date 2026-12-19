@@ -6,6 +6,6 @@
 
 .digimon-collection-screen-list-arrow {
   color: var(--palette-blue);
-  font-size: 23px;
+  font-size: var(--font-size-2xl);
   line-height: 1;
 }

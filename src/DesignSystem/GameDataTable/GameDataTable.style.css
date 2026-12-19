@@ -1,8 +1,8 @@
 .game-data-table {
   display: grid;
-  grid-template-columns: repeat(var(--game-data-table-columns), minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-content: start;
-  gap: var(--game-data-table-gap);
+  gap: var(--space-3);
   min-width: 0;
 }
 

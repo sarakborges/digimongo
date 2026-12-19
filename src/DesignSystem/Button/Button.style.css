@@ -2,12 +2,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 0 22px;
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--font-size-md);
   font-weight: 750;
   color: var(--palette-white);
   background-color: var(--palette-blue);
@@ -33,8 +33,8 @@
 }
 
 .button:focus-visible {
-  outline: 3px solid var(--palette-white);
-  outline-offset: 3px;
+  outline: 2px solid var(--palette-white);
+  outline-offset: 2px;
 }
 
 .button:disabled {
@@ -71,17 +71,17 @@
 .button-control {
   display: grid;
   place-items: center;
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
-  min-height: 40px;
+  flex: 0 0 var(--control-height);
+  width: var(--control-height);
+  height: var(--control-height);
+  min-height: var(--control-height);
   padding: 0;
   border-radius: 50%;
 }
 
 .button-control svg {
-  width: 16px;
-  height: 16px;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
 }
 
 .button-violet {

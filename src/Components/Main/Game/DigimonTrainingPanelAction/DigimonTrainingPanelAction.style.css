@@ -1,6 +1,6 @@
 .button.digimon-training-panel-button {
   width: 100%;
-  gap: 9px;
+  gap: var(--space-2);
 }
 
 .digimon-training-panel-button > svg {
@@ -10,7 +10,7 @@
 }
 
 .digimon-training-panel-button-label {
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   font-weight: 900;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--letter-spacing-wide);
 }

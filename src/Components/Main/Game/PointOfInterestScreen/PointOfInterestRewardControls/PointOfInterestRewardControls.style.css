@@ -1,7 +1,7 @@
 .point-of-interest-screen-reward {
   display: grid;
   justify-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   width: 316px;
   margin-top: auto;
 }

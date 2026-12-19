@@ -9,7 +9,7 @@
   align-self: center;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: var(--space-4);
   width: max-content;
   max-width: 100%;
   margin-inline: auto;
@@ -24,7 +24,7 @@
   min-height: 40px;
   justify-items: center;
   gap: 3px;
-  padding: 4px 0;
+  padding: var(--space-1) 0;
   border: 0;
   border-radius: 0;
   color: color-mix(in srgb, var(--palette-white) 68%, transparent);
@@ -42,17 +42,17 @@
   align-items: center;
   justify-content: center;
   color: inherit;
-  font-size: 17px;
+  font-size: var(--font-size-lg);
   font-weight: 850;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--letter-spacing-wider);
   text-align: center;
 }
 
 .game-tab-subtitle {
   color: color-mix(in srgb, var(--palette-white) 62%, transparent);
-  font-size: 9px;
+  font-size: var(--font-size-xs);
   font-weight: 750;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--letter-spacing-wider);
   white-space: nowrap;
 }
 

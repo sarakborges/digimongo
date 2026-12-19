@@ -27,7 +27,6 @@ export function InventoryCategory({
           <GameDataTable
             items={items}
             getKey={(item) => item.id}
-            gap={10}
             renderItem={(item) => (
               <InventoryItem item={item} displayFormat="table" />
             )}

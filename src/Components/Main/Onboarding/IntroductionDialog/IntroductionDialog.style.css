@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 20px;
+  padding: var(--space-4);
   overflow: hidden;
   color: var(--palette-white);
   animation: introduction-dialog-enter var(--game-screen-enter-duration)
@@ -32,10 +32,10 @@
   position: relative;
   z-index: 1;
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
   width: 320px;
   margin-inline: auto;
-  padding: 24px 22px 10px;
+  padding: var(--space-6) var(--space-6) var(--space-2);
   border-top: 0;
   background: linear-gradient(
     90deg,
@@ -49,9 +49,9 @@
 .introduction-dialog-text {
   margin: 0;
   color: var(--palette-white);
-  font-size: 15px;
+  font-size: var(--font-size-lg);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--letter-spacing-wider);
   text-shadow: 0 2px 8px
     color-mix(in srgb, var(--palette-navy) 70%, transparent);
 }
@@ -59,13 +59,13 @@
 .introduction-dialog-continue.button {
   justify-self: end;
   min-height: 44px;
-  padding: 8px 4px 8px 18px;
+  padding: var(--space-2) var(--space-1) var(--space-2) var(--space-4);
   border-radius: 0;
   color: var(--palette-white);
   background: transparent;
   box-shadow: none;
-  font-size: 13px;
-  letter-spacing: 0.12em;
+  font-size: var(--font-size-md);
+  letter-spacing: var(--letter-spacing-wider);
 }
 
 .introduction-dialog-continue.button:hover {

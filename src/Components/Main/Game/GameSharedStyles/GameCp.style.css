@@ -1,7 +1,7 @@
 /* One CP presentation pattern shared by every game screen. */
 .game-cp {
   color: var(--palette-white);
-  font-size: 25px;
+  font-size: var(--font-size-2xl);
   font-weight: 550;
   line-height: 1;
   text-shadow:

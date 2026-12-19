@@ -1,7 +1,7 @@
 .introduction-dialog-speaker {
   display: grid;
   justify-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .introduction-dialog-avatar {
@@ -31,8 +31,8 @@
 
 .introduction-dialog-speaker-name {
   color: var(--palette-cyan);
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   font-weight: 850;
-  letter-spacing: 0.2em;
+  letter-spacing: var(--letter-spacing-wider);
   text-shadow: 0 0 12px color-mix(in srgb, var(--palette-cyan) 28%, transparent);
 }
