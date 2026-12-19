@@ -7,7 +7,7 @@
 }
 
 .digital-encyclopedia-screen-section {
-  margin-bottom: 32px;
+  margin-bottom: var(--space-6);
   padding: 0;
 }
 

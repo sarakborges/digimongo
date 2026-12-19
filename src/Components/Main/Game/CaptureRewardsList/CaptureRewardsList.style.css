@@ -8,7 +8,7 @@
 
 .capture-rewards-list-experience {
   display: grid;
-  gap: 3px;
+  gap: var(--space-1);
 }
 
 .capture-rewards-list-entry {
@@ -75,7 +75,7 @@
   display: grid;
   flex: 1 1 0;
   justify-items: center;
-  gap: 3px;
+  gap: var(--space-1);
   min-width: 0;
   text-align: center;
 }
