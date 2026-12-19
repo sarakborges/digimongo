@@ -37,3 +37,9 @@
 .digital-encyclopedia-screen-reference:focus-visible {
   text-decoration: underline;
 }
+
+.digital-encyclopedia-screen-detail-content {
+  padding-block: var(--space-4) 72px;
+  scrollbar-color: color-mix(in srgb, var(--palette-cyan) 42%, transparent)
+    transparent;
+}

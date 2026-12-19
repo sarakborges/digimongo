@@ -1,0 +1,19 @@
+.player-profile-screen-tabs {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.player-profile-screen-tabs .game-tabs-swipe-page > .game-screen-tab-panel {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.player-profile-screen-content {
+  flex-direction: column;
+  padding-bottom: 60px;
+}

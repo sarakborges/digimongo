@@ -2,6 +2,7 @@ import { Button } from '../../../../DesignSystem/Button'
 import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
 import type { DigimonSpecies } from '../../../../Types'
 import { DigimonArtwork } from '../DigimonArtwork'
+import { GameScreenScrollArea } from '../GameScreenScrollArea'
 
 import './DigitalEncyclopediaGrid.style.css'
 
@@ -15,7 +16,10 @@ export function DigitalEncyclopediaGrid({
   onSelectSpecies
 }: DigitalEncyclopediaGridProps) {
   return (
-    <div className="digital-encyclopedia-screen-grid">
+    <GameScreenScrollArea
+      className="digital-encyclopedia-screen-grid"
+      gutter="wide"
+    >
       <GameDataTable
         items={speciesList}
         getKey={(species) => species.id}
@@ -46,6 +50,6 @@ export function DigitalEncyclopediaGrid({
           </Button>
         )}
       />
-    </div>
+    </GameScreenScrollArea>
   )
 }
