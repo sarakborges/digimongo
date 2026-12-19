@@ -1,13 +1,13 @@
 .authentication-form {
   display: grid;
-  gap: 24px;
+  gap: var(--space-6);
   width: min(100%, 360px);
 }
 
 .authentication-form h1 {
   margin: 0;
   color: var(--palette-cyan);
-  font-size: 19px;
+  font-size: var(--font-size-xl);
   font-weight: 850;
   text-align: center;
   text-transform: uppercase;
@@ -15,12 +15,12 @@
 
 .authentication-fields {
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .authentication-actions {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .authentication-actions .button {
@@ -30,6 +30,6 @@
 .authentication-message {
   margin: 0;
   color: var(--palette-cyan);
-  font-size: 13px;
+  font-size: var(--font-size-md);
   text-align: center;
 }

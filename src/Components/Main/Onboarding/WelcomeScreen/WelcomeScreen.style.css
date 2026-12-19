@@ -5,7 +5,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 28px;
+  padding: var(--space-6);
   overflow: hidden;
   color: var(--palette-white);
 }
@@ -31,7 +31,7 @@
   display: grid;
   justify-items: center;
   width: 320px;
-  gap: 24px;
+  gap: var(--space-6);
   text-align: center;
 }
 
@@ -42,7 +42,7 @@
   font-size: 46px;
   font-weight: 900;
   line-height: 0.98;
-  letter-spacing: -0.045em;
+  letter-spacing: -var(--letter-spacing-wide);
   text-shadow:
     0 3px 0 var(--palette-blue),
     0 0 28px color-mix(in srgb, var(--palette-cyan) 30%, transparent);
@@ -50,7 +50,7 @@
 
 .welcome-screen-actions {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
   width: 280px;
 }
 
@@ -58,8 +58,8 @@
 .welcome-screen-create-account {
   width: 100%;
   min-height: 52px;
-  border-radius: 8px;
-  letter-spacing: 0.055em;
+  border-radius: var(--radius-md);
+  letter-spacing: var(--letter-spacing-wide);
 }
 
 @keyframes welcome-screen-enter {
