@@ -1,6 +1,7 @@
 import type { FC } from 'react'
 
 import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
+import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { DigimonDetailsEvaluation } from '../DigimonDetailsEvaluation'
 import { DigimonDetailsHero } from '../DigimonDetailsHero'
 import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
@@ -57,7 +58,7 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
     'digimon-details-screen-evaluation-title-' + idSuffix
 
   return (
-    <div className="digimon-details-screen-scroll">
+    <GameScreenScrollArea className="digimon-details-screen-scroll" gutter="medium">
       <DigimonDetailsHero
         displayName={displayName}
         cp={cp}
@@ -89,6 +90,6 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
           '{{TIME}}': capturedTime
         })}
       </p>
-    </div>
+    </GameScreenScrollArea>
   )
 }

@@ -1,7 +1,8 @@
 import type { DigimonSpecies } from '../../../../Types'
-import { DigitalEncyclopediaAttackList } from '../DigitalEncyclopediaAttackList'
+import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
 import { DigitalEncyclopediaDetailFacts } from '../DigitalEncyclopediaDetailFacts'
 import { DigitalEncyclopediaDetailHeader } from '../DigitalEncyclopediaDetailHeader'
+import { GameScreenScrollArea } from '../GameScreenScrollArea'
 
 import { getDigimonAttacks } from '../../../../Helpers/Digimon'
 
@@ -14,15 +15,21 @@ type DigitalEncyclopediaDetailProps = {
 export function DigitalEncyclopediaDetail({
   species
 }: DigitalEncyclopediaDetailProps) {
+  const attacks = getDigimonAttacks(species.attackIds).map((attack) => ({
+    label: attack.id,
+    attack
+  }))
+
   return (
     <div className="digital-encyclopedia-screen-detail">
-      <div className="digimon-details-screen-scroll digital-encyclopedia-screen-detail-content">
+      <GameScreenScrollArea
+        className="digital-encyclopedia-screen-detail-content"
+        gutter="wide"
+      >
         <DigitalEncyclopediaDetailHeader species={species} />
         <DigitalEncyclopediaDetailFacts species={species} />
-        <DigitalEncyclopediaAttackList
-          attacks={getDigimonAttacks(species.attackIds)}
-        />
-      </div>
+        <DigimonDetailsAttacks attacks={attacks} />
+      </GameScreenScrollArea>
     </div>
   )
 }

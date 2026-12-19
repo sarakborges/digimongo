@@ -1,9 +1,3 @@
 .digital-encyclopedia-screen-grid {
-  flex: 1;
-  min-height: 0;
-  margin-inline: calc(-1 * var(--space-6));
-  padding: var(--space-3) var(--space-6) 60px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
+  padding-block: var(--space-3) 60px;
 }

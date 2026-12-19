@@ -1,0 +1,15 @@
+.player-friend-requests-list {
+  padding-bottom: var(--space-3);
+}
+
+.player-friend-requests-empty {
+  display: flex;
+  height: 100%;
+  min-height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-friend-requests-empty .digimon-collection-empty-state {
+  width: 100%;
+}
