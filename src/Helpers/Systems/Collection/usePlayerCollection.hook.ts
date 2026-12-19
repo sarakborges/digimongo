@@ -36,7 +36,8 @@ export function usePlayerCollection({
 
       inFlightActions.current.add(actionKey)
       const idempotencyKey =
-        pendingActionKeys.current.get(actionKey) ?? window.crypto.randomUUID()
+        pendingActionKeys.current.get(actionKey) ??
+        window.crypto.randomUUID()
       pendingActionKeys.current.set(actionKey, idempotencyKey)
 
       try {
