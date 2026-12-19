@@ -8,7 +8,10 @@ import type { CatalogItem, ItemCategory } from '../../../Types'
 import { getTextLocale, getTexts } from '../../Language'
 import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
 
-type OwnedItem = CatalogItem & { quantity: number; icon?: ReactNode }
+type OwnedItem = CatalogItem & {
+  quantity: number
+  icon?: ReactNode
+}
 type OwnedCategory = { category: ItemCategory; items: OwnedItem[] }
 type InventorySortMethod = 'name' | 'quantity'
 type SortDirection = 'ascending' | 'descending'
