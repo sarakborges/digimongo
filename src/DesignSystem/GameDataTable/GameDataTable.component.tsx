@@ -36,7 +36,11 @@ export function GameDataTable<Item>({
       role="list"
     >
       {items.map((item) => (
-        <div className="game-data-table-item" key={getKey(item)} role="listitem">
+        <div
+          className="game-data-table-item"
+          key={getKey(item)}
+          role="listitem"
+        >
           {renderItem(item)}
         </div>
       ))}

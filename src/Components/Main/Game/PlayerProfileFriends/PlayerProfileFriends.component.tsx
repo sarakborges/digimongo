@@ -31,8 +31,7 @@ export function PlayerProfileFriends({
     rejectRequest,
     cancelRequest,
     removeFriend
-  } =
-    usePlayerFriendActions({ onToast })
+  } = usePlayerFriendActions({ onToast })
   const tabs: GameTabOption<PlayerFriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
     { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },

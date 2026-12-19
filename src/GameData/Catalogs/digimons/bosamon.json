@@ -2,9 +2,7 @@
   "id": "bosamon",
   "name": "Bosamon",
   "japaneseName": "ボサモン",
-  "fields": [
-    "Nature Spirits"
-  ],
+  "fields": ["Nature Spirits"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,10 +10,7 @@
   "description": "A calm, shy Digimon with long ears and exceptional hearing that can pick up distant conversations in three dimensions.",
   "referenceUrl": "https://wikimon.net/Bosamon",
   "image": "/digimons/bosamon.png",
-  "attackIds": [
-    "tackle-fast",
-    "mikkomi"
-  ],
+  "attackIds": ["tackle-fast", "mikkomi"],
   "baseStats": {
     "attack": 37,
     "defense": 45,

@@ -172,45 +172,45 @@ Fields explicitly listed on a species profile are preserved as source-listed val
 
 Os Fields sem a marcação abaixo são os que constam no perfil da espécie. Os marcados como **classificação do jogo** foram atribuídos a partir da descrição e da ecologia da espécie para que todos os Digimon tenham ao menos um Field utilizável no jogo; não são listagens oficiais da franquia.
 
-| Espécie             | Field |
-| ------------------- | ----- |
-| Baumon              | Nature Spirits (game classification) |
-| Bibimon             | Nature Spirits (game classification) |
-| Bosamon             | Nature Spirits (game classification) |
-| Budmon              | Jungle Troopers (game classification) |
-| Chappumon           | Deep Savers (game classification) |
-| Chicchimon          | Wind Guardians (game classification) |
-| Chibimon (Chicomon) | Dragon's Roar |
-| Chocomon            | Nature Spirits (game classification) |
-| Dorimon             | Nature Spirits (game classification) |
-| Furafimon           | Wind Guardians (game classification) |
-| Furimon             | Dragon's Roar (game classification) |
-| Gigimon             | Dragon's Roar |
-| Gummymon            | Nature Spirits (game classification) |
-| Hopmon              | Metal Empire |
-| Kapurimon           | Metal Empire, Nightmare Soldiers |
-| Koromon             | Virus Busters |
-| Kyokyomon           | Dragon's Roar (game classification) |
-| Minomon             | Jungle Troopers (game classification) |
-| Mochimon            | Nature Spirits |
+| Espécie             | Field                                    |
+| ------------------- | ---------------------------------------- |
+| Baumon              | Nature Spirits (game classification)     |
+| Bibimon             | Nature Spirits (game classification)     |
+| Bosamon             | Nature Spirits (game classification)     |
+| Budmon              | Jungle Troopers (game classification)    |
+| Chappumon           | Deep Savers (game classification)        |
+| Chicchimon          | Wind Guardians (game classification)     |
+| Chibimon (Chicomon) | Dragon's Roar                            |
+| Chocomon            | Nature Spirits (game classification)     |
+| Dorimon             | Nature Spirits (game classification)     |
+| Furafimon           | Wind Guardians (game classification)     |
+| Furimon             | Dragon's Roar (game classification)      |
+| Gigimon             | Dragon's Roar                            |
+| Gummymon            | Nature Spirits (game classification)     |
+| Hopmon              | Metal Empire                             |
+| Kapurimon           | Metal Empire, Nightmare Soldiers         |
+| Koromon             | Virus Busters                            |
+| Kyokyomon           | Dragon's Roar (game classification)      |
+| Minomon             | Jungle Troopers (game classification)    |
+| Mochimon            | Nature Spirits                           |
 | Munmon              | Nightmare Soldiers (game classification) |
-| Nyaromon            | Virus Busters |
+| Nyaromon            | Virus Busters                            |
 | Pagumon             | Nightmare Soldiers (game classification) |
 | Pokomon             | Nightmare Soldiers (game classification) |
-| Poromon             | Wind Guardians |
-| Puchimeramon        | Nightmare Soldiers |
-| Pukamon             | Deep Savers |
-| Pusurimon           | Nature Spirits (game classification) |
-| Puyoyomon           | Deep Savers (game classification) |
-| Pyocomon            | Wind Guardians |
-| Sakuttomon          | Metal Empire (game classification) |
-| Shaomon             | Nature Spirits (game classification) |
-| Tanemon             | Jungle Troopers (game classification) |
-| Tokomon             | Virus Busters |
+| Poromon             | Wind Guardians                           |
+| Puchimeramon        | Nightmare Soldiers                       |
+| Pukamon             | Deep Savers                              |
+| Pusurimon           | Nature Spirits (game classification)     |
+| Puyoyomon           | Deep Savers (game classification)        |
+| Pyocomon            | Wind Guardians                           |
+| Sakuttomon          | Metal Empire (game classification)       |
+| Shaomon             | Nature Spirits (game classification)     |
+| Tanemon             | Jungle Troopers (game classification)    |
+| Tokomon             | Virus Busters                            |
 | Tsumemon            | Nightmare Soldiers (game classification) |
-| Tunomon             | Nature Spirits (game classification) |
-| Upamon              | Deep Savers |
-| Wanyamon            | Nature Spirits |
+| Tunomon             | Nature Spirits (game classification)     |
+| Upamon              | Deep Savers                              |
+| Wanyamon            | Nature Spirits                           |
 | Yarmon              | Nightmare Soldiers (game classification) |
 
 Referências: perfis individuais da [Wikimon](https://wikimon.net/Field), incluindo [Chicomon](https://wikimon.net/Chicomon), [Gigimon](https://wikimon.net/Gigimon), [Hopmon](https://wikimon.net/Hopmon), [Koromon](https://wikimon.net/Koromon), [Mochimon](https://wikimon.net/Mochimon), [Nyaromon](https://wikimon.net/Nyaromon), [Poromon](https://wikimon.net/Poromon), [Pukamon](https://wikimon.net/Pukamon), [Pyocomon](https://wikimon.net/Pyocomon), [Tokomon](https://wikimon.net/Tokomon), [Upamon](https://wikimon.net/Upamon) e [Wanyamon](https://wikimon.net/Wanyamon).

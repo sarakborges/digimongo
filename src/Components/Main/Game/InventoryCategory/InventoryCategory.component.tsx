@@ -1,5 +1,5 @@
-import type { CatalogItem, ItemCategory } from '../../../../Types'
 import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
+import type { CatalogItem, ItemCategory } from '../../../../Types'
 import { InventoryItem } from '../InventoryItem'
 
 import './InventoryCategory.style.css'
