@@ -1,8 +1,7 @@
+import { GameListItem } from '../../../../DesignSystem/GameListItem'
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-import { GameListItem } from '../../../../DesignSystem/GameListItem'
 
 import './DigimonTrainingPanelResources.style.css'
 
