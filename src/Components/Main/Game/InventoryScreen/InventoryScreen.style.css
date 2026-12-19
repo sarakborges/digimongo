@@ -32,8 +32,8 @@
   min-height: 0;
   flex-direction: column;
   gap: var(--space-6);
-  margin-right: calc(-1 * var(--space-6));
-  padding: var(--space-3) var(--space-6) 60px var(--space-3);
+  margin-inline: calc(-1 * var(--space-6));
+  padding: var(--space-3) var(--space-6) 60px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: color-mix(in srgb, var(--palette-blue) 42%, transparent)
