@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type {
   AccessPointInteractionResult,
   DigimonDecomposeActionResult,
+  GameNotification,
   GameToast,
   PlayerProfile
 } from '../../../Types'
@@ -38,17 +39,91 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
     ])
   }, [])
 
-  const notifyAccessPointRewards = useCallback(
-    (result: AccessPointInteractionResult) => {
-      getAccessPointRewardToastMessages(result).forEach(enqueueGameToast)
+  const notifyGameEvent = useCallback(
+    (notification: GameNotification) => {
+      switch (notification.type) {
+        case 'access-point-rewards':
+          getAccessPointRewardToastMessages(notification.result).forEach(
+            enqueueGameToast
+          )
+          break
+        case 'digimon-decompose-rewards':
+          getDigimonDecomposeRewardToastMessages(notification.result).forEach(
+            enqueueGameToast
+          )
+          break
+        case 'friend-request-sent':
+          enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_SENT_TOAST'))
+          break
+        case 'friend-request-accepted':
+          enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_ACCEPTED_TOAST'))
+          break
+        case 'friend-request-rejected':
+          enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_REJECTED_TOAST'))
+          break
+        case 'friend-request-cancelled':
+          enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_REMOVED_TOAST'))
+          break
+        case 'friend-removed':
+          enqueueGameToast(getTexts('GAME_FRIENDS_FRIEND_REMOVED_TOAST'))
+          break
+        case 'friend-code-copy-result':
+          enqueueGameToast(
+            getTexts(
+              notification.success
+                ? 'GAME_FRIENDS_CODE_COPIED_TOAST'
+                : 'GAME_FRIENDS_CODE_COPY_FAILED_TOAST'
+            )
+          )
+          break
+        case 'friend-request-received':
+          enqueueGameToast(
+            getTexts('GAME_FRIENDS_NEW_REQUEST_TOAST', {
+              '{{NAME}}':
+                notification.requesterName ||
+                getTexts('GAME_FRIENDS_UNKNOWN_PLAYER')
+            })
+          )
+          break
+        case 'friend-request-status':
+          if (notification.status === 'accepted') {
+            enqueueGameToast(
+              getTexts('GAME_FRIENDS_REQUEST_ACCEPTED_NOTIFICATION')
+            )
+          } else if (notification.status === 'rejected') {
+            enqueueGameToast(
+              getTexts('GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION')
+            )
+          } else if (notification.status === 'cancelled') {
+            enqueueGameToast(
+              getTexts('GAME_FRIENDS_REQUEST_CANCELLED_NOTIFICATION')
+            )
+          } else {
+            enqueueGameToast(getTexts('GAME_FRIENDS_REMOVED_NOTIFICATION'))
+          }
+          break
+        case 'request-failed':
+          enqueueGameToast(
+            notification.message?.trim() ||
+              getTexts('GAME_REQUEST_FAILED_TOAST')
+          )
+          break
+      }
     },
     [enqueueGameToast]
   )
+
+  const notifyAccessPointRewards = useCallback(
+    (result: AccessPointInteractionResult) => {
+      notifyGameEvent({ type: 'access-point-rewards', result })
+    },
+    [notifyGameEvent]
+  )
   const notifyDecomposeRewards = useCallback(
     (result: DigimonDecomposeActionResult) => {
-      getDigimonDecomposeRewardToastMessages(result).forEach(enqueueGameToast)
+      notifyGameEvent({ type: 'digimon-decompose-rewards', result })
     },
-    [enqueueGameToast]
+    [notifyGameEvent]
   )
 
   const dismissGameToast = useCallback((toastId: number) => {
@@ -63,29 +138,27 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
 
   useEffect(() => {
     const handleRequestFailed = () => {
-      enqueueGameToast(getTexts('GAME_REQUEST_FAILED_TOAST'))
+      notifyGameEvent({ type: 'request-failed' })
     }
     const handleFriendRequestReceived = (event: Event) => {
       const detail = (event as CustomEvent<{ requesterName?: string }>).detail
-      enqueueGameToast(
-        getTexts('GAME_FRIENDS_NEW_REQUEST_TOAST', {
-          '{{NAME}}':
-            detail.requesterName || getTexts('GAME_FRIENDS_UNKNOWN_PLAYER')
-        })
-      )
+      notifyGameEvent({
+        type: 'friend-request-received',
+        requesterName: detail.requesterName
+      })
     }
     const handleFriendRequestStatus = (event: Event) => {
       const detail = (event as CustomEvent<{ status?: string }>).detail
-      if (detail.status === 'accepted') {
-        enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_ACCEPTED_NOTIFICATION'))
-      } else if (detail.status === 'rejected') {
-        enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION'))
-      } else if (detail.status === 'cancelled') {
-        enqueueGameToast(
-          getTexts('GAME_FRIENDS_REQUEST_CANCELLED_NOTIFICATION')
-        )
-      } else if (detail.status === 'removed') {
-        enqueueGameToast(getTexts('GAME_FRIENDS_REMOVED_NOTIFICATION'))
+      if (
+        detail.status === 'accepted' ||
+        detail.status === 'rejected' ||
+        detail.status === 'cancelled' ||
+        detail.status === 'removed'
+      ) {
+        notifyGameEvent({
+          type: 'friend-request-status',
+          status: detail.status
+        })
       }
     }
 
@@ -116,7 +189,7 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
         handleFriendRequestStatus
       )
     }
-  }, [enqueueGameToast])
+  }, [notifyGameEvent])
 
   useEffect(() => {
     if (!profile) {
@@ -139,7 +212,7 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
     dismissGameToast,
     levelUpLevel,
     dismissLevelUp,
-    enqueueGameToast,
+    notifyGameEvent,
     notifyAccessPointRewards,
     notifyDecomposeRewards
   }
