@@ -1,4 +1,5 @@
-import { useGameCollection, usePlayerCollection } from '../Collection'
+import { useGameCollection } from '../Collection/useGameCollection.hook'
+import { usePlayerCollection } from '../Collection/usePlayerCollection.hook'
 import { usePlayerDigitamas } from '../Digitamas'
 import { useGameNotifications } from '../Notifications'
 import { usePlayerProfile } from '../Profile'
@@ -13,7 +14,13 @@ export function useGamePlayerSession({
   openDetails
 }: UseGamePlayerSessionProps) {
   const profileState = usePlayerProfile()
-  const collectionState = usePlayerCollection()
+  const digitamaState = usePlayerDigitamas()
+  const notifications = useGameNotifications({
+    profile: profileState.profile
+  })
+  const collectionState = usePlayerCollection({
+    notifyDecomposeRewards: notifications.notifyDecomposeRewards
+  })
   const collectionActions = useGameCollection({
     collection: collectionState.collection,
     powerUpDigimon: collectionState.powerUpDigimon,
@@ -21,10 +28,6 @@ export function useGamePlayerSession({
     decomposeDigimon: collectionState.decomposeDigimon,
     openDetails,
     onAfterDecompose
-  })
-  const digitamaState = usePlayerDigitamas()
-  const notifications = useGameNotifications({
-    profile: profileState.profile
   })
 
   return {
