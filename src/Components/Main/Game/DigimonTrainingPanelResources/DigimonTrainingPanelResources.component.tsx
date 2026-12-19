@@ -1,7 +1,8 @@
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
 import { GameListItem } from '../../../../DesignSystem/GameListItem'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonTrainingPanelResources.style.css'
 
@@ -60,7 +61,10 @@ export function DigimonTrainingPanelResources({
           })}
         </span>
         <span className="game-list-item-trailing">
-          <strong className={speciesCodeClass} aria-label={speciesCodeAriaLabel}>
+          <strong
+            className={speciesCodeClass}
+            aria-label={speciesCodeAriaLabel}
+          >
             {speciesCodeValue} / {speciesCodeRequired}
           </strong>
         </span>
