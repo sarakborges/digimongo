@@ -74,7 +74,9 @@ export function useInventoryScreen(
       .map((category) => {
         const categoryTextKey = inventoryCategoryTextKeys[category.id]
         if (!categoryTextKey) {
-          throw new Error('Missing inventory category localization: ' + category.id)
+          throw new Error(
+            'Missing inventory category localization: ' + category.id
+          )
         }
 
         const categoryItems = ITEM_CATALOG.filter(
@@ -86,7 +88,9 @@ export function useInventoryScreen(
           .map((item) => {
             const itemTextKeys = inventoryItemTextKeys[item.id]
             if (!itemTextKeys) {
-              throw new Error('Missing inventory item localization: ' + item.id)
+              throw new Error(
+                'Missing inventory item localization: ' + item.id
+              )
             }
 
             return {
