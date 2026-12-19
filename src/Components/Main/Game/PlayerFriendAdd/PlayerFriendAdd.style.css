@@ -3,11 +3,11 @@
   flex: 1;
   flex-direction: column;
   gap: 16px;
-  width: 100%;
   min-width: 0;
   min-height: 0;
+  margin-inline: -28px;
+  padding: 0 28px 12px;
   overflow-y: auto;
-  padding-bottom: 12px;
 }
 
 .player-friend-add-form {
