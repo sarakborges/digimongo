@@ -21,7 +21,7 @@ export function InventoryCategory({
 }: InventoryCategoryProps) {
   return (
     <section className="inventory-category">
-      <h2>{category.name}</h2>
+      <h2 className="game-ui-heading">{category.name}</h2>
       {displayFormat === 'table' ? (
         <div className="inventory-category-table">
           <GameDataTable
