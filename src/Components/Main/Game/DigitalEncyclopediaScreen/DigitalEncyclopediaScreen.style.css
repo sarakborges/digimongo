@@ -20,6 +20,7 @@
 }
 
 .digital-encyclopedia-screen-panel-list {
+  gap: 12px;
   animation: digital-encyclopedia-screen-list-enter 220ms ease-out both;
 }
 

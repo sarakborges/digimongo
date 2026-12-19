@@ -23,7 +23,7 @@ export function DigitalEncyclopediaGrid({
           <Button
             type="button"
             variant="ghost"
-            className="digital-encyclopedia-screen-grid-entry game-card"
+            className="digital-encyclopedia-screen-grid-entry"
             aria-label={species.name}
             onClick={() => onSelectSpecies(species.id)}
           >
