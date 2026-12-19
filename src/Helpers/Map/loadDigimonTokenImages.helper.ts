@@ -9,12 +9,6 @@ import {
   DIGIMON_FALLBACK_ARTWORK,
   DIGIMON_SPECIES
 } from '../../Constants/Digimon.constants'
-import {
-  GAME_ZOOM,
-  MAP_MAX_ZOOM,
-  MAP_MIN_ZOOM
-} from '../../Constants/Game.constants'
-
 const DIGIMON_MAP_SPRITE_PIXEL_RATIO = 3
 
 type LoadDigimonTokenImagesOptions = {
@@ -35,17 +29,7 @@ function addDigimonTokenArtLayer(map: MapLibreMap) {
       source: 'spawn-tokens',
       layout: {
         'icon-image': ['concat', 'digimon-token-', ['get', 'speciesId']],
-        'icon-size': [
-          'interpolate',
-          ['linear'],
-          ['zoom'],
-          MAP_MIN_ZOOM,
-          0.8,
-          GAME_ZOOM,
-          1,
-          MAP_MAX_ZOOM,
-          1.4
-        ],
+        'icon-size': 0.8,
         'icon-anchor': 'center',
         'icon-allow-overlap': true,
         'icon-ignore-placement': true,
