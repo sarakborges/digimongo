@@ -13,12 +13,18 @@ import {
 } from '../../../Constants/Friends.constants'
 
 import { getTexts } from '../../Language'
-import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperienceProgress.helper'
-import { getAccessPointRewardToastMessages } from './getAccessPointRewardToastMessages.helper'
-import { getDigimonDecomposeRewardToastMessages } from './getDigimonDecomposeRewardToastMessages.helper'
+import {
+  getPlayerExperienceProgress
+} from '../../Progression/getPlayerExperienceProgress.helper'
 import {
   PLAYER_CLOUD_REQUEST_FAILED_EVENT
 } from '../PlayerCloud/requestPlayerCloud.helper'
+import {
+  getAccessPointRewardToastMessages
+} from './getAccessPointRewardToastMessages.helper'
+import {
+  getDigimonDecomposeRewardToastMessages
+} from './getDigimonDecomposeRewardToastMessages.helper'
 
 type UseGameNotificationsProps = {
   profile: PlayerProfile | null
