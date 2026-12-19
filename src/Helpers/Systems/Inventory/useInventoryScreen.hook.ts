@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { createElement, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
@@ -41,7 +41,7 @@ export function useInventoryScreen(
           name: getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL'),
           description: getTexts('GAME_INVENTORY_DIGITAL_ENERGY_DESCRIPTION'),
           quantity: digitalEnergy,
-          icon: <FaBolt aria-hidden="true" />
+          icon: createElement(FaBolt, { 'aria-hidden': true })
         },
         {
           id: 'code-fragments',
@@ -49,7 +49,7 @@ export function useInventoryScreen(
           name: getTexts('GAME_PLAYER_PROFILE_CODE_FRAGMENTS_LABEL'),
           description: getTexts('GAME_INVENTORY_CODE_FRAGMENTS_DESCRIPTION'),
           quantity: codeFragments,
-          icon: <FaMicrochip aria-hidden="true" />
+          icon: createElement(FaMicrochip, { 'aria-hidden': true })
         }
       ]
     }
