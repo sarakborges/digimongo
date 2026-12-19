@@ -7,7 +7,7 @@ type GamePointLayerProps = Parameters<
 export function getGamePointLayerProps(
   controller: GameSceneController
 ): GamePointLayerProps {
-  const { profile, selectedPointOfInterest, enqueueGameToast } = controller
+  const { profile, selectedPointOfInterest } = controller
 
   return {
     pointOfInterest: selectedPointOfInterest
@@ -23,7 +23,6 @@ export function getGamePointLayerProps(
     onDismissPoiIntroduction: controller.markPoiIntroductionSeen,
     onDismissDungeonIntroduction: controller.markDungeonIntroductionSeen,
     onCollectReward: controller.handleCollectPointOfInterestReward,
-    onToast: enqueueGameToast,
     onClosePointOfInterest: controller.handleClosePointOfInterest,
     onCloseDungeon: controller.handleCloseDungeon
   }
