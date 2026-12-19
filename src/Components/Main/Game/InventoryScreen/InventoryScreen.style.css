@@ -14,6 +14,18 @@
     both;
 }
 
+.inventory-screen-tabs-pages {
+  flex: 1;
+  min-height: 0;
+}
+
+.inventory-screen-tab-page {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
 .inventory-screen-content {
   display: flex;
   flex: 1;
@@ -21,7 +33,7 @@
   flex-direction: column;
   gap: var(--space-6);
   margin-right: calc(-1 * var(--space-6));
-  padding: 1px var(--space-6) 60px 1px;
+  padding: var(--space-3) var(--space-6) 60px var(--space-3);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: color-mix(in srgb, var(--palette-blue) 42%, transparent)

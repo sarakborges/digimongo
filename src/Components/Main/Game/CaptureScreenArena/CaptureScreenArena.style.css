@@ -28,6 +28,7 @@
 .capture-screen-arena::before,
 .capture-screen-arena::after {
   position: absolute;
+  z-index: 0;
   top: 50%;
   left: 50%;
   width: 62%;
@@ -46,6 +47,7 @@
 
 .capture-screen-arena-grid {
   position: absolute;
+  z-index: 1;
   inset: 0;
   opacity: 0.08;
   background: repeating-linear-gradient(
@@ -55,8 +57,10 @@
   );
   pointer-events: none;
 }
+
 .capture-screen-target {
   position: absolute;
+  z-index: 2;
   top: 50%;
   display: grid;
   place-items: center;

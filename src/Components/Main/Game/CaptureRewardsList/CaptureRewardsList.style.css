@@ -26,6 +26,7 @@
   font-size: var(--font-size-xs);
   font-weight: 750;
   text-overflow: ellipsis;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -56,6 +57,7 @@
   font-size: var(--font-size-sm);
   font-weight: 850;
   letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
 }
 
 .capture-rewards-list-total strong {
@@ -87,6 +89,7 @@
   font-size: var(--font-size-xs);
   font-weight: 750;
   text-overflow: ellipsis;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -107,4 +110,5 @@
   font-weight: 850;
   line-height: 1.4;
   text-align: left;
+  text-transform: uppercase;
 }

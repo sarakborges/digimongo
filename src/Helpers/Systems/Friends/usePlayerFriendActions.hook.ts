@@ -10,14 +10,23 @@ export function usePlayerFriendActions({
 }: UsePlayerFriendActionsProps) {
   const friends = usePlayerFriends()
 
+  function showActionError(error: unknown) {
+    const message =
+      error instanceof Error && error.message.trim()
+        ? error.message
+        : getTexts('GAME_REQUEST_FAILED_TOAST')
+    onToast(message)
+  }
+
   async function addFriend(friendCode: string): Promise<boolean> {
     try {
       if (await friends.sendFriendRequest(friendCode)) {
         onToast(getTexts('GAME_FRIENDS_REQUEST_SENT_TOAST'))
         return true
       }
-    } catch {
-      // The shared request handler displays the failure toast.
+      onToast(getTexts('GAME_REQUEST_FAILED_TOAST'))
+    } catch (error) {
+      showActionError(error)
     }
 
     return false
@@ -27,9 +36,11 @@ export function usePlayerFriendActions({
     try {
       if (await friends.acceptFriendRequest(requestId)) {
         onToast(getTexts('GAME_FRIENDS_REQUEST_ACCEPTED_TOAST'))
+        return
       }
-    } catch {
-      // The shared request handler displays the failure toast.
+      onToast(getTexts('GAME_REQUEST_FAILED_TOAST'))
+    } catch (error) {
+      showActionError(error)
     }
   }
 
@@ -37,9 +48,11 @@ export function usePlayerFriendActions({
     try {
       if (await friends.rejectFriendRequest(requestId)) {
         onToast(getTexts('GAME_FRIENDS_REQUEST_REJECTED_TOAST'))
+        return
       }
-    } catch {
-      // The shared request handler displays the failure toast.
+      onToast(getTexts('GAME_REQUEST_FAILED_TOAST'))
+    } catch (error) {
+      showActionError(error)
     }
   }
 
@@ -47,9 +60,11 @@ export function usePlayerFriendActions({
     try {
       if (await friends.cancelFriendRequest(requestId)) {
         onToast(getTexts('GAME_FRIENDS_REQUEST_REMOVED_TOAST'))
+        return
       }
-    } catch {
-      // The shared request handler displays the failure toast.
+      onToast(getTexts('GAME_REQUEST_FAILED_TOAST'))
+    } catch (error) {
+      showActionError(error)
     }
   }
 
@@ -57,9 +72,11 @@ export function usePlayerFriendActions({
     try {
       if (await friends.removeFriend(friendshipId)) {
         onToast(getTexts('GAME_FRIENDS_FRIEND_REMOVED_TOAST'))
+        return
       }
-    } catch {
-      // The shared request handler displays the failure toast.
+      onToast(getTexts('GAME_REQUEST_FAILED_TOAST'))
+    } catch (error) {
+      showActionError(error)
     }
   }
 

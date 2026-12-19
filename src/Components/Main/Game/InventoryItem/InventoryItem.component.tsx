@@ -27,12 +27,15 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
 
   if (displayFormat === 'table') {
     return (
-      <div className="inventory-item inventory-item-table">
-        <span className="inventory-item-icon" aria-hidden="true">
+      <div className="game-data-table-entry inventory-item-table">
+        <span
+          className="game-data-table-entry-visual inventory-item-icon"
+          aria-hidden="true"
+        >
           {icon}
         </span>
-        <div className="inventory-item-copy">
-          <h3>{item.name}</h3>
+        <div className="game-data-table-entry-copy">
+          <h3 className="game-data-table-entry-title">{item.name}</h3>
           <span className="inventory-item-quantity" aria-label={quantityLabel}>
             x{item.quantity}
           </span>
@@ -46,12 +49,12 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
       <span className="game-list-item-leading inventory-item-icon">{icon}</span>
       <span className="game-list-item-copy">
         <strong className="game-list-item-title">{item.name}</strong>
-        <span className="game-list-item-description">{item.description}</span>
-      </span>
-      <span className="game-list-item-trailing">
         <span className="inventory-item-quantity" aria-label={quantityLabel}>
           x{item.quantity}
         </span>
+        {item.description && (
+          <span className="game-list-item-description">{item.description}</span>
+        )}
       </span>
     </GameListItem>
   )

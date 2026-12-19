@@ -7,6 +7,8 @@ import { getTextLocale, getTexts } from '../../Language'
 import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+
 type OwnedItem = CatalogItem & {
   quantity: number
   icon?: ReactNode
@@ -14,54 +16,42 @@ type OwnedItem = CatalogItem & {
 type OwnedCategory = { category: ItemCategory; items: OwnedItem[] }
 type InventorySortMethod = 'name' | 'quantity'
 type SortDirection = 'ascending' | 'descending'
+export type InventoryScreenTab = 'items' | 'resources'
 
 export function useInventoryScreen(
   inventory: { itemId: string; quantity: number }[],
   digitalEnergy: number,
-  codeFragments: number
+  codeFragments: number,
+  speciesCodes: Record<string, number>
 ) {
+  const [activeTab, setActiveTab] = useState<InventoryScreenTab>('items')
   const [displayFormat, setDisplayFormat] = usePersistentDisplayFormat(
     'digimongo.items.display-format'
   )
   const [sortMethod, setSortMethod] = useState<InventorySortMethod>('name')
   const [sortDirection, setSortDirection] = useState<SortDirection>('ascending')
 
-  const categories = useMemo<OwnedCategory[]>(() => {
+  const { itemCategories, resourceCategories } = useMemo(() => {
     const quantities = new Map(
       inventory.map((item) => [item.itemId, item.quantity])
     )
-    const resources = {
-      category: {
-        id: 'resources',
-        name: getTexts('GAME_INVENTORY_RESOURCES_TITLE'),
-        sortOrder: -1
-      },
-      items: [
-        {
-          id: 'digital-energy',
-          categoryId: 'resources',
-          name: getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL'),
-          description: getTexts('GAME_INVENTORY_DIGITAL_ENERGY_DESCRIPTION'),
-          quantity: digitalEnergy,
-          icon: createElement(FaBolt, { 'aria-hidden': true })
-        },
-        {
-          id: 'code-fragments',
-          categoryId: 'resources',
-          name: getTexts('GAME_PLAYER_PROFILE_CODE_FRAGMENTS_LABEL'),
-          description: getTexts('GAME_INVENTORY_CODE_FRAGMENTS_DESCRIPTION'),
-          quantity: codeFragments,
-          icon: createElement(FaMicrochip, { 'aria-hidden': true })
-        }
-      ]
-    }
+    const sortItems = (first: OwnedItem, second: OwnedItem) => {
+      const comparison =
+        sortMethod === 'quantity'
+          ? first.quantity - second.quantity
+          : first.name.localeCompare(second.name, getTextLocale(), {
+              numeric: true,
+              sensitivity: 'base'
+            })
 
-    const itemCategories = ITEM_CATEGORIES.filter(
+      return sortDirection === 'ascending' ? comparison : -comparison
+    }
+    const items = ITEM_CATEGORIES.filter(
       (category) => category.enabled !== false
     )
       .sort((first, second) => (first.sortOrder ?? 0) - (second.sortOrder ?? 0))
       .map((category) => {
-        const items = ITEM_CATALOG.filter(
+        const categoryItems = ITEM_CATALOG.filter(
           (item) =>
             item.enabled !== false &&
             item.categoryId === category.id &&
@@ -71,24 +61,75 @@ export function useInventoryScreen(
             ...item,
             quantity: quantities.get(item.id) ?? 0
           }))
-          .sort((first, second) => {
-            const comparison =
-              sortMethod === 'quantity'
-                ? first.quantity - second.quantity
-                : first.name.localeCompare(second.name, getTextLocale(), {
-                    numeric: true,
-                    sensitivity: 'base'
-                  })
+          .sort(sortItems)
 
-            return sortDirection === 'ascending' ? comparison : -comparison
-          })
-
-        return { category, items }
+        return { category, items: categoryItems }
       })
       .filter((category) => category.items.length > 0)
 
-    return [resources, ...itemCategories]
-  }, [codeFragments, digitalEnergy, inventory, sortDirection, sortMethod])
+    const sharedResources: OwnedCategory = {
+      category: {
+        id: 'shared-resources',
+        name: getTexts('GAME_INVENTORY_SHARED_RESOURCES_TITLE'),
+        sortOrder: 0
+      },
+      items: [
+        {
+          id: 'digital-energy',
+          categoryId: 'shared-resources',
+          name: getTexts('GAME_PLAYER_PROFILE_DIGITAL_ENERGY_LABEL'),
+          description: getTexts('GAME_INVENTORY_DIGITAL_ENERGY_DESCRIPTION'),
+          quantity: digitalEnergy,
+          icon: createElement(FaBolt, { 'aria-hidden': true })
+        },
+        {
+          id: 'code-fragments',
+          categoryId: 'shared-resources',
+          name: getTexts('GAME_PLAYER_PROFILE_CODE_FRAGMENTS_LABEL'),
+          description: getTexts('GAME_INVENTORY_CODE_FRAGMENTS_DESCRIPTION'),
+          quantity: codeFragments,
+          icon: createElement(FaMicrochip, { 'aria-hidden': true })
+        }
+      ]
+    }
+    const speciesCodeItems = Object.entries(speciesCodes)
+      .flatMap(([speciesId, quantity]): OwnedItem[] => {
+        const species = DIGIMON_SPECIES[speciesId]
+        if (!species || quantity <= 0) return []
+
+        return [
+          {
+            id: `species-code-${speciesId}`,
+            categoryId: 'species-code',
+            name: species.name,
+            description: '',
+            quantity,
+            icon: createElement(FaMicrochip, { 'aria-hidden': true })
+          }
+        ]
+      })
+      .sort(sortItems)
+    const speciesCodesCategory: OwnedCategory = {
+      category: {
+        id: 'species-code',
+        name: getTexts('GAME_INVENTORY_SPECIES_CODE_TITLE'),
+        sortOrder: 1
+      },
+      items: speciesCodeItems
+    }
+
+    return {
+      itemCategories: items,
+      resourceCategories: [sharedResources, speciesCodesCategory]
+    }
+  }, [
+    codeFragments,
+    digitalEnergy,
+    inventory,
+    sortDirection,
+    sortMethod,
+    speciesCodes
+  ])
 
   function handleSortChange(value: string) {
     const nextMethod = value as InventorySortMethod
@@ -104,7 +145,10 @@ export function useInventoryScreen(
   }
 
   return {
-    categories,
+    activeTab,
+    setActiveTab,
+    itemCategories,
+    resourceCategories,
     displayFormat,
     setDisplayFormat,
     sortMethod,
