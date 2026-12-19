@@ -1,9 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import type { AccessPointInteractionResult, GameToast, PlayerProfile } from '../../../Types'
+import type {
+  AccessPointInteractionResult,
+  DigimonDecomposeActionResult,
+  GameToast,
+  PlayerProfile
+} from '../../../Types'
 import { getTexts } from '../../Language'
 import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperienceProgress.helper'
 import { getAccessPointRewardToastMessages } from './getAccessPointRewardToastMessages.helper'
+import { getDigimonDecomposeRewardToastMessages } from './getDigimonDecomposeRewardToastMessages.helper'
 import { PLAYER_CLOUD_REQUEST_FAILED_EVENT } from '../PlayerCloud/requestPlayerCloud.helper'
 
 import {
@@ -35,6 +41,12 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
   const notifyAccessPointRewards = useCallback(
     (result: AccessPointInteractionResult) => {
       getAccessPointRewardToastMessages(result).forEach(enqueueGameToast)
+    },
+    [enqueueGameToast]
+  )
+  const notifyDecomposeRewards = useCallback(
+    (result: DigimonDecomposeActionResult) => {
+      getDigimonDecomposeRewardToastMessages(result).forEach(enqueueGameToast)
     },
     [enqueueGameToast]
   )
@@ -127,6 +139,7 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
     dismissGameToast,
     levelUpLevel,
     dismissLevelUp,
-    notifyAccessPointRewards
+    notifyAccessPointRewards,
+    notifyDecomposeRewards
   }
 }
