@@ -1,7 +1,8 @@
 import type { DigimonDecomposeActionResult } from '../../../Types'
-import { getTextLocale, getTexts } from '../../Language'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+
+import { getTextLocale, getTexts } from '../../Language'
 
 export function getDigimonDecomposeRewardToastMessages(
   result: DigimonDecomposeActionResult
