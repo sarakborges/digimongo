@@ -1,6 +1,7 @@
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
+import { GameListItem } from '../../../../DesignSystem/GameListItem'
 
 import './DigimonTrainingPanelResources.style.css'
 
@@ -35,25 +36,35 @@ export function DigimonTrainingPanelResources({
     : 'digimon-training-panel-resource-cost-insufficient'
 
   return (
-    <div className="digimon-training-panel-resources">
-      <div className="digimon-training-panel-resource">
-        <FaBolt aria-hidden="true" />
-        <span>{getTexts('DIGITAL_ENERGY_LABEL')}</span>
-        <strong className={energyClass} aria-label={energyAriaLabel}>
-          {energyValue} / {energyRequired}
-        </strong>
-      </div>
-      <div className="digimon-training-panel-resource">
-        <FaMicrochip aria-hidden="true" />
-        <span>
+    <div className="digimon-training-panel-resources" role="list">
+      <GameListItem className="digimon-training-panel-resource">
+        <span className="game-list-item-leading">
+          <FaBolt aria-hidden="true" />
+        </span>
+        <span className="game-list-item-copy">
+          {getTexts('DIGITAL_ENERGY_LABEL')}
+        </span>
+        <span className="game-list-item-trailing">
+          <strong className={energyClass} aria-label={energyAriaLabel}>
+            {energyValue} / {energyRequired}
+          </strong>
+        </span>
+      </GameListItem>
+      <GameListItem className="digimon-training-panel-resource">
+        <span className="game-list-item-leading">
+          <FaMicrochip aria-hidden="true" />
+        </span>
+        <span className="game-list-item-copy">
           {getTexts('DIGIMON_SPECIES_CODE_LABEL', {
-            '{{NAME}}': speciesName.toUpperCase()
+            '{{NAME}}': speciesName
           })}
         </span>
-        <strong className={speciesCodeClass} aria-label={speciesCodeAriaLabel}>
-          {speciesCodeValue} / {speciesCodeRequired}
-        </strong>
-      </div>
+        <span className="game-list-item-trailing">
+          <strong className={speciesCodeClass} aria-label={speciesCodeAriaLabel}>
+            {speciesCodeValue} / {speciesCodeRequired}
+          </strong>
+        </span>
+      </GameListItem>
     </div>
   )
 }
