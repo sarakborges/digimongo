@@ -27,17 +27,16 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
 
   if (displayFormat === 'table') {
     return (
-      <div className="inventory-item inventory-item-table game-card">
+      <div className="inventory-item inventory-item-table">
         <span className="inventory-item-icon" aria-hidden="true">
           {icon}
         </span>
         <div className="inventory-item-copy">
           <h3>{item.name}</h3>
-          <p>{item.description}</p>
+          <span className="inventory-item-quantity" aria-label={quantityLabel}>
+            x{item.quantity}
+          </span>
         </div>
-        <span className="inventory-item-quantity" aria-label={quantityLabel}>
-          x{item.quantity}
-        </span>
       </div>
     )
   }
