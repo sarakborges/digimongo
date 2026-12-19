@@ -23,7 +23,7 @@ export function useGameController() {
     onTransition: navigation.triggerTransition,
     onReturnToMap: navigation.handleReturnToMap,
     onViewCapturedDigimon: player.handleOpenFromMap,
-    notifyAccessPointRewards: player.notifyAccessPointRewards
+    notifyGameEvent: player.notifyGameEvent
   })
 
   const handleLoadingFinished = useCallback(() => {
