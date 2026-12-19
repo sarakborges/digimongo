@@ -18,7 +18,7 @@ export function useGamePlayerSession({
     profile: profileState.profile
   })
   const collectionState = usePlayerCollection({
-    notifyDecomposeRewards: notifications.notifyDecomposeRewards
+    notifyGameEvent: notifications.notifyGameEvent
   })
   const collectionActions = useGameCollection({
     collection: collectionState.collection,
