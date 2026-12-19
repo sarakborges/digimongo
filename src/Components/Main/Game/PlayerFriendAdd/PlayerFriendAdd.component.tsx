@@ -1,10 +1,10 @@
 import { type FormEvent, useState } from 'react'
+import { FaUserPlus } from 'react-icons/fa6'
 
 import type { GameNotification } from '../../../../Types'
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { FaUserPlus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
