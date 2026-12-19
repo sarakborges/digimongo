@@ -1,8 +1,8 @@
 .digital-encyclopedia-screen-grid {
   flex: 1;
   min-height: 0;
-  margin-inline: -22px;
-  padding: 1px 22px 60px;
+  margin-inline: calc(-1 * var(--space-6));
+  padding: 1px var(--space-6) 60px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -13,7 +13,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 6px;
+  gap: var(--space-1);
   width: 100%;
   min-height: 112px;
   color: var(--palette-white);
@@ -35,12 +35,12 @@
 
 .digital-encyclopedia-screen-grid-entry strong {
   color: var(--palette-white);
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   font-weight: 800;
   text-align: center;
 }
 
 .digital-encyclopedia-screen-grid-entry > span:last-child {
   color: color-mix(in srgb, var(--palette-white) 60%, transparent);
-  font-size: 9px;
+  font-size: var(--font-size-xs);
 }
