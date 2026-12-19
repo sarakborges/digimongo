@@ -1,0 +1,28 @@
+name: Temporary formatting output
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  format-output:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Format affected files and print contents
+        run: |
+          npx prettier --write \
+            src/Components/Main/Game/GameMenuLayer/GameMenuLayer.type.ts \
+            src/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.component.tsx \
+            src/Helpers/Systems/Collection/usePlayerCollection.hook.ts
+          for file in \
+            src/Components/Main/Game/GameMenuLayer/GameMenuLayer.type.ts \
+            src/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.component.tsx \
+            src/Helpers/Systems/Collection/usePlayerCollection.hook.ts
+          do
+            echo "===== FILE: $file ====="
+            cat "$file"
+            echo "===== END: $file ====="
+          done
