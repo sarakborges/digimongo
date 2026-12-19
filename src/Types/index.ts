@@ -80,3 +80,4 @@ export type {
   DungeonFeatureCollection,
   DungeonMapFeatureProperties
 } from './WorldSnapshot.type'
+export type { DigimonDecomposeActionResult } from './DigimonDecomposeActionResult.type'
