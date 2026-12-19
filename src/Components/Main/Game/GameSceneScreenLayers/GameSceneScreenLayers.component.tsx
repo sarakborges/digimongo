@@ -24,7 +24,7 @@ export function GameSceneScreenLayers({
     screenTransitionKey,
     completeTransition,
     levelUpLevel,
-    activeGameScreen,
+    isMapActive,
     dismissLevelUp
   } = controller
 
@@ -37,7 +37,7 @@ export function GameSceneScreenLayers({
         loadingFinished={loadingFinished}
         isSavingCapture={isSavingCapture}
         screenTransitionKey={screenTransitionKey}
-        levelUpLevel={activeGameScreen === 'map' ? levelUpLevel : null}
+        levelUpLevel={isMapActive ? levelUpLevel : null}
         onCaptureFlashEnd={handleCaptureFlashEnd}
         onTransitionEnd={completeTransition}
         onCloseLevelUp={dismissLevelUp}

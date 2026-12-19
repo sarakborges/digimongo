@@ -55,7 +55,7 @@ export function CaptureSuccessRewards({
             <FaMicrochip aria-hidden="true" />
             <span>
               {getTexts('DIGIMON_SPECIES_CODE_LABEL', {
-                '{{NAME}}': species.name.toUpperCase()
+                '{{NAME}}': species.name
               })}
             </span>
           </span>
