@@ -6,16 +6,17 @@ import type {
   GameToast,
   PlayerProfile
 } from '../../../Types'
-import { getTexts } from '../../Language'
-import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperienceProgress.helper'
-import { getAccessPointRewardToastMessages } from './getAccessPointRewardToastMessages.helper'
-import { getDigimonDecomposeRewardToastMessages } from './getDigimonDecomposeRewardToastMessages.helper'
-import { PLAYER_CLOUD_REQUEST_FAILED_EVENT } from '../PlayerCloud/requestPlayerCloud.helper'
 
 import {
   FRIEND_REQUEST_RECEIVED_EVENT,
   FRIEND_REQUEST_STATUS_EVENT
 } from '../../../Constants/Friends.constants'
+
+import { getTexts } from '../../Language'
+import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperienceProgress.helper'
+import { getAccessPointRewardToastMessages } from './getAccessPointRewardToastMessages.helper'
+import { getDigimonDecomposeRewardToastMessages } from './getDigimonDecomposeRewardToastMessages.helper'
+import { PLAYER_CLOUD_REQUEST_FAILED_EVENT } from '../PlayerCloud/requestPlayerCloud.helper'
 
 type UseGameNotificationsProps = {
   profile: PlayerProfile | null
