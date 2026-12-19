@@ -18,6 +18,27 @@ type InventorySortMethod = 'name' | 'quantity'
 type SortDirection = 'ascending' | 'descending'
 export type InventoryScreenTab = 'items' | 'resources'
 
+const inventoryCategoryTextKeys: Partial<
+  Record<string, Parameters<typeof getTexts>[0]>
+> = {
+  gifts: 'GAME_INVENTORY_CATEGORY_GIFTS'
+}
+
+const inventoryItemTextKeys: Partial<
+  Record<
+    string,
+    {
+      name: Parameters<typeof getTexts>[0]
+      description: Parameters<typeof getTexts>[0]
+    }
+  >
+> = {
+  gift: {
+    name: 'GAME_INVENTORY_ITEM_GIFT_NAME',
+    description: 'GAME_INVENTORY_ITEM_GIFT_DESCRIPTION'
+  }
+}
+
 export function useInventoryScreen(
   inventory: { itemId: string; quantity: number }[],
   digitalEnergy: number,
@@ -51,19 +72,38 @@ export function useInventoryScreen(
     )
       .sort((first, second) => (first.sortOrder ?? 0) - (second.sortOrder ?? 0))
       .map((category) => {
+        const categoryTextKey = inventoryCategoryTextKeys[category.id]
+        if (!categoryTextKey) {
+          throw new Error(
+            'Missing inventory category localization: ' + category.id
+          )
+        }
+
         const categoryItems = ITEM_CATALOG.filter(
           (item) =>
             item.enabled !== false &&
             item.categoryId === category.id &&
             (quantities.get(item.id) ?? 0) > 0
         )
-          .map((item) => ({
-            ...item,
-            quantity: quantities.get(item.id) ?? 0
-          }))
+          .map((item) => {
+            const itemTextKeys = inventoryItemTextKeys[item.id]
+            if (!itemTextKeys) {
+              throw new Error('Missing inventory item localization: ' + item.id)
+            }
+
+            return {
+              ...item,
+              name: getTexts(itemTextKeys.name),
+              description: getTexts(itemTextKeys.description),
+              quantity: quantities.get(item.id) ?? 0
+            }
+          })
           .sort(sortItems)
 
-        return { category, items: categoryItems }
+        return {
+          category: { ...category, name: getTexts(categoryTextKey) },
+          items: categoryItems
+        }
       })
       .filter((category) => category.items.length > 0)
 

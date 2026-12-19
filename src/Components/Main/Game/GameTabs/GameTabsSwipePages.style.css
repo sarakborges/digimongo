@@ -5,17 +5,18 @@
   width: 100%;
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: var(--space-6);
 }
 
 .game-tabs-swipe-page {
   position: absolute;
-  top: var(--space-3);
-  bottom: var(--space-3);
-  left: var(--space-3);
+  top: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   flex-direction: column;
-  width: calc(100% - var(--space-3) - var(--space-3));
+  width: 100%;
   min-width: 0;
   min-height: 0;
   overflow: visible;
@@ -24,19 +25,28 @@
 }
 
 .game-tabs-swipe-page-previous {
-  left: calc(-100% + var(--space-3));
+  left: -100%;
   z-index: 1;
+  visibility: hidden;
 }
 
 .game-tabs-swipe-page-current {
-  left: var(--space-3);
+  left: 0;
   z-index: 2;
   pointer-events: auto;
 }
 
 .game-tabs-swipe-page-next {
-  left: calc(100% + var(--space-3));
+  left: 100%;
   z-index: 1;
+  visibility: hidden;
+}
+
+.game-tabs-swipe-page-previous.game-tabs-swipe-page-dragging,
+.game-tabs-swipe-page-previous.game-tabs-swipe-page-settling,
+.game-tabs-swipe-page-next.game-tabs-swipe-page-dragging,
+.game-tabs-swipe-page-next.game-tabs-swipe-page-settling {
+  visibility: visible;
 }
 
 .game-tabs-swipe-page-dragging {

@@ -49,12 +49,14 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
       <span className="game-list-item-leading inventory-item-icon">{icon}</span>
       <span className="game-list-item-copy">
         <strong className="game-list-item-title">{item.name}</strong>
-        <span className="inventory-item-quantity" aria-label={quantityLabel}>
-          x{item.quantity}
-        </span>
         {item.description && (
           <span className="game-list-item-description">{item.description}</span>
         )}
+      </span>
+      <span className="game-list-item-trailing">
+        <span className="inventory-item-quantity" aria-label={quantityLabel}>
+          x{item.quantity}
+        </span>
       </span>
     </GameListItem>
   )
