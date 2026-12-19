@@ -2,9 +2,9 @@
   display: grid;
   justify-items: end;
   align-content: start;
-  gap: 6px;
+  gap: var(--space-1);
   width: 100%;
   min-height: 92px;
-  margin-top: 4px;
+  margin-top: var(--space-1);
   pointer-events: none;
 }
