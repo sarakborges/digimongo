@@ -62,8 +62,15 @@
 
 .inventory-item-table p {
   color: color-mix(in srgb, var(--palette-white) 68%, transparent);
+  width: 100%;
+  color: color-mix(in srgb, var(--palette-white) 68%, transparent);
   font-size: 9px;
   line-height: 1.35;
+  text-align: left;
+}
+
+.inventory-item .game-list-item-description {
+  text-align: left;
 }
 
 .inventory-item-table .inventory-item-quantity {
