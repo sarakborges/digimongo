@@ -54,10 +54,12 @@ O cooldown e as recompensas são calculados no backend e persistidos na mesma tr
 
 O backend valida a distância usando as coordenadas reportadas pelo navegador. Isso bloqueia coletas baseadas somente em um ID arbitrário, mas não constitui prova criptográfica de presença física: um cliente modificado pode falsificar a localização.
 
-## 5. Resposta e interface
+## 5. Resposta, notificações e interface
 
-A resposta da ação contém o estado atualizado do jogador, as recompensas e o timestamp `cooldownUntil`. O frontend atualiza o estado remoto a partir dessa resposta e apresenta a recompensa ao jogador.
+A resposta de `POST /api/players/access-points/interactions` contém `rewards` e `cooldownUntil`, além do estado atualizado do jogador. A resposta confirmada pela request é a única fonte dos valores exibidos nas notificações de recompensa.
 
-As recompensas são apresentadas por notificações temporárias (toasts) no jogo. A tela do Access Point não mantém uma lista de recompensas após a coleta. Recompensas de itens, como Gifts, também são apresentadas em toast com nome e quantidade.
+O `useGameNotifications` é o controller global de notificações e é o único responsável por formatar e enfileirar os toasts. Depois do sucesso da request, o fluxo de interação entrega o resultado retornado ao controller global; ele gera os avisos de EXP base, bônus diário, Digital Energy e itens usando exclusivamente os campos recebidos em `result.rewards`. Não inferir recompensas comparando snapshots do perfil, calcular quantidades no frontend ou manter lógica de toast dentro da tela de Access Point.
+
+A tela de Access Point controla somente o estado da ação, o erro de salvamento e a apresentação do cooldown retornado. Ela não mantém uma lista de recompensas após a coleta.
 
 A interface não deve incrementar recursos nem calcular cooldown localmente como fonte de verdade. A conexão WebSocket é somente o canal de presença e sincronização de mundo; coleta, captura e demais ações transacionais continuam usando endpoints autenticados com as validações e chaves de idempotência existentes.
