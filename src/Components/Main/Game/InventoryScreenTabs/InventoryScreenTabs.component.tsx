@@ -2,12 +2,11 @@ import type { CSSProperties, TransitionEventHandler } from 'react'
 
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
-import type { useInventoryScreen } from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
-import { InventoryCategory } from '../InventoryCategory'
 import { InventoryScreenControls } from '../InventoryScreenControls'
 import { InventoryScreenTabPage } from '../InventoryScreenTabPage'
 
 import { getTexts } from '../../../../Helpers/Language'
+import type { useInventoryScreen } from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
 
 import './InventoryScreenTabs.style.css'
 

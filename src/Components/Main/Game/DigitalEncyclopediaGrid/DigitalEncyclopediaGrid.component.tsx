@@ -16,7 +16,10 @@ export function DigitalEncyclopediaGrid({
   onSelectSpecies
 }: DigitalEncyclopediaGridProps) {
   return (
-    <GameScreenScrollArea className="digital-encyclopedia-screen-grid" gutter="wide">
+    <GameScreenScrollArea
+      className="digital-encyclopedia-screen-grid"
+      gutter="wide"
+    >
       <GameDataTable
         items={speciesList}
         getKey={(species) => species.id}
@@ -47,6 +50,6 @@ export function DigitalEncyclopediaGrid({
           </Button>
         )}
       />
-    </div>
+    </GameScreenScrollArea>
   )
 }

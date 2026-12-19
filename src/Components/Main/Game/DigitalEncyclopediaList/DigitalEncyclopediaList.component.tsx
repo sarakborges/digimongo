@@ -45,7 +45,11 @@ export function DigitalEncyclopediaList({
             onSelectSpecies={onSelectSpecies}
           />
         ) : (
-          <GameScreenScrollArea className="digital-encyclopedia-screen-list" gutter="wide" role="list">
+          <GameScreenScrollArea
+            className="digital-encyclopedia-screen-list"
+            gutter="wide"
+            role="list"
+          >
             {speciesList.map((species) => (
               <DigitalEncyclopediaEntry
                 key={species.id}

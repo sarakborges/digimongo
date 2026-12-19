@@ -1,8 +1,8 @@
 import { type FormEvent, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { Input } from '../../../../DesignSystem/Input'
+import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { FaUserPlus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'

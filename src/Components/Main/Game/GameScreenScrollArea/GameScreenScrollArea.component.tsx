@@ -2,7 +2,10 @@ import type { HTMLAttributes, ReactNode } from 'react'
 
 import './GameScreenScrollArea.style.css'
 
-type GameScreenScrollAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'className'> & {
+type GameScreenScrollAreaProps = Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'className'
+> & {
   children: ReactNode
   className?: string
   gutter?: 'none' | 'compact' | 'medium' | 'wide'

@@ -9,8 +9,8 @@ import { DigimonCollectionGrid } from '../DigimonCollectionGrid'
 import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
 import { DigimonCollectionTabs } from '../DigimonCollectionTabs'
 import { DigitamaCollectionList } from '../DigitamaCollectionList'
-import { GameTabsSwipePages } from '../GameTabs'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
+import { GameTabsSwipePages } from '../GameTabs'
 
 import './DigimonCollectionScreenContent.style.css'
 
@@ -71,7 +71,10 @@ export function DigimonCollectionScreenContent({
                 onChange={onSearchChange}
               />
             )}
-            <GameScreenScrollArea className="digimon-collection-screen-results game-screen-tab-panel" gutter="wide">
+            <GameScreenScrollArea
+              className="digimon-collection-screen-results game-screen-tab-panel"
+              gutter="wide"
+            >
               {tab === 'digimons' ? (
                 <DigimonCollectionGrid
                   digimons={visibleDigimons}

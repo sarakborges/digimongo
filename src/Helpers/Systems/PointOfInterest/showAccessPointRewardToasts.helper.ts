@@ -1,6 +1,4 @@
-import type {
-  AccessPointInteractionResult
-} from '../../../Types'
+import type { AccessPointInteractionResult } from '../../../Types'
 import { getTextLocale, getTexts } from '../../Language'
 import { getInventoryItemTexts } from '../Inventory/getInventoryItemTexts.helper'
 

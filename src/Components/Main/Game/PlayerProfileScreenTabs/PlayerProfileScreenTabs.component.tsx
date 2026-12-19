@@ -8,7 +8,6 @@ import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileFriends } from '../PlayerProfileFriends'
 import { PlayerProfileMeTab } from '../PlayerProfileMeTab'
-import { PlayerProfileFriends } from '../PlayerProfileFriends'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'

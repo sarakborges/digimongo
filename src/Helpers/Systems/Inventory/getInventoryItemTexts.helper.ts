@@ -8,7 +8,8 @@ const inventoryItemTextKeys = {
 } as const
 
 export function getInventoryItemTexts(itemId: string) {
-  const keys = inventoryItemTextKeys[itemId as keyof typeof inventoryItemTextKeys]
+  const keys =
+    inventoryItemTextKeys[itemId as keyof typeof inventoryItemTextKeys]
   if (!keys) throw new Error('Missing inventory item localization: ' + itemId)
 
   return {
