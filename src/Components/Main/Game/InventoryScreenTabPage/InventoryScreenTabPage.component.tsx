@@ -7,10 +7,13 @@ import type { useInventoryScreen } from '../../../../Helpers/Systems/Inventory/u
 
 import './InventoryScreenTabPage.style.css'
 
+type InventoryScreenState = ReturnType<typeof useInventoryScreen>
+type InventoryCategoryGroup = InventoryScreenState['itemCategories'][number]
+
 type InventoryScreenTabPageProps = {
   tab: 'items' | 'resources'
-  itemCategories: ReturnType<typeof useInventoryScreen>['itemCategories']
-  resourceCategories: ReturnType<typeof useInventoryScreen>['resourceCategories']
+  itemCategories: InventoryCategoryGroup[]
+  resourceCategories: InventoryCategoryGroup[]
   displayFormat: 'table' | 'list'
 }
 
