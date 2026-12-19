@@ -1,30 +1,29 @@
-import { getTexts } from '../../Language'
+import type { GameNotification } from '../../../Types'
 import { usePlayerFriends } from './usePlayerFriends.hook'
 
 type UsePlayerFriendActionsProps = {
-  onToast: (message: string) => void
+  notifyGameEvent: (notification: GameNotification) => void
 }
 
 export function usePlayerFriendActions({
-  onToast
+  notifyGameEvent
 }: UsePlayerFriendActionsProps) {
   const friends = usePlayerFriends()
 
-  function showActionError(error: unknown) {
-    const message =
-      error instanceof Error && error.message.trim()
-        ? error.message
-        : getTexts('GAME_REQUEST_FAILED_TOAST')
-    onToast(message)
+  function showActionError(error?: unknown) {
+    notifyGameEvent({
+      type: 'request-failed',
+      message: error instanceof Error ? error.message : undefined
+    })
   }
 
   async function addFriend(friendCode: string): Promise<boolean> {
     try {
       if (await friends.sendFriendRequest(friendCode)) {
-        onToast(getTexts('GAME_FRIENDS_REQUEST_SENT_TOAST'))
+        notifyGameEvent({ type: 'friend-request-sent' })
         return true
       }
-      onToast(getTexts('GAME_REQUEST_FAILED_TOAST'))
+      showActionError()
     } catch (error) {
       showActionError(error)
     }
@@ -35,10 +34,10 @@ export function usePlayerFriendActions({
   async function acceptRequest(requestId: string) {
     try {
       if (await friends.acceptFriendRequest(requestId)) {
-        onToast(getTexts('GAME_FRIENDS_REQUEST_ACCEPTED_TOAST'))
+        notifyGameEvent({ type: 'friend-request-accepted' })
         return
       }
-      onToast(getTexts('GAME_REQUEST_FAILED_TOAST'))
+      showActionError()
     } catch (error) {
       showActionError(error)
     }
@@ -47,10 +46,10 @@ export function usePlayerFriendActions({
   async function rejectRequest(requestId: string) {
     try {
       if (await friends.rejectFriendRequest(requestId)) {
-        onToast(getTexts('GAME_FRIENDS_REQUEST_REJECTED_TOAST'))
+        notifyGameEvent({ type: 'friend-request-rejected' })
         return
       }
-      onToast(getTexts('GAME_REQUEST_FAILED_TOAST'))
+      showActionError()
     } catch (error) {
       showActionError(error)
     }
@@ -59,10 +58,10 @@ export function usePlayerFriendActions({
   async function cancelRequest(requestId: string) {
     try {
       if (await friends.cancelFriendRequest(requestId)) {
-        onToast(getTexts('GAME_FRIENDS_REQUEST_REMOVED_TOAST'))
+        notifyGameEvent({ type: 'friend-request-cancelled' })
         return
       }
-      onToast(getTexts('GAME_REQUEST_FAILED_TOAST'))
+      showActionError()
     } catch (error) {
       showActionError(error)
     }
@@ -71,10 +70,10 @@ export function usePlayerFriendActions({
   async function removeFriend(friendshipId: string) {
     try {
       if (await friends.removeFriend(friendshipId)) {
-        onToast(getTexts('GAME_FRIENDS_FRIEND_REMOVED_TOAST'))
+        notifyGameEvent({ type: 'friend-removed' })
         return
       }
-      onToast(getTexts('GAME_REQUEST_FAILED_TOAST'))
+      showActionError()
     } catch (error) {
       showActionError(error)
     }
