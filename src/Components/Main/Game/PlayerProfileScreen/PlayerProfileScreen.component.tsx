@@ -1,6 +1,7 @@
 import type { FC } from 'react'
 
 import type {
+  GameNotification,
   PlayerDailyStreaks,
   PlayerProfileStatistics
 } from '../../../../Types'
@@ -20,7 +21,7 @@ type PlayerProfileScreenProps = {
   statistics: PlayerProfileStatistics
   dailyStreaks: PlayerDailyStreaks
   onRenamePlayerName: (name: string) => boolean | Promise<boolean>
-  onToast: (message: string) => void
+  notifyGameEvent: (notification: GameNotification) => void
   onClose: () => void
 }
 
@@ -38,7 +39,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => (
       statistics={props.statistics}
       dailyStreaks={props.dailyStreaks}
       onRenamePlayerName={props.onRenamePlayerName}
-      onToast={props.onToast}
+      notifyGameEvent={props.notifyGameEvent}
     />
     <GameScreenBackButton
       ariaLabel={getTexts('GAME_CLOSE_MENU')}
