@@ -1,5 +1,4 @@
 const DIGIMON_MAP_SPRITE_SIZE = 153
-const DIGIMON_MAP_SPRITE_PADDING = 8
 const SPRITE_ALPHA_THRESHOLD = 8
 
 export function loadMapImage(
@@ -71,12 +70,9 @@ export function loadMapImage(
         return
       }
 
-      const availableSize = trimTransparent
-        ? DIGIMON_MAP_SPRITE_SIZE - DIGIMON_MAP_SPRITE_PADDING * 2
-        : DIGIMON_MAP_SPRITE_SIZE
       const scale = Math.min(
-        availableSize / cropWidth,
-        availableSize / cropHeight
+        DIGIMON_MAP_SPRITE_SIZE / cropWidth,
+        DIGIMON_MAP_SPRITE_SIZE / cropHeight
       )
       const width = cropWidth * scale
       const height = cropHeight * scale

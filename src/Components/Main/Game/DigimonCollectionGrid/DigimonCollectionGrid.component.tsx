@@ -61,7 +61,6 @@ export function DigimonCollectionGrid({
     <GameDataTable
       items={digimons}
       getKey={(digimon) => digimon.id}
-      columns={3}
       gap={24}
       renderItem={(digimon) => {
         const species = speciesById[digimon.speciesId]

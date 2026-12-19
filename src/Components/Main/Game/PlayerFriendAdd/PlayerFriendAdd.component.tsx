@@ -71,7 +71,9 @@ export function PlayerFriendAdd({
         </Button>
       </form>
       <section className="player-friend-add-own-code game-card">
-        <span>{getTexts('GAME_FRIENDS_YOUR_FRIEND_CODE')}</span>
+        <span className="game-ui-heading">
+          {getTexts('GAME_FRIENDS_YOUR_FRIEND_CODE')}
+        </span>
         <strong>{formatFriendCode(friendCode)}</strong>
         <Button
           type="button"
