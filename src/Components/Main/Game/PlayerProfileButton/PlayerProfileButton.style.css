@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 5px;
+  gap: var(--space-1);
   width: 88px;
   color: var(--palette-white);
   text-shadow: 0 1px 4px
@@ -29,12 +29,12 @@
   place-items: center;
   min-width: 24px;
   height: 16px;
-  padding: 0 4px;
+  padding: 0 var(--space-1);
   border: 0;
   border-radius: 999px;
   color: var(--palette-white);
   background: var(--palette-navy);
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   font-weight: 900;
   line-height: 1;
   white-space: nowrap;
@@ -45,7 +45,7 @@
   height: 5px;
   overflow: hidden;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--palette-navy) 75%, transparent);
   box-shadow:
     0 5px 14px color-mix(in srgb, var(--palette-navy) 28%, transparent),
@@ -67,7 +67,7 @@
   max-width: 100%;
   text-align: left;
   overflow: hidden;
-  font-size: 13px;
+  font-size: var(--font-size-md);
   font-weight: 850;
   text-overflow: ellipsis;
   white-space: nowrap;
