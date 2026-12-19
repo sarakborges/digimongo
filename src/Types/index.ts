@@ -81,3 +81,4 @@ export type {
   DungeonMapFeatureProperties
 } from './WorldSnapshot.type'
 export type { DigimonDecomposeActionResult } from './DigimonDecomposeActionResult.type'
+export type { GameNotification } from './GameNotification.type'
