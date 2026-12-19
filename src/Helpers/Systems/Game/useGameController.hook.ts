@@ -22,7 +22,8 @@ export function useGameController() {
     initialWorldSnapshot: cloudSession.initialWorldSnapshot,
     onTransition: navigation.triggerTransition,
     onReturnToMap: navigation.handleReturnToMap,
-    onViewCapturedDigimon: player.handleOpenFromMap
+    onViewCapturedDigimon: player.handleOpenFromMap,
+    notifyAccessPointRewards: player.notifyAccessPointRewards
   })
 
   const handleLoadingFinished = useCallback(() => {
