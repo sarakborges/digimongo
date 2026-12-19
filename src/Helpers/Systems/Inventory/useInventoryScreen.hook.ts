@@ -88,9 +88,7 @@ export function useInventoryScreen(
           .map((item) => {
             const itemTextKeys = inventoryItemTextKeys[item.id]
             if (!itemTextKeys) {
-              throw new Error(
-                'Missing inventory item localization: ' + item.id
-              )
+              throw new Error('Missing inventory item localization: ' + item.id)
             }
 
             return {
