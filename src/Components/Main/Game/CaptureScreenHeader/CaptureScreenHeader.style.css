@@ -9,7 +9,7 @@
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) 40px;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 40px;
 }
 
@@ -19,7 +19,7 @@
   align-items: baseline;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
   text-align: center;
 }
@@ -27,7 +27,7 @@
 .capture-screen-name {
   margin: 0;
   color: var(--palette-white);
-  font-size: 25px;
+  font-size: var(--font-size-2xl);
   font-weight: 750;
   line-height: 1.1;
   text-shadow: 0 0 18px color-mix(in srgb, var(--palette-blue) 24%, transparent);
