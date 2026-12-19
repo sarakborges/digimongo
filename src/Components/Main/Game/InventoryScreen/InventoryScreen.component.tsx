@@ -2,7 +2,6 @@ import { GameListControls } from '../../../../DesignSystem/GameListControls'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { InventoryCategory } from '../InventoryCategory'
-import { InventoryResources } from '../InventoryResources'
 import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -19,7 +18,11 @@ type InventoryScreenProps = {
 export function InventoryScreen({ onBack }: InventoryScreenProps) {
   const inventory = usePlayerInventory()
   const { profile } = usePlayerProfile()
-  const screen = useInventoryScreen(inventory.items)
+  const screen = useInventoryScreen(
+    inventory.items,
+    profile?.digitalEnergy ?? 0,
+    profile?.codeFragments ?? 0
+  )
   const sortOptions = [
     {
       value: 'name',
@@ -66,11 +69,6 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
 
       {inventory.status === 'ready' && (
         <div className="inventory-screen-content">
-          <InventoryResources
-            digitalEnergy={profile?.digitalEnergy ?? 0}
-            codeFragments={profile?.codeFragments ?? 0}
-            displayFormat={screen.displayFormat}
-          />
           {screen.categories.length > 0 ? (
             screen.categories.map(({ category, items }) => (
               <InventoryCategory
