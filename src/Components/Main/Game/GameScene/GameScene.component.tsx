@@ -68,7 +68,7 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
             onProfileCreated={async (name) => {
               if (profile) {
                 if (!(await renamePlayerName(name))) {
-                  throw new Error('Could not save the player name.')
+                  throw new Error(getTexts('GAME_PLAYER_PROFILE_NAME_SAVE_ERROR'))
                 }
                 return
               }

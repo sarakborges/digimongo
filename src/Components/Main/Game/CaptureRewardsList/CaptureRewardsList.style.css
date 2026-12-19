@@ -60,6 +60,18 @@
   text-transform: uppercase;
 }
 
+.capture-rewards-list-total-copy {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.capture-rewards-list-total-copy small {
+  color: color-mix(in srgb, var(--palette-white) 62%, transparent);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
 .capture-rewards-list-total strong {
   color: var(--palette-cyan);
   font-size: var(--font-size-xl);
@@ -67,48 +79,3 @@
   font-variant-numeric: tabular-nums;
 }
 
-.capture-rewards-list-resources {
-  display: flex;
-  align-items: stretch;
-  gap: var(--space-2);
-}
-
-.capture-rewards-list-resource {
-  display: grid;
-  flex: 1 1 0;
-  justify-items: center;
-  gap: var(--space-1);
-  min-width: 0;
-  text-align: center;
-}
-
-.capture-rewards-list-resource span {
-  overflow: hidden;
-  max-width: 100%;
-  color: color-mix(in srgb, var(--palette-white) 82%, transparent);
-  font-size: var(--font-size-xs);
-  font-weight: 750;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.capture-rewards-list-resource strong {
-  color: var(--palette-cyan);
-  font-size: var(--font-size-sm);
-  font-weight: 850;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.capture-rewards-list-pattern {
-  padding-top: var(--space-2);
-  border-top: 1px solid
-    color-mix(in srgb, var(--palette-white) 24%, transparent);
-  color: var(--palette-cyan);
-  font-size: var(--font-size-sm);
-  font-weight: 850;
-  line-height: 1.4;
-  text-align: left;
-  text-transform: uppercase;
-}
