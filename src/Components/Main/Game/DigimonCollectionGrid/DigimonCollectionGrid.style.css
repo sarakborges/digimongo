@@ -10,23 +10,13 @@
   align-items: center;
   gap: 5px;
   min-width: 0;
-  padding: 4px 2px;
-  border: 0;
-  border-radius: 8px;
   color: var(--palette-white);
-  background-color: transparent;
-  box-shadow: none;
   cursor: pointer;
-  transition:
-    color 180ms ease,
-    background-color 180ms ease,
-    box-shadow 180ms ease;
+  transition: color 180ms ease;
 }
 
 .digimon-collection-entry:hover {
   color: var(--palette-white);
-  background-color: transparent;
-  box-shadow: none;
 }
 
 .digimon-collection-entry:active {

@@ -73,7 +73,7 @@ export async function loadDigimonTokenImages({
   canInteract,
   onEncounterSelect
 }: LoadDigimonTokenImagesOptions) {
-  const fallbackImage = await loadMapImage(DIGIMON_FALLBACK_ARTWORK)
+  const fallbackImage = await loadMapImage(DIGIMON_FALLBACK_ARTWORK, true)
 
   if (isDisposed() || !fallbackImage) {
     return false
@@ -86,7 +86,7 @@ export async function loadDigimonTokenImages({
   const speciesImages = await Promise.all(
     Object.values(DIGIMON_SPECIES).map(async (species) => ({
       speciesId: species.id,
-      image: species.image ? await loadMapImage(species.image) : null
+      image: species.image ? await loadMapImage(species.image, true) : null
     }))
   )
 

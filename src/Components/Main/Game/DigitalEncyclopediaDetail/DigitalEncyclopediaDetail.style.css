@@ -7,7 +7,7 @@
 
 .digital-encyclopedia-screen-section {
   margin-bottom: 32px;
-  padding: 0 16px;
+  padding: 0;
 }
 
 .digital-encyclopedia-screen-section h2,
@@ -21,7 +21,7 @@
 
 .digital-encyclopedia-screen-reference {
   display: block;
-  margin: 0 16px;
+  margin: 0;
   padding: 14px 0 4px;
   border-top: 1px solid
     color-mix(in srgb, var(--palette-white) 12%, transparent);

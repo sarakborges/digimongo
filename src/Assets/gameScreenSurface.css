@@ -1,4 +1,24 @@
 /* Shared surface and screen motion used across authenticated and entry screens. */
+.game-card {
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
+  box-shadow: 0 5px 14px
+    color-mix(in srgb, var(--palette-navy) 28%, transparent);
+}
+
+.button.game-card,
+.button.game-card:hover {
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+  border-radius: 12px;
+  color: inherit;
+  background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
+  box-shadow: 0 5px 14px
+    color-mix(in srgb, var(--palette-navy) 28%, transparent);
+}
+
 .game-screen-surface {
   isolation: isolate;
   background:

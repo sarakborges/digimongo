@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { AnimationEvent } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import type {
   CapturedDigimon,
@@ -52,38 +51,6 @@ export function useDigimonCollectionScreen({
       sortPreferences?.direction ??
         (sortPreferences?.method === 'name' ? 'ascending' : 'descending')
     )
-  const [sortMenuOpen, setSortMenuOpen] = useState(false)
-  const [sortMenuClosing, setSortMenuClosing] = useState(false)
-  const sortMenuRef = useRef<HTMLDivElement | null>(null)
-
-  useEffect(() => {
-    if (!sortMenuOpen) {
-      return
-    }
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!(event.target instanceof Node)) {
-        return
-      }
-
-      if (!sortMenuRef.current?.contains(event.target)) {
-        setSortMenuClosing(true)
-      }
-    }
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setSortMenuClosing(true)
-      }
-    }
-
-    document.addEventListener('pointerdown', handlePointerDown)
-    document.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
-      document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [sortMenuOpen])
 
   const visibleDigimons = useMemo(() => {
     const normalizedSearch = searchTerm
@@ -92,9 +59,7 @@ export function useDigimonCollectionScreen({
 
     return collection
       .filter((digimon) => {
-        if (!normalizedSearch) {
-          return true
-        }
+        if (!normalizedSearch) return true
 
         const species = speciesById[digimon.speciesId]
         const displayName = getDigimonDisplayName(digimon, species)
@@ -175,40 +140,22 @@ export function useDigimonCollectionScreen({
     },
     [onSortPreferencesChange, sortDirection, sortMethod]
   )
-  const handleSortMenuAnimationEnd = useCallback(
-    (event: AnimationEvent<HTMLDivElement>) => {
-      if (event.target !== event.currentTarget || !sortMenuClosing) {
-        return
-      }
-
-      setSortMenuOpen(false)
-      setSortMenuClosing(false)
-    },
-    [sortMenuClosing]
-  )
 
   return {
     searchTerm,
     setSearchTerm,
     displayFormat,
-    toggleDisplayFormat: () =>
-      setDisplayFormat((current) => (current === 'table' ? 'list' : 'table')),
+    setDisplayFormat,
     activeTab,
     setActiveTab,
     sortMethod,
     sortDirection,
-    sortMenuOpen,
-    sortMenuClosing,
-    sortMenuRef,
     visibleDigimons,
     sortLabel: getSortLabel(sortMethod),
     sortDirectionLabel:
       sortDirection === 'ascending'
         ? getTexts('GAME_COLLECTION_SORT_ASCENDING')
         : getTexts('GAME_COLLECTION_SORT_DESCENDING'),
-    handleSortMethodChange,
-    handleSortMenuAnimationEnd,
-    setSortMenuOpen,
-    setSortMenuClosing
+    handleSortMethodChange
   }
 }

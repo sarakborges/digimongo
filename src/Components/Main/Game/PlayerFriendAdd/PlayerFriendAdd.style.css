@@ -3,11 +3,11 @@
   flex: 1;
   flex-direction: column;
   gap: 16px;
-  width: 100%;
   min-width: 0;
   min-height: 0;
+  margin-inline: -28px;
+  padding: 0 28px 12px;
   overflow-y: auto;
-  padding-bottom: 12px;
 }
 
 .player-friend-add-form {
@@ -29,12 +29,7 @@
   gap: 9px;
   width: 100%;
   margin-block: auto;
-  padding: 16px;
-  border: 0;
-  border-radius: 14px;
   color: var(--palette-white);
-  background: color-mix(in srgb, var(--palette-navy) 96%, transparent);
-  box-shadow: 0 0 28px color-mix(in srgb, var(--palette-cyan) 12%, transparent);
   text-align: center;
 }
 

@@ -63,7 +63,6 @@ export function DigimonCollectionGrid({
       getKey={(digimon) => digimon.id}
       columns={3}
       gap={24}
-      className="digimon-collection-screen-grid"
       renderItem={(digimon) => {
         const species = speciesById[digimon.speciesId]
         const cp = getDigimonCp(species, digimon)
@@ -72,7 +71,7 @@ export function DigimonCollectionGrid({
         return (
           <Button
             type="button"
-            className="digimon-collection-entry"
+            className="digimon-collection-entry game-card"
             aria-label={
               cp === null
                 ? getTexts('GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL', {

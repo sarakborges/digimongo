@@ -1,10 +1,10 @@
 import type { FC } from 'react'
+
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigimonCollectionScreen } from '../../../../Helpers/Systems/Collection'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
-import { DigimonCollectionDisplayTrigger } from '../DigimonCollectionDisplayTrigger'
+import { DigimonCollectionScreenControls } from '../DigimonCollectionScreenControls'
 import { DigimonCollectionScreenContent } from '../DigimonCollectionScreenContent'
-import { DigimonCollectionSortLayer } from '../DigimonCollectionSortLayer'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import type { DigimonCollectionScreenProps } from './DigimonCollectionScreen.type'
 
@@ -74,28 +74,13 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       />
 
       {screen.activeTab === 'digimons' && (
-        <>
-          <DigimonCollectionDisplayTrigger
-            format={screen.displayFormat}
-            onToggle={screen.toggleDisplayFormat}
-          />
-          <DigimonCollectionSortLayer
-          open={screen.sortMenuOpen}
-          closing={screen.sortMenuClosing}
-          menuRef={screen.sortMenuRef}
-          method={screen.sortMethod}
-          direction={screen.sortDirection}
-          methodLabel={screen.sortLabel}
-          directionLabel={screen.sortDirectionLabel}
-          onMethodChange={screen.handleSortMethodChange}
-          onAnimationEnd={screen.handleSortMenuAnimationEnd}
-          onOpen={() => {
-            screen.setSortMenuClosing(false)
-            screen.setSortMenuOpen(true)
-          }}
-          onClose={() => screen.setSortMenuClosing(true)}
-          />
-        </>
+        <DigimonCollectionScreenControls
+          format={screen.displayFormat}
+          sortMethod={screen.sortMethod}
+          sortDirection={screen.sortDirection}
+          onFormatChange={screen.setDisplayFormat}
+          onSortChange={screen.handleSortMethodChange}
+        />
       )}
     </section>
   )

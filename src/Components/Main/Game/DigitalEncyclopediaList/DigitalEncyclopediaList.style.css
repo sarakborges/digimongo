@@ -1,12 +1,12 @@
 .digital-encyclopedia-screen-search {
-  padding: 18px;
+  padding: 0;
 }
 
 .digital-encyclopedia-screen-list {
   flex: 1;
   min-height: 0;
-  margin: 0;
-  padding: 0 18px 24px;
+  margin-right: -22px;
+  padding: 1px 22px 60px 1px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: color-mix(in srgb, var(--palette-blue) 42%, transparent)
