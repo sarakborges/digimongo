@@ -1,8 +1,7 @@
-import { GameListControls } from '../../../../DesignSystem/GameListControls'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { InventoryCategory } from '../InventoryCategory'
-import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
+import { InventoryScreenControls } from '../InventoryScreenControls'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerInventory } from '../../../../Helpers/Systems/Inventory'
@@ -22,26 +21,6 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
     inventory.items,
     profile?.digitalEnergy ?? 0,
     profile?.codeFragments ?? 0
-  )
-  const sortOptions = [
-    {
-      value: 'name',
-      label: getTexts('GAME_INVENTORY_SORT_NAME'),
-      icon: <FaArrowDownAZ aria-hidden="true" />
-    },
-    {
-      value: 'quantity',
-      label: getTexts('GAME_INVENTORY_SORT_QUANTITY'),
-      icon: <FaArrowDownWideShort aria-hidden="true" />
-    }
-  ]
-  const sortLabel =
-    sortOptions.find((option) => option.value === screen.sortMethod)?.label ??
-    getTexts('GAME_INVENTORY_SORT_NAME')
-  const sortDirectionLabel = getTexts(
-    screen.sortDirection === 'ascending'
-      ? 'GAME_COLLECTION_SORT_ASCENDING'
-      : 'GAME_COLLECTION_SORT_DESCENDING'
   )
 
   return (
@@ -88,23 +67,10 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
       )}
 
       {inventory.status === 'ready' && (
-        <GameListControls
+        <InventoryScreenControls
           format={screen.displayFormat}
-          sortValue={screen.sortMethod}
+          sortMethod={screen.sortMethod}
           sortDirection={screen.sortDirection}
-          sortOptions={sortOptions}
-          sortMenuLabel={getTexts('GAME_INVENTORY_SORT_MENU_LABEL')}
-          sortButtonLabel={getTexts('GAME_COLLECTION_SORT_BUTTON_LABEL', {
-            '{{METHOD}}': sortLabel,
-            '{{DIRECTION}}': sortDirectionLabel
-          })}
-          viewButtonLabel={getTexts('GAME_COLLECTION_VIEW_BUTTON_LABEL', {
-            '{{FORMAT}}': getTexts(
-              screen.displayFormat === 'table'
-                ? 'GAME_COLLECTION_VIEW_LIST'
-                : 'GAME_COLLECTION_VIEW_TABLE'
-            )
-          })}
           onFormatChange={screen.setDisplayFormat}
           onSortChange={screen.handleSortChange}
         />
