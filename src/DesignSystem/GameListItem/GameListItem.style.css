@@ -6,6 +6,10 @@
     color-mix(in srgb, var(--palette-white) 10%, transparent);
 }
 
+.game-list-item:last-child {
+  border-bottom: 0;
+}
+
 .game-list-item-control {
   display: flex;
   align-items: center;

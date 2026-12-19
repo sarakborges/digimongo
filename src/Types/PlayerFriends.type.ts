@@ -1,4 +1,5 @@
 export type PlayerFriend = {
+  id: string
   name: string
   friendCode: string
 }

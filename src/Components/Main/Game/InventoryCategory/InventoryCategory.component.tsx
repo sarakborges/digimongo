@@ -1,3 +1,4 @@
+import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
 import type { CatalogItem, ItemCategory } from '../../../../Types'
 import { InventoryItem } from '../InventoryItem'
 
@@ -19,23 +20,24 @@ export function InventoryCategory({
   return (
     <section className="inventory-category">
       <h2>{category.name}</h2>
-      <div
-        className={[
-          'inventory-category-items',
-          displayFormat === 'table' ? 'inventory-category-items-table' : ''
-        ]
-          .filter(Boolean)
-          .join(' ')}
-        role="list"
-      >
-        {items.map((item) => (
-          <InventoryItem
-            key={item.id}
-            item={item}
-            displayFormat={displayFormat}
-          />
-        ))}
-      </div>
+      {displayFormat === 'table' ? (
+        <GameDataTable
+          items={items}
+          getKey={(item) => item.id}
+          columns={2}
+          gap={10}
+          className="inventory-category-items-table"
+          renderItem={(item) => (
+            <InventoryItem item={item} displayFormat="table" />
+          )}
+        />
+      ) : (
+        <div className="inventory-category-items" role="list">
+          {items.map((item) => (
+            <InventoryItem key={item.id} item={item} displayFormat="list" />
+          ))}
+        </div>
+      )}
     </section>
   )
 }

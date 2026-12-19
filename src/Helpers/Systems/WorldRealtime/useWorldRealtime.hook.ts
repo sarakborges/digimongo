@@ -171,6 +171,21 @@ export function useWorldRealtime({
           return
         }
 
+        if (message.type === 'friends.removed') {
+          void refreshPlayerFriendsState().catch((error) => {
+            console.error(
+              'Could not refresh friends after a realtime update.',
+              error
+            )
+          })
+          window.dispatchEvent(
+            new CustomEvent(FRIEND_REQUEST_STATUS_EVENT, {
+              detail: { status: 'removed' }
+            })
+          )
+          return
+        }
+
         if (message.type?.startsWith('friends.request.')) {
           void refreshPlayerFriendsState().catch((error) => {
             console.error(

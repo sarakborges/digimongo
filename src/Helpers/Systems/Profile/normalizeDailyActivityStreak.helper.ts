@@ -1,11 +1,30 @@
 import type { DailyActivityStreak } from '../../../Types'
 
-function getLocalDateKey(date: Date): string {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
+const PLAYER_TIME_ZONE = 'America/Sao_Paulo'
 
-  return `${year}-${month}-${day}`
+function getDateKey(date: Date): string {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: PLAYER_TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(date)
+  const values = Object.fromEntries(
+    parts.map((part) => [part.type, part.value])
+  )
+
+  return `${values.year}-${values.month}-${values.day}`
+}
+
+function getPreviousDateKey(dateKey: string): string {
+  const [year, month, day] = dateKey.split('-').map(Number)
+  const previous = new Date(Date.UTC(year, month - 1, day) - 86400000)
+
+  return [
+    previous.getUTCFullYear(),
+    String(previous.getUTCMonth() + 1).padStart(2, '0'),
+    String(previous.getUTCDate()).padStart(2, '0')
+  ].join('-')
 }
 
 export function normalizeDailyActivityStreak(
@@ -22,11 +41,9 @@ export function normalizeDailyActivityStreak(
     Number.isSafeInteger(streak.days) && Number(streak.days) >= 0
       ? Number(streak.days)
       : 0
-  const today = getLocalDateKey(now)
-  const yesterday = new Date(now)
-  yesterday.setDate(yesterday.getDate() - 1)
+  const today = getDateKey(now)
 
-  if (lastDate === today || lastDate === getLocalDateKey(yesterday)) {
+  if (lastDate === today || lastDate === getPreviousDateKey(today)) {
     return { lastDate, days }
   }
 

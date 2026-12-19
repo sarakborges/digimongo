@@ -2,7 +2,7 @@
   "id": "sakuttomon",
   "name": "Sakuttomon",
   "japaneseName": "サクットモン",
-  "fields": [],
+  "fields": ["Metal Empire"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2

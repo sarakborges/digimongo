@@ -154,6 +154,12 @@ export const GAME_DETAILS_ACTION_SAVING = 'Saving Digimon changes...'
 export const GAME_DETAILS_ACTION_SAVE_ERROR =
   'Could not save this Digimon action. Try again.'
 export const GAME_DETAILS_ACTION_RETRY = 'Retry Digimon action'
+export const GAME_TRAINING_CONFIRMATION_TITLE = 'POWER UP THIS DIGIMON?'
+export const GAME_TRAINING_CONFIRMATION_DESCRIPTION =
+  'Confirm to spend the Digital Energy and Species Code shown above and increase this Digimon’s level.'
+export const GAME_TRAINING_CANCEL_LABEL = 'Cancel Power Up'
+export const GAME_TRAINING_CONFIRM_LABEL = 'Confirm Power Up'
+
 export const GAME_DETAILS_CANCEL_NICKNAME_LABEL = 'Cancel nickname editing'
 export const GAME_DETAILS_BACK_LABEL = 'Back to Digimon collection'
 export const GAME_DETAILS_ATTRIBUTE_LABEL = 'ATTRIBUTE'
@@ -380,6 +386,9 @@ export const GAME_FRIENDS_REQUEST_REJECTED_TOAST = 'Friend request declined'
 
 export const GAME_FRIENDS_REQUEST_REMOVED_TOAST = 'Friend request removed'
 
+export const GAME_FRIENDS_FRIEND_REMOVED_TOAST = 'Friend removed'
+export const GAME_FRIENDS_REMOVE_FRIEND_LABEL = 'Remove {{NAME}} from friends'
+
 export const GAME_FRIENDS_NEW_REQUEST_TOAST =
   '{{NAME}} sent you a friend request'
 
@@ -391,6 +400,9 @@ export const GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION =
 
 export const GAME_FRIENDS_REQUEST_CANCELLED_NOTIFICATION =
   'A friend request was removed'
+
+export const GAME_FRIENDS_REMOVED_NOTIFICATION =
+  'A player removed you from their friends list'
 
 export const GAME_REQUEST_FAILED_TOAST = 'Action failed. Try again.'
 

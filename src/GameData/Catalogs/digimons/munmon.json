@@ -2,7 +2,7 @@
   "id": "munmon",
   "name": "Munmon",
   "japaneseName": "ムンモン",
-  "fields": [],
+  "fields": ["Nightmare Soldiers"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2

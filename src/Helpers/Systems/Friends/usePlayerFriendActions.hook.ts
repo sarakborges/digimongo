@@ -53,5 +53,22 @@ export function usePlayerFriendActions({
     }
   }
 
-  return { friends, addFriend, acceptRequest, rejectRequest, cancelRequest }
+  async function removeFriend(friendshipId: string) {
+    try {
+      if (await friends.removeFriend(friendshipId)) {
+        onToast(getTexts('GAME_FRIENDS_FRIEND_REMOVED_TOAST'))
+      }
+    } catch {
+      // The shared request handler displays the failure toast.
+    }
+  }
+
+  return {
+    friends,
+    addFriend,
+    acceptRequest,
+    rejectRequest,
+    cancelRequest,
+    removeFriend
+  }
 }

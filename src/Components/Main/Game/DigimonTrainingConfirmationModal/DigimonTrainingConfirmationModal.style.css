@@ -1,0 +1,26 @@
+.digimon-training-confirmation-modal {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+.digimon-training-confirmation-modal h2 {
+  margin: 0;
+  color: var(--palette-cyan);
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.digimon-training-confirmation-modal p {
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 78%, transparent);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.digimon-training-confirmation-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}

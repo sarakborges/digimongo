@@ -2,7 +2,7 @@
   "id": "yarmon",
   "name": "Yarmon",
   "japaneseName": "ヤーモン",
-  "fields": [],
+  "fields": ["Nightmare Soldiers"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2

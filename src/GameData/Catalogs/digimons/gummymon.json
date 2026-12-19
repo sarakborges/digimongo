@@ -2,7 +2,7 @@
   "id": "gummymon",
   "name": "Gummymon",
   "japaneseName": "グミモン",
-  "fields": [],
+  "fields": ["Nature Spirits"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2

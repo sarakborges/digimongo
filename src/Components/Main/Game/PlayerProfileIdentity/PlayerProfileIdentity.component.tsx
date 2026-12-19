@@ -65,7 +65,8 @@ export const PlayerProfileIdentity: FC<PlayerProfileIdentityProps> = ({
         </h1>
         <Button
           type="button"
-          className="game-control-button player-profile-identity-edit"
+          size="control"
+          className="player-profile-identity-edit"
           aria-label={getTexts('GAME_PLAYER_PROFILE_RENAME_NAME_LABEL')}
           title={getTexts('GAME_PLAYER_PROFILE_RENAME_NAME_LABEL')}
           onClick={openRenameModal}

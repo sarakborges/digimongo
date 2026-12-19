@@ -1,8 +1,7 @@
 .player-profile-friends {
   display: flex;
-  flex: 1;
+  flex: 1 1 0;
   flex-direction: column;
-  gap: 8px;
   width: 100%;
   min-width: 0;
   min-height: 0;
@@ -14,7 +13,8 @@
 .player-profile-friends > .game-tabs {
   display: flex;
   flex: 0 0 auto;
-  justify-content: flex-start;
+  align-self: center;
+  justify-content: center;
   gap: 12px;
   width: auto;
   min-width: 0;
@@ -40,14 +40,14 @@
 }
 
 .player-profile-friends > .game-tabs-swipe-pages {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   width: 100%;
   min-width: 0;
   min-height: 0;
 }
 
 .player-profile-friends .game-tabs-swipe-page > * {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   width: 100%;
   min-width: 0;
   min-height: 0;

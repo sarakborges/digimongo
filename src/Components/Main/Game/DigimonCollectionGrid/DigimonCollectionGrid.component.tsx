@@ -1,4 +1,5 @@
 import { Button } from '../../../../DesignSystem/Button'
+import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 import { DigimonArtwork } from '../DigimonArtwork'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
@@ -57,15 +58,19 @@ export function DigimonCollectionGrid({
   }
 
   return (
-    <div className="digimon-collection-screen-grid">
-      {digimons.map((digimon) => {
+    <GameDataTable
+      items={digimons}
+      getKey={(digimon) => digimon.id}
+      columns={3}
+      gap={24}
+      className="digimon-collection-screen-grid"
+      renderItem={(digimon) => {
         const species = speciesById[digimon.speciesId]
         const cp = getDigimonCp(species, digimon)
         const displayName = getDigimonDisplayName(digimon, species)
 
         return (
           <Button
-            key={digimon.id}
             type="button"
             className="digimon-collection-entry"
             aria-label={
@@ -94,7 +99,7 @@ export function DigimonCollectionGrid({
             <span className="digimon-collection-entry-name">{displayName}</span>
           </Button>
         )
-      })}
-    </div>
+      }}
+    />
   )
 }

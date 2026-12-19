@@ -2,7 +2,7 @@
   "id": "tsumemon",
   "name": "Tsumemon",
   "japaneseName": "ツメモン",
-  "fields": [],
+  "fields": ["Nightmare Soldiers"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2

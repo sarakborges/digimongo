@@ -2,7 +2,7 @@
   "id": "pokomon",
   "name": "Pokomon",
   "japaneseName": "ポコモン",
-  "fields": [],
+  "fields": ["Nightmare Soldiers"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2

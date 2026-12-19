@@ -2,7 +2,7 @@
   "id": "baumon",
   "name": "Baumon",
   "japaneseName": "バウモン",
-  "fields": [],
+  "fields": ["Nature Spirits"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2

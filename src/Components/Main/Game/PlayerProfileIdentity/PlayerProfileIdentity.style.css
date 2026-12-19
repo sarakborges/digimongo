@@ -51,14 +51,14 @@
   text-overflow: ellipsis;
 }
 
-.button.game-control-button.player-profile-identity-edit {
+.button.player-profile-identity-edit {
   flex: 0 0 28px;
   width: 28px;
   min-height: 28px;
   height: 28px;
 }
 
-.button.game-control-button.player-profile-identity-edit svg {
+.button.player-profile-identity-edit svg {
   width: 11px;
   height: 11px;
 }
