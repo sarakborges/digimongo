@@ -68,10 +68,7 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
       )}
       {totalExperience > 0 && (
         <div className="capture-rewards-list-total">
-          <div className="capture-rewards-list-total-copy">
-            <span>{getTexts('GAME_CAPTURE_TOTAL_EXP_LABEL')}</span>
-            <small>{getTexts('GAME_CAPTURE_TOTAL_EXP_DESCRIPTION')}</small>
-          </div>
+          <span>{getTexts('GAME_CAPTURE_TOTAL_EXP_LABEL')}</span>
           <strong>
             {getTexts('GAME_REWARD_EXP_VALUE', {
               '{{COUNT}}': new Intl.NumberFormat(getTextLocale()).format(
