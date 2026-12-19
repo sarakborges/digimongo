@@ -3,9 +3,7 @@ import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { InventoryCategory } from '../InventoryCategory'
 
 import { getTexts } from '../../../../Helpers/Language'
-import type {
-  useInventoryScreen
-} from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
+import type { useInventoryScreen } from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
 
 import './InventoryScreenTabPage.style.css'
 
