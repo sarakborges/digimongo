@@ -4,7 +4,7 @@ import { InventoryItem } from '../InventoryItem'
 
 import './InventoryCategory.style.css'
 
-type OwnedCatalogItem = CatalogItem & { quantity: number }
+type OwnedCatalogItem = CatalogItem & { quantity: number; icon?: React.ReactNode }
 
 type InventoryCategoryProps = {
   category: ItemCategory
@@ -21,16 +21,17 @@ export function InventoryCategory({
     <section className="inventory-category">
       <h2>{category.name}</h2>
       {displayFormat === 'table' ? (
-        <GameDataTable
-          items={items}
-          getKey={(item) => item.id}
-          columns={2}
-          gap={10}
-          className="inventory-category-items-table"
-          renderItem={(item) => (
-            <InventoryItem item={item} displayFormat="table" />
-          )}
-        />
+        <div className="inventory-category-table">
+          <GameDataTable
+            items={items}
+            getKey={(item) => item.id}
+            columns={2}
+            gap={10}
+            renderItem={(item) => (
+              <InventoryItem item={item} displayFormat="table" />
+            )}
+          />
+        </div>
       ) : (
         <div className="inventory-category-items" role="list">
           {items.map((item) => (
