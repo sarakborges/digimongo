@@ -65,6 +65,19 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
     '{{REQUIRED}}': speciesCodeRequired,
     '{{AVAILABLE}}': numberFormatter.format(speciesCodeCount)
   })
+  const confirmationDetails = {
+    speciesName,
+    currentCp,
+    nextCp,
+    energyValue: numberFormatter.format(digitalEnergy),
+    energyRequired,
+    energyAriaLabel,
+    energyInsufficient: trainingCost !== null && !hasEnoughEnergy,
+    speciesCodeValue: numberFormatter.format(speciesCodeCount),
+    speciesCodeRequired,
+    speciesCodeAriaLabel,
+    speciesCodeInsufficient: trainingCost !== null && !hasEnoughSpeciesCode
+  }
 
   return (
     <section
@@ -74,18 +87,19 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
       <DigimonTrainingPanelHeader currentCp={currentCp} nextCp={nextCp} />
       <DigimonTrainingPanelResources
         speciesName={speciesName}
-        energyValue={numberFormatter.format(digitalEnergy)}
+        energyValue={confirmationDetails.energyValue}
         energyRequired={energyRequired}
         energyAriaLabel={energyAriaLabel}
-        energyInsufficient={trainingCost !== null && !hasEnoughEnergy}
-        speciesCodeValue={numberFormatter.format(speciesCodeCount)}
+        energyInsufficient={confirmationDetails.energyInsufficient}
+        speciesCodeValue={confirmationDetails.speciesCodeValue}
         speciesCodeRequired={speciesCodeRequired}
         speciesCodeAriaLabel={speciesCodeAriaLabel}
-        speciesCodeInsufficient={trainingCost !== null && !hasEnoughSpeciesCode}
+        speciesCodeInsufficient={confirmationDetails.speciesCodeInsufficient}
       />
       <DigimonTrainingPanelAction
         canTrain={canTrain}
         buttonLabel={buttonLabel}
+        confirmationDetails={confirmationDetails}
         onTrain={onTrain}
       />
     </section>

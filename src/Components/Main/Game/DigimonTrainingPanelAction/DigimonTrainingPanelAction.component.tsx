@@ -2,7 +2,10 @@ import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
-import { DigimonTrainingConfirmationModal } from '../DigimonTrainingConfirmationModal'
+import {
+  DigimonTrainingConfirmationModal,
+  type DigimonTrainingConfirmationDetails
+} from '../DigimonTrainingConfirmationModal'
 import { FaArrowUp } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -13,12 +16,14 @@ import './DigimonTrainingPanelAction.style.css'
 type DigimonTrainingPanelActionProps = {
   canTrain: boolean
   buttonLabel: string
+  confirmationDetails: DigimonTrainingConfirmationDetails
   onTrain: () => Promise<boolean>
 }
 
 export function DigimonTrainingPanelAction({
   canTrain,
   buttonLabel,
+  confirmationDetails,
   onTrain
 }: DigimonTrainingPanelActionProps) {
   const operation = useAsyncOperation()
@@ -62,6 +67,7 @@ export function DigimonTrainingPanelAction({
       </Button>
       <DigimonTrainingConfirmationModal
         open={confirmationOpen}
+        {...confirmationDetails}
         onCancel={() => setConfirmationOpen(false)}
         onConfirm={handleTrain}
       />
