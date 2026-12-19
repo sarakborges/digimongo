@@ -13,6 +13,44 @@
   --palette-white: #fff;
   --palette-red: #ef4444;
 
+  /* Shared spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  /* Shared typography scale */
+  --font-size-xs: 10px;
+  --font-size-sm: 12px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+
+  /* Shared icon scale */
+  --icon-size-xs: 12px;
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+
+  /* Shared shape and type rhythm */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --border-width: 1px;
+  --letter-spacing-wide: 0.08em;
+  --letter-spacing-wider: 0.12em;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.4;
+
+  /* Shared component dimensions */
+  --control-height: 40px;
+  --input-height: 56px;
+  --list-item-height: 64px;
+  --list-item-icon-size: 48px;
+  --screen-gutter: 16px;
+
   /* Shared screen motion timing */
   --game-screen-transition-duration: 480ms;
   --game-screen-enter-duration: 420ms;
