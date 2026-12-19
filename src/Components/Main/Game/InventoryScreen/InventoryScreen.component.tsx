@@ -16,10 +16,7 @@ import { usePlayerProfile } from '../../../../Helpers/Systems/Profile'
 
 import './InventoryScreen.style.css'
 
-const inventoryTabValues: readonly InventoryScreenTab[] = [
-  'items',
-  'resources'
-]
+const inventoryTabValues: readonly InventoryScreenTab[] = ['items', 'resources']
 
 type InventoryScreenProps = {
   onBack: () => void

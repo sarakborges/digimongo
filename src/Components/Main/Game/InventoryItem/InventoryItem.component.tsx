@@ -53,9 +53,7 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
           x{item.quantity}
         </span>
         {item.description && (
-          <span className="game-list-item-description">
-            {item.description}
-          </span>
+          <span className="game-list-item-description">{item.description}</span>
         )}
       </span>
     </GameListItem>
