@@ -6,12 +6,7 @@ import type {
 } from '../../../../Types'
 
 export type MenuScreen =
-  | 'menu'
-  | 'profile'
-  | 'inventory'
-  | 'encyclopedia'
-  | 'research'
-  | 'quests'
+  'menu' | 'profile' | 'inventory' | 'encyclopedia' | 'research' | 'quests'
 
 export type GameMenuLayerProps = {
   screen: MenuScreen | null
