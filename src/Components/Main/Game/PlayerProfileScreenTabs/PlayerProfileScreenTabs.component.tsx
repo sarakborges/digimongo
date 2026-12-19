@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import type {
+  GameNotification,
   PlayerDailyStreaks,
   PlayerProfileStatistics
 } from '../../../../Types'
@@ -23,7 +24,7 @@ type PlayerProfileScreenTabsProps = {
   statistics: PlayerProfileStatistics
   dailyStreaks: PlayerDailyStreaks
   onRenamePlayerName: (name: string) => boolean | Promise<boolean>
-  onToast: (message: string) => void
+  notifyGameEvent: (notification: GameNotification) => void
 }
 
 export function PlayerProfileScreenTabs({
@@ -35,7 +36,7 @@ export function PlayerProfileScreenTabs({
   statistics,
   dailyStreaks,
   onRenamePlayerName,
-  onToast
+  notifyGameEvent
 }: PlayerProfileScreenTabsProps) {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
   const tabs: GameTabOption<'me' | 'friends'>[] = [
@@ -84,7 +85,7 @@ export function PlayerProfileScreenTabs({
             />
           ) : (
             <PlayerProfileFriends
-              onToast={onToast}
+              notifyGameEvent={notifyGameEvent}
               onBoundarySwipe={swipe.handleBoundarySwipe}
             />
           )
