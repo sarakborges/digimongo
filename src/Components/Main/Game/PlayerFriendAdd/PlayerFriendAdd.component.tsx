@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from 'react'
 
+import type { GameNotification } from '../../../../Types'
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
@@ -14,14 +15,14 @@ type PlayerFriendAddProps = {
   friendCode: string
   disabled: boolean
   onAdd: (friendCode: string) => Promise<boolean>
-  onToast: (message: string) => void
+  notifyGameEvent: (notification: GameNotification) => void
 }
 
 export function PlayerFriendAdd({
   friendCode,
   disabled,
   onAdd,
-  onToast
+  notifyGameEvent
 }: PlayerFriendAddProps) {
   const [draft, setDraft] = useState('')
 
@@ -35,9 +36,9 @@ export function PlayerFriendAdd({
   async function handleCopyFriendCode() {
     try {
       await navigator.clipboard.writeText(friendCode)
-      onToast(getTexts('GAME_FRIENDS_CODE_COPIED_TOAST'))
+      notifyGameEvent({ type: 'friend-code-copy-result', success: true })
     } catch {
-      onToast(getTexts('GAME_FRIENDS_CODE_COPY_FAILED_TOAST'))
+      notifyGameEvent({ type: 'friend-code-copy-result', success: false })
     }
   }
 
