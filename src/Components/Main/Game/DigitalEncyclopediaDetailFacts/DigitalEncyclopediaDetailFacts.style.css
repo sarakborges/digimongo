@@ -12,8 +12,7 @@
 }
 
 .digital-encyclopedia-screen-facts span,
-.digital-encyclopedia-screen-capture span,
-.digital-encyclopedia-screen-stats span {
+.digital-encyclopedia-screen-capture span {
   color: color-mix(in srgb, var(--palette-white) 55%, transparent);
   font-size: 9px;
   font-weight: 750;
@@ -70,12 +69,18 @@
 .digital-encyclopedia-screen-stats > div {
   display: grid;
   gap: 5px;
-  padding: 9px 6px;
-  background: color-mix(in srgb, var(--palette-blue) 9%, transparent);
   text-align: center;
 }
 
+.digital-encyclopedia-screen-stats span {
+  color: var(--palette-white);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
 .digital-encyclopedia-screen-stats strong {
+  color: var(--palette-cyan);
   font-size: 17px;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
