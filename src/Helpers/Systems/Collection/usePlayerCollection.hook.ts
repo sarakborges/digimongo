@@ -5,9 +5,7 @@ import {
   usePlayerCloudActionMutation,
   usePlayerCloudState
 } from '../PlayerCloud'
-import {
-  isDigimonDecomposeActionResult
-} from './isDigimonDecomposeActionResult.helper'
+import { isDigimonDecomposeActionResult } from './isDigimonDecomposeActionResult.helper'
 import { readPlayerCollection } from './readPlayerCollection.helper'
 
 type UsePlayerCollectionProps = {
@@ -38,8 +36,7 @@ export function usePlayerCollection({
 
       inFlightActions.current.add(actionKey)
       const idempotencyKey =
-        pendingActionKeys.current.get(actionKey) ??
-        window.crypto.randomUUID()
+        pendingActionKeys.current.get(actionKey) ?? window.crypto.randomUUID()
       pendingActionKeys.current.set(actionKey, idempotencyKey)
 
       try {
