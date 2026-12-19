@@ -1,0 +1,28 @@
+name: Temporary formatting output
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  format-output:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Format the affected files and print exact contents
+        run: |
+          npx prettier --write \
+            src/Helpers/Systems/Collection/usePlayerCollection.hook.ts \
+            src/Helpers/Systems/Notifications/getDigimonDecomposeRewardToastMessages.helper.ts \
+            src/Helpers/Systems/Notifications/useGameNotifications.hook.ts
+          for file in \
+            src/Helpers/Systems/Collection/usePlayerCollection.hook.ts \
+            src/Helpers/Systems/Notifications/getDigimonDecomposeRewardToastMessages.helper.ts \
+            src/Helpers/Systems/Notifications/useGameNotifications.hook.ts
+          do
+            echo "===== FILE: $file ====="
+            cat "$file"
+            echo "===== END: $file ====="
+          done
