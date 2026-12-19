@@ -26,8 +26,9 @@ export function PlayerFriendAdd({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (draft.length !== 12 || disabled) return
-    if (await onAdd(draft)) setDraft('')
+    const normalizedCode = draft.replace(/\D/g, '').slice(0, 12)
+    if (normalizedCode.length !== 12 || disabled) return
+    if (await onAdd(normalizedCode)) setDraft('')
   }
 
   async function handleCopyFriendCode() {
@@ -53,7 +54,6 @@ export function PlayerFriendAdd({
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
-            maxLength={12}
             disabled={disabled}
             onChange={(event) =>
               setDraft(event.target.value.replace(/\D/g, '').slice(0, 12))
