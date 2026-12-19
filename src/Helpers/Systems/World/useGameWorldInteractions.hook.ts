@@ -10,10 +10,12 @@ import { useMutation } from '@tanstack/react-query'
 
 type UseGameWorldInteractionsProps = {
   onTransition: () => void
+  notifyAccessPointRewards: (result: AccessPointInteractionResult) => void
 }
 
 export function useGameWorldInteractions({
-  onTransition
+  onTransition,
+  notifyAccessPointRewards
 }: UseGameWorldInteractionsProps) {
   const [selectedEncounter, setSelectedEncounter] =
     useState<DigimonEncounter | null>(null)
@@ -69,12 +71,15 @@ export function useGameWorldInteractions({
         throw new Error('No Access Point is selected.')
       }
 
-      return collectReward({
+      const result = await collectReward({
         pointId: selectedPointOfInterest.id,
         idempotencyKey
       })
+      notifyAccessPointRewards(result)
+
+      return result
     },
-    [collectReward, selectedPointOfInterest]
+    [collectReward, notifyAccessPointRewards, selectedPointOfInterest]
   )
 
   return {
