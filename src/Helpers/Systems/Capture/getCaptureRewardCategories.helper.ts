@@ -12,12 +12,16 @@ export function getCaptureRewardCategories(
   locale: string
 ): CaptureRewardCategory[] {
   const numberFormatter = new Intl.NumberFormat(locale)
+  const formatExperience = (value: number) =>
+    getTexts('GAME_REWARD_EXP_VALUE', {
+      '{{COUNT}}': numberFormatter.format(value)
+    })
   const experienceEntries = [
     ...(rewards.experience > 0
       ? [
           {
-            label: getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_VALUE_LABEL'),
-            value: `+${numberFormatter.format(rewards.experience)} XP`
+            label: getTexts('GAME_CAPTURE_BASE_EXP_LABEL'),
+            value: formatExperience(rewards.experience)
           }
         ]
       : []),
@@ -25,7 +29,7 @@ export function getCaptureRewardCategories(
       ? [
           {
             label: getTexts('GAME_CAPTURE_FIRST_SPECIES_BONUS_LABEL'),
-            value: `+${numberFormatter.format(rewards.firstSpeciesBonus)} XP`
+            value: formatExperience(rewards.firstSpeciesBonus)
           }
         ]
       : []),
@@ -33,7 +37,7 @@ export function getCaptureRewardCategories(
       ? [
           {
             label: getTexts('GAME_CAPTURE_DAILY_BONUS_LABEL'),
-            value: `+${numberFormatter.format(rewards.dailyBonus)} XP`
+            value: formatExperience(rewards.dailyBonus)
           }
         ]
       : []),
@@ -41,7 +45,7 @@ export function getCaptureRewardCategories(
       ? [
           {
             label: getTexts('GAME_CAPTURE_NO_ERRORS_BONUS_LABEL'),
-            value: `+${numberFormatter.format(rewards.noErrorsBonus)} XP`
+            value: formatExperience(rewards.noErrorsBonus)
           }
         ]
       : [])

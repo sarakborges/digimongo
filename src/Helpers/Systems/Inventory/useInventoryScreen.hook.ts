@@ -5,6 +5,7 @@ import { ITEM_CATALOG, ITEM_CATEGORIES } from '../../../GameData/Items'
 import type { CatalogItem, ItemCategory } from '../../../Types'
 import { getTextLocale, getTexts } from '../../Language'
 import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
+import { getInventoryItemTexts } from './getInventoryItemTexts.helper'
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
@@ -22,21 +23,6 @@ const inventoryCategoryTextKeys: Partial<
   Record<string, Parameters<typeof getTexts>[0]>
 > = {
   gifts: 'GAME_INVENTORY_CATEGORY_GIFTS'
-}
-
-const inventoryItemTextKeys: Partial<
-  Record<
-    string,
-    {
-      name: Parameters<typeof getTexts>[0]
-      description: Parameters<typeof getTexts>[0]
-    }
-  >
-> = {
-  gift: {
-    name: 'GAME_INVENTORY_ITEM_GIFT_NAME',
-    description: 'GAME_INVENTORY_ITEM_GIFT_DESCRIPTION'
-  }
 }
 
 export function useInventoryScreen(
@@ -86,15 +72,11 @@ export function useInventoryScreen(
             (quantities.get(item.id) ?? 0) > 0
         )
           .map((item) => {
-            const itemTextKeys = inventoryItemTextKeys[item.id]
-            if (!itemTextKeys) {
-              throw new Error('Missing inventory item localization: ' + item.id)
-            }
+            const itemTexts = getInventoryItemTexts(item.id)
 
             return {
               ...item,
-              name: getTexts(itemTextKeys.name),
-              description: getTexts(itemTextKeys.description),
+              ...itemTexts,
               quantity: quantities.get(item.id) ?? 0
             }
           })

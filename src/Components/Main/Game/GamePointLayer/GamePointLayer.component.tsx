@@ -17,7 +17,6 @@ type GamePointLayerProps = {
   onCollectReward: (
     idempotencyKey: string
   ) => Promise<AccessPointInteractionResult>
-  onToast: (message: string) => void
   onDismissPoiIntroduction: () => void
   onDismissDungeonIntroduction: () => void
   onClosePointOfInterest: () => void
@@ -30,7 +29,6 @@ export const GamePointLayer: FC<GamePointLayerProps> = ({
   showPoiIntroduction,
   showDungeonIntroduction,
   onCollectReward,
-  onToast,
   onDismissPoiIntroduction,
   onDismissDungeonIntroduction,
   onClosePointOfInterest,
@@ -43,7 +41,6 @@ export const GamePointLayer: FC<GamePointLayerProps> = ({
         showIntroduction={showPoiIntroduction}
         onDismissIntroduction={onDismissPoiIntroduction}
         onCollectReward={onCollectReward}
-        onToast={onToast}
         onClose={onClosePointOfInterest}
       />
     )}

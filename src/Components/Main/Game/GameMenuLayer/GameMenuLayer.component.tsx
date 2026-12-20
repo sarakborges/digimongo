@@ -33,7 +33,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   onDismissResearchIntroduction,
   onDismissQuestsIntroduction,
   onRenamePlayerName,
-  onToast,
+  notifyGameEvent,
   onCloseProfile,
   onBackToMenu
 }) => (
@@ -81,7 +81,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
         statistics={statistics}
         dailyStreaks={dailyStreaks}
         onRenamePlayerName={onRenamePlayerName}
-        onToast={onToast}
+        notifyGameEvent={notifyGameEvent}
         onClose={onCloseProfile}
       />
     )}

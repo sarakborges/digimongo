@@ -1,6 +1,7 @@
 import type { FC } from 'react'
 
 import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
+import { CaptureRewardsResourceList } from '../CaptureRewardsResourceList'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 import { getCaptureRewardCategories } from '../../../../Helpers/Systems/Capture/getCaptureRewardCategories.helper'
@@ -16,7 +17,6 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
   rewards,
   species
 }) => {
-  const numberFormatter = new Intl.NumberFormat(getTextLocale())
   const categories = getCaptureRewardCategories(
     rewards,
     species,
@@ -69,26 +69,19 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
       {totalExperience > 0 && (
         <div className="capture-rewards-list-total">
           <span>{getTexts('GAME_CAPTURE_TOTAL_EXP_LABEL')}</span>
-          <strong>+{numberFormatter.format(totalExperience)} XP</strong>
+          <strong>
+            {getTexts('GAME_REWARD_EXP_VALUE', {
+              '{{COUNT}}': new Intl.NumberFormat(getTextLocale()).format(
+                totalExperience
+              )
+            })}
+          </strong>
         </div>
       )}
-      {resourceEntries.length > 0 && (
-        <div className="capture-rewards-list-resources">
-          {resourceEntries.map((entry) => (
-            <div className="capture-rewards-list-resource" key={entry.label}>
-              <span>{entry.label}</span>
-              <strong>{entry.value}</strong>
-            </div>
-          ))}
-        </div>
-      )}
-      {rewards.patternDiscovered && (
-        <div className="capture-rewards-list-pattern">
-          {getTexts('GAME_CAPTURE_PATTERN_ACQUIRED', {
-            '{{NAME}}': species.name
-          })}
-        </div>
-      )}
+      <CaptureRewardsResourceList
+        entries={resourceEntries}
+        patternName={rewards.patternDiscovered ? species.name : undefined}
+      />
     </div>
   )
 }

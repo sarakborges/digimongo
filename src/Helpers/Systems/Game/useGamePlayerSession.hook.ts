@@ -13,7 +13,13 @@ export function useGamePlayerSession({
   openDetails
 }: UseGamePlayerSessionProps) {
   const profileState = usePlayerProfile()
-  const collectionState = usePlayerCollection()
+  const digitamaState = usePlayerDigitamas()
+  const notifications = useGameNotifications({
+    profile: profileState.profile
+  })
+  const collectionState = usePlayerCollection({
+    notifyGameEvent: notifications.notifyGameEvent
+  })
   const collectionActions = useGameCollection({
     collection: collectionState.collection,
     powerUpDigimon: collectionState.powerUpDigimon,
@@ -21,11 +27,6 @@ export function useGamePlayerSession({
     decomposeDigimon: collectionState.decomposeDigimon,
     openDetails,
     onAfterDecompose
-  })
-  const digitamaState = usePlayerDigitamas()
-  const notifications = useGameNotifications({
-    profile: profileState.profile,
-    digitamas: digitamaState.digitamas
   })
 
   return {

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import type { GameNotification } from '../../../../Types'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerFriendAdd } from '../PlayerFriendAdd'
@@ -15,12 +16,12 @@ import './PlayerProfileFriends.style.css'
 type PlayerFriendsTab = 'list' | 'requests' | 'add'
 
 type PlayerProfileFriendsProps = {
-  onToast: (message: string) => void
+  notifyGameEvent: (notification: GameNotification) => void
   onBoundarySwipe: (direction: -1 | 1) => boolean
 }
 
 export function PlayerProfileFriends({
-  onToast,
+  notifyGameEvent,
   onBoundarySwipe
 }: PlayerProfileFriendsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
@@ -31,7 +32,7 @@ export function PlayerProfileFriends({
     rejectRequest,
     cancelRequest,
     removeFriend
-  } = usePlayerFriendActions({ onToast })
+  } = usePlayerFriendActions({ notifyGameEvent })
   const tabs: GameTabOption<PlayerFriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
     { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },
@@ -89,7 +90,7 @@ export function PlayerProfileFriends({
               friendCode={friends.friends?.friendCode ?? ''}
               disabled={friends.isBusy}
               onAdd={addFriend}
-              onToast={onToast}
+              notifyGameEvent={notifyGameEvent}
             />
           )
         }

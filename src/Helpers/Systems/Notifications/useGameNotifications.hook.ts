@@ -1,33 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import type { GameToast, PlayerDigitama, PlayerProfile } from '../../../Types'
+import type { GameNotification, GameToast, PlayerProfile } from '../../../Types'
 import { getTexts } from '../../Language'
 import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperienceProgress.helper'
 import { PLAYER_CLOUD_REQUEST_FAILED_EVENT } from '../PlayerCloud/requestPlayerCloud.helper'
+import { getAccessPointRewardToastMessages } from './getAccessPointRewardToastMessages.helper'
+import { getDigimonDecomposeRewardToastMessages } from './getDigimonDecomposeRewardToastMessages.helper'
 
-import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import {
   FRIEND_REQUEST_RECEIVED_EVENT,
   FRIEND_REQUEST_STATUS_EVENT
 } from '../../../Constants/Friends.constants'
 
-type PreviousPlayerRewards = Pick<
-  PlayerProfile,
-  'experience' | 'digitalEnergy' | 'speciesCodes' | 'codeFragments'
->
-
 type UseGameNotificationsProps = {
   profile: PlayerProfile | null
-  digitamas: PlayerDigitama[]
 }
 
-export function useGameNotifications({
-  profile,
-  digitamas
-}: UseGameNotificationsProps) {
+export function useGameNotifications({ profile }: UseGameNotificationsProps) {
   const previousPlayerLevelRef = useRef<number | null>(null)
-  const previousPlayerRewardsRef = useRef<PreviousPlayerRewards | null>(null)
-  const previousDigitamaIdsRef = useRef<Set<string> | null>(null)
   const gameToastIdRef = useRef(0)
 
   const [levelUpLevel, setLevelUpLevel] = useState<number | null>(null)
@@ -43,6 +33,80 @@ export function useGameNotifications({
     ])
   }, [])
 
+  const notifyGameEvent = useCallback(
+    (notification: GameNotification) => {
+      switch (notification.type) {
+        case 'access-point-rewards':
+          getAccessPointRewardToastMessages(notification.result).forEach(
+            enqueueGameToast
+          )
+          break
+        case 'digimon-decompose-rewards':
+          getDigimonDecomposeRewardToastMessages(notification.result).forEach(
+            enqueueGameToast
+          )
+          break
+        case 'friend-request-sent':
+          enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_SENT_TOAST'))
+          break
+        case 'friend-request-accepted':
+          enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_ACCEPTED_TOAST'))
+          break
+        case 'friend-request-rejected':
+          enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_REJECTED_TOAST'))
+          break
+        case 'friend-request-cancelled':
+          enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_REMOVED_TOAST'))
+          break
+        case 'friend-removed':
+          enqueueGameToast(getTexts('GAME_FRIENDS_FRIEND_REMOVED_TOAST'))
+          break
+        case 'friend-code-copy-result':
+          enqueueGameToast(
+            getTexts(
+              notification.success
+                ? 'GAME_FRIENDS_CODE_COPIED_TOAST'
+                : 'GAME_FRIENDS_CODE_COPY_FAILED_TOAST'
+            )
+          )
+          break
+        case 'friend-request-received':
+          enqueueGameToast(
+            getTexts('GAME_FRIENDS_NEW_REQUEST_TOAST', {
+              '{{NAME}}':
+                notification.requesterName ||
+                getTexts('GAME_FRIENDS_UNKNOWN_PLAYER')
+            })
+          )
+          break
+        case 'friend-request-status':
+          if (notification.status === 'accepted') {
+            enqueueGameToast(
+              getTexts('GAME_FRIENDS_REQUEST_ACCEPTED_NOTIFICATION')
+            )
+          } else if (notification.status === 'rejected') {
+            enqueueGameToast(
+              getTexts('GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION')
+            )
+          } else if (notification.status === 'cancelled') {
+            enqueueGameToast(
+              getTexts('GAME_FRIENDS_REQUEST_CANCELLED_NOTIFICATION')
+            )
+          } else {
+            enqueueGameToast(getTexts('GAME_FRIENDS_REMOVED_NOTIFICATION'))
+          }
+          break
+        case 'request-failed':
+          enqueueGameToast(
+            notification.message?.trim() ||
+              getTexts('GAME_REQUEST_FAILED_TOAST')
+          )
+          break
+      }
+    },
+    [enqueueGameToast]
+  )
+
   const dismissGameToast = useCallback((toastId: number) => {
     setGameToasts((currentToasts) =>
       currentToasts.filter(({ id }) => id !== toastId)
@@ -55,29 +119,27 @@ export function useGameNotifications({
 
   useEffect(() => {
     const handleRequestFailed = () => {
-      enqueueGameToast(getTexts('GAME_REQUEST_FAILED_TOAST'))
+      notifyGameEvent({ type: 'request-failed' })
     }
     const handleFriendRequestReceived = (event: Event) => {
       const detail = (event as CustomEvent<{ requesterName?: string }>).detail
-      enqueueGameToast(
-        getTexts('GAME_FRIENDS_NEW_REQUEST_TOAST', {
-          '{{NAME}}':
-            detail.requesterName || getTexts('GAME_FRIENDS_UNKNOWN_PLAYER')
-        })
-      )
+      notifyGameEvent({
+        type: 'friend-request-received',
+        requesterName: detail.requesterName
+      })
     }
     const handleFriendRequestStatus = (event: Event) => {
       const detail = (event as CustomEvent<{ status?: string }>).detail
-      if (detail.status === 'accepted') {
-        enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_ACCEPTED_NOTIFICATION'))
-      } else if (detail.status === 'rejected') {
-        enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION'))
-      } else if (detail.status === 'cancelled') {
-        enqueueGameToast(
-          getTexts('GAME_FRIENDS_REQUEST_CANCELLED_NOTIFICATION')
-        )
-      } else if (detail.status === 'removed') {
-        enqueueGameToast(getTexts('GAME_FRIENDS_REMOVED_NOTIFICATION'))
+      if (
+        detail.status === 'accepted' ||
+        detail.status === 'rejected' ||
+        detail.status === 'cancelled' ||
+        detail.status === 'removed'
+      ) {
+        notifyGameEvent({
+          type: 'friend-request-status',
+          status: detail.status
+        })
       }
     }
 
@@ -108,7 +170,7 @@ export function useGameNotifications({
         handleFriendRequestStatus
       )
     }
-  }, [enqueueGameToast])
+  }, [notifyGameEvent])
 
   useEffect(() => {
     if (!profile) {
@@ -126,103 +188,11 @@ export function useGameNotifications({
     previousPlayerLevelRef.current = currentLevel
   }, [profile?.experience])
 
-  useEffect(() => {
-    if (!profile) {
-      previousPlayerRewardsRef.current = null
-      return
-    }
-
-    const previousRewards = previousPlayerRewardsRef.current
-
-    if (previousRewards) {
-      const experienceGained = profile.experience - previousRewards.experience
-      const digitalEnergyGained =
-        profile.digitalEnergy - previousRewards.digitalEnergy
-      const codeFragmentsGained =
-        profile.codeFragments - previousRewards.codeFragments
-      const speciesCodeGains = Object.entries(profile.speciesCodes).map(
-        ([speciesId, amount]) => ({
-          speciesId,
-          gained: amount - (previousRewards.speciesCodes[speciesId] ?? 0)
-        })
-      )
-      const isCaptureReward =
-        codeFragmentsGained > 0 ||
-        speciesCodeGains.some(({ gained }) => gained > 0)
-
-      if (!isCaptureReward) {
-        if (experienceGained > 0) {
-          enqueueGameToast(`+${experienceGained} EXP`)
-        }
-
-        if (digitalEnergyGained > 0) {
-          enqueueGameToast(
-            `+${digitalEnergyGained} ${getTexts('DIGITAL_ENERGY_LABEL')}`
-          )
-        }
-
-        if (codeFragmentsGained > 0) {
-          enqueueGameToast(
-            `+${codeFragmentsGained} ${getTexts('GAME_CAPTURE_CODE_FRAGMENTS_LABEL')}`
-          )
-        }
-
-        speciesCodeGains.forEach(({ speciesId, gained }) => {
-          if (gained <= 0) {
-            return
-          }
-
-          const speciesName = DIGIMON_SPECIES[speciesId]?.name ?? speciesId
-          const codeName = getTexts('DIGIMON_SPECIES_CODE_LABEL', {
-            '{{NAME}}': speciesName
-          })
-
-          enqueueGameToast(`+${gained} ${codeName}`)
-        })
-      }
-    }
-
-    previousPlayerRewardsRef.current = {
-      experience: profile.experience,
-      digitalEnergy: profile.digitalEnergy,
-      speciesCodes: { ...profile.speciesCodes },
-      codeFragments: profile.codeFragments
-    }
-  }, [profile, enqueueGameToast])
-
-  useEffect(() => {
-    if (!profile) {
-      previousDigitamaIdsRef.current = null
-      return
-    }
-
-    const previousDigitamaIds = previousDigitamaIdsRef.current
-    const currentDigitamaIds = new Set(digitamas.map(({ id }) => id))
-
-    if (previousDigitamaIds) {
-      const digitamasGained = digitamas.filter(
-        ({ id }) => !previousDigitamaIds.has(id)
-      ).length
-
-      if (digitamasGained > 0) {
-        const digitamaLabel = getTexts(
-          digitamasGained === 1
-            ? 'GAME_COLLECTION_DIGITAMA_ENTRY_TITLE'
-            : 'GAME_COLLECTION_DIGITAMAS_TITLE'
-        )
-
-        enqueueGameToast(`+${digitamasGained} ${digitamaLabel}`)
-      }
-    }
-
-    previousDigitamaIdsRef.current = currentDigitamaIds
-  }, [digitamas, profile, enqueueGameToast])
-
   return {
     gameToasts,
     dismissGameToast,
     levelUpLevel,
     dismissLevelUp,
-    enqueueGameToast
+    notifyGameEvent
   }
 }

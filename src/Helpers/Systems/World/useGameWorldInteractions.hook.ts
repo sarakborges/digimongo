@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react'
 import type {
   AccessPointInteractionResult,
   DigimonEncounter,
+  GameNotification,
   PointOfInterest
 } from '../../../Types'
 import { collectPointOfInterestReward } from './collectPointOfInterestReward.helper'
@@ -10,10 +11,12 @@ import { useMutation } from '@tanstack/react-query'
 
 type UseGameWorldInteractionsProps = {
   onTransition: () => void
+  notifyGameEvent: (notification: GameNotification) => void
 }
 
 export function useGameWorldInteractions({
-  onTransition
+  onTransition,
+  notifyGameEvent
 }: UseGameWorldInteractionsProps) {
   const [selectedEncounter, setSelectedEncounter] =
     useState<DigimonEncounter | null>(null)
@@ -69,12 +72,15 @@ export function useGameWorldInteractions({
         throw new Error('No Access Point is selected.')
       }
 
-      return collectReward({
+      const result = await collectReward({
         pointId: selectedPointOfInterest.id,
         idempotencyKey
       })
+      notifyGameEvent({ type: 'access-point-rewards', result })
+
+      return result
     },
-    [collectReward, selectedPointOfInterest]
+    [collectReward, notifyGameEvent, selectedPointOfInterest]
   )
 
   return {

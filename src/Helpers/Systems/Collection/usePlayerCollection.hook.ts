@@ -1,12 +1,20 @@
 import { useCallback, useMemo, useRef } from 'react'
 
+import type { GameNotification } from '../../../Types'
 import {
   usePlayerCloudActionMutation,
   usePlayerCloudState
 } from '../PlayerCloud'
+import { isDigimonDecomposeActionResult } from './isDigimonDecomposeActionResult.helper'
 import { readPlayerCollection } from './readPlayerCollection.helper'
 
-export function usePlayerCollection() {
+type UsePlayerCollectionProps = {
+  notifyGameEvent: (notification: GameNotification) => void
+}
+
+export function usePlayerCollection({
+  notifyGameEvent
+}: UsePlayerCollectionProps) {
   const { data: cloudState } = usePlayerCloudState()
   const { mutateAsync: runPlayerAction } = usePlayerCloudActionMutation()
   const collection = useMemo(
@@ -18,7 +26,7 @@ export function usePlayerCollection() {
 
   const runIdempotentAction = useCallback(
     async (
-      action: string,
+      action: 'decompose' | 'power-up',
       path: string,
       targetId: string,
       body: Record<string, string | number | boolean>
@@ -32,7 +40,16 @@ export function usePlayerCollection() {
       pendingActionKeys.current.set(actionKey, idempotencyKey)
 
       try {
-        await runPlayerAction({ path, body, idempotencyKey })
+        const result = await runPlayerAction({ path, body, idempotencyKey })
+
+        if (action === 'decompose') {
+          if (!isDigimonDecomposeActionResult(result)) {
+            throw new Error('Invalid Digimon decompose reward response.')
+          }
+
+          notifyGameEvent({ type: 'digimon-decompose-rewards', result })
+        }
+
         pendingActionKeys.current.delete(actionKey)
         return true
       } catch (error) {
@@ -42,7 +59,7 @@ export function usePlayerCollection() {
         inFlightActions.current.delete(actionKey)
       }
     },
-    [runPlayerAction]
+    [notifyGameEvent, runPlayerAction]
   )
 
   const decomposeDigimon = useCallback(

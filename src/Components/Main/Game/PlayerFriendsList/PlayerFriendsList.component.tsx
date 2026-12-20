@@ -2,6 +2,7 @@ import { Button } from '../../../../DesignSystem/Button'
 import { GameListItem } from '../../../../DesignSystem/GameListItem'
 import type { PlayerFriend } from '../../../../Types'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
+import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { FaTrashCan, FaUser } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -30,7 +31,11 @@ export function PlayerFriendsList({
   }
 
   return (
-    <div className="player-friends-list" role="list">
+    <GameScreenScrollArea
+      className="player-friends-list"
+      gutter="compact"
+      role="list"
+    >
       {friends.map((friend) => (
         <GameListItem key={friend.id} className="player-friends-list-item">
           <span className="game-list-item-leading player-friends-list-avatar">
@@ -62,6 +67,6 @@ export function PlayerFriendsList({
           </span>
         </GameListItem>
       ))}
-    </div>
+    </GameScreenScrollArea>
   )
 }

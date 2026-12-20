@@ -2,6 +2,7 @@ import { Input } from '../../../../DesignSystem/Input'
 import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaEntry } from '../DigitalEncyclopediaEntry'
 import { DigitalEncyclopediaGrid } from '../DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
+import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { FaMagnifyingGlass } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -44,7 +45,11 @@ export function DigitalEncyclopediaList({
             onSelectSpecies={onSelectSpecies}
           />
         ) : (
-          <div className="digital-encyclopedia-screen-list" role="list">
+          <GameScreenScrollArea
+            className="digital-encyclopedia-screen-list"
+            gutter="wide"
+            role="list"
+          >
             {speciesList.map((species) => (
               <DigitalEncyclopediaEntry
                 key={species.id}
@@ -52,7 +57,7 @@ export function DigitalEncyclopediaList({
                 onSelect={onSelectSpecies}
               />
             ))}
-          </div>
+          </GameScreenScrollArea>
         )
       ) : (
         <div className="digital-encyclopedia-screen-empty">

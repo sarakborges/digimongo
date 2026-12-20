@@ -19,7 +19,6 @@ type PointOfInterestScreenProps = {
   onCollectReward: (
     idempotencyKey: string
   ) => Promise<AccessPointInteractionResult>
-  onToast: (message: string) => void
   onClose: () => void
 }
 
@@ -28,10 +27,9 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   showIntroduction,
   onDismissIntroduction,
   onCollectReward,
-  onToast,
   onClose
 }) => {
-  const screen = usePointOfInterestScreen({ point, onCollectReward, onToast })
+  const screen = usePointOfInterestScreen({ point, onCollectReward })
 
   return (
     <WorldPointScreen

@@ -1,4 +1,4 @@
-import type { WorldSnapshot } from '../../../Types'
+import type { GameNotification, WorldSnapshot } from '../../../Types'
 import { useGameCaptureFlow } from '../Capture'
 import type { usePlayerLocation } from '../Player'
 import { useGameWorld, useGameWorldInteractions } from '../World'
@@ -12,6 +12,7 @@ type UseGameWorldSessionProps = {
   onTransition: () => void
   onReturnToMap: () => void
   onViewCapturedDigimon: (digimonId: string) => void
+  notifyGameEvent: (notification: GameNotification) => void
 }
 
 export function useGameWorldSession({
@@ -20,9 +21,13 @@ export function useGameWorldSession({
   initialWorldSnapshot,
   onTransition,
   onReturnToMap,
-  onViewCapturedDigimon
+  onViewCapturedDigimon,
+  notifyGameEvent
 }: UseGameWorldSessionProps) {
-  const interactions = useGameWorldInteractions({ onTransition })
+  const interactions = useGameWorldInteractions({
+    onTransition,
+    notifyGameEvent
+  })
   const map = useGameWorld({
     profile,
     location,

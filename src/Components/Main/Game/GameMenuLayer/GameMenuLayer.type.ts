@@ -1,5 +1,6 @@
 import type {
   DigimonSpecies,
+  GameNotification,
   PlayerDailyStreaks,
   PlayerProfileStatistics
 } from '../../../../Types'
@@ -30,7 +31,7 @@ export type GameMenuLayerProps = {
   onDismissResearchIntroduction: () => void
   onDismissQuestsIntroduction: () => void
   onRenamePlayerName: (name: string) => boolean | Promise<boolean>
-  onToast: (message: string) => void
+  notifyGameEvent: (notification: GameNotification) => void
   onCloseProfile: () => void
   onBackToMenu: () => void
 }

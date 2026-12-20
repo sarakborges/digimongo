@@ -71,7 +71,11 @@ export function DigimonDetailsAttacks({ attacks }: DigimonDetailsAttacksProps) {
               {attack?.damage ?? '—'}
             </span>
             <span className="digimon-details-screen-attack-cooldown">
-              {attack ? attack.cooldown + 's' : '—'}
+              {attack
+                ? getTexts('DIGIMON_ATTACK_COOLDOWN_VALUE', {
+                    '{{VALUE}}': String(attack.cooldown)
+                  })
+                : '—'}
             </span>
           </article>
         ))}
