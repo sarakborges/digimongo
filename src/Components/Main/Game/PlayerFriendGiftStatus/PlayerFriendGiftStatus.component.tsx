@@ -36,7 +36,7 @@ export function PlayerFriendGiftStatus({
       {sentAt && (
         <span
           className="player-friends-list-gift-status player-friends-list-gift-status-sent"
-          aria-label={getTexts('GAME_FRIENDS_GIFT_SENT_LABEL')}
+          aria-label={getTexts('GAME_FRIENDS_GIFT_PENDING_LABEL')}
           title={formatGiftSentAt(sentAt)}
         >
           <FaGift aria-hidden="true" />
