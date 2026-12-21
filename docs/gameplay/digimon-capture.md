@@ -373,13 +373,13 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 
 - [ ] Selecionar um Digimon no mapa abre a tela de captura correspondente.
 - [ ] A entrada na tela de captura usa a mesma transição de fade da abertura do mapa.
-- [ ] Em caso de sucesso, **RETURN TO MAP** remove imediatamente a tela de captura e libera o mapa, sem aguardar o fade global de 480 ms.
+- [ ] Retornar da captura (por fuga ou sucesso) usa a mesma transição de fade antes de mostrar o mapa.
 - [ ] O nome do Digimon e o CP ficam centralizados no cabeçalho, com o ícone de desistência alinhado à esquerda.
 - [ ] A arena aparece acima da barra de progresso e das duas linhas de dica.
 - [ ] O preenchimento da barra é animado de forma perceptível após cada acerto.
 - [ ] O espaço entre o cabeçalho e a arena é menor que o espaço entre a arena e o bloco de progresso/dicas.
 - [ ] Os paddings superior e inferior são de pelo menos 84 px, respeitando também as safe areas.
-- [ ] Em desktop, a aplicação usa uma grade de três colunas `1fr 360px 1fr`; a área central possui 320 × 640 px (limitada pela altura disponível), com mapa e UI sobrepostos dentro dela.
+- [ ] Em desktop, a aplicação usa uma grade de três colunas `1fr 320px 1fr`; a área central possui 320 × 640 px (limitada pela altura disponível), com mapa e UI sobrepostos dentro dela.
 - [ ] A UI usa um canvas-base vertical de 320 × 640 px, escalado proporcionalmente para caber na área central sem escalar o mapa.
 - [ ] O mapa ocupa a área central em resolução nativa, sem pixelização causada por `transform: scale()`.
 - [ ] O MapLibre recalcula o tamanho do canvas quando as dimensões da área central mudam.
@@ -454,7 +454,7 @@ Esses sistemas devem poder evoluir sem exigir a substituição da mecânica bás
 
 Cada espécie define seu intervalo de **Code Fragments** em `codeFragmentDrop`, com valores inteiros mínimos e máximos inclusivos. A captura bem-sucedida sorteia uma quantidade dentro desse intervalo uma única vez, concede-a ao inventário global do jogador e registra a mesma quantidade na tela de recompensa.
 
-A tela agrupa os resultados em **EEXP**, **CODE** e **OTHER**, mas não exibe títulos entre os grupos. As categorias são diferenciadas somente pelo espaçamento vertical. A captura não gera toasts adicionais: a própria tela de recompensa apresenta os recursos concedidos. A lista de recompensas e os botões compartilham a mesma largura; um espaço maior separa a lista das ações.
+A tela agrupa os resultados em **EXP**, **CODE** e **OTHER**, mas não exibe títulos entre os grupos. As categorias são diferenciadas somente pelo espaçamento vertical. A captura não gera toasts adicionais: a própria tela de recompensa apresenta os recursos concedidos. A lista de recompensas e os botões compartilham a mesma largura; um espaço maior separa a lista das ações.
 
 ## 17. Pattern drops
 
