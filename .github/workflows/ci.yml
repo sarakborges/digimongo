@@ -28,6 +28,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Prettier formatting diagnostic
+        run: |
+          npx prettier --write src/Helpers/Systems/Profile/readPlayerProfile.helper.ts
+          git diff -- src/Helpers/Systems/Profile/readPlayerProfile.helper.ts
+
       - name: Check formatting
         run: npm run format:check
 
