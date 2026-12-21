@@ -2,7 +2,7 @@
   position: relative;
   flex: 1;
   min-height: 250px;
-  margin-bottom: 32px;
+  margin-bottom: var(--space-8);
   overflow: hidden;
   border: 0;
   border-radius: var(--radius-lg);
@@ -33,7 +33,8 @@
   left: 50%;
   width: 62%;
   aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--palette-blue) 14%, transparent);
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--palette-blue) 14%, transparent);
   border-radius: 50%;
   content: '';
   transform: translate(-50%, -50%);

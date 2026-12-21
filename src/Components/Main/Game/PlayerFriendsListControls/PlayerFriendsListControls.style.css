@@ -13,8 +13,12 @@
 }
 
 .button.player-friends-list-sort {
-  position: relative;
+  position: absolute;
+  right: var(--screen-gutter);
+  bottom: var(--screen-gutter);
+  z-index: 1100;
   flex: 0 0 var(--control-height);
+  pointer-events: auto;
 }
 
 .player-friends-list-sort > span {
