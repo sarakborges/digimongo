@@ -13,8 +13,11 @@
 }
 
 .button.player-friends-list-sort {
-  position: relative;
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--screen-gutter) - var(--player-profile-friends-bottom-space));
   flex: 0 0 var(--control-height);
+  pointer-events: auto;
 }
 
 .player-friends-list-sort > span {
