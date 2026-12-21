@@ -30,7 +30,7 @@
   gap: var(--space-3);
   min-height: 48px;
   padding: var(--space-2) 0;
-  border-bottom: 1px solid
+  border-bottom: var(--border-width) solid
     color-mix(in srgb, var(--palette-white) 10%, transparent);
 }
 

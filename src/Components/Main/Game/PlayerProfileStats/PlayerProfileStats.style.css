@@ -11,7 +11,7 @@
   gap: var(--space-3);
   min-height: 58px;
   padding: var(--space-2) 0;
-  border-bottom: 1px solid
+  border-bottom: var(--border-width) solid
     color-mix(in srgb, var(--palette-white) 10%, transparent);
 }
 
@@ -35,8 +35,8 @@
 }
 
 .player-profile-screen-stat-icon svg {
-  width: 20px;
-  height: 20px;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
 }
 
 .player-profile-screen-stats dd {

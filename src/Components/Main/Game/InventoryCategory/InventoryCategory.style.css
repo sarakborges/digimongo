@@ -6,7 +6,7 @@
 .inventory-category h2 {
   margin: 0;
   padding-bottom: var(--space-2);
-  border-bottom: 1px solid
+  border-bottom: var(--border-width) solid
     color-mix(in srgb, var(--palette-cyan) 28%, transparent);
   color: var(--palette-white);
   font-size: var(--font-size-sm);

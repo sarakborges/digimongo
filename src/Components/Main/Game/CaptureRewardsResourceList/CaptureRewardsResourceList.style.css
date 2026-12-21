@@ -36,7 +36,7 @@
 
 .capture-rewards-list-pattern {
   padding-top: var(--space-2);
-  border-top: 1px solid
+  border-top: var(--border-width) solid
     color-mix(in srgb, var(--palette-white) 24%, transparent);
   color: var(--palette-cyan);
   font-size: var(--font-size-sm);

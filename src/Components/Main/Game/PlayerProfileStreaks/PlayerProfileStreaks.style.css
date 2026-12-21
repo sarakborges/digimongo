@@ -19,7 +19,7 @@
   gap: var(--space-2);
   min-width: 0;
   padding: var(--space-3) 0;
-  border-bottom: 1px solid
+  border-bottom: var(--border-width) solid
     color-mix(in srgb, var(--palette-white) 10%, transparent);
 }
 

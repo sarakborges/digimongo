@@ -45,9 +45,9 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-2) 0;
-  border-top: 1px solid
+  border-top: var(--border-width) solid
     color-mix(in srgb, var(--palette-white) 24%, transparent);
-  border-bottom: 1px solid
+  border-bottom: var(--border-width) solid
     color-mix(in srgb, var(--palette-white) 24%, transparent);
   text-align: left;
 }
