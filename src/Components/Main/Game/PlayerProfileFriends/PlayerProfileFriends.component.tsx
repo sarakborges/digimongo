@@ -77,7 +77,6 @@ export function PlayerProfileFriends({
             />
           ) : tab === 'requests' ? (
             <PlayerFriendRequests
-              onBoundarySwipe={swipe.handleBoundarySwipe}
               sent={friends.friends?.sentRequests ?? []}
               received={friends.friends?.receivedRequests ?? []}
               disabled={friends.isBusy}

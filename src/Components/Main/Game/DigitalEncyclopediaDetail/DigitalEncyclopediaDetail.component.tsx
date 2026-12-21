@@ -23,8 +23,8 @@ export function DigitalEncyclopediaDetail({
   return (
     <div className="digital-encyclopedia-screen-detail">
       <GameScreenScrollArea
-        className="digital-encyclopedia-screen-detail-content"
-        gutter="wide"
+        className="digimon-details-screen-scroll"
+        gutter="medium"
       >
         <DigitalEncyclopediaDetailHeader species={species} />
         <DigitalEncyclopediaDetailFacts species={species} />
