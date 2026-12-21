@@ -3,10 +3,7 @@ import { useState } from 'react'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerFriendsListSortButton } from '../PlayerFriendsListSortButton'
-import {
-  PlayerProfileFriendsTabContent
-} from '../PlayerProfileFriendsTabContent'
-
+import { PlayerProfileFriendsTabContent } from '../PlayerProfileFriendsTabContent'
 import type {
   PlayerFriendsTab,
   PlayerProfileFriendsTabsProps
