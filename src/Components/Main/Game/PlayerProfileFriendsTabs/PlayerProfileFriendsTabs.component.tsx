@@ -7,12 +7,13 @@ import {
   PlayerProfileFriendsTabContent
 } from '../PlayerProfileFriendsTabContent'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 import type {
   PlayerFriendsTab,
   PlayerProfileFriendsTabsProps
 } from './PlayerProfileFriendsTabs.type'
+
+import { getTexts } from '../../../../Helpers/Language'
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 
 export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const { onBoundarySwipe, ...tabProps } = props
