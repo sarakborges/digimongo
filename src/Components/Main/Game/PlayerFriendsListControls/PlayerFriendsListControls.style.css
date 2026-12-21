@@ -14,10 +14,8 @@
 
 .button.player-friends-list-sort {
   position: absolute;
-  right: 0;
-  bottom: calc(
-    var(--screen-gutter) - var(--player-profile-friends-bottom-space)
-  );
+  right: var(--screen-gutter);
+  bottom: var(--screen-gutter);
   z-index: 1100;
   flex: 0 0 var(--control-height);
   pointer-events: auto;

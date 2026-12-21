@@ -1,7 +1,7 @@
 .async-operation-feedback {
   display: grid;
   justify-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   text-align: center;
 }
 
@@ -14,8 +14,8 @@
 .async-operation-feedback-retry {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: var(--control-height-large);
+  height: var(--control-height-large);
   padding: 0;
   border-radius: 50%;
 }
