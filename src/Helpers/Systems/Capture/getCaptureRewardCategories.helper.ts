@@ -51,14 +51,14 @@ export function getCaptureRewardCategories(
       : [])
   ]
   const fieldCodeEntries = rewards.fieldCodes.map(({ field, quantity }) => ({
-    label: getTexts('GAME_CAPTURE_FIELD_CODE_LABEL', {
+    label: getTexts('GAME_CAPTURE_FIELD_CODE_SHORT_LABEL', {
       '{{NAME}}': field.toUpperCase()
     }),
     value: '+' + numberFormatter.format(quantity)
   }))
   const attributeCodeEntries = rewards.attributeCodes.map(
     ({ attribute, quantity }) => ({
-      label: getTexts('GAME_CAPTURE_ATTRIBUTE_CODE_LABEL', {
+      label: getTexts('GAME_CAPTURE_ATTRIBUTE_CODE_SHORT_LABEL', {
         '{{NAME}}': attribute.toUpperCase()
       }),
       value: '+' + numberFormatter.format(quantity)
@@ -68,7 +68,7 @@ export function getCaptureRewardCategories(
     ...(rewards.speciesCode > 0
       ? [
           {
-            label: getTexts('DIGIMON_SPECIES_CODE_LABEL', {
+            label: getTexts('GAME_CAPTURE_SPECIES_CODE_SHORT_LABEL', {
               '{{NAME}}': species.name.toUpperCase()
             }),
             value: `+${numberFormatter.format(rewards.speciesCode)}`
