@@ -1,4 +1,6 @@
-import type { PlayerProfileFriendsTabContentProps } from '../PlayerProfileFriendsTabs/PlayerProfileFriendsTabs.type'
+import type {
+  PlayerProfileFriendsTabContentProps
+} from '../PlayerProfileFriendsTabs/PlayerProfileFriendsTabs.type'
 import { PlayerFriendAdd } from '../PlayerFriendAdd'
 import { PlayerFriendRequests } from '../PlayerFriendRequests'
 import { PlayerFriendsList } from '../PlayerFriendsList'

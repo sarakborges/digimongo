@@ -30,7 +30,13 @@ export function PlayerFriendsList({
   const [searchTerm, setSearchTerm] = useState('')
   const locale = getTextLocale()
   const visibleFriends = useMemo(
-    () => getVisiblePlayerFriends({ friends, searchTerm, sortDirection, locale }),
+    () =>
+      getVisiblePlayerFriends({
+        friends,
+        searchTerm,
+        sortDirection,
+        locale
+      }),
     [friends, locale, searchTerm, sortDirection]
   )
 
