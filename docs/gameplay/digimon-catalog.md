@@ -135,7 +135,7 @@ The Digimon Reference Book describes Baby II / In-Training Digimon as unable to 
 | Wanyamon     |     38 |      34 |      56 |
 | Yarmon       |     30 |      36 |      55 |
 
-The `attribute` field remains `None` for this stage. The move assignment to `fast` or `charged`, element, damage, cooldown, IVs, and CP are Digimon GO game rules, not official values.
+The `attribute` field is `No Attribute` for this stage. The move assignment to `fast` or `charged`, element, damage, cooldown, IVs, and CP are Digimon GO game rules, not official values.
 
 ## Spawn distribution
 
