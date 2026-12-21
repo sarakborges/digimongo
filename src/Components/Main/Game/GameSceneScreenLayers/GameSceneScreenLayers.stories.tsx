@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { GameSceneScreenLayers } from './GameSceneScreenLayers.component'
 import type { GameSceneController } from '../GameScene/GameScene.type'
+import { GameSceneScreenLayers } from './GameSceneScreenLayers.component'
 
 const profile = {
   name: 'Tamer',
@@ -30,75 +30,58 @@ const profile = {
   }
 }
 
-const controller = {
-  activeGameScreen: 'menu',
-  profile,
-  collection: [],
-  digitamas: [],
-  selectedDigimon: null,
-  previousDigimon: null,
-  nextDigimon: null,
-  selectedIndex: 0,
-  visibleCount: 0,
-  handleCloseMenu: () => undefined,
-  handleOpenCollection: () => undefined,
-  handleOpenInventory: () => undefined,
-  handleOpenEncyclopedia: () => undefined,
-  handleOpenResearch: () => undefined,
-  handleBackToMenu: () => undefined,
-  handleOpenFromCollection: () => undefined,
-  handleVisibleIdsChange: () => undefined,
-  saveDigimonCollectionSort: async () => undefined,
-  handleTrain: async () => true,
-  handleRename: async () => true,
-  returnFromDetails: () => undefined,
-  handleDecompose: async () => true,
-  handleNavigate: () => undefined,
-  markPageSeen: () => undefined,
-  renamePlayerName: async () => true,
-  notifyGameEvent: () => undefined,
-  handleCloseProfile: () => undefined,
-  isSavingCapture: false,
-  captureFlashVisible: false,
-  handleCaptureFlashEnd: () => undefined,
-  loadingFinished: true,
-  screenTransitionKey: 0,
-  completeTransition: () => undefined,
-  levelUpLevel: null,
-  isMapActive: true,
-  dismissLevelUp: () => undefined,
-  selectedEncounter: null,
-  selectedSpecies: null,
-  capturedSpecies: null,
-  lastCaptureRewards: rewards,
-  captureSaveError: null,
-  retryCaptureSave: () => undefined,
-  handleCaptureSuccess: () => undefined,
-  handleCaptureFlee: async () => true,
-  handleCaptureExit: () => undefined,
-  handleViewCapturedDigimon: () => undefined,
-  handleSuccessReturn: () => undefined,
-  selectedPointOfInterest: null,
-  selectedDungeon: null,
-  markPoiIntroductionSeen: () => undefined,
-  markDungeonIntroductionSeen: () => undefined,
-  handleCollectPointOfInterestReward: async () => true,
-  handleClosePointOfInterest: () => undefined,
-  handleCloseDungeon: () => undefined,
-  error: null,
-  position: { latitude: -30.0346, longitude: -51.2177 },
-  playerSessionReady: true,
-  mapReady: true,
-  pointsOfInterestReady: true,
-  gameToasts: [],
-  handleJoystickInput: () => undefined,
-  retryLocation: () => undefined,
-  handleLoadingFinished: () => undefined,
-  dismissGameToast: () => undefined,
-  handleOpenMenu: () => undefined,
-  handleOpenProfile: () => undefined,
-  handleOpenQuests: () => undefined
-} as unknown as GameSceneController
+const rewards = {
+  digitalEnergy: 10,
+  speciesCode: 1,
+  fieldCodes: [{ field: "Dragon's Roar", quantity: 2 }],
+  attributeCodes: [{ attribute: 'Vaccine', quantity: 1 }],
+  codeFragments: 1,
+  patternDiscovered: true,
+  experience: 20,
+  firstSpeciesBonus: 5,
+  dailyBonus: 3,
+  noErrorsBonus: 2
+}
+
+const controller = new Proxy(
+  {
+    activeGameScreen: 'menu',
+    profile,
+    collection: [],
+    digitamas: [],
+    selectedDigimon: null,
+    previousDigimon: null,
+    nextDigimon: null,
+    selectedIndex: 0,
+    visibleCount: 0,
+    captureFlashVisible: false,
+    loadingFinished: true,
+    isSavingCapture: false,
+    screenTransitionKey: 0,
+    levelUpLevel: null,
+    isMapActive: true,
+    selectedEncounter: null,
+    selectedSpecies: null,
+    capturedSpecies: null,
+    lastCaptureRewards: rewards,
+    captureSaveError: null,
+    selectedPointOfInterest: null,
+    selectedDungeon: null,
+    error: null,
+    position: { latitude: -30.0346, longitude: -51.2177 },
+    playerSessionReady: true,
+    mapReady: true,
+    pointsOfInterestReady: true,
+    gameToasts: []
+  },
+  {
+    get(target, property) {
+      return Reflect.has(target, property)
+        ? Reflect.get(target, property)
+        : () => undefined
+    }
+  }
+) as unknown as GameSceneController
 
 const meta = {
   title: 'Components/Main/Game/GameSceneScreenLayers',
