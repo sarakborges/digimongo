@@ -4,8 +4,6 @@ import { DigimonCollectionScreen } from '../DigimonCollectionScreen'
 import { DigimonDetailsScreen } from '../DigimonDetailsScreen'
 import type { GameCollectionLayerProps } from './GameCollectionLayer.type'
 
-import './GameCollectionLayer.style.css'
-
 export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
   screen,
   collection,
@@ -29,7 +27,7 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
   onDecompose,
   onNavigate
 }) => (
-  <div className="game-collection-layer">
+  <>
     {(screen === 'collection' || screen === 'details') && (
       <DigimonCollectionScreen
         collection={collection}
@@ -67,5 +65,5 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
         canNavigateNext={selectedIndex >= 0 && selectedIndex < visibleCount - 1}
       />
     )}
-  </div>
+  </>
 )

@@ -48,45 +48,47 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
       )}
 
       <div className="game-canvas">
-        {playerSessionError ? (
-          <div className="game-session-error" role="alert">
-            <h1>{getTexts('GAME_PLAYER_SESSION_ERROR_TITLE')}</h1>
-            <p>{getTexts('GAME_PLAYER_SESSION_ERROR_DESCRIPTION')}</p>
-          </div>
-        ) : isLoading ? (
-          <LoadingScreen
-            error={error}
-            locationReady={position !== null}
-            playerSessionReady={playerSessionReady}
-            mapReady={mapReady}
-            pointsOfInterestReady={pointsOfInterestReady}
-            onRetry={retryLocation}
-            onFinished={handleLoadingFinished}
-          />
-        ) : !profile?.name?.trim() ? (
-          <Onboarding
-            onProfileCreated={async (name) => {
-              if (profile) {
-                if (!(await renamePlayerName(name))) {
-                  throw new Error(
-                    getTexts('GAME_PLAYER_PROFILE_NAME_SAVE_ERROR')
-                  )
-                }
-                return
-              }
-
-              await saveProfile(name)
-            }}
-          />
-        ) : (
-          <>
-            <GameSceneWorldLayers controller={{ ...controller, profile }} />
-            <GameSceneScreenLayers
-              controller={{ ...controller, profile }}
-              onLogout={onLogout}
+        <div className="game-canvas-layer">
+          {playerSessionError ? (
+            <div className="game-session-error" role="alert">
+              <h1>{getTexts('GAME_PLAYER_SESSION_ERROR_TITLE')}</h1>
+              <p>{getTexts('GAME_PLAYER_SESSION_ERROR_DESCRIPTION')}</p>
+            </div>
+          ) : isLoading ? (
+            <LoadingScreen
+              error={error}
+              locationReady={position !== null}
+              playerSessionReady={playerSessionReady}
+              mapReady={mapReady}
+              pointsOfInterestReady={pointsOfInterestReady}
+              onRetry={retryLocation}
+              onFinished={handleLoadingFinished}
             />
-          </>
-        )}
+          ) : !profile?.name?.trim() ? (
+            <Onboarding
+              onProfileCreated={async (name) => {
+                if (profile) {
+                  if (!(await renamePlayerName(name))) {
+                    throw new Error(
+                      getTexts('GAME_PLAYER_PROFILE_NAME_SAVE_ERROR')
+                    )
+                  }
+                  return
+                }
+
+                await saveProfile(name)
+              }}
+            />
+          ) : (
+            <>
+              <GameSceneWorldLayers controller={{ ...controller, profile }} />
+              <GameSceneScreenLayers
+                controller={{ ...controller, profile }}
+                onLogout={onLogout}
+              />
+            </>
+          )}
+        </div>
       </div>
     </main>
   )

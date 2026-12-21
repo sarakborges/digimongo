@@ -8,8 +8,6 @@ import type {
 import { CaptureScreen } from '../CaptureScreen'
 import { CaptureSuccessScreen } from '../CaptureSuccessScreen'
 
-import './GameCaptureLayer.style.css'
-
 type GameCaptureLayerProps = {
   encounter: DigimonEncounter | null
   encounterSpecies?: DigimonSpecies
@@ -39,7 +37,7 @@ export const GameCaptureLayer: FC<GameCaptureLayerProps> = ({
   onViewDigimon,
   onReturnToMap
 }) => (
-  <div className="game-capture-layer">
+  <>
     {encounter && encounterSpecies && (
       <CaptureScreen
         encounter={encounter}
@@ -60,5 +58,5 @@ export const GameCaptureLayer: FC<GameCaptureLayerProps> = ({
         onReturnToMap={onReturnToMap}
       />
     )}
-  </div>
+  </>
 )

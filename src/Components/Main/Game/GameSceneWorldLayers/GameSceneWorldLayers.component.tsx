@@ -6,8 +6,6 @@ import { getGameCaptureLayerProps } from './getGameCaptureLayerProps.helper'
 import { getGamePointLayerProps } from './getGamePointLayerProps.helper'
 import { getGameWorldOverlayProps } from './getGameWorldOverlayProps.helper'
 
-import './GameSceneWorldLayers.style.css'
-
 type GameSceneWorldLayersProps = {
   controller: GameSceneController
 }

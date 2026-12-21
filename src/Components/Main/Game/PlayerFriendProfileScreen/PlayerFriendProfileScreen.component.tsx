@@ -2,8 +2,8 @@ import type { PlayerFriend } from '../../../../Types'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendProfileActions } from '../PlayerFriendProfileActions'
-import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
+import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerFriendProfile } from '../../../../Helpers/Systems/Friends'
@@ -39,10 +39,9 @@ export function PlayerFriendProfileScreen({
       >
         <PlayerProfileIdentity name={profile?.name ?? friend.name} readOnly />
         {profile && (
-          <PlayerProfileActivity
-            dailyStreaks={profile.dailyStreaks}
+          <PlayerProfileLevelProgress
+            experience={profile.experience}
             showProgress={false}
-            showMetrics={false}
           />
         )}
         {isLoading && (

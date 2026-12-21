@@ -5,8 +5,6 @@ import { GameTransitionLayer } from '../GameTransitionLayer'
 import { getGameCollectionLayerProps } from './getGameCollectionLayerProps.helper'
 import { getGameMenuLayerProps } from './getGameMenuLayerProps.helper'
 
-import './GameSceneScreenLayers.style.css'
-
 type GameSceneScreenLayersProps = {
   controller: GameSceneController
   onLogout: () => void

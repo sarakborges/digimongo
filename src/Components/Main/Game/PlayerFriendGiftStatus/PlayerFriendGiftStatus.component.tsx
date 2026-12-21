@@ -34,11 +34,13 @@ export function PlayerFriendGiftStatus({
         </span>
       )}
       {sentAt && (
-        <span className="player-friends-list-gift-status player-friends-list-gift-status-sent">
+        <span
+          className="player-friends-list-gift-status player-friends-list-gift-status-sent"
+          aria-label={getTexts('GAME_FRIENDS_GIFT_PENDING_LABEL')}
+          title={formatGiftSentAt(sentAt)}
+        >
           <FaGift aria-hidden="true" />
-          {getTexts('GAME_FRIENDS_GIFT_SENT_WAITING_LABEL', {
-            '{{DATE}}': formatGiftSentAt(sentAt)
-          })}
+          {formatGiftSentAt(sentAt)}
         </span>
       )}
     </span>

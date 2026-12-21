@@ -7,8 +7,6 @@ import type {
 import { DungeonScreen } from '../DungeonScreen'
 import { PointOfInterestScreen } from '../PointOfInterestScreen'
 
-import './GamePointLayer.style.css'
-
 type GamePointLayerProps = {
   pointOfInterest: PointOfInterest | null
   dungeon: PointOfInterest | null
@@ -34,7 +32,7 @@ export const GamePointLayer: FC<GamePointLayerProps> = ({
   onClosePointOfInterest,
   onCloseDungeon
 }) => (
-  <div className="game-point-layer">
+  <>
     {pointOfInterest && (
       <PointOfInterestScreen
         point={pointOfInterest}
@@ -52,5 +50,5 @@ export const GamePointLayer: FC<GamePointLayerProps> = ({
         onClose={onCloseDungeon}
       />
     )}
-  </div>
+  </>
 )

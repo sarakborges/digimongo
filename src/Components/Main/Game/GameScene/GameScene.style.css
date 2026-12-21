@@ -1,5 +1,14 @@
 /* Screen composition inherits its visual styles from the Game container. */
 
+.game-canvas-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .game-session-error {
   display: flex;
   flex-direction: column;

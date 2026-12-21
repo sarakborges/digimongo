@@ -29,6 +29,7 @@ function isFriendProfile(value: unknown): value is PlayerFriendProfile {
   return (
     typeof value.id === 'string' &&
     typeof value.name === 'string' &&
+    typeof value.experience === 'number' &&
     typeof value.giftCount === 'number' &&
     isDailyStreak(value.dailyStreaks.captures) &&
     isDailyStreak(value.dailyStreaks.accessPoints) &&
