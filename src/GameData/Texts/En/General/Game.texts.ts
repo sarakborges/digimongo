@@ -171,8 +171,7 @@ export const GAME_FRIENDS_GIFT_SEND_LABEL = 'Send gift'
 export const GAME_FRIENDS_GIFT_PENDING_LABEL = 'Gift pending'
 export const GAME_FRIENDS_GIFT_SENT_TODAY_LABEL = 'Gift already sent today'
 export const GAME_FRIENDS_GIFT_OPEN_LABEL = 'Open gift'
-export const GAME_FRIENDS_GIFT_TO_OPEN_LABEL =
-  'GIFT TO OPEN · SENT {{DATE}}'
+export const GAME_FRIENDS_GIFT_TO_OPEN_LABEL = 'GIFT TO OPEN · SENT {{DATE}}'
 export const GAME_FRIENDS_GIFT_SENT_WAITING_LABEL =
   'GIFT SENT · {{DATE}} · WAITING FOR OPENING'
 export const GAME_FRIENDS_GIFT_ACTION_ERROR =

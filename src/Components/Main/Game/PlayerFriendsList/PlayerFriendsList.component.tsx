@@ -1,8 +1,8 @@
 import { GameListItem } from '../../../../DesignSystem/GameListItem'
-import { PlayerFriendGiftStatus } from '../PlayerFriendGiftStatus'
 import type { PlayerFriend } from '../../../../Types'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
+import { PlayerFriendGiftStatus } from '../PlayerFriendGiftStatus'
 import { FaUser } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
