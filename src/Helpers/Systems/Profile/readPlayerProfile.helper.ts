@@ -57,7 +57,12 @@ export function readPlayerProfile(
       String(attribute) === 'None' ? 'No Attribute' : attribute
     )
     const attributesCaught: DigimonAttribute[] = capturedSpeciesWithoutAttribute
-      ? [...new Set<DigimonAttribute>([...storedAttributesCaught, 'No Attribute'])]
+      ? [
+          ...new Set<DigimonAttribute>([
+            ...storedAttributesCaught,
+            'No Attribute'
+          ])
+        ]
       : storedAttributesCaught
 
     if (capturedSpeciesWithoutAttribute) {
