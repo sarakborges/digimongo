@@ -19,13 +19,10 @@ const FIELD_ABBREVIATIONS: Record<string, string> = {
 }
 
 const ATTRIBUTE_ABBREVIATIONS: Record<string, string> = {
-  data: 'Da',
-  vaccine: 'Va',
-  virus: 'Vi',
-  none: 'No',
-  free: 'Fr',
-  variable: 'Ba',
-  unknown: 'Uk'
+  data: 'DA',
+  virus: 'VI',
+  vaccine: 'VA',
+  none: 'NA'
 }
 
 export type CaptureRewardCategory = {
