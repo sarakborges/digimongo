@@ -27,7 +27,9 @@ type PlayerProfileScreenProps = {
 }
 
 export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
-  const [selectedFriend, setSelectedFriend] = useState<PlayerFriend | null>(null)
+  const [selectedFriend, setSelectedFriend] = useState<PlayerFriend | null>(
+    null
+  )
 
   const handleClose = () => {
     if (selectedFriend) {
@@ -43,23 +45,23 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
       className="player-profile-screen game-screen-surface"
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
     >
-    <PlayerProfileScreenTabs
-      name={props.name}
-      experience={props.experience}
-      digitalEnergy={props.digitalEnergy}
-      codeFragments={props.codeFragments}
-      discoveredPatternsCount={props.discoveredPatternsCount}
-      statistics={props.statistics}
-      dailyStreaks={props.dailyStreaks}
-      onRenamePlayerName={props.onRenamePlayerName}
-      notifyGameEvent={props.notifyGameEvent}
-      selectedFriend={selectedFriend}
-      onSelectFriend={setSelectedFriend}
-    />
-    <GameScreenBackButton
-      ariaLabel={getTexts('GAME_CLOSE_MENU')}
-      onClick={handleClose}
-    />
+      <PlayerProfileScreenTabs
+        name={props.name}
+        experience={props.experience}
+        digitalEnergy={props.digitalEnergy}
+        codeFragments={props.codeFragments}
+        discoveredPatternsCount={props.discoveredPatternsCount}
+        statistics={props.statistics}
+        dailyStreaks={props.dailyStreaks}
+        onRenamePlayerName={props.onRenamePlayerName}
+        notifyGameEvent={props.notifyGameEvent}
+        selectedFriend={selectedFriend}
+        onSelectFriend={setSelectedFriend}
+      />
+      <GameScreenBackButton
+        ariaLabel={getTexts('GAME_CLOSE_MENU')}
+        onClick={handleClose}
+      />
     </section>
   )
 }
