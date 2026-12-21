@@ -87,7 +87,8 @@ export function getCaptureRewardCategories(
     ({ attribute, quantity }) => ({
       label: getTexts('GAME_CAPTURE_ATTRIBUTE_CODE_SHORT_LABEL', {
         '{{NAME}}':
-          ATTRIBUTE_ABBREVIATIONS[attribute.toLowerCase()] ?? attribute.toUpperCase()
+          ATTRIBUTE_ABBREVIATIONS[attribute.toLowerCase()] ??
+          attribute.toUpperCase()
       }),
       value: '+' + numberFormatter.format(quantity)
     })
