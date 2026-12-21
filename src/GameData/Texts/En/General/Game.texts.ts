@@ -397,6 +397,14 @@ export const GAME_FRIENDS_CODE_COPY_FAILED_TOAST = 'Could not copy Friend Code'
 export const GAME_FRIENDS_LIST_EMPTY_TITLE = 'NO FRIENDS YET'
 export const GAME_FRIENDS_LIST_EMPTY_DESCRIPTION =
   'Add a friend using their Friend Code to get started.'
+export const GAME_FRIENDS_LIST_SEARCH_LABEL = 'Search friends'
+export const GAME_FRIENDS_LIST_SEARCH_PLACEHOLDER = 'Search friends or Friend Codes'
+export const GAME_FRIENDS_LIST_CLEAR_SEARCH_LABEL = 'Clear friends search'
+export const GAME_FRIENDS_SORT_BUTTON_LABEL =
+  'Sort friends by name, {{DIRECTION}}'
+export const GAME_FRIENDS_LIST_NO_RESULTS_TITLE = 'NO FRIENDS MATCH'
+export const GAME_FRIENDS_LIST_NO_RESULTS_DESCRIPTION =
+  'Try another name or Friend Code.'
 export const GAME_FRIENDS_RECEIVED_EMPTY_TITLE = 'NO RECEIVED REQUESTS'
 export const GAME_FRIENDS_RECEIVED_EMPTY_DESCRIPTION =
   'New friend requests will appear here.'

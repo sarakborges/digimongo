@@ -1,5 +1,3 @@
-import { useState } from 'react'
-
 import type { GameNotification, PlayerFriend } from '../../../../Types'
 import { PlayerFriendProfileScreen } from '../PlayerFriendProfileScreen'
 import { PlayerProfileFriendsTabs } from '../PlayerProfileFriendsTabs'
@@ -10,16 +8,17 @@ import './PlayerProfileFriends.style.css'
 
 type PlayerProfileFriendsProps = {
   notifyGameEvent: (notification: GameNotification) => void
+  selectedFriend: PlayerFriend | null
+  onSelectFriend: (friend: PlayerFriend | null) => void
   onBoundarySwipe: (direction: -1 | 1) => boolean
 }
 
 export function PlayerProfileFriends({
   notifyGameEvent,
-  onBoundarySwipe
+  onBoundarySwipe,
+  selectedFriend,
+  onSelectFriend
 }: PlayerProfileFriendsProps) {
-  const [selectedFriend, setSelectedFriend] = useState<PlayerFriend | null>(
-    null
-  )
   const actions = usePlayerFriendActions({ notifyGameEvent })
 
   if (selectedFriend) {
@@ -32,7 +31,7 @@ export function PlayerProfileFriends({
       <div className="player-profile-friends game-screen-tab-panel">
         <PlayerFriendProfileScreen
           friend={friend}
-          onBack={() => setSelectedFriend(null)}
+          onBack={() => onSelectFriend(null)}
           onRemoveFriend={actions.removeFriend}
         />
       </div>
@@ -46,7 +45,7 @@ export function PlayerProfileFriends({
       receivedRequests={actions.friends.friends?.receivedRequests ?? []}
       friendCode={actions.friends.friends?.friendCode ?? ''}
       disabled={actions.friends.isBusy}
-      onSelectFriend={setSelectedFriend}
+      onSelectFriend={onSelectFriend}
       onAddFriend={actions.addFriend}
       onAcceptRequest={actions.acceptRequest}
       onRejectRequest={actions.rejectRequest}

@@ -1,8 +1,9 @@
-import type { FC } from 'react'
+import { useState, type FC } from 'react'
 
 import type {
   GameNotification,
   PlayerDailyStreaks,
+  PlayerFriend,
   PlayerProfileStatistics
 } from '../../../../Types'
 import { GameScreenBackButton } from '../GameScreenBackButton'
@@ -25,11 +26,23 @@ type PlayerProfileScreenProps = {
   onClose: () => void
 }
 
-export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => (
-  <section
-    className="player-profile-screen game-screen-surface"
-    aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
-  >
+export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
+  const [selectedFriend, setSelectedFriend] = useState<PlayerFriend | null>(null)
+
+  const handleClose = () => {
+    if (selectedFriend) {
+      setSelectedFriend(null)
+      return
+    }
+
+    props.onClose()
+  }
+
+  return (
+    <section
+      className="player-profile-screen game-screen-surface"
+      aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+    >
     <PlayerProfileScreenTabs
       name={props.name}
       experience={props.experience}
@@ -40,10 +53,13 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => (
       dailyStreaks={props.dailyStreaks}
       onRenamePlayerName={props.onRenamePlayerName}
       notifyGameEvent={props.notifyGameEvent}
+      selectedFriend={selectedFriend}
+      onSelectFriend={setSelectedFriend}
     />
     <GameScreenBackButton
       ariaLabel={getTexts('GAME_CLOSE_MENU')}
-      onClick={props.onClose}
+      onClick={handleClose}
     />
-  </section>
-)
+    </section>
+  )
+}

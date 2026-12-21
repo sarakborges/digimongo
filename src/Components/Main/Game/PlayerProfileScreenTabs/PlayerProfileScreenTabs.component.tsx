@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import type {
   GameNotification,
+  PlayerFriend,
   PlayerDailyStreaks,
   PlayerProfileStatistics
 } from '../../../../Types'
@@ -25,6 +26,8 @@ type PlayerProfileScreenTabsProps = {
   dailyStreaks: PlayerDailyStreaks
   onRenamePlayerName: (name: string) => boolean | Promise<boolean>
   notifyGameEvent: (notification: GameNotification) => void
+  selectedFriend: PlayerFriend | null
+  onSelectFriend: (friend: PlayerFriend | null) => void
 }
 
 export function PlayerProfileScreenTabs({
@@ -36,7 +39,9 @@ export function PlayerProfileScreenTabs({
   statistics,
   dailyStreaks,
   onRenamePlayerName,
-  notifyGameEvent
+  notifyGameEvent,
+  selectedFriend,
+  onSelectFriend
 }: PlayerProfileScreenTabsProps) {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
   const tabs: GameTabOption<'me' | 'friends'>[] = [
@@ -44,6 +49,10 @@ export function PlayerProfileScreenTabs({
     { value: 'friends', label: getTexts('GAME_PLAYER_PROFILE_TAB_FRIENDS') }
   ]
   const tabValues = tabs.map((tab) => tab.value)
+  const handleSelectFriend = (friend: PlayerFriend | null) => {
+    if (friend) setActiveTab('friends')
+    onSelectFriend(friend)
+  }
   const swipe = useGameTabsSwipe({
     activeTab,
     tabValues,
@@ -87,6 +96,8 @@ export function PlayerProfileScreenTabs({
             <PlayerProfileFriends
               notifyGameEvent={notifyGameEvent}
               onBoundarySwipe={swipe.handleBoundarySwipe}
+              selectedFriend={selectedFriend}
+              onSelectFriend={handleSelectFriend}
             />
           )
         }
