@@ -1,0 +1,28 @@
+# Friends and gifts
+
+## Friend profiles
+
+The friends list opens a read-only profile for the selected player. It shows the same identity presentation used by the local player profile, but does not expose EXP, level progression, or collection metrics. The local player's profile remains the only place where those statistics are displayed.
+
+Removing a friend is available only from that friend's profile. The floating actions are ordered with Gift above Remove Friend.
+
+## Gifts
+
+Access Points add one `gift` item to the player's inventory. Sending a gift consumes one item and creates a pending gift for an accepted friend. The recipient must open it before the gift is credited. A sender cannot send another gift to the same friend while one is pending, and the same pair can exchange at most one gift per calendar day in the `America/Sao_Paulo` timezone.
+
+Opening a gift grants:
+
+- 100 EXP
+- 10 Digital Energy
+- 1 Digitama, provided the recipient has fewer than 9 Digitamas
+
+If the Digitama capacity is full, EXP and Digital Energy are still granted and the Digitama reward is omitted. The gift's pending state, sender inventory decrement, recipient state update, and reward credit are handled by backend transactions.
+
+The public friend-profile response contains only the friend's ID and name, the viewer's available gift count, and whether a gift is pending from the viewer or to the viewer. It does not expose the friend's EXP, inventory, Digitamas, or metrics.
+
+## API
+
+- `GET /api/players/friends/:friendId/profile` — read-only friend identity and gift state.
+- `POST /api/players/friends/:friendId/gifts` — send a gift.
+- `POST /api/players/friends/:friendId/gifts/open` — open a gift received from that friend.
+- Friend removal continues through the authenticated realtime `friends.action` message with `action: remove` and the friendship ID.

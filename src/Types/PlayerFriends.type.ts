@@ -1,5 +1,6 @@
 export type PlayerFriend = {
   id: string
+  friendshipId: string
   name: string
   friendCode: string
 }
@@ -16,4 +17,20 @@ export type PlayerFriendsState = {
   friends: PlayerFriend[]
   sentRequests: PlayerFriendRequest[]
   receivedRequests: PlayerFriendRequest[]
+}
+
+export type PlayerFriendProfile = {
+  id: string
+  name: string
+  giftCount: number
+  giftStatus: 'none' | 'sent' | 'received'
+}
+
+export type PlayerFriendGiftActionResult = {
+  giftCount?: number
+  rewards?: {
+    experience: number
+    digitalEnergy: number
+    digitamas: number
+  }
 }

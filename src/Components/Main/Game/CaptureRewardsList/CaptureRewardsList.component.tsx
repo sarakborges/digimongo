@@ -34,12 +34,9 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
     categories.find(
       ({ label }) => label === getTexts('GAME_CAPTURE_REWARDS_CATEGORY_OTHER')
     )?.entries ?? []
-  const resourceEntries = [
-    ...codeEntries,
-    ...otherEntries.filter(
-      ({ label }) => label !== getTexts('GAME_CAPTURE_PATTERN_DISCOVERED_LABEL')
-    )
-  ]
+  const resourceEntries = otherEntries.filter(
+    ({ label }) => label !== getTexts('GAME_CAPTURE_PATTERN_DISCOVERED_LABEL')
+  )
   const totalExperience =
     rewards.experience +
     rewards.firstSpeciesBonus +
@@ -78,6 +75,7 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
           </strong>
         </div>
       )}
+      <CaptureRewardsResourceList entries={codeEntries} />
       <CaptureRewardsResourceList
         entries={resourceEntries}
         patternName={rewards.patternDiscovered ? species.name : undefined}

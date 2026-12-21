@@ -1,6 +1,7 @@
 import type {
   Coordinates,
   PlayerDigitama,
+  PlayerFriendGiftActionResult,
   PlayerFriendsState,
   PlayerInventoryItem,
   PlayerProfile,
@@ -409,6 +410,63 @@ export async function performPlayerCloudAction(
   notifyPlayerCloudListeners()
 
   return result
+}
+
+export async function performPlayerFriendGiftAction(
+  friendId: string,
+  action: 'send' | 'open'
+): Promise<PlayerFriendGiftActionResult> {
+  const path =
+    '/api/players/friends/' +
+    encodeURIComponent(friendId) +
+    '/gifts' +
+    (action === 'open' ? '/open' : '')
+  const result = await requestPlayerCloudAction(path, {})
+
+  if (!isRecord(result)) {
+    throw new Error('O servidor retornou uma resposta de gift inválida.')
+  }
+
+  const currentState = requirePlayerCloudState()
+  let nextState = currentState
+
+  if (action === 'send' && typeof result.giftCount === 'number') {
+    const inventory = currentState.inventory.filter(
+      (item) => item.itemId !== 'gift'
+    )
+    if (result.giftCount > 0) {
+      inventory.push({ itemId: 'gift', quantity: result.giftCount })
+    }
+    nextState = { ...currentState, inventory }
+  }
+
+  if (action === 'open' && isRecord(result.state)) {
+    const updatedState = normalizePlayerCloudState(result.state)
+    nextState = {
+      ...currentState,
+      profile: updatedState.profile,
+      digitamas: updatedState.digitamas
+    }
+  }
+
+  setPlayerCloudState(nextState)
+  notifyPlayerCloudListeners()
+
+  const rewards = isRecord(result.rewards) ? result.rewards : null
+  return {
+    ...(typeof result.giftCount === 'number'
+      ? { giftCount: result.giftCount }
+      : {}),
+    ...(rewards
+      ? {
+          rewards: {
+            experience: Number(rewards.experience) || 0,
+            digitalEnergy: Number(rewards.digitalEnergy) || 0,
+            digitamas: Number(rewards.digitamas) || 0
+          }
+        }
+      : {})
+  }
 }
 
 export async function performPlayerFriendsAction(

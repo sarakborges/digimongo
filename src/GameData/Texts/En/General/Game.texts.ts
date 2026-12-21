@@ -161,6 +161,18 @@ export const GAME_COLLECTION_VIEW_LIST = 'List'
 export const GAME_COLLECTION_VIEW_TABLE = 'Table'
 export const GAME_COLLECTION_VIEW_BUTTON_LABEL = 'Switch to {{FORMAT}} view'
 
+// Friend profiles and gifts
+export const GAME_FRIENDS_OPEN_PROFILE_LABEL = 'Open {{NAME}} profile'
+export const GAME_FRIENDS_PROFILE_LABEL = 'Friend profile'
+export const GAME_FRIENDS_PROFILE_BACK_LABEL = 'Back to friends'
+export const GAME_FRIENDS_GIFT_SEND_LABEL = 'Send gift'
+export const GAME_FRIENDS_GIFT_PENDING_LABEL = 'Gift pending'
+export const GAME_FRIENDS_GIFT_OPEN_LABEL = 'Open gift'
+export const GAME_FRIENDS_GIFT_ACTION_ERROR =
+  'Could not process this gift. Try again.'
+export const GAME_FRIENDS_GIFT_REWARDS_RECEIVED =
+  'Received: +{{EXP}} EXP · +{{ENERGY}} DIGITAL ENERGY · +{{DIGITAMAS}} DIGITAMAS'
+
 // Digimon details
 export const GAME_DETAILS_SCREEN_LABEL = '{{NAME}} details'
 export const GAME_DETAILS_NICKNAME_LABEL = 'Nickname'
