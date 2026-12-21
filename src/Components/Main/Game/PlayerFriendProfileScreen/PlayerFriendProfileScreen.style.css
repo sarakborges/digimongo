@@ -11,8 +11,8 @@
 .player-friend-profile-actions {
   position: absolute;
   z-index: 2;
-  right: var(--space-4);
-  bottom: calc(var(--space-4) + 44px);
+  right: 18px;
+  bottom: 18px;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
