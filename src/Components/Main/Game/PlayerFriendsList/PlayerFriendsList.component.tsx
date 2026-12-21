@@ -8,8 +8,11 @@ import { PlayerFriendGiftStatus } from '../PlayerFriendGiftStatus'
 import { PlayerFriendsListControls } from '../PlayerFriendsListControls'
 import { FaUser } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { getVisiblePlayerFriends } from '../../../../Helpers/Systems/Friends'
+import { getTextLocale, getTexts } from '../../../../Helpers/Language'
+import {
+  formatFriendCode,
+  getVisiblePlayerFriends
+} from '../../../../Helpers/Systems/Friends'
 
 import './PlayerFriendsList.style.css'
 
@@ -25,9 +28,10 @@ export function PlayerFriendsList({
   onSelect
 }: PlayerFriendsListProps) {
   const [searchTerm, setSearchTerm] = useState('')
+  const locale = getTextLocale()
   const visibleFriends = useMemo(
-    () => getVisiblePlayerFriends({ friends, searchTerm, sortDirection }),
-    [friends, searchTerm, sortDirection]
+    () => getVisiblePlayerFriends({ friends, searchTerm, sortDirection, locale }),
+    [friends, locale, searchTerm, sortDirection]
   )
 
   if (friends.length === 0) {
@@ -66,7 +70,7 @@ export function PlayerFriendsList({
               <span className="game-list-item-copy">
                 <strong className="game-list-item-title">{friend.name}</strong>
                 <span className="game-list-item-description">
-                  {friend.friendCode}
+                  {formatFriendCode(friend.friendCode)}
                 </span>
                 <PlayerFriendGiftStatus
                   receivedAt={friend.pendingGiftReceivedAt}

@@ -1,19 +1,19 @@
 import type { PlayerFriend } from '../../../Types'
-import { getTextLocale } from '../../Language'
 import { formatFriendCode } from './formatFriendCode.helper'
 
 type GetVisiblePlayerFriendsArgs = {
   friends: PlayerFriend[]
   searchTerm: string
   sortDirection: 'ascending' | 'descending'
+  locale: string
 }
 
 export function getVisiblePlayerFriends({
   friends,
   searchTerm,
-  sortDirection
+  sortDirection,
+  locale
 }: GetVisiblePlayerFriendsArgs): PlayerFriend[] {
-  const locale = getTextLocale()
   const normalizedSearch = searchTerm.trim().toLocaleLowerCase(locale)
 
   return [...friends]

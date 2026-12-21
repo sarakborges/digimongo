@@ -13,6 +13,7 @@ import type {
 } from './PlayerProfileFriendsTabs.type'
 
 export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
+  const { onBoundarySwipe, ...tabProps } = props
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
   const [sortDirection, setSortDirection] = useState<
     'ascending' | 'descending'
@@ -27,9 +28,8 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
     activeTab,
     tabValues,
     onNavigate: setActiveTab,
-    onBoundarySwipe: props.onBoundarySwipe
+    onBoundarySwipe
   })
-  const { onBoundarySwipe, ...tabProps } = props
 
   return (
     <div
