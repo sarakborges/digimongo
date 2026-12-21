@@ -14,14 +14,15 @@
 }
 
 .capture-rewards-list-resource span {
-  overflow: hidden;
+  width: 100%;
+  min-width: 0;
   max-width: 100%;
   color: color-mix(in srgb, var(--palette-white) 82%, transparent);
   font-size: var(--font-size-xs);
   font-weight: 750;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .capture-rewards-list-resource strong {
