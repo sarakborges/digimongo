@@ -8,8 +8,6 @@ import { QuestsScreen } from '../QuestsScreen'
 import { ResearchScreen } from '../ResearchScreen'
 import type { GameMenuLayerProps } from './GameMenuLayer.type'
 
-import './GameMenuLayer.style.css'
-
 export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   screen,
   speciesById,
@@ -37,7 +35,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   onCloseProfile,
   onBackToMenu
 }) => (
-  <div className="game-menu-layer">
+  <>
     {screen === 'menu' && (
       <MainMenuScreen
         onClose={onCloseMenu}
@@ -85,5 +83,5 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
         onClose={onCloseProfile}
       />
     )}
-  </div>
+  </>
 )

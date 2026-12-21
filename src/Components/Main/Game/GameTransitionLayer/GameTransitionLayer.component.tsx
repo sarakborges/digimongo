@@ -26,7 +26,7 @@ export function GameTransitionLayer({
   onCloseLevelUp
 }: GameTransitionLayerProps) {
   return (
-    <div className="game-transition-layer">
+    <>
       {captureFlashVisible && (
         <div
           className="game-capture-transition"
@@ -45,6 +45,6 @@ export function GameTransitionLayer({
       {levelUpLevel !== null && (
         <LevelUpModal level={levelUpLevel} onClose={onCloseLevelUp} />
       )}
-    </div>
+    </>
   )
 }

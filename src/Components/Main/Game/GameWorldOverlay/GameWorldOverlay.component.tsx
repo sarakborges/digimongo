@@ -9,8 +9,6 @@ import { MapAttribution } from '../MapAttribution'
 import { PlayerProfileButton } from '../PlayerProfileButton'
 import { QuestsButton } from '../QuestsButton'
 
-import './GameWorldOverlay.style.css'
-
 type GameWorldOverlayProps = {
   isMapActive: boolean
   loadingFinished: boolean
@@ -51,7 +49,7 @@ export const GameWorldOverlay = memo(function GameWorldOverlay({
   onOpenQuests
 }: GameWorldOverlayProps) {
   return (
-    <div className="game-world-overlay">
+    <>
       {isMapActive && <Joystick onInputChange={onJoystickInput} />}
 
       {loadingFinished && (
@@ -82,6 +80,6 @@ export const GameWorldOverlay = memo(function GameWorldOverlay({
           onClick={onOpenProfile}
         />
       )}
-    </div>
+    </>
   )
 })
