@@ -171,6 +171,17 @@ export function useWorldRealtime({
           return
         }
 
+        if (message.type === 'friends.gift.updated') {
+          void refreshPlayerFriendsState().catch((error) => {
+            console.error(
+              'Could not refresh friends after a gift update.',
+              error
+            )
+          })
+          window.dispatchEvent(new Event(FRIENDS_UPDATED_EVENT))
+          return
+        }
+
         if (message.type === 'friends.removed') {
           void refreshPlayerFriendsState().catch((error) => {
             console.error(
