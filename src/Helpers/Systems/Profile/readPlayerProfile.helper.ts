@@ -28,9 +28,8 @@ export function readPlayerProfile(
         (storedStatistics?.fieldsCaught ?? []).map((field) => [field, 1])
       )
     const storedAttributeCounts = {
-      ...(storedStatistics?.attributeCaptureCounts as
-        | Record<string, number>
-        | undefined ??
+      ...((storedStatistics?.attributeCaptureCounts as
+        Record<string, number> | undefined) ??
         Object.fromEntries(
           (storedStatistics?.attributesCaught ?? []).map((attribute) => [
             String(attribute) === 'None' ? 'No Attribute' : attribute,
@@ -48,8 +47,7 @@ export function readPlayerProfile(
     const capturedSpeciesWithoutAttribute = (
       storedStatistics?.speciesCaught ?? []
     ).some(
-      (speciesId) =>
-        DIGIMON_SPECIES[speciesId]?.attribute === 'No Attribute'
+      (speciesId) => DIGIMON_SPECIES[speciesId]?.attribute === 'No Attribute'
     )
     const storedAttributesCaught: DigimonAttribute[] = (
       storedStatistics?.attributesCaught ?? []
