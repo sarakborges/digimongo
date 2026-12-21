@@ -1,7 +1,7 @@
+import { CaptureSuccessScreen } from './CaptureSuccessScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
-import { CaptureSuccessScreen } from './CaptureSuccessScreen.component'
 
 const species = Object.values(DIGIMON_SPECIES)[0]
 
