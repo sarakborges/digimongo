@@ -23,7 +23,7 @@ export type PlayerFriendProfile = {
   id: string
   name: string
   giftCount: number
-  giftStatus: 'none' | 'sent' | 'received'
+  giftStatus: 'none' | 'sent' | 'received' | 'sent-today'
 }
 
 export type PlayerFriendGiftActionResult = {

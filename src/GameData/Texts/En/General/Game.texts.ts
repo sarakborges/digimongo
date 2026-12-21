@@ -167,6 +167,7 @@ export const GAME_FRIENDS_PROFILE_LABEL = 'Friend profile'
 export const GAME_FRIENDS_PROFILE_BACK_LABEL = 'Back to friends'
 export const GAME_FRIENDS_GIFT_SEND_LABEL = 'Send gift'
 export const GAME_FRIENDS_GIFT_PENDING_LABEL = 'Gift pending'
+export const GAME_FRIENDS_GIFT_SENT_TODAY_LABEL = 'Gift already sent today'
 export const GAME_FRIENDS_GIFT_OPEN_LABEL = 'Open gift'
 export const GAME_FRIENDS_GIFT_ACTION_ERROR =
   'Could not process this gift. Try again.'

@@ -21,7 +21,8 @@ function isFriendProfile(value: unknown): value is PlayerFriendProfile {
     typeof profile.giftCount === 'number' &&
     (profile.giftStatus === 'none' ||
       profile.giftStatus === 'sent' ||
-      profile.giftStatus === 'received')
+      profile.giftStatus === 'received' ||
+      profile.giftStatus === 'sent-today')
   )
 }
 
@@ -87,6 +88,18 @@ export function usePlayerFriendProfile(friendId: string) {
       setIsBusy(true)
       try {
         const result = await performPlayerFriendGiftAction(friendId, action)
+        setProfile((current) =>
+          current
+            ? {
+                ...current,
+                giftCount:
+                  action === 'send' && typeof result.giftCount === 'number'
+                    ? result.giftCount
+                    : current.giftCount,
+                giftStatus: action === 'send' ? 'sent' : 'sent-today'
+              }
+            : current
+        )
         await reload()
         return result
       } finally {

@@ -24,16 +24,20 @@ export function PlayerFriendProfileActions({
   const [feedback, setFeedback] = useState('')
   const giftReceived = profile?.giftStatus === 'received'
   const giftSent = profile?.giftStatus === 'sent'
+  const giftSentToday = profile?.giftStatus === 'sent-today'
   const giftDisabled =
     isLoading ||
     isBusy ||
     giftSent ||
+    giftSentToday ||
     (!giftReceived && (profile?.giftCount ?? 0) <= 0)
   const giftLabel = giftReceived
     ? 'GAME_FRIENDS_GIFT_OPEN_LABEL'
     : giftSent
       ? 'GAME_FRIENDS_GIFT_PENDING_LABEL'
-      : 'GAME_FRIENDS_GIFT_SEND_LABEL'
+      : giftSentToday
+        ? 'GAME_FRIENDS_GIFT_SENT_TODAY_LABEL'
+        : 'GAME_FRIENDS_GIFT_SEND_LABEL'
 
   async function handleGiftAction() {
     setFeedback('')
