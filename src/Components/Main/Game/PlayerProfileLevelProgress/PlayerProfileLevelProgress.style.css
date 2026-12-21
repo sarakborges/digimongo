@@ -31,7 +31,7 @@
 
 .player-profile-screen-experience {
   height: 6px;
-  margin: 0 var(--space-4);
+  margin: 0;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--palette-blue) 30%, transparent);
   border-radius: var(--radius-sm);
