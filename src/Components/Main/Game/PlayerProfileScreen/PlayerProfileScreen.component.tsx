@@ -1,8 +1,9 @@
-import type { FC } from 'react'
+import { type FC, useState } from 'react'
 
 import type {
   GameNotification,
   PlayerDailyStreaks,
+  PlayerFriend,
   PlayerProfileStatistics
 } from '../../../../Types'
 import { GameScreenBackButton } from '../GameScreenBackButton'
@@ -25,25 +26,42 @@ type PlayerProfileScreenProps = {
   onClose: () => void
 }
 
-export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => (
-  <section
-    className="player-profile-screen game-screen-surface"
-    aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
-  >
-    <PlayerProfileScreenTabs
-      name={props.name}
-      experience={props.experience}
-      digitalEnergy={props.digitalEnergy}
-      codeFragments={props.codeFragments}
-      discoveredPatternsCount={props.discoveredPatternsCount}
-      statistics={props.statistics}
-      dailyStreaks={props.dailyStreaks}
-      onRenamePlayerName={props.onRenamePlayerName}
-      notifyGameEvent={props.notifyGameEvent}
-    />
-    <GameScreenBackButton
-      ariaLabel={getTexts('GAME_CLOSE_MENU')}
-      onClick={props.onClose}
-    />
-  </section>
-)
+export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
+  const [selectedFriend, setSelectedFriend] = useState<PlayerFriend | null>(
+    null
+  )
+
+  const handleClose = () => {
+    if (selectedFriend) {
+      setSelectedFriend(null)
+      return
+    }
+
+    props.onClose()
+  }
+
+  return (
+    <section
+      className="player-profile-screen game-screen-surface"
+      aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+    >
+      <PlayerProfileScreenTabs
+        name={props.name}
+        experience={props.experience}
+        digitalEnergy={props.digitalEnergy}
+        codeFragments={props.codeFragments}
+        discoveredPatternsCount={props.discoveredPatternsCount}
+        statistics={props.statistics}
+        dailyStreaks={props.dailyStreaks}
+        onRenamePlayerName={props.onRenamePlayerName}
+        notifyGameEvent={props.notifyGameEvent}
+        selectedFriend={selectedFriend}
+        onSelectFriend={setSelectedFriend}
+      />
+      <GameScreenBackButton
+        ariaLabel={getTexts('GAME_CLOSE_MENU')}
+        onClick={handleClose}
+      />
+    </section>
+  )
+}
