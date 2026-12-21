@@ -35,10 +35,13 @@ export function PlayerFriendsList({
       .filter((friend) => {
         if (!normalizedSearch) return true
 
-        return [friend.name, friend.friendCode, formatFriendCode(friend.friendCode)]
-          .some((value) =>
-            value.toLocaleLowerCase(locale).includes(normalizedSearch)
-          )
+        return [
+          friend.name,
+          friend.friendCode,
+          formatFriendCode(friend.friendCode)
+        ].some((value) =>
+          value.toLocaleLowerCase(locale).includes(normalizedSearch)
+        )
       })
       .sort((left, right) => {
         const comparison = left.name.localeCompare(right.name, locale, {
