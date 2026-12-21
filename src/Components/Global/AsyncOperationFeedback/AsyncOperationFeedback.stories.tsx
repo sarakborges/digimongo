@@ -1,0 +1,22 @@
+import type { ComponentProps } from 'react'
+
+import { AsyncOperationFeedback } from './AsyncOperationFeedback.component'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+
+const meta = {
+  title: 'Components/Global/AsyncOperationFeedback/AsyncOperationFeedback',
+  component: AsyncOperationFeedback,
+  tags: ['autodocs']
+} satisfies Meta<typeof AsyncOperationFeedback>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {
+  args: {
+    isSaving: false,
+    errorMessage: null,
+    retryLabel: 'Sample value',
+    onRetry: async () => undefined
+  } as unknown as ComponentProps<typeof AsyncOperationFeedback>
+}

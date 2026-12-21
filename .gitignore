@@ -7,3 +7,5 @@ dist-ssr
 .cache/
 
 .env
+
+storybook-static
