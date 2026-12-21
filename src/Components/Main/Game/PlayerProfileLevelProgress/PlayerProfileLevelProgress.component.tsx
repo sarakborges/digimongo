@@ -14,6 +14,13 @@ export function PlayerProfileLevelProgress({
 }: PlayerProfileLevelProgressProps) {
   const progress = getPlayerExperienceProgress(experience)
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
+  const experienceProgressLabel =
+    progress.level >= 50
+      ? getTexts('GAME_PLAYER_PROFILE_MAX_LEVEL')
+      : getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_PROGRESS_VALUE', {
+          '{{CURRENT}}': numberFormatter.format(progress.currentLevelXp),
+          '{{NEXT}}': numberFormatter.format(progress.nextLevelXp)
+        })
 
   return (
     <div className="player-profile-screen-level">
@@ -34,12 +41,7 @@ export function PlayerProfileLevelProgress({
             <span style={{ transform: `scaleX(${progress.progress})` }} />
           </div>
           <span className="player-profile-screen-experience-value">
-            {progress.level >= 50
-              ? getTexts('GAME_PLAYER_PROFILE_MAX_LEVEL')
-              : getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_PROGRESS_VALUE', {
-                  '{{CURRENT}}': numberFormatter.format(progress.currentLevelXp),
-                  '{{NEXT}}': numberFormatter.format(progress.nextLevelXp)
-                })}
+            {experienceProgressLabel}
           </span>
         </>
       )}
