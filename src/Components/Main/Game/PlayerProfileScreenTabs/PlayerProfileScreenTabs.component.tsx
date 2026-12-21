@@ -2,8 +2,8 @@ import { useState } from 'react'
 
 import type {
   GameNotification,
-  PlayerFriend,
   PlayerDailyStreaks,
+  PlayerFriend,
   PlayerProfileStatistics
 } from '../../../../Types'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
