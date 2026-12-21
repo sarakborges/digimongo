@@ -1,36 +1,16 @@
 import { useState } from 'react'
 
-import type {
-  GameNotification,
-  PlayerFriend,
-  PlayerFriendRequest
-} from '../../../../Types'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
-import { PlayerFriendAdd } from '../PlayerFriendAdd'
-import { PlayerFriendRequests } from '../PlayerFriendRequests'
-import { PlayerFriendsList } from '../PlayerFriendsList'
 import { PlayerFriendsListSortButton } from '../PlayerFriendsListSortButton'
+import { PlayerProfileFriendsTabContent } from '../PlayerProfileFriendsTabContent'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
-
-type PlayerFriendsTab = 'list' | 'requests' | 'add'
-
-type PlayerProfileFriendsTabsProps = {
-  friends: PlayerFriend[]
-  sentRequests: PlayerFriendRequest[]
-  receivedRequests: PlayerFriendRequest[]
-  friendCode: string
-  disabled: boolean
-  notifyGameEvent: (notification: GameNotification) => void
-  onSelectFriend: (friend: PlayerFriend) => void
-  onAddFriend: (friendCode: string) => Promise<boolean>
-  onAcceptRequest: (requestId: string) => Promise<void>
-  onRejectRequest: (requestId: string) => Promise<void>
-  onCancelRequest: (requestId: string) => Promise<void>
-  onBoundarySwipe: (direction: -1 | 1) => boolean
-}
+import type {
+  PlayerFriendsTab,
+  PlayerProfileFriendsTabsProps
+} from './PlayerProfileFriendsTabs.type'
 
 export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
@@ -49,6 +29,7 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
     onNavigate: setActiveTab,
     onBoundarySwipe: props.onBoundarySwipe
   })
+  const { onBoundarySwipe, ...tabProps } = props
 
   return (
     <div
@@ -82,31 +63,13 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
         pageStyle={swipe.pageStyle}
         interactionClass={swipe.interactionClass}
         onTransitionEnd={swipe.handleTransitionEnd}
-        renderTab={(tab) =>
-          tab === 'list' ? (
-            <PlayerFriendsList
-              friends={props.friends}
-              sortDirection={sortDirection}
-              onSelect={props.onSelectFriend}
-            />
-          ) : tab === 'requests' ? (
-            <PlayerFriendRequests
-              sent={props.sentRequests}
-              received={props.receivedRequests}
-              disabled={props.disabled}
-              onAccept={props.onAcceptRequest}
-              onReject={props.onRejectRequest}
-              onCancel={props.onCancelRequest}
-            />
-          ) : (
-            <PlayerFriendAdd
-              friendCode={props.friendCode}
-              disabled={props.disabled}
-              onAdd={props.onAddFriend}
-              notifyGameEvent={props.notifyGameEvent}
-            />
-          )
-        }
+        renderTab={(tab) => (
+          <PlayerProfileFriendsTabContent
+            {...tabProps}
+            tab={tab}
+            sortDirection={sortDirection}
+          />
+        )}
       />
     </div>
   )

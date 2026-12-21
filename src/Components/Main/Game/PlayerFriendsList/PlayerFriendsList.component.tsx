@@ -8,8 +8,8 @@ import { PlayerFriendGiftStatus } from '../PlayerFriendGiftStatus'
 import { PlayerFriendsListControls } from '../PlayerFriendsListControls'
 import { FaUser } from 'react-icons/fa6'
 
-import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
+import { getTexts } from '../../../../Helpers/Language'
+import { getVisiblePlayerFriends } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerFriendsList.style.css'
 
@@ -25,32 +25,10 @@ export function PlayerFriendsList({
   onSelect
 }: PlayerFriendsListProps) {
   const [searchTerm, setSearchTerm] = useState('')
-  const locale = getTextLocale()
-
-  const visibleFriends = useMemo(() => {
-    const normalizedSearch = searchTerm.trim().toLocaleLowerCase(locale)
-
-    return [...friends]
-      .filter((friend) => {
-        if (!normalizedSearch) return true
-
-        return [
-          friend.name,
-          friend.friendCode,
-          formatFriendCode(friend.friendCode)
-        ].some((value) =>
-          value.toLocaleLowerCase(locale).includes(normalizedSearch)
-        )
-      })
-      .sort((left, right) => {
-        const comparison = left.name.localeCompare(right.name, locale, {
-          numeric: true,
-          sensitivity: 'base'
-        })
-
-        return sortDirection === 'ascending' ? comparison : -comparison
-      })
-  }, [friends, locale, searchTerm, sortDirection])
+  const visibleFriends = useMemo(
+    () => getVisiblePlayerFriends({ friends, searchTerm, sortDirection }),
+    [friends, searchTerm, sortDirection]
+  )
 
   if (friends.length === 0) {
     return (
@@ -88,7 +66,7 @@ export function PlayerFriendsList({
               <span className="game-list-item-copy">
                 <strong className="game-list-item-title">{friend.name}</strong>
                 <span className="game-list-item-description">
-                  {formatFriendCode(friend.friendCode)}
+                  {friend.friendCode}
                 </span>
                 <PlayerFriendGiftStatus
                   receivedAt={friend.pendingGiftReceivedAt}
