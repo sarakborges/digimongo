@@ -1,7 +1,7 @@
+import { GameMenuLayer } from './GameMenuLayer.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
-import { GameMenuLayer } from './GameMenuLayer.component'
 
 const meta = {
   title: 'Components/Main/Game/GameMenuLayer',
