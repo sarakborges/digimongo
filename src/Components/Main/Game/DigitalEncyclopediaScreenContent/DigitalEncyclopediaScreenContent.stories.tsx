@@ -1,7 +1,7 @@
+import { DigitalEncyclopediaScreenContent } from './DigitalEncyclopediaScreenContent.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
-import { DigitalEncyclopediaScreenContent } from './DigitalEncyclopediaScreenContent.component'
 
 const species = Object.values(DIGIMON_SPECIES)[0]
 
