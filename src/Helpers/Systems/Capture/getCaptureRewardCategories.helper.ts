@@ -22,7 +22,7 @@ const ATTRIBUTE_ABBREVIATIONS: Record<string, string> = {
   data: 'DA',
   virus: 'VI',
   vaccine: 'VA',
-  none: 'NA'
+  'no attribute': 'NA'
 }
 
 export type CaptureRewardCategory = {

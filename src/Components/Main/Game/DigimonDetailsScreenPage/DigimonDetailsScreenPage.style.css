@@ -1,5 +1,6 @@
 .digimon-details-screen-caught {
   margin: 2px 0 0;
+  padding-inline: var(--space-4);
   overflow: hidden;
   color: color-mix(in srgb, var(--palette-white) 88%, transparent);
   font-size: var(--font-size-xs);

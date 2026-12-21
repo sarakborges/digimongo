@@ -3,19 +3,16 @@ import { type TextKey, getTexts } from '../Language'
 
 const attributeTextKeys: Record<DigimonAttribute, TextKey> = {
   Data: 'DIGIMON_ATTRIBUTE_DATA',
-  Vaccine: 'DIGIMON_ATTRIBUTE_VACCINE',
   Virus: 'DIGIMON_ATTRIBUTE_VIRUS',
-  Free: 'DIGIMON_ATTRIBUTE_FREE',
-  Variable: 'DIGIMON_ATTRIBUTE_VARIABLE',
-  Unknown: 'DIGIMON_ATTRIBUTE_UNKNOWN',
-  None: 'DIGIMON_ATTRIBUTE_NONE'
+  Vaccine: 'DIGIMON_ATTRIBUTE_VACCINE',
+  'No Attribute': 'DIGIMON_ATTRIBUTE_NO_ATTRIBUTE'
 }
 
-const attributeImagePaths: Partial<Record<DigimonAttribute, string>> = {
+const attributeImagePaths: Record<DigimonAttribute, string> = {
   Data: '/attributes/da.webp',
-  None: '/attributes/na.webp',
+  Virus: '/attributes/vi.webp',
   Vaccine: '/attributes/va.webp',
-  Virus: '/attributes/vi.webp'
+  'No Attribute': '/attributes/na.webp'
 }
 
 export function getDigimonAttributePresentation(attribute?: DigimonAttribute) {

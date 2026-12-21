@@ -27,9 +27,9 @@ const fieldImagePaths: Record<string, string> = {
 
 const digimonAttributes: DigimonAttribute[] = [
   'Data',
-  'Vaccine',
   'Virus',
-  'None'
+  'Vaccine',
+  'No Attribute'
 ]
 
 export function getPlayerProfileCategoryMetrics(
@@ -46,10 +46,7 @@ export function getPlayerProfileCategoryMetrics(
     const presentation = getDigimonAttributePresentation(attribute)
 
     return {
-      label:
-        attribute === 'None'
-          ? getTexts('GAME_PLAYER_PROFILE_NO_ATTRIBUTE_METRIC_LABEL')
-          : presentation.attribute,
+      label: presentation.attribute,
       value: statistics.attributeCaptureCounts[attribute] ?? 0,
       imagePath: presentation.attributeImage
     }

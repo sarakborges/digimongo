@@ -9,10 +9,7 @@ import { PlayerFriendsListControls } from '../PlayerFriendsListControls'
 import { FaUser } from 'react-icons/fa6'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-import {
-  formatFriendCode,
-  getVisiblePlayerFriends
-} from '../../../../Helpers/Systems/Friends'
+import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerFriendsList.style.css'
 
@@ -29,16 +26,31 @@ export function PlayerFriendsList({
 }: PlayerFriendsListProps) {
   const [searchTerm, setSearchTerm] = useState('')
   const locale = getTextLocale()
-  const visibleFriends = useMemo(
-    () =>
-      getVisiblePlayerFriends({
-        friends,
-        searchTerm,
-        sortDirection,
-        locale
-      }),
-    [friends, locale, searchTerm, sortDirection]
-  )
+
+  const visibleFriends = useMemo(() => {
+    const normalizedSearch = searchTerm.trim().toLocaleLowerCase(locale)
+
+    return [...friends]
+      .filter((friend) => {
+        if (!normalizedSearch) return true
+
+        return [
+          friend.name,
+          friend.friendCode,
+          formatFriendCode(friend.friendCode)
+        ].some((value) =>
+          value.toLocaleLowerCase(locale).includes(normalizedSearch)
+        )
+      })
+      .sort((left, right) => {
+        const comparison = left.name.localeCompare(right.name, locale, {
+          numeric: true,
+          sensitivity: 'base'
+        })
+
+        return sortDirection === 'ascending' ? comparison : -comparison
+      })
+  }, [friends, locale, searchTerm, sortDirection])
 
   if (friends.length === 0) {
     return (

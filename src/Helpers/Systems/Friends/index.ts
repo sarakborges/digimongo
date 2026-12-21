@@ -1,5 +1,4 @@
 export { formatFriendCode } from './formatFriendCode.helper'
-export { getVisiblePlayerFriends } from './getVisiblePlayerFriends.helper'
 export { usePlayerFriends } from './usePlayerFriends.hook'
 export { usePlayerFriendActions } from './usePlayerFriendActions.hook'
 export { usePlayerFriendProfile } from './usePlayerFriendProfile.hook'

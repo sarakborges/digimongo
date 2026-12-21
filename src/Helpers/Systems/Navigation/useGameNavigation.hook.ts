@@ -53,9 +53,10 @@ export function useGameNavigation() {
     () => transitionTo('map'),
     [transitionTo]
   )
-  const handleOpenProfile = useCallback(() => {
-    setActiveGameScreen('profile')
-  }, [])
+  const handleOpenProfile = useCallback(
+    () => transitionTo('profile'),
+    [transitionTo]
+  )
   const handleOpenCollection = useCallback(
     () => transitionTo('collection'),
     [transitionTo]
