@@ -26,7 +26,13 @@ export function DigitalEncyclopediaScreen({
 
   return (
     <section
-      className="digital-encyclopedia-screen game-screen-surface"
+      className={[
+        'digital-encyclopedia-screen',
+        'game-screen-surface',
+        screen.selectedSpecies ? 'digital-encyclopedia-screen-detail-open' : ''
+      ]
+        .filter(Boolean)
+        .join(' ')}
       aria-label={getTexts('GAME_ENCYCLOPEDIA_SCREEN_LABEL')}
     >
       <GameScreenBackButton
