@@ -8,7 +8,7 @@ Removing a friend is available only from that friend's profile. The floating act
 
 ## Gifts
 
-Access Points add one `gift` item to the player's inventory. Sending a gift consumes one item and creates a pending gift for an accepted friend. The recipient must open it before the gift is credited. A sender cannot send another gift to the same friend while one is pending, and the same pair can exchange at most one gift per calendar day in the `America/Sao_Paulo` timezone.
+Access Points add one `gift` item to the player's inventory. Sending a gift consumes one item and creates a pending gift for an accepted friend. The recipient must open it before the gift is credited. A sender cannot send another gift to the same friend while their previous gift is pending, and can send that friend at most one gift per calendar day in the `America/Sao_Paulo` timezone. The reverse direction is independent, so both friends may send each other a gift on the same day.
 
 Opening a gift grants:
 
