@@ -17,3 +17,33 @@
   width: 20px;
   height: 20px;
 }
+
+
+.player-friends-list-gift-status-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+}
+
+.player-friends-list-gift-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  color: var(--palette-cyan);
+  font-size: var(--font-size-xs);
+  font-weight: 850;
+  line-height: 1.3;
+}
+
+.player-friends-list-gift-status svg {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+}
+
+.player-friends-list-gift-status-sent {
+  color: color-mix(in srgb, var(--palette-cyan) 72%, var(--palette-white));
+}

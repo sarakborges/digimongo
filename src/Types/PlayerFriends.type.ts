@@ -5,6 +5,8 @@ export type PlayerFriend = {
   friendshipId: string
   name: string
   friendCode: string
+  pendingGiftReceivedAt: string | null
+  pendingGiftSentAt: string | null
 }
 
 export type PlayerFriendRequest = {
@@ -31,6 +33,7 @@ export type PlayerFriendProfile = {
 
 export type PlayerFriendGiftActionResult = {
   giftCount?: number
+  sentAt?: string
   rewards?: {
     experience: number
     digitalEnergy: number

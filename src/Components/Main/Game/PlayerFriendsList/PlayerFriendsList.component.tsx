@@ -1,4 +1,5 @@
 import { GameListItem } from '../../../../DesignSystem/GameListItem'
+import { PlayerFriendGiftStatus } from '../PlayerFriendGiftStatus'
 import type { PlayerFriend } from '../../../../Types'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
@@ -50,6 +51,10 @@ export function PlayerFriendsList({
             <span className="game-list-item-description">
               {formatFriendCode(friend.friendCode)}
             </span>
+            <PlayerFriendGiftStatus
+              receivedAt={friend.pendingGiftReceivedAt}
+              sentAt={friend.pendingGiftSentAt}
+            />
           </span>
         </GameListItem>
       ))}

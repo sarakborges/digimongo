@@ -4,7 +4,7 @@
 
 The friends list opens a read-only profile for the selected player. It reuses the identity and activity presentation from the local player profile, including daily activity streaks, but does not expose EXP, level progression, or player metrics. The local player's profile remains the only place where those statistics are displayed.
 
-Removing a friend is available only from that friend's profile. The floating actions are ordered with Gift above Remove Friend.
+Removing a friend is available only from that friend's profile. The floating actions are ordered with Gift above Remove Friend. The friends list shows a dated “gift to open” line for incoming pending gifts and a dated “gift sent / waiting for opening” line for outgoing pending gifts. Both can appear for the same friend when gifts are pending in both directions.
 
 ## Gifts
 

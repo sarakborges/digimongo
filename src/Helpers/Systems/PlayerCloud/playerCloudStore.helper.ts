@@ -449,6 +449,30 @@ export async function performPlayerFriendGiftAction(
     }
   }
 
+  if (currentState.friends) {
+    nextState = {
+      ...nextState,
+      friends: {
+        ...currentState.friends,
+        friends: currentState.friends.friends.map((friend) =>
+          friend.id !== friendId
+            ? friend
+            : {
+                ...friend,
+                pendingGiftReceivedAt:
+                  action === 'open' ? null : friend.pendingGiftReceivedAt,
+                pendingGiftSentAt:
+                  action === 'send'
+                    ? typeof result.sentAt === 'string'
+                      ? result.sentAt
+                      : new Date().toISOString()
+                    : friend.pendingGiftSentAt
+              }
+        )
+      }
+    }
+  }
+
   setPlayerCloudState(nextState)
   notifyPlayerCloudListeners()
 
@@ -457,6 +481,7 @@ export async function performPlayerFriendGiftAction(
     ...(typeof result.giftCount === 'number'
       ? { giftCount: result.giftCount }
       : {}),
+    ...(typeof result.sentAt === 'string' ? { sentAt: result.sentAt } : {}),
     ...(rewards
       ? {
           rewards: {
