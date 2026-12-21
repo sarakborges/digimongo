@@ -5,7 +5,7 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: var(--space-4);
+  padding: var(--space-4) var(--space-6);
   overflow: hidden;
   color: var(--palette-white);
   animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
