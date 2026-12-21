@@ -1,8 +1,8 @@
+import type { DigimonSpecies } from '../../../../Types'
+import { DigitalEncyclopediaScreenContent } from './DigitalEncyclopediaScreenContent.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DigitalEncyclopediaScreenContent } from './DigitalEncyclopediaScreenContent.component'
-
-const species = {
+const species: DigimonSpecies = {
   id: 'agumon',
   name: 'Agumon',
   japaneseName: 'アグモン',
@@ -14,7 +14,8 @@ const species = {
   codeFragmentDrop: { min: 1, max: 2 },
   patternDropChance: 0.1,
   description: 'A small reptilian Digimon with a brave personality.',
-  referenceUrl: 'https://digimon.net/reference/detail.php?directory_name=agumon',
+  referenceUrl:
+    'https://digimon.net/reference/detail.php?directory_name=agumon',
   capture: {
     clicksRequired: 3,
     missEscapeChanceIncrease: 0.1,
