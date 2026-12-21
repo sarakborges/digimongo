@@ -7,6 +7,8 @@ export type PlayerProfile = {
   experience: number
   digitalEnergy: number
   speciesCodes: Record<string, number>
+  fieldCodes?: Record<string, number>
+  attributeCodes?: Record<string, number>
   codeFragments: number
   discoveredPatterns: string[]
   statistics: PlayerProfileStatistics

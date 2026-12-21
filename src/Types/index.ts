@@ -3,7 +3,11 @@ export type {
   AccessPointItemReward,
   AccessPointRewards
 } from './AccessPointInteraction.type'
-export type { CaptureRewards } from './CaptureRewards.type'
+export type {
+  AttributeCodeReward,
+  CaptureRewards,
+  FieldCodeReward
+} from './CaptureRewards.type'
 export type {
   DailyActivityStreak,
   PlayerDailyStreaks

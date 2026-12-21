@@ -119,6 +119,8 @@ function normalizePlayerProfile(value: unknown): StoredPlayerProfile | null {
   const storedStatistics = isRecord(value.statistics) ? value.statistics : {}
   const profile = {
     ...value,
+    fieldCodes: isRecord(value.fieldCodes) ? value.fieldCodes : {},
+    attributeCodes: isRecord(value.attributeCodes) ? value.attributeCodes : {},
     statistics: {
       ...createEmptyPlayerProfileStatistics(),
       ...storedStatistics

@@ -1,5 +1,6 @@
 import type { AccessPointInteractionResult } from '../../../Types'
 import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
+import { isPlayerDigitama } from '../PlayerCloud/isPlayerDigitama.helper'
 
 function isNonNegativeSafeInteger(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
@@ -67,13 +68,23 @@ export async function collectPointOfInterestReward(
     }
   })
 
+  const rawDigitamas: unknown[] = Array.isArray(rewards.digitamas)
+    ? rewards.digitamas
+    : []
+  const digitamas = rawDigitamas.filter(isPlayerDigitama)
+
+  if (digitamas.length !== rawDigitamas.length) {
+    throw new Error('The server returned invalid Access Point Digitama rewards.')
+  }
+
   return {
     cooldownUntil: result.cooldownUntil,
     rewards: {
       experience: rewards.experience,
       dailyBonus: rewards.dailyBonus,
       digitalEnergy: rewards.digitalEnergy,
-      items: itemRewards
+      items: itemRewards,
+      digitamas
     }
   }
 }

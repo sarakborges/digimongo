@@ -15,6 +15,20 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
+function isCaptureCodeReward(
+  value: unknown,
+  key: 'field' | 'attribute'
+): boolean {
+  return (
+    isRecord(value) &&
+    typeof value[key] === 'string' &&
+    value[key].trim().length > 0 &&
+    typeof value.quantity === 'number' &&
+    Number.isSafeInteger(value.quantity) &&
+    value.quantity > 0
+  )
+}
+
 function isCaptureRewards(value: unknown): value is CaptureRewards {
   if (!isRecord(value)) return false
 
@@ -34,7 +48,14 @@ function isCaptureRewards(value: unknown): value is CaptureRewards {
         typeof value[counter] === 'number' &&
         Number.isSafeInteger(value[counter]) &&
         value[counter] >= 0
-    ) && typeof value.patternDiscovered === 'boolean'
+    ) &&
+    Array.isArray(value.fieldCodes) &&
+    value.fieldCodes.every((reward) => isCaptureCodeReward(reward, 'field')) &&
+    Array.isArray(value.attributeCodes) &&
+    value.attributeCodes.every((reward) =>
+      isCaptureCodeReward(reward, 'attribute')
+    ) &&
+    typeof value.patternDiscovered === 'boolean'
   )
 }
 

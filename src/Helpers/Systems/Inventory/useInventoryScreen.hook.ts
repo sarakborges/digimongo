@@ -6,6 +6,7 @@ import type { CatalogItem, ItemCategory } from '../../../Types'
 import { getTextLocale, getTexts } from '../../Language'
 import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
 import { getInventoryItemTexts } from './getInventoryItemTexts.helper'
+import { getInventoryCodeCategories } from './getInventoryCodeCategories.helper'
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
@@ -29,7 +30,9 @@ export function useInventoryScreen(
   inventory: { itemId: string; quantity: number }[],
   digitalEnergy: number,
   codeFragments: number,
-  speciesCodes: Record<string, number>
+  speciesCodes: Record<string, number>,
+  fieldCodes: Record<string, number>,
+  attributeCodes: Record<string, number>
 ) {
   const [activeTab, setActiveTab] = useState<InventoryScreenTab>('items')
   const [displayFormat, setDisplayFormat] = usePersistentDisplayFormat(
@@ -142,12 +145,23 @@ export function useInventoryScreen(
 
     return {
       itemCategories: items,
-      resourceCategories: [sharedResources, speciesCodesCategory]
+      resourceCategories: [
+        sharedResources,
+        speciesCodesCategory,
+        ...getInventoryCodeCategories(fieldCodes, attributeCodes).map(
+          ({ category, items }) => ({
+            category,
+            items: items.sort(sortItems)
+          })
+        )
+      ]
     }
   }, [
     codeFragments,
     digitalEnergy,
     inventory,
+    fieldCodes,
+    attributeCodes,
     sortDirection,
     sortMethod,
     speciesCodes

@@ -1,3 +1,5 @@
+import type { PlayerDigitama } from './Digitama.type'
+
 export type AccessPointItemReward = {
   itemId: string
   quantity: number
@@ -9,6 +11,7 @@ export type AccessPointRewards = {
   dailyBonus: number
   digitalEnergy: number
   items: AccessPointItemReward[]
+  digitamas: PlayerDigitama[]
 }
 
 export type AccessPointInteractionResult = {

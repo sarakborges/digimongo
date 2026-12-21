@@ -68,6 +68,30 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
           Number.isSafeInteger(count) &&
           count >= 0
       ))
+  const validFieldCodes =
+    profile.fieldCodes === undefined ||
+    (typeof profile.fieldCodes === 'object' &&
+      profile.fieldCodes !== null &&
+      !Array.isArray(profile.fieldCodes) &&
+      Object.entries(profile.fieldCodes).every(
+        ([key, count]) =>
+          key.trim().length > 0 &&
+          typeof count === 'number' &&
+          Number.isSafeInteger(count) &&
+          count >= 0
+      ))
+  const validAttributeCodes =
+    profile.attributeCodes === undefined ||
+    (typeof profile.attributeCodes === 'object' &&
+      profile.attributeCodes !== null &&
+      !Array.isArray(profile.attributeCodes) &&
+      Object.entries(profile.attributeCodes).every(
+        ([key, count]) =>
+          key.trim().length > 0 &&
+          typeof count === 'number' &&
+          Number.isSafeInteger(count) &&
+          count >= 0
+      ))
   const validCooldowns =
     profile.pointOfInterestCooldowns === undefined ||
     (typeof profile.pointOfInterestCooldowns === 'object' &&
@@ -104,6 +128,8 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   return (
     validCounters &&
     validSpeciesCodes &&
+    validFieldCodes &&
+    validAttributeCodes &&
     validDiscoveredPatterns &&
     validCooldowns &&
     validStatistics &&

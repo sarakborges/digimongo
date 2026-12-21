@@ -26,7 +26,9 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
     inventory.items,
     profile?.digitalEnergy ?? 0,
     profile?.codeFragments ?? 0,
-    profile?.speciesCodes ?? {}
+    profile?.speciesCodes ?? {},
+    profile?.fieldCodes ?? {},
+    profile?.attributeCodes ?? {}
   )
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
