@@ -24,14 +24,8 @@ export function PlayerFriendProfileScreen({
   onBack,
   onRemoveFriend
 }: PlayerFriendProfileScreenProps) {
-  const {
-    profile,
-    isLoading,
-    isBusy,
-    hasError,
-    sendGift,
-    openGift
-  } = usePlayerFriendProfile(friend.id)
+  const { profile, isLoading, isBusy, hasError, sendGift, openGift } =
+    usePlayerFriendProfile(friend.id)
 
   return (
     <section
