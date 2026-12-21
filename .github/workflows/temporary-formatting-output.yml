@@ -1,0 +1,30 @@
+name: Temporary formatting output
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Format changed files
+        run: npx prettier --write src/Components/Main/Game/PlayerFriendRequests/PlayerFriendRequests.component.tsx src/Helpers/Systems/Inventory/getInventoryCodeCategories.helper.ts src/Helpers/Systems/Inventory/useInventoryScreen.hook.ts src/Helpers/Systems/World/collectPointOfInterestReward.helper.ts
+      - name: Print formatted files
+        run: |
+          for file in src/Components/Main/Game/PlayerFriendRequests/PlayerFriendRequests.component.tsx src/Helpers/Systems/Inventory/getInventoryCodeCategories.helper.ts src/Helpers/Systems/Inventory/useInventoryScreen.hook.ts src/Helpers/Systems/World/collectPointOfInterestReward.helper.ts; do
+            echo "===== $file ====="
+            cat "$file"
+          done
