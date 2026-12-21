@@ -1,11 +1,14 @@
 import type { PlayerFriend } from '../../../../Types'
 import { GameScreenBackButton } from '../GameScreenBackButton'
-import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 import { PlayerFriendProfileActions } from '../PlayerFriendProfileActions'
+import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './PlayerFriendProfileScreen.style.css'
+
+const FRIEND_PROFILE_CLASS_NAME =
+  'player-profile-screen player-friend-profile-screen game-screen-surface'
 
 type PlayerFriendProfileScreenProps = {
   friend: PlayerFriend
@@ -20,7 +23,7 @@ export function PlayerFriendProfileScreen({
 }: PlayerFriendProfileScreenProps) {
   return (
     <section
-      className="player-profile-screen player-friend-profile-screen game-screen-surface"
+      className={FRIEND_PROFILE_CLASS_NAME}
       aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
     >
       <PlayerProfileIdentity name={friend.name} readOnly />
