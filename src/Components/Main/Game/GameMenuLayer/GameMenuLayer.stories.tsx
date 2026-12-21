@@ -1,29 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
 import { GameMenuLayer } from './GameMenuLayer.component'
-
-const species = {
-  id: 'agumon',
-  name: 'Agumon',
-  japaneseName: 'アグモン',
-  stage: 'Rookie',
-  attribute: 'Vaccine',
-  fields: ["Dragon's Roar"],
-  attackIds: ['charge'],
-  baseStats: { attack: 10, defense: 8, stamina: 12 },
-  codeFragmentDrop: { min: 1, max: 2 },
-  patternDropChance: 0.1,
-  description: 'A small reptilian Digimon.',
-  referenceUrl: 'https://digimon.net/reference/detail.php?directory_name=agumon',
-  capture: {
-    clicksRequired: 3,
-    missEscapeChanceIncrease: 0.1,
-    movementPattern: 'stationary',
-    movementSpeed: 0,
-    hitboxWidth: 80,
-    hitboxHeight: 80
-  }
-}
 
 const meta = {
   title: 'Components/Main/Game/GameMenuLayer',
@@ -37,7 +15,7 @@ type Story = StoryObj<typeof meta>
 export const MainMenu: Story = {
   args: {
     screen: 'menu',
-    speciesById: { agumon: species },
+    speciesById: DIGIMON_SPECIES,
     playerName: 'Tamer',
     experience: 125,
     digitalEnergy: 100,
