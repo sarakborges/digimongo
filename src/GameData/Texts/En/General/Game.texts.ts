@@ -399,7 +399,8 @@ export const GAME_FRIENDS_LIST_EMPTY_TITLE = 'NO FRIENDS YET'
 export const GAME_FRIENDS_LIST_EMPTY_DESCRIPTION =
   'Add a friend using their Friend Code to get started.'
 export const GAME_FRIENDS_LIST_SEARCH_LABEL = 'Search friends'
-export const GAME_FRIENDS_LIST_SEARCH_PLACEHOLDER = 'Search friends or Friend Codes'
+export const GAME_FRIENDS_LIST_SEARCH_PLACEHOLDER =
+  'Search friends or Friend Codes'
 export const GAME_FRIENDS_LIST_CLEAR_SEARCH_LABEL = 'Clear friends search'
 export const GAME_FRIENDS_SORT_BUTTON_LABEL =
   'Sort friends by name, {{DIRECTION}}'
