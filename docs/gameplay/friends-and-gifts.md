@@ -2,7 +2,7 @@
 
 ## Friend profiles
 
-The friends list opens a read-only profile for the selected player. It shows the same identity presentation used by the local player profile, but does not expose EXP, level progression, or collection metrics. The local player's profile remains the only place where those statistics are displayed.
+The friends list opens a read-only profile for the selected player. It reuses the identity and activity presentation from the local player profile, including daily activity streaks, but does not expose EXP, level progression, or player metrics. The local player's profile remains the only place where those statistics are displayed.
 
 Removing a friend is available only from that friend's profile. The floating actions are ordered with Gift above Remove Friend.
 

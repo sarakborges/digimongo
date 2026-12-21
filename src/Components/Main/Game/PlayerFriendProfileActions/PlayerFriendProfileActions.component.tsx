@@ -1,26 +1,35 @@
 import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import type {
+  PlayerFriendGiftActionResult,
+  PlayerFriendProfile
+} from '../../../../Types'
 import { FaGift, FaUserMinus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-import { usePlayerFriendProfile } from '../../../../Helpers/Systems/Friends'
 
 type PlayerFriendProfileActionsProps = {
-  friendId: string
+  profile: PlayerFriendProfile | null
+  isLoading: boolean
+  isBusy: boolean
+  onSendGift: () => Promise<PlayerFriendGiftActionResult>
+  onOpenGift: () => Promise<PlayerFriendGiftActionResult>
   friendshipId: string
   onRemoveFriend: (friendshipId: string) => Promise<boolean>
   onBack: () => void
 }
 
 export function PlayerFriendProfileActions({
-  friendId,
+  profile,
+  isLoading,
+  isBusy,
+  onSendGift,
+  onOpenGift,
   friendshipId,
   onRemoveFriend,
   onBack
 }: PlayerFriendProfileActionsProps) {
-  const { profile, isLoading, isBusy, hasError, sendGift, openGift } =
-    usePlayerFriendProfile(friendId)
   const [feedback, setFeedback] = useState('')
   const giftReceived = profile?.giftStatus === 'received'
   const giftSent = profile?.giftStatus === 'sent'
@@ -42,8 +51,7 @@ export function PlayerFriendProfileActions({
   async function handleGiftAction() {
     setFeedback('')
     try {
-      const result = giftReceived ? await openGift() : await sendGift()
-      const rewards = result.rewards
+      const { rewards } = await (giftReceived ? onOpenGift() : onSendGift())
       if (rewards) {
         setFeedback(
           getTexts('GAME_FRIENDS_GIFT_REWARDS_RECEIVED', {
@@ -64,9 +72,9 @@ export function PlayerFriendProfileActions({
 
   return (
     <>
-      {(hasError || feedback) && (
+      {feedback && (
         <p className="player-friend-profile-feedback" role="status">
-          {feedback || getTexts('GAME_FRIENDS_GIFT_ACTION_ERROR')}
+          {feedback}
         </p>
       )}
       <div className="player-friend-profile-actions">

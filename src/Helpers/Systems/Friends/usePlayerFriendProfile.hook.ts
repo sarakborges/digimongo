@@ -11,18 +11,31 @@ import {
 } from '../PlayerCloud'
 import { requestPlayerCloud } from '../PlayerCloud/requestPlayerCloud.helper'
 
-function isFriendProfile(value: unknown): value is PlayerFriendProfile {
-  if (typeof value !== 'object' || value === null) return false
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
 
-  const profile = value as Record<string, unknown>
+function isDailyStreak(value: unknown): boolean {
   return (
-    typeof profile.id === 'string' &&
-    typeof profile.name === 'string' &&
-    typeof profile.giftCount === 'number' &&
-    (profile.giftStatus === 'none' ||
-      profile.giftStatus === 'sent' ||
-      profile.giftStatus === 'received' ||
-      profile.giftStatus === 'sent-today')
+    isRecord(value) &&
+    typeof value.lastDate === 'string' &&
+    typeof value.days === 'number'
+  )
+}
+
+function isFriendProfile(value: unknown): value is PlayerFriendProfile {
+  if (!isRecord(value) || !isRecord(value.dailyStreaks)) return false
+
+  return (
+    typeof value.id === 'string' &&
+    typeof value.name === 'string' &&
+    typeof value.giftCount === 'number' &&
+    isDailyStreak(value.dailyStreaks.captures) &&
+    isDailyStreak(value.dailyStreaks.accessPoints) &&
+    (value.giftStatus === 'none' ||
+      value.giftStatus === 'sent' ||
+      value.giftStatus === 'received' ||
+      value.giftStatus === 'sent-today')
   )
 }
 
