@@ -14,6 +14,8 @@ import { useMutation } from '@tanstack/react-query'
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   digitalEnergy: 0,
   speciesCode: 0,
+  fieldCodes: [],
+  attributeCodes: [],
   codeFragments: 0,
   patternDiscovered: false,
   experience: 0,
