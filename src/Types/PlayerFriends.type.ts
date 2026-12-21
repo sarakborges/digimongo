@@ -1,3 +1,5 @@
+import type { PlayerDailyStreaks } from './DailyActivityStreak.type'
+
 export type PlayerFriend = {
   id: string
   friendshipId: string
@@ -22,6 +24,7 @@ export type PlayerFriendsState = {
 export type PlayerFriendProfile = {
   id: string
   name: string
+  dailyStreaks: PlayerDailyStreaks
   giftCount: number
   giftStatus: 'none' | 'sent' | 'received' | 'sent-today'
 }

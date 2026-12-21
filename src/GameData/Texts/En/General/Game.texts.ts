@@ -164,6 +164,8 @@ export const GAME_COLLECTION_VIEW_BUTTON_LABEL = 'Switch to {{FORMAT}} view'
 // Friend profiles and gifts
 export const GAME_FRIENDS_OPEN_PROFILE_LABEL = 'Open {{NAME}} profile'
 export const GAME_FRIENDS_PROFILE_LABEL = 'Friend profile'
+export const GAME_FRIENDS_PROFILE_LOADING = 'LOADING PLAYER PROFILE...'
+export const GAME_FRIENDS_PROFILE_ERROR = 'Could not load this player profile.'
 export const GAME_FRIENDS_PROFILE_BACK_LABEL = 'Back to friends'
 export const GAME_FRIENDS_GIFT_SEND_LABEL = 'Send gift'
 export const GAME_FRIENDS_GIFT_PENDING_LABEL = 'Gift pending'
