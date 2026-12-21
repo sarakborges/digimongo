@@ -38,7 +38,7 @@ export function PlayerFriendProfileScreen({
         role="tabpanel"
       >
         <PlayerProfileIdentity name={profile?.name ?? friend.name} readOnly />
-        {profile && <PlayerProfileLevelProgress experience={profile.experience} />}
+        {profile && <PlayerProfileLevelProgress experience={profile.experience} showProgress={false} />}
         {isLoading && (
           <p className="player-friend-profile-feedback" role="status">
             {getTexts('GAME_FRIENDS_PROFILE_LOADING')}
