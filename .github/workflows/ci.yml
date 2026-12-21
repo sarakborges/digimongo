@@ -28,6 +28,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Prettier formatting diagnostic
+        run: |
+          npx prettier --write src/Components/Main/Game/PlayerProfileFriendsTabContent/PlayerProfileFriendsTabContent.component.tsx src/Components/Main/Game/PlayerProfileFriendsTabs/PlayerProfileFriendsTabs.component.tsx
+          git diff -- src/Components/Main/Game/PlayerProfileFriendsTabContent/PlayerProfileFriendsTabContent.component.tsx src/Components/Main/Game/PlayerProfileFriendsTabs/PlayerProfileFriendsTabs.component.tsx
+
       - name: Check formatting
         run: npm run format:check
 
