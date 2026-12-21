@@ -1,7 +1,7 @@
+import { GameCaptureLayer } from './GameCaptureLayer.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
-import { GameCaptureLayer } from './GameCaptureLayer.component'
 
 const species = Object.values(DIGIMON_SPECIES)[0]
 
