@@ -2,7 +2,11 @@ import { createElement } from 'react'
 import type { ReactNode } from 'react'
 import { FaMicrochip } from 'react-icons/fa6'
 
-import type { CatalogItem, DigimonAttribute, ItemCategory } from '../../../Types'
+import type {
+  CatalogItem,
+  DigimonAttribute,
+  ItemCategory
+} from '../../../Types'
 import { getTexts } from '../../Language'
 import { getDigimonAttributePresentation } from '../../Digimon'
 
@@ -37,8 +41,9 @@ export function getInventoryCodeCategories(
     .map(([attribute, quantity]) => ({
       id: 'attribute-code-' + attribute,
       categoryId: 'attribute-code',
-      name: getDigimonAttributePresentation(attribute as DigimonAttribute)
-        .attribute,
+      name: getDigimonAttributePresentation(
+        attribute as DigimonAttribute
+      ).attribute,
       description: '',
       quantity,
       icon: createElement(FaMicrochip, { 'aria-hidden': true })

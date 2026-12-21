@@ -74,7 +74,9 @@ export async function collectPointOfInterestReward(
   const digitamas = rawDigitamas.filter(isPlayerDigitama)
 
   if (digitamas.length !== rawDigitamas.length) {
-    throw new Error('The server returned invalid Access Point Digitama rewards.')
+    throw new Error(
+      'The server returned invalid Access Point Digitama rewards.'
+    )
   }
 
   return {
