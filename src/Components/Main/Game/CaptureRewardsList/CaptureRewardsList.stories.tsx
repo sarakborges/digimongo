@@ -1,30 +1,9 @@
-import type { DigimonSpecies } from '../../../../Types'
-import { CaptureRewardsList } from './CaptureRewardsList.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-const species: DigimonSpecies = {
-  id: 'agumon',
-  name: 'Agumon',
-  japaneseName: 'アグモン',
-  stage: 'Rookie',
-  attribute: 'Vaccine',
-  fields: ["Dragon's Roar"],
-  attackIds: ['charge'],
-  baseStats: { attack: 10, defense: 8, stamina: 12 },
-  codeFragmentDrop: { min: 1, max: 2 },
-  patternDropChance: 0.1,
-  description: 'A small reptilian Digimon with a brave personality.',
-  referenceUrl:
-    'https://digimon.net/reference/detail.php?directory_name=agumon',
-  capture: {
-    clicksRequired: 3,
-    missEscapeChanceIncrease: 0.1,
-    movementPattern: 'stationary',
-    movementSpeed: 0,
-    hitboxWidth: 80,
-    hitboxHeight: 80
-  }
-}
+import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
+import { CaptureRewardsList } from './CaptureRewardsList.component'
+
+const species = Object.values(DIGIMON_SPECIES)[0]
 
 const meta = {
   title: 'Components/Main/Game/CaptureRewardsList',
