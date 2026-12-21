@@ -15,17 +15,16 @@ import './PlayerFriendsList.style.css'
 
 type PlayerFriendsListProps = {
   friends: PlayerFriend[]
+  sortDirection: 'ascending' | 'descending'
   onSelect: (friend: PlayerFriend) => void
 }
 
 export function PlayerFriendsList({
   friends,
+  sortDirection,
   onSelect
 }: PlayerFriendsListProps) {
   const [searchTerm, setSearchTerm] = useState('')
-  const [sortDirection, setSortDirection] = useState<
-    'ascending' | 'descending'
-  >('ascending')
   const locale = getTextLocale()
 
   const visibleFriends = useMemo(() => {
@@ -66,13 +65,7 @@ export function PlayerFriendsList({
     <div className="player-friends-list-content">
       <PlayerFriendsListControls
         searchTerm={searchTerm}
-        sortDirection={sortDirection}
         onSearchChange={setSearchTerm}
-        onSortDirectionChange={() =>
-          setSortDirection((direction) =>
-            direction === 'ascending' ? 'descending' : 'ascending'
-          )
-        }
       />
       {visibleFriends.length > 0 ? (
         <GameScreenScrollArea

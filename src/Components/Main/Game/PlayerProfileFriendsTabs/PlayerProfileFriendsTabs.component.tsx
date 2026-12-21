@@ -10,6 +10,7 @@ import type { GameTabOption } from '../GameTabs'
 import { PlayerFriendAdd } from '../PlayerFriendAdd'
 import { PlayerFriendRequests } from '../PlayerFriendRequests'
 import { PlayerFriendsList } from '../PlayerFriendsList'
+import { PlayerFriendsListSortButton } from '../PlayerFriendsListSortButton'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
@@ -33,6 +34,9 @@ type PlayerProfileFriendsTabsProps = {
 
 export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
+  const [sortDirection, setSortDirection] = useState<
+    'ascending' | 'descending'
+  >('ascending')
   const tabs: GameTabOption<PlayerFriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
     { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },
@@ -62,6 +66,16 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
         ariaLabel={getTexts('GAME_FRIENDS_TABS_LABEL')}
         onChange={setActiveTab}
       />
+      {activeTab === 'list' && props.friends.length > 0 && (
+        <PlayerFriendsListSortButton
+          sortDirection={sortDirection}
+          onToggle={() =>
+            setSortDirection((direction) =>
+              direction === 'ascending' ? 'descending' : 'ascending'
+            )
+          }
+        />
+      )}
       <GameTabsSwipePages
         activeTab={activeTab}
         tabValues={tabValues}
@@ -72,6 +86,7 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
           tab === 'list' ? (
             <PlayerFriendsList
               friends={props.friends}
+              sortDirection={sortDirection}
               onSelect={props.onSelectFriend}
             />
           ) : tab === 'requests' ? (
