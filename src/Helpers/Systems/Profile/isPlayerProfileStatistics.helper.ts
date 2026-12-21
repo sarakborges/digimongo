@@ -2,13 +2,17 @@ import type { DigimonAttribute, PlayerProfileStatistics } from '../../../Types'
 
 const DIGIMON_ATTRIBUTES: DigimonAttribute[] = [
   'Data',
-  'Vaccine',
   'Virus',
-  'Free',
-  'Variable',
-  'Unknown',
-  'None'
+  'Vaccine',
+  'No Attribute'
 ]
+
+function isValidAttribute(attribute: string): boolean {
+  return (
+    DIGIMON_ATTRIBUTES.includes(attribute as DigimonAttribute) ||
+    attribute === 'None'
+  )
+}
 
 function isCountRecord(value: unknown): value is Record<string, number> {
   return (
@@ -36,9 +40,7 @@ export function isPlayerProfileStatistics(
   const validAttributeCounts =
     statistics.attributeCaptureCounts === undefined ||
     (isCountRecord(statistics.attributeCaptureCounts) &&
-      Object.keys(statistics.attributeCaptureCounts).every((attribute) =>
-        DIGIMON_ATTRIBUTES.includes(attribute as DigimonAttribute)
-      ))
+      Object.keys(statistics.attributeCaptureCounts).every(isValidAttribute))
 
   return (
     Number.isSafeInteger(statistics.totalDigimonsCaught) &&
@@ -54,8 +56,7 @@ export function isPlayerProfileStatistics(
     Array.isArray(statistics.attributesCaught) &&
     statistics.attributesCaught.every(
       (attribute) =>
-        typeof attribute === 'string' &&
-        DIGIMON_ATTRIBUTES.includes(attribute as DigimonAttribute)
+        typeof attribute === 'string' && isValidAttribute(attribute)
     ) &&
     (statistics.fieldCaptureCounts === undefined ||
       isCountRecord(statistics.fieldCaptureCounts)) &&
