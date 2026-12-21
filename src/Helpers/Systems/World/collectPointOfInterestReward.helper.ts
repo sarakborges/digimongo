@@ -1,6 +1,6 @@
 import type { AccessPointInteractionResult } from '../../../Types'
-import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
 import { isPlayerDigitama } from '../PlayerCloud/isPlayerDigitama.helper'
+import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
 
 function isNonNegativeSafeInteger(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
