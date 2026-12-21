@@ -26,6 +26,7 @@ export type PlayerFriendsState = {
 export type PlayerFriendProfile = {
   id: string
   name: string
+  experience: number
   dailyStreaks: PlayerDailyStreaks
   giftCount: number
   giftStatus: 'none' | 'sent' | 'received' | 'sent-today'
