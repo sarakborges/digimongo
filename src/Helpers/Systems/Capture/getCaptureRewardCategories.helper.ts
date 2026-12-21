@@ -1,6 +1,33 @@
 import type { CaptureRewards, DigimonSpecies } from '../../../Types'
 import { getTexts } from '../../Language'
 
+const FIELD_ABBREVIATIONS: Record<string, string> = {
+  'nature spirits': 'NSp',
+  'deep savers': 'DS',
+  'nightmare soldiers': 'NSo',
+  'wind guardians': 'WG',
+  'metal empire': 'ME',
+  'virus busters': 'VB',
+  "dragon's roar": 'DR',
+  'jungle troopers': 'JT',
+  'dark area': 'DA',
+  'saiyu warriors': 'SW',
+  'toho braves': 'TB',
+  'celestial walker': 'CW',
+  'astral sentinel': 'AS',
+  unknown: 'UK'
+}
+
+const ATTRIBUTE_ABBREVIATIONS: Record<string, string> = {
+  data: 'Da',
+  vaccine: 'Va',
+  virus: 'Vi',
+  none: 'No',
+  free: 'Fr',
+  variable: 'Ba',
+  unknown: 'Uk'
+}
+
 export type CaptureRewardCategory = {
   label: string
   entries: { label: string; value: string }[]
@@ -52,14 +79,15 @@ export function getCaptureRewardCategories(
   ]
   const fieldCodeEntries = rewards.fieldCodes.map(({ field, quantity }) => ({
     label: getTexts('GAME_CAPTURE_FIELD_CODE_SHORT_LABEL', {
-      '{{NAME}}': field.toUpperCase()
+      '{{NAME}}': FIELD_ABBREVIATIONS[field.toLowerCase()] ?? field.toUpperCase()
     }),
     value: '+' + numberFormatter.format(quantity)
   }))
   const attributeCodeEntries = rewards.attributeCodes.map(
     ({ attribute, quantity }) => ({
       label: getTexts('GAME_CAPTURE_ATTRIBUTE_CODE_SHORT_LABEL', {
-        '{{NAME}}': attribute.toUpperCase()
+        '{{NAME}}':
+          ATTRIBUTE_ABBREVIATIONS[attribute.toLowerCase()] ?? attribute.toUpperCase()
       }),
       value: '+' + numberFormatter.format(quantity)
     })
@@ -68,7 +96,7 @@ export function getCaptureRewardCategories(
     ...(rewards.speciesCode > 0
       ? [
           {
-            label: getTexts('GAME_CAPTURE_SPECIES_CODE_SHORT_LABEL', {
+            label: getTexts('DIGIMON_SPECIES_CODE_LABEL', {
               '{{NAME}}': species.name.toUpperCase()
             }),
             value: `+${numberFormatter.format(rewards.speciesCode)}`
