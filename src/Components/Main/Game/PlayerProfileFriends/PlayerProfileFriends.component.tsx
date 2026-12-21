@@ -17,8 +17,9 @@ export function PlayerProfileFriends({
   notifyGameEvent,
   onBoundarySwipe
 }: PlayerProfileFriendsProps) {
-  const [selectedFriend, setSelectedFriend] =
-    useState<PlayerFriend | null>(null)
+  const [selectedFriend, setSelectedFriend] = useState<PlayerFriend | null>(
+    null
+  )
   const actions = usePlayerFriendActions({ notifyGameEvent })
 
   if (selectedFriend) {
