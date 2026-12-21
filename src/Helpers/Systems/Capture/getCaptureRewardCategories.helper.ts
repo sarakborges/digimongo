@@ -79,7 +79,8 @@ export function getCaptureRewardCategories(
   ]
   const fieldCodeEntries = rewards.fieldCodes.map(({ field, quantity }) => ({
     label: getTexts('GAME_CAPTURE_FIELD_CODE_SHORT_LABEL', {
-      '{{NAME}}': FIELD_ABBREVIATIONS[field.toLowerCase()] ?? field.toUpperCase()
+      '{{NAME}}':
+        FIELD_ABBREVIATIONS[field.toLowerCase()] ?? field.toUpperCase()
     }),
     value: '+' + numberFormatter.format(quantity)
   }))
