@@ -1,7 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-
 import type { GameSceneController } from '../GameScene/GameScene.type'
 import { GameSceneWorldLayers } from './GameSceneWorldLayers.component'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const profile = {
   name: 'Tamer',
