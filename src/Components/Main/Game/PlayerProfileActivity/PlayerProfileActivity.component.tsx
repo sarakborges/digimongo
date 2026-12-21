@@ -11,12 +11,14 @@ import { PlayerProfileStreaks } from '../PlayerProfileStreaks'
 import './PlayerProfileActivity.style.css'
 
 type PlayerProfileActivityProps = {
-  experience: number
-  digitalEnergy: number
-  codeFragments: number
-  discoveredPatternsCount: number
-  statistics: PlayerProfileStatistics
   dailyStreaks: PlayerDailyStreaks
+  experience?: number
+  digitalEnergy?: number
+  codeFragments?: number
+  discoveredPatternsCount?: number
+  statistics?: PlayerProfileStatistics
+  showProgress?: boolean
+  showMetrics?: boolean
 }
 
 export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
@@ -25,19 +27,33 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
   codeFragments,
   discoveredPatternsCount,
   statistics,
-  dailyStreaks
+  dailyStreaks,
+  showProgress = true,
+  showMetrics = true
 }) => {
+  const canShowMetrics =
+    showMetrics &&
+    digitalEnergy !== undefined &&
+    codeFragments !== undefined &&
+    discoveredPatternsCount !== undefined &&
+    experience !== undefined &&
+    statistics !== undefined
+
   return (
     <section className="player-profile-activity">
-      <PlayerProfileLevelProgress experience={experience} />
+      {showProgress && experience !== undefined && (
+        <PlayerProfileLevelProgress experience={experience} />
+      )}
       <PlayerProfileStreaks dailyStreaks={dailyStreaks} />
-      <PlayerProfileMetricsList
-        codeFragments={codeFragments}
-        digitalEnergy={digitalEnergy}
-        discoveredPatternsCount={discoveredPatternsCount}
-        experience={experience}
-        statistics={statistics}
-      />
+      {canShowMetrics && (
+        <PlayerProfileMetricsList
+          codeFragments={codeFragments}
+          digitalEnergy={digitalEnergy}
+          discoveredPatternsCount={discoveredPatternsCount}
+          experience={experience}
+          statistics={statistics}
+        />
+      )}
     </section>
   )
 }

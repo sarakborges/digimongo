@@ -50,6 +50,20 @@ export function getCaptureRewardCategories(
         ]
       : [])
   ]
+  const fieldCodeEntries = rewards.fieldCodes.map(({ field, quantity }) => ({
+    label: getTexts('GAME_CAPTURE_FIELD_CODE_LABEL', {
+      '{{NAME}}': field.toUpperCase()
+    }),
+    value: '+' + numberFormatter.format(quantity)
+  }))
+  const attributeCodeEntries = rewards.attributeCodes.map(
+    ({ attribute, quantity }) => ({
+      label: getTexts('GAME_CAPTURE_ATTRIBUTE_CODE_LABEL', {
+        '{{NAME}}': attribute.toUpperCase()
+      }),
+      value: '+' + numberFormatter.format(quantity)
+    })
+  )
   const codeEntries = [
     ...(rewards.speciesCode > 0
       ? [
@@ -61,6 +75,8 @@ export function getCaptureRewardCategories(
           }
         ]
       : []),
+    ...fieldCodeEntries,
+    ...attributeCodeEntries,
     ...(rewards.codeFragments > 0
       ? [
           {

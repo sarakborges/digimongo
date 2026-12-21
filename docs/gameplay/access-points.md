@@ -27,7 +27,7 @@ O corpo contém somente:
 { "accessPointId": "..." }
 ```
 
-O usuário é identificado pelo access token no cabeçalho `Authorization: Bearer`. O cliente não envia ID de jogador, quantidade de recompensa, saldo, XP ou cooldown.
+O usuário é identificado pelo access token no cabeçalho `Authorization: Bearer`. O cliente não envia ID de jogador, quantidade de recompensa, saldo, EXP ou cooldown.
 
 O backend exige:
 
@@ -42,13 +42,13 @@ A ação usa o cabeçalho `Idempotency-Key`. Repetições da mesma requisição 
 
 A coleta concede:
 
-- 50 XP base.
-- Bônus diário de XP: 500 XP no primeiro evento de Access Point do dia; 2500 XP no sétimo dia consecutivo.
+- 50 EXP base.
+- Bônus diário de EXP: 500 EXP no primeiro evento de Access Point do dia; 2500 EXP no sétimo dia consecutivo.
 - Bônus diário de Digital Energy: 10 unidades no primeiro evento do dia; 25 unidades no sétimo dia consecutivo.
 
 Os streaks de Access Points são independentes dos streaks de captura. A data é calculada no fuso `America/Sao_Paulo`. Uma segunda coleta no mesmo dia não concede novamente o bônus diário, mas continua sujeita ao cooldown de cinco minutos.
 
-O cooldown e as recompensas são calculados no backend e persistidos na mesma transação.
+O cooldown, o progresso diário e as recompensas são calculados no backend e persistidos na mesma transação. A Digitama é registrada em `state.digitamas` com identificador e data de descoberta; ela não entra em `player_inventory` e aparece somente na seção própria de Digitamas da Collection. O limite de 9 é verificado dentro da transação que coleta o Access Point.
 
 ## 4. Limites da validação de localização
 
@@ -58,7 +58,7 @@ O backend valida a distância usando as coordenadas reportadas pelo navegador. I
 
 A resposta de `POST /api/players/access-points/interactions` contém `rewards` e `cooldownUntil`, além do estado atualizado do jogador. A resposta confirmada pela request é a única fonte dos valores exibidos nas notificações de recompensa.
 
-O `useGameNotifications` é o controller global de notificações e é o único responsável por formatar e enfileirar os toasts. Depois do sucesso da request, o fluxo de interação entrega o resultado retornado ao controller global; ele gera os avisos de EXP base, bônus diário, Digital Energy e itens usando exclusivamente os campos recebidos em `result.rewards`. Não inferir recompensas comparando snapshots do perfil, calcular quantidades no frontend ou manter lógica de toast dentro da tela de Access Point.
+O `useGameNotifications` é o controller global de notificações e é o único responsável por formatar e enfileirar os toasts. Depois do sucesso da request, o fluxo de interação entrega o resultado retornado ao controller global; ele gera avisos separados de EXP base, bônus diário, Digital Energy, Digitama e itens usando exclusivamente os campos recebidos em `result.rewards`. Os toasts de Access Point não somam parcelas nem exibem um total de EXP. Não inferir recompensas comparando snapshots do perfil, calcular quantidades no frontend ou manter lógica de toast dentro da tela de Access Point.
 
 A tela de Access Point controla somente o estado da ação, o erro de salvamento e a apresentação do cooldown retornado. Ela não mantém uma lista de recompensas após a coleta.
 

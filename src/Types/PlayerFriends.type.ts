@@ -1,7 +1,12 @@
+import type { PlayerDailyStreaks } from './DailyActivityStreak.type'
+
 export type PlayerFriend = {
   id: string
+  friendshipId: string
   name: string
   friendCode: string
+  pendingGiftReceivedAt: string | null
+  pendingGiftSentAt: string | null
 }
 
 export type PlayerFriendRequest = {
@@ -16,4 +21,22 @@ export type PlayerFriendsState = {
   friends: PlayerFriend[]
   sentRequests: PlayerFriendRequest[]
   receivedRequests: PlayerFriendRequest[]
+}
+
+export type PlayerFriendProfile = {
+  id: string
+  name: string
+  dailyStreaks: PlayerDailyStreaks
+  giftCount: number
+  giftStatus: 'none' | 'sent' | 'received' | 'sent-today'
+}
+
+export type PlayerFriendGiftActionResult = {
+  giftCount?: number
+  sentAt?: string
+  rewards?: {
+    experience: number
+    digitalEnergy: number
+    digitamas: number
+  }
 }

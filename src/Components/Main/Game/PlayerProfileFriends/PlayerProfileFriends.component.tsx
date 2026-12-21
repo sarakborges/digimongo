@@ -1,19 +1,12 @@
 import { useState } from 'react'
 
-import type { GameNotification } from '../../../../Types'
-import { GameTabs, GameTabsSwipePages } from '../GameTabs'
-import type { GameTabOption } from '../GameTabs'
-import { PlayerFriendAdd } from '../PlayerFriendAdd'
-import { PlayerFriendRequests } from '../PlayerFriendRequests'
-import { PlayerFriendsList } from '../PlayerFriendsList'
+import type { GameNotification, PlayerFriend } from '../../../../Types'
+import { PlayerFriendProfileScreen } from '../PlayerFriendProfileScreen'
+import { PlayerProfileFriendsTabs } from '../PlayerProfileFriendsTabs'
 
-import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerFriendActions } from '../../../../Helpers/Systems/Friends'
-import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 
 import './PlayerProfileFriends.style.css'
-
-type PlayerFriendsTab = 'list' | 'requests' | 'add'
 
 type PlayerProfileFriendsProps = {
   notifyGameEvent: (notification: GameNotification) => void
@@ -24,77 +17,42 @@ export function PlayerProfileFriends({
   notifyGameEvent,
   onBoundarySwipe
 }: PlayerProfileFriendsProps) {
-  const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
-  const {
-    friends,
-    addFriend,
-    acceptRequest,
-    rejectRequest,
-    cancelRequest,
-    removeFriend
-  } = usePlayerFriendActions({ notifyGameEvent })
-  const tabs: GameTabOption<PlayerFriendsTab>[] = [
-    { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
-    { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },
-    { value: 'add', label: getTexts('GAME_FRIENDS_TAB_ADD') }
-  ]
-  const tabValues = tabs.map((tab) => tab.value)
-  const swipe = useGameTabsSwipe({
-    activeTab,
-    tabValues,
-    onNavigate: setActiveTab,
-    onBoundarySwipe
-  })
+  const [selectedFriend, setSelectedFriend] = useState<PlayerFriend | null>(
+    null
+  )
+  const actions = usePlayerFriendActions({ notifyGameEvent })
+
+  if (selectedFriend) {
+    const friend =
+      actions.friends.friends?.friends.find(
+        ({ id }) => id === selectedFriend.id
+      ) ?? selectedFriend
+
+    return (
+      <div className="player-profile-friends game-screen-tab-panel">
+        <PlayerFriendProfileScreen
+          friend={friend}
+          onBack={() => setSelectedFriend(null)}
+          onRemoveFriend={actions.removeFriend}
+        />
+      </div>
+    )
+  }
 
   return (
-    <div
-      className="player-profile-friends game-screen-tab-panel"
-      data-game-tabs-swipe
-      onPointerDown={swipe.handlePointerDown}
-      onPointerMove={swipe.handlePointerMove}
-      onPointerUp={swipe.handlePointerUp}
-      onPointerCancel={swipe.handlePointerCancel}
-      role="tabpanel"
-    >
-      <GameTabs
-        activeTab={activeTab}
-        tabs={tabs}
-        ariaLabel={getTexts('GAME_FRIENDS_TABS_LABEL')}
-        onChange={setActiveTab}
-      />
-      <GameTabsSwipePages
-        activeTab={activeTab}
-        tabValues={tabValues}
-        pageStyle={swipe.pageStyle}
-        interactionClass={swipe.interactionClass}
-        onTransitionEnd={swipe.handleTransitionEnd}
-        renderTab={(tab) =>
-          tab === 'list' ? (
-            <PlayerFriendsList
-              friends={friends.friends?.friends ?? []}
-              disabled={friends.isBusy}
-              onRemove={removeFriend}
-            />
-          ) : tab === 'requests' ? (
-            <PlayerFriendRequests
-              onBoundarySwipe={swipe.handleBoundarySwipe}
-              sent={friends.friends?.sentRequests ?? []}
-              received={friends.friends?.receivedRequests ?? []}
-              disabled={friends.isBusy}
-              onAccept={acceptRequest}
-              onReject={rejectRequest}
-              onCancel={cancelRequest}
-            />
-          ) : (
-            <PlayerFriendAdd
-              friendCode={friends.friends?.friendCode ?? ''}
-              disabled={friends.isBusy}
-              onAdd={addFriend}
-              notifyGameEvent={notifyGameEvent}
-            />
-          )
-        }
-      />
-    </div>
+    <PlayerProfileFriendsTabs
+      friends={actions.friends.friends?.friends ?? []}
+      sentRequests={actions.friends.friends?.sentRequests ?? []}
+      receivedRequests={actions.friends.friends?.receivedRequests ?? []}
+      friendCode={actions.friends.friends?.friendCode ?? ''}
+      disabled={actions.friends.isBusy}
+      onSelectFriend={setSelectedFriend}
+      onAddFriend={actions.addFriend}
+      onAcceptRequest={actions.acceptRequest}
+      onRejectRequest={actions.rejectRequest}
+      onCancelRequest={actions.cancelRequest}
+      onBoundarySwipe={onBoundarySwipe}
+      notifyGameEvent={notifyGameEvent}
+    />
   )
 }

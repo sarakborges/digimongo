@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useState } from 'react'
 
 import './GameViewport.style.css'
 
-const GAME_VIEWPORT_WIDTH = 360
+const GAME_VIEWPORT_WIDTH = 320
 const GAME_VIEWPORT_HEIGHT = 640
 
 type GameViewportProps = {

@@ -43,8 +43,9 @@ export function startPlayerRangeAnimation({
     '(prefers-reduced-motion: reduce)'
   ).matches
   let lastFrame = 0
-  let animationFrame = 0
+  let animationFrame: number | null = null
   let nearbyPointsUpdatePending = false
+  const mapContainer = map.getContainer()
   const animationStartedAt = performance.now()
 
   const setWorldMarkerVisibility = (visible: boolean) => {
@@ -64,6 +65,12 @@ export function startPlayerRangeAnimation({
 
   const animate = (timestamp: number) => {
     if (isDisposed()) {
+      animationFrame = null
+      return
+    }
+
+    if (!mapContainer.classList.contains('game-map-visible')) {
+      animationFrame = null
       return
     }
 
@@ -131,7 +138,28 @@ export function startPlayerRangeAnimation({
     animationFrame = window.requestAnimationFrame(animate)
   }
 
-  animationFrame = window.requestAnimationFrame(animate)
+  const startAnimation = () => {
+    if (
+      animationFrame === null &&
+      !isDisposed() &&
+      mapContainer.classList.contains('game-map-visible')
+    ) {
+      animationFrame = window.requestAnimationFrame(animate)
+    }
+  }
 
-  return () => window.cancelAnimationFrame(animationFrame)
+  const visibilityObserver = new MutationObserver(startAnimation)
+  visibilityObserver.observe(mapContainer, {
+    attributes: true,
+    attributeFilter: ['class']
+  })
+  startAnimation()
+
+  return () => {
+    visibilityObserver.disconnect()
+    if (animationFrame !== null) {
+      window.cancelAnimationFrame(animationFrame)
+      animationFrame = null
+    }
+  }
 }

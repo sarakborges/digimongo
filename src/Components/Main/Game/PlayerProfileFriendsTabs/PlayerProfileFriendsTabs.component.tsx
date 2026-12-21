@@ -1,0 +1,98 @@
+import { useState } from 'react'
+
+import type {
+  GameNotification,
+  PlayerFriend,
+  PlayerFriendRequest
+} from '../../../../Types'
+import { GameTabs, GameTabsSwipePages } from '../GameTabs'
+import type { GameTabOption } from '../GameTabs'
+import { PlayerFriendAdd } from '../PlayerFriendAdd'
+import { PlayerFriendRequests } from '../PlayerFriendRequests'
+import { PlayerFriendsList } from '../PlayerFriendsList'
+
+import { getTexts } from '../../../../Helpers/Language'
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
+
+type PlayerFriendsTab = 'list' | 'requests' | 'add'
+
+type PlayerProfileFriendsTabsProps = {
+  friends: PlayerFriend[]
+  sentRequests: PlayerFriendRequest[]
+  receivedRequests: PlayerFriendRequest[]
+  friendCode: string
+  disabled: boolean
+  notifyGameEvent: (notification: GameNotification) => void
+  onSelectFriend: (friend: PlayerFriend) => void
+  onAddFriend: (friendCode: string) => Promise<boolean>
+  onAcceptRequest: (requestId: string) => Promise<void>
+  onRejectRequest: (requestId: string) => Promise<void>
+  onCancelRequest: (requestId: string) => Promise<void>
+  onBoundarySwipe: (direction: -1 | 1) => boolean
+}
+
+export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
+  const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
+  const tabs: GameTabOption<PlayerFriendsTab>[] = [
+    { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
+    { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },
+    { value: 'add', label: getTexts('GAME_FRIENDS_TAB_ADD') }
+  ]
+  const tabValues = tabs.map((tab) => tab.value)
+  const swipe = useGameTabsSwipe({
+    activeTab,
+    tabValues,
+    onNavigate: setActiveTab,
+    onBoundarySwipe: props.onBoundarySwipe
+  })
+
+  return (
+    <div
+      className="player-profile-friends game-screen-tab-panel"
+      data-game-tabs-swipe
+      onPointerDown={swipe.handlePointerDown}
+      onPointerMove={swipe.handlePointerMove}
+      onPointerUp={swipe.handlePointerUp}
+      onPointerCancel={swipe.handlePointerCancel}
+      role="tabpanel"
+    >
+      <GameTabs
+        activeTab={activeTab}
+        tabs={tabs}
+        ariaLabel={getTexts('GAME_FRIENDS_TABS_LABEL')}
+        onChange={setActiveTab}
+      />
+      <GameTabsSwipePages
+        activeTab={activeTab}
+        tabValues={tabValues}
+        pageStyle={swipe.pageStyle}
+        interactionClass={swipe.interactionClass}
+        onTransitionEnd={swipe.handleTransitionEnd}
+        renderTab={(tab) =>
+          tab === 'list' ? (
+            <PlayerFriendsList
+              friends={props.friends}
+              onSelect={props.onSelectFriend}
+            />
+          ) : tab === 'requests' ? (
+            <PlayerFriendRequests
+              sent={props.sentRequests}
+              received={props.receivedRequests}
+              disabled={props.disabled}
+              onAccept={props.onAcceptRequest}
+              onReject={props.onRejectRequest}
+              onCancel={props.onCancelRequest}
+            />
+          ) : (
+            <PlayerFriendAdd
+              friendCode={props.friendCode}
+              disabled={props.disabled}
+              onAdd={props.onAddFriend}
+              notifyGameEvent={props.notifyGameEvent}
+            />
+          )
+        }
+      />
+    </div>
+  )
+}

@@ -2,6 +2,10 @@
   padding-bottom: var(--space-3);
 }
 
+.player-friends-list-item .game-list-item-control {
+  text-align: left;
+}
+
 .player-friends-list-avatar {
   border: 1px solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
   border-radius: 50%;
@@ -14,13 +18,31 @@
   height: 20px;
 }
 
-.button.player-friends-list-remove,
-.button.player-friends-list-remove:hover {
-  color: var(--palette-white);
-  background: var(--palette-red);
-  box-shadow: none;
+.player-friends-list-gift-status-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
 }
 
-.button.player-friends-list-remove:hover {
-  box-shadow: 0 0 12px color-mix(in srgb, var(--palette-red) 34%, transparent);
+.player-friends-list-gift-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  color: var(--palette-cyan);
+  font-size: var(--font-size-xs);
+  font-weight: 850;
+  line-height: 1.3;
+}
+
+.player-friends-list-gift-status svg {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+}
+
+.player-friends-list-gift-status-sent {
+  color: color-mix(in srgb, var(--palette-cyan) 72%, var(--palette-white));
 }

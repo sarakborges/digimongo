@@ -33,6 +33,14 @@ export function getAccessPointRewardToastMessages(
     )
   }
 
+  if (result.rewards.digitamas.length > 0) {
+    messages.push(
+      getTexts('GAME_POI_REWARD_DIGITAMA', {
+        '{{COUNT}}': formatCount(result.rewards.digitamas.length)
+      })
+    )
+  }
+
   result.rewards.items.forEach((reward) => {
     if (reward.quantity <= 0) return
 

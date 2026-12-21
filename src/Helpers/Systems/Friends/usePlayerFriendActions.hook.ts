@@ -67,16 +67,17 @@ export function usePlayerFriendActions({
     }
   }
 
-  async function removeFriend(friendshipId: string) {
+  async function removeFriend(friendshipId: string): Promise<boolean> {
     try {
       if (await friends.removeFriend(friendshipId)) {
         notifyGameEvent({ type: 'friend-removed' })
-        return
+        return true
       }
       showActionError()
     } catch (error) {
       showActionError(error)
     }
+    return false
   }
 
   return {

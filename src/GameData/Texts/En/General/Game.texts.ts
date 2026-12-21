@@ -97,6 +97,7 @@ export const GAME_POI_REWARD_DAILY_BONUS =
   'DAILY ACCESS POINT STREAK BONUS +{{COUNT}} EXP'
 export const GAME_POI_REWARD_DIGITAL_ENERGY = '+{{COUNT}} DIGITAL ENERGY'
 export const GAME_POI_REWARD_ITEM = '+{{COUNT}} {{NAME}}'
+export const GAME_POI_REWARD_DIGITAMA = '+{{COUNT}} DIGITAMA'
 export const GAME_POI_REWARDS_RECEIVED_LABEL = 'Rewards received'
 export const GAME_POI_COLLECT_REWARD = 'COLLECT REWARD'
 export const GAME_POI_SAVING = 'SAVING REWARD...'
@@ -128,6 +129,8 @@ export const GAME_INVENTORY_ITEM_GIFT_DESCRIPTION =
   'A gift that you can send to your friends so they get rewards.'
 export const GAME_INVENTORY_SHARED_RESOURCES_TITLE = 'Shared resources'
 export const GAME_INVENTORY_SPECIES_CODE_TITLE = 'Species code'
+export const GAME_INVENTORY_FIELD_CODE_TITLE = 'Field code'
+export const GAME_INVENTORY_ATTRIBUTE_CODE_TITLE = 'Attribute code'
 export const GAME_INVENTORY_SORT_MENU_LABEL = 'Sort inventory items'
 export const GAME_INVENTORY_SORT_NAME = 'Name'
 export const GAME_INVENTORY_SORT_QUANTITY = 'Quantity'
@@ -157,6 +160,24 @@ export const GAME_COLLECTION_SORT_BUTTON_TITLE = 'Sort by {{METHOD}}'
 export const GAME_COLLECTION_VIEW_LIST = 'List'
 export const GAME_COLLECTION_VIEW_TABLE = 'Table'
 export const GAME_COLLECTION_VIEW_BUTTON_LABEL = 'Switch to {{FORMAT}} view'
+
+// Friend profiles and gifts
+export const GAME_FRIENDS_OPEN_PROFILE_LABEL = 'Open {{NAME}} profile'
+export const GAME_FRIENDS_PROFILE_LABEL = 'Friend profile'
+export const GAME_FRIENDS_PROFILE_LOADING = 'LOADING PLAYER PROFILE...'
+export const GAME_FRIENDS_PROFILE_ERROR = 'Could not load this player profile.'
+export const GAME_FRIENDS_PROFILE_BACK_LABEL = 'Back to friends'
+export const GAME_FRIENDS_GIFT_SEND_LABEL = 'Send gift'
+export const GAME_FRIENDS_GIFT_PENDING_LABEL = 'Gift pending'
+export const GAME_FRIENDS_GIFT_SENT_TODAY_LABEL = 'Gift already sent today'
+export const GAME_FRIENDS_GIFT_OPEN_LABEL = 'Open gift'
+export const GAME_FRIENDS_GIFT_TO_OPEN_LABEL = 'GIFT TO OPEN · SENT {{DATE}}'
+export const GAME_FRIENDS_GIFT_SENT_WAITING_LABEL =
+  'GIFT SENT · {{DATE}} · WAITING FOR OPENING'
+export const GAME_FRIENDS_GIFT_ACTION_ERROR =
+  'Could not process this gift. Try again.'
+export const GAME_FRIENDS_GIFT_REWARDS_RECEIVED =
+  'Received: +{{EXP}} EXP · +{{ENERGY}} DIGITAL ENERGY · +{{DIGITAMAS}} DIGITAMAS'
 
 // Digimon details
 export const GAME_DETAILS_SCREEN_LABEL = '{{NAME}} details'
@@ -195,6 +216,8 @@ export const GAME_DETAILS_IV_ARIA_LABEL = '{{STAT}} IV'
 export const GAME_CAPTURE_REWARDS_LABEL = 'Capture rewards'
 export const GAME_CAPTURE_REWARD_DIGITAL_ENERGY = '+{{COUNT}} DIGITAL ENERGY'
 export const GAME_CAPTURE_REWARD_SPECIES_CODE = '+{{COUNT}} {{NAME}} CODE'
+export const GAME_CAPTURE_FIELD_CODE_LABEL = '{{NAME}} FIELD CODE'
+export const GAME_CAPTURE_ATTRIBUTE_CODE_LABEL = '{{NAME}} ATTRIBUTE CODE'
 
 // Player profile
 export const GAME_PLAYER_PROFILE_TAB_ME = 'ME'

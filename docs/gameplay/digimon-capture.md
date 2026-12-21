@@ -286,12 +286,12 @@ Uma captura bem-sucedida adiciona a instância à coleção e concede as recompe
 - **1 Species Code** da espécie capturada.
 - **1–2 Code Fragments**, sorteados no intervalo inclusivo definido por `codeFragmentDrop` na configuração da espécie. Todas as 21 espécies In-Training atuais usam esse intervalo.
 - **100 Digital Energy**, adicionadas ao saldo global do perfil.
-- **100 XP base**, além dos bônus de primeira captura da espécie, atividade diária e captura sem erros descritos em [Progressão do jogador e dos Digimons](digimon-progression.md).
+- **100 EXP base**, além dos bônus de primeira captura da espécie, atividade diária e captura sem erros descritos em [Progressão do jogador e dos Digimons](digimon-progression.md).
 - Uma chance de descobrir o Pattern da espécie, caso ainda não tenha sido descoberto.
 
 O backend calcula e persiste esses valores na mesma transação da captura. A tela de sucesso apresenta o resultado retornado; não sorteia nem recalcula recompensas. Repetir a captura não pode conceder recursos novamente.
 
-Codes de atributo e de Field/família não fazem parte do contrato implementado atualmente. Os exemplos e propostas dessas categorias não devem ser tratados como recompensas disponíveis até que exista configuração e suporte explícito no backend e na interface.
+Field Codes e Attribute Codes fazem parte do contrato de captura. O backend calcula os drops a partir dos Fields e do Attribute da espécie, persiste os saldos e devolve cada recompensa no resultado da captura. O cliente apenas apresenta os valores retornados.
 
 Digital Energy não é um Code e não varia conforme a espécie. Uma captura fracassada ou cancelada não concede instância nem recompensas.
 
@@ -299,7 +299,7 @@ Digital Energy não é um Code e não varia conforme a espécie. Uma captura fra
 
 A coleção, o perfil e as recompensas são persistidos no backend e associados à conta autenticada. O servidor identifica o jogador pelo access token; o cliente não envia o ID do usuário nem calcula recompensas.
 
-O encontro mantém os dados de gameplay gerados no nascimento do spawn. Level, IVs e ataques apresentados no mapa são os mesmos persistidos na instância capturada. A captura envia o identificador do spawn e o booleano `noErrors`, que informa se o minigame terminou sem erros. O backend valida se o spawn foi entregue à conta e se a última posição registrada nos 45 segundos anteriores está a até 80 metros. Após a expiração, uma instância já apresentada ainda pode ser finalizada por uma tolerância de 5 minutos; nesse período, ela não volta a aparecer nos snapshots do mundo. O valor do bônus é calculado no servidor: quando `noErrors` é verdadeiro, são concedidos 50 XP adicionais. O cliente não envia quantidades nem calcula recompensas.
+O encontro mantém os dados de gameplay gerados no nascimento do spawn. Level, IVs e ataques apresentados no mapa são os mesmos persistidos na instância capturada. A captura envia o identificador do spawn e o booleano `noErrors`, que informa se o minigame terminou sem erros. O backend valida se o spawn foi entregue à conta e se a última posição registrada nos 45 segundos anteriores está a até 80 metros. Após a expiração, uma instância já apresentada ainda pode ser finalizada por uma tolerância de 5 minutos; nesse período, ela não volta a aparecer nos snapshots do mundo. O valor do bônus é calculado no servidor: quando `noErrors` é verdadeiro, são concedidos 50 EXP adicionais. O cliente não envia quantidades nem calcula recompensas.
 
 A resposta de `POST /api/players/captures` contém somente `digimon` (a nova instância), `rewards` (o resumo para a tela de sucesso), `profile` (o perfil atualizado) e `spawnExpiresAt` (o vencimento usado para descartar o encontro localmente). A rota não devolve `state` nem a coleção completa; o frontend insere o novo Digimon no estado local, preservando os demais registros já carregados.
 
@@ -379,8 +379,8 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] O preenchimento da barra é animado de forma perceptível após cada acerto.
 - [ ] O espaço entre o cabeçalho e a arena é menor que o espaço entre a arena e o bloco de progresso/dicas.
 - [ ] Os paddings superior e inferior são de pelo menos 84 px, respeitando também as safe areas.
-- [ ] Em desktop, a aplicação usa uma grade de três colunas `1fr 360px 1fr`; a área central possui 360 × 640 px (limitada pela altura disponível), com mapa e UI sobrepostos dentro dela.
-- [ ] A UI usa um canvas-base vertical de 360 × 640 px, escalado proporcionalmente para caber na área central sem escalar o mapa.
+- [ ] Em desktop, a aplicação usa uma grade de três colunas `1fr 320px 1fr`; a área central possui 320 × 640 px (limitada pela altura disponível), com mapa e UI sobrepostos dentro dela.
+- [ ] A UI usa um canvas-base vertical de 320 × 640 px, escalado proporcionalmente para caber na área central sem escalar o mapa.
 - [ ] O mapa ocupa a área central em resolução nativa, sem pixelização causada por `transform: scale()`.
 - [ ] O MapLibre recalcula o tamanho do canvas quando as dimensões da área central mudam.
 - [ ] O botão de desistência permanece ancorado na posição original do canto superior esquerdo da tela, independente do posicionamento do nome.
@@ -434,7 +434,7 @@ Esses sistemas devem poder evoluir sem exigir a substituição da mecânica bás
 ## 14. Limitações conhecidas
 
 - A posição vem da geolocalização do navegador/dispositivo. O backend verifica a idade e a distância informadas, mas um cliente modificado ou uma ferramenta de localização falsa pode enviar coordenadas adulteradas. A validação reduz ações acidentais ou tentativas baseadas apenas em IDs, mas não é prova criptográfica da presença física.
-- O booleano `noErrors` também é informado pelo cliente. O backend calcula e concede os 50 XP quando recebe `true`, mas não consegue auditar o minigame executado no navegador.
+- O booleano `noErrors` também é informado pelo cliente. O backend calcula e concede os 50 EXP quando recebe `true`, mas não consegue auditar o minigame executado no navegador.
 - O `PATCH /api/players/state` aceita somente preferências do perfil: nome, ordenação da coleção e páginas de introdução vistas. Coleção, recursos, nível dos Digimons, Digitamas, estatísticas e estado dos spawns não são aceitos nesse endpoint.
 - Decomposição, Power Up, alteração de apelido e remoção/incubação de Digitamas usam ações autenticadas de domínio. O backend valida a propriedade da instância e persiste as alterações em transações. Cada operação com efeitos de gameplay usa chave de idempotência.
 - A criação de Digitamas não é uma mutação livre do cliente. O inventário só poderá receber novas Digitamas por uma futura recompensa/origem validada no servidor; nenhum endpoint de descoberta arbitrária foi criado.

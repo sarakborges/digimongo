@@ -1,9 +1,9 @@
-import { Button } from '../../../../DesignSystem/Button'
 import { GameListItem } from '../../../../DesignSystem/GameListItem'
 import type { PlayerFriend } from '../../../../Types'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { FaTrashCan, FaUser } from 'react-icons/fa6'
+import { PlayerFriendGiftStatus } from '../PlayerFriendGiftStatus'
+import { FaUser } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
@@ -12,14 +12,12 @@ import './PlayerFriendsList.style.css'
 
 type PlayerFriendsListProps = {
   friends: PlayerFriend[]
-  disabled: boolean
-  onRemove: (friendshipId: string) => void
+  onSelect: (friend: PlayerFriend) => void
 }
 
 export function PlayerFriendsList({
   friends,
-  disabled,
-  onRemove
+  onSelect
 }: PlayerFriendsListProps) {
   if (friends.length === 0) {
     return (
@@ -37,7 +35,14 @@ export function PlayerFriendsList({
       role="list"
     >
       {friends.map((friend) => (
-        <GameListItem key={friend.id} className="player-friends-list-item">
+        <GameListItem
+          key={friend.id}
+          className="player-friends-list-item"
+          ariaLabel={getTexts('GAME_FRIENDS_OPEN_PROFILE_LABEL', {
+            '{{NAME}}': friend.name
+          })}
+          onClick={() => onSelect(friend)}
+        >
           <span className="game-list-item-leading player-friends-list-avatar">
             <FaUser aria-hidden="true" />
           </span>
@@ -46,24 +51,10 @@ export function PlayerFriendsList({
             <span className="game-list-item-description">
               {formatFriendCode(friend.friendCode)}
             </span>
-          </span>
-          <span className="game-list-item-trailing">
-            <Button
-              type="button"
-              size="control"
-              variant="secondary"
-              className="player-friends-list-remove"
-              aria-label={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL', {
-                '{{NAME}}': friend.name
-              })}
-              title={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL', {
-                '{{NAME}}': friend.name
-              })}
-              disabled={disabled}
-              onClick={() => onRemove(friend.id)}
-            >
-              <FaTrashCan aria-hidden="true" />
-            </Button>
+            <PlayerFriendGiftStatus
+              receivedAt={friend.pendingGiftReceivedAt}
+              sentAt={friend.pendingGiftSentAt}
+            />
           </span>
         </GameListItem>
       ))}
