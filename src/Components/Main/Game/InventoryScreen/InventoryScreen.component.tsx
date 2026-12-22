@@ -1,6 +1,9 @@
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { InventoryScreenStatus } from '../InventoryScreenStatus'
 import { InventoryScreenTabs } from '../InventoryScreenTabs'
+import { InventoryScreenControls } from '../InventoryScreenControls'
+import { GameTabs } from '../GameTabs'
+import type { GameTabOption } from '../GameTabs'
 
 import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
@@ -32,6 +35,10 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
     profile?.fieldCodes ?? {},
     profile?.attributeCodes ?? {}
   )
+  const tabs: GameTabOption<InventoryScreenTab>[] = [
+    { value: 'items', label: getTexts('GAME_INVENTORY_TAB_ITEMS') },
+    { value: 'resources', label: getTexts('GAME_INVENTORY_TAB_RESOURCES') }
+  ]
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
     tabValues: inventoryTabValues,
@@ -46,6 +53,25 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
           ariaLabel={getTexts('GAME_INVENTORY_BACK_LABEL')}
           onClick={onBack}
         />
+      }
+      tabs={
+        <GameTabs
+          activeTab={screen.activeTab}
+          tabs={tabs}
+          ariaLabel={getTexts('GAME_INVENTORY_TABS_LABEL')}
+          onChange={screen.setActiveTab}
+        />
+      }
+      controls={
+        inventory.status === 'ready' ? (
+          <InventoryScreenControls
+            format={screen.displayFormat}
+            sortMethod={screen.sortMethod}
+            sortDirection={screen.sortDirection}
+            onFormatChange={screen.setDisplayFormat}
+            onSortChange={screen.handleSortChange}
+          />
+        ) : null
       }
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}

@@ -1,11 +1,8 @@
 import type { CSSProperties, TransitionEventHandler } from 'react'
 
-import { GameTabs, GameTabsSwipePages } from '../GameTabs'
-import type { GameTabOption } from '../GameTabs'
-import { InventoryScreenControls } from '../InventoryScreenControls'
+import { GameTabsSwipePages } from '../GameTabs'
 import { InventoryScreenTabPage } from '../InventoryScreenTabPage'
 
-import { getTexts } from '../../../../Helpers/Language'
 import type { useInventoryScreen } from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
 
 import './InventoryScreenTabs.style.css'
@@ -25,20 +22,8 @@ export function InventoryScreenTabs({
   interactionClass,
   onTransitionEnd
 }: InventoryScreenTabsProps) {
-  const tabs: GameTabOption<(typeof inventoryTabValues)[number]>[] = [
-    { value: 'items', label: getTexts('GAME_INVENTORY_TAB_ITEMS') },
-    { value: 'resources', label: getTexts('GAME_INVENTORY_TAB_RESOURCES') }
-  ]
-
   return (
-    <>
-      <GameTabs
-        activeTab={screen.activeTab}
-        tabs={tabs}
-        ariaLabel={getTexts('GAME_INVENTORY_TABS_LABEL')}
-        onChange={screen.setActiveTab}
-      />
-      <GameTabsSwipePages
+    <GameTabsSwipePages
         activeTab={screen.activeTab}
         tabValues={inventoryTabValues}
         pageStyle={pageStyle}
@@ -56,13 +41,5 @@ export function InventoryScreenTabs({
           </div>
         )}
       />
-      <InventoryScreenControls
-        format={screen.displayFormat}
-        sortMethod={screen.sortMethod}
-        sortDirection={screen.sortDirection}
-        onFormatChange={screen.setDisplayFormat}
-        onSortChange={screen.handleSortChange}
-      />
-    </>
   )
 }

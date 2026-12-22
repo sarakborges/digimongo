@@ -7,7 +7,6 @@ import type {
 } from '../../../../Types'
 import { DigimonCollectionGrid } from '../DigimonCollectionGrid'
 import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
-import { DigimonCollectionTabs } from '../DigimonCollectionTabs'
 import { DigitamaCollectionList } from '../DigitamaCollectionList'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { GameTabsSwipePages } from '../GameTabs'
@@ -50,14 +49,7 @@ export function DigimonCollectionScreenContent({
   onSelect
 }: DigimonCollectionScreenContentProps) {
   return (
-    <>
-      <DigimonCollectionTabs
-        activeTab={activeTab}
-        collectionCount={collectionCount}
-        digitamaCount={digitamaCount}
-        onChange={onTabChange}
-      />
-      <GameTabsSwipePages
+    <GameTabsSwipePages
         activeTab={activeTab}
         tabValues={collectionTabValues}
         pageStyle={pageStyle}
@@ -90,6 +82,5 @@ export function DigimonCollectionScreenContent({
           </div>
         )}
       />
-    </>
   )
 }

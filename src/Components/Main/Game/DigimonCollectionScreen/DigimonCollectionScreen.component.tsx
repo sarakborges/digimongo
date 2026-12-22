@@ -7,6 +7,7 @@ import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 import { DigimonCollectionScreenControls } from '../DigimonCollectionScreenControls'
 import { DigimonCollectionScreenContent } from '../DigimonCollectionScreenContent'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { DigimonCollectionTabs } from '../DigimonCollectionTabs'
 import type { DigimonCollectionScreenProps } from './DigimonCollectionScreen.type'
 
 import './DigimonCollectionScreen.style.css'
@@ -48,6 +49,14 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         <GameScreenBackButton
           ariaLabel={getTexts('UI_BACK_TO_MENU')}
           onClick={onBack}
+        />
+      }
+      tabs={
+        <DigimonCollectionTabs
+          activeTab={screen.activeTab}
+          collectionCount={collection.length}
+          digitamaCount={digitamas.length}
+          onChange={screen.setActiveTab}
         />
       }
       controls={
