@@ -1,9 +1,14 @@
 .capture-screen {
   z-index: 1200;
   gap: var(--space-4);
-  padding: 84px var(--space-8) 0;
+  padding-top: 84px;
+  padding-inline: var(--space-8);
   animation: capture-screen-enter var(--game-screen-enter-duration) ease-out
     both;
+}
+
+.capture-screen .game-screen-layout-content {
+  gap: var(--space-4);
 }
 
 @keyframes capture-screen-enter {
