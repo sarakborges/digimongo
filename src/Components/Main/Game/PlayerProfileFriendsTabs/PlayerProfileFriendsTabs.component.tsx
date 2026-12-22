@@ -77,7 +77,9 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
         pageStyle={swipe.pageStyle}
         interactionClass={swipe.interactionClass}
         onTransitionEnd={swipe.handleTransitionEnd}
-        renderTab={(tab) => <PlayerProfileFriendsTabPage {...props} tab={tab} />}
+        renderTab={(tab) => (
+          <PlayerProfileFriendsTabPage {...props} tab={tab} />
+        )}
       />
     </div>
   )

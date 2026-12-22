@@ -69,7 +69,9 @@ export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
           <PlayerProfileScreenTabContent
             {...props}
             tab={tab}
-            isFriendsTabActive={activeTab === 'friends' && !props.selectedFriend}
+            isFriendsTabActive={
+              activeTab === 'friends' && !props.selectedFriend
+            }
             onBoundarySwipe={swipe.handleBoundarySwipe}
           />
         )}
