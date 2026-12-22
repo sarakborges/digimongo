@@ -16,33 +16,17 @@ import {
 
 import './DigimonDetailsScreen.style.css'
 
-export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
-  digimon,
-  species,
-  previousDigimon,
-  previousSpecies,
-  nextDigimon,
-  nextSpecies,
-  digitalEnergy,
-  speciesCodes,
-  onBack,
-  onDecompose,
-  onNavigate,
-  onTrain,
-  canNavigatePrevious,
-  canNavigateNext,
-  onRename
-}) => {
+export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = (props) => {
   const dialogs = useDigimonDetailsScreenDialogs({
-    digimon,
-    onRename,
-    onDecompose
+    digimon: props.digimon,
+    onRename: props.onRename,
+    onDecompose: props.onDecompose
   })
-  const displayName = getDigimonDisplayName(digimon, species)
+  const displayName = getDigimonDisplayName(props.digimon, props.species)
   const carousel = useDigimonDetailsCarousel({
-    canNavigatePrevious,
-    canNavigateNext,
-    onNavigate
+    canNavigatePrevious: props.canNavigatePrevious,
+    canNavigateNext: props.canNavigateNext,
+    onNavigate: props.onNavigate
   })
 
   return (
@@ -59,7 +43,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         <GameScreenBackButton
           ariaLabel={getTexts('GAME_DETAILS_BACK_LABEL')}
           title={getTexts('UI_BACK_TO_COLLECTION')}
-          onClick={onBack}
+          onClick={props.onBack}
         />
       }
       controlButtons={
@@ -70,17 +54,17 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       }
     >
       <DigimonDetailsCarousel
-        digimon={digimon}
-        species={species}
-        previousDigimon={previousDigimon}
-        previousSpecies={previousSpecies}
-        nextDigimon={nextDigimon}
-        nextSpecies={nextSpecies}
-        digitalEnergy={digitalEnergy}
-        speciesCodes={speciesCodes}
+        digimon={props.digimon}
+        species={props.species}
+        previousDigimon={props.previousDigimon}
+        previousSpecies={props.previousSpecies}
+        nextDigimon={props.nextDigimon}
+        nextSpecies={props.nextSpecies}
+        digitalEnergy={props.digitalEnergy}
+        speciesCodes={props.speciesCodes}
         pageStyle={carousel.pageStyle}
         interactionClass={carousel.interactionClass}
-        onTrain={onTrain}
+        onTrain={props.onTrain}
         onRequestRename={dialogs.openNickname}
         onTransitionEnd={carousel.handleTransitionEnd}
       />
