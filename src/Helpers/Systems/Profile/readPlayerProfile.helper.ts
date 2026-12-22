@@ -7,7 +7,6 @@ import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileSt
 import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 import { isPlayerProfile } from './isPlayerProfile.helper'
 
-
 export function readPlayerProfile(
   cloudState = getPlayerCloudState()
 ): PlayerProfile | null {
