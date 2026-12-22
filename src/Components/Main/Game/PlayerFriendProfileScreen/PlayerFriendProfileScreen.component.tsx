@@ -5,6 +5,7 @@ import { PlayerFriendProfileActions } from '../PlayerFriendProfileActions'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'
 
+import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerFriendProfile } from '../../../../Helpers/Systems/Friends'
 
@@ -30,9 +31,28 @@ export function PlayerFriendProfileScreen({
     usePlayerFriendProfile(friend.id)
 
   return (
-    <section
+    <GameScreenLayout
       className={FRIEND_PROFILE_CLASS_NAME}
       aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
+      closeButton={
+        <GameScreenBackButton
+          ariaLabel={getTexts('GAME_FRIENDS_PROFILE_BACK_LABEL')}
+          onClick={onBack}
+        />
+      }
+      controls={
+        <PlayerFriendProfileActions
+          profile={profile}
+          isLoading={isLoading}
+          isBusy={isBusy}
+          onSendGift={sendGift}
+          onOpenGift={openGift}
+          friendshipId={friend.friendshipId}
+          onRemoveFriend={onRemoveFriend}
+          notifyGameEvent={notifyGameEvent}
+          onBack={onBack}
+        />
+      }
     >
       <GameScreenScrollArea
         className="player-profile-screen-content game-screen-tab-panel"
@@ -57,21 +77,6 @@ export function PlayerFriendProfileScreen({
           </p>
         )}
       </GameScreenScrollArea>
-      <PlayerFriendProfileActions
-        profile={profile}
-        isLoading={isLoading}
-        isBusy={isBusy}
-        onSendGift={sendGift}
-        onOpenGift={openGift}
-        friendshipId={friend.friendshipId}
-        onRemoveFriend={onRemoveFriend}
-        notifyGameEvent={notifyGameEvent}
-        onBack={onBack}
-      />
-      <GameScreenBackButton
-        ariaLabel={getTexts('GAME_FRIENDS_PROFILE_BACK_LABEL')}
-        onClick={onBack}
-      />
-    </section>
+    </GameScreenLayout>
   )
 }

@@ -9,6 +9,7 @@ import type {
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { PlayerProfileScreenTabs } from '../PlayerProfileScreenTabs'
 
+import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './PlayerProfileScreen.style.css'
@@ -41,9 +42,15 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
   }
 
   return (
-    <section
+    <GameScreenLayout
       className="player-profile-screen game-screen-surface"
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+      closeButton={
+        <GameScreenBackButton
+          ariaLabel={getTexts('GAME_CLOSE_MENU')}
+          onClick={handleClose}
+        />
+      }
     >
       <PlayerProfileScreenTabs
         name={props.name}
@@ -58,10 +65,6 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
         selectedFriend={selectedFriend}
         onSelectFriend={setSelectedFriend}
       />
-      <GameScreenBackButton
-        ariaLabel={getTexts('GAME_CLOSE_MENU')}
-        onClick={handleClose}
-      />
-    </section>
+    </GameScreenLayout>
   )
 }

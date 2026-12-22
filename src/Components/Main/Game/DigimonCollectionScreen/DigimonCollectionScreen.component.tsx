@@ -1,5 +1,6 @@
 import type { FC } from 'react'
 
+import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigimonCollectionScreen } from '../../../../Helpers/Systems/Collection'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
@@ -35,7 +36,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   })
 
   return (
-    <section
+    <GameScreenLayout
       className={[
         'digimon-collection-screen',
         'game-screen-surface',
@@ -43,6 +44,23 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       ]
         .filter(Boolean)
         .join(' ')}
+      closeButton={
+        <GameScreenBackButton
+          ariaLabel={getTexts('UI_BACK_TO_MENU')}
+          onClick={onBack}
+        />
+      }
+      controls={
+        screen.activeTab === 'digimons' ? (
+          <DigimonCollectionScreenControls
+            format={screen.displayFormat}
+            sortMethod={screen.sortMethod}
+            sortDirection={screen.sortDirection}
+            onFormatChange={screen.setDisplayFormat}
+            onSortChange={screen.handleSortMethodChange}
+          />
+        ) : null
+      }
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
       onPointerMove={swipe.handlePointerMove}
@@ -51,11 +69,6 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       aria-label={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
       aria-hidden={hidden}
     >
-      <GameScreenBackButton
-        ariaLabel={getTexts('UI_BACK_TO_MENU')}
-        onClick={onBack}
-      />
-
       <DigimonCollectionScreenContent
         activeTab={screen.activeTab}
         displayFormat={screen.displayFormat}
@@ -73,15 +86,6 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         onSelect={onSelect}
       />
 
-      {screen.activeTab === 'digimons' && (
-        <DigimonCollectionScreenControls
-          format={screen.displayFormat}
-          sortMethod={screen.sortMethod}
-          sortDirection={screen.sortDirection}
-          onFormatChange={screen.setDisplayFormat}
-          onSortChange={screen.handleSortMethodChange}
-        />
-      )}
-    </section>
+    </GameScreenLayout>
   )
 }
