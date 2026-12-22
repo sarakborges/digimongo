@@ -49,8 +49,8 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
           />
         ) : null
       }
+      controls={<PointOfInterestRewardControls {...screen} />}
     >
-      <PointOfInterestRewardControls {...screen} />
       {showIntroduction && (
         <FirstVisitIntroductionModal
           title={getTexts('GAME_POI_INTRODUCTION_TITLE')}

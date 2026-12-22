@@ -13,6 +13,7 @@ type WorldPointScreenProps = {
   imageUrl?: string
   children?: ReactNode
   closeButton?: ReactNode
+  controls?: ReactNode
   available?: boolean
 }
 
@@ -24,6 +25,7 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   imageUrl,
   children,
   closeButton,
+  controls,
   available = true
 }) => {
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null)
@@ -54,6 +56,7 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
       className={className}
       aria-label={ariaLabel}
       closeButton={closeButton}
+      controls={controls}
     >
       {variant === 'access-point' ? (
         <div className="world-point-screen-hero">
