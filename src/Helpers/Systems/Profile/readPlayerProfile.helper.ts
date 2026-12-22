@@ -56,7 +56,10 @@ export function readPlayerProfile(
       name: parsedProfile.name.trim(),
       experience: parsedProfile.experience ?? 0,
       digitalEnergy: parsedProfile.digitalEnergy ?? 0,
+      availableGifts: parsedProfile.availableGifts ?? 0,
       speciesCodes: parsedProfile.speciesCodes ?? {},
+      fieldCodes: parsedProfile.fieldCodes ?? {},
+      attributeCodes: parsedProfile.attributeCodes ?? {},
       codeFragments: parsedProfile.codeFragments ?? 0,
       discoveredPatterns: parsedProfile.discoveredPatterns ?? [],
       statistics: {

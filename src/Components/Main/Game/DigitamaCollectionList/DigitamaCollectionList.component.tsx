@@ -1,3 +1,4 @@
+import { DIGITAMA_BY_ID } from '../../../../GameData/Digitamas'
 import type { PlayerDigitama } from '../../../../Types'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 
@@ -29,7 +30,10 @@ export function DigitamaCollectionList({
           key={digitama.id}
         >
           <span className="digimon-collection-screen-digitama-copy">
-            <strong>{getTexts('GAME_COLLECTION_DIGITAMA_ENTRY_TITLE')}</strong>
+            <strong>
+              {DIGITAMA_BY_ID[digitama.digitamaId ?? '']?.name ??
+                getTexts('GAME_COLLECTION_DIGITAMA_ENTRY_TITLE')}
+            </strong>
             <span>
               {new Date(digitama.foundAt).toLocaleDateString(getTextLocale())}
             </span>

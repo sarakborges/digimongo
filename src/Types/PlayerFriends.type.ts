@@ -28,16 +28,18 @@ export type PlayerFriendProfile = {
   name: string
   experience: number
   dailyStreaks: PlayerDailyStreaks
-  giftCount: number
+  availableGifts: number
   giftStatus: 'none' | 'sent' | 'received' | 'sent-today'
 }
 
+export type PlayerFriendGiftRewards = {
+  experience: number
+  digitalEnergy: number
+  digitamas: number
+}
+
 export type PlayerFriendGiftActionResult = {
-  giftCount?: number
+  availableGifts?: number
   sentAt?: string
-  rewards?: {
-    experience: number
-    digitalEnergy: number
-    digitamas: number
-  }
+  rewards?: PlayerFriendGiftRewards
 }

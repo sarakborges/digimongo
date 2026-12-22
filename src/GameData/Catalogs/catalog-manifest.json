@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "digimons": [
     "baumon",
     "bibimon",
@@ -42,5 +42,7 @@
   ],
   "attacks": "attacks.json",
   "items": "items.json",
-  "itemCategories": "item-categories.json"
+  "itemCategories": "item-categories.json",
+  "fields": "fields.json",
+  "digitamas": "digitamas.json"
 }

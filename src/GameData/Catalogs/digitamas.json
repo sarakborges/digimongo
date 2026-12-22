@@ -1,0 +1,56 @@
+[
+  {
+    "id": "digitama-da",
+    "name": "Dark Area Digitama",
+    "fieldId": "da",
+    "sortOrder": 1
+  },
+  {
+    "id": "digitama-dr",
+    "name": "Dragon's Roar Digitama",
+    "fieldId": "dr",
+    "sortOrder": 2
+  },
+  {
+    "id": "digitama-ds",
+    "name": "Deep Savers Digitama",
+    "fieldId": "ds",
+    "sortOrder": 3
+  },
+  {
+    "id": "digitama-jt",
+    "name": "Jungle Troopers Digitama",
+    "fieldId": "jt",
+    "sortOrder": 4
+  },
+  {
+    "id": "digitama-me",
+    "name": "Metal Empire Digitama",
+    "fieldId": "me",
+    "sortOrder": 5
+  },
+  {
+    "id": "digitama-nso",
+    "name": "Nightmare Soldiers Digitama",
+    "fieldId": "nso",
+    "sortOrder": 6
+  },
+  {
+    "id": "digitama-nsp",
+    "name": "Nature Spirits Digitama",
+    "fieldId": "nsp",
+    "sortOrder": 7
+  },
+  {
+    "id": "digitama-vb",
+    "name": "Virus Busters Digitama",
+    "fieldId": "vb",
+    "sortOrder": 8
+  },
+  {
+    "id": "digitama-wg",
+    "name": "Wind Guardians Digitama",
+    "fieldId": "wg",
+    "sortOrder": 9
+  }
+]

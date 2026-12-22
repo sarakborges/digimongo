@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import type {
+  GameNotification,
   PlayerFriendGiftActionResult,
   PlayerFriendProfile
 } from '../../../../Types'
@@ -15,6 +16,7 @@ type PlayerFriendProfileActionsProps = {
   isBusy: boolean
   onSendGift: () => Promise<PlayerFriendGiftActionResult>
   onOpenGift: () => Promise<PlayerFriendGiftActionResult>
+  notifyGameEvent: (notification: GameNotification) => void
   friendshipId: string
   onRemoveFriend: (friendshipId: string) => Promise<boolean>
   onBack: () => void
@@ -26,6 +28,7 @@ export function PlayerFriendProfileActions({
   isBusy,
   onSendGift,
   onOpenGift,
+  notifyGameEvent,
   friendshipId,
   onRemoveFriend,
   onBack
@@ -39,7 +42,7 @@ export function PlayerFriendProfileActions({
     isBusy ||
     giftSent ||
     giftSentToday ||
-    (!giftReceived && (profile?.giftCount ?? 0) <= 0)
+    (!giftReceived && (profile?.availableGifts ?? 0) <= 0)
   const giftLabel = giftReceived
     ? 'GAME_FRIENDS_GIFT_OPEN_LABEL'
     : giftSent
@@ -51,15 +54,11 @@ export function PlayerFriendProfileActions({
   async function handleGiftAction() {
     setFeedback('')
     try {
-      const { rewards } = await (giftReceived ? onOpenGift() : onSendGift())
-      if (rewards) {
-        setFeedback(
-          getTexts('GAME_FRIENDS_GIFT_REWARDS_RECEIVED', {
-            '{{EXP}}': String(rewards.experience),
-            '{{ENERGY}}': String(rewards.digitalEnergy),
-            '{{DIGITAMAS}}': String(rewards.digitamas)
-          })
-        )
+      const result = await (giftReceived ? onOpenGift() : onSendGift())
+      if (giftReceived && result.rewards) {
+        notifyGameEvent({ type: 'friend-gift-opened', rewards: result.rewards })
+      } else if (!giftReceived) {
+        notifyGameEvent({ type: 'friend-gift-sent' })
       }
     } catch {
       setFeedback(getTexts('GAME_FRIENDS_GIFT_ACTION_ERROR'))

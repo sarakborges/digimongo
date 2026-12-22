@@ -48,7 +48,7 @@ A coleta concede:
 
 Os streaks de Access Points são independentes dos streaks de captura. A data é calculada no fuso `America/Sao_Paulo`. Uma segunda coleta no mesmo dia não concede novamente o bônus diário, mas continua sujeita ao cooldown de cinco minutos.
 
-O cooldown, o progresso diário e as recompensas são calculados no backend e persistidos na mesma transação. A Digitama é registrada em `state.digitamas` com identificador e data de descoberta; ela não entra em `player_inventory` e aparece somente na seção própria de Digitamas da Collection. O limite de 9 é verificado dentro da transação que coleta o Access Point.
+O cooldown, o progresso diário e as recompensas são calculados no backend e persistidos na mesma transação. Cada coleta bem-sucedida concede um Gift até o limite de 20, incrementando `profile.availableGifts`; o saldo não é armazenado em `player_inventory`. Quando há espaço, a Digitama é escolhida entre as nove definições específicas de Field e registrada em `state.digitamas` com `digitamaId` e data de descoberta. Ela não entra em `player_inventory` e aparece somente na seção própria de Digitamas da Collection. O limite de 9 é verificado dentro da transação que coleta o Access Point.
 
 ## 4. Limites da validação de localização
 

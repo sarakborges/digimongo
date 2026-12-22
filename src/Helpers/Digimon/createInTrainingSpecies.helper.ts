@@ -1,3 +1,4 @@
+import { DIGIMON_FIELD_BY_NAME } from '../../GameData/Fields'
 import type { DigimonCaptureSettings, DigimonSpecies } from '../../Types'
 import { getDigimonAttacks } from './getDigimonAttacks.helper'
 
@@ -34,8 +35,10 @@ export function createInTrainingSpecies(
   definition: InTrainingSpeciesDefinition,
   movement: InTrainingMovementSettings = {}
 ): DigimonSpecies {
-  if (definition.fields.some((field) => !field.trim())) {
-    throw new TypeError('In-Training species fields must be valid strings.')
+  if (definition.fields.some((field) => !DIGIMON_FIELD_BY_NAME[field])) {
+    throw new TypeError(
+      'In-Training species Fields must match the Field catalog.'
+    )
   }
 
   const attacks = getDigimonAttacks(definition.attackIds)

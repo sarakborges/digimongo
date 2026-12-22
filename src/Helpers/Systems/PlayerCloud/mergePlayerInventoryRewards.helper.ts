@@ -11,7 +11,9 @@ export function mergePlayerInventoryRewards(
   if (!isRecord(rewards) || !Array.isArray(rewards.items)) return inventory
 
   const quantities = new Map(
-    inventory.map((item) => [item.itemId, item.quantity])
+    inventory
+      .filter((item) => item.itemId !== 'gift')
+      .map((item) => [item.itemId, item.quantity])
   )
   let hasUpdates = false
 
@@ -24,6 +26,11 @@ export function mergePlayerInventoryRewards(
       !Number.isSafeInteger(reward.totalQuantity) ||
       reward.totalQuantity < 0
     ) {
+      return
+    }
+
+    if (reward.itemId === 'gift') {
+      hasUpdates = true
       return
     }
 
