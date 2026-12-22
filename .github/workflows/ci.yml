@@ -28,6 +28,37 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Print canonical formatting 1
+        run: npx prettier src/Components/Main/Game/CaptureScreen/CaptureScreen.component.tsx
+      - name: Print canonical formatting 2
+        run: npx prettier src/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.component.tsx
+      - name: Print canonical formatting 3
+        run: npx prettier src/Components/Main/Game/DigimonDetailsScreen/DigimonDetailsScreen.component.tsx
+      - name: Print canonical formatting 4
+        run: npx prettier src/Components/Main/Game/DigimonDetailsScreenDialogs/DigimonDetailsScreenDialogs.component.tsx
+      - name: Print canonical formatting 5
+        run: npx prettier src/Components/Main/Game/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.component.tsx
+      - name: Print canonical formatting 6
+        run: npx prettier src/Components/Main/Game/GameScreenLayout/GameScreenLayout.component.tsx
+      - name: Print canonical formatting 7
+        run: npx prettier src/Components/Main/Game/InventoryScreen/InventoryScreen.component.tsx
+      - name: Print canonical formatting 8
+        run: npx prettier src/Components/Main/Game/LoadingScreen/LoadingScreen.component.tsx
+      - name: Print canonical formatting 9
+        run: npx prettier src/Components/Main/Game/MainMenuScreen/MainMenuScreen.component.tsx
+      - name: Print canonical formatting 10
+        run: npx prettier src/Components/Main/Game/MainMenuScreenOptions/MainMenuScreenOptions.component.tsx
+      - name: Print canonical formatting 11
+        run: npx prettier src/Components/Main/Game/PlayerFriendProfileScreen/PlayerFriendProfileScreen.component.tsx
+      - name: Print canonical formatting 12
+        run: npx prettier src/Components/Main/Game/PlayerProfileScreen/PlayerProfileScreen.component.tsx
+      - name: Print canonical formatting 13
+        run: npx prettier src/Components/Main/Game/QuestsScreen/QuestsScreen.component.tsx
+      - name: Print canonical formatting 14
+        run: npx prettier src/Components/Main/Game/ResearchScreen/ResearchScreen.component.tsx
+      - name: Print canonical formatting 15
+        run: npx prettier src/Components/Main/Game/WorldPointScreen/WorldPointScreen.component.tsx
+
       - name: Check formatting
         run: npm run format:check
 
