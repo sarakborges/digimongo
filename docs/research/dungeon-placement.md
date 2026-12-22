@@ -17,7 +17,7 @@ O backend calcula a distribuição a partir dos Access Points persistidos no Pos
 
 1. Cada Access Point válido é candidato a âncora e mantém suas coordenadas originais.
 2. Os candidatos são agrupados pela célula S2 L14.
-3. Dentro de cada célula, uma seleção gulosa determinística escolhe o menor conjunto de dungeons que cobre todos os Access Points do grupo.
+3. Dentro de cada célula, a seleção gulosa determinística escolhe a âncora que cobre a maior quantidade de Access Points ainda não cobertos, repetindo até cobrir todo o grupo.
 4. Um Access Point está coberto quando existe uma dungeon a no máximo **200 metros** dele.
 5. Empates são resolvidos por hash FNV-1a do identificador estável do Access Point; o ID lexical desempata colisões.
 
