@@ -1,4 +1,5 @@
-.player-profile-friends {
+.player-profile-friends,
+.player-profile-friends-profile {
   --player-profile-friends-bottom-space: 88px;
 
   position: relative;
@@ -11,6 +12,10 @@
   padding: 0 var(--space-4) var(--player-profile-friends-bottom-space);
   overflow: visible;
   color: var(--palette-white);
+}
+
+.player-profile-friends-profile {
+  padding: 0;
 }
 
 .player-profile-friends > .game-tabs {

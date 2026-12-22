@@ -28,7 +28,7 @@ export function PlayerProfileFriends({
       ) ?? selectedFriend
 
     return (
-      <div className="player-profile-friends game-screen-tab-panel">
+      <div className="player-profile-friends-profile game-screen-tab-panel">
         <PlayerFriendProfileScreen
           friend={friend}
           onBack={() => onSelectFriend(null)}
