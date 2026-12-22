@@ -72,7 +72,7 @@ export function PlayerFriendProfileActions({
   return (
     <>
       {feedback && (
-        <p className="player-friend-profile-feedback" role="status">
+        <p className="player-friend-profile-actions-feedback" role="status">
           {feedback}
         </p>
       )}
