@@ -1,8 +1,6 @@
 import { createElement } from 'react'
 import type { ReactNode } from 'react'
 
-import { DIGIMON_FIELD_BY_NAME } from '../../../GameData/Fields'
-
 import type {
   CatalogItem,
   DigimonAttribute,
@@ -11,6 +9,8 @@ import type {
 import { getDigimonAttributePresentation } from '../../Digimon'
 import { getTexts } from '../../Language'
 import { FaMicrochip } from 'react-icons/fa6'
+
+import { DIGIMON_FIELD_BY_NAME } from '../../../GameData/Fields'
 
 type InventoryCodeItem = CatalogItem & {
   quantity: number
@@ -28,7 +28,8 @@ export function getInventoryCodeCategories(
 ): InventoryCodeCategory[] {
   const fieldItems = Object.entries(fieldCodes)
     .filter(
-      ([field, quantity]) => DIGIMON_FIELD_BY_NAME[field] && quantity > 0
+      ([field, quantity]) =>
+        DIGIMON_FIELD_BY_NAME[field] && quantity > 0
     )
     .sort(([first], [second]) => first.localeCompare(second))
     .map(([field, quantity]) => ({
