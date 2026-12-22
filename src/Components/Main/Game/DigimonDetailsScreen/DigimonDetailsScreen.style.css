@@ -6,11 +6,6 @@
     ease-out both;
 }
 
-.digimon-details-screen > .game-screen-layout-content {
-  position: relative;
-  isolation: isolate;
-}
-
 .digimon-details-screen > .game-screen-layout-controls {
   position: absolute;
   z-index: 3;
