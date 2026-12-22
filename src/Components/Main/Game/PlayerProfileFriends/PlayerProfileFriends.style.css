@@ -1,4 +1,5 @@
-.player-profile-friends {
+.player-profile-friends,
+.player-profile-friends-profile {
   --player-profile-friends-bottom-space: 88px;
 
   position: relative;
