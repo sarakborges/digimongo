@@ -1,6 +1,7 @@
 import { type FC, type ReactNode, useState } from 'react'
 
 import { GameScreenLayout } from '../GameScreenLayout'
+
 import './WorldPointScreen.style.css'
 
 type WorldPointScreenVariant = 'access-point' | 'dungeon'
