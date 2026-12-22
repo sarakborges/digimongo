@@ -93,4 +93,6 @@ export function useDigimonDetailsScreenDialogs({
   }
 }
 
-export type DigimonDetailsScreenDialogsState = ReturnType<typeof useDigimonDetailsScreenDialogs>
+export type DigimonDetailsScreenDialogsState = ReturnType<
+  typeof useDigimonDetailsScreenDialogs
+>

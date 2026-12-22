@@ -3,7 +3,9 @@ import { DigimonDecomposeModal } from '../DigimonDecomposeModal'
 import { NameEditModal } from '../NameEditModal'
 
 import { getTexts } from '../../../../Helpers/Language'
-import type { DigimonDetailsScreenDialogsState } from '../../../../Helpers/Systems/DigimonDetails'
+import type {
+  DigimonDetailsScreenDialogsState
+} from '../../../../Helpers/Systems/DigimonDetails'
 
 type DigimonDetailsScreenDialogsProps = {
   displayName: string
