@@ -49,6 +49,9 @@ export const Default: Story = {
     onAcceptRequest: async () => undefined,
     onRejectRequest: async () => undefined,
     onCancelRequest: async () => undefined,
-    onBoundarySwipe: () => undefined
+    onBoundarySwipe: () => undefined,
+    friendSortDirection: 'ascending',
+    isFriendsTabActive: true,
+    onSortControlVisibilityChange: () => undefined
   } as unknown as ComponentProps<typeof PlayerProfileFriendsTabs>
 }

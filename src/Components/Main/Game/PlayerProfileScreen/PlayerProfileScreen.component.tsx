@@ -1,16 +1,17 @@
-import { type FC, useState } from 'react'
+import type { FC } from 'react'
 
 import type {
   GameNotification,
   PlayerDailyStreaks,
-  PlayerFriend,
   PlayerProfileStatistics
 } from '../../../../Types'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenLayout } from '../GameScreenLayout'
+import { PlayerFriendsSortButton } from '../PlayerFriendsSortButton'
 import { PlayerProfileScreenTabs } from '../PlayerProfileScreenTabs'
 
 import { getTexts } from '../../../../Helpers/Language'
+import { usePlayerProfileScreenState } from '../../../../Helpers/Systems/Profile'
 
 import './PlayerProfileScreen.style.css'
 
@@ -28,13 +29,10 @@ type PlayerProfileScreenProps = {
 }
 
 export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
-  const [selectedFriend, setSelectedFriend] = useState<PlayerFriend | null>(
-    null
-  )
-
+  const screen = usePlayerProfileScreenState()
   const handleClose = () => {
-    if (selectedFriend) {
-      setSelectedFriend(null)
+    if (screen.selectedFriend) {
+      screen.setSelectedFriend(null)
       return
     }
 
@@ -46,7 +44,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
       className={[
         'player-profile-screen',
         'game-screen-surface',
-        selectedFriend ? 'player-profile-screen-friend-selected' : ''
+        screen.selectedFriend ? 'player-profile-screen-friend-selected' : ''
       ]
         .filter(Boolean)
         .join(' ')}
@@ -54,12 +52,20 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
       closeButton={
         <GameScreenBackButton
           ariaLabel={
-            selectedFriend
+            screen.selectedFriend
               ? getTexts('GAME_FRIENDS_PROFILE_BACK_LABEL')
               : getTexts('GAME_CLOSE_MENU')
           }
           onClick={handleClose}
         />
+      }
+      controls={
+        screen.friendSortControlVisible && !screen.selectedFriend ? (
+          <PlayerFriendsSortButton
+            sortDirection={screen.friendSortDirection}
+            onToggle={screen.handleFriendSort}
+          />
+        ) : null
       }
     >
       <PlayerProfileScreenTabs
@@ -72,8 +78,10 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
         dailyStreaks={props.dailyStreaks}
         onRenamePlayerName={props.onRenamePlayerName}
         notifyGameEvent={props.notifyGameEvent}
-        selectedFriend={selectedFriend}
-        onSelectFriend={setSelectedFriend}
+        selectedFriend={screen.selectedFriend}
+        onSelectFriend={screen.handleSelectFriend}
+        friendSortDirection={screen.friendSortDirection}
+        onSortControlVisibilityChange={screen.setFriendSortControlVisible}
       />
     </GameScreenLayout>
   )

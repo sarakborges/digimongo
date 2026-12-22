@@ -37,7 +37,7 @@ export function DigimonDetailsCarousel({
   onTransitionEnd
 }: DigimonDetailsCarouselProps) {
   return (
-    <>
+    <div className="digimon-details-carousel-viewport">
       {previousDigimon && (
         <DigimonDetailsCarouselPage
           digimon={previousDigimon}
@@ -77,6 +77,6 @@ export function DigimonDetailsCarousel({
           onTrain={onTrain}
         />
       )}
-    </>
+    </div>
   )
 }

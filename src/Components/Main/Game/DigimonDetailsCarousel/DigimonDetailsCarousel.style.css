@@ -1,3 +1,13 @@
+.digimon-details-carousel-viewport {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
 .digimon-details-screen-page {
   position: absolute;
   top: 0;

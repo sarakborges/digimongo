@@ -11,13 +11,19 @@ type PlayerProfileFriendsProps = {
   selectedFriend: PlayerFriend | null
   onSelectFriend: (friend: PlayerFriend | null) => void
   onBoundarySwipe: (direction: -1 | 1) => boolean
+  friendSortDirection: 'ascending' | 'descending'
+  isFriendsTabActive: boolean
+  onSortControlVisibilityChange: (visible: boolean) => void
 }
 
 export function PlayerProfileFriends({
   notifyGameEvent,
   onBoundarySwipe,
   selectedFriend,
-  onSelectFriend
+  onSelectFriend,
+  friendSortDirection,
+  isFriendsTabActive,
+  onSortControlVisibilityChange
 }: PlayerProfileFriendsProps) {
   const actions = usePlayerFriendActions({ notifyGameEvent })
 
@@ -53,6 +59,9 @@ export function PlayerProfileFriends({
       onCancelRequest={actions.cancelRequest}
       onBoundarySwipe={onBoundarySwipe}
       notifyGameEvent={notifyGameEvent}
+      friendSortDirection={friendSortDirection}
+      isFriendsTabActive={isFriendsTabActive}
+      onSortControlVisibilityChange={onSortControlVisibilityChange}
     />
   )
 }

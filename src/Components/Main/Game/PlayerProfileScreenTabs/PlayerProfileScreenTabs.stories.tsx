@@ -44,6 +44,8 @@ export const Default: Story = {
       pendingGiftReceivedAt: null,
       pendingGiftSentAt: null
     },
-    onSelectFriend: () => undefined
+    onSelectFriend: () => undefined,
+    friendSortDirection: 'ascending',
+    onSortControlVisibilityChange: () => undefined
   } as unknown as ComponentProps<typeof PlayerProfileScreenTabs>
 }
