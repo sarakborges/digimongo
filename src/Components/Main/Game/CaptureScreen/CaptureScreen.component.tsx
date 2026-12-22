@@ -1,10 +1,13 @@
 import type { FC } from 'react'
 
+import { Button } from '../../../../DesignSystem/Button'
 import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
 import { CaptureScreenArena } from '../CaptureScreenArena'
 import { CaptureScreenFailureResult } from '../CaptureScreenFailureResult'
 import { CaptureScreenHeader } from '../CaptureScreenHeader'
 import { CaptureScreenInstructions } from '../CaptureScreenInstructions'
+import { GameScreenLayout } from '../GameScreenLayout'
+import { FaPersonRunning } from 'react-icons/fa6'
 
 import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
@@ -46,24 +49,32 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   })
 
   const isPersisting = minigame.status === 'success'
-  const captureScreenClassName = [
-    'capture-screen',
-    `capture-screen-${minigame.status}`,
-    'game-screen-surface'
-  ].join(' ')
+  const showExit = minigame.status !== 'failed' && !isPersisting
 
   return (
-    <section
-      className={captureScreenClassName}
+    <GameScreenLayout
+      className={'capture-screen capture-screen-' + minigame.status + ' game-screen-surface'}
       aria-label={getTexts('GAME_CAPTURE_SCREEN_LABEL', {
         '{{NAME}}': encounter.name
       })}
+      closeButton={
+        showExit ? (
+          <Button
+            type="button"
+            size="control"
+            className="capture-screen-abandon-button"
+            aria-label={getTexts('GAME_CAPTURE_ABANDON_LABEL')}
+            title={getTexts('GAME_CAPTURE_ABANDON_TITLE')}
+            onClick={onExit}
+          >
+            <FaPersonRunning aria-hidden="true" />
+          </Button>
+        ) : null
+      }
     >
       <CaptureScreenHeader
         name={encounter.name}
         cp={getDigimonCp(species, encounter)}
-        showExit={minigame.status !== 'failed' && !isPersisting}
-        onExit={onExit}
       />
       <CaptureScreenArena
         arenaRef={minigame.arenaRef}
@@ -86,6 +97,6 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           onExit={onExit}
         />
       )}
-    </section>
+    </GameScreenLayout>
   )
 }

@@ -1,5 +1,6 @@
 import type { GameNotification, PlayerFriend } from '../../../../Types'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameScreenLayout } from '../GameScreenLayout'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendProfileActions } from '../PlayerFriendProfileActions'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
@@ -9,9 +10,6 @@ import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerFriendProfile } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerFriendProfileScreen.style.css'
-
-const FRIEND_PROFILE_CLASS_NAME =
-  'player-profile-screen player-friend-profile-screen game-screen-surface'
 
 type PlayerFriendProfileScreenProps = {
   friend: PlayerFriend
@@ -30,9 +28,29 @@ export function PlayerFriendProfileScreen({
     usePlayerFriendProfile(friend.id)
 
   return (
-    <section
-      className={FRIEND_PROFILE_CLASS_NAME}
+    <GameScreenLayout
+      mode="embedded"
+      className="player-friend-profile-screen game-screen-surface"
       aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
+      closeButton={
+        <GameScreenBackButton
+          ariaLabel={getTexts('GAME_FRIENDS_PROFILE_BACK_LABEL')}
+          onClick={onBack}
+        />
+      }
+      controlButtons={
+        <PlayerFriendProfileActions
+          profile={profile}
+          isLoading={isLoading}
+          isBusy={isBusy}
+          onSendGift={sendGift}
+          onOpenGift={openGift}
+          friendshipId={friend.friendshipId}
+          onRemoveFriend={onRemoveFriend}
+          notifyGameEvent={notifyGameEvent}
+          onBack={onBack}
+        />
+      }
     >
       <GameScreenScrollArea
         className="player-profile-screen-content game-screen-tab-panel"
@@ -57,21 +75,6 @@ export function PlayerFriendProfileScreen({
           </p>
         )}
       </GameScreenScrollArea>
-      <PlayerFriendProfileActions
-        profile={profile}
-        isLoading={isLoading}
-        isBusy={isBusy}
-        onSendGift={sendGift}
-        onOpenGift={openGift}
-        friendshipId={friend.friendshipId}
-        onRemoveFriend={onRemoveFriend}
-        notifyGameEvent={notifyGameEvent}
-        onBack={onBack}
-      />
-      <GameScreenBackButton
-        ariaLabel={getTexts('GAME_FRIENDS_PROFILE_BACK_LABEL')}
-        onClick={onBack}
-      />
-    </section>
+    </GameScreenLayout>
   )
 }

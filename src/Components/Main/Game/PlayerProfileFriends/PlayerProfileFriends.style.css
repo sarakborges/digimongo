@@ -1,6 +1,4 @@
 .player-profile-friends {
-  --player-profile-friends-bottom-space: 88px;
-
   position: relative;
   display: flex;
   flex: 1 1 0;
@@ -8,12 +6,12 @@
   width: 100%;
   min-width: 0;
   min-height: 0;
-  padding: 0 var(--space-4) var(--player-profile-friends-bottom-space);
+  padding-inline: var(--space-4);
   overflow: visible;
   color: var(--palette-white);
 }
 
-.player-profile-friends > .game-tabs {
+.player-profile-friends .game-screen-layout-tabs > .game-tabs {
   display: flex;
   flex: 0 0 auto;
   align-self: center;
@@ -23,13 +21,13 @@
   min-width: 0;
 }
 
-.player-profile-friends > .game-tabs .game-tab {
+.player-profile-friends .game-screen-layout-tabs > .game-tabs .game-tab {
   flex: 0 0 auto;
   min-width: 0;
   padding: var(--space-1) 0;
 }
 
-.player-profile-friends > .game-tabs .game-tab-title {
+.player-profile-friends .game-screen-layout-tabs > .game-tabs .game-tab-title {
   font-size: var(--font-size-sm);
   line-height: 1.2;
   letter-spacing: var(--letter-spacing-wide);
@@ -37,12 +35,12 @@
   text-align: center;
 }
 
-.player-profile-friends > .game-tabs .game-tabs-separator {
+.player-profile-friends .game-screen-layout-tabs > .game-tabs .game-tabs-separator {
   flex: 0 0 1px;
   height: 20px;
 }
 
-.player-profile-friends > .game-tabs-swipe-pages {
+.player-profile-friends > .game-screen-layout-content > .game-tabs-swipe-pages {
   flex: 1 1 0;
   width: 100%;
   min-width: 0;
@@ -55,7 +53,7 @@
   min-height: 0;
 }
 
-.player-profile-friends > .button.player-friends-list-sort {
+.player-profile-friends .game-screen-layout-controls > .button.player-friends-list-sort {
   position: absolute;
   right: var(--screen-gutter);
   bottom: var(--screen-gutter);
@@ -64,7 +62,7 @@
   pointer-events: auto;
 }
 
-.player-profile-friends > .button.player-friends-list-sort > span {
+.player-profile-friends .game-screen-layout-controls > .button.player-friends-list-sort > span {
   position: absolute;
   right: -2px;
   bottom: -2px;

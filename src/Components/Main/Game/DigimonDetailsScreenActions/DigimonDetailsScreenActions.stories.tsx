@@ -16,7 +16,6 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     displayName: 'Sample value',
-    onBack: () => undefined,
     onDecompose: () => undefined
   } as unknown as ComponentProps<typeof DigimonDetailsScreenActions>
 }

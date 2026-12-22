@@ -8,6 +8,7 @@ import type {
 } from '../../../../Types'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
+import { GameScreenLayout } from '../GameScreenLayout'
 import { PlayerFriendAdd } from '../PlayerFriendAdd'
 import { PlayerFriendRequests } from '../PlayerFriendRequests'
 import { PlayerFriendsList } from '../PlayerFriendsList'
@@ -59,7 +60,8 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   })
 
   return (
-    <div
+    <GameScreenLayout
+      mode="embedded"
       className="player-profile-friends game-screen-tab-panel"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
@@ -67,32 +69,36 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
       onPointerUp={swipe.handlePointerUp}
       onPointerCancel={swipe.handlePointerCancel}
       role="tabpanel"
+      tabs={
+        <GameTabs
+          activeTab={activeTab}
+          tabs={tabs}
+          ariaLabel={getTexts('GAME_FRIENDS_TABS_LABEL')}
+          onChange={setActiveTab}
+        />
+      }
+      controlButtons={
+        activeTab === 'list' && props.friends.length > 0 ? (
+          <Button
+            type="button"
+            size="control"
+            className="player-friends-list-sort"
+            aria-label={sortLabel}
+            title={sortLabel}
+            onClick={() =>
+              setSortDirection((direction) =>
+                direction === 'ascending' ? 'descending' : 'ascending'
+              )
+            }
+          >
+            <FaArrowDownAZ aria-hidden="true" />
+            <span aria-hidden="true">
+              {sortDirection === 'ascending' ? '↑' : '↓'}
+            </span>
+          </Button>
+        ) : null
+      }
     >
-      <GameTabs
-        activeTab={activeTab}
-        tabs={tabs}
-        ariaLabel={getTexts('GAME_FRIENDS_TABS_LABEL')}
-        onChange={setActiveTab}
-      />
-      {activeTab === 'list' && props.friends.length > 0 && (
-        <Button
-          type="button"
-          size="control"
-          className="player-friends-list-sort"
-          aria-label={sortLabel}
-          title={sortLabel}
-          onClick={() =>
-            setSortDirection((direction) =>
-              direction === 'ascending' ? 'descending' : 'ascending'
-            )
-          }
-        >
-          <FaArrowDownAZ aria-hidden="true" />
-          <span aria-hidden="true">
-            {sortDirection === 'ascending' ? '↑' : '↓'}
-          </span>
-        </Button>
-      )}
       <GameTabsSwipePages
         activeTab={activeTab}
         tabValues={tabValues}
@@ -125,6 +131,6 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
           )
         }
       />
-    </div>
+    </GameScreenLayout>
   )
 }
