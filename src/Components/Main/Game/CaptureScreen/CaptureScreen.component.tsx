@@ -5,8 +5,8 @@ import { CaptureScreenArena } from '../CaptureScreenArena'
 import { CaptureScreenFailureResult } from '../CaptureScreenFailureResult'
 import { CaptureScreenHeader } from '../CaptureScreenHeader'
 import { CaptureScreenInstructions } from '../CaptureScreenInstructions'
-
 import { GameScreenLayout } from '../GameScreenLayout'
+
 import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
 import {
