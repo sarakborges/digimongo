@@ -1,3 +1,7 @@
+.digimon-details-screen-attacks {
+  padding-inline: var(--space-4);
+}
+
 .digimon-details-screen-attack-list {
   display: grid;
   gap: var(--space-2);
