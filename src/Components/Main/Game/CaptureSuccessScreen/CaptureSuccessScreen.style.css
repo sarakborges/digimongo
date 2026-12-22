@@ -1,7 +1,8 @@
 .capture-success-screen {
   z-index: 1300;
   place-items: center;
-  padding: var(--space-6);
+  padding-top: var(--space-6);
+  padding-inline: var(--space-6);
   color: var(--palette-white);
 }
 
