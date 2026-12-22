@@ -4,6 +4,8 @@ import type { DigimonDetailsScreenProps } from '../../../../Types'
 import { DigimonDetailsCarousel } from '../DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '../DigimonDetailsScreenActions'
 import { DigimonDetailsScreenDialogs } from '../DigimonDetailsScreenDialogs'
+import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameScreenLayout } from '../GameScreenLayout'
 
 import { getDigimonDisplayName } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
@@ -44,7 +46,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   })
 
   return (
-    <section
+    <GameScreenLayout
       className="digimon-details-screen game-screen-surface"
       onPointerDown={carousel.handlePointerDown}
       onPointerMove={carousel.handlePointerMove}
@@ -53,6 +55,19 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       aria-label={getTexts('GAME_DETAILS_SCREEN_LABEL', {
         '{{NAME}}': displayName
       })}
+      closeButton={
+        <GameScreenBackButton
+          ariaLabel={getTexts('GAME_DETAILS_BACK_LABEL')}
+          title={getTexts('UI_BACK_TO_COLLECTION')}
+          onClick={onBack}
+        />
+      }
+      controlButtons={
+        <DigimonDetailsScreenActions
+          displayName={displayName}
+          onDecompose={dialogs.openDecompose}
+        />
+      }
     >
       <DigimonDetailsCarousel
         digimon={digimon}
@@ -68,11 +83,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         onTrain={onTrain}
         onRequestRename={dialogs.openNickname}
         onTransitionEnd={carousel.handleTransitionEnd}
-      />
-      <DigimonDetailsScreenActions
-        displayName={displayName}
-        onBack={onBack}
-        onDecompose={dialogs.openDecompose}
       />
       <DigimonDetailsScreenDialogs
         displayName={displayName}
@@ -91,6 +101,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         decomposeHasError={dialogs.decomposeHasError}
         onRetryDecompose={dialogs.retryDecompose}
       />
-    </section>
+    </GameScreenLayout>
   )
 }
