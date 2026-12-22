@@ -1,8 +1,9 @@
-const DUNGEON_THRESHOLDS = [
-  { minimumPois: 20, dungeons: 3 },
-  { minimumPois: 6, dungeons: 2 },
-  { minimumPois: 1, dungeons: 1 }
-]
+export const DUNGEON_COVERAGE_RADIUS_METERS = 200
+
+const EARTH_RADIUS_METERS = 6371008.8
+const GRID_CELL_SIZE_METERS = 100
+const GRID_SEARCH_RANGE = 3
+const RADIANS = Math.PI / 180
 
 function hash32(value) {
   let hash = 2166136261
@@ -15,125 +16,204 @@ function hash32(value) {
   return hash >>> 0
 }
 
-function compareStrings(first, second) {
+function getDistanceInMeters(first, second) {
+  const latitudeDelta = (second.latitude - first.latitude) * RADIANS
+  const longitudeDelta = (second.longitude - first.longitude) * RADIANS
+  const firstLatitude = first.latitude * RADIANS
+  const secondLatitude = second.latitude * RADIANS
+  const haversine =
+    Math.sin(latitudeDelta / 2) ** 2 +
+    Math.cos(firstLatitude) *
+      Math.cos(secondLatitude) *
+      Math.sin(longitudeDelta / 2) ** 2
+
+  return (
+    2 *
+    EARTH_RADIUS_METERS *
+    Math.asin(Math.min(1, Math.sqrt(haversine)))
+  )
+}
+
+function getBucketKey(x, y) {
+  return (
+    Math.floor(x / GRID_CELL_SIZE_METERS) +
+    ':' +
+    Math.floor(y / GRID_CELL_SIZE_METERS)
+  )
+}
+
+function comparePoiIds(first, second) {
   if (first < second) return -1
   if (first > second) return 1
   return 0
 }
 
-function compareByStableHash(seed, first, second) {
-  const firstHash = hash32(seed + ':' + first.id)
-  const secondHash = hash32(seed + ':' + second.id)
+function getCandidateCoverage(pois) {
+  const count = pois.length
+  const centerLatitude =
+    pois.reduce((total, poi) => total + poi.latitude, 0) / count
+  const longitudeScale = Math.cos(centerLatitude * RADIANS)
+  const projected = pois.map((poi) => ({
+    x: EARTH_RADIUS_METERS * poi.longitude * RADIANS * longitudeScale,
+    y: EARTH_RADIUS_METERS * poi.latitude * RADIANS
+  }))
+  const buckets = new Map()
 
-  if (firstHash !== secondHash) {
-    return firstHash - secondHash
-  }
+  projected.forEach((point, index) => {
+    const key = getBucketKey(point.x, point.y)
+    const bucket = buckets.get(key) ?? []
+    bucket.push(index)
+    buckets.set(key, bucket)
+  })
 
-  return compareStrings(first.id, second.id)
-}
+  const coverageByCandidate = Array.from({ length: count }, () => [])
+  const candidatesByPoi = Array.from({ length: count }, () => [])
 
-function getDungeonCount(poiCount) {
-  return (
-    DUNGEON_THRESHOLDS.find(({ minimumPois }) => poiCount >= minimumPois)
-      ?.dungeons ?? 0
-  )
-}
+  projected.forEach((point, candidateIndex) => {
+    const bucketX = Math.floor(point.x / GRID_CELL_SIZE_METERS)
+    const bucketY = Math.floor(point.y / GRID_CELL_SIZE_METERS)
 
-function getExistingDungeonAnchors(existingDungeons, poisById) {
-  const anchorsByCell = new Map()
-  const claimedPoiCells = new Set()
-
-  for (const feature of existingDungeons) {
-    const properties = feature.properties ?? {}
-    const poi = poisById.get(String(properties.poiId ?? ''))
-
-    if (
-      !poi ||
-      (properties.poiCellId && properties.poiCellId !== poi.poiCellId) ||
-      (properties.dungeonCellId &&
-        properties.dungeonCellId !== poi.dungeonCellId) ||
-      claimedPoiCells.has(poi.poiCellId)
+    for (
+      let offsetX = -GRID_SEARCH_RANGE;
+      offsetX <= GRID_SEARCH_RANGE;
+      offsetX += 1
     ) {
-      continue
+      for (
+        let offsetY = -GRID_SEARCH_RANGE;
+        offsetY <= GRID_SEARCH_RANGE;
+        offsetY += 1
+      ) {
+        const nearby =
+          buckets.get(
+            (bucketX + offsetX) + ':' + (bucketY + offsetY)
+          ) ?? []
+
+        for (const poiIndex of nearby) {
+          const nearbyPoint = projected[poiIndex]
+          const deltaX = nearbyPoint.x - point.x
+          const deltaY = nearbyPoint.y - point.y
+
+          if (
+            deltaX * deltaX + deltaY * deltaY >
+            (DUNGEON_COVERAGE_RADIUS_METERS + 1) ** 2
+          ) {
+            continue
+          }
+
+          const distanceMeters = getDistanceInMeters(
+            pois[candidateIndex],
+            pois[poiIndex]
+          )
+
+          if (distanceMeters > DUNGEON_COVERAGE_RADIUS_METERS) {
+            continue
+          }
+
+          coverageByCandidate[candidateIndex].push({
+            poiIndex,
+            distanceMeters
+          })
+          candidatesByPoi[poiIndex].push(candidateIndex)
+        }
+      }
     }
+  })
 
-    const anchors = anchorsByCell.get(poi.dungeonCellId) ?? []
-    anchors.push(poi)
-    anchorsByCell.set(poi.dungeonCellId, anchors)
-    claimedPoiCells.add(poi.poiCellId)
-  }
-
-  return anchorsByCell
+  return { coverageByCandidate, candidatesByPoi }
 }
 
 export function selectDungeonPois(pois, existingDungeons = []) {
-  const representativesByPoiCell = new Map()
-
-  for (const poi of pois) {
-    const current = representativesByPoiCell.get(poi.poiCellId)
-    const seed = 'poi-representative:' + poi.poiCellId
-
-    if (!current || compareByStableHash(seed, poi, current) < 0) {
-      representativesByPoiCell.set(poi.poiCellId, poi)
+  if (pois.length === 0) {
+    return {
+      dungeons: [],
+      coveredPoiCount: 0,
+      uncoveredPoiCount: 0,
+      maxAssignedDistanceMeters: 0,
+      existingAnchorCount: 0
     }
   }
 
-  const poisByDungeonCell = new Map()
-
-  for (const poi of representativesByPoiCell.values()) {
-    const cellPois = poisByDungeonCell.get(poi.dungeonCellId) ?? []
-    cellPois.push(poi)
-    poisByDungeonCell.set(poi.dungeonCellId, cellPois)
-  }
-
-  const poisById = new Map(pois.map((poi) => [poi.id, poi]))
-  const existingAnchors = getExistingDungeonAnchors(
-    existingDungeons,
-    poisById
+  const { coverageByCandidate, candidatesByPoi } =
+    getCandidateCoverage(pois)
+  const remainingCoverageCounts = coverageByCandidate.map(
+    (coverage) => coverage.length
   )
-  const dungeons = []
-  const cellSummaries = []
-
-  for (const [dungeonCellId, cellPois] of poisByDungeonCell) {
-    const dungeonCount = getDungeonCount(cellPois.length)
-    const anchorSeed = 'dungeon-anchor:' + dungeonCellId
-    const retainedPois = [...(existingAnchors.get(dungeonCellId) ?? [])]
-      .sort((first, second) =>
-        compareByStableHash(anchorSeed, first, second)
-      )
-      .slice(0, dungeonCount)
-    const retainedPoiCells = new Set(
-      retainedPois.map((poi) => poi.poiCellId)
+  const uncovered = new Uint8Array(pois.length)
+  uncovered.fill(1)
+  const selected = new Uint8Array(pois.length)
+  const existingIds = new Set(
+    existingDungeons.map((feature) =>
+      String(feature.properties?.poiId ?? '')
     )
-    const additionalPois = [...cellPois]
-      .filter((poi) => !retainedPoiCells.has(poi.poiCellId))
-      .sort((first, second) =>
-        compareByStableHash(anchorSeed, first, second)
-      )
-      .slice(0, Math.max(0, dungeonCount - retainedPois.length))
-    const selectedPois = [...retainedPois, ...additionalPois]
+  )
+  const hashes = pois.map((poi) => hash32('dungeon-200m:' + poi.id))
+  let uncoveredCount = pois.length
+  let maxAssignedDistanceMeters = 0
+  let existingAnchorCount = 0
+  const dungeons = []
 
-    dungeons.push(...selectedPois)
-    cellSummaries.push({
-      dungeonCellId,
-      eligiblePoiCount: cellPois.length,
-      dungeonCount: selectedPois.length
-    })
+  while (uncoveredCount > 0) {
+    let bestIndex = -1
+    let bestCount = -1
+    let bestIsExisting = false
+    let bestHash = Number.POSITIVE_INFINITY
+
+    for (let index = 0; index < pois.length; index += 1) {
+      if (selected[index]) continue
+      const score = remainingCoverageCounts[index]
+      if (score === 0) continue
+
+      const isExisting = existingIds.has(pois[index].id)
+      const betterScore = score > bestCount
+      const betterTie =
+        score === bestCount &&
+        ((isExisting && !bestIsExisting) ||
+          (isExisting === bestIsExisting &&
+            (hashes[index] < bestHash ||
+              (hashes[index] === bestHash &&
+                (bestIndex < 0 ||
+                  comparePoiIds(pois[index].id, pois[bestIndex].id) < 0)))))
+
+      if (betterScore || betterTie) {
+        bestIndex = index
+        bestCount = score
+        bestIsExisting = isExisting
+        bestHash = hashes[index]
+      }
+    }
+
+    if (bestIndex < 0) {
+      throw new Error(
+        'Dungeon coverage failed: an Access Point has no eligible anchor.'
+      )
+    }
+
+    selected[bestIndex] = 1
+    if (bestIsExisting) existingAnchorCount += 1
+    dungeons.push(pois[bestIndex])
+
+    for (const { poiIndex, distanceMeters } of coverageByCandidate[bestIndex]) {
+      if (!uncovered[poiIndex]) continue
+      uncovered[poiIndex] = 0
+      uncoveredCount -= 1
+      maxAssignedDistanceMeters = Math.max(
+        maxAssignedDistanceMeters,
+        distanceMeters
+      )
+
+      for (const candidateIndex of candidatesByPoi[poiIndex]) {
+        remainingCoverageCounts[candidateIndex] -= 1
+      }
+    }
   }
 
-  dungeons.sort(
-    (first, second) =>
-      compareStrings(first.dungeonCellId, second.dungeonCellId) ||
-      compareStrings(first.id, second.id)
-  )
-  cellSummaries.sort((first, second) =>
-    compareStrings(first.dungeonCellId, second.dungeonCellId)
-  )
+  dungeons.sort((first, second) => comparePoiIds(first.id, second.id))
 
   return {
     dungeons,
-    eligiblePoiCount: representativesByPoiCell.size,
-    l14CellCount: poisByDungeonCell.size,
-    cellSummaries
+    coveredPoiCount: pois.length - uncoveredCount,
+    uncoveredPoiCount: uncoveredCount,
+    maxAssignedDistanceMeters,
+    existingAnchorCount
   }
 }
