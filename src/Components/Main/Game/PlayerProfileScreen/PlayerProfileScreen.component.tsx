@@ -7,9 +7,9 @@ import type {
   PlayerProfileStatistics
 } from '../../../../Types'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameScreenLayout } from '../GameScreenLayout'
 import { PlayerProfileScreenTabs } from '../PlayerProfileScreenTabs'
 
-import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './PlayerProfileScreen.style.css'
