@@ -1,17 +1,15 @@
 .loading-screen {
-  pointer-events: auto;
-  position: absolute;
   z-index: 1000;
-  isolation: isolate;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: var(--space-6) 40px;
-  overflow: hidden;
+  padding-inline: 40px;
   color: var(--palette-white);
   opacity: 1;
   transition: opacity var(--game-screen-transition-duration) ease;
   will-change: opacity;
+}
+
+.loading-screen .game-screen-layout-content {
+  display: grid;
+  place-items: center;
 }
 
 .loading-screen-leaving {
@@ -21,18 +19,6 @@
 
 .loading-screen:not(.loading-screen-leaving) {
   animation: loading-screen-enter var(--game-screen-enter-duration) ease-out;
-}
-
-@keyframes loading-screen-enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .loading-screen-content {
@@ -71,6 +57,18 @@
   color: color-mix(in srgb, var(--palette-white) 72%, transparent);
   font-size: var(--font-size-md);
   line-height: 1.55;
+}
+
+@keyframes loading-screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes loading-spin {
