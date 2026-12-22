@@ -1,17 +1,14 @@
-import type { GameNotification, PlayerFriend, PlayerFriendRequest } from '../../../../Types'
+import type {
+  CSSProperties,
+  TransitionEventHandler
+} from 'react'
+import type {
+  GameNotification,
+  PlayerFriend,
+  PlayerFriendRequest
+} from '../../../../Types'
 
-import { GameTabs, GameTabsSwipePages } from '../GameTabs'
-import type { GameTabOption } from '../GameTabs'
-import { GameScreenLayout } from '../GameScreenLayout'
-import { PlayerFriendAdd } from '../PlayerFriendAdd'
-import { PlayerFriendRequests } from '../PlayerFriendRequests'
-import { PlayerFriendsList } from '../PlayerFriendsList'
-import { FaArrowDownAZ } from 'react-icons/fa6'
-
-import { getTexts } from '../../../../Helpers/Language'
-import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
-
-type PlayerFriendsTab = 'list' | 'requests' | 'add'
+export type PlayerFriendsTab = 'list' | 'requests' | 'add'
 
 export type PlayerProfileFriendsTabsProps = {
   friends: PlayerFriend[]
@@ -26,4 +23,25 @@ export type PlayerProfileFriendsTabsProps = {
   onRejectRequest: (requestId: string) => Promise<void>
   onCancelRequest: (requestId: string) => Promise<void>
   onBoundarySwipe: (direction: -1 | 1) => boolean
+}
+
+export type PlayerProfileFriendsTabsContentProps = Pick<
+  PlayerProfileFriendsTabsProps,
+  | 'friends'
+  | 'sentRequests'
+  | 'receivedRequests'
+  | 'friendCode'
+  | 'disabled'
+  | 'notifyGameEvent'
+  | 'onSelectFriend'
+  | 'onAddFriend'
+  | 'onAcceptRequest'
+  | 'onRejectRequest'
+  | 'onCancelRequest'
+> & {
+  activeTab: PlayerFriendsTab
+  sortDirection: 'ascending' | 'descending'
+  pageStyle: CSSProperties
+  interactionClass: string
+  onTransitionEnd: TransitionEventHandler<HTMLDivElement>
 }
