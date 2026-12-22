@@ -56,10 +56,16 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         />
       }
       controls={
-        <DigimonDetailsScreenActions
-          displayName={displayName}
-          onDecompose={dialogs.openDecompose}
-        />
+        <>
+          <DigimonDetailsScreenActions
+            displayName={displayName}
+            onDecompose={dialogs.openDecompose}
+          />
+          <DigimonDetailsScreenDialogs
+            displayName={displayName}
+            dialogs={dialogs}
+          />
+        </>
       }
       onPointerDown={carousel.handlePointerDown}
       onPointerMove={carousel.handlePointerMove}
@@ -83,10 +89,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         onTrain={onTrain}
         onRequestRename={dialogs.openNickname}
         onTransitionEnd={carousel.handleTransitionEnd}
-      />
-      <DigimonDetailsScreenDialogs
-        displayName={displayName}
-        dialogs={dialogs}
       />
     </GameScreenLayout>
   )
