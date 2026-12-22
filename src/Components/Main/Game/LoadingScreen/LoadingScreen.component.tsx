@@ -2,6 +2,7 @@ import type { FC, TransitionEvent } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 
+import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './LoadingScreen.style.css'
@@ -35,8 +36,8 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
   }
 
   return (
-    <section
-      className={`loading-screen game-screen-surface ${isReady ? 'loading-screen-leaving' : ''}`}
+    <GameScreenLayout
+      className={`loading-screen game-screen-surface ${isReady ? 'loading-screen-leaving' : ''}`
       role="status"
       aria-live="polite"
       aria-busy={!isReady && !error}
@@ -58,6 +59,6 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
           </Button>
         )}
       </div>
-    </section>
+    </GameScreenLayout>
   )
 }

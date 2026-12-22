@@ -5,6 +5,7 @@ import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
 import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
 import { CaptureRewardsList } from '../CaptureRewardsList'
 
+import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './CaptureSuccessScreen.style.css'
@@ -26,7 +27,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   onViewDigimon,
   onReturnToMap
 }) => (
-  <section
+  <GameScreenLayout
     className="capture-success-screen game-screen-surface"
     role="dialog"
     aria-modal="true"
@@ -71,5 +72,5 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
         </Button>
       </div>
     </div>
-  </section>
+  </GameScreenLayout>
 )

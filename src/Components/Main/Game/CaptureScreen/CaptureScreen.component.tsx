@@ -6,6 +6,7 @@ import { CaptureScreenFailureResult } from '../CaptureScreenFailureResult'
 import { CaptureScreenHeader } from '../CaptureScreenHeader'
 import { CaptureScreenInstructions } from '../CaptureScreenInstructions'
 
+import { GameScreenLayout } from '../GameScreenLayout'
 import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
 import {
@@ -53,7 +54,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   ].join(' ')
 
   return (
-    <section
+    <GameScreenLayout
       className={captureScreenClassName}
       aria-label={getTexts('GAME_CAPTURE_SCREEN_LABEL', {
         '{{NAME}}': encounter.name
@@ -86,6 +87,6 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           onExit={onExit}
         />
       )}
-    </section>
+    </GameScreenLayout>
   )
 }
