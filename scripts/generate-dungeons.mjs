@@ -3,7 +3,7 @@ import { selectDungeonPois } from './lib/select-dungeon-pois.mjs'
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 
-const DISTRIBUTION_VERSION = 1
+const DISTRIBUTION_VERSION = 2
 
 function parseArguments(argumentsList) {
   const options = {
@@ -156,6 +156,19 @@ async function writeJsonAtomically(path, value) {
   }
 }
 
+async function readExistingDungeons(path) {
+  try {
+    const existing = JSON.parse(await readFile(path, 'utf8'))
+    return Array.isArray(existing.features) ? existing.features : []
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      return []
+    }
+
+    throw error
+  }
+}
+
 async function generateDungeons(options) {
   const source = JSON.parse(await readFile(options.input, 'utf8'))
 
@@ -167,7 +180,8 @@ async function generateDungeons(options) {
     const poi = toPoiRecord(feature)
     return poi ? [poi] : []
   })
-  const distribution = selectDungeonPois(pois)
+  const existingDungeons = await readExistingDungeons(options.output)
+  const distribution = selectDungeonPois(pois, existingDungeons)
   const features = distribution.dungeons.map(createDungeonFeature)
 
   const collection = {
@@ -189,11 +203,12 @@ async function generateDungeons(options) {
         dungeonDistribution: S2_LEVELS.dungeon
       },
       dungeonThresholds: [
-        { minimumPois: 2, dungeons: 1 },
+        { minimumPois: 1, dungeons: 1 },
         { minimumPois: 6, dungeons: 2 },
         { minimumPois: 20, dungeons: 3 }
       ],
-      selectionStrategy: 'stable-fnv1a-hash',
+      coverageRule: 'at-least-one-dungeon-per-occupied-s2-l14-cell',
+      selectionStrategy: 'stable-fnv1a-hash-preserving-valid-anchors',
       inputPoiCount: source.features.length,
       validPoiCount: pois.length,
       invalidPoiCount: source.features.length - pois.length,

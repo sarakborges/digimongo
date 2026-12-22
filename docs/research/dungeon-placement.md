@@ -80,7 +80,7 @@ A primeira versão deve reproduzir a lógica espacial de forma explícita e dete
 1. Ler os Access Points importados e obter o identificador S2 L17 de cada coordenada.
 2. Tratar cada célula L17 como uma única localização elegível para a contagem. Se houver vários Access Points de origem dentro da mesma L17, escolher um representante segundo uma regra própria e estável do Digimon GO.
 3. Agrupar as localizações elegíveis por célula S2 L14.
-4. Atribuir 1, 2 ou 3 dungeons conforme a célula alcance, respectivamente, 2, 6 ou 20 localizações elegíveis.
+4. Garantir uma dungeon em cada célula L14 que contenha ao menos um Access Point elegível. A partir de 6 localizações elegíveis, atribuir 2 dungeons; a partir de 20, atribuir 3.
 5. Selecionar os dungeons entre os Access Points reais daquela célula L14, preservando exatamente as coordenadas e o identificador do Access Point escolhido.
 6. Persistir a atribuição gerada em um dataset versionado, em vez de recalcular a escolha durante o render do mapa.
 
@@ -98,54 +98,50 @@ A seleção do Access Point que recebe o papel de dungeon precisa ser uma regra 
 O Digimon GO adotará a mesma hierarquia geográfica como base para distribuir seus dungeons:
 
 - **S2 L17:** cada célula contribui com no máximo um Access Point elegível para a contagem de dungeons. Quando houver vários Access Points importados na mesma célula, o gerador selecionará um representante estável.
-- **S2 L14:** reúne 64 células L17 e define a quantidade máxima de dungeons pela contagem de Access Points elegíveis: 0 para 0–1, 1 para 2–5, 2 para 6–19 e 3 a partir de 20.
+- **S2 L14:** reúne 64 células L17 e define a cobertura e a quantidade de dungeons: toda célula com ao menos um Access Point elegível recebe 1 dungeon; células com 6–19 recebem 2; células com 20 ou mais recebem 3.
 - **Localização:** cada dungeon será associado a um Access Point real da própria célula L14. A coordenada da âncora não será substituída pelo centro da célula.
 - **Dados:** a importação manterá todos os Access Points em `public/data/pois.geojson`. A seleção de um representante L17 será aplicada à distribuição de dungeons; não apagará registros do dataset original nem mudará, por si só, a exibição dos demais Access Points no mapa.
 - **Persistência:** o resultado da distribuição será gerado de forma determinística e salvo em um dataset próprio e versionado. O mapa apenas consumirá esse resultado.
 
-Essa decisão adota a estrutura espacial S2 e os limites 2/6/20 como regra inicial do Digimon GO. Ela não define ainda o nome de gameplay dos dungeons nem suas mecânicas.
+Essa decisão adota a estrutura espacial S2 com cobertura mínima por célula L14: uma dungeon quando houver de 1 a 5 Access Points elegíveis, duas de 6 a 19 e três a partir de 20. É uma regra própria do Digimon GO, diferente do limite observado no Pokémon GO, que pode deixar células com um único ponto sem ginásio. A célula L14 tem área média próxima de 0,32 km², equivalente a um lado médio da ordem de 560 m; a forma e o tamanho variam geograficamente, portanto isso define uma malha de cobertura, não um raio exato. Células sem Access Point elegível não recebem coordenadas artificiais. A regra não define ainda o nome de gameplay dos dungeons nem suas mecânicas.
 
 ### Critério determinístico de seleção
 
 O gerador usa um hash FNV-1a de 32 bits para ordenar candidatos dentro de cada célula:
 
 - Para cada L17, o hash é calculado a partir do token da célula e do ID estável do Access Point. O menor resultado escolhe o representante daquela célula.
-- Para cada L14, os representantes elegíveis são ordenados por outro hash com a identidade da célula L14 como seed. O número de Access Points selecionados segue os limites 2/6/20.
+- Para cada L14, o gerador preserva os Access Points que já eram âncoras e continuam válidos no dataset atual. Se a célula ainda não atingir a cota, preenche as vagas com representantes L17 restantes, ordenados por hash estável. A cota é 1 dungeon por célula ocupada, 2 a partir de 6 Access Points elegíveis e 3 a partir de 20.
 - Colisões de hash são resolvidas pelo ID do Access Point em ordem lexical.
 
 A seleção não favorece categorias, imagens ou nomes. O dataset atual não oferece um indicador confiável de relevância do lugar; um hash estável evita privilegiar IDs OSM, categorias específicas ou a ordem dos registros. Alterar a estratégia exige incrementar a versão da distribuição.
 
 ### Snapshot atual de Porto Alegre
 
-Na geração de 6 de dezembro de 2026, o arquivo de Access Points versionado continha
-5.728 Access Points válidos. A distribuição produziu:
+Na geração atualizada em 22 de dezembro de 2026, o arquivo de Access Points versionado continha 5.728 Access Points válidos. A distribuição produziu:
 
 | Métrica                                 | Resultado |
 | --------------------------------------- | --------: |
 | Access Points de entrada                |     5.728 |
 | Células L17 elegíveis                   |     3.772 |
 | Células L14 com Access Points elegíveis |       770 |
-| Células L14 com dungeons                |       511 |
-| Dungeons geradas                        |       753 |
+| Células L14 com dungeons                |       770 |
+| Dungeons geradas                        |     1.012 |
 
 Faixas das células L14:
 
 | Access Points elegíveis | Células | Dungeons por célula |
 | ----------------------: | ------: | ------------------: |
-|                       1 |     259 |                   0 |
+|                       1 |     259 |                   1 |
 |                     2–5 |     294 |                   1 |
 |                    6–19 |     192 |                   2 |
 |                     20+ |      25 |                   3 |
 
 **Limitação da origem:** os metadados do arquivo `pois.geojson` registram que a
 consulta da categoria `amenity` atingiu o limite de 2.000 resultados do provedor
-e ficou incompleta. Os 753 dungeons são, portanto, um resultado provisório do
+e ficou incompleta. As 1.012 dungeons são, portanto, um resultado provisório do
 snapshot atual, não a quantidade final de Porto Alegre.
 
-Esses números descrevem somente o dataset atualmente versionado para Porto
-Alegre. A quantidade de dungeons pode mudar quando novos Access Points forem importados
-ou quando a cobertura do catálogo for corrigida. Após completar/atualizar a
-importação, execute `npm run generate:dungeons` novamente.
+Esses números descrevem somente o dataset atualmente versionado para Porto Alegre. As 770 células L14 com Access Points elegíveis agora possuem pelo menos uma dungeon. Foram preservadas 753 âncoras anteriores que continuam válidas e adicionadas 259 dungeons às células que estavam sem nenhuma. A quantidade pode mudar quando novos Access Points forem importados ou quando a cobertura do catálogo for corrigida. Após completar ou atualizar a importação, execute `npm run generate:dungeons` novamente.
 
 ### Biblioteca S2
 
@@ -161,7 +157,7 @@ O GeoJSON de dungeons contém somente os Access Points selecionados, mantendo o 
 
 ## Direção definida
 
-A distribuição espacial está implementada como geração offline e determinística: S2 L17 para eleger um representante por célula, S2 L14 para agrupar e aplicar 2/6/20, e coordenadas reais dos Access Points como âncoras. O dataset de Access Points permanece completo e independente.
+A distribuição espacial está implementada como geração offline e determinística: S2 L17 para limitar a um representante por célula, S2 L14 para agrupar e garantir ao menos uma dungeon em toda célula ocupada, com reforços nos limites de 6 e 20 Access Points elegíveis. A geração preserva âncoras existentes ainda válidas e preenche células descobertas sem deslocar os pontos existentes. Todas as dungeons usam coordenadas reais de Access Points; o dataset de Access Points permanece completo e independente.
 
 ## Renderização e interação no mapa
 
