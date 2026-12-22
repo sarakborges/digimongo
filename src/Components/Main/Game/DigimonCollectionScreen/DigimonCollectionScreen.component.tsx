@@ -55,8 +55,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         <DigimonCollectionTabs
           activeTab={screen.activeTab}
           collectionCount={collection.length}
-          digitamaCount={digitamas.length}
-          onChange={screen.setActiveTab}
+            onChange={screen.setActiveTab}
         />
       }
       controls={

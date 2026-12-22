@@ -24,13 +24,13 @@ export function InventoryScreenTabs({
 }: InventoryScreenTabsProps) {
   return (
     <GameTabsSwipePages
-        activeTab={screen.activeTab}
-        tabValues={inventoryTabValues}
-        pageStyle={pageStyle}
-        interactionClass={interactionClass}
-        onTransitionEnd={onTransitionEnd}
-        className="inventory-screen-tabs-pages"
-        renderTab={(tab) => (
+      activeTab={screen.activeTab}
+      tabValues={inventoryTabValues}
+      pageStyle={pageStyle}
+      interactionClass={interactionClass}
+      onTransitionEnd={onTransitionEnd}
+      className="inventory-screen-tabs-pages"
+      renderTab={(tab) => (
           <div className="inventory-screen-tab-page">
             <InventoryScreenTabPage
               tab={tab}
@@ -40,6 +40,6 @@ export function InventoryScreenTabs({
             />
           </div>
         )}
-      />
+    />
   )
 }
