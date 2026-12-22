@@ -27,10 +27,19 @@
   box-shadow: none;
 }
 
-.player-friend-profile-feedback {
+.player-friend-profile-feedback,
+.player-friend-profile-actions-feedback {
   margin: var(--space-3) 0 0;
   color: var(--palette-cyan);
   font-size: var(--font-size-sm);
   font-weight: 800;
   line-height: 1.4;
+}
+
+.player-friend-profile-actions-feedback {
+  position: absolute;
+  right: var(--space-4);
+  bottom: 68px;
+  left: var(--space-4);
+  margin: 0;
 }
