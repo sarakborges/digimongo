@@ -1,4 +1,8 @@
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameScreenLayout } from '../GameScreenLayout'
+import { GameTabs } from '../GameTabs'
+import type { GameTabOption } from '../GameTabs'
+import { InventoryScreenControls } from '../InventoryScreenControls'
 import { InventoryScreenStatus } from '../InventoryScreenStatus'
 import { InventoryScreenTabs } from '../InventoryScreenTabs'
 
@@ -36,9 +40,13 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
     tabValues: inventoryTabValues,
     onNavigate: screen.setActiveTab
   })
+  const tabs: GameTabOption<InventoryScreenTab>[] = [
+    { value: 'items', label: getTexts('GAME_INVENTORY_TAB_ITEMS') },
+    { value: 'resources', label: getTexts('GAME_INVENTORY_TAB_RESOURCES') }
+  ]
 
   return (
-    <section
+    <GameScreenLayout
       className="inventory-screen game-screen-surface"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
@@ -46,11 +54,34 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
       onPointerUp={swipe.handlePointerUp}
       onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_INVENTORY_SCREEN_LABEL')}
+      closeButton={
+        <GameScreenBackButton
+          ariaLabel={getTexts('GAME_INVENTORY_BACK_LABEL')}
+          onClick={onBack}
+        />
+      }
+      tabs={
+        inventory.status === 'ready' ? (
+          <GameTabs
+            activeTab={screen.activeTab}
+            tabs={tabs}
+            ariaLabel={getTexts('GAME_INVENTORY_TABS_LABEL')}
+            onChange={screen.setActiveTab}
+          />
+        ) : null
+      }
+      controlButtons={
+        inventory.status === 'ready' ? (
+          <InventoryScreenControls
+            format={screen.displayFormat}
+            sortMethod={screen.sortMethod}
+            sortDirection={screen.sortDirection}
+            onFormatChange={screen.setDisplayFormat}
+            onSortChange={screen.handleSortChange}
+          />
+        ) : null
+      }
     >
-      <GameScreenBackButton
-        ariaLabel={getTexts('GAME_INVENTORY_BACK_LABEL')}
-        onClick={onBack}
-      />
       <InventoryScreenStatus status={inventory.status} />
       {inventory.status === 'ready' && (
         <InventoryScreenTabs
@@ -60,6 +91,6 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
           onTransitionEnd={swipe.handleTransitionEnd}
         />
       )}
-    </section>
+    </GameScreenLayout>
   )
 }
