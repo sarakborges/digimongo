@@ -1,5 +1,9 @@
-.game-screen-layout.player-profile-screen:not(.player-friend-profile-screen) {
+.game-screen-layout.player-profile-screen {
   z-index: 1050;
   padding-inline: 0;
   animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
+}
+
+.game-screen-layout.player-profile-screen-friend-selected {
+  padding-bottom: 0;
 }
