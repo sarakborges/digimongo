@@ -4,6 +4,8 @@ import type { DigimonDetailsScreenProps } from '../../../../Types'
 import { DigimonDetailsCarousel } from '../DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '../DigimonDetailsScreenActions'
 import { DigimonDetailsScreenDialogs } from '../DigimonDetailsScreenDialogs'
+import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameScreenLayout } from '../GameScreenLayout'
 
 import { getDigimonDisplayName } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
@@ -44,8 +46,21 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   })
 
   return (
-    <section
+    <GameScreenLayout
       className="digimon-details-screen game-screen-surface"
+      closeButton={
+        <GameScreenBackButton
+          ariaLabel={getTexts('GAME_DETAILS_BACK_LABEL')}
+          title={getTexts('UI_BACK_TO_COLLECTION')}
+          onClick={onBack}
+        />
+      }
+      controls={
+        <DigimonDetailsScreenActions
+          displayName={displayName}
+          onDecompose={dialogs.openDecompose}
+        />
+      }
       onPointerDown={carousel.handlePointerDown}
       onPointerMove={carousel.handlePointerMove}
       onPointerUp={carousel.handlePointerUp}
@@ -69,28 +84,10 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         onRequestRename={dialogs.openNickname}
         onTransitionEnd={carousel.handleTransitionEnd}
       />
-      <DigimonDetailsScreenActions
-        displayName={displayName}
-        onBack={onBack}
-        onDecompose={dialogs.openDecompose}
-      />
       <DigimonDetailsScreenDialogs
         displayName={displayName}
-        nicknameOpen={dialogs.nicknameOpen}
-        decomposeOpen={dialogs.decomposeOpen}
-        nickname={dialogs.nickname}
-        onNicknameChange={dialogs.setNickname}
-        onNicknameCancel={dialogs.cancelNickname}
-        onNicknameSave={dialogs.saveNickname}
-        nicknameIsSaving={dialogs.nicknameIsSaving}
-        nicknameHasError={dialogs.nicknameHasError}
-        onRetryNicknameSave={dialogs.retryNicknameSave}
-        onDecomposeCancel={dialogs.cancelDecompose}
-        onDecomposeConfirm={dialogs.confirmDecompose}
-        decomposeIsSaving={dialogs.decomposeIsSaving}
-        decomposeHasError={dialogs.decomposeHasError}
-        onRetryDecompose={dialogs.retryDecompose}
+        dialogs={dialogs}
       />
-    </section>
+    </GameScreenLayout>
   )
 }

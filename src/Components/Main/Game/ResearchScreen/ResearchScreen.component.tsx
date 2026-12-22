@@ -2,6 +2,7 @@ import { type FC, useState } from 'react'
 
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameScreenLayout } from '../GameScreenLayout'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { GameWorkInProgress } from '../GameWorkInProgress'
@@ -37,8 +38,22 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
   })
 
   return (
-    <section
+    <GameScreenLayout
       className="research-screen game-screen-surface"
+      tabs={
+        <GameTabs
+          activeTab={activeTab}
+          tabs={tabs}
+          ariaLabel={getTexts('GAME_RESEARCH_TABS_LABEL')}
+          onChange={setActiveTab}
+        />
+      }
+      closeButton={
+        <GameScreenBackButton
+          ariaLabel={getTexts('GAME_CLOSE_MENU')}
+          onClick={onBack}
+        />
+      }
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
       onPointerMove={swipe.handlePointerMove}
@@ -46,12 +61,6 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
       onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_RESEARCH_TITLE')}
     >
-      <GameTabs
-        activeTab={activeTab}
-        tabs={tabs}
-        ariaLabel={getTexts('GAME_RESEARCH_TABS_LABEL')}
-        onChange={setActiveTab}
-      />
       <GameTabsSwipePages
         activeTab={activeTab}
         tabValues={tabValues}
@@ -72,10 +81,6 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
           </div>
         )}
       />
-      <GameScreenBackButton
-        ariaLabel={getTexts('GAME_CLOSE_MENU')}
-        onClick={onBack}
-      />
       {showIntroduction && (
         <FirstVisitIntroductionModal
           title={getTexts('GAME_RESEARCH_INTRODUCTION_TITLE')}
@@ -83,6 +88,6 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
           onContinue={onDismissIntroduction}
         />
       )}
-    </section>
+    </GameScreenLayout>
   )
 }

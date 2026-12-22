@@ -3,6 +3,7 @@ import { DigitalEncyclopediaScreenContent } from '../DigitalEncyclopediaScreenCo
 import { DigitalEncyclopediaScreenControls } from '../DigitalEncyclopediaScreenControls'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameScreenLayout } from '../GameScreenLayout'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
@@ -25,7 +26,7 @@ export function DigitalEncyclopediaScreen({
   const screen = useDigitalEncyclopedia(speciesById, onBack)
 
   return (
-    <section
+    <GameScreenLayout
       className={[
         'digital-encyclopedia-screen',
         'game-screen-surface',
@@ -34,15 +35,28 @@ export function DigitalEncyclopediaScreen({
         .filter(Boolean)
         .join(' ')}
       aria-label={getTexts('GAME_ENCYCLOPEDIA_SCREEN_LABEL')}
+      closeButton={
+        <GameScreenBackButton
+          ariaLabel={
+            screen.selectedSpecies
+              ? getTexts('GAME_ENCYCLOPEDIA_LIST_BACK_LABEL')
+              : getTexts('GAME_ENCYCLOPEDIA_BACK_LABEL')
+          }
+          onClick={screen.handleBack}
+        />
+      }
+      controls={
+        !screen.selectedSpecies && !showIntroduction ? (
+          <DigitalEncyclopediaScreenControls
+            format={screen.viewFormat}
+            sortMethod={screen.sortMethod}
+            sortDirection={screen.sortDirection}
+            onFormatChange={screen.setViewFormat}
+            onSortChange={screen.handleSortChange}
+          />
+        ) : null
+      }
     >
-      <GameScreenBackButton
-        ariaLabel={
-          screen.selectedSpecies
-            ? getTexts('GAME_ENCYCLOPEDIA_LIST_BACK_LABEL')
-            : getTexts('GAME_ENCYCLOPEDIA_BACK_LABEL')
-        }
-        onClick={screen.handleBack}
-      />
       <DigitalEncyclopediaScreenContent
         allSpeciesList={screen.allSpeciesList}
         speciesById={speciesById}
@@ -53,15 +67,6 @@ export function DigitalEncyclopediaScreen({
         onSearchChange={screen.handleSearchChange}
         onSelectSpecies={screen.handleSelectSpecies}
       />
-      {!screen.selectedSpecies && !showIntroduction && (
-        <DigitalEncyclopediaScreenControls
-          format={screen.viewFormat}
-          sortMethod={screen.sortMethod}
-          sortDirection={screen.sortDirection}
-          onFormatChange={screen.setViewFormat}
-          onSortChange={screen.handleSortChange}
-        />
-      )}
       {showIntroduction && (
         <FirstVisitIntroductionModal
           title={getTexts('GAME_ENCYCLOPEDIA_INTRODUCTION_TITLE')}
@@ -69,6 +74,6 @@ export function DigitalEncyclopediaScreen({
           onContinue={onDismissIntroduction}
         />
       )}
-    </section>
+    </GameScreenLayout>
   )
 }

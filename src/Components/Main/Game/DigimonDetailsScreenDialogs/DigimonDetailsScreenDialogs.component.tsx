@@ -3,42 +3,34 @@ import { DigimonDecomposeModal } from '../DigimonDecomposeModal'
 import { NameEditModal } from '../NameEditModal'
 
 import { getTexts } from '../../../../Helpers/Language'
+import type { DigimonDetailsScreenDialogsState } from '../../../../Helpers/Systems/DigimonDetails'
 
 type DigimonDetailsScreenDialogsProps = {
   displayName: string
-  nicknameOpen: boolean
-  decomposeOpen: boolean
-  nickname: string
-  onNicknameChange: (value: string) => void
-  onNicknameCancel: () => void
-  onNicknameSave: () => void
-  nicknameIsSaving: boolean
-  nicknameHasError: boolean
-  onRetryNicknameSave: () => Promise<void>
-  onDecomposeCancel: () => void
-  onDecomposeConfirm: () => void
-  decomposeIsSaving: boolean
-  decomposeHasError: boolean
-  onRetryDecompose: () => Promise<void>
+  dialogs: DigimonDetailsScreenDialogsState
 }
 
 export function DigimonDetailsScreenDialogs({
   displayName,
-  nicknameOpen,
-  decomposeOpen,
-  nickname,
-  onNicknameChange,
-  onNicknameCancel,
-  onNicknameSave,
-  nicknameIsSaving,
-  nicknameHasError,
-  onRetryNicknameSave,
-  onDecomposeCancel,
-  onDecomposeConfirm,
-  decomposeIsSaving,
-  decomposeHasError,
-  onRetryDecompose
+  dialogs
 }: DigimonDetailsScreenDialogsProps) {
+  const {
+    nicknameOpen,
+    decomposeOpen,
+    nickname,
+    setNickname: onNicknameChange,
+    cancelNickname: onNicknameCancel,
+    saveNickname: onNicknameSave,
+    nicknameIsSaving,
+    nicknameHasError,
+    retryNicknameSave: onRetryNicknameSave,
+    cancelDecompose: onDecomposeCancel,
+    confirmDecompose: onDecomposeConfirm,
+    decomposeIsSaving,
+    decomposeHasError,
+    retryDecompose: onRetryDecompose
+  } = dialogs
+
   return (
     <>
       <NameEditModal

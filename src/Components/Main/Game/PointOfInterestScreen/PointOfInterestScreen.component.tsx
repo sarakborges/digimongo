@@ -41,14 +41,16 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
       name={point.name}
       imageUrl={point.imageUrl}
       available={screen.isAvailable}
+      closeButton={
+        !screen.saveError ? (
+          <GameScreenBackButton
+            ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
+            onClick={onClose}
+          />
+        ) : null
+      }
+      controls={<PointOfInterestRewardControls {...screen} />}
     >
-      <PointOfInterestRewardControls {...screen} />
-      {!screen.saveError && (
-        <GameScreenBackButton
-          ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
-          onClick={onClose}
-        />
-      )}
       {showIntroduction && (
         <FirstVisitIntroductionModal
           title={getTexts('GAME_POI_INTRODUCTION_TITLE')}

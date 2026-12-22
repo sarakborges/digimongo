@@ -1,18 +1,13 @@
-.player-friend-profile-screen {
-  position: absolute;
+.game-screen-layout.player-friend-profile-screen {
   z-index: 5;
-  inset: 0;
-  display: flex;
+}
+
+.player-friend-profile-screen .game-screen-layout-controls {
+  align-items: flex-end;
   flex-direction: column;
-  padding: var(--space-4) var(--space-4) 88px;
-  overflow: hidden;
 }
 
 .player-friend-profile-actions {
-  position: absolute;
-  z-index: 2;
-  right: var(--screen-gutter);
-  bottom: var(--screen-gutter);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);

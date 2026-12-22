@@ -3,7 +3,6 @@
   justify-items: center;
   gap: var(--space-3);
   width: 100%;
-  margin-top: auto;
 }
 
 .point-of-interest-screen-collect-button {
