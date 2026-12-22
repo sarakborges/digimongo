@@ -6,6 +6,7 @@ import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperien
 import { PLAYER_CLOUD_REQUEST_FAILED_EVENT } from '../PlayerCloud/requestPlayerCloud.helper'
 import { getAccessPointRewardToastMessages } from './getAccessPointRewardToastMessages.helper'
 import { getDigimonDecomposeRewardToastMessages } from './getDigimonDecomposeRewardToastMessages.helper'
+import { getFriendGiftRewardToastMessages } from './getFriendGiftRewardToastMessages.helper'
 
 import {
   FRIEND_REQUEST_RECEIVED_EVENT,
@@ -60,6 +61,14 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
           break
         case 'friend-removed':
           enqueueGameToast(getTexts('GAME_FRIENDS_FRIEND_REMOVED_TOAST'))
+          break
+        case 'friend-gift-sent':
+          enqueueGameToast(getTexts('GAME_FRIENDS_GIFT_SENT_TOAST'))
+          break
+        case 'friend-gift-opened':
+          getFriendGiftRewardToastMessages(notification.rewards).forEach(
+            enqueueGameToast
+          )
           break
         case 'friend-code-copy-result':
           enqueueGameToast(
@@ -118,8 +127,12 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
   }, [])
 
   useEffect(() => {
-    const handleRequestFailed = () => {
-      notifyGameEvent({ type: 'request-failed' })
+    const handleRequestFailed = (event: Event) => {
+      const detail = (event as CustomEvent<{ message?: string }>).detail
+      notifyGameEvent({
+        type: 'request-failed',
+        message: detail.message
+      })
     }
     const handleFriendRequestReceived = (event: Event) => {
       const detail = (event as CustomEvent<{ requesterName?: string }>).detail

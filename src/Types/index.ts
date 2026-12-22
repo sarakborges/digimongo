@@ -43,6 +43,7 @@ export type { PlayerProfile } from './PlayerProfile.type'
 export type {
   PlayerFriend,
   PlayerFriendGiftActionResult,
+  PlayerFriendGiftRewards,
   PlayerFriendProfile,
   PlayerFriendRequest,
   PlayerFriendsState

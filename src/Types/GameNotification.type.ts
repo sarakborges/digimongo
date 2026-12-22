@@ -1,5 +1,6 @@
 import type { AccessPointInteractionResult } from './AccessPointInteraction.type'
 import type { DigimonDecomposeActionResult } from './DigimonDecomposeActionResult.type'
+import type { PlayerFriendGiftRewards } from './PlayerFriends.type'
 
 export type GameNotification =
   | { type: 'access-point-rewards'; result: AccessPointInteractionResult }
@@ -9,6 +10,8 @@ export type GameNotification =
   | { type: 'friend-request-rejected' }
   | { type: 'friend-request-cancelled' }
   | { type: 'friend-removed' }
+  | { type: 'friend-gift-sent' }
+  | { type: 'friend-gift-opened'; rewards: PlayerFriendGiftRewards }
   | { type: 'friend-code-copy-result'; success: boolean }
   | { type: 'friend-request-received'; requesterName?: string }
   | {

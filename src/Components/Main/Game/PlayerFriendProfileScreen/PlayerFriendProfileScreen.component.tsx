@@ -1,4 +1,4 @@
-import type { PlayerFriend } from '../../../../Types'
+import type { GameNotification, PlayerFriend } from '../../../../Types'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendProfileActions } from '../PlayerFriendProfileActions'
@@ -17,12 +17,14 @@ type PlayerFriendProfileScreenProps = {
   friend: PlayerFriend
   onBack: () => void
   onRemoveFriend: (friendshipId: string) => Promise<boolean>
+  notifyGameEvent: (notification: GameNotification) => void
 }
 
 export function PlayerFriendProfileScreen({
   friend,
   onBack,
-  onRemoveFriend
+  onRemoveFriend,
+  notifyGameEvent
 }: PlayerFriendProfileScreenProps) {
   const { profile, isLoading, isBusy, hasError, sendGift, openGift } =
     usePlayerFriendProfile(friend.id)
@@ -63,6 +65,7 @@ export function PlayerFriendProfileScreen({
         onOpenGift={openGift}
         friendshipId={friend.friendshipId}
         onRemoveFriend={onRemoveFriend}
+        notifyGameEvent={notifyGameEvent}
         onBack={onBack}
       />
       <GameScreenBackButton

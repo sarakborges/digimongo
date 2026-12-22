@@ -1,5 +1,7 @@
 import type { ComponentProps } from 'react'
 
+import type { GameNotification } from '../../../../Types'
+
 import { PlayerFriendProfileScreen } from './PlayerFriendProfileScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -24,6 +26,7 @@ export const Default: Story = {
       pendingGiftSentAt: null
     },
     onBack: () => undefined,
-    onRemoveFriend: async () => true
+    onRemoveFriend: async () => true,
+    notifyGameEvent: (_notification: GameNotification) => undefined
   } as unknown as ComponentProps<typeof PlayerFriendProfileScreen>
 }

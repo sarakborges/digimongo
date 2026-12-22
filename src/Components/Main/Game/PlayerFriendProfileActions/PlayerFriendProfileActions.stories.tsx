@@ -1,5 +1,7 @@
 import type { ComponentProps } from 'react'
 
+import type { GameNotification } from '../../../../Types'
+
 import { PlayerFriendProfileActions } from './PlayerFriendProfileActions.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -30,6 +32,7 @@ export const Default: Story = {
     isBusy: false,
     onSendGift: async () => undefined,
     onOpenGift: async () => undefined,
+    notifyGameEvent: (_notification: GameNotification) => undefined,
     friendshipId: 'Sample value',
     onRemoveFriend: async () => true,
     onBack: () => undefined

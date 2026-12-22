@@ -33,6 +33,7 @@ export function PlayerProfileFriends({
           friend={friend}
           onBack={() => onSelectFriend(null)}
           onRemoveFriend={actions.removeFriend}
+          notifyGameEvent={notifyGameEvent}
         />
       </div>
     )

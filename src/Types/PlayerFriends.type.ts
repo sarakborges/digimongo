@@ -32,12 +32,14 @@ export type PlayerFriendProfile = {
   giftStatus: 'none' | 'sent' | 'received' | 'sent-today'
 }
 
+export type PlayerFriendGiftRewards = {
+  experience: number
+  digitalEnergy: number
+  digitamas: number
+}
+
 export type PlayerFriendGiftActionResult = {
   giftCount?: number
   sentAt?: string
-  rewards?: {
-    experience: number
-    digitalEnergy: number
-    digitamas: number
-  }
+  rewards?: PlayerFriendGiftRewards
 }
