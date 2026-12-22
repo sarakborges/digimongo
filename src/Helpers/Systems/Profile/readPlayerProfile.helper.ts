@@ -1,11 +1,10 @@
 import type { DigimonAttribute, PlayerProfile } from '../../../Types'
-
-import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
-
 import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
 import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 import { isPlayerProfile } from './isPlayerProfile.helper'
+
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 
 export function readPlayerProfile(
   cloudState = getPlayerCloudState()
