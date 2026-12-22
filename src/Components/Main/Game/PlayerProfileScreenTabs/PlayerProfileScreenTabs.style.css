@@ -15,5 +15,4 @@
 
 .player-profile-screen-content {
   flex-direction: column;
-  padding-bottom: var(--space-15);
 }
