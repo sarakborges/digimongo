@@ -1,14 +1,13 @@
 .capture-success-screen {
-  pointer-events: auto;
-  position: absolute;
   z-index: 1300;
-  inset: 0;
+  place-items: center;
+  padding: var(--space-6);
+  color: var(--palette-white);
+}
+
+.capture-success-screen .game-screen-layout-content {
   display: grid;
   place-items: center;
-  padding: var(--space-6) var(--space-6);
-  overflow: hidden;
-  color: var(--palette-white);
-  isolation: isolate;
 }
 
 .capture-success-screen-content {
