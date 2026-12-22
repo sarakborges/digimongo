@@ -32,9 +32,7 @@ type PlayerProfileFriendsTabsProps = {
   onSortControlVisibilityChange: (visible: boolean) => void
 }
 
-export function PlayerProfileFriendsTabs(
-  props: PlayerProfileFriendsTabsProps
-) {
+export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
   const tabs: GameTabOption<PlayerFriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
@@ -43,9 +41,7 @@ export function PlayerProfileFriendsTabs(
   ]
   const tabValues = tabs.map((tab) => tab.value)
   const shouldShowSortControl =
-    props.isFriendsTabActive &&
-    activeTab === 'list' &&
-    props.friends.length > 0
+    props.isFriendsTabActive && activeTab === 'list' && props.friends.length > 0
   const swipe = useGameTabsSwipe({
     activeTab,
     tabValues,

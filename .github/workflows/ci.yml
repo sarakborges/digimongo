@@ -29,9 +29,7 @@ jobs:
         run: npm install
 
       - name: Check formatting
-        run: |
-          npx prettier --write src/Components/Main/Game/PlayerProfileFriendsTabs/PlayerProfileFriendsTabs.component.tsx
-          cat src/Components/Main/Game/PlayerProfileFriendsTabs/PlayerProfileFriendsTabs.component.tsx
+        run: npm run format:check
 
   build:
     name: Production build
