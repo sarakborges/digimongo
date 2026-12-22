@@ -15,8 +15,6 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     name: 'Agumon',
-    cp: 125,
-    showExit: true,
-    onExit: () => undefined
+    cp: 125
   } as unknown as ComponentProps<typeof CaptureScreenHeader>
 }
