@@ -70,36 +70,34 @@ export function PlayerFriendProfileActions({
   }
 
   return (
-    <>
+    <div className="player-friend-profile-actions">
       {feedback && (
         <p className="player-friend-profile-feedback" role="status">
           {feedback}
         </p>
       )}
-      <div className="player-friend-profile-actions">
-        <Button
-          type="button"
-          size="control"
-          className="player-friend-profile-gift"
-          aria-label={getTexts(giftLabel)}
-          title={getTexts(giftLabel)}
-          disabled={giftDisabled}
-          onClick={handleGiftAction}
-        >
-          <FaGift aria-hidden="true" />
-        </Button>
-        <Button
-          type="button"
-          size="control"
-          className="player-friend-profile-remove"
-          aria-label={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}
-          title={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}
-          disabled={isBusy}
-          onClick={handleRemoveFriend}
-        >
-          <FaUserMinus aria-hidden="true" />
-        </Button>
-      </div>
-    </>
+      <Button
+        type="button"
+        size="control"
+        className="player-friend-profile-gift"
+        aria-label={getTexts(giftLabel)}
+        title={getTexts(giftLabel)}
+        disabled={giftDisabled}
+        onClick={handleGiftAction}
+      >
+        <FaGift aria-hidden="true" />
+      </Button>
+      <Button
+        type="button"
+        size="control"
+        className="player-friend-profile-remove"
+        aria-label={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}
+        title={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}
+        disabled={isBusy}
+        onClick={handleRemoveFriend}
+      >
+        <FaUserMinus aria-hidden="true" />
+      </Button>
+    </div>
   )
 }
