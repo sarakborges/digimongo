@@ -1,4 +1,11 @@
 .player-profile-friends {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
   padding-inline: var(--space-4);
   overflow: visible;
   color: var(--palette-white);
@@ -33,7 +40,7 @@
   height: 20px;
 }
 
-.player-profile-friends .game-screen-layout-tabs > .game-tabs-swipe-pages {
+.player-profile-friends > .game-screen-layout-content > .game-tabs-swipe-pages {
   flex: 1 1 0;
   width: 100%;
   min-width: 0;
