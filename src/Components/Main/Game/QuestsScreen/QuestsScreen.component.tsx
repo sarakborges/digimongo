@@ -4,6 +4,7 @@ import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameWorkInProgress } from '../GameWorkInProgress'
 
+import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './QuestsScreen.style.css'
@@ -19,17 +20,19 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
   onDismissIntroduction,
   onClose
 }) => (
-  <section
+  <GameScreenLayout
     className="quests-screen game-screen-surface"
     aria-label={getTexts('GAME_QUESTS_TITLE')}
+    closeButton={
+      <GameScreenBackButton
+        ariaLabel={getTexts('GAME_CLOSE_MENU')}
+        onClick={onClose}
+      />
+    }
   >
     <div className="quests-screen-content">
       <GameWorkInProgress />
     </div>
-    <GameScreenBackButton
-      ariaLabel={getTexts('GAME_CLOSE_MENU')}
-      onClick={onClose}
-    />
     {showIntroduction && (
       <FirstVisitIntroductionModal
         title={getTexts('GAME_QUESTS_INTRODUCTION_TITLE')}
@@ -37,5 +40,5 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
         onContinue={onDismissIntroduction}
       />
     )}
-  </section>
+  </GameScreenLayout>
 )

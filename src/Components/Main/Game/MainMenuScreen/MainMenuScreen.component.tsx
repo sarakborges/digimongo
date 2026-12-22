@@ -14,6 +14,7 @@ import {
 
 import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
 
+import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './MainMenuScreen.style.css'
@@ -76,15 +77,17 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   ]
 
   return (
-    <section
+    <GameScreenLayout
       className="main-menu-screen game-screen-surface"
       aria-label={getTexts('GAME_PLAYER_OPTIONS')}
+      closeButton={
+        <GameScreenBackButton
+          ariaLabel={getTexts('GAME_CLOSE_MENU_RETURN_TO_MAP')}
+          title={getTexts('GAME_CLOSE_MENU')}
+          onClick={onClose}
+        />
+      }
     >
-      <GameScreenBackButton
-        ariaLabel={getTexts('GAME_CLOSE_MENU_RETURN_TO_MAP')}
-        title={getTexts('GAME_CLOSE_MENU')}
-        onClick={onClose}
-      />
       <div className="main-menu-screen-options">
         {options.map((option) => (
           <MainMenuScreenOption key={option.title} {...option} />
@@ -95,6 +98,6 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
         onCancel={() => setLogoutConfirmationOpen(false)}
         onConfirm={onLogout}
       />
-    </section>
+    </GameScreenLayout>
   )
 }
