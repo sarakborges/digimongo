@@ -1,6 +1,4 @@
 import type { GameNotification, PlayerFriend } from '../../../../Types'
-import { GameScreenBackButton } from '../GameScreenBackButton'
-import { GameScreenLayout } from '../GameScreenLayout'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendProfileActions } from '../PlayerFriendProfileActions'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
@@ -10,9 +8,6 @@ import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerFriendProfile } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerFriendProfileScreen.style.css'
-
-const FRIEND_PROFILE_CLASS_NAME =
-  'player-profile-screen player-friend-profile-screen game-screen-surface'
 
 type PlayerFriendProfileScreenProps = {
   friend: PlayerFriend
@@ -31,33 +26,14 @@ export function PlayerFriendProfileScreen({
     usePlayerFriendProfile(friend.id)
 
   return (
-    <GameScreenLayout
-      className={FRIEND_PROFILE_CLASS_NAME}
+    <section
+      className="player-friend-profile-screen game-screen-tab-panel"
       aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
-      closeButton={
-        <GameScreenBackButton
-          ariaLabel={getTexts('GAME_FRIENDS_PROFILE_BACK_LABEL')}
-          onClick={onBack}
-        />
-      }
-      controls={
-        <PlayerFriendProfileActions
-          profile={profile}
-          isLoading={isLoading}
-          isBusy={isBusy}
-          onSendGift={sendGift}
-          onOpenGift={openGift}
-          friendshipId={friend.friendshipId}
-          onRemoveFriend={onRemoveFriend}
-          notifyGameEvent={notifyGameEvent}
-          onBack={onBack}
-        />
-      }
+      role="tabpanel"
     >
       <GameScreenScrollArea
-        className="player-profile-screen-content game-screen-tab-panel"
+        className="player-friend-profile-content"
         gutter="none"
-        role="tabpanel"
       >
         <PlayerProfileIdentity name={profile?.name ?? friend.name} readOnly />
         {profile && (
@@ -77,6 +53,17 @@ export function PlayerFriendProfileScreen({
           </p>
         )}
       </GameScreenScrollArea>
-    </GameScreenLayout>
+      <PlayerFriendProfileActions
+        profile={profile}
+        isLoading={isLoading}
+        isBusy={isBusy}
+        onSendGift={sendGift}
+        onOpenGift={openGift}
+        friendshipId={friend.friendshipId}
+        onRemoveFriend={onRemoveFriend}
+        notifyGameEvent={notifyGameEvent}
+        onBack={onBack}
+      />
+    </section>
   )
 }
