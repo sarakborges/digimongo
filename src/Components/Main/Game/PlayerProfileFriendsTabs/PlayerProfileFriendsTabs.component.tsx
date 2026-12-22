@@ -32,7 +32,9 @@ type PlayerProfileFriendsTabsProps = {
   onSortControlVisibilityChange: (visible: boolean) => void
 }
 
-export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
+export function PlayerProfileFriendsTabs(
+  props: PlayerProfileFriendsTabsProps
+) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
   const tabs: GameTabOption<PlayerFriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
