@@ -5,8 +5,8 @@ import { DigimonDetailsCarousel } from '../DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '../DigimonDetailsScreenActions'
 import { DigimonDetailsScreenDialogs } from '../DigimonDetailsScreenDialogs'
 import { GameScreenBackButton } from '../GameScreenBackButton'
-
 import { GameScreenLayout } from '../GameScreenLayout'
+
 import { getDigimonDisplayName } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
 import {
@@ -84,7 +84,10 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         onRequestRename={dialogs.openNickname}
         onTransitionEnd={carousel.handleTransitionEnd}
       />
-      <DigimonDetailsScreenDialogs displayName={displayName} dialogs={dialogs} />
+      <DigimonDetailsScreenDialogs
+        displayName={displayName}
+        dialogs={dialogs}
+      />
     </GameScreenLayout>
   )
 }
