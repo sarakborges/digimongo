@@ -1,7 +1,7 @@
 const DUNGEON_THRESHOLDS = [
   { minimumPois: 20, dungeons: 3 },
   { minimumPois: 6, dungeons: 2 },
-  { minimumPois: 2, dungeons: 1 }
+  { minimumPois: 1, dungeons: 1 }
 ]
 
 function hash32(value) {
@@ -39,7 +39,34 @@ function getDungeonCount(poiCount) {
   )
 }
 
-export function selectDungeonPois(pois) {
+function getExistingDungeonAnchors(existingDungeons, poisById) {
+  const anchorsByCell = new Map()
+  const claimedPoiCells = new Set()
+
+  for (const feature of existingDungeons) {
+    const properties = feature.properties ?? {}
+    const poi = poisById.get(String(properties.poiId ?? ''))
+
+    if (
+      !poi ||
+      (properties.poiCellId && properties.poiCellId !== poi.poiCellId) ||
+      (properties.dungeonCellId &&
+        properties.dungeonCellId !== poi.dungeonCellId) ||
+      claimedPoiCells.has(poi.poiCellId)
+    ) {
+      continue
+    }
+
+    const anchors = anchorsByCell.get(poi.dungeonCellId) ?? []
+    anchors.push(poi)
+    anchorsByCell.set(poi.dungeonCellId, anchors)
+    claimedPoiCells.add(poi.poiCellId)
+  }
+
+  return anchorsByCell
+}
+
+export function selectDungeonPois(pois, existingDungeons = []) {
   const representativesByPoiCell = new Map()
 
   for (const poi of pois) {
@@ -59,23 +86,38 @@ export function selectDungeonPois(pois) {
     poisByDungeonCell.set(poi.dungeonCellId, cellPois)
   }
 
+  const poisById = new Map(pois.map((poi) => [poi.id, poi]))
+  const existingAnchors = getExistingDungeonAnchors(
+    existingDungeons,
+    poisById
+  )
   const dungeons = []
   const cellSummaries = []
 
   for (const [dungeonCellId, cellPois] of poisByDungeonCell) {
     const dungeonCount = getDungeonCount(cellPois.length)
-    const dungeonAnchorSeed = 'dungeon-anchor:' + dungeonCellId
-    const selectedPois = [...cellPois]
+    const anchorSeed = 'dungeon-anchor:' + dungeonCellId
+    const retainedPois = [...(existingAnchors.get(dungeonCellId) ?? [])]
       .sort((first, second) =>
-        compareByStableHash(dungeonAnchorSeed, first, second)
+        compareByStableHash(anchorSeed, first, second)
       )
       .slice(0, dungeonCount)
+    const retainedPoiCells = new Set(
+      retainedPois.map((poi) => poi.poiCellId)
+    )
+    const additionalPois = [...cellPois]
+      .filter((poi) => !retainedPoiCells.has(poi.poiCellId))
+      .sort((first, second) =>
+        compareByStableHash(anchorSeed, first, second)
+      )
+      .slice(0, Math.max(0, dungeonCount - retainedPois.length))
+    const selectedPois = [...retainedPois, ...additionalPois]
 
     dungeons.push(...selectedPois)
     cellSummaries.push({
       dungeonCellId,
       eligiblePoiCount: cellPois.length,
-      dungeonCount
+      dungeonCount: selectedPois.length
     })
   }
 
