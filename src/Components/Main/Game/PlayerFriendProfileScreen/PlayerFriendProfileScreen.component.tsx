@@ -1,11 +1,11 @@
 import type { GameNotification, PlayerFriend } from '../../../../Types'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameScreenLayout } from '../GameScreenLayout'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendProfileActions } from '../PlayerFriendProfileActions'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'
 
-import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerFriendProfile } from '../../../../Helpers/Systems/Friends'
 
