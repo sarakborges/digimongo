@@ -36,33 +36,18 @@ Abra o endereço exibido pelo Vite. Em um celular, use a URL HTTPS publicada par
 ## Pesquisa de referência
 
 - [Sistema de mapa e spawns do Pokémon GO](docs/research/pokemon-go-spawn-system.md) — pesquisa técnica sobre distribuição, biomas, pools, eventos, alcance e nests.
-- [Posicionamento de ginásios no Pokémon GO](docs/research/dungeon-placement.md) — referência S2 e regra adotada para gerar o dataset local de dungeons.
+- [Distribuição de dungeons](docs/research/dungeon-placement.md) — referência S2 e regra de cobertura aplicada pelo backend aos Access Points do PostgreSQL.
 - [Níveis dos Pokémon e cálculo de CP no Pokémon GO](docs/research/pokemon-go-levels-and-cp.md) — progressão do Treinador, nível individual, CPM, fórmula de CP, IVs e possíveis referências para a progressão de Digimons.
 
-## Dados locais
+## Access Points e dados do mundo
 
-- `npm run generate:dungeons` gera `public/data/dungeons.geojson` a partir dos POIs e precisa ser executado após uma nova importação.
+VITE_ACCESS_POINTS_API_URL aponta para o backend Digimongo e é obrigatória para iniciar uma sessão. Configure no arquivo .env com a origem do backend, sem acrescentar /api ao final. Exemplo: http://localhost:3000.
 
-## Access Points e cache local
+O bootstrap autenticado fornece o snapshot inicial do mundo. Depois, o WebSocket /api/realtime mantém Access Points, dungeons e spawns sincronizados em uma única mensagem world.snapshot. Access Points são lidos do PostgreSQL; as dungeons são derivadas pelo backend a partir desses registros. O frontend não mantém arquivos locais de POIs ou dungeons nem fallback estático.
 
-`VITE_ACCESS_POINTS_API_URL` aponta para o backend Digimongo e é necessária para sessões de jogador e consultas de spawns. Configure no arquivo `.env` com a origem do backend, sem acrescentar `/api` ao final. Exemplo: `http://localhost:3000`.
+O mapa renderiza e permite interagir somente com Access Points dentro de 80 m. A sincronização, a importação dos Access Points e a geração de spawns são executadas pelo backend.
 
-Quando a variável está configurada, o cliente:
-
-- Consulta a versão global do banco uma vez ao iniciar o mapa.
-- Invalida todas as células armazenadas no IndexedDB quando a versão muda.
-- Busca Access Points em células S2 nível 17, mantendo também em cache células
-  sem registros para não repetir consultas vazias.
-- Persiste as células no IndexedDB e reutiliza os dados entre sessões.
-- Não busca células ausentes enquanto a velocidade estimada do jogador exceder
-  3 m/s; o mapa atualiza os pontos quando o jogador para ou reduz a velocidade.
-- Renderiza e permite interagir somente com Access Points dentro de 80 m.
-
-Sem `VITE_ACCESS_POINTS_API_URL`, os Access Points podem usar o GeoJSON local, mas a sessão do jogador e a consulta de spawns não funcionarão. A sincronização e a importação de Access Points e spawns são executadas pelo backend.
-
-O backend deve permitir a origem do frontend em sua configuração CORS. Consulte
-o README de `digimongo-backend` para migrations, importação dos dados e
-configuração da API.
+O backend deve permitir a origem do frontend em sua configuração CORS. Consulte o README de digimongo-backend para migrations, importação dos dados e configuração da API.
 
 ## O que existe nesta primeira versão
 

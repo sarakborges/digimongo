@@ -10,7 +10,6 @@ import type {
 } from '../../../Types'
 import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
 
-import { ACCESS_POINTS_API_BASE_URL } from '../../../Constants/AccessPoints.constants'
 import {
   GAME_ZOOM,
   MAP_MAX_PITCH,
@@ -145,11 +144,6 @@ export function useGameMap({
     const mapBearingRotation = attachMapBearingRotation(map)
 
     let mapDisposed = false
-    let pointsOfInterestSourceListener:
-      | ((event: { sourceId?: string }) => void)
-      | null = null
-    let pointsOfInterestLoadStarted = false
-    let dungeonMapLoadStarted = false
     let dungeonMapReady = false
     let rangeAnimationStarted = false
     let stopPlayerRangeAnimation: () => void = () => undefined
@@ -201,81 +195,26 @@ export function useGameMap({
       addPlayerRangeLayer(map, initialPosition, resolveColorToken)
       addGameMapSources(map, initialPosition)
 
-      if (ACCESS_POINTS_API_BASE_URL) {
-        worldSnapshotHandlerRef.current = async (snapshot) => {
-          await Promise.all([
-            poiMap.load(snapshot.accessPoints),
-            dungeonMap.load(snapshot.dungeons)
-          ])
+      worldSnapshotHandlerRef.current = async (snapshot) => {
+        await Promise.all([
+          poiMap.load(snapshot.accessPoints),
+          dungeonMap.load(snapshot.dungeons)
+        ])
 
-          if (mapDisposed) {
-            return
-          }
-
-          dungeonMapReady = true
-          startRangeAnimation()
-          setPointsOfInterestReady(true)
+        if (mapDisposed) {
+          return
         }
 
-        const pendingSnapshot = pendingWorldSnapshotRef.current
+        dungeonMapReady = true
+        startRangeAnimation()
+        setPointsOfInterestReady(true)
+      }
 
-        if (pendingSnapshot) {
-          pendingWorldSnapshotRef.current = null
-          void worldSnapshotHandlerRef.current(pendingSnapshot)
-        }
-      } else {
-        pointsOfInterestSourceListener = (event) => {
-          if (mapDisposed) {
-            return
-          }
+      const pendingSnapshot = pendingWorldSnapshotRef.current
 
-          if (
-            event.sourceId === 'pois' &&
-            !pointsOfInterestLoadStarted &&
-            map.isSourceLoaded('pois')
-          ) {
-            pointsOfInterestLoadStarted = true
-            void poiMap
-              .load()
-              .then(() => {
-                if (mapDisposed) {
-                  return
-                }
-
-                startRangeAnimation()
-                setPointsOfInterestReady(true)
-              })
-              .catch((error: unknown) => {
-                console.error('Could not load nearby Access Points.', error)
-
-                if (!mapDisposed) {
-                  startRangeAnimation()
-                  setPointsOfInterestReady(true)
-                }
-              })
-          }
-
-          if (
-            event.sourceId === 'dungeons' &&
-            !dungeonMapLoadStarted &&
-            map.isSourceLoaded('dungeons')
-          ) {
-            dungeonMapLoadStarted = true
-            void dungeonMap
-              .load()
-              .then(() => {
-                if (!mapDisposed) {
-                  dungeonMapReady = true
-                }
-              })
-              .catch((error: unknown) => {
-                console.error('Could not load nearby dungeons.', error)
-              })
-          }
-        }
-        map.on('sourcedata', pointsOfInterestSourceListener)
-        pointsOfInterestSourceListener({ sourceId: 'pois' })
-        pointsOfInterestSourceListener({ sourceId: 'dungeons' })
+      if (pendingSnapshot) {
+        pendingWorldSnapshotRef.current = null
+        void worldSnapshotHandlerRef.current(pendingSnapshot)
       }
 
       addPlayerPositionGlowLayer(map, resolveColorToken)
@@ -350,9 +289,6 @@ export function useGameMap({
       stopPlayerRangeAnimation()
       mapBearingRotation.cleanup()
       resizeObserver?.disconnect()
-      if (pointsOfInterestSourceListener) {
-        map.off('sourcedata', pointsOfInterestSourceListener)
-      }
       map.remove()
       mapRef.current = null
       setMapReady(false)
