@@ -2,10 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react'
 
 import './GameScreenLayout.style.css'
 
-type GameScreenLayoutProps = Omit<
-  HTMLAttributes<HTMLElement>,
-  'children'
-> & {
+type GameScreenLayoutProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
   children: ReactNode
   closeButton?: ReactNode
   tabs?: ReactNode
@@ -26,9 +23,7 @@ export function GameScreenLayout({
       className={['game-screen-layout', className].filter(Boolean).join(' ')}
     >
       {closeButton}
-      {tabs != null && (
-        <div className="game-screen-layout-tabs">{tabs}</div>
-      )}
+      {tabs != null && <div className="game-screen-layout-tabs">{tabs}</div>}
       <div className="game-screen-layout-content">{children}</div>
       {controls != null && (
         <div className="game-screen-layout-controls">{controls}</div>
