@@ -2,6 +2,10 @@
   padding-inline: var(--space-4);
 }
 
+.game-screen-scroll-area.digimon-details-screen-scroll {
+  padding-inline: var(--space-8);
+}
+
 .digimon-details-screen-card-title {
   margin: 0;
   color: color-mix(in srgb, var(--palette-white) 94%, transparent);
