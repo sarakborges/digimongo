@@ -6,6 +6,7 @@ import type {
   PlayerFriend,
   PlayerProfileStatistics
 } from '../../../../Types'
+import { GameScreenLayout } from '../GameScreenLayout'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileFriends } from '../PlayerProfileFriends'
@@ -60,20 +61,23 @@ export function PlayerProfileScreenTabs({
   })
 
   return (
-    <div
+    <GameScreenLayout
+      mode="embedded"
       className="player-profile-screen-tabs"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
       onPointerMove={swipe.handlePointerMove}
       onPointerUp={swipe.handlePointerUp}
       onPointerCancel={swipe.handlePointerCancel}
+      tabs={
+        <GameTabs
+          activeTab={activeTab}
+          tabs={tabs}
+          ariaLabel={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+          onChange={setActiveTab}
+        />
+      }
     >
-      <GameTabs
-        activeTab={activeTab}
-        tabs={tabs}
-        ariaLabel={getTexts('GAME_PLAYER_PROFILE_LABEL')}
-        onChange={setActiveTab}
-      />
       <GameTabsSwipePages
         activeTab={activeTab}
         tabValues={tabValues}
@@ -102,6 +106,6 @@ export function PlayerProfileScreenTabs({
           )
         }
       />
-    </div>
+    </GameScreenLayout>
   )
 }
