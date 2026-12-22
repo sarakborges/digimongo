@@ -1,9 +1,5 @@
 .button.digimon-details-screen-decompose,
 .button.digimon-details-screen-decompose:hover {
-  position: absolute;
-  z-index: 5;
-  right: var(--screen-gutter);
-  bottom: var(--screen-gutter);
   color: var(--palette-white);
   background: var(--palette-red);
   box-shadow: 0 5px 14px color-mix(in srgb, var(--palette-red) 30%, transparent);
