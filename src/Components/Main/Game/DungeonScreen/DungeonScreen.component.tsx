@@ -28,11 +28,13 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({
     categoryLabel={getTexts('GAME_DUNGEON_CATEGORY_LABEL')}
     name={point.name}
     imageUrl={point.imageUrl}
+    closeButton={
+      <GameScreenBackButton
+        ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
+        onClick={onClose}
+      />
+    }
   >
-    <GameScreenBackButton
-      ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
-      onClick={onClose}
-    />
     {showIntroduction && (
       <FirstVisitIntroductionModal
         title={getTexts('GAME_DUNGEON_INTRODUCTION_TITLE')}
