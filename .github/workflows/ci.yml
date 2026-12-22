@@ -28,11 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Print canonical formatting 1
-        run: npx prettier src/Helpers/Map/loadDigimonTokenImages.helper.ts
-      - name: Print canonical formatting 2
-        run: npx prettier src/Helpers/Map/registerMapHoverInteractions.helper.ts
-
       - name: Check formatting
         run: npm run format:check
 
