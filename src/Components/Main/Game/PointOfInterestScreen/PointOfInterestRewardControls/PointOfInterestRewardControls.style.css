@@ -1,9 +1,11 @@
 .point-of-interest-screen-reward {
+  position: absolute;
+  right: var(--screen-gutter);
+  bottom: var(--screen-gutter);
+  left: var(--screen-gutter);
   display: grid;
   justify-items: center;
   gap: var(--space-3);
-  width: 100%;
-  margin-top: auto;
 }
 
 .point-of-interest-screen-collect-button {
