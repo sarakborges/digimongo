@@ -7,7 +7,6 @@ import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileSt
 import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 import { isPlayerProfile } from './isPlayerProfile.helper'
 
-import { DIGIMON_FIELD_BY_NAME } from '../../../GameData/Fields'
 
 export function readPlayerProfile(
   cloudState = getPlayerCloudState()
@@ -61,12 +60,7 @@ export function readPlayerProfile(
       digitalEnergy: parsedProfile.digitalEnergy ?? 0,
       availableGifts: parsedProfile.availableGifts ?? 0,
       speciesCodes: parsedProfile.speciesCodes ?? {},
-      fieldCodes: Object.fromEntries(
-        Object.entries(parsedProfile.fieldCodes ?? {}).filter(
-          ([field, quantity]) =>
-            DIGIMON_FIELD_BY_NAME[field] && quantity > 0
-        )
-      ),
+      fieldCodes: parsedProfile.fieldCodes ?? {},
       attributeCodes: parsedProfile.attributeCodes ?? {},
       codeFragments: parsedProfile.codeFragments ?? 0,
       discoveredPatterns: parsedProfile.discoveredPatterns ?? [],

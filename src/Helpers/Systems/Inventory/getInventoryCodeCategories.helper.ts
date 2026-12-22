@@ -10,8 +10,6 @@ import { getDigimonAttributePresentation } from '../../Digimon'
 import { getTexts } from '../../Language'
 import { FaMicrochip } from 'react-icons/fa6'
 
-import { DIGIMON_FIELD_BY_NAME } from '../../../GameData/Fields'
-
 type InventoryCodeItem = CatalogItem & {
   quantity: number
   icon?: ReactNode
@@ -27,15 +25,12 @@ export function getInventoryCodeCategories(
   attributeCodes: Record<string, number>
 ): InventoryCodeCategory[] {
   const fieldItems = Object.entries(fieldCodes)
-    .filter(
-      ([field, quantity]) =>
-        DIGIMON_FIELD_BY_NAME[field] && quantity > 0
-    )
+    .filter(([field, quantity]) => field.trim() && quantity > 0)
     .sort(([first], [second]) => first.localeCompare(second))
     .map(([field, quantity]) => ({
-      id: 'field-code-' + DIGIMON_FIELD_BY_NAME[field].id,
+      id: 'field-code-' + field,
       categoryId: 'field-code',
-      name: DIGIMON_FIELD_BY_NAME[field].name,
+      name: field,
       description: '',
       quantity,
       icon: createElement(FaMicrochip, { 'aria-hidden': true })
