@@ -2,9 +2,9 @@ import type { FC } from 'react'
 
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameScreenLayout } from '../GameScreenLayout'
 import { GameWorkInProgress } from '../GameWorkInProgress'
 
-import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './QuestsScreen.style.css'
