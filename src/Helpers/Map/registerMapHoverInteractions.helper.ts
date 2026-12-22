@@ -54,8 +54,6 @@ export function registerMapHoverInteractions({
         layers: ['dungeon-marker']
       }).length > 0
     map.getCanvas().style.cursor =
-      markerHit === 'token' || pointOfInterestHit || dungeonHit
-        ? 'pointer'
-        : ''
+      markerHit === 'token' || pointOfInterestHit || dungeonHit ? 'pointer' : ''
   })
 }
