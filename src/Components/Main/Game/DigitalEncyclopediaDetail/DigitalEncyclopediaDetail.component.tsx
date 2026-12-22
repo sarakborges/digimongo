@@ -1,8 +1,8 @@
 import type { DigimonSpecies } from '../../../../Types'
 import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
+import { DigimonDetailsScrollArea } from '../DigimonDetailsScrollArea'
 import { DigitalEncyclopediaDetailFacts } from '../DigitalEncyclopediaDetailFacts'
 import { DigitalEncyclopediaDetailHeader } from '../DigitalEncyclopediaDetailHeader'
-import { DigimonDetailsScrollArea } from '../DigimonDetailsScrollArea'
 
 import { getDigimonAttacks } from '../../../../Helpers/Digimon'
 

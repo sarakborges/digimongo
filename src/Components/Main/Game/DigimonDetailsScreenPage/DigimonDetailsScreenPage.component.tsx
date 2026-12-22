@@ -3,8 +3,8 @@ import type { FC } from 'react'
 import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
 import { DigimonDetailsEvaluation } from '../DigimonDetailsEvaluation'
 import { DigimonDetailsHero } from '../DigimonDetailsHero'
-import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
 import { DigimonDetailsScrollArea } from '../DigimonDetailsScrollArea'
+import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
 import type { DigimonDetailsScreenPageProps } from './DigimonDetailsScreenPage.type'
 
 import {
