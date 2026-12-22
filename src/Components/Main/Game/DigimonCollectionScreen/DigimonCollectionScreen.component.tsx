@@ -5,7 +5,9 @@ import { useDigimonCollectionScreen } from '../../../../Helpers/Systems/Collecti
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 import { DigimonCollectionScreenControls } from '../DigimonCollectionScreenControls'
 import { DigimonCollectionScreenContent } from '../DigimonCollectionScreenContent'
+import { DigimonCollectionTabs } from '../DigimonCollectionTabs'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameScreenLayout } from '../GameScreenLayout'
 import type { DigimonCollectionScreenProps } from './DigimonCollectionScreen.type'
 
 import './DigimonCollectionScreen.style.css'
@@ -35,7 +37,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   })
 
   return (
-    <section
+    <GameScreenLayout
       className={[
         'digimon-collection-screen',
         'game-screen-surface',
@@ -50,17 +52,36 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
       aria-hidden={hidden}
+      tabs={
+        <DigimonCollectionTabs
+          activeTab={screen.activeTab}
+          collectionCount={collection.length}
+          digitamaCount={digitamas.length}
+          onChange={screen.setActiveTab}
+        />
+      }
+      closeButton={
+        <GameScreenBackButton
+          ariaLabel={getTexts('UI_BACK_TO_MENU')}
+          onClick={onBack}
+        />
+      }
+      controlButtons={
+        screen.activeTab === 'digimons' ? (
+          <DigimonCollectionScreenControls
+            format={screen.displayFormat}
+            sortMethod={screen.sortMethod}
+            sortDirection={screen.sortDirection}
+            onFormatChange={screen.setDisplayFormat}
+            onSortChange={screen.handleSortMethodChange}
+          />
+        ) : null
+      }
     >
-      <GameScreenBackButton
-        ariaLabel={getTexts('UI_BACK_TO_MENU')}
-        onClick={onBack}
-      />
-
       <DigimonCollectionScreenContent
         activeTab={screen.activeTab}
         displayFormat={screen.displayFormat}
         collectionCount={collection.length}
-        digitamaCount={digitamas.length}
         searchTerm={screen.searchTerm}
         visibleDigimons={screen.visibleDigimons}
         digitamas={digitamas}
@@ -68,20 +89,9 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         pageStyle={swipe.pageStyle}
         interactionClass={swipe.interactionClass}
         onTransitionEnd={swipe.handleTransitionEnd}
-        onTabChange={screen.setActiveTab}
         onSearchChange={screen.setSearchTerm}
         onSelect={onSelect}
       />
-
-      {screen.activeTab === 'digimons' && (
-        <DigimonCollectionScreenControls
-          format={screen.displayFormat}
-          sortMethod={screen.sortMethod}
-          sortDirection={screen.sortDirection}
-          onFormatChange={screen.setDisplayFormat}
-          onSortChange={screen.handleSortMethodChange}
-        />
-      )}
-    </section>
+    </GameScreenLayout>
   )
 }
