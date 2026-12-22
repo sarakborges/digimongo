@@ -439,9 +439,7 @@ export async function performPlayerFriendGiftAction(
             availableGifts: result.availableGifts
           }
         : currentState.profile,
-      inventory: currentState.inventory.filter(
-        (item) => item.itemId !== 'gift'
-      )
+      inventory: currentState.inventory.filter((item) => item.itemId !== 'gift')
     }
   }
 

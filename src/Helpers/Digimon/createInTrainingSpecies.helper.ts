@@ -35,9 +35,7 @@ export function createInTrainingSpecies(
   definition: InTrainingSpeciesDefinition,
   movement: InTrainingMovementSettings = {}
 ): DigimonSpecies {
-  if (
-    definition.fields.some((field) => !DIGIMON_FIELD_BY_NAME[field])
-  ) {
+  if (definition.fields.some((field) => !DIGIMON_FIELD_BY_NAME[field])) {
     throw new TypeError(
       'In-Training species Fields must match the Field catalog.'
     )

@@ -61,7 +61,8 @@ export function readPlayerProfile(
       speciesCodes: parsedProfile.speciesCodes ?? {},
       fieldCodes: Object.fromEntries(
         Object.entries(parsedProfile.fieldCodes ?? {}).filter(
-          ([field, quantity]) => DIGIMON_FIELD_BY_NAME[field] && quantity > 0
+          ([field, quantity]) =>
+            DIGIMON_FIELD_BY_NAME[field] && quantity > 0
         )
       ),
       attributeCodes: parsedProfile.attributeCodes ?? {},
