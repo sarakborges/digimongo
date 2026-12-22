@@ -1,5 +1,4 @@
-.digimon-details-screen-ivs,
-.digimon-details-screen-attacks {
+.digimon-details-screen-ivs {
   display: grid;
   gap: var(--space-3);
   margin-bottom: var(--space-10);
@@ -9,23 +8,11 @@
   box-shadow: none;
 }
 
-.digimon-details-screen-ivs {
-  padding-inline: var(--space-4);
-}
-
 .digimon-details-screen-ivs > header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-}
-
-.digimon-details-screen-card-title {
-  margin: 0;
-  color: color-mix(in srgb, var(--palette-white) 94%, transparent);
-  font-size: var(--font-size-xs);
-  font-weight: 850;
-  letter-spacing: var(--letter-spacing-wider);
 }
 
 .digimon-details-screen-appraisal {

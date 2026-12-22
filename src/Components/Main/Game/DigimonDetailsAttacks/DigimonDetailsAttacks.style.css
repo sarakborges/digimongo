@@ -1,5 +1,11 @@
 .digimon-details-screen-attacks {
-  padding-inline: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-10);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .digimon-details-screen-attack-list {

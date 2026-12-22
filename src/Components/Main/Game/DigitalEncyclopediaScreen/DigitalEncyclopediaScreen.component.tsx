@@ -30,7 +30,7 @@ export function DigitalEncyclopediaScreen({
       className={[
         'digital-encyclopedia-screen',
         'game-screen-surface',
-        screen.selectedSpecies ? 'digital-encyclopedia-screen-detail-open' : ''
+        screen.selectedSpecies ? 'digimon-details-screen-open' : ''
       ]
         .filter(Boolean)
         .join(' ')}
