@@ -1,8 +1,20 @@
 import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import type { PlayerProfileFriendsTabsProps } from './PlayerProfileFriendsTabs.type'
+import { GameScreenLayout } from '../GameScreenLayout'
+import { GameTabs } from '../GameTabs'
+import type { GameTabOption } from '../GameTabs'
+import { PlayerProfileFriendsTabsContent } from '../PlayerProfileFriendsTabsContent'
+import { FaArrowDownAZ } from 'react-icons/fa6'
 
+import { getTexts } from '../../../../Helpers/Language'
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
+import type {
+  PlayerFriendsTab,
+  PlayerProfileFriendsTabsProps
+} from './PlayerProfileFriendsTabs.type'
+
+import './PlayerProfileFriendsTabs.style.css'
 
 export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
@@ -28,6 +40,7 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const sortLabel = getTexts('GAME_FRIENDS_SORT_BUTTON_LABEL', {
     '{{DIRECTION}}': getTexts(directionKey)
   })
+  const { onBoundarySwipe, ...contentProps } = props
 
   return (
     <GameScreenLayout
@@ -69,37 +82,13 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
         ) : null
       }
     >
-      <GameTabsSwipePages
+      <PlayerProfileFriendsTabsContent
+        {...contentProps}
         activeTab={activeTab}
-        tabValues={tabValues}
+        sortDirection={sortDirection}
         pageStyle={swipe.pageStyle}
         interactionClass={swipe.interactionClass}
         onTransitionEnd={swipe.handleTransitionEnd}
-        renderTab={(tab) =>
-          tab === 'list' ? (
-            <PlayerFriendsList
-              friends={props.friends}
-              sortDirection={sortDirection}
-              onSelect={props.onSelectFriend}
-            />
-          ) : tab === 'requests' ? (
-            <PlayerFriendRequests
-              sent={props.sentRequests}
-              received={props.receivedRequests}
-              disabled={props.disabled}
-              onAccept={props.onAcceptRequest}
-              onReject={props.onRejectRequest}
-              onCancel={props.onCancelRequest}
-            />
-          ) : (
-            <PlayerFriendAdd
-              friendCode={props.friendCode}
-              disabled={props.disabled}
-              onAdd={props.onAddFriend}
-              notifyGameEvent={props.notifyGameEvent}
-            />
-          )
-        }
       />
     </GameScreenLayout>
   )
