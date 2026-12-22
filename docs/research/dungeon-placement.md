@@ -110,7 +110,7 @@ Essa decisão adota a estrutura espacial S2 com cobertura mínima por célula L1
 O gerador usa um hash FNV-1a de 32 bits para ordenar candidatos dentro de cada célula:
 
 - Para cada L17, o hash é calculado a partir do token da célula e do ID estável do Access Point. O menor resultado escolhe o representante daquela célula.
-- Para cada L14, os representantes elegíveis são ordenados por outro hash com a identidade da célula L14 como seed. O número de Access Points selecionados segue os limites 2/6/20.
+- Para cada L14, o gerador preserva os Access Points que já eram âncoras e continuam válidos no dataset atual. Se a célula ainda não atingir a cota, preenche as vagas com representantes L17 restantes, ordenados por hash estável. A cota é 1 dungeon por célula ocupada, 2 a partir de 6 Access Points elegíveis e 3 a partir de 20.
 - Colisões de hash são resolvidas pelo ID do Access Point em ordem lexical.
 
 A seleção não favorece categorias, imagens ou nomes. O dataset atual não oferece um indicador confiável de relevância do lugar; um hash estável evita privilegiar IDs OSM, categorias específicas ou a ordem dos registros. Alterar a estratégia exige incrementar a versão da distribuição.
@@ -138,13 +138,10 @@ Faixas das células L14:
 
 **Limitação da origem:** os metadados do arquivo `pois.geojson` registram que a
 consulta da categoria `amenity` atingiu o limite de 2.000 resultados do provedor
-e ficou incompleta. Os 753 dungeons são, portanto, um resultado provisório do
+e ficou incompleta. As 1.012 dungeons são, portanto, um resultado provisório do
 snapshot atual, não a quantidade final de Porto Alegre.
 
-Esses números descrevem somente o dataset atualmente versionado para Porto
-Alegre. A quantidade de dungeons pode mudar quando novos Access Points forem importados
-ou quando a cobertura do catálogo for corrigida. Após completar/atualizar a
-importação, execute `npm run generate:dungeons` novamente.
+Esses números descrevem somente o dataset atualmente versionado para Porto Alegre. As 770 células L14 com Access Points elegíveis agora possuem pelo menos uma dungeon. Foram preservadas 753 âncoras anteriores que continuam válidas e adicionadas 259 dungeons às células que estavam sem nenhuma. A quantidade pode mudar quando novos Access Points forem importados ou quando a cobertura do catálogo for corrigida. Após completar ou atualizar a importação, execute `npm run generate:dungeons` novamente.
 
 ### Biblioteca S2
 
