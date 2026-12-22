@@ -14,6 +14,8 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    digitamas: [{ id: 'sample-id', foundAt: 1 }]
+    digitamas: [
+      { id: 'sample-id', digitamaId: 'digitama-da', foundAt: 1 }
+    ]
   } as unknown as ComponentProps<typeof DigitamaCollectionList>
 }

@@ -28,6 +28,7 @@ const inventoryCategoryTextKeys: Partial<
 
 export function useInventoryScreen(
   inventory: { itemId: string; quantity: number }[],
+  availableGifts: number,
   digitalEnergy: number,
   codeFragments: number,
   speciesCodes: Record<string, number>,
@@ -42,9 +43,14 @@ export function useInventoryScreen(
   const [sortDirection, setSortDirection] = useState<SortDirection>('ascending')
 
   const { itemCategories, resourceCategories } = useMemo(() => {
-    const quantities = new Map(
-      inventory.map((item) => [item.itemId, item.quantity])
+    const quantities = new Map<string, number>(
+      inventory
+        .filter((item) => item.itemId !== 'gift')
+        .map((item) => [item.itemId, item.quantity] as const)
     )
+    if (availableGifts > 0) {
+      quantities.set('gift', availableGifts)
+    }
     const sortItems = (first: OwnedItem, second: OwnedItem) => {
       const comparison =
         sortMethod === 'quantity'
@@ -157,6 +163,7 @@ export function useInventoryScreen(
       ]
     }
   }, [
+    availableGifts,
     codeFragments,
     digitalEnergy,
     inventory,

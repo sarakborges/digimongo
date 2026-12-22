@@ -24,7 +24,7 @@ export const Default: Story = {
         captures: { lastDate: 'Sample value', days: 1 },
         accessPoints: { lastDate: 'Sample value', days: 1 }
       },
-      giftCount: 1,
+      availableGifts: 1,
       giftStatus: 'none'
     },
     isLoading: false,

@@ -30,7 +30,7 @@ function isFriendProfile(value: unknown): value is PlayerFriendProfile {
     typeof value.id === 'string' &&
     typeof value.name === 'string' &&
     typeof value.experience === 'number' &&
-    typeof value.giftCount === 'number' &&
+    typeof value.availableGifts === 'number' &&
     isDailyStreak(value.dailyStreaks.captures) &&
     isDailyStreak(value.dailyStreaks.accessPoints) &&
     (value.giftStatus === 'none' ||
@@ -106,10 +106,10 @@ export function usePlayerFriendProfile(friendId: string) {
           current
             ? {
                 ...current,
-                giftCount:
-                  action === 'send' && typeof result.giftCount === 'number'
-                    ? result.giftCount
-                    : current.giftCount,
+                availableGifts:
+                  action === 'send' && typeof result.availableGifts === 'number'
+                    ? result.availableGifts
+                    : current.availableGifts,
                 giftStatus: action === 'send' ? 'sent' : 'sent-today'
               }
             : current

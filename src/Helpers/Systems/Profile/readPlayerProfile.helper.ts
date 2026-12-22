@@ -5,6 +5,7 @@ import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 import { isPlayerProfile } from './isPlayerProfile.helper'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+import { DIGIMON_FIELD_BY_NAME } from '../../../GameData/Fields'
 
 export function readPlayerProfile(
   cloudState = getPlayerCloudState()
@@ -56,7 +57,14 @@ export function readPlayerProfile(
       name: parsedProfile.name.trim(),
       experience: parsedProfile.experience ?? 0,
       digitalEnergy: parsedProfile.digitalEnergy ?? 0,
+      availableGifts: parsedProfile.availableGifts ?? 0,
       speciesCodes: parsedProfile.speciesCodes ?? {},
+      fieldCodes: Object.fromEntries(
+        Object.entries(parsedProfile.fieldCodes ?? {}).filter(
+          ([field, quantity]) => DIGIMON_FIELD_BY_NAME[field] && quantity > 0
+        )
+      ),
+      attributeCodes: parsedProfile.attributeCodes ?? {},
       codeFragments: parsedProfile.codeFragments ?? 0,
       discoveredPatterns: parsedProfile.discoveredPatterns ?? [],
       statistics: {

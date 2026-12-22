@@ -23,6 +23,7 @@ export function usePlayerProfile() {
       name,
       experience: 0,
       digitalEnergy: 0,
+      availableGifts: 0,
       speciesCodes: {},
       codeFragments: 0,
       discoveredPatterns: [],

@@ -45,7 +45,7 @@ Depois da autenticação, o frontend carrega `GET /api/players/state`.
 - O modal só fecha e o fluxo só avança depois que a API confirmar o salvamento.
 - Em caso de falha, o jogador permanece no modal e recebe uma mensagem de erro.
 
-O perfil inicial é criado com o nome e os valores padrão de progressão. O cliente não define saldos, XP, códigos, estatísticas ou inventário.
+O perfil inicial é criado com o nome e os valores padrão de progressão, incluindo `availableGifts: 0`. O cliente não define saldos, XP, códigos, estatísticas ou inventário.
 
 ## 4. Persistência e autoridade do backend
 

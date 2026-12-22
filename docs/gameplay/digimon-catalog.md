@@ -88,6 +88,10 @@ Canonical Japanese romanization takes precedence over localized dub spellings:
 
 ## Fields
 
+The shared Field catalog is defined in `src/GameData/Catalogs/fields.json`. It contains exactly these nine supported Fields: Dark Area (DA), Dragon's Roar (DR), Deep Savers (DS), Jungle Troopers (JT), Metal Empire (ME), Nightmare Soldiers (NSO), Nature Spirits (NSP), Virus Busters (VB) and Wind Guardians (WG). Species records and Field Codes must use only these canonical names. Field images remain in `public/fields` and use the matching lowercase Field ID as their filename.
+
+Each supported Field has one corresponding Digitama definition in `src/GameData/Catalogs/digitamas.json`. New Digitamas store that definition's ID in `digitamaId`; older Digitamas without a Field-specific ID remain readable.
+
 Use the Field listed by the species reference profile whenever one is available. When a profile does not list a Field, the game catalogue assigns an internal gameplay classification based on the species description and the established Field themes (habitat, ecology, and creature type). These assigned values are not official franchise listings. Every playable species must have at least one Field; the table at the end marks gameplay classifications explicitly.
 
 ## Base-stat balance

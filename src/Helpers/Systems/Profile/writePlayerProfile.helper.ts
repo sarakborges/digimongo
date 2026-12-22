@@ -21,6 +21,14 @@ export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
   }
 
   if (
+    !Number.isSafeInteger(profile.availableGifts) ||
+    profile.availableGifts < 0 ||
+    profile.availableGifts > 20
+  ) {
+    throw new Error('Available gifts must be an integer between 0 and 20.')
+  }
+
+  if (
     !Number.isSafeInteger(profile.codeFragments) ||
     profile.codeFragments < 0
   ) {

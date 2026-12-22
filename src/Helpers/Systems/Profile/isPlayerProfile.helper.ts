@@ -7,6 +7,7 @@ export type StoredPlayerProfile = Omit<
   PlayerProfile,
   | 'experience'
   | 'digitalEnergy'
+  | 'availableGifts'
   | 'speciesCodes'
   | 'codeFragments'
   | 'discoveredPatterns'
@@ -20,6 +21,7 @@ export type StoredPlayerProfile = Omit<
       PlayerProfile,
       | 'experience'
       | 'digitalEnergy'
+      | 'availableGifts'
       | 'speciesCodes'
       | 'codeFragments'
       | 'discoveredPatterns'
@@ -41,7 +43,12 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   }
 
   const profile = value as Record<string, unknown>
-  const counters = ['experience', 'digitalEnergy', 'codeFragments'] as const
+  const counters = [
+    'experience',
+    'digitalEnergy',
+    'availableGifts',
+    'codeFragments'
+  ] as const
   const validCounters = counters.every(
     (key) =>
       profile[key] === undefined ||

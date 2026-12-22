@@ -42,7 +42,7 @@ export function PlayerFriendProfileActions({
     isBusy ||
     giftSent ||
     giftSentToday ||
-    (!giftReceived && (profile?.giftCount ?? 0) <= 0)
+    (!giftReceived && (profile?.availableGifts ?? 0) <= 0)
   const giftLabel = giftReceived
     ? 'GAME_FRIENDS_GIFT_OPEN_LABEL'
     : giftSent

@@ -430,14 +430,19 @@ export async function performPlayerFriendGiftAction(
   const currentState = requirePlayerCloudState()
   let nextState = currentState
 
-  if (action === 'send' && typeof result.giftCount === 'number') {
-    const inventory = currentState.inventory.filter(
-      (item) => item.itemId !== 'gift'
-    )
-    if (result.giftCount > 0) {
-      inventory.push({ itemId: 'gift', quantity: result.giftCount })
+  if (action === 'send' && typeof result.availableGifts === 'number') {
+    nextState = {
+      ...currentState,
+      profile: currentState.profile
+        ? {
+            ...currentState.profile,
+            availableGifts: result.availableGifts
+          }
+        : currentState.profile,
+      inventory: currentState.inventory.filter(
+        (item) => item.itemId !== 'gift'
+      )
     }
-    nextState = { ...currentState, inventory }
   }
 
   if (action === 'open' && isRecord(result.state)) {
@@ -478,8 +483,8 @@ export async function performPlayerFriendGiftAction(
 
   const rewards = isRecord(result.rewards) ? result.rewards : null
   return {
-    ...(typeof result.giftCount === 'number'
-      ? { giftCount: result.giftCount }
+    ...(typeof result.availableGifts === 'number'
+      ? { availableGifts: result.availableGifts }
       : {}),
     ...(typeof result.sentAt === 'string' ? { sentAt: result.sentAt } : {}),
     ...(rewards

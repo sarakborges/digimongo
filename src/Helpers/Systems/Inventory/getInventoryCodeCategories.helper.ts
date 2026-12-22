@@ -1,3 +1,4 @@
+import { DIGIMON_FIELD_BY_NAME } from '../../../GameData/Fields'
 import { createElement } from 'react'
 import type { ReactNode } from 'react'
 
@@ -25,12 +26,12 @@ export function getInventoryCodeCategories(
   attributeCodes: Record<string, number>
 ): InventoryCodeCategory[] {
   const fieldItems = Object.entries(fieldCodes)
-    .filter(([field, quantity]) => field.trim() && quantity > 0)
+    .filter(([field, quantity]) => DIGIMON_FIELD_BY_NAME[field] && quantity > 0)
     .sort(([first], [second]) => first.localeCompare(second))
     .map(([field, quantity]) => ({
-      id: 'field-code-' + field,
+      id: 'field-code-' + DIGIMON_FIELD_BY_NAME[field].id,
       categoryId: 'field-code',
-      name: field,
+      name: DIGIMON_FIELD_BY_NAME[field].name,
       description: '',
       quantity,
       icon: createElement(FaMicrochip, { 'aria-hidden': true })

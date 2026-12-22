@@ -1,0 +1,65 @@
+[
+  {
+    "id": "da",
+    "name": "Dark Area",
+    "code": "DA",
+    "image": "/fields/da.webp",
+    "sortOrder": 1
+  },
+  {
+    "id": "dr",
+    "name": "Dragon's Roar",
+    "code": "DR",
+    "image": "/fields/dr.webp",
+    "sortOrder": 2
+  },
+  {
+    "id": "ds",
+    "name": "Deep Savers",
+    "code": "DS",
+    "image": "/fields/ds.webp",
+    "sortOrder": 3
+  },
+  {
+    "id": "jt",
+    "name": "Jungle Troopers",
+    "code": "JT",
+    "image": "/fields/jt.webp",
+    "sortOrder": 4
+  },
+  {
+    "id": "me",
+    "name": "Metal Empire",
+    "code": "ME",
+    "image": "/fields/me.webp",
+    "sortOrder": 5
+  },
+  {
+    "id": "nso",
+    "name": "Nightmare Soldiers",
+    "code": "NSO",
+    "image": "/fields/nso.webp",
+    "sortOrder": 6
+  },
+  {
+    "id": "nsp",
+    "name": "Nature Spirits",
+    "code": "NSP",
+    "image": "/fields/nsp.webp",
+    "sortOrder": 7
+  },
+  {
+    "id": "vb",
+    "name": "Virus Busters",
+    "code": "VB",
+    "image": "/fields/vb.webp",
+    "sortOrder": 8
+  },
+  {
+    "id": "wg",
+    "name": "Wind Guardians",
+    "code": "WG",
+    "image": "/fields/wg.webp",
+    "sortOrder": 9
+  }
+]

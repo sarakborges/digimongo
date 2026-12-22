@@ -24,6 +24,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
   const { profile } = usePlayerProfile()
   const screen = useInventoryScreen(
     inventory.items,
+    profile?.availableGifts ?? 0,
     profile?.digitalEnergy ?? 0,
     profile?.codeFragments ?? 0,
     profile?.speciesCodes ?? {},
