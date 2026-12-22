@@ -53,17 +53,19 @@ export function PlayerFriendProfileScreen({
           </p>
         )}
       </GameScreenScrollArea>
-      <PlayerFriendProfileActions
-        profile={profile}
-        isLoading={isLoading}
-        isBusy={isBusy}
-        onSendGift={sendGift}
-        onOpenGift={openGift}
-        friendshipId={friend.friendshipId}
-        onRemoveFriend={onRemoveFriend}
-        notifyGameEvent={notifyGameEvent}
-        onBack={onBack}
-      />
+      <div className="player-friend-profile-controls">
+        <PlayerFriendProfileActions
+          profile={profile}
+          isLoading={isLoading}
+          isBusy={isBusy}
+          onSendGift={sendGift}
+          onOpenGift={openGift}
+          friendshipId={friend.friendshipId}
+          onRemoveFriend={onRemoveFriend}
+          notifyGameEvent={notifyGameEvent}
+          onBack={onBack}
+        />
+      </div>
     </section>
   )
 }
