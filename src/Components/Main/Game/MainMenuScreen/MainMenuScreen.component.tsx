@@ -2,10 +2,10 @@ import { useState } from 'react'
 import type { FC } from 'react'
 
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameScreenLayout } from '../GameScreenLayout'
 import { LogoutConfirmationModal } from '../LogoutConfirmationModal'
 import { MainMenuScreenOptions } from '../MainMenuScreenOptions'
 
-import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './MainMenuScreen.style.css'
