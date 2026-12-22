@@ -107,16 +107,6 @@ async function writeJsonAtomically(path, value) {
   }
 }
 
-async function readExistingDungeons(path) {
-  try {
-    const existing = JSON.parse(await readFile(path, 'utf8'))
-    return Array.isArray(existing.features) ? existing.features : []
-  } catch (error) {
-    if (error.code === 'ENOENT') return []
-    throw error
-  }
-}
-
 async function generateDungeons(options) {
   const source = JSON.parse(await readFile(options.input, 'utf8'))
 
@@ -128,8 +118,7 @@ async function generateDungeons(options) {
     const poi = toPoiRecord(feature)
     return poi ? [poi] : []
   })
-  const existing = await readExistingDungeons(options.output)
-  const distribution = selectDungeonPois(pois, existing)
+  const distribution = selectDungeonPois(pois)
   const features = distribution.dungeons.map(createDungeonFeature)
   const collection = {
     type: 'FeatureCollection',
@@ -155,9 +144,6 @@ async function generateDungeons(options) {
       uncoveredPoiCount: distribution.uncoveredPoiCount,
       maxAssignedDistanceMeters:
         Math.round(distribution.maxAssignedDistanceMeters * 100) / 100,
-      previousDungeonCount: existing.length,
-      existingAnchorsRetained: distribution.existingAnchorCount,
-      newlySelectedDungeons: features.length - distribution.existingAnchorCount,
       dungeonCount: features.length
     },
     features

@@ -122,14 +122,13 @@ function getCandidateCoverage(pois) {
   return { coverageByCandidate, candidatesByPoi }
 }
 
-export function selectDungeonPois(pois, existingDungeons = []) {
+export function selectDungeonPois(pois) {
   if (pois.length === 0) {
     return {
       dungeons: [],
       coveredPoiCount: 0,
       uncoveredPoiCount: 0,
-      maxAssignedDistanceMeters: 0,
-      existingAnchorCount: 0
+      maxAssignedDistanceMeters: 0
     }
   }
 
@@ -141,21 +140,14 @@ export function selectDungeonPois(pois, existingDungeons = []) {
   const uncovered = new Uint8Array(pois.length)
   uncovered.fill(1)
   const selected = new Uint8Array(pois.length)
-  const existingIds = new Set(
-    existingDungeons.map((feature) =>
-      String(feature.properties?.poiId ?? '')
-    )
-  )
   const hashes = pois.map((poi) => hash32('dungeon-200m:' + poi.id))
   let uncoveredCount = pois.length
   let maxAssignedDistanceMeters = 0
-  let existingAnchorCount = 0
   const dungeons = []
 
   while (uncoveredCount > 0) {
     let bestIndex = -1
     let bestCount = -1
-    let bestIsExisting = false
     let bestHash = Number.POSITIVE_INFINITY
 
     for (let index = 0; index < pois.length; index += 1) {
@@ -163,21 +155,16 @@ export function selectDungeonPois(pois, existingDungeons = []) {
       const score = remainingCoverageCounts[index]
       if (score === 0) continue
 
-      const isExisting = existingIds.has(pois[index].id)
-      const betterScore = score > bestCount
       const betterTie =
         score === bestCount &&
-        ((isExisting && !bestIsExisting) ||
-          (isExisting === bestIsExisting &&
-            (hashes[index] < bestHash ||
-              (hashes[index] === bestHash &&
-                (bestIndex < 0 ||
-                  comparePoiIds(pois[index].id, pois[bestIndex].id) < 0)))))
+        (hashes[index] < bestHash ||
+          (hashes[index] === bestHash &&
+            (bestIndex < 0 ||
+              comparePoiIds(pois[index].id, pois[bestIndex].id) < 0)))
 
-      if (betterScore || betterTie) {
+      if (score > bestCount || betterTie) {
         bestIndex = index
         bestCount = score
-        bestIsExisting = isExisting
         bestHash = hashes[index]
       }
     }
@@ -189,7 +176,6 @@ export function selectDungeonPois(pois, existingDungeons = []) {
     }
 
     selected[bestIndex] = 1
-    if (bestIsExisting) existingAnchorCount += 1
     dungeons.push(pois[bestIndex])
 
     for (const { poiIndex, distanceMeters } of coverageByCandidate[bestIndex]) {
@@ -213,7 +199,6 @@ export function selectDungeonPois(pois, existingDungeons = []) {
     dungeons,
     coveredPoiCount: pois.length - uncoveredCount,
     uncoveredPoiCount: uncoveredCount,
-    maxAssignedDistanceMeters,
-    existingAnchorCount
+    maxAssignedDistanceMeters
   }
 }
