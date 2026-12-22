@@ -1,35 +1,7 @@
 import { useState } from 'react'
 
-import type {
-  GameNotification,
-  PlayerDailyStreaks,
-  PlayerFriend,
-  PlayerProfileStatistics
-} from '../../../../Types'
-import { GameScreenLayout } from '../GameScreenLayout'
-import { GameTabs, GameTabsSwipePages } from '../GameTabs'
-import type { GameTabOption } from '../GameTabs'
-import { PlayerProfileFriends } from '../PlayerProfileFriends'
-import { PlayerProfileMeTab } from '../PlayerProfileMeTab'
+import type { PlayerProfileScreenTabsProps } from './PlayerProfileScreenTabs.type'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
-
-import './PlayerProfileScreenTabs.style.css'
-
-type PlayerProfileScreenTabsProps = {
-  name: string
-  experience: number
-  digitalEnergy: number
-  codeFragments: number
-  discoveredPatternsCount: number
-  statistics: PlayerProfileStatistics
-  dailyStreaks: PlayerDailyStreaks
-  onRenamePlayerName: (name: string) => boolean | Promise<boolean>
-  notifyGameEvent: (notification: GameNotification) => void
-  selectedFriend: PlayerFriend | null
-  onSelectFriend: (friend: PlayerFriend | null) => void
-}
 
 export function PlayerProfileScreenTabs({
   name,
