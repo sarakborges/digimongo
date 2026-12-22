@@ -278,6 +278,9 @@ export function useGameMap({
         pointsOfInterestSourceListener({ sourceId: 'dungeons' })
       }
 
+      addPlayerPositionGlowLayer(map, resolveColorToken)
+      addPlayerProfileMarker(map, resolveColorToken)
+      addSpawnTokenLayers(map, resolveColorToken)
       addPointOfInterestLayers(map, resolveColorToken)
       addDungeonLayers(map, resolveColorToken)
       for (const layerId of [
@@ -287,9 +290,6 @@ export function useGameMap({
       ]) {
         map.setLayoutProperty(layerId, 'visibility', 'none')
       }
-      addSpawnTokenLayers(map, resolveColorToken)
-      addPlayerPositionGlowLayer(map, resolveColorToken)
-      addPlayerProfileMarker(map, resolveColorToken)
 
       registerMapHoverInteractions({
         map,

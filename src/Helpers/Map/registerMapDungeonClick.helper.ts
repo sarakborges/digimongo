@@ -33,7 +33,7 @@ export function registerMapDungeonClick({
       isClickSuppressed() ||
       !canInteract() ||
       map.queryRenderedFeatures(event.point, {
-        layers: ['player-position-marker']
+        layers: ['spawn-token-art']
       }).length > 0
     ) {
       return

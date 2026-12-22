@@ -59,8 +59,7 @@ function addDigimonTokenArtLayer(map: MapLibreMap) {
           duration: 200
         }
       }
-    },
-    'player-position-marker'
+    }
   )
 }
 
