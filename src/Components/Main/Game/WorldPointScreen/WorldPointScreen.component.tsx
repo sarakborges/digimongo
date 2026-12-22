@@ -1,5 +1,7 @@
 import { type FC, type ReactNode, useState } from 'react'
 
+import { GameScreenLayout } from '../GameScreenLayout'
+
 import './WorldPointScreen.style.css'
 
 type WorldPointScreenVariant = 'access-point' | 'dungeon'
@@ -11,6 +13,8 @@ type WorldPointScreenProps = {
   name: string
   imageUrl?: string
   children?: ReactNode
+  closeButton?: ReactNode
+  controlButtons?: ReactNode
   available?: boolean
 }
 
@@ -21,6 +25,8 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   name,
   imageUrl,
   children,
+  closeButton,
+  controlButtons,
   available = true
 }) => {
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null)
@@ -47,20 +53,27 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   )
 
   return (
-    <section className={className} aria-label={ariaLabel}>
-      {variant === 'access-point' ? (
-        <div className="world-point-screen-hero">
-          {category}
-          {image}
-        </div>
-      ) : (
-        image
-      )}
-      <header className="world-point-screen-header">
-        {variant === 'dungeon' && category}
-        <h1 className="world-point-screen-title">{name}</h1>
-      </header>
+    <GameScreenLayout
+      className={className}
+      aria-label={ariaLabel}
+      closeButton={closeButton}
+      controlButtons={controlButtons}
+    >
+      <div className="world-point-screen-content">
+        {variant === 'access-point' ? (
+          <div className="world-point-screen-hero">
+            {category}
+            {image}
+          </div>
+        ) : (
+          image
+        )}
+        <header className="world-point-screen-header">
+          {variant === 'dungeon' && category}
+          <h1 className="world-point-screen-title">{name}</h1>
+        </header>
+      </div>
       {children}
-    </section>
+    </GameScreenLayout>
   )
 }
