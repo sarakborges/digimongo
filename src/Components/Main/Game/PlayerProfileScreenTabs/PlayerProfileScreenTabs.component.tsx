@@ -28,6 +28,8 @@ type PlayerProfileScreenTabsProps = {
   notifyGameEvent: (notification: GameNotification) => void
   selectedFriend: PlayerFriend | null
   onSelectFriend: (friend: PlayerFriend | null) => void
+  friendSortDirection: 'ascending' | 'descending'
+  onSortControlVisibilityChange: (visible: boolean) => void
 }
 
 export function PlayerProfileScreenTabs({
@@ -41,7 +43,9 @@ export function PlayerProfileScreenTabs({
   onRenamePlayerName,
   notifyGameEvent,
   selectedFriend,
-  onSelectFriend
+  onSelectFriend,
+  friendSortDirection,
+  onSortControlVisibilityChange
 }: PlayerProfileScreenTabsProps) {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
   const tabs: GameTabOption<'me' | 'friends'>[] = [
@@ -98,6 +102,9 @@ export function PlayerProfileScreenTabs({
               onBoundarySwipe={swipe.handleBoundarySwipe}
               selectedFriend={selectedFriend}
               onSelectFriend={handleSelectFriend}
+              friendSortDirection={friendSortDirection}
+              isFriendsTabActive={activeTab === 'friends' && !selectedFriend}
+              onSortControlVisibilityChange={onSortControlVisibilityChange}
             />
           )
         }

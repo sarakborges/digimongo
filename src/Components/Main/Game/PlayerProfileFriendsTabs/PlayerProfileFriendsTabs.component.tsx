@@ -1,6 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
 import type {
   GameNotification,
   PlayerFriend,
@@ -11,7 +10,6 @@ import type { GameTabOption } from '../GameTabs'
 import { PlayerFriendAdd } from '../PlayerFriendAdd'
 import { PlayerFriendRequests } from '../PlayerFriendRequests'
 import { PlayerFriendsList } from '../PlayerFriendsList'
-import { FaArrowDownAZ } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
@@ -31,32 +29,33 @@ type PlayerProfileFriendsTabsProps = {
   onRejectRequest: (requestId: string) => Promise<void>
   onCancelRequest: (requestId: string) => Promise<void>
   onBoundarySwipe: (direction: -1 | 1) => boolean
+  friendSortDirection: 'ascending' | 'descending'
+  isFriendsTabActive: boolean
+  onSortControlVisibilityChange: (visible: boolean) => void
 }
 
 export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
-  const [sortDirection, setSortDirection] = useState<
-    'ascending' | 'descending'
-  >('ascending')
   const tabs: GameTabOption<PlayerFriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
     { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },
     { value: 'add', label: getTexts('GAME_FRIENDS_TAB_ADD') }
   ]
   const tabValues = tabs.map((tab) => tab.value)
+  const shouldShowSortControl =
+    props.isFriendsTabActive &&
+    activeTab === 'list' &&
+    props.friends.length > 0
   const swipe = useGameTabsSwipe({
     activeTab,
     tabValues,
     onNavigate: setActiveTab,
     onBoundarySwipe: props.onBoundarySwipe
   })
-  const directionKey =
-    sortDirection === 'ascending'
-      ? 'GAME_COLLECTION_SORT_ASCENDING'
-      : 'GAME_COLLECTION_SORT_DESCENDING'
-  const sortLabel = getTexts('GAME_FRIENDS_SORT_BUTTON_LABEL', {
-    '{{DIRECTION}}': getTexts(directionKey)
-  })
+
+  useEffect(() => {
+    props.onSortControlVisibilityChange(shouldShowSortControl)
+  }, [props.onSortControlVisibilityChange, shouldShowSortControl])
 
   return (
     <div
@@ -74,25 +73,6 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
         ariaLabel={getTexts('GAME_FRIENDS_TABS_LABEL')}
         onChange={setActiveTab}
       />
-      {activeTab === 'list' && props.friends.length > 0 && (
-        <Button
-          type="button"
-          size="control"
-          className="player-friends-list-sort"
-          aria-label={sortLabel}
-          title={sortLabel}
-          onClick={() =>
-            setSortDirection((direction) =>
-              direction === 'ascending' ? 'descending' : 'ascending'
-            )
-          }
-        >
-          <FaArrowDownAZ aria-hidden="true" />
-          <span aria-hidden="true">
-            {sortDirection === 'ascending' ? '↑' : '↓'}
-          </span>
-        </Button>
-      )}
       <GameTabsSwipePages
         activeTab={activeTab}
         tabValues={tabValues}
@@ -103,7 +83,7 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
           tab === 'list' ? (
             <PlayerFriendsList
               friends={props.friends}
-              sortDirection={sortDirection}
+              sortDirection={props.friendSortDirection}
               onSelect={props.onSelectFriend}
             />
           ) : tab === 'requests' ? (

@@ -8,6 +8,7 @@ import type {
 } from '../../../../Types'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenLayout } from '../GameScreenLayout'
+import { PlayerFriendsSortButton } from '../PlayerFriendsSortButton'
 import { PlayerProfileScreenTabs } from '../PlayerProfileScreenTabs'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -31,6 +32,11 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
   const [selectedFriend, setSelectedFriend] = useState<PlayerFriend | null>(
     null
   )
+  const [friendSortDirection, setFriendSortDirection] = useState<
+    'ascending' | 'descending'
+  >('ascending')
+  const [friendSortControlVisible, setFriendSortControlVisible] =
+    useState(false)
 
   const handleClose = () => {
     if (selectedFriend) {
@@ -39,6 +45,15 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
     }
 
     props.onClose()
+  }
+  const handleSelectFriend = (friend: PlayerFriend | null) => {
+    setSelectedFriend(friend)
+    if (friend) setFriendSortControlVisible(false)
+  }
+  const handleFriendSort = () => {
+    setFriendSortDirection((direction) =>
+      direction === 'ascending' ? 'descending' : 'ascending'
+    )
   }
 
   return (
@@ -61,6 +76,14 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
           onClick={handleClose}
         />
       }
+      controls={
+        friendSortControlVisible && !selectedFriend ? (
+          <PlayerFriendsSortButton
+            sortDirection={friendSortDirection}
+            onToggle={handleFriendSort}
+          />
+        ) : null
+      }
     >
       <PlayerProfileScreenTabs
         name={props.name}
@@ -73,7 +96,9 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
         onRenamePlayerName={props.onRenamePlayerName}
         notifyGameEvent={props.notifyGameEvent}
         selectedFriend={selectedFriend}
-        onSelectFriend={setSelectedFriend}
+        onSelectFriend={handleSelectFriend}
+        friendSortDirection={friendSortDirection}
+        onSortControlVisibilityChange={setFriendSortControlVisible}
       />
     </GameScreenLayout>
   )
