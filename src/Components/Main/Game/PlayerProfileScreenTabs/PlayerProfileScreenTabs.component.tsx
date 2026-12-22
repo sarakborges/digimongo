@@ -8,8 +8,7 @@ import type {
 } from '../../../../Types'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
-import { PlayerProfileFriends } from '../PlayerProfileFriends'
-import { PlayerProfileMeTab } from '../PlayerProfileMeTab'
+import { PlayerProfileScreenTabContent } from '../PlayerProfileScreenTabContent'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
@@ -32,31 +31,13 @@ type PlayerProfileScreenTabsProps = {
   onSortControlVisibilityChange: (visible: boolean) => void
 }
 
-export function PlayerProfileScreenTabs({
-  name,
-  experience,
-  digitalEnergy,
-  codeFragments,
-  discoveredPatternsCount,
-  statistics,
-  dailyStreaks,
-  onRenamePlayerName,
-  notifyGameEvent,
-  selectedFriend,
-  onSelectFriend,
-  friendSortDirection,
-  onSortControlVisibilityChange
-}: PlayerProfileScreenTabsProps) {
+export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
   const tabs: GameTabOption<'me' | 'friends'>[] = [
     { value: 'me', label: getTexts('GAME_PLAYER_PROFILE_TAB_ME') },
     { value: 'friends', label: getTexts('GAME_PLAYER_PROFILE_TAB_FRIENDS') }
   ]
   const tabValues = tabs.map((tab) => tab.value)
-  const handleSelectFriend = (friend: PlayerFriend | null) => {
-    if (friend) setActiveTab('friends')
-    onSelectFriend(friend)
-  }
   const swipe = useGameTabsSwipe({
     activeTab,
     tabValues,
@@ -84,30 +65,14 @@ export function PlayerProfileScreenTabs({
         pageStyle={swipe.pageStyle}
         interactionClass={swipe.interactionClass}
         onTransitionEnd={swipe.handleTransitionEnd}
-        renderTab={(tab) =>
-          tab === 'me' ? (
-            <PlayerProfileMeTab
-              name={name}
-              experience={experience}
-              digitalEnergy={digitalEnergy}
-              codeFragments={codeFragments}
-              discoveredPatternsCount={discoveredPatternsCount}
-              statistics={statistics}
-              dailyStreaks={dailyStreaks}
-              onRenamePlayerName={onRenamePlayerName}
-            />
-          ) : (
-            <PlayerProfileFriends
-              notifyGameEvent={notifyGameEvent}
-              onBoundarySwipe={swipe.handleBoundarySwipe}
-              selectedFriend={selectedFriend}
-              onSelectFriend={handleSelectFriend}
-              friendSortDirection={friendSortDirection}
-              isFriendsTabActive={activeTab === 'friends' && !selectedFriend}
-              onSortControlVisibilityChange={onSortControlVisibilityChange}
-            />
-          )
-        }
+        renderTab={(tab) => (
+          <PlayerProfileScreenTabContent
+            {...props}
+            tab={tab}
+            isFriendsTabActive={activeTab === 'friends' && !props.selectedFriend}
+            onBoundarySwipe={swipe.handleBoundarySwipe}
+          />
+        )}
       />
     </div>
   )
