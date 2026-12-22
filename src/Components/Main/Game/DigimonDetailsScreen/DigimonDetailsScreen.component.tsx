@@ -84,23 +84,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         onRequestRename={dialogs.openNickname}
         onTransitionEnd={carousel.handleTransitionEnd}
       />
-      <DigimonDetailsScreenDialogs
-        displayName={displayName}
-        nicknameOpen={dialogs.nicknameOpen}
-        decomposeOpen={dialogs.decomposeOpen}
-        nickname={dialogs.nickname}
-        onNicknameChange={dialogs.setNickname}
-        onNicknameCancel={dialogs.cancelNickname}
-        onNicknameSave={dialogs.saveNickname}
-        nicknameIsSaving={dialogs.nicknameIsSaving}
-        nicknameHasError={dialogs.nicknameHasError}
-        onRetryNicknameSave={dialogs.retryNicknameSave}
-        onDecomposeCancel={dialogs.cancelDecompose}
-        onDecomposeConfirm={dialogs.confirmDecompose}
-        decomposeIsSaving={dialogs.decomposeIsSaving}
-        decomposeHasError={dialogs.decomposeHasError}
-        onRetryDecompose={dialogs.retryDecompose}
-      />
+      <DigimonDetailsScreenDialogs displayName={displayName} dialogs={dialogs} />
     </GameScreenLayout>
   )
 }

@@ -4,12 +4,3 @@
   padding-top: 44px;
   animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
-
-.main-menu-screen-options {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  width: min(100%, 300px);
-  margin-right: auto;
-}

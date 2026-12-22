@@ -92,3 +92,5 @@ export function useDigimonDetailsScreenDialogs({
     decomposeHasError: decomposeOperation.hasError
   }
 }
+
+export type DigimonDetailsScreenDialogsState = ReturnType<typeof useDigimonDetailsScreenDialogs>
