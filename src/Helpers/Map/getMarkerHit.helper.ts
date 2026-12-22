@@ -12,12 +12,6 @@ export function getMarkerHit(
     return null
   }
 
-  const playerPoint = map.project([position.longitude, position.latitude])
-
-  if (isInsideCircle([playerPoint.x, playerPoint.y], point, 12)) {
-    return 'player'
-  }
-
   for (const encounter of encounters) {
     const encounterPoint = map.project([
       encounter.longitude,
@@ -27,6 +21,12 @@ export function getMarkerHit(
     if (isInsideCircle([encounterPoint.x, encounterPoint.y], point, 26)) {
       return 'token'
     }
+  }
+
+  const playerPoint = map.project([position.longitude, position.latitude])
+
+  if (isInsideCircle([playerPoint.x, playerPoint.y], point, 12)) {
+    return 'player'
   }
 
   return null

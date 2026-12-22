@@ -26,7 +26,13 @@ export function registerMapPointOfInterestClick({
       isClickSuppressed() ||
       !canInteract() ||
       map.queryRenderedFeatures(event.point, {
-        layers: ['player-position-marker', 'dungeon-marker']
+        layers: [
+          'spawn-token-art',
+          'spawn-token-fallback-outline',
+          'spawn-token-fallback-body',
+          'spawn-token-fallback-core',
+          'dungeon-marker'
+        ]
       }).length > 0
     ) {
       return

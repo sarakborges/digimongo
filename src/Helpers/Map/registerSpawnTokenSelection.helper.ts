@@ -29,22 +29,6 @@ export function registerSpawnTokenSelection({
       return
     }
 
-    if (
-      map.queryRenderedFeatures(event.point, {
-        layers: ['player-position-marker']
-      }).length > 0
-    ) {
-      return
-    }
-
-    if (
-      map.queryRenderedFeatures(event.point, {
-        layers: ['poi-marker', 'dungeon-marker']
-      }).length > 0
-    ) {
-      return
-    }
-
     const currentPosition = positionRef.current
     const feature = event.features?.find(
       (item) => item.geometry.type === 'Point'
