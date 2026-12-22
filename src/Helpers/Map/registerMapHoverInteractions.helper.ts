@@ -53,15 +53,7 @@ export function registerMapHoverInteractions({
       map.queryRenderedFeatures(event.point, {
         layers: ['dungeon-marker']
       }).length > 0
-    const playerMarkerHit =
-      map.queryRenderedFeatures(event.point, {
-        layers: ['player-position-marker']
-      }).length > 0
-
     map.getCanvas().style.cursor =
-      !playerMarkerHit &&
-      (markerHit === 'token' || pointOfInterestHit || dungeonHit)
-        ? 'pointer'
-        : ''
+      markerHit === 'token' || pointOfInterestHit || dungeonHit ? 'pointer' : ''
   })
 }

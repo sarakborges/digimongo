@@ -1,7 +1,21 @@
 .player-friend-requests {
-  gap: var(--space-6);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-4);
   padding-top: var(--space-6);
-  padding-bottom: var(--space-4);
+}
+
+.player-friend-requests::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: color-mix(in srgb, var(--palette-cyan) 30%, transparent);
+  content: '';
+  pointer-events: none;
 }
 
 .player-friend-requests-section {

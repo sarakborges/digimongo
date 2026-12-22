@@ -24,16 +24,16 @@ export function PlayerFriendRequests({
   return (
     <GameScreenScrollArea className="player-friend-requests" gutter="compact">
       <PlayerFriendRequestsPage
-        requests={received}
-        mode="received"
+        requests={sent}
+        mode="sent"
         disabled={disabled}
         onAccept={onAccept}
         onReject={onReject}
         onCancel={onCancel}
       />
       <PlayerFriendRequestsPage
-        requests={sent}
-        mode="sent"
+        requests={received}
+        mode="received"
         disabled={disabled}
         onAccept={onAccept}
         onReject={onReject}
