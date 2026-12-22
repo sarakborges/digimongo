@@ -1,11 +1,14 @@
 .loading-screen {
   z-index: 1000;
-  display: grid;
-  place-items: center;
   padding: var(--space-6) 40px var(--space-15);
   opacity: 1;
   transition: opacity var(--game-screen-transition-duration) ease;
   will-change: opacity;
+}
+
+.loading-screen .game-screen-layout-content {
+  display: grid;
+  place-items: center;
 }
 
 .loading-screen-leaving {
