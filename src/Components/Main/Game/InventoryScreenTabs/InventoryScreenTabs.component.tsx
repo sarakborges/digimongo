@@ -31,15 +31,15 @@ export function InventoryScreenTabs({
       onTransitionEnd={onTransitionEnd}
       className="inventory-screen-tabs-pages"
       renderTab={(tab) => (
-          <div className="inventory-screen-tab-page">
-            <InventoryScreenTabPage
-              tab={tab}
-              itemCategories={screen.itemCategories}
-              resourceCategories={screen.resourceCategories}
-              displayFormat={screen.displayFormat}
-            />
-          </div>
-        )}
+        <div className="inventory-screen-tab-page">
+          <InventoryScreenTabPage
+            tab={tab}
+            itemCategories={screen.itemCategories}
+            resourceCategories={screen.resourceCategories}
+            displayFormat={screen.displayFormat}
+          />
+        </div>
+      )}
     />
   )
 }

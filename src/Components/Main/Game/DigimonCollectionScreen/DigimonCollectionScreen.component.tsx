@@ -55,7 +55,8 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         <DigimonCollectionTabs
           activeTab={screen.activeTab}
           collectionCount={collection.length}
-            onChange={screen.setActiveTab}
+          digitamaCount={digitamas.length}
+          onChange={screen.setActiveTab}
         />
       }
       controls={
@@ -81,7 +82,6 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         activeTab={screen.activeTab}
         displayFormat={screen.displayFormat}
         collectionCount={collection.length}
-        digitamaCount={digitamas.length}
         searchTerm={screen.searchTerm}
         visibleDigimons={screen.visibleDigimons}
         digitamas={digitamas}
@@ -89,11 +89,9 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         pageStyle={swipe.pageStyle}
         interactionClass={swipe.interactionClass}
         onTransitionEnd={swipe.handleTransitionEnd}
-        onTabChange={screen.setActiveTab}
         onSearchChange={screen.setSearchTerm}
         onSelect={onSelect}
       />
-
     </GameScreenLayout>
   )
 }
