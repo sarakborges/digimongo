@@ -3,6 +3,7 @@ import type { FC } from 'react'
 
 import { DigimonArtwork } from '../DigimonArtwork'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameScreenLayout } from '../GameScreenLayout'
 import { LogoutConfirmationModal } from '../LogoutConfirmationModal'
 import { MainMenuScreenOption } from '../MainMenuScreenOption'
 import {
@@ -76,15 +77,17 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   ]
 
   return (
-    <section
+    <GameScreenLayout
       className="main-menu-screen game-screen-surface"
       aria-label={getTexts('GAME_PLAYER_OPTIONS')}
+      closeButton={
+        <GameScreenBackButton
+          ariaLabel={getTexts('GAME_CLOSE_MENU_RETURN_TO_MAP')}
+          title={getTexts('GAME_CLOSE_MENU')}
+          onClick={onClose}
+        />
+      }
     >
-      <GameScreenBackButton
-        ariaLabel={getTexts('GAME_CLOSE_MENU_RETURN_TO_MAP')}
-        title={getTexts('GAME_CLOSE_MENU')}
-        onClick={onClose}
-      />
       <div className="main-menu-screen-options">
         {options.map((option) => (
           <MainMenuScreenOption key={option.title} {...option} />
@@ -95,6 +98,6 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
         onCancel={() => setLogoutConfirmationOpen(false)}
         onConfirm={onLogout}
       />
-    </section>
+    </GameScreenLayout>
   )
 }
