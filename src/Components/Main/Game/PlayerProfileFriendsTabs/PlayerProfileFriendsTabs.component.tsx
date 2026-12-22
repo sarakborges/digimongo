@@ -27,11 +27,12 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
     { value: 'add', label: getTexts('GAME_FRIENDS_TAB_ADD') }
   ]
   const tabValues = tabs.map((tab) => tab.value)
+  const { onBoundarySwipe, ...contentProps } = props
   const swipe = useGameTabsSwipe({
     activeTab,
     tabValues,
     onNavigate: setActiveTab,
-    onBoundarySwipe: props.onBoundarySwipe
+    onBoundarySwipe
   })
   const directionKey =
     sortDirection === 'ascending'
@@ -40,8 +41,6 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const sortLabel = getTexts('GAME_FRIENDS_SORT_BUTTON_LABEL', {
     '{{DIRECTION}}': getTexts(directionKey)
   })
-  const { onBoundarySwipe, ...contentProps } = props
-
   return (
     <GameScreenLayout
       mode="embedded"
