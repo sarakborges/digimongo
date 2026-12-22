@@ -27,28 +27,46 @@ export function readPlayerProfile(
       Object.fromEntries(
         (storedStatistics?.fieldsCaught ?? []).map((field) => [field, 1])
       )
-    const attributeCaptureCounts = {
-      ...(storedStatistics?.attributeCaptureCounts ??
+    const storedAttributeCounts = {
+      ...((storedStatistics?.attributeCaptureCounts as
+        Record<string, number> | undefined) ??
         Object.fromEntries(
           (storedStatistics?.attributesCaught ?? []).map((attribute) => [
-            attribute,
+            String(attribute) === 'None' ? 'No Attribute' : attribute,
             1
           ])
         ))
     }
+    const legacyNoAttributeCount = storedAttributeCounts.None ?? 0
+    delete storedAttributeCounts.None
+    if (legacyNoAttributeCount > 0) {
+      storedAttributeCounts['No Attribute'] =
+        (storedAttributeCounts['No Attribute'] ?? 0) + legacyNoAttributeCount
+    }
+
     const capturedSpeciesWithoutAttribute = (
       storedStatistics?.speciesCaught ?? []
-    ).some((speciesId) => DIGIMON_SPECIES[speciesId]?.attribute === 'None')
-    const storedAttributesCaught: DigimonAttribute[] =
+    ).some(
+      (speciesId) => DIGIMON_SPECIES[speciesId]?.attribute === 'No Attribute'
+    )
+    const storedAttributesCaught: DigimonAttribute[] = (
       storedStatistics?.attributesCaught ?? []
+    ).map((attribute) =>
+      String(attribute) === 'None' ? 'No Attribute' : attribute
+    )
     const attributesCaught: DigimonAttribute[] = capturedSpeciesWithoutAttribute
-      ? [...new Set<DigimonAttribute>([...storedAttributesCaught, 'None'])]
+      ? [
+          ...new Set<DigimonAttribute>([
+            ...storedAttributesCaught,
+            'No Attribute'
+          ])
+        ]
       : storedAttributesCaught
 
     if (capturedSpeciesWithoutAttribute) {
-      attributeCaptureCounts.None = Math.max(
+      storedAttributeCounts['No Attribute'] = Math.max(
         1,
-        attributeCaptureCounts.None ?? 0
+        storedAttributeCounts['No Attribute'] ?? 0
       )
     }
 
@@ -67,7 +85,9 @@ export function readPlayerProfile(
         ...(storedStatistics ?? {}),
         attributesCaught,
         fieldCaptureCounts,
-        attributeCaptureCounts
+        attributeCaptureCounts: storedAttributeCounts as Partial<
+          Record<DigimonAttribute, number>
+        >
       },
       seenPages: parsedProfile.seenPages ?? [
         ...(parsedProfile.hasSeenPoiIntroduction ? ['poi'] : []),

@@ -164,14 +164,11 @@ Atributos previstos:
 - `Data`
 - `Vaccine`
 - `Virus`
-- `Free`
-- `Variable`
-- `Unknown`
-- `None`, apenas quando a fonte de dados indicar explicitamente ausência de atributo.
+- `No Attribute`, quando a fonte de dados indicar explicitamente ausência de atributo.
 
 O atributo deve ser um campo explícito da definição da espécie/variante e deve ser exibido com a etiqueta `ATTRIBUTE`.
 
-No catálogo In-Training atual, Dorimon declara `attribute: 'None'` e é apresentado como `NO ATTRIBUTE`. Não classificar Dorimon como Data apenas por semelhança de nome com DORUmon.
+No catálogo In-Training atual, Dorimon declara `attribute: 'No Attribute'` e é apresentado como `NO ATTRIBUTE`. Não classificar Dorimon como Data apenas por semelhança de nome com DORUmon.
 
 Uma variante com atributo próprio deve apontar para a definição correspondente. Não deduzir o atributo pelo nome, estágio ou campo/família.
 
@@ -237,7 +234,7 @@ A implementação precisa:
 - Derivar o CP a cada exibição a partir dos atributos-base da espécie, level e IVs. Registros legados sem level exibem `CP —` até que tenham os dados necessários para o cálculo.
 - Preservar o formato dos registros remotos e a compatibilidade de instâncias antigas; não usar `localStorage` como fonte de verdade da coleção.
 
-O catálogo atual contém 21 espécies In-Training; elas declaram `attribute: 'None'` quando não há atributo definido no cadastro. Para espécies desconhecidas, o componente deve possuir fallback visual seguro para a imagem, mas não inventar um atributo.
+O catálogo atual contém 38 espécies In-Training; quando não há atributo definido, os registros declaram `attribute: 'No Attribute'`. Para espécies desconhecidas, o componente deve possuir fallback visual seguro para a imagem, mas não inventar um atributo.
 
 ## 8. Arquitetura e responsabilidades
 
@@ -332,7 +329,7 @@ Não incluído:
 - [ ] Os detalhes mantêm carregados o item anterior, o atual e o próximo; o arrasto acompanha o movimento horizontal e desliza para o vizinho, respeitando a ordenação, a pesquisa e os limites da coleção.
 - [ ] Os detalhes apresentam o CP ao lado do nome, sprite, atributo e data de captura centralizada abaixo do atributo.
 - [ ] O atributo vem da definição da espécie/variante, não de uma lista de tipos.
-- [ ] Dorimon aparece com atributo `None` quando a espécie não declarar um Attribute na fonte; a apresentação textual segue o rótulo `NO ATTRIBUTE`.
+- [ ] Dorimon aparece com atributo `No Attribute` quando a espécie não declarar um Attribute na fonte; a apresentação textual segue o rótulo `NO ATTRIBUTE`.
 - [ ] Level individual não é exibido textualmente nos detalhes; o arco circular de CP tem diâmetro ligeiramente maior que o círculo da ilustração, sobrepõe sua borda e preenche-se proporcionalmente ao level. Attack, Defense e Stamina aparecem na seção `STATS`, sem selo `IV` separado; o gradiente mantém a mesma escala de 0% a 100%, revelando apenas a porção correspondente ao IV.
 - [ ] IVs ausentes em registros antigos aparecem como 0 por meio de `digimon.ivs?.{attribute} || 0`.
 - [ ] Level e IVs são definidos na criação do token, não ao abrir a captura, e permanecem iguais se o jogador sair e voltar à captura.
@@ -367,12 +364,12 @@ A branch atual ainda não contém uma tela ou componente de batalha. Para evitar
 
 ## Estatísticas acumuladas do perfil
 
-O perfil mantém estatísticas de toda a jornada, independentes da coleção atual. Remover ou decompor um Digimon não reduz os totais. Os Fields e Attributes aparecem em grades separadas, com ícone e contador por categoria; os títulos usam `TOTAL DIGIMONS COLLECTED BY FIELDS` e `TOTAL DIGIMONS COLLECTED BY ATTRIBUTES`. `None` é exibido como `NO ATTRIBUTE`.
+O perfil mantém estatísticas de toda a jornada, independentes da coleção atual. Remover ou decompor um Digimon não reduz os totais. Os Fields e Attributes aparecem em grades separadas, com ícone e contador por categoria; os títulos usam `TOTAL DIGIMONS COLLECTED BY FIELDS` e `TOTAL DIGIMONS COLLECTED BY ATTRIBUTES`. `No Attribute` é exibido como `NO ATTRIBUTE`.
 
 - `totalDigimonsCaught`: total de capturas bem-sucedidas.
 - `speciesCaught`: conjunto de IDs de espécies capturadas.
 - `fieldsCaught`: conjunto de Fields distintos entre as espécies capturadas.
-- `attributesCaught`: conjunto de Attributes distintos capturados, incluindo `None` como `NO ATTRIBUTE`.
+- `attributesCaught`: conjunto de Attributes distintos capturados, incluindo `No Attribute` como `NO ATTRIBUTE`.
 - `digitamasFound`: total de Digitamas adicionados ao inventário.
 - `digitamasHatched`: total de Digitamas chocados.
 

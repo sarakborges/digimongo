@@ -17,7 +17,7 @@
     "stamina": 53
   },
   "stage": "In-Training",
-  "attribute": "None",
+  "attribute": "No Attribute",
   "patternDropChance": 0.05,
   "capture": {
     "clicksRequired": 5,

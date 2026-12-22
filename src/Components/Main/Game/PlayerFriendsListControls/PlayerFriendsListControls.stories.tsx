@@ -13,8 +13,6 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     searchTerm: '',
-    sortDirection: 'ascending',
-    onSearchChange: () => undefined,
-    onSortDirectionChange: () => undefined
+    onSearchChange: () => undefined
   }
 }

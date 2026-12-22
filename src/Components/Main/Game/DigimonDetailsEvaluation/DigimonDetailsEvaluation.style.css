@@ -9,6 +9,10 @@
   box-shadow: none;
 }
 
+.digimon-details-screen-ivs {
+  padding-inline: var(--space-4);
+}
+
 .digimon-details-screen-ivs > header {
   display: flex;
   align-items: center;

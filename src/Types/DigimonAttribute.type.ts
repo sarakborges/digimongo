@@ -1,2 +1,1 @@
-export type DigimonAttribute =
-  'Data' | 'Vaccine' | 'Virus' | 'Free' | 'Variable' | 'Unknown' | 'None'
+export type DigimonAttribute = 'Data' | 'Virus' | 'Vaccine' | 'No Attribute'

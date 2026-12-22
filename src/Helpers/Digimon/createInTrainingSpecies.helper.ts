@@ -67,7 +67,7 @@ export function createInTrainingSpecies(
     ...definition,
     patternDropChance,
     stage: 'In-Training',
-    attribute: 'None',
+    attribute: 'No Attribute',
     capture: { ...IN_TRAINING_CAPTURE_SETTINGS, ...movement }
   }
 }

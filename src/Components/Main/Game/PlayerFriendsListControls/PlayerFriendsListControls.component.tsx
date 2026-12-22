@@ -1,6 +1,6 @@
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
-import { FaArrowDownAZ, FaMagnifyingGlass, FaXmark } from 'react-icons/fa6'
+import { FaMagnifyingGlass, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -8,25 +8,13 @@ import './PlayerFriendsListControls.style.css'
 
 type PlayerFriendsListControlsProps = {
   searchTerm: string
-  sortDirection: 'ascending' | 'descending'
   onSearchChange: (value: string) => void
-  onSortDirectionChange: () => void
 }
 
 export function PlayerFriendsListControls({
   searchTerm,
-  sortDirection,
-  onSearchChange,
-  onSortDirectionChange
+  onSearchChange
 }: PlayerFriendsListControlsProps) {
-  const directionKey =
-    sortDirection === 'ascending'
-      ? 'GAME_COLLECTION_SORT_ASCENDING'
-      : 'GAME_COLLECTION_SORT_DESCENDING'
-  const sortLabel = getTexts('GAME_FRIENDS_SORT_BUTTON_LABEL', {
-    '{{DIRECTION}}': getTexts(directionKey)
-  })
-
   return (
     <div className="player-friends-list-controls">
       <Input
@@ -52,19 +40,6 @@ export function PlayerFriendsListControls({
           ) : undefined
         }
       />
-      <Button
-        type="button"
-        size="control"
-        className="player-friends-list-sort"
-        aria-label={sortLabel}
-        title={sortLabel}
-        onClick={onSortDirectionChange}
-      >
-        <FaArrowDownAZ aria-hidden="true" />
-        <span aria-hidden="true">
-          {sortDirection === 'ascending' ? '↑' : '↓'}
-        </span>
-      </Button>
     </div>
   )
 }
