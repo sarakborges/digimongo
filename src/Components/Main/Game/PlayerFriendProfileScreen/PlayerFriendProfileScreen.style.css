@@ -2,6 +2,11 @@
   z-index: 5;
 }
 
+.player-friend-profile-screen .game-screen-layout-controls {
+  align-items: flex-end;
+  flex-direction: column;
+}
+
 .player-friend-profile-actions {
   display: flex;
   flex-direction: column;

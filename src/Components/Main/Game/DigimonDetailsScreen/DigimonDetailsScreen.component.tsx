@@ -4,6 +4,7 @@ import type { DigimonDetailsScreenProps } from '../../../../Types'
 import { DigimonDetailsCarousel } from '../DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '../DigimonDetailsScreenActions'
 import { DigimonDetailsScreenDialogs } from '../DigimonDetailsScreenDialogs'
+import { GameScreenBackButton } from '../GameScreenBackButton'
 
 import { GameScreenLayout } from '../GameScreenLayout'
 import { getDigimonDisplayName } from '../../../../Helpers/Digimon'

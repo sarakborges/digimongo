@@ -50,7 +50,11 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   )
 
   return (
-    <GameScreenLayout className={className} aria-label={ariaLabel} closeButton={closeButton}>
+    <GameScreenLayout
+      className={className}
+      aria-label={ariaLabel}
+      closeButton={closeButton}
+    >
       {variant === 'access-point' ? (
         <div className="world-point-screen-hero">
           {category}

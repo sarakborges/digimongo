@@ -9,7 +9,6 @@ import { GameScreenBackButton } from '../GameScreenBackButton'
 import { PointOfInterestRewardControls } from './PointOfInterestRewardControls'
 import { WorldPointScreen } from '../WorldPointScreen'
 
-import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
 import { usePointOfInterestScreen } from '../../../../Helpers/Systems/PointOfInterest'
 
