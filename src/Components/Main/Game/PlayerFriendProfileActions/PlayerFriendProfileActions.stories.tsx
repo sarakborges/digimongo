@@ -1,7 +1,6 @@
 import type { ComponentProps } from 'react'
 
 import type { GameNotification } from '../../../../Types'
-
 import { PlayerFriendProfileActions } from './PlayerFriendProfileActions.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
