@@ -3,8 +3,8 @@ import { DigitalEncyclopediaScreenContent } from '../DigitalEncyclopediaScreenCo
 import { DigitalEncyclopediaScreenControls } from '../DigitalEncyclopediaScreenControls'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
-
 import { GameScreenLayout } from '../GameScreenLayout'
+
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
 
