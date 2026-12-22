@@ -9,16 +9,7 @@
 .digital-encyclopedia-screen-section {
   display: grid;
   gap: var(--space-3);
-  margin-bottom: 40px;
-}
-
-.digital-encyclopedia-screen-section h2,
-.digital-encyclopedia-screen-section .digimon-details-screen-card-title {
-  margin: 0 0 var(--space-1);
-  color: color-mix(in srgb, var(--palette-white) 94%, transparent);
-  font-size: var(--font-size-sm);
-  font-weight: 850;
-  letter-spacing: var(--letter-spacing-wider);
+  margin-bottom: var(--space-10);
 }
 
 .digital-encyclopedia-screen-reference {

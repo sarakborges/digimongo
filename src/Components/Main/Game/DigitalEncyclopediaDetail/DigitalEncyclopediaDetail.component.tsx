@@ -1,8 +1,8 @@
 import type { DigimonSpecies } from '../../../../Types'
 import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
+import { DigimonDetailsScrollArea } from '../DigimonDetailsScrollArea'
 import { DigitalEncyclopediaDetailFacts } from '../DigitalEncyclopediaDetailFacts'
 import { DigitalEncyclopediaDetailHeader } from '../DigitalEncyclopediaDetailHeader'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
 
 import { getDigimonAttacks } from '../../../../Helpers/Digimon'
 
@@ -22,14 +22,11 @@ export function DigitalEncyclopediaDetail({
 
   return (
     <div className="digital-encyclopedia-screen-detail">
-      <GameScreenScrollArea
-        className="digimon-details-screen-scroll"
-        gutter="medium"
-      >
+      <DigimonDetailsScrollArea>
         <DigitalEncyclopediaDetailHeader species={species} />
         <DigitalEncyclopediaDetailFacts species={species} />
         <DigimonDetailsAttacks attacks={attacks} />
-      </GameScreenScrollArea>
+      </DigimonDetailsScrollArea>
     </div>
   )
 }

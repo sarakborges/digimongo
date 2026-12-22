@@ -1,6 +1,5 @@
 .digimon-details-screen {
   z-index: 1150;
-  padding-inline: var(--space-4);
   touch-action: pan-y;
   animation: digimon-details-screen-enter var(--game-screen-enter-duration)
     ease-out both;
