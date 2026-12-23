@@ -22,8 +22,9 @@ export function PlayerFriendProfileScreen({
   onRemoveFriend,
   notifyGameEvent
 }: PlayerFriendProfileScreenProps) {
-  const { profile, isLoading, isBusy, hasError, sendGift, openGift } =
-    usePlayerFriendProfile(friend.id)
+  const { profile, isBusy, sendGift, openGift } = usePlayerFriendProfile(
+    friend.id
+  )
 
   return (
     <section
@@ -42,21 +43,10 @@ export function PlayerFriendProfileScreen({
             showProgress={false}
           />
         )}
-        {isLoading && (
-          <p className="player-friend-profile-feedback" role="status">
-            {getTexts('GAME_FRIENDS_PROFILE_LOADING')}
-          </p>
-        )}
-        {hasError && (
-          <p className="player-friend-profile-feedback" role="alert">
-            {getTexts('GAME_FRIENDS_PROFILE_ERROR')}
-          </p>
-        )}
       </GameScreenScrollArea>
       <div className="player-friend-profile-controls">
         <PlayerFriendProfileActions
           profile={profile}
-          isLoading={isLoading}
           isBusy={isBusy}
           onSendGift={sendGift}
           onOpenGift={openGift}
