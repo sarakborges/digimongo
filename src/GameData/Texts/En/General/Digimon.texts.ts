@@ -36,7 +36,6 @@ export const DIGIMON_TRAINING_INSUFFICIENT_RESOURCES = 'NOT ENOUGH RESOURCES'
 export const DIGIMON_TRAINING_COST_VALUE_LABEL =
   '{{REQUIRED}} required / {{AVAILABLE}} available'
 
- 
 export const DIGIMON_EVOLUTION_TITLE = 'EVOLUTIONS'
 export const DIGIMON_EVOLUTION_BUTTON = 'EVOLVE'
 export const DIGIMON_EVOLUTION_MODAL_TITLE = 'EVOLVE TO {{NAME}}'
@@ -45,7 +44,8 @@ export const DIGIMON_EVOLUTION_PROGRESS = '{{PERCENT}}%'
 export const DIGIMON_EVOLUTION_CONFIRM = 'CONFIRM'
 export const DIGIMON_EVOLUTION_CANCEL = 'CANCEL'
 export const DIGIMON_EVOLUTION_REQUIRES_100 = 'Reach 100% to evolve.'
-export const DIGIMON_EVOLUTION_ACTION_ERROR = 'Could not complete evolution. Try again.'
+export const DIGIMON_EVOLUTION_ACTION_ERROR =
+  'Could not complete evolution. Try again.'
 export const DIGIMON_EVOLUTION_DIGITAL_ENERGY = 'DIGITAL ENERGY'
 export const DIGIMON_EVOLUTION_SPECIES_CODE = '{{NAME}} CODE'
 export const DIGIMON_EVOLUTION_FIELD_CODE = '{{CODE}} CODE'

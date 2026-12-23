@@ -3,19 +3,14 @@
   "name": "Kamemon",
   "japaneseName": "カメモン",
   "image": "/digimons/kamemon.png",
-  "fields": [
-    "Deep Savers"
-  ],
+  "fields": ["Deep Savers"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A Cyborg Digimon with a shell resembling a mouse. It launches a guided arrow-shaped missile and can roll the ball in its abdomen to charge forward, striking with the helmet on its head. It can also retract its body into its shell and reflect incoming attacks.",
   "referenceUrl": "https://wikimon.net/Kamemon",
-  "attackIds": [
-    "met-tackle",
-    "pointer-arrow"
-  ],
+  "attackIds": ["met-tackle", "pointer-arrow"],
   "baseStats": {
     "attack": 52,
     "defense": 59,
@@ -35,9 +30,7 @@
       "max": 27
     },
     "movementFrequency": 0.95,
-    "movementPatterns": [
-      "horizontal"
-    ]
+    "movementPatterns": ["horizontal"]
   },
   "referenceAttacks": [
     "Pointer Arrow",

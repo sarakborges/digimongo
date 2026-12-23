@@ -205,12 +205,12 @@ As características de captura devem ficar em dados/configuração, não espalha
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `clicksRequired`               | Quantidade de acertos necessários para concluir a captura. Deve ser um inteiro positivo.                                                                        |
 | `missEscapeChanceIncrease`     | Incremento da chance de fuga por erro, entre 0 e 1. A chance aplicada em cada erro é o total de erros acumulados multiplicado pelo incremento, limitada a 100%. |
-| `movementPatterns`             | Array de movimentos elementares disponíveis: `horizontal`, `vertical`, `diagonal` e/ou `echoing`. Array vazio significa parado. |
-| `movementBehavior`             | Regra de transição: `boundary` (padrão), `chaotic` ou `unpredictable`. |
+| `movementPatterns`             | Array de movimentos elementares disponíveis: `horizontal`, `vertical`, `diagonal` e/ou `echoing`. Array vazio significa parado.                                 |
+| `movementBehavior`             | Regra de transição: `boundary` (padrão), `chaotic` ou `unpredictable`.                                                                                          |
 | `movementSpeed`                | Percentual da menor dimensão de percurso útil percorrida por segundo.                                                                                           |
-| `movementSpeedRange`           | Faixa mínima/máxima desse percentual, sorteada quando a direção ou o destino muda. |
-| `movementFrequency`            | Intervalo, em segundos, entre mudanças nos comportamentos `chaotic` e `unpredictable`. |
-| `movementPauseDuration`        | Faixa mínima/máxima da duração das pausas, em segundos, após mudanças de direção ou destino. |
+| `movementSpeedRange`           | Faixa mínima/máxima desse percentual, sorteada quando a direção ou o destino muda.                                                                              |
+| `movementFrequency`            | Intervalo, em segundos, entre mudanças nos comportamentos `chaotic` e `unpredictable`.                                                                          |
+| `movementPauseDuration`        | Faixa mínima/máxima da duração das pausas, em segundos, após mudanças de direção ou destino.                                                                    |
 | `hitboxWidth` / `hitboxHeight` | Dimensões da área interativa em pixels CSS.                                                                                                                     |
 
 Todos os parâmetros de captura são independentes por espécie. Não existe cronômetro ou limite de tempo para a tentativa.
@@ -234,12 +234,12 @@ Dorimon exige 5 cliques corretos para completar a barra. Cada erro aumenta em 10
 
 A implementação usa os movimentos elementares horizontal, vertical, diagonal e ecoante, combináveis no array `movementPatterns`. O campo `movementBehavior` controla se a direção muda na borda, em intervalos caóticos ou seguindo destinos imprevisíveis. O ecoante mantém o alvo centralizado e só permite acertos quando a opacidade atinge pelo menos 50%. Cada espécie pode configurar velocidade, variação, frequência e pausas.
 
-| Digimon | Movimentos | Comportamento | Comportamento esperado |
-| ------- | ---------- | ------------- | ---------------------- |
-| Botamon | `[]` | `boundary` | Permanece parado. |
-| Koromon | `horizontal` | `boundary` | Vai até a borda e retorna. |
-| Agumon | `horizontal`, `vertical`, `diagonal` | `boundary` | Troca de movimento ao alcançar uma borda. |
-| Gabumon | `horizontal`, `vertical`, `diagonal` | `chaotic` | Troca de direção em intervalos curtos. |
+| Digimon | Movimentos                           | Comportamento   | Comportamento esperado                        |
+| ------- | ------------------------------------ | --------------- | --------------------------------------------- |
+| Botamon | `[]`                                 | `boundary`      | Permanece parado.                             |
+| Koromon | `horizontal`                         | `boundary`      | Vai até a borda e retorna.                    |
+| Agumon  | `horizontal`, `vertical`, `diagonal` | `boundary`      | Troca de movimento ao alcançar uma borda.     |
+| Gabumon | `horizontal`, `vertical`, `diagonal` | `chaotic`       | Troca de direção em intervalos curtos.        |
 | Devimon | `horizontal`, `vertical`, `diagonal` | `unpredictable` | Persegue destinos que mudam antes da chegada. |
 
 Os valores definitivos devem ser ajustados por testes de jogabilidade.

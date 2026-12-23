@@ -6,13 +6,8 @@ import type {
   DigimonPattern,
   DigimonPatternRequirement
 } from '../../Types'
-
-import {
-  getDigimonEvolutionAvailableUnits
-} from './getDigimonEvolutionAvailableUnits.helper'
-import {
-  getDigimonEvolutionComposition
-} from './getDigimonEvolutionComposition.helper'
+import { getDigimonEvolutionAvailableUnits } from './getDigimonEvolutionAvailableUnits.helper'
+import { getDigimonEvolutionComposition } from './getDigimonEvolutionComposition.helper'
 
 type UseDigimonEvolutionCompositionProps = {
   pattern: DigimonPattern
@@ -37,10 +32,7 @@ export function useDigimonEvolutionComposition({
     0
   )
 
-  const changeQuantity = (
-    item: DigimonPatternRequirement,
-    change: number
-  ) => {
+  const changeQuantity = (item: DigimonPatternRequirement, change: number) => {
     const key = item.type + ':' + item.resourceId
     const available = getDigimonEvolutionAvailableUnits(item, resources)
     setSelection((current) => ({

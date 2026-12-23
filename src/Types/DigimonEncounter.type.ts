@@ -6,15 +6,9 @@ import type {
 import type { DigimonAttribute } from './DigimonAttribute.type'
 
 export type DigimonMovementPattern =
-  | 'horizontal'
-  | 'vertical'
-  | 'diagonal'
-  | 'echoing'
+  'horizontal' | 'vertical' | 'diagonal' | 'echoing'
 
-export type DigimonMovementBehavior =
-  | 'boundary'
-  | 'chaotic'
-  | 'unpredictable'
+export type DigimonMovementBehavior = 'boundary' | 'chaotic' | 'unpredictable'
 
 export type DigimonMovementRange = {
   min: number

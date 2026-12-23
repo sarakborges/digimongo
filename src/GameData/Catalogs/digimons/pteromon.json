@@ -3,19 +3,14 @@
   "name": "Pteromon",
   "japaneseName": "プテロモン",
   "image": "/digimons/pteromon.png",
-  "fields": [
-    "Wind Guardians"
-  ],
+  "fields": ["Wind Guardians"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A Bird Dragon Digimon that flies freely through the skies over vast forests. The soft horns on its head act as sensory organs, helping it read the wind and detect changes in climate. It is curious about other species and can rapidly regrow its feathers to heal injuries.",
   "referenceUrl": "https://wikimon.net/Pteromon",
-  "attackIds": [
-    "wind-slicer",
-    "rumble-claw"
-  ],
+  "attackIds": ["wind-slicer", "rumble-claw"],
   "baseStats": {
     "attack": 55,
     "defense": 51,
@@ -35,12 +30,7 @@
       "max": 33
     },
     "movementFrequency": 1.1,
-    "movementPatterns": [
-      "diagonal"
-    ]
+    "movementPatterns": ["diagonal"]
   },
-  "referenceAttacks": [
-    "Wind Slicer",
-    "Rumble Claw"
-  ]
+  "referenceAttacks": ["Wind Slicer", "Rumble Claw"]
 }

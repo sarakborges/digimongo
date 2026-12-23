@@ -3,19 +3,14 @@
   "name": "Loogamon",
   "japaneseName": "ルガモン",
   "image": "/digimons/loogamon.png",
-  "fields": [
-    "Nightmare Soldiers"
-  ],
+  "fields": ["Nightmare Soldiers"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A Demon Beast Digimon presumed to be an experimental Prototype Digimon because of the outdated Interface on its brow. Data of the warg from real-world mythology is said to be embedded deep within its Digicore, giving it a surprisingly violent nature for a Child-level Digimon. Though it resembles a puppy, it fiercely counterattacks careless approaches and can become a reliable companion to someone it recognizes as its master.",
   "referenceUrl": "https://wikimon.net/Loogamon",
-  "attackIds": [
-    "howling-fire",
-    "spiral-bite"
-  ],
+  "attackIds": ["howling-fire", "spiral-bite"],
   "baseStats": {
     "attack": 60,
     "defense": 49,
@@ -35,15 +30,8 @@
       "max": 46
     },
     "movementFrequency": 0.32,
-    "movementPatterns": [
-      "horizontal",
-      "vertical",
-      "diagonal"
-    ],
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
     "movementBehavior": "chaotic"
   },
-  "referenceAttacks": [
-    "Howling Fire",
-    "Spiral Bite"
-  ]
+  "referenceAttacks": ["Howling Fire", "Spiral Bite"]
 }

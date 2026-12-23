@@ -3,19 +3,14 @@
   "name": "Candmon",
   "japaneseName": "キャンドモン",
   "image": "/digimons/candmon.png",
-  "fields": [
-    "Nightmare Soldiers"
-  ],
+  "fields": ["Nightmare Soldiers"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A Flame Digimon with its burning Digicore mounted atop its head. If the flame goes out, it cannot maintain its life processes. Despite its fiery appearance, Candmon has a docile personality and does not harm its surroundings of its own accord.",
   "referenceUrl": "https://wikimon.net/Candmon",
-  "attackIds": [
-    "melt-wax",
-    "bonfire"
-  ],
+  "attackIds": ["melt-wax", "bonfire"],
   "baseStats": {
     "attack": 50,
     "defense": 54,
@@ -30,11 +25,7 @@
     "movementSpeed": 0,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
-    "movementPatterns": [
-      "echoing"
-    ]
+    "movementPatterns": ["echoing"]
   },
-  "referenceAttacks": [
-    "Bonfire"
-  ]
+  "referenceAttacks": ["Bonfire"]
 }

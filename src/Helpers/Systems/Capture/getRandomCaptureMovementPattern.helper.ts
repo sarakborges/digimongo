@@ -10,7 +10,9 @@ export function getRandomCaptureMovementPattern(
   const alternatives = directionalPatterns.filter(
     (pattern) => pattern !== currentPattern
   )
-  const availablePatterns = alternatives.length ? alternatives : directionalPatterns
+  const availablePatterns = alternatives.length
+    ? alternatives
+    : directionalPatterns
   if (!availablePatterns.length) return null
 
   const index = Math.floor(Math.random() * availablePatterns.length)

@@ -8,9 +8,7 @@ import {
   usePlayerCloudActionMutation,
   usePlayerCloudState
 } from '../PlayerCloud'
-import {
-  isDigimonDecomposeActionResult
-} from './isDigimonDecomposeActionResult.helper'
+import { isDigimonDecomposeActionResult } from './isDigimonDecomposeActionResult.helper'
 import { readPlayerCollection } from './readPlayerCollection.helper'
 
 type UsePlayerCollectionProps = {

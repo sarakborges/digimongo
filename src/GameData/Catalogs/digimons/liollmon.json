@@ -3,19 +3,14 @@
   "name": "Liollmon",
   "japaneseName": "レオルモン",
   "image": "/digimons/liollmon.png",
-  "fields": [
-    "Nature Spirits"
-  ],
+  "fields": ["Nature Spirits"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A Holy Beast Digimon with sharp claws and fangs. It is cautious and alert, relying on its speed and instincts to protect its territory. Its Lio Claw tears at opponents, while Critical Bite targets vital points.",
   "referenceUrl": "https://wikimon.net/Liollmon",
-  "attackIds": [
-    "lio-claw",
-    "critical-bite"
-  ],
+  "attackIds": ["lio-claw", "critical-bite"],
   "baseStats": {
     "attack": 55,
     "defense": 51,
@@ -39,15 +34,8 @@
       "min": 0.1,
       "max": 0.35
     },
-    "movementPatterns": [
-      "horizontal",
-      "vertical",
-      "diagonal"
-    ],
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
     "movementBehavior": "unpredictable"
   },
-  "referenceAttacks": [
-    "Lio Claw",
-    "Critical Bite"
-  ]
+  "referenceAttacks": ["Lio Claw", "Critical Bite"]
 }

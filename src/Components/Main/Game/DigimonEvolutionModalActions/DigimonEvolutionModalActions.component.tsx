@@ -27,9 +27,7 @@ export function DigimonEvolutionModalActions({
         <p role="alert">{getTexts('DIGIMON_EVOLUTION_ACTION_ERROR')}</p>
       )}
       <div className="digimon-evolution-modal-actions">
-        {!canConfirm && (
-          <p>{getTexts('DIGIMON_EVOLUTION_REQUIRES_100')}</p>
-        )}
+        {!canConfirm && <p>{getTexts('DIGIMON_EVOLUTION_REQUIRES_100')}</p>}
         <div className="digimon-evolution-modal-action-buttons">
           <Button
             type="button"

@@ -27,7 +27,10 @@ function updateMovementSpeed(
 ) {
   const range = settings.movementSpeedRange
   motion.speed = range
-    ? getRandomBetween(Math.min(range.min, range.max), Math.max(range.min, range.max))
+    ? getRandomBetween(
+        Math.min(range.min, range.max),
+        Math.max(range.min, range.max)
+      )
     : settings.movementSpeed
 }
 
@@ -67,7 +70,10 @@ export function updateCaptureMovementBehavior(
     return
   }
 
-  const pattern = getRandomCaptureMovementPattern(patterns, motion.currentPattern)
+  const pattern = getRandomCaptureMovementPattern(
+    patterns,
+    motion.currentPattern
+  )
   if (!pattern) return
 
   if (behavior === 'unpredictable') {

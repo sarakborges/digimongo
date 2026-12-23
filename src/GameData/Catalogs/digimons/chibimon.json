@@ -2,9 +2,7 @@
   "id": "chibimon",
   "name": "Chibimon",
   "japaneseName": "チビモン",
-  "fields": [
-    "Dragon's Roar"
-  ],
+  "fields": ["Dragon's Roar"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,10 +10,7 @@
   "description": "A Baby Dragon Digimon with a rare torso, hands, and feet. It moves by hopping, loves sweet foods, eats voraciously, and quickly falls asleep when left alone.",
   "referenceUrl": "https://wikimon.net/Chibimon",
   "image": "/digimons/chibimon.png",
-  "attackIds": [
-    "tackle-fast",
-    "hop-attack"
-  ],
+  "attackIds": ["tackle-fast", "hop-attack"],
   "baseStats": {
     "attack": 30,
     "defense": 38,
@@ -30,11 +25,7 @@
     "movementSpeed": 26,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
-    "movementPatterns": [
-      "diagonal"
-    ]
+    "movementPatterns": ["diagonal"]
   },
-  "patternIds": [
-    "chibimon-to-v-mon"
-  ]
+  "patternIds": ["chibimon-to-v-mon"]
 }
