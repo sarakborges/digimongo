@@ -34,7 +34,8 @@
       "horizontal",
       "vertical",
       "diagonal"
-    ]
+    ],
+    "movementBehavior": "unpredictable"
   },
   "patternIds": [
     "tsumemon-to-keramon"

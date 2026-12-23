@@ -44,7 +44,8 @@
       "horizontal",
       "vertical",
       "diagonal"
-    ]
+    ],
+    "movementBehavior": "unpredictable"
   },
   "referenceAttacks": [
     "Puppy Howling",
