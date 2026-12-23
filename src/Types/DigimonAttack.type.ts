@@ -36,6 +36,8 @@ export type DigimonAttackId =
   | 'little-horn'
   | 'root-stretch'
   | 'poison-ivy'
+  | 'surudoi-tsume'
+  | 'marching-fishes'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

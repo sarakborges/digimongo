@@ -622,5 +622,21 @@
     "element": "Plant",
     "damage": 39,
     "cooldown": 8
+  },
+  "surudoi-tsume": {
+    "id": "surudoi-tsume",
+    "name": "Surudoi Tsume",
+    "type": "fast",
+    "element": "Water",
+    "damage": 7,
+    "cooldown": 1.5
+  },
+  "marching-fishes": {
+    "id": "marching-fishes",
+    "name": "Marching Fishes",
+    "type": "charged",
+    "element": "Water",
+    "damage": 40,
+    "cooldown": 8
   }
 }
