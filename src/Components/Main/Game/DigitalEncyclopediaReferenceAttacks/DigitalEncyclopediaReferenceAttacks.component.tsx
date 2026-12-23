@@ -1,4 +1,5 @@
 import { getTexts } from '../../../../Helpers/Language'
+import { getDigimonReferenceAttacks } from '../../../../Helpers/Digimon'
 
 import './DigitalEncyclopediaReferenceAttacks.style.css'
 
@@ -9,6 +10,8 @@ type DigitalEncyclopediaReferenceAttacksProps = {
 export function DigitalEncyclopediaReferenceAttacks({
   attacks
 }: DigitalEncyclopediaReferenceAttacksProps) {
+  const referenceAttacks = getDigimonReferenceAttacks(attacks)
+
   return (
     <section
       className="digital-encyclopedia-reference-attacks"
@@ -17,10 +20,45 @@ export function DigitalEncyclopediaReferenceAttacks({
       <h3 className="digital-encyclopedia-reference-attacks-title">
         {getTexts('DIGIMON_ATTACKS_LABEL')}
       </h3>
-      <ul className="digital-encyclopedia-reference-attacks-list">
-        {attacks.map((attack) => (
-          <li className="digital-encyclopedia-reference-attacks-item" key={attack}>
-            {attack}
+      <ul className="digital-encyclopedia-reference-attacks-list" role="table">
+        <li className="digital-encyclopedia-reference-attacks-header" role="row">
+          <span role="columnheader">
+            {getTexts('DIGIMON_ATTACK_COLUMN_ATTACK')}
+          </span>
+          <span role="columnheader">
+            {getTexts('DIGIMON_ATTACK_COLUMN_ELEMENT')}
+          </span>
+          <span role="columnheader">
+            {getTexts('DIGIMON_ATTACK_COLUMN_DAMAGE')}
+          </span>
+          <span role="columnheader">
+            {getTexts('DIGIMON_ATTACK_COLUMN_COOLDOWN')}
+          </span>
+        </li>
+        {referenceAttacks.map((attack) => (
+          <li
+            className="digital-encyclopedia-reference-attacks-item"
+            key={attack.name}
+            role="row"
+            aria-label={[
+              attack.name,
+              attack.element,
+              getTexts('DIGIMON_ATTACK_DAMAGE', {
+                '{{VALUE}}': String(attack.damage)
+              }),
+              getTexts('DIGIMON_ATTACK_COOLDOWN', {
+                '{{VALUE}}': String(attack.cooldown)
+              })
+            ].join(', ')}
+          >
+            <strong role="cell">{attack.name}</strong>
+            <span role="cell">{attack.element}</span>
+            <span role="cell">{attack.damage}</span>
+            <span role="cell">
+              {getTexts('DIGIMON_ATTACK_COOLDOWN_VALUE', {
+                '{{VALUE}}': String(attack.cooldown)
+              })}
+            </span>
           </li>
         ))}
       </ul>

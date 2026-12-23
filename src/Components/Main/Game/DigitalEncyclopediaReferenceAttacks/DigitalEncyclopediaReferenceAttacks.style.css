@@ -15,17 +15,70 @@
 .digital-encyclopedia-reference-attacks-list {
   display: grid;
   gap: var(--space-2);
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.digital-encyclopedia-reference-attacks-header,
+.digital-encyclopedia-reference-attacks-item {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.digital-encyclopedia-reference-attacks-header {
+  padding-bottom: var(--space-2);
+}
+
+.digital-encyclopedia-reference-attacks-header > span {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--palette-white);
+  font-size: var(--font-size-xs);
+  font-weight: 900;
+  letter-spacing: var(--letter-spacing-wider);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.digital-encyclopedia-reference-attacks-header > span:nth-child(3),
+.digital-encyclopedia-reference-attacks-item > span:nth-child(3) {
+  text-align: center;
+}
+
+.digital-encyclopedia-reference-attacks-header > span:nth-child(4),
+.digital-encyclopedia-reference-attacks-item > span:nth-child(4) {
+  text-align: right;
+}
+
 .digital-encyclopedia-reference-attacks-item {
   padding-top: var(--space-2);
   border-top: 1px solid color-mix(in srgb, var(--palette-white) 12%, transparent);
-  color: var(--palette-white);
+}
+
+.digital-encyclopedia-reference-attacks-item > * {
+  min-width: 0;
+  color: color-mix(in srgb, var(--palette-white) 88%, transparent);
   font-size: var(--font-size-xs);
   font-weight: 700;
   line-height: 1.2;
   overflow-wrap: anywhere;
+}
+
+.digital-encyclopedia-reference-attacks-item > strong {
+  color: var(--palette-white);
+  font-weight: 850;
+}
+
+.digital-encyclopedia-reference-attacks-item > span:nth-child(2) {
+  color: var(--palette-cyan);
+}
+
+.digital-encyclopedia-reference-attacks-item > span:nth-child(3),
+.digital-encyclopedia-reference-attacks-item > span:nth-child(4) {
+  font-variant-numeric: tabular-nums;
 }

@@ -4,7 +4,7 @@ The canonical species name is the Japanese reference romanization used by the Di
 
 ## Species records and Digital Encyclopedia
 
-Every species has one canonical JSON record under `src/GameData/Catalogs/digimons/<id>.json`. Each record stores its Japanese name, stage, Fields, `attackIds`, base stats, full description, Wikimon reference URL, and capture settings. The files in `src/GameData/Digimon` are typed adapters over those JSON records. Species records contain only attack IDs; move names, types, elements, damage, and cooldowns live once in `src/GameData/Catalogs/attacks.json`. Resolve moves through `getDigimonAttacks` rather than copying attack definitions into species data. The backend synchronizes these same JSON files during its build; the game does not request static catalog metadata at runtime.
+Every species has one canonical JSON record under `src/GameData/Catalogs/digimons/<id>.json`. Each record stores its Japanese name, stage, Fields, `attackIds`, base stats, full description, Wikimon reference URL, and capture settings. The files in `src/GameData/Digimon` are typed adapters over those JSON records. Species records contain `attackIds` for combat and may include `referenceAttacks` as display-only names. Combat move names, types, elements, damage, and cooldowns live once in `src/GameData/Catalogs/attacks.json`; reference-only move metadata lives in `src/GameData/Catalogs/reference-attacks.json`. Resolve combat moves through `getDigimonAttacks` and reference moves through `getDigimonReferenceAttacks` rather than copying attack definitions into species data. The backend synchronizes these same JSON files during its build; the game does not request static catalog metadata at runtime.
 
 The Digital Encyclopedia is accessible from the main menu. Its species list supports searching by name, Japanese name, stage, attribute, and Field. Selecting a species displays its artwork, canonical name, stage, attribute, Fields, description, base stats, and the attacks referenced by its `attackIds`. Do not display a numeric list index, Japanese name, species ID, reference link, or capture profile on the Encyclopedia detail screen. Keep the screen data-driven: update species data in the species record and attack data in the central attack registry.
 
@@ -192,6 +192,10 @@ The Digimon Reference Book describes Baby II / In-Training Digimon as unable to 
 | Yarmon       |     30 |      36 |      55 |
 
 The `attribute` field is `No Attribute` for this stage. The move assignment to `fast` or `charged`, element, damage, cooldown, IVs, and CP are Digimon GO game rules, not official values.
+
+## Reference attack metadata
+
+`referenceAttacks` preserves the move names listed in each species reference profile. These moves display element, damage, and cooldown from the reference-attack metadata catalog. Existing combat moves reuse their values from `attacks.json`; additional reference-only moves use the Digimon GO balancing scale. Element assignments follow explicit technique cues where available and use `Null` for physical or ambiguous techniques. Damage and cooldown values are gameplay tuning, not official franchise statistics.
 
 ## Spawn distribution
 

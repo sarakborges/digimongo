@@ -59,7 +59,7 @@
   display: grid;
   align-content: center;
   justify-items: start;
-  gap: var(--space-1);
+  gap: 0;
   min-width: 0;
 }
 
