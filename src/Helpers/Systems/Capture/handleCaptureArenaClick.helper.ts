@@ -17,7 +17,7 @@ type HandleCaptureArenaClickProps = {
   lastClickAtRef: MutableRefObject<number | null>
   requiredClicks: number
   missEscapeChanceIncrease: number
-  movementPattern: DigimonMovementPattern
+  movementPatterns: DigimonMovementPattern[]
   onProgressChange: (progress: number) => void
   onFeedback: (type: CaptureFeedback['type']) => void
   onError: () => void
@@ -33,7 +33,7 @@ export function handleCaptureArenaClick({
   lastClickAtRef,
   requiredClicks,
   missEscapeChanceIncrease,
-  movementPattern,
+  movementPatterns,
   onProgressChange,
   onFeedback,
   onError,
@@ -60,7 +60,7 @@ export function handleCaptureArenaClick({
   const target = targetRef.current
   const bounds = target?.getBoundingClientRect()
   const isVisible =
-    movementPattern !== 'echoing' ||
+    !movementPatterns.includes('echoing') ||
     (target !== null &&
       Number.parseFloat(window.getComputedStyle(target).opacity) >=
         ECHOING_MINIMUM_OPACITY)

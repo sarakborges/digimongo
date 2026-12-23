@@ -9,7 +9,7 @@ type CaptureScreenTargetProps = {
   targetRef: RefObject<HTMLDivElement | null>
   width: number
   height: number
-  movementPattern: DigimonMovementPattern
+  movementPatterns: DigimonMovementPattern[]
   image?: string
 }
 
@@ -17,14 +17,14 @@ export function CaptureScreenTarget({
   targetRef,
   width,
   height,
-  movementPattern,
+  movementPatterns,
   image
 }: CaptureScreenTargetProps) {
   return (
     <div
       ref={targetRef}
       className={
-        movementPattern === 'echoing'
+        movementPatterns.includes('echoing')
           ? 'capture-screen-target capture-screen-target-echoing'
           : 'capture-screen-target'
       }

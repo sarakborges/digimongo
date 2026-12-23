@@ -14,7 +14,7 @@ type CaptureScreenArenaProps = {
   feedback: { id: number; type: 'success' | 'error' } | null
   hitboxWidth: number
   hitboxHeight: number
-  movementPattern: DigimonMovementPattern
+  movementPatterns: DigimonMovementPattern[]
   image?: string
   onPointerDown: PointerEventHandler<HTMLDivElement>
 }
@@ -25,7 +25,7 @@ export function CaptureScreenArena({
   feedback,
   hitboxWidth,
   hitboxHeight,
-  movementPattern,
+  movementPatterns,
   image,
   onPointerDown
 }: CaptureScreenArenaProps) {
@@ -46,7 +46,7 @@ export function CaptureScreenArena({
           targetRef={targetRef}
           width={hitboxWidth}
           height={hitboxHeight}
-          movementPattern={movementPattern}
+          movementPatterns={movementPatterns}
           image={image}
         />
       </div>

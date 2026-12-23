@@ -1,9 +1,8 @@
 import type { DigimonCaptureSettings } from '../../../Types'
-import { MIXED_DIRECTIONS } from './captureMotion.constants'
-import type { CaptureMotionState } from './captureMotion.type'
 import { getRandomBetween } from './getRandomBetween.helper'
-import { setCaptureMotionWaypoint } from './setCaptureMotionWaypoint.helper'
-import { setRandomCaptureMotionDirection } from './setRandomCaptureMotionDirection.helper'
+import { getRandomCaptureMovementPattern } from './getRandomCaptureMovementPattern.helper'
+import { setCaptureMotionPattern } from './setCaptureMotionPattern.helper'
+import type { CaptureMotionState } from './captureMotion.type'
 
 export function updateCaptureMovementBehavior(
   motion: CaptureMotionState,
@@ -11,21 +10,14 @@ export function updateCaptureMovementBehavior(
   elapsed: number,
   movementFrequency: number
 ) {
-  const dynamic =
-    settings.movementPattern === 'mixed' ||
-    settings.movementPattern === 'chaotic' ||
-    settings.movementPattern === 'unpredictable'
-  if (elapsed < motion.nextBehaviorChange || !dynamic) return
+  const patterns = settings.movementPatterns.filter(
+    pattern => pattern !== 'echoing'
+  )
+  if (!patterns.length || elapsed < motion.nextBehaviorChange) return
 
-  if (settings.movementPattern === 'mixed') {
-    const direction =
-      MIXED_DIRECTIONS[Math.floor(Math.random() * MIXED_DIRECTIONS.length)]
-    motion.velocityX = direction.x
-    motion.velocityY = direction.y
-  } else if (settings.movementPattern === 'chaotic') {
-    setRandomCaptureMotionDirection(motion)
-  } else if (settings.movementPattern === 'unpredictable') {
-    setCaptureMotionWaypoint(motion)
+  if (patterns.length > 1) {
+    const pattern = getRandomCaptureMovementPattern(patterns)
+    if (pattern) setCaptureMotionPattern(motion, pattern)
   }
 
   const speedRange = settings.movementSpeedRange

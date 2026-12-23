@@ -19,7 +19,7 @@ export function useCaptureMinigame(settings: DigimonCaptureSettings) {
     statusRef,
     requiredClicks,
     missEscapeChanceIncrease,
-    movementPattern: settings.movementPattern
+    movementPatterns: settings.movementPatterns
   })
 
   useCaptureTargetMovement({

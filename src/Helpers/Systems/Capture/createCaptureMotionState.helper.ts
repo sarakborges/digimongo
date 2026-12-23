@@ -16,8 +16,6 @@ export function createCaptureMotionState(
     maximumX: 0,
     minimumY: 0,
     maximumY: 0,
-    waypointX: 0,
-    waypointY: 0,
     initialized: false
   }
 }
