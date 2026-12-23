@@ -11,8 +11,8 @@
   },
   "sharpnail": {
     "element": "Null",
-    "damage": 32,
-    "cooldown": 7.5
+    "damage": 8,
+    "cooldown": 1.5
   },
   "babyburner": {
     "element": "Fire",
@@ -221,8 +221,8 @@
   },
   "sharpedge": {
     "element": "Null",
-    "damage": 32,
-    "cooldown": 7.5
+    "damage": 8,
+    "cooldown": 1.5
   },
   "surferdive": {
     "element": "Water",
@@ -476,8 +476,8 @@
   },
   "taiatari": {
     "element": "Null",
-    "damage": 32,
-    "cooldown": 7.5
+    "damage": 8,
+    "cooldown": 1.5
   },
   "patapatahover": {
     "element": "Wind",
@@ -551,8 +551,8 @@
   },
   "kataikuchibashi": {
     "element": "Null",
-    "damage": 32,
-    "cooldown": 7.5
+    "damage": 8,
+    "cooldown": 1.5
   },
   "tsuibamiattack": {
     "element": "Null",
@@ -596,8 +596,8 @@
   },
   "sledgedash": {
     "element": "Null",
-    "damage": 32,
-    "cooldown": 7.5
+    "damage": 8,
+    "cooldown": 1.5
   },
   "tohakken": {
     "element": "Null",
@@ -646,8 +646,8 @@
   },
   "kataitsume": {
     "element": "Null",
-    "damage": 32,
-    "cooldown": 7.5
+    "damage": 8,
+    "cooldown": 1.5
   },
   "rhinospin": {
     "element": "Earth",
