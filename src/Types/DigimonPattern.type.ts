@@ -13,6 +13,7 @@ export type DigimonPatternRequirement = {
 
 export type DigimonPattern = {
   id: string
+  sourceSpeciesId?: string
   targetSpeciesId: string
   requirements: DigimonPatternRequirement[]
 }

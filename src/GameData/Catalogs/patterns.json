@@ -40,5 +40,1140 @@
         "amountPerUnit": 1
       }
     ]
+  },
+  {
+    "id": "dorimon-to-dorumon",
+    "sourceSpeciesId": "dorimon",
+    "targetSpeciesId": "dorumon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "dorumon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Dragon's Roar",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nightmare Soldiers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Virus Busters",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "gigimon-to-guilmon",
+    "sourceSpeciesId": "gigimon",
+    "targetSpeciesId": "guilmon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "guilmon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Deep Savers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Dragon's Roar",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Metal Empire",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Virus Busters",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Virus",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "chibimon-to-v-mon",
+    "sourceSpeciesId": "chibimon",
+    "targetSpeciesId": "v-mon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "v-mon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Dragon's Roar",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Metal Empire",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Virus Busters",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Wind Guardians",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "chocomon-to-lopmon",
+    "sourceSpeciesId": "chocomon",
+    "targetSpeciesId": "lopmon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "lopmon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "gummymon-to-terriermon",
+    "sourceSpeciesId": "gummymon",
+    "targetSpeciesId": "terriermon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "terriermon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Metal Empire",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Virus Busters",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Wind Guardians",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "poromon-to-hawkmon",
+    "sourceSpeciesId": "poromon",
+    "targetSpeciesId": "hawkmon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "hawkmon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Wind Guardians",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "upamon-to-armadimon",
+    "sourceSpeciesId": "upamon",
+    "targetSpeciesId": "armadimon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "armadimon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Deep Savers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "tokomon-to-patamon",
+    "sourceSpeciesId": "tokomon",
+    "targetSpeciesId": "patamon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "patamon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Jungle Troopers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Virus Busters",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Wind Guardians",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "nyaromon-to-plotmon",
+    "sourceSpeciesId": "nyaromon",
+    "targetSpeciesId": "plotmon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "plotmon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Virus Busters",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "minomon-to-wormmon",
+    "sourceSpeciesId": "minomon",
+    "targetSpeciesId": "wormmon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "wormmon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Jungle Troopers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nightmare Soldiers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Virus",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "pokomon-to-renamon",
+    "sourceSpeciesId": "pokomon",
+    "targetSpeciesId": "renamon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "renamon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nightmare Soldiers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "hopmon-to-monodramon",
+    "sourceSpeciesId": "hopmon",
+    "targetSpeciesId": "monodramon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "monodramon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Dragon's Roar",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Metal Empire",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "wanyamon-to-gaomon",
+    "sourceSpeciesId": "wanyamon",
+    "targetSpeciesId": "gaomon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "gaomon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Dragon's Roar",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Jungle Troopers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "budmon-to-lalamon",
+    "sourceSpeciesId": "budmon",
+    "targetSpeciesId": "lalamon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "lalamon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Jungle Troopers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Wind Guardians",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "tunomon-to-gabumon",
+    "sourceSpeciesId": "tunomon",
+    "targetSpeciesId": "gabumon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "gabumon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Metal Empire",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Virus Busters",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Wind Guardians",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "tanemon-to-palmon",
+    "sourceSpeciesId": "tanemon",
+    "targetSpeciesId": "palmon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "palmon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Jungle Troopers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "pukamon-to-gomamon",
+    "sourceSpeciesId": "pukamon",
+    "targetSpeciesId": "gomamon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "gomamon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Deep Savers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "pyocomon-to-piyomon",
+    "sourceSpeciesId": "pyocomon",
+    "targetSpeciesId": "piyomon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "piyomon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Wind Guardians",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "mochimon-to-tentomon",
+    "sourceSpeciesId": "mochimon",
+    "targetSpeciesId": "tentomon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "tentomon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "tsumemon-to-keramon",
+    "sourceSpeciesId": "tsumemon",
+    "targetSpeciesId": "keramon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "keramon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Dark Area",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nightmare Soldiers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Virus",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "pagumon-to-gazimon",
+    "sourceSpeciesId": "pagumon",
+    "targetSpeciesId": "gazimon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "gazimon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nightmare Soldiers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Virus",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "puchimeramon-to-candmon",
+    "sourceSpeciesId": "puchimeramon",
+    "targetSpeciesId": "candmon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "candmon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nightmare Soldiers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "munmon-to-lunamon",
+    "sourceSpeciesId": "munmon",
+    "targetSpeciesId": "lunamon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "lunamon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nightmare Soldiers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "kyokyomon-to-ryudamon",
+    "sourceSpeciesId": "kyokyomon",
+    "targetSpeciesId": "ryudamon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "ryudamon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Dragon's Roar",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "furafimon-to-pteromon",
+    "sourceSpeciesId": "furafimon",
+    "targetSpeciesId": "pteromon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "pteromon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Wind Guardians",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "chicchimon-to-falcomon-2006",
+    "sourceSpeciesId": "chicchimon",
+    "targetSpeciesId": "falcomon-2006",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "falcomon-2006",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Wind Guardians",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "furimon-to-liollmon",
+    "sourceSpeciesId": "furimon",
+    "targetSpeciesId": "liollmon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "liollmon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "kapurimon-to-hagurumon",
+    "sourceSpeciesId": "kapurimon",
+    "targetSpeciesId": "hagurumon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "hagurumon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Metal Empire",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Virus",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "baumon-to-loogamon",
+    "sourceSpeciesId": "baumon",
+    "targetSpeciesId": "loogamon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "loogamon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nightmare Soldiers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Virus",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "bosamon-to-angoramon",
+    "sourceSpeciesId": "bosamon",
+    "targetSpeciesId": "angoramon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "angoramon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "bibimon-to-pulsemon",
+    "sourceSpeciesId": "bibimon",
+    "targetSpeciesId": "pulsemon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "pulsemon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "chappumon-to-kamemon",
+    "sourceSpeciesId": "chappumon",
+    "targetSpeciesId": "kamemon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "kamemon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Deep Savers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "pusurimon-to-herissmon",
+    "sourceSpeciesId": "pusurimon",
+    "targetSpeciesId": "herissmon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "herissmon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "puyoyomon-to-jellymon",
+    "sourceSpeciesId": "puyoyomon",
+    "targetSpeciesId": "jellymon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "jellymon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Deep Savers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "sakuttomon-to-ludomon",
+    "sourceSpeciesId": "sakuttomon",
+    "targetSpeciesId": "ludomon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "ludomon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Metal Empire",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Data",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "shaomon-to-labramon",
+    "sourceSpeciesId": "shaomon",
+    "targetSpeciesId": "labramon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "labramon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nightmare Soldiers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  },
+  {
+    "id": "yarmon-to-impmon",
+    "sourceSpeciesId": "yarmon",
+    "targetSpeciesId": "impmon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "impmon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nightmare Soldiers",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Virus",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
   }
 ]
