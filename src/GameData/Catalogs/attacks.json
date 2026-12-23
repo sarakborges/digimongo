@@ -414,5 +414,21 @@
     "element": "Null",
     "damage": 39,
     "cooldown": 8
+  },
+  "petit-twister": {
+    "id": "petit-twister",
+    "name": "Petit Twister",
+    "type": "fast",
+    "element": "Wind",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "blazing-ice": {
+    "id": "blazing-ice",
+    "name": "Blazing Ice",
+    "type": "charged",
+    "element": "Ice",
+    "damage": 39,
+    "cooldown": 8
   }
 }
