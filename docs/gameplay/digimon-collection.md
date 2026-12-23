@@ -1,7 +1,7 @@
 # Menu, coleção e detalhes dos Digimons
 
-**Status:** especificação funcional aprovada para implementação.  
-**Data:** 2026-12-04  
+**Status:** implementação da coleção atualizada em 2026-12-23.  
+**Data:** 2026-12-23  
 **Escopo:** botão principal do menu, navegação até a coleção de Digimons capturados e tela de detalhes de uma instância.
 
 ## 1. Objetivo
@@ -197,7 +197,7 @@ Na implementação atual, não exibir:
 
 - HP, enquanto não existir cálculo de HP integrado aos dados da instância.
 - Peso, altura e gênero, porque esses dados não existem no contrato atual.
-- Habilidades, favorito, digivolução ou transferência como ações funcionais.
+- Habilidades, favorito ou transferência como ações funcionais.
 
 A seção de treinamento permite aumentar o level em 0,5 até o máximo 50. O botão Power Up fica desabilitado quando o jogador não possui Digital Energy ou Species Codes suficientes. A previsão mostra o CP recalculado para o próximo level; o CP continua derivado e não é persistido.
 
@@ -300,7 +300,7 @@ Não incluído:
 - Geração manual ou reroll de IVs depois que o token já foi criado.
 - Favoritos, transferência, tags e filtros avançados.
 - Codes de atributo e de campo/família como custo do Power Up.
-- Digivolução, batalhas e habilidades.
+- Batalhas e habilidades.
 - Migração automática de dados legados locais para novas contas.
 
 ## 11. Critérios de aceite
@@ -374,3 +374,26 @@ O perfil mantém estatísticas de toda a jornada, independentes da coleção atu
 - `digitamasHatched`: total de Digitamas chocados.
 
 Os conjuntos são acumulados sem duplicatas. Os contadores de Digitama são atualizados pelos eventos explícitos de descoberta e incubação.
+
+
+## 13. Digivolução nos detalhes
+
+A evolução é apresentada como um card dentro dos detalhes da instância, junto às demais informações da forma.
+
+### 13.1 Encyclopedia
+
+O card lista os destinos referenciados pelos `patternIds` da espécie. A Encyclopedia é somente informativa: não apresenta botão EVOLVE, não consulta saldo de recursos e não permite alterar a instância.
+
+### 13.2 Collection
+
+O mesmo card lista cada forma possível e apresenta o botão EVOLVE alinhado à direita. O botão abre um modal para o Pattern correspondente.
+
+O modal apresenta todos os requisitos e a disponibilidade atual de cada recurso, a contribuição percentual por unidade, controles `+` e `-`, barra de progresso acumulado e ações CONFIRM/CANCEL. Cada requisito só pode ser selecionado até o limite que o jogador possui. CONFIRM é habilitado ao atingir 100% ou mais. CANCEL não altera a coleção nem os recursos.
+
+### 13.3 Catálogo e estado
+
+- `DigimonSpecies.patternIds` referencia Patterns estáticos de evolução.
+- `patterns.json` declara `id`, `targetSpeciesId` e os requisitos com tipo, recurso, contribuição percentual e unidades por seleção.
+- Patterns de evolução não são recompensas coletáveis nem composing patterns e não são armazenados no inventário ou em `discoveredPatterns`.
+- O endpoint autenticado `POST /api/players/digimons/evolve` valida a composição e atualiza a coleção e o perfil em transação idempotente.
+- A instância mantém o mesmo ID, level, IVs, nickname e data de captura; espécie, nome e ataques passam para a forma de destino.
