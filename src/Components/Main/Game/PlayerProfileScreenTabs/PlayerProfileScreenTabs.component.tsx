@@ -14,7 +14,6 @@ import { PlayerProfileScreenTabContent } from '../PlayerProfileScreenTabContent'
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 
-
 type PlayerProfileScreenTabsProps = {
   name: string
   experience: number

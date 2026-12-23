@@ -1,6 +1,6 @@
 .player-friend-profile-screen {
   position: relative;
-  padding: var(--space-4) var(--space-4) 0;
+  padding-top: var(--space-4);
   overflow: hidden;
 }
 
