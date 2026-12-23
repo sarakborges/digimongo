@@ -48,9 +48,7 @@ export function DigitamaCollectionList({
                 className="game-data-table-entry-visual digitama-collection-entry-visual"
                 aria-hidden="true"
               >
-                {presentation.image && (
-                  <img src={presentation.image} alt="" />
-                )}
+                {presentation.image && <img src={presentation.image} alt="" />}
               </span>
               <strong className="game-data-table-entry-title">
                 {presentation.name}
