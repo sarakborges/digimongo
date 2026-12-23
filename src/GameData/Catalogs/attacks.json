@@ -438,5 +438,21 @@
     "element": "Fire",
     "damage": 39,
     "cooldown": 8
+  },
+  "beak-pecker": {
+    "id": "beak-pecker",
+    "name": "Beak Pecker",
+    "type": "fast",
+    "element": "Null",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "feather-slash": {
+    "id": "feather-slash",
+    "name": "Feather Slash",
+    "type": "charged",
+    "element": "Wind",
+    "damage": 39,
+    "cooldown": 8
   }
 }

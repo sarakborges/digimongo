@@ -13,6 +13,8 @@ export type DigimonAttackId =
   | 'petit-twister'
   | 'blazing-ice'
   | 'blazing-fire'
+  | 'beak-pecker'
+  | 'feather-slash'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

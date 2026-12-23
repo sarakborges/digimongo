@@ -82,6 +82,7 @@ The roster contains 38 distinct In-Training species. Shared species such as Poro
 - **Chibimon → V-mon:** Daisuke's partner line in Digimon Adventure 02; Wikimon lists V-mon as an evolution of Chibimon.
 - **Chocomon → Lopmon:** Lopmon's Baby II form in Digimon Tamers; the Wikimon profile lists Chocomon among its evolutions from Baby II.
 - **Gummymon → Terriermon:** Henry's partner line in Digimon Tamers; the Wikimon profile lists Gummymon among Terriermon's previous forms.
+- **Poromon → Hawkmon:** Miyako's partner line in Digimon Adventure 02; Wikimon lists Poromon among Hawkmon's previous forms.
 
 ## Japanese reference names
 
@@ -169,7 +170,7 @@ The `image` property is optional. When a species has no dedicated image, or its 
 ## Sources
 
 Every species file links directly to its reference page through `referenceUrl`.
-Additional references for the imported species: [Agumon](https://wikimon.net/Agumon), [DORUmon](https://wikimon.net/DORUmon), [Guilmon](https://wikimon.net/Guilmon), [V-mon](https://wikimon.net/V-mon), [Lopmon](https://wikimon.net/Lopmon), [Terriermon](https://wikimon.net/Terriermon), [Xiaomon](https://wikimon.net/Xiaomon), [Tsumemon](https://wikimon.net/Tsumemon), [Peti Meramon](https://wikimon.net/Peti_Meramon), [Pagumon](https://wikimon.net/Pagumon), [Moonmon](https://wikimon.net/Moonmon), [Kyokyomon](https://wikimon.net/Kyokyomon), [Frimon](https://wikimon.net/Frimon), [Fluffymon](https://wikimon.net/Fluffymon), [Chicchimon](https://wikimon.net/Chicchimon), [Chapmon](https://wikimon.net/Chapmon), [Caprimon](https://wikimon.net/Caprimon), [Bowmon](https://wikimon.net/Bowmon), [Bosamon](https://wikimon.net/Bosamon), [Bibimon](https://wikimon.net/Bibimon), [Pusurimon](https://wikimon.net/Pusurimon), [Puyoyomon](https://wikimon.net/Puyoyomon) and [Sakuttomon](https://wikimon.net/Sakuttomon).
+Additional references for the imported species: [Agumon](https://wikimon.net/Agumon), [DORUmon](https://wikimon.net/DORUmon), [Guilmon](https://wikimon.net/Guilmon), [V-mon](https://wikimon.net/V-mon), [Lopmon](https://wikimon.net/Lopmon), [Terriermon](https://wikimon.net/Terriermon), [Hawkmon](https://wikimon.net/Hawkmon), [Xiaomon](https://wikimon.net/Xiaomon), [Tsumemon](https://wikimon.net/Tsumemon), [Peti Meramon](https://wikimon.net/Peti_Meramon), [Pagumon](https://wikimon.net/Pagumon), [Moonmon](https://wikimon.net/Moonmon), [Kyokyomon](https://wikimon.net/Kyokyomon), [Frimon](https://wikimon.net/Frimon), [Fluffymon](https://wikimon.net/Fluffymon), [Chicchimon](https://wikimon.net/Chicchimon), [Chapmon](https://wikimon.net/Chapmon), [Caprimon](https://wikimon.net/Caprimon), [Bowmon](https://wikimon.net/Bowmon), [Bosamon](https://wikimon.net/Bosamon), [Bibimon](https://wikimon.net/Bibimon), [Pusurimon](https://wikimon.net/Pusurimon), [Puyoyomon](https://wikimon.net/Puyoyomon) and [Sakuttomon](https://wikimon.net/Sakuttomon).
 
 - [Baby II / In-Training stage](https://wikimon.net/Baby_II)
 - [Digimon Adventure 02](https://wikimon.net/Digimon_Adventure_02)
