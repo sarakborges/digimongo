@@ -2,7 +2,9 @@
 
 ## Friend profiles
 
-The friends list opens a read-only profile for the selected player. It reuses the identity and activity presentation from the local player profile, including daily activity streaks, but does not expose EXP, level progression, or player metrics. The local player's profile remains the only place where those statistics are displayed.
+The friends list opens a read-only profile for the selected player. Each friend entry includes a cached public profile snapshot (`profile`) with identity, experience, and daily activity streaks, plus the viewer's available gift balance and the relationship's gift status. These snapshots arrive with the initial player bootstrap and are part of the authenticated player state; opening a friend profile must not issue a separate HTTP request.
+
+When a friend's name, experience, or daily activity streaks change, the backend sends a `friends.profile.updated` WebSocket message containing the updated public snapshot. The client patches that friend in the player-state cache directly. Gift and friendship status changes continue through the existing friends realtime messages and friends action/list response.
 
 Removing a friend is available only from that friend's profile. The floating actions are ordered with Gift above Remove Friend. The friends list shows a dated “gift to open” line for incoming pending gifts and a dated “gift sent / waiting for opening” line for outgoing pending gifts. Both can appear for the same friend when gifts are pending in both directions.
 
