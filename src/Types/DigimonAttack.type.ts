@@ -32,6 +32,8 @@ export type DigimonAttackId =
   | 'gao-rush'
   | 'nuts-shoot'
   | 'lala-screw'
+  | 'petit-fire'
+  | 'little-horn'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

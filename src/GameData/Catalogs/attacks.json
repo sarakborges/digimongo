@@ -590,5 +590,21 @@
     "element": "Plant",
     "damage": 38,
     "cooldown": 8
+  },
+  "petit-fire": {
+    "id": "petit-fire",
+    "name": "Petit Fire",
+    "type": "fast",
+    "element": "Fire",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "little-horn": {
+    "id": "little-horn",
+    "name": "Little Horn",
+    "type": "charged",
+    "element": "Null",
+    "damage": 39,
+    "cooldown": 8
   }
 }
