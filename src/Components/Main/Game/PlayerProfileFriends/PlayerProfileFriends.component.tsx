@@ -36,14 +36,12 @@ export function PlayerProfileFriends({
       ) ?? selectedFriend
 
     return (
-      <div className="player-profile-friends-profile">
-        <PlayerFriendProfileScreen
-          friend={friend}
-          onBack={() => onSelectFriend(null)}
-          onRemoveFriend={actions.removeFriend}
-          notifyGameEvent={notifyGameEvent}
-        />
-      </div>
+      <PlayerFriendProfileScreen
+        friend={friend}
+        onBack={() => onSelectFriend(null)}
+        onRemoveFriend={actions.removeFriend}
+        notifyGameEvent={notifyGameEvent}
+      />
     )
   }
 

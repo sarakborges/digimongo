@@ -4,6 +4,10 @@
   animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 
+.player-profile-screen > .game-screen-layout-header-controls {
+  left: 0;
+}
+
 .game-screen-layout.player-profile-screen-friend-selected {
   padding-bottom: 0;
 }

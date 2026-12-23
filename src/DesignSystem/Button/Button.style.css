@@ -84,6 +84,18 @@
   height: var(--icon-size-sm);
 }
 
+.button-control-small {
+  flex-basis: var(--control-height-small);
+  width: var(--control-height-small);
+  height: var(--control-height-small);
+  min-height: var(--control-height-small);
+}
+
+.button-control-small svg {
+  width: var(--icon-size-xs);
+  height: var(--icon-size-xs);
+}
+
 .button-violet {
   color: var(--palette-white);
   background-color: var(--palette-violet);

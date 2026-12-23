@@ -20,7 +20,7 @@ export function DigimonCollectionEmptyState({
         .filter(Boolean)
         .join(' ')}
     >
-      <h2 className="game-ui-heading">{title}</h2>
+      <span className="digimon-collection-empty-state-title">{title}</span>
       {description && <p>{description}</p>}
     </div>
   )

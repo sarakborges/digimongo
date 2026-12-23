@@ -55,7 +55,7 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
 
   return (
     <div
-      className="player-profile-friends game-screen-tab-panel"
+      className="player-profile-friends-tabs game-screen-tab-panel"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
       onPointerMove={swipe.handlePointerMove}
