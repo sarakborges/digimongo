@@ -12,9 +12,7 @@ export function GameScreenContentPanel({
   const panelClassName = [
     'game-screen-content-panel',
     className
-  ]
-    .filter(Boolean)
-    .join(' ')
+  ].filter(Boolean).join(' ')
 
   return (
     <div
