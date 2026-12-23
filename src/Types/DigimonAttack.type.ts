@@ -40,6 +40,7 @@ export type DigimonAttackId =
   | 'marching-fishes'
   | 'ostri-kick'
   | 'magical-fire'
+  | 'petit-thunder'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

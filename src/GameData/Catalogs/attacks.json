@@ -654,5 +654,13 @@
     "element": "Fire",
     "damage": 40,
     "cooldown": 8
+  },
+  "petit-thunder": {
+    "id": "petit-thunder",
+    "name": "Petit Thunder",
+    "type": "charged",
+    "element": "Electricity",
+    "damage": 39,
+    "cooldown": 8
   }
 }

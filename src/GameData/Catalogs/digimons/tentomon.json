@@ -1,0 +1,39 @@
+{
+  "id": "tentomon",
+  "name": "Tentomon",
+  "japaneseName": "テントモン",
+  "fields": [
+    "Nature Spirits"
+  ],
+  "codeFragmentDrop": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "The original type of Insect Digimon. Although it has a hard shell, it has low aggression and retains friendly sentiments, enjoying flowers and naps in the shade. Its hard claws are dexterous, and it can amplify static electricity with its wings.",
+  "referenceUrl": "https://wikimon.net/Tentomon",
+  "attackIds": [
+    "scratch-beat",
+    "petit-thunder"
+  ],
+  "baseStats": {
+    "attack": 52,
+    "defense": 58,
+    "stamina": 63
+  },
+  "stage": "Rookie",
+  "attribute": "Vaccine",
+  "patternDropChance": 0.05,
+  "capture": {
+    "clicksRequired": 5,
+    "missEscapeChanceIncrease": 0.1,
+    "movementPattern": "mixed",
+    "movementSpeed": 24,
+    "hitboxWidth": 164,
+    "hitboxHeight": 164,
+    "movementSpeedRange": {
+      "min": 20,
+      "max": 28
+    },
+    "movementFrequency": 1.05
+  }
+}
