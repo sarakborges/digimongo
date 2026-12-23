@@ -17,6 +17,8 @@ export type DigimonAttackId =
   | 'feather-slash'
   | 'scratch-beat'
   | 'rolling-stone'
+  | 'air-shot'
+  | 'hane-binta'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

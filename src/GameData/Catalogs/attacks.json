@@ -470,5 +470,21 @@
     "element": "Earth",
     "damage": 40,
     "cooldown": 8.5
+  },
+  "air-shot": {
+    "id": "air-shot",
+    "name": "Air Shot",
+    "type": "fast",
+    "element": "Wind",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "hane-binta": {
+    "id": "hane-binta",
+    "name": "Hane Binta",
+    "type": "charged",
+    "element": "Null",
+    "damage": 38,
+    "cooldown": 8
   }
 }
