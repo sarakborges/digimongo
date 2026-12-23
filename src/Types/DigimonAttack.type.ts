@@ -45,6 +45,8 @@ export type DigimonAttackId =
   | 'crazy-giggle'
   | 'gazimon-claw'
   | 'paralyze-breath'
+  | 'melt-wax'
+  | 'bonfire'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

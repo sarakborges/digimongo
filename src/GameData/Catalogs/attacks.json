@@ -694,5 +694,21 @@
     "element": "Dark",
     "damage": 39,
     "cooldown": 8
+  },
+  "melt-wax": {
+    "id": "melt-wax",
+    "name": "Melt Wax",
+    "type": "fast",
+    "element": "Fire",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "bonfire": {
+    "id": "bonfire",
+    "name": "Bonfire",
+    "type": "charged",
+    "element": "Fire",
+    "damage": 39,
+    "cooldown": 8
   }
 }
