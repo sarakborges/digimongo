@@ -28,7 +28,6 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "unpredictable",
     "movementSpeed": 41,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
@@ -40,7 +39,12 @@
     "movementPauseDuration": {
       "min": 0.08,
       "max": 0.3
-    }
+    },
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ]
   },
   "referenceAttacks": [
     "Crazy Giggle",

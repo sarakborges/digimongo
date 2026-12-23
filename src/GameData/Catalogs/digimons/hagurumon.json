@@ -27,7 +27,6 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "mixed",
     "movementSpeed": 27,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
@@ -35,7 +34,12 @@
       "min": 23,
       "max": 31
     },
-    "movementFrequency": 0.62
+    "movementFrequency": 0.62,
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ]
   },
   "referenceAttacks": [
     "Darkness Gear",
