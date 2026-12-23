@@ -3,7 +3,6 @@ import { DIGITAMA_BY_ID } from '../../../../GameData/Digitamas'
 import { DIGIMON_FIELD_BY_ID } from '../../../../GameData/Fields'
 import type { PlayerDigitama } from '../../../../Types'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
-import { FaEgg } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -13,13 +12,14 @@ type DigitamaCollectionListProps = {
   digitamas: PlayerDigitama[]
 }
 
-function getDigitamaFieldName(digitamaId?: string) {
+function getDigitamaPresentation(digitamaId?: string) {
   const fieldId = DIGITAMA_BY_ID[digitamaId ?? '']?.fieldId
+  const field = DIGIMON_FIELD_BY_ID[fieldId ?? '']
 
-  return (
-    DIGIMON_FIELD_BY_ID[fieldId ?? '']?.name ??
-    getTexts('DIGIMON_FIELD_UNKNOWN')
-  )
+  return {
+    name: field?.name ?? getTexts('DIGIMON_FIELD_UNKNOWN'),
+    image: field ? `/digitamas/${field.id}.png` : undefined
+  }
 }
 
 export function DigitamaCollectionList({
@@ -39,16 +39,25 @@ export function DigitamaCollectionList({
       <GameDataTable
         items={digitamas}
         getKey={(digitama) => digitama.id}
-        renderItem={(digitama) => (
-          <article className="game-data-table-entry digitama-collection-entry">
-            <span className="game-data-table-entry-visual digitama-collection-entry-visual">
-              <FaEgg aria-hidden="true" />
-            </span>
-            <strong className="game-data-table-entry-title">
-              {getDigitamaFieldName(digitama.digitamaId)}
-            </strong>
-          </article>
-        )}
+        renderItem={(digitama) => {
+          const presentation = getDigitamaPresentation(digitama.digitamaId)
+
+          return (
+            <article className="game-data-table-entry digitama-collection-entry">
+              <span
+                className="game-data-table-entry-visual digitama-collection-entry-visual"
+                aria-hidden="true"
+              >
+                {presentation.image && (
+                  <img src={presentation.image} alt="" />
+                )}
+              </span>
+              <strong className="game-data-table-entry-title">
+                {presentation.name}
+              </strong>
+            </article>
+          )
+        }}
       />
     </div>
   )
