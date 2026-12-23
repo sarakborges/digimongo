@@ -790,5 +790,21 @@
     "element": "Null",
     "damage": 40,
     "cooldown": 8
+  },
+  "command-input": {
+    "id": "command-input",
+    "name": "Command Input",
+    "type": "fast",
+    "element": "Null",
+    "damage": 7,
+    "cooldown": 1.5
+  },
+  "darkness-gear": {
+    "id": "darkness-gear",
+    "name": "Darkness Gear",
+    "type": "charged",
+    "element": "Dark",
+    "damage": 40,
+    "cooldown": 8
   }
 }

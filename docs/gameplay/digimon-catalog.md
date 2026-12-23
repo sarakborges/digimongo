@@ -106,6 +106,8 @@ The roster contains 38 distinct In-Training species. Shared species such as Poro
 
 - **Furimon (Frimon) → Liollmon:** a direct route listed by Digimon Accel Justice Genome; the Liollmon profile lists Vaccine, Nature Spirits, Lio Claw, and Critical Bite.
 
+- **Kapurimon (Caprimon) → Hagurumon:** a direct evolution listed in Digimon Championship, Digimon Story: Sunburst & Moonlight, and Digimon Story: Lost Evolution. Hagurumon has the official Field Metal Empire and Virus attribute.
+
 ## Japanese reference names
 
 Canonical Japanese romanization takes precedence over localized dub spellings:
@@ -253,3 +255,6 @@ Referências: perfis individuais da [Wikimon](https://wikimon.net/Field), inclui
 
 
 Additional Rookie import reference: [Liollmon](https://wikimon.net/Liollmon).
+
+
+Additional Rookie import reference: [Hagurumon](https://wikimon.net/Hagurumon).
