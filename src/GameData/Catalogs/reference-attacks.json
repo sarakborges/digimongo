@@ -141,8 +141,8 @@
   },
   "drillhornspecial": {
     "element": "Steel",
-    "damage": 7,
-    "cooldown": 1.5
+    "damage": 38,
+    "cooldown": 8
   },
   "crushnail": {
     "element": "Null",
