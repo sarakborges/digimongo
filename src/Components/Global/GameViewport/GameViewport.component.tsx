@@ -1,4 +1,5 @@
-import { createContext, type ReactNode, useEffect, useState } from 'react'
+import { createContext, useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 
 import './GameViewport.style.css'
 

@@ -1,5 +1,5 @@
-import type { AccessPointInteractionResult } from '../../../Types'
 import { DIGITAMA_BY_ID } from '../../../GameData/Digitamas'
+import type { AccessPointInteractionResult } from '../../../Types'
 import { getTextLocale, getTexts } from '../../Language'
 import { getInventoryItemTexts } from '../Inventory/getInventoryItemTexts.helper'
 
