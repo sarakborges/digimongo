@@ -28,17 +28,17 @@
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
     "movementPattern": "unpredictable",
-    "movementSpeed": 24,
+    "movementSpeed": 32,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
     "movementSpeedRange": {
-      "min": 20,
-      "max": 29
+      "min": 27,
+      "max": 37
     },
-    "movementFrequency": 0.9,
+    "movementFrequency": 0.65,
     "movementPauseDuration": {
-      "min": 0.45,
-      "max": 1.1
+      "min": 0.15,
+      "max": 0.45
     }
   },
   "referenceAttacks": [
