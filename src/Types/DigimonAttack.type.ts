@@ -8,6 +8,8 @@ export type DigimonAttackId =
   | 'metal-cannon'
   | 'wild-scratch'
   | 'fireball'
+  | 'bunbun-punch'
+  | 'v-mon-head'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'
