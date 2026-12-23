@@ -12,7 +12,6 @@ import { getTexts } from '../../../../Helpers/Language'
 
 type PlayerFriendProfileActionsProps = {
   profile: PlayerFriendProfile | null
-  isLoading: boolean
   isBusy: boolean
   onSendGift: () => Promise<PlayerFriendGiftActionResult>
   onOpenGift: () => Promise<PlayerFriendGiftActionResult>
@@ -24,7 +23,6 @@ type PlayerFriendProfileActionsProps = {
 
 export function PlayerFriendProfileActions({
   profile,
-  isLoading,
   isBusy,
   onSendGift,
   onOpenGift,
@@ -38,7 +36,6 @@ export function PlayerFriendProfileActions({
   const giftSent = profile?.giftStatus === 'sent'
   const giftSentToday = profile?.giftStatus === 'sent-today'
   const giftDisabled =
-    isLoading ||
     isBusy ||
     giftSent ||
     giftSentToday ||

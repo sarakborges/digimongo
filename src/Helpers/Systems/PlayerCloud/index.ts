@@ -12,5 +12,6 @@ export {
   performPlayerFriendGiftAction,
   resetPlayerCloudSession,
   subscribePlayerCloudState,
+  updatePlayerFriendProfile,
   updatePlayerCloudProfile
 } from './playerCloudStore.helper'

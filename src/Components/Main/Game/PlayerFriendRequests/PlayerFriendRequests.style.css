@@ -4,7 +4,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: var(--space-4);
-  padding-top: var(--space-6);
 }
 
 .player-friend-requests::before {
@@ -29,4 +28,5 @@
   font-size: var(--font-size-sm);
   font-weight: 850;
   letter-spacing: var(--letter-spacing-wider);
+  text-align: center;
 }

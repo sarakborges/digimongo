@@ -9,6 +9,7 @@ import { PlayerProfileMeTab } from '../PlayerProfileMeTab'
 
 type PlayerProfileScreenTabContentProps = {
   tab: 'me' | 'friends'
+  friendsListResetKey: number
   name: string
   experience: number
   digitalEnergy: number
@@ -28,6 +29,7 @@ type PlayerProfileScreenTabContentProps = {
 
 export function PlayerProfileScreenTabContent({
   tab,
+  friendsListResetKey,
   name,
   experience,
   digitalEnergy,
@@ -62,6 +64,7 @@ export function PlayerProfileScreenTabContent({
   return (
     <PlayerProfileFriends
       notifyGameEvent={notifyGameEvent}
+      friendsListResetKey={friendsListResetKey}
       onBoundarySwipe={onBoundarySwipe}
       selectedFriend={selectedFriend}
       onSelectFriend={onSelectFriend}
