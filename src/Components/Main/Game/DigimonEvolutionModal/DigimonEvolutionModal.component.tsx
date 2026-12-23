@@ -87,6 +87,7 @@ export function DigimonEvolutionModal({
               label={getDigimonEvolutionRequirementLabel(requirement)}
               quantity={selection[key] ?? 0}
               available={available}
+              percentage={requirement.percentage}
               onDecrease={() => updateQuantity(requirement, -1)}
               onIncrease={() => updateQuantity(requirement, 1)}
               disabled={isSaving}

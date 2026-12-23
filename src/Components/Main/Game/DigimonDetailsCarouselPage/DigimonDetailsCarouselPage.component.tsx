@@ -1,6 +1,10 @@
 import type { CSSProperties, TransitionEventHandler } from 'react'
 
-import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import type {
+  CapturedDigimon,
+  DigimonEvolutionSelection,
+  DigimonSpecies
+} from '../../../../Types'
 import { DigimonDetailsScreenPage } from '../DigimonDetailsScreenPage'
 
 type DigimonDetailsCarouselPageProps = {
@@ -10,6 +14,9 @@ type DigimonDetailsCarouselPageProps = {
   idSuffix: string
   digitalEnergy: number
   speciesCodes: Record<string, number>
+  fieldCodes: Record<string, number>
+  attributeCodes: Record<string, number>
+  onEvolve?: (patternId: string, composition: DigimonEvolutionSelection[]) => Promise<boolean>
   pageStyle: CSSProperties
   interactionClass: string
   onTrain: () => Promise<boolean>
@@ -24,6 +31,9 @@ export function DigimonDetailsCarouselPage({
   idSuffix,
   digitalEnergy,
   speciesCodes,
+  fieldCodes,
+  attributeCodes,
+  onEvolve,
   pageStyle,
   interactionClass,
   onTrain,
@@ -51,7 +61,10 @@ export function DigimonDetailsCarouselPage({
         idSuffix={idSuffix}
         digitalEnergy={digitalEnergy}
         speciesCodes={speciesCodes}
+        fieldCodes={fieldCodes}
+        attributeCodes={attributeCodes}
         onTrain={onTrain}
+        onEvolve={position === 'current' ? onEvolve : undefined}
         onRequestRename={onRequestRename}
       />
     </div>

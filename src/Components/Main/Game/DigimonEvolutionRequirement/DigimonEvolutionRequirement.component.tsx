@@ -6,6 +6,7 @@ type DigimonEvolutionRequirementProps = {
   label: string
   quantity: number
   available: number
+  percentage: number
   onDecrease: () => void
   onIncrease: () => void
   disabled?: boolean
@@ -15,6 +16,7 @@ export function DigimonEvolutionRequirement({
   label,
   quantity,
   available,
+  percentage,
   onDecrease,
   onIncrease,
   disabled = false
@@ -27,6 +29,9 @@ export function DigimonEvolutionRequirement({
           '{{SELECTED}}': String(quantity),
           '{{AVAILABLE}}': String(available)
         })}</strong>
+        <span>{getTexts('GAME_EVOLUTION_REQUIREMENT_PERCENTAGE', {
+          '{{PERCENT}}': String(percentage)
+        })}</span>
       </div>
       <div className="digimon-evolution-modal-requirement-controls">
         <Button

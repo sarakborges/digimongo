@@ -5,6 +5,7 @@ import { DigimonDetailsEvaluation } from '../DigimonDetailsEvaluation'
 import { DigimonDetailsHero } from '../DigimonDetailsHero'
 import { DigimonDetailsScrollArea } from '../DigimonDetailsScrollArea'
 import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
+import { DigimonEvolutionCard } from '../DigimonEvolutionCard'
 import type { DigimonDetailsScreenPageProps } from './DigimonDetailsScreenPage.type'
 
 import {
@@ -23,7 +24,10 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   idSuffix,
   digitalEnergy,
   speciesCodes,
+  fieldCodes,
+  attributeCodes,
   onTrain,
+  onEvolve,
   onRequestRename
 }) => {
   const displayName = getDigimonDisplayName(digimon, species)
@@ -81,6 +85,11 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
         digitalEnergy={digitalEnergy}
         speciesCodeCount={speciesCodes[digimon.speciesId] ?? 0}
         onTrain={onTrain}
+      />
+      <DigimonEvolutionCard
+        species={species}
+        resources={{ digitalEnergy, speciesCodes, fieldCodes, attributeCodes }}
+        onEvolve={onEvolve}
       />
       <DigimonDetailsAttacks attacks={attacks} />
       <p className="digimon-details-screen-caught">

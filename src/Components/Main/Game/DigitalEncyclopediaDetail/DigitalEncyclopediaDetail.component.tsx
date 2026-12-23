@@ -4,6 +4,7 @@ import { DigitalEncyclopediaReferenceAttacks } from '../DigitalEncyclopediaRefer
 import { DigimonDetailsScrollArea } from '../DigimonDetailsScrollArea'
 import { DigitalEncyclopediaDetailFacts } from '../DigitalEncyclopediaDetailFacts'
 import { DigitalEncyclopediaDetailHeader } from '../DigitalEncyclopediaDetailHeader'
+import { DigimonEvolutionCard } from '../DigimonEvolutionCard'
 
 import { getDigimonAttacks } from '../../../../Helpers/Digimon'
 
@@ -26,6 +27,7 @@ export function DigitalEncyclopediaDetail({
       <DigimonDetailsScrollArea>
         <DigitalEncyclopediaDetailHeader species={species} />
         <DigitalEncyclopediaDetailFacts species={species} />
+        <DigimonEvolutionCard species={species} />
         {species.referenceAttacks?.length ? (
           <DigitalEncyclopediaReferenceAttacks attacks={species.referenceAttacks} />
         ) : (

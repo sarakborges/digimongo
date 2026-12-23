@@ -1,6 +1,10 @@
 import type { CSSProperties, TransitionEventHandler } from 'react'
 
-import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import type {
+  CapturedDigimon,
+  DigimonEvolutionSelection,
+  DigimonSpecies
+} from '../../../../Types'
 import { DigimonDetailsCarouselPage } from '../DigimonDetailsCarouselPage'
 
 import './DigimonDetailsCarousel.style.css'
@@ -14,6 +18,9 @@ type DigimonDetailsCarouselProps = {
   nextSpecies?: DigimonSpecies
   digitalEnergy: number
   speciesCodes: Record<string, number>
+  fieldCodes: Record<string, number>
+  attributeCodes: Record<string, number>
+  onEvolve: (patternId: string, composition: DigimonEvolutionSelection[]) => Promise<boolean>
   pageStyle: CSSProperties
   interactionClass: string
   onTrain: () => Promise<boolean>
@@ -30,6 +37,9 @@ export function DigimonDetailsCarousel({
   nextSpecies,
   digitalEnergy,
   speciesCodes,
+  fieldCodes,
+  attributeCodes,
+  onEvolve,
   pageStyle,
   interactionClass,
   onTrain,
@@ -46,6 +56,8 @@ export function DigimonDetailsCarousel({
           idSuffix="previous"
           digitalEnergy={digitalEnergy}
           speciesCodes={speciesCodes}
+          fieldCodes={fieldCodes}
+          attributeCodes={attributeCodes}
           pageStyle={pageStyle}
           interactionClass={interactionClass}
           onTrain={onTrain}
@@ -58,6 +70,9 @@ export function DigimonDetailsCarousel({
         idSuffix="current"
         digitalEnergy={digitalEnergy}
         speciesCodes={speciesCodes}
+        fieldCodes={fieldCodes}
+        attributeCodes={attributeCodes}
+        onEvolve={onEvolve}
         pageStyle={pageStyle}
         interactionClass={interactionClass}
         onTrain={onTrain}
@@ -72,6 +87,8 @@ export function DigimonDetailsCarousel({
           idSuffix="next"
           digitalEnergy={digitalEnergy}
           speciesCodes={speciesCodes}
+          fieldCodes={fieldCodes}
+          attributeCodes={attributeCodes}
           pageStyle={pageStyle}
           interactionClass={interactionClass}
           onTrain={onTrain}

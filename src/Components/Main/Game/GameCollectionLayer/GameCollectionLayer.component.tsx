@@ -15,6 +15,8 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
   nextDigimon,
   digitalEnergy,
   speciesCodes,
+  fieldCodes,
+  attributeCodes,
   selectedIndex,
   visibleCount,
   onBack,
@@ -22,6 +24,7 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
   onVisibleIdsChange,
   onSortPreferencesChange,
   onTrain,
+  onEvolve,
   onRename,
   onBackFromDetails,
   onDecompose,
@@ -56,7 +59,10 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
         }
         digitalEnergy={digitalEnergy}
         speciesCodes={speciesCodes}
+        fieldCodes={fieldCodes}
+        attributeCodes={attributeCodes}
         onTrain={onTrain}
+        onEvolve={onEvolve}
         onRename={onRename}
         onBack={onBackFromDetails}
         onDecompose={onDecompose}
