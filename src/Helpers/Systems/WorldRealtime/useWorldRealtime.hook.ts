@@ -4,7 +4,7 @@ import type { Coordinates, WorldSnapshot } from '../../../Types'
 import {
   getPlayerCloudAccessToken,
   getPlayerCloudApiBaseUrl,
-  refreshPlayerFriendsState
+  updatePlayerFriendProfile
 } from '../PlayerCloud/playerCloudStore.helper'
 import { parseWorldSnapshot } from './parseWorldSnapshot.helper'
 import {
@@ -32,6 +32,8 @@ type RealtimeMessage = {
   spawns?: unknown
   code?: string
   requesterName?: string
+  friendId?: unknown
+  profile?: unknown
 }
 
 const POSITION_SYNC_INTERVAL_MS = 5000
@@ -171,24 +173,20 @@ export function useWorldRealtime({
           return
         }
 
+        if (message.type === 'friends.profile.updated') {
+          if (typeof message.friendId === 'string') {
+            updatePlayerFriendProfile(message.friendId, message.profile)
+          }
+          return
+        }
+
         if (message.type === 'friends.gift.updated') {
-          void refreshPlayerFriendsState().catch((error) => {
-            console.error(
-              'Could not refresh friends after a gift update.',
-              error
-            )
-          })
           window.dispatchEvent(new Event(FRIENDS_UPDATED_EVENT))
           return
         }
 
         if (message.type === 'friends.removed') {
-          void refreshPlayerFriendsState().catch((error) => {
-            console.error(
-              'Could not refresh friends after a realtime update.',
-              error
-            )
-          })
+          window.dispatchEvent(new Event(FRIENDS_UPDATED_EVENT))
           window.dispatchEvent(
             new CustomEvent(FRIEND_REQUEST_STATUS_EVENT, {
               detail: { status: 'removed' }
@@ -198,12 +196,6 @@ export function useWorldRealtime({
         }
 
         if (message.type?.startsWith('friends.request.')) {
-          void refreshPlayerFriendsState().catch((error) => {
-            console.error(
-              'Could not refresh friends after a realtime update.',
-              error
-            )
-          })
           window.dispatchEvent(new Event(FRIENDS_UPDATED_EVENT))
         }
 
