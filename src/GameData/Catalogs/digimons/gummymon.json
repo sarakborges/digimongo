@@ -2,7 +2,9 @@
   "id": "gummymon",
   "name": "Gummymon",
   "japaneseName": "グミモン",
-  "fields": ["Nature Spirits"],
+  "fields": [
+    "Nature Spirits"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -10,7 +12,10 @@
   "description": "An energetic, cheerful Digimon with a soft, unstable body and hardened horn tips. It intimidates opponents with headbutts and can spit adhesive bubbles.",
   "referenceUrl": "https://wikimon.net/Gummymon",
   "image": "/digimons/gummymon.png",
-  "attackIds": ["san-no-awa-fast", "double-bobble"],
+  "attackIds": [
+    "san-no-awa-fast",
+    "double-bobble"
+  ],
   "baseStats": {
     "attack": 34,
     "defense": 35,
@@ -22,7 +27,6 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "mixed",
     "movementSpeed": 32,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
@@ -30,7 +34,14 @@
       "min": 26,
       "max": 36
     },
-    "movementFrequency": 1
+    "movementFrequency": 1,
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ]
   },
-  "patternIds": ["gummymon-to-terriermon"]
+  "patternIds": [
+    "gummymon-to-terriermon"
+  ]
 }

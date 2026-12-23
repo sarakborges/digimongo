@@ -31,7 +31,6 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "chaotic",
     "movementSpeed": 38,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
@@ -39,7 +38,12 @@
       "min": 34,
       "max": 44
     },
-    "movementFrequency": 0.38
+    "movementFrequency": 0.38,
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ]
   },
   "referenceAttacks": [
     "Rock Breaker",

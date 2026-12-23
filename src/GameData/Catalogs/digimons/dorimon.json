@@ -2,7 +2,9 @@
   "id": "dorimon",
   "name": "Dorimon",
   "japaneseName": "ドリモン",
-  "fields": ["Nature Spirits"],
+  "fields": [
+    "Nature Spirits"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -10,7 +12,11 @@
   "description": "A wild Lesser Digimon built for straight-line speed. It dislikes domestication and may charge recklessly at anything that approaches; its hardened ears act like horns.",
   "referenceUrl": "https://wikimon.net/Dorimon",
   "image": "/digimons/dorimon.png",
-  "attackIds": ["charge", "san-no-awa-fast", "metal-drop"],
+  "attackIds": [
+    "charge",
+    "san-no-awa-fast",
+    "metal-drop"
+  ],
   "baseStats": {
     "attack": 40,
     "defense": 38,
@@ -22,10 +28,14 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "horizontal",
     "movementSpeed": 44,
     "hitboxWidth": 164,
-    "hitboxHeight": 164
+    "hitboxHeight": 164,
+    "movementPatterns": [
+      "horizontal"
+    ]
   },
-  "patternIds": ["dorimon-to-dorumon"]
+  "patternIds": [
+    "dorimon-to-dorumon"
+  ]
 }
