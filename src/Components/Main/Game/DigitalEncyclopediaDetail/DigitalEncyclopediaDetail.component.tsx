@@ -26,20 +26,20 @@ export function DigitalEncyclopediaDetail({
 
   return (
     <DigimonDetailsScrollArea>
-        <DigitalEncyclopediaDetailHeader species={species} />
-        <DigitalEncyclopediaDetailFacts species={species} />
-        <DigimonEvolutionCard
-          species={species}
-          title="POSSIBLE EVOLUTIONS"
-          onSelectSpecies={onSelectSpecies}
+      <DigitalEncyclopediaDetailHeader species={species} />
+      <DigitalEncyclopediaDetailFacts species={species} />
+      <DigimonEvolutionCard
+        species={species}
+        title="POSSIBLE EVOLUTIONS"
+        onSelectSpecies={onSelectSpecies}
+      />
+      {species.referenceAttacks?.length ? (
+        <DigitalEncyclopediaReferenceAttacks
+          attacks={species.referenceAttacks}
         />
-        {species.referenceAttacks?.length ? (
-          <DigitalEncyclopediaReferenceAttacks
-            attacks={species.referenceAttacks}
-          />
-        ) : (
-          <DigimonDetailsAttacks attacks={attacks} />
-        )}
+      ) : (
+        <DigimonDetailsAttacks attacks={attacks} />
+      )}
     </DigimonDetailsScrollArea>
   )
 }

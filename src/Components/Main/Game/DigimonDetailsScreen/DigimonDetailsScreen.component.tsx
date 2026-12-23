@@ -82,20 +82,20 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       <GameScreenContentPanel className="digimon-details-screen-content">
         <DigimonDetailsCarousel
           digimon={digimon}
-        species={species}
-        previousDigimon={previousDigimon}
-        previousSpecies={previousSpecies}
-        nextDigimon={nextDigimon}
-        nextSpecies={nextSpecies}
-        digitalEnergy={digitalEnergy}
-        speciesCodes={speciesCodes}
-        fieldCodes={fieldCodes}
-        attributeCodes={attributeCodes}
-        pageStyle={carousel.pageStyle}
-        interactionClass={carousel.interactionClass}
-        onTrain={onTrain}
-        onEvolve={onEvolve}
-        onRequestRename={dialogs.openNickname}
+          species={species}
+          previousDigimon={previousDigimon}
+          previousSpecies={previousSpecies}
+          nextDigimon={nextDigimon}
+          nextSpecies={nextSpecies}
+          digitalEnergy={digitalEnergy}
+          speciesCodes={speciesCodes}
+          fieldCodes={fieldCodes}
+          attributeCodes={attributeCodes}
+          pageStyle={carousel.pageStyle}
+          interactionClass={carousel.interactionClass}
+          onTrain={onTrain}
+          onEvolve={onEvolve}
+          onRequestRename={dialogs.openNickname}
           onTransitionEnd={carousel.handleTransitionEnd}
         />
       </GameScreenContentPanel>
