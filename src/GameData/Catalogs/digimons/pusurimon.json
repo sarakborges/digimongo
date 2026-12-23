@@ -2,7 +2,9 @@
   "id": "pusurimon",
   "name": "Pusurimon",
   "japaneseName": "プスリモン",
-  "fields": ["Nature Spirits"],
+  "fields": [
+    "Nature Spirits"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -10,7 +12,10 @@
   "description": "An energetic quadruped with yellow spines that can curl into a compact, spinning ball for a jumping tackle.",
   "referenceUrl": "https://wikimon.net/Pusurimon",
   "image": "/digimons/pusurimon.png",
-  "attackIds": ["tackle-fast", "chikuchiku-rolling"],
+  "attackIds": [
+    "tackle-fast",
+    "chikuchiku-rolling"
+  ],
   "baseStats": {
     "attack": 43,
     "defense": 40,
@@ -26,5 +31,8 @@
     "movementSpeed": 30,
     "hitboxWidth": 164,
     "hitboxHeight": 164
-  }
+  },
+  "patternIds": [
+    "pusurimon-to-herissmon"
+  ]
 }

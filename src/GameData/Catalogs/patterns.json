@@ -39,7 +39,8 @@
         "percentage": 5,
         "amountPerUnit": 1
       }
-    ]
+    ],
+    "sourceSpeciesId": "koromon"
   },
   {
     "id": "dorimon-to-dorumon",
