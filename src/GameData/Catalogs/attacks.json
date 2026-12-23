@@ -838,5 +838,21 @@
     "element": "Wind",
     "damage": 39,
     "cooldown": 8
+  },
+  "elec-rush": {
+    "id": "elec-rush",
+    "name": "Elec Rush",
+    "type": "fast",
+    "element": "Electricity",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "petit-impulse": {
+    "id": "petit-impulse",
+    "name": "Petit Impulse",
+    "type": "charged",
+    "element": "Electricity",
+    "damage": 39,
+    "cooldown": 8
   }
 }

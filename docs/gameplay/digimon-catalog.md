@@ -112,6 +112,8 @@ The roster contains 38 distinct In-Training species. Shared species such as Poro
 
 - **Bosamon → Angoramon:** the direct evolution listed in the Vital Bracelet Digital Monster and other Wikimon references; Angoramon is Ruri's partner in Digimon Ghost Game.
 
+- **Bibimon → Pulsemon:** the direct evolution listed for the Vital Bracelet Digital Monster and Vital Bracelet BE, and in the Digimon Seekers partner profile for Leon Alexander. Nature Spirits is an internal gameplay Field classification, not an official Field listing.
+
 ## Japanese reference names
 
 Canonical Japanese romanization takes precedence over localized dub spellings:
@@ -268,3 +270,6 @@ Additional Rookie import reference: [Loogarmon](https://wikimon.net/Loogarmon).
 
 
 Additional Rookie import reference: [Angoramon](https://wikimon.net/Angoramon).
+
+
+Additional Rookie import reference: [Pulsemon](https://wikimon.net/Pulsemon).
