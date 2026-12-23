@@ -758,5 +758,21 @@
     "element": "Wind",
     "damage": 40,
     "cooldown": 8
+  },
+  "scratch-smash": {
+    "id": "scratch-smash",
+    "name": "Scratch Smash",
+    "type": "fast",
+    "element": "Wind",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "shuririnken": {
+    "id": "shuririnken",
+    "name": "Shuririnken",
+    "type": "charged",
+    "element": "Wind",
+    "damage": 40,
+    "cooldown": 8
   }
 }

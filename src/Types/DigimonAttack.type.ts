@@ -53,6 +53,8 @@ export type DigimonAttackId =
   | 'iaijin'
   | 'wind-slicer'
   | 'rumble-claw'
+  | 'scratch-smash'
+  | 'shuririnken'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'
