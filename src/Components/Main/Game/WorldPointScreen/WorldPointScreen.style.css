@@ -6,6 +6,20 @@
     both;
 }
 
+.world-point-screen > .game-screen-layout-content,
+.world-point-screen > .game-screen-layout-controls {
+  width: 100%;
+  min-width: 0;
+}
+
+.world-point-screen > .game-screen-layout-controls {
+  justify-content: center;
+}
+
+.world-point-screen-access-point > .game-screen-layout-controls {
+  padding-bottom: calc(var(--control-height) + var(--space-4));
+}
+
 .world-point-screen .game-screen-layout-content {
   align-items: center;
   gap: var(--space-6);
@@ -23,61 +37,6 @@
 
 .world-point-screen-dungeon {
   --world-point-screen-accent: var(--palette-yellow);
-}
-
-.world-point-screen-hero {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-6);
-  width: 100%;
-}
-
-.world-point-screen-header {
-  display: grid;
-  justify-items: center;
-  width: 100%;
-  text-align: center;
-}
-
-.world-point-screen-dungeon .world-point-screen-header {
-  gap: var(--space-2);
-}
-
-.world-point-screen-eyebrow {
-  margin: 0;
-  color: var(--world-point-screen-accent);
-  font-size: var(--font-size-xs);
-  font-weight: 850;
-  letter-spacing: var(--letter-spacing-wider);
-}
-
-.world-point-screen-title {
-  max-width: 100%;
-  margin: 0;
-  color: var(--palette-white);
-  font-size: var(--font-size-2xl);
-  font-weight: 850;
-  line-height: 1.12;
-  overflow-wrap: anywhere;
-  text-shadow: 0 0 18px
-    color-mix(in srgb, var(--world-point-screen-accent) 24%, transparent);
-}
-
-.world-point-screen-image {
-  display: block;
-  flex: 0 0 auto;
-  width: 224px;
-  height: auto;
-  aspect-ratio: 1;
-  border: 3px solid
-    color-mix(in srgb, var(--world-point-screen-accent) 54%, transparent);
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow:
-    0 0 0 8px
-      color-mix(in srgb, var(--world-point-screen-accent) 9%, transparent),
-    0 0 28px
-      color-mix(in srgb, var(--world-point-screen-accent) 24%, transparent);
 }
 
 @keyframes world-point-screen-enter {

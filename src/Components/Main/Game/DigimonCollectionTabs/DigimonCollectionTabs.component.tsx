@@ -3,9 +3,9 @@ import type { GameTabOption } from '../GameTabs'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
-import './DigimonCollectionTabs.style.css'
+export const DIGIMON_COLLECTION_TAB_VALUES = ['digimons', 'digitamas'] as const
 
-type CollectionTab = 'digimons' | 'digitamas'
+type CollectionTab = (typeof DIGIMON_COLLECTION_TAB_VALUES)[number]
 
 type DigimonCollectionTabsProps = {
   activeTab: CollectionTab
@@ -38,15 +38,11 @@ export function DigimonCollectionTabs({
   ]
 
   return (
-    <header className="digimon-collection-tabs-header">
-      <div className="digimon-collection-tabs-heading">
-        <GameTabs
-          activeTab={activeTab}
-          tabs={tabs}
-          ariaLabel={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
-          onChange={onChange}
-        />
-      </div>
-    </header>
+    <GameTabs
+      activeTab={activeTab}
+      tabs={tabs}
+      ariaLabel={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
+      onChange={onChange}
+    />
   )
 }
