@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import type { ReactNode } from 'react'
 
 import './Modal.motion.css'
@@ -16,7 +17,7 @@ export function Modal({
   className,
   descriptionId
 }: ModalProps) {
-  return (
+  return createPortal(
     <div
       className={['modal', className].filter(Boolean).join(' ')}
       role="presentation"
@@ -30,6 +31,7 @@ export function Modal({
       >
         {children}
       </section>
-    </div>
+    </div>,
+    document.body
   )
 }

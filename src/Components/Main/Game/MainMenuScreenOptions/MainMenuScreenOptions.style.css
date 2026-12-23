@@ -16,8 +16,8 @@
 }
 
 .main-menu-screen-options-footer {
-  margin-top: auto;
-  padding-top: var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-2);
   border-top: var(--border-width) solid;
   border-color: color-mix(in srgb, var(--palette-cyan) 30%, transparent);
 }

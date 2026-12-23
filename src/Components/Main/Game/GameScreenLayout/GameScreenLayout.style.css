@@ -28,6 +28,19 @@
   justify-content: flex-end;
 }
 
+.game-screen-layout-header-controls {
+  position: absolute;
+  z-index: 4;
+  top: var(--space-4);
+  left: var(--space-6);
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.game-screen-layout-header-controls > .button.game-back-button {
+  pointer-events: auto;
+}
+
 .game-screen-layout-content {
   display: flex;
   flex: 1 1 auto;

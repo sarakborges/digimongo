@@ -11,13 +11,13 @@ export const GAME_PLAYER_EXPERIENCE_LABEL = 'EXP progress'
 export const GAME_LEVEL_UP_TITLE = 'LEVEL UP!'
 export const GAME_LEVEL_UP_CLOSE = 'Close level up modal'
 export const GAME_TOASTS_LABEL = 'Game notifications'
-export const GAME_MENU_DIGIMONS_TITLE = 'DIGIMONS'
+export const GAME_MENU_DIGIMONS_TITLE = 'COLLECTION'
 export const GAME_MENU_DIGIMONS_DESCRIPTION =
   'View, sort, and manage the Digimon in your collection'
 export const GAME_MENU_INVENTORY_TITLE = 'ITEMS'
 export const GAME_MENU_INVENTORY_DESCRIPTION =
   'Check your resources, gifts, and collected items'
-export const GAME_MENU_ENCYCLOPEDIA_TITLE = 'DIGITAL ENCYCLOPEDIA'
+export const GAME_MENU_ENCYCLOPEDIA_TITLE = 'ENCYCLOPEDIA'
 export const GAME_MENU_ENCYCLOPEDIA_DESCRIPTION =
   'Explore Digimon species, attributes, Fields, and attacks'
 
@@ -108,7 +108,7 @@ export const GAME_PLAYER_SYNC_PENDING_ERROR =
 export const GAME_POI_COOLDOWN_REMAINING = 'RECHARGING · {{TIME}}'
 
 // Main menu and collection
-export const GAME_COLLECTION_SCREEN_LABEL = 'Captured Digimons'
+export const GAME_COLLECTION_SCREEN_LABEL = 'Digimon collection'
 export const GAME_INVENTORY_SCREEN_LABEL = 'Item inventory'
 export const GAME_INVENTORY_TABS_LABEL = 'Inventory sections'
 export const GAME_INVENTORY_TAB_ITEMS = 'ITEMS'
@@ -134,7 +134,7 @@ export const GAME_INVENTORY_ATTRIBUTE_CODE_TITLE = 'Attribute code'
 export const GAME_INVENTORY_SORT_MENU_LABEL = 'Sort inventory items'
 export const GAME_INVENTORY_SORT_NAME = 'Name'
 export const GAME_INVENTORY_SORT_QUANTITY = 'Quantity'
-export const GAME_COLLECTION_TITLE = 'DIGIMONS'
+export const GAME_COLLECTION_TITLE = 'COLLECTION'
 export const GAME_COLLECTION_CAPTURED_COUNT = '{{COUNT}} CAPTURED'
 export const GAME_COLLECTION_SEARCH_PLACEHOLDER = 'Search Digimons'
 export const GAME_COLLECTION_SEARCH_LABEL = 'Search captured Digimons'
@@ -261,11 +261,11 @@ export const GAME_COLLECTION_NO_DIGITAMAS_DESCRIPTION =
   'No Digitamas have been found yet.'
 
 // Digital Encyclopedia
-export const GAME_ENCYCLOPEDIA_SCREEN_LABEL = 'Digital Encyclopedia'
-export const GAME_ENCYCLOPEDIA_TITLE = 'DIGITAL ENCYCLOPEDIA'
+export const GAME_ENCYCLOPEDIA_SCREEN_LABEL = 'Encyclopedia'
+export const GAME_ENCYCLOPEDIA_TITLE = 'ENCYCLOPEDIA'
 export const GAME_ENCYCLOPEDIA_DESCRIPTION =
   'Explore the known Digimon species.'
-export const GAME_ENCYCLOPEDIA_INTRODUCTION_TITLE = 'DIGITAL ENCYCLOPEDIA'
+export const GAME_ENCYCLOPEDIA_INTRODUCTION_TITLE = 'ENCYCLOPEDIA'
 export const GAME_ENCYCLOPEDIA_INTRODUCTION_DESCRIPTION =
   'Browse Digimon species, including their attributes, Fields, attacks, base stats, and capture profiles.'
 export const GAME_ENCYCLOPEDIA_SEARCH_LABEL = 'Search species'
