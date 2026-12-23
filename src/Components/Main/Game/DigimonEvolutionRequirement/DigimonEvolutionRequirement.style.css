@@ -8,16 +8,24 @@
 .digimon-evolution-modal-requirement-info {
   display: grid;
   gap: var(--space-1);
+  min-width: 0;
 }
 
-.digimon-evolution-modal-requirement-info > span:first-child {
+.digimon-evolution-modal-requirement-label {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.digimon-evolution-modal-requirement-label strong {
   color: var(--palette-white);
   font-size: var(--font-size-sm);
   font-weight: 800;
 }
 
-.digimon-evolution-modal-requirement-info > span:last-child,
-.digimon-evolution-modal-requirement-info strong {
+.digimon-evolution-modal-requirement-label span,
+.digimon-evolution-modal-requirement-info > span:last-child {
   color: var(--palette-cyan);
   font-size: var(--font-size-xs);
   font-variant-numeric: tabular-nums;
@@ -25,6 +33,15 @@
 
 .digimon-evolution-modal-requirement-controls {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: var(--space-2);
+}
+
+.digimon-evolution-modal-requirement-quantity {
+  min-width: 1.5em;
+  color: var(--palette-white);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }

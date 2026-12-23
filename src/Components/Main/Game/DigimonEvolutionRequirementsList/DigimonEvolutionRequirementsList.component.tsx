@@ -15,6 +15,7 @@ type DigimonEvolutionRequirementsListProps = {
   resources: DigimonEvolutionResources
   selection: Record<string, number>
   disabled: boolean
+  atLimit: boolean
   onQuantityChange: (
     requirement: DigimonPatternRequirement,
     change: number
@@ -31,6 +32,7 @@ export function DigimonEvolutionRequirementsList({
   resources,
   selection,
   disabled,
+  atLimit,
   onQuantityChange
 }: DigimonEvolutionRequirementsListProps) {
   return (
@@ -50,6 +52,7 @@ export function DigimonEvolutionRequirementsList({
             onDecrease={() => onQuantityChange(requirement, -1)}
             onIncrease={() => onQuantityChange(requirement, 1)}
             disabled={disabled}
+            increaseDisabled={atLimit}
           />
         )
       })}

@@ -23,32 +23,36 @@ export function DigimonEvolutionModalActions({
 
   return (
     <>
-      {!canConfirm && <p>{getTexts('DIGIMON_EVOLUTION_REQUIRES_100')}</p>}
       {hasError && (
         <p role="alert">{getTexts('DIGIMON_EVOLUTION_ACTION_ERROR')}</p>
       )}
       <div className="digimon-evolution-modal-actions">
-        <Button
-          type="button"
-          variant="secondary"
-          size="control"
-          aria-label={cancelLabel}
-          title={cancelLabel}
-          onClick={onCancel}
-          disabled={isSaving}
-        >
-          <FaXmark aria-hidden="true" />
-        </Button>
-        <Button
-          type="button"
-          size="control"
-          aria-label={confirmLabel}
-          title={confirmLabel}
-          onClick={onConfirm}
-          disabled={isSaving || !canConfirm}
-        >
-          <FaCheck aria-hidden="true" />
-        </Button>
+        {!canConfirm && (
+          <p>{getTexts('DIGIMON_EVOLUTION_REQUIRES_100')}</p>
+        )}
+        <div className="digimon-evolution-modal-action-buttons">
+          <Button
+            type="button"
+            variant="secondary"
+            size="control"
+            aria-label={cancelLabel}
+            title={cancelLabel}
+            onClick={onCancel}
+            disabled={isSaving}
+          >
+            <FaXmark aria-hidden="true" />
+          </Button>
+          <Button
+            type="button"
+            size="control"
+            aria-label={confirmLabel}
+            title={confirmLabel}
+            onClick={onConfirm}
+            disabled={isSaving || !canConfirm}
+          >
+            <FaCheck aria-hidden="true" />
+          </Button>
+        </div>
       </div>
     </>
   )

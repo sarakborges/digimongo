@@ -13,6 +13,7 @@ type DigimonEvolutionRequirementProps = {
   onDecrease: () => void
   onIncrease: () => void
   disabled?: boolean
+  increaseDisabled?: boolean
 }
 
 export function DigimonEvolutionRequirement({
@@ -22,18 +23,18 @@ export function DigimonEvolutionRequirement({
   percentage,
   onDecrease,
   onIncrease,
-  disabled = false
+  disabled = false,
+  increaseDisabled = false
 }: DigimonEvolutionRequirementProps) {
+  const upperLabel = label.toLocaleUpperCase()
+
   return (
     <div className="digimon-evolution-modal-requirement">
       <div className="digimon-evolution-modal-requirement-info">
-        <span>{label}</span>
-        <strong>
-          {getTexts('GAME_EVOLUTION_REQUIREMENT_COUNT', {
-            '{{SELECTED}}': String(quantity),
-            '{{AVAILABLE}}': String(available)
-          })}
-        </strong>
+        <div className="digimon-evolution-modal-requirement-label">
+          <strong>{upperLabel}</strong>
+          <span>({available})</span>
+        </div>
         <span>
           {getTexts('GAME_EVOLUTION_REQUIREMENT_PERCENTAGE', {
             '{{PERCENT}}': String(percentage)
@@ -45,6 +46,7 @@ export function DigimonEvolutionRequirement({
           type="button"
           variant="secondary"
           size="control"
+          small
           aria-label={getTexts('GAME_EVOLUTION_DECREASE_LABEL', {
             '{{NAME}}': label
           })}
@@ -53,14 +55,18 @@ export function DigimonEvolutionRequirement({
         >
           <FaMinus aria-hidden="true" />
         </Button>
+        <strong className="digimon-evolution-modal-requirement-quantity">
+          {quantity}
+        </strong>
         <Button
           type="button"
           size="control"
+          small
           aria-label={getTexts('GAME_EVOLUTION_INCREASE_LABEL', {
             '{{NAME}}': label
           })}
           onClick={onIncrease}
-          disabled={disabled || quantity >= available}
+          disabled={disabled || increaseDisabled || quantity >= available}
         >
           <FaPlus aria-hidden="true" />
         </Button>
