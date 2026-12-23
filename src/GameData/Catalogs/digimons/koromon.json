@@ -43,6 +43,7 @@
       "horizontal",
       "vertical",
       "diagonal"
-    ]
+    ],
+    "movementBehavior": "chaotic"
   }
 }

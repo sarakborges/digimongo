@@ -43,7 +43,8 @@
       "horizontal",
       "vertical",
       "diagonal"
-    ]
+    ],
+    "movementBehavior": "chaotic"
   },
   "patternIds": [
     "pyocomon-to-piyomon"

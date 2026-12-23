@@ -42,7 +42,8 @@
       "horizontal",
       "vertical",
       "diagonal"
-    ]
+    ],
+    "movementBehavior": "chaotic"
   },
   "referenceAttacks": [
     "Dash Metal",

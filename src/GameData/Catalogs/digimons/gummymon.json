@@ -39,7 +39,8 @@
       "horizontal",
       "vertical",
       "diagonal"
-    ]
+    ],
+    "movementBehavior": "chaotic"
   },
   "patternIds": [
     "gummymon-to-terriermon"
