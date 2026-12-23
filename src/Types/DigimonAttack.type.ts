@@ -43,6 +43,8 @@ export type DigimonAttackId =
   | 'petit-thunder'
   | 'dark-scratch'
   | 'crazy-giggle'
+  | 'gazimon-claw'
+  | 'paralyze-breath'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

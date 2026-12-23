@@ -678,5 +678,21 @@
     "element": "Dark",
     "damage": 41,
     "cooldown": 8.5
+  },
+  "gazimon-claw": {
+    "id": "gazimon-claw",
+    "name": "Gazimon Claw",
+    "type": "fast",
+    "element": "Dark",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "paralyze-breath": {
+    "id": "paralyze-breath",
+    "name": "Paralyze Breath",
+    "type": "charged",
+    "element": "Dark",
+    "damage": 39,
+    "cooldown": 8
   }
 }

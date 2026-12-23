@@ -1,4 +1,5 @@
 import type { DigimonSpecies } from '../../Types'
+import { GAZIMON_SPECIES } from './Gazimon.digimon'
 import { KERAMON_SPECIES } from './Keramon.digimon'
 import { TENTOMON_SPECIES } from './Tentomon.digimon'
 import { PIYOMON_SPECIES } from './Piyomon.digimon'
@@ -60,6 +61,7 @@ import { WANYAMON_SPECIES } from './Wanyamon.digimon'
 import { YARMON_SPECIES } from './Yarmon.digimon'
 
 export {
+  GAZIMON_SPECIES,
   KERAMON_SPECIES,
   TENTOMON_SPECIES,
   PIYOMON_SPECIES,
@@ -122,6 +124,7 @@ export {
 }
 
 export const DIGIMON_SPECIES: Record<string, DigimonSpecies> = {
+  [GAZIMON_SPECIES.id]: GAZIMON_SPECIES,
   [KERAMON_SPECIES.id]: KERAMON_SPECIES,
   [TENTOMON_SPECIES.id]: TENTOMON_SPECIES,
   [PIYOMON_SPECIES.id]: PIYOMON_SPECIES,
