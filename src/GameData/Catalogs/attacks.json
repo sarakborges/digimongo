@@ -774,5 +774,21 @@
     "element": "Wind",
     "damage": 40,
     "cooldown": 8
+  },
+  "lio-claw": {
+    "id": "lio-claw",
+    "name": "Lio Claw",
+    "type": "fast",
+    "element": "Null",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "critical-bite": {
+    "id": "critical-bite",
+    "name": "Critical Bite",
+    "type": "charged",
+    "element": "Null",
+    "damage": 40,
+    "cooldown": 8
   }
 }

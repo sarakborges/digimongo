@@ -104,6 +104,8 @@ The roster contains 38 distinct In-Training species. Shared species such as Poro
 - **Furafimon (Fluffymon) → Pteromon:** the direct evolution listed in Pteromon's Wikimon profile and its Digimon Liberator partner line.
 - **Chicchimon → Falcomon (2006 Anime Version):** the direct evolution listed in Digimon Story: Lost Evolution; this is the 2006 anime subspecies, not the original Falcomon.
 
+- **Furimon (Frimon) → Liollmon:** a direct route listed by Digimon Accel Justice Genome; the Liollmon profile lists Vaccine, Nature Spirits, Lio Claw, and Critical Bite.
+
 ## Japanese reference names
 
 Canonical Japanese romanization takes precedence over localized dub spellings:
@@ -248,3 +250,6 @@ Os Fields sem a marcação abaixo são os que constam no perfil da espécie. Os 
 | Yarmon              | Nightmare Soldiers (game classification) |
 
 Referências: perfis individuais da [Wikimon](https://wikimon.net/Field), incluindo [Chicomon](https://wikimon.net/Chicomon), [Gigimon](https://wikimon.net/Gigimon), [Hopmon](https://wikimon.net/Hopmon), [Koromon](https://wikimon.net/Koromon), [Mochimon](https://wikimon.net/Mochimon), [Nyaromon](https://wikimon.net/Nyaromon), [Poromon](https://wikimon.net/Poromon), [Pukamon](https://wikimon.net/Pukamon), [Pyocomon](https://wikimon.net/Pyocomon), [Tokomon](https://wikimon.net/Tokomon), [Upamon](https://wikimon.net/Upamon) e [Wanyamon](https://wikimon.net/Wanyamon).
+
+
+Additional Rookie import reference: [Liollmon](https://wikimon.net/Liollmon).
