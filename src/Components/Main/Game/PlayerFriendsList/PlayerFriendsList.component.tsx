@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react'
 import { GameListItem } from '../../../../DesignSystem/GameListItem'
 import type { PlayerFriend } from '../../../../Types'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendGiftStatus } from '../PlayerFriendGiftStatus'
 import { PlayerFriendsListControls } from '../PlayerFriendsListControls'
@@ -55,17 +54,15 @@ export function PlayerFriendsList({
 
   if (friends.length === 0) {
     return (
-      <GameScreenContentPanel role="tabpanel">
-        <DigimonCollectionEmptyState
-          title={getTexts('GAME_FRIENDS_LIST_EMPTY_TITLE')}
-          description={getTexts('GAME_FRIENDS_LIST_EMPTY_DESCRIPTION')}
-        />
-      </GameScreenContentPanel>
+      <DigimonCollectionEmptyState
+        title={getTexts('GAME_FRIENDS_LIST_EMPTY_TITLE')}
+        description={getTexts('GAME_FRIENDS_LIST_EMPTY_DESCRIPTION')}
+      />
     )
   }
 
   return (
-    <GameScreenContentPanel role="tabpanel">
+    <>
       <PlayerFriendsListControls
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
@@ -107,6 +104,6 @@ export function PlayerFriendsList({
           description={getTexts('GAME_FRIENDS_LIST_NO_RESULTS_DESCRIPTION')}
         />
       )}
-    </GameScreenContentPanel>
+    </>
   )
 }

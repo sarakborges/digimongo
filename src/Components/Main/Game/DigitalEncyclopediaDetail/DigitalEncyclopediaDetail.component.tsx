@@ -5,7 +5,6 @@ import { DigimonEvolutionCard } from '../DigimonEvolutionCard'
 import { DigitalEncyclopediaDetailFacts } from '../DigitalEncyclopediaDetailFacts'
 import { DigitalEncyclopediaDetailHeader } from '../DigitalEncyclopediaDetailHeader'
 import { DigitalEncyclopediaReferenceAttacks } from '../DigitalEncyclopediaReferenceAttacks'
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
 
 import { getDigimonAttacks } from '../../../../Helpers/Digimon'
 
@@ -26,8 +25,7 @@ export function DigitalEncyclopediaDetail({
   }))
 
   return (
-    <GameScreenContentPanel>
-      <DigimonDetailsScrollArea>
+    <DigimonDetailsScrollArea>
         <DigitalEncyclopediaDetailHeader species={species} />
         <DigitalEncyclopediaDetailFacts species={species} />
         <DigimonEvolutionCard
@@ -42,7 +40,6 @@ export function DigitalEncyclopediaDetail({
         ) : (
           <DigimonDetailsAttacks attacks={attacks} />
         )}
-      </DigimonDetailsScrollArea>
-    </GameScreenContentPanel>
+    </DigimonDetailsScrollArea>
   )
 }
