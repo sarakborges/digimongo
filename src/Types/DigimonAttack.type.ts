@@ -51,6 +51,8 @@ export type DigimonAttackId =
   | 'tear-shoot'
   | 'kabutogaeshi'
   | 'iaijin'
+  | 'wind-slicer'
+  | 'rumble-claw'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

@@ -742,5 +742,21 @@
     "element": "Steel",
     "damage": 41,
     "cooldown": 8
+  },
+  "wind-slicer": {
+    "id": "wind-slicer",
+    "name": "Wind Slicer",
+    "type": "fast",
+    "element": "Wind",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "rumble-claw": {
+    "id": "rumble-claw",
+    "name": "Rumble Claw",
+    "type": "charged",
+    "element": "Wind",
+    "damage": 40,
+    "cooldown": 8
   }
 }
