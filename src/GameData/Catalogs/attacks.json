@@ -550,5 +550,29 @@
     "element": "Earth",
     "damage": 41,
     "cooldown": 8.5
+  },
+  "rolling-upper": {
+    "id": "rolling-upper",
+    "name": "Rolling Upper",
+    "type": "fast",
+    "element": "Earth",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "double-backhand": {
+    "id": "double-backhand",
+    "name": "Double Backhand",
+    "type": "charged",
+    "element": "Wind",
+    "damage": 39,
+    "cooldown": 8
+  },
+  "gao-rush": {
+    "id": "gao-rush",
+    "name": "Gao Rush",
+    "type": "fast",
+    "element": "Null",
+    "damage": 7,
+    "cooldown": 1.4
   }
 }
