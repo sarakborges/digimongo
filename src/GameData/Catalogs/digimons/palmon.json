@@ -2,6 +2,7 @@
   "id": "palmon",
   "name": "Palmon",
   "japaneseName": "パルモン",
+  "image": "/digimons/palmon.png",
   "fields": [
     "Jungle Troopers",
     "Nature Spirits"

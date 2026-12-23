@@ -2,6 +2,7 @@
   "id": "gabumon",
   "name": "Gabumon",
   "japaneseName": "ガブモン",
+  "image": "/digimons/gabumon.png",
   "fields": [
     "Metal Empire",
     "Nature Spirits",

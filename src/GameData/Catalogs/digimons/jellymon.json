@@ -2,6 +2,7 @@
   "id": "jellymon",
   "name": "Jellymon",
   "japaneseName": "ジェリーモン",
+  "image": "/digimons/jellymon.png",
   "fields": [
     "Deep Savers"
   ],

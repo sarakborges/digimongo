@@ -2,6 +2,7 @@
   "id": "piyomon",
   "name": "Piyomon",
   "japaneseName": "ピヨモン",
+  "image": "/digimons/piyomon.png",
   "fields": [
     "Wind Guardians"
   ],

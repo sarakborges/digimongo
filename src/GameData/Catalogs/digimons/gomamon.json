@@ -2,6 +2,7 @@
   "id": "gomamon",
   "name": "Gomamon",
   "japaneseName": "ゴマモン",
+  "image": "/digimons/gomamon.png",
   "fields": [
     "Deep Savers"
   ],

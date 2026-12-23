@@ -2,6 +2,7 @@
   "id": "candmon",
   "name": "Candmon",
   "japaneseName": "キャンドモン",
+  "image": "/digimons/candmon.png",
   "fields": [
     "Nightmare Soldiers"
   ],

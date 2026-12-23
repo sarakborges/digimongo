@@ -2,6 +2,7 @@
   "id": "plotmon",
   "name": "Plotmon",
   "japaneseName": "プロットモン",
+  "image": "/digimons/plotmon.png",
   "fields": [
     "Nature Spirits",
     "Virus Busters"

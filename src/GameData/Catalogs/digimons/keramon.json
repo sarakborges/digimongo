@@ -2,6 +2,7 @@
   "id": "keramon",
   "name": "Keramon",
   "japaneseName": "ケラモン",
+  "image": "/digimons/keramon.png",
   "fields": [
     "Dark Area",
     "Nightmare Soldiers"

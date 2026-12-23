@@ -2,6 +2,7 @@
   "id": "lopmon",
   "name": "Lopmon",
   "japaneseName": "ロップモン",
+  "image": "/digimons/lopmon.png",
   "fields": [
     "Nature Spirits"
   ],

@@ -2,6 +2,7 @@
   "id": "pulsemon",
   "name": "Pulsemon",
   "japaneseName": "パルスモン",
+  "image": "/digimons/pulsemon.png",
   "fields": [
     "Nature Spirits"
   ],

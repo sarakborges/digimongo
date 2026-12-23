@@ -2,6 +2,7 @@
   "id": "impmon",
   "name": "Impmon",
   "japaneseName": "インプモン",
+  "image": "/digimons/impmon.png",
   "fields": [
     "Nightmare Soldiers"
   ],
