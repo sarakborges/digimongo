@@ -3,11 +3,12 @@ import type {
   DigimonPatternRequirement,
   DigimonPatternRequirementType
 } from '../../../../Types'
+import { DigimonEvolutionRequirement } from '../DigimonEvolutionRequirement'
+
 import {
   getDigimonEvolutionAvailableUnits,
   getDigimonEvolutionRequirementLabel
 } from '../../../../Helpers/DigimonEvolution'
-import { DigimonEvolutionRequirement } from '../DigimonEvolutionRequirement'
 
 type DigimonEvolutionRequirementsListProps = {
   requirements: DigimonPatternRequirement[]

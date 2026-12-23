@@ -1,6 +1,5 @@
-import type { DigimonPattern, DigimonSpecies } from '../../Types'
-
 import patternCatalog from '../../GameData/Catalogs/patterns.json'
+import type { DigimonPattern, DigimonSpecies } from '../../Types'
 
 const patterns = patternCatalog as DigimonPattern[]
 

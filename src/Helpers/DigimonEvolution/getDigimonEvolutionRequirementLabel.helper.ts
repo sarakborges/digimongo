@@ -1,8 +1,7 @@
+import fields from '../../GameData/Catalogs/fields.json'
 import type { DigimonPatternRequirement } from '../../Types'
 import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
 import { getTexts } from '../Language'
-
-import fields from '../../GameData/Catalogs/fields.json'
 
 export function getDigimonEvolutionRequirementLabel(
   requirement: DigimonPatternRequirement

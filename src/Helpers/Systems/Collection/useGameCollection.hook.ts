@@ -50,7 +50,9 @@ export function useGameCollection({
   const previousDigimon = collection.find(
     (digimon) => digimon.id === previousDigimonId
   )
-  const nextDigimon = collection.find((digimon) => digimon.id === nextDigimonId)
+  const nextDigimon = collection.find(
+    (digimon) => digimon.id === nextDigimonId
+  )
 
   const handleVisibleIdsChange = useCallback((ids: string[]) => {
     setVisibleDigimonIds((currentIds) =>

@@ -6,12 +6,12 @@ import type {
 } from '../../../../Types'
 import { DigimonEvolutionModalActions } from '../DigimonEvolutionModalActions'
 import { DigimonEvolutionProgress } from '../DigimonEvolutionProgress'
-import { DigimonEvolutionRequirementsList } from '../DigimonEvolutionRequirementsList'
+import {
+  DigimonEvolutionRequirementsList
+} from '../DigimonEvolutionRequirementsList'
 
 import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
-import {
-  useDigimonEvolutionComposition
-} from '../../../../Helpers/DigimonEvolution/useDigimonEvolutionComposition.hook'
+import { useDigimonEvolutionComposition } from '../../../../Helpers/DigimonEvolution'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonEvolutionModal.style.css'

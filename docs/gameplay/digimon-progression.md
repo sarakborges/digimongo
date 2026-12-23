@@ -1,7 +1,8 @@
 # Progressão do jogador e dos Digimons
 
 **Status:** atualizado em 2026-12-23.  
-**Escopo:** níveis, XP, atributos, CP, Digital Energy, Codes, Power Up, Digivolução por Patterns e diretrizes para Hyper Training futuro.
+**Escopo:** níveis, XP, atributos, CP, Digital Energy, Codes, Power Up,
+Digivolução por Patterns e diretrizes para Hyper Training futuro.
 
 Este documento registra as decisões atuais para a progressão do Digimongo. A pesquisa de referência do Pokémon GO está em [pokemon-go-levels-and-cp.md](../research/pokemon-go-levels-and-cp.md).
 
@@ -118,7 +119,9 @@ CP e HP precisam ser recalculados sempre que uma entrada do cálculo mudar, incl
 - Hyper Training futuro / mudança de IV efetivo.
 - Mudança de espécie ou forma, caso a digivolução altere os atributos-base.
 
-Na Digivolução, a instância preserva ID, level, IVs, nickname e data de captura. O CP é recalculado com os atributos-base da nova forma; os ataques passam a ser selecionados a partir do catálogo da forma de destino.
+Na Digivolução, a instância preserva ID, level, IVs, nickname e data de captura.
+O CP é recalculado com os atributos-base da nova forma; os ataques passam a ser
+selecionados a partir do catálogo da forma de destino.
 
 ### 4.4 Avaliação dos IVs por estrelas
 
@@ -289,26 +292,43 @@ Cada espécie define `patternDropChance` (0–1). A chance é verificada somente
 
 ## 9. Digivolução por Patterns
 
-A Digivolução usa Patterns estáticos do catálogo de jogo. Cada espécie declara `patternIds` com os IDs dos Patterns que podem partir daquela forma; cada Pattern referencia uma espécie de destino e uma lista de requisitos. A relação não depende de coletar o próprio Pattern.
+A Digivolução usa Patterns estáticos do catálogo de jogo. Cada espécie declara
+`patternIds` com os IDs dos Patterns que podem partir daquela forma; cada
+Pattern referencia uma espécie de destino e uma lista de requisitos. A relação
+não depende de coletar o próprio Pattern.
 
-Os Patterns de evolução são dados de catálogo e não são itens. Eles não entram em `discoveredPatterns` nem no inventário de composing patterns, que permanece uma mecânica separada.
+Os Patterns de evolução são dados de catálogo e não são itens. Eles não entram
+em `discoveredPatterns` nem no inventário de composing patterns, que permanece
+uma mecânica separada.
 
 ### 9.1 Requisitos e composição
 
 Cada requisito declara:
 
 - `type`: `digitalEnergy`, `fieldCode`, `attributeCode` ou `speciesCode`.
-- `resourceId`: identificador do recurso. Para Field Codes usa o nome oficial do Field; para Attribute Codes usa o nome do atributo; para Species Codes usa o ID da espécie. Digital Energy usa `digitalEnergy`.
+- `resourceId`: identificador do recurso. Para Field Codes usa o nome oficial do
+  Field; para Attribute Codes usa o nome do atributo; para Species Codes usa o
+  ID da espécie. Digital Energy usa `digitalEnergy`.
 - `percentage`: contribuição percentual por unidade selecionada.
-- `amountPerUnit`: quantidade do recurso consumida por unidade selecionada (1 no catálogo inicial).
+- `amountPerUnit`: quantidade do recurso consumida por unidade selecionada (1 no
+  catálogo inicial).
 
-O jogador pode compor qualquer combinação entre os requisitos definidos no Pattern, limitado ao saldo disponível de cada recurso. A contribuição é a soma de `quantity × percentage` em todos os requisitos selecionados. O total deve alcançar **100% ou mais** para liberar a confirmação. Não é exigida uma combinação fixa nem uma ordem de seleção.
+O jogador pode compor qualquer combinação entre os requisitos definidos no
+Pattern, limitado ao saldo disponível de cada recurso. A contribuição é a soma
+de `quantity × percentage` em todos os requisitos selecionados. O total deve
+alcançar **100% ou mais** para liberar a confirmação. Não é exigida uma
+combinação fixa nem uma ordem de seleção.
 
-Ao confirmar, todas as unidades selecionadas são consumidas, inclusive o excedente acima de 100%. O backend valida o Pattern da forma atual, a existência de cada requisito, os saldos e o progresso dentro de uma única transação idempotente. A interface não altera recursos localmente; ela apresenta o estado retornado pelo servidor.
+Ao confirmar, todas as unidades selecionadas são consumidas, inclusive o
+excedente acima de 100%. O backend valida o Pattern da forma atual, a existência
+de cada requisito, os saldos e o progresso dentro de uma única transação
+idempotente. A interface não altera recursos localmente; ela apresenta o estado
+retornado pelo servidor.
 
 ### 9.2 Pattern inicial: Koromon → Agumon
 
-O catálogo inicial contém `koromon-to-agumon`, referenciado em `patternIds` de Koromon:
+O catálogo inicial contém `koromon-to-agumon`, referenciado em `patternIds` de
+Koromon:
 
 | Requisito | Contribuição por unidade |
 | --- | ---: |
@@ -319,15 +339,25 @@ O catálogo inicial contém `koromon-to-agumon`, referenciado em `patternIds` de
 | Metal Empire (ME) Code | 10% |
 | Vaccine Code | 5% |
 
-A quantidade selecionada de cada requisito multiplica sua contribuição. Assim, qualquer composição disponível que alcance 100% libera a evolução; os recursos escolhidos são todos consumidos.
+A quantidade selecionada de cada requisito multiplica sua contribuição. Assim,
+qualquer composição disponível que alcance 100% libera a evolução; os recursos
+escolhidos são todos consumidos.
 
 ### 9.3 Persistência da evolução
 
-A evolução altera a forma de uma instância já capturada, sem criar outra entrada na coleção. O backend preserva `id`, `capturedAt`, `level`, `ivs`, `nickname` e os demais dados individuais. Atualiza `speciesId`, nome e ataques conforme a forma de destino. CP e outros atributos derivados passam a usar os atributos-base da nova espécie.
+A evolução altera a forma de uma instância já capturada, sem criar outra entrada
+na coleção. O backend preserva `id`, `capturedAt`, `level`, `ivs`, `nickname` e
+os demais dados individuais. Atualiza `speciesId`, nome e ataques conforme a
+forma de destino. CP e outros atributos derivados passam a usar os
+atributos-base da nova espécie.
 
 ### 9.4 Apresentação
 
-- Os detalhes da Encyclopedia exibem um card de evolução com somente a lista das formas de destino.
-- Os detalhes de Collection exibem o mesmo card, com um botão EVOLVE alinhado à direita de cada forma possível.
-- EVOLVE abre um modal com todos os requisitos do Pattern, disponibilidade, contribuição por unidade, controles `+` / `-` e barra de progresso.
-- CONFIRM permanece indisponível abaixo de 100%; CANCEL fecha o modal sem consumir recursos.
+- Os detalhes da Encyclopedia exibem um card de evolução com somente a lista das
+  formas de destino.
+- Os detalhes de Collection exibem o mesmo card, com um botão EVOLVE alinhado à
+  direita de cada forma possível.
+- EVOLVE abre um modal com todos os requisitos do Pattern, disponibilidade,
+  contribuição por unidade, controles `+` / `-` e barra de progresso.
+- CONFIRM permanece indisponível abaixo de 100%; CANCEL fecha o modal sem
+  consumir recursos.

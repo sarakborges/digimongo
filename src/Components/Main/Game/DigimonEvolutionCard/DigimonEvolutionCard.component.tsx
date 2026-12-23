@@ -69,7 +69,9 @@ export function DigimonEvolutionCard({
           pattern={selectedPattern}
           resources={resources}
           onClose={() => setSelectedPattern(null)}
-          onConfirm={(composition) => onEvolve(selectedPattern.id, composition)}
+          onConfirm={(composition) =>
+            onEvolve(selectedPattern.id, composition)
+          }
         />
       )}
     </>
