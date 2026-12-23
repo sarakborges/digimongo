@@ -8,6 +8,7 @@ import './PlayerProfileFriends.style.css'
 
 type PlayerProfileFriendsProps = {
   notifyGameEvent: (notification: GameNotification) => void
+  friendsListResetKey: number
   selectedFriend: PlayerFriend | null
   onSelectFriend: (friend: PlayerFriend | null) => void
   onBoundarySwipe: (direction: -1 | 1) => boolean
@@ -18,6 +19,7 @@ type PlayerProfileFriendsProps = {
 
 export function PlayerProfileFriends({
   notifyGameEvent,
+  friendsListResetKey,
   onBoundarySwipe,
   selectedFriend,
   onSelectFriend,
@@ -47,6 +49,7 @@ export function PlayerProfileFriends({
 
   return (
     <PlayerProfileFriendsTabs
+      key={friendsListResetKey}
       friends={actions.friends.friends?.friends ?? []}
       sentRequests={actions.friends.friends?.sentRequests ?? []}
       receivedRequests={actions.friends.friends?.receivedRequests ?? []}
