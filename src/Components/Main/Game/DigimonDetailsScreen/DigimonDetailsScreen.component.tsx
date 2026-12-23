@@ -25,10 +25,13 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   nextSpecies,
   digitalEnergy,
   speciesCodes,
+  fieldCodes,
+  attributeCodes,
   onBack,
   onDecompose,
   onNavigate,
   onTrain,
+  onEvolve,
   canNavigatePrevious,
   canNavigateNext,
   onRename
@@ -84,9 +87,12 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         nextSpecies={nextSpecies}
         digitalEnergy={digitalEnergy}
         speciesCodes={speciesCodes}
+        fieldCodes={fieldCodes}
+        attributeCodes={attributeCodes}
         pageStyle={carousel.pageStyle}
         interactionClass={carousel.interactionClass}
         onTrain={onTrain}
+        onEvolve={onEvolve}
         onRequestRename={dialogs.openNickname}
         onTransitionEnd={carousel.handleTransitionEnd}
       />

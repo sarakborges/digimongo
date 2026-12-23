@@ -1,4 +1,5 @@
 import type { CapturedDigimon, DigimonSpecies } from './DigimonEncounter.type'
+import type { DigimonEvolutionSelection } from './DigimonPattern.type'
 
 export type DigimonDetailsScreenSwipeDirection = -1 | 1
 
@@ -24,6 +25,12 @@ export type DigimonDetailsScreenProps = {
   nextSpecies?: DigimonSpecies
   digitalEnergy: number
   speciesCodes: Record<string, number>
+  fieldCodes: Record<string, number>
+  attributeCodes: Record<string, number>
+  onEvolve: (
+    patternId: string,
+    composition: DigimonEvolutionSelection[]
+  ) => Promise<boolean>
   onBack: () => void
   onDecompose: () => Promise<boolean>
   onNavigate: (direction: DigimonDetailsScreenSwipeDirection) => void

@@ -1,9 +1,11 @@
 import type { FC } from 'react'
 
 import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
+import { DigimonDetailsCapturedAt } from '../DigimonDetailsCapturedAt'
 import { DigimonDetailsEvaluation } from '../DigimonDetailsEvaluation'
 import { DigimonDetailsHero } from '../DigimonDetailsHero'
 import { DigimonDetailsScrollArea } from '../DigimonDetailsScrollArea'
+import { DigimonEvolutionCard } from '../DigimonEvolutionCard'
 import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
 import type { DigimonDetailsScreenPageProps } from './DigimonDetailsScreenPage.type'
 
@@ -13,9 +15,7 @@ import {
   getDigimonCp,
   getDigimonDisplayName
 } from '../../../../Helpers/Digimon'
-import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-
-import './DigimonDetailsScreenPage.style.css'
+import { getTexts } from '../../../../Helpers/Language'
 
 export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   digimon,
@@ -23,7 +23,10 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   idSuffix,
   digitalEnergy,
   speciesCodes,
+  fieldCodes,
+  attributeCodes,
   onTrain,
+  onEvolve,
   onRequestRename
 }) => {
   const displayName = getDigimonDisplayName(digimon, species)
@@ -34,14 +37,6 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   )
   const levelProgress =
     (Math.min(Math.max(digimon.level ?? 0, 0), 50) / 50) * 100
-  const capturedTime = new Date(digimon.capturedAt).toLocaleString(
-    getTextLocale(),
-    {
-      year: 'numeric',
-      month: 'long',
-      day: '2-digit'
-    }
-  )
   const ivs = [
     { name: getTexts('DIGIMON_STAT_ATTACK'), value: digimon.ivs?.attack || 0 },
     {
@@ -82,14 +77,16 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
         speciesCodeCount={speciesCodes[digimon.speciesId] ?? 0}
         onTrain={onTrain}
       />
+      <DigimonEvolutionCard
+        species={species}
+        resources={{ digitalEnergy, speciesCodes, fieldCodes, attributeCodes }}
+        onEvolve={onEvolve}
+      />
       <DigimonDetailsAttacks attacks={attacks} />
-      <p className="digimon-details-screen-caught">
-        {getTexts('GAME_DETAILS_CAUGHT_AT_LABEL', {
-          '{{PLACE}}':
-            digimon.city ?? getTexts('GAME_DETAILS_UNKNOWN_PLACE_LABEL'),
-          '{{TIME}}': capturedTime
-        })}
-      </p>
+      <DigimonDetailsCapturedAt
+        capturedAt={digimon.capturedAt}
+        city={digimon.city}
+      />
     </DigimonDetailsScrollArea>
   )
 }

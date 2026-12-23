@@ -2,6 +2,7 @@
   "id": "koromon",
   "name": "Koromon",
   "japaneseName": "コロモン",
+  "patternIds": ["koromon-to-agumon"],
   "fields": ["Virus Busters"],
   "codeFragmentDrop": {
     "min": 1,

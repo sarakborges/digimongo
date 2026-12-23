@@ -1,4 +1,8 @@
-import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import type {
+  CapturedDigimon,
+  DigimonEvolutionSelection,
+  DigimonSpecies
+} from '../../../../Types'
 
 export type DigimonDetailsScreenPageProps = {
   digimon: CapturedDigimon
@@ -6,6 +10,12 @@ export type DigimonDetailsScreenPageProps = {
   idSuffix: string
   digitalEnergy: number
   speciesCodes: Record<string, number>
+  fieldCodes: Record<string, number>
+  attributeCodes: Record<string, number>
+  onEvolve?: (
+    patternId: string,
+    composition: DigimonEvolutionSelection[]
+  ) => Promise<boolean>
   onTrain: () => Promise<boolean>
   onRequestRename?: () => void
 }

@@ -20,6 +20,13 @@ export type {
   DigimonAttackType
 } from './DigimonAttack.type'
 export type { DigimonElement } from './DigimonElement.type'
+export type {
+  DigimonEvolutionResources,
+  DigimonEvolutionSelection,
+  DigimonPattern,
+  DigimonPatternRequirement,
+  DigimonPatternRequirementType
+} from './DigimonPattern.type'
 export type { GameToast } from './GameToast.type'
 export type {
   CapturedDigimon,

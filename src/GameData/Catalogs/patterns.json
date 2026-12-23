@@ -1,0 +1,44 @@
+[
+  {
+    "id": "koromon-to-agumon",
+    "targetSpeciesId": "agumon",
+    "requirements": [
+      {
+        "type": "speciesCode",
+        "resourceId": "agumon",
+        "percentage": 20,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Nature Spirits",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Dragon's Roar",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Virus Busters",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "fieldCode",
+        "resourceId": "Metal Empire",
+        "percentage": 10,
+        "amountPerUnit": 1
+      },
+      {
+        "type": "attributeCode",
+        "resourceId": "Vaccine",
+        "percentage": 5,
+        "amountPerUnit": 1
+      }
+    ]
+  }
+]
