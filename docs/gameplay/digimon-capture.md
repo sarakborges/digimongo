@@ -137,41 +137,33 @@ O Digimon se movimenta em duas dimensões dentro da área delimitada da tela. A 
 
 - A área útil considera a largura e a altura da hitbox.
 - O Digimon não pode atravessar os limites nem desaparecer pelas bordas durante uma tentativa ativa.
-- Nos padrões com direção contínua, a direção é refletida ao alcançar uma borda.
-- A posição é recalculada quando a área muda de tamanho, mantendo o Digimon dentro dos limites.
-- Nenhum padrão pode teletransportar o sprite entre posições.
+- A posição e a hitbox permanecem sincronizadas durante mudanças de direção e de destino.
+- A posição e o destino são recalculados quando a área muda de tamanho.
+- Nenhum comportamento pode teletransportar o sprite entre posições.
 
 ### 6.2 Movimentos elementares
 
-Cada espécie define um array `movementPatterns`. Os elementos são movimentos
-independentes que o minigame pode alternar durante a captura. O próximo movimento
-é sorteado entre os itens do array em cada intervalo configurado.
+Cada espécie define um array `movementPatterns`. O array informa quais movimentos direcionais estão disponíveis; não define quando ou como a direção muda.
 
 #### Horizontal (`horizontal`)
 
-Desloca o Digimon no eixo X. Ao alcançar uma borda lateral, inverte a direção.
+Desloca o Digimon no eixo X.
 
 #### Vertical (`vertical`)
 
-Desloca o Digimon no eixo Y. Ao alcançar uma borda superior ou inferior, inverte
-a direção.
+Desloca o Digimon no eixo Y.
 
 #### Diagonal (`diagonal`)
 
-Desloca o Digimon simultaneamente nos eixos X e Y. Cada eixo inverte a direção
-independentemente ao alcançar uma borda.
+Desloca o Digimon simultaneamente nos eixos X e Y.
 
 #### Ecoante (`echoing`)
 
-Faz o Digimon piscar sem alterar sua posição. A opacidade alterna entre 20% e
-75%. O acerto só é aceito quando a opacidade renderizada é de pelo menos 50%.
-Esse efeito é independente dos movimentos direcionais e pode ser combinado com
-eles no mesmo array.
+Faz o Digimon piscar sem alterar sua posição. A opacidade alterna entre 20% e 75%. O acerto só é aceito quando a opacidade renderizada é de pelo menos 50%. Esse efeito é independente do deslocamento e pode ser combinado com qualquer movimento direcional.
 
-Um array vazio (`[]`) mantém o Digimon parado. Um array com apenas
-`echoing` mantém o Digimon no centro enquanto ele pisca.
+Um array vazio (`[]`) mantém o Digimon parado. Um array com apenas `echoing` mantém o Digimon no centro enquanto ele pisca.
 
-Exemplo de combinação:
+Exemplo:
 
 ```json
 {
@@ -179,21 +171,31 @@ Exemplo de combinação:
 }
 ```
 
-### 6.3 Alternância, velocidade e pausas
+### 6.3 Comportamentos de movimento
 
-- Quando o array contém mais de um movimento direcional, o minigame sorteia um
-  deles a cada `movementFrequency` segundos.
-- Quando há apenas um movimento direcional, ele permanece ativo e inverte a
-  direção somente ao atingir os limites da arena.
-- O elemento `echoing`, quando presente, funciona em paralelo e não participa
-  do sorteio de direção.
-- A velocidade e sua faixa são expressas como porcentagem da menor dimensão de
-  percurso útil por segundo.
-- `movementSpeedRange` permite variar a velocidade entre mudanças de
-  comportamento.
-- `movementPauseDuration` permite pausas aleatórias entre movimentos.
-- Redimensionar a tela não deve deslocar o sprite para fora da área nem
-  dessincronizar a hitbox.
+O campo opcional `movementBehavior` define como e quando o Digimon escolhe outra direção ou destino. Quando omitido, o padrão é `boundary`.
+
+#### Até a borda (`boundary`)
+
+O Digimon mantém o movimento atual até atingir uma das bordas da arena. Ao colidir, escolhe outro movimento disponível em `movementPatterns` e segue para dentro da área. Se houver apenas um movimento direcional, ele inverte a direção no eixo atingido. Não usa `movementFrequency` para trocar de direção.
+
+#### Caótico (`chaotic`)
+
+O Digimon não precisa alcançar uma borda para mudar de direção. A cada `movementFrequency` segundos, escolhe outro movimento permitido e muda a trajetória imediatamente. O comportamento pode variar a velocidade usando `movementSpeedRange` e aplicar pausas usando `movementPauseDuration`.
+
+#### Imprevisível (`unpredictable`)
+
+O Digimon escolhe um destino aleatório compatível com o movimento selecionado e se desloca em direção a ele com uma curva suave. A cada `movementFrequency` segundos, pode escolher um novo destino antes de alcançar o anterior. Não teletransporta o sprite. A velocidade pode variar e podem ocorrer pausas entre mudanças de destino.
+
+O elemento `echoing`, quando presente, funciona em paralelo aos três comportamentos e não participa da escolha de direção ou destino.
+
+### 6.4 Velocidade, frequência e pausas
+
+- `movementSpeed` define a velocidade-base como porcentagem da menor dimensão de percurso útil por segundo.
+- `movementSpeedRange` define os limites mínimo e máximo da velocidade sorteada quando a direção ou o destino muda.
+- `movementFrequency` define o intervalo, em segundos, entre mudanças nos comportamentos `chaotic` e `unpredictable`. Não controla o comportamento `boundary`.
+- `movementPauseDuration` define a faixa de duração das pausas aleatórias após mudanças de direção ou destino.
+- Redimensionar a tela não deve deslocar o sprite para fora da área nem dessincronizar a hitbox.
 
 ## 7. Configuração individual por espécie
 
@@ -203,11 +205,12 @@ As características de captura devem ficar em dados/configuração, não espalha
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `clicksRequired`               | Quantidade de acertos necessários para concluir a captura. Deve ser um inteiro positivo.                                                                        |
 | `missEscapeChanceIncrease`     | Incremento da chance de fuga por erro, entre 0 e 1. A chance aplicada em cada erro é o total de erros acumulados multiplicado pelo incremento, limitada a 100%. |
-| `movementPatterns`             | Array de movimentos elementares: `horizontal`, `vertical`, `diagonal` e/ou `echoing`. Array vazio significa parado.                                                              |
+| `movementPatterns`             | Array de movimentos elementares disponíveis: `horizontal`, `vertical`, `diagonal` e/ou `echoing`. Array vazio significa parado. |
+| `movementBehavior`             | Regra de transição: `boundary` (padrão), `chaotic` ou `unpredictable`. |
 | `movementSpeed`                | Percentual da menor dimensão de percurso útil percorrida por segundo.                                                                                           |
-| `movementSpeedRange`           | Faixa mínima/máxima desse percentual, usada pelos padrões dinâmicos.                                                                                            |
-| `movementFrequency`            | Intervalo, em segundos, entre mudanças de direção ou destino nos padrões dinâmicos.                                                                             |
-| `movementPauseDuration`        | Faixa mínima/máxima da duração das pausas, em segundos, nos padrões dinâmicos.                                                                                  |
+| `movementSpeedRange`           | Faixa mínima/máxima desse percentual, sorteada quando a direção ou o destino muda. |
+| `movementFrequency`            | Intervalo, em segundos, entre mudanças nos comportamentos `chaotic` e `unpredictable`. |
+| `movementPauseDuration`        | Faixa mínima/máxima da duração das pausas, em segundos, após mudanças de direção ou destino. |
 | `hitboxWidth` / `hitboxHeight` | Dimensões da área interativa em pixels CSS.                                                                                                                     |
 
 Todos os parâmetros de captura são independentes por espécie. Não existe cronômetro ou limite de tempo para a tentativa.
@@ -229,15 +232,15 @@ A primeira espécie configurada para validar o ciclo é **Dorimon**:
 
 Dorimon exige 5 cliques corretos para completar a barra. Cada erro aumenta em 10 pontos percentuais a chance aplicada ao erro seguinte: 10% no primeiro, 20% no segundo e assim por diante, até 100% no décimo erro.
 
-A implementação usa os movimentos elementares horizontal, vertical, diagonal e ecoante, combináveis no array `movementPatterns`. O ecoante mantém o alvo centralizado e só permite acertos quando a opacidade atinge pelo menos 50%. Cada espécie pode combinar seu padrão com velocidade, faixa de variação, frequência de mudança e pausas próprias.
+A implementação usa os movimentos elementares horizontal, vertical, diagonal e ecoante, combináveis no array `movementPatterns`. O campo `movementBehavior` controla se a direção muda na borda, em intervalos caóticos ou seguindo destinos imprevisíveis. O ecoante mantém o alvo centralizado e só permite acertos quando a opacidade atinge pelo menos 50%. Cada espécie pode configurar velocidade, variação, frequência e pausas.
 
-| Digimon | Padrão       | Acertos necessários | Comportamento                                |
-| ------- | ------------ | ------------------: | -------------------------------------------- |
-| Botamon | Estacionário |                   3 | Permanece parado.                            |
-| Koromon | Horizontal   |                   4 | Deslocamento lateral lento.                  |
-| Agumon  | Diagonal     |                   5 | Deslocamento constante em diagonal.          |
-| Gabumon | Misto        |                   6 | Alterna eixos e faz pausas curtas.           |
-| Devimon | Caótico      |                   8 | Mudanças frequentes de direção e velocidade. |
+| Digimon | Movimentos | Comportamento | Comportamento esperado |
+| ------- | ---------- | ------------- | ---------------------- |
+| Botamon | `[]` | `boundary` | Permanece parado. |
+| Koromon | `horizontal` | `boundary` | Vai até a borda e retorna. |
+| Agumon | `horizontal`, `vertical`, `diagonal` | `boundary` | Troca de movimento ao alcançar uma borda. |
+| Gabumon | `horizontal`, `vertical`, `diagonal` | `chaotic` | Troca de direção em intervalos curtos. |
+| Devimon | `horizontal`, `vertical`, `diagonal` | `unpredictable` | Persegue destinos que mudam antes da chegada. |
 
 Os valores definitivos devem ser ajustados por testes de jogabilidade.
 
@@ -416,14 +419,15 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] Quando o Digimon foge, ele executa um fade-out de 760 ms; somente depois o painel e a mensagem de resultado surgem com fade-in.
 - [ ] Não existe cronômetro nem limite de tempo para a captura.
 - [ ] Um botão de ícone à esquerda do nome permite desistir e retornar ao mapa sem registrar fuga.
-- [ ] O padrão estacionário mantém o Digimon parado.
-- [ ] O padrão horizontal percorre o eixo X e reflete nas bordas laterais.
-- [ ] O padrão vertical percorre o eixo Y e reflete nas bordas superior e inferior.
-- [ ] O padrão diagonal percorre os dois eixos e reflete em cada borda.
-- [ ] O padrão misto alterna entre trajetórias horizontais, verticais e diagonais.
-- [ ] O padrão caótico altera direções e velocidades em intervalos curtos.
-- [ ] O padrão imprevisível persegue destinos aleatórios sem teletransportar o Digimon.
-- [ ] Todos os padrões respeitam os limites em X e Y e mantêm a hitbox alinhada ao sprite.
+- [ ] Um array `movementPatterns` vazio mantém o Digimon parado.
+- [ ] Os movimentos horizontal, vertical e diagonal respeitam seus eixos e os limites da arena.
+- [ ] O comportamento `boundary` só troca de movimento ao alcançar uma borda.
+- [ ] O comportamento `chaotic` pode mudar a direção antes de alcançar uma borda, nos intervalos configurados.
+- [ ] O comportamento `unpredictable` segue destinos aleatórios com trajetória suave e pode mudar de destino antes da chegada.
+- [ ] `movementSpeedRange` altera a velocidade nas mudanças de direção ou destino.
+- [ ] `movementPauseDuration` permite pausas após mudanças de direção ou destino.
+- [ ] O elemento `echoing` funciona em paralelo e só permite acertos a partir de 50% de opacidade.
+- [ ] Todos os comportamentos respeitam os limites em X e Y e mantêm a hitbox alinhada ao sprite.
 - [ ] O sucesso faz o Digimon desaparecer e executa um flash branco em tela cheia.
 - [ ] Após o flash, é exibida a tela de captura bem-sucedida, sem retorno automático ao mapa.
 - [ ] A tela de sucesso apresenta a confirmação e o botão **RETURN TO MAP**.
