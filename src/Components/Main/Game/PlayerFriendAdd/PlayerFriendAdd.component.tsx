@@ -68,7 +68,7 @@ export function PlayerFriendAdd({
           aria-label={getTexts('GAME_FRIENDS_ADD_BUTTON')}
           title={getTexts('GAME_FRIENDS_ADD_BUTTON')}
           disabled={disabled || draft.length !== 12}
-          >
+        >
           <FaUserPlus aria-hidden="true" />
         </Button>
       </form>
@@ -82,7 +82,7 @@ export function PlayerFriendAdd({
           className="player-friend-add-copy"
           disabled={!friendCode}
           onClick={handleCopyFriendCode}
-          >
+        >
           {getTexts('GAME_FRIENDS_COPY_FRIEND_CODE')}
         </Button>
       </section>

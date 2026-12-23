@@ -34,11 +34,11 @@ export function PlayerFriendRequests({
       <PlayerFriendRequestsPage
         requests={received}
         mode="received"
-          disabled={disabled}
-          onAccept={onAccept}
-          onReject={onReject}
-          onCancel={onCancel}
-        />
+        disabled={disabled}
+        onAccept={onAccept}
+        onReject={onReject}
+        onCancel={onCancel}
+      />
     </GameScreenScrollArea>
   )
 }
