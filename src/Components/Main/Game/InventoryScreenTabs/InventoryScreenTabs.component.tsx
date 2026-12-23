@@ -5,8 +5,6 @@ import { InventoryScreenTabPage } from '../InventoryScreenTabPage'
 
 import type { useInventoryScreen } from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
 
-import './InventoryScreenTabs.style.css'
-
 type InventoryScreenTabsProps = {
   screen: ReturnType<typeof useInventoryScreen>
   pageStyle: CSSProperties
@@ -29,7 +27,6 @@ export function InventoryScreenTabs({
       pageStyle={pageStyle}
       interactionClass={interactionClass}
       onTransitionEnd={onTransitionEnd}
-      className="inventory-screen-tabs-pages"
       renderTab={(tab) => (
         <InventoryScreenTabPage
           tab={tab}
