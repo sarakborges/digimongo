@@ -8,19 +8,19 @@ export function getDigimonEvolutionRequirementLabel(
 ): string {
   switch (requirement.type) {
     case 'digitalEnergy':
-      return getTexts('GAME_EVOLUTION_DIGITAL_ENERGY')
+      return getTexts('DIGIMON_EVOLUTION_DIGITAL_ENERGY')
     case 'speciesCode':
-      return getTexts('GAME_EVOLUTION_SPECIES_CODE', {
+      return getTexts('DIGIMON_EVOLUTION_SPECIES_CODE', {
         '{{NAME}}': DIGIMON_SPECIES[requirement.resourceId]?.name ?? requirement.resourceId
       })
     case 'fieldCode': {
       const field = fields.find((item) => item.name === requirement.resourceId)
-      return getTexts('GAME_EVOLUTION_FIELD_CODE', {
+      return getTexts('DIGIMON_EVOLUTION_FIELD_CODE', {
         '{{CODE}}': field?.code ?? requirement.resourceId
       })
     }
     case 'attributeCode':
-      return getTexts('GAME_EVOLUTION_ATTRIBUTE_CODE', {
+      return getTexts('DIGIMON_EVOLUTION_ATTRIBUTE_CODE', {
         '{{NAME}}': requirement.resourceId
       })
   }

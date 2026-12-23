@@ -2,6 +2,8 @@ import { Button } from '../../../../DesignSystem/Button'
 import { getTexts } from '../../../../Helpers/Language'
 import { FaMinus, FaPlus } from 'react-icons/fa6'
 
+import './DigimonEvolutionRequirement.style.css'
+
 type DigimonEvolutionRequirementProps = {
   label: string
   quantity: number

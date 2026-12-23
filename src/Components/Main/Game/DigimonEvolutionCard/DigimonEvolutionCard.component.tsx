@@ -36,7 +36,7 @@ export function DigimonEvolutionCard({
     <>
       <section className="digimon-evolution-card game-card">
         <h2 className="game-ui-heading digimon-details-screen-card-title">
-          {getTexts('GAME_EVOLUTION_TITLE')}
+          {getTexts('DIGIMON_EVOLUTION_TITLE')}
         </h2>
         <div className="digimon-evolution-card-targets">
           {patterns.map((pattern) => {
@@ -47,7 +47,7 @@ export function DigimonEvolutionCard({
                 <strong>{target.name}</strong>
                 {onEvolve && resources && (
                   <Button type="button" size="control" onClick={() => setSelectedPattern(pattern)}>
-                    {getTexts('GAME_EVOLUTION_BUTTON')}
+                    {getTexts('DIGIMON_EVOLUTION_BUTTON')}
                   </Button>
                 )}
               </div>
