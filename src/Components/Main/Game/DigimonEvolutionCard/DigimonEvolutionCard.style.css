@@ -15,7 +15,7 @@
 
 .digimon-evolution-card-target {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) auto;
+  grid-template-columns: 48px minmax(0, 1fr);
   align-items: center;
   gap: var(--space-3);
   width: 100%;
@@ -44,7 +44,14 @@
   min-width: 0;
 }
 
-.digimon-evolution-card-target-info > strong {
+.digimon-evolution-card-target-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.digimon-evolution-card-target-name > strong {
   color: var(--palette-white);
   font-size: var(--font-size-sm);
   font-weight: 850;
