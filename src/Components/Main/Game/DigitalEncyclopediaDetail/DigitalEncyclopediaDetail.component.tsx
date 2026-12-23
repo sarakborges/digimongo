@@ -12,10 +12,12 @@ import './DigitalEncyclopediaDetail.style.css'
 
 type DigitalEncyclopediaDetailProps = {
   species: DigimonSpecies
+  onSelectSpecies: (speciesId: string) => void
 }
 
 export function DigitalEncyclopediaDetail({
-  species
+  species,
+  onSelectSpecies
 }: DigitalEncyclopediaDetailProps) {
   const attacks = getDigimonAttacks(species.attackIds).map((attack) => ({
     label: attack.id,
@@ -27,7 +29,11 @@ export function DigitalEncyclopediaDetail({
       <DigimonDetailsScrollArea>
         <DigitalEncyclopediaDetailHeader species={species} />
         <DigitalEncyclopediaDetailFacts species={species} />
-        <DigimonEvolutionCard species={species} />
+        <DigimonEvolutionCard
+          species={species}
+          title="POSSIBLE EVOLUTIONS"
+          onSelectSpecies={onSelectSpecies}
+        />
         {species.referenceAttacks?.length ? (
           <DigitalEncyclopediaReferenceAttacks
             attacks={species.referenceAttacks}
