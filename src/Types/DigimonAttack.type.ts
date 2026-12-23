@@ -19,6 +19,8 @@ export type DigimonAttackId =
   | 'rolling-stone'
   | 'air-shot'
   | 'hane-binta'
+  | 'puppy-howling'
+  | 'petit-punch'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

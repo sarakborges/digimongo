@@ -486,5 +486,21 @@
     "element": "Null",
     "damage": 38,
     "cooldown": 8
+  },
+  "puppy-howling": {
+    "id": "puppy-howling",
+    "name": "Puppy Howling",
+    "type": "charged",
+    "element": "Light",
+    "damage": 39,
+    "cooldown": 8
+  },
+  "petit-punch": {
+    "id": "petit-punch",
+    "name": "Petit Punch",
+    "type": "fast",
+    "element": "Null",
+    "damage": 7,
+    "cooldown": 1.5
   }
 }
