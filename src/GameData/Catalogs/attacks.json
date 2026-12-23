@@ -926,5 +926,21 @@
     "element": "Null",
     "damage": 39,
     "cooldown": 8
+  },
+  "summon": {
+    "id": "summon",
+    "name": "Summon",
+    "type": "fast",
+    "element": "Fire",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "night-of-fire": {
+    "id": "night-of-fire",
+    "name": "Night of Fire",
+    "type": "charged",
+    "element": "Dark",
+    "damage": 41,
+    "cooldown": 8.5
   }
 }

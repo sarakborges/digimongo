@@ -124,6 +124,8 @@ The roster contains 38 distinct In-Training species. Shared species such as Poro
 
 - **Shaomon (Xiaomon) → Labramon:** the direct evolution listed in Labramon's Wikimon profile; the profile confirms Vaccine, Nature Spirits, Nightmare Soldiers, Cure Liqueur, and Retriever-bark.
 
+- **Yarmon → Impmon:** the direct evolution listed in Digimon Tamers, Digimon Story, and the virtual pet evolution references; Impmon's profile confirms Virus, Nightmare Soldiers, Summon, and Night of Fire.
+
 ## Japanese reference names
 
 Canonical Japanese romanization takes precedence over localized dub spellings:
@@ -298,3 +300,6 @@ Additional Rookie import reference: [Ludomon](https://wikimon.net/Ludomon).
 
 
 Additional Rookie import reference: [Labramon](https://wikimon.net/Labramon).
+
+
+Additional Rookie import reference: [Impmon](https://wikimon.net/Impmon).

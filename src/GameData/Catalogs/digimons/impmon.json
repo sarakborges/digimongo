@@ -1,0 +1,43 @@
+{
+  "id": "impmon",
+  "name": "Impmon",
+  "japaneseName": "インプモン",
+  "fields": [
+    "Nightmare Soldiers"
+  ],
+  "codeFragmentDrop": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "A Small Devil Digimon with the appearance of a young demon. It loves pranks and enjoys embarrassing its opponents, and it can cause nearby electronic devices to malfunction. Although mischievous and proud, it refuses to bow to the strong and hides a lonely side beneath its attitude.",
+  "referenceUrl": "https://wikimon.net/Impmon",
+  "attackIds": [
+    "summon",
+    "night-of-fire"
+  ],
+  "baseStats": {
+    "attack": 57,
+    "defense": 47,
+    "stamina": 61
+  },
+  "stage": "Rookie",
+  "attribute": "Virus",
+  "patternDropChance": 0.05,
+  "capture": {
+    "clicksRequired": 5,
+    "missEscapeChanceIncrease": 0.1,
+    "movementPattern": "chaotic",
+    "movementSpeed": 30,
+    "hitboxWidth": 164,
+    "hitboxHeight": 164,
+    "movementSpeedRange": {
+      "min": 26,
+      "max": 35
+    },
+    "movementFrequency": 1.1,
+    "movementPauseDuration": {
+      "min": 0.3,
+      "max": 0.8
+    }
+  }
+}
