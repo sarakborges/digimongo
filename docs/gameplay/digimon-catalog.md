@@ -114,6 +114,8 @@ The roster contains 38 distinct In-Training species. Shared species such as Poro
 
 - **Bibimon → Pulsemon:** the direct evolution listed for the Vital Bracelet Digital Monster and Vital Bracelet BE, and in the Digimon Seekers partner profile for Leon Alexander. Nature Spirits is an internal gameplay Field classification, not an official Field listing.
 
+- **Chappumon (Chapmon) → Kamemon:** a direct evolution listed in the Digivice iC 20X route; Kamemon's profile lists Data, Deep Savers, Pointer Arrow, and 'met Tackle.
+
 ## Japanese reference names
 
 Canonical Japanese romanization takes precedence over localized dub spellings:
@@ -273,3 +275,6 @@ Additional Rookie import reference: [Angoramon](https://wikimon.net/Angoramon).
 
 
 Additional Rookie import reference: [Pulsemon](https://wikimon.net/Pulsemon).
+
+
+Additional Rookie import reference: [Kamemon](https://wikimon.net/Kamemon).
