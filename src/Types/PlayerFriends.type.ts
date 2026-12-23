@@ -7,6 +7,7 @@ export type PlayerFriend = {
   friendCode: string
   pendingGiftReceivedAt: string | null
   pendingGiftSentAt: string | null
+  profile?: PlayerFriendProfile
 }
 
 export type PlayerFriendRequest = {
