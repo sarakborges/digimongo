@@ -1,0 +1,48 @@
+{
+  "id": "jellymon",
+  "name": "Jellymon",
+  "japaneseName": "ジェリーモン",
+  "fields": [
+    "Deep Savers"
+  ],
+  "codeFragmentDrop": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "A Mollusk Digimon with a soft, jellyfish-like head and a flexible body that can retract into its head. It prefers beautiful environments and activities, but foul behavior makes it release its body and enter Battle Mode. Its tentacles discharge static electricity, and it can electrify its fists.",
+  "referenceUrl": "https://wikimon.net/Jellymon",
+  "attackIds": [
+    "bibi-thunder",
+    "volt-knuckle"
+  ],
+  "baseStats": {
+    "attack": 54,
+    "defense": 53,
+    "stamina": 64
+  },
+  "stage": "Rookie",
+  "attribute": "Data",
+  "patternDropChance": 0.05,
+  "capture": {
+    "clicksRequired": 5,
+    "missEscapeChanceIncrease": 0.1,
+    "movementPattern": "unpredictable",
+    "movementSpeed": 28,
+    "hitboxWidth": 164,
+    "hitboxHeight": 164,
+    "movementSpeedRange": {
+      "min": 24,
+      "max": 33
+    },
+    "movementFrequency": 1.05,
+    "movementPauseDuration": {
+      "min": 0.3,
+      "max": 0.85
+    }
+  },
+  "referenceAttacks": [
+    "Bibi Thunder",
+    "Volt Knuckle",
+    "Spiral Kick"
+  ]
+}

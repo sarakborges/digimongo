@@ -1,0 +1,49 @@
+{
+  "id": "dorumon",
+  "name": "DORUmon",
+  "japaneseName": "ドルモン",
+  "fields": [
+    "Dragon's Roar",
+    "Nature Spirits",
+    "Nightmare Soldiers",
+    "Virus Busters"
+  ],
+  "codeFragmentDrop": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "A Beast Digimon with an outdated interface on its forehead, believed to be an experimental prototype. Its strong combat instincts make it bark and bite at anything, while its Digicore contains powerful life-force data associated with dragons.",
+  "referenceUrl": "https://wikimon.net/DORUmon",
+  "attackIds": [
+    "dash-metal",
+    "metal-cannon"
+  ],
+  "baseStats": {
+    "attack": 56,
+    "defense": 53,
+    "stamina": 62
+  },
+  "stage": "Rookie",
+  "attribute": "Data",
+  "patternDropChance": 0.05,
+  "capture": {
+    "clicksRequired": 5,
+    "missEscapeChanceIncrease": 0.1,
+    "movementPattern": "mixed",
+    "movementSpeed": 28,
+    "hitboxWidth": 164,
+    "hitboxHeight": 164,
+    "movementSpeedRange": {
+      "min": 24,
+      "max": 32
+    },
+    "movementFrequency": 1.15
+  },
+  "referenceAttacks": [
+    "Dash Metal",
+    "Metal Cannon",
+    "Hyper Dash Metal",
+    "Metal Shoot",
+    "Dino Tooth"
+  ]
+}

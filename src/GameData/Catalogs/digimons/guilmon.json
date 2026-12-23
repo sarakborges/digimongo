@@ -1,0 +1,58 @@
+{
+  "id": "guilmon",
+  "name": "Guilmon",
+  "japaneseName": "ギルモン",
+  "fields": [
+    "Deep Savers",
+    "Dragon's Roar",
+    "Metal Empire",
+    "Nature Spirits",
+    "Virus Busters"
+  ],
+  "codeFragmentDrop": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "A young dinosaur-like Reptile Digimon with a high instinct for combat. Beneath its playful curiosity lies the ferocity of a carnivore, and its Digital Hazard mark warns of its potential to cause major damage to computer data.",
+  "referenceUrl": "https://wikimon.net/Guilmon",
+  "attackIds": [
+    "wild-scratch",
+    "fireball"
+  ],
+  "baseStats": {
+    "attack": 60,
+    "defense": 48,
+    "stamina": 62
+  },
+  "stage": "Rookie",
+  "attribute": "Virus",
+  "patternDropChance": 0.05,
+  "capture": {
+    "clicksRequired": 5,
+    "missEscapeChanceIncrease": 0.1,
+    "movementPattern": "chaotic",
+    "movementSpeed": 29,
+    "hitboxWidth": 164,
+    "hitboxHeight": 164,
+    "movementSpeedRange": {
+      "min": 25,
+      "max": 34
+    },
+    "movementFrequency": 1
+  },
+  "referenceAttacks": [
+    "Rock Breaker",
+    "Fireball",
+    "Kūchū Fireball",
+    "Fire Rock Breaker",
+    "Wild Scratch",
+    "Kiai Tame",
+    "Kurenai-maru",
+    "Neck Stretcher",
+    "Surudoi Tsume",
+    "Thrust",
+    "Fire Mitt",
+    "Guil Shot",
+    "White Wings"
+  ]
+}

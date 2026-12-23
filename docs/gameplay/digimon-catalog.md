@@ -8,7 +8,7 @@ Every species has one canonical JSON record under `src/GameData/Catalogs/digimon
 
 The Digital Encyclopedia is accessible from the main menu. Its species list supports searching by name, Japanese name, stage, attribute, and Field. Selecting a species displays its artwork, canonical name, stage, attribute, Fields, description, base stats, and the attacks referenced by its `attackIds`. Do not display a numeric list index, Japanese name, species ID, reference link, or capture profile on the Encyclopedia detail screen. Keep the screen data-driven: update species data in the species record and attack data in the central attack registry.
 
-All 38 records in this catalogue resolve to `stage: 'In-Training'` through `createInTrainingSpecies`. This catalogue pass contains no Fresh / Baby I or Rookie species.
+The catalogue contains 38 In-Training species and is being extended with their primary Rookie evolutions. Rookie records use the same canonical JSON + typed-adapter structure and are excluded from wild spawn pools unless a later spawn change explicitly opts them in.
 
 ## In-Training roster
 
@@ -73,6 +73,58 @@ Herissmon is not part of this roster; Pusurimon is the requested species.
 - **Pukamon (プカモン)**
 
 The roster contains 38 distinct In-Training species. Shared species such as Poromon, Koromon, Tokomon, and Nyaromon are stored once.
+
+## Rookie evolution imports
+
+- **Koromon → Agumon:** the classic partner line. Agumon's profile lists Vaccine as its attribute and the supported Fields used by this game catalog.
+- **Dorimon → DORUmon:** the direct evolution listed in the Digimon Reference Book and game evolution references.
+- **Gigimon → Guilmon:** Takato's partner line in Digimon Tamers; Wikimon lists Gigimon among Guilmon's Baby II evolutions.
+- **Chibimon → V-mon:** Daisuke's partner line in Digimon Adventure 02; Wikimon lists V-mon as an evolution of Chibimon.
+- **Chocomon → Lopmon:** Lopmon's Baby II form in Digimon Tamers; the Wikimon profile lists Chocomon among its evolutions from Baby II.
+- **Gummymon → Terriermon:** Henry's partner line in Digimon Tamers; the Wikimon profile lists Gummymon among Terriermon's previous forms.
+- **Poromon → Hawkmon:** Miyako's partner line in Digimon Adventure 02; Wikimon lists Poromon among Hawkmon's previous forms.
+- **Upamon → Armadimon:** Iori's partner line in Digimon Adventure 02; Wikimon lists Upamon among Armadimon's previous forms.
+- **Tokomon → Patamon:** Takeru's partner line in Digimon Adventure; Wikimon explicitly documents Patamon evolving from Tokomon.
+- **Nyaromon → Plotmon (Salamon in the English dub):** the Rookie form before Tailmon; Wikimon lists Nyaromon among Plotmon's previous forms.
+- **Minomon → Wormmon:** Ken's partner line in Digimon Adventure 02; Wikimon lists Minomon among Wormmon's previous forms.
+- **Pokomon → Renamon:** Ruki's partner line in Digimon Tamers; Wikimon lists Pokomon among Renamon's previous forms.
+- **Hopmon → Monodramon:** the Rookie route documented for Hopmon in Wikimon's evolution references; Monodramon is a Vaccine Small Dragon Digimon.
+- **Wanyamon → Gaomon:** the evolution route documented in Digimon Story games; Gaomon is also Thomas's partner in Digimon Savers, but this is not shown as its anime evolution.
+- **Budmon → Lalamon:** the evolution route documented in Digimon Story: Sunburst & Moonlight; Lalamon is Yoshino's partner in Digimon Savers.
+- **Tunomon → Gabumon:** Yamato's partner line in Digimon Adventure; Wikimon documents Gabumon evolving from Tunomon in several games.
+- **Tanemon → Palmon:** Mimi's partner line in Digimon Adventure; the Digimon Reference Book profile explicitly says Palmon evolved from Tanemon.
+- **Pukamon → Gomamon:** Joe's partner line in Digimon Adventure; Wikimon documents Gomamon evolving from Pukamon in several virtual pets and games.
+- **Pyocomon → Piyomon:** Sora's partner line in Digimon Adventure; the anime, Digivice, and multiple game references document this direct evolution.
+- **Mochimon → Tentomon:** Koushiro's partner line in Digimon Adventure; Wikimon documents this direct evolution in the anime, Digivice, and several virtual pets.
+- **Tsumemon → Keramon:** the direct evolution stated in Keramon's Digimon Reference Book profile and the Digimon Story: Sunburst & Moonlight entry.
+- **Pagumon → Gazimon:** an evolution route listed in Digimon Championship; Gazimon's profile identifies its claw attacks and Paralyze Breath.
+- **Puchimeramon (Peti Meramon) → Candmon:** a direct route listed in Digimon RPG and Digimon Championship; Candmon's reference profile documents Bonfire and Melt Wax.
+- **Munmon (Moonmon) → Lunamon:** the direct evolution listed in Digimon Story: Sunburst & Moonlight and Digimon Championship; Lunamon is Sayo's partner in Moonlight.
+- **Kyokyomon → Ryudamon:** the direct evolution listed for the Vital Bracelet BE; Ryudamon is also Ryoma's partner in Digimon Bilievers.
+- **Furafimon (Fluffymon) → Pteromon:** the direct evolution listed in Pteromon's Wikimon profile and its Digimon Liberator partner line.
+- **Chicchimon → Falcomon (2006 Anime Version):** the direct evolution listed in Digimon Story: Lost Evolution; this is the 2006 anime subspecies, not the original Falcomon.
+
+- **Furimon (Frimon) → Liollmon:** a direct route listed by Digimon Accel Justice Genome; the Liollmon profile lists Vaccine, Nature Spirits, Lio Claw, and Critical Bite.
+
+- **Kapurimon (Caprimon) → Hagurumon:** a direct evolution listed in Digimon Championship, Digimon Story: Sunburst & Moonlight, and Digimon Story: Lost Evolution. Hagurumon has the official Field Metal Empire and Virus attribute.
+
+- **Bowmon → Loogamon:** the direct Rookie evolution of Bowmon; the Wikimon profile identifies Virus, Nightmare Soldiers, Howling Fire, and Spiral Bite. Loogarmon is its Adult evolution, not a Rookie.
+
+- **Bosamon → Angoramon:** the direct evolution listed in the Vital Bracelet Digital Monster and other Wikimon references; Angoramon is Ruri's partner in Digimon Ghost Game.
+
+- **Bibimon → Pulsemon:** the direct evolution listed for the Vital Bracelet Digital Monster and Vital Bracelet BE, and in the Digimon Seekers partner profile for Leon Alexander. Nature Spirits is an internal gameplay Field classification, not an official Field listing.
+
+- **Chappumon (Chapmon) → Kamemon:** a direct evolution listed in the Digivice iC 20X route; Kamemon's profile lists Data, Deep Savers, Pointer Arrow, and 'met Tackle.
+
+- **Pusurimon → Herissmon:** the evolved form stated in the V-Jump reference; the profile lists Data, Lightning Fur, and Kenzan Dive. Nature Spirits is an internal gameplay Field classification, not an official listing.
+
+- **Puyoyomon → Jellymon:** an evolution listed in the Vital Bracelet Digital Monster and Vital Bracelet BE, and shown in the EX12-023 card. Jellymon's profile confirms Data, Deep Savers, Bibi Thunder, and Volt Knuckle.
+
+- **Sakuttomon → Ludomon:** the direct route listed in Wikimon's Virtual Pet and Digimon Card Game evolution references. The profile confirms Data and Wall Rake; Metal Empire is an internal gameplay Field classification.
+
+- **Shaomon (Xiaomon) → Labramon:** the direct evolution listed in Labramon's Wikimon profile; the profile confirms Vaccine, Nature Spirits, Nightmare Soldiers, Cure Liqueur, and Retriever-bark.
+
+- **Yarmon → Impmon:** the direct evolution listed in Digimon Tamers, Digimon Story, and the virtual pet evolution references; Impmon's profile confirms Virus, Nightmare Soldiers, Summon, and Night of Fire.
 
 ## Japanese reference names
 
@@ -160,7 +212,7 @@ The `image` property is optional. When a species has no dedicated image, or its 
 ## Sources
 
 Every species file links directly to its reference page through `referenceUrl`.
-Additional references for the imported species: [Xiaomon](https://wikimon.net/Xiaomon), [Tsumemon](https://wikimon.net/Tsumemon), [Peti Meramon](https://wikimon.net/Peti_Meramon), [Pagumon](https://wikimon.net/Pagumon), [Moonmon](https://wikimon.net/Moonmon), [Kyokyomon](https://wikimon.net/Kyokyomon), [Frimon](https://wikimon.net/Frimon), [Fluffymon](https://wikimon.net/Fluffymon), [Chicchimon](https://wikimon.net/Chicchimon), [Chapmon](https://wikimon.net/Chapmon), [Caprimon](https://wikimon.net/Caprimon), [Bowmon](https://wikimon.net/Bowmon), [Bosamon](https://wikimon.net/Bosamon), [Bibimon](https://wikimon.net/Bibimon), [Pusurimon](https://wikimon.net/Pusurimon), [Puyoyomon](https://wikimon.net/Puyoyomon) and [Sakuttomon](https://wikimon.net/Sakuttomon).
+Additional references for the imported species: [Agumon](https://wikimon.net/Agumon), [DORUmon](https://wikimon.net/DORUmon), [Guilmon](https://wikimon.net/Guilmon), [V-mon](https://wikimon.net/V-mon), [Lopmon](https://wikimon.net/Lopmon), [Terriermon](https://wikimon.net/Terriermon), [Hawkmon](https://wikimon.net/Hawkmon), [Armadimon](https://wikimon.net/Armadimon), [Patamon](https://wikimon.net/Patamon), [Plotmon](https://wikimon.net/Plotmon), [Wormmon](https://wikimon.net/Wormmon), [Renamon](https://wikimon.net/Renamon), [Monodramon](https://wikimon.net/Monodramon), [Gaomon](https://wikimon.net/Gaomon), [Lalamon](https://wikimon.net/Lalamon), [Gabumon](https://wikimon.net/Gabumon), [Palmon](https://wikimon.net/Palmon), [Gomamon](https://wikimon.net/Gomamon), [Piyomon](https://wikimon.net/Piyomon), [Tentomon](https://wikimon.net/Tentomon), [Keramon](https://wikimon.net/Keramon), [Gazimon](https://wikimon.net/Gazimon), [Candmon](https://wikimon.net/Candmon), [Lunamon](https://wikimon.net/Lunamon), [Ryudamon](https://wikimon.net/Ryudamon), [Pteromon](https://wikimon.net/Pteromon), [Falcomon (2006 Anime Version)](https://wikimon.net/Falcomon_%282006_Anime_Version%29), [Xiaomon](https://wikimon.net/Xiaomon), [Tsumemon](https://wikimon.net/Tsumemon), [Peti Meramon](https://wikimon.net/Peti_Meramon), [Pagumon](https://wikimon.net/Pagumon), [Moonmon](https://wikimon.net/Moonmon), [Kyokyomon](https://wikimon.net/Kyokyomon), [Frimon](https://wikimon.net/Frimon), [Fluffymon](https://wikimon.net/Fluffymon), [Chicchimon](https://wikimon.net/Chicchimon), [Chapmon](https://wikimon.net/Chapmon), [Caprimon](https://wikimon.net/Caprimon), [Bowmon](https://wikimon.net/Bowmon), [Bosamon](https://wikimon.net/Bosamon), [Bibimon](https://wikimon.net/Bibimon), [Pusurimon](https://wikimon.net/Pusurimon), [Puyoyomon](https://wikimon.net/Puyoyomon) and [Sakuttomon](https://wikimon.net/Sakuttomon).
 
 - [Baby II / In-Training stage](https://wikimon.net/Baby_II)
 - [Digimon Adventure 02](https://wikimon.net/Digimon_Adventure_02)
@@ -218,3 +270,36 @@ Os Fields sem a marcação abaixo são os que constam no perfil da espécie. Os 
 | Yarmon              | Nightmare Soldiers (game classification) |
 
 Referências: perfis individuais da [Wikimon](https://wikimon.net/Field), incluindo [Chicomon](https://wikimon.net/Chicomon), [Gigimon](https://wikimon.net/Gigimon), [Hopmon](https://wikimon.net/Hopmon), [Koromon](https://wikimon.net/Koromon), [Mochimon](https://wikimon.net/Mochimon), [Nyaromon](https://wikimon.net/Nyaromon), [Poromon](https://wikimon.net/Poromon), [Pukamon](https://wikimon.net/Pukamon), [Pyocomon](https://wikimon.net/Pyocomon), [Tokomon](https://wikimon.net/Tokomon), [Upamon](https://wikimon.net/Upamon) e [Wanyamon](https://wikimon.net/Wanyamon).
+
+
+Additional Rookie import reference: [Liollmon](https://wikimon.net/Liollmon).
+
+
+Additional Rookie import reference: [Hagurumon](https://wikimon.net/Hagurumon).
+
+
+Additional Rookie import reference: [Loogamon](https://wikimon.net/Loogamon).
+
+
+Additional Rookie import reference: [Angoramon](https://wikimon.net/Angoramon).
+
+
+Additional Rookie import reference: [Pulsemon](https://wikimon.net/Pulsemon).
+
+
+Additional Rookie import reference: [Kamemon](https://wikimon.net/Kamemon).
+
+
+Additional Rookie import reference: [Herissmon](https://wikimon.net/Herissmon).
+
+
+Additional Rookie import reference: [Jellymon](https://wikimon.net/Jellymon).
+
+
+Additional Rookie import reference: [Ludomon](https://wikimon.net/Ludomon).
+
+
+Additional Rookie import reference: [Labramon](https://wikimon.net/Labramon).
+
+
+Additional Rookie import reference: [Impmon](https://wikimon.net/Impmon).

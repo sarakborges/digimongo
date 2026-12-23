@@ -1,4 +1,42 @@
 import type { DigimonSpecies } from '../../Types'
+import { IMPMON_SPECIES } from './Impmon.digimon'
+import { LABRAMON_SPECIES } from './Labramon.digimon'
+import { LUDOMON_SPECIES } from './Ludomon.digimon'
+import { JELLYMON_SPECIES } from './Jellymon.digimon'
+import { HERISSMON_SPECIES } from './Herissmon.digimon'
+import { KAMEMON_SPECIES } from './Kamemon.digimon'
+import { PULSEMON_SPECIES } from './Pulsemon.digimon'
+import { ANGORAMON_SPECIES } from './Angoramon.digimon'
+import { LOOGAMON_SPECIES } from './Loogamon.digimon'
+import { HAGURUMON_SPECIES } from './Hagurumon.digimon'
+import { LIOLLMON_SPECIES } from './Liollmon.digimon'
+import { FALCOMON_2006_SPECIES } from './Falcomon2006.digimon'
+import { PTEROMON_SPECIES } from './Pteromon.digimon'
+import { RYUDAMON_SPECIES } from './Ryudamon.digimon'
+import { LUNAMON_SPECIES } from './Lunamon.digimon'
+import { CANDMON_SPECIES } from './Candmon.digimon'
+import { GAZIMON_SPECIES } from './Gazimon.digimon'
+import { KERAMON_SPECIES } from './Keramon.digimon'
+import { TENTOMON_SPECIES } from './Tentomon.digimon'
+import { PIYOMON_SPECIES } from './Piyomon.digimon'
+import { GOMAMON_SPECIES } from './Gomamon.digimon'
+import { PALMON_SPECIES } from './Palmon.digimon'
+import { GABUMON_SPECIES } from './Gabumon.digimon'
+import { LALAMON_SPECIES } from './Lalamon.digimon'
+import { GAOMON_SPECIES } from './Gaomon.digimon'
+import { MONODRAMON_SPECIES } from './Monodramon.digimon'
+import { RENAMON_SPECIES } from './Renamon.digimon'
+import { WORMMON_SPECIES } from './Wormmon.digimon'
+import { PLOTMON_SPECIES } from './Plotmon.digimon'
+import { PATAMON_SPECIES } from './Patamon.digimon'
+import { ARMADIMON_SPECIES } from './Armadimon.digimon'
+import { HAWKMON_SPECIES } from './Hawkmon.digimon'
+import { TERRIERMON_SPECIES } from './Terriermon.digimon'
+import { LOPMON_SPECIES } from './Lopmon.digimon'
+import { VMON_SPECIES } from './Vmon.digimon'
+import { GUILMON_SPECIES } from './Guilmon.digimon'
+import { DORUMON_SPECIES } from './DORUmon.digimon'
+import { AGUMON_SPECIES } from './Agumon.digimon'
 import { BAUMON_SPECIES } from './Baumon.digimon'
 import { BIBIMON_SPECIES } from './Bibimon.digimon'
 import { BOSAMON_SPECIES } from './Bosamon.digimon'
@@ -39,6 +77,44 @@ import { WANYAMON_SPECIES } from './Wanyamon.digimon'
 import { YARMON_SPECIES } from './Yarmon.digimon'
 
 export {
+  IMPMON_SPECIES,
+  LABRAMON_SPECIES,
+  LUDOMON_SPECIES,
+  JELLYMON_SPECIES,
+  HERISSMON_SPECIES,
+  KAMEMON_SPECIES,
+  PULSEMON_SPECIES,
+  ANGORAMON_SPECIES,
+  LOOGAMON_SPECIES,
+  HAGURUMON_SPECIES,
+  LIOLLMON_SPECIES,
+  FALCOMON_2006_SPECIES,
+  PTEROMON_SPECIES,
+  RYUDAMON_SPECIES,
+  LUNAMON_SPECIES,
+  CANDMON_SPECIES,
+  GAZIMON_SPECIES,
+  KERAMON_SPECIES,
+  TENTOMON_SPECIES,
+  PIYOMON_SPECIES,
+  GOMAMON_SPECIES,
+  PALMON_SPECIES,
+  GABUMON_SPECIES,
+  LALAMON_SPECIES,
+  GAOMON_SPECIES,
+  MONODRAMON_SPECIES,
+  RENAMON_SPECIES,
+  WORMMON_SPECIES,
+  PLOTMON_SPECIES,
+  PATAMON_SPECIES,
+  ARMADIMON_SPECIES,
+  HAWKMON_SPECIES,
+  TERRIERMON_SPECIES,
+  LOPMON_SPECIES,
+  VMON_SPECIES,
+  GUILMON_SPECIES,
+  DORUMON_SPECIES,
+  AGUMON_SPECIES,
   BAUMON_SPECIES,
   BIBIMON_SPECIES,
   BOSAMON_SPECIES,
@@ -80,6 +156,44 @@ export {
 }
 
 export const DIGIMON_SPECIES: Record<string, DigimonSpecies> = {
+  [IMPMON_SPECIES.id]: IMPMON_SPECIES,
+  [LABRAMON_SPECIES.id]: LABRAMON_SPECIES,
+  [LUDOMON_SPECIES.id]: LUDOMON_SPECIES,
+  [JELLYMON_SPECIES.id]: JELLYMON_SPECIES,
+  [HERISSMON_SPECIES.id]: HERISSMON_SPECIES,
+  [KAMEMON_SPECIES.id]: KAMEMON_SPECIES,
+  [PULSEMON_SPECIES.id]: PULSEMON_SPECIES,
+  [ANGORAMON_SPECIES.id]: ANGORAMON_SPECIES,
+  [LOOGAMON_SPECIES.id]: LOOGAMON_SPECIES,
+  [HAGURUMON_SPECIES.id]: HAGURUMON_SPECIES,
+  [LIOLLMON_SPECIES.id]: LIOLLMON_SPECIES,
+  [FALCOMON_2006_SPECIES.id]: FALCOMON_2006_SPECIES,
+  [PTEROMON_SPECIES.id]: PTEROMON_SPECIES,
+  [RYUDAMON_SPECIES.id]: RYUDAMON_SPECIES,
+  [LUNAMON_SPECIES.id]: LUNAMON_SPECIES,
+  [CANDMON_SPECIES.id]: CANDMON_SPECIES,
+  [GAZIMON_SPECIES.id]: GAZIMON_SPECIES,
+  [KERAMON_SPECIES.id]: KERAMON_SPECIES,
+  [TENTOMON_SPECIES.id]: TENTOMON_SPECIES,
+  [PIYOMON_SPECIES.id]: PIYOMON_SPECIES,
+  [GOMAMON_SPECIES.id]: GOMAMON_SPECIES,
+  [PALMON_SPECIES.id]: PALMON_SPECIES,
+  [GABUMON_SPECIES.id]: GABUMON_SPECIES,
+  [LALAMON_SPECIES.id]: LALAMON_SPECIES,
+  [GAOMON_SPECIES.id]: GAOMON_SPECIES,
+  [MONODRAMON_SPECIES.id]: MONODRAMON_SPECIES,
+  [RENAMON_SPECIES.id]: RENAMON_SPECIES,
+  [WORMMON_SPECIES.id]: WORMMON_SPECIES,
+  [PLOTMON_SPECIES.id]: PLOTMON_SPECIES,
+  [PATAMON_SPECIES.id]: PATAMON_SPECIES,
+  [ARMADIMON_SPECIES.id]: ARMADIMON_SPECIES,
+  [HAWKMON_SPECIES.id]: HAWKMON_SPECIES,
+  [TERRIERMON_SPECIES.id]: TERRIERMON_SPECIES,
+  [LOPMON_SPECIES.id]: LOPMON_SPECIES,
+  [VMON_SPECIES.id]: VMON_SPECIES,
+  [GUILMON_SPECIES.id]: GUILMON_SPECIES,
+  [DORUMON_SPECIES.id]: DORUMON_SPECIES,
+  [AGUMON_SPECIES.id]: AGUMON_SPECIES,
   [BAUMON_SPECIES.id]: BAUMON_SPECIES,
   [BIBIMON_SPECIES.id]: BIBIMON_SPECIES,
   [BOSAMON_SPECIES.id]: BOSAMON_SPECIES,

@@ -1,0 +1,50 @@
+{
+  "id": "terriermon",
+  "name": "Terriermon",
+  "japaneseName": "テリアモン",
+  "fields": [
+    "Metal Empire",
+    "Nature Spirits",
+    "Virus Busters",
+    "Wind Guardians"
+  ],
+  "codeFragmentDrop": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "A small Beast Digimon with long ears that can act as sensors or help it glide. Although it often appears carefree, Terriermon can focus its energy into powerful attacks and is the partner Digimon of Henry Wong in Digimon Tamers.",
+  "referenceUrl": "https://wikimon.net/Terriermon",
+  "attackIds": [
+    "petit-twister",
+    "blazing-fire"
+  ],
+  "baseStats": {
+    "attack": 55,
+    "defense": 51,
+    "stamina": 64
+  },
+  "stage": "Rookie",
+  "attribute": "Vaccine",
+  "patternDropChance": 0.05,
+  "capture": {
+    "clicksRequired": 5,
+    "missEscapeChanceIncrease": 0.1,
+    "movementPattern": "mixed",
+    "movementSpeed": 26,
+    "hitboxWidth": 164,
+    "hitboxHeight": 164,
+    "movementSpeedRange": {
+      "min": 22,
+      "max": 30
+    },
+    "movementFrequency": 1.05
+  },
+  "referenceAttacks": [
+    "Petit Twister",
+    "Blazing Fire",
+    "Double Typhoon",
+    "Kūchū Petit Twister Shot",
+    "Kūchū Petit Twister",
+    "Terrier Punch"
+  ]
+}

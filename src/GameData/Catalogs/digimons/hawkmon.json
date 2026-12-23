@@ -1,0 +1,44 @@
+{
+  "id": "hawkmon",
+  "name": "Hawkmon",
+  "japaneseName": "ホークモン",
+  "fields": [
+    "Wind Guardians"
+  ],
+  "codeFragmentDrop": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "A very polite Bird Digimon that is always calm, cool, and collected. It is a descendant of an ancient species and can borrow the power of a Digimental to Armor Evolve. Its signature Beak Pecker and Feather Slash make use of its beak and head ornament.",
+  "referenceUrl": "https://wikimon.net/Hawkmon",
+  "attackIds": [
+    "beak-pecker",
+    "feather-slash"
+  ],
+  "baseStats": {
+    "attack": 53,
+    "defense": 56,
+    "stamina": 62
+  },
+  "stage": "Rookie",
+  "attribute": "Data",
+  "patternDropChance": 0.05,
+  "capture": {
+    "clicksRequired": 5,
+    "missEscapeChanceIncrease": 0.1,
+    "movementPattern": "diagonal",
+    "movementSpeed": 27,
+    "hitboxWidth": 164,
+    "hitboxHeight": 164,
+    "movementSpeedRange": {
+      "min": 23,
+      "max": 31
+    },
+    "movementFrequency": 1.1
+  },
+  "referenceAttacks": [
+    "Beak Pecker",
+    "Feather Slash",
+    "Loop the Hawk"
+  ]
+}
