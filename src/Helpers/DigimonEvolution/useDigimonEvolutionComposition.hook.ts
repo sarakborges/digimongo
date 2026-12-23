@@ -5,10 +5,7 @@ import type {
   DigimonPattern,
   DigimonPatternRequirement
 } from '../../Types'
-import {
-  getDigimonEvolutionAvailableUnits,
-  getDigimonEvolutionComposition
-} from './getDigimonEvolutionAvailableUnits.helper'
+import { getDigimonEvolutionAvailableUnits } from './getDigimonEvolutionAvailableUnits.helper'
 import { getDigimonEvolutionComposition } from './getDigimonEvolutionComposition.helper'
 
 type UseDigimonEvolutionCompositionProps = {
