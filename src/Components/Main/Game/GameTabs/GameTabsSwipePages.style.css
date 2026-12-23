@@ -21,6 +21,7 @@
   min-height: 0;
   overflow: visible;
   isolation: isolate;
+  padding-inline: var(--space-4);
   pointer-events: none;
 }
 
