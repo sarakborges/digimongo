@@ -34,6 +34,7 @@ export function setInitialCaptureMotionDirection(
       break
     case 'unpredictable':
     case 'stationary':
+    case 'echoing':
       motion.velocityX = 0
       motion.velocityY = 0
       break

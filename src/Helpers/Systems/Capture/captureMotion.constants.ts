@@ -1,4 +1,5 @@
 export const CLICK_INTERVAL_MS = 400
+export const ECHOING_MINIMUM_OPACITY = 0.5
 export const DIAGONAL_COMPONENT = Math.SQRT1_2
 
 export const MIXED_DIRECTIONS = [

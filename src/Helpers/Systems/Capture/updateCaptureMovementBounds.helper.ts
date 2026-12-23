@@ -50,6 +50,7 @@ export function updateCaptureMovementBounds({
         motion.y = motion.maximumY
         break
       case 'stationary':
+      case 'echoing':
       case 'mixed':
       case 'chaotic':
       case 'unpredictable':

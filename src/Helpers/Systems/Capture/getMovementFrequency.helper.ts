@@ -2,6 +2,7 @@ import type { DigimonMovementPattern } from '../../../Types'
 
 const DEFAULT_MOVEMENT_FREQUENCIES: Record<DigimonMovementPattern, number> = {
   stationary: 1.5,
+  echoing: 1.5,
   horizontal: 1.5,
   vertical: 1.5,
   diagonal: 1.5,

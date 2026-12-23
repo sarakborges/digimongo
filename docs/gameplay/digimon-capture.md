@@ -149,6 +149,10 @@ Cada espécie utiliza um padrão configurado independentemente:
 
 O Digimon permanece no centro da área durante todo o minigame.
 
+#### Ecoante (`echoing`)
+
+O Digimon permanece no centro e não se desloca. A opacidade alterna entre 20% e 75%, criando pulsos de aparição. O clique só conta como acerto quando a opacidade renderizada é igual ou superior a 50%. Um clique durante a fase abaixo desse limite é tratado como erro e participa do risco progressivo de fuga.
+
 #### Horizontal (`horizontal`)
 
 O Digimon se desloca da direita para a esquerda e retorna ao atingir as bordas laterais. Não altera sua posição vertical.
@@ -189,7 +193,7 @@ As características de captura devem ficar em dados/configuração, não espalha
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `clicksRequired`               | Quantidade de acertos necessários para concluir a captura. Deve ser um inteiro positivo.                                                                        |
 | `missEscapeChanceIncrease`     | Incremento da chance de fuga por erro, entre 0 e 1. A chance aplicada em cada erro é o total de erros acumulados multiplicado pelo incremento, limitada a 100%. |
-| `movementPattern`              | Padrão: `stationary`, `horizontal`, `vertical`, `diagonal`, `mixed`, `chaotic` ou `unpredictable`.                                                              |
+| `movementPattern`              | Padrão: `stationary`, `echoing`, `horizontal`, `vertical`, `diagonal`, `mixed`, `chaotic` ou `unpredictable`.                                                              |
 | `movementSpeed`                | Percentual da menor dimensão de percurso útil percorrida por segundo.                                                                                           |
 | `movementSpeedRange`           | Faixa mínima/máxima desse percentual, usada pelos padrões dinâmicos.                                                                                            |
 | `movementFrequency`            | Intervalo, em segundos, entre mudanças de direção ou destino nos padrões dinâmicos.                                                                             |
@@ -215,7 +219,7 @@ A primeira espécie configurada para validar o ciclo é **Dorimon**:
 
 Dorimon exige 5 cliques corretos para completar a barra. Cada erro aumenta em 10 pontos percentuais a chance aplicada ao erro seguinte: 10% no primeiro, 20% no segundo e assim por diante, até 100% no décimo erro.
 
-A implementação suporta os padrões estacionário, horizontal, vertical, diagonal, misto, caótico e imprevisível. Cada espécie pode combinar seu padrão com velocidade, faixa de variação, frequência de mudança e pausas próprias.
+A implementação suporta os padrões estacionário, ecoante, horizontal, vertical, diagonal, misto, caótico e imprevisível. O padrão ecoante mantém o alvo centralizado e só permite acertos quando a opacidade atinge pelo menos 50%. Cada espécie pode combinar seu padrão com velocidade, faixa de variação, frequência de mudança e pausas próprias.
 
 | Digimon | Padrão       | Acertos necessários | Comportamento                                |
 | ------- | ------------ | ------------------: | -------------------------------------------- |

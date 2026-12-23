@@ -82,6 +82,37 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.capture-screen-target-echoing {
+  animation: capture-screen-target-echo 2.4s steps(1, end) infinite;
+}
+
+@keyframes capture-screen-target-echo {
+  0%,
+  24%,
+  50%,
+  74% {
+    opacity: 0.2;
+  }
+
+  25%,
+  49%,
+  75%,
+  99% {
+    opacity: 0.75;
+  }
+
+  100% {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capture-screen-target-echoing {
+    animation: none;
+    opacity: 1;
+  }
+}
+
 .capture-screen-target img {
   display: block;
   width: 100%;

@@ -36,7 +36,12 @@ export function moveCaptureTarget(
   settings: DigimonCaptureSettings,
   deltaSeconds: number
 ) {
-  if (settings.movementPattern === 'stationary') return
+  if (
+    settings.movementPattern === 'stationary' ||
+    settings.movementPattern === 'echoing'
+  ) {
+    return
+  }
   if (motion.pauseRemaining > 0) {
     motion.pauseRemaining = Math.max(0, motion.pauseRemaining - deltaSeconds)
     return

@@ -7,6 +7,7 @@ import type { DigimonAttribute } from './DigimonAttribute.type'
 
 export type DigimonMovementPattern =
   | 'stationary'
+  | 'echoing'
   | 'horizontal'
   | 'vertical'
   | 'diagonal'
