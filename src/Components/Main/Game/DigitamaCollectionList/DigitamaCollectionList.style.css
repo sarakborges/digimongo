@@ -6,8 +6,3 @@
 .digitama-collection-entry {
   cursor: default;
 }
-
-.digitama-collection-entry-visual img {
-  width: var(--icon-size-lg);
-  height: var(--icon-size-lg);
-}
