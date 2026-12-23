@@ -49,6 +49,8 @@ export type DigimonAttackId =
   | 'bonfire'
   | 'luna-claw'
   | 'tear-shoot'
+  | 'kabutogaeshi'
+  | 'iaijin'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'
