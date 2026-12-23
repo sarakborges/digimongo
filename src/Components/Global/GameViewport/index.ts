@@ -1,1 +1,4 @@
-export { GameViewport } from './GameViewport.component'
+export {
+  GameViewport,
+  GameViewportPortalContext
+} from './GameViewport.component'

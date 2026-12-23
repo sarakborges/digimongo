@@ -64,7 +64,7 @@
 .digimon-details-screen-attack-name {
   overflow: visible;
   color: var(--palette-white);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   font-weight: 850;
   text-overflow: clip;
   white-space: normal;
