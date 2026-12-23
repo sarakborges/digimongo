@@ -1,6 +1,7 @@
 import type { DigimonMovementPattern } from '../../../Types'
-import { DIAGONAL_COMPONENT } from './captureMotion.constants'
 import type { CaptureMotionState } from './captureMotion.type'
+
+const DIAGONAL_COMPONENT = Math.SQRT1_2
 
 function getRandomDirection() {
   return Math.random() < 0.5 ? -1 : 1
