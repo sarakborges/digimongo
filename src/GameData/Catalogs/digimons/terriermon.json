@@ -2,6 +2,7 @@
   "id": "terriermon",
   "name": "Terriermon",
   "japaneseName": "テリアモン",
+  "image": "/digimons/terriermon.png",
   "fields": [
     "Metal Empire",
     "Nature Spirits",

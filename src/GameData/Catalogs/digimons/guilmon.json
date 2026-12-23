@@ -2,6 +2,7 @@
   "id": "guilmon",
   "name": "Guilmon",
   "japaneseName": "ギルモン",
+  "image": "/digimons/guilmon.png",
   "fields": [
     "Deep Savers",
     "Dragon's Roar",

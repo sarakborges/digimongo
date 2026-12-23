@@ -2,6 +2,7 @@
   "id": "agumon",
   "name": "Agumon",
   "japaneseName": "アグモン",
+  "image": "/digimons/agumon.png",
   "fields": [
     "Deep Savers",
     "Dragon's Roar",

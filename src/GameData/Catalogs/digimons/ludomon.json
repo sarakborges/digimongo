@@ -2,6 +2,7 @@
   "id": "ludomon",
   "name": "Ludomon",
   "japaneseName": "ルドモン",
+  "image": "/digimons/ludomon.png",
   "fields": [
     "Metal Empire"
   ],

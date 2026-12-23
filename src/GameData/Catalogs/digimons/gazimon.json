@@ -2,6 +2,7 @@
   "id": "gazimon",
   "name": "Gazimon",
   "japaneseName": "ガジモン",
+  "image": "/digimons/gazimon.png",
   "fields": [
     "Nightmare Soldiers"
   ],

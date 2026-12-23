@@ -2,6 +2,7 @@
   "id": "pteromon",
   "name": "Pteromon",
   "japaneseName": "プテロモン",
+  "image": "/digimons/pteromon.png",
   "fields": [
     "Wind Guardians"
   ],
