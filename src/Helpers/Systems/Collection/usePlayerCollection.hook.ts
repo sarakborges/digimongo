@@ -1,6 +1,9 @@
 import { useCallback, useMemo, useRef } from 'react'
 
-import type { GameNotification } from '../../../Types'
+import type {
+  DigimonEvolutionSelection,
+  GameNotification
+} from '../../../Types'
 import {
   usePlayerCloudActionMutation,
   usePlayerCloudState
@@ -26,7 +29,7 @@ export function usePlayerCollection({
 
   const runIdempotentAction = useCallback(
     async (
-      action: 'decompose' | 'power-up',
+      action: 'decompose' | 'power-up' | 'evolve',
       path: string,
       targetId: string,
       body: Record<string, string | number | boolean>
@@ -84,6 +87,17 @@ export function usePlayerCollection({
     [runIdempotentAction]
   )
 
+  const evolveDigimon = useCallback(
+    (digimonId: string, patternId: string, composition: DigimonEvolutionSelection[]) =>
+      runIdempotentAction(
+        'evolve',
+        '/api/players/digimons/evolve',
+        digimonId + ':' + patternId,
+        { digimonId, patternId, composition: JSON.stringify(composition) }
+      ),
+    [runIdempotentAction]
+  )
+
   const updateDigimonNickname = useCallback(
     async (digimonId: string, nickname: string): Promise<boolean> => {
       try {
@@ -104,6 +118,7 @@ export function usePlayerCollection({
     collection,
     decomposeDigimon,
     powerUpDigimon,
+    evolveDigimon,
     updateDigimonNickname
   }
 }

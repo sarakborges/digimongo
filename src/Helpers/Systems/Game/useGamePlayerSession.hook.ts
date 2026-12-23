@@ -25,6 +25,7 @@ export function useGamePlayerSession({
     powerUpDigimon: collectionState.powerUpDigimon,
     updateDigimonNickname: collectionState.updateDigimonNickname,
     decomposeDigimon: collectionState.decomposeDigimon,
+    evolveDigimon: collectionState.evolveDigimon,
     openDetails,
     onAfterDecompose
   })

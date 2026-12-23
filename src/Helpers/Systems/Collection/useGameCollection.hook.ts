@@ -1,6 +1,9 @@
 import { useCallback, useMemo, useState } from 'react'
 
-import type { CapturedDigimon } from '../../../Types'
+import type {
+  CapturedDigimon,
+  DigimonEvolutionSelection
+} from '../../../Types'
 
 type UseGameCollectionProps = {
   collection: CapturedDigimon[]
@@ -10,6 +13,11 @@ type UseGameCollectionProps = {
     nickname: string
   ) => Promise<boolean>
   decomposeDigimon: (digimonId: string) => Promise<boolean>
+  evolveDigimon: (
+    digimonId: string,
+    patternId: string,
+    composition: DigimonEvolutionSelection[]
+  ) => Promise<boolean>
   openDetails: (destination: 'map' | 'collection') => void
   onAfterDecompose: () => void
 }
@@ -19,6 +27,7 @@ export function useGameCollection({
   powerUpDigimon,
   updateDigimonNickname,
   decomposeDigimon,
+  evolveDigimon,
   openDetails,
   onAfterDecompose
 }: UseGameCollectionProps) {
@@ -80,6 +89,14 @@ export function useGameCollection({
     return powerUpDigimon(selectedDigimon.id)
   }, [powerUpDigimon, selectedDigimon])
 
+  const handleEvolve = useCallback(
+    (patternId: string, composition: DigimonEvolutionSelection[]) => {
+      if (!selectedDigimon) return Promise.resolve(false)
+      return evolveDigimon(selectedDigimon.id, patternId, composition)
+    },
+    [evolveDigimon, selectedDigimon]
+  )
+
   const handleNavigate = useCallback(
     (direction: -1 | 1) => {
       if (selectedIndex < 0) return
@@ -112,6 +129,7 @@ export function useGameCollection({
     handleOpenFromCollection,
     handleRename,
     handleTrain,
+    handleEvolve,
     handleNavigate,
     handleDecompose
   }
