@@ -38,6 +38,8 @@ export type DigimonAttackId =
   | 'poison-ivy'
   | 'surudoi-tsume'
   | 'marching-fishes'
+  | 'ostri-kick'
+  | 'magical-fire'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

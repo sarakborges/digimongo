@@ -638,5 +638,21 @@
     "element": "Water",
     "damage": 40,
     "cooldown": 8
+  },
+  "ostri-kick": {
+    "id": "ostri-kick",
+    "name": "Ostri-Kick",
+    "type": "fast",
+    "element": "Wind",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "magical-fire": {
+    "id": "magical-fire",
+    "name": "Magical Fire",
+    "type": "charged",
+    "element": "Fire",
+    "damage": 40,
+    "cooldown": 8
   }
 }
