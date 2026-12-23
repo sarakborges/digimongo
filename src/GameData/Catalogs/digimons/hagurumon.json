@@ -28,14 +28,14 @@
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
     "movementPattern": "mixed",
-    "movementSpeed": 20,
+    "movementSpeed": 27,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
     "movementSpeedRange": {
-      "min": 17,
-      "max": 23
+      "min": 23,
+      "max": 31
     },
-    "movementFrequency": 0.9
+    "movementFrequency": 0.62
   },
   "referenceAttacks": [
     "Darkness Gear",

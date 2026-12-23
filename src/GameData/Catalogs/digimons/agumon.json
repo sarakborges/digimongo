@@ -33,14 +33,14 @@
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
     "movementPattern": "mixed",
-    "movementSpeed": 27,
+    "movementSpeed": 34,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
     "movementSpeedRange": {
-      "min": 23,
-      "max": 31
+      "min": 29,
+      "max": 39
     },
-    "movementFrequency": 1.1
+    "movementFrequency": 0.72
   },
   "referenceAttacks": [
     "Baby Flame",

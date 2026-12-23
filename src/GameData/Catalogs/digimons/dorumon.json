@@ -31,14 +31,14 @@
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
     "movementPattern": "mixed",
-    "movementSpeed": 28,
+    "movementSpeed": 35,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
     "movementSpeedRange": {
-      "min": 24,
-      "max": 32
+      "min": 30,
+      "max": 40
     },
-    "movementFrequency": 1.15
+    "movementFrequency": 0.72
   },
   "referenceAttacks": [
     "Dash Metal",
