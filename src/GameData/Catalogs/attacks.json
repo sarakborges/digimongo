@@ -366,5 +366,21 @@
     "element": "Fire",
     "damage": 38,
     "cooldown": 8.5
+  },
+  "dash-metal": {
+    "id": "dash-metal",
+    "name": "Dash Metal",
+    "type": "fast",
+    "element": "Steel",
+    "damage": 8,
+    "cooldown": 1.6
+  },
+  "metal-cannon": {
+    "id": "metal-cannon",
+    "name": "Metal Cannon",
+    "type": "charged",
+    "element": "Steel",
+    "damage": 38,
+    "cooldown": 8
   }
 }

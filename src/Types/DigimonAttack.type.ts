@@ -4,6 +4,8 @@ export type DigimonAttackId =
   | 'charge'
   | 'sharp-claws'
   | 'baby-flame'
+  | 'dash-metal'
+  | 'metal-cannon'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'
