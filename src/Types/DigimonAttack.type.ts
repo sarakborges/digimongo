@@ -6,6 +6,8 @@ export type DigimonAttackId =
   | 'baby-flame'
   | 'dash-metal'
   | 'metal-cannon'
+  | 'wild-scratch'
+  | 'fireball'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

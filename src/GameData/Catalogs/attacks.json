@@ -382,5 +382,21 @@
     "element": "Steel",
     "damage": 38,
     "cooldown": 8
+  },
+  "wild-scratch": {
+    "id": "wild-scratch",
+    "name": "Wild Scratch",
+    "type": "fast",
+    "element": "Null",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "fireball": {
+    "id": "fireball",
+    "name": "Fireball",
+    "type": "charged",
+    "element": "Fire",
+    "damage": 40,
+    "cooldown": 8.5
   }
 }
