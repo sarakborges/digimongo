@@ -122,6 +122,8 @@ The roster contains 38 distinct In-Training species. Shared species such as Poro
 
 - **Sakuttomon → Ludomon:** the direct route listed in Wikimon's Virtual Pet and Digimon Card Game evolution references. The profile confirms Data and Wall Rake; Metal Empire is an internal gameplay Field classification.
 
+- **Shaomon (Xiaomon) → Labramon:** the direct evolution listed in Labramon's Wikimon profile; the profile confirms Vaccine, Nature Spirits, Nightmare Soldiers, Cure Liqueur, and Retriever-bark.
+
 ## Japanese reference names
 
 Canonical Japanese romanization takes precedence over localized dub spellings:
@@ -293,3 +295,6 @@ Additional Rookie import reference: [Jellymon](https://wikimon.net/Jellymon).
 
 
 Additional Rookie import reference: [Ludomon](https://wikimon.net/Ludomon).
+
+
+Additional Rookie import reference: [Labramon](https://wikimon.net/Labramon).

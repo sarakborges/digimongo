@@ -910,5 +910,21 @@
     "element": "Steel",
     "damage": 40,
     "cooldown": 8
+  },
+  "cure-liqueur": {
+    "id": "cure-liqueur",
+    "name": "Cure Liqueur",
+    "type": "fast",
+    "element": "Light",
+    "damage": 7,
+    "cooldown": 1.5
+  },
+  "retriever-bark": {
+    "id": "retriever-bark",
+    "name": "Retriever-bark",
+    "type": "charged",
+    "element": "Null",
+    "damage": 39,
+    "cooldown": 8
   }
 }
