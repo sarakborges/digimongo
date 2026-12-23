@@ -7,6 +7,7 @@ import type {
   DigimonPattern,
   DigimonSpecies
 } from '../../../../Types'
+import { DigimonArtwork } from '../DigimonArtwork'
 import { DigimonEvolutionModal } from '../DigimonEvolutionModal'
 
 import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
@@ -45,8 +46,17 @@ export function DigimonEvolutionCard({
           {patterns.map((pattern) => {
             const target = DIGIMON_SPECIES[pattern.targetSpeciesId]
             if (!target) return null
+
             return (
               <div className="digimon-evolution-card-target" key={pattern.id}>
+                <span className="digimon-evolution-card-target-visual">
+                  <DigimonArtwork
+                    src={target.image}
+                    alt=""
+                    loading="lazy"
+                    draggable={false}
+                  />
+                </span>
                 <strong>{target.name}</strong>
                 {onEvolve && resources && (
                   <Button
