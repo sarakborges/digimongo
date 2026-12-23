@@ -7,10 +7,7 @@ import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 import { DigimonCollectionScreenControls } from '../DigimonCollectionScreenControls'
 import { DigimonCollectionScreenContent } from '../DigimonCollectionScreenContent'
 import { GameScreenBackButton } from '../GameScreenBackButton'
-import {
-  DIGIMON_COLLECTION_TAB_VALUES,
-  DigimonCollectionTabs
-} from '../DigimonCollectionTabs'
+import * as CollectionTabs from '../DigimonCollectionTabs'
 import type { DigimonCollectionScreenProps } from './DigimonCollectionScreen.type'
 
 import './DigimonCollectionScreen.style.css'
@@ -35,7 +32,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   })
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
-    tabValues: DIGIMON_COLLECTION_TAB_VALUES,
+    tabValues: CollectionTabs.DIGIMON_COLLECTION_TAB_VALUES,
     onNavigate: screen.setActiveTab
   })
 
@@ -55,7 +52,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         />
       }
       tabs={
-        <DigimonCollectionTabs
+        <CollectionTabs.DigimonCollectionTabs
           activeTab={screen.activeTab}
           collectionCount={collection.length}
           digitamaCount={digitamas.length}
