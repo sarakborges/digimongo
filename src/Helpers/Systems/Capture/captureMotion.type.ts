@@ -15,4 +15,3 @@ export type CaptureMotionState = {
   maximumY: number
   initialized: boolean
 }
-

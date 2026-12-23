@@ -1,8 +1,8 @@
 import type { DigimonCaptureSettings } from '../../../Types'
+import type { CaptureMotionState } from './captureMotion.type'
 import { getRandomBetween } from './getRandomBetween.helper'
 import { getRandomCaptureMovementPattern } from './getRandomCaptureMovementPattern.helper'
 import { setCaptureMotionPattern } from './setCaptureMotionPattern.helper'
-import type { CaptureMotionState } from './captureMotion.type'
 
 export function updateCaptureMovementBehavior(
   motion: CaptureMotionState,
