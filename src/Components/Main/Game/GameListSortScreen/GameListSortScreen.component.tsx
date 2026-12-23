@@ -1,9 +1,10 @@
 import { useEffect, useId, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { getTexts } from '../../../../Helpers/Language'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameListSortScreenOption } from '../GameListSortScreenOption'
+
+import { getTexts } from '../../../../Helpers/Language'
 import type { GameListSortScreenProps } from './GameListSortScreen.type'
 
 import './GameListSortScreen.style.css'

@@ -1,7 +1,7 @@
+import { GameListSortScreen } from '../GameListSortScreen'
 import { FaArrowDownAZ } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-import { GameListSortScreen } from '../GameListSortScreen'
 
 type PlayerFriendsSortButtonProps = {
   sortDirection: 'ascending' | 'descending'

@@ -1,10 +1,11 @@
 import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
 import { DIGITAMA_BY_ID } from '../../../../GameData/Digitamas'
 import { DIGIMON_FIELD_BY_ID } from '../../../../GameData/Fields'
-import { getTexts } from '../../../../Helpers/Language'
 import type { PlayerDigitama } from '../../../../Types'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { FaEgg } from 'react-icons/fa6'
+
+import { getTexts } from '../../../../Helpers/Language'
 
 import './DigitamaCollectionList.style.css'
 

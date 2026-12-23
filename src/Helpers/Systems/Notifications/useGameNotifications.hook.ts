@@ -28,10 +28,7 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
     gameToastIdRef.current += 1
     const id = gameToastIdRef.current
 
-    setGameToasts((currentToasts) => [
-      ...currentToasts,
-      { id, message }
-    ])
+    setGameToasts((currentToasts) => [...currentToasts, { id, message }])
   }, [])
 
   const notifyGameEvent = useCallback(

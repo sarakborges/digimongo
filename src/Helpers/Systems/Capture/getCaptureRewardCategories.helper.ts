@@ -19,41 +19,61 @@ export function getCaptureRewardCategories(
     })
   const experienceEntries = [
     ...(rewards.experience > 0
-      ? [{
-          label: getTexts('GAME_CAPTURE_BASE_EXP_LABEL'),
-          value: formatExperience(rewards.experience)
-        }]
+      ? [
+          {
+            label: getTexts('GAME_CAPTURE_BASE_EXP_LABEL'),
+            value: formatExperience(rewards.experience)
+          }
+        ]
       : []),
     ...(rewards.firstSpeciesBonus > 0
-      ? [{
-          label: getTexts('GAME_CAPTURE_FIRST_SPECIES_BONUS_LABEL'),
-          value: formatExperience(rewards.firstSpeciesBonus)
-        }]
+      ? [
+          {
+            label: getTexts('GAME_CAPTURE_FIRST_SPECIES_BONUS_LABEL'),
+            value: formatExperience(rewards.firstSpeciesBonus)
+          }
+        ]
       : []),
     ...(rewards.dailyBonus > 0
-      ? [{
-          label: getTexts('GAME_CAPTURE_DAILY_BONUS_LABEL'),
-          value: formatExperience(rewards.dailyBonus)
-        }]
+      ? [
+          {
+            label: getTexts('GAME_CAPTURE_DAILY_BONUS_LABEL'),
+            value: formatExperience(rewards.dailyBonus)
+          }
+        ]
       : []),
     ...(rewards.noErrorsBonus > 0
-      ? [{
-          label: getTexts('GAME_CAPTURE_NO_ERRORS_BONUS_LABEL'),
-          value: formatExperience(rewards.noErrorsBonus)
-        }]
+      ? [
+          {
+            label: getTexts('GAME_CAPTURE_NO_ERRORS_BONUS_LABEL'),
+            value: formatExperience(rewards.noErrorsBonus)
+          }
+        ]
       : [])
   ]
   const codeEntries = getCaptureRewardCodeEntries(rewards, species, locale)
-  const otherEntries = rewards.digitalEnergy > 0
-    ? [{
-        label: getTexts('GAME_CAPTURE_DIGITAL_ENERGY_LABEL'),
-        value: `+${numberFormatter.format(rewards.digitalEnergy)}`
-      }]
-    : []
+  const otherEntries =
+    rewards.digitalEnergy > 0
+      ? [
+          {
+            label: getTexts('GAME_CAPTURE_DIGITAL_ENERGY_LABEL'),
+            value: `+${numberFormatter.format(rewards.digitalEnergy)}`
+          }
+        ]
+      : []
 
   return [
-    { label: getTexts('GAME_CAPTURE_REWARDS_CATEGORY_EXP'), entries: experienceEntries },
-    { label: getTexts('GAME_CAPTURE_REWARDS_CATEGORY_CODE'), entries: codeEntries },
-    { label: getTexts('GAME_CAPTURE_REWARDS_CATEGORY_OTHER'), entries: otherEntries }
+    {
+      label: getTexts('GAME_CAPTURE_REWARDS_CATEGORY_EXP'),
+      entries: experienceEntries
+    },
+    {
+      label: getTexts('GAME_CAPTURE_REWARDS_CATEGORY_CODE'),
+      entries: codeEntries
+    },
+    {
+      label: getTexts('GAME_CAPTURE_REWARDS_CATEGORY_OTHER'),
+      entries: otherEntries
+    }
   ].filter(({ entries }) => entries.length > 0)
 }

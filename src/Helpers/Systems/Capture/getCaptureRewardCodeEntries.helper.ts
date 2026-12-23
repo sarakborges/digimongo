@@ -1,5 +1,5 @@
-import type { CaptureRewards, DigimonSpecies } from '../../../Types'
 import { DIGIMON_FIELDS } from '../../../GameData/Fields'
+import type { CaptureRewards, DigimonSpecies } from '../../../Types'
 import { getTexts } from '../../Language'
 
 export function getCaptureRewardCodeEntries(
@@ -43,20 +43,24 @@ export function getCaptureRewardCodeEntries(
 
   return [
     ...(rewards.speciesCode > 0
-      ? [{
-          label: getTexts('DIGIMON_SPECIES_CODE_LABEL', {
-            '{{NAME}}': species.name.toUpperCase()
-          }),
-          value: `+${numberFormatter.format(rewards.speciesCode)}`
-        }]
+      ? [
+          {
+            label: getTexts('DIGIMON_SPECIES_CODE_LABEL', {
+              '{{NAME}}': species.name.toUpperCase()
+            }),
+            value: `+${numberFormatter.format(rewards.speciesCode)}`
+          }
+        ]
       : []),
     ...fieldCodes,
     ...attributeCodes,
     ...(rewards.codeFragments > 0
-      ? [{
-          label: getTexts('GAME_CAPTURE_CODE_FRAGMENTS_LABEL'),
-          value: `+${numberFormatter.format(rewards.codeFragments)}`
-        }]
+      ? [
+          {
+            label: getTexts('GAME_CAPTURE_CODE_FRAGMENTS_LABEL'),
+            value: `+${numberFormatter.format(rewards.codeFragments)}`
+          }
+        ]
       : [])
   ]
 }
