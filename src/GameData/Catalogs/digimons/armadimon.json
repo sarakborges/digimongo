@@ -28,7 +28,6 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "horizontal",
     "movementSpeed": 30,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
@@ -36,7 +35,10 @@
       "min": 18,
       "max": 26
     },
-    "movementFrequency": 0.9
+    "movementFrequency": 0.9,
+    "movementPatterns": [
+      "horizontal"
+    ]
   },
   "referenceAttacks": [
     "Scratch Beat",
