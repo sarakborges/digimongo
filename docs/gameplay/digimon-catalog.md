@@ -116,6 +116,8 @@ The roster contains 38 distinct In-Training species. Shared species such as Poro
 
 - **Chappumon (Chapmon) → Kamemon:** a direct evolution listed in the Digivice iC 20X route; Kamemon's profile lists Data, Deep Savers, Pointer Arrow, and 'met Tackle.
 
+- **Pusurimon → Herissmon:** the evolved form stated in the V-Jump reference; the profile lists Data, Lightning Fur, and Kenzan Dive. Nature Spirits is an internal gameplay Field classification, not an official listing.
+
 ## Japanese reference names
 
 Canonical Japanese romanization takes precedence over localized dub spellings:
@@ -278,3 +280,6 @@ Additional Rookie import reference: [Pulsemon](https://wikimon.net/Pulsemon).
 
 
 Additional Rookie import reference: [Kamemon](https://wikimon.net/Kamemon).
+
+
+Additional Rookie import reference: [Herissmon](https://wikimon.net/Herissmon).

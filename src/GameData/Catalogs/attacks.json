@@ -870,5 +870,21 @@
     "element": "Water",
     "damage": 40,
     "cooldown": 8
+  },
+  "lightning-fur": {
+    "id": "lightning-fur",
+    "name": "Lightning Fur",
+    "type": "fast",
+    "element": "Electricity",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "kenzan-dive": {
+    "id": "kenzan-dive",
+    "name": "Kenzan Dive",
+    "type": "charged",
+    "element": "Null",
+    "damage": 40,
+    "cooldown": 8
   }
 }
