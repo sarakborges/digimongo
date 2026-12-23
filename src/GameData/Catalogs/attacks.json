@@ -454,5 +454,21 @@
     "element": "Wind",
     "damage": 39,
     "cooldown": 8
+  },
+  "scratch-beat": {
+    "id": "scratch-beat",
+    "name": "Scratch Beat",
+    "type": "fast",
+    "element": "Null",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "rolling-stone": {
+    "id": "rolling-stone",
+    "name": "Rolling Stone",
+    "type": "charged",
+    "element": "Earth",
+    "damage": 40,
+    "cooldown": 8.5
   }
 }
