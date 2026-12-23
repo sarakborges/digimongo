@@ -32,10 +32,11 @@
   }
 }
 
-.loading-screen-content {
+.game-screen-content-panel.loading-screen-content {
   position: relative;
   z-index: 1;
   display: grid;
+  flex: 0 1 auto;
   width: 240px;
   justify-items: center;
   gap: var(--space-4);

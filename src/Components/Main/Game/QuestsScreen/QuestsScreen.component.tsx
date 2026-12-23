@@ -3,6 +3,7 @@ import type { FC } from 'react'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenLayout } from '../GameScreenLayout'
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameWorkInProgress } from '../GameWorkInProgress'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -30,9 +31,9 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
       />
     }
   >
-    <div className="quests-screen-content">
+    <GameScreenContentPanel className="quests-screen-content">
       <GameWorkInProgress />
-    </div>
+    </GameScreenContentPanel>
     {showIntroduction && (
       <FirstVisitIntroductionModal
         title={getTexts('GAME_QUESTS_INTRODUCTION_TITLE')}

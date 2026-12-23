@@ -1,6 +1,6 @@
 import type { GameNotification, PlayerFriend } from '../../../../Types'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { GameScreenTabPanel } from '../GameScreenTabPanel'
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { PlayerFriendProfileActions } from '../PlayerFriendProfileActions'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'
@@ -28,7 +28,7 @@ export function PlayerFriendProfileScreen({
   )
 
   return (
-    <GameScreenTabPanel
+    <GameScreenContentPanel
       className="player-friend-profile-screen"
       aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
       role="tabpanel"
@@ -57,6 +57,6 @@ export function PlayerFriendProfileScreen({
           onBack={onBack}
         />
       </div>
-    </GameScreenTabPanel>
+    </GameScreenContentPanel>
   )
 }

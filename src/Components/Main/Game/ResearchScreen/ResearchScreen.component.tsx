@@ -3,6 +3,7 @@ import { type FC, useState } from 'react'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenLayout } from '../GameScreenLayout'
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { GameWorkInProgress } from '../GameWorkInProgress'
@@ -68,8 +69,8 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
         interactionClass={swipe.interactionClass}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderTab={(tab) => (
-          <div
-            className="research-screen-content game-screen-tab-panel"
+          <GameScreenContentPanel
+            className="research-screen-content"
             role="tabpanel"
             aria-label={getTexts(
               tab === 'compose'
@@ -78,7 +79,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
             )}
           >
             <GameWorkInProgress />
-          </div>
+          </GameScreenContentPanel>
         )}
       />
       {showIntroduction && (

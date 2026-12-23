@@ -4,7 +4,7 @@ import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import type { GameNotification } from '../../../../Types'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { GameScreenTabPanel } from '../GameScreenTabPanel'
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { FaUserPlus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -44,7 +44,7 @@ export function PlayerFriendAdd({
   }
 
   return (
-    <GameScreenTabPanel role="tabpanel">
+    <GameScreenContentPanel role="tabpanel">
       <GameScreenScrollArea gutter="wide">
         <form className="player-friend-add-form" onSubmit={handleSubmit}>
           <div className="player-friend-add-input">
@@ -89,6 +89,6 @@ export function PlayerFriendAdd({
           </Button>
         </section>
       </GameScreenScrollArea>
-    </GameScreenTabPanel>
+    </GameScreenContentPanel>
   )
 }

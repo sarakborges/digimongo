@@ -10,7 +10,7 @@ import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
 import { DIGIMON_COLLECTION_TAB_VALUES } from '../DigimonCollectionTabs'
 import { DigitamaCollectionList } from '../DigitamaCollectionList'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { GameScreenTabPanel } from '../GameScreenTabPanel'
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameTabsSwipePages } from '../GameTabs'
 
 import './DigimonCollectionScreenContent.style.css'
@@ -52,7 +52,7 @@ export function DigimonCollectionScreenContent({
       interactionClass={interactionClass}
       onTransitionEnd={onTransitionEnd}
       renderTab={(tab) => (
-        <GameScreenTabPanel role="tabpanel">
+        <GameScreenContentPanel role="tabpanel">
           {tab === 'digimons' && (
             <DigimonCollectionSearch
               value={searchTerm}
@@ -75,7 +75,7 @@ export function DigimonCollectionScreenContent({
               <DigitamaCollectionList digitamas={digitamas} />
             )}
           </GameScreenScrollArea>
-        </GameScreenTabPanel>
+        </GameScreenContentPanel>
       )}
     />
   )

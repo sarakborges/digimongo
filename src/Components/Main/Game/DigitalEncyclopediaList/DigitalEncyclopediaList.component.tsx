@@ -2,6 +2,7 @@ import { Input } from '../../../../DesignSystem/Input'
 import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaEntry } from '../DigitalEncyclopediaEntry'
 import { DigitalEncyclopediaGrid } from '../DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { FaMagnifyingGlass } from 'react-icons/fa6'
 
@@ -25,7 +26,7 @@ export function DigitalEncyclopediaList({
   onSelectSpecies
 }: DigitalEncyclopediaListProps) {
   return (
-    <div className="digital-encyclopedia-list-content">
+    <GameScreenContentPanel className="digital-encyclopedia-list-enter">
       <div className="digital-encyclopedia-screen-search">
         <Input
           id="digital-encyclopedia-search"
@@ -65,6 +66,6 @@ export function DigitalEncyclopediaList({
           <p>{getTexts('GAME_ENCYCLOPEDIA_NO_RESULTS_DESCRIPTION')}</p>
         </div>
       )}
-    </div>
+    </GameScreenContentPanel>
   )
 }

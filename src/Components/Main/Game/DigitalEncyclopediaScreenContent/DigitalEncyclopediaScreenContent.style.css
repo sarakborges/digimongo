@@ -1,8 +1,4 @@
 .digital-encyclopedia-screen-detail-carousel {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
   touch-action: pan-y;
   animation: digital-encyclopedia-screen-detail-enter 220ms ease-out both;
 }

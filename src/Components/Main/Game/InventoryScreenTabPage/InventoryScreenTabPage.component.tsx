@@ -1,6 +1,6 @@
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { GameScreenTabPanel } from '../GameScreenTabPanel'
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { InventoryCategory } from '../InventoryCategory'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -27,7 +27,7 @@ export function InventoryScreenTabPage({
   const categories = tab === 'items' ? itemCategories : resourceCategories
 
   return (
-    <GameScreenTabPanel role="tabpanel">
+    <GameScreenContentPanel role="tabpanel">
       <GameScreenScrollArea
         className="inventory-screen-content"
         gutter="wide"
@@ -48,6 +48,6 @@ export function InventoryScreenTabPage({
           />
         )}
       </GameScreenScrollArea>
-    </GameScreenTabPanel>
+    </GameScreenContentPanel>
   )
 }

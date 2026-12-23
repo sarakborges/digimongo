@@ -3,7 +3,7 @@ import type {
   PlayerProfileStatistics
 } from '../../../../Types'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { GameScreenTabPanel } from '../GameScreenTabPanel'
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 
@@ -31,7 +31,7 @@ export function PlayerProfileMeTab({
   onRenamePlayerName
 }: PlayerProfileMeTabProps) {
   return (
-    <GameScreenTabPanel role="tabpanel">
+    <GameScreenContentPanel role="tabpanel">
       <GameScreenScrollArea
         className="player-profile-screen-content"
         gutter="none"
@@ -46,6 +46,6 @@ export function PlayerProfileMeTab({
           dailyStreaks={dailyStreaks}
         />
       </GameScreenScrollArea>
-    </GameScreenTabPanel>
+    </GameScreenContentPanel>
   )
 }
