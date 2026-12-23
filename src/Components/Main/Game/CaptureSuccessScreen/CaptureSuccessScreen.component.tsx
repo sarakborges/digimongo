@@ -4,8 +4,8 @@ import { Button } from '../../../../DesignSystem/Button'
 import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
 import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
 import { CaptureRewardsList } from '../CaptureRewardsList'
-import { GameScreenLayout } from '../GameScreenLayout'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
+import { GameScreenLayout } from '../GameScreenLayout'
 
 import { getTexts } from '../../../../Helpers/Language'
 

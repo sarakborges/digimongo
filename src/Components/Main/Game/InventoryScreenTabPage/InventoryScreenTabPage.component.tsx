@@ -1,6 +1,6 @@
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
+import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { InventoryCategory } from '../InventoryCategory'
 
 import { getTexts } from '../../../../Helpers/Language'

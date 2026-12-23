@@ -1,6 +1,6 @@
 import type { GameNotification, PlayerFriend } from '../../../../Types'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
+import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendProfileActions } from '../PlayerFriendProfileActions'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'

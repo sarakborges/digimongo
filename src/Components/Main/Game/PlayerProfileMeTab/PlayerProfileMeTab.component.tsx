@@ -2,8 +2,8 @@ import type {
   PlayerDailyStreaks,
   PlayerProfileStatistics
 } from '../../../../Types'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
+import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 

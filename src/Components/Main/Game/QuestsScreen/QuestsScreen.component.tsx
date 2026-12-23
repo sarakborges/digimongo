@@ -2,8 +2,8 @@ import type { FC } from 'react'
 
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
-import { GameScreenLayout } from '../GameScreenLayout'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
+import { GameScreenLayout } from '../GameScreenLayout'
 import { GameWorkInProgress } from '../GameWorkInProgress'
 
 import { getTexts } from '../../../../Helpers/Language'

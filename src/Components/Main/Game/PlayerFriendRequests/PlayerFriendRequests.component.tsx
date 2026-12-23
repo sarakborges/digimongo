@@ -1,6 +1,6 @@
 import type { PlayerFriendRequest } from '../../../../Types'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
+import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendRequestsPage } from '../PlayerFriendRequestsPage'
 
 import './PlayerFriendRequests.style.css'

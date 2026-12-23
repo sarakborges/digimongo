@@ -12,10 +12,7 @@ export function GameScreenContentPanel({
   return (
     <div
       {...attributes}
-      className={[
-        'game-screen-content-panel',
-        className
-      ].filter(Boolean).join(' ')}
+      className={['game-screen-content-panel', className].filter(Boolean).join(' ')}
     >
       {children}
     </div>
