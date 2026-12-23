@@ -4,7 +4,9 @@ export function getRandomCaptureMovementPattern(
   patterns: DigimonMovementPattern[],
   currentPattern?: DigimonMovementPattern | null
 ): DigimonMovementPattern | null {
-  const directionalPatterns = patterns.filter((pattern) => pattern !== 'echoing')
+  const directionalPatterns = patterns.filter(
+    (pattern) => pattern !== 'echoing'
+  )
   const alternatives = directionalPatterns.filter(
     (pattern) => pattern !== currentPattern
   )

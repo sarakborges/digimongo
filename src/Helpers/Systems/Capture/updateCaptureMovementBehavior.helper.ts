@@ -51,11 +51,18 @@ export function updateCaptureMovementBehavior(
   movementFrequency: number,
   boundary: CaptureMovementBoundary
 ) {
-  const patterns = settings.movementPatterns.filter((pattern) => pattern !== 'echoing')
+  const patterns = settings.movementPatterns.filter(
+    (pattern) => pattern !== 'echoing'
+  )
   const behavior = settings.movementBehavior ?? 'boundary'
   if (
     !patterns.length ||
-    !shouldChangeMovement(behavior, elapsed, motion.nextBehaviorChange, boundary)
+    !shouldChangeMovement(
+      behavior,
+      elapsed,
+      motion.nextBehaviorChange,
+      boundary
+    )
   ) {
     return
   }

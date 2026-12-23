@@ -1,5 +1,8 @@
 import type { DigimonCaptureSettings } from '../../../Types'
-import type { CaptureMotionState, CaptureMovementBoundary } from './captureMotion.type'
+import type {
+  CaptureMotionState,
+  CaptureMovementBoundary
+} from './captureMotion.type'
 import { reflectCaptureMotionAtBoundaries } from './reflectCaptureMotionAtBoundaries.helper'
 import { setCaptureMovementWaypoint } from './setCaptureMovementWaypoint.helper'
 
@@ -28,8 +31,14 @@ function moveUnpredictably(
   const velocityLength = Math.hypot(motion.velocityX, motion.velocityY) || 1
   motion.velocityX /= velocityLength
   motion.velocityY /= velocityLength
-  motion.x = Math.min(motion.maximumX, Math.max(motion.minimumX, motion.x + motion.velocityX * step))
-  motion.y = Math.min(motion.maximumY, Math.max(motion.minimumY, motion.y + motion.velocityY * step))
+  motion.x = Math.min(
+    motion.maximumX,
+    Math.max(motion.minimumX, motion.x + motion.velocityX * step)
+  )
+  motion.y = Math.min(
+    motion.maximumY,
+    Math.max(motion.minimumY, motion.y + motion.velocityY * step)
+  )
 
   return { hitX: false, hitY: false }
 }

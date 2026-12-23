@@ -17,7 +17,11 @@ function getInwardDirection(
   hitBoundary: boolean
 ) {
   if (!hitBoundary) return getRandomDirection()
-  return position <= minimum ? 1 : position >= maximum ? -1 : getRandomDirection()
+  return position <= minimum
+    ? 1
+    : position >= maximum
+      ? -1
+      : getRandomDirection()
 }
 
 export function setCaptureMotionPattern(

@@ -11,7 +11,10 @@ export type DigimonMovementPattern =
   | 'diagonal'
   | 'echoing'
 
-export type DigimonMovementBehavior = 'boundary' | 'chaotic' | 'unpredictable'
+export type DigimonMovementBehavior =
+  | 'boundary'
+  | 'chaotic'
+  | 'unpredictable'
 
 export type DigimonMovementRange = {
   min: number
