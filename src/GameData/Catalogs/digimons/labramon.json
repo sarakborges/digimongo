@@ -40,5 +40,9 @@
       "min": 0.35,
       "max": 0.9
     }
-  }
+  },
+  "referenceAttacks": [
+    "Cure Liqueur",
+    "Retriever-bark"
+  ]
 }

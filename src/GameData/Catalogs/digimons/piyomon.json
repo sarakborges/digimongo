@@ -35,5 +35,19 @@
       "max": 30
     },
     "movementFrequency": 1
-  }
+  },
+  "referenceAttacks": [
+    "Magical Fire",
+    "Piyorin Attack",
+    "Dash Tsuibami",
+    "Katai Kuchibashi",
+    "Tsuibami Attack",
+    "Ostri-Kick",
+    "Piyoccho Ball",
+    "Charming Tweety",
+    "Piyoccho Hurricane",
+    "Spiral Wing",
+    "Kuchibashi Attack",
+    "Double Fire"
+  ]
 }

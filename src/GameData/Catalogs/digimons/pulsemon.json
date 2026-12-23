@@ -39,5 +39,9 @@
       "min": 0.25,
       "max": 0.75
     }
-  }
+  },
+  "referenceAttacks": [
+    "Elec Rush",
+    "Petit Impulse"
+  ]
 }

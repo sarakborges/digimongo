@@ -35,5 +35,19 @@
       "max": 27
     },
     "movementFrequency": 0.95
-  }
+  },
+  "referenceAttacks": [
+    "Marching Fishes",
+    "Surudoi Tsume",
+    "Sharp Edge",
+    "Surfer Dive",
+    "Tail Slap",
+    "Bubble Barrier",
+    "Sliding Seal",
+    "Water Shot",
+    "Water Current Ball",
+    "Water Current Throw",
+    "Giant Water Current",
+    "Giant Water Current Strike"
+  ]
 }

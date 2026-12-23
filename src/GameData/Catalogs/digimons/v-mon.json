@@ -39,5 +39,27 @@
       "max": 33
     },
     "movementFrequency": 1.15
-  }
+  },
+  "referenceAttacks": [
+    "Bunbun Punch",
+    "V-mon Head",
+    "Hopping Kick",
+    "Zutsuki Kougeki",
+    "Kūchū V-mon Head",
+    "Volley Kick",
+    "V-mon Punch",
+    "Victory Rush",
+    "V-mon Head Drop",
+    "V-mon Knockout",
+    "V-shot",
+    "V-mon Cluster Head",
+    "Jab",
+    "Handstand Kick",
+    "Roundhouse Kick",
+    "Repeated Stomping Attack",
+    "Repeated Kick",
+    "Full Power Kick",
+    "Heel Kick",
+    "Kyoku Bunbun Punch"
+  ]
 }

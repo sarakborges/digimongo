@@ -108,7 +108,7 @@ The roster contains 38 distinct In-Training species. Shared species such as Poro
 
 - **Kapurimon (Caprimon) → Hagurumon:** a direct evolution listed in Digimon Championship, Digimon Story: Sunburst & Moonlight, and Digimon Story: Lost Evolution. Hagurumon has the official Field Metal Empire and Virus attribute.
 
-- **Baumon (Bowmon) → Loogarmon:** the direct evolution listed in the Vital Bracelet BE Loogamon DIM route; the Wikimon profile identifies Virus, Nightmare Soldiers, Howling Burner, and Flame Blow.
+- **Bowmon → Loogamon:** the direct Rookie evolution of Bowmon; the Wikimon profile identifies Virus, Nightmare Soldiers, Howling Fire, and Spiral Bite. Loogarmon is its Adult evolution, not a Rookie.
 
 - **Bosamon → Angoramon:** the direct evolution listed in the Vital Bracelet Digital Monster and other Wikimon references; Angoramon is Ruri's partner in Digimon Ghost Game.
 
@@ -278,7 +278,7 @@ Additional Rookie import reference: [Liollmon](https://wikimon.net/Liollmon).
 Additional Rookie import reference: [Hagurumon](https://wikimon.net/Hagurumon).
 
 
-Additional Rookie import reference: [Loogarmon](https://wikimon.net/Loogarmon).
+Additional Rookie import reference: [Loogamon](https://wikimon.net/Loogamon).
 
 
 Additional Rookie import reference: [Angoramon](https://wikimon.net/Angoramon).

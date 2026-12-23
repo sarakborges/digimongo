@@ -39,5 +39,16 @@
       "min": 0.45,
       "max": 1.1
     }
-  }
+  },
+  "referenceAttacks": [
+    "Petit Twister",
+    "Double Typhoon",
+    "Blazing Ice",
+    "Kūchū Blazing Ice",
+    "Lop Punch",
+    "Lop Rush",
+    "Guruguru Slap",
+    "Lop Balloon",
+    "Dash Twister"
+  ]
 }

@@ -35,5 +35,10 @@
       "max": 31
     },
     "movementFrequency": 1.1
-  }
+  },
+  "referenceAttacks": [
+    "Beak Pecker",
+    "Feather Slash",
+    "Loop the Hawk"
+  ]
 }

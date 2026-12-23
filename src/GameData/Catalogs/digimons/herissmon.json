@@ -35,5 +35,9 @@
       "max": 29
     },
     "movementFrequency": 1.05
-  }
+  },
+  "referenceAttacks": [
+    "Lightning Fur",
+    "Kenzan Dive"
+  ]
 }

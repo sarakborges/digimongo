@@ -40,5 +40,24 @@
       "max": 31
     },
     "movementFrequency": 1.1
-  }
+  },
+  "referenceAttacks": [
+    "Baby Flame",
+    "Spitfire",
+    "Cross Fight",
+    "Surudoi Tsume",
+    "Sharp Nail",
+    "Baby Burner",
+    "Triple Baby Flame",
+    "Battle Hawk",
+    "Kūchū Baby Flame",
+    "Mach Jab",
+    "Mach Jab Combo",
+    "Dynamite Kick",
+    "Uppercut",
+    "Agumon Dive",
+    "Wild Whip",
+    "Final Claw",
+    "Splash Kick"
+  ]
 }

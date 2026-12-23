@@ -35,5 +35,13 @@
       "max": 23
     },
     "movementFrequency": 0.9
-  }
+  },
+  "referenceAttacks": [
+    "Darkness Gear",
+    "Command Input",
+    "Makikomi",
+    "Haguru Attack",
+    "Crash Device",
+    "Tobni Gonggyeog"
+  ]
 }

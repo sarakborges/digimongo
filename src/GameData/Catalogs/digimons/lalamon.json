@@ -37,5 +37,13 @@
       "max": 25
     },
     "movementFrequency": 1
-  }
+  },
+  "referenceAttacks": [
+    "Nuts Shoot",
+    "Lala Screw",
+    "Sing a Song",
+    "Nuts Gun",
+    "Nuts Bazooka",
+    "Nuts Explosion"
+  ]
 }

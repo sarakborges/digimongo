@@ -35,5 +35,8 @@
       "max": 23
     },
     "movementFrequency": 0.9
-  }
+  },
+  "referenceAttacks": [
+    "Wall Rake"
+  ]
 }

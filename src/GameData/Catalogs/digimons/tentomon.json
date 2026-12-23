@@ -35,5 +35,21 @@
       "max": 28
     },
     "movementFrequency": 1.05
-  }
+  },
+  "referenceAttacks": [
+    "Petit Thunder",
+    "Twice Arm",
+    "Rolling Guard",
+    "Katai Tsume",
+    "Rhino Spin",
+    "Dynamo Spin",
+    "Shock Jaw",
+    "Tai Atari",
+    "Rolling Whip",
+    "Stumbling Attack",
+    "Electrical Discharge",
+    "Claw Rush",
+    "Aerial Claw Rush",
+    "Nanomachine Break"
+  ]
 }

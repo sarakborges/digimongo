@@ -38,5 +38,12 @@
       "max": 32
     },
     "movementFrequency": 1.15
-  }
+  },
+  "referenceAttacks": [
+    "Dash Metal",
+    "Metal Cannon",
+    "Hyper Dash Metal",
+    "Metal Shoot",
+    "Dino Tooth"
+  ]
 }

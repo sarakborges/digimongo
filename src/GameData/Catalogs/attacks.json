@@ -807,22 +807,6 @@
     "damage": 40,
     "cooldown": 8
   },
-  "howling-burner": {
-    "id": "howling-burner",
-    "name": "Howling Burner",
-    "type": "charged",
-    "element": "Fire",
-    "damage": 41,
-    "cooldown": 8.5
-  },
-  "flame-blow": {
-    "id": "flame-blow",
-    "name": "Flame Blow",
-    "type": "fast",
-    "element": "Fire",
-    "damage": 8,
-    "cooldown": 1.5
-  },
   "double-lariat": {
     "id": "double-lariat",
     "name": "Double Lariat",
@@ -942,5 +926,21 @@
     "element": "Dark",
     "damage": 41,
     "cooldown": 8.5
+  },
+  "howling-fire": {
+    "id": "howling-fire",
+    "name": "Howling Fire",
+    "type": "charged",
+    "element": "Fire",
+    "damage": 40,
+    "cooldown": 8.5
+  },
+  "spiral-bite": {
+    "id": "spiral-bite",
+    "name": "Spiral Bite",
+    "type": "fast",
+    "element": "Dark",
+    "damage": 8,
+    "cooldown": 1.5
   }
 }

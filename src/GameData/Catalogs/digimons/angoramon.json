@@ -35,5 +35,10 @@
       "max": 26
     },
     "movementFrequency": 0.9
-  }
+  },
+  "referenceAttacks": [
+    "Double Lariat",
+    "Petit Tornado",
+    "Pyon Dump"
+  ]
 }

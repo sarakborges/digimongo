@@ -41,5 +41,24 @@
       "min": 0.45,
       "max": 1.15
     }
-  }
+  },
+  "referenceAttacks": [
+    "Nebaneba Net",
+    "Silk Thread",
+    "Random Roll",
+    "Silk Thread Attack",
+    "Silk Thread Gather",
+    "Worm Tail",
+    "Worm Wheel",
+    "Worm Scratch",
+    "Worm Hang",
+    "Petit Tackle",
+    "Thread Punch",
+    "Spin Sting",
+    "Thread Clump Drop",
+    "Spiked Smash",
+    "Worm Drill Crash",
+    "Dynamic Thread Uppercut",
+    "Nebaneba Net Kai"
+  ]
 }

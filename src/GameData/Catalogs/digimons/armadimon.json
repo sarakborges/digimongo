@@ -36,5 +36,10 @@
       "max": 26
     },
     "movementFrequency": 0.9
-  }
+  },
+  "referenceAttacks": [
+    "Scratch Beat",
+    "Rolling Stone",
+    "Rigid Block"
+  ]
 }

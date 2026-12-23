@@ -35,5 +35,11 @@
       "max": 34
     },
     "movementFrequency": 1.1
-  }
+  },
+  "referenceAttacks": [
+    "Paralyze Breath",
+    "Pitfall",
+    "Gazimon Claw",
+    "Booby Pit"
+  ]
 }

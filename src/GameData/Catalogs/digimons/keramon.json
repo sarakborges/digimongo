@@ -40,5 +40,9 @@
       "min": 0.25,
       "max": 0.75
     }
-  }
+  },
+  "referenceAttacks": [
+    "Crazy Giggle",
+    "Fool Out"
+  ]
 }

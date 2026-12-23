@@ -36,5 +36,10 @@
       "max": 28
     },
     "movementFrequency": 1.05
-  }
+  },
+  "referenceAttacks": [
+    "Kabutogaeshi",
+    "Iaijin",
+    "Tera Burst"
+  ]
 }

@@ -39,5 +39,20 @@
       "max": 34
     },
     "movementFrequency": 1
-  }
+  },
+  "referenceAttacks": [
+    "Rock Breaker",
+    "Fireball",
+    "Kūchū Fireball",
+    "Fire Rock Breaker",
+    "Wild Scratch",
+    "Kiai Tame",
+    "Kurenai-maru",
+    "Neck Stretcher",
+    "Surudoi Tsume",
+    "Thrust",
+    "Fire Mitt",
+    "Guil Shot",
+    "White Wings"
+  ]
 }

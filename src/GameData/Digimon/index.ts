@@ -7,7 +7,7 @@ import { HERISSMON_SPECIES } from './Herissmon.digimon'
 import { KAMEMON_SPECIES } from './Kamemon.digimon'
 import { PULSEMON_SPECIES } from './Pulsemon.digimon'
 import { ANGORAMON_SPECIES } from './Angoramon.digimon'
-import { LOOGARMON_SPECIES } from './Loogarmon.digimon'
+import { LOOGAMON_SPECIES } from './Loogamon.digimon'
 import { HAGURUMON_SPECIES } from './Hagurumon.digimon'
 import { LIOLLMON_SPECIES } from './Liollmon.digimon'
 import { FALCOMON_2006_SPECIES } from './Falcomon2006.digimon'
@@ -85,7 +85,7 @@ export {
   KAMEMON_SPECIES,
   PULSEMON_SPECIES,
   ANGORAMON_SPECIES,
-  LOOGARMON_SPECIES,
+  LOOGAMON_SPECIES,
   HAGURUMON_SPECIES,
   LIOLLMON_SPECIES,
   FALCOMON_2006_SPECIES,
@@ -164,7 +164,7 @@ export const DIGIMON_SPECIES: Record<string, DigimonSpecies> = {
   [KAMEMON_SPECIES.id]: KAMEMON_SPECIES,
   [PULSEMON_SPECIES.id]: PULSEMON_SPECIES,
   [ANGORAMON_SPECIES.id]: ANGORAMON_SPECIES,
-  [LOOGARMON_SPECIES.id]: LOOGARMON_SPECIES,
+  [LOOGAMON_SPECIES.id]: LOOGAMON_SPECIES,
   [HAGURUMON_SPECIES.id]: HAGURUMON_SPECIES,
   [LIOLLMON_SPECIES.id]: LIOLLMON_SPECIES,
   [FALCOMON_2006_SPECIES.id]: FALCOMON_2006_SPECIES,

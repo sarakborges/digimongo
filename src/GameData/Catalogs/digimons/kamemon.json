@@ -35,5 +35,12 @@
       "max": 27
     },
     "movementFrequency": 0.95
-  }
+  },
+  "referenceAttacks": [
+    "Pointer Arrow",
+    "'met Tackle",
+    "Koura Guard",
+    "Koura Attack",
+    "Water Shot"
+  ]
 }

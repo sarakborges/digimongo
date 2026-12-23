@@ -40,5 +40,15 @@
       "min": 0.35,
       "max": 0.9
     }
-  }
+  },
+  "referenceAttacks": [
+    "Kohenkyo",
+    "Koyōsetsu",
+    "Tōhakken",
+    "Shōda",
+    "Sōzan",
+    "Kokaishū",
+    "Kūchū Koyōsetsu",
+    "Korenkyaku"
+  ]
 }

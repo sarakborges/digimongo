@@ -39,5 +39,9 @@
       "min": 0.3,
       "max": 0.8
     }
-  }
+  },
+  "referenceAttacks": [
+    "Lio Claw",
+    "Critical Bite"
+  ]
 }

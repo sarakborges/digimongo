@@ -38,5 +38,13 @@
       "max": 30
     },
     "movementFrequency": 1.05
-  }
+  },
+  "referenceAttacks": [
+    "Petit Twister",
+    "Blazing Fire",
+    "Double Typhoon",
+    "Kūchū Petit Twister Shot",
+    "Kūchū Petit Twister",
+    "Terrier Punch"
+  ]
 }

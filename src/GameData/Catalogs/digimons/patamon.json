@@ -38,5 +38,23 @@
       "max": 24
     },
     "movementFrequency": 0.9
-  }
+  },
+  "referenceAttacks": [
+    "Air Shot",
+    "Hane Binta",
+    "Kūchū Air Shot",
+    "Tai Atari",
+    "Patapata Hover",
+    "Air Slam",
+    "Thousand Wing",
+    "Sparking Air Shot",
+    "Air Gust",
+    "Aero Slash",
+    "Spin Kick",
+    "Glide",
+    "Petit Tackle",
+    "Tai Atari Bomb",
+    "Kūchū Tai Atari Bomb",
+    "Geigeki Air Shot"
+  ]
 }

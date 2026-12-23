@@ -35,5 +35,13 @@
       "max": 34
     },
     "movementFrequency": 1.1
-  }
+  },
+  "referenceAttacks": [
+    "Scratch Smash",
+    "Shuririnken",
+    "Uchitake Otoshi",
+    "Fuujin no Jutsu",
+    "Falco Rush",
+    "Genwaku no Jutsu"
+  ]
 }

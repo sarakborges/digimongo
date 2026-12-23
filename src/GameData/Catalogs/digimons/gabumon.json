@@ -38,5 +38,24 @@
       "max": 29
     },
     "movementFrequency": 1
-  }
+  },
+  "referenceAttacks": [
+    "Petit Fire",
+    "Little Horn",
+    "Hidden Knock",
+    "Tsuno Kougeki",
+    "Machine Gun Jab",
+    "Drill Horn",
+    "Drill Horn Special",
+    "Crush Nail",
+    "Fire Enbu Ken",
+    "Horn Attack",
+    "Gabumon Shot",
+    "Beast Attack",
+    "Petit Fire Hook",
+    "Skull Cracker",
+    "Blue Cyclone",
+    "Claw Attack",
+    "Upperclaw"
+  ]
 }

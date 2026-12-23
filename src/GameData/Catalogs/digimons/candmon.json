@@ -30,5 +30,8 @@
     "movementSpeed": 0,
     "hitboxWidth": 164,
     "hitboxHeight": 164
-  }
+  },
+  "referenceAttacks": [
+    "Bonfire"
+  ]
 }
