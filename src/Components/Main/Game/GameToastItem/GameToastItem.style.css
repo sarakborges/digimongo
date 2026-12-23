@@ -7,11 +7,12 @@
   background: color-mix(in srgb, var(--palette-navy) 90%, transparent);
   box-shadow: 0 4px 12px
     color-mix(in srgb, var(--palette-navy) 28%, transparent);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   font-weight: 850;
   letter-spacing: var(--letter-spacing-wide);
   line-height: 1.35;
   text-align: right;
+  text-transform: uppercase;
   animation: game-toast-enter 180ms ease-out both;
 }
 

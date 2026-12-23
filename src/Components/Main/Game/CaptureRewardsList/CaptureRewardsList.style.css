@@ -4,6 +4,7 @@
   width: 100%;
   margin-top: var(--space-1);
   text-align: left;
+  text-transform: uppercase;
 }
 
 .capture-rewards-list-experience {
