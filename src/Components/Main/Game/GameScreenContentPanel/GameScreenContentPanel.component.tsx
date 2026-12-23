@@ -9,16 +9,12 @@ export function GameScreenContentPanel({
   className,
   ...attributes
 }: GameScreenContentPanelProps) {
-  const panelClassName = [
-    'game-screen-content-panel',
-    className
-  ].filter(Boolean).join(' ')
+  const panelClassName = className
+    ? 'game-screen-content-panel ' + className
+    : 'game-screen-content-panel'
 
   return (
-    <div
-      {...attributes}
-      className={panelClassName}
-    >
+    <div {...attributes} className={panelClassName}>
       {children}
     </div>
   )
