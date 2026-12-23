@@ -1,5 +1,6 @@
 import type { PointerEventHandler, RefObject } from 'react'
 
+import type { DigimonMovementPattern } from '../../../../Types'
 import { CaptureScreenFeedback } from '../CaptureScreenFeedback'
 import { CaptureScreenTarget } from '../CaptureScreenTarget'
 
@@ -13,7 +14,7 @@ type CaptureScreenArenaProps = {
   feedback: { id: number; type: 'success' | 'error' } | null
   hitboxWidth: number
   hitboxHeight: number
-  movementPattern: import('../../../../Types').DigimonMovementPattern
+  movementPattern: DigimonMovementPattern
   image?: string
   onPointerDown: PointerEventHandler<HTMLDivElement>
 }
