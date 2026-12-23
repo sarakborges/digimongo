@@ -1,0 +1,26 @@
+.world-point-screen > .game-screen-layout-content,
+.world-point-screen > .game-screen-layout-controls {
+  width: 100%;
+  min-width: 0;
+}
+
+.world-point-screen > .game-screen-layout-controls {
+  justify-content: center;
+}
+
+.world-point-screen .game-screen-layout-header-controls .button.game-back-button,
+.world-point-screen
+  .game-screen-layout-header-controls
+  .button.game-back-button:active,
+.world-point-screen
+  .game-screen-layout-header-controls
+  .button.game-back-button:focus,
+.world-point-screen
+  .game-screen-layout-header-controls
+  .button.game-back-button:focus-visible {
+  top: var(--screen-gutter);
+  right: auto;
+  bottom: auto;
+  left: var(--screen-gutter);
+  transform: none;
+}
