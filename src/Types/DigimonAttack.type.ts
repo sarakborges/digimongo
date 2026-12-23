@@ -25,6 +25,8 @@ export type DigimonAttackId =
   | 'nebaneba-net'
   | 'kohenkyo'
   | 'koyosetsu'
+  | 'crack-bite'
+  | 'beat-knuckle'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

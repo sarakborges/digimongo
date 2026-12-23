@@ -534,5 +534,21 @@
     "element": "Plant",
     "damage": 41,
     "cooldown": 8.5
+  },
+  "crack-bite": {
+    "id": "crack-bite",
+    "name": "Crack Bite",
+    "type": "fast",
+    "element": "Null",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "beat-knuckle": {
+    "id": "beat-knuckle",
+    "name": "Beat Knuckle",
+    "type": "charged",
+    "element": "Earth",
+    "damage": 41,
+    "cooldown": 8.5
   }
 }
