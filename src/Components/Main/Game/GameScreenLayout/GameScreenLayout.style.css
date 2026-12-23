@@ -29,7 +29,15 @@
 }
 
 .game-screen-layout-header-controls {
-  justify-content: flex-start;
+  position: absolute;
+  z-index: 40;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.game-screen-layout-header-controls > * {
+  pointer-events: auto;
 }
 
 .game-screen-layout-content {
