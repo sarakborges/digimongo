@@ -58,7 +58,7 @@ export function MainMenuScreenOptions({
       description: getTexts('GAME_MENU_RESEARCH_DESCRIPTION'),
       icon: <FaFlask aria-hidden="true" />,
       onClick: onOpenResearch
-    },
+    }
   ]
 
   return (
