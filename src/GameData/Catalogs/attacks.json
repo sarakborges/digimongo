@@ -662,5 +662,21 @@
     "element": "Electricity",
     "damage": 39,
     "cooldown": 8
+  },
+  "dark-scratch": {
+    "id": "dark-scratch",
+    "name": "Dark Scratch",
+    "type": "fast",
+    "element": "Dark",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "crazy-giggle": {
+    "id": "crazy-giggle",
+    "name": "Crazy Giggle",
+    "type": "charged",
+    "element": "Dark",
+    "damage": 41,
+    "cooldown": 8.5
   }
 }

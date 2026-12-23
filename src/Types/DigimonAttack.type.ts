@@ -41,6 +41,8 @@ export type DigimonAttackId =
   | 'ostri-kick'
   | 'magical-fire'
   | 'petit-thunder'
+  | 'dark-scratch'
+  | 'crazy-giggle'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'
