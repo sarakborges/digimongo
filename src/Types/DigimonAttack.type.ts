@@ -12,6 +12,7 @@ export type DigimonAttackId =
   | 'v-mon-head'
   | 'petit-twister'
   | 'blazing-ice'
+  | 'blazing-fire'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

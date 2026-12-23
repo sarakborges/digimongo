@@ -430,5 +430,13 @@
     "element": "Ice",
     "damage": 39,
     "cooldown": 8
+  },
+  "blazing-fire": {
+    "id": "blazing-fire",
+    "name": "Blazing Fire",
+    "type": "charged",
+    "element": "Fire",
+    "damage": 39,
+    "cooldown": 8
   }
 }
