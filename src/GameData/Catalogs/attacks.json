@@ -806,5 +806,21 @@
     "element": "Dark",
     "damage": 40,
     "cooldown": 8
+  },
+  "howling-burner": {
+    "id": "howling-burner",
+    "name": "Howling Burner",
+    "type": "charged",
+    "element": "Fire",
+    "damage": 41,
+    "cooldown": 8.5
+  },
+  "flame-blow": {
+    "id": "flame-blow",
+    "name": "Flame Blow",
+    "type": "fast",
+    "element": "Fire",
+    "damage": 8,
+    "cooldown": 1.5
   }
 }
