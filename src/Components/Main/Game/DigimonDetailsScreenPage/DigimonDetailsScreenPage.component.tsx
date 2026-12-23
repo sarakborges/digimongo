@@ -1,12 +1,12 @@
 import type { FC } from 'react'
 
 import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
+import { DigimonDetailsCapturedAt } from '../DigimonDetailsCapturedAt'
 import { DigimonDetailsEvaluation } from '../DigimonDetailsEvaluation'
 import { DigimonDetailsHero } from '../DigimonDetailsHero'
 import { DigimonDetailsScrollArea } from '../DigimonDetailsScrollArea'
-import { DigimonDetailsCapturedAt } from '../DigimonDetailsCapturedAt'
-import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
 import { DigimonEvolutionCard } from '../DigimonEvolutionCard'
+import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
 import type { DigimonDetailsScreenPageProps } from './DigimonDetailsScreenPage.type'
 
 import {
@@ -83,7 +83,10 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
         onEvolve={onEvolve}
       />
       <DigimonDetailsAttacks attacks={attacks} />
-      <DigimonDetailsCapturedAt capturedAt={digimon.capturedAt} city={digimon.city} />
+      <DigimonDetailsCapturedAt
+        capturedAt={digimon.capturedAt}
+        city={digimon.city}
+      />
     </DigimonDetailsScrollArea>
   )
 }

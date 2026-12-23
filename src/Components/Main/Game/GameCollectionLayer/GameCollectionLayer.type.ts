@@ -1,8 +1,8 @@
 import type {
   CapturedDigimon,
   DigimonCollectionSort,
-  DigimonSpecies,
   DigimonEvolutionSelection,
+  DigimonSpecies,
   PlayerDigitama
 } from '../../../../Types'
 
@@ -26,7 +26,10 @@ export type GameCollectionLayerProps = {
   onVisibleIdsChange: (ids: string[]) => void
   onSortPreferencesChange: (sort: DigimonCollectionSort) => void
   onTrain: () => Promise<boolean>
-  onEvolve: (patternId: string, composition: DigimonEvolutionSelection[]) => Promise<boolean>
+  onEvolve: (
+    patternId: string,
+    composition: DigimonEvolutionSelection[]
+  ) => Promise<boolean>
   onRename: (digimonId: string, nickname: string) => Promise<boolean>
   onBackFromDetails: () => void
   onDecompose: () => Promise<boolean>

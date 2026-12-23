@@ -4,12 +4,15 @@ import type {
   DigimonEvolutionSelection,
   DigimonPattern
 } from '../../../../Types'
-import { getTexts } from '../../../../Helpers/Language'
-import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
-import { useDigimonEvolutionComposition } from '../../../../Helpers/DigimonEvolution/useDigimonEvolutionComposition.hook'
 import { DigimonEvolutionModalActions } from '../DigimonEvolutionModalActions'
 import { DigimonEvolutionProgress } from '../DigimonEvolutionProgress'
 import { DigimonEvolutionRequirementsList } from '../DigimonEvolutionRequirementsList'
+
+import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
+import {
+  useDigimonEvolutionComposition
+} from '../../../../Helpers/DigimonEvolution/useDigimonEvolutionComposition.hook'
+import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonEvolutionModal.style.css'
 

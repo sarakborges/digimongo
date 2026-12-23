@@ -1,4 +1,5 @@
 import { useState } from 'react'
+
 import { Button } from '../../../../DesignSystem/Button'
 import type {
   DigimonEvolutionResources,
@@ -6,10 +7,11 @@ import type {
   DigimonPattern,
   DigimonSpecies
 } from '../../../../Types'
+import { DigimonEvolutionModal } from '../DigimonEvolutionModal'
+
+import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
 import { getDigimonEvolutionPatterns } from '../../../../Helpers/DigimonEvolution'
 import { getTexts } from '../../../../Helpers/Language'
-import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
-import { DigimonEvolutionModal } from '../DigimonEvolutionModal'
 
 import './DigimonEvolutionCard.style.css'
 
@@ -28,7 +30,8 @@ export function DigimonEvolutionCard({
   onEvolve
 }: DigimonEvolutionCardProps) {
   const patterns = getDigimonEvolutionPatterns(species)
-  const [selectedPattern, setSelectedPattern] = useState<DigimonPattern | null>(null)
+  const [selectedPattern, setSelectedPattern] =
+    useState<DigimonPattern | null>(null)
 
   if (!patterns.length) return null
 
@@ -46,7 +49,11 @@ export function DigimonEvolutionCard({
               <div className="digimon-evolution-card-target" key={pattern.id}>
                 <strong>{target.name}</strong>
                 {onEvolve && resources && (
-                  <Button type="button" size="control" onClick={() => setSelectedPattern(pattern)}>
+                  <Button
+                    type="button"
+                    size="control"
+                    onClick={() => setSelectedPattern(pattern)}
+                  >
                     {getTexts('DIGIMON_EVOLUTION_BUTTON')}
                   </Button>
                 )}

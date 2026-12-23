@@ -1,10 +1,10 @@
 import type { DigimonSpecies } from '../../../../Types'
 import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
-import { DigitalEncyclopediaReferenceAttacks } from '../DigitalEncyclopediaReferenceAttacks'
 import { DigimonDetailsScrollArea } from '../DigimonDetailsScrollArea'
+import { DigimonEvolutionCard } from '../DigimonEvolutionCard'
 import { DigitalEncyclopediaDetailFacts } from '../DigitalEncyclopediaDetailFacts'
 import { DigitalEncyclopediaDetailHeader } from '../DigitalEncyclopediaDetailHeader'
-import { DigimonEvolutionCard } from '../DigimonEvolutionCard'
+import { DigitalEncyclopediaReferenceAttacks } from '../DigitalEncyclopediaReferenceAttacks'
 
 import { getDigimonAttacks } from '../../../../Helpers/Digimon'
 
@@ -29,7 +29,9 @@ export function DigitalEncyclopediaDetail({
         <DigitalEncyclopediaDetailFacts species={species} />
         <DigimonEvolutionCard species={species} />
         {species.referenceAttacks?.length ? (
-          <DigitalEncyclopediaReferenceAttacks attacks={species.referenceAttacks} />
+          <DigitalEncyclopediaReferenceAttacks
+            attacks={species.referenceAttacks}
+          />
         ) : (
           <DigimonDetailsAttacks attacks={attacks} />
         )}

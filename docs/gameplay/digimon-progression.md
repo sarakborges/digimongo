@@ -221,7 +221,7 @@ Referências oficiais do comportamento atual:
 | Power Up                     | 0,5 nível por ação; consome Digital Energy global + Species Codes | Balanceamento inicial de custo registrado na seção 3.1             |
 | Recompensa da captura        | Digimon + Codes de espécie, atributo e campo/família              | Configuração de recompensas para cada espécie/forma                |
 | Hyper Training               | Previsto, baseado no Pokémon GO                                   | Item próprio ou NPC; requisitos e adaptação de elegibilidade/prazo |
-| Digivolução                  | Pattern estático, composição flexível e consumo transacional; ID, level e IVs preservados | Adicionar novos Patterns e rotas de evolução ao catálogo |
+| Digivolução                  | Pattern e composição flexível; consumo transacional; ID, level e IVs preservados | Novos Patterns e rotas |
 
 ## 8. Separação de responsabilidades
 

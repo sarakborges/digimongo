@@ -20,7 +20,10 @@ type DigimonDetailsCarouselProps = {
   speciesCodes: Record<string, number>
   fieldCodes: Record<string, number>
   attributeCodes: Record<string, number>
-  onEvolve: (patternId: string, composition: DigimonEvolutionSelection[]) => Promise<boolean>
+  onEvolve: (
+    patternId: string,
+    composition: DigimonEvolutionSelection[]
+  ) => Promise<boolean>
   pageStyle: CSSProperties
   interactionClass: string
   onTrain: () => Promise<boolean>

@@ -1,12 +1,18 @@
 import { useState } from 'react'
+
 import type {
   DigimonEvolutionResources,
   DigimonEvolutionSelection,
   DigimonPattern,
   DigimonPatternRequirement
 } from '../../Types'
-import { getDigimonEvolutionAvailableUnits } from './getDigimonEvolutionAvailableUnits.helper'
-import { getDigimonEvolutionComposition } from './getDigimonEvolutionComposition.helper'
+
+import {
+  getDigimonEvolutionAvailableUnits
+} from './getDigimonEvolutionAvailableUnits.helper'
+import {
+  getDigimonEvolutionComposition
+} from './getDigimonEvolutionComposition.helper'
 
 type UseDigimonEvolutionCompositionProps = {
   pattern: DigimonPattern

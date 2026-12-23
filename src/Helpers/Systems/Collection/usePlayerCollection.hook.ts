@@ -8,7 +8,9 @@ import {
   usePlayerCloudActionMutation,
   usePlayerCloudState
 } from '../PlayerCloud'
-import { isDigimonDecomposeActionResult } from './isDigimonDecomposeActionResult.helper'
+import {
+  isDigimonDecomposeActionResult
+} from './isDigimonDecomposeActionResult.helper'
 import { readPlayerCollection } from './readPlayerCollection.helper'
 
 type UsePlayerCollectionProps = {
@@ -88,7 +90,11 @@ export function usePlayerCollection({
   )
 
   const evolveDigimon = useCallback(
-    (digimonId: string, patternId: string, composition: DigimonEvolutionSelection[]) =>
+    (
+      digimonId: string,
+      patternId: string,
+      composition: DigimonEvolutionSelection[]
+    ) =>
       runIdempotentAction(
         'evolve',
         '/api/players/digimons/evolve',

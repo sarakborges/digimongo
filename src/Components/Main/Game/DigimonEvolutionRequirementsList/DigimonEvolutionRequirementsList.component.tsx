@@ -14,7 +14,10 @@ type DigimonEvolutionRequirementsListProps = {
   resources: DigimonEvolutionResources
   selection: Record<string, number>
   disabled: boolean
-  onQuantityChange: (requirement: DigimonPatternRequirement, change: number) => void
+  onQuantityChange: (
+    requirement: DigimonPatternRequirement,
+    change: number
+  ) => void
 }
 
 const getRequirementKey = (
@@ -38,7 +41,10 @@ export function DigimonEvolutionRequirementsList({
             key={key}
             label={getDigimonEvolutionRequirementLabel(requirement)}
             quantity={selection[key] ?? 0}
-            available={getDigimonEvolutionAvailableUnits(requirement, resources)}
+            available={getDigimonEvolutionAvailableUnits(
+              requirement,
+              resources
+            )}
             percentage={requirement.percentage}
             onDecrease={() => onQuantityChange(requirement, -1)}
             onIncrease={() => onQuantityChange(requirement, 1)}
