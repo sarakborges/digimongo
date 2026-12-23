@@ -35,5 +35,6 @@
       "min": 1.6,
       "max": 2.8
     }
-  }
+  },
+  "patternIds": ["mochimon-to-tentomon"]
 }

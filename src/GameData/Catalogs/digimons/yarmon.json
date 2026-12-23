@@ -31,5 +31,6 @@
       "max": 35
     },
     "movementFrequency": 0.8
-  }
+  },
+  "patternIds": ["yarmon-to-impmon"]
 }

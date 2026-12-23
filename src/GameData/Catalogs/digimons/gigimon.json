@@ -31,5 +31,6 @@
       "max": 42
     },
     "movementFrequency": 0.8
-  }
+  },
+  "patternIds": ["gigimon-to-guilmon"]
 }

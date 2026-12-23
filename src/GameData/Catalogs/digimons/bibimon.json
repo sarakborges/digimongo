@@ -26,5 +26,6 @@
     "movementSpeed": 23,
     "hitboxWidth": 164,
     "hitboxHeight": 164
-  }
+  },
+  "patternIds": ["bibimon-to-pulsemon"]
 }

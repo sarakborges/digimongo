@@ -35,5 +35,6 @@
       "min": 1.2,
       "max": 2.4
     }
-  }
+  },
+  "patternIds": ["budmon-to-lalamon"]
 }

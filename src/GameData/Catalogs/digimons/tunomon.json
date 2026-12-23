@@ -31,5 +31,6 @@
       "max": 24
     },
     "movementFrequency": 1.7
-  }
+  },
+  "patternIds": ["tunomon-to-gabumon"]
 }

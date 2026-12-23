@@ -31,5 +31,6 @@
       "max": 38
     },
     "movementFrequency": 1
-  }
+  },
+  "patternIds": ["tokomon-to-patamon"]
 }
