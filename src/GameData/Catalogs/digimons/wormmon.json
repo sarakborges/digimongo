@@ -2,6 +2,7 @@
   "id": "wormmon",
   "name": "Wormmon",
   "japaneseName": "ワームモン",
+  "image": "/digimons/wormmon.png",
   "fields": [
     "Jungle Troopers",
     "Nature Spirits",

@@ -2,6 +2,7 @@
   "id": "monodramon",
   "name": "Monodramon",
   "japaneseName": "モノドラモン",
+  "image": "/digimons/monodramon.png",
   "fields": [
     "Dragon's Roar",
     "Metal Empire",

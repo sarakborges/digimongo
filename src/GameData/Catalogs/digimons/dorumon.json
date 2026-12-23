@@ -2,6 +2,7 @@
   "id": "dorumon",
   "name": "DORUmon",
   "japaneseName": "ドルモン",
+  "image": "/digimons/dorumon.png",
   "fields": [
     "Dragon's Roar",
     "Nature Spirits",

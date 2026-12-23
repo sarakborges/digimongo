@@ -2,6 +2,7 @@
   "id": "gaomon",
   "name": "Gaomon",
   "japaneseName": "ガオモン",
+  "image": "/digimons/gaomon.png",
   "fields": [
     "Dragon's Roar",
     "Jungle Troopers",

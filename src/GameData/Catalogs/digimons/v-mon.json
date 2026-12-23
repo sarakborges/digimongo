@@ -2,6 +2,7 @@
   "id": "v-mon",
   "name": "V-mon",
   "japaneseName": "ブイモン",
+  "image": "/digimons/v-mon.png",
   "fields": [
     "Dragon's Roar",
     "Metal Empire",

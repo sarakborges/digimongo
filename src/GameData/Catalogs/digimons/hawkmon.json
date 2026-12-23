@@ -2,6 +2,7 @@
   "id": "hawkmon",
   "name": "Hawkmon",
   "japaneseName": "ホークモン",
+  "image": "/digimons/hawkmon.png",
   "fields": [
     "Wind Guardians"
   ],

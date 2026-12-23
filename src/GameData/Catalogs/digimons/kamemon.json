@@ -2,6 +2,7 @@
   "id": "kamemon",
   "name": "Kamemon",
   "japaneseName": "カメモン",
+  "image": "/digimons/kamemon.png",
   "fields": [
     "Deep Savers"
   ],

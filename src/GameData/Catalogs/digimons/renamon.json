@@ -2,6 +2,7 @@
   "id": "renamon",
   "name": "Renamon",
   "japaneseName": "レナモン",
+  "image": "/digimons/renamon.png",
   "fields": [
     "Nature Spirits",
     "Nightmare Soldiers"

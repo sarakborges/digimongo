@@ -2,6 +2,7 @@
   "id": "tentomon",
   "name": "Tentomon",
   "japaneseName": "テントモン",
+  "image": "/digimons/tentomon.png",
   "fields": [
     "Nature Spirits"
   ],
