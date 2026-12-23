@@ -7,11 +7,7 @@
   cursor: default;
 }
 
-.digitama-collection-entry-visual {
-  color: var(--palette-cyan);
-}
-
-.digitama-collection-entry-visual svg {
+.digitama-collection-entry-visual img {
   width: var(--icon-size-lg);
   height: var(--icon-size-lg);
 }
