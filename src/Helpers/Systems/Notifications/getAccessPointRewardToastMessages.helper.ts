@@ -1,4 +1,5 @@
 import type { AccessPointInteractionResult } from '../../../Types'
+import { DIGITAMA_BY_ID } from '../../../GameData/Digitamas'
 import { getTextLocale, getTexts } from '../../Language'
 import { getInventoryItemTexts } from '../Inventory/getInventoryItemTexts.helper'
 
@@ -33,13 +34,23 @@ export function getAccessPointRewardToastMessages(
     )
   }
 
-  if (result.rewards.digitamas.length > 0) {
+  const digitamaCounts = new Map<string, number>()
+  result.rewards.digitamas.forEach(({ digitamaId }) => {
+    const key = digitamaId ?? ''
+    digitamaCounts.set(key, (digitamaCounts.get(key) ?? 0) + 1)
+  })
+  digitamaCounts.forEach((quantity, digitamaId) => {
+    const digitamaName =
+      DIGITAMA_BY_ID[digitamaId]?.name ??
+      getTexts('GAME_COLLECTION_DIGITAMA_UNKNOWN')
+
     messages.push(
       getTexts('GAME_POI_REWARD_DIGITAMA', {
-        '{{COUNT}}': formatCount(result.rewards.digitamas.length)
+        '{{COUNT}}': formatCount(quantity),
+        '{{NAME}}': digitamaName
       })
     )
-  }
+  })
 
   result.rewards.items.forEach((reward) => {
     if (reward.quantity <= 0) return

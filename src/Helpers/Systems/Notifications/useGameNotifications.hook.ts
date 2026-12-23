@@ -30,7 +30,7 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
 
     setGameToasts((currentToasts) => [
       ...currentToasts,
-      { id, message: message.toUpperCase() }
+      { id, message }
     ])
   }, [])
 

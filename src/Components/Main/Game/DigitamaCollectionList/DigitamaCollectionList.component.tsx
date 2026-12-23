@@ -1,15 +1,24 @@
 import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
 import { DIGITAMA_BY_ID } from '../../../../GameData/Digitamas'
+import { DIGIMON_FIELD_BY_ID } from '../../../../GameData/Fields'
+import { getTexts } from '../../../../Helpers/Language'
 import type { PlayerDigitama } from '../../../../Types'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { FaEgg } from 'react-icons/fa6'
-
-import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
 import './DigitamaCollectionList.style.css'
 
 type DigitamaCollectionListProps = {
   digitamas: PlayerDigitama[]
+}
+
+function getDigitamaFieldName(digitamaId?: string) {
+  const fieldId = DIGITAMA_BY_ID[digitamaId ?? '']?.fieldId
+
+  return (
+    DIGIMON_FIELD_BY_ID[fieldId ?? '']?.name ??
+    getTexts('DIGIMON_FIELD_UNKNOWN')
+  )
 }
 
 export function DigitamaCollectionList({
@@ -35,12 +44,8 @@ export function DigitamaCollectionList({
               <FaEgg aria-hidden="true" />
             </span>
             <strong className="game-data-table-entry-title">
-              {DIGITAMA_BY_ID[digitama.digitamaId ?? '']?.name ??
-                getTexts('GAME_COLLECTION_DIGITAMA_ENTRY_TITLE')}
+              {getDigitamaFieldName(digitama.digitamaId)}
             </strong>
-            <span className="game-data-table-entry-meta">
-              {new Date(digitama.foundAt).toLocaleDateString(getTextLocale())}
-            </span>
           </article>
         )}
       />
