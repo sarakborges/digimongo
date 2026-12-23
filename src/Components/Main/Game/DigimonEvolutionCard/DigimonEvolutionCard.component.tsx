@@ -1,7 +1,5 @@
 import { useState } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { FaDna } from 'react-icons/fa6'
 import type {
   DigimonEvolutionResources,
   DigimonEvolutionSelection,
@@ -22,6 +20,8 @@ import './DigimonEvolutionCard.style.css'
 type DigimonEvolutionCardProps = {
   species?: DigimonSpecies
   resources?: DigimonEvolutionResources
+  title?: string
+  onSelectSpecies?: (speciesId: string) => void
   onEvolve?: (
     patternId: string,
     composition: DigimonEvolutionSelection[]
@@ -31,6 +31,8 @@ type DigimonEvolutionCardProps = {
 export function DigimonEvolutionCard({
   species,
   resources,
+  title,
+  onSelectSpecies,
   onEvolve
 }: DigimonEvolutionCardProps) {
   const patterns = getDigimonEvolutionPatterns(species)
@@ -43,8 +45,9 @@ export function DigimonEvolutionCard({
     <>
       <section
         className="digimon-evolution-card"
-        aria-label={getTexts('DIGIMON_EVOLUTION_TITLE')}
+        aria-label={title ?? getTexts('DIGIMON_EVOLUTION_TITLE')}
       >
+        {title && <h2 className="digimon-evolution-card-title">{title}</h2>}
         <div className="digimon-evolution-card-targets">
           {patterns.map((pattern) => {
             const target = DIGIMON_SPECIES[pattern.targetSpeciesId]
@@ -52,10 +55,20 @@ export function DigimonEvolutionCard({
 
             const { attribute, attributeImage } =
               getDigimonAttributePresentation(target.attribute)
-            const evolveLabel = getTexts('DIGIMON_EVOLUTION_BUTTON')
+            const canEvolve = Boolean(onEvolve && resources)
+            const handleClick = () => {
+              if (canEvolve) setSelectedPattern(pattern)
+              else onSelectSpecies?.(target.id)
+            }
 
             return (
-              <div className="digimon-evolution-card-target" key={pattern.id}>
+              <button
+                className="digimon-evolution-card-target"
+                key={pattern.id}
+                type="button"
+                onClick={handleClick}
+                aria-label={target.name}
+              >
                 <span className="digimon-evolution-card-target-visual">
                   <DigimonArtwork
                     src={target.image}
@@ -64,26 +77,15 @@ export function DigimonEvolutionCard({
                     draggable={false}
                   />
                 </span>
-                <div className="digimon-evolution-card-target-info">
+                <span className="digimon-evolution-card-target-info">
                   <strong>{target.name}</strong>
                   <DigimonDetailsClassification
                     attribute={attribute}
                     attributeImage={attributeImage}
                     fields={target.fields ?? []}
                   />
-                </div>
-                {onEvolve && resources && (
-                  <Button
-                    type="button"
-                    size="control"
-                    aria-label={evolveLabel}
-                    title={evolveLabel}
-                    onClick={() => setSelectedPattern(pattern)}
-                  >
-                    <FaDna aria-hidden="true" />
-                  </Button>
-                )}
-              </div>
+                </span>
+              </button>
             )
           })}
         </div>
