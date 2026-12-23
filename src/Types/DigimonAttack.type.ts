@@ -47,6 +47,8 @@ export type DigimonAttackId =
   | 'paralyze-breath'
   | 'melt-wax'
   | 'bonfire'
+  | 'luna-claw'
+  | 'tear-shoot'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'
