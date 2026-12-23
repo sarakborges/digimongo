@@ -1,0 +1,41 @@
+{
+  "id": "lalamon",
+  "name": "Lalamon",
+  "japaneseName": "ララモン",
+  "fields": [
+    "Jungle Troopers",
+    "Wind Guardians",
+    "Nature Spirits"
+  ],
+  "codeFragmentDrop": {
+    "min": 1,
+    "max": 2
+  },
+  "description": "A Plant Digimon resembling a flower bud. It spins the leaf on its head to fly unsteadily and has a gentle, considerate personality. It attacks by firing hard nuts from its mouth or spinning its leaf into the opponent.",
+  "referenceUrl": "https://wikimon.net/Lalamon",
+  "attackIds": [
+    "nuts-shoot",
+    "lala-screw"
+  ],
+  "baseStats": {
+    "attack": 51,
+    "defense": 53,
+    "stamina": 64
+  },
+  "stage": "Rookie",
+  "attribute": "Data",
+  "patternDropChance": 0.05,
+  "capture": {
+    "clicksRequired": 5,
+    "missEscapeChanceIncrease": 0.1,
+    "movementPattern": "vertical",
+    "movementSpeed": 21,
+    "hitboxWidth": 164,
+    "hitboxHeight": 164,
+    "movementSpeedRange": {
+      "min": 17,
+      "max": 25
+    },
+    "movementFrequency": 1
+  }
+}

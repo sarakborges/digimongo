@@ -574,5 +574,21 @@
     "element": "Null",
     "damage": 7,
     "cooldown": 1.4
+  },
+  "nuts-shoot": {
+    "id": "nuts-shoot",
+    "name": "Nuts Shoot",
+    "type": "fast",
+    "element": "Plant",
+    "damage": 7,
+    "cooldown": 1.5
+  },
+  "lala-screw": {
+    "id": "lala-screw",
+    "name": "Lala Screw",
+    "type": "charged",
+    "element": "Plant",
+    "damage": 38,
+    "cooldown": 8
   }
 }

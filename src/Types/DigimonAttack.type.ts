@@ -30,6 +30,8 @@ export type DigimonAttackId =
   | 'rolling-upper'
   | 'double-backhand'
   | 'gao-rush'
+  | 'nuts-shoot'
+  | 'lala-screw'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'
