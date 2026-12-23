@@ -40,7 +40,8 @@
       "horizontal",
       "vertical",
       "diagonal"
-    ]
+    ],
+    "movementBehavior": "chaotic"
   },
   "patternIds": [
     "tokomon-to-patamon"

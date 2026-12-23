@@ -34,7 +34,8 @@
       "horizontal",
       "vertical",
       "diagonal"
-    ]
+    ],
+    "movementBehavior": "chaotic"
   },
   "patternIds": [
     "puchimeramon-to-candmon"

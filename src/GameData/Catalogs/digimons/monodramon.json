@@ -41,7 +41,8 @@
       "horizontal",
       "vertical",
       "diagonal"
-    ]
+    ],
+    "movementBehavior": "chaotic"
   },
   "referenceAttacks": [
     "Crack Bite",
