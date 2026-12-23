@@ -1,10 +1,11 @@
 import type { MutableRefObject, PointerEvent, RefObject } from 'react'
 
+import type { DigimonMovementPattern } from '../../../Types'
+
 import {
   CLICK_INTERVAL_MS,
   ECHOING_MINIMUM_OPACITY
 } from './captureMotion.constants'
-import type { DigimonMovementPattern } from '../../../Types'
 import type { CaptureFeedback, CaptureStatus } from './captureMotion.type'
 
 type HandleCaptureArenaClickProps = {

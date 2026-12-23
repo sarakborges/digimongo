@@ -1,9 +1,7 @@
 import type { PointerEventHandler, RefObject } from 'react'
 
-import type { DigimonMovementPattern } from '../../../../Types'
-
 import { CaptureScreenFeedback } from '../CaptureScreenFeedback'
-import { DigimonArtwork } from '../DigimonArtwork'
+import { CaptureScreenTarget } from '../CaptureScreenTarget'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -15,7 +13,7 @@ type CaptureScreenArenaProps = {
   feedback: { id: number; type: 'success' | 'error' } | null
   hitboxWidth: number
   hitboxHeight: number
-  movementPattern: DigimonMovementPattern
+  movementPattern: import('../../../../Types').DigimonMovementPattern
   image?: string
   onPointerDown: PointerEventHandler<HTMLDivElement>
 }
@@ -43,21 +41,13 @@ export function CaptureScreenArena({
         onPointerDown={onPointerDown}
       >
         <div className="capture-screen-arena-grid" aria-hidden="true" />
-        <div
-          ref={targetRef}
-          className={
-            movementPattern === 'echoing'
-              ? 'capture-screen-target capture-screen-target-echoing'
-              : 'capture-screen-target'
-          }
-          style={{
-            width: `${hitboxWidth}px`,
-            height: `${hitboxHeight}px`
-          }}
-          aria-hidden="true"
-        >
-          <DigimonArtwork src={image} alt="" draggable={false} />
-        </div>
+        <CaptureScreenTarget
+          targetRef={targetRef}
+          width={hitboxWidth}
+          height={hitboxHeight}
+          movementPattern={movementPattern}
+          image={image}
+        />
       </div>
     </>
   )
