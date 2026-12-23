@@ -30,14 +30,14 @@
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
     "movementPattern": "chaotic",
-    "movementSpeed": 30,
+    "movementSpeed": 39,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
     "movementSpeedRange": {
-      "min": 25,
-      "max": 35
+      "min": 34,
+      "max": 45
     },
-    "movementFrequency": 1.1
+    "movementFrequency": 0.38
   },
   "referenceAttacks": [
     "Crack Bite",

@@ -32,14 +32,14 @@
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
     "movementPattern": "chaotic",
-    "movementSpeed": 29,
+    "movementSpeed": 38,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
     "movementSpeedRange": {
-      "min": 25,
-      "max": 34
+      "min": 34,
+      "max": 44
     },
-    "movementFrequency": 1
+    "movementFrequency": 0.38
   },
   "referenceAttacks": [
     "Rock Breaker",
