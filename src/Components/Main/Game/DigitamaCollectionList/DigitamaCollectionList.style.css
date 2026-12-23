@@ -6,12 +6,3 @@
 .digitama-collection-entry {
   cursor: default;
 }
-
-.digitama-collection-entry-visual {
-  color: var(--palette-cyan);
-}
-
-.digitama-collection-entry-visual svg {
-  width: var(--icon-size-lg);
-  height: var(--icon-size-lg);
-}
