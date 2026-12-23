@@ -13,6 +13,8 @@
 }
 
 .digital-encyclopedia-reference-attacks-table {
+  --attack-divider: color-mix(in srgb, var(--palette-white) 12%, transparent);
+
   display: grid;
   gap: var(--space-2);
   min-width: 0;
@@ -72,7 +74,7 @@
 
 .digital-encyclopedia-reference-attacks-item {
   padding-top: var(--space-2);
-  border-top: 1px solid color-mix(in srgb, var(--palette-white) 12%, transparent);
+  border-top: 1px solid var(--attack-divider);
 }
 
 .digital-encyclopedia-reference-attacks-item > * {
