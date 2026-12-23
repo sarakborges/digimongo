@@ -886,5 +886,21 @@
     "element": "Null",
     "damage": 40,
     "cooldown": 8
+  },
+  "bibi-thunder": {
+    "id": "bibi-thunder",
+    "name": "Bibi Thunder",
+    "type": "fast",
+    "element": "Electricity",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "volt-knuckle": {
+    "id": "volt-knuckle",
+    "name": "Volt Knuckle",
+    "type": "charged",
+    "element": "Electricity",
+    "damage": 40,
+    "cooldown": 8
   }
 }

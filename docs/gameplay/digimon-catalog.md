@@ -118,6 +118,8 @@ The roster contains 38 distinct In-Training species. Shared species such as Poro
 
 - **Pusurimon → Herissmon:** the evolved form stated in the V-Jump reference; the profile lists Data, Lightning Fur, and Kenzan Dive. Nature Spirits is an internal gameplay Field classification, not an official listing.
 
+- **Puyoyomon → Jellymon:** an evolution listed in the Vital Bracelet Digital Monster and Vital Bracelet BE, and shown in the EX12-023 card. Jellymon's profile confirms Data, Deep Savers, Bibi Thunder, and Volt Knuckle.
+
 ## Japanese reference names
 
 Canonical Japanese romanization takes precedence over localized dub spellings:
@@ -283,3 +285,6 @@ Additional Rookie import reference: [Kamemon](https://wikimon.net/Kamemon).
 
 
 Additional Rookie import reference: [Herissmon](https://wikimon.net/Herissmon).
+
+
+Additional Rookie import reference: [Jellymon](https://wikimon.net/Jellymon).
