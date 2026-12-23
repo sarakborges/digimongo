@@ -1,26 +1,12 @@
 import { useEffect, useId, useState } from 'react'
-import type { ReactNode } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { getTexts } from '../../../../Helpers/Language'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameListSortScreenOption } from '../GameListSortScreenOption'
+import type { GameListSortScreenProps } from './GameListSortScreen.type'
 
 import './GameListSortScreen.style.css'
-
-export type GameListSortOption = {
-  value: string
-  label: string
-  icon: ReactNode
-}
-
-type GameListSortScreenProps = {
-  sortValue: string
-  sortDirection: 'ascending' | 'descending'
-  sortOptions: GameListSortOption[]
-  sortMenuLabel: string
-  sortButtonLabel: string
-  onSortChange: (value: string) => void
-}
 
 export function GameListSortScreen({
   sortValue,
@@ -78,36 +64,16 @@ export function GameListSortScreen({
             role="menu"
             aria-label={sortMenuLabel}
           >
-            {sortOptions.map((option) => {
-              const active = option.value === sortValue
-
-              return (
-                <Button
-                  key={option.value}
-                  type="button"
-                  variant="ghost"
-                  className="game-list-sort-screen-option"
-                  role="menuitemradio"
-                  aria-checked={active}
-                  onClick={() => onSortChange(option.value)}
-                >
-                  <span>{option.label}</span>
-                  {option.icon}
-                  <span
-                    className={[
-                      'game-list-sort-screen-selected',
-                      active ? 'game-list-sort-screen-selected-active' : ''
-                    ]
-                      .filter(Boolean)
-                      .join(' ')}
-                    aria-label={active ? directionLabel : undefined}
-                    aria-hidden={!active}
-                  >
-                    {sortDirection === 'ascending' ? '↑' : '↓'}
-                  </span>
-                </Button>
-              )
-            })}
+            {sortOptions.map((option) => (
+              <GameListSortScreenOption
+                key={option.value}
+                option={option}
+                active={option.value === sortValue}
+                sortDirection={sortDirection}
+                directionLabel={directionLabel}
+                onSelect={onSortChange}
+              />
+            ))}
           </div>
           <GameScreenBackButton
             ariaLabel={getTexts('UI_BACK_TO_MENU')}
