@@ -1,9 +1,7 @@
-import { Button } from '../../../../DesignSystem/Button'
+import { GameListSortScreen } from '../GameListSortScreen'
 import { FaArrowDownAZ } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-import './PlayerFriendsSortButton.style.css'
 
 type PlayerFriendsSortButtonProps = {
   sortDirection: 'ascending' | 'descending'
@@ -23,20 +21,19 @@ export function PlayerFriendsSortButton({
   })
 
   return (
-    <div className="player-friends-sort-controls">
-      <Button
-        type="button"
-        size="control"
-        className="player-friends-list-sort"
-        aria-label={sortLabel}
-        title={sortLabel}
-        onClick={onToggle}
-      >
-        <FaArrowDownAZ aria-hidden="true" />
-        <span aria-hidden="true">
-          {sortDirection === 'ascending' ? '↑' : '↓'}
-        </span>
-      </Button>
-    </div>
+    <GameListSortScreen
+      sortValue="name"
+      sortDirection={sortDirection}
+      sortOptions={[
+        {
+          value: 'name',
+          label: getTexts('GAME_COLLECTION_SORT_NAME'),
+          icon: <FaArrowDownAZ aria-hidden="true" />
+        }
+      ]}
+      sortMenuLabel={sortLabel}
+      sortButtonLabel={sortLabel}
+      onSortChange={onToggle}
+    />
   )
 }

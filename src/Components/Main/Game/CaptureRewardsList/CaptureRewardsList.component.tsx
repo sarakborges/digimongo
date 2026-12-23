@@ -82,12 +82,14 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
           </strong>
         </div>
       )}
-      <CaptureRewardsResourceList entries={remainingCodeEntries} />
       <CaptureRewardsResourceList
         entries={[
-          ...resourceEntries,
+          ...remainingCodeEntries,
           ...(codeFragmentEntry ? [codeFragmentEntry] : [])
         ]}
+      />
+      <CaptureRewardsResourceList
+        entries={resourceEntries}
         patternName={rewards.patternDiscovered ? species.name : undefined}
       />
     </div>

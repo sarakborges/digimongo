@@ -1,29 +1,6 @@
 import type { CaptureRewards, DigimonSpecies } from '../../../Types'
 import { getTexts } from '../../Language'
-
-const FIELD_ABBREVIATIONS: Record<string, string> = {
-  'nature spirits': 'NSp',
-  'deep savers': 'DS',
-  'nightmare soldiers': 'NSo',
-  'wind guardians': 'WG',
-  'metal empire': 'ME',
-  'virus busters': 'VB',
-  "dragon's roar": 'DR',
-  'jungle troopers': 'JT',
-  'dark area': 'DA',
-  'saiyu warriors': 'SW',
-  'toho braves': 'TB',
-  'celestial walker': 'CW',
-  'astral sentinel': 'AS',
-  unknown: 'UK'
-}
-
-const ATTRIBUTE_ABBREVIATIONS: Record<string, string> = {
-  data: 'DA',
-  virus: 'VI',
-  vaccine: 'VA',
-  'no attribute': 'NA'
-}
+import { getCaptureRewardCodeEntries } from './getCaptureRewardCodeEntries.helper'
 
 export type CaptureRewardCategory = {
   label: string
@@ -74,55 +51,16 @@ export function getCaptureRewardCategories(
         ]
       : [])
   ]
-  const fieldCodeEntries = rewards.fieldCodes.map(({ field, quantity }) => ({
-    label: getTexts('GAME_CAPTURE_FIELD_CODE_SHORT_LABEL', {
-      '{{NAME}}':
-        FIELD_ABBREVIATIONS[field.toLowerCase()] ?? field.toUpperCase()
-    }),
-    value: '+' + numberFormatter.format(quantity)
-  }))
-  const attributeCodeEntries = rewards.attributeCodes.map(
-    ({ attribute, quantity }) => ({
-      label: getTexts('GAME_CAPTURE_ATTRIBUTE_CODE_SHORT_LABEL', {
-        '{{NAME}}':
-          ATTRIBUTE_ABBREVIATIONS[attribute.toLowerCase()] ??
-          attribute.toUpperCase()
-      }),
-      value: '+' + numberFormatter.format(quantity)
-    })
-  )
-  const codeEntries = [
-    ...(rewards.speciesCode > 0
-      ? [
-          {
-            label: getTexts('DIGIMON_SPECIES_CODE_LABEL', {
-              '{{NAME}}': species.name.toUpperCase()
-            }),
-            value: `+${numberFormatter.format(rewards.speciesCode)}`
-          }
-        ]
-      : []),
-    ...fieldCodeEntries,
-    ...attributeCodeEntries,
-    ...(rewards.codeFragments > 0
-      ? [
-          {
-            label: getTexts('GAME_CAPTURE_CODE_FRAGMENTS_LABEL'),
-            value: `+${numberFormatter.format(rewards.codeFragments)}`
-          }
-        ]
-      : [])
-  ]
-  const otherEntries = [
-    ...(rewards.digitalEnergy > 0
+  const codeEntries = getCaptureRewardCodeEntries(rewards, species, locale)
+  const otherEntries =
+    rewards.digitalEnergy > 0
       ? [
           {
             label: getTexts('GAME_CAPTURE_DIGITAL_ENERGY_LABEL'),
             value: `+${numberFormatter.format(rewards.digitalEnergy)}`
           }
         ]
-      : [])
-  ]
+      : []
 
   return [
     {

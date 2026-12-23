@@ -1,6 +1,9 @@
+import { useContext } from 'react'
 import type { ReactNode } from 'react'
 
 import { createPortal } from 'react-dom'
+
+import { GameViewportPortalContext } from '../../Components/Global/GameViewport'
 
 import './Modal.motion.css'
 import './Modal.style.css'
@@ -18,6 +21,10 @@ export function Modal({
   className,
   descriptionId
 }: ModalProps) {
+  const viewportPortalTarget = useContext(GameViewportPortalContext)
+
+  if (viewportPortalTarget === null) return null
+
   return createPortal(
     <div
       className={['modal', className].filter(Boolean).join(' ')}
@@ -33,6 +40,6 @@ export function Modal({
         {children}
       </section>
     </div>,
-    document.body
+    viewportPortalTarget ?? document.body
   )
 }

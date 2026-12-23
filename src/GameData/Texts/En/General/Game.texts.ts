@@ -25,7 +25,7 @@ export const GAME_PLAYER_PROFILE_FIELDS_METRICS_TITLE =
   'TOTAL DIGIMONS COLLECTED BY FIELDS'
 export const GAME_PLAYER_PROFILE_ATTRIBUTES_METRICS_TITLE =
   'TOTAL DIGIMONS COLLECTED BY ATTRIBUTES'
-export const GAME_PLAYER_PROFILE_NO_ATTRIBUTE_METRIC_LABEL = 'NO ATTRIBUTE'
+export const GAME_PLAYER_PROFILE_NO_ATTRIBUTE_METRIC_LABEL = 'No Attribute'
 export const GAME_MENU_TITLE = 'MENU'
 export const GAME_MENU_QUESTS_DESCRIPTION = 'Review your objectives and quests'
 
@@ -97,7 +97,7 @@ export const GAME_POI_REWARD_DAILY_BONUS =
   'DAILY ACCESS POINT STREAK BONUS +{{COUNT}} EXP'
 export const GAME_POI_REWARD_DIGITAL_ENERGY = '+{{COUNT}} DIGITAL ENERGY'
 export const GAME_POI_REWARD_ITEM = '+{{COUNT}} {{NAME}}'
-export const GAME_POI_REWARD_DIGITAMA = '+{{COUNT}} DIGITAMA'
+export const GAME_POI_REWARD_DIGITAMA = '+{{COUNT}} {{NAME}}'
 export const GAME_POI_REWARDS_RECEIVED_LABEL = 'Rewards received'
 export const GAME_POI_COLLECT_REWARD = 'COLLECT REWARD'
 export const GAME_POI_SAVING = 'SAVING REWARD...'
@@ -133,10 +133,10 @@ export const GAME_INVENTORY_SPECIES_CODE_DESCRIPTION =
   'Species Code used to power up {{NAME}}.'
 export const GAME_INVENTORY_FIELD_CODE_TITLE = 'Field code'
 export const GAME_INVENTORY_FIELD_CODE_DESCRIPTION =
-  'Code earned by capturing Digimon associated with the {{NAME}} Field.'
+  'Code earned by capturing Digimon associated with the {{NAME}} field.'
 export const GAME_INVENTORY_ATTRIBUTE_CODE_TITLE = 'Attribute code'
 export const GAME_INVENTORY_ATTRIBUTE_CODE_DESCRIPTION =
-  'Code earned by capturing Digimon with the {{NAME}} Attribute.'
+  'Code earned by capturing Digimon with the {{NAME}} attribute.'
 export const GAME_INVENTORY_SORT_MENU_LABEL = 'Sort inventory items'
 export const GAME_INVENTORY_SORT_NAME = 'Name'
 export const GAME_INVENTORY_SORT_QUANTITY = 'Quantity'
@@ -226,8 +226,8 @@ export const GAME_DETAILS_IV_ARIA_LABEL = '{{STAT}} IV'
 export const GAME_CAPTURE_REWARDS_LABEL = 'Capture rewards'
 export const GAME_CAPTURE_REWARD_DIGITAL_ENERGY = '+{{COUNT}} DIGITAL ENERGY'
 export const GAME_CAPTURE_REWARD_SPECIES_CODE = '+{{COUNT}} {{NAME}} CODE'
-export const GAME_CAPTURE_FIELD_CODE_SHORT_LABEL = '{{NAME}} CODE'
-export const GAME_CAPTURE_ATTRIBUTE_CODE_SHORT_LABEL = '{{NAME}} CODE'
+export const GAME_CAPTURE_FIELD_CODE_SHORT_LABEL = '{{NAME}} Code'
+export const GAME_CAPTURE_ATTRIBUTE_CODE_SHORT_LABEL = '{{NAME}} Code'
 
 // Player profile
 export const GAME_PLAYER_PROFILE_TAB_ME = 'ME'
@@ -262,6 +262,7 @@ export const GAME_PLAYER_PROFILE_CANCEL_NAME_LABEL =
 export const GAME_COLLECTION_DIGITAMAS_TITLE = 'DIGITAMAS'
 export const GAME_COLLECTION_DIGITAMA_FOUND_COUNT = '{{COUNT}} FOUND'
 export const GAME_COLLECTION_DIGITAMA_ENTRY_TITLE = 'DIGITAMA'
+export const GAME_COLLECTION_DIGITAMA_UNKNOWN = 'Unknown Digitama'
 export const GAME_COLLECTION_NO_DIGITAMAS_TITLE = 'NO DIGITAMAS YET'
 export const GAME_COLLECTION_NO_DIGITAMAS_DESCRIPTION =
   'No Digitamas have been found yet.'
@@ -309,7 +310,7 @@ export const GAME_CAPTURE_REWARDS_CATEGORY_EXP = 'EXP'
 export const GAME_CAPTURE_REWARDS_CATEGORY_CODE = 'CODE'
 export const GAME_CAPTURE_REWARDS_CATEGORY_OTHER = 'OTHER'
 export const GAME_CAPTURE_CODE_FRAGMENTS_LABEL = 'CODE FRAGMENTS'
-export const GAME_CAPTURE_DIGITAL_ENERGY_LABEL = 'DIGITAL ENERGY'
+export const GAME_CAPTURE_DIGITAL_ENERGY_LABEL = 'Digital Energy'
 export const GAME_INVENTORY_RESOURCES_TITLE = 'Resources'
 export const GAME_INVENTORY_DIGITAL_ENERGY_DESCRIPTION =
   'Energy used to power up your Digimon.'
