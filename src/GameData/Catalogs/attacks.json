@@ -902,5 +902,13 @@
     "element": "Electricity",
     "damage": 40,
     "cooldown": 8
+  },
+  "wall-rake": {
+    "id": "wall-rake",
+    "name": "Wall Rake",
+    "type": "charged",
+    "element": "Steel",
+    "damage": 40,
+    "cooldown": 8
   }
 }

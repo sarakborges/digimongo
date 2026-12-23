@@ -120,6 +120,8 @@ The roster contains 38 distinct In-Training species. Shared species such as Poro
 
 - **Puyoyomon → Jellymon:** an evolution listed in the Vital Bracelet Digital Monster and Vital Bracelet BE, and shown in the EX12-023 card. Jellymon's profile confirms Data, Deep Savers, Bibi Thunder, and Volt Knuckle.
 
+- **Sakuttomon → Ludomon:** the direct route listed in Wikimon's Virtual Pet and Digimon Card Game evolution references. The profile confirms Data and Wall Rake; Metal Empire is an internal gameplay Field classification.
+
 ## Japanese reference names
 
 Canonical Japanese romanization takes precedence over localized dub spellings:
@@ -288,3 +290,6 @@ Additional Rookie import reference: [Herissmon](https://wikimon.net/Herissmon).
 
 
 Additional Rookie import reference: [Jellymon](https://wikimon.net/Jellymon).
+
+
+Additional Rookie import reference: [Ludomon](https://wikimon.net/Ludomon).
