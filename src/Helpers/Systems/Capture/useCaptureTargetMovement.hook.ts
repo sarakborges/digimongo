@@ -60,13 +60,18 @@ export function useCaptureTargetMovement({
       const deltaSeconds = Math.max(0, (timestamp - previousFrameTime) / 1000)
       previousFrameTime = timestamp
       elapsed += deltaSeconds
+      const boundary = moveCaptureTarget(
+        motion,
+        settings,
+        Math.min(deltaSeconds, 0.05)
+      )
       updateCaptureMovementBehavior(
         motion,
         settings,
         elapsed,
-        movementFrequency
+        movementFrequency,
+        boundary
       )
-      moveCaptureTarget(motion, Math.min(deltaSeconds, 0.05))
       updateTargetPosition()
       animationFrame = requestAnimationFrame(animate)
     }

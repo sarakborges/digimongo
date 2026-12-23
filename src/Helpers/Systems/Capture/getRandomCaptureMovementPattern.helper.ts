@@ -1,11 +1,16 @@
 import type { DigimonMovementPattern } from '../../../Types'
 
 export function getRandomCaptureMovementPattern(
-  patterns: DigimonMovementPattern[]
+  patterns: DigimonMovementPattern[],
+  currentPattern?: DigimonMovementPattern | null
 ): DigimonMovementPattern | null {
   const directionalPatterns = patterns.filter((pattern) => pattern !== 'echoing')
-  if (!directionalPatterns.length) return null
+  const alternatives = directionalPatterns.filter(
+    (pattern) => pattern !== currentPattern
+  )
+  const availablePatterns = alternatives.length ? alternatives : directionalPatterns
+  if (!availablePatterns.length) return null
 
-  const index = Math.floor(Math.random() * directionalPatterns.length)
-  return directionalPatterns[index]
+  const index = Math.floor(Math.random() * availablePatterns.length)
+  return availablePatterns[index]
 }

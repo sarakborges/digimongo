@@ -24,6 +24,7 @@ type InTrainingMovementSettings = Partial<
   Pick<
     DigimonCaptureSettings,
     | 'movementPatterns'
+    | 'movementBehavior'
     | 'movementSpeed'
     | 'movementSpeedRange'
     | 'movementFrequency'

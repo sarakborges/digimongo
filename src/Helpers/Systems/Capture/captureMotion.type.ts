@@ -1,5 +1,12 @@
+import type { DigimonMovementPattern } from '../../../Types'
+
 export type CaptureStatus = 'active' | 'success' | 'failed'
 export type CaptureFeedback = { id: number; type: 'success' | 'error' }
+
+export type CaptureMovementBoundary = {
+  hitX: boolean
+  hitY: boolean
+}
 
 export type CaptureMotionState = {
   x: number
@@ -13,5 +20,8 @@ export type CaptureMotionState = {
   maximumX: number
   minimumY: number
   maximumY: number
+  currentPattern: DigimonMovementPattern | null
+  waypointX: number
+  waypointY: number
   initialized: boolean
 }

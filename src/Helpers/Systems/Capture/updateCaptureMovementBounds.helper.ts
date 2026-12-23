@@ -2,6 +2,7 @@ import type { DigimonCaptureSettings } from '../../../Types'
 import type { CaptureMotionState } from './captureMotion.type'
 import { getRandomCaptureMovementPattern } from './getRandomCaptureMovementPattern.helper'
 import { setCaptureMotionPattern } from './setCaptureMotionPattern.helper'
+import { setCaptureMovementWaypoint } from './setCaptureMovementWaypoint.helper'
 
 type UpdateCaptureMovementBoundsProps = {
   motion: CaptureMotionState
@@ -39,6 +40,9 @@ export function updateCaptureMovementBounds({
     const pattern = getRandomCaptureMovementPattern(settings.movementPatterns)
     if (pattern) {
       setCaptureMotionPattern(motion, pattern)
+      if (settings.movementBehavior === 'unpredictable') {
+        setCaptureMovementWaypoint(motion, pattern)
+      }
     } else {
       motion.velocityX = 0
       motion.velocityY = 0
