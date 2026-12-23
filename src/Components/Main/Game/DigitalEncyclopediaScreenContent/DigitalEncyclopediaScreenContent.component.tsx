@@ -65,7 +65,10 @@ export function DigitalEncyclopediaScreenContent({
             interactionClass={carousel.interactionClass}
             onTransitionEnd={carousel.handleTransitionEnd}
             renderTab={(speciesId) => (
-              <DigitalEncyclopediaDetail species={speciesById[speciesId]} />
+              <DigitalEncyclopediaDetail
+                species={speciesById[speciesId]}
+                onSelectSpecies={onSelectSpecies}
+              />
             )}
           />
         </div>
