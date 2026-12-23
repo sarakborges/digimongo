@@ -58,7 +58,6 @@
   overflow-wrap: anywhere;
 }
 
-.digimon-evolution-card-target-info
-  > .digimon-details-screen-classifications {
+.digimon-evolution-card-target-info > .digimon-details-screen-classifications {
   justify-self: start;
 }

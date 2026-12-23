@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { FaDna } from 'react-icons/fa6'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { FaDna } from 'react-icons/fa6'
 import type {
   DigimonEvolutionResources,
   DigimonEvolutionSelection,
