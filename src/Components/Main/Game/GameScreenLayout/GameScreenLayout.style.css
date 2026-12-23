@@ -28,6 +28,10 @@
   justify-content: flex-end;
 }
 
+.game-screen-layout-header-controls {
+  justify-content: flex-start;
+}
+
 .game-screen-layout-content {
   display: flex;
   flex: 1 1 auto;

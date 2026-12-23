@@ -9,7 +9,27 @@
   overscroll-behavior: contain;
   scrollbar-color: color-mix(in srgb, var(--palette-blue) 42%, transparent)
     transparent;
-  scrollbar-width: thin;
+  scrollbar-width: auto;
+}
+
+.game-screen-scroll-area::-webkit-scrollbar {
+  width: var(--space-2);
+  height: var(--space-2);
+}
+
+.game-screen-scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.game-screen-scroll-area::-webkit-scrollbar-thumb {
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--palette-cyan) 56%, transparent);
+  background-clip: padding-box;
+}
+
+.game-screen-scroll-area::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 .game-screen-scroll-area-wide {

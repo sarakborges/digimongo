@@ -62,9 +62,13 @@
 }
 
 .digimon-details-screen-attack-name {
+  overflow: visible;
   color: var(--palette-white);
   font-size: var(--font-size-sm);
   font-weight: 850;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .digimon-details-screen-attack-element {
@@ -79,15 +83,4 @@
 .digimon-details-screen-attack-cooldown {
   text-align: right;
   font-variant-numeric: tabular-nums;
-}
-
-.button.game-control-button.digimon-details-screen-nickname-edit {
-  width: 28px;
-  min-height: 28px;
-  height: 28px;
-}
-
-.button.game-control-button.digimon-details-screen-nickname-edit svg {
-  width: 11px;
-  height: 11px;
 }

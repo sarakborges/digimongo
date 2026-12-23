@@ -5,6 +5,7 @@ import './Button.style.css'
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary' | 'secondary' | 'ghost' | 'violet'
   size?: 'default' | 'control'
+  small?: boolean
 }
 
 export const Button: FC<ButtonProps> = ({
@@ -12,6 +13,7 @@ export const Button: FC<ButtonProps> = ({
   className,
   variant = 'primary',
   size = 'default',
+  small = false,
   ...rest
 }) => (
   <button
@@ -21,6 +23,7 @@ export const Button: FC<ButtonProps> = ({
       variant === 'ghost' && 'button-ghost',
       variant === 'violet' && 'button-violet',
       size === 'control' && 'button-control',
+      small && size === 'control' && 'button-control-small',
       className
     ]
       .filter(Boolean)

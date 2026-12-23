@@ -133,7 +133,9 @@ export function useInventoryScreen(
             id: `species-code-${speciesId}`,
             categoryId: 'species-code',
             name: species.name,
-            description: '',
+            description: getTexts('GAME_INVENTORY_SPECIES_CODE_DESCRIPTION', {
+              '{{NAME}}': species.name
+            }),
             quantity,
             icon: createElement(FaMicrochip, { 'aria-hidden': true })
           }

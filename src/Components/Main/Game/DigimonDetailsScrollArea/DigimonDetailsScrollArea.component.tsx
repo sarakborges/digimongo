@@ -11,12 +11,5 @@ type DigimonDetailsScrollAreaProps = {
 export function DigimonDetailsScrollArea({
   children
 }: DigimonDetailsScrollAreaProps) {
-  return (
-    <GameScreenScrollArea
-      className="digimon-details-screen-scroll"
-      gutter="medium"
-    >
-      {children}
-    </GameScreenScrollArea>
-  )
+  return <GameScreenScrollArea gutter="medium">{children}</GameScreenScrollArea>
 }

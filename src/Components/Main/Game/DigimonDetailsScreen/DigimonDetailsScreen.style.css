@@ -5,7 +5,8 @@
     ease-out both;
 }
 
-.digimon-details-screen > .game-screen-layout-controls {
+.digimon-details-screen
+  > .game-screen-layout-controls:not(.game-screen-layout-header-controls) {
   position: absolute;
   z-index: 3;
   inset: 0;
@@ -13,7 +14,7 @@
 }
 
 .digimon-details-screen
-  > .game-screen-layout-controls
+  > .game-screen-layout-controls:not(.game-screen-layout-header-controls)
   > .button.digimon-details-screen-decompose {
   position: absolute;
   right: var(--screen-gutter);

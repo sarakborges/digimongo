@@ -1,8 +1,3 @@
-.player-friend-add {
-  gap: var(--space-4);
-  padding-block: var(--space-6) 40px;
-}
-
 .player-friend-add-form {
   display: flex;
   align-items: center;

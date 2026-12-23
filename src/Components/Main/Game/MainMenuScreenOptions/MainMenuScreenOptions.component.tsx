@@ -1,13 +1,11 @@
-import { DigimonArtwork } from '../DigimonArtwork'
 import { MainMenuScreenOption } from '../MainMenuScreenOption'
 import {
   FaBookOpen,
   FaBoxOpen,
   FaFlask,
+  FaLayerGroup,
   FaRightFromBracket
 } from 'react-icons/fa6'
-
-import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -32,13 +30,7 @@ export function MainMenuScreenOptions({
     {
       title: getTexts('GAME_MENU_DIGIMONS_TITLE'),
       description: getTexts('GAME_MENU_DIGIMONS_DESCRIPTION'),
-      icon: (
-        <DigimonArtwork
-          src={DIGIMON_FALLBACK_ARTWORK}
-          alt=""
-          draggable={false}
-        />
-      ),
+      icon: <FaLayerGroup aria-hidden="true" />,
       onClick: onOpenDigimons
     },
     {

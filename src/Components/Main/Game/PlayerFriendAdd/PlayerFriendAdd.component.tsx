@@ -43,7 +43,7 @@ export function PlayerFriendAdd({
   }
 
   return (
-    <GameScreenScrollArea className="player-friend-add" gutter="wide">
+    <GameScreenScrollArea gutter="wide">
       <form className="player-friend-add-form" onSubmit={handleSubmit}>
         <div className="player-friend-add-input">
           <Input

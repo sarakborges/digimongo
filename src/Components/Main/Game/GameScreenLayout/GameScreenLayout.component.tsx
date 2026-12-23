@@ -22,7 +22,11 @@ export function GameScreenLayout({
       {...attributes}
       className={['game-screen-layout', className].filter(Boolean).join(' ')}
     >
-      {closeButton}
+      {closeButton != null && (
+        <div className="game-screen-layout-controls game-screen-layout-header-controls">
+          {closeButton}
+        </div>
+      )}
       {tabs != null && <div className="game-screen-layout-tabs">{tabs}</div>}
       <div className="game-screen-layout-content">{children}</div>
       {controls != null && (
