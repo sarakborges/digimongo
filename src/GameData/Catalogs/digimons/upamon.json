@@ -2,9 +2,7 @@
   "id": "upamon",
   "name": "Upamon",
   "japaneseName": "ウパモン",
-  "fields": [
-    "Deep Savers"
-  ],
+  "fields": ["Deep Savers"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,10 +10,7 @@
   "description": "An amphibian Baby Digimon with ear-like gills. It can live on land or underwater but prefers land; its carefree temperament makes it mistake bullying for play.",
   "referenceUrl": "https://wikimon.net/Upamon",
   "image": "/digimons/upamon.png",
-  "attackIds": [
-    "tackle-fast",
-    "shock-shout"
-  ],
+  "attackIds": ["tackle-fast", "shock-shout"],
   "baseStats": {
     "attack": 26,
     "defense": 38,
@@ -32,7 +27,5 @@
     "hitboxWidth": 164,
     "hitboxHeight": 164
   },
-  "patternIds": [
-    "upamon-to-armadimon"
-  ]
+  "patternIds": ["upamon-to-armadimon"]
 }
