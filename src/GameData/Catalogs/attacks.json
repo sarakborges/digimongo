@@ -502,5 +502,21 @@
     "element": "Null",
     "damage": 7,
     "cooldown": 1.5
+  },
+  "silk-thread": {
+    "id": "silk-thread",
+    "name": "Silk Thread",
+    "type": "fast",
+    "element": "Plant",
+    "damage": 7,
+    "cooldown": 1.5
+  },
+  "nebaneba-net": {
+    "id": "nebaneba-net",
+    "name": "Nebaneba Net",
+    "type": "charged",
+    "element": "Plant",
+    "damage": 39,
+    "cooldown": 8
   }
 }

@@ -21,6 +21,8 @@ export type DigimonAttackId =
   | 'hane-binta'
   | 'puppy-howling'
   | 'petit-punch'
+  | 'silk-thread'
+  | 'nebaneba-net'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

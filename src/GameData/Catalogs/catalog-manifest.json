@@ -48,6 +48,7 @@
     "upamon",
     "v-mon",
     "wanyamon",
+    "wormmon",
     "yarmon"
   ],
   "attacks": "attacks.json",
