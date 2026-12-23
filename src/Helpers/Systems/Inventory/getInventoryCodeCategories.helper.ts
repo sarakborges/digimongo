@@ -31,7 +31,9 @@ export function getInventoryCodeCategories(
       id: 'field-code-' + field,
       categoryId: 'field-code',
       name: field,
-      description: '',
+      description: getTexts('GAME_INVENTORY_FIELD_CODE_DESCRIPTION', {
+        '{{NAME}}': field
+      }),
       quantity,
       icon: createElement(FaMicrochip, { 'aria-hidden': true })
     }))
@@ -43,7 +45,11 @@ export function getInventoryCodeCategories(
       categoryId: 'attribute-code',
       name: getDigimonAttributePresentation(attribute as DigimonAttribute)
         .attribute,
-      description: '',
+      description: getTexts('GAME_INVENTORY_ATTRIBUTE_CODE_DESCRIPTION', {
+        '{{NAME}}': getDigimonAttributePresentation(
+          attribute as DigimonAttribute
+        ).attribute
+      }),
       quantity,
       icon: createElement(FaMicrochip, { 'aria-hidden': true })
     }))

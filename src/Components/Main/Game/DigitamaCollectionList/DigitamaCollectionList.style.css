@@ -1,32 +1,17 @@
 .digimon-collection-screen-digitama-list {
-  display: grid;
-  align-content: start;
-  gap: var(--space-4);
-  padding: var(--space-2) 2px 84px;
-}
-
-.digimon-collection-screen-digitama-entry {
-  display: flex;
-  align-items: center;
-  min-height: 54px;
-  color: var(--palette-white);
-}
-
-.digimon-collection-screen-digitama-copy {
-  display: grid;
-  gap: var(--space-1);
   min-width: 0;
+  padding: var(--space-2) 0;
 }
 
-.digimon-collection-screen-digitama-copy strong {
-  color: var(--palette-white);
-  font-size: var(--font-size-sm);
-  font-weight: 850;
-  letter-spacing: var(--letter-spacing-wider);
+.digitama-collection-entry {
+  cursor: default;
 }
 
-.digimon-collection-screen-digitama-copy > span {
-  color: color-mix(in srgb, var(--palette-white) 65%, transparent);
-  font-size: var(--font-size-xs);
-  font-weight: 700;
+.digitama-collection-entry-visual {
+  color: var(--palette-cyan);
+}
+
+.digitama-collection-entry-visual svg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
 }

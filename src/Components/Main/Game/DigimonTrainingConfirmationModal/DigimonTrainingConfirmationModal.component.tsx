@@ -1,6 +1,5 @@
 import { Button } from '../../../../DesignSystem/Button'
 import { Modal } from '../../../../DesignSystem/Modal'
-import { DigimonTrainingPanelHeader } from '../DigimonTrainingPanelHeader'
 import { DigimonTrainingPanelResources } from '../DigimonTrainingPanelResources'
 import type { DigimonTrainingConfirmationDetails } from './DigimonTrainingConfirmationModal.type'
 import { FaCheck, FaXmark } from 'react-icons/fa6'
@@ -39,12 +38,12 @@ export function DigimonTrainingConfirmationModal({
   return (
     <Modal label={title}>
       <div className="digimon-training-confirmation-modal">
-        <h2>{title}</h2>
         <p>{getTexts('GAME_TRAINING_CONFIRMATION_DESCRIPTION')}</p>
         <div className="digimon-training-confirmation-modal-summary">
-          <DigimonTrainingPanelHeader currentCp={currentCp} nextCp={nextCp} />
           <DigimonTrainingPanelResources
             speciesName={speciesName}
+            currentCp={currentCp}
+            nextCp={nextCp}
             energyValue={energyValue}
             energyRequired={energyRequired}
             energyAriaLabel={energyAriaLabel}

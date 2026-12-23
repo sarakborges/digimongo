@@ -1,5 +1,5 @@
 import { GameListItem } from '../../../../DesignSystem/GameListItem'
-import { FaBolt, FaMicrochip } from 'react-icons/fa6'
+import { FaBolt, FaGaugeHigh, FaMicrochip } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -7,6 +7,8 @@ import './DigimonTrainingPanelResources.style.css'
 
 type DigimonTrainingPanelResourcesProps = {
   speciesName: string
+  currentCp?: number | null
+  nextCp?: number | null
   energyValue: string
   energyRequired: string
   energyAriaLabel: string
@@ -19,6 +21,8 @@ type DigimonTrainingPanelResourcesProps = {
 
 export function DigimonTrainingPanelResources({
   speciesName,
+  currentCp,
+  nextCp,
   energyValue,
   energyRequired,
   energyAriaLabel,
@@ -37,6 +41,21 @@ export function DigimonTrainingPanelResources({
 
   return (
     <div className="digimon-training-panel-resources" role="list">
+      {currentCp !== undefined && nextCp !== undefined && (
+        <GameListItem className="digimon-training-panel-resource">
+          <span className="game-list-item-leading">
+            <FaGaugeHigh aria-hidden="true" />
+          </span>
+          <span className="game-list-item-copy">
+            {getTexts('DIGIMON_TRAINING_CP_LABEL')}
+          </span>
+          <span className="game-list-item-trailing">
+            <strong>
+              {currentCp ?? '—'} → {nextCp ?? '—'}
+            </strong>
+          </span>
+        </GameListItem>
+      )}
       <GameListItem className="digimon-training-panel-resource">
         <span className="game-list-item-leading">
           <FaBolt aria-hidden="true" />

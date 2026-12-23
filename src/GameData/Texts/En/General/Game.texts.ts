@@ -129,8 +129,14 @@ export const GAME_INVENTORY_ITEM_GIFT_DESCRIPTION =
   'A gift that you can send to your friends so they get rewards.'
 export const GAME_INVENTORY_SHARED_RESOURCES_TITLE = 'Shared resources'
 export const GAME_INVENTORY_SPECIES_CODE_TITLE = 'Species code'
+export const GAME_INVENTORY_SPECIES_CODE_DESCRIPTION =
+  'Species Code used to power up {{NAME}}.'
 export const GAME_INVENTORY_FIELD_CODE_TITLE = 'Field code'
+export const GAME_INVENTORY_FIELD_CODE_DESCRIPTION =
+  'Code earned by capturing Digimon associated with the {{NAME}} Field.'
 export const GAME_INVENTORY_ATTRIBUTE_CODE_TITLE = 'Attribute code'
+export const GAME_INVENTORY_ATTRIBUTE_CODE_DESCRIPTION =
+  'Code earned by capturing Digimon with the {{NAME}} Attribute.'
 export const GAME_INVENTORY_SORT_MENU_LABEL = 'Sort inventory items'
 export const GAME_INVENTORY_SORT_NAME = 'Name'
 export const GAME_INVENTORY_SORT_QUANTITY = 'Quantity'

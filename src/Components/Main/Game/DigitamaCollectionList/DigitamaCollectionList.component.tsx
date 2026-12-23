@@ -1,6 +1,8 @@
+import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
 import { DIGITAMA_BY_ID } from '../../../../GameData/Digitamas'
 import type { PlayerDigitama } from '../../../../Types'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
+import { FaEgg } from 'react-icons/fa6'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
@@ -24,22 +26,24 @@ export function DigitamaCollectionList({
 
   return (
     <div className="digimon-collection-screen-digitama-list">
-      {digitamas.map((digitama) => (
-        <article
-          className="digimon-collection-screen-digitama-entry"
-          key={digitama.id}
-        >
-          <span className="digimon-collection-screen-digitama-copy">
-            <strong>
+      <GameDataTable
+        items={digitamas}
+        getKey={(digitama) => digitama.id}
+        renderItem={(digitama) => (
+          <article className="game-data-table-entry digitama-collection-entry">
+            <span className="game-data-table-entry-visual digitama-collection-entry-visual">
+              <FaEgg aria-hidden="true" />
+            </span>
+            <strong className="game-data-table-entry-title">
               {DIGITAMA_BY_ID[digitama.digitamaId ?? '']?.name ??
                 getTexts('GAME_COLLECTION_DIGITAMA_ENTRY_TITLE')}
             </strong>
-            <span>
+            <span className="game-data-table-entry-meta">
               {new Date(digitama.foundAt).toLocaleDateString(getTextLocale())}
             </span>
-          </span>
-        </article>
-      ))}
+          </article>
+        )}
+      />
     </div>
   )
 }

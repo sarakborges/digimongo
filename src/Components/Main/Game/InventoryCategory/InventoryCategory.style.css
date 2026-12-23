@@ -3,24 +3,56 @@
   flex-direction: column;
 }
 
-.inventory-category h2 {
+.inventory-category-heading {
   margin: 0;
-  padding-bottom: var(--space-2);
+}
+
+.inventory-category-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 var(--space-2);
+  border: 0;
   border-bottom: var(--border-width) solid
     color-mix(in srgb, var(--palette-cyan) 28%, transparent);
   color: var(--palette-white);
+  background: transparent;
   font-size: var(--font-size-sm);
   font-weight: 850;
   letter-spacing: var(--letter-spacing-wider);
+  text-align: left;
+  cursor: pointer;
 }
 
+.inventory-category-toggle:focus-visible {
+  outline: 2px solid var(--palette-blue);
+  outline-offset: var(--space-1);
+}
+
+.inventory-category-toggle svg {
+  flex: 0 0 auto;
+  width: var(--icon-size-xs);
+  height: var(--icon-size-xs);
+}
+
+.inventory-category-content,
 .inventory-category-items {
   display: flex;
   flex-direction: column;
+}
+
+.inventory-category-items {
   margin: 0;
   padding: 0;
 }
 
 .inventory-category-table {
   padding-top: var(--space-2);
+}
+
+.inventory-category-content[hidden] {
+  display: none;
 }
