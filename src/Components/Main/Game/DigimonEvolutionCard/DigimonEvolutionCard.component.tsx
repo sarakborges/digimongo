@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { FaDna } from 'react-icons/fa6'
 import type {
   DigimonEvolutionResources,
   DigimonEvolutionSelection,
@@ -8,9 +9,11 @@ import type {
   DigimonSpecies
 } from '../../../../Types'
 import { DigimonArtwork } from '../DigimonArtwork'
+import { DigimonDetailsClassification } from '../DigimonDetailsClassification'
 import { DigimonEvolutionModal } from '../DigimonEvolutionModal'
 
 import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
+import { getDigimonAttributePresentation } from '../../../../Helpers/Digimon'
 import { getDigimonEvolutionPatterns } from '../../../../Helpers/DigimonEvolution'
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -38,14 +41,18 @@ export function DigimonEvolutionCard({
 
   return (
     <>
-      <section className="digimon-evolution-card game-card">
-        <h2 className="game-ui-heading digimon-details-screen-card-title">
-          {getTexts('DIGIMON_EVOLUTION_TITLE')}
-        </h2>
+      <section
+        className="digimon-evolution-card"
+        aria-label={getTexts('DIGIMON_EVOLUTION_TITLE')}
+      >
         <div className="digimon-evolution-card-targets">
           {patterns.map((pattern) => {
             const target = DIGIMON_SPECIES[pattern.targetSpeciesId]
             if (!target) return null
+
+            const { attribute, attributeImage } =
+              getDigimonAttributePresentation(target.attribute)
+            const evolveLabel = getTexts('DIGIMON_EVOLUTION_BUTTON')
 
             return (
               <div className="digimon-evolution-card-target" key={pattern.id}>
@@ -57,14 +64,23 @@ export function DigimonEvolutionCard({
                     draggable={false}
                   />
                 </span>
-                <strong>{target.name}</strong>
+                <div className="digimon-evolution-card-target-info">
+                  <strong>{target.name}</strong>
+                  <DigimonDetailsClassification
+                    attribute={attribute}
+                    attributeImage={attributeImage}
+                    fields={target.fields ?? []}
+                  />
+                </div>
                 {onEvolve && resources && (
                   <Button
                     type="button"
                     size="control"
+                    aria-label={evolveLabel}
+                    title={evolveLabel}
                     onClick={() => setSelectedPattern(pattern)}
                   >
-                    {getTexts('DIGIMON_EVOLUTION_BUTTON')}
+                    <FaDna aria-hidden="true" />
                   </Button>
                 )}
               </div>

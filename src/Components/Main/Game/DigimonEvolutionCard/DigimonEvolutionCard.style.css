@@ -1,18 +1,25 @@
 .digimon-evolution-card {
   display: grid;
+  width: 100%;
+  min-width: 0;
   gap: var(--space-3);
+  margin-bottom: var(--space-6);
 }
 
 .digimon-evolution-card-targets {
   display: grid;
-  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  gap: var(--space-3);
 }
 
 .digimon-evolution-card-target {
-  display: flex;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: flex-start;
   gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
 }
 
 .digimon-evolution-card-target-visual {
@@ -29,8 +36,28 @@
   user-select: none;
 }
 
-.digimon-evolution-card-target strong {
+.digimon-evolution-card-target-info {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.digimon-evolution-card-target-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.digimon-evolution-card-target-name > strong {
   color: var(--palette-white);
   font-size: var(--font-size-sm);
   font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+.digimon-evolution-card-target-info > .digimon-details-screen-classifications {
+  justify-self: start;
 }

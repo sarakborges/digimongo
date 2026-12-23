@@ -6,9 +6,7 @@ import type {
 } from '../../../../Types'
 import { DigimonEvolutionModalActions } from '../DigimonEvolutionModalActions'
 import { DigimonEvolutionProgress } from '../DigimonEvolutionProgress'
-import {
-  DigimonEvolutionRequirementsList
-} from '../DigimonEvolutionRequirementsList'
+import { DigimonEvolutionRequirementsList } from '../DigimonEvolutionRequirementsList'
 
 import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
 import { useDigimonEvolutionComposition } from '../../../../Helpers/DigimonEvolution'
@@ -48,12 +46,12 @@ export function DigimonEvolutionModal({
     <Modal label={title}>
       <div className="digimon-evolution-modal">
         <h2>{title}</h2>
-        <h3>{getTexts('DIGIMON_EVOLUTION_REQUIREMENTS')}</h3>
         <DigimonEvolutionRequirementsList
           requirements={pattern.requirements}
           resources={resources}
           selection={evolution.selection}
           disabled={evolution.isSaving}
+          atLimit={evolution.progress >= 100}
           onQuantityChange={evolution.changeQuantity}
         />
         <DigimonEvolutionProgress progress={evolution.progress} />
