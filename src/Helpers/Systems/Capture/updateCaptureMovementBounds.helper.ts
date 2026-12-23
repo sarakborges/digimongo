@@ -55,4 +55,12 @@ export function updateCaptureMovementBounds({
 
   motion.x = Math.min(motion.maximumX, Math.max(motion.minimumX, motion.x))
   motion.y = Math.min(motion.maximumY, Math.max(motion.minimumY, motion.y))
+  motion.waypointX = Math.min(
+    motion.maximumX,
+    Math.max(motion.minimumX, motion.waypointX)
+  )
+  motion.waypointY = Math.min(
+    motion.maximumY,
+    Math.max(motion.minimumY, motion.waypointY)
+  )
 }

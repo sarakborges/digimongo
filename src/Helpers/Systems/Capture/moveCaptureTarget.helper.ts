@@ -50,6 +50,7 @@ export function moveCaptureTarget(
   const speed = (shortestAxis * motion.speed) / 100
 
   if (settings.movementBehavior === 'unpredictable') {
+    if (!motion.currentPattern) return { hitX: false, hitY: false }
     return moveUnpredictably(motion, speed, deltaSeconds)
   }
 
