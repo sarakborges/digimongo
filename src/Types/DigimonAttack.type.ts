@@ -23,6 +23,8 @@ export type DigimonAttackId =
   | 'petit-punch'
   | 'silk-thread'
   | 'nebaneba-net'
+  | 'kohenkyo'
+  | 'koyosetsu'
   | 'san-no-awa-fast'
   | 'san-no-awa-charged'
   | 'metal-drop'

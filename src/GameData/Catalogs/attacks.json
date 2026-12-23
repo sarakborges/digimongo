@@ -518,5 +518,21 @@
     "element": "Plant",
     "damage": 39,
     "cooldown": 8
+  },
+  "kohenkyo": {
+    "id": "kohenkyo",
+    "name": "Kohenkyo",
+    "type": "fast",
+    "element": "Null",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "koyosetsu": {
+    "id": "koyosetsu",
+    "name": "Koyosetsu",
+    "type": "charged",
+    "element": "Plant",
+    "damage": 41,
+    "cooldown": 8.5
   }
 }
