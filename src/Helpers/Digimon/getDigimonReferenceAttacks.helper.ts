@@ -1,6 +1,7 @@
 import type { DigimonAttack } from '../../Types'
-import referenceAttackCatalog from '../../GameData/Catalogs/reference-attacks.json'
+
 import { DIGIMON_ATTACKS } from '../../GameData/Attacks'
+import referenceAttackCatalog from '../../GameData/Catalogs/reference-attacks.json'
 
 type ReferenceAttackMetadata = Pick<
   DigimonAttack,
