@@ -33,6 +33,7 @@ type PlayerProfileScreenTabsProps = {
 
 export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
+  const [friendsListResetKey, setFriendsListResetKey] = useState(0)
   const tabs: GameTabOption<'me' | 'friends'>[] = [
     { value: 'me', label: getTexts('GAME_PLAYER_PROFILE_TAB_ME') },
     { value: 'friends', label: getTexts('GAME_PLAYER_PROFILE_TAB_FRIENDS') }
@@ -43,6 +44,14 @@ export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
     tabValues,
     onNavigate: setActiveTab
   })
+  const handleTabChange = (tab: 'me' | 'friends') => {
+    setActiveTab(tab)
+
+    if (tab === 'friends') {
+      props.onSelectFriend(null)
+      setFriendsListResetKey((current) => current + 1)
+    }
+  }
 
   return (
     <div
@@ -57,7 +66,7 @@ export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
         activeTab={activeTab}
         tabs={tabs}
         ariaLabel={getTexts('GAME_PLAYER_PROFILE_LABEL')}
-        onChange={setActiveTab}
+        onChange={handleTabChange}
       />
       <GameTabsSwipePages
         activeTab={activeTab}
@@ -69,6 +78,7 @@ export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
           <PlayerProfileScreenTabContent
             {...props}
             tab={tab}
+            friendsListResetKey={friendsListResetKey}
             isFriendsTabActive={
               activeTab === 'friends' && !props.selectedFriend
             }
