@@ -822,5 +822,21 @@
     "element": "Fire",
     "damage": 8,
     "cooldown": 1.5
+  },
+  "double-lariat": {
+    "id": "double-lariat",
+    "name": "Double Lariat",
+    "type": "fast",
+    "element": "Null",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "petit-tornado": {
+    "id": "petit-tornado",
+    "name": "Petit Tornado",
+    "type": "charged",
+    "element": "Wind",
+    "damage": 39,
+    "cooldown": 8
   }
 }

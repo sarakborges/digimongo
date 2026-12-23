@@ -2,6 +2,8 @@ import type { DigimonElement } from './DigimonElement.type'
 
 export type DigimonAttackId =
   | 'charge'
+  | 'double-lariat'
+  | 'petit-tornado'
   | 'howling-burner'
   | 'flame-blow'
   | 'command-input'

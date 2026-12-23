@@ -110,6 +110,8 @@ The roster contains 38 distinct In-Training species. Shared species such as Poro
 
 - **Baumon (Bowmon) → Loogarmon:** the direct evolution listed in the Vital Bracelet BE Loogamon DIM route; the Wikimon profile identifies Virus, Nightmare Soldiers, Howling Burner, and Flame Blow.
 
+- **Bosamon → Angoramon:** the direct evolution listed in the Vital Bracelet Digital Monster and other Wikimon references; Angoramon is Ruri's partner in Digimon Ghost Game.
+
 ## Japanese reference names
 
 Canonical Japanese romanization takes precedence over localized dub spellings:
@@ -263,3 +265,6 @@ Additional Rookie import reference: [Hagurumon](https://wikimon.net/Hagurumon).
 
 
 Additional Rookie import reference: [Loogarmon](https://wikimon.net/Loogarmon).
+
+
+Additional Rookie import reference: [Angoramon](https://wikimon.net/Angoramon).
