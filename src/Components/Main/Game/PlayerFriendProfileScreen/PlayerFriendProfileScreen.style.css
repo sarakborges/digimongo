@@ -1,10 +1,5 @@
 .player-friend-profile-screen {
   position: relative;
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
   padding: var(--space-4) var(--space-4) 0;
   overflow: hidden;
 }

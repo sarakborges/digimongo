@@ -3,6 +3,7 @@ import type {
   PlayerProfileStatistics
 } from '../../../../Types'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
+import { GameScreenTabPanel } from '../GameScreenTabPanel'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 
@@ -30,20 +31,21 @@ export function PlayerProfileMeTab({
   onRenamePlayerName
 }: PlayerProfileMeTabProps) {
   return (
-    <GameScreenScrollArea
-      className="player-profile-screen-content game-screen-tab-panel"
-      gutter="none"
-      role="tabpanel"
-    >
-      <PlayerProfileIdentity name={name} onRename={onRenamePlayerName} />
-      <PlayerProfileActivity
-        experience={experience}
-        digitalEnergy={digitalEnergy}
-        codeFragments={codeFragments}
-        discoveredPatternsCount={discoveredPatternsCount}
-        statistics={statistics}
-        dailyStreaks={dailyStreaks}
-      />
-    </GameScreenScrollArea>
+    <GameScreenTabPanel role="tabpanel">
+      <GameScreenScrollArea
+        className="player-profile-screen-content"
+        gutter="none"
+      >
+        <PlayerProfileIdentity name={name} onRename={onRenamePlayerName} />
+        <PlayerProfileActivity
+          experience={experience}
+          digitalEnergy={digitalEnergy}
+          codeFragments={codeFragments}
+          discoveredPatternsCount={discoveredPatternsCount}
+          statistics={statistics}
+          dailyStreaks={dailyStreaks}
+        />
+      </GameScreenScrollArea>
+    </GameScreenTabPanel>
   )
 }

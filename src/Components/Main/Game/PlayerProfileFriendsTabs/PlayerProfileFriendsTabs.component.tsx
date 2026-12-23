@@ -5,6 +5,7 @@ import type {
   PlayerFriend,
   PlayerFriendRequest
 } from '../../../../Types'
+import { GameScreenTabPanel } from '../GameScreenTabPanel'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileFriendsTabPage } from '../PlayerProfileFriendsTabPage'
@@ -54,8 +55,8 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   }, [props.onSortControlVisibilityChange, shouldShowSortControl])
 
   return (
-    <div
-      className="player-profile-friends-tabs game-screen-tab-panel"
+    <GameScreenTabPanel
+      className="player-profile-friends-tabs"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
       onPointerMove={swipe.handlePointerMove}
@@ -79,6 +80,6 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
           <PlayerProfileFriendsTabPage {...props} tab={tab} />
         )}
       />
-    </div>
+    </GameScreenTabPanel>
   )
 }

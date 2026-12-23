@@ -1,6 +1,7 @@
 import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaDetail } from '../DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
+import { GameScreenTabPanel } from '../GameScreenTabPanel'
 import { GameTabsSwipePages } from '../GameTabs'
 
 import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
@@ -42,14 +43,7 @@ export function DigitalEncyclopediaScreenContent({
   })
 
   return (
-    <div
-      key={selectedSpecies?.id ?? 'list'}
-      className={
-        selectedSpecies
-          ? 'digital-encyclopedia-screen-panel digital-encyclopedia-screen-panel-detail'
-          : 'digital-encyclopedia-screen-panel digital-encyclopedia-screen-panel-list'
-      }
-    >
+    <GameScreenTabPanel key={selectedSpecies?.id ?? 'list'}>
       {selectedSpecies ? (
         <div
           className="digital-encyclopedia-screen-detail-carousel"
@@ -81,6 +75,6 @@ export function DigitalEncyclopediaScreenContent({
           onSelectSpecies={onSelectSpecies}
         />
       )}
-    </div>
+    </GameScreenTabPanel>
   )
 }

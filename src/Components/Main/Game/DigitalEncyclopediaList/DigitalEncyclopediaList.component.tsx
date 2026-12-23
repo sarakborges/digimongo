@@ -25,7 +25,7 @@ export function DigitalEncyclopediaList({
   onSelectSpecies
 }: DigitalEncyclopediaListProps) {
   return (
-    <>
+    <div className="digital-encyclopedia-list-content">
       <div className="digital-encyclopedia-screen-search">
         <Input
           id="digital-encyclopedia-search"
@@ -65,6 +65,6 @@ export function DigitalEncyclopediaList({
           <p>{getTexts('GAME_ENCYCLOPEDIA_NO_RESULTS_DESCRIPTION')}</p>
         </div>
       )}
-    </>
+    </div>
   )
 }

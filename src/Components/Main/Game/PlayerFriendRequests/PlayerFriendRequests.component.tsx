@@ -1,5 +1,6 @@
 import type { PlayerFriendRequest } from '../../../../Types'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
+import { GameScreenTabPanel } from '../GameScreenTabPanel'
 import { PlayerFriendRequestsPage } from '../PlayerFriendRequestsPage'
 
 import './PlayerFriendRequests.style.css'
@@ -22,23 +23,25 @@ export function PlayerFriendRequests({
   onCancel
 }: PlayerFriendRequestsProps) {
   return (
-    <GameScreenScrollArea className="player-friend-requests" gutter="compact">
-      <PlayerFriendRequestsPage
-        requests={sent}
-        mode="sent"
-        disabled={disabled}
-        onAccept={onAccept}
-        onReject={onReject}
-        onCancel={onCancel}
-      />
-      <PlayerFriendRequestsPage
-        requests={received}
-        mode="received"
-        disabled={disabled}
-        onAccept={onAccept}
-        onReject={onReject}
-        onCancel={onCancel}
-      />
-    </GameScreenScrollArea>
+    <GameScreenTabPanel role="tabpanel">
+      <GameScreenScrollArea className="player-friend-requests" gutter="compact">
+        <PlayerFriendRequestsPage
+          requests={sent}
+          mode="sent"
+          disabled={disabled}
+          onAccept={onAccept}
+          onReject={onReject}
+          onCancel={onCancel}
+        />
+        <PlayerFriendRequestsPage
+          requests={received}
+          mode="received"
+          disabled={disabled}
+          onAccept={onAccept}
+          onReject={onReject}
+          onCancel={onCancel}
+        />
+      </GameScreenScrollArea>
+    </GameScreenTabPanel>
   )
 }

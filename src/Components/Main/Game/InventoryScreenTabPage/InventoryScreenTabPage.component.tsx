@@ -1,5 +1,6 @@
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
+import { GameScreenTabPanel } from '../GameScreenTabPanel'
 import { InventoryCategory } from '../InventoryCategory'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -26,25 +27,27 @@ export function InventoryScreenTabPage({
   const categories = tab === 'items' ? itemCategories : resourceCategories
 
   return (
-    <GameScreenScrollArea
-      className="inventory-screen-content game-screen-tab-panel"
-      gutter="wide"
-    >
-      {categories.length > 0 ? (
-        categories.map(({ category, items }) => (
-          <InventoryCategory
-            key={category.id}
-            category={category}
-            items={items}
-            displayFormat={displayFormat}
+    <GameScreenTabPanel role="tabpanel">
+      <GameScreenScrollArea
+        className="inventory-screen-content"
+        gutter="wide"
+      >
+        {categories.length > 0 ? (
+          categories.map(({ category, items }) => (
+            <InventoryCategory
+              key={category.id}
+              category={category}
+              items={items}
+              displayFormat={displayFormat}
+            />
+          ))
+        ) : (
+          <DigimonCollectionEmptyState
+            title={getTexts('GAME_INVENTORY_NO_ITEMS_TITLE')}
+            description={getTexts('GAME_INVENTORY_NO_ITEMS_DESCRIPTION')}
           />
-        ))
-      ) : (
-        <DigimonCollectionEmptyState
-          title={getTexts('GAME_INVENTORY_NO_ITEMS_TITLE')}
-          description={getTexts('GAME_INVENTORY_NO_ITEMS_DESCRIPTION')}
-        />
-      )}
-    </GameScreenScrollArea>
+        )}
+      </GameScreenScrollArea>
+    </GameScreenTabPanel>
   )
 }

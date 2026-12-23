@@ -4,6 +4,7 @@ import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import type { GameNotification } from '../../../../Types'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
+import { GameScreenTabPanel } from '../GameScreenTabPanel'
 import { FaUserPlus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -43,49 +44,51 @@ export function PlayerFriendAdd({
   }
 
   return (
-    <GameScreenScrollArea gutter="wide">
-      <form className="player-friend-add-form" onSubmit={handleSubmit}>
-        <div className="player-friend-add-input">
-          <Input
-            id="player-friend-code"
-            label={getTexts('GAME_FRIENDS_FRIEND_CODE_LABEL')}
-            value={draft}
-            type="text"
-            placeholder={getTexts('GAME_FRIENDS_FRIEND_CODE_PLACEHOLDER')}
-            inputMode="numeric"
-            autoComplete="off"
-            autoCapitalize="off"
-            spellCheck={false}
-            disabled={disabled}
-            onChange={(event) =>
-              setDraft(event.target.value.replace(/\D/g, '').slice(0, 12))
-            }
-          />
-        </div>
-        <Button
-          type="submit"
-          size="control"
-          aria-label={getTexts('GAME_FRIENDS_ADD_BUTTON')}
-          title={getTexts('GAME_FRIENDS_ADD_BUTTON')}
-          disabled={disabled || draft.length !== 12}
-        >
-          <FaUserPlus aria-hidden="true" />
-        </Button>
-      </form>
-      <section className="player-friend-add-own-code game-card">
-        <span className="game-ui-heading">
-          {getTexts('GAME_FRIENDS_YOUR_FRIEND_CODE')}
-        </span>
-        <strong>{formatFriendCode(friendCode)}</strong>
-        <Button
-          type="button"
-          className="player-friend-add-copy"
-          disabled={!friendCode}
-          onClick={handleCopyFriendCode}
-        >
-          {getTexts('GAME_FRIENDS_COPY_FRIEND_CODE')}
-        </Button>
-      </section>
-    </GameScreenScrollArea>
+    <GameScreenTabPanel role="tabpanel">
+      <GameScreenScrollArea gutter="wide">
+        <form className="player-friend-add-form" onSubmit={handleSubmit}>
+          <div className="player-friend-add-input">
+            <Input
+              id="player-friend-code"
+              label={getTexts('GAME_FRIENDS_FRIEND_CODE_LABEL')}
+              value={draft}
+              type="text"
+              placeholder={getTexts('GAME_FRIENDS_FRIEND_CODE_PLACEHOLDER')}
+              inputMode="numeric"
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              disabled={disabled}
+              onChange={(event) =>
+                setDraft(event.target.value.replace(/\D/g, '').slice(0, 12))
+              }
+            />
+          </div>
+          <Button
+            type="submit"
+            size="control"
+            aria-label={getTexts('GAME_FRIENDS_ADD_BUTTON')}
+            title={getTexts('GAME_FRIENDS_ADD_BUTTON')}
+            disabled={disabled || draft.length !== 12}
+          >
+            <FaUserPlus aria-hidden="true" />
+          </Button>
+        </form>
+        <section className="player-friend-add-own-code game-card">
+          <span className="game-ui-heading">
+            {getTexts('GAME_FRIENDS_YOUR_FRIEND_CODE')}
+          </span>
+          <strong>{formatFriendCode(friendCode)}</strong>
+          <Button
+            type="button"
+            className="player-friend-add-copy"
+            disabled={!friendCode}
+            onClick={handleCopyFriendCode}
+          >
+            {getTexts('GAME_FRIENDS_COPY_FRIEND_CODE')}
+          </Button>
+        </section>
+      </GameScreenScrollArea>
+    </GameScreenTabPanel>
   )
 }
