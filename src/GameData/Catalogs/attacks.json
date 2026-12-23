@@ -350,5 +350,21 @@
     "element": "Steel",
     "damage": 35,
     "cooldown": 8
+  },
+  "sharp-claws": {
+    "id": "sharp-claws",
+    "name": "Sharp Claws",
+    "type": "fast",
+    "element": "Null",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "baby-flame": {
+    "id": "baby-flame",
+    "name": "Baby Flame",
+    "type": "charged",
+    "element": "Fire",
+    "damage": 38,
+    "cooldown": 8.5
   }
 }

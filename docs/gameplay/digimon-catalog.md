@@ -8,7 +8,7 @@ Every species has one canonical JSON record under `src/GameData/Catalogs/digimon
 
 The Digital Encyclopedia is accessible from the main menu. Its species list supports searching by name, Japanese name, stage, attribute, and Field. Selecting a species displays its artwork, canonical name, stage, attribute, Fields, description, base stats, and the attacks referenced by its `attackIds`. Do not display a numeric list index, Japanese name, species ID, reference link, or capture profile on the Encyclopedia detail screen. Keep the screen data-driven: update species data in the species record and attack data in the central attack registry.
 
-All 38 records in this catalogue resolve to `stage: 'In-Training'` through `createInTrainingSpecies`. This catalogue pass contains no Fresh / Baby I or Rookie species.
+The catalogue contains 38 In-Training species and is being extended with their primary Rookie evolutions. Rookie records use the same canonical JSON + typed-adapter structure and are excluded from wild spawn pools unless a later spawn change explicitly opts them in.
 
 ## In-Training roster
 
@@ -73,6 +73,10 @@ Herissmon is not part of this roster; Pusurimon is the requested species.
 - **Pukamon (プカモン)**
 
 The roster contains 38 distinct In-Training species. Shared species such as Poromon, Koromon, Tokomon, and Nyaromon are stored once.
+
+## Rookie evolution imports
+
+- **Koromon → Agumon:** the classic partner line. Agumon's profile lists Vaccine as its attribute and the supported Fields used by this game catalog.
 
 ## Japanese reference names
 
@@ -160,7 +164,7 @@ The `image` property is optional. When a species has no dedicated image, or its 
 ## Sources
 
 Every species file links directly to its reference page through `referenceUrl`.
-Additional references for the imported species: [Xiaomon](https://wikimon.net/Xiaomon), [Tsumemon](https://wikimon.net/Tsumemon), [Peti Meramon](https://wikimon.net/Peti_Meramon), [Pagumon](https://wikimon.net/Pagumon), [Moonmon](https://wikimon.net/Moonmon), [Kyokyomon](https://wikimon.net/Kyokyomon), [Frimon](https://wikimon.net/Frimon), [Fluffymon](https://wikimon.net/Fluffymon), [Chicchimon](https://wikimon.net/Chicchimon), [Chapmon](https://wikimon.net/Chapmon), [Caprimon](https://wikimon.net/Caprimon), [Bowmon](https://wikimon.net/Bowmon), [Bosamon](https://wikimon.net/Bosamon), [Bibimon](https://wikimon.net/Bibimon), [Pusurimon](https://wikimon.net/Pusurimon), [Puyoyomon](https://wikimon.net/Puyoyomon) and [Sakuttomon](https://wikimon.net/Sakuttomon).
+Additional references for the imported species: [Agumon](https://wikimon.net/Agumon), [Xiaomon](https://wikimon.net/Xiaomon), [Tsumemon](https://wikimon.net/Tsumemon), [Peti Meramon](https://wikimon.net/Peti_Meramon), [Pagumon](https://wikimon.net/Pagumon), [Moonmon](https://wikimon.net/Moonmon), [Kyokyomon](https://wikimon.net/Kyokyomon), [Frimon](https://wikimon.net/Frimon), [Fluffymon](https://wikimon.net/Fluffymon), [Chicchimon](https://wikimon.net/Chicchimon), [Chapmon](https://wikimon.net/Chapmon), [Caprimon](https://wikimon.net/Caprimon), [Bowmon](https://wikimon.net/Bowmon), [Bosamon](https://wikimon.net/Bosamon), [Bibimon](https://wikimon.net/Bibimon), [Pusurimon](https://wikimon.net/Pusurimon), [Puyoyomon](https://wikimon.net/Puyoyomon) and [Sakuttomon](https://wikimon.net/Sakuttomon).
 
 - [Baby II / In-Training stage](https://wikimon.net/Baby_II)
 - [Digimon Adventure 02](https://wikimon.net/Digimon_Adventure_02)
