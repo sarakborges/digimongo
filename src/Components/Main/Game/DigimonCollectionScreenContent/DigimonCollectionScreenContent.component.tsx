@@ -7,10 +7,10 @@ import type {
 } from '../../../../Types'
 import { DigimonCollectionGrid } from '../DigimonCollectionGrid'
 import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
+import { DIGIMON_COLLECTION_TAB_VALUES } from '../DigimonCollectionTabs'
 import { DigitamaCollectionList } from '../DigitamaCollectionList'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { GameTabsSwipePages } from '../GameTabs'
-import { DIGIMON_COLLECTION_TAB_VALUES } from '../DigimonCollectionTabs'
 
 import './DigimonCollectionScreenContent.style.css'
 
