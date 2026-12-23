@@ -59,19 +59,23 @@ export function MainMenuScreenOptions({
       icon: <FaFlask aria-hidden="true" />,
       onClick: onOpenResearch
     },
-    {
-      title: getTexts('GAME_MENU_LOGOUT_TITLE'),
-      description: getTexts('GAME_MENU_LOGOUT_DESCRIPTION'),
-      icon: <FaRightFromBracket aria-hidden="true" />,
-      onClick: onOpenLogout
-    }
   ]
 
   return (
     <div className="main-menu-screen-options">
-      {options.map((option) => (
-        <MainMenuScreenOption key={option.title} {...option} />
-      ))}
+      <div className="main-menu-screen-options-links">
+        {options.map((option) => (
+          <MainMenuScreenOption key={option.title} {...option} />
+        ))}
+      </div>
+      <div className="main-menu-screen-options-footer">
+        <MainMenuScreenOption
+          title={getTexts('GAME_MENU_LOGOUT_TITLE')}
+          description={getTexts('GAME_MENU_LOGOUT_DESCRIPTION')}
+          icon={<FaRightFromBracket aria-hidden="true" />}
+          onClick={onOpenLogout}
+        />
+      </div>
     </div>
   )
 }
