@@ -34,7 +34,8 @@
       "horizontal",
       "vertical",
       "diagonal"
-    ]
+    ],
+    "movementBehavior": "unpredictable"
   },
   "patternIds": [
     "furimon-to-liollmon"

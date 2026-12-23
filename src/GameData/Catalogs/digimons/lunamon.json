@@ -43,7 +43,8 @@
       "horizontal",
       "vertical",
       "diagonal"
-    ]
+    ],
+    "movementBehavior": "unpredictable"
   },
   "referenceAttacks": [
     "Luna Claw",

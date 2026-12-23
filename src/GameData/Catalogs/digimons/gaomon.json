@@ -46,7 +46,8 @@
       "horizontal",
       "vertical",
       "diagonal"
-    ]
+    ],
+    "movementBehavior": "unpredictable"
   },
   "referenceAttacks": [
     "Rolling Upper",
