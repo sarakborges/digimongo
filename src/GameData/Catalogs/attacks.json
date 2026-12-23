@@ -606,5 +606,21 @@
     "element": "Null",
     "damage": 39,
     "cooldown": 8
+  },
+  "root-stretch": {
+    "id": "root-stretch",
+    "name": "Root Stretch",
+    "type": "fast",
+    "element": "Plant",
+    "damage": 7,
+    "cooldown": 1.5
+  },
+  "poison-ivy": {
+    "id": "poison-ivy",
+    "name": "Poison Ivy",
+    "type": "charged",
+    "element": "Plant",
+    "damage": 39,
+    "cooldown": 8
   }
 }
