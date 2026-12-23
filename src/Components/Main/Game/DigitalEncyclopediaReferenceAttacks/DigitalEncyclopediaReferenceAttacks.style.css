@@ -12,12 +12,27 @@
   letter-spacing: var(--letter-spacing-wider);
 }
 
-.digital-encyclopedia-reference-attacks-list {
+.digital-encyclopedia-reference-attacks-table {
   display: grid;
   gap: var(--space-2);
   min-width: 0;
+}
+
+.digital-encyclopedia-reference-attacks-list {
+  display: grid;
+  gap: var(--space-2);
+  max-block-size: calc(
+    5lh + var(--space-10) + var(--space-4) + var(--space-2) + var(--space-2) +
+      5px
+  );
+  min-width: 0;
   margin: 0;
   padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  font-size: var(--font-size-xs);
+  line-height: 1.2;
   list-style: none;
 }
 
@@ -62,11 +77,13 @@
 
 .digital-encyclopedia-reference-attacks-item > * {
   min-width: 0;
+  overflow: hidden;
   color: color-mix(in srgb, var(--palette-white) 88%, transparent);
   font-size: var(--font-size-xs);
   font-weight: 700;
   line-height: 1.2;
-  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .digital-encyclopedia-reference-attacks-item > strong {
