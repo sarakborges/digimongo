@@ -3,8 +3,8 @@ import type { ReactNode } from 'react'
 
 import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
 import type { CatalogItem, ItemCategory } from '../../../../Types'
-import { FaChevronDown, FaChevronRight } from 'react-icons/fa6'
 import { InventoryItem } from '../InventoryItem'
+import { FaChevronDown, FaChevronRight } from 'react-icons/fa6'
 
 import './InventoryCategory.style.css'
 
@@ -60,11 +60,7 @@ export function InventoryCategory({
         ) : (
           <div className="inventory-category-items" role="list">
             {items.map((item) => (
-              <InventoryItem
-                key={item.id}
-                item={item}
-                displayFormat="list"
-              />
+              <InventoryItem key={item.id} item={item} displayFormat="list" />
             ))}
           </div>
         )}

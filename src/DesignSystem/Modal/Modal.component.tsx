@@ -1,5 +1,5 @@
-import { createPortal } from 'react-dom'
 import type { ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 
 import './Modal.motion.css'
 import './Modal.style.css'
