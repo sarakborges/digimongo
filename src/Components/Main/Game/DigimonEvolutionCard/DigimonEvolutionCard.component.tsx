@@ -65,26 +65,24 @@ export function DigimonEvolutionCard({
                   />
                 </span>
                 <div className="digimon-evolution-card-target-info">
-                  <div className="digimon-evolution-card-target-name">
-                    <strong>{target.name}</strong>
-                    {onEvolve && resources && (
-                      <Button
-                        type="button"
-                        size="control"
-                        aria-label={evolveLabel}
-                        title={evolveLabel}
-                        onClick={() => setSelectedPattern(pattern)}
-                      >
-                        <FaDna aria-hidden="true" />
-                      </Button>
-                    )}
-                  </div>
+                  <strong>{target.name}</strong>
                   <DigimonDetailsClassification
                     attribute={attribute}
                     attributeImage={attributeImage}
                     fields={target.fields ?? []}
                   />
                 </div>
+                {onEvolve && resources && (
+                  <Button
+                    type="button"
+                    size="control"
+                    aria-label={evolveLabel}
+                    title={evolveLabel}
+                    onClick={() => setSelectedPattern(pattern)}
+                  >
+                    <FaDna aria-hidden="true" />
+                  </Button>
+                )}
               </div>
             )
           })}
