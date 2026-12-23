@@ -1,0 +1,54 @@
+import { Button } from '../../../../DesignSystem/Button'
+import { getTexts } from '../../../../Helpers/Language'
+import { FaMinus, FaPlus } from 'react-icons/fa6'
+
+type DigimonEvolutionRequirementProps = {
+  label: string
+  quantity: number
+  available: number
+  onDecrease: () => void
+  onIncrease: () => void
+  disabled?: boolean
+}
+
+export function DigimonEvolutionRequirement({
+  label,
+  quantity,
+  available,
+  onDecrease,
+  onIncrease,
+  disabled = false
+}: DigimonEvolutionRequirementProps) {
+  return (
+    <div className="digimon-evolution-modal-requirement">
+      <div className="digimon-evolution-modal-requirement-info">
+        <span>{label}</span>
+        <strong>{getTexts('GAME_EVOLUTION_REQUIREMENT_COUNT', {
+          '{{SELECTED}}': String(quantity),
+          '{{AVAILABLE}}': String(available)
+        })}</strong>
+      </div>
+      <div className="digimon-evolution-modal-requirement-controls">
+        <Button
+          type="button"
+          variant="secondary"
+          size="control"
+          aria-label={getTexts('GAME_EVOLUTION_DECREASE_LABEL', { '{{NAME}}': label })}
+          onClick={onDecrease}
+          disabled={disabled || quantity === 0}
+        >
+          <FaMinus aria-hidden="true" />
+        </Button>
+        <Button
+          type="button"
+          size="control"
+          aria-label={getTexts('GAME_EVOLUTION_INCREASE_LABEL', { '{{NAME}}': label })}
+          onClick={onIncrease}
+          disabled={disabled || quantity >= available}
+        >
+          <FaPlus aria-hidden="true" />
+        </Button>
+      </div>
+    </div>
+  )
+}
