@@ -1,7 +1,7 @@
 import { GameIconButton } from './GameIconButton.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { FaBars, FaXmark } from 'react-icons/fa6'
 import { FaExclamation } from 'react-icons/fa'
+import { FaBars, FaXmark } from 'react-icons/fa6'
 
 const meta = {
   title: 'Components/Main/Game/GameIconButton/GameIconButton',

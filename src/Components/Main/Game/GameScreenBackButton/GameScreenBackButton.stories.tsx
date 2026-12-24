@@ -2,8 +2,7 @@ import { GameScreenBackButton } from './GameScreenBackButton.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title:
-    'Components/Main/Game/GameScreenBackButton/GameScreenBackButton',
+  title: 'Components/Main/Game/GameScreenBackButton/GameScreenBackButton',
   component: GameScreenBackButton,
   tags: ['autodocs']
 } satisfies Meta<typeof GameScreenBackButton>
