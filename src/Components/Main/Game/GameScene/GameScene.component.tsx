@@ -2,16 +2,11 @@ import { Onboarding } from '../../Onboarding'
 import { GameSceneScreenLayers } from '../GameSceneScreenLayers'
 import { GameSceneWorldLayers } from '../GameSceneWorldLayers'
 import { LoadingScreen } from '../LoadingScreen'
+import type { GameSceneProps } from './GameScene.type'
 
 import { getTexts } from '../../../../Helpers/Language'
-import type { useGameController } from '../../../../Helpers/Systems/Game'
 
 import './GameScene.style.css'
-
-type GameSceneProps = {
-  controller: ReturnType<typeof useGameController>
-  onLogout: () => void
-}
 
 export function GameScene({ controller, onLogout }: GameSceneProps) {
   const {
@@ -42,7 +37,8 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
       {position && (
         <div
           ref={mapContainerRef}
-          className={`game-map ${isMapActive ? 'game-map-visible' : ''}`}
+          className="game-map"
+          data-visible={isMapActive}
           aria-label={getTexts('GAME_PLAYER_MAP_LABEL')}
         />
       )}

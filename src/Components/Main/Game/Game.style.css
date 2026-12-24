@@ -15,7 +15,7 @@
   transition: opacity var(--game-screen-transition-duration) ease;
 }
 
-.game-map-visible {
+.game-map[data-visible='true'] {
   opacity: 1;
   pointer-events: auto;
 }
