@@ -12,7 +12,7 @@
   min-width: 0;
 }
 
-.world-point-screen > .game-screen-layout-controls {
+.game-screen-layout[data-screen='world-point'] > .game-screen-layout-controls {
   justify-content: center;
 }
 

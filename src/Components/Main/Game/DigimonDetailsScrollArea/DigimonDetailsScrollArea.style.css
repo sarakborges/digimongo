@@ -1,4 +1,4 @@
-.digimon-details-screen-card-title {
+.game-ui-heading[data-variant='digimon-details-card-title'] {
   margin: 0;
   color: color-mix(in srgb, var(--palette-white) 94%, transparent);
   font-size: var(--font-size-xs);

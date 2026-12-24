@@ -199,12 +199,7 @@ export function useGameTabsSwipe<T extends string>({
   const pageStyle: CSSProperties = {
     transform: 'translate3d(' + (swipeState?.offsetX ?? 0) + 'px, 0, 0)'
   }
-  const interactionClass =
-    swipeState?.status === 'dragging'
-      ? 'game-tabs-swipe-page-dragging'
-      : swipeState?.status === 'settling'
-        ? 'game-tabs-swipe-page-settling'
-        : ''
+  const interactionState = swipeState?.status
 
   return {
     handlePointerDown,
@@ -214,6 +209,6 @@ export function useGameTabsSwipe<T extends string>({
     handlePointerCancel,
     handleTransitionEnd,
     pageStyle,
-    interactionClass
+    interactionState
   }
 }

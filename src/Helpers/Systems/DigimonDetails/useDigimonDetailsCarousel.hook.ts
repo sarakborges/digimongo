@@ -123,12 +123,7 @@ export function useDigimonDetailsCarousel({
   const pageStyle: CSSProperties = {
     transform: 'translate3d(' + (carouselState?.offsetX ?? 0) + 'px, 0, 0)'
   }
-  const interactionClass =
-    carouselState?.status === 'dragging'
-      ? 'digimon-details-screen-page-dragging'
-      : carouselState?.status === 'settling'
-        ? 'digimon-details-screen-page-settling'
-        : ''
+  const interactionState = carouselState?.status
 
   return {
     handlePointerDown,
@@ -137,6 +132,6 @@ export function useDigimonDetailsCarousel({
     handlePointerCancel,
     handleTransitionEnd,
     pageStyle,
-    interactionClass
+    interactionState
   }
 }

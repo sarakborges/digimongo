@@ -85,7 +85,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
         <InventoryScreenTabs
           screen={screen}
           pageStyle={swipe.pageStyle}
-          interactionClass={swipe.interactionClass}
+          interactionState={swipe.interactionState}
           onTransitionEnd={swipe.handleTransitionEnd}
         />
       )}

@@ -20,28 +20,28 @@
   pointer-events: none;
 }
 
-.digimon-details-screen-page-previous {
+.digimon-details-screen-page[data-position='previous'] {
   left: -100%;
   z-index: 1;
 }
 
-.digimon-details-screen-page-current {
+.digimon-details-screen-page[data-position='current'] {
   left: 0;
   z-index: 2;
   pointer-events: auto;
 }
 
-.digimon-details-screen-page-next {
+.digimon-details-screen-page[data-position='next'] {
   left: 100%;
   z-index: 1;
 }
 
-.digimon-details-screen-page-dragging {
+.digimon-details-screen-page[data-interaction='dragging'] {
   transition: none;
   user-select: none;
   will-change: transform;
 }
 
-.digimon-details-screen-page-settling {
+.digimon-details-screen-page[data-interaction='settling'] {
   transition: transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }

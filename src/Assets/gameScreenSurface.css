@@ -12,7 +12,8 @@
 
 .game-screen-layout,
 .game-screen-surface,
-.game-list-sort-screen-panel {
+.game-list-sort-screen-panel,
+.digimon-details-screen-page {
   isolation: isolate;
   background:
     radial-gradient(
@@ -30,7 +31,8 @@
 
 .game-screen-layout::before,
 .game-screen-surface::before,
-.game-list-sort-screen-panel::before {
+.game-list-sort-screen-panel::before,
+.digimon-details-screen-page::before {
   position: absolute;
   z-index: -1;
   inset: 0;

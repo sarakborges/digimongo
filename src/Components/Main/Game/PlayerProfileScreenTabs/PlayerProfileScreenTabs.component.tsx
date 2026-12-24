@@ -70,7 +70,7 @@ export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
         activeTab={activeTab}
         tabValues={tabValues}
         pageStyle={swipe.pageStyle}
-        interactionClass={swipe.interactionClass}
+        interactionState={swipe.interactionState}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderTab={(tab) => (
           <PlayerProfileScreenTabContent
