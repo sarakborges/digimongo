@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { GameViewportProps } from './GameViewport.type'
 
 import './GameViewport.style.css'
 
@@ -9,10 +9,6 @@ const GAME_VIEWPORT_HEIGHT = 640
 export const GameViewportPortalContext = createContext<
   HTMLDivElement | null | undefined
 >(undefined)
-
-type GameViewportProps = {
-  children: ReactNode
-}
 
 function getGameViewportScale() {
   return Math.min(

@@ -1,15 +1,11 @@
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import { FaMagnifyingGlass, FaXmark } from 'react-icons/fa6'
+import type { PlayerFriendsListControlsProps } from './PlayerFriendsListControls.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './PlayerFriendsListControls.style.css'
-
-type PlayerFriendsListControlsProps = {
-  searchTerm: string
-  onSearchChange: (value: string) => void
-}
 
 export function PlayerFriendsListControls({
   searchTerm,
