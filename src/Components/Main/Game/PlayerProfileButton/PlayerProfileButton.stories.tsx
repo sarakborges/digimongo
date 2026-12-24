@@ -1,5 +1,3 @@
-import type { ComponentProps } from 'react'
-
 import { PlayerProfileButton } from './PlayerProfileButton.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -17,5 +15,5 @@ export const Default: Story = {
     name: 'Agumon',
     experience: 1,
     onClick: () => undefined
-  } as unknown as ComponentProps<typeof PlayerProfileButton>
+  }
 }

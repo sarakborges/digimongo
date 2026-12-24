@@ -1,10 +1,9 @@
+import { GameProgressBar } from '../GameProgressBar'
+import type { DigimonEvolutionProgressProps } from './DigimonEvolutionProgress.type'
+
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonEvolutionProgress.style.css'
-
-type DigimonEvolutionProgressProps = {
-  progress: number
-}
 
 export function DigimonEvolutionProgress({
   progress
@@ -16,16 +15,12 @@ export function DigimonEvolutionProgress({
 
   return (
     <div className="digimon-evolution-modal-progress">
-      <div
-        className="digimon-evolution-modal-progress-track"
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={progressValue}
-        aria-label={label}
-      >
-        <span style={{ width: progressValue + '%' }} />
-      </div>
+      <GameProgressBar
+        value={progressValue}
+        max={100}
+        ariaLabel={label}
+        variant="evolution"
+      />
       <strong>{label}</strong>
     </div>
   )

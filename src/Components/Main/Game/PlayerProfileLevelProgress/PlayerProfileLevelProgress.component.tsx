@@ -1,12 +1,10 @@
+import { GameProgressBar } from '../GameProgressBar'
+import type { PlayerProfileLevelProgressProps } from './PlayerProfileLevelProgress.type'
+
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 import { getPlayerExperienceProgress } from '../../../../Helpers/Progression/getPlayerExperienceProgress.helper'
 
 import './PlayerProfileLevelProgress.style.css'
-
-type PlayerProfileLevelProgressProps = {
-  experience: number
-  showProgress?: boolean
-}
 
 export function PlayerProfileLevelProgress({
   experience,
@@ -30,21 +28,10 @@ export function PlayerProfileLevelProgress({
       </div>
       {showProgress && (
         <>
-          <div
-            className="player-profile-screen-experience"
-            role="progressbar"
-            aria-label={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
-            aria-valuemin={0}
-            aria-valuemax={Math.max(progress.nextLevelXp, 1)}
-            aria-valuenow={progress.currentLevelXp}
-          >
-            <span style={{ transform: `scaleX(${progress.progress})` }} />
-          </div>
-          <span className="player-profile-screen-experience-value">
-            {experienceProgressLabel}
-          </span>
-        </>
-      )}
-    </div>
-  )
-}
+          <GameProgressBar
+            value={progress.currentLevelXp}
+            max={progress.nextLevelXp}
+            ariaLabel={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
+            variant="profile-level"
+          />
+          <span className="player-profile-scree￿￿￿ֻǱ˞￿￿￿

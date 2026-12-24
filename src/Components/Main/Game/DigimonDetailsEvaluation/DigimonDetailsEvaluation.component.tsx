@@ -1,17 +1,10 @@
-import type { CSSProperties } from 'react'
-
+import { GameProgressBar } from '../GameProgressBar'
+import type { DigimonDetailsEvaluationProps } from './DigimonDetailsEvaluation.type'
 import { FaStar } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonDetailsEvaluation.style.css'
-import './DigimonDetailsEvaluationBars.style.css'
-
-type DigimonDetailsEvaluationProps = {
-  titleId: string
-  appraisalStars: number
-  ivs: { name: string; value: number }[]
-}
 
 export function DigimonDetailsEvaluation({
   titleId,
@@ -48,32 +41,4 @@ export function DigimonDetailsEvaluation({
         {ivs.map((iv) => (
           <div className="digimon-details-screen-iv" key={iv.name}>
             <div className="digimon-details-screen-iv-heading">
-              <span>{iv.name}</span>
-              <strong>
-                {iv.value}
-                <small>{getTexts('DIGIMON_IV_MAXIMUM')}</small>
-              </strong>
-            </div>
-            <div
-              className="digimon-details-screen-iv-track"
-              style={
-                {
-                  '--iv-progress': (iv.value / 15) * 100 + '%'
-                } as CSSProperties
-              }
-              role="progressbar"
-              aria-label={getTexts('GAME_DETAILS_IV_ARIA_LABEL', {
-                '{{STAT}}': iv.name
-              })}
-              aria-valuemin={0}
-              aria-valuemax={15}
-              aria-valuenow={iv.value}
-            >
-              <span />
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
+          ￿￿￿ֻǱ˞￿￿￿

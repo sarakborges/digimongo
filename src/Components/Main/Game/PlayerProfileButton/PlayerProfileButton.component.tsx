@@ -1,6 +1,6 @@
-import type { FC } from 'react'
-
 import { Button } from '../../../../DesignSystem/Button'
+import { GameProgressBar } from '../GameProgressBar'
+import type { PlayerProfileButtonProps } from './PlayerProfileButton.type'
 import { FaUser } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -8,17 +8,11 @@ import { getPlayerExperienceProgress } from '../../../../Helpers/Progression/get
 
 import './PlayerProfileButton.style.css'
 
-type PlayerProfileButtonProps = {
-  name: string
-  experience: number
-  onClick: () => void
-}
-
-export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
+export function PlayerProfileButton({
   name,
   experience,
   onClick
-}) => {
+}: PlayerProfileButtonProps) {
   const progress = getPlayerExperienceProgress(experience)
 
   return (
@@ -43,17 +37,9 @@ export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
           })}
         </span>
       </div>
-      <div
-        className="player-profile-button-progress"
-        role="progressbar"
-        aria-label={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
-        aria-valuemin={0}
-        aria-valuemax={progress.nextLevelXp || 1}
-        aria-valuenow={progress.currentLevelXp}
-      >
-        <span style={{ transform: `scaleX(${progress.progress})` }} />
-      </div>
-      <span className="player-profile-button-name">{name}</span>
-    </section>
-  )
-}
+      <GameProgressBar
+        value={progress.currentLevelXp}
+        max={progress.nextLevelXp || 1}
+        ariaLabel={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
+        variant="player-profile"
+    ￿￿￿ֻǱ˞￿￿￿
