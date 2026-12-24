@@ -1,24 +1,15 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
 import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
 import { CaptureRewardsList } from '../CaptureRewardsList'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
+import type { CaptureSuccessScreenProps } from './CaptureSuccessScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './CaptureSuccessScreen.style.css'
-
-type CaptureSuccessScreenProps = {
-  species: DigimonSpecies
-  rewards: CaptureRewards
-  saveError: string | null
-  onRetry: () => void
-  onViewDigimon: () => void
-  onReturnToMap: () => void
-}
 
 export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   species,

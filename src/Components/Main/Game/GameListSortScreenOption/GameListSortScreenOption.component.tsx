@@ -1,15 +1,7 @@
 import { Button } from '../../../../DesignSystem/Button'
-import type { GameListSortOption } from '../GameListSortScreen/GameListSortScreen.type'
+import type { GameListSortScreenOptionProps } from './GameListSortScreenOption.type'
 
 import './GameListSortScreenOption.style.css'
-
-type GameListSortScreenOptionProps = {
-  option: GameListSortOption
-  active: boolean
-  sortDirection: 'ascending' | 'descending'
-  directionLabel: string
-  onSelect: (value: string) => void
-}
 
 export function GameListSortScreenOption({
   option,

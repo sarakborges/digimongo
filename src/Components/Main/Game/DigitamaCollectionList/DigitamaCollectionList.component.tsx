@@ -1,15 +1,12 @@
 import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
 import { DIGITAMA_BY_ID } from '../../../../GameData/Digitamas'
 import { DIGIMON_FIELD_BY_ID } from '../../../../GameData/Fields'
+import type { DigitamaCollectionListProps } from './DigitamaCollectionList.type'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigitamaCollectionList.style.css'
-
-type DigitamaCollectionListProps = {
-  digitamas: PlayerDigitama[]
-}
 
 function getDigitamaPresentation(digitamaId?: string) {
   const fieldId = DIGITAMA_BY_ID[digitamaId ?? '']?.fieldId

@@ -1,10 +1,4 @@
-import type { CSSProperties, TransitionEventHandler } from 'react'
-
-import type {
-  CapturedDigimon,
-  DigimonSpecies,
-  PlayerDigitama
-} from '../../../../Types'
+import type { DigimonCollectionScreenContentProps } from './DigimonCollectionScreenContent.type'
 import { DigimonCollectionGrid } from '../DigimonCollectionGrid'
 import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
 import { DIGIMON_COLLECTION_TAB_VALUES } from '../DigimonCollectionTabs'
@@ -12,22 +6,6 @@ import { DigitamaCollectionList } from '../DigitamaCollectionList'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { GameTabsSwipePages } from '../GameTabs'
-
-
-type DigimonCollectionScreenContentProps = {
-  activeTab: 'digimons' | 'digitamas'
-  displayFormat: 'table' | 'list'
-  collectionCount: number
-  searchTerm: string
-  visibleDigimons: CapturedDigimon[]
-  digitamas: PlayerDigitama[]
-  speciesById: Record<string, DigimonSpecies>
-  pageStyle: CSSProperties
-  interactionState?: 'dragging' | 'settling'
-  onTransitionEnd: TransitionEventHandler<HTMLDivElement>
-  onSearchChange: (value: string) => void
-  onSelect: (digimon: CapturedDigimon) => void
-}
 
 export function DigimonCollectionScreenContent({
   activeTab,

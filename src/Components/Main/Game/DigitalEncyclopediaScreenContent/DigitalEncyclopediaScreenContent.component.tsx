@@ -1,4 +1,3 @@
-import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaDetail } from '../DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
@@ -6,18 +5,9 @@ import { GameTabsSwipePages } from '../GameTabs'
 
 import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
 
-import './DigitalEncyclopediaScreenContent.style.css'
+import type { DigitalEncyclopediaScreenContentProps } from './DigitalEncyclopediaScreenContent.type'
 
-type DigitalEncyclopediaScreenContentProps = {
-  allSpeciesList: DigimonSpecies[]
-  speciesById: Record<string, DigimonSpecies>
-  selectedSpecies?: DigimonSpecies
-  speciesList: DigimonSpecies[]
-  searchTerm: string
-  viewFormat: 'table' | 'list'
-  onSearchChange: (value: string) => void
-  onSelectSpecies: (speciesId: string) => void
-}
+import './DigitalEncyclopediaScreenContent.style.css'
 
 export function DigitalEncyclopediaScreenContent({
   allSpeciesList,

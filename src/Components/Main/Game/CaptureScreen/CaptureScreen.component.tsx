@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 
-import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
+import type { CaptureScreenProps } from './CaptureScreen.type'
 import { CaptureScreenArena } from '../CaptureScreenArena'
 import { CaptureScreenFailureResult } from '../CaptureScreenFailureResult'
 import { CaptureScreenHeader } from '../CaptureScreenHeader'
@@ -16,14 +16,6 @@ import {
 } from '../../../../Helpers/Systems/Capture'
 
 import './CaptureScreen.style.css'
-
-type CaptureScreenProps = {
-  encounter: DigimonEncounter
-  species: DigimonSpecies
-  onSuccess: (encounter: DigimonEncounter, noErrors: boolean) => void
-  onFlee: (encounterId: string) => Promise<boolean>
-  onExit: () => void
-}
 
 export const CaptureScreen: FC<CaptureScreenProps> = ({
   encounter,

@@ -1,4 +1,3 @@
-import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaScreenContent } from '../DigitalEncyclopediaScreenContent'
 import { DigitalEncyclopediaScreenControls } from '../DigitalEncyclopediaScreenControls'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
@@ -8,14 +7,9 @@ import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
 
-import './DigitalEncyclopediaScreen.style.css'
+import type { DigitalEncyclopediaScreenProps } from './DigitalEncyclopediaScreen.type'
 
-type DigitalEncyclopediaScreenProps = {
-  speciesById: Record<string, DigimonSpecies>
-  showIntroduction: boolean
-  onDismissIntroduction: () => void
-  onBack: () => void
-}
+import './DigitalEncyclopediaScreen.style.css'
 
 export function DigitalEncyclopediaScreen({
   speciesById,
