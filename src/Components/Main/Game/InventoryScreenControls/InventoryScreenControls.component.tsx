@@ -1,10 +1,8 @@
+import { GameListControls } from '../GameListControls'
+import type { InventoryScreenControlsProps } from './InventoryScreenControls.type'
 import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-import { GameListControls } from '../GameListControls'
-import type {
-  InventoryScreenControlsProps
-} from './InventoryScreenControls.type'
 
 export function InventoryScreenControls({
   format,

@@ -1,7 +1,6 @@
+import { GameListControls } from './GameListControls.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FaClock } from 'react-icons/fa6'
-
-import { GameListControls } from './GameListControls.component'
 
 const meta = {
   title: 'Components/Main/Game/GameListControls/GameListControls',
