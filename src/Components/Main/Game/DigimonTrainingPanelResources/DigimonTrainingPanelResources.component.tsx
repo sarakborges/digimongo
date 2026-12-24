@@ -1,23 +1,10 @@
 import { GameListItem } from '../../../../DesignSystem/GameListItem'
+import type { DigimonTrainingPanelResourcesProps } from './DigimonTrainingPanelResources.type'
 import { FaBolt, FaGaugeHigh, FaMicrochip } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonTrainingPanelResources.style.css'
-
-type DigimonTrainingPanelResourcesProps = {
-  speciesName: string
-  currentCp?: number | null
-  nextCp?: number | null
-  energyValue: string
-  energyRequired: string
-  energyAriaLabel: string
-  energyInsufficient: boolean
-  speciesCodeValue: string
-  speciesCodeRequired: string
-  speciesCodeAriaLabel: string
-  speciesCodeInsufficient: boolean
-}
 
 export function DigimonTrainingPanelResources({
   speciesName,
