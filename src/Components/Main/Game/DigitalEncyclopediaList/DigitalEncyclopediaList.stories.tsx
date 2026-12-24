@@ -1,5 +1,3 @@
-import type { ComponentProps } from 'react'
-
 import { DigitalEncyclopediaList } from './DigitalEncyclopediaList.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -32,7 +30,7 @@ export const Default: Story = {
         capture: {
           clicksRequired: 1,
           missEscapeChanceIncrease: 1,
-          movementPattern: 'stationary',
+          movementPatterns: ['horizontal'],
           movementSpeed: 1,
           hitboxWidth: 1,
           hitboxHeight: 1
@@ -43,5 +41,5 @@ export const Default: Story = {
     viewFormat: 'table',
     onSearchChange: () => undefined,
     onSelectSpecies: () => undefined
-  } as unknown as ComponentProps<typeof DigitalEncyclopediaList>
+  }
 }

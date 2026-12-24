@@ -1,5 +1,3 @@
-import type { ComponentProps } from 'react'
-
 import { DigimonCollectionSearch } from './DigimonCollectionSearch.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -14,7 +12,7 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    value: 'Sample value',
+    value: 'Agumon',
     onChange: () => undefined
-  } as unknown as ComponentProps<typeof DigimonCollectionSearch>
+  }
 }
