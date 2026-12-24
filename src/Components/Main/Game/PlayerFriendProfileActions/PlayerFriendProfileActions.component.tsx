@@ -1,25 +1,10 @@
 import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import type {
-  GameNotification,
-  PlayerFriendGiftActionResult,
-  PlayerFriendProfile
-} from '../../../../Types'
+import type { PlayerFriendProfileActionsProps } from './PlayerFriendProfileActions.type'
 import { FaGift, FaUserMinus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-type PlayerFriendProfileActionsProps = {
-  profile: PlayerFriendProfile | null
-  isBusy: boolean
-  onSendGift: () => Promise<PlayerFriendGiftActionResult>
-  onOpenGift: () => Promise<PlayerFriendGiftActionResult>
-  notifyGameEvent: (notification: GameNotification) => void
-  friendshipId: string
-  onRemoveFriend: (friendshipId: string) => Promise<boolean>
-  onBack: () => void
-}
 
 export function PlayerFriendProfileActions({
   profile,

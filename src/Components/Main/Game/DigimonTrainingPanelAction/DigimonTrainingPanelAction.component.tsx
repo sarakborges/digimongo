@@ -1,24 +1,15 @@
 import { useState } from 'react'
 
+import type { DigimonTrainingPanelActionProps } from './DigimonTrainingPanelAction.type'
 import { Button } from '../../../../DesignSystem/Button'
 import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
-import {
-  type DigimonTrainingConfirmationDetails,
-  DigimonTrainingConfirmationModal
-} from '../DigimonTrainingConfirmationModal'
+import { DigimonTrainingConfirmationModal } from '../DigimonTrainingConfirmationModal'
 import { FaArrowUp } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useAsyncOperation } from '../../../../Helpers/Systems/AsyncOperation'
 
 import './DigimonTrainingPanelAction.style.css'
-
-type DigimonTrainingPanelActionProps = {
-  canTrain: boolean
-  buttonLabel: string
-  confirmationDetails: DigimonTrainingConfirmationDetails
-  onTrain: () => Promise<boolean>
-}
 
 export function DigimonTrainingPanelAction({
   canTrain,

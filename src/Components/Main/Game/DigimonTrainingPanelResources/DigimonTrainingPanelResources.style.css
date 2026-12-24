@@ -41,8 +41,6 @@
   white-space: nowrap;
 }
 
-.digimon-training-panel-resource
-  .game-list-item-trailing
-  strong.digimon-training-panel-resource-cost-insufficient {
+.digimon-training-panel-resource .game-list-item-trailing strong[data-insufficient='true'] {
   color: var(--palette-red);
 }
