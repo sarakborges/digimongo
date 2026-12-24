@@ -38,13 +38,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
 
   return (
     <GameScreenLayout
-      className={[
-        'digimon-collection-screen',
-        'game-screen-surface',
-        hidden ? 'digimon-collection-screen-hidden' : ''
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      data-screen="digimon-collection"
       closeButton={
         <GameScreenBackButton
           ariaLabel={getTexts('UI_BACK_TO_MENU')}

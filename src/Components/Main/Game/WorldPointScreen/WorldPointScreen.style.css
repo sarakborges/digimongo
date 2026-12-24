@@ -1,4 +1,4 @@
-.world-point-screen {
+.game-screen-layout[data-screen='world-point'] {
   z-index: 1200;
   align-items: center;
   padding: 88px var(--screen-gutter) var(--space-15);
@@ -6,7 +6,7 @@
     both;
 }
 
-.world-point-screen > .game-screen-layout-content,
+.game-screen-layout[data-screen='world-point'] > .game-screen-layout-content,
 .world-point-screen > .game-screen-layout-controls {
   width: 100%;
   min-width: 0;
@@ -16,11 +16,11 @@
   justify-content: center;
 }
 
-.world-point-screen-access-point > .game-screen-layout-controls {
+.game-screen-layout[data-screen='world-point'][data-variant='access-point'] > .game-screen-layout-controls {
   padding-bottom: calc(var(--control-height) + var(--space-4));
 }
 
-.world-point-screen .game-screen-layout-content {
+.game-screen-layout[data-screen='world-point'] .game-screen-layout-content {
   align-items: center;
   gap: var(--space-6);
   overflow-x: hidden;
@@ -31,11 +31,11 @@
   --world-point-screen-accent: var(--palette-blue);
 }
 
-.world-point-screen-unavailable {
+.game-screen-layout[data-screen='world-point'][data-unavailable='true'] {
   --world-point-screen-accent: var(--palette-lilac);
 }
 
-.world-point-screen-dungeon {
+.game-screen-layout[data-screen='world-point'][data-variant='dungeon'] {
   --world-point-screen-accent: var(--palette-yellow);
 }
 

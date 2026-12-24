@@ -51,7 +51,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
 
   return (
     <GameScreenLayout
-      className="digimon-details-screen game-screen-surface"
+      data-screen="digimon-details"
       closeButton={
         <GameScreenBackButton
           ariaLabel={getTexts('GAME_DETAILS_BACK_LABEL')}

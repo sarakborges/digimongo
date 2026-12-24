@@ -31,7 +31,7 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
 
   return (
     <GameScreenLayout
-      className="main-menu-screen game-screen-surface"
+      data-screen="main-menu"
       aria-label={getTexts('GAME_PLAYER_OPTIONS')}
       closeButton={
         <GameScreenBackButton

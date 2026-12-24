@@ -47,15 +47,10 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   })
 
   const isPersisting = minigame.status === 'success'
-  const captureScreenClassName = [
-    'capture-screen',
-    `capture-screen-${minigame.status}`,
-    'game-screen-surface'
-  ].join(' ')
-
   return (
     <GameScreenLayout
-      className={captureScreenClassName}
+      data-screen="capture"
+      data-capture-status={minigame.status}
       aria-label={getTexts('GAME_CAPTURE_SCREEN_LABEL', {
         '{{NAME}}': encounter.name
       })}

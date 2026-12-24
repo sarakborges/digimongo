@@ -30,20 +30,11 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   controls,
   available = true
 }) => {
-  const className = [
-    'world-point-screen',
-    `world-point-screen-${variant}`,
-    variant === 'access-point' && !available
-      ? 'world-point-screen-unavailable'
-      : '',
-    'game-screen-surface'
-  ]
-    .filter(Boolean)
-    .join(' ')
-
   return (
     <GameScreenLayout
-      className={className}
+      data-screen="world-point"
+      data-variant={variant}
+      data-unavailable={!available ? 'true' : undefined}
       aria-label={ariaLabel}
       closeButton={closeButton}
       controls={controls}

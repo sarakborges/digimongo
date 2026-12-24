@@ -47,7 +47,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
 
   return (
     <GameScreenLayout
-      className="inventory-screen game-screen-surface"
+      data-screen="inventory"
       closeButton={
         <GameScreenBackButton
           ariaLabel={getTexts('GAME_INVENTORY_BACK_LABEL')}

@@ -22,7 +22,7 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
   onClose
 }) => (
   <GameScreenLayout
-    className="quests-screen game-screen-surface"
+    data-screen="quests"
     aria-label={getTexts('GAME_QUESTS_TITLE')}
     closeButton={
       <GameScreenBackButton

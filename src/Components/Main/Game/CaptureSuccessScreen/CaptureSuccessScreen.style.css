@@ -1,9 +1,9 @@
-.capture-success-screen {
+.game-screen-layout[data-screen='capture-success'] {
   z-index: 1300;
   padding: var(--space-6) var(--space-6) var(--space-15);
 }
 
-.capture-success-screen .game-screen-layout-content {
+.game-screen-layout[data-screen='capture-success'] .game-screen-layout-content {
   display: grid;
   place-items: center;
 }

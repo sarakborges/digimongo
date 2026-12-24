@@ -38,7 +38,8 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
 
   return (
     <GameScreenLayout
-      className={`loading-screen game-screen-surface ${isReady ? 'loading-screen-leaving' : ''}`}
+      data-screen="loading"
+      data-leaving={isReady ? 'true' : undefined}
       role="status"
       aria-live="polite"
       aria-busy={!isReady && !error}

@@ -41,13 +41,8 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
 
   return (
     <GameScreenLayout
-      className={[
-        'player-profile-screen',
-        'game-screen-surface',
-        screen.selectedFriend ? 'player-profile-screen-friend-selected' : ''
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      data-screen="player-profile"
+      data-friend-selected={screen.selectedFriend ? 'true' : undefined}
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
       closeButton={
         <GameScreenBackButton

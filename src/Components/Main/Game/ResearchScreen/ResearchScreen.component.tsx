@@ -40,7 +40,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
 
   return (
     <GameScreenLayout
-      className="research-screen game-screen-surface"
+      data-screen="research"
       tabs={
         <GameTabs
           activeTab={activeTab}

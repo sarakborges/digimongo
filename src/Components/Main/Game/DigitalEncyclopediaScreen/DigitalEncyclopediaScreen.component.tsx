@@ -27,13 +27,8 @@ export function DigitalEncyclopediaScreen({
 
   return (
     <GameScreenLayout
-      className={[
-        'digital-encyclopedia-screen',
-        'game-screen-surface',
-        screen.selectedSpecies ? 'digimon-details-screen-open' : ''
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      data-screen="digital-encyclopedia"
+      data-details-open={screen.selectedSpecies ? 'true' : undefined}
       aria-label={getTexts('GAME_ENCYCLOPEDIA_SCREEN_LABEL')}
       closeButton={
         <GameScreenBackButton

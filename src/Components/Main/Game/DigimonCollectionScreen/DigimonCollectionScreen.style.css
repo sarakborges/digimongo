@@ -1,11 +1,11 @@
-.digimon-collection-screen {
+.game-screen-layout[data-screen='digimon-collection'] {
   z-index: 1050;
   gap: var(--space-4);
   animation: digimon-collection-screen-enter var(--game-screen-enter-duration)
     ease-out both;
 }
 
-.digimon-collection-screen-hidden {
+.game-screen-layout[data-screen='digimon-collection'][aria-hidden='true'] {
   visibility: hidden;
   pointer-events: none;
   animation: none;
