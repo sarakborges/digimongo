@@ -29,7 +29,7 @@ export function PlayerFriendProfileScreen({
 
   return (
     <GameScreenContentPanel
-      className="player-friend-profile-screen"
+      variant="friend-profile"
       aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
       role="tabpanel"
     >

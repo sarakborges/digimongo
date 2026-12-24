@@ -4,18 +4,15 @@ import './GameScreenContentPanel.style.css'
 
 export function GameScreenContentPanel({
   children,
-  className,
+  variant,
   animation,
   ...attributes
 }: GameScreenContentPanelProps) {
-  const panelClassName = className
-    ? 'game-screen-content-panel ' + className
-    : 'game-screen-content-panel'
-
   return (
     <div
       {...attributes}
-      className={panelClassName}
+      className="game-screen-content-panel"
+      data-variant={variant}
       data-animation={animation}
     >
       {children}

@@ -7,7 +7,7 @@
 }
 
 .game-screen-layout[data-screen='world-point'] > .game-screen-layout-content,
-.world-point-screen > .game-screen-layout-controls {
+.game-screen-layout[data-screen='world-point'] > .game-screen-layout-controls {
   width: 100%;
   min-width: 0;
 }
@@ -27,7 +27,7 @@
   overflow-y: auto;
 }
 
-.world-point-screen-access-point {
+.game-screen-layout[data-screen='world-point'][data-variant='access-point'] {
   --world-point-screen-accent: var(--palette-blue);
 }
 

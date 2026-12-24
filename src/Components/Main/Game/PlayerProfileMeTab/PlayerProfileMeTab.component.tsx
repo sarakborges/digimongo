@@ -7,7 +7,6 @@ import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 
-import './PlayerProfileMeTab.style.css'
 
 type PlayerProfileMeTabProps = {
   name: string
@@ -33,7 +32,7 @@ export function PlayerProfileMeTab({
   return (
     <GameScreenContentPanel role="tabpanel">
       <GameScreenScrollArea
-        className="player-profile-screen-content"
+        variant="player-profile"
         gutter="none"
       >
         <PlayerProfileIdentity name={name} onRename={onRenamePlayerName} />

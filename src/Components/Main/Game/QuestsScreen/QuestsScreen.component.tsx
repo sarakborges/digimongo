@@ -31,7 +31,7 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
       />
     }
   >
-    <GameScreenContentPanel className="quests-screen-content">
+    <GameScreenContentPanel variant="quests">
       <GameWorkInProgress />
     </GameScreenContentPanel>
     {showIntroduction && (

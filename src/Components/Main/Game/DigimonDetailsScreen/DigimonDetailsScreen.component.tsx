@@ -79,7 +79,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         '{{NAME}}': displayName
       })}
     >
-      <GameScreenContentPanel className="digimon-details-screen-content">
+      <GameScreenContentPanel>
         <DigimonDetailsCarousel
           digimon={digimon}
           species={species}

@@ -45,7 +45,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
       aria-busy={!isReady && !error}
       onTransitionEnd={handleTransitionEnd}
     >
-      <GameScreenContentPanel className="loading-screen-content">
+      <GameScreenContentPanel variant="loading">
         {!error && (
           <span className="loading-screen-spinner" aria-hidden="true" />
         )}

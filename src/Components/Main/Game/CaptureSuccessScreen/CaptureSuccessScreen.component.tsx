@@ -34,7 +34,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
     aria-modal="true"
     aria-label={saveError ?? getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
   >
-    <GameScreenContentPanel className="capture-success-screen-content">
+    <GameScreenContentPanel variant="capture-success">
       {!saveError && (
         <>
           <p

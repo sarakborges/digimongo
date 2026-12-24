@@ -6,7 +6,6 @@ import { InventoryCategory } from '../InventoryCategory'
 import { getTexts } from '../../../../Helpers/Language'
 import type { useInventoryScreen } from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
 
-import './InventoryScreenTabPage.style.css'
 
 type InventoryScreenState = ReturnType<typeof useInventoryScreen>
 type InventoryCategoryGroup = InventoryScreenState['itemCategories'][number]
@@ -28,7 +27,7 @@ export function InventoryScreenTabPage({
 
   return (
     <GameScreenContentPanel role="tabpanel">
-      <GameScreenScrollArea className="inventory-screen-content" gutter="wide">
+      <GameScreenScrollArea variant="inventory-content" gutter="wide">
         {categories.length > 0 ? (
           categories.map(({ category, items }) => (
             <InventoryCategory

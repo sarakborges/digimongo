@@ -13,7 +13,6 @@ import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { GameTabsSwipePages } from '../GameTabs'
 
-import './DigimonCollectionScreenContent.style.css'
 
 type DigimonCollectionScreenContentProps = {
   activeTab: 'digimons' | 'digitamas'
@@ -60,7 +59,7 @@ export function DigimonCollectionScreenContent({
             />
           )}
           <GameScreenScrollArea
-            className="digimon-collection-screen-results"
+            variant="collection-results"
             gutter="wide"
           >
             {tab === 'digimons' ? (

@@ -8,7 +8,7 @@
   place-items: center;
 }
 
-.game-screen-content-panel.capture-success-screen-content {
+.game-screen-content-panel[data-variant='capture-success'] {
   display: grid;
   flex: 0 1 auto;
   justify-items: center;

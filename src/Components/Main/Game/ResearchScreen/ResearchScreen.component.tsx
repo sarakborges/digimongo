@@ -70,7 +70,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
         onTransitionEnd={swipe.handleTransitionEnd}
         renderTab={(tab) => (
           <GameScreenContentPanel
-            className="research-screen-content"
+            variant="research"
             role="tabpanel"
             aria-label={getTexts(
               tab === 'compose'

@@ -4,17 +4,18 @@ import './GameScreenScrollArea.style.css'
 
 export function GameScreenScrollArea({
   children,
-  className,
   gutter = 'wide',
   contentSpacing = 'none',
-  ...props
+  variant,
+  ...attributes
 }: GameScreenScrollAreaProps) {
   return (
     <div
-      {...props}
-      className={['game-screen-scroll-area', className].filter(Boolean).join(' ')}
+      {...attributes}
+      className="game-screen-scroll-area"
       data-gutter={gutter}
       data-content-spacing={contentSpacing}
+      data-variant={variant}
     >
       {children}
     </div>

@@ -32,7 +32,7 @@
   }
 }
 
-.game-screen-content-panel.loading-screen-content {
+.game-screen-content-panel[data-variant='loading'] {
   position: relative;
   z-index: 1;
   display: grid;
