@@ -1,28 +1,9 @@
-import type { ReactNode } from 'react'
-
-import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import { Modal } from '../../../../DesignSystem/Modal'
-import { FaCheck, FaXmark } from 'react-icons/fa6'
+import { ModalConfirmationActions } from '../ModalConfirmationActions'
+import type { NameEditModalProps } from './NameEditModal.type'
 
 import './NameEditModal.style.css'
-
-type NameEditModalProps = {
-  open: boolean
-  title: string
-  inputId: string
-  inputLabel: string
-  value: string
-  saveLabel: string
-  cancelLabel: string
-  maxLength?: number
-  required?: boolean
-  onChange: (value: string) => void
-  onCancel: () => void
-  onSave: () => void
-  operationFeedback?: ReactNode
-  isSaving?: boolean
-}
 
 export function NameEditModal({
   open,
@@ -65,28 +46,16 @@ export function NameEditModal({
             onChange={(event) => onChange(event.target.value)}
           />
           {operationFeedback}
-          <div className="name-edit-modal-actions">
-            <Button
-              type="button"
-              variant="secondary"
-              size="control"
-              aria-label={cancelLabel}
-              title={cancelLabel}
-              onClick={onCancel}
-              disabled={isSaving}
-            >
-              <FaXmark aria-hidden="true" />
-            </Button>
-            <Button
-              type="submit"
-              size="control"
-              disabled={isSaving}
-              aria-label={saveLabel}
-              title={saveLabel}
-            >
-              <FaCheck aria-hidden="true" />
-            </Button>
-          </div>
+          <ModalConfirmationActions
+            cancelLabel={cancelLabel}
+            confirmLabel={saveLabel}
+            onCancel={onCancel}
+            onConfirm={onSave}
+            cancelDisabled={isSaving}
+            confirmDisabled={isSaving}
+            confirmType="submit"
+            layout="end"
+          />
         </div>
       </form>
     </Modal>

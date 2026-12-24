@@ -1,0 +1,11 @@
+.modal-confirmation-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.modal-confirmation-actions[data-layout='end'] {
+  align-self: flex-end;
+}

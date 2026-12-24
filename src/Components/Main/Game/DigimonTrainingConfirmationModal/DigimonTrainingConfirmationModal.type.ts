@@ -11,3 +11,10 @@ export type DigimonTrainingConfirmationDetails = {
   speciesCodeAriaLabel: string
   speciesCodeInsufficient: boolean
 }
+
+export type DigimonTrainingConfirmationModalProps =
+  DigimonTrainingConfirmationDetails & {
+    open: boolean
+    onCancel: () => void
+    onConfirm: () => void
+  }

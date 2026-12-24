@@ -1,5 +1,3 @@
-import type { ComponentProps } from 'react'
-
 import { LogoutConfirmationModal } from './LogoutConfirmationModal.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -17,5 +15,5 @@ export const Default: Story = {
     open: true,
     onCancel: () => undefined,
     onConfirm: () => undefined
-  } as unknown as ComponentProps<typeof LogoutConfirmationModal>
+  }
 }

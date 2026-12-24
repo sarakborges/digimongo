@@ -1,2 +1,5 @@
 export { DigimonTrainingConfirmationModal } from './DigimonTrainingConfirmationModal.component'
-export type { DigimonTrainingConfirmationDetails } from './DigimonTrainingConfirmationModal.type'
+export type {
+  DigimonTrainingConfirmationDetails,
+  DigimonTrainingConfirmationModalProps
+} from './DigimonTrainingConfirmationModal.type'

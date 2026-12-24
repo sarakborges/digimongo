@@ -1,5 +1,3 @@
-import type { ComponentProps } from 'react'
-
 import { DigimonTrainingConfirmationModal } from './DigimonTrainingConfirmationModal.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -15,19 +13,19 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    speciesName: 'Sample value',
-    currentCp: 1,
-    nextCp: 1,
-    energyValue: 'Sample value',
-    energyRequired: 'Sample value',
-    energyAriaLabel: 'Sample value',
-    energyInsufficient: true,
-    speciesCodeValue: 'Sample value',
-    speciesCodeRequired: 'Sample value',
-    speciesCodeAriaLabel: 'Sample value',
-    speciesCodeInsufficient: true,
+    speciesName: 'Agumon',
+    currentCp: 120,
+    nextCp: 135,
+    energyValue: '10',
+    energyRequired: '2',
+    energyAriaLabel: 'Energy: 10 of 2',
+    energyInsufficient: false,
+    speciesCodeValue: '8',
+    speciesCodeRequired: '1',
+    speciesCodeAriaLabel: 'Species code: 8 of 1',
+    speciesCodeInsufficient: false,
     open: true,
     onCancel: () => undefined,
     onConfirm: () => undefined
-  } as unknown as ComponentProps<typeof DigimonTrainingConfirmationModal>
+  }
 }

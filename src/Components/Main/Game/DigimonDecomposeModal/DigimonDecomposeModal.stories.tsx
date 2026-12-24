@@ -1,5 +1,3 @@
-import type { ComponentProps } from 'react'
-
 import { DigimonDecomposeModal } from './DigimonDecomposeModal.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -15,8 +13,8 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     open: true,
-    displayName: 'Sample value',
+    displayName: 'Agumon',
     onCancel: () => undefined,
     onConfirm: () => undefined
-  } as unknown as ComponentProps<typeof DigimonDecomposeModal>
+  }
 }
