@@ -1,13 +1,9 @@
-import type { FC, ReactNode } from 'react'
+import type { FC } from 'react'
+import type { MapAttributionProps } from './MapAttribution.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './MapAttribution.style.css'
-
-type MapAttributionProps = {
-  visible: boolean
-  children: ReactNode
-}
 
 export const MapAttribution: FC<MapAttributionProps> = ({
   visible,
@@ -15,9 +11,8 @@ export const MapAttribution: FC<MapAttributionProps> = ({
 }) => (
   <div className="map-attribution-container">
     <div
-      className={
-        visible ? 'map-attribution' : 'map-attribution map-attribution-hidden'
-      }
+      className="map-attribution"
+      data-visible={visible}
       aria-label={getTexts('MAP_ATTRIBUTION_LABEL')}
       aria-hidden={!visible}
     >
