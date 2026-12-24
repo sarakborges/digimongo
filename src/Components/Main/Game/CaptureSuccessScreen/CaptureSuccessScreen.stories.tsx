@@ -1,7 +1,6 @@
+import { AGUMON_SPECIES } from '../../../../GameData/Digimon/Agumon.digimon'
 import { CaptureSuccessScreen } from './CaptureSuccessScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-
-import { AGUMON_SPECIES } from '../../../../GameData/Digimon/Agumon.digimon'
 
 const meta = {
   title: 'Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen',

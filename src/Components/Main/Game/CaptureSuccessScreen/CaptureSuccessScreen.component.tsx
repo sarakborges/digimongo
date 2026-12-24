@@ -1,9 +1,9 @@
 import { Button } from '../../../../DesignSystem/Button'
-import type { CaptureSuccessScreenProps } from './CaptureSuccessScreen.type'
 import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
 import { CaptureRewardsList } from '../CaptureRewardsList'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
+import type { CaptureSuccessScreenProps } from './CaptureSuccessScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
