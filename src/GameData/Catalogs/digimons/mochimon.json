@@ -22,7 +22,6 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "unpredictable",
     "movementSpeed": 16,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
@@ -34,7 +33,9 @@
     "movementPauseDuration": {
       "min": 1.6,
       "max": 2.8
-    }
+    },
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementBehavior": "unpredictable"
   },
   "patternIds": ["mochimon-to-tentomon"]
 }

@@ -5,7 +5,7 @@ import { getDigimonAttacks } from './getDigimonAttacks.helper'
 const IN_TRAINING_CAPTURE_SETTINGS = {
   clicksRequired: 5,
   missEscapeChanceIncrease: 0.1,
-  movementPattern: 'stationary' as const,
+  movementPatterns: [],
   movementSpeed: 0,
   hitboxWidth: 164,
   hitboxHeight: 164
@@ -23,7 +23,8 @@ type InTrainingSpeciesDefinition = Omit<
 type InTrainingMovementSettings = Partial<
   Pick<
     DigimonCaptureSettings,
-    | 'movementPattern'
+    | 'movementPatterns'
+    | 'movementBehavior'
     | 'movementSpeed'
     | 'movementSpeedRange'
     | 'movementFrequency'

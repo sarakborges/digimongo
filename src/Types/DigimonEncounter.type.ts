@@ -6,13 +6,9 @@ import type {
 import type { DigimonAttribute } from './DigimonAttribute.type'
 
 export type DigimonMovementPattern =
-  | 'stationary'
-  | 'horizontal'
-  | 'vertical'
-  | 'diagonal'
-  | 'mixed'
-  | 'chaotic'
-  | 'unpredictable'
+  'horizontal' | 'vertical' | 'diagonal' | 'echoing'
+
+export type DigimonMovementBehavior = 'boundary' | 'chaotic' | 'unpredictable'
 
 export type DigimonMovementRange = {
   min: number
@@ -22,7 +18,8 @@ export type DigimonMovementRange = {
 export type DigimonCaptureSettings = {
   clicksRequired: number
   missEscapeChanceIncrease: number
-  movementPattern: DigimonMovementPattern
+  movementPatterns: DigimonMovementPattern[]
+  movementBehavior?: DigimonMovementBehavior
   movementSpeed: number
   movementSpeedRange?: DigimonMovementRange
   movementFrequency?: number

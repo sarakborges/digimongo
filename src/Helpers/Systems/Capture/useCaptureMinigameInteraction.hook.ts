@@ -7,6 +7,7 @@ import {
   useState
 } from 'react'
 
+import type { DigimonMovementPattern } from '../../../Types'
 import type { CaptureFeedback, CaptureStatus } from './captureMotion.type'
 import { handleCaptureArenaClick } from './handleCaptureArenaClick.helper'
 
@@ -15,13 +16,15 @@ type UseCaptureMinigameInteractionProps = {
   statusRef: MutableRefObject<CaptureStatus>
   requiredClicks: number
   missEscapeChanceIncrease: number
+  movementPatterns: DigimonMovementPattern[]
 }
 
 export function useCaptureMinigameInteraction({
   targetRef,
   statusRef,
   requiredClicks,
-  missEscapeChanceIncrease
+  missEscapeChanceIncrease,
+  movementPatterns
 }: UseCaptureMinigameInteractionProps) {
   const successfulClicksRef = useRef(0)
   const missedClicksRef = useRef(0)
@@ -55,6 +58,7 @@ export function useCaptureMinigameInteraction({
       lastClickAtRef,
       requiredClicks,
       missEscapeChanceIncrease,
+      movementPatterns,
       onProgressChange: setProgress,
       onFeedback: triggerFeedback,
       onError: () => setHasErrors(true),

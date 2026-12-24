@@ -22,10 +22,11 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "chaotic",
     "movementSpeed": 22,
     "hitboxWidth": 164,
-    "hitboxHeight": 164
+    "hitboxHeight": 164,
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementBehavior": "chaotic"
   },
   "patternIds": ["baumon-to-loogamon"]
 }

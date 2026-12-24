@@ -1,6 +1,10 @@
 import type { MutableRefObject, PointerEvent, RefObject } from 'react'
 
-import { CLICK_INTERVAL_MS } from './captureMotion.constants'
+import type { DigimonMovementPattern } from '../../../Types'
+import {
+  CLICK_INTERVAL_MS,
+  ECHOING_MINIMUM_OPACITY
+} from './captureMotion.constants'
 import type { CaptureFeedback, CaptureStatus } from './captureMotion.type'
 
 type HandleCaptureArenaClickProps = {
@@ -12,6 +16,7 @@ type HandleCaptureArenaClickProps = {
   lastClickAtRef: MutableRefObject<number | null>
   requiredClicks: number
   missEscapeChanceIncrease: number
+  movementPatterns: DigimonMovementPattern[]
   onProgressChange: (progress: number) => void
   onFeedback: (type: CaptureFeedback['type']) => void
   onError: () => void
@@ -27,6 +32,7 @@ export function handleCaptureArenaClick({
   lastClickAtRef,
   requiredClicks,
   missEscapeChanceIncrease,
+  movementPatterns,
   onProgressChange,
   onFeedback,
   onError,
@@ -50,8 +56,15 @@ export function handleCaptureArenaClick({
   }
   lastClickAtRef.current = now
 
-  const bounds = targetRef.current?.getBoundingClientRect()
+  const target = targetRef.current
+  const bounds = target?.getBoundingClientRect()
+  const isVisible =
+    !movementPatterns.includes('echoing') ||
+    (target !== null &&
+      Number.parseFloat(window.getComputedStyle(target).opacity) >=
+        ECHOING_MINIMUM_OPACITY)
   const hit =
+    isVisible &&
     bounds &&
     event.clientX >= bounds.left &&
     event.clientX <= bounds.right &&

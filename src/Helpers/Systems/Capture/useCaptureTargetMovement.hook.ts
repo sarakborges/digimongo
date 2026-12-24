@@ -29,10 +29,7 @@ export function useCaptureTargetMovement({
     let elapsed = 0
     let previousFrameTime = performance.now()
     let animationFrame = 0
-    const movementFrequency = getMovementFrequency(
-      settings.movementPattern,
-      settings.movementFrequency
-    )
+    const movementFrequency = getMovementFrequency(settings.movementFrequency)
 
     const updateTargetPosition = () => {
       const target = targetRef.current
@@ -63,13 +60,18 @@ export function useCaptureTargetMovement({
       const deltaSeconds = Math.max(0, (timestamp - previousFrameTime) / 1000)
       previousFrameTime = timestamp
       elapsed += deltaSeconds
+      const boundary = moveCaptureTarget(
+        motion,
+        settings,
+        Math.min(deltaSeconds, 0.05)
+      )
       updateCaptureMovementBehavior(
         motion,
         settings,
         elapsed,
-        movementFrequency
+        movementFrequency,
+        boundary
       )
-      moveCaptureTarget(motion, settings, Math.min(deltaSeconds, 0.05))
       updateTargetPosition()
       animationFrame = requestAnimationFrame(animate)
     }

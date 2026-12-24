@@ -34,6 +34,7 @@ export type {
   DigimonCaptureSettings,
   DigimonEncounter,
   DigimonIVs,
+  DigimonMovementBehavior,
   DigimonMovementPattern,
   DigimonMovementRange,
   DigimonRewardRange,

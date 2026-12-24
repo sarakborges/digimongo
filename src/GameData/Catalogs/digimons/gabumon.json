@@ -15,10 +15,7 @@
   },
   "description": "A Reptile Digimon that gathers data left behind by Garurumon and shapes it into a fur pelt for protection. It is extremely timid and shy without the pelt, but wearing it transforms its personality and makes it appear much bolder.",
   "referenceUrl": "https://wikimon.net/Gabumon",
-  "attackIds": [
-    "petit-fire",
-    "little-horn"
-  ],
+  "attackIds": ["petit-fire", "little-horn"],
   "baseStats": {
     "attack": 51,
     "defense": 55,
@@ -30,15 +27,16 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "mixed",
-    "movementSpeed": 25,
+    "movementSpeed": 32,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
     "movementSpeedRange": {
-      "min": 21,
-      "max": 29
+      "min": 27,
+      "max": 37
     },
-    "movementFrequency": 1
+    "movementFrequency": 0.68,
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementBehavior": "chaotic"
   },
   "referenceAttacks": [
     "Petit Fire",

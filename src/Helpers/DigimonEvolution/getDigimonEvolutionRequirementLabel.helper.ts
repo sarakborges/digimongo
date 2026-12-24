@@ -1,7 +1,8 @@
 import fields from '../../GameData/Catalogs/fields.json'
 import type { DigimonPatternRequirement } from '../../Types'
-import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
 import { getTexts } from '../Language'
+
+import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
 
 export function getDigimonEvolutionRequirementLabel(
   requirement: DigimonPatternRequirement
@@ -12,7 +13,8 @@ export function getDigimonEvolutionRequirementLabel(
     case 'speciesCode':
       return getTexts('DIGIMON_EVOLUTION_SPECIES_CODE', {
         '{{NAME}}':
-          DIGIMON_SPECIES[requirement.resourceId]?.name ?? requirement.resourceId
+          DIGIMON_SPECIES[requirement.resourceId]?.name ??
+          requirement.resourceId
       })
     case 'fieldCode': {
       const field = fields.find((item) => item.name === requirement.resourceId)

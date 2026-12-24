@@ -11,6 +11,7 @@ import { DigimonDetailsClassification } from '../DigimonDetailsClassification'
 import { DigimonEvolutionModal } from '../DigimonEvolutionModal'
 
 import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
+
 import { getDigimonAttributePresentation } from '../../../../Helpers/Digimon'
 import { getDigimonEvolutionPatterns } from '../../../../Helpers/DigimonEvolution'
 import { getTexts } from '../../../../Helpers/Language'
@@ -36,8 +37,9 @@ export function DigimonEvolutionCard({
   onEvolve
 }: DigimonEvolutionCardProps) {
   const patterns = getDigimonEvolutionPatterns(species)
-  const [selectedPattern, setSelectedPattern] =
-    useState<DigimonPattern | null>(null)
+  const [selectedPattern, setSelectedPattern] = useState<DigimonPattern | null>(
+    null
+  )
 
   if (!patterns.length) return null
 
@@ -97,9 +99,7 @@ export function DigimonEvolutionCard({
           pattern={selectedPattern}
           resources={resources}
           onClose={() => setSelectedPattern(null)}
-          onConfirm={(composition) =>
-            onEvolve(selectedPattern.id, composition)
-          }
+          onConfirm={(composition) => onEvolve(selectedPattern.id, composition)}
         />
       )}
     </>

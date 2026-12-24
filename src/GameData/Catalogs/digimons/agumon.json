@@ -17,10 +17,7 @@
   },
   "description": "A small bipedal reptile Digimon resembling a dinosaur. Still growing, it is not yet especially powerful, but its fearless temperament, sharp claws, and fiery Baby Flame make it a determined fighter.",
   "referenceUrl": "https://wikimon.net/Agumon",
-  "attackIds": [
-    "sharp-claws",
-    "baby-flame"
-  ],
+  "attackIds": ["sharp-claws", "baby-flame"],
   "baseStats": {
     "attack": 54,
     "defense": 48,
@@ -32,15 +29,16 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "mixed",
-    "movementSpeed": 27,
+    "movementSpeed": 34,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
     "movementSpeedRange": {
-      "min": 23,
-      "max": 31
+      "min": 29,
+      "max": 39
     },
-    "movementFrequency": 1.1
+    "movementFrequency": 0.72,
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementBehavior": "chaotic"
   },
   "referenceAttacks": [
     "Baby Flame",

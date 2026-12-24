@@ -9,6 +9,7 @@ import { DigimonEvolutionProgress } from '../DigimonEvolutionProgress'
 import { DigimonEvolutionRequirementsList } from '../DigimonEvolutionRequirementsList'
 
 import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
+
 import { useDigimonEvolutionComposition } from '../../../../Helpers/DigimonEvolution'
 import { getTexts } from '../../../../Helpers/Language'
 

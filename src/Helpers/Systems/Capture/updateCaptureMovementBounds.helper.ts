@@ -1,7 +1,8 @@
 import type { DigimonCaptureSettings } from '../../../Types'
 import type { CaptureMotionState } from './captureMotion.type'
-import { setCaptureMotionWaypoint } from './setCaptureMotionWaypoint.helper'
-import { setInitialCaptureMotionDirection } from './setInitialCaptureMotionDirection.helper'
+import { getRandomCaptureMovementPattern } from './getRandomCaptureMovementPattern.helper'
+import { setCaptureMotionPattern } from './setCaptureMotionPattern.helper'
+import { setCaptureMovementWaypoint } from './setCaptureMovementWaypoint.helper'
 
 type UpdateCaptureMovementBoundsProps = {
   motion: CaptureMotionState
@@ -33,33 +34,20 @@ export function updateCaptureMovementBounds({
       : arenaHeight / 2
 
   if (!motion.initialized) {
-    const centerX = (motion.minimumX + motion.maximumX) / 2
-    const centerY = (motion.minimumY + motion.maximumY) / 2
+    motion.x = (motion.minimumX + motion.maximumX) / 2
+    motion.y = (motion.minimumY + motion.maximumY) / 2
 
-    switch (settings.movementPattern) {
-      case 'horizontal':
-        motion.x = motion.maximumX
-        motion.y = centerY
-        break
-      case 'vertical':
-        motion.x = centerX
-        motion.y = motion.maximumY
-        break
-      case 'diagonal':
-        motion.x = motion.maximumX
-        motion.y = motion.maximumY
-        break
-      case 'stationary':
-      case 'mixed':
-      case 'chaotic':
-      case 'unpredictable':
-        motion.x = centerX
-        motion.y = centerY
-        break
+    const pattern = getRandomCaptureMovementPattern(settings.movementPatterns)
+    if (pattern) {
+      setCaptureMotionPattern(motion, pattern)
+      if (settings.movementBehavior === 'unpredictable') {
+        setCaptureMovementWaypoint(motion, pattern)
+      }
+    } else {
+      motion.velocityX = 0
+      motion.velocityY = 0
     }
 
-    setInitialCaptureMotionDirection(motion, settings.movementPattern)
-    setCaptureMotionWaypoint(motion)
     motion.nextBehaviorChange = movementFrequency
     motion.initialized = true
     return

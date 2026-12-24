@@ -15,10 +15,7 @@
   },
   "description": "A Mammal Digimon characterized by its large ears, which it uses as wings to fly slowly through the air. It has an extremely obedient and straightforward personality, and can exhibit hidden holy power inherited from ancient Digimon.",
   "referenceUrl": "https://wikimon.net/Patamon",
-  "attackIds": [
-    "air-shot",
-    "hane-binta"
-  ],
+  "attackIds": ["air-shot", "hane-binta"],
   "baseStats": {
     "attack": 47,
     "defense": 49,
@@ -30,15 +27,15 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "diagonal",
-    "movementSpeed": 20,
+    "movementSpeed": 28,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
     "movementSpeedRange": {
       "min": 17,
       "max": 24
     },
-    "movementFrequency": 0.9
+    "movementFrequency": 0.9,
+    "movementPatterns": ["diagonal"]
   },
   "referenceAttacks": [
     "Air Shot",

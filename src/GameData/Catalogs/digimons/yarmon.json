@@ -22,7 +22,6 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "mixed",
     "movementSpeed": 30,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
@@ -30,7 +29,9 @@
       "min": 25,
       "max": 35
     },
-    "movementFrequency": 0.8
+    "movementFrequency": 0.8,
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementBehavior": "chaotic"
   },
   "patternIds": ["yarmon-to-impmon"]
 }

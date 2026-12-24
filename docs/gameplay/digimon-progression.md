@@ -212,19 +212,19 @@ Referências oficiais do comportamento atual:
 
 ## 7. Decisões pendentes
 
-| Tema                         | Definido                                                          | Pendente                                                           |
-| ---------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Nível máximo do Digimon      | 50                                                                | —                                                                  |
-| Incremento de nível          | 0,5 por Power Up                                                  | —                                                                  |
-| Atributos e fórmula de CP/HP | Mesmo modelo do Pokémon GO                                        | Atributos-base por espécie/forma                                   |
-| Best Buddy                   | Não haverá bônus equivalente                                      | —                                                                  |
-| IVs                          | Gerados quando o token é criado, três valores uniformes de 0 a 15 | —                                                                  |
-| Level inicial                | Sorteado quando o token é criado, de 1 a 30 em passos de 0,5      | —                                                                  |
-| XP do jogador                | Modelo próximo ao Pokémon GO                                      | Ações, valores, curva exata e limite                               |
-| Power Up                     | 0,5 nível por ação; consome Digital Energy global + Species Codes | Balanceamento inicial de custo registrado na seção 3.1             |
-| Recompensa da captura        | Digimon + Codes de espécie, atributo e campo/família              | Configuração de recompensas para cada espécie/forma                |
-| Hyper Training               | Previsto, baseado no Pokémon GO                                   | Item próprio ou NPC; requisitos e adaptação de elegibilidade/prazo |
-| Digivolução                  | Pattern e composição flexível; consumo transacional; ID, level e IVs preservados | Novos Patterns e rotas |
+| Tema                         | Definido                                                                         | Pendente                                                           |
+| ---------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Nível máximo do Digimon      | 50                                                                               | —                                                                  |
+| Incremento de nível          | 0,5 por Power Up                                                                 | —                                                                  |
+| Atributos e fórmula de CP/HP | Mesmo modelo do Pokémon GO                                                       | Atributos-base por espécie/forma                                   |
+| Best Buddy                   | Não haverá bônus equivalente                                                     | —                                                                  |
+| IVs                          | Gerados quando o token é criado, três valores uniformes de 0 a 15                | —                                                                  |
+| Level inicial                | Sorteado quando o token é criado, de 1 a 30 em passos de 0,5                     | —                                                                  |
+| XP do jogador                | Modelo próximo ao Pokémon GO                                                     | Ações, valores, curva exata e limite                               |
+| Power Up                     | 0,5 nível por ação; consome Digital Energy global + Species Codes                | Balanceamento inicial de custo registrado na seção 3.1             |
+| Recompensa da captura        | Digimon + Codes de espécie, atributo e campo/família                             | Configuração de recompensas para cada espécie/forma                |
+| Hyper Training               | Previsto, baseado no Pokémon GO                                                  | Item próprio ou NPC; requisitos e adaptação de elegibilidade/prazo |
+| Digivolução                  | Pattern e composição flexível; consumo transacional; ID, level e IVs preservados | Novos Patterns e rotas                                             |
 
 ## 8. Separação de responsabilidades
 
@@ -289,7 +289,6 @@ O perfil armazena `discoveredPatterns`, uma lista sem duplicatas dos IDs das esp
 
 Cada espécie define `patternDropChance` (0–1). A chance é verificada somente durante uma captura bem-sucedida quando o Pattern daquela espécie ainda não está no perfil. O perfil exibe a quantidade total de Patterns descobertos.
 
-
 ## 9. Digivolução por Patterns
 
 A Digivolução usa Patterns estáticos do catálogo de jogo. Cada espécie declara
@@ -330,14 +329,14 @@ retornado pelo servidor.
 O catálogo inicial contém `koromon-to-agumon`, referenciado em `patternIds` de
 Koromon:
 
-| Requisito | Contribuição por unidade |
-| --- | ---: |
-| Agumon Code | 20% |
-| Nature Spirits (NSP) Code | 10% |
-| Dragon's Roar (DR) Code | 10% |
-| Virus Busters (VB) Code | 10% |
-| Metal Empire (ME) Code | 10% |
-| Vaccine Code | 5% |
+| Requisito                 | Contribuição por unidade |
+| ------------------------- | -----------------------: |
+| Agumon Code               |                      20% |
+| Nature Spirits (NSP) Code |                      10% |
+| Dragon's Roar (DR) Code   |                      10% |
+| Virus Busters (VB) Code   |                      10% |
+| Metal Empire (ME) Code    |                      10% |
+| Vaccine Code              |                       5% |
 
 A quantidade selecionada de cada requisito multiplica sua contribuição. Assim,
 qualquer composição disponível que alcance 100% libera a evolução; os recursos

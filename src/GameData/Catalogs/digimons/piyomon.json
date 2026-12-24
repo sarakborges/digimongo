@@ -3,19 +3,14 @@
   "name": "Piyomon",
   "japaneseName": "ピヨモン",
   "image": "/digimons/piyomon.png",
-  "fields": [
-    "Wind Guardians"
-  ],
+  "fields": ["Wind Guardians"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A Chick Digimon whose wings have developed to become like arms. It uses them dexterously to grip objects, but is poor at flying and usually lives on the ground. Curious and affectionate, it can escape danger by taking to the air and attacks with ethereal flames.",
   "referenceUrl": "https://wikimon.net/Piyomon",
-  "attackIds": [
-    "ostri-kick",
-    "magical-fire"
-  ],
+  "attackIds": ["ostri-kick", "magical-fire"],
   "baseStats": {
     "attack": 48,
     "defense": 49,
@@ -27,15 +22,15 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "diagonal",
-    "movementSpeed": 26,
+    "movementSpeed": 34,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
     "movementSpeedRange": {
       "min": 22,
       "max": 30
     },
-    "movementFrequency": 1
+    "movementFrequency": 1,
+    "movementPatterns": ["diagonal"]
   },
   "referenceAttacks": [
     "Magical Fire",

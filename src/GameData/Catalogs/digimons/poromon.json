@@ -22,10 +22,10 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "diagonal",
     "movementSpeed": 24,
     "hitboxWidth": 164,
-    "hitboxHeight": 164
+    "hitboxHeight": 164,
+    "movementPatterns": ["diagonal"]
   },
   "patternIds": ["poromon-to-hawkmon"]
 }

@@ -275,35 +275,24 @@ Os Fields sem a marcação abaixo são os que constam no perfil da espécie. Os 
 
 Referências: perfis individuais da [Wikimon](https://wikimon.net/Field), incluindo [Chicomon](https://wikimon.net/Chicomon), [Gigimon](https://wikimon.net/Gigimon), [Hopmon](https://wikimon.net/Hopmon), [Koromon](https://wikimon.net/Koromon), [Mochimon](https://wikimon.net/Mochimon), [Nyaromon](https://wikimon.net/Nyaromon), [Poromon](https://wikimon.net/Poromon), [Pukamon](https://wikimon.net/Pukamon), [Pyocomon](https://wikimon.net/Pyocomon), [Tokomon](https://wikimon.net/Tokomon), [Upamon](https://wikimon.net/Upamon) e [Wanyamon](https://wikimon.net/Wanyamon).
 
-
 Additional Rookie import reference: [Liollmon](https://wikimon.net/Liollmon).
-
 
 Additional Rookie import reference: [Hagurumon](https://wikimon.net/Hagurumon).
 
-
 Additional Rookie import reference: [Loogamon](https://wikimon.net/Loogamon).
-
 
 Additional Rookie import reference: [Angoramon](https://wikimon.net/Angoramon).
 
-
 Additional Rookie import reference: [Pulsemon](https://wikimon.net/Pulsemon).
-
 
 Additional Rookie import reference: [Kamemon](https://wikimon.net/Kamemon).
 
-
 Additional Rookie import reference: [Herissmon](https://wikimon.net/Herissmon).
-
 
 Additional Rookie import reference: [Jellymon](https://wikimon.net/Jellymon).
 
-
 Additional Rookie import reference: [Ludomon](https://wikimon.net/Ludomon).
 
-
 Additional Rookie import reference: [Labramon](https://wikimon.net/Labramon).
-
 
 Additional Rookie import reference: [Impmon](https://wikimon.net/Impmon).

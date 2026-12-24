@@ -1,48 +1,89 @@
 import type { DigimonCaptureSettings } from '../../../Types'
-import { MIXED_DIRECTIONS } from './captureMotion.constants'
-import type { CaptureMotionState } from './captureMotion.type'
+import type {
+  CaptureMotionState,
+  CaptureMovementBoundary
+} from './captureMotion.type'
 import { getRandomBetween } from './getRandomBetween.helper'
-import { setCaptureMotionWaypoint } from './setCaptureMotionWaypoint.helper'
-import { setRandomCaptureMotionDirection } from './setRandomCaptureMotionDirection.helper'
+import { getRandomCaptureMovementPattern } from './getRandomCaptureMovementPattern.helper'
+import { setCaptureMotionPattern } from './setCaptureMotionPattern.helper'
+import { setCaptureMovementWaypoint } from './setCaptureMovementWaypoint.helper'
+
+function shouldChangeMovement(
+  behavior: DigimonCaptureSettings['movementBehavior'],
+  elapsed: number,
+  nextChange: number,
+  boundary: CaptureMovementBoundary
+) {
+  if (behavior === 'boundary' || !behavior) {
+    return boundary.hitX || boundary.hitY
+  }
+
+  return elapsed >= nextChange
+}
+
+function updateMovementSpeed(
+  motion: CaptureMotionState,
+  settings: DigimonCaptureSettings
+) {
+  const range = settings.movementSpeedRange
+  motion.speed = range
+    ? getRandomBetween(
+        Math.min(range.min, range.max),
+        Math.max(range.min, range.max)
+      )
+    : settings.movementSpeed
+}
+
+function applyMovementPause(
+  motion: CaptureMotionState,
+  settings: DigimonCaptureSettings
+) {
+  const range = settings.movementPauseDuration
+  if (!range || Math.random() >= 0.22) return
+
+  motion.pauseRemaining = getRandomBetween(
+    Math.min(range.min, range.max),
+    Math.max(range.min, range.max)
+  )
+}
 
 export function updateCaptureMovementBehavior(
   motion: CaptureMotionState,
   settings: DigimonCaptureSettings,
   elapsed: number,
-  movementFrequency: number
+  movementFrequency: number,
+  boundary: CaptureMovementBoundary
 ) {
-  const dynamic =
-    settings.movementPattern === 'mixed' ||
-    settings.movementPattern === 'chaotic' ||
-    settings.movementPattern === 'unpredictable'
-  if (elapsed < motion.nextBehaviorChange || !dynamic) return
-
-  if (settings.movementPattern === 'mixed') {
-    const direction =
-      MIXED_DIRECTIONS[Math.floor(Math.random() * MIXED_DIRECTIONS.length)]
-    motion.velocityX = direction.x
-    motion.velocityY = direction.y
-  } else if (settings.movementPattern === 'chaotic') {
-    setRandomCaptureMotionDirection(motion)
-  } else if (settings.movementPattern === 'unpredictable') {
-    setCaptureMotionWaypoint(motion)
-  }
-
-  const speedRange = settings.movementSpeedRange
-  motion.speed = speedRange
-    ? getRandomBetween(
-        Math.min(speedRange.min, speedRange.max),
-        Math.max(speedRange.min, speedRange.max)
-      )
-    : settings.movementSpeed
-
-  const pauseRange = settings.movementPauseDuration
-  if (pauseRange && Math.random() < 0.22) {
-    motion.pauseRemaining = getRandomBetween(
-      Math.min(pauseRange.min, pauseRange.max),
-      Math.max(pauseRange.min, pauseRange.max)
+  const patterns = settings.movementPatterns.filter(
+    (pattern) => pattern !== 'echoing'
+  )
+  const behavior = settings.movementBehavior ?? 'boundary'
+  if (
+    !patterns.length ||
+    !shouldChangeMovement(
+      behavior,
+      elapsed,
+      motion.nextBehaviorChange,
+      boundary
     )
+  ) {
+    return
   }
 
+  const pattern = getRandomCaptureMovementPattern(
+    patterns,
+    motion.currentPattern
+  )
+  if (!pattern) return
+
+  if (behavior === 'unpredictable') {
+    motion.currentPattern = pattern
+    setCaptureMovementWaypoint(motion, pattern)
+  } else {
+    setCaptureMotionPattern(motion, pattern, boundary)
+  }
+
+  updateMovementSpeed(motion, settings)
+  applyMovementPause(motion, settings)
   motion.nextBehaviorChange = elapsed + movementFrequency
 }

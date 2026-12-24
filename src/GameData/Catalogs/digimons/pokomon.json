@@ -22,7 +22,6 @@
   "capture": {
     "clicksRequired": 5,
     "missEscapeChanceIncrease": 0.1,
-    "movementPattern": "chaotic",
     "movementSpeed": 39,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
@@ -30,7 +29,9 @@
       "min": 32,
       "max": 44
     },
-    "movementFrequency": 0.65
+    "movementFrequency": 0.65,
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementBehavior": "chaotic"
   },
   "patternIds": ["pokomon-to-renamon"]
 }
