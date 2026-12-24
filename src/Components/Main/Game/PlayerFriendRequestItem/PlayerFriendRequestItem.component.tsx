@@ -8,8 +8,6 @@ import { PlayerAvatarIcon } from '../PlayerAvatarIcon'
 import { getTexts } from '../../../../Helpers/Language'
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
 
-import './PlayerFriendRequestItem.style.css'
-
 type PlayerFriendRequestItemProps = {
   request: PlayerFriendRequest
   mode: 'sent' | 'received'

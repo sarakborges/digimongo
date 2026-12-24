@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react'
 
+import type { CSSProperties } from 'react'
+
 import { Button } from '../../../../DesignSystem/Button'
 import { DigimonArtwork } from '../DigimonArtwork'
 import { DigimonDetailsClassification } from '../DigimonDetailsClassification'

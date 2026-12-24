@@ -1,7 +1,6 @@
 import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
 import { DIGITAMA_BY_ID } from '../../../../GameData/Digitamas'
 import { DIGIMON_FIELD_BY_ID } from '../../../../GameData/Fields'
-import type { PlayerDigitama } from '../../../../Types'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 
 import { getTexts } from '../../../../Helpers/Language'

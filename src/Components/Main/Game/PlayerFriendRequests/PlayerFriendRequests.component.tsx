@@ -1,4 +1,3 @@
-import type { PlayerFriendRequest } from '../../../../Types'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendRequestsPage } from '../PlayerFriendRequestsPage'
 

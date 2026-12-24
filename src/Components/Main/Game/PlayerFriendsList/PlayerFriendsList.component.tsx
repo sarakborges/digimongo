@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 
 import { GameListItem } from '../../../../DesignSystem/GameListItem'
-import type { PlayerFriend } from '../../../../Types'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendGiftStatus } from '../PlayerFriendGiftStatus'
