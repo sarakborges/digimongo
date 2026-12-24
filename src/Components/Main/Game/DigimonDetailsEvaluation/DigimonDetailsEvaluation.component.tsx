@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import type { DigimonDetailsEvaluationProps } from './DigimonDetailsEvaluation.type'
 
 import { FaStar } from 'react-icons/fa6'
 
@@ -6,12 +7,6 @@ import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonDetailsEvaluation.style.css'
 import './DigimonDetailsEvaluationBars.style.css'
-
-type DigimonDetailsEvaluationProps = {
-  titleId: string
-  appraisalStars: number
-  ivs: { name: string; value: number }[]
-}
 
 export function DigimonDetailsEvaluation({
   titleId,

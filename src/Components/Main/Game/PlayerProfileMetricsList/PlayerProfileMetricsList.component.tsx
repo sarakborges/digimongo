@@ -2,19 +2,12 @@ import type { FC } from 'react'
 
 import type { PlayerProfileStatistics } from '../../../../Types'
 import { FaCircleQuestion } from 'react-icons/fa6'
+import type { PlayerProfileMetricsListProps } from './PlayerProfileMetricsList.type'
 
 import { getTextLocale } from '../../../../Helpers/Language'
 import { getPlayerProfileMetricGroups } from '../../../../Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper'
 
 import './PlayerProfileMetricsList.style.css'
-
-type PlayerProfileMetricsListProps = {
-  codeFragments: number
-  digitalEnergy: number
-  discoveredPatternsCount: number
-  experience: number
-  statistics: PlayerProfileStatistics
-}
 
 export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
   codeFragments,

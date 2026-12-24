@@ -3,14 +3,10 @@ import { useState } from 'react'
 import { Button } from '../../../../DesignSystem/Button'
 import { NameEditModal } from '../NameEditModal'
 import { FaPencil } from 'react-icons/fa6'
+import type { PlayerProfileRenameControlProps } from './PlayerProfileRenameControl.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { isPlayerCloudConflictError } from '../../../../Helpers/Systems/PlayerCloud'
-
-type PlayerProfileRenameControlProps = {
-  name: string
-  onRename: (name: string) => boolean | Promise<boolean>
-}
 
 export function PlayerProfileRenameControl({
   name,

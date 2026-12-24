@@ -1,11 +1,9 @@
+import type { DigitalEncyclopediaReferenceAttacksProps } from './DigitalEncyclopediaReferenceAttacks.type'
+
 import { getDigimonReferenceAttacks } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigitalEncyclopediaReferenceAttacks.style.css'
-
-type DigitalEncyclopediaReferenceAttacksProps = {
-  attacks: string[]
-}
 
 export function DigitalEncyclopediaReferenceAttacks({
   attacks
