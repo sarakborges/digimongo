@@ -1,21 +1,10 @@
-import type { RefObject } from 'react'
-
 import { Button } from '../../../../DesignSystem/Button'
 import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
+import type { CaptureScreenFailureResultProps } from './CaptureScreenFailureResult.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './CaptureScreenFailureResult.style.css'
-
-type CaptureScreenFailureResultProps = {
-  resultRef: RefObject<HTMLDivElement | null>
-  messageRef: RefObject<HTMLDivElement | null>
-  actionRef: RefObject<HTMLDivElement | null>
-  isSavingDismissal: boolean
-  dismissSaveError: boolean
-  onRetryDismissal: () => void
-  onExit: () => void
-}
 
 export function CaptureScreenFailureResult({
   resultRef,

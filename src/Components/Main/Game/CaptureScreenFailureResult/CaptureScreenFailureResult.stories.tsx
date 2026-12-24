@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import { createRef } from 'react'
 
 import { CaptureScreenFailureResult } from './CaptureScreenFailureResult.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -15,12 +15,24 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    resultRef: { current: null },
-    messageRef: { current: null },
-    actionRef: { current: null },
-    isSavingDismissal: true,
-    dismissSaveError: true,
+    resultRef: createRef<HTMLDivElement>(),
+    messageRef: createRef<HTMLDivElement>(),
+    actionRef: createRef<HTMLDivElement>(),
+    isSavingDismissal: false,
+    dismissSaveError: false,
     onRetryDismissal: () => undefined,
     onExit: () => undefined
-  } as unknown as ComponentProps<typeof CaptureScreenFailureResult>
+  }
+}
+
+export const Saving: Story = {
+  args: {
+    resultRef: createRef<HTMLDivElement>(),
+    messageRef: createRef<HTMLDivElement>(),
+    actionRef: createRef<HTMLDivElement>(),
+    isSavingDismissal: true,
+    dismissSaveError: false,
+    onRetryDismissal: () => undefined,
+    onExit: () => undefined
+  }
 }
