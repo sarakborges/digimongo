@@ -1,25 +1,11 @@
-import { Button } from '../../../../DesignSystem/Button'
 import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
-import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
-import { DigimonArtwork } from '../DigimonArtwork'
+import { DigimonCatalogEntry } from '../DigimonCatalogEntry'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { DigimonCollectionList } from '../DigimonCollectionList'
+import type { DigimonCollectionGridProps } from './DigimonCollectionGrid.type'
 
-import {
-  getDigimonCp,
-  getDigimonDisplayName
-} from '../../../../Helpers/Digimon'
+import { getDigimonCp, getDigimonDisplayName } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
-
-import './DigimonCollectionGrid.style.css'
-
-type DigimonCollectionGridProps = {
-  digimons: CapturedDigimon[]
-  collectionCount: number
-  speciesById: Record<string, DigimonSpecies>
-  onSelect: (digimon: CapturedDigimon) => void
-  displayFormat: 'table' | 'list'
-}
 
 export function DigimonCollectionGrid({
   digimons,
@@ -30,6 +16,7 @@ export function DigimonCollectionGrid({
 }: DigimonCollectionGridProps) {
   if (digimons.length === 0) {
     const hasNoResults = collectionCount > 0
+
     return (
       <DigimonCollectionEmptyState
         title={getTexts(
@@ -67,11 +54,14 @@ export function DigimonCollectionGrid({
         const displayName = getDigimonDisplayName(digimon, species)
 
         return (
-          <Button
-            type="button"
-            variant="ghost"
-            className="game-data-table-entry digimon-collection-entry"
-            aria-label={
+          <DigimonCatalogEntry
+            layout="grid"
+            variant="collection"
+            metadataPosition="above-artwork"
+            artworkSrc={species?.image}
+            name={displayName}
+            metadata={`${getTexts('DIGIMON_CP_LABEL')} ${cp ?? '—'}`}
+            ariaLabel={
               cp === null
                 ? getTexts('GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL', {
                     '{{NAME}}': displayName
@@ -81,23 +71,8 @@ export function DigimonCollectionGrid({
                     '{{CP}}': String(cp)
                   })
             }
-            onClick={() => onSelect(digimon)}
-          >
-            <span className="game-data-table-entry-meta digimon-collection-entry-cp">
-              {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
-            </span>
-            <span className="game-data-table-entry-visual digimon-collection-entry-visual">
-              <DigimonArtwork
-                src={species?.image}
-                alt=""
-                loading="lazy"
-                draggable={false}
-              />
-            </span>
-            <strong className="game-data-table-entry-title">
-              {displayName}
-            </strong>
-          </Button>
+            onSelect={() => onSelect(digimon)}
+          />
         )
       }}
     />

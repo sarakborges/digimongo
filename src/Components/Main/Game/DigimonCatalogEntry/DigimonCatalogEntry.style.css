@@ -1,0 +1,47 @@
+.game-list-item-trailing[data-catalog-chevron] {
+  color: var(--palette-blue);
+  font-size: var(--font-size-2xl);
+  line-height: 1;
+}
+
+.game-data-table-entry[data-catalog-variant='collection']:focus-visible {
+  outline: 2px solid var(--palette-blue);
+  outline-offset: 3px;
+}
+
+.game-data-table-entry[data-catalog-variant='collection']:hover {
+  color: var(--palette-white);
+}
+
+.game-data-table-entry[data-catalog-variant='collection']:active {
+  transform: none;
+}
+
+.game-data-table-entry[data-catalog-variant='collection']
+  .game-data-table-entry-meta {
+  color: var(--palette-white);
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.game-data-table-entry[data-catalog-variant='collection']
+  .game-data-table-entry-visual {
+  color: var(--palette-cyan);
+}
+
+.game-data-table-entry[data-catalog-variant='collection']
+  .game-data-table-entry-visual img {
+  filter: drop-shadow(
+    0 0 8px color-mix(in srgb, var(--palette-blue) 24%, transparent)
+  );
+  user-select: none;
+  transition: filter 180ms ease;
+}
+
+.game-data-table-entry[data-catalog-variant='collection']:hover
+  .game-data-table-entry-visual img {
+  filter: drop-shadow(
+    0 0 12px color-mix(in srgb, var(--palette-blue) 48%, transparent)
+  );
+}

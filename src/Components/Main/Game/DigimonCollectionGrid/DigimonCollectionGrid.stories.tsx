@@ -1,5 +1,4 @@
-import type { ComponentProps } from 'react'
-
+import { AGUMON_SPECIES } from '../../../../GameData/Digimon/Agumon.digimon'
 import { DigimonCollectionGrid } from './DigimonCollectionGrid.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -17,14 +16,14 @@ export const Default: Story = {
     digimons: [
       {
         id: 'sample-id',
-        speciesId: 'agumon',
-        name: 'Agumon',
-        capturedAt: '2026-01-01T12:00:00.000Z'
+        speciesId: AGUMON_SPECIES.id,
+        name: AGUMON_SPECIES.name,
+        capturedAt: Date.parse('2026-01-01T12:00:00.000Z')
       }
     ],
     collectionCount: 1,
-    speciesById: {},
+    speciesById: { [AGUMON_SPECIES.id]: AGUMON_SPECIES },
     onSelect: () => undefined,
     displayFormat: 'table'
-  } as unknown as ComponentProps<typeof DigimonCollectionGrid>
+  }
 }
