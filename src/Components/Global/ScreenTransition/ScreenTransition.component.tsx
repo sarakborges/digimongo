@@ -1,12 +1,7 @@
-import { type AnimationEvent } from 'react'
+import type { AnimationEvent } from 'react'
+import type { ScreenTransitionProps } from './ScreenTransition.type'
 
 import './ScreenTransition.style.css'
-
-type ScreenTransitionProps = {
-  transitionKey: number
-  onTransitionEnd: (transitionKey: number) => void
-  blocksInteraction?: boolean
-}
 
 export function ScreenTransition({
   transitionKey,
@@ -24,11 +19,8 @@ export function ScreenTransition({
   return (
     <div
       key={transitionKey}
-      className={
-        blocksInteraction
-          ? 'screen-transition screen-transition-blocking'
-          : 'screen-transition'
-      }
+      className="screen-transition"
+      data-blocking={blocksInteraction}
       aria-hidden="true"
       onAnimationEnd={handleAnimationEnd}
     />

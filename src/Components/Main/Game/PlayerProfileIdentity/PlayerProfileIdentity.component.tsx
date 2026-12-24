@@ -2,14 +2,9 @@ import type { FC } from 'react'
 
 import { PlayerProfileRenameControl } from '../PlayerProfileRenameControl'
 import { FaUser } from 'react-icons/fa6'
+import type { PlayerProfileIdentityProps } from './PlayerProfileIdentity.type'
 
 import './PlayerProfileIdentity.style.css'
-
-type PlayerProfileIdentityProps = {
-  name: string
-  onRename?: (name: string) => boolean | Promise<boolean>
-  readOnly?: boolean
-}
 
 export const PlayerProfileIdentity: FC<PlayerProfileIdentityProps> = ({
   name,

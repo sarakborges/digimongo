@@ -21,7 +21,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.capture-screen-target-echoing {
+.capture-screen-target[data-motion='echoing'] {
   animation: capture-screen-target-echo 2.4s steps(1, end) infinite;
 }
 
@@ -46,7 +46,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .capture-screen-target-echoing {
+  .capture-screen-target[data-motion='echoing'] {
     animation: none;
     opacity: 1;
   }

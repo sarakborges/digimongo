@@ -1,10 +1,8 @@
+import type { InventoryScreenStatusProps } from './InventoryScreenStatus.type'
+
 import { getTexts } from '../../../../Helpers/Language'
 
 import './InventoryScreenStatus.style.css'
-
-type InventoryScreenStatusProps = {
-  status: 'loading' | 'ready' | 'error'
-}
 
 export function InventoryScreenStatus({ status }: InventoryScreenStatusProps) {
   if (status === 'ready') return null
