@@ -3,8 +3,6 @@ import { type FC, useState } from 'react'
 import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
 import type { DigimonArtworkProps } from './DigimonArtwork.type'
 
-export type { DigimonArtworkProps } from './DigimonArtwork.type'
-
 const DigimonArtworkImage: FC<DigimonArtworkProps> = ({
   src,
   ...imageProps
