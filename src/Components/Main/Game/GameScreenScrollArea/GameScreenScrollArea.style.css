@@ -1,4 +1,5 @@
 .game-screen-scroll-area {
+  padding-bottom: var(--space-8);
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
