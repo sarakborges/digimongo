@@ -2,14 +2,11 @@ import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { FaExclamation } from 'react-icons/fa'
+import type { QuestsButtonProps } from './QuestsButton.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './QuestsButton.style.css'
-
-type QuestsButtonProps = {
-  onClick: () => void
-}
 
 export const QuestsButton: FC<QuestsButtonProps> = ({ onClick }) => (
   <Button

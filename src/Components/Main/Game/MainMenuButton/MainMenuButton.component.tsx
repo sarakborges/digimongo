@@ -2,14 +2,11 @@ import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { FaBars } from 'react-icons/fa6'
+import type { MainMenuButtonProps } from './MainMenuButton.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './MainMenuButton.style.css'
-
-type MainMenuButtonProps = {
-  onClick: () => void
-}
 
 export const MainMenuButton: FC<MainMenuButtonProps> = ({ onClick }) => (
   <Button

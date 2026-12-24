@@ -1,10 +1,7 @@
 import { FaUser } from 'react-icons/fa6'
+import type { PlayerProfileHeaderProps } from './PlayerProfileHeader.type'
 
 import './PlayerProfileHeader.style.css'
-
-type PlayerProfileHeaderProps = {
-  name: string
-}
 
 export function PlayerProfileHeader({ name }: PlayerProfileHeaderProps) {
   return (
