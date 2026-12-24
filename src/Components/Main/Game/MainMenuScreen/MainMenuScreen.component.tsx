@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FC } from 'react'
 
+import type { MainMenuScreenProps } from './MainMenuScreen.type'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenLayout } from '../GameScreenLayout'
 import { LogoutConfirmationModal } from '../LogoutConfirmationModal'
@@ -9,15 +10,6 @@ import { MainMenuScreenOptions } from '../MainMenuScreenOptions'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './MainMenuScreen.style.css'
-
-type MainMenuScreenProps = {
-  onClose: () => void
-  onLogout: () => void
-  onOpenDigimons: () => void
-  onOpenInventory: () => void
-  onOpenEncyclopedia: () => void
-  onOpenResearch: () => void
-}
 
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onClose,

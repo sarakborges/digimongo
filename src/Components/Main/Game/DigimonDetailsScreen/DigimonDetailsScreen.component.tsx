@@ -3,7 +3,6 @@ import type { FC } from 'react'
 import type { DigimonDetailsScreenProps } from '../../../../Types'
 import { DigimonDetailsCarousel } from '../DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '../DigimonDetailsScreenActions'
-import { DigimonDetailsScreenDialogs } from '../DigimonDetailsScreenDialogs'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
@@ -60,16 +59,11 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         />
       }
       controls={
-        <>
-          <DigimonDetailsScreenActions
-            displayName={displayName}
-            onDecompose={dialogs.openDecompose}
-          />
-          <DigimonDetailsScreenDialogs
-            displayName={displayName}
-            dialogs={dialogs}
-          />
-        </>
+        <DigimonDetailsScreenActions
+          displayName={displayName}
+          onDecompose={dialogs.openDecompose}
+          dialogs={dialogs}
+        />
       }
       onPointerDown={carousel.handlePointerDown}
       onPointerMove={carousel.handlePointerMove}

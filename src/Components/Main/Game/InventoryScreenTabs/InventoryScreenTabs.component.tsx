@@ -1,16 +1,8 @@
-import type { CSSProperties, TransitionEventHandler } from 'react'
-
+import type { InventoryScreenTabsProps } from './InventoryScreenTabs.type'
 import { GameTabsSwipePages } from '../GameTabs'
 import { InventoryScreenTabPage } from '../InventoryScreenTabPage'
 
 import type { useInventoryScreen } from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
-
-type InventoryScreenTabsProps = {
-  screen: ReturnType<typeof useInventoryScreen>
-  pageStyle: CSSProperties
-  interactionState?: 'dragging' | 'settling'
-  onTransitionEnd: TransitionEventHandler<HTMLDivElement>
-}
 
 const inventoryTabValues = ['items', 'resources'] as const
 

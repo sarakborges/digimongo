@@ -2,20 +2,11 @@ import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { InventoryCategory } from '../InventoryCategory'
+import type { InventoryScreenTabPageProps } from './InventoryScreenTabPage.type'
 
 import { getTexts } from '../../../../Helpers/Language'
-import type { useInventoryScreen } from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
 
-
-type InventoryScreenState = ReturnType<typeof useInventoryScreen>
-type InventoryCategoryGroup = InventoryScreenState['itemCategories'][number]
-
-type InventoryScreenTabPageProps = {
-  tab: 'items' | 'resources'
-  itemCategories: InventoryCategoryGroup[]
-  resourceCategories: InventoryCategoryGroup[]
-  displayFormat: 'table' | 'list'
-}
+import './InventoryScreenTabPage.style.css'
 
 export function InventoryScreenTabPage({
   tab,

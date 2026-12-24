@@ -1,5 +1,6 @@
 import type { FC } from 'react'
 
+import type { QuestsScreenProps } from './QuestsScreen.type'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
@@ -9,12 +10,6 @@ import { GameWorkInProgress } from '../GameWorkInProgress'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './QuestsScreen.style.css'
-
-type QuestsScreenProps = {
-  showIntroduction: boolean
-  onDismissIntroduction: () => void
-  onClose: () => void
-}
 
 export const QuestsScreen: FC<QuestsScreenProps> = ({
   showIntroduction,

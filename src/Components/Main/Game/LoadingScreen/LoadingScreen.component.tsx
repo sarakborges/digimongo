@@ -1,5 +1,6 @@
 import type { FC, TransitionEvent } from 'react'
 
+import type { LoadingScreenProps } from './LoadingScreen.type'
 import { Button } from '../../../../DesignSystem/Button'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
@@ -7,16 +8,6 @@ import { GameScreenLayout } from '../GameScreenLayout'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './LoadingScreen.style.css'
-
-type LoadingScreenProps = {
-  error: string
-  locationReady: boolean
-  playerSessionReady: boolean
-  mapReady: boolean
-  pointsOfInterestReady: boolean
-  onRetry: () => void
-  onFinished: () => void
-}
 
 export const LoadingScreen: FC<LoadingScreenProps> = ({
   error,

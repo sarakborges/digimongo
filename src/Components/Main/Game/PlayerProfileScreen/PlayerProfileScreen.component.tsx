@@ -1,10 +1,6 @@
 import type { FC } from 'react'
 
-import type {
-  GameNotification,
-  PlayerDailyStreaks,
-  PlayerProfileStatistics
-} from '../../../../Types'
+import type { PlayerProfileScreenProps } from './PlayerProfileScreen.type'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenLayout } from '../GameScreenLayout'
 import { PlayerFriendsSortButton } from '../PlayerFriendsSortButton'
@@ -14,19 +10,6 @@ import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerProfileScreenState } from '../../../../Helpers/Systems/Profile'
 
 import './PlayerProfileScreen.style.css'
-
-type PlayerProfileScreenProps = {
-  name: string
-  experience: number
-  digitalEnergy: number
-  codeFragments: number
-  discoveredPatternsCount: number
-  statistics: PlayerProfileStatistics
-  dailyStreaks: PlayerDailyStreaks
-  onRenamePlayerName: (name: string) => boolean | Promise<boolean>
-  notifyGameEvent: (notification: GameNotification) => void
-  onClose: () => void
-}
 
 export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
   const screen = usePlayerProfileScreenState()

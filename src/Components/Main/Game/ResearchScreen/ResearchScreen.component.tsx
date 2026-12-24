@@ -1,5 +1,6 @@
 import { type FC, useState } from 'react'
 
+import type { ResearchScreenProps, ResearchTab } from './ResearchScreen.type'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
@@ -12,14 +13,6 @@ import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 
 import './ResearchScreen.style.css'
-
-type ResearchTab = 'compose' | 'patterns'
-
-type ResearchScreenProps = {
-  showIntroduction: boolean
-  onDismissIntroduction: () => void
-  onBack: () => void
-}
 
 export const ResearchScreen: FC<ResearchScreenProps> = ({
   showIntroduction,

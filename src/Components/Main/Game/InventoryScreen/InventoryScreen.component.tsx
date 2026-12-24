@@ -5,6 +5,7 @@ import type { GameTabOption } from '../GameTabs'
 import { InventoryScreenControls } from '../InventoryScreenControls'
 import { InventoryScreenStatus } from '../InventoryScreenStatus'
 import { InventoryScreenTabs } from '../InventoryScreenTabs'
+import type { InventoryScreenProps } from './InventoryScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
@@ -18,10 +19,6 @@ import { usePlayerProfile } from '../../../../Helpers/Systems/Profile'
 import './InventoryScreen.style.css'
 
 const inventoryTabValues: readonly InventoryScreenTab[] = ['items', 'resources']
-
-type InventoryScreenProps = {
-  onBack: () => void
-}
 
 export function InventoryScreen({ onBack }: InventoryScreenProps) {
   const inventory = usePlayerInventory()
