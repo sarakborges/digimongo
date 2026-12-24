@@ -2,7 +2,6 @@ import { type FormEvent, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
-import type { GameNotification } from '../../../../Types'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { FaUserPlus } from 'react-icons/fa6'
 

@@ -3,4 +3,7 @@ import type { DigimonTrainingConfirmationDetails } from '../DigimonTrainingConfi
 export type DigimonTrainingPanelResourcesProps = Omit<
   DigimonTrainingConfirmationDetails,
   'currentCp' | 'nextCp'
->
+> & {
+  currentCp?: number | null
+  nextCp?: number | null
+}

@@ -1,0 +1,17 @@
+.game-data-table-entry[data-variant='digitama'],
+.game-data-table-entry[data-variant='inventory'] {
+  cursor: default;
+}
+
+.game-data-table-entry[data-variant='inventory'] .game-data-table-entry-visual {
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
+  border-radius: var(--radius-md);
+  color: var(--palette-cyan);
+  background: color-mix(in srgb, var(--palette-blue) 12%, transparent);
+  font-size: var(--font-size-xl);
+}
+
+.game-data-table-entry[data-variant='inventory'] .game-data-table-entry-visual svg {
+  width: 20px;
+  height: 20px;
+}

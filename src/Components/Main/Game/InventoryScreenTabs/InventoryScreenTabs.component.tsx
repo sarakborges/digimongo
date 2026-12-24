@@ -2,8 +2,6 @@ import type { InventoryScreenTabsProps } from './InventoryScreenTabs.type'
 import { GameTabsSwipePages } from '../GameTabs'
 import { InventoryScreenTabPage } from '../InventoryScreenTabPage'
 
-import type { useInventoryScreen } from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
-
 const inventoryTabValues = ['items', 'resources'] as const
 
 export function InventoryScreenTabs({

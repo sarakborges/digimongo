@@ -22,7 +22,17 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = (props) => {
         currentCp={presentation.currentCp}
         nextCp={presentation.nextCp}
       />
-      <DigimonTrainingPanelResources {...presentation.confirmationDetails} />
+      <DigimonTrainingPanelResources
+        speciesName={presentation.confirmationDetails.speciesName}
+        energyValue={presentation.confirmationDetails.energyValue}
+        energyRequired={presentation.confirmationDetails.energyRequired}
+        energyAriaLabel={presentation.confirmationDetails.energyAriaLabel}
+        energyInsufficient={presentation.confirmationDetails.energyInsufficient}
+        speciesCodeValue={presentation.confirmationDetails.speciesCodeValue}
+        speciesCodeRequired={presentation.confirmationDetails.speciesCodeRequired}
+        speciesCodeAriaLabel={presentation.confirmationDetails.speciesCodeAriaLabel}
+        speciesCodeInsufficient={presentation.confirmationDetails.speciesCodeInsufficient}
+      />
       <DigimonTrainingPanelAction
         canTrain={presentation.canTrain}
         buttonLabel={presentation.buttonLabel}
