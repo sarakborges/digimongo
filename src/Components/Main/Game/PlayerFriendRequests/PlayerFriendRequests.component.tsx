@@ -22,7 +22,7 @@ export function PlayerFriendRequests({
   onCancel
 }: PlayerFriendRequestsProps) {
   return (
-    <GameScreenScrollArea className="player-friend-requests" gutter="compact">
+    <GameScreenScrollArea variant="friend-requests" gutter="compact">
       <PlayerFriendRequestsPage
         requests={sent}
         mode="sent"

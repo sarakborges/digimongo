@@ -57,7 +57,7 @@ export function DigitalEncyclopediaScreenContent({
   return (
     <GameScreenContentPanel
       key={selectedSpecies.id}
-      className="digital-encyclopedia-screen-detail-carousel"
+      variant="detail-carousel"
       onPointerDown={carousel.handlePointerDown}
       onPointerMove={carousel.handlePointerMove}
       onPointerUp={carousel.handlePointerUp}

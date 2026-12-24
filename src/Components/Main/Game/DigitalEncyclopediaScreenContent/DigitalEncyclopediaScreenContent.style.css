@@ -1,4 +1,4 @@
-.digital-encyclopedia-screen-detail-carousel {
+.game-screen-content-panel[data-variant='detail-carousel'] {
   touch-action: pan-y;
   animation: digital-encyclopedia-screen-detail-enter 220ms ease-out both;
 }

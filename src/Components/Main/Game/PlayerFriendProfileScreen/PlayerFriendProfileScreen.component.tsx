@@ -34,7 +34,7 @@ export function PlayerFriendProfileScreen({
       role="tabpanel"
     >
       <GameScreenScrollArea
-        className="player-friend-profile-content"
+        variant="player-friend-profile"
         gutter="none"
       >
         <PlayerProfileIdentity name={profile?.name ?? friend.name} readOnly />

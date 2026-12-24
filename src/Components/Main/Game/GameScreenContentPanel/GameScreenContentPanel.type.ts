@@ -6,6 +6,7 @@ export type GameScreenContentPanelProps = Omit<
 > & {
   variant?:
     | 'capture-success'
+    | 'detail-carousel'
     | 'loading'
     | 'quests'
     | 'research'

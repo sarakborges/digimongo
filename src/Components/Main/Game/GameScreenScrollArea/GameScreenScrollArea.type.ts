@@ -9,6 +9,8 @@ export type GameScreenScrollAreaProps = Omit<
   contentSpacing?: 'none' | 'screen'
   variant?:
     | 'collection-results'
+    | 'friend-requests'
+    | 'friends-list'
     | 'inventory-content'
     | 'player-friend-profile'
     | 'player-profile'

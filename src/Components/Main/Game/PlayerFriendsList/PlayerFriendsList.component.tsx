@@ -69,7 +69,7 @@ export function PlayerFriendsList({
       />
       {visibleFriends.length > 0 ? (
         <GameScreenScrollArea
-          className="player-friends-list"
+          variant="friends-list"
           gutter="compact"
           role="list"
         >

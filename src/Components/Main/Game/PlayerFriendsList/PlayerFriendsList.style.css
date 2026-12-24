@@ -1,4 +1,4 @@
-.player-friends-list {
+.game-screen-scroll-area[data-variant='friends-list'] {
   padding-bottom: var(--space-3);
 }
 
