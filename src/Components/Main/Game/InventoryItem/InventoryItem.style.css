@@ -1,5 +1,8 @@
-.inventory-item-icon {
+.game-list-item-leading[data-variant='inventory-icon'] {
   display: grid;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
   border-radius: var(--radius-md);
@@ -8,14 +11,7 @@
   font-size: var(--font-size-xl);
 }
 
-.inventory-item .game-list-item-leading.inventory-item-icon,
-.inventory-item-table .game-data-table-entry-visual.inventory-item-icon {
-  flex: 0 0 56px;
-  width: 56px;
-  height: 56px;
-}
-
-.inventory-item-icon svg {
+.game-list-item-leading[data-variant='inventory-icon'] svg {
   width: 20px;
   height: 20px;
 }

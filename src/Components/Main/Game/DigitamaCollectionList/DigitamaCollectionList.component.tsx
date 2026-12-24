@@ -1,4 +1,5 @@
 import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
+import { GameDataTableEntry } from '../../../../DesignSystem/GameDataTableEntry'
 import { DIGITAMA_BY_ID } from '../../../../GameData/Digitamas'
 import { DIGIMON_FIELD_BY_ID } from '../../../../GameData/Fields'
 import type { DigitamaCollectionListProps } from './DigitamaCollectionList.type'
@@ -39,17 +40,15 @@ export function DigitamaCollectionList({
           const presentation = getDigitamaPresentation(digitama.digitamaId)
 
           return (
-            <article className="game-data-table-entry digitama-collection-entry">
-              <span
-                className="game-data-table-entry-visual digitama-collection-entry-visual"
-                aria-hidden="true"
-              >
-                {presentation.image && <img src={presentation.image} alt="" />}
-              </span>
-              <strong className="game-data-table-entry-title">
-                {presentation.name}
-              </strong>
-            </article>
+            <GameDataTableEntry
+              visual={
+                presentation.image ? (
+                  <img src={presentation.image} alt="" />
+                ) : null
+              }
+              title={presentation.name}
+              variant="digitama"
+            />
           )
         }}
       />
