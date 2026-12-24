@@ -8,7 +8,7 @@ import type { useInventoryScreen } from '../../../../Helpers/Systems/Inventory/u
 type InventoryScreenTabsProps = {
   screen: ReturnType<typeof useInventoryScreen>
   pageStyle: CSSProperties
-  interactionClass: string
+  interactionState?: 'dragging' | 'settling'
   onTransitionEnd: TransitionEventHandler<HTMLDivElement>
 }
 
@@ -17,7 +17,7 @@ const inventoryTabValues = ['items', 'resources'] as const
 export function InventoryScreenTabs({
   screen,
   pageStyle,
-  interactionClass,
+  interactionState,
   onTransitionEnd
 }: InventoryScreenTabsProps) {
   return (
@@ -25,7 +25,7 @@ export function InventoryScreenTabs({
       activeTab={screen.activeTab}
       tabValues={inventoryTabValues}
       pageStyle={pageStyle}
-      interactionClass={interactionClass}
+      interactionState={interactionState}
       onTransitionEnd={onTransitionEnd}
       renderTab={(tab) => (
         <InventoryScreenTabPage

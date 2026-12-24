@@ -23,7 +23,7 @@ type DigimonCollectionScreenContentProps = {
   digitamas: PlayerDigitama[]
   speciesById: Record<string, DigimonSpecies>
   pageStyle: CSSProperties
-  interactionClass: string
+  interactionState?: 'dragging' | 'settling'
   onTransitionEnd: TransitionEventHandler<HTMLDivElement>
   onSearchChange: (value: string) => void
   onSelect: (digimon: CapturedDigimon) => void
@@ -38,7 +38,7 @@ export function DigimonCollectionScreenContent({
   digitamas,
   speciesById,
   pageStyle,
-  interactionClass,
+  interactionState,
   onTransitionEnd,
   onSearchChange,
   onSelect
@@ -48,7 +48,7 @@ export function DigimonCollectionScreenContent({
       activeTab={activeTab}
       tabValues={DIGIMON_COLLECTION_TAB_VALUES}
       pageStyle={pageStyle}
-      interactionClass={interactionClass}
+      interactionState={interactionState}
       onTransitionEnd={onTransitionEnd}
       renderTab={(tab) => (
         <GameScreenContentPanel role="tabpanel">
