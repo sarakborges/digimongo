@@ -1,13 +1,6 @@
-import type { ReactNode } from 'react'
+import type { GameDataTableProps } from './GameDataTable.type'
 
 import './GameDataTable.style.css'
-
-type GameDataTableProps<Item> = {
-  items: readonly Item[]
-  getKey: (item: Item) => string | number
-  renderItem: (item: Item) => ReactNode
-  className?: string
-}
 
 export function GameDataTable<Item>({
   items,

@@ -1,12 +1,8 @@
-import type { ButtonHTMLAttributes, FC } from 'react'
+import type { FC } from 'react'
+
+import type { ButtonProps } from './Button.type'
 
 import './Button.style.css'
-
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'violet'
-  size?: 'default' | 'control'
-  small?: boolean
-}
 
 export const Button: FC<ButtonProps> = ({
   children,

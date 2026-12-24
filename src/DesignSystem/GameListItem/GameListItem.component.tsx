@@ -1,16 +1,7 @@
-import type { ReactNode } from 'react'
-
 import { Button } from '../Button'
+import type { GameListItemProps } from './GameListItem.type'
 
 import './GameListItem.style.css'
-
-type GameListItemProps = {
-  children: ReactNode
-  className?: string
-  ariaLabel?: string
-  onClick?: () => void
-  disabled?: boolean
-}
 
 export function GameListItem({
   children,
