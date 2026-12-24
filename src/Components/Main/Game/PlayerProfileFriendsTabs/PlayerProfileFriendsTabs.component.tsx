@@ -1,37 +1,16 @@
 import { useEffect, useState } from 'react'
 
-import type {
-  GameNotification,
-  PlayerFriend,
-  PlayerFriendRequest
-} from '../../../../Types'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileFriendsTabPage } from '../PlayerProfileFriendsTabPage'
+import type {
+  PlayerFriendsTab,
+  PlayerProfileFriendsTabsProps
+} from './PlayerProfileFriendsTabs.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
-
-type PlayerFriendsTab = 'list' | 'requests' | 'add'
-
-type PlayerProfileFriendsTabsProps = {
-  friends: PlayerFriend[]
-  sentRequests: PlayerFriendRequest[]
-  receivedRequests: PlayerFriendRequest[]
-  friendCode: string
-  disabled: boolean
-  notifyGameEvent: (notification: GameNotification) => void
-  onSelectFriend: (friend: PlayerFriend) => void
-  onAddFriend: (friendCode: string) => Promise<boolean>
-  onAcceptRequest: (requestId: string) => Promise<void>
-  onRejectRequest: (requestId: string) => Promise<void>
-  onCancelRequest: (requestId: string) => Promise<void>
-  onBoundarySwipe: (direction: -1 | 1) => boolean
-  friendSortDirection: 'ascending' | 'descending'
-  isFriendsTabActive: boolean
-  onSortControlVisibilityChange: (visible: boolean) => void
-}
 
 export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')

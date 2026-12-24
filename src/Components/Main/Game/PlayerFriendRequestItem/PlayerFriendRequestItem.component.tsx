@@ -1,21 +1,11 @@
 import { Button } from '../../../../DesignSystem/Button'
 import { GameListItem } from '../../../../DesignSystem/GameListItem'
-import type { PlayerFriendRequest } from '../../../../Types'
 import { FaCheck, FaTrash, FaXmark } from 'react-icons/fa6'
-
 import { PlayerAvatarIcon } from '../PlayerAvatarIcon'
+import type { PlayerFriendRequestItemProps } from './PlayerFriendRequestItem.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
-
-type PlayerFriendRequestItemProps = {
-  request: PlayerFriendRequest
-  mode: 'sent' | 'received'
-  disabled: boolean
-  onAccept: (requestId: string) => void
-  onReject: (requestId: string) => void
-  onCancel: (requestId: string) => void
-}
 
 export function PlayerFriendRequestItem({
   request,
@@ -66,9 +56,7 @@ export function PlayerFriendRequestItem({
 
   return (
     <GameListItem className="player-friend-request-item">
-      <span className="game-list-item-leading player-friend-request-avatar">
-        <FaUser aria-hidden="true" />
-      </span>
+      <PlayerAvatarIcon />
       <span className="game-list-item-copy">
         <strong className="game-list-item-title">{request.name}</strong>
         <span className="game-list-item-description">

@@ -6,17 +6,12 @@ import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendGiftStatus } from '../PlayerFriendGiftStatus'
 import { PlayerFriendsListControls } from '../PlayerFriendsListControls'
 import { PlayerAvatarIcon } from '../PlayerAvatarIcon'
+import type { PlayerFriendsListProps } from './PlayerFriendsList.type'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
+import { formatFriendCode, getVisibleFriends } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerFriendsList.style.css'
-
-type PlayerFriendsListProps = {
-  friends: PlayerFriend[]
-  sortDirection: 'ascending' | 'descending'
-  onSelect: (friend: PlayerFriend) => void
-}
 
 export function PlayerFriendsList({
   friends,
@@ -25,31 +20,10 @@ export function PlayerFriendsList({
 }: PlayerFriendsListProps) {
   const [searchTerm, setSearchTerm] = useState('')
   const locale = getTextLocale()
-
-  const visibleFriends = useMemo(() => {
-    const normalizedSearch = searchTerm.trim().toLocaleLowerCase(locale)
-
-    return [...friends]
-      .filter((friend) => {
-        if (!normalizedSearch) return true
-
-        return [
-          friend.name,
-          friend.friendCode,
-          formatFriendCode(friend.friendCode)
-        ].some((value) =>
-          value.toLocaleLowerCase(locale).includes(normalizedSearch)
-        )
-      })
-      .sort((left, right) => {
-        const comparison = left.name.localeCompare(right.name, locale, {
-          numeric: true,
-          sensitivity: 'base'
-        })
-
-        return sortDirection === 'ascending' ? comparison : -comparison
-      })
-  }, [friends, locale, searchTerm, sortDirection])
+  const visibleFriends = useMemo(
+    () => getVisibleFriends({ friends, searchTerm, locale, sortDirection }),
+    [friends, locale, searchTerm, sortDirection]
+  )
 
   if (friends.length === 0) {
     return (
@@ -67,11 +41,7 @@ export function PlayerFriendsList({
         onSearchChange={setSearchTerm}
       />
       {visibleFriends.length > 0 ? (
-        <GameScreenScrollArea
-          variant="friends-list"
-          gutter="compact"
-          role="list"
-        >
+        <GameScreenScrollArea variant="friends-list" gutter="compact" role="list">
           {visibleFriends.map((friend) => (
             <GameListItem
               key={friend.id}
