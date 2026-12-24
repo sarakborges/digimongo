@@ -1,4 +1,3 @@
-import type { DigimonSpecies } from '../../../../Types'
 import { DigimonCatalogEntry } from '../DigimonCatalogEntry'
 import type { DigitalEncyclopediaEntryProps } from './DigitalEncyclopediaEntry.type'
 

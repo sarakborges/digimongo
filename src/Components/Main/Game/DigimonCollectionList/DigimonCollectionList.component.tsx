@@ -1,4 +1,3 @@
-import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 import { DigimonCatalogEntry } from '../DigimonCatalogEntry'
 import type { DigimonCollectionListProps } from './DigimonCollectionList.type'
 
