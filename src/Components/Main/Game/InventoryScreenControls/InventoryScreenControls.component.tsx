@@ -1,15 +1,8 @@
-import { GameListControls } from '../../../../DesignSystem/GameListControls'
 import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-type InventoryScreenControlsProps = {
-  format: 'table' | 'list'
-  sortMethod: string
-  sortDirection: 'ascending' | 'descending'
-  onFormatChange: (format: 'table' | 'list') => void
-  onSortChange: (method: string) => void
-}
+import { GameListControls } from '../GameListControls'
+import type { InventoryScreenControlsProps } from './InventoryScreenControls.type'
 
 export function InventoryScreenControls({
   format,

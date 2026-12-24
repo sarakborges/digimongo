@@ -1,10 +1,10 @@
-import type { ComponentProps } from 'react'
+import { FaClock } from 'react-icons/fa6'
 
 import { GameListControls } from './GameListControls.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Design System/GameListControls/GameListControls',
+  title: 'Components/Main/Game/GameListControls/GameListControls',
   component: GameListControls,
   tags: ['autodocs']
 } satisfies Meta<typeof GameListControls>
@@ -15,15 +15,15 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     format: 'table',
-    sortValue: 'Sample value',
+    sortValue: 'recent',
     sortDirection: 'ascending',
     sortOptions: [
-      { value: 'Sample value', label: 'Sample label', icon: 'Sample content' }
+      { value: 'recent', label: 'Recent', icon: <FaClock aria-hidden="true" /> }
     ],
-    sortMenuLabel: 'Sample value',
-    viewButtonLabel: 'Sample value',
-    sortButtonLabel: 'Sample value',
+    sortMenuLabel: 'Sort options',
+    viewButtonLabel: 'Switch to list view',
+    sortButtonLabel: 'Sort by recent, ascending',
     onFormatChange: () => undefined,
     onSortChange: () => undefined
-  } as unknown as ComponentProps<typeof GameListControls>
+  }
 }
