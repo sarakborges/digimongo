@@ -1,3 +1,5 @@
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
+import { MainMenuScreenOption } from '../MainMenuScreenOption'
 import {
   FaBookOpen,
   FaBoxOpen,
@@ -7,9 +9,6 @@ import {
 } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { MainMenuScreenOption } from '../MainMenuScreenOption'
 
 import './MainMenuScreenOptions.style.css'
 
