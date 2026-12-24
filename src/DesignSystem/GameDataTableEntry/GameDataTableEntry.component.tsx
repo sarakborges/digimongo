@@ -12,9 +12,10 @@ export function GameDataTableEntry({
   metaPosition = 'after-title',
   artworkEffect = 'none'
 }: GameDataTableEntryProps) {
-  const metaElement = meta ? (
-    <span className="game-data-table-entry-meta">{meta}</span>
-  ) : null
+  const metaElement =
+    meta === undefined || meta === null ? null : (
+      <span className="game-data-table-entry-meta">{meta}</span>
+    )
 
   return (
     <Button

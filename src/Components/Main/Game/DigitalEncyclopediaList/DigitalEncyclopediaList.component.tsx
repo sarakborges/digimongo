@@ -18,7 +18,7 @@ export function DigitalEncyclopediaList({
   onSelectSpecies
 }: DigitalEncyclopediaListProps) {
   return (
-    <GameScreenContentPanel className="digital-encyclopedia-list-enter">
+    <GameScreenContentPanel animation="slide-in">
       <div className="digital-encyclopedia-screen-search">
         <Input
           id="digital-encyclopedia-search"
@@ -39,8 +39,8 @@ export function DigitalEncyclopediaList({
           />
         ) : (
           <GameScreenScrollArea
-            className="digital-encyclopedia-screen-list"
             gutter="wide"
+            contentSpacing="screen"
             role="list"
           >
             {speciesList.map((species) => (

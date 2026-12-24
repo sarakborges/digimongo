@@ -1,32 +1,20 @@
-import type { HTMLAttributes, ReactNode } from 'react'
+import type { GameScreenScrollAreaProps } from './GameScreenScrollArea.type'
 
 import './GameScreenScrollArea.style.css'
-
-type GameScreenScrollAreaProps = Omit<
-  HTMLAttributes<HTMLDivElement>,
-  'className'
-> & {
-  children: ReactNode
-  className?: string
-  gutter?: 'none' | 'compact' | 'medium' | 'wide'
-}
 
 export function GameScreenScrollArea({
   children,
   className,
   gutter = 'wide',
+  contentSpacing = 'none',
   ...props
 }: GameScreenScrollAreaProps) {
   return (
     <div
       {...props}
-      className={[
-        'game-screen-scroll-area',
-        'game-screen-scroll-area-' + gutter,
-        className
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      className={['game-screen-scroll-area', className].filter(Boolean).join(' ')}
+      data-gutter={gutter}
+      data-content-spacing={contentSpacing}
     >
       {children}
     </div>

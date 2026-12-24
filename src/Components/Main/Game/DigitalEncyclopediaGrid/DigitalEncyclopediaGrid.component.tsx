@@ -4,17 +4,12 @@ import type { DigitalEncyclopediaGridProps } from './DigitalEncyclopediaGrid.typ
 import { DigimonArtwork } from '../DigimonArtwork'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 
-import './DigitalEncyclopediaGrid.style.css'
-
 export function DigitalEncyclopediaGrid({
   speciesList,
   onSelectSpecies
 }: DigitalEncyclopediaGridProps) {
   return (
-    <GameScreenScrollArea
-      className="digital-encyclopedia-screen-grid"
-      gutter="wide"
-    >
+    <GameScreenScrollArea gutter="wide" contentSpacing="screen">
       <GameDataTable
         items={speciesList}
         getKey={(species) => species.id}

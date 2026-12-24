@@ -32,24 +32,28 @@
   background: transparent;
 }
 
-.game-screen-scroll-area-wide {
+.game-screen-scroll-area[data-gutter='wide'] {
   margin-inline: calc(-1 * var(--space-4));
   padding-inline: var(--space-4);
 }
 
-.game-screen-scroll-area-medium {
+.game-screen-scroll-area[data-gutter='medium'] {
   margin-inline: calc(-1 * var(--space-4));
   padding-inline: var(--space-4);
   scrollbar-color: color-mix(in srgb, var(--palette-cyan) 42%, transparent)
     transparent;
 }
 
-.game-screen-scroll-area-compact {
+.game-screen-scroll-area[data-gutter='compact'] {
   margin-inline: calc(-1 * var(--space-3));
   padding-inline: var(--space-3);
 }
 
-.game-screen-scroll-area-none {
+.game-screen-scroll-area[data-gutter='none'] {
   margin-inline: 0;
   padding-inline: 0;
+}
+
+.game-screen-scroll-area[data-content-spacing='screen'] {
+  padding-block: var(--space-3) 60px;
 }
