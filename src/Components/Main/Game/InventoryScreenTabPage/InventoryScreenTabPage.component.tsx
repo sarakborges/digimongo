@@ -6,8 +6,6 @@ import type { InventoryScreenTabPageProps } from './InventoryScreenTabPage.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-import './InventoryScreenTabPage.style.css'
-
 export function InventoryScreenTabPage({
   tab,
   itemCategories,
