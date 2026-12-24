@@ -41,8 +41,8 @@ jobs:
             ['diff', '--name-only', 'HEAD^1', 'HEAD'],
             { encoding: 'utf8' }
           )
-            .split('\\n')
-            .filter((path) => path && /\\.(tsx?|css)$/.test(path) && existsSync(path))
+            .split('\n')
+            .filter((path) => path && (path.endsWith('.ts') || path.endsWith('.tsx') || path.endsWith('.css')) && existsSync(path))
 
           if (changedFiles.length) {
             const result = spawnSync(
@@ -58,13 +58,11 @@ jobs:
             ['diff', '--name-only', 'HEAD'],
             { encoding: 'utf8' }
           )
-            .split('\\n')
+            .split('\n')
             .filter(Boolean)
 
           for (const path of formattedFiles) {
-            console.log(
-              `FORMATTED_FILE ${path} ${readFileSync(path).toString('base64')}`
-            )
+            console.log('FORMATTED_FILE ' + path + ' ' + readFileSync(path).toString('base64'))
           }
           NODE
 
