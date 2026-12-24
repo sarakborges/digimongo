@@ -1,5 +1,4 @@
-import type { ComponentProps } from 'react'
-
+import { DIGIMON_ATTACKS } from '../../../../GameData/Attacks'
 import { DigimonDetailsAttacks } from './DigimonDetailsAttacks.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -14,6 +13,10 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    attacks: [{ label: 'Sample label' }]
-  } as unknown as ComponentProps<typeof DigimonDetailsAttacks>
+    attacks: [
+      { label: 'Fast attack', attack: DIGIMON_ATTACKS['charge'] },
+      { label: 'Charged attack', attack: DIGIMON_ATTACKS['summon'] },
+      { label: 'Additional attack' }
+    ]
+  }
 }
