@@ -2,8 +2,8 @@ import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenLayout } from '../GameScreenLayout'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
+import { GameScreenState } from '../GameScreenState'
 import { InventoryScreenControls } from '../InventoryScreenControls'
-import { InventoryScreenStatus } from '../InventoryScreenStatus'
 import { InventoryScreenTabs } from '../InventoryScreenTabs'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -80,7 +80,19 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
       onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_INVENTORY_SCREEN_LABEL')}
     >
-      <InventoryScreenStatus status={inventory.status} />
+      {inventory.status === 'loading' && (
+        <GameScreenState
+          variant="loading"
+          message={getTexts('GAME_INVENTORY_LOADING')}
+        />
+      )}
+      {inventory.status === 'error' && (
+        <GameScreenState
+          variant="error"
+          title={getTexts('GAME_INVENTORY_ERROR_TITLE')}
+          description={getTexts('GAME_INVENTORY_ERROR_DESCRIPTION')}
+        />
+      )}
       {inventory.status === 'ready' && (
         <InventoryScreenTabs
           screen={screen}
