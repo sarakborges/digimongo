@@ -1,0 +1,104 @@
+.digimon-attack-table {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin-bottom: var(--space-10);
+}
+
+.digimon-attack-table-title {
+  margin: 0;
+  color: var(--palette-white);
+  font-size: var(--font-size-xs);
+  font-weight: 900;
+  letter-spacing: var(--letter-spacing-wider);
+}
+
+.digimon-attack-table-content,
+.digimon-attack-table-rows {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.digimon-attack-table-header,
+.digimon-attack-table-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.digimon-attack-table-header {
+  padding-bottom: var(--space-2);
+}
+
+.digimon-attack-table-header > span {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--palette-white);
+  font-size: var(--font-size-xs);
+  font-weight: 900;
+  letter-spacing: var(--letter-spacing-wider);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.digimon-attack-table-row > * {
+  min-width: 0;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--palette-white) 88%, transparent);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.digimon-attack-table-name {
+  color: var(--palette-white);
+  font-weight: 850;
+}
+
+.digimon-attack-table-element {
+  color: var(--palette-cyan);
+}
+
+.digimon-attack-table-damage,
+.digimon-attack-table-cooldown {
+  font-variant-numeric: tabular-nums;
+}
+
+.digimon-attack-table-damage,
+.digimon-attack-table-header > span:nth-child(3) {
+  text-align: center;
+}
+
+.digimon-attack-table-cooldown,
+.digimon-attack-table-header > span:nth-child(4) {
+  text-align: right;
+}
+
+.digimon-attack-table[data-variant='details'] .digimon-attack-table-name {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.digimon-attack-table[data-variant='reference'] .digimon-attack-table-rows {
+  max-block-size: calc(
+    5lh + var(--space-10) + var(--space-4) + var(--space-2) +
+      var(--space-2) + 5px
+  );
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  font-size: var(--font-size-xs);
+  line-height: 1.2;
+}
+
+.digimon-attack-table[data-variant='reference'] .digimon-attack-table-row {
+  padding-top: var(--space-2);
+  border-top: 1px solid color-mix(in srgb, var(--palette-white) 12%, transparent);
+}
