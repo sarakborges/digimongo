@@ -1,19 +1,9 @@
 import { GameListControls } from '../../../../DesignSystem/GameListControls'
-import type {
-  DigimonCollectionSortDirection,
-  DigimonCollectionSortMethod
-} from '../../../../Types'
+import type { DigimonCollectionSortMethod } from '../../../../Types'
 import { FaArrowDownAZ, FaBolt, FaClock } from 'react-icons/fa6'
+import type { DigimonCollectionScreenControlsProps } from './DigimonCollectionScreenControls.type'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-type DigimonCollectionScreenControlsProps = {
-  format: 'table' | 'list'
-  sortMethod: DigimonCollectionSortMethod
-  sortDirection: DigimonCollectionSortDirection
-  onFormatChange: (format: 'table' | 'list') => void
-  onSortChange: (method: DigimonCollectionSortMethod) => void
-}
 
 export function DigimonCollectionScreenControls({
   format,
