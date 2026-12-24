@@ -1,5 +1,3 @@
-import type { ComponentProps } from 'react'
-
 import { PlayerFriendRequestsPage } from './PlayerFriendRequestsPage.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -28,5 +26,5 @@ export const Default: Story = {
     onAccept: () => undefined,
     onReject: () => undefined,
     onCancel: () => undefined
-  } as unknown as ComponentProps<typeof PlayerFriendRequestsPage>
+  }
 }

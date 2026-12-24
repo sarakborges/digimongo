@@ -1,8 +1,8 @@
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenLayout } from '../GameScreenLayout'
+import { GameScreenState } from '../GameScreenState'
 import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
-import { GameScreenState } from '../GameScreenState'
 import { InventoryScreenControls } from '../InventoryScreenControls'
 import { InventoryScreenTabs } from '../InventoryScreenTabs'
 

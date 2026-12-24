@@ -21,10 +21,7 @@ export function GameScreenState(props: GameScreenStateProps) {
   }
 
   return (
-    <div
-      className="game-screen-state"
-      data-variant={props.variant}
-    >
+    <div className="game-screen-state" data-variant={props.variant}>
       <span className="game-screen-state-title">{props.title}</span>
       {props.description && (
         <p className="game-screen-state-description">{props.description}</p>

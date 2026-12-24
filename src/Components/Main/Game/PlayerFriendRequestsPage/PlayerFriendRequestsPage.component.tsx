@@ -1,19 +1,10 @@
-import type { PlayerFriendRequest } from '../../../../Types'
-import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
+import { GameScreenState } from '../GameScreenState'
 import { PlayerFriendRequestItem } from '../PlayerFriendRequestItem'
+import type { PlayerFriendRequestsPageProps } from './PlayerFriendRequestsPage.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './PlayerFriendRequestsPage.style.css'
-
-type PlayerFriendRequestsPageProps = {
-  requests: PlayerFriendRequest[]
-  mode: 'sent' | 'received'
-  disabled: boolean
-  onAccept: (requestId: string) => void
-  onReject: (requestId: string) => void
-  onCancel: (requestId: string) => void
-}
 
 export function PlayerFriendRequestsPage({
   requests,
@@ -38,7 +29,8 @@ export function PlayerFriendRequestsPage({
       <div className="player-friend-requests-list" role="list">
         {requests.length === 0 ? (
           <div className="player-friend-requests-empty" role="listitem">
-            <DigimonCollectionEmptyState
+            <GameScreenState
+              variant="empty"
               title={getTexts(
                 mode === 'received'
                   ? 'GAME_FRIENDS_RECEIVED_EMPTY_TITLE'
