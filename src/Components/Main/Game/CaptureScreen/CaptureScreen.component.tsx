@@ -1,11 +1,11 @@
 import type { FC } from 'react'
 
-import type { CaptureScreenProps } from './CaptureScreen.type'
 import { CaptureScreenArena } from '../CaptureScreenArena'
 import { CaptureScreenFailureResult } from '../CaptureScreenFailureResult'
 import { CaptureScreenHeader } from '../CaptureScreenHeader'
 import { CaptureScreenInstructions } from '../CaptureScreenInstructions'
 import { GameScreenLayout } from '../GameScreenLayout'
+import type { CaptureScreenProps } from './CaptureScreen.type'
 
 import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'

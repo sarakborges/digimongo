@@ -1,8 +1,8 @@
 import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '../../../../DesignSystem/GameDataTableEntry'
-import type { DigitalEncyclopediaGridProps } from './DigitalEncyclopediaGrid.type'
 import { DigimonArtwork } from '../DigimonArtwork'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
+import type { DigitalEncyclopediaGridProps } from './DigitalEncyclopediaGrid.type'
 
 export function DigitalEncyclopediaGrid({
   speciesList,

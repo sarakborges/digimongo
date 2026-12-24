@@ -1,10 +1,11 @@
+import { DigimonListEntry } from '../DigimonListEntry'
+import type { DigimonCollectionListProps } from './DigimonCollectionList.type'
+
 import {
   getDigimonCp,
   getDigimonDisplayName
 } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
-import { DigimonListEntry } from '../DigimonListEntry'
-import type { DigimonCollectionListProps } from './DigimonCollectionList.type'
 
 import './DigimonCollectionList.style.css'
 

@@ -1,8 +1,8 @@
-import type { PlayerProfileMeTabProps } from './PlayerProfileMeTab.type'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
+import type { PlayerProfileMeTabProps } from './PlayerProfileMeTab.type'
 
 export function PlayerProfileMeTab({
   name,

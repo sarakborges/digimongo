@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
-import type { DigimonTrainingPanelActionProps } from './DigimonTrainingPanelAction.type'
 import { Button } from '../../../../DesignSystem/Button'
 import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
 import { DigimonTrainingConfirmationModal } from '../DigimonTrainingConfirmationModal'
+import type { DigimonTrainingPanelActionProps } from './DigimonTrainingPanelAction.type'
 import { FaArrowUp } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'

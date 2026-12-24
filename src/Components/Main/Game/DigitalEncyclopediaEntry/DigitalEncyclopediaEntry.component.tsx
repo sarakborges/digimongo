@@ -1,5 +1,5 @@
-import type { DigitalEncyclopediaEntryProps } from './DigitalEncyclopediaEntry.type'
 import { DigimonListEntry } from '../DigimonListEntry'
+import type { DigitalEncyclopediaEntryProps } from './DigitalEncyclopediaEntry.type'
 
 export function DigitalEncyclopediaEntry({
   species,

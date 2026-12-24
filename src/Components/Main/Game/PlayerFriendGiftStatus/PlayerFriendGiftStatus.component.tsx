@@ -1,7 +1,7 @@
+import type { PlayerFriendGiftStatusProps } from './PlayerFriendGiftStatus.type'
 import { FaGift } from 'react-icons/fa6'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-import type { PlayerFriendGiftStatusProps } from './PlayerFriendGiftStatus.type'
 
 function formatGiftSentAt(value: string) {
   const date = new Date(value)
@@ -22,10 +22,7 @@ export function PlayerFriendGiftStatus({
   return (
     <span className="player-friends-list-gift-status-group">
       {receivedAt && (
-        <span
-          className="player-friends-list-gift-status"
-          data-state="received"
-        >
+        <span className="player-friends-list-gift-status" data-state="received">
           <FaGift aria-hidden="true" />
           {getTexts('GAME_FRIENDS_GIFT_TO_OPEN_LABEL', {
             '{{DATE}}': formatGiftSentAt(receivedAt)

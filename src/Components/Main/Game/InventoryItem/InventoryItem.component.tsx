@@ -1,6 +1,6 @@
-import type { InventoryItemProps } from './InventoryItem.type'
-import { GameListItem } from '../../../../DesignSystem/GameListItem'
 import { GameDataTableEntry } from '../../../../DesignSystem/GameDataTableEntry'
+import { GameListItem } from '../../../../DesignSystem/GameListItem'
+import type { InventoryItemProps } from './InventoryItem.type'
 import { FaBoxOpen, FaGift } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'

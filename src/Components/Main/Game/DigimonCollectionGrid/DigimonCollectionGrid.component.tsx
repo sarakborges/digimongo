@@ -1,9 +1,9 @@
 import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '../../../../DesignSystem/GameDataTableEntry'
-import type { DigimonCollectionGridProps } from './DigimonCollectionGrid.type'
 import { DigimonArtwork } from '../DigimonArtwork'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { DigimonCollectionList } from '../DigimonCollectionList'
+import type { DigimonCollectionGridProps } from './DigimonCollectionGrid.type'
 
 import {
   getDigimonCp,

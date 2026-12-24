@@ -1,5 +1,5 @@
-import type { DigimonDetailsCarouselProps } from './DigimonDetailsCarousel.type'
 import { DigimonDetailsCarouselPage } from '../DigimonDetailsCarouselPage'
+import type { DigimonDetailsCarouselProps } from './DigimonDetailsCarousel.type'
 
 import './DigimonDetailsCarousel.style.css'
 

@@ -11,7 +11,9 @@
   font-size: var(--font-size-xl);
 }
 
-.game-data-table-entry[data-variant='inventory'] .game-data-table-entry-visual svg {
+.game-data-table-entry[data-variant='inventory']
+  .game-data-table-entry-visual
+  svg {
   width: 20px;
   height: 20px;
 }

@@ -3,11 +3,10 @@ import { DigitalEncyclopediaScreenControls } from '../DigitalEncyclopediaScreenC
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenLayout } from '../GameScreenLayout'
+import type { DigitalEncyclopediaScreenProps } from './DigitalEncyclopediaScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
-
-import type { DigitalEncyclopediaScreenProps } from './DigitalEncyclopediaScreen.type'
 
 import './DigitalEncyclopediaScreen.style.css'
 

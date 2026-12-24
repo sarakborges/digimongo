@@ -1,5 +1,5 @@
-import type { DigimonDetailsCarouselPageProps } from './DigimonDetailsCarouselPage.type'
 import { DigimonDetailsScreenPage } from '../DigimonDetailsScreenPage'
+import type { DigimonDetailsCarouselPageProps } from './DigimonDetailsCarouselPage.type'
 
 export function DigimonDetailsCarouselPage({
   digimon,

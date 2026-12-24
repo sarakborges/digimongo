@@ -3,11 +3,11 @@ import { type FormEvent, useState } from 'react'
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
+import type { PlayerFriendAddProps } from './PlayerFriendAdd.type'
 import { FaUserPlus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
-import type { PlayerFriendAddProps } from './PlayerFriendAdd.type'
 
 import './PlayerFriendAdd.style.css'
 

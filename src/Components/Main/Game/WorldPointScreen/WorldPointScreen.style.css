@@ -16,7 +16,8 @@
   justify-content: center;
 }
 
-.game-screen-layout[data-screen='world-point'][data-variant='access-point'] > .game-screen-layout-controls {
+.game-screen-layout[data-screen='world-point'][data-variant='access-point']
+  > .game-screen-layout-controls {
   padding-bottom: calc(var(--control-height) + var(--space-4));
 }
 

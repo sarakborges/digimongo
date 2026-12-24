@@ -2,8 +2,8 @@ import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '../../../../DesignSystem/GameDataTableEntry'
 import { DIGITAMA_BY_ID } from '../../../../GameData/Digitamas'
 import { DIGIMON_FIELD_BY_ID } from '../../../../GameData/Fields'
-import type { DigitamaCollectionListProps } from './DigitamaCollectionList.type'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
+import type { DigitamaCollectionListProps } from './DigitamaCollectionList.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 

@@ -1,11 +1,11 @@
 import type { FC } from 'react'
 
-import type { QuestsScreenProps } from './QuestsScreen.type'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
 import { GameWorkInProgress } from '../GameWorkInProgress'
+import type { QuestsScreenProps } from './QuestsScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 

@@ -1,10 +1,10 @@
 import type { FC } from 'react'
 
-import type { PlayerProfileScreenProps } from './PlayerProfileScreen.type'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenLayout } from '../GameScreenLayout'
 import { PlayerFriendsSortButton } from '../PlayerFriendsSortButton'
 import { PlayerProfileScreenTabs } from '../PlayerProfileScreenTabs'
+import type { PlayerProfileScreenProps } from './PlayerProfileScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerProfileScreenState } from '../../../../Helpers/Systems/Profile'

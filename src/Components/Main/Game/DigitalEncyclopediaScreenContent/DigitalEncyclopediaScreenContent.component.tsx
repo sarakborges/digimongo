@@ -2,10 +2,9 @@ import { DigitalEncyclopediaDetail } from '../DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameTabsSwipePages } from '../GameTabs'
+import type { DigitalEncyclopediaScreenContentProps } from './DigitalEncyclopediaScreenContent.type'
 
 import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
-
-import type { DigitalEncyclopediaScreenContentProps } from './DigitalEncyclopediaScreenContent.type'
 
 import './DigitalEncyclopediaScreenContent.style.css'
 

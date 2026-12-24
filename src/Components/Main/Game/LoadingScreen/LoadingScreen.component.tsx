@@ -1,9 +1,9 @@
 import type { FC, TransitionEvent } from 'react'
 
-import type { LoadingScreenProps } from './LoadingScreen.type'
 import { Button } from '../../../../DesignSystem/Button'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
+import type { LoadingScreenProps } from './LoadingScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 

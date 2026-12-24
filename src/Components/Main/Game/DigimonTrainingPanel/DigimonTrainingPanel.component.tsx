@@ -1,11 +1,11 @@
 import type { FC } from 'react'
 
-import type { DigimonTrainingPanelProps } from './DigimonTrainingPanel.type'
 import { DigimonTrainingPanelAction } from '../DigimonTrainingPanelAction'
 import { DigimonTrainingPanelHeader } from '../DigimonTrainingPanelHeader'
 import { DigimonTrainingPanelResources } from '../DigimonTrainingPanelResources'
-
 import { getDigimonTrainingPanelData } from './DigimonTrainingPanel.helper'
+import type { DigimonTrainingPanelProps } from './DigimonTrainingPanel.type'
+
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonTrainingPanel.style.css'
@@ -29,9 +29,15 @@ export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = (props) => {
         energyAriaLabel={presentation.confirmationDetails.energyAriaLabel}
         energyInsufficient={presentation.confirmationDetails.energyInsufficient}
         speciesCodeValue={presentation.confirmationDetails.speciesCodeValue}
-        speciesCodeRequired={presentation.confirmationDetails.speciesCodeRequired}
-        speciesCodeAriaLabel={presentation.confirmationDetails.speciesCodeAriaLabel}
-        speciesCodeInsufficient={presentation.confirmationDetails.speciesCodeInsufficient}
+        speciesCodeRequired={
+          presentation.confirmationDetails.speciesCodeRequired
+        }
+        speciesCodeAriaLabel={
+          presentation.confirmationDetails.speciesCodeAriaLabel
+        }
+        speciesCodeInsufficient={
+          presentation.confirmationDetails.speciesCodeInsufficient
+        }
       />
       <DigimonTrainingPanelAction
         canTrain={presentation.canTrain}

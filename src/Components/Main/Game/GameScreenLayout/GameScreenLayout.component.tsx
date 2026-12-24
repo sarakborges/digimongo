@@ -17,9 +17,7 @@ export function GameScreenLayout({
         <div className="game-screen-layout-controls">{controls}</div>
       )}
       {closeButton != null && (
-        <div className="game-screen-layout-header-controls">
-          {closeButton}
-        </div>
+        <div className="game-screen-layout-header-controls">{closeButton}</div>
       )}
     </section>
   )

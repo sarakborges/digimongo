@@ -1,6 +1,5 @@
 import { type FC, useState } from 'react'
 
-import type { ResearchScreenProps, ResearchTab } from './ResearchScreen.type'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
@@ -8,6 +7,7 @@ import { GameScreenLayout } from '../GameScreenLayout'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { GameWorkInProgress } from '../GameWorkInProgress'
+import type { ResearchScreenProps, ResearchTab } from './ResearchScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'

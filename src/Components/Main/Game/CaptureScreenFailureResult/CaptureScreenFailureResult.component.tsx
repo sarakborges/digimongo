@@ -1,6 +1,6 @@
-import type { CaptureScreenFailureResultProps } from './CaptureScreenFailureResult.type'
 import { Button } from '../../../../DesignSystem/Button'
 import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
+import type { CaptureScreenFailureResultProps } from './CaptureScreenFailureResult.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -16,11 +16,7 @@ export function CaptureScreenFailureResult({
   onExit
 }: CaptureScreenFailureResultProps) {
   return (
-    <div
-      ref={resultRef}
-      className="capture-screen-result"
-      data-state="failed"
-    >
+    <div ref={resultRef} className="capture-screen-result" data-state="failed">
       <div ref={messageRef} className="capture-screen-failure-message">
         <h2>{getTexts('GAME_CAPTURE_FAILURE_TITLE')}</h2>
         <p>{getTexts('GAME_CAPTURE_FAILURE_DESCRIPTION')}</p>

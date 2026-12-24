@@ -1,9 +1,9 @@
-import type { PlayerFriendProfileScreenProps } from './PlayerFriendProfileScreen.type'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendProfileActions } from '../PlayerFriendProfileActions'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'
+import type { PlayerFriendProfileScreenProps } from './PlayerFriendProfileScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerFriendProfile } from '../../../../Helpers/Systems/Friends'

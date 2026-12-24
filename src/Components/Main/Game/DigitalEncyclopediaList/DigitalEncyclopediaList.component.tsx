@@ -1,12 +1,12 @@
 import { Input } from '../../../../DesignSystem/Input'
-import { DigitalEncyclopediaGrid } from '../DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
 import { DigimonListEntry } from '../DigimonListEntry'
+import { DigitalEncyclopediaGrid } from '../DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
+import type { DigitalEncyclopediaListProps } from './DigitalEncyclopediaList.type'
 import { FaMagnifyingGlass } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-import type { DigitalEncyclopediaListProps } from './DigitalEncyclopediaList.type'
 
 import './DigitalEncyclopediaList.style.css'
 

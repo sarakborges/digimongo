@@ -1,4 +1,3 @@
-import type { DigimonCollectionScreenContentProps } from './DigimonCollectionScreenContent.type'
 import { DigimonCollectionGrid } from '../DigimonCollectionGrid'
 import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
 import { DIGIMON_COLLECTION_TAB_VALUES } from '../DigimonCollectionTabs'
@@ -6,6 +5,7 @@ import { DigitamaCollectionList } from '../DigitamaCollectionList'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { GameTabsSwipePages } from '../GameTabs'
+import type { DigimonCollectionScreenContentProps } from './DigimonCollectionScreenContent.type'
 
 export function DigimonCollectionScreenContent({
   activeTab,
@@ -36,10 +36,7 @@ export function DigimonCollectionScreenContent({
               onChange={onSearchChange}
             />
           )}
-          <GameScreenScrollArea
-            variant="collection-results"
-            gutter="wide"
-          >
+          <GameScreenScrollArea variant="collection-results" gutter="wide">
             {tab === 'digimons' ? (
               <DigimonCollectionGrid
                 digimons={visibleDigimons}

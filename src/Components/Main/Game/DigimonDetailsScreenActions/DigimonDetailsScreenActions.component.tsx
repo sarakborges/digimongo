@@ -26,7 +26,10 @@ export function DigimonDetailsScreenActions({
       >
         <FaTrashCan aria-hidden="true" />
       </Button>
-      <DigimonDetailsScreenDialogs displayName={displayName} dialogs={dialogs} />
+      <DigimonDetailsScreenDialogs
+        displayName={displayName}
+        dialogs={dialogs}
+      />
     </>
   )
 }
