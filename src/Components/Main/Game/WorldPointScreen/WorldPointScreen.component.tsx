@@ -1,6 +1,8 @@
 import type { FC, ReactNode } from 'react'
 
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
+import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { WorldPointScreenHeader } from '../WorldPointScreenHeader'
 
 import './WorldPointScreen.style.css'
@@ -48,13 +50,17 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
       closeButton={closeButton}
       controls={controls}
     >
-      <WorldPointScreenHeader
-        variant={variant}
-        categoryLabel={categoryLabel}
-        name={name}
-        imageUrl={imageUrl}
-      />
-      {children}
+      <GameScreenContentPanel>
+        <GameScreenScrollArea gutter="none">
+          <WorldPointScreenHeader
+            variant={variant}
+            categoryLabel={categoryLabel}
+            name={name}
+            imageUrl={imageUrl}
+          />
+          {children}
+        </GameScreenScrollArea>
+      </GameScreenContentPanel>
     </GameScreenLayout>
   )
 }
