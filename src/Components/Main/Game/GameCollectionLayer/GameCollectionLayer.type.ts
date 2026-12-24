@@ -19,8 +19,6 @@ export type GameCollectionLayerProps = {
   speciesCodes: Record<string, number>
   fieldCodes: Record<string, number>
   attributeCodes: Record<string, number>
-  selectedIndex: number
-  visibleCount: number
   onBack: () => void
   onSelect: (digimon: CapturedDigimon) => void
   onVisibleIdsChange: (ids: string[]) => void

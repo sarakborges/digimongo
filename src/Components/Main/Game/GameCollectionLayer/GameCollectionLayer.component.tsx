@@ -17,8 +17,6 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
   speciesCodes,
   fieldCodes,
   attributeCodes,
-  selectedIndex,
-  visibleCount,
   onBack,
   onSelect,
   onVisibleIdsChange,
@@ -67,8 +65,6 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
         onBack={onBackFromDetails}
         onDecompose={onDecompose}
         onNavigate={onNavigate}
-        canNavigatePrevious={selectedIndex > 0}
-        canNavigateNext={selectedIndex >= 0 && selectedIndex < visibleCount - 1}
       />
     )}
   </>

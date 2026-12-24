@@ -60,12 +60,7 @@ export type { PlayerProfileStatistics } from './PlayerProfileStatistics.type'
 export type { PointOfInterest } from './PointOfInterest.type'
 export type { DigimonTrainingCost } from './DigimonTraining.type'
 export type { TestToken } from './TestToken.type'
-export type {
-  DigimonDetailsScreenCarouselState,
-  DigimonDetailsScreenDragStart,
-  DigimonDetailsScreenProps,
-  DigimonDetailsScreenSwipeDirection
-} from './DigimonDetailsScreen.type'
+export type { DigimonDetailsScreenProps } from './DigimonDetailsScreen.type'
 export type { CatalogItem, ItemCategory } from './ItemCatalog.type'
 export type { PlayerInventoryItem } from './PlayerInventory.type'
 

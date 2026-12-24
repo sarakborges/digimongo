@@ -4,9 +4,7 @@ import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameTabsSwipePages } from '../GameTabs'
 
-import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
-
-import './DigitalEncyclopediaScreenContent.style.css'
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 
 type DigitalEncyclopediaScreenContentProps = {
   allSpeciesList: DigimonSpecies[]
@@ -30,16 +28,10 @@ export function DigitalEncyclopediaScreenContent({
   onSelectSpecies
 }: DigitalEncyclopediaScreenContentProps) {
   const tabValues = allSpeciesList.map(({ id }) => id)
-  const selectedIndex = selectedSpecies
-    ? tabValues.indexOf(selectedSpecies.id)
-    : -1
-  const carousel = useDigimonDetailsCarousel({
-    canNavigatePrevious: selectedIndex > 0,
-    canNavigateNext: selectedIndex >= 0 && selectedIndex < tabValues.length - 1,
-    onNavigate: (direction) => {
-      const speciesId = tabValues[selectedIndex + direction]
-      if (speciesId) onSelectSpecies(speciesId)
-    }
+  const swipe = useGameTabsSwipe({
+    activeTab: selectedSpecies?.id ?? tabValues[0] ?? '',
+    tabValues,
+    onNavigate: onSelectSpecies
   })
 
   if (!selectedSpecies) {
@@ -57,18 +49,18 @@ export function DigitalEncyclopediaScreenContent({
   return (
     <GameScreenContentPanel
       key={selectedSpecies.id}
-      className="digital-encyclopedia-screen-detail-carousel"
-      onPointerDown={carousel.handlePointerDown}
-      onPointerMove={carousel.handlePointerMove}
-      onPointerUp={carousel.handlePointerUp}
-      onPointerCancel={carousel.handlePointerCancel}
+      data-game-tabs-swipe
+      onPointerDown={swipe.handlePointerDown}
+      onPointerMove={swipe.handlePointerMove}
+      onPointerUp={swipe.handlePointerUp}
+      onPointerCancel={swipe.handlePointerCancel}
     >
       <GameTabsSwipePages
         activeTab={selectedSpecies.id}
         tabValues={tabValues}
-        pageStyle={carousel.pageStyle}
-        interactionClass={carousel.interactionClass}
-        onTransitionEnd={carousel.handleTransitionEnd}
+        pageStyle={swipe.pageStyle}
+        interactionClass={swipe.interactionClass}
+        onTransitionEnd={swipe.handleTransitionEnd}
         renderTab={(speciesId) => (
           <DigitalEncyclopediaDetail
             species={speciesById[speciesId]}

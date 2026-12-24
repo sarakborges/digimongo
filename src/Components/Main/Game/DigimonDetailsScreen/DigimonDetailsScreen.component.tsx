@@ -1,19 +1,18 @@
 import type { FC } from 'react'
 
 import type { DigimonDetailsScreenProps } from '../../../../Types'
-import { DigimonDetailsCarousel } from '../DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '../DigimonDetailsScreenActions'
 import { DigimonDetailsScreenDialogs } from '../DigimonDetailsScreenDialogs'
+import { DigimonDetailsScreenPage } from '../DigimonDetailsScreenPage'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
+import { GameTabsSwipePages } from '../GameTabs'
 
 import { getDigimonDisplayName } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
-import {
-  useDigimonDetailsCarousel,
-  useDigimonDetailsScreenDialogs
-} from '../../../../Helpers/Systems/DigimonDetails'
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
+import { useDigimonDetailsScreenDialogs } from '../../../../Helpers/Systems/DigimonDetails'
 
 import './DigimonDetailsScreen.style.css'
 
@@ -33,8 +32,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   onNavigate,
   onTrain,
   onEvolve,
-  canNavigatePrevious,
-  canNavigateNext,
   onRename
 }) => {
   const dialogs = useDigimonDetailsScreenDialogs({
@@ -43,10 +40,22 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     onDecompose
   })
   const displayName = getDigimonDisplayName(digimon, species)
-  const carousel = useDigimonDetailsCarousel({
-    canNavigatePrevious,
-    canNavigateNext,
-    onNavigate
+  const pages = [
+    ...(previousDigimon
+      ? [{ digimon: previousDigimon, species: previousSpecies }]
+      : []),
+    { digimon, species },
+    ...(nextDigimon ? [{ digimon: nextDigimon, species: nextSpecies }] : [])
+  ]
+  const pagesById = new Map(
+    pages.map((page) => [page.digimon.id, page] as const)
+  )
+  const tabValues = pages.map(({ digimon: pageDigimon }) => pageDigimon.id)
+  const swipe = useGameTabsSwipe({
+    activeTab: digimon.id,
+    tabValues,
+    onNavigate: (targetId) =>
+      onNavigate(targetId === previousDigimon?.id ? -1 : 1)
   })
 
   return (
@@ -71,32 +80,44 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           />
         </>
       }
-      onPointerDown={carousel.handlePointerDown}
-      onPointerMove={carousel.handlePointerMove}
-      onPointerUp={carousel.handlePointerUp}
-      onPointerCancel={carousel.handlePointerCancel}
       aria-label={getTexts('GAME_DETAILS_SCREEN_LABEL', {
         '{{NAME}}': displayName
       })}
     >
-      <GameScreenContentPanel className="digimon-details-screen-content">
-        <DigimonDetailsCarousel
-          digimon={digimon}
-          species={species}
-          previousDigimon={previousDigimon}
-          previousSpecies={previousSpecies}
-          nextDigimon={nextDigimon}
-          nextSpecies={nextSpecies}
-          digitalEnergy={digitalEnergy}
-          speciesCodes={speciesCodes}
-          fieldCodes={fieldCodes}
-          attributeCodes={attributeCodes}
-          pageStyle={carousel.pageStyle}
-          interactionClass={carousel.interactionClass}
-          onTrain={onTrain}
-          onEvolve={onEvolve}
-          onRequestRename={dialogs.openNickname}
-          onTransitionEnd={carousel.handleTransitionEnd}
+      <GameScreenContentPanel
+        data-game-tabs-swipe
+        onPointerDown={swipe.handlePointerDown}
+        onPointerMove={swipe.handlePointerMove}
+        onPointerUp={swipe.handlePointerUp}
+        onPointerCancel={swipe.handlePointerCancel}
+      >
+        <GameTabsSwipePages
+          activeTab={digimon.id}
+          tabValues={tabValues}
+          pageStyle={swipe.pageStyle}
+          interactionClass={swipe.interactionClass}
+          onTransitionEnd={swipe.handleTransitionEnd}
+          renderTab={(digimonId) => {
+            const page = pagesById.get(digimonId)
+            if (!page) return null
+
+            const isCurrent = digimonId === digimon.id
+
+            return (
+              <DigimonDetailsScreenPage
+                digimon={page.digimon}
+                species={page.species}
+                idSuffix={digimonId}
+                digitalEnergy={digitalEnergy}
+                speciesCodes={speciesCodes}
+                fieldCodes={fieldCodes}
+                attributeCodes={attributeCodes}
+                onTrain={onTrain}
+                onEvolve={isCurrent ? onEvolve : undefined}
+                onRequestRename={isCurrent ? dialogs.openNickname : undefined}
+              />
+            )
+          }}
         />
       </GameScreenContentPanel>
     </GameScreenLayout>

@@ -119,8 +119,6 @@ export function useGameCollection({
     selectedDigimon,
     previousDigimon,
     nextDigimon,
-    selectedIndex,
-    visibleCount: visibleDigimonIds.length,
     handleVisibleIdsChange,
     handleOpenFromMap,
     handleOpenFromCollection,
