@@ -26,7 +26,9 @@ export function GameListControls({
             size="control"
             aria-label={viewButtonLabel}
             title={viewButtonLabel}
-            onClick={() => onFormatChange(format === 'table' ? 'list' : 'table')}
+            onClick={() =>
+              onFormatChange(format === 'table' ? 'list' : 'table')
+            }
           >
             {format === 'table' ? (
               <FaList aria-hidden="true" />

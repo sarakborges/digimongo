@@ -4,7 +4,9 @@ import type { DigimonCollectionSortMethod } from '../../../../Types'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { GameListControls } from '../GameListControls'
-import type { DigimonCollectionScreenControlsProps } from './DigimonCollectionScreenControls.type'
+import type {
+  DigimonCollectionScreenControlsProps
+} from './DigimonCollectionScreenControls.type'
 
 export function DigimonCollectionScreenControls({
   format,

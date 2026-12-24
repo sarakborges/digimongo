@@ -1,7 +1,7 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FaClock } from 'react-icons/fa6'
 
 import { GameListControls } from './GameListControls.component'
-import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
   title: 'Components/Main/Game/GameListControls/GameListControls',
@@ -18,7 +18,11 @@ export const Default: Story = {
     sortValue: 'recent',
     sortDirection: 'ascending',
     sortOptions: [
-      { value: 'recent', label: 'Recent', icon: <FaClock aria-hidden="true" /> }
+      {
+        value: 'recent',
+        label: 'Recent',
+        icon: <FaClock aria-hidden="true" />
+      }
     ],
     sortMenuLabel: 'Sort options',
     viewButtonLabel: 'Switch to list view',

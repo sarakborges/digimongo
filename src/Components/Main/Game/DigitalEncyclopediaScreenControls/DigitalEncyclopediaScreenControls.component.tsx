@@ -2,7 +2,9 @@ import { FaArrowDownAZ, FaLayerGroup, FaShieldHalved } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { GameListControls } from '../GameListControls'
-import type { DigitalEncyclopediaScreenControlsProps } from './DigitalEncyclopediaScreenControls.type'
+import type {
+  DigitalEncyclopediaScreenControlsProps
+} from './DigitalEncyclopediaScreenControls.type'
 
 export function DigitalEncyclopediaScreenControls({
   format,
