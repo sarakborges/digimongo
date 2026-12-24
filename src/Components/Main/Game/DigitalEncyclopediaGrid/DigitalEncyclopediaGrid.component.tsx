@@ -1,15 +1,10 @@
-import { Button } from '../../../../DesignSystem/Button'
 import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
-import type { DigimonSpecies } from '../../../../Types'
+import { GameDataTableEntry } from '../../../../DesignSystem/GameDataTableEntry'
+import type { DigitalEncyclopediaGridProps } from './DigitalEncyclopediaGrid.type'
 import { DigimonArtwork } from '../DigimonArtwork'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 
 import './DigitalEncyclopediaGrid.style.css'
-
-type DigitalEncyclopediaGridProps = {
-  speciesList: DigimonSpecies[]
-  onSelectSpecies: (speciesId: string) => void
-}
 
 export function DigitalEncyclopediaGrid({
   speciesList,
@@ -24,30 +19,20 @@ export function DigitalEncyclopediaGrid({
         items={speciesList}
         getKey={(species) => species.id}
         renderItem={(species) => (
-          <Button
-            type="button"
-            variant="ghost"
-            className="game-data-table-entry"
-            aria-label={species.name}
-            onClick={() => onSelectSpecies(species.id)}
-          >
-            <span className="game-data-table-entry-visual">
+          <GameDataTableEntry
+            visual={
               <DigimonArtwork
                 src={species.image}
                 alt=""
                 loading="lazy"
                 draggable={false}
               />
-            </span>
-            <span className="game-data-table-entry-copy">
-              <strong className="game-data-table-entry-title">
-                {species.name}
-              </strong>
-              <span className="game-data-table-entry-meta">
-                {species.stage}
-              </span>
-            </span>
-          </Button>
+            }
+            title={species.name}
+            meta={species.stage}
+            ariaLabel={species.name}
+            onClick={() => onSelectSpecies(species.id)}
+          />
         )}
       />
     </GameScreenScrollArea>
