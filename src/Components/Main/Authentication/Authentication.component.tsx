@@ -4,7 +4,6 @@ import { AuthenticationForm } from './AuthenticationForm'
 import type { AuthenticationProps } from './Authentication.type'
 
 import {
-  type AuthSession,
   type AuthenticationMode,
   authenticatePlayer
 } from '../../../Helpers/Authentication/authenticate.helper'

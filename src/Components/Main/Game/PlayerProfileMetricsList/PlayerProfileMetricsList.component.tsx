@@ -1,6 +1,5 @@
 import type { FC } from 'react'
 
-import type { PlayerProfileStatistics } from '../../../../Types'
 import { FaCircleQuestion } from 'react-icons/fa6'
 import type { PlayerProfileMetricsListProps } from './PlayerProfileMetricsList.type'
 
