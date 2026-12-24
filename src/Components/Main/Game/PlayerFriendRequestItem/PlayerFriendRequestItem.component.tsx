@@ -1,7 +1,9 @@
 import { Button } from '../../../../DesignSystem/Button'
 import { GameListItem } from '../../../../DesignSystem/GameListItem'
 import type { PlayerFriendRequest } from '../../../../Types'
-import { FaCheck, FaTrash, FaUser, FaXmark } from 'react-icons/fa6'
+import { FaCheck, FaTrash, FaXmark } from 'react-icons/fa6'
+
+import { PlayerAvatarIcon } from '../PlayerAvatarIcon'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'

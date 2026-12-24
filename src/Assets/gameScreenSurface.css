@@ -11,7 +11,8 @@
 }
 
 .game-screen-layout,
-.game-screen-surface {
+.game-screen-surface,
+.game-list-sort-screen-panel {
   isolation: isolate;
   background:
     radial-gradient(
@@ -28,7 +29,8 @@
 }
 
 .game-screen-layout::before,
-.game-screen-surface::before {
+.game-screen-surface::before,
+.game-list-sort-screen-panel::before {
   position: absolute;
   z-index: -1;
   inset: 0;

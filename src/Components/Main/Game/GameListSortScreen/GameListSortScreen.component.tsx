@@ -58,7 +58,7 @@ export function GameListSortScreen({
         </span>
       </Button>
       {open && (
-        <div className="game-list-sort-screen-panel game-screen-surface">
+        <div className="game-list-sort-screen-panel">
           <div
             className="game-list-sort-screen-options"
             id={screenId}

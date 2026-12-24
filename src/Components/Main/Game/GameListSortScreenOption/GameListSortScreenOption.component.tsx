@@ -30,12 +30,8 @@ export function GameListSortScreenOption({
       <span>{option.label}</span>
       {option.icon}
       <span
-        className={[
-          'game-list-sort-screen-selected',
-          active ? 'game-list-sort-screen-selected-active' : ''
-        ]
-          .filter(Boolean)
-          .join(' ')}
+        className="game-list-sort-screen-selected"
+        data-active={active ? 'true' : undefined}
         aria-label={active ? directionLabel : undefined}
         aria-hidden={!active}
       >

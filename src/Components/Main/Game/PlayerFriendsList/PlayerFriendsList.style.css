@@ -6,18 +6,6 @@
   text-align: left;
 }
 
-.player-friends-list-avatar {
-  border: 1px solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
-  border-radius: 50%;
-  color: var(--palette-cyan);
-  background: color-mix(in srgb, var(--palette-blue) 12%, transparent);
-}
-
-.player-friends-list-avatar svg {
-  width: 20px;
-  height: 20px;
-}
-
 .player-friends-list-gift-status-group {
   display: flex;
   flex-direction: column;
@@ -42,6 +30,6 @@
   height: 12px;
 }
 
-.player-friends-list-gift-status-sent {
+.player-friends-list-gift-status[data-state='sent'] {
   color: color-mix(in srgb, var(--palette-cyan) 72%, var(--palette-white));
 }

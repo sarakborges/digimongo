@@ -51,6 +51,6 @@
   text-align: center;
 }
 
-.game-list-sort-screen-selected-active {
+.game-list-sort-screen-selected[data-active='true'] {
   opacity: 1;
 }

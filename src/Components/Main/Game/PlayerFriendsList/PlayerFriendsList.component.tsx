@@ -6,7 +6,7 @@ import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendGiftStatus } from '../PlayerFriendGiftStatus'
 import { PlayerFriendsListControls } from '../PlayerFriendsListControls'
-import { FaUser } from 'react-icons/fa6'
+import { PlayerAvatarIcon } from '../PlayerAvatarIcon'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
@@ -82,9 +82,7 @@ export function PlayerFriendsList({
               })}
               onClick={() => onSelect(friend)}
             >
-              <span className="game-list-item-leading player-friends-list-avatar">
-                <FaUser aria-hidden="true" />
-              </span>
+              <PlayerAvatarIcon />
               <span className="game-list-item-copy">
                 <strong className="game-list-item-title">{friend.name}</strong>
                 <span className="game-list-item-description">
