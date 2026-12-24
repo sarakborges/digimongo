@@ -6,14 +6,13 @@ import type {
   PlayerFriend,
   PlayerProfileStatistics
 } from '../../../../Types'
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileScreenTabContent } from '../PlayerProfileScreenTabContent'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
-
-import './PlayerProfileScreenTabs.style.css'
 
 type PlayerProfileScreenTabsProps = {
   name: string
@@ -54,7 +53,7 @@ export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
   }
 
   return (
-    <div
+    <GameScreenContentPanel
       className="player-profile-screen-tabs"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
@@ -86,6 +85,6 @@ export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
           />
         )}
       />
-    </div>
+    </GameScreenContentPanel>
   )
 }

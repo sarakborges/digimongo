@@ -1,6 +1,7 @@
 import type { FC, TransitionEvent } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -43,7 +44,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
       aria-busy={!isReady && !error}
       onTransitionEnd={handleTransitionEnd}
     >
-      <div className="loading-screen-content">
+      <GameScreenContentPanel className="loading-screen-content">
         {!error && (
           <span className="loading-screen-spinner" aria-hidden="true" />
         )}
@@ -58,7 +59,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
             {getTexts('GAME_LOCATION_TRY_AGAIN')}
           </Button>
         )}
-      </div>
+      </GameScreenContentPanel>
     </GameScreenLayout>
   )
 }

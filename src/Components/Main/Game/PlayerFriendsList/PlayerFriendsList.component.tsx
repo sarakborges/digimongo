@@ -62,7 +62,7 @@ export function PlayerFriendsList({
   }
 
   return (
-    <div className="player-friends-list-content">
+    <>
       <PlayerFriendsListControls
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
@@ -104,6 +104,6 @@ export function PlayerFriendsList({
           description={getTexts('GAME_FRIENDS_LIST_NO_RESULTS_DESCRIPTION')}
         />
       )}
-    </div>
+    </>
   )
 }

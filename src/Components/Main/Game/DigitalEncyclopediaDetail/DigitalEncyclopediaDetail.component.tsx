@@ -25,23 +25,21 @@ export function DigitalEncyclopediaDetail({
   }))
 
   return (
-    <div className="digital-encyclopedia-screen-detail">
-      <DigimonDetailsScrollArea>
-        <DigitalEncyclopediaDetailHeader species={species} />
-        <DigitalEncyclopediaDetailFacts species={species} />
-        <DigimonEvolutionCard
-          species={species}
-          title="POSSIBLE EVOLUTIONS"
-          onSelectSpecies={onSelectSpecies}
+    <DigimonDetailsScrollArea>
+      <DigitalEncyclopediaDetailHeader species={species} />
+      <DigitalEncyclopediaDetailFacts species={species} />
+      <DigimonEvolutionCard
+        species={species}
+        title="POSSIBLE EVOLUTIONS"
+        onSelectSpecies={onSelectSpecies}
+      />
+      {species.referenceAttacks?.length ? (
+        <DigitalEncyclopediaReferenceAttacks
+          attacks={species.referenceAttacks}
         />
-        {species.referenceAttacks?.length ? (
-          <DigitalEncyclopediaReferenceAttacks
-            attacks={species.referenceAttacks}
-          />
-        ) : (
-          <DigimonDetailsAttacks attacks={attacks} />
-        )}
-      </DigimonDetailsScrollArea>
-    </div>
+      ) : (
+        <DigimonDetailsAttacks attacks={attacks} />
+      )}
+    </DigimonDetailsScrollArea>
   )
 }

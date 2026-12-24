@@ -5,6 +5,7 @@ import { DigimonDetailsCarousel } from '../DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '../DigimonDetailsScreenActions'
 import { DigimonDetailsScreenDialogs } from '../DigimonDetailsScreenDialogs'
 import { GameScreenBackButton } from '../GameScreenBackButton'
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
 
 import { getDigimonDisplayName } from '../../../../Helpers/Digimon'
@@ -78,24 +79,26 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         '{{NAME}}': displayName
       })}
     >
-      <DigimonDetailsCarousel
-        digimon={digimon}
-        species={species}
-        previousDigimon={previousDigimon}
-        previousSpecies={previousSpecies}
-        nextDigimon={nextDigimon}
-        nextSpecies={nextSpecies}
-        digitalEnergy={digitalEnergy}
-        speciesCodes={speciesCodes}
-        fieldCodes={fieldCodes}
-        attributeCodes={attributeCodes}
-        pageStyle={carousel.pageStyle}
-        interactionClass={carousel.interactionClass}
-        onTrain={onTrain}
-        onEvolve={onEvolve}
-        onRequestRename={dialogs.openNickname}
-        onTransitionEnd={carousel.handleTransitionEnd}
-      />
+      <GameScreenContentPanel className="digimon-details-screen-content">
+        <DigimonDetailsCarousel
+          digimon={digimon}
+          species={species}
+          previousDigimon={previousDigimon}
+          previousSpecies={previousSpecies}
+          nextDigimon={nextDigimon}
+          nextSpecies={nextSpecies}
+          digitalEnergy={digitalEnergy}
+          speciesCodes={speciesCodes}
+          fieldCodes={fieldCodes}
+          attributeCodes={attributeCodes}
+          pageStyle={carousel.pageStyle}
+          interactionClass={carousel.interactionClass}
+          onTrain={onTrain}
+          onEvolve={onEvolve}
+          onRequestRename={dialogs.openNickname}
+          onTransitionEnd={carousel.handleTransitionEnd}
+        />
+      </GameScreenContentPanel>
     </GameScreenLayout>
   )
 }

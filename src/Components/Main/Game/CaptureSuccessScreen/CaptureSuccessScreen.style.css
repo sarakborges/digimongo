@@ -8,11 +8,11 @@
   place-items: center;
 }
 
-.capture-success-screen-content {
+.game-screen-content-panel.capture-success-screen-content {
   display: grid;
+  flex: 0 1 auto;
   justify-items: center;
   gap: var(--space-3);
-  width: min(100%, 280px);
   text-align: center;
   animation: capture-success-enter var(--game-screen-enter-duration) ease-out
     both;

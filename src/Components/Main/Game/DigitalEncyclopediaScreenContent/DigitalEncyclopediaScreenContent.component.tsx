@@ -1,6 +1,7 @@
 import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaDetail } from '../DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameTabsSwipePages } from '../GameTabs'
 
 import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
@@ -41,46 +42,40 @@ export function DigitalEncyclopediaScreenContent({
     }
   })
 
+  if (!selectedSpecies) {
+    return (
+      <DigitalEncyclopediaList
+        speciesList={speciesList}
+        searchTerm={searchTerm}
+        viewFormat={viewFormat}
+        onSearchChange={onSearchChange}
+        onSelectSpecies={onSelectSpecies}
+      />
+    )
+  }
+
   return (
-    <div
-      key={selectedSpecies?.id ?? 'list'}
-      className={
-        selectedSpecies
-          ? 'digital-encyclopedia-screen-panel digital-encyclopedia-screen-panel-detail'
-          : 'digital-encyclopedia-screen-panel digital-encyclopedia-screen-panel-list'
-      }
+    <GameScreenContentPanel
+      key={selectedSpecies.id}
+      className="digital-encyclopedia-screen-detail-carousel"
+      onPointerDown={carousel.handlePointerDown}
+      onPointerMove={carousel.handlePointerMove}
+      onPointerUp={carousel.handlePointerUp}
+      onPointerCancel={carousel.handlePointerCancel}
     >
-      {selectedSpecies ? (
-        <div
-          className="digital-encyclopedia-screen-detail-carousel"
-          onPointerDown={carousel.handlePointerDown}
-          onPointerMove={carousel.handlePointerMove}
-          onPointerUp={carousel.handlePointerUp}
-          onPointerCancel={carousel.handlePointerCancel}
-        >
-          <GameTabsSwipePages
-            activeTab={selectedSpecies.id}
-            tabValues={tabValues}
-            pageStyle={carousel.pageStyle}
-            interactionClass={carousel.interactionClass}
-            onTransitionEnd={carousel.handleTransitionEnd}
-            renderTab={(speciesId) => (
-              <DigitalEncyclopediaDetail
-                species={speciesById[speciesId]}
-                onSelectSpecies={onSelectSpecies}
-              />
-            )}
+      <GameTabsSwipePages
+        activeTab={selectedSpecies.id}
+        tabValues={tabValues}
+        pageStyle={carousel.pageStyle}
+        interactionClass={carousel.interactionClass}
+        onTransitionEnd={carousel.handleTransitionEnd}
+        renderTab={(speciesId) => (
+          <DigitalEncyclopediaDetail
+            species={speciesById[speciesId]}
+            onSelectSpecies={onSelectSpecies}
           />
-        </div>
-      ) : (
-        <DigitalEncyclopediaList
-          speciesList={speciesList}
-          searchTerm={searchTerm}
-          viewFormat={viewFormat}
-          onSearchChange={onSearchChange}
-          onSelectSpecies={onSelectSpecies}
-        />
-      )}
-    </div>
+        )}
+      />
+    </GameScreenContentPanel>
   )
 }

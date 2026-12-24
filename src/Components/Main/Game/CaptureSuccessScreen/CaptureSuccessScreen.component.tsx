@@ -4,6 +4,7 @@ import { Button } from '../../../../DesignSystem/Button'
 import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
 import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
 import { CaptureRewardsList } from '../CaptureRewardsList'
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -33,7 +34,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
     aria-modal="true"
     aria-label={saveError ?? getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
   >
-    <div className="capture-success-screen-content">
+    <GameScreenContentPanel className="capture-success-screen-content">
       {!saveError && (
         <>
           <p
@@ -71,6 +72,6 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
           {getTexts('UI_RETURN_TO_MAP')}
         </Button>
       </div>
-    </div>
+    </GameScreenContentPanel>
   </GameScreenLayout>
 )
