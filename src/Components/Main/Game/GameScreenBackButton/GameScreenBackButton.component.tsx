@@ -1,11 +1,6 @@
 import { Button } from '../../../../DesignSystem/Button'
 import { FaXmark } from 'react-icons/fa6'
-
-type GameScreenBackButtonProps = {
-  ariaLabel: string
-  title?: string
-  onClick: () => void
-}
+import type { GameScreenBackButtonProps } from './GameScreenBackButton.type'
 
 export function GameScreenBackButton({
   ariaLabel,

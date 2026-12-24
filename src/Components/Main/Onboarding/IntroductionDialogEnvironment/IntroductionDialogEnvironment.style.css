@@ -36,18 +36,18 @@
     color-mix(in srgb, var(--palette-cyan) 50%, transparent);
 }
 
-.introduction-dialog-signal-first {
+.introduction-dialog-signal[data-signal='first'] {
   transform: translate(-110px, -54px);
 }
 
-.introduction-dialog-signal-second {
+.introduction-dialog-signal[data-signal='second'] {
   width: 4px;
   height: 4px;
   background: var(--palette-blue);
   transform: translate(92px, 38px);
 }
 
-.introduction-dialog-signal-third {
+.introduction-dialog-signal[data-signal='third'] {
   width: 5px;
   height: 5px;
   transform: translate(12px, -126px);
