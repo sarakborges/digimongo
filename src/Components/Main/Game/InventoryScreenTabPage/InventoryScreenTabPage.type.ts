@@ -3,8 +3,7 @@ import type {
 } from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
 
 export type InventoryScreenState = ReturnType<typeof useInventoryScreen>
-export type InventoryCategoryGroup =
-  InventoryScreenState['itemCategories'][number]
+export type InventoryCategoryGroup = InventoryScreenState['itemCategories'][number]
 
 export type InventoryScreenTabPageProps = {
   tab: 'items' | 'resources'
