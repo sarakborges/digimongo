@@ -1,5 +1,6 @@
 import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 import { DigimonCatalogEntry } from '../DigimonCatalogEntry'
+import type { DigimonCollectionListProps } from './DigimonCollectionList.type'
 
 import {
   getDigimonCp,
@@ -8,8 +9,6 @@ import {
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonCollectionList.style.css'
-
-import type { DigimonCollectionListProps } from './DigimonCollectionList.type'
 
 export function DigimonCollectionList({
   digimons,

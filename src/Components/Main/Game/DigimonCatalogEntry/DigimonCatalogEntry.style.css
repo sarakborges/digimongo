@@ -31,7 +31,8 @@
 }
 
 .game-data-table-entry[data-catalog-variant='collection']
-  .game-data-table-entry-visual img {
+  .game-data-table-entry-visual
+  img {
   filter: drop-shadow(
     0 0 8px color-mix(in srgb, var(--palette-blue) 24%, transparent)
   );
@@ -40,7 +41,8 @@
 }
 
 .game-data-table-entry[data-catalog-variant='collection']:hover
-  .game-data-table-entry-visual img {
+  .game-data-table-entry-visual
+  img {
   filter: drop-shadow(
     0 0 12px color-mix(in srgb, var(--palette-blue) 48%, transparent)
   );

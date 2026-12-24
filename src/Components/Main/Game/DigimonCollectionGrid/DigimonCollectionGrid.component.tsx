@@ -4,7 +4,10 @@ import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { DigimonCollectionList } from '../DigimonCollectionList'
 import type { DigimonCollectionGridProps } from './DigimonCollectionGrid.type'
 
-import { getDigimonCp, getDigimonDisplayName } from '../../../../Helpers/Digimon'
+import {
+  getDigimonCp,
+  getDigimonDisplayName
+} from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
 
 export function DigimonCollectionGrid({
