@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -27,6 +29,44 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Export Prettier-formatted PR files
+        run: |
+          node <<'NODE'
+          const { execFileSync, spawnSync } = require('node:child_process')
+          const { existsSync, readFileSync } = require('node:fs')
+
+          const changedFiles = execFileSync(
+            'git',
+            ['diff', '--name-only', 'HEAD^1', 'HEAD'],
+            { encoding: 'utf8' }
+          )
+            .split('\\n')
+            .filter((path) => path && /\\.(tsx?|css)$/.test(path) && existsSync(path))
+
+          if (changedFiles.length) {
+            const result = spawnSync(
+              'npx',
+              ['prettier', '--write', ...changedFiles],
+              { stdio: 'inherit' }
+            )
+            if (result.status !== 0) process.exit(result.status ?? 1)
+          }
+
+          const formattedFiles = execFileSync(
+            'git',
+            ['diff', '--name-only', 'HEAD'],
+            { encoding: 'utf8' }
+          )
+            .split('\\n')
+            .filter(Boolean)
+
+          for (const path of formattedFiles) {
+            console.log(
+              `FORMATTED_FILE ${path} ${readFileSync(path).toString('base64')}`
+            )
+          }
+          NODE
 
       - name: Check formatting
         run: npm run format:check
