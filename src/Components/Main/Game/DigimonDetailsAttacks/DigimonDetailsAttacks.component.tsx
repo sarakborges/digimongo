@@ -1,12 +1,8 @@
-import type { DigimonAttack } from '../../../../Types'
+import type { DigimonDetailsAttacksProps } from './DigimonDetailsAttacks.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonDetailsAttacks.style.css'
-
-type DigimonDetailsAttacksProps = {
-  attacks: { label: string; attack?: DigimonAttack }[]
-}
 
 export function DigimonDetailsAttacks({ attacks }: DigimonDetailsAttacksProps) {
   return (

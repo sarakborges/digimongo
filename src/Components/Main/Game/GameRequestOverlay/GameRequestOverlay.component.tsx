@@ -1,4 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import type {
+  GameRequestEvent,
+  GameRequestOverlayPhase,
+  GameRequestOverlayProps
+} from './GameRequestOverlay.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import {
@@ -8,24 +13,16 @@ import {
 
 import './GameRequestOverlay.style.css'
 
-type RequestEvent = CustomEvent<{ requestId: string }>
-type OverlayPhase = 'entering' | 'active' | 'exiting' | null
-
-type GameRequestOverlayProps = {
-  enabled: boolean
-  forceVisible?: boolean
-}
-
 export function GameRequestOverlay({
   enabled,
   forceVisible = false
 }: GameRequestOverlayProps) {
   const requestsRef = useRef(new Set<string>())
-  const [phase, setPhase] = useState<OverlayPhase>(null)
+  const [phase, setPhase] = useState<GameRequestOverlayPhase>(null)
 
   useEffect(() => {
     const handleStart = (event: Event) => {
-      const { requestId } = (event as RequestEvent).detail
+      const { requestId } = (event as GameRequestEvent).detail
       if (!requestId || requestsRef.current.has(requestId)) return
 
       const wasIdle = requestsRef.current.size === 0
@@ -34,7 +31,7 @@ export function GameRequestOverlay({
     }
 
     const handleFinish = (event: Event) => {
-      const { requestId } = (event as RequestEvent).detail
+      const { requestId } = (event as GameRequestEvent).detail
       requestsRef.current.delete(requestId)
 
       if (requestsRef.current.size === 0) setPhase('exiting')
@@ -69,7 +66,8 @@ export function GameRequestOverlay({
 
   return (
     <div
-      className={`game-request-overlay game-request-overlay-${visiblePhase}`}
+      className="game-request-overlay"
+      data-phase={visiblePhase}
       role="status"
       aria-live="polite"
       aria-label={getTexts('GAME_REQUEST_OVERLAY_LABEL')}
