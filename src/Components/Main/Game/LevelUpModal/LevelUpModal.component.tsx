@@ -3,15 +3,11 @@ import type { FC } from 'react'
 import { Button } from '../../../../DesignSystem/Button'
 import { Modal } from '../../../../DesignSystem/Modal'
 import { FaXmark } from 'react-icons/fa6'
+import type { LevelUpModalProps } from './LevelUpModal.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './LevelUpModal.style.css'
-
-type LevelUpModalProps = {
-  level: number
-  onClose: () => void
-}
 
 export const LevelUpModal: FC<LevelUpModalProps> = ({ level, onClose }) => (
   <Modal className="level-up-modal" label={getTexts('GAME_LEVEL_UP_TITLE')}>

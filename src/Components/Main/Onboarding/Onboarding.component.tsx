@@ -4,12 +4,9 @@ import { ScreenTransition } from '../../Global/ScreenTransition'
 import { IntroductionDialog } from './IntroductionDialog'
 import { OnboardingFrame } from './OnboardingFrame'
 import { PlayerNameModal } from './PlayerNameModal'
+import type { OnboardingProps } from './Onboarding.type'
 
 import { useOnboardingFlow } from '../../../Helpers/Systems/Onboarding'
-
-type OnboardingProps = {
-  onProfileCreated: (name: string) => void | Promise<void>
-}
 
 export const Onboarding: FC<OnboardingProps> = ({ onProfileCreated }) => {
   const flow = useOnboardingFlow({ onProfileCreated })

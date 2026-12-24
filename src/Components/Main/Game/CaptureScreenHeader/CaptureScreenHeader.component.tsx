@@ -1,16 +1,10 @@
 import { Button } from '../../../../DesignSystem/Button'
 import { FaPersonRunning } from 'react-icons/fa6'
+import type { CaptureScreenHeaderProps } from './CaptureScreenHeader.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './CaptureScreenHeader.style.css'
-
-type CaptureScreenHeaderProps = {
-  name: string
-  cp: number | null
-  showExit: boolean
-  onExit: () => void
-}
 
 export function CaptureScreenHeader({
   name,

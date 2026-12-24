@@ -1,12 +1,8 @@
 import { GameListSortScreen } from '../GameListSortScreen'
 import { FaArrowDownAZ } from 'react-icons/fa6'
+import type { PlayerFriendsSortButtonProps } from './PlayerFriendsSortButton.type'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-type PlayerFriendsSortButtonProps = {
-  sortDirection: 'ascending' | 'descending'
-  onToggle: () => void
-}
 
 export function PlayerFriendsSortButton({
   sortDirection,
