@@ -70,4 +70,7 @@
 }
 
 .digimon-details-screen-iv-heading small {
-  color: color-mix(in srgb, va￿￿￿ֻǱ˞￿￿￿
+  color: color-mix(in srgb, var(--palette-white) 70%, transparent);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}

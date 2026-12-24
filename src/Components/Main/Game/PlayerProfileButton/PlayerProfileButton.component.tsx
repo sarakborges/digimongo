@@ -42,4 +42,8 @@ export function PlayerProfileButton({
         max={progress.nextLevelXp || 1}
         ariaLabel={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
         variant="player-profile"
-    ￿￿￿ֻǱ˞￿￿￿
+      />
+      <span className="player-profile-button-name">{name}</span>
+    </section>
+  )
+}

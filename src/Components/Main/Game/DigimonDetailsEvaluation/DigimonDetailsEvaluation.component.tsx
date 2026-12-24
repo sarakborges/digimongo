@@ -41,4 +41,23 @@ export function DigimonDetailsEvaluation({
         {ivs.map((iv) => (
           <div className="digimon-details-screen-iv" key={iv.name}>
             <div className="digimon-details-screen-iv-heading">
-          ￿￿￿ֻǱ˞￿￿￿
+              <span>{iv.name}</span>
+              <strong>
+                {iv.value}
+                <small>{getTexts('DIGIMON_IV_MAXIMUM')}</small>
+              </strong>
+            </div>
+            <GameProgressBar
+              value={iv.value}
+              max={15}
+              ariaLabel={getTexts('GAME_DETAILS_IV_ARIA_LABEL', {
+                '{{STAT}}': iv.name
+              })}
+              variant="iv"
+            />
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}

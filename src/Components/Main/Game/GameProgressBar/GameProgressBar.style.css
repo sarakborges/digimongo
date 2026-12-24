@@ -48,4 +48,23 @@
   background: color-mix(in srgb, var(--palette-white) 14%, transparent);
 }
 
-.game-progress-bar[data-variant='evolution'] .game-prog￿￿￿ֻǱ˞￿￿￿
+.game-progress-bar[data-variant='evolution'] .game-progress-bar-fill {
+  background: var(--palette-cyan);
+  transition: transform 180ms ease;
+}
+
+.game-progress-bar[data-variant='iv'] {
+  position: relative;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
+  box-shadow:
+    0 2px 8px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 2px 5px color-mix(in srgb, var(--palette-navy) 35%, transparent);
+}
+
+.game-progress-bar[data-variant='iv'] .game-progress-bar-fill {
+  background: var(--palette-blue);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--palette-blue) 34%, transparent);
+}

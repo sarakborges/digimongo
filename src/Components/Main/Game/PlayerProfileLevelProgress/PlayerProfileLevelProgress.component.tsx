@@ -34,4 +34,11 @@ export function PlayerProfileLevelProgress({
             ariaLabel={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
             variant="profile-level"
           />
-          <span className="player-profile-scree￿￿￿ֻǱ˞￿￿￿
+          <span className="player-profile-screen-experience-value">
+            {experienceProgressLabel}
+          </span>
+        </>
+      )}
+    </div>
+  )
+}
