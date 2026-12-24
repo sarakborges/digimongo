@@ -1,10 +1,5 @@
 .main-menu-screen-options {
-  position: relative;
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  align-items: stretch;
-  min-height: 0;
+  gap: 0;
   padding: var(--space-4);
 }
 
