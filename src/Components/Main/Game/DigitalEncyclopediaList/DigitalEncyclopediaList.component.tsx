@@ -1,22 +1,15 @@
 import { Input } from '../../../../DesignSystem/Input'
 import type { DigimonSpecies } from '../../../../Types'
-import { DigitalEncyclopediaEntry } from '../DigitalEncyclopediaEntry'
 import { DigitalEncyclopediaGrid } from '../DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
+import { DigimonListEntry } from '../DigimonListEntry'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { FaMagnifyingGlass } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
+import type { DigitalEncyclopediaListProps } from './DigitalEncyclopediaList.type'
 
 import './DigitalEncyclopediaList.style.css'
-
-type DigitalEncyclopediaListProps = {
-  speciesList: DigimonSpecies[]
-  searchTerm: string
-  viewFormat: 'table' | 'list'
-  onSearchChange: (value: string) => void
-  onSelectSpecies: (speciesId: string) => void
-}
 
 export function DigitalEncyclopediaList({
   speciesList,
@@ -52,10 +45,13 @@ export function DigitalEncyclopediaList({
             role="list"
           >
             {speciesList.map((species) => (
-              <DigitalEncyclopediaEntry
+              <DigimonListEntry
                 key={species.id}
-                species={species}
-                onSelect={onSelectSpecies}
+                image={species.image}
+                name={species.name}
+                description={species.stage}
+                ariaLabel={species.name}
+                onClick={() => onSelectSpecies(species.id)}
               />
             ))}
           </GameScreenScrollArea>

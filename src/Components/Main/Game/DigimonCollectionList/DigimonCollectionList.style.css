@@ -3,9 +3,3 @@
   min-height: 0;
   width: 100%;
 }
-
-.digimon-collection-screen-list-arrow {
-  color: var(--palette-blue);
-  font-size: var(--font-size-2xl);
-  line-height: 1;
-}
