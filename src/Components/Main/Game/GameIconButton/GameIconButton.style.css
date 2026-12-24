@@ -1,0 +1,25 @@
+.game-icon-button {
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.game-icon-button[data-placement='main-menu'] {
+  position: absolute;
+  z-index: 40;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.game-icon-button[data-placement='main-menu']:active,
+.game-icon-button[data-placement='main-menu']:focus,
+.game-icon-button[data-placement='main-menu']:focus-visible {
+  transform: translateX(-50%);
+}
+
+.game-icon-button[data-placement='quests'] {
+  position: absolute;
+  right: var(--screen-gutter);
+  bottom: var(--screen-gutter);
+  z-index: 1451;
+}

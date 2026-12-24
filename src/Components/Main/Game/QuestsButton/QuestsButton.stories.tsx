@@ -1,5 +1,3 @@
-import type { ComponentProps } from 'react'
-
 import { QuestsButton } from './QuestsButton.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -15,5 +13,5 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     onClick: () => undefined
-  } as unknown as ComponentProps<typeof QuestsButton>
+  }
 }

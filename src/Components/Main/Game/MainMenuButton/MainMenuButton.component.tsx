@@ -1,25 +1,19 @@
-import type { FC } from 'react'
-
-import { Button } from '../../../../DesignSystem/Button'
+import { GameIconButton } from '../GameIconButton'
+import type { MainMenuButtonProps } from './MainMenuButton.type'
 import { FaBars } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-import './MainMenuButton.style.css'
+export function MainMenuButton({ onClick }: MainMenuButtonProps) {
+  const label = getTexts('GAME_OPEN_MAIN_MENU')
 
-type MainMenuButtonProps = {
-  onClick: () => void
+  return (
+    <GameIconButton
+      icon={<FaBars aria-hidden="true" />}
+      ariaLabel={label}
+      title={label}
+      placement="main-menu"
+      onClick={onClick}
+    />
+  )
 }
-
-export const MainMenuButton: FC<MainMenuButtonProps> = ({ onClick }) => (
-  <Button
-    type="button"
-    size="control"
-    className="main-menu-button"
-    aria-label={getTexts('GAME_OPEN_MAIN_MENU')}
-    title={getTexts('GAME_OPEN_MAIN_MENU')}
-    onClick={onClick}
-  >
-    <FaBars aria-hidden="true" />
-  </Button>
-)

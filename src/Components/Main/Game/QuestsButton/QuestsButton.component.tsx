@@ -1,28 +1,20 @@
-import type { FC } from 'react'
-
-import { Button } from '../../../../DesignSystem/Button'
+import { GameIconButton } from '../GameIconButton'
+import type { QuestsButtonProps } from './QuestsButton.type'
 import { FaExclamation } from 'react-icons/fa'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-import './QuestsButton.style.css'
+export function QuestsButton({ onClick }: QuestsButtonProps) {
+  const label = getTexts('GAME_OPEN_QUESTS')
 
-type QuestsButtonProps = {
-  onClick: () => void
+  return (
+    <GameIconButton
+      icon={<FaExclamation aria-hidden="true" />}
+      ariaLabel={label}
+      title={label}
+      placement="quests"
+      stopPropagation
+      onClick={onClick}
+    />
+  )
 }
-
-export const QuestsButton: FC<QuestsButtonProps> = ({ onClick }) => (
-  <Button
-    type="button"
-    size="control"
-    className="quests-button"
-    aria-label={getTexts('GAME_OPEN_QUESTS')}
-    title={getTexts('GAME_OPEN_QUESTS')}
-    onClick={(event) => {
-      event.stopPropagation()
-      onClick()
-    }}
-  >
-    <FaExclamation aria-hidden="true" />
-  </Button>
-)

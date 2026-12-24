@@ -1,8 +1,0 @@
-.quests-button {
-  position: absolute;
-  right: var(--screen-gutter);
-  bottom: var(--screen-gutter);
-  z-index: 1451;
-  pointer-events: auto;
-  touch-action: manipulation;
-}
