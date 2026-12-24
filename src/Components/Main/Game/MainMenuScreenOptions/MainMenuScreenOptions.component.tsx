@@ -1,4 +1,3 @@
-import { MainMenuScreenOption } from '../MainMenuScreenOption'
 import {
   FaBookOpen,
   FaBoxOpen,
@@ -6,6 +5,9 @@ import {
   FaLayerGroup,
   FaRightFromBracket
 } from 'react-icons/fa6'
+
+import { GameScreenContentPanel } from '../GameScreenContentPanel'
+import { MainMenuScreenOption } from '../MainMenuScreenOption'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -54,7 +56,7 @@ export function MainMenuScreenOptions({
   ]
 
   return (
-    <div className="main-menu-screen-options">
+    <GameScreenContentPanel className="main-menu-screen-options">
       <div className="main-menu-screen-options-links">
         {options.map((option) => (
           <MainMenuScreenOption key={option.title} {...option} />
@@ -68,6 +70,6 @@ export function MainMenuScreenOptions({
           onClick={onOpenLogout}
         />
       </div>
-    </div>
+    </GameScreenContentPanel>
   )
 }
