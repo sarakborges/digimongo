@@ -1,4 +1,3 @@
-import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
 import {
   getDigimonCp,
   getDigimonDisplayName

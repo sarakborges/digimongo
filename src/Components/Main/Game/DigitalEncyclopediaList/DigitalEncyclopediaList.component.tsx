@@ -1,5 +1,4 @@
 import { Input } from '../../../../DesignSystem/Input'
-import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaGrid } from '../DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
 import { DigimonListEntry } from '../DigimonListEntry'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
