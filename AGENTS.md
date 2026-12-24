@@ -55,6 +55,30 @@ Regras:
   de estado, efeitos e ciclo de vida para hooks.
 - Reutilizar componentes existentes antes de criar equivalentes. Quando houver
   JSX repetido com a mesma finalidade, avaliar um componente compartilhado.
+- Quando duas implementações atendem à mesma finalidade e diferem apenas em dados,
+  conteúdo, estado ou comportamento configurável, manter uma única implementação
+  e expressar as diferenças por props tipadas. Não duplicar componentes para
+  pequenas variações de tela.
+- Antes de criar um componente, verificar os componentes existentes e seus usos.
+  A reutilização deve reduzir duplicação sem juntar responsabilidades de domínio
+  diferentes em um componente genérico excessivo.
+- Não criar CSS específico de página para resolver estruturas que podem ser
+  compostas por componentes compartilhados. Cada folha de estilo pertence ao
+  componente que controla a apresentação correspondente.
+- Cada elemento DOM deve receber no máximo uma classe CSS. Estados e variações
+  devem ser representados por props e atributos semânticos (por exemplo,
+  `data-state` ou `data-variant`), não pela combinação de classes. A exceção
+  são classes internas de variante controladas exclusivamente pelo próprio
+  componente do Design System; consumidores não devem montar essas combinações.
+- Não declarar `type` ou `interface` dentro de arquivos `.component.tsx`.
+  Props e contratos locais devem ficar em `ComponentName.type.ts`; tipos
+  realmente compartilhados entre domínios devem ficar em `src/Types`.
+- Todo componente React deve ter uma story em
+  `ComponentName.stories.tsx`. Stories devem representar props e estados
+  reais; não usar conteúdo incompatível com os tipos para contornar contratos.
+- Criar `.style.css` somente quando o componente tiver estilos próprios.
+  Componentes de composição sem apresentação própria não devem receber folhas
+  de estilo vazias.
 - Não atingir o limite por meio de microcomponentes artificiais, wrappers sem
   significado, fragmentação de uma única responsabilidade ou abstrações que
   aumentem o acoplamento. A divisão deve melhorar a leitura e a manutenção.
