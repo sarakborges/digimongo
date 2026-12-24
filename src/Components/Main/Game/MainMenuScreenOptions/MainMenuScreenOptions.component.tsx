@@ -6,10 +6,10 @@ import {
   FaRightFromBracket
 } from 'react-icons/fa6'
 
+import { getTexts } from '../../../../Helpers/Language'
+
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { MainMenuScreenOption } from '../MainMenuScreenOption'
-
-import { getTexts } from '../../../../Helpers/Language'
 
 import './MainMenuScreenOptions.style.css'
 
