@@ -1,14 +1,6 @@
-import type { InputHTMLAttributes, ReactNode } from 'react'
+import type { InputProps } from './Input.type'
 
 import './Input.style.css'
-
-type InputProps = {
-  id: string
-  label: string
-  hideLabel?: boolean
-  icon?: ReactNode
-  trailing?: ReactNode
-} & InputHTMLAttributes<HTMLInputElement>
 
 export function Input({
   id,

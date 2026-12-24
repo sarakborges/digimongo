@@ -2,21 +2,9 @@ import { Button } from '../Button'
 import { FaList, FaTableCells } from 'react-icons/fa6'
 
 import { GameListSortScreen } from '../../Components/Main/Game/GameListSortScreen'
-import type { GameListSortOption } from '../../Components/Main/Game/GameListSortScreen'
+import type { GameListControlsProps } from './GameListControls.type'
 
 import './GameListControls.style.css'
-
-type GameListControlsProps = {
-  format: 'table' | 'list'
-  sortValue: string
-  sortDirection: 'ascending' | 'descending'
-  sortOptions: GameListSortOption[]
-  sortMenuLabel: string
-  viewButtonLabel: string
-  sortButtonLabel: string
-  onFormatChange: (format: 'table' | 'list') => void
-  onSortChange: (value: string) => void
-}
 
 export function GameListControls({
   format,

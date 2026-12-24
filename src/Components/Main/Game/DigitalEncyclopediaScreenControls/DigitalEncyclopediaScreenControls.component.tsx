@@ -1,17 +1,8 @@
 import { GameListControls } from '../../../../DesignSystem/GameListControls'
 import { FaArrowDownAZ, FaLayerGroup, FaShieldHalved } from 'react-icons/fa6'
+import type { DigitalEncyclopediaScreenControlsProps } from './DigitalEncyclopediaScreenControls.type'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-type SortMethod = 'name' | 'stage' | 'attribute'
-
-type DigitalEncyclopediaScreenControlsProps = {
-  format: 'table' | 'list'
-  sortMethod: SortMethod
-  sortDirection: 'ascending' | 'descending'
-  onFormatChange: (format: 'table' | 'list') => void
-  onSortChange: (method: string) => void
-}
 
 export function DigitalEncyclopediaScreenControls({
   format,

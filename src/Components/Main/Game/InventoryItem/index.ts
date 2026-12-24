@@ -1,2 +1,2 @@
 export { InventoryItem } from './InventoryItem.component'
-export type { InventoryItemProps } from './InventoryItem.type'
+export type { InventoryItemProps, OwnedCatalogItem } from './InventoryItem.type'

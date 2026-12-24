@@ -1,19 +1,12 @@
 import { useContext } from 'react'
-import type { ReactNode } from 'react'
 
 import { createPortal } from 'react-dom'
 
 import { GameViewportPortalContext } from '../../Components/Global/GameViewport'
+import type { ModalProps } from './Modal.type'
 
 import './Modal.motion.css'
 import './Modal.style.css'
-
-type ModalProps = {
-  label: string
-  children: ReactNode
-  className?: string
-  descriptionId?: string
-}
 
 export function Modal({
   label,
