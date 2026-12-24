@@ -1,5 +1,3 @@
-import type { ComponentProps } from 'react'
-
 import { PlayerProfileIdentity } from './PlayerProfileIdentity.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -12,8 +10,16 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Editable: Story = {
   args: {
-    name: 'Agumon'
-  } as unknown as ComponentProps<typeof PlayerProfileIdentity>
+    name: 'Agumon',
+    onRename: async () => true
+  }
+}
+
+export const ReadOnly: Story = {
+  args: {
+    name: 'Agumon',
+    readOnly: true
+  }
 }

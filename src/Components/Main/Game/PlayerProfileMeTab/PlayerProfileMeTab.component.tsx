@@ -1,24 +1,10 @@
-import type {
-  PlayerDailyStreaks,
-  PlayerProfileStatistics
-} from '../../../../Types'
+import type { PlayerProfileMeTabProps } from './PlayerProfileMeTab.type'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 
 import './PlayerProfileMeTab.style.css'
-
-type PlayerProfileMeTabProps = {
-  name: string
-  experience: number
-  digitalEnergy: number
-  codeFragments: number
-  discoveredPatternsCount: number
-  statistics: PlayerProfileStatistics
-  dailyStreaks: PlayerDailyStreaks
-  onRenamePlayerName: (name: string) => boolean | Promise<boolean>
-}
 
 export function PlayerProfileMeTab({
   name,

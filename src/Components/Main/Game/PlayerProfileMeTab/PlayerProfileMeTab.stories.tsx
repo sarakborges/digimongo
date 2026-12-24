@@ -1,5 +1,3 @@
-import type { ComponentProps } from 'react'
-
 import { PlayerProfileMeTab } from './PlayerProfileMeTab.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -15,25 +13,25 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     name: 'Agumon',
-    experience: 1,
-    digitalEnergy: 1,
-    codeFragments: 1,
-    discoveredPatternsCount: 1,
+    experience: 120,
+    digitalEnergy: 35,
+    codeFragments: 12,
+    discoveredPatternsCount: 3,
     statistics: {
-      totalDigimonsCaught: 1,
-      speciesCaught: ['Sample value'],
-      fieldsCaught: ['Sample value'],
-      attributesCaught: ['Data'],
-      fieldCaptureCounts: {},
-      attributeCaptureCounts: {},
-      digitamasHatched: 1,
-      digitamasFound: 1,
+      totalDigimonsCaught: 12,
+      speciesCaught: ['Agumon', 'Gabumon'],
+      fieldsCaught: ['Nature Spirits'],
+      attributesCaught: ['Vaccine', 'Data'],
+      fieldCaptureCounts: { 'Nature Spirits': 2 },
+      attributeCaptureCounts: { Vaccine: 8, Data: 4 },
+      digitamasHatched: 2,
+      digitamasFound: 3,
       digimonsComposed: 1
     },
     dailyStreaks: {
-      captures: { lastDate: 'Sample value', days: 1 },
-      accessPoints: { lastDate: 'Sample value', days: 1 }
+      captures: { lastDate: '2026-12-24', days: 2 },
+      accessPoints: { lastDate: '2026-12-24', days: 3 }
     },
     onRenamePlayerName: async () => true
-  } as unknown as ComponentProps<typeof PlayerProfileMeTab>
+  }
 }

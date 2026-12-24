@@ -1,6 +1,3 @@
-import type { ComponentProps } from 'react'
-
-import type { GameNotification } from '../../../../Types'
 import { PlayerFriendProfileScreen } from './PlayerFriendProfileScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -18,7 +15,7 @@ export const Default: Story = {
   args: {
     friend: {
       id: 'sample-id',
-      friendshipId: 'Sample value',
+      friendshipId: 'friendship-id',
       name: 'Agumon',
       friendCode: '123456789012',
       pendingGiftReceivedAt: null,
@@ -26,6 +23,6 @@ export const Default: Story = {
     },
     onBack: () => undefined,
     onRemoveFriend: async () => true,
-    notifyGameEvent: (_notification: GameNotification) => undefined
-  } as unknown as ComponentProps<typeof PlayerFriendProfileScreen>
+    notifyGameEvent: () => undefined
+  }
 }

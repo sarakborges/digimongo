@@ -1,4 +1,4 @@
-import type { GameNotification, PlayerFriend } from '../../../../Types'
+import type { PlayerFriendProfileScreenProps } from './PlayerFriendProfileScreen.type'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendProfileActions } from '../PlayerFriendProfileActions'
@@ -9,13 +9,6 @@ import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerFriendProfile } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerFriendProfileScreen.style.css'
-
-type PlayerFriendProfileScreenProps = {
-  friend: PlayerFriend
-  onBack: () => void
-  onRemoveFriend: (friendshipId: string) => Promise<boolean>
-  notifyGameEvent: (notification: GameNotification) => void
-}
 
 export function PlayerFriendProfileScreen({
   friend,
