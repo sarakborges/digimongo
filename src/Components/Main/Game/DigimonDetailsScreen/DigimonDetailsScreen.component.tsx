@@ -11,8 +11,8 @@ import { GameTabsSwipePages } from '../GameTabs'
 
 import { getDigimonDisplayName } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
-import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 import { useDigimonDetailsScreenDialogs } from '../../../../Helpers/Systems/DigimonDetails'
+import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 
 import './DigimonDetailsScreen.style.css'
 
