@@ -10,6 +10,7 @@
   box-shadow: var(--shadow-surface);
 }
 
+.game-screen-layout,
 .game-screen-surface {
   isolation: isolate;
   background:
@@ -26,6 +27,7 @@
     );
 }
 
+.game-screen-layout::before,
 .game-screen-surface::before {
   position: absolute;
   z-index: -1;
