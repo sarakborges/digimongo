@@ -4,8 +4,12 @@ import type {
   AuthSession,
   AuthenticationMode
 } from '../../Authentication/authenticate.helper'
-import { refreshPlayerSession } from '../../Authentication/refreshPlayerSession.helper'
-import { restorePlayerSession } from '../../Authentication/restorePlayerSession.helper'
+import {
+  refreshPlayerSession
+} from '../../Authentication/refreshPlayerSession.helper'
+import {
+  restorePlayerSession
+} from '../../Authentication/restorePlayerSession.helper'
 import {
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
   PLAYER_CLOUD_TOKEN_STORAGE_KEY,
