@@ -4,12 +4,12 @@ import type {
   AuthSession,
   AuthenticationMode
 } from './Helpers/Authentication/authenticate.helper'
+import { refreshPlayerSession } from './Helpers/Authentication/refreshPlayerSession.helper'
 import { restorePlayerSession } from './Helpers/Authentication/restorePlayerSession.helper'
 import {
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
   PLAYER_CLOUD_TOKEN_STORAGE_KEY,
   clearLegacyPlayerStorage,
-  getPlayerCloudApiBaseUrl,
   resetPlayerCloudSession
 } from './Helpers/Systems/PlayerCloud/playerCloudStore.helper'
 
@@ -59,19 +59,10 @@ export default function App() {
     )
     if (!refreshToken) return false
 
-    const response = await fetch(
-      getPlayerCloudApiBaseUrl() + '/api/auth/refresh',
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ refreshToken })
-      }
-    )
+    const session = await refreshPlayerSession(refreshToken)
+    if (!session) return false
 
-    if (response.status === 400 || response.status === 401) return false
-    if (!response.ok) throw new Error('Não foi possível renovar a sessão.')
-
-    storeSession(await response.json())
+    storeSession(session)
     return true
   }, [storeSession])
 
@@ -94,7 +85,7 @@ export default function App() {
     return () => {
       active = false
     }
-  }, [clearSession, refreshSession, storeSession])
+  }, [clearSession, storeSession])
 
   useEffect(() => {
     if (!isAuthenticated) return
