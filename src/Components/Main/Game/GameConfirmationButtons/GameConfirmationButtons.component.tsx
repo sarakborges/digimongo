@@ -1,0 +1,40 @@
+import { Button } from '../../../../DesignSystem/Button'
+import type { GameConfirmationButtonsProps } from './GameConfirmationButtons.type'
+import { FaCheck, FaXmark } from 'react-icons/fa6'
+
+import './GameConfirmationButtons.style.css'
+
+export function GameConfirmationButtons({
+  cancelLabel,
+  confirmLabel,
+  onCancel,
+  onConfirm,
+  cancelDisabled = false,
+  confirmDisabled = false
+}: GameConfirmationButtonsProps) {
+  return (
+    <div className="game-confirmation-buttons">
+      <Button
+        type="button"
+        variant="secondary"
+        size="control"
+        aria-label={cancelLabel}
+        title={cancelLabel}
+        onClick={onCancel}
+        disabled={cancelDisabled}
+      >
+        <FaXmark aria-hidden="true" />
+      </Button>
+      <Button
+        type="button"
+        size="control"
+        aria-label={confirmLabel}
+        title={confirmLabel}
+        onClick={onConfirm}
+        disabled={confirmDisabled}
+      >
+        <FaCheck aria-hidden="true" />
+      </Button>
+    </div>
+  )
+}
