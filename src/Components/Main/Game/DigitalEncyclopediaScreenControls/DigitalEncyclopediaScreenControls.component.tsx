@@ -1,8 +1,9 @@
-import { GameListControls } from '../GameListControls'
 import { FaArrowDownAZ, FaLayerGroup, FaShieldHalved } from 'react-icons/fa6'
 import type { DigitalEncyclopediaScreenControlsProps } from './DigitalEncyclopediaScreenControls.type'
 
 import { getTexts } from '../../../../Helpers/Language'
+
+import { GameListControls } from '../GameListControls'
 
 export function DigitalEncyclopediaScreenControls({
   format,
@@ -28,14 +29,6 @@ export function DigitalEncyclopediaScreenControls({
       icon: <FaShieldHalved aria-hidden="true" />
     }
   ]
-  const sortLabel =
-    sortOptions.find((option) => option.value === sortMethod)?.label ??
-    getTexts('GAME_ENCYCLOPEDIA_SORT_NAME')
-  const directionLabel = getTexts(
-    sortDirection === 'ascending'
-      ? 'GAME_COLLECTION_SORT_ASCENDING'
-      : 'GAME_COLLECTION_SORT_DESCENDING'
-  )
 
   return (
     <GameListControls
@@ -44,17 +37,7 @@ export function DigitalEncyclopediaScreenControls({
       sortDirection={sortDirection}
       sortOptions={sortOptions}
       sortMenuLabel={getTexts('GAME_ENCYCLOPEDIA_SORT_MENU_LABEL')}
-      sortButtonLabel={getTexts('GAME_COLLECTION_SORT_BUTTON_LABEL', {
-        '{{METHOD}}': sortLabel,
-        '{{DIRECTION}}': directionLabel
-      })}
-      viewButtonLabel={getTexts('GAME_COLLECTION_VIEW_BUTTON_LABEL', {
-        '{{FORMAT}}': getTexts(
-          format === 'table'
-            ? 'GAME_COLLECTION_VIEW_LIST'
-            : 'GAME_COLLECTION_VIEW_TABLE'
-        )
-      })}
+      defaultSortLabel={getTexts('GAME_ENCYCLOPEDIA_SORT_NAME')}
       onFormatChange={onFormatChange}
       onSortChange={onSortChange}
     />

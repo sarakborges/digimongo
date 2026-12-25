@@ -1,6 +1,8 @@
 import { Button } from '../../../../DesignSystem/Button'
 import { FaList, FaTableCells } from 'react-icons/fa6'
 
+import { getTexts } from '../../../../Helpers/Language'
+
 import { GameListSortScreen } from '../GameListSortScreen'
 import type { GameListControlsProps } from './GameListControls.type'
 
@@ -12,17 +14,36 @@ export function GameListControls({
   sortDirection,
   sortOptions,
   sortMenuLabel,
-  viewButtonLabel,
-  sortButtonLabel,
+  defaultSortLabel,
   onFormatChange,
   onSortChange
 }: GameListControlsProps) {
+  const sortLabel =
+    sortOptions.find((option) => option.value === sortValue)?.label ??
+    defaultSortLabel
+  const directionLabel = getTexts(
+    sortDirection === 'ascending'
+      ? 'GAME_COLLECTION_SORT_ASCENDING'
+      : 'GAME_COLLECTION_SORT_DESCENDING'
+  )
+  const sortButtonLabel = getTexts('GAME_COLLECTION_SORT_BUTTON_LABEL', {
+    '{{METHOD}}': sortLabel,
+    '{{DIRECTION}}': directionLabel
+  })
+  const viewButtonLabel = getTexts('GAME_COLLECTION_VIEW_BUTTON_LABEL', {
+    '{{FORMAT}}': getTexts(
+      format === 'table'
+        ? 'GAME_COLLECTION_VIEW_LIST'
+        : 'GAME_COLLECTION_VIEW_TABLE'
+    )
+  })
+
   return (
     <div className="game-list-controls">
       <Button
         type="button"
         size="control"
-        className="game-list-controls-view"
+        data-control="view"
         aria-label={viewButtonLabel}
         title={viewButtonLabel}
         onClick={() => onFormatChange(format === 'table' ? 'list' : 'table')}

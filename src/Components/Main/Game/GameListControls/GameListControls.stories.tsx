@@ -21,8 +21,7 @@ export const Default: Story = {
       { value: 'Sample value', label: 'Sample label', icon: 'Sample content' }
     ],
     sortMenuLabel: 'Sample value',
-    viewButtonLabel: 'Sample value',
-    sortButtonLabel: 'Sample value',
+    defaultSortLabel: 'Sample label',
     onFormatChange: () => undefined,
     onSortChange: () => undefined
   } as unknown as ComponentProps<typeof GameListControls>

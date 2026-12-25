@@ -6,8 +6,7 @@ export type GameListControlsProps = {
   sortDirection: 'ascending' | 'descending'
   sortOptions: GameListSortOption[]
   sortMenuLabel: string
-  viewButtonLabel: string
-  sortButtonLabel: string
+  defaultSortLabel: string
   onFormatChange: (format: 'table' | 'list') => void
   onSortChange: (value: string) => void
 }

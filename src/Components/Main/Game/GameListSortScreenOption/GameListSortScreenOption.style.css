@@ -1,4 +1,4 @@
-.button.game-list-sort-screen-option {
+.button[data-control='sort-option'] {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -22,20 +22,20 @@
     text-shadow 180ms ease;
 }
 
-.button.game-list-sort-screen-option:hover,
-.button.game-list-sort-screen-option[aria-checked='true'] {
+.button[data-control='sort-option']:hover,
+.button[data-control='sort-option'][aria-checked='true'] {
   color: var(--palette-cyan);
   background: transparent;
   box-shadow: none;
   text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
 }
 
-.button.game-list-sort-screen-option:focus-visible {
+.button[data-control='sort-option']:focus-visible {
   outline: 2px solid var(--palette-cyan);
   outline-offset: -3px;
 }
 
-.button.game-list-sort-screen-option:active {
+.button[data-control='sort-option']:active {
   transform: none;
 }
 

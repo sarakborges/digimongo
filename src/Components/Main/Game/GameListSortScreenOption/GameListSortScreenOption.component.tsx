@@ -14,7 +14,7 @@ export function GameListSortScreenOption({
     <Button
       type="button"
       variant="ghost"
-      className="game-list-sort-screen-option"
+      data-control="sort-option"
       role="menuitemradio"
       aria-checked={active}
       onClick={() => onSelect(option.value)}

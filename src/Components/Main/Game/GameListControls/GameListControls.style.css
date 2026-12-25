@@ -5,7 +5,7 @@
   pointer-events: none;
 }
 
-.button.game-list-controls-view {
+.button[data-control='view'] {
   position: absolute;
   right: var(--screen-gutter);
   bottom: calc(var(--control-height) + var(--space-6) + var(--space-1));
