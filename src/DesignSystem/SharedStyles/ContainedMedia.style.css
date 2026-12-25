@@ -1,0 +1,9 @@
+.game-data-table-entry-visual img,
+.game-data-table-entry-visual svg,
+.game-list-item-leading img,
+.game-list-item-leading svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
