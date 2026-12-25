@@ -2,10 +2,7 @@ import type { DigimonAttribute, PlayerProfile } from '../../../Types'
 import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
 import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
-import {
-  type StoredPlayerProfile,
-  isPlayerProfile
-} from './isPlayerProfile.helper'
+import type { StoredPlayerProfile } from './isPlayerProfile.helper'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 
@@ -18,11 +15,7 @@ export function readPlayerProfile(
   }
 
   try {
-    const parsedProfile: unknown = storedProfile
-
-    if (!isPlayerProfile(parsedProfile)) {
-      return null
-    }
+    const parsedProfile = storedProfile
 
     const storedStatistics = parsedProfile.statistics
     const defaultStatistics = createEmptyPlayerProfileStatistics()
