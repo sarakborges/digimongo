@@ -7,13 +7,6 @@ import {
 } from 'react'
 
 import type { SwipeDirection, SwipeDragStart } from '../../../Types'
-import {
-  SWIPE_COMMIT_AXIS_RATIO,
-  SWIPE_COMMIT_THRESHOLD,
-  SWIPE_DRAG_AXIS_RATIO,
-  SWIPE_DRAG_THRESHOLD,
-  SWIPE_INTERACTIVE_SELECTOR
-} from '../../../Constants/Swipe.constants'
 import { getSwipeDirection } from './getSwipeDirection.helper'
 import { getSwipeDragOffset } from './getSwipeDragOffset.helper'
 import { getSwipeSettleOffset } from './getSwipeSettleOffset.helper'
@@ -24,6 +17,14 @@ import type {
   UseSwipeGestureProps
 } from './useSwipeGesture.type'
 
+import {
+  SWIPE_COMMIT_AXIS_RATIO,
+  SWIPE_COMMIT_THRESHOLD,
+  SWIPE_DRAG_AXIS_RATIO,
+  SWIPE_DRAG_THRESHOLD,
+  SWIPE_INTERACTIVE_SELECTOR
+} from '../../../Constants/Swipe.constants'
+
 export function useSwipeGesture<Target>({
   getNavigationTarget,
   onNavigate,
@@ -33,9 +34,8 @@ export function useSwipeGesture<Target>({
 }: UseSwipeGestureProps<Target>) {
   const dragStartRef = useRef<SwipeDragStart | null>(null)
   const surfaceRef = useRef<HTMLElement | null>(null)
-  const [swipeState, setSwipeState] = useState<SwipeGestureState<Target> | null>(
-    null
-  )
+  const [swipeState, setSwipeState] =
+    useState<SwipeGestureState<Target> | null>(null)
   const resolveViewport = (surface: HTMLElement) =>
     getViewport?.(surface) ?? surface
   const resetSwipe = () => {
@@ -118,11 +118,7 @@ export function useSwipeGesture<Target>({
       return
     }
 
-    if (
-      shouldNavigate &&
-      target === null &&
-      onBoundarySwipe?.(direction)
-    ) {
+    if (shouldNavigate && target === null && onBoundarySwipe?.(direction)) {
       resetSwipe()
       return
     }
