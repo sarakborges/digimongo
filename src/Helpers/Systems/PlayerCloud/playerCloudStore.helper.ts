@@ -177,7 +177,6 @@ export function updatePlayerFriendProfile(
       )
     }
   })
-
 }
 
 function normalizePlayerProfile(value: unknown): StoredPlayerProfile | null {
@@ -288,7 +287,6 @@ export function resetPlayerCloudSession() {
   })
   initializationPromise = null
   initialWorldSnapshot = null
-
 }
 
 export function clearLegacyPlayerStorage() {
@@ -584,7 +582,6 @@ export async function refreshPlayerFriendsState(): Promise<void> {
 
   const currentState = requirePlayerCloudState()
   setPlayerCloudState({ ...currentState, friends })
-
 }
 
 export async function performPlayerCaptureAction(
@@ -664,7 +661,6 @@ export async function updatePlayerCloudProfile(
       if (isClientError) {
         const latestState = requirePlayerCloudState()
         setPlayerCloudState({ ...latestState, profile: previousProfile })
-
       }
 
       throw error
