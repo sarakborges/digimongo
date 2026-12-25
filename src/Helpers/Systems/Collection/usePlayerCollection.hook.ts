@@ -18,11 +18,13 @@ type UsePlayerCollectionProps = {
 export function usePlayerCollection({
   notifyGameEvent
 }: UsePlayerCollectionProps) {
-  const { data: cloudState } = usePlayerCloudState()
+  const { data: storedCollection } = usePlayerCloudState(
+    (state) => state.collection
+  )
   const { mutateAsync: runPlayerAction } = usePlayerCloudActionMutation()
   const collection = useMemo(
-    () => readPlayerCollection(cloudState),
-    [cloudState]
+    () => readPlayerCollection(storedCollection),
+    [storedCollection]
   )
   const pendingActionKeys = useRef(new Map<string, string>())
   const inFlightActions = useRef(new Set<string>())
