@@ -28,9 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Print formatted notification helper
-        run: npx prettier src/Helpers/Systems/Notifications/getGameNotificationToastMessages.helper.ts
-
       - name: Check formatting
         run: npm run format:check
 
