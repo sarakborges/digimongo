@@ -8,7 +8,6 @@ import type { DigitalEncyclopediaDetailProps } from './DigitalEncyclopediaDetail
 
 import { getDigimonAttacks } from '../../../../Helpers/Digimon'
 
-import './DigitalEncyclopediaDetail.style.css'
 
 export function DigitalEncyclopediaDetail({
   species,
