@@ -1,4 +1,5 @@
 import { Button } from '../../../../DesignSystem/Button'
+import { GameCp } from '../GameCp'
 import type { CaptureScreenHeaderProps } from './CaptureScreenHeader.type'
 import { FaPersonRunning } from 'react-icons/fa6'
 
@@ -29,9 +30,7 @@ export function CaptureScreenHeader({
       <header className="capture-screen-header">
         <div className="capture-screen-identity">
           <h1 className="capture-screen-name">{name}</h1>
-          <span className="game-cp">
-            {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
-          </span>
+          <GameCp value={cp} />
         </div>
       </header>
     </>
