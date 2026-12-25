@@ -2,6 +2,7 @@ import { Button } from '../Button'
 import type { GameListItemProps } from './GameListItem.type'
 
 import './GameListItem.style.css'
+import './GameListItemVariants.style.css'
 
 export function GameListItem({
   children,
@@ -11,11 +12,7 @@ export function GameListItem({
   variant
 }: GameListItemProps) {
   return (
-    <div
-      className="game-list-item"
-      data-variant={variant}
-      role="listitem"
-    >
+    <div className="game-list-item" data-variant={variant} role="listitem">
       {onClick ? (
         <Button
           type="button"

@@ -1,0 +1,9 @@
+.game-list-item[data-variant='inventory'] .game-list-item-description {
+  text-align: left;
+}
+
+.game-list-item[data-variant='inventory'] .game-list-item-title {
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
