@@ -47,10 +47,10 @@ export function useGameCaptureSuccess({
   const pendingNoErrorsRef = useRef(false)
   const { mutateAsync: saveCaptureMutation, isPending: isSavingCapture } =
     useMutation({
-    mutationKey: ['player-cloud', 'capture'],
-    mutationFn: ({ spawnId, noErrors }: SaveCaptureVariables) =>
-      performPlayerCaptureAction(spawnId, noErrors),
-  })
+      mutationKey: ['player-cloud', 'capture'],
+      mutationFn: ({ spawnId, noErrors }: SaveCaptureVariables) =>
+        performPlayerCaptureAction(spawnId, noErrors)
+    })
 
   const saveCapture = useCallback(
     async (spawnId: string, noErrors: boolean) => {
