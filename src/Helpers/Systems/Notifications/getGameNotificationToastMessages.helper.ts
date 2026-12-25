@@ -55,8 +55,7 @@ export function getGameNotificationToastMessages(
       }
     case 'request-failed':
       return [
-        notification.message?.trim() ||
-          getTexts('GAME_REQUEST_FAILED_TOAST')
+        notification.message?.trim() || getTexts('GAME_REQUEST_FAILED_TOAST')
       ]
     default:
       return []
