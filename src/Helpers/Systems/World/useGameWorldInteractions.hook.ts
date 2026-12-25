@@ -32,7 +32,7 @@ export function useGameWorldInteractions({
     }: {
       pointId: string
       idempotencyKey: string
-    }) => collectPointOfInterestReward(pointId, idempotencyKey),
+    }) => collectPointOfInterestReward(pointId, idempotencyKey)
   })
 
   const handlePointOfInterestSelect = useCallback((point: PointOfInterest) => {

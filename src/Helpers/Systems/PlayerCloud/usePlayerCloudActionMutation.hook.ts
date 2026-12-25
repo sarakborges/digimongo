@@ -16,6 +16,6 @@ export function usePlayerCloudActionMutation() {
   >({
     mutationKey: ['player-cloud', 'action'],
     mutationFn: ({ path, body, idempotencyKey }) =>
-      performPlayerCloudAction(path, body, idempotencyKey),
+      performPlayerCloudAction(path, body, idempotencyKey)
   })
 }
