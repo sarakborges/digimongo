@@ -20,21 +20,3 @@
   font-size: var(--font-size-xs);
 }
 
-.digimon-evolution-modal-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.digimon-evolution-modal-actions > p {
-  flex: 1;
-  align-self: center;
-}
-
-.digimon-evolution-modal-action-buttons {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: var(--space-2);
-}
