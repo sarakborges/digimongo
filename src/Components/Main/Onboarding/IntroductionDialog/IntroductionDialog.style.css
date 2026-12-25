@@ -7,6 +7,19 @@
   padding: var(--space-4);
   overflow: hidden;
   color: var(--palette-white);
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 88% 48%,
+      color-mix(in srgb, var(--palette-blue) 20%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
+      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
+      var(--palette-navy)
+    );
   animation: introduction-dialog-enter var(--game-screen-enter-duration)
     ease-out both;
 }
@@ -68,15 +81,6 @@
   letter-spacing: var(--letter-spacing-wider);
 }
 
-.introduction-dialog-continue.button:hover {
-  color: var(--palette-white);
-  background: transparent;
-}
-
-.introduction-dialog-continue.button:focus-visible {
-  outline: 2px solid var(--palette-white);
-  outline-offset: 2px;
-}
 
 @keyframes introduction-dialog-enter {
   from {
