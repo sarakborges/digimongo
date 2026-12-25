@@ -11,9 +11,7 @@ export function usePlayerFriendProfile(friendId: string) {
     friends: state.friends,
     availableGifts: state.profile?.availableGifts
   }))
-  const friend = playerState?.friends?.friends.find(
-    ({ id }) => id === friendId
-  )
+  const friend = playerState?.friends?.friends.find(({ id }) => id === friendId)
   const profile = friend?.profile
     ? {
         ...friend.profile,

@@ -9,8 +9,8 @@ import {
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 
 export function readPlayerCollection(
-  storedCollection: StoredCapturedDigimon[] | undefined =
-    getPlayerCloudState()?.collection
+  storedCollection: StoredCapturedDigimon[] | undefined = getPlayerCloudState()
+    ?.collection
 ): CapturedDigimon[] {
   if (!storedCollection) {
     return []
