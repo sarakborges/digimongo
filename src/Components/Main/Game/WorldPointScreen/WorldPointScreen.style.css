@@ -6,26 +6,9 @@
     both;
 }
 
-.game-screen-layout[data-screen='world-point'] > .game-screen-layout-content,
-.game-screen-layout[data-screen='world-point'] > .game-screen-layout-controls {
-  width: 100%;
-  min-width: 0;
-}
-
-.game-screen-layout[data-screen='world-point'] > .game-screen-layout-controls {
-  justify-content: center;
-}
-
 .game-screen-layout[data-screen='world-point'][data-variant='access-point']
   > .game-screen-layout-controls {
   padding-bottom: calc(var(--control-height) + var(--space-4));
-}
-
-.game-screen-layout[data-screen='world-point'] .game-screen-layout-content {
-  align-items: center;
-  gap: var(--space-6);
-  overflow-x: hidden;
-  overflow-y: auto;
 }
 
 .game-screen-layout[data-screen='world-point'][data-variant='access-point'] {
