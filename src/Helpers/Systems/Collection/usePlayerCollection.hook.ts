@@ -41,7 +41,11 @@ export function usePlayerCollection({
       pendingActionKeys.current.set(actionKey, idempotencyKey)
 
       try {
-        const result = await performPlayerCloudAction(path, body, idempotencyKey)
+        const result = await performPlayerCloudAction(
+          path,
+          body,
+          idempotencyKey
+        )
 
         if (action === 'decompose') {
           if (!isDigimonDecomposeActionResult(result)) {
