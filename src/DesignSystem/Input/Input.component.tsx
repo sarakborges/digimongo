@@ -1,6 +1,7 @@
 import type { InputProps } from './Input.type'
 
 import './Input.style.css'
+import './InputVariants.style.css'
 
 export function Input({
   id,
@@ -10,23 +11,16 @@ export function Input({
   trailing,
   ...rest
 }: InputProps) {
-  const fieldClassName = [
-    'input-field',
-    icon && 'input-field-has-icon',
-    trailing && 'input-field-has-trailing'
-  ]
-    .filter(Boolean)
-    .join(' ')
-
   return (
-    <div className={fieldClassName}>
+    <div
+      className="input-field"
+      data-has-icon={icon ? 'true' : undefined}
+      data-has-trailing={trailing ? 'true' : undefined}
+    >
       {icon && <span className="input-field-icon">{icon}</span>}
       <label
-        className={
-          hideLabel
-            ? 'input-field-label input-field-label-hidden'
-            : 'input-field-label'
-        }
+        className="input-field-label"
+        data-hidden={hideLabel ? 'true' : undefined}
         htmlFor={id}
       >
         {label}

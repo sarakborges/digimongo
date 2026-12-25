@@ -57,7 +57,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
         <Button
           type="button"
           variant="secondary"
-          className="capture-success-screen-button"
+          data-control="capture-success-action"
           onClick={onReturnToMap}
         >
           {getTexts('UI_RETURN_TO_MAP')}
