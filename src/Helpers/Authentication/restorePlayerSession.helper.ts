@@ -1,11 +1,10 @@
-import type { AuthSession } from './authenticate.helper'
-import { refreshPlayerSession } from './refreshPlayerSession.helper'
-
 import {
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
   PLAYER_CLOUD_TOKEN_STORAGE_KEY,
   getPlayerCloudApiBaseUrl
 } from '../Systems/PlayerCloud/playerCloudStore.helper'
+import type { AuthSession } from './authenticate.helper'
+import { refreshPlayerSession } from './refreshPlayerSession.helper'
 
 type PlayerSessionRestoreResult = {
   isAuthenticated: boolean
