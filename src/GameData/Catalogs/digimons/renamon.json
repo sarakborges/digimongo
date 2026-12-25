@@ -3,7 +3,7 @@
   "name": "Renamon",
   "japaneseName": "レナモン",
   "image": "/digimons/renamon.png",
-  "fields": ["Nature Spirits", "Nightmare Soldiers"],
+  "fields": ["Nature Spirits", "Nightmare Soldiers", "Virus Busters"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Renamon",
   "attackIds": ["kohenkyo", "koyosetsu"],
   "baseStats": {
-    "attack": 57,
-    "defense": 50,
-    "stamina": 61
+    "attack": 160,
+    "defense": 140,
+    "stamina": 171
   },
   "stage": "Rookie",
   "attribute": "Data",

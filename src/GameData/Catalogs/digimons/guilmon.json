@@ -18,9 +18,9 @@
   "referenceUrl": "https://wikimon.net/Guilmon",
   "attackIds": ["wild-scratch", "fireball"],
   "baseStats": {
-    "attack": 60,
-    "defense": 48,
-    "stamina": 62
+    "attack": 168,
+    "defense": 134,
+    "stamina": 174
   },
   "stage": "Rookie",
   "attribute": "Virus",

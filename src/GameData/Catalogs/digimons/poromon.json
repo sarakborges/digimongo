@@ -12,9 +12,9 @@
   "image": "/digimons/poromon.png",
   "attackIds": ["awa", "pororo-breeze"],
   "baseStats": {
-    "attack": 24,
-    "defense": 39,
-    "stamina": 57
+    "attack": 58,
+    "defense": 94,
+    "stamina": 137
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

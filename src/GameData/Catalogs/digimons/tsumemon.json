@@ -12,9 +12,9 @@
   "image": "/digimons/tsumemon.png",
   "attackIds": ["kamitsuki", "nail-scratch"],
   "baseStats": {
-    "attack": 42,
-    "defense": 38,
-    "stamina": 54
+    "attack": 101,
+    "defense": 91,
+    "stamina": 130
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

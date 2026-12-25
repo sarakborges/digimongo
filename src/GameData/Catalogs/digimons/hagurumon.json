@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Hagurumon",
   "attackIds": ["command-input", "darkness-gear"],
   "baseStats": {
-    "attack": 48,
-    "defense": 60,
-    "stamina": 61
+    "attack": 134,
+    "defense": 168,
+    "stamina": 171
   },
   "stage": "Rookie",
   "attribute": "Virus",

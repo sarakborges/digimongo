@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Impmon",
   "attackIds": ["summon", "night-of-fire"],
   "baseStats": {
-    "attack": 57,
-    "defense": 47,
-    "stamina": 61
+    "attack": 160,
+    "defense": 132,
+    "stamina": 171
   },
   "stage": "Rookie",
   "attribute": "Virus",

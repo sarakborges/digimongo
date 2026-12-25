@@ -12,9 +12,9 @@
   "image": "/digimons/hopmon.png",
   "attackIds": ["tackle-fast", "hop-hip"],
   "baseStats": {
-    "attack": 30,
-    "defense": 50,
-    "stamina": 56
+    "attack": 72,
+    "defense": 120,
+    "stamina": 134
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

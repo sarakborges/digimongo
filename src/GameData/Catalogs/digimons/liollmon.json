@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Liollmon",
   "attackIds": ["lio-claw", "critical-bite"],
   "baseStats": {
-    "attack": 55,
-    "defense": 51,
-    "stamina": 62
+    "attack": 154,
+    "defense": 143,
+    "stamina": 174
   },
   "stage": "Rookie",
   "attribute": "Vaccine",

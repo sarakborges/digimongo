@@ -2,7 +2,7 @@
   "id": "chibimon",
   "name": "Chibimon",
   "japaneseName": "チビモン",
-  "fields": ["Dragon's Roar"],
+  "fields": [],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,9 +12,9 @@
   "image": "/digimons/chibimon.png",
   "attackIds": ["tackle-fast", "hop-attack"],
   "baseStats": {
-    "attack": 30,
-    "defense": 38,
-    "stamina": 55
+    "attack": 72,
+    "defense": 91,
+    "stamina": 132
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

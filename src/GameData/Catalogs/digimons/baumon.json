@@ -2,7 +2,7 @@
   "id": "baumon",
   "name": "Baumon",
   "japaneseName": "バウモン",
-  "fields": ["Nature Spirits"],
+  "fields": [],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,9 +12,9 @@
   "image": "/digimons/baumon.png",
   "attackIds": ["kamitsuki", "puppy-spark"],
   "baseStats": {
-    "attack": 39,
-    "defense": 42,
-    "stamina": 57
+    "attack": 94,
+    "defense": 101,
+    "stamina": 137
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Loogamon",
   "attackIds": ["howling-fire", "spiral-bite"],
   "baseStats": {
-    "attack": 60,
-    "defense": 49,
-    "stamina": 62
+    "attack": 168,
+    "defense": 137,
+    "stamina": 174
   },
   "stage": "Rookie",
   "attribute": "Virus",

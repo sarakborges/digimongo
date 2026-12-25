@@ -4,11 +4,9 @@
   "japaneseName": "アグモン",
   "image": "/digimons/agumon.png",
   "fields": [
-    "Deep Savers",
     "Dragon's Roar",
     "Metal Empire",
     "Nature Spirits",
-    "Nightmare Soldiers",
     "Virus Busters"
   ],
   "codeFragmentDrop": {
@@ -19,9 +17,9 @@
   "referenceUrl": "https://wikimon.net/Agumon",
   "attackIds": ["sharp-claws", "baby-flame"],
   "baseStats": {
-    "attack": 54,
-    "defense": 48,
-    "stamina": 63
+    "attack": 151,
+    "defense": 134,
+    "stamina": 176
   },
   "stage": "Rookie",
   "attribute": "Vaccine",

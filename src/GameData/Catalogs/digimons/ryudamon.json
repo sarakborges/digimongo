@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Ryudamon",
   "attackIds": ["kabutogaeshi", "iaijin"],
   "baseStats": {
-    "attack": 54,
-    "defense": 61,
-    "stamina": 62
+    "attack": 151,
+    "defense": 171,
+    "stamina": 174
   },
   "stage": "Rookie",
   "attribute": "Vaccine",

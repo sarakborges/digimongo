@@ -273,10 +273,10 @@ A mecânica de nests está implementada sobre spawn points naturais.
 Regras da primeira versão:
 
 - Um nest é um polígono persistente, independente dos Access Points.
-- Cada nest possui uma espécie dominante elegível durante um ciclo.
+- Cada nest seleciona uma espécie residente do pool `nest-common`, que contém todas as espécies do catálogo, independentemente do estágio.
 - O bônus é aplicado somente a pontos dentro da geometria.
 - O nest não aumenta o número de ciclos nem cria pontos adicionais.
-- Cada nest referencia um pool no banco e recebe uma espécie residente por migração determinística.
+- Cada nest referencia o pool completo `nest-common` no banco e recebe uma espécie residente por migração determinística. O pool de nests espelha os pesos de `wild-common`, permitindo que qualquer In-Training ou Rookie seja residente.
 - A migração global ocorre a cada 14 dias, com períodos iniciados às quintas-feiras às 00:00 UTC.
 - A espécie é derivada do ID do nest, início do período de migração e versão do pool. O backend calcula a mesma espécie residente para cada nest, a partir do ID, período e versão do pool.
 - Um ciclo de spawn usa o período de migração vigente no início daquele ciclo. Uma migração não altera encontros que já começaram.
@@ -322,7 +322,7 @@ A sessão é vinculada à conta autenticada. Ao entrar com a mesma conta em outr
 - A primeira cobertura é Porto Alegre (relação OSM 242397). Outras cidades/regiões ainda precisam ser adicionadas ao gerador.
 - A primeira versão usa ways OSM para vias/caminhos e polígonos ambientais fechados; relações complexas de habitats ainda não são convertidas.
 - Access Points continuam independentes e não são copiados para a base de spawns.
-- O catálogo atual contém 21 Digimon In-Training; os pesos dos pools são mantidos na configuração do backend.
+- O catálogo atual contém 76 Digimons: 38 In-Training e 38 Rookies. `wild-common` e `nest-common` são versionados separadamente e contêm as 76 espécies.
 - Clima, período do dia, temporadas e eventos ainda não são calculados automaticamente.
 - O access token possui expiração e é renovado pelo frontend usando o refresh token.
 

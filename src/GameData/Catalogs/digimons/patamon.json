@@ -4,6 +4,7 @@
   "japaneseName": "パタモン",
   "image": "/digimons/patamon.png",
   "fields": [
+    "Dragon's Roar",
     "Jungle Troopers",
     "Nature Spirits",
     "Virus Busters",
@@ -17,9 +18,9 @@
   "referenceUrl": "https://wikimon.net/Patamon",
   "attackIds": ["air-shot", "hane-binta"],
   "baseStats": {
-    "attack": 47,
-    "defense": 49,
-    "stamina": 65
+    "attack": 132,
+    "defense": 137,
+    "stamina": 182
   },
   "stage": "Rookie",
   "attribute": "Data",

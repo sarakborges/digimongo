@@ -12,9 +12,9 @@
   "image": "/digimons/kapurimon.png",
   "attackIds": ["charge", "howling-hertz"],
   "baseStats": {
-    "attack": 42,
-    "defense": 46,
-    "stamina": 50
+    "attack": 101,
+    "defense": 110,
+    "stamina": 120
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

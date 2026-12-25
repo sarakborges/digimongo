@@ -2,7 +2,7 @@
   "id": "chappumon",
   "name": "Chappumon",
   "japaneseName": "チャップモン",
-  "fields": ["Deep Savers"],
+  "fields": [],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,9 +12,9 @@
   "image": "/digimons/chappumon.png",
   "attackIds": ["awa", "foam-shower"],
   "baseStats": {
-    "attack": 36,
-    "defense": 45,
-    "stamina": 60
+    "attack": 86,
+    "defense": 108,
+    "stamina": 144
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

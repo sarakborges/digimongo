@@ -3,12 +3,7 @@
   "name": "DORUmon",
   "japaneseName": "ドルモン",
   "image": "/digimons/dorumon.png",
-  "fields": [
-    "Dragon's Roar",
-    "Nature Spirits",
-    "Nightmare Soldiers",
-    "Virus Busters"
-  ],
+  "fields": ["Dragon's Roar", "Nature Spirits", "Virus Busters"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -17,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/DORUmon",
   "attackIds": ["dash-metal", "metal-cannon"],
   "baseStats": {
-    "attack": 56,
-    "defense": 53,
-    "stamina": 62
+    "attack": 157,
+    "defense": 148,
+    "stamina": 174
   },
   "stage": "Rookie",
   "attribute": "Data",

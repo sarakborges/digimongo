@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Kamemon",
   "attackIds": ["met-tackle", "pointer-arrow"],
   "baseStats": {
-    "attack": 52,
-    "defense": 59,
-    "stamina": 64
+    "attack": 146,
+    "defense": 165,
+    "stamina": 179
   },
   "stage": "Rookie",
   "attribute": "Data",

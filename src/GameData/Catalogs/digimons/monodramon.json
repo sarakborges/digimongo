@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Monodramon",
   "attackIds": ["crack-bite", "beat-knuckle"],
   "baseStats": {
-    "attack": 58,
-    "defense": 51,
-    "stamina": 60
+    "attack": 162,
+    "defense": 143,
+    "stamina": 168
   },
   "stage": "Rookie",
   "attribute": "Vaccine",

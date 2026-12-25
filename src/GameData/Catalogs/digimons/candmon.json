@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Candmon",
   "attackIds": ["melt-wax", "bonfire"],
   "baseStats": {
-    "attack": 50,
-    "defense": 54,
-    "stamina": 63
+    "attack": 140,
+    "defense": 151,
+    "stamina": 176
   },
   "stage": "Rookie",
   "attribute": "Data",

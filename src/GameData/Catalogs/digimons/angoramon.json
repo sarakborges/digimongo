@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Angoramon",
   "attackIds": ["double-lariat", "petit-tornado"],
   "baseStats": {
-    "attack": 52,
-    "defense": 59,
-    "stamina": 65
+    "attack": 146,
+    "defense": 165,
+    "stamina": 182
   },
   "stage": "Rookie",
   "attribute": "Vaccine",

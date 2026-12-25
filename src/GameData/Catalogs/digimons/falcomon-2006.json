@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Falcomon_%282006_Anime_Version%29",
   "attackIds": ["scratch-smash", "shuririnken"],
   "baseStats": {
-    "attack": 53,
-    "defense": 50,
-    "stamina": 62
+    "attack": 148,
+    "defense": 140,
+    "stamina": 174
   },
   "stage": "Rookie",
   "attribute": "Vaccine",

@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Plotmon",
   "attackIds": ["petit-punch", "puppy-howling"],
   "baseStats": {
-    "attack": 48,
-    "defense": 52,
-    "stamina": 63
+    "attack": 134,
+    "defense": 146,
+    "stamina": 176
   },
   "stage": "Rookie",
   "attribute": "Vaccine",

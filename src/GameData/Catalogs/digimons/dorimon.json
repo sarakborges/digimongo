@@ -12,9 +12,9 @@
   "image": "/digimons/dorimon.png",
   "attackIds": ["charge", "san-no-awa-fast", "metal-drop"],
   "baseStats": {
-    "attack": 40,
-    "defense": 38,
-    "stamina": 56
+    "attack": 96,
+    "defense": 91,
+    "stamina": 134
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

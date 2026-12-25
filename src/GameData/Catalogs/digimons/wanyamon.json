@@ -12,9 +12,9 @@
   "image": "/digimons/wanyamon.png",
   "attackIds": ["awa", "smile-fang"],
   "baseStats": {
-    "attack": 38,
-    "defense": 34,
-    "stamina": 56
+    "attack": 91,
+    "defense": 82,
+    "stamina": 134
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

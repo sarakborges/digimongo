@@ -3,7 +3,7 @@
   "name": "Gomamon",
   "japaneseName": "ゴマモン",
   "image": "/digimons/gomamon.png",
-  "fields": ["Deep Savers"],
+  "fields": ["Deep Savers", "Nature Spirits"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Gomamon",
   "attackIds": ["surudoi-tsume", "marching-fishes"],
   "baseStats": {
-    "attack": 50,
-    "defense": 57,
-    "stamina": 65
+    "attack": 140,
+    "defense": 160,
+    "stamina": 182
   },
   "stage": "Rookie",
   "attribute": "Vaccine",

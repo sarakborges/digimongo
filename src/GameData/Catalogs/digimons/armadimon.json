@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Armadimon",
   "attackIds": ["scratch-beat", "rolling-stone"],
   "baseStats": {
-    "attack": 50,
-    "defense": 63,
-    "stamina": 65
+    "attack": 140,
+    "defense": 176,
+    "stamina": 182
   },
   "stage": "Rookie",
   "attribute": "Vaccine",

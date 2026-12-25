@@ -17,9 +17,9 @@
   "referenceUrl": "https://wikimon.net/Terriermon",
   "attackIds": ["petit-twister", "blazing-fire"],
   "baseStats": {
-    "attack": 55,
-    "defense": 51,
-    "stamina": 64
+    "attack": 154,
+    "defense": 143,
+    "stamina": 179
   },
   "stage": "Rookie",
   "attribute": "Vaccine",

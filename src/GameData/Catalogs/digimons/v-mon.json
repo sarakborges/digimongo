@@ -7,8 +7,7 @@
     "Dragon's Roar",
     "Metal Empire",
     "Nature Spirits",
-    "Virus Busters",
-    "Wind Guardians"
+    "Virus Busters"
   ],
   "codeFragmentDrop": {
     "min": 1,
@@ -18,9 +17,9 @@
   "referenceUrl": "https://wikimon.net/V-mon",
   "attackIds": ["bunbun-punch", "v-mon-head"],
   "baseStats": {
-    "attack": 59,
-    "defense": 53,
-    "stamina": 61
+    "attack": 165,
+    "defense": 148,
+    "stamina": 171
   },
   "stage": "Rookie",
   "attribute": "Vaccine",

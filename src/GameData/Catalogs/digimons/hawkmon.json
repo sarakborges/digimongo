@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Hawkmon",
   "attackIds": ["beak-pecker", "feather-slash"],
   "baseStats": {
-    "attack": 53,
-    "defense": 56,
-    "stamina": 62
+    "attack": 148,
+    "defense": 157,
+    "stamina": 174
   },
   "stage": "Rookie",
   "attribute": "Data",

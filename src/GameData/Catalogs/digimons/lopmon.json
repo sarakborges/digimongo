@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Lopmon",
   "attackIds": ["petit-twister", "blazing-ice"],
   "baseStats": {
-    "attack": 53,
-    "defense": 57,
-    "stamina": 64
+    "attack": 148,
+    "defense": 160,
+    "stamina": 179
   },
   "stage": "Rookie",
   "attribute": "Data",

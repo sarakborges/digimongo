@@ -2,7 +2,7 @@
   "id": "pusurimon",
   "name": "Pusurimon",
   "japaneseName": "プスリモン",
-  "fields": ["Nature Spirits"],
+  "fields": [],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,9 +12,9 @@
   "image": "/digimons/pusurimon.png",
   "attackIds": ["tackle-fast", "chikuchiku-rolling"],
   "baseStats": {
-    "attack": 43,
-    "defense": 40,
-    "stamina": 53
+    "attack": 103,
+    "defense": 96,
+    "stamina": 127
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

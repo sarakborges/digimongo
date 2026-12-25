@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Keramon",
   "attackIds": ["dark-scratch", "crazy-giggle"],
   "baseStats": {
-    "attack": 61,
-    "defense": 48,
-    "stamina": 60
+    "attack": 171,
+    "defense": 134,
+    "stamina": 168
   },
   "stage": "Rookie",
   "attribute": "Virus",

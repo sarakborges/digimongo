@@ -12,9 +12,9 @@
   "image": "/digimons/pukamon.png",
   "attackIds": ["awa", "kuuki-no-awa", "shabon-no-awa"],
   "baseStats": {
-    "attack": 32,
-    "defense": 36,
-    "stamina": 59
+    "attack": 77,
+    "defense": 86,
+    "stamina": 142
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

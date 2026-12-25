@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Jellymon",
   "attackIds": ["bibi-thunder", "volt-knuckle"],
   "baseStats": {
-    "attack": 54,
-    "defense": 53,
-    "stamina": 64
+    "attack": 151,
+    "defense": 148,
+    "stamina": 179
   },
   "stage": "Rookie",
   "attribute": "Data",

@@ -12,9 +12,9 @@
   "image": "/digimons/minomon.png",
   "attackIds": ["san-no-awa-fast", "pinecone"],
   "baseStats": {
-    "attack": 22,
-    "defense": 55,
-    "stamina": 54
+    "attack": 53,
+    "defense": 132,
+    "stamina": 130
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

@@ -45,7 +45,7 @@ export function DigimonEvolutionModal({
         />
         <DigimonEvolutionProgress progress={evolution.progress} />
         <DigimonEvolutionModalActions
-          canConfirm={evolution.progress >= 100}
+          canConfirm={evolution.canConfirm}
           isSaving={evolution.isSaving}
           hasError={evolution.hasError}
           onCancel={onClose}

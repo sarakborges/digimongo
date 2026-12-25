@@ -12,9 +12,9 @@
   "image": "/digimons/pagumon.png",
   "attackIds": ["awa", "doku-no-awa"],
   "baseStats": {
-    "attack": 39,
-    "defense": 38,
-    "stamina": 55
+    "attack": 94,
+    "defense": 91,
+    "stamina": 132
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

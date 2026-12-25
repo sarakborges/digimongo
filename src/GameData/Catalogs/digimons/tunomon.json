@@ -12,9 +12,9 @@
   "image": "/digimons/tunomon.png",
   "attackIds": ["awa", "san-no-awa-charged", "tackle-charged"],
   "baseStats": {
-    "attack": 26,
-    "defense": 40,
-    "stamina": 54
+    "attack": 62,
+    "defense": 96,
+    "stamina": 130
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

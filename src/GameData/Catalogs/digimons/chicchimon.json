@@ -2,7 +2,7 @@
   "id": "chicchimon",
   "name": "Chicchimon",
   "japaneseName": "チッチモン",
-  "fields": ["Wind Guardians"],
+  "fields": ["Virus Busters", "Wind Guardians"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,9 +12,9 @@
   "image": "/digimons/chicchimon.png",
   "attackIds": ["san-no-awa-fast", "petit-holy-flare"],
   "baseStats": {
-    "attack": 38,
-    "defense": 40,
-    "stamina": 58
+    "attack": 91,
+    "defense": 96,
+    "stamina": 139
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

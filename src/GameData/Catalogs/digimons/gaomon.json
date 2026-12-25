@@ -3,7 +3,7 @@
   "name": "Gaomon",
   "japaneseName": "ガオモン",
   "image": "/digimons/gaomon.png",
-  "fields": ["Dragon's Roar", "Jungle Troopers", "Nature Spirits"],
+  "fields": ["Nature Spirits"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Gaomon",
   "attackIds": ["rolling-upper", "double-backhand", "gao-rush"],
   "baseStats": {
-    "attack": 55,
-    "defense": 52,
-    "stamina": 62
+    "attack": 154,
+    "defense": 146,
+    "stamina": 174
   },
   "stage": "Rookie",
   "attribute": "Data",

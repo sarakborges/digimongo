@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Labramon",
   "attackIds": ["cure-liqueur", "retriever-bark"],
   "baseStats": {
-    "attack": 49,
-    "defense": 56,
-    "stamina": 64
+    "attack": 137,
+    "defense": 157,
+    "stamina": 179
   },
   "stage": "Rookie",
   "attribute": "Vaccine",

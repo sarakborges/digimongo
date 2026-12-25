@@ -12,9 +12,9 @@
   "image": "/digimons/gigimon.png",
   "attackIds": ["san-no-awa-fast", "hot-bite"],
   "baseStats": {
-    "attack": 42,
-    "defense": 34,
-    "stamina": 55
+    "attack": 101,
+    "defense": 82,
+    "stamina": 132
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

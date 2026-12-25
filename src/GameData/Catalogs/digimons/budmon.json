@@ -12,9 +12,9 @@
   "image": "/digimons/budmon.png",
   "attackIds": ["san-no-awa-fast", "dokutogetoge"],
   "baseStats": {
-    "attack": 38,
-    "defense": 40,
-    "stamina": 58
+    "attack": 91,
+    "defense": 96,
+    "stamina": 139
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

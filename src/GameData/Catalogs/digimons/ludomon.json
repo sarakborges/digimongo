@@ -3,7 +3,7 @@
   "name": "Ludomon",
   "japaneseName": "ルドモン",
   "image": "/digimons/ludomon.png",
-  "fields": ["Metal Empire"],
+  "fields": [],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Ludomon",
   "attackIds": ["charge", "wall-rake"],
   "baseStats": {
-    "attack": 50,
-    "defense": 64,
-    "stamina": 65
+    "attack": 140,
+    "defense": 179,
+    "stamina": 182
   },
   "stage": "Rookie",
   "attribute": "Data",

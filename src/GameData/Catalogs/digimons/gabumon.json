@@ -3,12 +3,7 @@
   "name": "Gabumon",
   "japaneseName": "ガブモン",
   "image": "/digimons/gabumon.png",
-  "fields": [
-    "Metal Empire",
-    "Nature Spirits",
-    "Virus Busters",
-    "Wind Guardians"
-  ],
+  "fields": ["Metal Empire", "Nature Spirits", "Virus Busters"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -17,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Gabumon",
   "attackIds": ["petit-fire", "little-horn"],
   "baseStats": {
-    "attack": 51,
-    "defense": 55,
-    "stamina": 62
+    "attack": 143,
+    "defense": 154,
+    "stamina": 174
   },
   "stage": "Rookie",
   "attribute": "Data",

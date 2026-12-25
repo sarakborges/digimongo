@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Pteromon",
   "attackIds": ["wind-slicer", "rumble-claw"],
   "baseStats": {
-    "attack": 55,
-    "defense": 51,
-    "stamina": 63
+    "attack": 154,
+    "defense": 143,
+    "stamina": 176
   },
   "stage": "Rookie",
   "attribute": "Data",

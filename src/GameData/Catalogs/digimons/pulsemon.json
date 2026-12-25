@@ -3,7 +3,7 @@
   "name": "Pulsemon",
   "japaneseName": "パルスモン",
   "image": "/digimons/pulsemon.png",
-  "fields": ["Nature Spirits"],
+  "fields": [],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Pulsemon",
   "attackIds": ["elec-rush", "petit-impulse"],
   "baseStats": {
-    "attack": 57,
-    "defense": 50,
-    "stamina": 62
+    "attack": 160,
+    "defense": 140,
+    "stamina": 174
   },
   "stage": "Rookie",
   "attribute": "Vaccine",

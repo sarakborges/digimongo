@@ -3,7 +3,7 @@
   "name": "Palmon",
   "japaneseName": "パルモン",
   "image": "/digimons/palmon.png",
-  "fields": ["Jungle Troopers", "Nature Spirits"],
+  "fields": ["Jungle Troopers", "Nature Spirits", "Wind Guardians"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,9 +12,9 @@
   "referenceUrl": "https://wikimon.net/Palmon",
   "attackIds": ["root-stretch", "poison-ivy"],
   "baseStats": {
-    "attack": 51,
-    "defense": 54,
-    "stamina": 64
+    "attack": 143,
+    "defense": 151,
+    "stamina": 179
   },
   "stage": "Rookie",
   "attribute": "Data",

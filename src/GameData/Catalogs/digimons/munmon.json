@@ -2,7 +2,7 @@
   "id": "munmon",
   "name": "Munmon",
   "japaneseName": "ムンモン",
-  "fields": ["Nightmare Soldiers"],
+  "fields": [],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -12,9 +12,9 @@
   "image": "/digimons/munmon.png",
   "attackIds": ["awa", "moonlight-bubble"],
   "baseStats": {
-    "attack": 36,
-    "defense": 42,
-    "stamina": 58
+    "attack": 86,
+    "defense": 101,
+    "stamina": 139
   },
   "stage": "In-Training",
   "attribute": "No Attribute",

@@ -12,9 +12,9 @@
   "image": "/digimons/upamon.png",
   "attackIds": ["tackle-fast", "shock-shout"],
   "baseStats": {
-    "attack": 26,
-    "defense": 38,
-    "stamina": 56
+    "attack": 62,
+    "defense": 91,
+    "stamina": 134
   },
   "stage": "In-Training",
   "attribute": "No Attribute",
