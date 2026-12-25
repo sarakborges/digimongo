@@ -2,8 +2,13 @@ import { useCallback, useRef } from 'react'
 
 import { useMutation } from '@tanstack/react-query'
 
-import { performPlayerFriendsAction, usePlayerCloudState } from '../PlayerCloud'
-import type { PlayerFriendsRealtimeAction } from '../WorldRealtime/playerFriendsRealtime.helper'
+import {
+  performPlayerFriendsAction,
+  usePlayerCloudState
+} from '../PlayerCloud'
+import type {
+  PlayerFriendsRealtimeAction
+} from '../WorldRealtime/playerFriendsRealtime.helper'
 
 type PlayerFriendsMutationVariables = {
   action: Exclude<PlayerFriendsRealtimeAction, 'list'>
