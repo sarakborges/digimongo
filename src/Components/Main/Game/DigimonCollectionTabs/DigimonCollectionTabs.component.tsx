@@ -3,7 +3,6 @@ import type { GameTabOption } from '../GameTabs'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
-import { DIGIMON_COLLECTION_TAB_VALUES } from './DigimonCollectionTabs.constants'
 import type {
   CollectionTab,
   DigimonCollectionTabsProps
