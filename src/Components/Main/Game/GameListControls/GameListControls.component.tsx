@@ -35,7 +35,7 @@ export function GameListControls<Value extends string>({
   })
 
   return (
-    <div className="game-list-controls">
+    <>
       <Button
         type="button"
         size="control"
@@ -59,6 +59,6 @@ export function GameListControls<Value extends string>({
         directionLabel={directionLabel}
         onSortChange={onSortChange}
       />
-    </div>
+    </>
   )
 }
