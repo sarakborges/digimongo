@@ -42,15 +42,14 @@ export function useGameCaptureSuccess({
     EMPTY_CAPTURE_REWARDS
   )
   const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
-  const [isSavingCapture, setIsSavingCapture] = useState(false)
   const [captureSaveError, setCaptureSaveError] = useState<string | null>(null)
   const pendingSpawnIdRef = useRef<string | null>(null)
   const pendingNoErrorsRef = useRef(false)
-  const { mutateAsync: saveCaptureMutation } = useMutation({
+  const { mutateAsync: saveCaptureMutation, isPending: isSavingCapture } =
+    useMutation({
     mutationKey: ['player-cloud', 'capture'],
     mutationFn: ({ spawnId, noErrors }: SaveCaptureVariables) =>
       performPlayerCaptureAction(spawnId, noErrors),
-    retry: false
   })
 
   const saveCapture = useCallback(
@@ -82,7 +81,6 @@ export function useGameCaptureSuccess({
       pendingNoErrorsRef.current = noErrors
       setPendingSpeciesId(encounter.speciesId)
       setCaptureFlashVisible(true)
-      setIsSavingCapture(true)
       setCaptureSaveError(null)
 
       try {
@@ -90,8 +88,6 @@ export function useGameCaptureSuccess({
       } catch (error) {
         console.error('Could not save the captured Digimon.', error)
         setCaptureSaveError(getTexts('GAME_CAPTURE_SAVE_ERROR'))
-      } finally {
-        setIsSavingCapture(false)
       }
     },
     [isSavingCapture, saveCapture]
@@ -102,7 +98,6 @@ export function useGameCaptureSuccess({
 
     if (!spawnId || isSavingCapture) return
 
-    setIsSavingCapture(true)
     setCaptureSaveError(null)
 
     try {
