@@ -1,121 +1,20 @@
-import { useCallback, useEffect, useState } from 'react'
-
-import type {
-  AuthSession,
-  AuthenticationMode
-} from './Helpers/Authentication/authenticate.helper'
-import { restorePlayerSession } from './Helpers/Authentication/restorePlayerSession.helper'
-import {
-  PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
-  PLAYER_CLOUD_TOKEN_STORAGE_KEY,
-  clearLegacyPlayerStorage,
-  getPlayerCloudApiBaseUrl,
-  resetPlayerCloudSession
-} from './Helpers/Systems/PlayerCloud/playerCloudStore.helper'
+import { useAppAuthentication } from './Helpers/Systems/Authentication'
 
 import { GameViewport } from './Components/Global/GameViewport'
 import { Authentication } from './Components/Main/Authentication'
 import { Game } from './Components/Main/Game'
 import { PreAuthenticationOnboarding } from './Components/Main/Onboarding'
 
-export default function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [isCheckingSession, setIsCheckingSession] = useState(true)
-  const [isAuthenticationVisible, setIsAuthenticationVisible] = useState(false)
-  const [initialAuthenticationMode, setInitialAuthenticationMode] =
-    useState<AuthenticationMode>('login')
-
-  const beginAuthentication = useCallback((mode: AuthenticationMode) => {
-    setInitialAuthenticationMode(mode)
-    setIsAuthenticationVisible(true)
-  }, [])
-
-  const storeSession = useCallback((session: AuthSession) => {
-    clearLegacyPlayerStorage()
-    window.localStorage.setItem(
-      PLAYER_CLOUD_TOKEN_STORAGE_KEY,
-      session.access_token
-    )
-    window.localStorage.setItem(
-      PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
-      session.refresh_token
-    )
-    setIsAuthenticationVisible(false)
-    setIsAuthenticated(true)
-  }, [])
-
-  const clearSession = useCallback(() => {
-    resetPlayerCloudSession()
-    window.localStorage.removeItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
-    window.localStorage.removeItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY)
-    setInitialAuthenticationMode('login')
-    setIsAuthenticationVisible(false)
-    setIsAuthenticated(false)
-  }, [])
-
-  const refreshSession = useCallback(async () => {
-    const refreshToken = window.localStorage.getItem(
-      PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY
-    )
-    if (!refreshToken) return false
-
-    const response = await fetch(
-      getPlayerCloudApiBaseUrl() + '/api/auth/refresh',
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ refreshToken })
-      }
-    )
-
-    if (response.status === 400 || response.status === 401) return false
-    if (!response.ok) throw new Error('Não foi possível renovar a sessão.')
-
-    storeSession(await response.json())
-    return true
-  }, [storeSession])
-
-  useEffect(() => {
-    let active = true
-
-    const initialize = async () => {
-      const result = await restorePlayerSession()
-
-      if (!active) return
-      if (result.session) storeSession(result.session)
-      else if (result.shouldClear) clearSession()
-      else if (result.isAuthenticated) setIsAuthenticated(true)
-    }
-
-    void initialize().finally(() => {
-      if (active) setIsCheckingSession(false)
-    })
-
-    return () => {
-      active = false
-    }
-  }, [clearSession, refreshSession, storeSession])
-
-  useEffect(() => {
-    if (!isAuthenticated) return
-
-    const interval = window.setInterval(
-      () => {
-        void refreshSession()
-          .then((refreshed) => {
-            if (!refreshed) clearSession()
-          })
-          .catch((error) => {
-            console.error('Could not refresh the authenticated session.', error)
-          })
-      },
-      45 * 60 * 1000
-    )
-
-    return () => {
-      window.clearInterval(interval)
-    }
-  }, [clearSession, isAuthenticated, refreshSession])
+export function App() {
+  const {
+    isAuthenticated,
+    isCheckingSession,
+    isAuthenticationVisible,
+    initialAuthenticationMode,
+    beginAuthentication,
+    storeSession,
+    clearSession
+  } = useAppAuthentication()
 
   if (isCheckingSession) return null
 
