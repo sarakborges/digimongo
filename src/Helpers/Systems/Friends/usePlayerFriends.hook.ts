@@ -1,13 +1,25 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useRef } from 'react'
+
+import { useMutation } from '@tanstack/react-query'
 
 import { performPlayerFriendsAction, usePlayerCloudState } from '../PlayerCloud'
 import type { PlayerFriendsRealtimeAction } from '../WorldRealtime/playerFriendsRealtime.helper'
 
+type PlayerFriendsMutationVariables = {
+  action: Exclude<PlayerFriendsRealtimeAction, 'list'>
+  body: Record<string, string>
+}
+
 export function usePlayerFriends() {
   const { data: cloudState } = usePlayerCloudState()
-  const [isBusy, setIsBusy] = useState(false)
   const isBusyRef = useRef(false)
   const friends = cloudState?.friends ?? null
+  const { mutateAsync: runPlayerFriendsAction, isPending: isBusy } =
+    useMutation({
+      mutationKey: ['player-cloud', 'friends'],
+      mutationFn: ({ action, body }: PlayerFriendsMutationVariables) =>
+        performPlayerFriendsAction(action, body)
+    })
 
   const runAction = useCallback(
     async (
@@ -17,17 +29,15 @@ export function usePlayerFriends() {
       if (isBusyRef.current) return false
 
       isBusyRef.current = true
-      setIsBusy(true)
 
       try {
-        await performPlayerFriendsAction(action, body)
+        await runPlayerFriendsAction({ action, body })
         return true
       } finally {
         isBusyRef.current = false
-        setIsBusy(false)
       }
     },
-    []
+    [runPlayerFriendsAction]
   )
 
   return {
