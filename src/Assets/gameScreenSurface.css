@@ -12,6 +12,7 @@
 
 .game-screen-layout,
 .game-screen-surface,
+[data-surface='game'],
 .game-list-sort-screen-panel,
 .digimon-details-screen-page,
 .authentication-screen,
@@ -33,6 +34,7 @@
 
 .game-screen-layout::before,
 .game-screen-surface::before,
+[data-surface='game']::before,
 .game-list-sort-screen-panel::before,
 .digimon-details-screen-page::before,
 .authentication-screen::before,

@@ -1,8 +1,4 @@
-import type {
-  DigimonEvolutionResources,
-  DigimonPatternRequirement,
-  DigimonPatternRequirementType
-} from '../../../../Types'
+import type { DigimonPatternRequirementType } from '../../../../Types'
 import { DigimonEvolutionRequirement } from '../DigimonEvolutionRequirement'
 
 import {
@@ -10,17 +6,7 @@ import {
   getDigimonEvolutionRequirementLabel
 } from '../../../../Helpers/DigimonEvolution'
 
-type DigimonEvolutionRequirementsListProps = {
-  requirements: DigimonPatternRequirement[]
-  resources: DigimonEvolutionResources
-  selection: Record<string, number>
-  disabled: boolean
-  atLimit: boolean
-  onQuantityChange: (
-    requirement: DigimonPatternRequirement,
-    change: number
-  ) => void
-}
+import type { DigimonEvolutionRequirementsListProps } from './DigimonEvolutionRequirementsList.type'
 
 const getRequirementKey = (
   type: DigimonPatternRequirementType,

@@ -17,7 +17,7 @@
   margin-inline: auto;
 }
 
-.game-tab {
+.button[data-component='game-tab'] {
   display: flex;
   flex: 0 1 auto;
   flex-direction: column;
@@ -72,19 +72,19 @@
   background: color-mix(in srgb, var(--palette-white) 24%, transparent);
 }
 
-.game-tab-active,
-.game-tab:hover {
+.button[data-component='game-tab'][data-active='true'],
+.button[data-component='game-tab']:hover {
   color: var(--palette-cyan);
   background: transparent;
   box-shadow: none;
   text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
 }
 
-.game-tab:active {
+.button[data-component='game-tab']:active {
   transform: none;
 }
 
-.game-tab:focus-visible {
+.button[data-component='game-tab']:focus-visible {
   outline: 2px solid var(--palette-cyan);
   outline-offset: 5px;
 }

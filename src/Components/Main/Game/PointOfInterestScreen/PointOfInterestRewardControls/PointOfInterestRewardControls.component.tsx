@@ -5,17 +5,9 @@ import { AsyncOperationFeedback } from '../../../../Global/AsyncOperationFeedbac
 
 import { getTexts } from '../../../../../Helpers/Language'
 
-import './PointOfInterestRewardControls.style.css'
+import type { PointOfInterestRewardControlsProps } from './PointOfInterestRewardControls.type'
 
-type PointOfInterestRewardControlsProps = {
-  isSaving: boolean
-  saveError: string | null
-  isAvailable: boolean
-  cooldownRemainingMs: number
-  remainingTime: string
-  handleCollectReward: () => Promise<void>
-  handleRetry: () => Promise<void>
-}
+import './PointOfInterestRewardControls.style.css'
 
 export const PointOfInterestRewardControls: FC<
   PointOfInterestRewardControlsProps
@@ -40,7 +32,7 @@ export const PointOfInterestRewardControls: FC<
       {!saveError && (
         <Button
           type="button"
-          className="point-of-interest-screen-collect-button"
+          data-control="collect-reward"
           variant={isAvailable ? 'primary' : 'violet'}
           disabled={!isAvailable}
           onClick={handleCollectReward}

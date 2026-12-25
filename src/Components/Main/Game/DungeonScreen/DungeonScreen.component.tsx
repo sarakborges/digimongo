@@ -1,18 +1,12 @@
 import type { FC } from 'react'
 
-import type { PointOfInterest } from '../../../../Types'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { WorldPointScreen } from '../WorldPointScreen'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-type DungeonScreenProps = {
-  point: PointOfInterest
-  showIntroduction: boolean
-  onDismissIntroduction: () => void
-  onClose: () => void
-}
+import type { DungeonScreenProps } from './DungeonScreen.type'
 
 export const DungeonScreen: FC<DungeonScreenProps> = ({
   point,

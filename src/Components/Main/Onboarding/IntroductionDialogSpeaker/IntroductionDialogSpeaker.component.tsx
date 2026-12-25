@@ -1,11 +1,8 @@
 import { FaUser } from 'react-icons/fa6'
 
-import './IntroductionDialogSpeaker.style.css'
+import type { IntroductionDialogSpeakerProps } from './IntroductionDialogSpeaker.type'
 
-export type IntroductionDialogSpeakerProps = {
-  name: string
-  avatar?: string
-}
+import './IntroductionDialogSpeaker.style.css'
 
 export function IntroductionDialogSpeaker({
   name,

@@ -4,12 +4,9 @@ import { FaMagnifyingGlass, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-import './DigimonCollectionSearch.style.css'
+import type { DigimonCollectionSearchProps } from './DigimonCollectionSearch.type'
 
-type DigimonCollectionSearchProps = {
-  value: string
-  onChange: (value: string) => void
-}
+import './DigimonCollectionSearch.style.css'
 
 export function DigimonCollectionSearch({
   value,

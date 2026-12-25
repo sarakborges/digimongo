@@ -3,16 +3,11 @@ import type { GameTabOption } from '../GameTabs'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
-export const DIGIMON_COLLECTION_TAB_VALUES = ['digimons', 'digitamas'] as const
-
-type CollectionTab = (typeof DIGIMON_COLLECTION_TAB_VALUES)[number]
-
-type DigimonCollectionTabsProps = {
-  activeTab: CollectionTab
-  collectionCount: number
-  digitamaCount: number
-  onChange: (tab: CollectionTab) => void
-}
+import { DIGIMON_COLLECTION_TAB_VALUES } from './DigimonCollectionTabs.constants'
+import type {
+  CollectionTab,
+  DigimonCollectionTabsProps
+} from './DigimonCollectionTabs.type'
 
 export function DigimonCollectionTabs({
   activeTab,

@@ -4,18 +4,15 @@ import { Button } from '../../../../DesignSystem/Button'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-import './WelcomeScreen.style.css'
+import type { WelcomeScreenProps } from './WelcomeScreen.type'
 
-type WelcomeScreenProps = {
-  onCreateAccount: () => void
-  onSignIn?: () => void
-}
+import './WelcomeScreen.style.css'
 
 export const WelcomeScreen: FC<WelcomeScreenProps> = ({
   onCreateAccount,
   onSignIn
 }) => (
-  <section className="welcome-screen game-screen-surface">
+  <section className="welcome-screen" data-surface="game">
     <div className="welcome-screen-atmosphere" aria-hidden="true" />
 
     <div className="welcome-screen-content">
@@ -27,7 +24,7 @@ export const WelcomeScreen: FC<WelcomeScreenProps> = ({
         {onSignIn && (
           <Button
             type="button"
-            className="welcome-screen-sign-in"
+            data-control="sign-in"
             onClick={onSignIn}
           >
             {getTexts('ONBOARDING_SIGN_IN')}
@@ -35,7 +32,7 @@ export const WelcomeScreen: FC<WelcomeScreenProps> = ({
         )}
         <Button
           type="button"
-          className="welcome-screen-create-account"
+          data-control="create-account"
           variant={onSignIn ? 'secondary' : 'primary'}
           onClick={onCreateAccount}
         >

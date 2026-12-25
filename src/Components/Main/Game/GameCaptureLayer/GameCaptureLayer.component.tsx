@@ -1,27 +1,9 @@
 import type { FC } from 'react'
 
-import type {
-  CaptureRewards,
-  DigimonEncounter,
-  DigimonSpecies
-} from '../../../../Types'
 import { CaptureScreen } from '../CaptureScreen'
 import { CaptureSuccessScreen } from '../CaptureSuccessScreen'
 
-type GameCaptureLayerProps = {
-  encounter: DigimonEncounter | null
-  encounterSpecies?: DigimonSpecies
-  capturedSpecies?: DigimonSpecies
-  rewards: CaptureRewards
-  isSavingCapture: boolean
-  captureSaveError: string | null
-  onCaptureSuccess: (encounter: DigimonEncounter, noErrors: boolean) => void
-  onRetryCaptureSave: () => void
-  onCaptureFlee: (encounterId: string) => Promise<boolean>
-  onCaptureExit: () => void
-  onViewDigimon: () => void
-  onReturnToMap: () => void
-}
+import type { GameCaptureLayerProps } from './GameCaptureLayer.type'
 
 export const GameCaptureLayer: FC<GameCaptureLayerProps> = ({
   encounter,

@@ -4,13 +4,9 @@ import { FaCheck, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-import './LogoutConfirmationModal.style.css'
+import type { LogoutConfirmationModalProps } from './LogoutConfirmationModal.type'
 
-type LogoutConfirmationModalProps = {
-  open: boolean
-  onCancel: () => void
-  onConfirm: () => void
-}
+import './LogoutConfirmationModal.style.css'
 
 export function LogoutConfirmationModal({
   open,
