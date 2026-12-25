@@ -8,7 +8,7 @@ import type { GameListControlsProps } from './GameListControls.type'
 
 import './GameListControls.style.css'
 
-export function GameListControls({
+export function GameListControls<Value extends string>({
   format,
   sortValue,
   sortDirection,
@@ -17,7 +17,7 @@ export function GameListControls({
   defaultSortLabel,
   onFormatChange,
   onSortChange
-}: GameListControlsProps) {
+}: GameListControlsProps<Value>) {
   const sortLabel =
     sortOptions.find((option) => option.value === sortValue)?.label ??
     defaultSortLabel

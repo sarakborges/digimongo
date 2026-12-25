@@ -3,13 +3,13 @@ import type { GameListSortScreenOptionProps } from './GameListSortScreenOption.t
 
 import './GameListSortScreenOption.style.css'
 
-export function GameListSortScreenOption({
+export function GameListSortScreenOption<Value extends string>({
   option,
   active,
   sortDirection,
   directionLabel,
   onSelect
-}: GameListSortScreenOptionProps) {
+}: GameListSortScreenOptionProps<Value>) {
   return (
     <Button
       type="button"

@@ -9,7 +9,7 @@ import type { GameListSortScreenProps } from './GameListSortScreen.type'
 
 import './GameListSortScreen.style.css'
 
-export function GameListSortScreen({
+export function GameListSortScreen<Value extends string>({
   sortValue,
   sortDirection,
   sortOptions,
@@ -17,7 +17,7 @@ export function GameListSortScreen({
   sortButtonLabel,
   directionLabel,
   onSortChange
-}: GameListSortScreenProps) {
+}: GameListSortScreenProps<Value>) {
   const [open, setOpen] = useState(false)
   const screenId = useId()
   const selectedOption = sortOptions.find(

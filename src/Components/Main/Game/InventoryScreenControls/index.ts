@@ -1,2 +1,5 @@
 export { InventoryScreenControls } from './InventoryScreenControls.component'
-export type { InventoryScreenControlsProps } from './InventoryScreenControls.type'
+export type {
+  InventoryScreenControlsProps,
+  InventorySortMethod
+} from './InventoryScreenControls.type'

@@ -1,12 +1,12 @@
 import type { GameListSortOption } from '../GameListSortScreen'
 
-export type GameListControlsProps = {
+export type GameListControlsProps<Value extends string = string> = {
   format: 'table' | 'list'
-  sortValue: string
+  sortValue: Value
   sortDirection: 'ascending' | 'descending'
-  sortOptions: GameListSortOption[]
+  sortOptions: GameListSortOption<Value>[]
   sortMenuLabel: string
   defaultSortLabel: string
   onFormatChange: (format: 'table' | 'list') => void
-  onSortChange: (value: string) => void
+  onSortChange: (value: Value) => void
 }
