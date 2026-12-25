@@ -2,17 +2,9 @@ import type { GameDataTableProps } from './GameDataTable.type'
 
 import './GameDataTable.style.css'
 
-export function GameDataTable<Item>({
-  items,
-  getKey,
-  renderItem,
-  className
-}: GameDataTableProps<Item>) {
+export function GameDataTable<Item>({ items, getKey, renderItem }: GameDataTableProps<Item>) {
   return (
-    <div
-      className={['game-data-table', className].filter(Boolean).join(' ')}
-      role="list"
-    >
+    <div className="game-data-table" role="list">
       {items.map((item) => (
         <div
           className="game-data-table-item"

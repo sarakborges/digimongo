@@ -55,7 +55,7 @@ export function PlayerFriendRequestItem({
     )
 
   return (
-    <GameListItem className="player-friend-request-item">
+    <GameListItem>
       <PlayerAvatarIcon />
       <span className="game-list-item-copy">
         <strong className="game-list-item-title">{request.name}</strong>

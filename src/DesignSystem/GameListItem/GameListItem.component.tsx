@@ -5,14 +5,15 @@ import './GameListItem.style.css'
 
 export function GameListItem({
   children,
-  className,
   ariaLabel,
   onClick,
-  disabled = false
+  disabled = false,
+  variant
 }: GameListItemProps) {
   return (
     <div
-      className={['game-list-item', className].filter(Boolean).join(' ')}
+      className="game-list-item"
+      data-variant={variant}
       role="listitem"
     >
       {onClick ? (

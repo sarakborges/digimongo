@@ -52,7 +52,6 @@ export function PlayerFriendsList({
           {visibleFriends.map((friend) => (
             <GameListItem
               key={friend.id}
-              className="player-friends-list-item"
               ariaLabel={getTexts('GAME_FRIENDS_OPEN_PROFILE_LABEL', {
                 '{{NAME}}': friend.name
               })}

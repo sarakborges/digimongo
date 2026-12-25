@@ -2,10 +2,6 @@
   padding-bottom: var(--space-3);
 }
 
-.player-friends-list-item .game-list-item-control {
-  text-align: left;
-}
-
 .player-friends-list-gift-status-group {
   display: flex;
   flex-direction: column;
