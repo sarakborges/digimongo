@@ -1,9 +1,11 @@
+import type { AuthSession } from './authenticate.helper'
+import { refreshPlayerSession } from './refreshPlayerSession.helper'
+
 import {
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
   PLAYER_CLOUD_TOKEN_STORAGE_KEY,
   getPlayerCloudApiBaseUrl
 } from '../Systems/PlayerCloud/playerCloudStore.helper'
-import type { AuthSession } from './authenticate.helper'
 
 type PlayerSessionRestoreResult = {
   isAuthenticated: boolean
@@ -12,17 +14,6 @@ type PlayerSessionRestoreResult = {
 }
 
 let restorePromise: Promise<PlayerSessionRestoreResult> | null = null
-
-function isAuthSession(value: unknown): value is AuthSession {
-  if (typeof value !== 'object' || value === null) return false
-
-  const session = value as Record<string, unknown>
-
-  return (
-    typeof session.access_token === 'string' &&
-    typeof session.refresh_token === 'string'
-  )
-}
 
 async function restoreStoredPlayerSession(): Promise<PlayerSessionRestoreResult> {
   const accessToken = window.localStorage.getItem(
@@ -60,33 +51,11 @@ async function restoreStoredPlayerSession(): Promise<PlayerSessionRestoreResult>
   }
 
   try {
-    const response = await fetch(
-      getPlayerCloudApiBaseUrl() + '/api/auth/refresh',
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ refreshToken })
-      }
-    )
+    const session = await refreshPlayerSession(refreshToken)
 
-    if (response.ok) {
-      const session: unknown = await response.json()
-
-      if (isAuthSession(session)) {
-        return { isAuthenticated: true, shouldClear: false, session }
-      }
-
-      return { isAuthenticated: false, shouldClear: true }
-    }
-
-    if ([400, 401, 403].includes(response.status)) {
-      return { isAuthenticated: false, shouldClear: true }
-    }
-
-    return {
-      isAuthenticated: Boolean(accessToken),
-      shouldClear: false
-    }
+    return session
+      ? { isAuthenticated: true, shouldClear: false, session }
+      : { isAuthenticated: false, shouldClear: true }
   } catch {
     return {
       isAuthenticated: Boolean(accessToken),
