@@ -6,7 +6,6 @@ import type {
 } from '../../Authentication/authenticate.helper'
 import { refreshPlayerSession } from '../../Authentication/refreshPlayerSession.helper'
 import { restorePlayerSession } from '../../Authentication/restorePlayerSession.helper'
-
 import {
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
   PLAYER_CLOUD_TOKEN_STORAGE_KEY,
@@ -17,7 +16,8 @@ import {
 export function useAppAuthentication() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isCheckingSession, setIsCheckingSession] = useState(true)
-  const [isAuthenticationVisible, setIsAuthenticationVisible] = useState(false)
+  const [isAuthenticationVisible, setIsAuthenticationVisible] =
+    useState(false)
   const [initialAuthenticationMode, setInitialAuthenticationMode] =
     useState<AuthenticationMode>('login')
 
@@ -93,7 +93,10 @@ export function useAppAuthentication() {
             if (!refreshed) clearSession()
           })
           .catch((error) => {
-            console.error('Could not refresh the authenticated session.', error)
+            console.error(
+              'Could not refresh the authenticated session.',
+              error
+            )
           })
       },
       45 * 60 * 1000
