@@ -18,7 +18,7 @@
   line-height: 1.45;
 }
 
-.player-name-modal-submit {
+.button[data-control='player-name-submit'] {
   width: 100%;
   min-height: 48px;
   border-radius: var(--radius-md);

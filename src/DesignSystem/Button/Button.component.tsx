@@ -6,24 +6,16 @@ import './Button.style.css'
 
 export const Button: FC<ButtonProps> = ({
   children,
-  className,
   variant = 'primary',
   size = 'default',
   small = false,
   ...rest
 }) => (
   <button
-    className={[
-      'button',
-      variant === 'secondary' && 'button-secondary',
-      variant === 'ghost' && 'button-ghost',
-      variant === 'violet' && 'button-violet',
-      size === 'control' && 'button-control',
-      small && size === 'control' && 'button-control-small',
-      className
-    ]
-      .filter(Boolean)
-      .join(' ')}
+    className="button"
+    data-button-variant={variant}
+    data-button-size={size}
+    data-button-small={small && size === 'control' ? 'true' : undefined}
     {...rest}
   >
     {children}

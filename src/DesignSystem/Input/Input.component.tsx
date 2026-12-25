@@ -8,7 +8,6 @@ export function Input({
   hideLabel = false,
   icon,
   trailing,
-  className,
   ...rest
 }: InputProps) {
   const fieldClassName = [
@@ -32,11 +31,7 @@ export function Input({
       >
         {label}
       </label>
-      <input
-        id={id}
-        className={['input-field-control', className].filter(Boolean).join(' ')}
-        {...rest}
-      />
+      <input id={id} className="input-field-control" {...rest} />
       {trailing && <span className="input-field-trailing">{trailing}</span>}
     </div>
   )

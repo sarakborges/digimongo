@@ -26,18 +26,6 @@
   text-align: right;
 }
 
-.player-friend-profile-gift {
-  color: var(--palette-white);
-  background: var(--palette-blue);
-}
-
-.button.player-friend-profile-remove,
-.button.player-friend-profile-remove:hover {
-  color: var(--palette-white);
-  background: var(--palette-red);
-  box-shadow: none;
-}
-
 .player-friend-profile-feedback {
   margin: var(--space-3) 0 0;
   color: var(--palette-cyan);

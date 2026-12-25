@@ -19,7 +19,7 @@ export const AsyncOperationFeedback: FC<AsyncOperationFeedbackProps> = ({
       <p className="async-operation-feedback-error">{errorMessage}</p>
       <Button
         type="button"
-        className="async-operation-feedback-retry"
+        data-control="async-operation-retry"
         aria-label={retryLabel}
         title={retryLabel}
         onClick={onRetry}

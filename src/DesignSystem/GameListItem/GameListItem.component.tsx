@@ -17,7 +17,7 @@ export function GameListItem({
         <Button
           type="button"
           variant="ghost"
-          className="game-list-item-control"
+          data-control="game-list-item-control"
           aria-label={ariaLabel}
           disabled={disabled}
           onClick={onClick}

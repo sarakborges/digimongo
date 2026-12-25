@@ -12,7 +12,7 @@ export const MainMenuButton: FC<MainMenuButtonProps> = ({ onClick }) => (
   <Button
     type="button"
     size="control"
-    className="main-menu-button"
+    data-control="main-menu-toggle"
     aria-label={getTexts('GAME_OPEN_MAIN_MENU')}
     title={getTexts('GAME_OPEN_MAIN_MENU')}
     onClick={onClick}

@@ -72,7 +72,7 @@ export function PlayerFriendAdd({
         <strong>{formatFriendCode(friendCode)}</strong>
         <Button
           type="button"
-          className="player-friend-add-copy"
+          data-control="friend-code-copy"
           disabled={!friendCode}
           onClick={handleCopyFriendCode}
         >

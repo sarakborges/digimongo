@@ -8,21 +8,13 @@ import type { ModalProps } from './Modal.type'
 import './Modal.motion.css'
 import './Modal.style.css'
 
-export function Modal({
-  label,
-  children,
-  className,
-  descriptionId
-}: ModalProps) {
+export function Modal({ label, children, variant, descriptionId }: ModalProps) {
   const portalTarget = useContext(ModalPortalTargetContext)
 
   if (portalTarget === null) return null
 
   return createPortal(
-    <div
-      className={['modal', className].filter(Boolean).join(' ')}
-      role="presentation"
-    >
+    <div className="modal" data-variant={variant} role="presentation">
       <section
         className="modal-dialog"
         role="dialog"

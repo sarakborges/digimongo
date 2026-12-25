@@ -34,7 +34,7 @@
   margin-top: var(--space-4);
 }
 
-.capture-success-screen-button {
+.button[data-control='capture-success-action'] {
   width: 100%;
 }
 

@@ -1,4 +1,4 @@
-.quests-button {
+.button[data-control='quests-toggle'] {
   position: absolute;
   right: var(--screen-gutter);
   bottom: var(--screen-gutter);

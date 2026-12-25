@@ -18,7 +18,7 @@ export function CaptureScreenHeader({
         <Button
           type="button"
           size="control"
-          className="capture-screen-abandon-button"
+          data-control="abandon-capture"
           aria-label={getTexts('GAME_CAPTURE_ABANDON_LABEL')}
           title={getTexts('GAME_CAPTURE_ABANDON_TITLE')}
           onClick={onExit}

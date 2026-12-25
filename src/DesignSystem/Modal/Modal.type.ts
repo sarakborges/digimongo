@@ -3,6 +3,6 @@ import type { ReactNode } from 'react'
 export type ModalProps = {
   label: string
   children: ReactNode
-  className?: string
+  variant?: 'level-up' | 'first-visit'
   descriptionId?: string
 }

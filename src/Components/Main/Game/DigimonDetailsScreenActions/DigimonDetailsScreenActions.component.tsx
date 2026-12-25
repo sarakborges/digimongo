@@ -5,8 +5,6 @@ import { FaTrashCan } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-import './DigimonDetailsScreenActions.style.css'
-
 export function DigimonDetailsScreenActions({
   displayName,
   onDecompose,
@@ -17,7 +15,7 @@ export function DigimonDetailsScreenActions({
       <Button
         type="button"
         size="control"
-        className="digimon-details-screen-decompose"
+        variant="danger" data-control="decompose"
         aria-label={getTexts('GAME_DETAILS_DECOMPOSE_LABEL', {
           '{{NAME}}': displayName
         })}

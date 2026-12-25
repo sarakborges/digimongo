@@ -41,7 +41,7 @@ export function GameDataTableEntry({
     <Button
       type="button"
       variant="ghost"
-      className="game-data-table-entry"
+      data-control="game-data-table-entry"
       aria-label={ariaLabel}
       onClick={onClick}
       data-meta-position={metaPosition}

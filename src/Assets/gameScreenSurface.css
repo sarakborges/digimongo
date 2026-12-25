@@ -1,7 +1,4 @@
-/* Shared surface and screen motion used across authenticated and entry screens. */
-.game-card,
-.button.game-card,
-.button.game-card:hover {
+.game-card {
   padding: var(--space-4);
   border: 0;
   border-radius: var(--radius-lg);

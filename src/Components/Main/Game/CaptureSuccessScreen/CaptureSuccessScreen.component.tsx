@@ -48,7 +48,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
           <Button
             autoFocus
             type="button"
-            className="capture-success-screen-button"
+            data-control="capture-success-action"
             onClick={onViewDigimon}
           >
             {getTexts('UI_VIEW_DIGIMON')}

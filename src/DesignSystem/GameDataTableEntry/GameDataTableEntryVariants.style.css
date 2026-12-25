@@ -1,9 +1,10 @@
-.game-data-table-entry[data-variant='digitama'],
-.game-data-table-entry[data-variant='inventory'] {
+:is(.game-data-table-entry, .button[data-control='game-data-table-entry'])[data-variant='digitama'],
+:is(.game-data-table-entry, .button[data-control='game-data-table-entry'])[data-variant='inventory'] {
   cursor: default;
 }
 
-.game-data-table-entry[data-variant='inventory'] .game-data-table-entry-visual {
+:is(.game-data-table-entry, .button[data-control='game-data-table-entry'])[data-variant='inventory']
+  .game-data-table-entry-visual {
   border: 1px solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
   border-radius: var(--radius-md);
   color: var(--palette-cyan);
@@ -11,7 +12,7 @@
   font-size: var(--font-size-xl);
 }
 
-.game-data-table-entry[data-variant='inventory']
+:is(.game-data-table-entry, .button[data-control='game-data-table-entry'])[data-variant='inventory']
   .game-data-table-entry-visual
   svg {
   width: 20px;
