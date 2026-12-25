@@ -11,5 +11,6 @@ export type GameScreenContentPanelProps = Omit<
     | 'quests'
     | 'research'
     | 'friend-profile'
+    | 'menu-options'
   animation?: 'slide-in'
 }

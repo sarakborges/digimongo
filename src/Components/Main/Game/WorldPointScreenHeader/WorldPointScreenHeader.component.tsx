@@ -24,7 +24,7 @@ export function WorldPointScreenHeader({
   )
 
   return (
-    <>
+    <div className="world-point-screen-header-content">
       {variant === 'access-point' ? (
         <div className="world-point-screen-hero">
           {category}
@@ -37,6 +37,6 @@ export function WorldPointScreenHeader({
         {variant === 'dungeon' && category}
         <h1 className="world-point-screen-title">{name}</h1>
       </header>
-    </>
+    </div>
   )
 }
