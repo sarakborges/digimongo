@@ -5,6 +5,7 @@ import type {
 
 export type GamePointLayerProps = {
   pointOfInterest: PointOfInterest | null
+  isCollectingReward: boolean
   dungeon: PointOfInterest | null
   showPoiIntroduction: boolean
   showDungeonIntroduction: boolean

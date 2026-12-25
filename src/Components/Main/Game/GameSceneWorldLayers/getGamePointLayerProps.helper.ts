@@ -7,9 +7,10 @@ type GamePointLayerProps = Parameters<
 export function getGamePointLayerProps(
   controller: GameSceneController
 ): GamePointLayerProps {
-  const { profile, selectedPointOfInterest } = controller
+  const { profile, selectedPointOfInterest, isCollectingReward } = controller
 
   return {
+    isCollectingReward,
     pointOfInterest: selectedPointOfInterest
       ? {
           ...selectedPointOfInterest,
