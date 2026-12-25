@@ -26,15 +26,15 @@ export function useGameWorldInteractions({
     useState<PointOfInterest | null>(null)
   const { mutateAsync: collectReward, isPending: isCollectingReward } =
     useMutation({
-    mutationKey: ['player-cloud', 'access-point'],
-    mutationFn: ({
-      pointId,
-      idempotencyKey
-    }: {
-      pointId: string
-      idempotencyKey: string
-    }) => collectPointOfInterestReward(pointId, idempotencyKey)
-  })
+      mutationKey: ['player-cloud', 'access-point'],
+      mutationFn: ({
+        pointId,
+        idempotencyKey
+      }: {
+        pointId: string
+        idempotencyKey: string
+      }) => collectPointOfInterestReward(pointId, idempotencyKey)
+    })
 
   const handlePointOfInterestSelect = useCallback((point: PointOfInterest) => {
     setSelectedPointOfInterest(point)
