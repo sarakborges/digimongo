@@ -1,9 +1,19 @@
 .game-screen-layout[data-screen='player-profile'] {
   z-index: 1050;
   padding-inline: 0;
-  animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
+  animation: player-profile-screen-enter var(--player-profile-screen-enter-duration) ease-out both;
 }
 
 .game-screen-layout[data-screen='player-profile'][data-friend-selected='true'] {
   padding-bottom: 0;
+}
+
+@keyframes player-profile-screen-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
