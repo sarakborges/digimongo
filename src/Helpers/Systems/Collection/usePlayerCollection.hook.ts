@@ -18,18 +18,6 @@ export function usePlayerCollection({
   const { data: storedCollection } = usePlayerCloudState(
     (state) => state.collection
   )
-  const runPlayerAction = useCallback(
-    ({
-      path,
-      body,
-      idempotencyKey
-    }: {
-      path: string
-      body: Record<string, string | number | boolean>
-      idempotencyKey?: string
-    }) => performPlayerCloudAction(path, body, idempotencyKey),
-    []
-  )
   const collection = useMemo(
     () => readPlayerCollection(storedCollection),
     [storedCollection]
@@ -53,7 +41,7 @@ export function usePlayerCollection({
       pendingActionKeys.current.set(actionKey, idempotencyKey)
 
       try {
-        const result = await runPlayerAction({ path, body, idempotencyKey })
+        const result = await performPlayerCloudAction(path, body, idempotencyKey)
 
         if (action === 'decompose') {
           if (!isDigimonDecomposeActionResult(result)) {
@@ -72,7 +60,7 @@ export function usePlayerCollection({
         inFlightActions.current.delete(actionKey)
       }
     },
-    [notifyGameEvent, runPlayerAction]
+    [notifyGameEvent]
   )
 
   const decomposeDigimon = useCallback(
@@ -115,9 +103,9 @@ export function usePlayerCollection({
   const updateDigimonNickname = useCallback(
     async (digimonId: string, nickname: string): Promise<boolean> => {
       try {
-        await runPlayerAction({
-          path: '/api/players/digimons/nickname',
-          body: { digimonId, nickname }
+        await performPlayerCloudAction('/api/players/digimons/nickname', {
+          digimonId,
+          nickname
         })
         return true
       } catch (error) {
@@ -125,7 +113,7 @@ export function usePlayerCollection({
         return false
       }
     },
-    [runPlayerAction]
+    []
   )
 
   return {
