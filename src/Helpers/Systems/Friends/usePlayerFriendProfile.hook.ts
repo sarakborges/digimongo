@@ -1,40 +1,25 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 
-import type {
-  PlayerFriendGiftActionResult,
-  PlayerFriendProfile
-} from '../../../Types'
+import type { PlayerFriendGiftActionResult } from '../../../Types'
 import {
-  getPlayerCloudState,
-  performPlayerFriendGiftAction,
   refreshPlayerFriendsState,
-  subscribePlayerCloudState
-} from '../PlayerCloud/playerCloudStore.helper'
-
-function getFriendProfile(friendId: string): PlayerFriendProfile | null {
-  const state = getPlayerCloudState()
-  const friend = state?.friends?.friends.find(({ id }) => id === friendId)
-
-  if (!friend?.profile) return null
-
-  return {
-    ...friend.profile,
-    availableGifts:
-      state?.profile?.availableGifts ?? friend.profile.availableGifts
-  }
-}
+  usePlayerCloudState
+} from '../PlayerCloud'
+import { performPlayerFriendGiftAction } from '../PlayerCloud/playerCloudStore.helper'
 
 export function usePlayerFriendProfile(friendId: string) {
-  const [profile, setProfile] = useState<PlayerFriendProfile | null>(() =>
-    getFriendProfile(friendId)
-  )
+  const { data: cloudState } = usePlayerCloudState()
   const [isBusy, setIsBusy] = useState(false)
-
-  useEffect(() => {
-    const syncProfile = () => setProfile(getFriendProfile(friendId))
-    syncProfile()
-    return subscribePlayerCloudState(syncProfile)
-  }, [friendId])
+  const friend = cloudState?.friends?.friends.find(
+    ({ id }) => id === friendId
+  )
+  const profile = friend?.profile
+    ? {
+        ...friend.profile,
+        availableGifts:
+          cloudState?.profile?.availableGifts ?? friend.profile.availableGifts
+      }
+    : null
 
   const runGiftAction = useCallback(
     async (action: 'send' | 'open'): Promise<PlayerFriendGiftActionResult> => {
