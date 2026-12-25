@@ -2,8 +2,13 @@
   "id": "koromon",
   "name": "Koromon",
   "japaneseName": "コロモン",
-  "patternIds": ["koromon-to-agumon"],
-  "fields": ["Virus Busters"],
+  "patternIds": [
+    "koromon-to-agumon"
+  ],
+  "fields": [
+    "Dragon's Roar",
+    "Virus Busters"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -11,11 +16,15 @@
   "description": "A tiny Digimon that has shed its fuzz and grown larger. It moves actively but is still unable to fight, using bubbles from its mouth to intimidate threats.",
   "referenceUrl": "https://wikimon.net/Koromon",
   "image": "/digimons/koromon.png",
-  "attackIds": ["awa", "san-no-awa-charged", "poyoyon-tackle"],
+  "attackIds": [
+    "awa",
+    "san-no-awa-charged",
+    "poyoyon-tackle"
+  ],
   "baseStats": {
-    "attack": 28,
-    "defense": 38,
-    "stamina": 56
+    "attack": 67,
+    "defense": 91,
+    "stamina": 134
   },
   "stage": "In-Training",
   "attribute": "No Attribute",
@@ -31,7 +40,11 @@
       "max": 26
     },
     "movementFrequency": 1.35,
-    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ],
     "movementBehavior": "chaotic"
   }
 }

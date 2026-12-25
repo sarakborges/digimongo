@@ -16,6 +16,20 @@ type UseDigimonEvolutionCompositionProps = {
   onComplete: () => void
 }
 
+function getMandatorySelection(
+  pattern: DigimonPattern,
+  resources: DigimonEvolutionResources
+): Record<string, number> {
+  return Object.fromEntries(
+    pattern.requirements
+      .filter((item) => item.mandatory)
+      .map((item) => [
+        item.type + ':' + item.resourceId,
+        getDigimonEvolutionAvailableUnits(item, resources) > 0 ? 1 : 0
+      ])
+  )
+}
+
 export function useDigimonEvolutionComposition({
   pattern,
   resources,
@@ -25,14 +39,31 @@ export function useDigimonEvolutionComposition({
   const [selection, setSelection] = useState<Record<string, number>>({})
   const [isSaving, setIsSaving] = useState(false)
   const [hasError, setHasError] = useState(false)
+  const effectiveSelection = {
+    ...selection,
+    ...getMandatorySelection(pattern, resources)
+  }
   const progress = pattern.requirements.reduce(
     (total, item) =>
       total +
-      (selection[item.type + ':' + item.resourceId] ?? 0) * item.percentage,
+      (effectiveSelection[item.type + ':' + item.resourceId] ?? 0) *
+        item.percentage,
     0
   )
+  const mandatoryRequirements = pattern.requirements.filter(
+    (item) => item.mandatory
+  )
+  const canPayMandatoryRequirements = mandatoryRequirements.every(
+    (item) => getDigimonEvolutionAvailableUnits(item, resources) > 0
+  )
+  const canConfirm =
+    progress >= 100 &&
+    mandatoryRequirements.length > 0 &&
+    canPayMandatoryRequirements
 
   const changeQuantity = (item: DigimonPatternRequirement, change: number) => {
+    if (item.mandatory) return
+
     const key = item.type + ':' + item.resourceId
     const available = getDigimonEvolutionAvailableUnits(item, resources)
     setSelection((current) => ({
@@ -43,11 +74,13 @@ export function useDigimonEvolutionComposition({
   }
 
   const confirm = async () => {
+    if (!canConfirm || isSaving) return
+
     setIsSaving(true)
     setHasError(false)
     const composition = getDigimonEvolutionComposition(
       pattern.requirements,
-      selection
+      effectiveSelection
     )
 
     try {
@@ -61,8 +94,9 @@ export function useDigimonEvolutionComposition({
   }
 
   return {
-    selection,
+    selection: effectiveSelection,
     progress,
+    canConfirm,
     isSaving,
     hasError,
     changeQuantity,

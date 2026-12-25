@@ -34,6 +34,8 @@ export function DigimonEvolutionRequirementsList({
               resources
             )}
             percentage={requirement.percentage}
+            amountPerUnit={requirement.amountPerUnit}
+            mandatory={requirement.mandatory ?? false}
             onDecrease={() => onQuantityChange(requirement, -1)}
             onIncrease={() => onQuantityChange(requirement, 1)}
             disabled={disabled}

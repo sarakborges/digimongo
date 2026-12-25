@@ -3,18 +3,24 @@
   "name": "Gazimon",
   "japaneseName": "ガジモン",
   "image": "/digimons/gazimon.png",
-  "fields": ["Nightmare Soldiers"],
+  "fields": [
+    "Nature Spirits",
+    "Nightmare Soldiers"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A bipedal Mammal Digimon with large, sharp claws. Despite its small size, it has an extremely aggressive temperament and never warms up to humans. It enjoys digging pitfalls to watch other Digimon fall into them, and attacks with its claws and poisonous breath.",
   "referenceUrl": "https://wikimon.net/Gazimon",
-  "attackIds": ["gazimon-claw", "paralyze-breath"],
+  "attackIds": [
+    "gazimon-claw",
+    "paralyze-breath"
+  ],
   "baseStats": {
-    "attack": 57,
-    "defense": 48,
-    "stamina": 61
+    "attack": 160,
+    "defense": 134,
+    "stamina": 171
   },
   "stage": "Rookie",
   "attribute": "Virus",
@@ -30,7 +36,11 @@
       "max": 44
     },
     "movementFrequency": 0.38,
-    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ],
     "movementBehavior": "chaotic"
   },
   "referenceAttacks": [

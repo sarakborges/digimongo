@@ -2,7 +2,7 @@
   "id": "munmon",
   "name": "Munmon",
   "japaneseName": "ムンモン",
-  "fields": ["Nightmare Soldiers"],
+  "fields": [],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -10,11 +10,14 @@
   "description": "A droplet-shaped Baby Digimon that appears on bright moonlit nights and drifts through the air.",
   "referenceUrl": "https://wikimon.net/Moonmon",
   "image": "/digimons/munmon.png",
-  "attackIds": ["awa", "moonlight-bubble"],
+  "attackIds": [
+    "awa",
+    "moonlight-bubble"
+  ],
   "baseStats": {
-    "attack": 36,
-    "defense": 42,
-    "stamina": 58
+    "attack": 86,
+    "defense": 101,
+    "stamina": 139
   },
   "stage": "In-Training",
   "attribute": "No Attribute",
@@ -25,7 +28,11 @@
     "movementSpeed": 16,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
-    "movementPatterns": ["vertical"]
+    "movementPatterns": [
+      "vertical"
+    ]
   },
-  "patternIds": ["munmon-to-lunamon"]
+  "patternIds": [
+    "munmon-to-lunamon"
+  ]
 }

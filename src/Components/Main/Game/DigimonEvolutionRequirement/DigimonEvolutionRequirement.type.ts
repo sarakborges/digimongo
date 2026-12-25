@@ -3,6 +3,8 @@ export type DigimonEvolutionRequirementProps = {
   quantity: number
   available: number
   percentage: number
+  amountPerUnit: number
+  mandatory?: boolean
   onDecrease: () => void
   onIncrease: () => void
   disabled?: boolean

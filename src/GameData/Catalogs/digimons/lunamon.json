@@ -3,18 +3,25 @@
   "name": "Lunamon",
   "japaneseName": "ルナモン",
   "image": "/digimons/lunamon.png",
-  "fields": ["Nightmare Soldiers"],
+  "fields": [
+    "Deep Savers",
+    "Nature Spirits",
+    "Nightmare Soldiers"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A rabbit-like Mammal Digimon born from the fusion of moon-watching data. Its large ears can recognize sounds from far away, and although timid, it becomes attached easily and cannot stand being alone. It attacks with dark-powered claws and water orbs fired from its forehead antenna.",
   "referenceUrl": "https://wikimon.net/Lunamon",
-  "attackIds": ["luna-claw", "tear-shoot"],
+  "attackIds": [
+    "luna-claw",
+    "tear-shoot"
+  ],
   "baseStats": {
-    "attack": 54,
-    "defense": 52,
-    "stamina": 65
+    "attack": 151,
+    "defense": 146,
+    "stamina": 182
   },
   "stage": "Rookie",
   "attribute": "Data",
@@ -34,8 +41,16 @@
       "min": 0.12,
       "max": 0.4
     },
-    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ],
     "movementBehavior": "unpredictable"
   },
-  "referenceAttacks": ["Luna Claw", "Tear Shoot", "Lop-ear Ripple"]
+  "referenceAttacks": [
+    "Luna Claw",
+    "Tear Shoot",
+    "Lop-ear Ripple"
+  ]
 }
