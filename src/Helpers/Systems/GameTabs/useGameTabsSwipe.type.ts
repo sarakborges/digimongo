@@ -1,10 +1,4 @@
-import type { SwipeDirection, SwipeInteractionState } from '../../../Types'
-
-export type GameTabsSwipeState<T extends string> = {
-  offsetX: number
-  targetTab: T | null
-  status: SwipeInteractionState
-}
+import type { SwipeDirection } from '../../../Types'
 
 export type UseGameTabsSwipeProps<T extends string> = {
   activeTab: T

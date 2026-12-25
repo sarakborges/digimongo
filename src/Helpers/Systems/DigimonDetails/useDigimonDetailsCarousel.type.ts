@@ -1,14 +1,4 @@
-import type {
-  DigimonDetailsScreenSwipeDirection,
-  SwipeDirection,
-  SwipeInteractionState
-} from '../../../Types'
-
-export type DigimonDetailsCarouselState = {
-  offsetX: number
-  direction: SwipeDirection | null
-  status: SwipeInteractionState
-}
+import type { DigimonDetailsScreenSwipeDirection } from '../../../Types'
 
 export type UseDigimonDetailsCarouselProps = {
   canNavigatePrevious: boolean
