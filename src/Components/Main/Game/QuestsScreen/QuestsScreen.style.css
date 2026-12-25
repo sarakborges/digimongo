@@ -3,10 +3,20 @@
   gap: var(--space-6);
   padding-top: 44px;
   touch-action: manipulation;
-  animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
+  animation: quests-screen-enter var(--quests-screen-enter-duration) ease-out both;
 }
 
 .game-screen-content-panel[data-variant='quests'] {
   display: grid;
   place-items: center;
+}
+
+@keyframes quests-screen-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
