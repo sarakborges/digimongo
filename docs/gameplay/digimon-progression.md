@@ -308,16 +308,16 @@ Cada requisito declara:
 - `resourceId`: identificador do recurso. Para Field Codes usa o nome oficial do
   Field; para Attribute Codes usa o nome do atributo; para Species Codes usa o
   ID da espécie. Digital Energy usa `digitalEnergy`.
-- `percentage`: contribuição percentual por unidade selecionada.
-- `amountPerUnit`: quantidade do recurso consumida por unidade selecionada (1 no
-  catálogo inicial).
+- `percentage`: contribuição percentual por unidade selecionada. O requisito obrigatório de Digital Energy contribui com 0%.
+- `amountPerUnit`: quantidade do recurso consumida por unidade selecionada.
+- `mandatory`: quando `true`, o requisito é selecionado automaticamente, não pode ser removido e precisa ser consumido na evolução.
 
 O jogador pode combinar os requisitos opcionais do Pattern, limitado ao saldo disponível de cada recurso. Field Code contribui 15% por unidade quando a forma prévia possui oficialmente aquele Field e 5% quando não possui. Attribute Code contribui 10% quando a forma prévia e o destino compartilham o mesmo Attribute e 5% quando são diferentes. Species Code mantém a contribuição definida no Pattern (20% no catálogo atual). Como os In-Training usam `No Attribute`, seus Codes de Attribute contribuem atualmente com 5%. Cada Pattern In-Training → Rookie também exige **5.000 Digital Energy obrigatórios**, com 0% de contribuição para a barra. Esse requisito é selecionado automaticamente, não pode ser removido e precisa estar disponível para habilitar a confirmação. A contribuição dos recursos opcionais deve alcançar **100% ou mais**.
 
-Ao confirmar, todas as unidades selecionadas são consumidas, inclusive o
-excedente acima de 100%. O backend valida o Pattern da forma atual, a existência
-de cada requisito, os saldos e o progresso dentro de uma única transação
-idempotente. A interface não altera recursos localmente; ela apresenta o estado
+Ao confirmar, todos os recursos opcionais selecionados são consumidos, inclusive
+o excedente acima de 100%, além dos 5.000 Digital Energy obrigatórios. O backend
+valida o Pattern da forma atual, o requisito obrigatório, a existência de cada
+requisito, os saldos e o progresso dentro de uma única transação idempotente. A interface não altera recursos localmente; ela apresenta o estado
 retornado pelo servidor.
 
 ### 9.2 Pattern inicial: Koromon → Agumon
@@ -328,11 +328,12 @@ Koromon:
 | Requisito                 | Contribuição por unidade |
 | ------------------------- | -----------------------: |
 | Agumon Code               |                      20% |
-| Nature Spirits (NSP) Code |                      10% |
-| Dragon's Roar (DR) Code   |                      10% |
-| Virus Busters (VB) Code   |                      10% |
-| Metal Empire (ME) Code    |                      10% |
+| Nature Spirits (NSP) Code |                       5% |
+| Dragon's Roar (DR) Code   |                       5% |
+| Virus Busters (VB) Code   |                      15% |
+| Metal Empire (ME) Code    |                       5% |
 | Vaccine Code              |                       5% |
+| 5.000 Digital Energy      | Obrigatório; 0% |
 
 A quantidade selecionada de cada requisito multiplica sua contribuição. Assim,
 qualquer composição disponível que alcance 100% libera a evolução; os recursos
