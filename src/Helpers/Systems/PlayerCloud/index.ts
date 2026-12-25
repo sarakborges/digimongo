@@ -1,6 +1,5 @@
 export { PlayerCloudRequestError } from './PlayerCloudRequestError.helper'
 export { isPlayerCloudConflictError } from './isPlayerCloudConflictError.helper'
-export { usePlayerCloudActionMutation } from './usePlayerCloudActionMutation.hook'
 export { usePlayerCloudSession } from './usePlayerCloudSession.hook'
 export { usePlayerCloudState } from './usePlayerCloudState.hook'
 export {
@@ -9,6 +8,7 @@ export {
   getPlayerCloudState,
   getPlayerCloudStateQueryOptions,
   performPlayerCaptureAction,
+  performPlayerCloudAction,
   performPlayerFriendsAction,
   performPlayerFriendGiftAction,
   resetPlayerCloudSession,
