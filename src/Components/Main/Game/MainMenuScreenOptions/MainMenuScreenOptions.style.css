@@ -1,13 +1,3 @@
-.main-menu-screen-options {
-  position: relative;
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  align-items: stretch;
-  min-height: 0;
-  padding: var(--space-4);
-}
-
 .main-menu-screen-options-links {
   display: flex;
   flex-direction: column;
