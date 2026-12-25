@@ -7,10 +7,15 @@ export function GameScreenLayout({
   closeButton,
   tabs,
   controls,
+  controlsAlignment = 'end',
   ...attributes
 }: GameScreenLayoutProps) {
   return (
-    <section {...attributes} className="game-screen-layout">
+    <section
+      {...attributes}
+      className="game-screen-layout"
+      data-controls-alignment={controlsAlignment}
+    >
       {tabs != null && <div className="game-screen-layout-tabs">{tabs}</div>}
       <div className="game-screen-layout-content">{children}</div>
       {controls != null && (
