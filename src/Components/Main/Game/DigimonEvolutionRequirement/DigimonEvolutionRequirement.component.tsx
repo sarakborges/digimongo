@@ -1,20 +1,10 @@
 import { Button } from '../../../../DesignSystem/Button'
+import type { DigimonEvolutionRequirementProps } from './DigimonEvolutionRequirement.type'
 import { FaMinus, FaPlus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonEvolutionRequirement.style.css'
-
-type DigimonEvolutionRequirementProps = {
-  label: string
-  quantity: number
-  available: number
-  percentage: number
-  onDecrease: () => void
-  onIncrease: () => void
-  disabled?: boolean
-  increaseDisabled?: boolean
-}
 
 export function DigimonEvolutionRequirement({
   label,

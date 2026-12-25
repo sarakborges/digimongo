@@ -1,11 +1,6 @@
 import { OnboardingFrame } from '../OnboardingFrame'
 import { WelcomeScreen } from '../WelcomeScreen'
-
-import type { AuthenticationMode } from '../../../../Helpers/Authentication/authenticate.helper'
-
-type PreAuthenticationOnboardingProps = {
-  onComplete: (mode: AuthenticationMode) => void
-}
+import type { PreAuthenticationOnboardingProps } from './PreAuthenticationOnboarding.type'
 
 export function PreAuthenticationOnboarding({
   onComplete

@@ -1,11 +1,11 @@
-.digimon-details-screen {
+.game-screen-layout[data-screen='digimon-details'] {
   z-index: 1150;
   touch-action: pan-y;
   animation: digimon-details-screen-enter var(--game-screen-enter-duration)
     ease-out both;
 }
 
-.digimon-details-screen
+.game-screen-layout[data-screen='digimon-details']
   > .game-screen-layout-controls:not(.game-screen-layout-header-controls) {
   position: absolute;
   z-index: 3;
@@ -13,7 +13,7 @@
   pointer-events: none;
 }
 
-.digimon-details-screen
+.game-screen-layout[data-screen='digimon-details']
   > .game-screen-layout-controls:not(.game-screen-layout-header-controls)
   > .button.digimon-details-screen-decompose {
   position: absolute;

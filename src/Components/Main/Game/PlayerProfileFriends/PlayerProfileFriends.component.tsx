@@ -1,21 +1,10 @@
-import type { GameNotification, PlayerFriend } from '../../../../Types'
 import { PlayerFriendProfileScreen } from '../PlayerFriendProfileScreen'
 import { PlayerProfileFriendsTabs } from '../PlayerProfileFriendsTabs'
+import type { PlayerProfileFriendsProps } from './PlayerProfileFriends.type'
 
 import { usePlayerFriendActions } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerProfileFriends.style.css'
-
-type PlayerProfileFriendsProps = {
-  notifyGameEvent: (notification: GameNotification) => void
-  friendsListResetKey: number
-  selectedFriend: PlayerFriend | null
-  onSelectFriend: (friend: PlayerFriend | null) => void
-  onBoundarySwipe: (direction: -1 | 1) => boolean
-  friendSortDirection: 'ascending' | 'descending'
-  isFriendsTabActive: boolean
-  onSortControlVisibilityChange: (visible: boolean) => void
-}
 
 export function PlayerProfileFriends({
   notifyGameEvent,

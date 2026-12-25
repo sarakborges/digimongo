@@ -1,4 +1,4 @@
-.main-menu-button {
+.button[data-control='main-menu-toggle'] {
   pointer-events: auto;
   position: absolute;
   z-index: 40;
@@ -7,8 +7,8 @@
   transform: translateX(-50%);
 }
 
-.button.main-menu-button:active,
-.button.main-menu-button:focus,
-.button.main-menu-button:focus-visible {
+.button[data-control='main-menu-toggle']:active,
+.button[data-control='main-menu-toggle']:focus,
+.button[data-control='main-menu-toggle']:focus-visible {
   transform: translateX(-50%);
 }

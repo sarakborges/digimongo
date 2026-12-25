@@ -1,28 +1,10 @@
-import type { ReactNode } from 'react'
-
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import { Modal } from '../../../../DesignSystem/Modal'
+import type { NameEditModalProps } from './NameEditModal.type'
 import { FaCheck, FaXmark } from 'react-icons/fa6'
 
 import './NameEditModal.style.css'
-
-type NameEditModalProps = {
-  open: boolean
-  title: string
-  inputId: string
-  inputLabel: string
-  value: string
-  saveLabel: string
-  cancelLabel: string
-  maxLength?: number
-  required?: boolean
-  onChange: (value: string) => void
-  onCancel: () => void
-  onSave: () => void
-  operationFeedback?: ReactNode
-  isSaving?: boolean
-}
 
 export function NameEditModal({
   open,

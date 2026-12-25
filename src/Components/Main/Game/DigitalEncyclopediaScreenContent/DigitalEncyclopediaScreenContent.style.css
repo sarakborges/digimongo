@@ -1,16 +1,6 @@
-.digital-encyclopedia-screen-detail-carousel {
+.game-screen-content-panel[data-variant='detail-carousel'] {
   touch-action: pan-y;
   animation: digital-encyclopedia-screen-detail-enter 220ms ease-out both;
-}
-
-.digimon-details-screen-page-dragging {
-  transition: none;
-  user-select: none;
-  will-change: transform;
-}
-
-.digimon-details-screen-page-settling {
-  transition: transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @keyframes digital-encyclopedia-screen-detail-enter {

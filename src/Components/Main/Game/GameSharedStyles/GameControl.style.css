@@ -1,4 +1,4 @@
-.button.game-back-button {
+.button[data-control='game-screen-back'] {
   position: absolute;
   z-index: 40;
   bottom: 18px;
@@ -6,8 +6,8 @@
   transform: translateX(-50%);
 }
 
-.button.game-back-button:active,
-.button.game-back-button:focus,
-.button.game-back-button:focus-visible {
+.button[data-control='game-screen-back']:active,
+.button[data-control='game-screen-back']:focus,
+.button[data-control='game-screen-back']:focus-visible {
   transform: translateX(-50%);
 }

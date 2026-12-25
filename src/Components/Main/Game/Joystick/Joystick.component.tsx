@@ -5,15 +5,13 @@ import {
   useState
 } from 'react'
 
+import type { JoystickProps } from './Joystick.type'
+
 import { getTexts } from '../../../../Helpers/Language'
 
 import './Joystick.style.css'
 
 const JOYSTICK_MAX_OFFSET = 17
-
-type JoystickProps = {
-  onInputChange: (input: { x: number; y: number }) => void
-}
 
 export const Joystick: FC<JoystickProps> = ({ onInputChange }) => {
   const pointerIdRef = useRef<number | null>(null)
@@ -66,7 +64,8 @@ export const Joystick: FC<JoystickProps> = ({ onInputChange }) => {
 
   return (
     <div
-      className={`joystick ${active ? 'joystick-active' : ''}`}
+      className="joystick"
+      data-state={active ? 'active' : 'idle'}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={releasePointer}

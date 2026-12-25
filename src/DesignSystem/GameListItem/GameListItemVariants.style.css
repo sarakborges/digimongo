@@ -1,0 +1,56 @@
+.game-list-item[data-variant='inventory'] .game-list-item-description {
+  text-align: left;
+}
+
+.game-list-item[data-variant='inventory'] .game-list-item-title {
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.game-list-item[data-variant='training-resource'] {
+  min-height: 0;
+  border: 0;
+}
+
+.game-list-item[data-variant='training-resource']
+  :is(.game-list-item-control, .button[data-control='game-list-item-control']) {
+  min-height: 0;
+  gap: var(--space-2);
+  padding: 0;
+}
+
+.game-list-item[data-variant='training-resource'] .game-list-item-leading {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--palette-white);
+}
+
+.game-list-item[data-variant='training-resource'] .game-list-item-leading svg {
+  width: 13px;
+  height: 13px;
+}
+
+.game-list-item[data-variant='training-resource'] .game-list-item-copy {
+  display: block;
+  color: color-mix(in srgb, var(--palette-white) 82%, transparent);
+  font-size: var(--font-size-xs);
+  font-weight: 750;
+}
+
+.game-list-item[data-variant='training-resource']
+  .game-list-item-trailing
+  strong {
+  color: var(--palette-white);
+  font-size: var(--font-size-sm);
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.game-list-item[data-variant='training-resource']
+  .game-list-item-trailing
+  strong[data-insufficient='true'] {
+  color: var(--palette-red);
+}

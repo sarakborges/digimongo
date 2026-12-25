@@ -1,15 +1,8 @@
 import { Button } from '../../../../DesignSystem/Button'
+import type { DigimonEvolutionModalActionsProps } from './DigimonEvolutionModalActions.type'
 import { FaCheck, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-type DigimonEvolutionModalActionsProps = {
-  canConfirm: boolean
-  isSaving: boolean
-  hasError: boolean
-  onCancel: () => void
-  onConfirm: () => void
-}
 
 export function DigimonEvolutionModalActions({
   canConfirm,

@@ -1,19 +1,14 @@
-import type { DigimonSpecies } from '../../../../Types'
 import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
 import { DigimonDetailsScrollArea } from '../DigimonDetailsScrollArea'
 import { DigimonEvolutionCard } from '../DigimonEvolutionCard'
 import { DigitalEncyclopediaDetailFacts } from '../DigitalEncyclopediaDetailFacts'
 import { DigitalEncyclopediaDetailHeader } from '../DigitalEncyclopediaDetailHeader'
 import { DigitalEncyclopediaReferenceAttacks } from '../DigitalEncyclopediaReferenceAttacks'
+import type { DigitalEncyclopediaDetailProps } from './DigitalEncyclopediaDetail.type'
 
 import { getDigimonAttacks } from '../../../../Helpers/Digimon'
 
 import './DigitalEncyclopediaDetail.style.css'
-
-type DigitalEncyclopediaDetailProps = {
-  species: DigimonSpecies
-  onSelectSpecies: (speciesId: string) => void
-}
 
 export function DigitalEncyclopediaDetail({
   species,

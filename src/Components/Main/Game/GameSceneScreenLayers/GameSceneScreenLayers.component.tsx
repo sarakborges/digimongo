@@ -1,14 +1,9 @@
 import { GameCollectionLayer } from '../GameCollectionLayer'
 import { GameMenuLayer } from '../GameMenuLayer'
-import type { GameSceneController } from '../GameScene/GameScene.type'
 import { GameTransitionLayer } from '../GameTransitionLayer'
+import type { GameSceneScreenLayersProps } from './GameSceneScreenLayers.type'
 import { getGameCollectionLayerProps } from './getGameCollectionLayerProps.helper'
 import { getGameMenuLayerProps } from './getGameMenuLayerProps.helper'
-
-type GameSceneScreenLayersProps = {
-  controller: GameSceneController
-  onLogout: () => void
-}
 
 export function GameSceneScreenLayers({
   controller,

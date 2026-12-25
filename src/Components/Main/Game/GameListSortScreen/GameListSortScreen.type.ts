@@ -1,16 +1,17 @@
 import type { ReactNode } from 'react'
 
-export type GameListSortOption = {
-  value: string
+export type GameListSortOption<Value extends string = string> = {
+  value: Value
   label: string
   icon: ReactNode
 }
 
-export type GameListSortScreenProps = {
-  sortValue: string
+export type GameListSortScreenProps<Value extends string = string> = {
+  sortValue: Value
   sortDirection: 'ascending' | 'descending'
-  sortOptions: GameListSortOption[]
+  sortOptions: GameListSortOption<Value>[]
   sortMenuLabel: string
   sortButtonLabel: string
-  onSortChange: (value: string) => void
+  directionLabel: string
+  onSortChange: (value: Value) => void
 }

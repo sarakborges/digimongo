@@ -1,46 +1,27 @@
-import type { CSSProperties, ReactNode, TransitionEventHandler } from 'react'
+import type { GameTabsSwipePagesProps } from './GameTabsSwipePages.type'
 
 import './GameTabsSwipePages.style.css'
-
-type GameTabsSwipePagesProps<T extends string> = {
-  activeTab: T
-  tabValues: readonly T[]
-  pageStyle: CSSProperties
-  interactionClass: string
-  onTransitionEnd: TransitionEventHandler<HTMLDivElement>
-  renderTab: (tab: T) => ReactNode
-  className?: string
-}
 
 export function GameTabsSwipePages<T extends string>({
   activeTab,
   tabValues,
   pageStyle,
-  interactionClass,
+  interactionState,
   onTransitionEnd,
-  renderTab,
-  className
+  renderTab
 }: GameTabsSwipePagesProps<T>) {
   const activeIndex = tabValues.indexOf(activeTab)
   const previousTab = tabValues[activeIndex - 1]
   const nextTab = tabValues[activeIndex + 1]
-  const pageClasses = (position: 'previous' | 'current' | 'next') =>
-    [
-      'game-tabs-swipe-page',
-      'game-tabs-swipe-page-' + position,
-      interactionClass
-    ]
-      .filter(Boolean)
-      .join(' ')
 
   return (
-    <div
-      className={['game-tabs-swipe-pages', className].filter(Boolean).join(' ')}
-    >
+    <div className="game-tabs-swipe-pages">
       {previousTab !== undefined && (
         <div
           key={previousTab}
-          className={pageClasses('previous')}
+          className="game-tabs-swipe-page"
+          data-position="previous"
+          data-interaction={interactionState}
           style={pageStyle}
           aria-hidden="true"
         >
@@ -49,7 +30,9 @@ export function GameTabsSwipePages<T extends string>({
       )}
       <div
         key={activeTab}
-        className={pageClasses('current')}
+        className="game-tabs-swipe-page"
+        data-position="current"
+        data-interaction={interactionState}
         style={pageStyle}
         onTransitionEnd={onTransitionEnd}
       >
@@ -58,7 +41,9 @@ export function GameTabsSwipePages<T extends string>({
       {nextTab !== undefined && (
         <div
           key={nextTab}
-          className={pageClasses('next')}
+          className="game-tabs-swipe-page"
+          data-position="next"
+          data-interaction={interactionState}
           style={pageStyle}
           aria-hidden="true"
         >

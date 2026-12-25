@@ -1,4 +1,4 @@
-.modal.level-up-modal {
+.modal[data-variant='level-up'] {
   z-index: 1600;
 }
 
@@ -35,6 +35,6 @@
   text-shadow: 0 0 28px var(--palette-cyan);
 }
 
-.level-up-modal-close {
+.button[data-control='level-up-close'] {
   margin-top: var(--space-3);
 }

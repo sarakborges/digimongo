@@ -1,28 +1,20 @@
 import { Button } from '../../../../DesignSystem/Button'
-import type { GameListSortOption } from '../GameListSortScreen/GameListSortScreen.type'
+import type { GameListSortScreenOptionProps } from './GameListSortScreenOption.type'
 
 import './GameListSortScreenOption.style.css'
 
-type GameListSortScreenOptionProps = {
-  option: GameListSortOption
-  active: boolean
-  sortDirection: 'ascending' | 'descending'
-  directionLabel: string
-  onSelect: (value: string) => void
-}
-
-export function GameListSortScreenOption({
+export function GameListSortScreenOption<Value extends string>({
   option,
   active,
   sortDirection,
   directionLabel,
   onSelect
-}: GameListSortScreenOptionProps) {
+}: GameListSortScreenOptionProps<Value>) {
   return (
     <Button
       type="button"
       variant="ghost"
-      className="game-list-sort-screen-option"
+      data-control="sort-option"
       role="menuitemradio"
       aria-checked={active}
       onClick={() => onSelect(option.value)}
@@ -30,12 +22,8 @@ export function GameListSortScreenOption({
       <span>{option.label}</span>
       {option.icon}
       <span
-        className={[
-          'game-list-sort-screen-selected',
-          active ? 'game-list-sort-screen-selected-active' : ''
-        ]
-          .filter(Boolean)
-          .join(' ')}
+        className="game-list-sort-screen-selected"
+        data-active={active ? 'true' : undefined}
         aria-label={active ? directionLabel : undefined}
         aria-hidden={!active}
       >

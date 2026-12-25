@@ -1,32 +1,15 @@
 import type { FC } from 'react'
 
-import type {
-  GameNotification,
-  PlayerDailyStreaks,
-  PlayerProfileStatistics
-} from '../../../../Types'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenLayout } from '../GameScreenLayout'
 import { PlayerFriendsSortButton } from '../PlayerFriendsSortButton'
 import { PlayerProfileScreenTabs } from '../PlayerProfileScreenTabs'
+import type { PlayerProfileScreenProps } from './PlayerProfileScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerProfileScreenState } from '../../../../Helpers/Systems/Profile'
 
 import './PlayerProfileScreen.style.css'
-
-type PlayerProfileScreenProps = {
-  name: string
-  experience: number
-  digitalEnergy: number
-  codeFragments: number
-  discoveredPatternsCount: number
-  statistics: PlayerProfileStatistics
-  dailyStreaks: PlayerDailyStreaks
-  onRenamePlayerName: (name: string) => boolean | Promise<boolean>
-  notifyGameEvent: (notification: GameNotification) => void
-  onClose: () => void
-}
 
 export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
   const screen = usePlayerProfileScreenState()
@@ -41,13 +24,8 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
 
   return (
     <GameScreenLayout
-      className={[
-        'player-profile-screen',
-        'game-screen-surface',
-        screen.selectedFriend ? 'player-profile-screen-friend-selected' : ''
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      data-screen="player-profile"
+      data-friend-selected={screen.selectedFriend ? 'true' : undefined}
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
       closeButton={
         <GameScreenBackButton

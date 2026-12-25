@@ -2,23 +2,14 @@ import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
-import {
-  type DigimonTrainingConfirmationDetails,
-  DigimonTrainingConfirmationModal
-} from '../DigimonTrainingConfirmationModal'
+import { DigimonTrainingConfirmationModal } from '../DigimonTrainingConfirmationModal'
+import type { DigimonTrainingPanelActionProps } from './DigimonTrainingPanelAction.type'
 import { FaArrowUp } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useAsyncOperation } from '../../../../Helpers/Systems/AsyncOperation'
 
 import './DigimonTrainingPanelAction.style.css'
-
-type DigimonTrainingPanelActionProps = {
-  canTrain: boolean
-  buttonLabel: string
-  confirmationDetails: DigimonTrainingConfirmationDetails
-  onTrain: () => Promise<boolean>
-}
 
 export function DigimonTrainingPanelAction({
   canTrain,
@@ -41,7 +32,6 @@ export function DigimonTrainingPanelAction({
     return (
       <AsyncOperationFeedback
         isSaving={operation.isRunning}
-        savingMessage={getTexts('GAME_DETAILS_ACTION_SAVING')}
         errorMessage={
           operation.hasError ? getTexts('GAME_DETAILS_ACTION_SAVE_ERROR') : null
         }
@@ -55,7 +45,7 @@ export function DigimonTrainingPanelAction({
     <>
       <Button
         type="button"
-        className="digimon-training-panel-button"
+        data-control="training-action"
         disabled={!canTrain}
         onClick={() => setConfirmationOpen(true)}
         aria-label={buttonLabel}

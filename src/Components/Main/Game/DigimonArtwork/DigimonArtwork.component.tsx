@@ -1,13 +1,8 @@
-import { type FC, type ImgHTMLAttributes, useState } from 'react'
+import { type FC, useState } from 'react'
+
+import type { DigimonArtworkProps } from './DigimonArtwork.type'
 
 import { DIGIMON_FALLBACK_ARTWORK } from '../../../../Constants/Digimon.constants'
-
-type DigimonArtworkProps = Pick<
-  ImgHTMLAttributes<HTMLImageElement>,
-  'alt' | 'className' | 'draggable' | 'loading'
-> & {
-  src?: string
-}
 
 const DigimonArtworkImage: FC<DigimonArtworkProps> = ({
   src,

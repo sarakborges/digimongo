@@ -1,22 +1,11 @@
-import type { ReactNode } from 'react'
-
 import { Button } from '../../../../DesignSystem/Button'
 import { Modal } from '../../../../DesignSystem/Modal'
+import type { DigimonDecomposeModalProps } from './DigimonDecomposeModal.type'
 import { FaCheck, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonDecomposeModal.style.css'
-
-type DigimonDecomposeModalProps = {
-  open: boolean
-  displayName: string
-  onCancel: () => void
-  onConfirm: () => void
-  operationFeedback?: ReactNode
-  isSaving?: boolean
-  hasError?: boolean
-}
 
 export function DigimonDecomposeModal({
   open,

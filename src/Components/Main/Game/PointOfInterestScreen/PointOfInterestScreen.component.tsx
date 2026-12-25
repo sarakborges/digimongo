@@ -1,35 +1,23 @@
 import type { FC } from 'react'
 
-import type {
-  AccessPointInteractionResult,
-  PointOfInterest
-} from '../../../../Types'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { PointOfInterestRewardControls } from './PointOfInterestRewardControls'
 import { WorldPointScreen } from '../WorldPointScreen'
+import type { PointOfInterestScreenProps } from './PointOfInterestScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { usePointOfInterestScreen } from '../../../../Helpers/Systems/PointOfInterest'
 
-type PointOfInterestScreenProps = {
-  point: PointOfInterest
-  showIntroduction: boolean
-  onDismissIntroduction: () => void
-  onCollectReward: (
-    idempotencyKey: string
-  ) => Promise<AccessPointInteractionResult>
-  onClose: () => void
-}
-
 export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   point,
+  isSaving,
   showIntroduction,
   onDismissIntroduction,
   onCollectReward,
   onClose
 }) => {
-  const screen = usePointOfInterestScreen({ point, onCollectReward })
+  const screen = usePointOfInterestScreen({ point, isSaving, onCollectReward })
 
   return (
     <WorldPointScreen

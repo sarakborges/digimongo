@@ -1,21 +1,14 @@
-import type { GameNotification, PlayerFriend } from '../../../../Types'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendProfileActions } from '../PlayerFriendProfileActions'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
 import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'
+import type { PlayerFriendProfileScreenProps } from './PlayerFriendProfileScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerFriendProfile } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerFriendProfileScreen.style.css'
-
-type PlayerFriendProfileScreenProps = {
-  friend: PlayerFriend
-  onBack: () => void
-  onRemoveFriend: (friendshipId: string) => Promise<boolean>
-  notifyGameEvent: (notification: GameNotification) => void
-}
 
 export function PlayerFriendProfileScreen({
   friend,
@@ -29,14 +22,11 @@ export function PlayerFriendProfileScreen({
 
   return (
     <GameScreenContentPanel
-      className="player-friend-profile-screen"
+      variant="friend-profile"
       aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
       role="tabpanel"
     >
-      <GameScreenScrollArea
-        className="player-friend-profile-content"
-        gutter="none"
-      >
+      <GameScreenScrollArea variant="player-friend-profile" gutter="none">
         <PlayerProfileIdentity name={profile?.name ?? friend.name} readOnly />
         {profile && (
           <PlayerProfileLevelProgress

@@ -1,15 +1,7 @@
-import type { ReactNode } from 'react'
-
 import { Button } from '../../../../DesignSystem/Button'
+import type { MainMenuScreenOptionProps } from './MainMenuScreenOption.type'
 
 import './MainMenuScreenOption.style.css'
-
-type MainMenuScreenOptionProps = {
-  title: string
-  description: string
-  icon: ReactNode
-  onClick: () => void
-}
 
 export function MainMenuScreenOption({
   title,
@@ -18,7 +10,12 @@ export function MainMenuScreenOption({
   onClick
 }: MainMenuScreenOptionProps) {
   return (
-    <Button type="button" className="main-menu-screen-option" onClick={onClick}>
+    <Button
+      type="button"
+      variant="ghost"
+      data-control="main-menu-option"
+      onClick={onClick}
+    >
       <span className="main-menu-screen-option-icon">{icon}</span>
       <span className="main-menu-screen-option-copy">
         <strong>{title}</strong>

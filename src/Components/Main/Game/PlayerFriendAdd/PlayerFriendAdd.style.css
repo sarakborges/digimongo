@@ -37,6 +37,6 @@
   overflow-wrap: anywhere;
 }
 
-.button.player-friend-add-copy {
+.button[data-control='friend-code-copy'] {
   width: 100%;
 }

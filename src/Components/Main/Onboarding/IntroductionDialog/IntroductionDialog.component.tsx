@@ -3,24 +3,17 @@ import type { FC } from 'react'
 import { Button } from '../../../../DesignSystem/Button'
 import { IntroductionDialogEnvironment } from '../IntroductionDialogEnvironment'
 import { IntroductionDialogSpeaker } from '../IntroductionDialogSpeaker'
+import type { IntroductionDialogProps } from './IntroductionDialog.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './IntroductionDialog.style.css'
 
-type IntroductionDialogProps = {
-  onContinue: () => void
-  speaker?: {
-    name: string
-    avatar?: string
-  }
-}
-
 export const IntroductionDialog: FC<IntroductionDialogProps> = ({
   onContinue,
   speaker
 }) => (
-  <section className="introduction-dialog game-screen-surface">
+  <section className="introduction-dialog">
     <IntroductionDialogEnvironment />
     <div className="introduction-dialog-panel">
       {speaker && <IntroductionDialogSpeaker {...speaker} />}
@@ -29,7 +22,8 @@ export const IntroductionDialog: FC<IntroductionDialogProps> = ({
       </p>
       <Button
         type="button"
-        className="introduction-dialog-continue"
+        variant="ghost"
+        data-control="introduction-continue"
         onClick={onContinue}
       >
         {getTexts('ONBOARDING_CONTINUE')}

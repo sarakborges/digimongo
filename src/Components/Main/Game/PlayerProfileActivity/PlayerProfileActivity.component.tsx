@@ -1,25 +1,11 @@
 import type { FC } from 'react'
 
-import type {
-  PlayerDailyStreaks,
-  PlayerProfileStatistics
-} from '../../../../Types'
 import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'
 import { PlayerProfileMetricsList } from '../PlayerProfileMetricsList'
 import { PlayerProfileStreaks } from '../PlayerProfileStreaks'
+import type { PlayerProfileActivityProps } from './PlayerProfileActivity.type'
 
 import './PlayerProfileActivity.style.css'
-
-type PlayerProfileActivityProps = {
-  dailyStreaks: PlayerDailyStreaks
-  experience?: number
-  digitalEnergy?: number
-  codeFragments?: number
-  discoveredPatternsCount?: number
-  statistics?: PlayerProfileStatistics
-  showProgress?: boolean
-  showMetrics?: boolean
-}
 
 export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
   experience,

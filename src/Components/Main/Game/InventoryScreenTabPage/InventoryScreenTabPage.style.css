@@ -1,5 +1,0 @@
-.inventory-screen-content {
-  flex-direction: column;
-  gap: var(--space-6);
-  padding-block: var(--space-3) 60px;
-}

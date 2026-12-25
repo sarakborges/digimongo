@@ -1,4 +1,4 @@
-.inventory-screen {
+.game-screen-layout[data-screen='inventory'] {
   z-index: 1050;
   gap: var(--space-4);
   animation: inventory-screen-enter var(--game-screen-enter-duration) ease-out

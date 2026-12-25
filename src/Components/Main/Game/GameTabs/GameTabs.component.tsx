@@ -1,28 +1,16 @@
 import { Fragment } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import type { GameTabsProps } from './GameTabs.type'
 
 import './GameTabs.style.css'
 
-export type GameTabOption<T extends string> = {
-  value: T
-  label: string
-  subtitle?: string
-}
-
-type GameTabsProps<T extends string> = {
-  activeTab: T
-  tabs: GameTabOption<T>[]
-  ariaLabel: string
-  onChange: (tab: T) => void
-}
-
-export function GameTabs<T extends string>({
+export function GameTabs<Value extends string>({
   activeTab,
   tabs,
   ariaLabel,
   onChange
-}: GameTabsProps<T>) {
+}: GameTabsProps<Value>) {
   return (
     <nav className="game-tabs" role="tablist" aria-label={ariaLabel}>
       {tabs.map((tab, index) => (
@@ -30,10 +18,9 @@ export function GameTabs<T extends string>({
           <Button
             type="button"
             role="tab"
+            data-component="game-tab"
+            data-active={activeTab === tab.value}
             aria-selected={activeTab === tab.value}
-            className={
-              activeTab === tab.value ? 'game-tab game-tab-active' : 'game-tab'
-            }
             onClick={() => onChange(tab.value)}
           >
             <span className="game-tab-title">{tab.label}</span>

@@ -1,19 +1,9 @@
 import { ScreenTransition } from '../../../Global/ScreenTransition'
 import { GameRequestOverlay } from '../GameRequestOverlay'
 import { LevelUpModal } from '../LevelUpModal'
+import type { GameTransitionLayerProps } from './GameTransitionLayer.type'
 
 import './GameTransitionLayer.style.css'
-
-type GameTransitionLayerProps = {
-  captureFlashVisible: boolean
-  loadingFinished: boolean
-  isSavingCapture: boolean
-  screenTransitionKey: number
-  levelUpLevel: number | null
-  onCaptureFlashEnd: () => void
-  onTransitionEnd: (transitionKey: number) => void
-  onCloseLevelUp: () => void
-}
 
 export function GameTransitionLayer({
   captureFlashVisible,

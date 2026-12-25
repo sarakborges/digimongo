@@ -2,20 +2,11 @@ import type { FC } from 'react'
 
 import { Button } from '../../../../../DesignSystem/Button'
 import { AsyncOperationFeedback } from '../../../../Global/AsyncOperationFeedback'
+import type { PointOfInterestRewardControlsProps } from './PointOfInterestRewardControls.type'
 
 import { getTexts } from '../../../../../Helpers/Language'
 
 import './PointOfInterestRewardControls.style.css'
-
-type PointOfInterestRewardControlsProps = {
-  isSaving: boolean
-  saveError: string | null
-  isAvailable: boolean
-  cooldownRemainingMs: number
-  remainingTime: string
-  handleCollectReward: () => Promise<void>
-  handleRetry: () => Promise<void>
-}
 
 export const PointOfInterestRewardControls: FC<
   PointOfInterestRewardControlsProps
@@ -32,7 +23,6 @@ export const PointOfInterestRewardControls: FC<
     <div className="point-of-interest-screen-reward">
       <AsyncOperationFeedback
         isSaving={isSaving}
-        savingMessage={getTexts('GAME_POI_SAVING')}
         errorMessage={saveError}
         retryLabel={getTexts('GAME_POI_RETRY')}
         onRetry={handleRetry}
@@ -40,7 +30,7 @@ export const PointOfInterestRewardControls: FC<
       {!saveError && (
         <Button
           type="button"
-          className="point-of-interest-screen-collect-button"
+          data-control="collect-reward"
           variant={isAvailable ? 'primary' : 'violet'}
           disabled={!isAvailable}
           onClick={handleCollectReward}

@@ -1,13 +1,7 @@
-.player-friend-profile-screen {
+.game-screen-content-panel[data-variant='friend-profile'] {
   position: relative;
   padding-top: var(--space-4);
   overflow: hidden;
-}
-
-.player-friend-profile-content {
-  flex: 1 1 auto;
-  min-height: 0;
-  padding-bottom: 88px;
 }
 
 .player-friend-profile-controls {
@@ -30,18 +24,6 @@
 .player-friend-profile-controls .player-friend-profile-feedback {
   margin: 0;
   text-align: right;
-}
-
-.player-friend-profile-gift {
-  color: var(--palette-white);
-  background: var(--palette-blue);
-}
-
-.button.player-friend-profile-remove,
-.button.player-friend-profile-remove:hover {
-  color: var(--palette-white);
-  background: var(--palette-red);
-  box-shadow: none;
 }
 
 .player-friend-profile-feedback {

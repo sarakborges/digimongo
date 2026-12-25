@@ -3,20 +3,11 @@ import type { FC, TransitionEvent } from 'react'
 import { Button } from '../../../../DesignSystem/Button'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
+import type { LoadingScreenProps } from './LoadingScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './LoadingScreen.style.css'
-
-type LoadingScreenProps = {
-  error: string
-  locationReady: boolean
-  playerSessionReady: boolean
-  mapReady: boolean
-  pointsOfInterestReady: boolean
-  onRetry: () => void
-  onFinished: () => void
-}
 
 export const LoadingScreen: FC<LoadingScreenProps> = ({
   error,
@@ -38,13 +29,14 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
 
   return (
     <GameScreenLayout
-      className={`loading-screen game-screen-surface ${isReady ? 'loading-screen-leaving' : ''}`}
+      data-screen="loading"
+      data-leaving={isReady ? 'true' : undefined}
       role="status"
       aria-live="polite"
       aria-busy={!isReady && !error}
       onTransitionEnd={handleTransitionEnd}
     >
-      <GameScreenContentPanel className="loading-screen-content">
+      <GameScreenContentPanel variant="loading">
         {!error && (
           <span className="loading-screen-spinner" aria-hidden="true" />
         )}

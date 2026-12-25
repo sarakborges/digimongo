@@ -1,16 +1,10 @@
 import { Button } from '../../../../DesignSystem/Button'
+import type { CaptureScreenHeaderProps } from './CaptureScreenHeader.type'
 import { FaPersonRunning } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './CaptureScreenHeader.style.css'
-
-type CaptureScreenHeaderProps = {
-  name: string
-  cp: number | null
-  showExit: boolean
-  onExit: () => void
-}
 
 export function CaptureScreenHeader({
   name,
@@ -24,7 +18,7 @@ export function CaptureScreenHeader({
         <Button
           type="button"
           size="control"
-          className="capture-screen-abandon-button"
+          data-control="abandon-capture"
           aria-label={getTexts('GAME_CAPTURE_ABANDON_LABEL')}
           title={getTexts('GAME_CAPTURE_ABANDON_TITLE')}
           onClick={onExit}

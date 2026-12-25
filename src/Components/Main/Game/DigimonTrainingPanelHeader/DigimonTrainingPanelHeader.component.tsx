@@ -1,13 +1,9 @@
+import type { DigimonTrainingPanelHeaderProps } from './DigimonTrainingPanelHeader.type'
 import { FaArrowRight } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonTrainingPanelHeader.style.css'
-
-type DigimonTrainingPanelHeaderProps = {
-  currentCp: number | null
-  nextCp: number | null
-}
 
 export function DigimonTrainingPanelHeader({
   currentCp,

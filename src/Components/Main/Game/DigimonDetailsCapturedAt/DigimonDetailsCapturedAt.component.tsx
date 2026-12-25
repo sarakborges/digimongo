@@ -1,11 +1,8 @@
+import type { DigimonDetailsCapturedAtProps } from './DigimonDetailsCapturedAt.type'
+
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
 import './DigimonDetailsCapturedAt.style.css'
-
-type DigimonDetailsCapturedAtProps = {
-  capturedAt: number
-  city?: string
-}
 
 export function DigimonDetailsCapturedAt({
   capturedAt,

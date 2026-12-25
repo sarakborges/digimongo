@@ -1,9 +1,6 @@
-import './CaptureScreenFeedback.style.css'
+import type { CaptureScreenFeedbackProps } from './CaptureScreenFeedback.type'
 
-type CaptureScreenFeedbackProps = {
-  id: number
-  type: 'success' | 'error'
-}
+import './CaptureScreenFeedback.style.css'
 
 export function CaptureScreenFeedback({
   id,
@@ -12,7 +9,8 @@ export function CaptureScreenFeedback({
   return (
     <div
       key={id}
-      className={`capture-screen-feedback capture-screen-feedback-${type}`}
+      className="capture-screen-feedback"
+      data-type={type}
       aria-hidden="true"
     />
   )

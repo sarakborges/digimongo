@@ -9,23 +9,19 @@ import { getTexts } from '../../../../Helpers/Language'
 
 import './GameListSortScreen.style.css'
 
-export function GameListSortScreen({
+export function GameListSortScreen<Value extends string>({
   sortValue,
   sortDirection,
   sortOptions,
   sortMenuLabel,
   sortButtonLabel,
+  directionLabel,
   onSortChange
-}: GameListSortScreenProps) {
+}: GameListSortScreenProps<Value>) {
   const [open, setOpen] = useState(false)
   const screenId = useId()
   const selectedOption = sortOptions.find(
     (option) => option.value === sortValue
-  )
-  const directionLabel = getTexts(
-    sortDirection === 'ascending'
-      ? 'GAME_COLLECTION_SORT_ASCENDING'
-      : 'GAME_COLLECTION_SORT_DESCENDING'
   )
 
   useEffect(() => {
@@ -44,7 +40,7 @@ export function GameListSortScreen({
       <Button
         type="button"
         size="control"
-        className="game-list-sort-screen-trigger"
+        data-control="sort-trigger"
         aria-label={sortButtonLabel}
         title={sortButtonLabel}
         aria-haspopup="menu"
@@ -58,7 +54,7 @@ export function GameListSortScreen({
         </span>
       </Button>
       {open && (
-        <div className="game-list-sort-screen-panel game-screen-surface">
+        <div className="game-list-sort-screen-panel">
           <div
             className="game-list-sort-screen-options"
             id={screenId}

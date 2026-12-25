@@ -1,23 +1,12 @@
-import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaDetail } from '../DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameTabsSwipePages } from '../GameTabs'
+import type { DigitalEncyclopediaScreenContentProps } from './DigitalEncyclopediaScreenContent.type'
 
 import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
 
 import './DigitalEncyclopediaScreenContent.style.css'
-
-type DigitalEncyclopediaScreenContentProps = {
-  allSpeciesList: DigimonSpecies[]
-  speciesById: Record<string, DigimonSpecies>
-  selectedSpecies?: DigimonSpecies
-  speciesList: DigimonSpecies[]
-  searchTerm: string
-  viewFormat: 'table' | 'list'
-  onSearchChange: (value: string) => void
-  onSelectSpecies: (speciesId: string) => void
-}
 
 export function DigitalEncyclopediaScreenContent({
   allSpeciesList,
@@ -57,7 +46,7 @@ export function DigitalEncyclopediaScreenContent({
   return (
     <GameScreenContentPanel
       key={selectedSpecies.id}
-      className="digital-encyclopedia-screen-detail-carousel"
+      variant="detail-carousel"
       onPointerDown={carousel.handlePointerDown}
       onPointerMove={carousel.handlePointerMove}
       onPointerUp={carousel.handlePointerUp}
@@ -67,7 +56,7 @@ export function DigitalEncyclopediaScreenContent({
         activeTab={selectedSpecies.id}
         tabValues={tabValues}
         pageStyle={carousel.pageStyle}
-        interactionClass={carousel.interactionClass}
+        interactionState={carousel.interactionState}
         onTransitionEnd={carousel.handleTransitionEnd}
         renderTab={(speciesId) => (
           <DigitalEncyclopediaDetail

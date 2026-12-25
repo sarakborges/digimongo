@@ -6,3 +6,8 @@ export type GameSceneController = Omit<
 > & {
   profile: NonNullable<ReturnType<typeof useGameController>['profile']>
 }
+
+export type GameSceneProps = {
+  controller: ReturnType<typeof useGameController>
+  onLogout: () => void
+}

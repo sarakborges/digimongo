@@ -1,13 +1,9 @@
-import type { PlayerDailyStreaks } from '../../../../Types'
+import type { PlayerProfileStreaksProps } from './PlayerProfileStreaks.type'
 import { FaCircle } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './PlayerProfileStreaks.style.css'
-
-type PlayerProfileStreaksProps = {
-  dailyStreaks: PlayerDailyStreaks
-}
 
 export function PlayerProfileStreaks({
   dailyStreaks
@@ -42,11 +38,7 @@ export function PlayerProfileStreaks({
             {Array.from({ length: 7 }, (_, index) => (
               <FaCircle
                 key={index}
-                className={
-                  index < Math.min(days, 7)
-                    ? 'player-profile-streak-sphere-active'
-                    : 'player-profile-streak-sphere-inactive'
-                }
+                data-state={index < Math.min(days, 7) ? 'active' : 'inactive'}
                 aria-hidden="true"
               />
             ))}

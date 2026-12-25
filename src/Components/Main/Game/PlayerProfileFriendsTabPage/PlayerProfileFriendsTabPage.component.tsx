@@ -1,29 +1,7 @@
-import type {
-  GameNotification,
-  PlayerFriend,
-  PlayerFriendRequest
-} from '../../../../Types'
 import { PlayerFriendAdd } from '../PlayerFriendAdd'
 import { PlayerFriendRequests } from '../PlayerFriendRequests'
 import { PlayerFriendsList } from '../PlayerFriendsList'
-
-type PlayerFriendsTab = 'list' | 'requests' | 'add'
-
-type PlayerProfileFriendsTabPageProps = {
-  tab: PlayerFriendsTab
-  friends: PlayerFriend[]
-  sentRequests: PlayerFriendRequest[]
-  receivedRequests: PlayerFriendRequest[]
-  friendCode: string
-  disabled: boolean
-  notifyGameEvent: (notification: GameNotification) => void
-  onSelectFriend: (friend: PlayerFriend) => void
-  onAddFriend: (friendCode: string) => Promise<boolean>
-  onAcceptRequest: (requestId: string) => Promise<void>
-  onRejectRequest: (requestId: string) => Promise<void>
-  onCancelRequest: (requestId: string) => Promise<void>
-  friendSortDirection: 'ascending' | 'descending'
-}
+import type { PlayerProfileFriendsTabPageProps } from './PlayerProfileFriendsTabPage.type'
 
 export function PlayerProfileFriendsTabPage({
   tab,

@@ -1,25 +1,10 @@
 import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import type {
-  GameNotification,
-  PlayerFriendGiftActionResult,
-  PlayerFriendProfile
-} from '../../../../Types'
+import type { PlayerFriendProfileActionsProps } from './PlayerFriendProfileActions.type'
 import { FaGift, FaUserMinus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-type PlayerFriendProfileActionsProps = {
-  profile: PlayerFriendProfile | null
-  isBusy: boolean
-  onSendGift: () => Promise<PlayerFriendGiftActionResult>
-  onOpenGift: () => Promise<PlayerFriendGiftActionResult>
-  notifyGameEvent: (notification: GameNotification) => void
-  friendshipId: string
-  onRemoveFriend: (friendshipId: string) => Promise<boolean>
-  onBack: () => void
-}
 
 export function PlayerFriendProfileActions({
   profile,
@@ -77,7 +62,6 @@ export function PlayerFriendProfileActions({
         <Button
           type="button"
           size="control"
-          className="player-friend-profile-gift"
           aria-label={getTexts(giftLabel)}
           title={getTexts(giftLabel)}
           disabled={giftDisabled}
@@ -88,7 +72,8 @@ export function PlayerFriendProfileActions({
         <Button
           type="button"
           size="control"
-          className="player-friend-profile-remove"
+          variant="danger"
+          data-control="friend-remove"
           aria-label={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}
           title={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}
           disabled={isBusy}

@@ -1,30 +1,16 @@
 import { createElement } from 'react'
-import type { ReactNode } from 'react'
 
-import type {
-  CatalogItem,
-  DigimonAttribute,
-  ItemCategory
-} from '../../../Types'
+import type { DigimonAttribute } from '../../../Types'
 import { getDigimonAttributePresentation } from '../../Digimon'
 import { getTexts } from '../../Language'
+import type { InventoryCategoryGroup, OwnedCatalogItem } from './Inventory.type'
 import { FaMicrochip } from 'react-icons/fa6'
-
-type InventoryCodeItem = CatalogItem & {
-  quantity: number
-  icon?: ReactNode
-}
-
-type InventoryCodeCategory = {
-  category: ItemCategory
-  items: InventoryCodeItem[]
-}
 
 export function getInventoryCodeCategories(
   fieldCodes: Record<string, number>,
   attributeCodes: Record<string, number>
-): InventoryCodeCategory[] {
-  const fieldItems = Object.entries(fieldCodes)
+): InventoryCategoryGroup[] {
+  const fieldItems: OwnedCatalogItem[] = Object.entries(fieldCodes)
     .filter(([field, quantity]) => field.trim() && quantity > 0)
     .sort(([first], [second]) => first.localeCompare(second))
     .map(([field, quantity]) => ({
@@ -37,24 +23,27 @@ export function getInventoryCodeCategories(
       quantity,
       icon: createElement(FaMicrochip, { 'aria-hidden': true })
     }))
-  const attributeItems = Object.entries(attributeCodes)
+  const attributeItems: OwnedCatalogItem[] = Object.entries(attributeCodes)
     .filter(([attribute, quantity]) => attribute.trim() && quantity > 0)
     .sort(([first], [second]) => first.localeCompare(second))
-    .map(([attribute, quantity]) => ({
-      id: 'attribute-code-' + attribute,
-      categoryId: 'attribute-code',
-      name: getDigimonAttributePresentation(attribute as DigimonAttribute)
-        .attribute,
-      description: getTexts('GAME_INVENTORY_ATTRIBUTE_CODE_DESCRIPTION', {
-        '{{NAME}}': getDigimonAttributePresentation(
-          attribute as DigimonAttribute
-        ).attribute
-      }),
-      quantity,
-      icon: createElement(FaMicrochip, { 'aria-hidden': true })
-    }))
+    .map(([attribute, quantity]) => {
+      const presentation = getDigimonAttributePresentation(
+        attribute as DigimonAttribute
+      )
 
-  const categories: InventoryCodeCategory[] = [
+      return {
+        id: 'attribute-code-' + attribute,
+        categoryId: 'attribute-code',
+        name: presentation.attribute,
+        description: getTexts('GAME_INVENTORY_ATTRIBUTE_CODE_DESCRIPTION', {
+          '{{NAME}}': presentation.attribute
+        }),
+        quantity,
+        icon: createElement(FaMicrochip, { 'aria-hidden': true })
+      }
+    })
+
+  const categories: InventoryCategoryGroup[] = [
     {
       category: {
         id: 'field-code',

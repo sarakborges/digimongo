@@ -1,10 +1,6 @@
-import './DigimonCollectionEmptyState.style.css'
+import type { DigimonCollectionEmptyStateProps } from './DigimonCollectionEmptyState.type'
 
-type DigimonCollectionEmptyStateProps = {
-  title: string
-  description?: string
-  noResults?: boolean
-}
+import './DigimonCollectionEmptyState.style.css'
 
 export function DigimonCollectionEmptyState({
   title,
@@ -13,12 +9,8 @@ export function DigimonCollectionEmptyState({
 }: DigimonCollectionEmptyStateProps) {
   return (
     <div
-      className={[
-        'digimon-collection-empty-state',
-        noResults ? 'digimon-collection-empty-state-no-results' : ''
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      className="digimon-collection-empty-state"
+      data-state={noResults ? 'no-results' : 'empty'}
     >
       <span className="digimon-collection-empty-state-title">{title}</span>
       {description && <p>{description}</p>}

@@ -9,7 +9,7 @@
     ease-out forwards;
 }
 
-.screen-transition-blocking {
+.screen-transition[data-blocking='true'] {
   pointer-events: auto;
 }
 

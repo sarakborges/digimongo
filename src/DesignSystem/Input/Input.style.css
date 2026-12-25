@@ -21,10 +21,6 @@
     box-shadow 180ms ease;
 }
 
-.input-field-has-icon {
-  grid-template-columns: var(--icon-size-sm) minmax(0, 1fr) auto;
-}
-
 .input-field-label {
   grid-column: 1;
   grid-row: 1;
@@ -32,22 +28,6 @@
   font-size: var(--font-size-xs);
   font-weight: 650;
   letter-spacing: var(--letter-spacing-wide);
-}
-
-.input-field-has-icon .input-field-label {
-  grid-column: 2;
-}
-
-.input-field-label-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 .input-field-icon {
@@ -84,10 +64,6 @@
   text-transform: none;
 }
 
-.input-field-has-icon .input-field-control {
-  grid-column: 2;
-}
-
 .input-field-control::placeholder {
   color: color-mix(in srgb, var(--palette-white) 48%, transparent);
 }
@@ -102,18 +78,4 @@
   grid-row: 1 / span 2;
   align-items: center;
   justify-content: flex-end;
-}
-
-.input-field-has-icon .input-field-trailing {
-  grid-column: 3;
-}
-
-.input-field:focus-within {
-  border-color: color-mix(in srgb, var(--palette-blue) 58%, transparent);
-  background: color-mix(in srgb, var(--palette-navy) 92%, transparent);
-  box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--palette-blue) 28%, transparent),
-    0 0 16px color-mix(in srgb, var(--palette-blue) 14%, transparent),
-    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
-    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
 }

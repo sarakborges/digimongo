@@ -1,11 +1,11 @@
-.capture-screen {
+.game-screen-layout[data-screen='capture'] {
   z-index: 1200;
   padding: 84px var(--space-8) var(--space-15);
   animation: capture-screen-enter var(--game-screen-enter-duration) ease-out
     both;
 }
 
-.capture-screen .game-screen-layout-content {
+.game-screen-layout[data-screen='capture'] .game-screen-layout-content {
   gap: var(--space-4);
 }
 

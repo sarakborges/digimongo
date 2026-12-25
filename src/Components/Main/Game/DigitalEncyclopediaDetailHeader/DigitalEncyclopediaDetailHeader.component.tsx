@@ -1,13 +1,9 @@
-import type { DigimonSpecies } from '../../../../Types'
 import { DigimonDetailsHero } from '../DigimonDetailsHero'
+import type { DigitalEncyclopediaDetailHeaderProps } from './DigitalEncyclopediaDetailHeader.type'
 
 import { getDigimonAttributePresentation } from '../../../../Helpers/Digimon'
 
 import './DigitalEncyclopediaDetailHeader.style.css'
-
-type DigitalEncyclopediaDetailHeaderProps = {
-  species: DigimonSpecies
-}
 
 export function DigitalEncyclopediaDetailHeader({
   species

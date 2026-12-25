@@ -3,7 +3,6 @@ import type { FC } from 'react'
 import type { DigimonDetailsScreenProps } from '../../../../Types'
 import { DigimonDetailsCarousel } from '../DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '../DigimonDetailsScreenActions'
-import { DigimonDetailsScreenDialogs } from '../DigimonDetailsScreenDialogs'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
@@ -51,7 +50,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
 
   return (
     <GameScreenLayout
-      className="digimon-details-screen game-screen-surface"
+      data-screen="digimon-details"
       closeButton={
         <GameScreenBackButton
           ariaLabel={getTexts('GAME_DETAILS_BACK_LABEL')}
@@ -60,16 +59,11 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         />
       }
       controls={
-        <>
-          <DigimonDetailsScreenActions
-            displayName={displayName}
-            onDecompose={dialogs.openDecompose}
-          />
-          <DigimonDetailsScreenDialogs
-            displayName={displayName}
-            dialogs={dialogs}
-          />
-        </>
+        <DigimonDetailsScreenActions
+          displayName={displayName}
+          onDecompose={dialogs.openDecompose}
+          dialogs={dialogs}
+        />
       }
       onPointerDown={carousel.handlePointerDown}
       onPointerMove={carousel.handlePointerMove}
@@ -79,7 +73,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         '{{NAME}}': displayName
       })}
     >
-      <GameScreenContentPanel className="digimon-details-screen-content">
+      <GameScreenContentPanel>
         <DigimonDetailsCarousel
           digimon={digimon}
           species={species}
@@ -92,7 +86,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           fieldCodes={fieldCodes}
           attributeCodes={attributeCodes}
           pageStyle={carousel.pageStyle}
-          interactionClass={carousel.interactionClass}
+          interactionState={carousel.interactionState}
           onTrain={onTrain}
           onEvolve={onEvolve}
           onRequestRename={dialogs.openNickname}

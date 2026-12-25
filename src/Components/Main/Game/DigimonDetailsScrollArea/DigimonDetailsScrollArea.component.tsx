@@ -1,12 +1,7 @@
-import type { ReactNode } from 'react'
-
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
+import type { DigimonDetailsScrollAreaProps } from './DigimonDetailsScrollArea.type'
 
 import './DigimonDetailsScrollArea.style.css'
-
-type DigimonDetailsScrollAreaProps = {
-  children: ReactNode
-}
 
 export function DigimonDetailsScrollArea({
   children

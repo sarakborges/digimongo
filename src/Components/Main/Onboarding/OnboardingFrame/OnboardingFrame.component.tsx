@@ -1,10 +1,6 @@
-import type { ReactNode } from 'react'
+import type { OnboardingFrameProps } from './OnboardingFrame.type'
 
 import './OnboardingFrame.style.css'
-
-type OnboardingFrameProps = {
-  children: ReactNode
-}
 
 export function OnboardingFrame({ children }: OnboardingFrameProps) {
   return <section className="onboarding-frame">{children}</section>

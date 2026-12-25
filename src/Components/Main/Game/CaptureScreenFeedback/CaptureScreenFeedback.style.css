@@ -6,17 +6,18 @@
   animation: capture-screen-feedback-flash 460ms ease-in-out both;
 }
 
-.capture-screen-feedback-success {
+.capture-screen-feedback[data-type='success'] {
   background: color-mix(in srgb, var(--palette-blue) 34%, transparent);
   box-shadow: inset 0 0 120px
     color-mix(in srgb, var(--palette-blue) 36%, transparent);
 }
 
-.capture-screen-feedback-error {
+.capture-screen-feedback[data-type='error'] {
   background: color-mix(in srgb, var(--palette-red) 34%, transparent);
   box-shadow: inset 0 0 120px
     color-mix(in srgb, var(--palette-red) 30%, transparent);
 }
+
 @keyframes capture-screen-feedback-flash {
   0% {
     opacity: 0;

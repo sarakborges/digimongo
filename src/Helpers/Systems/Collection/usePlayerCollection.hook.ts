@@ -4,10 +4,7 @@ import type {
   DigimonEvolutionSelection,
   GameNotification
 } from '../../../Types'
-import {
-  usePlayerCloudActionMutation,
-  usePlayerCloudState
-} from '../PlayerCloud'
+import { performPlayerCloudAction, usePlayerCloudState } from '../PlayerCloud'
 import { isDigimonDecomposeActionResult } from './isDigimonDecomposeActionResult.helper'
 import { readPlayerCollection } from './readPlayerCollection.helper'
 
@@ -18,11 +15,24 @@ type UsePlayerCollectionProps = {
 export function usePlayerCollection({
   notifyGameEvent
 }: UsePlayerCollectionProps) {
-  const { data: cloudState } = usePlayerCloudState()
-  const { mutateAsync: runPlayerAction } = usePlayerCloudActionMutation()
+  const { data: storedCollection } = usePlayerCloudState(
+    (state) => state.collection
+  )
+  const runPlayerAction = useCallback(
+    ({
+      path,
+      body,
+      idempotencyKey
+    }: {
+      path: string
+      body: Record<string, string | number | boolean>
+      idempotencyKey?: string
+    }) => performPlayerCloudAction(path, body, idempotencyKey),
+    []
+  )
   const collection = useMemo(
-    () => readPlayerCollection(cloudState),
-    [cloudState]
+    () => readPlayerCollection(storedCollection),
+    [storedCollection]
   )
   const pendingActionKeys = useRef(new Map<string, string>())
   const inFlightActions = useRef(new Set<string>())

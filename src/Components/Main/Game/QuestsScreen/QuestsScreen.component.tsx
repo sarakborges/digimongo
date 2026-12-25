@@ -5,16 +5,11 @@ import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
 import { GameWorkInProgress } from '../GameWorkInProgress'
+import type { QuestsScreenProps } from './QuestsScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './QuestsScreen.style.css'
-
-type QuestsScreenProps = {
-  showIntroduction: boolean
-  onDismissIntroduction: () => void
-  onClose: () => void
-}
 
 export const QuestsScreen: FC<QuestsScreenProps> = ({
   showIntroduction,
@@ -22,7 +17,7 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
   onClose
 }) => (
   <GameScreenLayout
-    className="quests-screen game-screen-surface"
+    data-screen="quests"
     aria-label={getTexts('GAME_QUESTS_TITLE')}
     closeButton={
       <GameScreenBackButton
@@ -31,7 +26,7 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
       />
     }
   >
-    <GameScreenContentPanel className="quests-screen-content">
+    <GameScreenContentPanel variant="quests">
       <GameWorkInProgress />
     </GameScreenContentPanel>
     {showIntroduction && (

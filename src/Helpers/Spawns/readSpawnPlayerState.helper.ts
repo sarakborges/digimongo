@@ -1,11 +1,10 @@
 import type { SpawnPlayerState } from '../../Types'
-import { getPlayerCloudState } from '../Systems/PlayerCloud/playerCloudStore.helper'
 
-export function readSpawnPlayerState(): SpawnPlayerState {
-  const cloudState = getPlayerCloudState()
-
+export function readSpawnPlayerState(
+  cloudSpawnState?: SpawnPlayerState
+): SpawnPlayerState {
   return {
     encounters: {},
-    dismissed: { ...(cloudState?.spawnState.dismissed ?? {}) }
+    dismissed: { ...(cloudSpawnState?.dismissed ?? {}) }
   }
 }

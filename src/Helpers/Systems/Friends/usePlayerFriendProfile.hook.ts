@@ -1,59 +1,41 @@
-import { useCallback, useEffect, useState } from 'react'
-
-import type {
-  PlayerFriendGiftActionResult,
-  PlayerFriendProfile
-} from '../../../Types'
+import type { PlayerFriendGiftActionResult } from '../../../Types'
+import { usePlayerCloudState } from '../PlayerCloud'
 import {
-  getPlayerCloudState,
   performPlayerFriendGiftAction,
-  refreshPlayerFriendsState,
-  subscribePlayerCloudState
+  refreshPlayerFriendsState
 } from '../PlayerCloud/playerCloudStore.helper'
-
-function getFriendProfile(friendId: string): PlayerFriendProfile | null {
-  const state = getPlayerCloudState()
-  const friend = state?.friends?.friends.find(({ id }) => id === friendId)
-
-  if (!friend?.profile) return null
-
-  return {
-    ...friend.profile,
-    availableGifts:
-      state?.profile?.availableGifts ?? friend.profile.availableGifts
-  }
-}
+import { useMutation } from '@tanstack/react-query'
 
 export function usePlayerFriendProfile(friendId: string) {
-  const [profile, setProfile] = useState<PlayerFriendProfile | null>(() =>
-    getFriendProfile(friendId)
-  )
-  const [isBusy, setIsBusy] = useState(false)
-
-  useEffect(() => {
-    const syncProfile = () => setProfile(getFriendProfile(friendId))
-    syncProfile()
-    return subscribePlayerCloudState(syncProfile)
-  }, [friendId])
-
-  const runGiftAction = useCallback(
-    async (action: 'send' | 'open'): Promise<PlayerFriendGiftActionResult> => {
-      setIsBusy(true)
-      try {
-        const result = await performPlayerFriendGiftAction(friendId, action)
-        await refreshPlayerFriendsState().catch((error) => {
-          console.error(
-            'Could not refresh friend state after a gift action.',
-            error
-          )
-        })
-        return result
-      } finally {
-        setIsBusy(false)
+  const { data: playerState } = usePlayerCloudState((state) => ({
+    friends: state.friends,
+    availableGifts: state.profile?.availableGifts
+  }))
+  const friend = playerState?.friends?.friends.find(({ id }) => id === friendId)
+  const profile = friend?.profile
+    ? {
+        ...friend.profile,
+        availableGifts:
+          playerState?.availableGifts ?? friend.profile.availableGifts
       }
-    },
-    [friendId]
-  )
+    : null
+  const { mutateAsync: runGiftAction, isPending: isBusy } = useMutation<
+    PlayerFriendGiftActionResult,
+    Error,
+    'send' | 'open'
+  >({
+    mutationKey: ['player-cloud', 'friend-gift', friendId],
+    mutationFn: async (action) => {
+      const result = await performPlayerFriendGiftAction(friendId, action)
+      await refreshPlayerFriendsState().catch((error) => {
+        console.error(
+          'Could not refresh friend state after a gift action.',
+          error
+        )
+      })
+      return result
+    }
+  })
 
   return {
     profile,

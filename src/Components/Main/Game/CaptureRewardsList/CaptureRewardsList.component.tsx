@@ -1,17 +1,12 @@
 import type { FC } from 'react'
 
-import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
 import { CaptureRewardsResourceList } from '../CaptureRewardsResourceList'
+import type { CaptureRewardsListProps } from './CaptureRewardsList.type'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 import { getCaptureRewardCategories } from '../../../../Helpers/Systems/Capture/getCaptureRewardCategories.helper'
 
 import './CaptureRewardsList.style.css'
-
-type CaptureRewardsListProps = {
-  rewards: CaptureRewards
-  species: DigimonSpecies
-}
 
 export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
   rewards,

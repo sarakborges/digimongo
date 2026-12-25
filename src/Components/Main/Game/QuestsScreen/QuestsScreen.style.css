@@ -1,4 +1,4 @@
-.quests-screen {
+.game-screen-layout[data-screen='quests'] {
   z-index: 1600;
   gap: var(--space-6);
   padding-top: 44px;
@@ -6,7 +6,7 @@
   animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 
-.game-screen-content-panel.quests-screen-content {
+.game-screen-content-panel[data-variant='quests'] {
   display: grid;
   place-items: center;
 }

@@ -1,13 +1,8 @@
 import { useState } from 'react'
 
-import './WorldPointScreenHeader.style.css'
+import type { WorldPointScreenHeaderProps } from './WorldPointScreenHeader.type'
 
-type WorldPointScreenHeaderProps = {
-  variant: 'access-point' | 'dungeon'
-  categoryLabel: string
-  name: string
-  imageUrl?: string
-}
+import './WorldPointScreenHeader.style.css'
 
 export function WorldPointScreenHeader({
   variant,

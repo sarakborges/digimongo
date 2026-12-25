@@ -1,21 +1,14 @@
-import type { DigimonSpecies } from '../../../../Types'
 import { DigitalEncyclopediaScreenContent } from '../DigitalEncyclopediaScreenContent'
 import { DigitalEncyclopediaScreenControls } from '../DigitalEncyclopediaScreenControls'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenLayout } from '../GameScreenLayout'
+import type { DigitalEncyclopediaScreenProps } from './DigitalEncyclopediaScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
 
 import './DigitalEncyclopediaScreen.style.css'
-
-type DigitalEncyclopediaScreenProps = {
-  speciesById: Record<string, DigimonSpecies>
-  showIntroduction: boolean
-  onDismissIntroduction: () => void
-  onBack: () => void
-}
 
 export function DigitalEncyclopediaScreen({
   speciesById,
@@ -27,13 +20,8 @@ export function DigitalEncyclopediaScreen({
 
   return (
     <GameScreenLayout
-      className={[
-        'digital-encyclopedia-screen',
-        'game-screen-surface',
-        screen.selectedSpecies ? 'digimon-details-screen-open' : ''
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      data-screen="digital-encyclopedia"
+      data-details-open={screen.selectedSpecies ? 'true' : undefined}
       aria-label={getTexts('GAME_ENCYCLOPEDIA_SCREEN_LABEL')}
       closeButton={
         <GameScreenBackButton

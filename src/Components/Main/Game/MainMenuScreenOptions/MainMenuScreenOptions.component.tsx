@@ -1,4 +1,5 @@
 import { MainMenuScreenOption } from '../MainMenuScreenOption'
+import type { MainMenuScreenOptionsProps } from './MainMenuScreenOptions.type'
 import {
   FaBookOpen,
   FaBoxOpen,
@@ -10,14 +11,6 @@ import {
 import { getTexts } from '../../../../Helpers/Language'
 
 import './MainMenuScreenOptions.style.css'
-
-type MainMenuScreenOptionsProps = {
-  onOpenDigimons: () => void
-  onOpenInventory: () => void
-  onOpenEncyclopedia: () => void
-  onOpenResearch: () => void
-  onOpenLogout: () => void
-}
 
 export function MainMenuScreenOptions({
   onOpenDigimons,

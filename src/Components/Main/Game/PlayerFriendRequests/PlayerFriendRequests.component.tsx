@@ -1,17 +1,8 @@
-import type { PlayerFriendRequest } from '../../../../Types'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerFriendRequestsPage } from '../PlayerFriendRequestsPage'
+import type { PlayerFriendRequestsProps } from './PlayerFriendRequests.type'
 
 import './PlayerFriendRequests.style.css'
-
-type PlayerFriendRequestsProps = {
-  sent: PlayerFriendRequest[]
-  received: PlayerFriendRequest[]
-  disabled: boolean
-  onAccept: (requestId: string) => void
-  onReject: (requestId: string) => void
-  onCancel: (requestId: string) => void
-}
 
 export function PlayerFriendRequests({
   sent,
@@ -22,7 +13,7 @@ export function PlayerFriendRequests({
   onCancel
 }: PlayerFriendRequestsProps) {
   return (
-    <GameScreenScrollArea className="player-friend-requests" gutter="compact">
+    <GameScreenScrollArea variant="friend-requests" gutter="compact">
       <PlayerFriendRequestsPage
         requests={sent}
         mode="sent"

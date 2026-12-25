@@ -1,4 +1,4 @@
-.main-menu-screen {
+.game-screen-layout[data-screen='main-menu'] {
   z-index: 1000;
   gap: var(--space-6);
   padding-top: 0;

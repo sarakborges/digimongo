@@ -1,6 +1,5 @@
-import { GameListItem } from '../../../../DesignSystem/GameListItem'
-import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
-import { DigimonArtwork } from '../DigimonArtwork'
+import { DigimonListEntry } from '../DigimonListEntry'
+import type { DigimonCollectionListProps } from './DigimonCollectionList.type'
 
 import {
   getDigimonCp,
@@ -9,12 +8,6 @@ import {
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonCollectionList.style.css'
-
-type DigimonCollectionListProps = {
-  digimons: CapturedDigimon[]
-  speciesById: Record<string, DigimonSpecies>
-  onSelect: (digimon: CapturedDigimon) => void
-}
 
 export function DigimonCollectionList({
   digimons,
@@ -29,8 +22,11 @@ export function DigimonCollectionList({
         const displayName = getDigimonDisplayName(digimon, species)
 
         return (
-          <GameListItem
+          <DigimonListEntry
             key={digimon.id}
+            image={species?.image}
+            name={displayName}
+            description={`${getTexts('DIGIMON_CP_LABEL')} ${cp ?? '—'}`}
             ariaLabel={
               cp === null
                 ? getTexts('GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL', {
@@ -42,28 +38,7 @@ export function DigimonCollectionList({
                   })
             }
             onClick={() => onSelect(digimon)}
-          >
-            <span className="game-list-item-leading">
-              <DigimonArtwork
-                src={species?.image}
-                alt=""
-                loading="lazy"
-                draggable={false}
-              />
-            </span>
-            <span className="game-list-item-copy">
-              <strong className="game-list-item-title">{displayName}</strong>
-              <span className="game-list-item-description">
-                {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
-              </span>
-            </span>
-            <span
-              className="game-list-item-trailing digimon-collection-screen-list-arrow"
-              aria-hidden="true"
-            >
-              ›
-            </span>
-          </GameListItem>
+          />
         )
       })}
     </div>

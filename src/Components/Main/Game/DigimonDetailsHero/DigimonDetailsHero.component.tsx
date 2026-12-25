@@ -3,25 +3,13 @@ import type { CSSProperties } from 'react'
 import { Button } from '../../../../DesignSystem/Button'
 import { DigimonArtwork } from '../DigimonArtwork'
 import { DigimonDetailsClassification } from '../DigimonDetailsClassification'
+import type { DigimonDetailsHeroProps } from './DigimonDetailsHero.type'
 import { FaPencil } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonDetailsHero.style.css'
 import './DigimonDetailsHeroIdentity.style.css'
-
-type DigimonDetailsHeroProps = {
-  displayName: string
-  cp: number | null
-  levelProgress: number
-  speciesImage?: string
-  speciesName?: string
-  attribute: string
-  attributeImage?: string
-  fields: string[]
-  showProgress?: boolean
-  onRequestRename?: () => void
-}
 
 export function DigimonDetailsHero({
   displayName,
@@ -39,7 +27,7 @@ export function DigimonDetailsHero({
     <section className="digimon-details-screen-hero">
       {showProgress && (
         <>
-          <p className="game-cp digimon-details-screen-cp">
+          <p className="game-cp" data-variant="digimon-details">
             {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
           </p>
           <div

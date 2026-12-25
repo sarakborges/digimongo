@@ -1,19 +1,12 @@
 import { Button } from '../../../../DesignSystem/Button'
 import { Modal } from '../../../../DesignSystem/Modal'
 import { DigimonTrainingPanelResources } from '../DigimonTrainingPanelResources'
-import type { DigimonTrainingConfirmationDetails } from './DigimonTrainingConfirmationModal.type'
+import type { DigimonTrainingConfirmationModalProps } from './DigimonTrainingConfirmationModal.type'
 import { FaCheck, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonTrainingConfirmationModal.style.css'
-
-type DigimonTrainingConfirmationModalProps =
-  DigimonTrainingConfirmationDetails & {
-    open: boolean
-    onCancel: () => void
-    onConfirm: () => void
-  }
 
 export function DigimonTrainingConfirmationModal({
   open,

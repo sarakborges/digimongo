@@ -1,14 +1,9 @@
+import type { PlayerProfileStatsProps } from './PlayerProfileStats.type'
 import { FaBolt, FaDragon, FaStar } from 'react-icons/fa6'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
 
 import './PlayerProfileStats.style.css'
-
-type PlayerProfileStatsProps = {
-  digitalEnergy: number
-  digimonCount: number
-  experience: number
-}
 
 export function PlayerProfileStats({
   digitalEnergy,

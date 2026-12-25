@@ -1,11 +1,13 @@
 import { useCallback, useMemo, useState } from 'react'
 
-import type { DigimonSpecies } from '../../../Types'
+import type {
+  DigimonSpecies,
+  DigitalEncyclopediaSortMethod,
+  SortDirection
+} from '../../../Types'
 import { getTextLocale } from '../../Language'
 import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
-
-type EncyclopediaSortMethod = 'name' | 'stage' | 'attribute'
-type SortDirection = 'ascending' | 'descending'
+import { getNextSortDirection } from '../Sorting'
 
 export function useDigitalEncyclopedia(
   speciesById: Record<string, DigimonSpecies>,
@@ -18,7 +20,8 @@ export function useDigitalEncyclopedia(
   const [viewFormat, setViewFormat] = usePersistentDisplayFormat(
     'digimongo.encyclopedia.display-format'
   )
-  const [sortMethod, setSortMethod] = useState<EncyclopediaSortMethod>('name')
+  const [sortMethod, setSortMethod] =
+    useState<DigitalEncyclopediaSortMethod>('name')
   const [sortDirection, setSortDirection] = useState<SortDirection>('ascending')
 
   const allSpeciesList = useMemo(
@@ -78,17 +81,11 @@ export function useDigitalEncyclopedia(
     onBack()
   }, [onBack, selectedSpecies])
   const handleSortChange = useCallback(
-    (method: string) => {
-      const nextMethod = method as EncyclopediaSortMethod
-      if (nextMethod === sortMethod) {
-        setSortDirection((current) =>
-          current === 'ascending' ? 'descending' : 'ascending'
-        )
-        return
-      }
-
-      setSortMethod(nextMethod)
-      setSortDirection('ascending')
+    (method: DigitalEncyclopediaSortMethod) => {
+      setSortDirection((current) =>
+        getNextSortDirection(sortMethod, current, method)
+      )
+      setSortMethod(method)
     },
     [sortMethod]
   )

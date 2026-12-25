@@ -13,10 +13,10 @@ export function usePlayerCloudSession(position: Coordinates | null) {
   const [hasError, setHasError] = useState(false)
   const [initialWorldSnapshot, setInitialWorldSnapshot] =
     useState<WorldSnapshot | null>(null)
-  const { data: cloudState } = usePlayerCloudState()
+  const { data: hasCloudState } = usePlayerCloudState(() => true)
 
   useEffect(() => {
-    if (!position || cloudState !== undefined || hasError) return
+    if (!position || hasCloudState !== true || hasError) return
 
     let isActive = true
 
@@ -61,7 +61,7 @@ export function usePlayerCloudSession(position: Coordinates | null) {
   }, [])
 
   return {
-    isReady: cloudState !== undefined,
+    isReady: hasCloudState === true,
     hasError,
     initialWorldSnapshot
   }

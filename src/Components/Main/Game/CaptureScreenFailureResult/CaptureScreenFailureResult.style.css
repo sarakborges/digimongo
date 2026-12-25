@@ -8,7 +8,7 @@
   text-align: center;
 }
 
-.capture-screen-result-failed {
+.capture-screen-result[data-state='failed'] {
   display: flex;
   flex-direction: column;
   align-items: center;

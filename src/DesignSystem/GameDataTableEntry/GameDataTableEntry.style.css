@@ -1,0 +1,54 @@
+:is(.game-data-table-entry, .button[data-control='game-data-table-entry']) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  color: var(--palette-white);
+  text-align: center;
+}
+
+.game-data-table-entry-visual {
+  display: grid;
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+}
+
+.game-data-table-entry-visual img,
+.game-data-table-entry-visual svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.game-data-table-entry-copy {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  min-width: 0;
+}
+
+.game-data-table-entry-title {
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+  color: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  line-height: var(--line-height-normal);
+  overflow-wrap: anywhere;
+}
+
+.game-data-table-entry-meta {
+  color: color-mix(in srgb, var(--palette-white) 60%, transparent);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
+  text-align: center;
+}

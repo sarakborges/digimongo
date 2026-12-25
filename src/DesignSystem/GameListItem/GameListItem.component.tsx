@@ -1,34 +1,23 @@
-import type { ReactNode } from 'react'
-
 import { Button } from '../Button'
+import type { GameListItemProps } from './GameListItem.type'
 
 import './GameListItem.style.css'
-
-type GameListItemProps = {
-  children: ReactNode
-  className?: string
-  ariaLabel?: string
-  onClick?: () => void
-  disabled?: boolean
-}
+import './GameListItemVariants.style.css'
 
 export function GameListItem({
   children,
-  className,
   ariaLabel,
   onClick,
-  disabled = false
+  disabled = false,
+  variant
 }: GameListItemProps) {
   return (
-    <div
-      className={['game-list-item', className].filter(Boolean).join(' ')}
-      role="listitem"
-    >
+    <div className="game-list-item" data-variant={variant} role="listitem">
       {onClick ? (
         <Button
           type="button"
           variant="ghost"
-          className="game-list-item-control"
+          data-control="game-list-item-control"
           aria-label={ariaLabel}
           disabled={disabled}
           onClick={onClick}

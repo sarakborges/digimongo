@@ -1,12 +1,8 @@
 import { Modal } from '../../../../DesignSystem/Modal'
-import type {
-  DigimonEvolutionResources,
-  DigimonEvolutionSelection,
-  DigimonPattern
-} from '../../../../Types'
 import { DigimonEvolutionModalActions } from '../DigimonEvolutionModalActions'
 import { DigimonEvolutionProgress } from '../DigimonEvolutionProgress'
 import { DigimonEvolutionRequirementsList } from '../DigimonEvolutionRequirementsList'
+import type { DigimonEvolutionModalProps } from './DigimonEvolutionModal.type'
 
 import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
 
@@ -14,14 +10,6 @@ import { useDigimonEvolutionComposition } from '../../../../Helpers/DigimonEvolu
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonEvolutionModal.style.css'
-
-type DigimonEvolutionModalProps = {
-  open: boolean
-  pattern: DigimonPattern
-  resources: DigimonEvolutionResources
-  onClose: () => void
-  onConfirm: (composition: DigimonEvolutionSelection[]) => Promise<boolean>
-}
 
 export function DigimonEvolutionModal({
   open,

@@ -9,6 +9,7 @@ import { formatCooldownRemaining } from './formatCooldownRemaining.helper'
 
 type UsePointOfInterestScreenProps = {
   point: PointOfInterest
+  isSaving: boolean
   onCollectReward: (
     idempotencyKey: string
   ) => Promise<AccessPointInteractionResult>
@@ -16,10 +17,10 @@ type UsePointOfInterestScreenProps = {
 
 export function usePointOfInterestScreen({
   point,
+  isSaving,
   onCollectReward
 }: UsePointOfInterestScreenProps) {
   const [now, setNow] = useState(() => Date.now())
-  const [isSaving, setIsSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
   const [collectedCooldownUntil, setCollectedCooldownUntil] = useState(
     () => point.cooldownUntil ?? 0
@@ -56,7 +57,6 @@ export function usePointOfInterestScreen({
     if (isSavingRef.current) return
 
     isSavingRef.current = true
-    setIsSaving(true)
     setSaveError(null)
     const idempotencyKey =
       pendingIdempotencyKey.current ?? window.crypto.randomUUID()
@@ -72,7 +72,6 @@ export function usePointOfInterestScreen({
       setSaveError(getTexts('GAME_POI_SAVE_ERROR'))
     } finally {
       isSavingRef.current = false
-      setIsSaving(false)
     }
   }
 

@@ -5,24 +5,26 @@ import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
 
 export function readPlayerDigitamas(
-  cloudState = getPlayerCloudState()
+  digitamas = getPlayerCloudState()?.digitamas
 ): PlayerDigitama[] {
-  if (!cloudState && typeof window === 'undefined') {
+  if (digitamas === undefined && typeof window === 'undefined') {
     return []
   }
 
   try {
-    const storedDigitamas = cloudState
-      ? null
-      : window.localStorage.getItem(PLAYER_DIGITAMAS_STORAGE_KEY)
+    const storedDigitamas =
+      digitamas === undefined
+        ? window.localStorage.getItem(PLAYER_DIGITAMAS_STORAGE_KEY)
+        : null
 
-    if (!cloudState && !storedDigitamas) {
+    if (digitamas === undefined && !storedDigitamas) {
       return []
     }
 
-    const parsedDigitamas: unknown = cloudState
-      ? cloudState.digitamas
-      : JSON.parse(storedDigitamas as string)
+    const parsedDigitamas: unknown =
+      digitamas === undefined
+        ? JSON.parse(storedDigitamas as string)
+        : digitamas
 
     return Array.isArray(parsedDigitamas)
       ? parsedDigitamas.filter(isPlayerDigitama)

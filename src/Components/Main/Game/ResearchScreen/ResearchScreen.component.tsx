@@ -7,19 +7,12 @@ import { GameScreenLayout } from '../GameScreenLayout'
 import { GameTabs, GameTabsSwipePages } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { GameWorkInProgress } from '../GameWorkInProgress'
+import type { ResearchScreenProps, ResearchTab } from './ResearchScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 
 import './ResearchScreen.style.css'
-
-type ResearchTab = 'compose' | 'patterns'
-
-type ResearchScreenProps = {
-  showIntroduction: boolean
-  onDismissIntroduction: () => void
-  onBack: () => void
-}
 
 export const ResearchScreen: FC<ResearchScreenProps> = ({
   showIntroduction,
@@ -40,7 +33,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
 
   return (
     <GameScreenLayout
-      className="research-screen game-screen-surface"
+      data-screen="research"
       tabs={
         <GameTabs
           activeTab={activeTab}
@@ -66,11 +59,11 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
         activeTab={activeTab}
         tabValues={tabValues}
         pageStyle={swipe.pageStyle}
-        interactionClass={swipe.interactionClass}
+        interactionState={swipe.interactionState}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderTab={(tab) => (
           <GameScreenContentPanel
-            className="research-screen-content"
+            variant="research"
             role="tabpanel"
             aria-label={getTexts(
               tab === 'compose'

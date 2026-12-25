@@ -1,0 +1,24 @@
+.digimon-attack-table[data-variant='details'] .digimon-attack-table-name {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.digimon-attack-table[data-variant='reference'] .digimon-attack-table-rows {
+  max-block-size: calc(
+    5lh + var(--space-10) + var(--space-4) + var(--space-2) + var(--space-2) +
+      5px
+  );
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  font-size: var(--font-size-xs);
+  line-height: 1.2;
+}
+
+.digimon-attack-table[data-variant='reference'] .digimon-attack-table-row {
+  padding-top: var(--space-2);
+  border-top: 1px solid
+    color-mix(in srgb, var(--palette-white) 12%, transparent);
+}

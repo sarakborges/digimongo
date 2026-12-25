@@ -1,11 +1,11 @@
 import type { FC } from 'react'
 
-import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
 import { CaptureScreenArena } from '../CaptureScreenArena'
 import { CaptureScreenFailureResult } from '../CaptureScreenFailureResult'
 import { CaptureScreenHeader } from '../CaptureScreenHeader'
 import { CaptureScreenInstructions } from '../CaptureScreenInstructions'
 import { GameScreenLayout } from '../GameScreenLayout'
+import type { CaptureScreenProps } from './CaptureScreen.type'
 
 import { getDigimonCp } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
@@ -16,14 +16,6 @@ import {
 } from '../../../../Helpers/Systems/Capture'
 
 import './CaptureScreen.style.css'
-
-type CaptureScreenProps = {
-  encounter: DigimonEncounter
-  species: DigimonSpecies
-  onSuccess: (encounter: DigimonEncounter, noErrors: boolean) => void
-  onFlee: (encounterId: string) => Promise<boolean>
-  onExit: () => void
-}
 
 export const CaptureScreen: FC<CaptureScreenProps> = ({
   encounter,
@@ -47,15 +39,10 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   })
 
   const isPersisting = minigame.status === 'success'
-  const captureScreenClassName = [
-    'capture-screen',
-    `capture-screen-${minigame.status}`,
-    'game-screen-surface'
-  ].join(' ')
-
   return (
     <GameScreenLayout
-      className={captureScreenClassName}
+      data-screen="capture"
+      data-capture-status={minigame.status}
       aria-label={getTexts('GAME_CAPTURE_SCREEN_LABEL', {
         '{{NAME}}': encounter.name
       })}

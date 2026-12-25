@@ -1,10 +1,3 @@
-import type { CSSProperties, TransitionEventHandler } from 'react'
-
-import type {
-  CapturedDigimon,
-  DigimonSpecies,
-  PlayerDigitama
-} from '../../../../Types'
 import { DigimonCollectionGrid } from '../DigimonCollectionGrid'
 import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
 import { DIGIMON_COLLECTION_TAB_VALUES } from '../DigimonCollectionTabs'
@@ -12,23 +5,7 @@ import { DigitamaCollectionList } from '../DigitamaCollectionList'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { GameTabsSwipePages } from '../GameTabs'
-
-import './DigimonCollectionScreenContent.style.css'
-
-type DigimonCollectionScreenContentProps = {
-  activeTab: 'digimons' | 'digitamas'
-  displayFormat: 'table' | 'list'
-  collectionCount: number
-  searchTerm: string
-  visibleDigimons: CapturedDigimon[]
-  digitamas: PlayerDigitama[]
-  speciesById: Record<string, DigimonSpecies>
-  pageStyle: CSSProperties
-  interactionClass: string
-  onTransitionEnd: TransitionEventHandler<HTMLDivElement>
-  onSearchChange: (value: string) => void
-  onSelect: (digimon: CapturedDigimon) => void
-}
+import type { DigimonCollectionScreenContentProps } from './DigimonCollectionScreenContent.type'
 
 export function DigimonCollectionScreenContent({
   activeTab,
@@ -39,7 +16,7 @@ export function DigimonCollectionScreenContent({
   digitamas,
   speciesById,
   pageStyle,
-  interactionClass,
+  interactionState,
   onTransitionEnd,
   onSearchChange,
   onSelect
@@ -49,7 +26,7 @@ export function DigimonCollectionScreenContent({
       activeTab={activeTab}
       tabValues={DIGIMON_COLLECTION_TAB_VALUES}
       pageStyle={pageStyle}
-      interactionClass={interactionClass}
+      interactionState={interactionState}
       onTransitionEnd={onTransitionEnd}
       renderTab={(tab) => (
         <GameScreenContentPanel role="tabpanel">
@@ -59,10 +36,7 @@ export function DigimonCollectionScreenContent({
               onChange={onSearchChange}
             />
           )}
-          <GameScreenScrollArea
-            className="digimon-collection-screen-results"
-            gutter="wide"
-          >
+          <GameScreenScrollArea variant="collection-results" gutter="wide">
             {tab === 'digimons' ? (
               <DigimonCollectionGrid
                 digimons={visibleDigimons}

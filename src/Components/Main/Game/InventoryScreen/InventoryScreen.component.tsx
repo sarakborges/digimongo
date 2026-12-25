@@ -5,23 +5,20 @@ import type { GameTabOption } from '../GameTabs'
 import { InventoryScreenControls } from '../InventoryScreenControls'
 import { InventoryScreenStatus } from '../InventoryScreenStatus'
 import { InventoryScreenTabs } from '../InventoryScreenTabs'
+import type { InventoryScreenProps } from './InventoryScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
-import { usePlayerInventory } from '../../../../Helpers/Systems/Inventory'
 import {
   type InventoryScreenTab,
-  useInventoryScreen
-} from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
+  useInventoryScreen,
+  usePlayerInventory
+} from '../../../../Helpers/Systems/Inventory'
 import { usePlayerProfile } from '../../../../Helpers/Systems/Profile'
 
 import './InventoryScreen.style.css'
 
 const inventoryTabValues: readonly InventoryScreenTab[] = ['items', 'resources']
-
-type InventoryScreenProps = {
-  onBack: () => void
-}
 
 export function InventoryScreen({ onBack }: InventoryScreenProps) {
   const inventory = usePlayerInventory()
@@ -47,7 +44,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
 
   return (
     <GameScreenLayout
-      className="inventory-screen game-screen-surface"
+      data-screen="inventory"
       closeButton={
         <GameScreenBackButton
           ariaLabel={getTexts('GAME_INVENTORY_BACK_LABEL')}
@@ -85,7 +82,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
         <InventoryScreenTabs
           screen={screen}
           pageStyle={swipe.pageStyle}
-          interactionClass={swipe.interactionClass}
+          interactionState={swipe.interactionState}
           onTransitionEnd={swipe.handleTransitionEnd}
         />
       )}

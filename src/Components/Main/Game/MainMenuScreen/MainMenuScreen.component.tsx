@@ -5,19 +5,11 @@ import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenLayout } from '../GameScreenLayout'
 import { LogoutConfirmationModal } from '../LogoutConfirmationModal'
 import { MainMenuScreenOptions } from '../MainMenuScreenOptions'
+import type { MainMenuScreenProps } from './MainMenuScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './MainMenuScreen.style.css'
-
-type MainMenuScreenProps = {
-  onClose: () => void
-  onLogout: () => void
-  onOpenDigimons: () => void
-  onOpenInventory: () => void
-  onOpenEncyclopedia: () => void
-  onOpenResearch: () => void
-}
 
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onClose,
@@ -31,7 +23,7 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
 
   return (
     <GameScreenLayout
-      className="main-menu-screen game-screen-surface"
+      data-screen="main-menu"
       aria-label={getTexts('GAME_PLAYER_OPTIONS')}
       closeButton={
         <GameScreenBackButton

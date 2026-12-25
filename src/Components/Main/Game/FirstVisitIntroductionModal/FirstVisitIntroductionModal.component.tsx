@@ -2,16 +2,11 @@ import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { Modal } from '../../../../DesignSystem/Modal'
+import type { FirstVisitIntroductionModalProps } from './FirstVisitIntroductionModal.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './FirstVisitIntroductionModal.style.css'
-
-type FirstVisitIntroductionModalProps = {
-  title: string
-  description: string
-  onContinue: () => void
-}
 
 export const FirstVisitIntroductionModal: FC<
   FirstVisitIntroductionModalProps
@@ -19,7 +14,7 @@ export const FirstVisitIntroductionModal: FC<
   <Modal
     label={title}
     descriptionId="first-visit-introduction-description"
-    className="first-visit-introduction-modal"
+    variant="first-visit"
   >
     <div className="first-visit-introduction-modal-content">
       <h2>{title}</h2>

@@ -2,15 +2,11 @@ import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { NameEditModal } from '../NameEditModal'
+import type { PlayerProfileRenameControlProps } from './PlayerProfileRenameControl.type'
 import { FaPencil } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { isPlayerCloudConflictError } from '../../../../Helpers/Systems/PlayerCloud'
-
-type PlayerProfileRenameControlProps = {
-  name: string
-  onRename: (name: string) => boolean | Promise<boolean>
-}
 
 export function PlayerProfileRenameControl({
   name,
@@ -44,7 +40,7 @@ export function PlayerProfileRenameControl({
       <Button
         type="button"
         size="control"
-        className="player-profile-identity-edit"
+        data-control="player-profile-rename"
         aria-label={getTexts('GAME_PLAYER_PROFILE_RENAME_NAME_LABEL')}
         title={getTexts('GAME_PLAYER_PROFILE_RENAME_NAME_LABEL')}
         onClick={() => {

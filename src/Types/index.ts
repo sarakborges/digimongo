@@ -46,6 +46,13 @@ export type {
   DigimonCollectionSortDirection,
   DigimonCollectionSortMethod
 } from './DigimonCollectionSort.type'
+export type { DigitalEncyclopediaSortMethod } from './DigitalEncyclopediaSort.type'
+export type { SortDirection } from './Sort.type'
+export type {
+  SwipeDirection,
+  SwipeDragStart,
+  SwipeInteractionState
+} from './Swipe.type'
 export type { Coordinates } from './Coordinates.type'
 export type { PlayerProfile } from './PlayerProfile.type'
 export type {
@@ -61,8 +68,6 @@ export type { PointOfInterest } from './PointOfInterest.type'
 export type { DigimonTrainingCost } from './DigimonTraining.type'
 export type { TestToken } from './TestToken.type'
 export type {
-  DigimonDetailsScreenCarouselState,
-  DigimonDetailsScreenDragStart,
   DigimonDetailsScreenProps,
   DigimonDetailsScreenSwipeDirection
 } from './DigimonDetailsScreen.type'

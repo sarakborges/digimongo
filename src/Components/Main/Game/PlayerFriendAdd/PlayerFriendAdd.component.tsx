@@ -2,21 +2,14 @@ import { type FormEvent, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
-import type { GameNotification } from '../../../../Types'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
+import type { PlayerFriendAddProps } from './PlayerFriendAdd.type'
 import { FaUserPlus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
 
 import './PlayerFriendAdd.style.css'
-
-type PlayerFriendAddProps = {
-  friendCode: string
-  disabled: boolean
-  onAdd: (friendCode: string) => Promise<boolean>
-  notifyGameEvent: (notification: GameNotification) => void
-}
 
 export function PlayerFriendAdd({
   friendCode,
@@ -72,14 +65,14 @@ export function PlayerFriendAdd({
           <FaUserPlus aria-hidden="true" />
         </Button>
       </form>
-      <section className="player-friend-add-own-code game-card">
+      <section className="game-card" data-variant="friend-code">
         <span className="game-ui-heading">
           {getTexts('GAME_FRIENDS_YOUR_FRIEND_CODE')}
         </span>
         <strong>{formatFriendCode(friendCode)}</strong>
         <Button
           type="button"
-          className="player-friend-add-copy"
+          data-control="friend-code-copy"
           disabled={!friendCode}
           onClick={handleCopyFriendCode}
         >

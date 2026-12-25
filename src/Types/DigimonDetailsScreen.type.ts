@@ -1,20 +1,8 @@
 import type { CapturedDigimon, DigimonSpecies } from './DigimonEncounter.type'
 import type { DigimonEvolutionSelection } from './DigimonPattern.type'
+import type { SwipeDirection } from './Swipe.type'
 
-export type DigimonDetailsScreenSwipeDirection = -1 | 1
-
-export type DigimonDetailsScreenCarouselState = {
-  offsetX: number
-  direction: DigimonDetailsScreenSwipeDirection | null
-  status: 'dragging' | 'settling'
-}
-
-export type DigimonDetailsScreenDragStart = {
-  x: number
-  y: number
-  width: number
-  pointerId: number
-}
+export type DigimonDetailsScreenSwipeDirection = SwipeDirection
 
 export type DigimonDetailsScreenProps = {
   digimon: CapturedDigimon

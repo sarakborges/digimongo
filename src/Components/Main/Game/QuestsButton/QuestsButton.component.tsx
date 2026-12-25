@@ -1,21 +1,18 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import type { QuestsButtonProps } from './QuestsButton.type'
 import { FaExclamation } from 'react-icons/fa'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './QuestsButton.style.css'
 
-type QuestsButtonProps = {
-  onClick: () => void
-}
-
 export const QuestsButton: FC<QuestsButtonProps> = ({ onClick }) => (
   <Button
     type="button"
     size="control"
-    className="quests-button"
+    data-control="quests-toggle"
     aria-label={getTexts('GAME_OPEN_QUESTS')}
     title={getTexts('GAME_OPEN_QUESTS')}
     onClick={(event) => {

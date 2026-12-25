@@ -1,4 +1,4 @@
-.modal.first-visit-introduction-modal {
+.modal[data-variant='first-visit'] {
   z-index: 1400;
 }
 

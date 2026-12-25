@@ -26,37 +26,35 @@
   pointer-events: none;
 }
 
-.game-tabs-swipe-page-previous {
+.game-tabs-swipe-page[data-position='previous'] {
   left: -100%;
   z-index: 1;
   visibility: hidden;
 }
 
-.game-tabs-swipe-page-current {
+.game-tabs-swipe-page[data-position='current'] {
   left: 0;
   z-index: 2;
   pointer-events: auto;
 }
 
-.game-tabs-swipe-page-next {
+.game-tabs-swipe-page[data-position='next'] {
   left: 100%;
   z-index: 1;
   visibility: hidden;
 }
 
-.game-tabs-swipe-page-previous.game-tabs-swipe-page-dragging,
-.game-tabs-swipe-page-previous.game-tabs-swipe-page-settling,
-.game-tabs-swipe-page-next.game-tabs-swipe-page-dragging,
-.game-tabs-swipe-page-next.game-tabs-swipe-page-settling {
+.game-tabs-swipe-page[data-position='previous'][data-interaction],
+.game-tabs-swipe-page[data-position='next'][data-interaction] {
   visibility: visible;
 }
 
-.game-tabs-swipe-page-dragging {
+.game-tabs-swipe-page[data-interaction='dragging'] {
   transition: none;
   user-select: none;
   will-change: transform;
 }
 
-.game-tabs-swipe-page-settling {
+.game-tabs-swipe-page[data-interaction='settling'] {
   transition: transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }

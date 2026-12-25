@@ -3,19 +3,11 @@ import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
+import type { AuthenticationFormProps } from './AuthenticationForm.type'
 
-import type { AuthenticationMode } from '../../../../Helpers/Authentication/authenticate.helper'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './AuthenticationForm.style.css'
-
-type AuthenticationFormProps = {
-  mode: AuthenticationMode
-  message: string
-  isLoading: boolean
-  onSubmit: (email: string, password: string) => void
-  onToggleMode: () => void
-}
 
 export function AuthenticationForm({
   mode,

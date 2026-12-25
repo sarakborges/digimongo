@@ -1,7 +1,5 @@
-import { useEffect, useState } from 'react'
-
 import type { PlayerInventoryItem } from '../../../Types'
-import { getPlayerCloudState, subscribePlayerCloudState } from '../PlayerCloud'
+import { usePlayerCloudState } from '../PlayerCloud'
 
 type InventoryStatus = 'loading' | 'ready' | 'error'
 
@@ -10,25 +8,14 @@ type PlayerInventoryState = {
   status: InventoryStatus
 }
 
-function readPlayerInventory(): PlayerInventoryState {
-  const state = getPlayerCloudState()
+export function usePlayerInventory(): PlayerInventoryState {
+  const { data: inventoryState } = usePlayerCloudState((state) => ({
+    items: state.inventory,
+    status: state.inventoryStatus
+  }))
 
   return {
-    items: state?.inventory ?? [],
-    status: state?.inventoryStatus ?? 'loading'
+    items: inventoryState?.items ?? [],
+    status: inventoryState?.status ?? 'loading'
   }
-}
-
-export function usePlayerInventory() {
-  const [inventory, setInventory] = useState(readPlayerInventory)
-
-  useEffect(
-    () =>
-      subscribePlayerCloudState(() => {
-        setInventory(readPlayerInventory())
-      }),
-    []
-  )
-
-  return inventory
 }

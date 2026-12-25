@@ -1,17 +1,7 @@
-import type { RefObject } from 'react'
-
-import type { DigimonMovementPattern } from '../../../../Types'
 import { DigimonArtwork } from '../DigimonArtwork'
+import type { CaptureScreenTargetProps } from './CaptureScreenTarget.type'
 
 import './CaptureScreenTarget.style.css'
-
-type CaptureScreenTargetProps = {
-  targetRef: RefObject<HTMLDivElement | null>
-  width: number
-  height: number
-  movementPatterns: DigimonMovementPattern[]
-  image?: string
-}
 
 export function CaptureScreenTarget({
   targetRef,
@@ -23,11 +13,8 @@ export function CaptureScreenTarget({
   return (
     <div
       ref={targetRef}
-      className={
-        movementPatterns.includes('echoing')
-          ? 'capture-screen-target capture-screen-target-echoing'
-          : 'capture-screen-target'
-      }
+      className="capture-screen-target"
+      data-motion={movementPatterns.includes('echoing') ? 'echoing' : 'normal'}
       style={{ width: `${width}px`, height: `${height}px` }}
       aria-hidden="true"
     >

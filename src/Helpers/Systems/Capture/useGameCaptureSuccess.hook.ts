@@ -8,7 +8,6 @@ import type {
 import { getTexts } from '../../Language'
 import { readPlayerCollection } from '../Collection/readPlayerCollection.helper'
 import { performPlayerCaptureAction } from '../PlayerCloud/playerCloudStore.helper'
-import { isCaptureActionResult } from './isCaptureActionResult.helper'
 import { useMutation } from '@tanstack/react-query'
 
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
@@ -43,24 +42,19 @@ export function useGameCaptureSuccess({
     EMPTY_CAPTURE_REWARDS
   )
   const [captureFlashVisible, setCaptureFlashVisible] = useState(false)
-  const [isSavingCapture, setIsSavingCapture] = useState(false)
   const [captureSaveError, setCaptureSaveError] = useState<string | null>(null)
   const pendingSpawnIdRef = useRef<string | null>(null)
   const pendingNoErrorsRef = useRef(false)
-  const { mutateAsync: saveCaptureMutation } = useMutation({
-    mutationKey: ['player-cloud', 'capture'],
-    mutationFn: ({ spawnId, noErrors }: SaveCaptureVariables) =>
-      performPlayerCaptureAction(spawnId, noErrors),
-    retry: false
-  })
+  const { mutateAsync: saveCaptureMutation, isPending: isSavingCapture } =
+    useMutation({
+      mutationKey: ['player-cloud', 'capture'],
+      mutationFn: ({ spawnId, noErrors }: SaveCaptureVariables) =>
+        performPlayerCaptureAction(spawnId, noErrors)
+    })
 
   const saveCapture = useCallback(
     async (spawnId: string, noErrors: boolean) => {
       const result = await saveCaptureMutation({ spawnId, noErrors })
-
-      if (!isCaptureActionResult(result)) {
-        throw new Error('O servidor retornou uma resposta de captura inválida.')
-      }
 
       const digimon = readPlayerCollection().find(
         (entry) => entry.id === result.digimon.id
@@ -87,7 +81,6 @@ export function useGameCaptureSuccess({
       pendingNoErrorsRef.current = noErrors
       setPendingSpeciesId(encounter.speciesId)
       setCaptureFlashVisible(true)
-      setIsSavingCapture(true)
       setCaptureSaveError(null)
 
       try {
@@ -95,8 +88,6 @@ export function useGameCaptureSuccess({
       } catch (error) {
         console.error('Could not save the captured Digimon.', error)
         setCaptureSaveError(getTexts('GAME_CAPTURE_SAVE_ERROR'))
-      } finally {
-        setIsSavingCapture(false)
       }
     },
     [isSavingCapture, saveCapture]
@@ -107,7 +98,6 @@ export function useGameCaptureSuccess({
 
     if (!spawnId || isSavingCapture) return
 
-    setIsSavingCapture(true)
     setCaptureSaveError(null)
 
     try {
@@ -115,8 +105,6 @@ export function useGameCaptureSuccess({
     } catch (error) {
       console.error('Could not retry the captured Digimon save.', error)
       setCaptureSaveError(getTexts('GAME_CAPTURE_SAVE_ERROR'))
-    } finally {
-      setIsSavingCapture(false)
     }
   }, [isSavingCapture, saveCapture])
 

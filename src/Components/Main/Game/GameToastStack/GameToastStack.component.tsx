@@ -1,16 +1,11 @@
 import type { FC } from 'react'
 
-import type { GameToast } from '../../../../Types'
 import { GameToastItem } from '../GameToastItem'
+import type { GameToastStackProps } from './GameToastStack.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './GameToastStack.style.css'
-
-type GameToastStackProps = {
-  toasts: GameToast[]
-  onDismiss: (toastId: number) => void
-}
 
 export const GameToastStack: FC<GameToastStackProps> = ({
   toasts,

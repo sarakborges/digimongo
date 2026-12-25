@@ -1,35 +1,7 @@
-import type { CSSProperties, TransitionEventHandler } from 'react'
-
-import type {
-  CapturedDigimon,
-  DigimonEvolutionSelection,
-  DigimonSpecies
-} from '../../../../Types'
 import { DigimonDetailsCarouselPage } from '../DigimonDetailsCarouselPage'
+import type { DigimonDetailsCarouselProps } from './DigimonDetailsCarousel.type'
 
 import './DigimonDetailsCarousel.style.css'
-
-type DigimonDetailsCarouselProps = {
-  digimon: CapturedDigimon
-  species?: DigimonSpecies
-  previousDigimon?: CapturedDigimon
-  previousSpecies?: DigimonSpecies
-  nextDigimon?: CapturedDigimon
-  nextSpecies?: DigimonSpecies
-  digitalEnergy: number
-  speciesCodes: Record<string, number>
-  fieldCodes: Record<string, number>
-  attributeCodes: Record<string, number>
-  onEvolve: (
-    patternId: string,
-    composition: DigimonEvolutionSelection[]
-  ) => Promise<boolean>
-  pageStyle: CSSProperties
-  interactionClass: string
-  onTrain: () => Promise<boolean>
-  onRequestRename: () => void
-  onTransitionEnd: TransitionEventHandler<HTMLDivElement>
-}
 
 export function DigimonDetailsCarousel({
   digimon,
@@ -44,7 +16,7 @@ export function DigimonDetailsCarousel({
   attributeCodes,
   onEvolve,
   pageStyle,
-  interactionClass,
+  interactionState,
   onTrain,
   onRequestRename,
   onTransitionEnd
@@ -62,7 +34,7 @@ export function DigimonDetailsCarousel({
           fieldCodes={fieldCodes}
           attributeCodes={attributeCodes}
           pageStyle={pageStyle}
-          interactionClass={interactionClass}
+          interactionState={interactionState}
           onTrain={onTrain}
         />
       )}
@@ -77,7 +49,7 @@ export function DigimonDetailsCarousel({
         attributeCodes={attributeCodes}
         onEvolve={onEvolve}
         pageStyle={pageStyle}
-        interactionClass={interactionClass}
+        interactionState={interactionState}
         onTrain={onTrain}
         onRequestRename={onRequestRename}
         onTransitionEnd={onTransitionEnd}
@@ -93,7 +65,7 @@ export function DigimonDetailsCarousel({
           fieldCodes={fieldCodes}
           attributeCodes={attributeCodes}
           pageStyle={pageStyle}
-          interactionClass={interactionClass}
+          interactionState={interactionState}
           onTrain={onTrain}
         />
       )}

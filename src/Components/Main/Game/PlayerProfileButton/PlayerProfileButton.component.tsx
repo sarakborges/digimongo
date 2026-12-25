@@ -1,18 +1,13 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import type { PlayerProfileButtonProps } from './PlayerProfileButton.type'
 import { FaUser } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { getPlayerExperienceProgress } from '../../../../Helpers/Progression/getPlayerExperienceProgress.helper'
 
 import './PlayerProfileButton.style.css'
-
-type PlayerProfileButtonProps = {
-  name: string
-  experience: number
-  onClick: () => void
-}
 
 export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
   name,
@@ -29,7 +24,6 @@ export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
       <div className="player-profile-button-control">
         <Button
           size="control"
-          className="player-profile-button-avatar"
           type="button"
           aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
           title={getTexts('GAME_PLAYER_PROFILE_LABEL')}

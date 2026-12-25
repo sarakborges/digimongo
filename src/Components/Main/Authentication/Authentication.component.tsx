@@ -1,20 +1,15 @@
 import { useState } from 'react'
 
+import type { AuthenticationProps } from './Authentication.type'
 import { AuthenticationForm } from './AuthenticationForm'
 
 import {
-  type AuthSession,
   type AuthenticationMode,
   authenticatePlayer
 } from '../../../Helpers/Authentication/authenticate.helper'
 import { getTexts } from '../../../Helpers/Language'
 
 import './Authentication.style.css'
-
-type AuthenticationProps = {
-  initialMode?: AuthenticationMode
-  onAuthenticated: (session: AuthSession) => void
-}
 
 export function Authentication({
   initialMode = 'login',
@@ -52,7 +47,7 @@ export function Authentication({
   }
 
   return (
-    <main className="authentication-screen game-screen-surface">
+    <main className="authentication-screen">
       <AuthenticationForm
         mode={mode}
         message={message}

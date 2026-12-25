@@ -1,4 +1,4 @@
-.player-friend-requests {
+.game-screen-scroll-area[data-variant='friend-requests'] {
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6,7 +6,7 @@
   gap: var(--space-4);
 }
 
-.player-friend-requests::before {
+.game-screen-scroll-area[data-variant='friend-requests']::before {
   position: absolute;
   top: 0;
   bottom: 0;

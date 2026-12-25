@@ -5,7 +5,7 @@
   pointer-events: none;
 }
 
-.button.game-list-sort-screen-trigger {
+.button[data-control='sort-trigger'] {
   position: absolute;
   right: var(--screen-gutter);
   bottom: var(--screen-gutter);

@@ -1,0 +1,52 @@
+.digimon-evolution-card-target {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.digimon-evolution-card-target:focus-visible {
+  outline: 2px solid var(--palette-cyan);
+  outline-offset: var(--space-1);
+}
+
+.digimon-evolution-card-target-visual {
+  display: grid;
+  flex: 0 0 48px;
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.digimon-evolution-card-target-visual img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.digimon-evolution-card-target-info {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0;
+  min-width: 0;
+}
+
+.digimon-evolution-card-target-info > strong {
+  color: var(--palette-white);
+  font-size: var(--font-size-sm);
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+.digimon-evolution-card-target-info > .digimon-details-screen-classifications {
+  justify-self: start;
+}

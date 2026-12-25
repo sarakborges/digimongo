@@ -1,22 +1,24 @@
 import { useMemo } from 'react'
 
-import { useMutation } from '@tanstack/react-query'
-
 import type { DigimonCollectionSort } from '../../../Types'
-import { isPlayerCloudConflictError, usePlayerCloudState } from '../PlayerCloud'
+import {
+  isPlayerCloudConflictError,
+  updatePlayerCloudProfile,
+  usePlayerCloudState
+} from '../PlayerCloud'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
-import { persistPlayerProfile } from './persistPlayerProfile.helper'
 import { readPlayerProfile } from './readPlayerProfile.helper'
 import { writePlayerProfile } from './writePlayerProfile.helper'
 
 export function usePlayerProfile() {
-  const { data: cloudState } = usePlayerCloudState()
-  const { mutateAsync: saveProfileMutation } = useMutation({
-    mutationKey: ['player-cloud', 'profile'],
-    mutationFn: persistPlayerProfile,
-    retry: false
-  })
-  const profile = useMemo(() => readPlayerProfile(cloudState), [cloudState])
+  const { data: storedProfile } = usePlayerCloudState(
+    (state) => state.profile
+  )
+
+  const profile = useMemo(
+    () => readPlayerProfile(storedProfile),
+    [storedProfile]
+  )
 
   async function saveProfile(name: string): Promise<void> {
     const savedProfile = writePlayerProfile({
@@ -35,7 +37,7 @@ export function usePlayerProfile() {
       }
     })
 
-    await saveProfileMutation(savedProfile)
+    await updatePlayerCloudProfile(savedProfile)
   }
 
   async function renamePlayerName(name: string): Promise<boolean> {
@@ -47,7 +49,7 @@ export function usePlayerProfile() {
         ...profile,
         name: normalizedName
       })
-      await saveProfileMutation(savedProfile)
+      await updatePlayerCloudProfile(savedProfile)
       return true
     } catch (error) {
       if (isPlayerCloudConflictError(error)) throw error
@@ -65,7 +67,7 @@ export function usePlayerProfile() {
       digimonCollectionSort
     })
 
-    await saveProfileMutation(savedProfile)
+    await updatePlayerCloudProfile(savedProfile)
   }
 
   async function markPageSeen(pageId: string): Promise<boolean> {
@@ -76,7 +78,7 @@ export function usePlayerProfile() {
         ...profile,
         seenPages: [...profile.seenPages, pageId]
       })
-      await saveProfileMutation(savedProfile)
+      await updatePlayerCloudProfile(savedProfile)
       return true
     } catch {
       return false

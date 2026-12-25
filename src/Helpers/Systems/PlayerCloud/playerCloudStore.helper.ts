@@ -72,8 +72,6 @@ let initializationPromise: Promise<WorldSnapshot> | null = null
 let initialWorldSnapshot: WorldSnapshot | null = null
 let playerCloudSessionVersion = 0
 
-const listeners = new Set<() => void>()
-
 const playerCloudPersistence = createPlayerCloudPersistence({
   isReady: () => getPlayerCloudState() !== null,
   persistPatch: async (patch) => {
@@ -179,7 +177,6 @@ export function updatePlayerFriendProfile(
       )
     }
   })
-  notifyPlayerCloudListeners()
 }
 
 function normalizePlayerProfile(value: unknown): StoredPlayerProfile | null {
@@ -271,22 +268,8 @@ export function getPlayerCloudStateQueryOptions() {
     enabled: getPlayerCloudState() !== null,
     staleTime: Infinity,
     gcTime: Infinity,
-    retry: false,
-    refetchOnWindowFocus: false,
     refetchOnReconnect: false
   } as const
-}
-
-export function subscribePlayerCloudState(listener: () => void) {
-  listeners.add(listener)
-
-  return () => {
-    listeners.delete(listener)
-  }
-}
-
-function notifyPlayerCloudListeners() {
-  listeners.forEach((listener) => listener())
 }
 
 export function resetPlayerCloudSession() {
@@ -302,7 +285,6 @@ export function resetPlayerCloudSession() {
   })
   initializationPromise = null
   initialWorldSnapshot = null
-  notifyPlayerCloudListeners()
 }
 
 export function clearLegacyPlayerStorage() {
@@ -387,7 +369,6 @@ export async function initializePlayerCloudSession(
       console.error('Could not clear legacy player data.', error)
     }
 
-    notifyPlayerCloudListeners()
     window.addEventListener('online', handlePlayerCloudOnline)
 
     return worldSnapshot
@@ -476,7 +457,6 @@ export async function performPlayerCloudAction(
         ? currentState.inventoryStatus
         : 'ready'
   })
-  notifyPlayerCloudListeners()
 
   return result
 }
@@ -546,7 +526,6 @@ export async function performPlayerFriendGiftAction(
   }
 
   setPlayerCloudState(nextState)
-  notifyPlayerCloudListeners()
 
   const rewards = isRecord(result.rewards) ? result.rewards : null
   return {
@@ -579,7 +558,6 @@ export async function performPlayerFriendsAction(
 
   const currentState = requirePlayerCloudState()
   setPlayerCloudState({ ...currentState, friends })
-  notifyPlayerCloudListeners()
 
   return friends
 }
@@ -602,7 +580,6 @@ export async function refreshPlayerFriendsState(): Promise<void> {
 
   const currentState = requirePlayerCloudState()
   setPlayerCloudState({ ...currentState, friends })
-  notifyPlayerCloudListeners()
 }
 
 export async function performPlayerCaptureAction(
@@ -641,7 +618,6 @@ export async function performPlayerCaptureAction(
     ],
     spawnState: { encounters, dismissed }
   })
-  notifyPlayerCloudListeners()
 
   return result
 }
@@ -670,7 +646,6 @@ export async function updatePlayerCloudProfile(
     profile: { ...(currentState.profile ?? {}), ...profile }
   })
   playerCloudPersistence.enqueueProfilePatch(profilePatch)
-  notifyPlayerCloudListeners()
 
   if (!playerCloudPersistence.isBatching()) {
     try {
@@ -684,7 +659,6 @@ export async function updatePlayerCloudProfile(
       if (isClientError) {
         const latestState = requirePlayerCloudState()
         setPlayerCloudState({ ...latestState, profile: previousProfile })
-        notifyPlayerCloudListeners()
       }
 
       throw error

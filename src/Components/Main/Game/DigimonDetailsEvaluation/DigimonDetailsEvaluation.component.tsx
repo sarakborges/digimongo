@@ -1,17 +1,12 @@
 import type { CSSProperties } from 'react'
 
+import type { DigimonDetailsEvaluationProps } from './DigimonDetailsEvaluation.type'
 import { FaStar } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonDetailsEvaluation.style.css'
 import './DigimonDetailsEvaluationBars.style.css'
-
-type DigimonDetailsEvaluationProps = {
-  titleId: string
-  appraisalStars: number
-  ivs: { name: string; value: number }[]
-}
 
 export function DigimonDetailsEvaluation({
   titleId,
@@ -34,11 +29,7 @@ export function DigimonDetailsEvaluation({
           {Array.from({ length: 3 }, (_, index) => (
             <FaStar
               key={index}
-              className={
-                index < appraisalStars
-                  ? 'digimon-details-screen-appraisal-star-active'
-                  : 'digimon-details-screen-appraisal-star-inactive'
-              }
+              data-state={index < appraisalStars ? 'active' : 'inactive'}
               aria-hidden="true"
             />
           ))}

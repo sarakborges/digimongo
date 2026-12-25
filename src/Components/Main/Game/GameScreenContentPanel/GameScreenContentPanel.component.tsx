@@ -1,20 +1,20 @@
-import type { HTMLAttributes } from 'react'
+import type { GameScreenContentPanelProps } from './GameScreenContentPanel.type'
 
 import './GameScreenContentPanel.style.css'
 
-type GameScreenContentPanelProps = HTMLAttributes<HTMLDivElement>
-
 export function GameScreenContentPanel({
   children,
-  className,
+  variant,
+  animation,
   ...attributes
 }: GameScreenContentPanelProps) {
-  const panelClassName = className
-    ? 'game-screen-content-panel ' + className
-    : 'game-screen-content-panel'
-
   return (
-    <div {...attributes} className={panelClassName}>
+    <div
+      {...attributes}
+      className="game-screen-content-panel"
+      data-variant={variant}
+      data-animation={animation}
+    >
       {children}
     </div>
   )

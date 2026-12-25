@@ -3,15 +3,11 @@ import { type FC, type FormEvent, useState } from 'react'
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import { Modal } from '../../../../DesignSystem/Modal'
+import type { PlayerNameModalProps } from './PlayerNameModal.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './PlayerNameModal.style.css'
-
-type PlayerNameModalProps = {
-  error: string
-  onSubmit: (name: string) => void
-}
 
 export const PlayerNameModal: FC<PlayerNameModalProps> = ({
   error,
@@ -57,7 +53,7 @@ export const PlayerNameModal: FC<PlayerNameModalProps> = ({
 
         <Button
           type="submit"
-          className="player-name-modal-submit"
+          data-control="player-name-submit"
           disabled={!normalizedName}
         >
           {getTexts('ONBOARDING_CONTINUE')}

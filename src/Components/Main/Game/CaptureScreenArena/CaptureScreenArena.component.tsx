@@ -1,23 +1,10 @@
-import type { PointerEventHandler, RefObject } from 'react'
-
-import type { DigimonMovementPattern } from '../../../../Types'
 import { CaptureScreenFeedback } from '../CaptureScreenFeedback'
 import { CaptureScreenTarget } from '../CaptureScreenTarget'
+import type { CaptureScreenArenaProps } from './CaptureScreenArena.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
 import './CaptureScreenArena.style.css'
-
-type CaptureScreenArenaProps = {
-  arenaRef: RefObject<HTMLDivElement | null>
-  targetRef: RefObject<HTMLDivElement | null>
-  feedback: { id: number; type: 'success' | 'error' } | null
-  hitboxWidth: number
-  hitboxHeight: number
-  movementPatterns: DigimonMovementPattern[]
-  image?: string
-  onPointerDown: PointerEventHandler<HTMLDivElement>
-}
 
 export function CaptureScreenArena({
   arenaRef,

@@ -1,16 +1,8 @@
+import type { CaptureRewardsResourceListProps } from './CaptureRewardsResourceList.type'
+
 import { getTexts } from '../../../../Helpers/Language'
 
 import './CaptureRewardsResourceList.style.css'
-
-type CaptureRewardsResourceEntry = {
-  label: string
-  value: string
-}
-
-type CaptureRewardsResourceListProps = {
-  entries: CaptureRewardsResourceEntry[]
-  patternName?: string
-}
 
 export function CaptureRewardsResourceList({
   entries,

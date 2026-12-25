@@ -51,7 +51,7 @@
   text-overflow: ellipsis;
 }
 
-.button.player-profile-identity-edit {
+.button[data-control='player-profile-rename'] {
   flex: 0 0 28px;
   width: 28px;
   min-height: 28px;

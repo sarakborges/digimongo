@@ -1,24 +1,8 @@
-import type {
-  PlayerDailyStreaks,
-  PlayerProfileStatistics
-} from '../../../../Types'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { PlayerProfileActivity } from '../PlayerProfileActivity'
 import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
-
-import './PlayerProfileMeTab.style.css'
-
-type PlayerProfileMeTabProps = {
-  name: string
-  experience: number
-  digitalEnergy: number
-  codeFragments: number
-  discoveredPatternsCount: number
-  statistics: PlayerProfileStatistics
-  dailyStreaks: PlayerDailyStreaks
-  onRenamePlayerName: (name: string) => boolean | Promise<boolean>
-}
+import type { PlayerProfileMeTabProps } from './PlayerProfileMeTab.type'
 
 export function PlayerProfileMeTab({
   name,
@@ -32,10 +16,7 @@ export function PlayerProfileMeTab({
 }: PlayerProfileMeTabProps) {
   return (
     <GameScreenContentPanel role="tabpanel">
-      <GameScreenScrollArea
-        className="player-profile-screen-content"
-        gutter="none"
-      >
+      <GameScreenScrollArea variant="player-profile" gutter="none">
         <PlayerProfileIdentity name={name} onRename={onRenamePlayerName} />
         <PlayerProfileActivity
           experience={experience}

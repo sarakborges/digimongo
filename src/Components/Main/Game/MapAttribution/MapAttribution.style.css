@@ -25,7 +25,7 @@
   box-sizing: border-box;
 }
 
-.map-attribution-hidden {
+.map-attribution[data-visible='false'] {
   visibility: hidden;
   pointer-events: none;
 }
