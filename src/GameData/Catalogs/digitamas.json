@@ -38,7 +38,7 @@
         "weight": 1
       },
       {
-        "speciesId": "monodramon",
+        "speciesId": "v-mon",
         "weight": 1
       },
       {
@@ -46,15 +46,15 @@
         "weight": 1
       },
       {
-        "speciesId": "ryudamon",
-        "weight": 1
-      },
-      {
-        "speciesId": "v-mon",
-        "weight": 1
-      },
-      {
         "speciesId": "wormmon",
+        "weight": 1
+      },
+      {
+        "speciesId": "monodramon",
+        "weight": 1
+      },
+      {
+        "speciesId": "ryudamon",
         "weight": 1
       }
     ]
@@ -74,6 +74,10 @@
         "weight": 2
       },
       {
+        "speciesId": "guilmon",
+        "weight": 1
+      },
+      {
         "speciesId": "armadimon",
         "weight": 1
       },
@@ -82,11 +86,7 @@
         "weight": 1
       },
       {
-        "speciesId": "guilmon",
-        "weight": 1
-      },
-      {
-        "speciesId": "jellymon",
+        "speciesId": "lunamon",
         "weight": 1
       },
       {
@@ -94,7 +94,7 @@
         "weight": 1
       },
       {
-        "speciesId": "lunamon",
+        "speciesId": "jellymon",
         "weight": 1
       }
     ]
@@ -122,6 +122,14 @@
         "weight": 2
       },
       {
+        "speciesId": "patamon",
+        "weight": 1
+      },
+      {
+        "speciesId": "wormmon",
+        "weight": 1
+      },
+      {
         "speciesId": "lalamon",
         "weight": 1
       },
@@ -130,19 +138,11 @@
         "weight": 1
       },
       {
-        "speciesId": "patamon",
-        "weight": 1
-      },
-      {
         "speciesId": "piyomon",
         "weight": 1
       },
       {
         "speciesId": "tentomon",
-        "weight": 1
-      },
-      {
-        "speciesId": "wormmon",
         "weight": 1
       }
     ]
@@ -170,23 +170,11 @@
         "weight": 1
       },
       {
-        "speciesId": "gabumon",
-        "weight": 1
-      },
-      {
         "speciesId": "guilmon",
         "weight": 1
       },
       {
-        "speciesId": "hagurumon",
-        "weight": 1
-      },
-      {
-        "speciesId": "monodramon",
-        "weight": 1
-      },
-      {
-        "speciesId": "tentomon",
+        "speciesId": "v-mon",
         "weight": 1
       },
       {
@@ -194,7 +182,19 @@
         "weight": 1
       },
       {
-        "speciesId": "v-mon",
+        "speciesId": "monodramon",
+        "weight": 1
+      },
+      {
+        "speciesId": "gabumon",
+        "weight": 1
+      },
+      {
+        "speciesId": "tentomon",
+        "weight": 1
+      },
+      {
+        "speciesId": "hagurumon",
         "weight": 1
       }
     ]
@@ -218,31 +218,7 @@
         "weight": 1
       },
       {
-        "speciesId": "candmon",
-        "weight": 1
-      },
-      {
-        "speciesId": "gazimon",
-        "weight": 1
-      },
-      {
-        "speciesId": "impmon",
-        "weight": 1
-      },
-      {
-        "speciesId": "keramon",
-        "weight": 1
-      },
-      {
-        "speciesId": "labramon",
-        "weight": 1
-      },
-      {
-        "speciesId": "loogamon",
-        "weight": 1
-      },
-      {
-        "speciesId": "lunamon",
+        "speciesId": "wormmon",
         "weight": 1
       },
       {
@@ -250,7 +226,31 @@
         "weight": 1
       },
       {
-        "speciesId": "wormmon",
+        "speciesId": "keramon",
+        "weight": 1
+      },
+      {
+        "speciesId": "gazimon",
+        "weight": 1
+      },
+      {
+        "speciesId": "candmon",
+        "weight": 1
+      },
+      {
+        "speciesId": "lunamon",
+        "weight": 1
+      },
+      {
+        "speciesId": "loogamon",
+        "weight": 1
+      },
+      {
+        "speciesId": "labramon",
+        "weight": 1
+      },
+      {
+        "speciesId": "impmon",
         "weight": 1
       }
     ]
@@ -290,31 +290,7 @@
         "weight": 1
       },
       {
-        "speciesId": "angoramon",
-        "weight": 1
-      },
-      {
-        "speciesId": "armadimon",
-        "weight": 1
-      },
-      {
         "speciesId": "dorumon",
-        "weight": 1
-      },
-      {
-        "speciesId": "gabumon",
-        "weight": 1
-      },
-      {
-        "speciesId": "gaomon",
-        "weight": 1
-      },
-      {
-        "speciesId": "gazimon",
-        "weight": 1
-      },
-      {
-        "speciesId": "gomamon",
         "weight": 1
       },
       {
@@ -322,15 +298,7 @@
         "weight": 1
       },
       {
-        "speciesId": "labramon",
-        "weight": 1
-      },
-      {
-        "speciesId": "lalamon",
-        "weight": 1
-      },
-      {
-        "speciesId": "liollmon",
+        "speciesId": "v-mon",
         "weight": 1
       },
       {
@@ -338,15 +306,11 @@
         "weight": 1
       },
       {
-        "speciesId": "lunamon",
+        "speciesId": "terriermon",
         "weight": 1
       },
       {
-        "speciesId": "monodramon",
-        "weight": 1
-      },
-      {
-        "speciesId": "palmon",
+        "speciesId": "armadimon",
         "weight": 1
       },
       {
@@ -354,11 +318,11 @@
         "weight": 1
       },
       {
-        "speciesId": "piyomon",
+        "speciesId": "plotmon",
         "weight": 1
       },
       {
-        "speciesId": "plotmon",
+        "speciesId": "wormmon",
         "weight": 1
       },
       {
@@ -366,7 +330,31 @@
         "weight": 1
       },
       {
-        "speciesId": "ryudamon",
+        "speciesId": "monodramon",
+        "weight": 1
+      },
+      {
+        "speciesId": "gaomon",
+        "weight": 1
+      },
+      {
+        "speciesId": "lalamon",
+        "weight": 1
+      },
+      {
+        "speciesId": "gabumon",
+        "weight": 1
+      },
+      {
+        "speciesId": "palmon",
+        "weight": 1
+      },
+      {
+        "speciesId": "gomamon",
+        "weight": 1
+      },
+      {
+        "speciesId": "piyomon",
         "weight": 1
       },
       {
@@ -374,15 +362,27 @@
         "weight": 1
       },
       {
-        "speciesId": "terriermon",
+        "speciesId": "gazimon",
         "weight": 1
       },
       {
-        "speciesId": "v-mon",
+        "speciesId": "lunamon",
         "weight": 1
       },
       {
-        "speciesId": "wormmon",
+        "speciesId": "ryudamon",
+        "weight": 1
+      },
+      {
+        "speciesId": "liollmon",
+        "weight": 1
+      },
+      {
+        "speciesId": "angoramon",
+        "weight": 1
+      },
+      {
+        "speciesId": "labramon",
         "weight": 1
       }
     ]
@@ -426,11 +426,15 @@
         "weight": 1
       },
       {
-        "speciesId": "gabumon",
+        "speciesId": "guilmon",
         "weight": 1
       },
       {
-        "speciesId": "guilmon",
+        "speciesId": "v-mon",
+        "weight": 1
+      },
+      {
+        "speciesId": "terriermon",
         "weight": 1
       },
       {
@@ -446,11 +450,7 @@
         "weight": 1
       },
       {
-        "speciesId": "terriermon",
-        "weight": 1
-      },
-      {
-        "speciesId": "v-mon",
+        "speciesId": "gabumon",
         "weight": 1
       }
     ]
@@ -478,11 +478,15 @@
         "weight": 1
       },
       {
-        "speciesId": "falcomon-2006",
+        "speciesId": "terriermon",
         "weight": 1
       },
       {
         "speciesId": "hawkmon",
+        "weight": 1
+      },
+      {
+        "speciesId": "patamon",
         "weight": 1
       },
       {
@@ -494,10 +498,6 @@
         "weight": 1
       },
       {
-        "speciesId": "patamon",
-        "weight": 1
-      },
-      {
         "speciesId": "piyomon",
         "weight": 1
       },
@@ -506,7 +506,7 @@
         "weight": 1
       },
       {
-        "speciesId": "terriermon",
+        "speciesId": "falcomon-2006",
         "weight": 1
       }
     ]
