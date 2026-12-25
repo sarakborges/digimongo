@@ -9,8 +9,8 @@ import { getDistanceInMeters } from '../../Geo'
 import { getActiveEncounters, readSpawnPlayerState } from '../../Spawns'
 import { mergeSpawnInstancesIntoPlayerState } from '../../Spawns/mergeSpawnInstancesIntoPlayerState.helper'
 import {
-  subscribePlayerCloudState,
-  usePlayerCloudActionMutation
+  usePlayerCloudActionMutation,
+  usePlayerCloudState
 } from '../PlayerCloud'
 
 import {
@@ -23,25 +23,23 @@ type UseSpawnTokensProps = {
 }
 
 export function useSpawnTokens({ position }: UseSpawnTokensProps) {
+  const { data: cloudState } = usePlayerCloudState()
   const { mutateAsync: runPlayerAction } = usePlayerCloudActionMutation()
-  const [playerState, setPlayerState] =
-    useState<SpawnPlayerState>(readSpawnPlayerState)
+  const [playerState, setPlayerState] = useState<SpawnPlayerState>(() =>
+    readSpawnPlayerState(cloudState?.spawnState)
+  )
   const [currentTime, setCurrentTime] = useState(() => Date.now())
   const playerStateRef = useRef(playerState)
 
   playerStateRef.current = playerState
 
-  useEffect(
-    () =>
-      subscribePlayerCloudState(() => {
-        const remoteState = readSpawnPlayerState()
-        setPlayerState((currentState) => ({
-          ...remoteState,
-          encounters: currentState.encounters
-        }))
-      }),
-    []
-  )
+  useEffect(() => {
+    const remoteState = readSpawnPlayerState(cloudState?.spawnState)
+    setPlayerState((currentState) => ({
+      ...remoteState,
+      encounters: currentState.encounters
+    }))
+  }, [cloudState?.spawnState.dismissed])
 
   useEffect(() => {
     const interval = window.setInterval(
