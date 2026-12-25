@@ -1,14 +1,12 @@
-import { createContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+
+import { ModalPortalTargetContext } from '../../../DesignSystem/Modal'
 import type { GameViewportProps } from './GameViewport.type'
 
 import './GameViewport.style.css'
 
 const GAME_VIEWPORT_WIDTH = 360
 const GAME_VIEWPORT_HEIGHT = 640
-
-export const GameViewportPortalContext = createContext<
-  HTMLDivElement | null | undefined
->(undefined)
 
 function getGameViewportScale() {
   return Math.min(
@@ -42,9 +40,9 @@ export function GameViewport({ children }: GameViewportProps) {
           transform: `translate(-50%, -50%) scale(${scale})`
         }}
       >
-        <GameViewportPortalContext.Provider value={portalTarget}>
+        <ModalPortalTargetContext.Provider value={portalTarget}>
           {children}
-        </GameViewportPortalContext.Provider>
+        </ModalPortalTargetContext.Provider>
       </div>
     </div>
   )
