@@ -36,7 +36,7 @@ export function GameListSortScreen<Value extends string>({
   }, [open])
 
   return (
-    <>
+    <div className="game-list-sort-screen-layer">
       <Button
         type="button"
         size="control"
@@ -78,6 +78,6 @@ export function GameListSortScreen<Value extends string>({
           />
         </div>
       )}
-    </>
+    </div>
   )
 }
