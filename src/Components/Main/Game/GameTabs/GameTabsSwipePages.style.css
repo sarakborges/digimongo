@@ -26,6 +26,10 @@
   pointer-events: none;
 }
 
+.game-tabs-swipe-page .game-tabs-swipe-pages > .game-tabs-swipe-page {
+  padding-inline: 0;
+}
+
 .game-tabs-swipe-page[data-position='previous'] {
   left: -100%;
   z-index: 1;
