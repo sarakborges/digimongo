@@ -10,7 +10,10 @@
   "description": "An energetic quadruped with yellow spines that can curl into a compact, spinning ball for a jumping tackle.",
   "referenceUrl": "https://wikimon.net/Pusurimon",
   "image": "/digimons/pusurimon.png",
-  "attackIds": ["tackle-fast", "chikuchiku-rolling"],
+  "attackIds": [
+    "tackle-fast",
+    "chikuchiku-rolling"
+  ],
   "baseStats": {
     "attack": 103,
     "defense": 96,
@@ -25,7 +28,11 @@
     "movementSpeed": 30,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
-    "movementPatterns": ["horizontal"]
+    "movementPatterns": [
+      "horizontal"
+    ]
   },
-  "patternIds": ["pusurimon-to-herissmon"]
+  "patternIds": [
+    "pusurimon-to-herissmon"
+  ]
 }

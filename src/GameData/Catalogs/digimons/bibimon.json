@@ -10,7 +10,10 @@
   "description": "An energetic and mischievous Digimon that is still learning to coordinate its four legs and often tumbles while running.",
   "referenceUrl": "https://wikimon.net/Bibimon",
   "image": "/digimons/bibimon.png",
-  "attackIds": ["charge", "minimal-flash"],
+  "attackIds": [
+    "charge",
+    "minimal-flash"
+  ],
   "baseStats": {
     "attack": 101,
     "defense": 89,
@@ -25,8 +28,14 @@
     "movementSpeed": 23,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
-    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ],
     "movementBehavior": "unpredictable"
   },
-  "patternIds": ["bibimon-to-pulsemon"]
+  "patternIds": [
+    "bibimon-to-pulsemon"
+  ]
 }

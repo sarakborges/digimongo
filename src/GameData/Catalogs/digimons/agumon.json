@@ -4,11 +4,9 @@
   "japaneseName": "アグモン",
   "image": "/digimons/agumon.png",
   "fields": [
-    "Deep Savers",
     "Dragon's Roar",
     "Metal Empire",
     "Nature Spirits",
-    "Nightmare Soldiers",
     "Virus Busters"
   ],
   "codeFragmentDrop": {
@@ -17,7 +15,10 @@
   },
   "description": "A small bipedal reptile Digimon resembling a dinosaur. Still growing, it is not yet especially powerful, but its fearless temperament, sharp claws, and fiery Baby Flame make it a determined fighter.",
   "referenceUrl": "https://wikimon.net/Agumon",
-  "attackIds": ["sharp-claws", "baby-flame"],
+  "attackIds": [
+    "sharp-claws",
+    "baby-flame"
+  ],
   "baseStats": {
     "attack": 151,
     "defense": 134,
@@ -37,7 +38,11 @@
       "max": 39
     },
     "movementFrequency": 0.72,
-    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ],
     "movementBehavior": "chaotic"
   },
   "referenceAttacks": [

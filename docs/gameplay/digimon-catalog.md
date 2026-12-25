@@ -144,7 +144,7 @@ The shared Field catalog is defined in `src/GameData/Catalogs/fields.json`. It c
 
 Each supported Field has one corresponding Digitama definition in `src/GameData/Catalogs/digitamas.json`. New Digitamas store that definition's ID in `digitamaId`; older Digitamas without a Field-specific ID remain readable.
 
-Use somente os Fields explicitamente listados em fontes oficiais para cada espécie. Não atribua Fields internos para preencher lacunas de gameplay. Quando um perfil oficial não lista Fields, o registro deve usar `fields: []`; essas espécies continuam elegíveis para spawns selvagens e nests, mas não podem sair de Digitamas vinculados a Fields.
+Os Fields são sincronizados com as categorias de família listadas nos perfis do Digimon Fandom. Quando não há categoria de família, use `fields: []`; essas espécies continuam elegíveis para spawns selvagens e nests, mas não podem sair de Digitamas vinculados a Fields.
 
 Cada Digitama possui `hatchingChance`, uma lista de `{ speciesId, weight }`. Ela é derivada do pool `wild-common`: inclui somente espécies que listam oficialmente o Field daquele Digitama e copia exatamente o peso de spawn da espécie. Espécies com vários Fields podem aparecer em vários Digitamas. Espécies sem Field oficial não aparecem em nenhum `hatchingChance`. Os pesos são relativos e são normalizados dentro do Digitama durante a seleção.
 
@@ -219,7 +219,7 @@ O pool natural `wild-common` contém as 76 espécies atualmente catalogadas: 38 
 
 O pool `nest-common` também contém todas as 76 espécies, em qualquer estágio, e replica os pesos de `wild-common`. A espécie residente de cada nest continua recebendo 25% de chance dentro do nest; os 75% restantes são resolvidos pelo pool natural sem duplicar a residente. Assim, nests podem selecionar tanto In-Training quanto Rookie e preservam a mesma distribuição-base de raridade do mundo selvagem.
 
-Cada Digitama copia os pesos de `wild-common`, mas filtra a lista exclusivamente pelas espécies com o Field oficial correspondente. Consulte a seção de Fields abaixo para espécies sem Fields oficiais.
+Cada Digitama lista as espécies com a família correspondente. Para In-Training, os pesos vêm de `wild-common`; para Rookies, o peso inicial é 1. Consulte a seção de Fields abaixo para espécies sem Fields oficiais.
 
 ## Artwork
 
@@ -238,51 +238,94 @@ Additional references for the imported species: [Agumon](https://wikimon.net/Agu
 
 ## Fields definidos por espécie
 
-Somente Fields publicados em fontes oficiais podem constar em `fields`. Não há classificação interna. Espécies sem Field oficial usam uma lista vazia e não são elegíveis para eclosão por Digitama; isso não impede sua presença em spawns selvagens ou nests.
+Os Fields abaixo seguem as categorias de família exibidas nos perfis de espécie do [Digimon Fandom](https://digimon.fandom.com/wiki/Agumon). Foram preservadas todas as famílias listadas para cada espécie, inclusive múltiplas famílias. Quando o perfil não possui categoria de família, `fields` fica vazio; não inferimos classificação pela aparência, atributo ou estágio.
+
+A categoria `Unknown family` do Fandom não foi importada: ela é uma classificação residual e não corresponde a um dos nove Fields/ecossistemas cadastrados no jogo. Os nove Fields suportados permanecem os definidos em `fields.json`.
 
 ### In-Training
 
-| Species      | Official Fields                  |
-| ------------ | -------------------------------- |
-| Baumon       | —                                |
-| Bibimon      | —                                |
-| Bosamon      | —                                |
-| Budmon       | —                                |
-| Chappumon    | —                                |
-| Chibimon     | Dragon's Roar                    |
-| Chicchimon   | —                                |
-| Chocomon     | —                                |
-| Dorimon      | —                                |
-| Furafimon    | —                                |
-| Furimon      | —                                |
-| Gigimon      | Dragon's Roar                    |
-| Gummymon     | —                                |
-| Hopmon       | Metal Empire                     |
-| Kapurimon    | Metal Empire, Nightmare Soldiers |
-| Koromon      | Virus Busters                    |
-| Kyokyomon    | —                                |
-| Minomon      | —                                |
-| Mochimon     | Nature Spirits                   |
-| Munmon       | —                                |
-| Nyaromon     | Virus Busters                    |
-| Pagumon      | —                                |
-| Pokomon      | —                                |
-| Poromon      | Wind Guardians                   |
-| Puchimeramon | Nightmare Soldiers               |
-| Pukamon      | Deep Savers                      |
-| Pusurimon    | —                                |
-| Puyoyomon    | —                                |
-| Pyocomon     | Wind Guardians                   |
-| Sakuttomon   | —                                |
-| Shaomon      | —                                |
-| Tanemon      | —                                |
-| Tokomon      | Virus Busters                    |
-| Tsumemon     | —                                |
-| Tunomon      | —                                |
-| Upamon       | Deep Savers                      |
-| Wanyamon     | Nature Spirits                   |
-| Yarmon       | —                                |
+| Species        | Digimon Fandom Fields |
+| -------------- | --------------------- |
+| Baumon         | — |
+| Bibimon        | — |
+| Bosamon        | — |
+| Budmon         | Jungle Troopers |
+| Chappumon      | — |
+| Chibimon       | — |
+| Chicchimon     | Virus Busters, Wind Guardians |
+| Chocomon       | Virus Busters |
+| Dorimon        | Nature Spirits |
+| Furafimon      | — |
+| Furimon        | — |
+| Gigimon        | Dragon's Roar |
+| Gummymon       | Nature Spirits, Virus Busters |
+| Hopmon         | Metal Empire |
+| Kapurimon      | Metal Empire, Nightmare Soldiers |
+| Koromon        | Dragon's Roar, Virus Busters |
+| Kyokyomon      | — |
+| Minomon        | Jungle Troopers |
+| Mochimon       | Metal Empire, Nature Spirits |
+| Munmon         | — |
+| Nyaromon       | Nature Spirits, Virus Busters |
+| Pagumon        | Nightmare Soldiers |
+| Pokomon        | — |
+| Poromon        | Wind Guardians |
+| Puchimeramon   | — |
+| Pukamon        | Deep Savers |
+| Pusurimon      | — |
+| Puyoyomon      | — |
+| Pyocomon       | Jungle Troopers, Wind Guardians |
+| Sakuttomon     | — |
+| Shaomon        | — |
+| Tanemon        | Jungle Troopers |
+| Tokomon        | Virus Busters, Wind Guardians |
+| Tsumemon       | Nightmare Soldiers |
+| Tunomon        | Nature Spirits |
+| Upamon         | Deep Savers |
+| Wanyamon       | Nature Spirits |
+| Yarmon         | — |
 
 ### Rookie
 
-Os três Fields anteriormente classificados como internos foram removidos: Pulsemon, Herissmon e Ludomon agora têm `fields: []`. Os demais Fields dos Rookies permanecem apenas quando listados oficialmente em seus perfis de referência.
+| Species        | Digimon Fandom Fields |
+| -------------- | --------------------- |
+| Agumon         | Dragon's Roar, Metal Empire, Nature Spirits, Virus Busters |
+| Angoramon      | Nature Spirits |
+| Armadimon      | Deep Savers, Nature Spirits |
+| Candmon        | Nightmare Soldiers |
+| DORUmon        | Dragon's Roar, Nature Spirits, Virus Busters |
+| Falcomon       | Wind Guardians |
+| Gabumon        | Metal Empire, Nature Spirits, Virus Busters |
+| Gaomon         | Nature Spirits |
+| Gazimon        | Nature Spirits, Nightmare Soldiers |
+| Gomamon        | Deep Savers, Nature Spirits |
+| Guilmon        | Deep Savers, Dragon's Roar, Metal Empire, Nature Spirits, Virus Busters |
+| Hagurumon      | Metal Empire |
+| Hawkmon        | Wind Guardians |
+| Herissmon      | — |
+| Impmon         | Nightmare Soldiers |
+| Jellymon       | Deep Savers |
+| Kamemon        | Deep Savers |
+| Keramon        | Dark Area, Nightmare Soldiers |
+| Labramon       | Nature Spirits, Nightmare Soldiers |
+| Lalamon        | Jungle Troopers, Nature Spirits, Wind Guardians |
+| Liollmon       | Nature Spirits |
+| Loogamon       | Nightmare Soldiers |
+| Lopmon         | Nature Spirits |
+| Ludomon        | — |
+| Lunamon        | Deep Savers, Nature Spirits, Nightmare Soldiers |
+| Monodramon     | Dragon's Roar, Metal Empire, Nature Spirits |
+| Palmon         | Jungle Troopers, Nature Spirits, Wind Guardians |
+| Patamon        | Dragon's Roar, Jungle Troopers, Nature Spirits, Virus Busters, Wind Guardians |
+| Piyomon        | Jungle Troopers, Nature Spirits, Wind Guardians |
+| Plotmon        | Nature Spirits, Virus Busters |
+| Pteromon       | Wind Guardians |
+| Pulsemon       | — |
+| Renamon        | Nature Spirits, Nightmare Soldiers, Virus Busters |
+| Ryudamon       | Dragon's Roar, Nature Spirits |
+| Tentomon       | Jungle Troopers, Metal Empire, Nature Spirits |
+| Terriermon     | Metal Empire, Nature Spirits, Virus Busters, Wind Guardians |
+| V-mon          | Dragon's Roar, Metal Empire, Nature Spirits, Virus Busters |
+| Wormmon        | Dragon's Roar, Jungle Troopers, Nature Spirits, Nightmare Soldiers |
+
+Referência de taxonomia: categorias de família nos perfis individuais do [Digimon Fandom](https://digimon.fandom.com/wiki/Category:Digimon_species).

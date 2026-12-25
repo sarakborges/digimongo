@@ -3,14 +3,20 @@
   "name": "Keramon",
   "japaneseName": "ケラモン",
   "image": "/digimons/keramon.png",
-  "fields": ["Dark Area", "Nightmare Soldiers"],
+  "fields": [
+    "Dark Area",
+    "Nightmare Soldiers"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A Digimon that has grown larger than Tsumemon and can consume much greater amounts of data with its huge mouth. It is extremely cheerful and considers its destructive actions to be part of play. Its Crazy Giggle attack fires a highly destructive bullet of light.",
   "referenceUrl": "https://wikimon.net/Keramon",
-  "attackIds": ["dark-scratch", "crazy-giggle"],
+  "attackIds": [
+    "dark-scratch",
+    "crazy-giggle"
+  ],
   "baseStats": {
     "attack": 171,
     "defense": 134,
@@ -34,8 +40,15 @@
       "min": 0.08,
       "max": 0.3
     },
-    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ],
     "movementBehavior": "unpredictable"
   },
-  "referenceAttacks": ["Crazy Giggle", "Fool Out"]
+  "referenceAttacks": [
+    "Crazy Giggle",
+    "Fool Out"
+  ]
 }

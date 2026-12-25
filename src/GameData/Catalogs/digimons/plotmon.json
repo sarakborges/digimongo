@@ -3,14 +3,20 @@
   "name": "Plotmon",
   "japaneseName": "プロットモン",
   "image": "/digimons/plotmon.png",
-  "fields": ["Nature Spirits", "Virus Busters"],
+  "fields": [
+    "Nature Spirits",
+    "Virus Busters"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A young Holy-species Digimon with distinctive drooping ears. Still too young to manifest its holy powers or understand its mission, it is naturally insecure and can become either good or evil. It was created by Digimon researchers as an experimental Digimon modeled after household pets.",
   "referenceUrl": "https://wikimon.net/Plotmon",
-  "attackIds": ["petit-punch", "puppy-howling"],
+  "attackIds": [
+    "petit-punch",
+    "puppy-howling"
+  ],
   "baseStats": {
     "attack": 134,
     "defense": 146,
@@ -34,7 +40,11 @@
       "min": 0.12,
       "max": 0.4
     },
-    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ],
     "movementBehavior": "unpredictable"
   },
   "referenceAttacks": [
