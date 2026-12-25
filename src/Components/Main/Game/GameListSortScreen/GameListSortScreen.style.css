@@ -1,10 +1,3 @@
-.game-list-sort-screen-layer {
-  position: absolute;
-  z-index: 1100;
-  inset: 0;
-  pointer-events: none;
-}
-
 .button[data-control='sort-trigger'] {
   position: absolute;
   right: var(--screen-gutter);
