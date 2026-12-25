@@ -35,7 +35,7 @@
   outline-offset: -3px;
 }
 
-.button[data-control='main-menu-option']-icon {
+.main-menu-screen-option-icon {
   display: grid;
   flex: 0 0 48px;
   place-items: center;
@@ -46,34 +46,34 @@
   );
 }
 
-.button[data-control='main-menu-option']-icon img {
+.main-menu-screen-option-icon img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.button[data-control='main-menu-option']-icon svg {
+.main-menu-screen-option-icon svg {
   width: 24px;
   height: 24px;
   color: var(--palette-blue);
 }
 
-.button[data-control='main-menu-option']-copy {
+.main-menu-screen-option-copy {
   display: grid;
   justify-items: start;
   gap: var(--space-1);
   min-width: 0;
 }
 
-.button[data-control='main-menu-option']-copy strong {
+.main-menu-screen-option-copy strong {
   color: inherit;
   font-size: var(--font-size-md);
   font-weight: 800;
   letter-spacing: var(--letter-spacing-wider);
 }
 
-.button[data-control='main-menu-option']-copy span {
+.main-menu-screen-option-copy span {
   color: color-mix(in srgb, var(--palette-white) 64%, transparent);
   font-size: var(--font-size-xs);
   line-height: 1.35;
