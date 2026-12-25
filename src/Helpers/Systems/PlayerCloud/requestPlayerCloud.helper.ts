@@ -11,12 +11,17 @@ type PlayerCloudRequest = {
 
 export const PLAYER_CLOUD_REQUEST_STARTED_EVENT = 'digimongo:request-started'
 export const PLAYER_CLOUD_REQUEST_FINISHED_EVENT = 'digimongo:request-finished'
+export const PLAYER_CLOUD_REQUEST_FAILED_EVENT = 'digimongo:request-failed'
 
-function dispatchRequestEvent(name: string, requestId: string) {
+function dispatchRequestEvent(
+  name: string,
+  requestId: string,
+  message?: string
+) {
   if (typeof window === 'undefined') return
 
   window.dispatchEvent(
-    new CustomEvent(name, { detail: { requestId } })
+    new CustomEvent(name, { detail: { requestId, message } })
   )
 }
 
@@ -73,6 +78,13 @@ export async function requestPlayerCloud({
     } catch {
       return responseBody
     }
+  } catch (error) {
+    dispatchRequestEvent(
+      PLAYER_CLOUD_REQUEST_FAILED_EVENT,
+      requestId,
+      error instanceof Error ? error.message : undefined
+    )
+    throw error
   } finally {
     dispatchRequestEvent(PLAYER_CLOUD_REQUEST_FINISHED_EVENT, requestId)
   }
