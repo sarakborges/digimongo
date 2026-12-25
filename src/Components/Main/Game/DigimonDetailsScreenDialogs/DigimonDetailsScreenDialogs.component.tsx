@@ -46,7 +46,6 @@ export function DigimonDetailsScreenDialogs({
         operationFeedback={
           <AsyncOperationFeedback
             isSaving={nicknameIsSaving}
-            savingMessage={getTexts('GAME_DETAILS_ACTION_SAVING')}
             errorMessage={
               nicknameHasError
                 ? getTexts('GAME_DETAILS_ACTION_SAVE_ERROR')
@@ -67,7 +66,6 @@ export function DigimonDetailsScreenDialogs({
         operationFeedback={
           <AsyncOperationFeedback
             isSaving={decomposeIsSaving}
-            savingMessage={getTexts('GAME_DETAILS_ACTION_SAVING')}
             errorMessage={
               decomposeHasError
                 ? getTexts('GAME_DETAILS_ACTION_SAVE_ERROR')

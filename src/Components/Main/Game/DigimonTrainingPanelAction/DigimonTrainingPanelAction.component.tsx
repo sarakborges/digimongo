@@ -32,7 +32,6 @@ export function DigimonTrainingPanelAction({
     return (
       <AsyncOperationFeedback
         isSaving={operation.isRunning}
-        savingMessage={getTexts('GAME_DETAILS_ACTION_SAVING')}
         errorMessage={
           operation.hasError ? getTexts('GAME_DETAILS_ACTION_SAVE_ERROR') : null
         }

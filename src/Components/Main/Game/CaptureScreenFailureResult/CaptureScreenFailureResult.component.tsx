@@ -24,7 +24,6 @@ export function CaptureScreenFailureResult({
       <div ref={actionRef}>
         <AsyncOperationFeedback
           isSaving={isSavingDismissal}
-          savingMessage={getTexts('GAME_CAPTURE_DISMISS_SAVING')}
           errorMessage={
             dismissSaveError
               ? getTexts('GAME_CAPTURE_DISMISS_SAVE_ERROR')
