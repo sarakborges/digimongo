@@ -18,7 +18,7 @@
       {
         "type": "fieldCode",
         "resourceId": "Dragon's Roar",
-        "percentage": 5,
+        "percentage": 15,
         "amountPerUnit": 1
       },
       {
@@ -69,7 +69,7 @@
       {
         "type": "fieldCode",
         "resourceId": "Nature Spirits",
-        "percentage": 5,
+        "percentage": 15,
         "amountPerUnit": 1
       },
       {
@@ -169,7 +169,7 @@
       {
         "type": "fieldCode",
         "resourceId": "Dragon's Roar",
-        "percentage": 15,
+        "percentage": 5,
         "amountPerUnit": 1
       },
       {
@@ -263,13 +263,13 @@
       {
         "type": "fieldCode",
         "resourceId": "Nature Spirits",
-        "percentage": 5,
+        "percentage": 15,
         "amountPerUnit": 1
       },
       {
         "type": "fieldCode",
         "resourceId": "Virus Busters",
-        "percentage": 5,
+        "percentage": 15,
         "amountPerUnit": 1
       },
       {
@@ -395,7 +395,7 @@
       {
         "type": "fieldCode",
         "resourceId": "Wind Guardians",
-        "percentage": 5,
+        "percentage": 15,
         "amountPerUnit": 1
       },
       {
@@ -427,7 +427,7 @@
       {
         "type": "fieldCode",
         "resourceId": "Nature Spirits",
-        "percentage": 5,
+        "percentage": 15,
         "amountPerUnit": 1
       },
       {
@@ -465,7 +465,7 @@
       {
         "type": "fieldCode",
         "resourceId": "Jungle Troopers",
-        "percentage": 5,
+        "percentage": 15,
         "amountPerUnit": 1
       },
       {
@@ -635,7 +635,7 @@
       {
         "type": "fieldCode",
         "resourceId": "Jungle Troopers",
-        "percentage": 5,
+        "percentage": 15,
         "amountPerUnit": 1
       },
       {
@@ -685,7 +685,7 @@
       {
         "type": "fieldCode",
         "resourceId": "Nature Spirits",
-        "percentage": 5,
+        "percentage": 15,
         "amountPerUnit": 1
       },
       {
@@ -729,7 +729,7 @@
       {
         "type": "fieldCode",
         "resourceId": "Jungle Troopers",
-        "percentage": 5,
+        "percentage": 15,
         "amountPerUnit": 1
       },
       {
@@ -869,7 +869,7 @@
       {
         "type": "fieldCode",
         "resourceId": "Nightmare Soldiers",
-        "percentage": 5,
+        "percentage": 15,
         "amountPerUnit": 1
       },
       {
@@ -901,7 +901,7 @@
       {
         "type": "fieldCode",
         "resourceId": "Nightmare Soldiers",
-        "percentage": 5,
+        "percentage": 15,
         "amountPerUnit": 1
       },
       {
@@ -933,7 +933,7 @@
       {
         "type": "fieldCode",
         "resourceId": "Nightmare Soldiers",
-        "percentage": 15,
+        "percentage": 5,
         "amountPerUnit": 1
       },
       {
@@ -1067,7 +1067,7 @@
       {
         "type": "fieldCode",
         "resourceId": "Wind Guardians",
-        "percentage": 5,
+        "percentage": 15,
         "amountPerUnit": 1
       },
       {
