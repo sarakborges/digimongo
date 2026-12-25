@@ -10,9 +10,7 @@ import {
 export function usePlayerFriendProfile(friendId: string) {
   const { data: cloudState } = usePlayerCloudState()
   const [isBusy, setIsBusy] = useState(false)
-  const friend = cloudState?.friends?.friends.find(
-    ({ id }) => id === friendId
-  )
+  const friend = cloudState?.friends?.friends.find(({ id }) => id === friendId)
   const profile = friend?.profile
     ? {
         ...friend.profile,
