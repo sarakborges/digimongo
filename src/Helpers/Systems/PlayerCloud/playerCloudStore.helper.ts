@@ -268,8 +268,6 @@ export function getPlayerCloudStateQueryOptions() {
     enabled: getPlayerCloudState() !== null,
     staleTime: Infinity,
     gcTime: Infinity,
-    retry: false,
-    refetchOnWindowFocus: false,
     refetchOnReconnect: false
   } as const
 }

@@ -14,7 +14,6 @@ export function usePlayerProfile() {
   const { mutateAsync: saveProfileMutation } = useMutation({
     mutationKey: ['player-cloud', 'profile'],
     mutationFn: persistPlayerProfile,
-    retry: false
   })
   const profile = useMemo(() => readPlayerProfile(cloudState), [cloudState])
 

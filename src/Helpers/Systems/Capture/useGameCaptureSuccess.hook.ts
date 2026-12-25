@@ -8,7 +8,6 @@ import type {
 import { getTexts } from '../../Language'
 import { readPlayerCollection } from '../Collection/readPlayerCollection.helper'
 import { performPlayerCaptureAction } from '../PlayerCloud/playerCloudStore.helper'
-import { isCaptureActionResult } from './isCaptureActionResult.helper'
 import { useMutation } from '@tanstack/react-query'
 
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
@@ -57,10 +56,6 @@ export function useGameCaptureSuccess({
   const saveCapture = useCallback(
     async (spawnId: string, noErrors: boolean) => {
       const result = await saveCaptureMutation({ spawnId, noErrors })
-
-      if (!isCaptureActionResult(result)) {
-        throw new Error('O servidor retornou uma resposta de captura inválida.')
-      }
 
       const digimon = readPlayerCollection().find(
         (entry) => entry.id === result.digimon.id
