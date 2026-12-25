@@ -3,6 +3,7 @@ import type { DigimonAttackTableProps } from './DigimonAttackTable.type'
 import { getTexts } from '../../../../Helpers/Language'
 
 import './DigimonAttackTable.style.css'
+import './DigimonAttackTableVariants.style.css'
 
 export function DigimonAttackTable({
   rows,
