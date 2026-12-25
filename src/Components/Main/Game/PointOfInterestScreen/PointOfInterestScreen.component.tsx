@@ -11,12 +11,13 @@ import { usePointOfInterestScreen } from '../../../../Helpers/Systems/PointOfInt
 
 export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   point,
+  isSaving,
   showIntroduction,
   onDismissIntroduction,
   onCollectReward,
   onClose
 }) => {
-  const screen = usePointOfInterestScreen({ point, onCollectReward })
+  const screen = usePointOfInterestScreen({ point, isSaving, onCollectReward })
 
   return (
     <WorldPointScreen

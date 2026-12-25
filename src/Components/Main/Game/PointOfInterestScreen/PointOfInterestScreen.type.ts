@@ -5,6 +5,7 @@ import type {
 
 export type PointOfInterestScreenProps = {
   point: PointOfInterest
+  isSaving: boolean
   showIntroduction: boolean
   onDismissIntroduction: () => void
   onCollectReward: (

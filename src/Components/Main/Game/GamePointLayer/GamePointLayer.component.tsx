@@ -6,6 +6,7 @@ import type { GamePointLayerProps } from './GamePointLayer.type'
 
 export const GamePointLayer: FC<GamePointLayerProps> = ({
   pointOfInterest,
+  isCollectingReward,
   dungeon,
   showPoiIntroduction,
   showDungeonIntroduction,
@@ -19,6 +20,7 @@ export const GamePointLayer: FC<GamePointLayerProps> = ({
     {pointOfInterest && (
       <PointOfInterestScreen
         point={pointOfInterest}
+        isSaving={isCollectingReward}
         showIntroduction={showPoiIntroduction}
         onDismissIntroduction={onDismissPoiIntroduction}
         onCollectReward={onCollectReward}
