@@ -1,21 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import type { GameNotification, GameToast, PlayerProfile } from '../../../Types'
-import { getTexts } from '../../Language'
+import type { GameNotification, GameToast } from '../../../Types'
 import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperienceProgress.helper'
 import { PLAYER_CLOUD_REQUEST_FAILED_EVENT } from '../PlayerCloud/requestPlayerCloud.helper'
-import { getAccessPointRewardToastMessages } from './getAccessPointRewardToastMessages.helper'
-import { getDigimonDecomposeRewardToastMessages } from './getDigimonDecomposeRewardToastMessages.helper'
-import { getFriendGiftRewardToastMessages } from './getFriendGiftRewardToastMessages.helper'
+import { getGameNotificationToastMessages } from './getGameNotificationToastMessages.helper'
+import type { UseGameNotificationsProps } from './useGameNotifications.type'
 
 import {
   FRIEND_REQUEST_RECEIVED_EVENT,
   FRIEND_REQUEST_STATUS_EVENT
 } from '../../../Constants/Friends.constants'
-
-type UseGameNotificationsProps = {
-  profile: PlayerProfile | null
-}
 
 export function useGameNotifications({ profile }: UseGameNotificationsProps) {
   const previousPlayerLevelRef = useRef<number | null>(null)
@@ -33,82 +27,7 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
 
   const notifyGameEvent = useCallback(
     (notification: GameNotification) => {
-      switch (notification.type) {
-        case 'access-point-rewards':
-          getAccessPointRewardToastMessages(notification.result).forEach(
-            enqueueGameToast
-          )
-          break
-        case 'digimon-decompose-rewards':
-          getDigimonDecomposeRewardToastMessages(notification.result).forEach(
-            enqueueGameToast
-          )
-          break
-        case 'friend-request-sent':
-          enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_SENT_TOAST'))
-          break
-        case 'friend-request-accepted':
-          enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_ACCEPTED_TOAST'))
-          break
-        case 'friend-request-rejected':
-          enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_REJECTED_TOAST'))
-          break
-        case 'friend-request-cancelled':
-          enqueueGameToast(getTexts('GAME_FRIENDS_REQUEST_REMOVED_TOAST'))
-          break
-        case 'friend-removed':
-          enqueueGameToast(getTexts('GAME_FRIENDS_FRIEND_REMOVED_TOAST'))
-          break
-        case 'friend-gift-sent':
-          enqueueGameToast(getTexts('GAME_FRIENDS_GIFT_SENT_TOAST'))
-          break
-        case 'friend-gift-opened':
-          getFriendGiftRewardToastMessages(notification.rewards).forEach(
-            enqueueGameToast
-          )
-          break
-        case 'friend-code-copy-result':
-          enqueueGameToast(
-            getTexts(
-              notification.success
-                ? 'GAME_FRIENDS_CODE_COPIED_TOAST'
-                : 'GAME_FRIENDS_CODE_COPY_FAILED_TOAST'
-            )
-          )
-          break
-        case 'friend-request-received':
-          enqueueGameToast(
-            getTexts('GAME_FRIENDS_NEW_REQUEST_TOAST', {
-              '{{NAME}}':
-                notification.requesterName ||
-                getTexts('GAME_FRIENDS_UNKNOWN_PLAYER')
-            })
-          )
-          break
-        case 'friend-request-status':
-          if (notification.status === 'accepted') {
-            enqueueGameToast(
-              getTexts('GAME_FRIENDS_REQUEST_ACCEPTED_NOTIFICATION')
-            )
-          } else if (notification.status === 'rejected') {
-            enqueueGameToast(
-              getTexts('GAME_FRIENDS_REQUEST_REJECTED_NOTIFICATION')
-            )
-          } else if (notification.status === 'cancelled') {
-            enqueueGameToast(
-              getTexts('GAME_FRIENDS_REQUEST_CANCELLED_NOTIFICATION')
-            )
-          } else {
-            enqueueGameToast(getTexts('GAME_FRIENDS_REMOVED_NOTIFICATION'))
-          }
-          break
-        case 'request-failed':
-          enqueueGameToast(
-            notification.message?.trim() ||
-              getTexts('GAME_REQUEST_FAILED_TOAST')
-          )
-          break
-      }
+      getGameNotificationToastMessages(notification).forEach(enqueueGameToast)
     },
     [enqueueGameToast]
   )
