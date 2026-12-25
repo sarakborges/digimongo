@@ -30,6 +30,12 @@
   justify-content: flex-end;
 }
 
+.game-screen-layout[data-controls-alignment='center']
+  .game-screen-layout-controls {
+  justify-content: center;
+  width: 100%;
+}
+
 .game-screen-layout-header-controls {
   position: absolute;
   z-index: 40;
