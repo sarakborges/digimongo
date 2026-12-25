@@ -3,16 +3,13 @@ import type { PlayerFriendsSortButtonProps } from './PlayerFriendsSortButton.typ
 import { FaArrowDownAZ } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
+import { getSortDirectionLabel } from '../../../../Helpers/Systems/Sorting'
 
 export function PlayerFriendsSortButton({
   sortDirection,
   onToggle
 }: PlayerFriendsSortButtonProps) {
-  const directionKey =
-    sortDirection === 'ascending'
-      ? 'GAME_COLLECTION_SORT_ASCENDING'
-      : 'GAME_COLLECTION_SORT_DESCENDING'
-  const directionLabel = getTexts(directionKey)
+  const directionLabel = getSortDirectionLabel(sortDirection)
   const sortLabel = getTexts('GAME_FRIENDS_SORT_BUTTON_LABEL', {
     '{{DIRECTION}}': directionLabel
   })

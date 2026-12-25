@@ -4,6 +4,7 @@ import type { GameListControlsProps } from './GameListControls.type'
 import { FaList, FaTableCells } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
+import { getSortDirectionLabel } from '../../../../Helpers/Systems/Sorting'
 
 import './GameListControls.style.css'
 
@@ -20,11 +21,7 @@ export function GameListControls<Value extends string>({
   const sortLabel =
     sortOptions.find((option) => option.value === sortValue)?.label ??
     defaultSortLabel
-  const directionLabel = getTexts(
-    sortDirection === 'ascending'
-      ? 'GAME_COLLECTION_SORT_ASCENDING'
-      : 'GAME_COLLECTION_SORT_DESCENDING'
-  )
+  const directionLabel = getSortDirectionLabel(sortDirection)
   const sortButtonLabel = getTexts('GAME_COLLECTION_SORT_BUTTON_LABEL', {
     '{{METHOD}}': sortLabel,
     '{{DIRECTION}}': directionLabel
