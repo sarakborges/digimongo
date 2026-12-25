@@ -12,8 +12,9 @@ export function PlayerFriendsSortButton({
     sortDirection === 'ascending'
       ? 'GAME_COLLECTION_SORT_ASCENDING'
       : 'GAME_COLLECTION_SORT_DESCENDING'
+  const directionLabel = getTexts(directionKey)
   const sortLabel = getTexts('GAME_FRIENDS_SORT_BUTTON_LABEL', {
-    '{{DIRECTION}}': getTexts(directionKey)
+    '{{DIRECTION}}': directionLabel
   })
 
   return (
@@ -29,6 +30,7 @@ export function PlayerFriendsSortButton({
       ]}
       sortMenuLabel={sortLabel}
       sortButtonLabel={sortLabel}
+      directionLabel={directionLabel}
       onSortChange={onToggle}
     />
   )

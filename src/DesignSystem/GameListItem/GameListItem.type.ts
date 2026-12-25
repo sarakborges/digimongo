@@ -5,5 +5,5 @@ export type GameListItemProps = {
   ariaLabel?: string
   onClick?: () => void
   disabled?: boolean
-  variant?: 'inventory'
+  variant?: 'inventory' | 'training-resource'
 }

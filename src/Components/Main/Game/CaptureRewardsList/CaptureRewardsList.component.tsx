@@ -1,6 +1,5 @@
 import type { FC } from 'react'
 
-import type { CaptureRewards, DigimonSpecies } from '../../../../Types'
 import { CaptureRewardsResourceList } from '../CaptureRewardsResourceList'
 import type { CaptureRewardsListProps } from './CaptureRewardsList.type'
 

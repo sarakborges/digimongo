@@ -22,7 +22,7 @@ export function DigimonTrainingPanelResources({
   return (
     <div className="digimon-training-panel-resources" role="list">
       {currentCp !== undefined && nextCp !== undefined && (
-        <GameListItem className="digimon-training-panel-resource">
+        <GameListItem variant="training-resource">
           <span className="game-list-item-leading">
             <FaGaugeHigh aria-hidden="true" />
           </span>
@@ -36,7 +36,7 @@ export function DigimonTrainingPanelResources({
           </span>
         </GameListItem>
       )}
-      <GameListItem className="digimon-training-panel-resource">
+      <GameListItem variant="training-resource">
         <span className="game-list-item-leading">
           <FaBolt aria-hidden="true" />
         </span>
@@ -52,7 +52,7 @@ export function DigimonTrainingPanelResources({
           </strong>
         </span>
       </GameListItem>
-      <GameListItem className="digimon-training-panel-resource">
+      <GameListItem variant="training-resource">
         <span className="game-list-item-leading">
           <FaMicrochip aria-hidden="true" />
         </span>
