@@ -29,11 +29,7 @@ export function DigimonDetailsEvaluation({
           {Array.from({ length: 3 }, (_, index) => (
             <FaStar
               key={index}
-              className={
-                index < appraisalStars
-                  ? 'digimon-details-screen-appraisal-star-active'
-                  : 'digimon-details-screen-appraisal-star-inactive'
-              }
+              data-state={index < appraisalStars ? 'active' : 'inactive'}
               aria-hidden="true"
             />
           ))}
