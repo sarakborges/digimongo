@@ -1,11 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import type {
-  CapturedDigimon,
-  DigimonCollectionSort,
   DigimonCollectionSortDirection,
-  DigimonCollectionSortMethod,
-  DigimonSpecies
+  DigimonCollectionSortMethod
 } from '../../../Types'
 import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
 import { getTextLocale, getTexts } from '../../Language'
