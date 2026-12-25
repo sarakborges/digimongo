@@ -3,7 +3,8 @@ import type { CSSProperties, TransitionEventHandler } from 'react'
 import type {
   CapturedDigimon,
   DigimonEvolutionSelection,
-  DigimonSpecies
+  DigimonSpecies,
+  SwipeInteractionState
 } from '../../../../Types'
 
 export type DigimonDetailsCarouselProps = {
@@ -22,7 +23,7 @@ export type DigimonDetailsCarouselProps = {
     composition: DigimonEvolutionSelection[]
   ) => Promise<boolean>
   pageStyle: CSSProperties
-  interactionState?: 'dragging' | 'settling'
+  interactionState?: SwipeInteractionState
   onTrain: () => Promise<boolean>
   onRequestRename: () => void
   onTransitionEnd: TransitionEventHandler<HTMLDivElement>

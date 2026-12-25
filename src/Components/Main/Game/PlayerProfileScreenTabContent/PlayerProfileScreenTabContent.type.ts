@@ -2,7 +2,8 @@ import type {
   GameNotification,
   PlayerDailyStreaks,
   PlayerFriend,
-  PlayerProfileStatistics
+  PlayerProfileStatistics,
+  SwipeDirection
 } from '../../../../Types'
 
 export type PlayerProfileScreenTabContentProps = {
@@ -22,5 +23,5 @@ export type PlayerProfileScreenTabContentProps = {
   friendSortDirection: 'ascending' | 'descending'
   onSortControlVisibilityChange: (visible: boolean) => void
   isFriendsTabActive: boolean
-  onBoundarySwipe: (direction: -1 | 1) => boolean
+  onBoundarySwipe: (direction: SwipeDirection) => boolean
 }

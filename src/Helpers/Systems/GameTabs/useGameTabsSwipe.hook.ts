@@ -6,28 +6,25 @@ import {
   useState
 } from 'react'
 
-type GameTabsSwipeDirection = -1 | 1
-
-type GameTabsSwipeState<T extends string> = {
-  offsetX: number
-  direction: GameTabsSwipeDirection | null
-  targetTab: T | null
-  status: 'dragging' | 'settling'
-}
-
-type GameTabsDragStart = {
-  x: number
-  y: number
-  width: number
-  pointerId: number
-}
-
-type UseGameTabsSwipeProps<T extends string> = {
-  activeTab: T
-  tabValues: readonly T[]
-  onNavigate: (tab: T) => void
-  onBoundarySwipe?: (direction: GameTabsSwipeDirection) => boolean
-}
+import type { SwipeDragStart, SwipeDirection } from '../../../Types'
+import {
+  SWIPE_COMMIT_AXIS_RATIO,
+  SWIPE_COMMIT_THRESHOLD,
+  SWIPE_DRAG_AXIS_RATIO,
+  SWIPE_DRAG_THRESHOLD,
+  SWIPE_INTERACTIVE_SELECTOR
+} from '../../../Constants/Swipe.constants'
+import {
+  getSwipeDirection,
+  getSwipeDragOffset,
+  getSwipeSettleOffset,
+  isHorizontalSwipe,
+  isSwipeTransitionEnd
+} from '../Swipe'
+import type {
+  GameTabsSwipeState,
+  UseGameTabsSwipeProps
+} from './useGameTabsSwipe.type'
 
 export function useGameTabsSwipe<T extends string>({
   activeTab,
@@ -35,7 +32,7 @@ export function useGameTabsSwipe<T extends string>({
   onNavigate,
   onBoundarySwipe
 }: UseGameTabsSwipeProps<T>) {
-  const dragStartRef = useRef<GameTabsDragStart | null>(null)
+  const dragStartRef = useRef<SwipeDragStart | null>(null)
   const surfaceRef = useRef<HTMLElement | null>(null)
   const [swipeState, setSwipeState] = useState<GameTabsSwipeState<T> | null>(
     null
@@ -47,12 +44,11 @@ export function useGameTabsSwipe<T extends string>({
     if (event.pointerType === 'mouse' && event.button !== 0) return
     if (
       event.target instanceof Element &&
-      (event.target.closest(
-        'button, a, input, textarea, select, [role="button"], [role="dialog"], .modal'
-      ) ||
+      (event.target.closest(SWIPE_INTERACTIVE_SELECTOR) ||
         event.target.closest('[data-game-tabs-swipe]') !== event.currentTarget)
-    )
+    ) {
       return
+    }
 
     const swipePageContainer = event.currentTarget.querySelector<HTMLElement>(
       '.game-tabs-swipe-pages'
@@ -68,7 +64,7 @@ export function useGameTabsSwipe<T extends string>({
     event.currentTarget.setPointerCapture(event.pointerId)
   }
 
-  const handleBoundarySwipe = (direction: GameTabsSwipeDirection): boolean => {
+  const handleBoundarySwipe = (direction: SwipeDirection): boolean => {
     if (swipeState !== null) return false
 
     const activeIndex = tabValues.indexOf(activeTab)
@@ -86,8 +82,7 @@ export function useGameTabsSwipe<T extends string>({
     if (width === 0) return false
 
     setSwipeState({
-      offsetX: direction === 1 ? -width : width,
-      direction,
+      offsetX: getSwipeSettleOffset(direction, width),
       targetTab,
       status: 'settling'
     })
@@ -100,17 +95,23 @@ export function useGameTabsSwipe<T extends string>({
 
     const deltaX = event.clientX - start.x
     const deltaY = event.clientY - start.y
-    if (Math.abs(deltaX) < 10 || Math.abs(deltaX) < Math.abs(deltaY) * 1.15) {
+    if (
+      !isHorizontalSwipe(
+        deltaX,
+        deltaY,
+        SWIPE_DRAG_THRESHOLD,
+        SWIPE_DRAG_AXIS_RATIO
+      )
+    ) {
       return
     }
 
-    const direction: GameTabsSwipeDirection = deltaX < 0 ? 1 : -1
+    const direction = getSwipeDirection(deltaX)
     const activeIndex = tabValues.indexOf(activeTab)
     const canNavigate = tabValues[activeIndex + direction] !== undefined
 
     setSwipeState({
-      offsetX: canNavigate ? deltaX : deltaX * 0.15,
-      direction: null,
+      offsetX: getSwipeDragOffset(deltaX, canNavigate),
       targetTab: null,
       status: 'dragging'
     })
@@ -123,16 +124,19 @@ export function useGameTabsSwipe<T extends string>({
 
     const deltaX = event.clientX - start.x
     const deltaY = event.clientY - start.y
-    const isHorizontalSwipe =
-      Math.abs(deltaX) >= 70 && Math.abs(deltaX) >= Math.abs(deltaY) * 1.25
-    const direction: GameTabsSwipeDirection = deltaX < 0 ? 1 : -1
+    const shouldNavigate = isHorizontalSwipe(
+      deltaX,
+      deltaY,
+      SWIPE_COMMIT_THRESHOLD,
+      SWIPE_COMMIT_AXIS_RATIO
+    )
+    const direction = getSwipeDirection(deltaX)
     const activeIndex = tabValues.indexOf(activeTab)
     const targetTab = tabValues[activeIndex + direction]
 
-    if (isHorizontalSwipe && targetTab !== undefined) {
+    if (shouldNavigate && targetTab !== undefined) {
       setSwipeState({
-        offsetX: direction === 1 ? -start.width : start.width,
-        direction,
+        offsetX: getSwipeSettleOffset(direction, start.width),
         targetTab,
         status: 'settling'
       })
@@ -140,7 +144,7 @@ export function useGameTabsSwipe<T extends string>({
     }
 
     if (
-      isHorizontalSwipe &&
+      shouldNavigate &&
       targetTab === undefined &&
       onBoundarySwipe?.(direction)
     ) {
@@ -148,7 +152,6 @@ export function useGameTabsSwipe<T extends string>({
         setSwipeState({
           ...swipeState,
           offsetX: 0,
-          direction: null,
           targetTab: null,
           status: 'settling'
         })
@@ -160,7 +163,6 @@ export function useGameTabsSwipe<T extends string>({
       setSwipeState({
         ...swipeState,
         offsetX: 0,
-        direction: null,
         targetTab: null,
         status: 'settling'
       })
@@ -171,27 +173,22 @@ export function useGameTabsSwipe<T extends string>({
     dragStartRef.current = null
     setSwipeState((current) =>
       current?.status === 'dragging'
-        ? {
-            ...current,
-            offsetX: 0,
-            direction: null,
-            targetTab: null,
-            status: 'settling'
-          }
+        ? { ...current, offsetX: 0, targetTab: null, status: 'settling' }
         : current
     )
   }
 
   const handleTransitionEnd = (event: ReactTransitionEvent<HTMLDivElement>) => {
+    const completedSwipe = swipeState
     if (
-      event.target !== event.currentTarget ||
-      event.propertyName !== 'transform' ||
-      swipeState?.status !== 'settling'
-    )
+      !completedSwipe ||
+      !isSwipeTransitionEnd(event, completedSwipe.status)
+    ) {
       return
+    }
 
-    if (swipeState.targetTab !== null) {
-      onNavigate(swipeState.targetTab)
+    if (completedSwipe.targetTab !== null) {
+      onNavigate(completedSwipe.targetTab)
     }
     setSwipeState(null)
   }

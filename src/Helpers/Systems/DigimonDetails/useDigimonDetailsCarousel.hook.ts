@@ -6,37 +6,44 @@ import {
   useState
 } from 'react'
 
+import type { SwipeDragStart } from '../../../Types'
+import {
+  SWIPE_COMMIT_AXIS_RATIO,
+  SWIPE_COMMIT_THRESHOLD,
+  SWIPE_DRAG_AXIS_RATIO,
+  SWIPE_DRAG_THRESHOLD,
+  SWIPE_INTERACTIVE_SELECTOR
+} from '../../../Constants/Swipe.constants'
+import {
+  getSwipeDirection,
+  getSwipeDragOffset,
+  getSwipeSettleOffset,
+  isHorizontalSwipe,
+  isSwipeTransitionEnd
+} from '../Swipe'
 import type {
-  DigimonDetailsScreenCarouselState,
-  DigimonDetailsScreenDragStart,
-  DigimonDetailsScreenSwipeDirection
-} from '../../../Types'
-
-type UseDigimonDetailsCarouselProps = {
-  canNavigatePrevious: boolean
-  canNavigateNext: boolean
-  onNavigate: (direction: DigimonDetailsScreenSwipeDirection) => void
-}
+  DigimonDetailsCarouselState,
+  UseDigimonDetailsCarouselProps
+} from './useDigimonDetailsCarousel.type'
 
 export function useDigimonDetailsCarousel({
   canNavigatePrevious,
   canNavigateNext,
   onNavigate
 }: UseDigimonDetailsCarouselProps) {
-  const dragStartRef = useRef<DigimonDetailsScreenDragStart | null>(null)
+  const dragStartRef = useRef<SwipeDragStart | null>(null)
   const [carouselState, setCarouselState] =
-    useState<DigimonDetailsScreenCarouselState | null>(null)
+    useState<DigimonDetailsCarouselState | null>(null)
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
     if (carouselState !== null) return
     if (event.pointerType === 'mouse' && event.button !== 0) return
     if (
       event.target instanceof Element &&
-      event.target.closest(
-        'button, a, input, textarea, select, [role="button"], [role="dialog"], .modal'
-      )
-    )
+      event.target.closest(SWIPE_INTERACTIVE_SELECTOR)
+    ) {
       return
+    }
 
     dragStartRef.current = {
       x: event.clientX,
@@ -53,14 +60,21 @@ export function useDigimonDetailsCarousel({
 
     const deltaX = event.clientX - start.x
     const deltaY = event.clientY - start.y
-    if (Math.abs(deltaX) < 10 || Math.abs(deltaX) < Math.abs(deltaY) * 1.15) {
+    if (
+      !isHorizontalSwipe(
+        deltaX,
+        deltaY,
+        SWIPE_DRAG_THRESHOLD,
+        SWIPE_DRAG_AXIS_RATIO
+      )
+    ) {
       return
     }
 
-    const direction: DigimonDetailsScreenSwipeDirection = deltaX < 0 ? 1 : -1
+    const direction = getSwipeDirection(deltaX)
     const canNavigate = direction === 1 ? canNavigateNext : canNavigatePrevious
     setCarouselState({
-      offsetX: canNavigate ? deltaX : deltaX * 0.15,
+      offsetX: getSwipeDragOffset(deltaX, canNavigate),
       direction: null,
       status: 'dragging'
     })
@@ -73,14 +87,18 @@ export function useDigimonDetailsCarousel({
 
     const deltaX = event.clientX - start.x
     const deltaY = event.clientY - start.y
-    const isHorizontalSwipe =
-      Math.abs(deltaX) >= 70 && Math.abs(deltaX) >= Math.abs(deltaY) * 1.25
-    const direction: DigimonDetailsScreenSwipeDirection = deltaX < 0 ? 1 : -1
+    const shouldNavigate = isHorizontalSwipe(
+      deltaX,
+      deltaY,
+      SWIPE_COMMIT_THRESHOLD,
+      SWIPE_COMMIT_AXIS_RATIO
+    )
+    const direction = getSwipeDirection(deltaX)
     const canNavigate = direction === 1 ? canNavigateNext : canNavigatePrevious
 
-    if (isHorizontalSwipe && canNavigate) {
+    if (shouldNavigate && canNavigate) {
       setCarouselState({
-        offsetX: direction === 1 ? -start.width : start.width,
+        offsetX: getSwipeSettleOffset(direction, start.width),
         direction,
         status: 'settling'
       })
@@ -107,15 +125,16 @@ export function useDigimonDetailsCarousel({
   }
 
   const handleTransitionEnd = (event: ReactTransitionEvent<HTMLDivElement>) => {
+    const completedSwipe = carouselState
     if (
-      event.target !== event.currentTarget ||
-      event.propertyName !== 'transform' ||
-      carouselState?.status !== 'settling'
-    )
+      !completedSwipe ||
+      !isSwipeTransitionEnd(event, completedSwipe.status)
+    ) {
       return
+    }
 
-    if (carouselState.direction !== null) {
-      onNavigate(carouselState.direction)
+    if (completedSwipe.direction !== null) {
+      onNavigate(completedSwipe.direction)
     }
     setCarouselState(null)
   }
