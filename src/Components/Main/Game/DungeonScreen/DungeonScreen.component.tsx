@@ -3,10 +3,9 @@ import type { FC } from 'react'
 import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { WorldPointScreen } from '../WorldPointScreen'
+import type { DungeonScreenProps } from './DungeonScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-import type { DungeonScreenProps } from './DungeonScreen.type'
 
 export const DungeonScreen: FC<DungeonScreenProps> = ({
   point,

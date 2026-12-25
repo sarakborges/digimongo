@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
-import { AuthenticationForm } from './AuthenticationForm'
 import type { AuthenticationProps } from './Authentication.type'
+import { AuthenticationForm } from './AuthenticationForm'
 
 import {
   type AuthenticationMode,

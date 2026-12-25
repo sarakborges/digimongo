@@ -2,9 +2,9 @@ import type { FC } from 'react'
 
 import { ScreenTransition } from '../../Global/ScreenTransition'
 import { IntroductionDialog } from './IntroductionDialog'
+import type { OnboardingProps } from './Onboarding.type'
 import { OnboardingFrame } from './OnboardingFrame'
 import { PlayerNameModal } from './PlayerNameModal'
-import type { OnboardingProps } from './Onboarding.type'
 
 import { useOnboardingFlow } from '../../../Helpers/Systems/Onboarding'
 

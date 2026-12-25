@@ -1,7 +1,4 @@
-import type {
-  SwipeDirection,
-  SwipeInteractionState
-} from '../../../Types'
+import type { SwipeDirection, SwipeInteractionState } from '../../../Types'
 
 export type GameTabsSwipeState<T extends string> = {
   offsetX: number

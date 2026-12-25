@@ -1,8 +1,8 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../DesignSystem/Button'
-import { FaRotate } from 'react-icons/fa6'
 import type { AsyncOperationFeedbackProps } from './AsyncOperationFeedback.type'
+import { FaRotate } from 'react-icons/fa6'
 
 import './AsyncOperationFeedback.style.css'
 

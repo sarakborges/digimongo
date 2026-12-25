@@ -1,6 +1,6 @@
 import { GameListSortScreen } from '../GameListSortScreen'
-import { FaArrowDownAZ } from 'react-icons/fa6'
 import type { PlayerFriendsSortButtonProps } from './PlayerFriendsSortButton.type'
+import { FaArrowDownAZ } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 

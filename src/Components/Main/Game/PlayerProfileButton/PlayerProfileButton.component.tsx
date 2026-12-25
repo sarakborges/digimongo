@@ -1,8 +1,8 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { FaUser } from 'react-icons/fa6'
 import type { PlayerProfileButtonProps } from './PlayerProfileButton.type'
+import { FaUser } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { getPlayerExperienceProgress } from '../../../../Helpers/Progression/getPlayerExperienceProgress.helper'

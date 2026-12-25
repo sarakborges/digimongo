@@ -1,4 +1,5 @@
 import type { FC } from 'react'
+
 import type { MapAttributionProps } from './MapAttribution.type'
 
 import { getTexts } from '../../../../Helpers/Language'

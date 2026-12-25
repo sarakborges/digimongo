@@ -1,4 +1,5 @@
 import type { ItemCategory } from '../../../../Types'
+
 import type { OwnedCatalogItem } from '../../../../Helpers/Systems/Inventory'
 
 export type InventoryCategoryProps = {

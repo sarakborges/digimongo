@@ -1,10 +1,9 @@
 import { Button } from '../../../../DesignSystem/Button'
+import { GameListSortScreen } from '../GameListSortScreen'
+import type { GameListControlsProps } from './GameListControls.type'
 import { FaList, FaTableCells } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-import { GameListSortScreen } from '../GameListSortScreen'
-import type { GameListControlsProps } from './GameListControls.type'
 
 import './GameListControls.style.css'
 

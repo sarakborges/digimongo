@@ -1,7 +1,6 @@
 import { Fragment } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-
 import type { GameTabsProps } from './GameTabs.type'
 
 import './GameTabs.style.css'

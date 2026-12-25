@@ -1,4 +1,7 @@
-import type { InventorySortMethod, InventorySortDirection } from '../../../../Helpers/Systems/Inventory'
+import type {
+  InventorySortDirection,
+  InventorySortMethod
+} from '../../../../Helpers/Systems/Inventory'
 
 export type InventoryScreenControlsProps = {
   format: 'table' | 'list'

@@ -1,6 +1,5 @@
-import type { DigitalEncyclopediaReferenceAttacksProps } from './DigitalEncyclopediaReferenceAttacks.type'
-
 import { DigimonAttackTable } from '../DigimonAttackTable'
+import type { DigitalEncyclopediaReferenceAttacksProps } from './DigitalEncyclopediaReferenceAttacks.type'
 
 import { getDigimonReferenceAttacks } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'

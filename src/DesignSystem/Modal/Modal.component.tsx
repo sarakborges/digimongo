@@ -1,9 +1,8 @@
 import { useContext } from 'react'
 
-import { createPortal } from 'react-dom'
-
-import { ModalPortalTargetContext } from './ModalPortalTarget.context'
 import type { ModalProps } from './Modal.type'
+import { ModalPortalTargetContext } from './ModalPortalTarget.context'
+import { createPortal } from 'react-dom'
 
 import './Modal.motion.css'
 import './Modal.style.css'

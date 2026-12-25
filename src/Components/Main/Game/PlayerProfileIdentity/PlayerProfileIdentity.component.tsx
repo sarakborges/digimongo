@@ -1,8 +1,8 @@
 import type { FC } from 'react'
 
 import { PlayerProfileRenameControl } from '../PlayerProfileRenameControl'
-import { FaUser } from 'react-icons/fa6'
 import type { PlayerProfileIdentityProps } from './PlayerProfileIdentity.type'
+import { FaUser } from 'react-icons/fa6'
 
 import './PlayerProfileIdentity.style.css'
 

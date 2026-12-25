@@ -1,7 +1,5 @@
 import { createElement } from 'react'
-import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
-import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import { getTexts } from '../../Language'
 import type {
   InventoryCategoryGroup,
@@ -9,6 +7,9 @@ import type {
   OwnedCatalogItem
 } from './Inventory.type'
 import { getInventoryCodeCategories } from './getInventoryCodeCategories.helper'
+import { FaBolt, FaMicrochip } from 'react-icons/fa6'
+
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 
 export function getInventoryResourceCategories(
   digitalEnergy: number,

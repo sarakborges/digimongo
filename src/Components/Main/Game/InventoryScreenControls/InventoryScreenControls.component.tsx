@@ -1,10 +1,9 @@
-import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
 import type { GameListSortOption } from '../GameListControls'
+import { GameListControls } from '../GameListControls'
 import type { InventoryScreenControlsProps } from './InventoryScreenControls.type'
+import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-import { GameListControls } from '../GameListControls'
 
 export function InventoryScreenControls({
   format,
@@ -13,19 +12,20 @@ export function InventoryScreenControls({
   onFormatChange,
   onSortChange
 }: InventoryScreenControlsProps) {
-  const sortOptions: GameListSortOption<InventoryScreenControlsProps['sortMethod']>[] =
-    [
-      {
-        value: 'name',
-        label: getTexts('GAME_INVENTORY_SORT_NAME'),
-        icon: <FaArrowDownAZ aria-hidden="true" />
-      },
-      {
-        value: 'quantity',
-        label: getTexts('GAME_INVENTORY_SORT_QUANTITY'),
-        icon: <FaArrowDownWideShort aria-hidden="true" />
-      }
-    ]
+  const sortOptions: GameListSortOption<
+    InventoryScreenControlsProps['sortMethod']
+  >[] = [
+    {
+      value: 'name',
+      label: getTexts('GAME_INVENTORY_SORT_NAME'),
+      icon: <FaArrowDownAZ aria-hidden="true" />
+    },
+    {
+      value: 'quantity',
+      label: getTexts('GAME_INVENTORY_SORT_QUANTITY'),
+      icon: <FaArrowDownWideShort aria-hidden="true" />
+    }
+  ]
 
   return (
     <GameListControls

@@ -1,13 +1,10 @@
 import { createElement } from 'react'
-import { FaMicrochip } from 'react-icons/fa6'
 
 import type { DigimonAttribute } from '../../../Types'
 import { getDigimonAttributePresentation } from '../../Digimon'
 import { getTexts } from '../../Language'
-import type {
-  InventoryCategoryGroup,
-  OwnedCatalogItem
-} from './Inventory.type'
+import type { InventoryCategoryGroup, OwnedCatalogItem } from './Inventory.type'
+import { FaMicrochip } from 'react-icons/fa6'
 
 export function getInventoryCodeCategories(
   fieldCodes: Record<string, number>,

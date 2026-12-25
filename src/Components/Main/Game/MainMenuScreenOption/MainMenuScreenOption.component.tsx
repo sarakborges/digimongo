@@ -10,7 +10,12 @@ export function MainMenuScreenOption({
   onClick
 }: MainMenuScreenOptionProps) {
   return (
-    <Button type="button" variant="ghost" data-control="main-menu-option" onClick={onClick}>
+    <Button
+      type="button"
+      variant="ghost"
+      data-control="main-menu-option"
+      onClick={onClick}
+    >
       <span className="main-menu-screen-option-icon">{icon}</span>
       <span className="main-menu-screen-option-copy">
         <strong>{title}</strong>

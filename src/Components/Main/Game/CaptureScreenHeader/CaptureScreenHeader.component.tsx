@@ -1,6 +1,6 @@
 import { Button } from '../../../../DesignSystem/Button'
-import { FaPersonRunning } from 'react-icons/fa6'
 import type { CaptureScreenHeaderProps } from './CaptureScreenHeader.type'
+import { FaPersonRunning } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 

@@ -1,5 +1,5 @@
-import { FaUser } from 'react-icons/fa6'
 import type { PlayerProfileHeaderProps } from './PlayerProfileHeader.type'
+import { FaUser } from 'react-icons/fa6'
 
 import './PlayerProfileHeader.style.css'
 

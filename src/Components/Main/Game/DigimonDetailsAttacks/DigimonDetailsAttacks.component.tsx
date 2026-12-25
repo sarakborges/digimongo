@@ -1,6 +1,5 @@
-import type { DigimonDetailsAttacksProps } from './DigimonDetailsAttacks.type'
-
 import { DigimonAttackTable } from '../DigimonAttackTable'
+import type { DigimonDetailsAttacksProps } from './DigimonDetailsAttacks.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 

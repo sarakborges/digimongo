@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
-import type { DigimonDetailsEvaluationProps } from './DigimonDetailsEvaluation.type'
 
+import type { DigimonDetailsEvaluationProps } from './DigimonDetailsEvaluation.type'
 import { FaStar } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'

@@ -2,8 +2,8 @@ import { useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { NameEditModal } from '../NameEditModal'
-import { FaPencil } from 'react-icons/fa6'
 import type { PlayerProfileRenameControlProps } from './PlayerProfileRenameControl.type'
+import { FaPencil } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { isPlayerCloudConflictError } from '../../../../Helpers/Systems/PlayerCloud'

@@ -1,9 +1,8 @@
 import { Button } from '../../../../DesignSystem/Button'
+import type { DigimonEvolutionModalActionsProps } from './DigimonEvolutionModalActions.type'
 import { FaCheck, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-
-import type { DigimonEvolutionModalActionsProps } from './DigimonEvolutionModalActions.type'
 
 export function DigimonEvolutionModalActions({
   canConfirm,

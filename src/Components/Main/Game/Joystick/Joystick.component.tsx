@@ -4,6 +4,7 @@ import {
   useRef,
   useState
 } from 'react'
+
 import type { JoystickProps } from './Joystick.type'
 
 import { getTexts } from '../../../../Helpers/Language'

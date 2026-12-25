@@ -1,4 +1,5 @@
 import type { AnimationEvent } from 'react'
+
 import type { ScreenTransitionProps } from './ScreenTransition.type'
 
 import './ScreenTransition.style.css'

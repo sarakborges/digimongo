@@ -1,6 +1,5 @@
-import { FaUser } from 'react-icons/fa6'
-
 import type { IntroductionDialogSpeakerProps } from './IntroductionDialogSpeaker.type'
+import { FaUser } from 'react-icons/fa6'
 
 import './IntroductionDialogSpeaker.style.css'
 

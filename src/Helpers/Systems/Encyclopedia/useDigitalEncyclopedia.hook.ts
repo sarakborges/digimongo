@@ -22,8 +22,7 @@ export function useDigitalEncyclopedia(
   )
   const [sortMethod, setSortMethod] =
     useState<DigitalEncyclopediaSortMethod>('name')
-  const [sortDirection, setSortDirection] =
-    useState<SortDirection>('ascending')
+  const [sortDirection, setSortDirection] = useState<SortDirection>('ascending')
 
   const allSpeciesList = useMemo(
     () =>

@@ -1,8 +1,7 @@
+import type { PlayerProfileStatsProps } from './PlayerProfileStats.type'
 import { FaBolt, FaDragon, FaStar } from 'react-icons/fa6'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-
-import type { PlayerProfileStatsProps } from './PlayerProfileStats.type'
 
 import './PlayerProfileStats.style.css'
 

@@ -1,7 +1,6 @@
-import type { CaptureScreenArenaProps } from './CaptureScreenArena.type'
-
 import { CaptureScreenFeedback } from '../CaptureScreenFeedback'
 import { CaptureScreenTarget } from '../CaptureScreenTarget'
+import type { CaptureScreenArenaProps } from './CaptureScreenArena.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 

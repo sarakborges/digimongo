@@ -1,8 +1,8 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { FaBars } from 'react-icons/fa6'
 import type { MainMenuButtonProps } from './MainMenuButton.type'
+import { FaBars } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 

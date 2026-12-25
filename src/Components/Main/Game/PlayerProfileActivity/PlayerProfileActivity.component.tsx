@@ -3,7 +3,6 @@ import type { FC } from 'react'
 import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'
 import { PlayerProfileMetricsList } from '../PlayerProfileMetricsList'
 import { PlayerProfileStreaks } from '../PlayerProfileStreaks'
-
 import type { PlayerProfileActivityProps } from './PlayerProfileActivity.type'
 
 import './PlayerProfileActivity.style.css'

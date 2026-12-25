@@ -1,7 +1,7 @@
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
-import { FaMagnifyingGlass, FaXmark } from 'react-icons/fa6'
 import type { PlayerFriendsListControlsProps } from './PlayerFriendsListControls.type'
+import { FaMagnifyingGlass, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 

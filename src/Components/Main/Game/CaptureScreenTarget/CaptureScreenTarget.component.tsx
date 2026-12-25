@@ -1,6 +1,5 @@
-import type { CaptureScreenTargetProps } from './CaptureScreenTarget.type'
-
 import { DigimonArtwork } from '../DigimonArtwork'
+import type { CaptureScreenTargetProps } from './CaptureScreenTarget.type'
 
 import './CaptureScreenTarget.style.css'
 

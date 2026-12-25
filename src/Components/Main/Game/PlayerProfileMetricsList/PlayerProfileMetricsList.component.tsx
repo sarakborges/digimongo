@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 
-import { FaCircleQuestion } from 'react-icons/fa6'
 import type { PlayerProfileMetricsListProps } from './PlayerProfileMetricsList.type'
+import { FaCircleQuestion } from 'react-icons/fa6'
 
 import { getTextLocale } from '../../../../Helpers/Language'
 import { getPlayerProfileMetricGroups } from '../../../../Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper'

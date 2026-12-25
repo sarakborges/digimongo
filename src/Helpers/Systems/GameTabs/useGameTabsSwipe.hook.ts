@@ -6,14 +6,7 @@ import {
   useState
 } from 'react'
 
-import type { SwipeDragStart, SwipeDirection } from '../../../Types'
-import {
-  SWIPE_COMMIT_AXIS_RATIO,
-  SWIPE_COMMIT_THRESHOLD,
-  SWIPE_DRAG_AXIS_RATIO,
-  SWIPE_DRAG_THRESHOLD,
-  SWIPE_INTERACTIVE_SELECTOR
-} from '../../../Constants/Swipe.constants'
+import type { SwipeDirection, SwipeDragStart } from '../../../Types'
 import {
   getSwipeDirection,
   getSwipeDragOffset,
@@ -25,6 +18,14 @@ import type {
   GameTabsSwipeState,
   UseGameTabsSwipeProps
 } from './useGameTabsSwipe.type'
+
+import {
+  SWIPE_COMMIT_AXIS_RATIO,
+  SWIPE_COMMIT_THRESHOLD,
+  SWIPE_DRAG_AXIS_RATIO,
+  SWIPE_DRAG_THRESHOLD,
+  SWIPE_INTERACTIVE_SELECTOR
+} from '../../../Constants/Swipe.constants'
 
 export function useGameTabsSwipe<T extends string>({
   activeTab,

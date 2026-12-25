@@ -1,4 +1,5 @@
 import { MainMenuScreenOption } from '../MainMenuScreenOption'
+import type { MainMenuScreenOptionsProps } from './MainMenuScreenOptions.type'
 import {
   FaBookOpen,
   FaBoxOpen,
@@ -6,7 +7,6 @@ import {
   FaLayerGroup,
   FaRightFromBracket
 } from 'react-icons/fa6'
-import type { MainMenuScreenOptionsProps } from './MainMenuScreenOptions.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 

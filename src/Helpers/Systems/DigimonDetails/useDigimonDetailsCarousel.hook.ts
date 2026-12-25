@@ -8,13 +8,6 @@ import {
 
 import type { SwipeDragStart } from '../../../Types'
 import {
-  SWIPE_COMMIT_AXIS_RATIO,
-  SWIPE_COMMIT_THRESHOLD,
-  SWIPE_DRAG_AXIS_RATIO,
-  SWIPE_DRAG_THRESHOLD,
-  SWIPE_INTERACTIVE_SELECTOR
-} from '../../../Constants/Swipe.constants'
-import {
   getSwipeDirection,
   getSwipeDragOffset,
   getSwipeSettleOffset,
@@ -25,6 +18,14 @@ import type {
   DigimonDetailsCarouselState,
   UseDigimonDetailsCarouselProps
 } from './useDigimonDetailsCarousel.type'
+
+import {
+  SWIPE_COMMIT_AXIS_RATIO,
+  SWIPE_COMMIT_THRESHOLD,
+  SWIPE_DRAG_AXIS_RATIO,
+  SWIPE_DRAG_THRESHOLD,
+  SWIPE_INTERACTIVE_SELECTOR
+} from '../../../Constants/Swipe.constants'
 
 export function useDigimonDetailsCarousel({
   canNavigatePrevious,
