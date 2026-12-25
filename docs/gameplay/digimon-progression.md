@@ -333,7 +333,7 @@ Koromon:
 | Virus Busters (VB) Code   |                      15% |
 | Metal Empire (ME) Code    |                       5% |
 | Vaccine Code              |                       5% |
-| 5.000 Digital Energy      | Obrigatório; 0% |
+| 5.000 Digital Energy      |          Obrigatório; 0% |
 
 A quantidade selecionada de cada requisito multiplica sua contribuição. Assim,
 qualquer composição disponível que alcance 100% libera a evolução; os recursos

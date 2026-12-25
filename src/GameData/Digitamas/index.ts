@@ -1,5 +1,6 @@
-import digitamas from '../Catalogs/digitamas.json'
 import type { DigitamaDefinition } from '../../Types'
+
+import digitamas from '../Catalogs/digitamas.json'
 
 export type { DigitamaDefinition } from '../../Types'
 

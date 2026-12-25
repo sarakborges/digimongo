@@ -163,46 +163,46 @@ A escala afeta CP e HP derivados de todas as instâncias existentes dessas espé
 
 ### Base stats de In-Training
 
-| Species | Attack | Defense | Stamina |
-| --- | ---: | ---: | ---: |
-| Baumon | 94 | 101 | 137 |
-| Bibimon | 101 | 89 | 132 |
-| Bosamon | 89 | 108 | 139 |
-| Budmon | 91 | 96 | 139 |
-| Chappumon | 86 | 108 | 144 |
-| Chibimon | 72 | 91 | 132 |
-| Chicchimon | 91 | 96 | 139 |
-| Chocomon | 53 | 103 | 142 |
-| Dorimon | 96 | 91 | 134 |
-| Furafimon | 101 | 86 | 130 |
-| Furimon | 96 | 103 | 127 |
-| Gigimon | 101 | 82 | 132 |
-| Gummymon | 82 | 84 | 144 |
-| Hopmon | 72 | 120 | 134 |
-| Kapurimon | 101 | 110 | 120 |
-| Koromon | 67 | 91 | 134 |
-| Kyokyomon | 101 | 96 | 130 |
-| Minomon | 53 | 132 | 130 |
-| Mochimon | 72 | 115 | 142 |
-| Munmon | 86 | 101 | 139 |
-| Nyaromon | 62 | 91 | 134 |
-| Pagumon | 94 | 91 | 132 |
-| Pokomon | 86 | 84 | 134 |
-| Poromon | 58 | 94 | 137 |
-| Puchimeramon | 106 | 86 | 125 |
-| Pukamon | 77 | 86 | 142 |
-| Pusurimon | 103 | 96 | 127 |
-| Puyoyomon | 89 | 103 | 142 |
-| Pyocomon | 58 | 91 | 139 |
-| Sakuttomon | 110 | 94 | 125 |
-| Shaomon | 96 | 101 | 125 |
-| Tanemon | 53 | 122 | 134 |
-| Tokomon | 91 | 74 | 127 |
-| Tsumemon | 101 | 91 | 130 |
-| Tunomon | 62 | 96 | 130 |
-| Upamon | 62 | 91 | 134 |
-| Wanyamon | 91 | 82 | 134 |
-| Yarmon | 72 | 86 | 132 |
+| Species      | Attack | Defense | Stamina |
+| ------------ | -----: | ------: | ------: |
+| Baumon       |     94 |     101 |     137 |
+| Bibimon      |    101 |      89 |     132 |
+| Bosamon      |     89 |     108 |     139 |
+| Budmon       |     91 |      96 |     139 |
+| Chappumon    |     86 |     108 |     144 |
+| Chibimon     |     72 |      91 |     132 |
+| Chicchimon   |     91 |      96 |     139 |
+| Chocomon     |     53 |     103 |     142 |
+| Dorimon      |     96 |      91 |     134 |
+| Furafimon    |    101 |      86 |     130 |
+| Furimon      |     96 |     103 |     127 |
+| Gigimon      |    101 |      82 |     132 |
+| Gummymon     |     82 |      84 |     144 |
+| Hopmon       |     72 |     120 |     134 |
+| Kapurimon    |    101 |     110 |     120 |
+| Koromon      |     67 |      91 |     134 |
+| Kyokyomon    |    101 |      96 |     130 |
+| Minomon      |     53 |     132 |     130 |
+| Mochimon     |     72 |     115 |     142 |
+| Munmon       |     86 |     101 |     139 |
+| Nyaromon     |     62 |      91 |     134 |
+| Pagumon      |     94 |      91 |     132 |
+| Pokomon      |     86 |      84 |     134 |
+| Poromon      |     58 |      94 |     137 |
+| Puchimeramon |    106 |      86 |     125 |
+| Pukamon      |     77 |      86 |     142 |
+| Pusurimon    |    103 |      96 |     127 |
+| Puyoyomon    |     89 |     103 |     142 |
+| Pyocomon     |     58 |      91 |     139 |
+| Sakuttomon   |    110 |      94 |     125 |
+| Shaomon      |     96 |     101 |     125 |
+| Tanemon      |     53 |     122 |     134 |
+| Tokomon      |     91 |      74 |     127 |
+| Tsumemon     |    101 |      91 |     130 |
+| Tunomon      |     62 |      96 |     130 |
+| Upamon       |     62 |      91 |     134 |
+| Wanyamon     |     91 |      82 |     134 |
+| Yarmon       |     72 |      86 |     132 |
 
 Os atributos continuam preservando as tendências individuais de cada espécie. Atributos e CP do jogo são regras de balanceamento próprias do Digimon GO.
 
@@ -242,46 +242,46 @@ Somente Fields publicados em fontes oficiais podem constar em `fields`. Não há
 
 ### In-Training
 
-| Species | Official Fields |
-| --- | --- |
-| Baumon | — |
-| Bibimon | — |
-| Bosamon | — |
-| Budmon | — |
-| Chappumon | — |
-| Chibimon | Dragon's Roar |
-| Chicchimon | — |
-| Chocomon | — |
-| Dorimon | — |
-| Furafimon | — |
-| Furimon | — |
-| Gigimon | Dragon's Roar |
-| Gummymon | — |
-| Hopmon | Metal Empire |
-| Kapurimon | Metal Empire, Nightmare Soldiers |
-| Koromon | Virus Busters |
-| Kyokyomon | — |
-| Minomon | — |
-| Mochimon | Nature Spirits |
-| Munmon | — |
-| Nyaromon | Virus Busters |
-| Pagumon | — |
-| Pokomon | — |
-| Poromon | Wind Guardians |
-| Puchimeramon | Nightmare Soldiers |
-| Pukamon | Deep Savers |
-| Pusurimon | — |
-| Puyoyomon | — |
-| Pyocomon | Wind Guardians |
-| Sakuttomon | — |
-| Shaomon | — |
-| Tanemon | — |
-| Tokomon | Virus Busters |
-| Tsumemon | — |
-| Tunomon | — |
-| Upamon | Deep Savers |
-| Wanyamon | Nature Spirits |
-| Yarmon | — |
+| Species      | Official Fields                  |
+| ------------ | -------------------------------- |
+| Baumon       | —                                |
+| Bibimon      | —                                |
+| Bosamon      | —                                |
+| Budmon       | —                                |
+| Chappumon    | —                                |
+| Chibimon     | Dragon's Roar                    |
+| Chicchimon   | —                                |
+| Chocomon     | —                                |
+| Dorimon      | —                                |
+| Furafimon    | —                                |
+| Furimon      | —                                |
+| Gigimon      | Dragon's Roar                    |
+| Gummymon     | —                                |
+| Hopmon       | Metal Empire                     |
+| Kapurimon    | Metal Empire, Nightmare Soldiers |
+| Koromon      | Virus Busters                    |
+| Kyokyomon    | —                                |
+| Minomon      | —                                |
+| Mochimon     | Nature Spirits                   |
+| Munmon       | —                                |
+| Nyaromon     | Virus Busters                    |
+| Pagumon      | —                                |
+| Pokomon      | —                                |
+| Poromon      | Wind Guardians                   |
+| Puchimeramon | Nightmare Soldiers               |
+| Pukamon      | Deep Savers                      |
+| Pusurimon    | —                                |
+| Puyoyomon    | —                                |
+| Pyocomon     | Wind Guardians                   |
+| Sakuttomon   | —                                |
+| Shaomon      | —                                |
+| Tanemon      | —                                |
+| Tokomon      | Virus Busters                    |
+| Tsumemon     | —                                |
+| Tunomon      | —                                |
+| Upamon       | Deep Savers                      |
+| Wanyamon     | Nature Spirits                   |
+| Yarmon       | —                                |
 
 ### Rookie
 

@@ -10,10 +10,7 @@
   "description": "A mischievous Digimon that delights in startling others by splashing them with ink. It uses the paint-like substance expelled from its mouth to cover unsuspecting playmates.",
   "referenceUrl": "https://wikimon.net/Yarmon",
   "image": "/digimons/yarmon.png",
-  "attackIds": [
-    "paint-splash",
-    "rolling-black"
-  ],
+  "attackIds": ["paint-splash", "rolling-black"],
   "baseStats": {
     "attack": 72,
     "defense": 86,
@@ -33,14 +30,8 @@
       "max": 35
     },
     "movementFrequency": 0.8,
-    "movementPatterns": [
-      "horizontal",
-      "vertical",
-      "diagonal"
-    ],
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
     "movementBehavior": "chaotic"
   },
-  "patternIds": [
-    "yarmon-to-impmon"
-  ]
+  "patternIds": ["yarmon-to-impmon"]
 }

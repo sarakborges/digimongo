@@ -16,10 +16,7 @@
   },
   "description": "A young dinosaur-like Reptile Digimon with a high instinct for combat. Beneath its playful curiosity lies the ferocity of a carnivore, and its Digital Hazard mark warns of its potential to cause major damage to computer data.",
   "referenceUrl": "https://wikimon.net/Guilmon",
-  "attackIds": [
-    "wild-scratch",
-    "fireball"
-  ],
+  "attackIds": ["wild-scratch", "fireball"],
   "baseStats": {
     "attack": 168,
     "defense": 134,
@@ -39,11 +36,7 @@
       "max": 44
     },
     "movementFrequency": 0.38,
-    "movementPatterns": [
-      "horizontal",
-      "vertical",
-      "diagonal"
-    ],
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
     "movementBehavior": "chaotic"
   },
   "referenceAttacks": [

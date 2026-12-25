@@ -10,10 +10,7 @@
   "description": "A mischievous small Digimon that uses the ear-like growths on its head to fly close to the ground and tease others.",
   "referenceUrl": "https://wikimon.net/Pagumon",
   "image": "/digimons/pagumon.png",
-  "attackIds": [
-    "awa",
-    "doku-no-awa"
-  ],
+  "attackIds": ["awa", "doku-no-awa"],
   "baseStats": {
     "attack": 94,
     "defense": 91,
@@ -28,11 +25,7 @@
     "movementSpeed": 19,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
-    "movementPatterns": [
-      "vertical"
-    ]
+    "movementPatterns": ["vertical"]
   },
-  "patternIds": [
-    "pagumon-to-gazimon"
-  ]
+  "patternIds": ["pagumon-to-gazimon"]
 }

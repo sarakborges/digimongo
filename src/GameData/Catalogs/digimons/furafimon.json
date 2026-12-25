@@ -10,10 +10,7 @@
   "description": "A small bird Digimon that hides among forest leaves and climbs vertical tree trunks with great agility.",
   "referenceUrl": "https://wikimon.net/Fluffymon",
   "image": "/digimons/furafimon.png",
-  "attackIds": [
-    "tackle-fast",
-    "birdy-head"
-  ],
+  "attackIds": ["tackle-fast", "birdy-head"],
   "baseStats": {
     "attack": 101,
     "defense": 86,
@@ -28,11 +25,7 @@
     "movementSpeed": 28,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
-    "movementPatterns": [
-      "diagonal"
-    ]
+    "movementPatterns": ["diagonal"]
   },
-  "patternIds": [
-    "furafimon-to-pteromon"
-  ]
+  "patternIds": ["furafimon-to-pteromon"]
 }

@@ -10,10 +10,7 @@
   },
   "description": "One of the Legend-Arms, a group of Digimon capable of transforming into weapons. Ludomon is the only member able to transform into a shield. It carries sturdy steel shields on its head and arms, protecting itself and others from attacks in every direction.",
   "referenceUrl": "https://wikimon.net/Ludomon",
-  "attackIds": [
-    "charge",
-    "wall-rake"
-  ],
+  "attackIds": ["charge", "wall-rake"],
   "baseStats": {
     "attack": 140,
     "defense": 179,
@@ -33,11 +30,7 @@
       "max": 23
     },
     "movementFrequency": 0.9,
-    "movementPatterns": [
-      "horizontal"
-    ]
+    "movementPatterns": ["horizontal"]
   },
-  "referenceAttacks": [
-    "Wall Rake"
-  ]
+  "referenceAttacks": ["Wall Rake"]
 }

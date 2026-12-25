@@ -3,19 +3,14 @@
   "name": "Hagurumon",
   "japaneseName": "ハグルモン",
   "image": "/digimons/hagurumon.png",
-  "fields": [
-    "Metal Empire"
-  ],
+  "fields": ["Metal Empire"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A mutant Machine Digimon shaped like a gear. Countless gears rotate inside its body, and if even one is removed, all of them stop, threatening its vital functions. It can implant a computer virus in an opponent to manipulate them, though it has no sense of self and does not realize when others exploit it.",
   "referenceUrl": "https://wikimon.net/Hagurumon",
-  "attackIds": [
-    "command-input",
-    "darkness-gear"
-  ],
+  "attackIds": ["command-input", "darkness-gear"],
   "baseStats": {
     "attack": 134,
     "defense": 168,
@@ -35,11 +30,7 @@
       "max": 31
     },
     "movementFrequency": 0.62,
-    "movementPatterns": [
-      "horizontal",
-      "vertical",
-      "diagonal"
-    ],
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
     "movementBehavior": "chaotic"
   },
   "referenceAttacks": [

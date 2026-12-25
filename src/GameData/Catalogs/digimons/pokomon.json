@@ -10,10 +10,7 @@
   "description": "A nocturnal Baby Digimon that appears only on moonlit nights and is difficult to spot. It moves quickly, avoids being seen, and uses a stone-like technique that releases toxic gas.",
   "referenceUrl": "https://wikimon.net/Pokomon",
   "image": "/digimons/pokomon.png",
-  "attackIds": [
-    "tackle-fast",
-    "sesshouseki"
-  ],
+  "attackIds": ["tackle-fast", "sesshouseki"],
   "baseStats": {
     "attack": 86,
     "defense": 84,
@@ -33,14 +30,8 @@
       "max": 44
     },
     "movementFrequency": 0.65,
-    "movementPatterns": [
-      "horizontal",
-      "vertical",
-      "diagonal"
-    ],
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
     "movementBehavior": "chaotic"
   },
-  "patternIds": [
-    "pokomon-to-renamon"
-  ]
+  "patternIds": ["pokomon-to-renamon"]
 }

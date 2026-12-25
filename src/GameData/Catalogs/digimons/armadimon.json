@@ -3,20 +3,14 @@
   "name": "Armadimon",
   "japaneseName": "アルマジモン",
   "image": "/digimons/armadimon.png",
-  "fields": [
-    "Deep Savers",
-    "Nature Spirits"
-  ],
+  "fields": ["Deep Savers", "Nature Spirits"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A Mammal Digimon whose body is covered in a hard shell. It has a carefree, charming personality and great physical strength, and can curl up into a ball to rush an opponent. As an ancient species, it can also use special Armor Evolutions.",
   "referenceUrl": "https://wikimon.net/Armadimon",
-  "attackIds": [
-    "scratch-beat",
-    "rolling-stone"
-  ],
+  "attackIds": ["scratch-beat", "rolling-stone"],
   "baseStats": {
     "attack": 140,
     "defense": 176,
@@ -36,13 +30,7 @@
       "max": 26
     },
     "movementFrequency": 0.9,
-    "movementPatterns": [
-      "horizontal"
-    ]
+    "movementPatterns": ["horizontal"]
   },
-  "referenceAttacks": [
-    "Scratch Beat",
-    "Rolling Stone",
-    "Rigid Block"
-  ]
+  "referenceAttacks": ["Scratch Beat", "Rolling Stone", "Rigid Block"]
 }
