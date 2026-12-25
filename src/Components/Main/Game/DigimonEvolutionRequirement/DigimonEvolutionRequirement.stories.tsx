@@ -1,6 +1,4 @@
-import {
-  DigimonEvolutionRequirement
-} from './DigimonEvolutionRequirement.component'
+import { DigimonEvolutionRequirement } from './DigimonEvolutionRequirement.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
