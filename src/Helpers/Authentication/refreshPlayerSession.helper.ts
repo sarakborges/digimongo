@@ -1,6 +1,5 @@
-import type { AuthSession } from './authenticate.helper'
-
 import { getPlayerCloudApiBaseUrl } from '../Systems/PlayerCloud/playerCloudStore.helper'
+import type { AuthSession } from './authenticate.helper'
 
 function isAuthSession(value: unknown): value is AuthSession {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
