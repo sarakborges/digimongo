@@ -144,54 +144,67 @@ The shared Field catalog is defined in `src/GameData/Catalogs/fields.json`. It c
 
 Each supported Field has one corresponding Digitama definition in `src/GameData/Catalogs/digitamas.json`. New Digitamas store that definition's ID in `digitamaId`; older Digitamas without a Field-specific ID remain readable.
 
-Use the Field listed by the species reference profile whenever one is available. When a profile does not list a Field, the game catalogue assigns an internal gameplay classification based on the species description and the established Field themes (habitat, ecology, and creature type). These assigned values are not official franchise listings. Every playable species must have at least one Field; the table at the end marks gameplay classifications explicitly.
+Use somente os Fields explicitamente listados em fontes oficiais para cada espécie. Não atribua Fields internos para preencher lacunas de gameplay. Quando um perfil oficial não lista Fields, o registro deve usar `fields: []`; essas espécies continuam elegíveis para spawns selvagens e nests, mas não podem sair de Digitamas vinculados a Fields.
+
+Cada Digitama possui `hatchingChance`, uma lista de `{ speciesId, weight }`. Ela é derivada do pool `wild-common`: inclui somente espécies que listam oficialmente o Field daquele Digitama e copia exatamente o peso de spawn da espécie. Espécies com vários Fields podem aparecer em vários Digitamas. Espécies sem Field oficial não aparecem em nenhum `hatchingChance`. Os pesos são relativos e são normalizados dentro do Digitama durante a seleção.
+
+A distribuição uniforme de obtenção dos nove tipos de Digitama é independente das chances de eclosão.
 
 ## Base-stat balance
 
-The Digimon Reference Book describes Baby II / In-Training Digimon as unable to fight and generally having poor offensive capability. The base-stat scale therefore keeps attack modest across this stage. Individual differences reflect the profile descriptions: shells and protective traits lean toward defense; mobility, bites, ramming, or poison techniques receive a restrained attack increase; stamina represents the ability to keep moving or endure. These are Digimon GO gameplay values, not official franchise statistics.
+Os atributos são valores de gameplay, não estatísticas oficiais da franquia. O catálogo mantém a identidade relativa de Attack, Defense e Stamina de cada espécie, mas usa escalas distintas por estágio:
 
-| Species      | Attack | Defense | Stamina |
-| ------------ | -----: | ------: | ------: |
-| Baumon       |     39 |      42 |      57 |
-| Bibimon      |     42 |      37 |      55 |
-| Bosamon      |     37 |      45 |      58 |
-| Budmon       |     38 |      40 |      58 |
-| Chappumon    |     36 |      45 |      60 |
-| Chibimon     |     30 |      38 |      55 |
-| Chicchimon   |     38 |      40 |      58 |
-| Chocomon     |     22 |      43 |      59 |
-| Dorimon      |     40 |      38 |      56 |
-| Furafimon    |     42 |      36 |      54 |
-| Furimon      |     40 |      43 |      53 |
-| Gigimon      |     42 |      34 |      55 |
-| Gummymon     |     34 |      35 |      60 |
-| Hopmon       |     30 |      50 |      56 |
-| Kapurimon    |     42 |      46 |      50 |
-| Koromon      |     28 |      38 |      56 |
-| Kyokyomon    |     42 |      40 |      54 |
-| Minomon      |     22 |      55 |      54 |
-| Mochimon     |     30 |      48 |      59 |
-| Munmon       |     36 |      42 |      58 |
-| Nyaromon     |     26 |      38 |      56 |
-| Pagumon      |     39 |      38 |      55 |
-| Pokomon      |     36 |      35 |      56 |
-| Poromon      |     24 |      39 |      57 |
-| Puchimeramon |     44 |      36 |      52 |
-| Pukamon      |     32 |      36 |      59 |
-| Pusurimon    |     43 |      40 |      53 |
-| Puyoyomon    |     37 |      43 |      59 |
-| Pyocomon     |     24 |      38 |      58 |
-| Sakuttomon   |     46 |      39 |      52 |
-| Shaomon      |     40 |      42 |      52 |
-| Tanemon      |     22 |      51 |      56 |
-| Tokomon      |     38 |      31 |      53 |
-| Tsumemon     |     42 |      38 |      54 |
-| Tunomon      |     26 |      40 |      54 |
-| Upamon       |     26 |      38 |      56 |
-| Wanyamon     |     38 |      34 |      56 |
-| Yarmon       |     30 |      36 |      55 |
+- **In-Training:** cada atributo original multiplicado por 2,4 e arredondado para o inteiro mais próximo.
+- **Rookie:** cada atributo original multiplicado por 2,8 e arredondado para o inteiro mais próximo.
 
-The `attribute` field is `No Attribute` for this stage. The move assignment to `fast` or `charged`, element, damage, cooldown, IVs, and CP are Digimon GO game rules, not official values.
+A fórmula de CP permanece inalterada. A simulação percorreu todos os 4.096 conjuntos de IVs possíveis (0–15 em cada atributo), todos os níveis de 1 a 50 em passos de 0,5 e todas as espécies: nenhum treino In-Training ou Rookie resultou em CP igual ou menor que o anterior. O pior incremento de In-Training foi +1 CP por treino; o pior incremento de Rookie foi +8 CP. Com nível e IVs idênticos, o CP dos Rookies ficou pelo menos 1,8 vez acima do CP de suas formas prévias.
+
+A escala afeta CP e HP derivados de todas as instâncias existentes dessas espécies. O CP não é persistido: ele é recalculado a partir dos novos atributos-base.
+
+### Base stats de In-Training
+
+| Species | Attack | Defense | Stamina |
+| --- | ---: | ---: | ---: |
+| Baumon | 94 | 101 | 137 |
+| Bibimon | 101 | 89 | 132 |
+| Bosamon | 89 | 108 | 139 |
+| Budmon | 91 | 96 | 139 |
+| Chappumon | 86 | 108 | 144 |
+| Chibimon | 72 | 91 | 132 |
+| Chicchimon | 91 | 96 | 139 |
+| Chocomon | 53 | 103 | 142 |
+| Dorimon | 96 | 91 | 134 |
+| Furafimon | 101 | 86 | 130 |
+| Furimon | 96 | 103 | 127 |
+| Gigimon | 101 | 82 | 132 |
+| Gummymon | 82 | 84 | 144 |
+| Hopmon | 72 | 120 | 134 |
+| Kapurimon | 101 | 110 | 120 |
+| Koromon | 67 | 91 | 134 |
+| Kyokyomon | 101 | 96 | 130 |
+| Minomon | 53 | 132 | 130 |
+| Mochimon | 72 | 115 | 142 |
+| Munmon | 86 | 101 | 139 |
+| Nyaromon | 62 | 91 | 134 |
+| Pagumon | 94 | 91 | 132 |
+| Pokomon | 86 | 84 | 134 |
+| Poromon | 58 | 94 | 137 |
+| Puchimeramon | 106 | 86 | 125 |
+| Pukamon | 77 | 86 | 142 |
+| Pusurimon | 103 | 96 | 127 |
+| Puyoyomon | 89 | 103 | 142 |
+| Pyocomon | 58 | 91 | 139 |
+| Sakuttomon | 110 | 94 | 125 |
+| Shaomon | 96 | 101 | 125 |
+| Tanemon | 53 | 122 | 134 |
+| Tokomon | 91 | 74 | 127 |
+| Tsumemon | 101 | 91 | 130 |
+| Tunomon | 62 | 96 | 130 |
+| Upamon | 62 | 91 | 134 |
+| Wanyamon | 91 | 82 | 134 |
+| Yarmon | 72 | 86 | 132 |
+
+Os atributos continuam preservando as tendências individuais de cada espécie. Atributos e CP do jogo são regras de balanceamento próprias do Digimon GO.
 
 ## Reference attack metadata
 
@@ -199,15 +212,14 @@ The `attribute` field is `No Attribute` for this stage. The move assignment to `
 
 ## Spawn distribution
 
-The natural `wild-common` pool now includes all 38 In-Training species. Weights are relative values, not percentages or official rarity data:
+O pool natural `wild-common` contém as 76 espécies atualmente catalogadas: 38 In-Training e 38 Rookies. Os pesos são relativos, não porcentagens:
 
-- Weight **4**: Dorimon, Koromon, Tokomon, Nyaromon, Chibimon, Poromon, Upamon.
-- Weight **2**: Tunomon, Pyocomon, Mochimon, Tanemon, Pukamon, Gigimon, Gummymon, Minomon, Wanyamon, Budmon.
-- Weight **1**: Pokomon, Hopmon, Chocomon, Yarmon, Baumon, Bibimon, Bosamon, Chappumon, Chicchimon, Furafimon, Furimon, Kapurimon, Kyokyomon, Munmon, Pagumon, Puchimeramon, Pusurimon, Puyoyomon, Sakuttomon, Shaomon, Tsumemon.
+- In-Training mantêm os pesos anteriores: 4 para Dorimon, Koromon, Tokomon, Nyaromon, Chibimon, Poromon e Upamon; 2 para Tunomon, Pyocomon, Mochimon, Tanemon, Pukamon, Gigimon, Gummymon, Minomon, Wanyamon e Budmon; 1 para as demais espécies In-Training.
+- Todos os Rookies começam com peso 1. A inclusão de Rookies no pool não altera os pesos das espécies In-Training.
 
-The tiers are a first-pass gameplay distribution. Pokomon receives a lower rate because its profile describes it as appearing only on moonlit nights and being difficult to spot; the remaining weights are internal tuning and should be revisited with encounter data. The natural pool is version 5 and the spawn dataset is version 5.
+O pool `nest-common` também contém todas as 76 espécies, em qualquer estágio, e replica os pesos de `wild-common`. A espécie residente de cada nest continua recebendo 25% de chance dentro do nest; os 75% restantes são resolvidos pelo pool natural sem duplicar a residente. Assim, nests podem selecionar tanto In-Training quanto Rookie e preservam a mesma distribuição-base de raridade do mundo selvagem.
 
-The nest-migration pool lives on the separate `feature/spawn-nests` branch. Its entries must be synchronized with this 38-species catalogue as an integration change after the catalogue is available on that branch; do not introduce nest entries that resolve to species missing from the active build.
+Cada Digitama copia os pesos de `wild-common`, mas filtra a lista exclusivamente pelas espécies com o Field oficial correspondente. Consulte a seção de Fields abaixo para espécies sem Fields oficiais.
 
 ## Artwork
 
@@ -224,75 +236,53 @@ Additional references for the imported species: [Agumon](https://wikimon.net/Agu
 - [Digimon Savers](https://wikimon.net/Digimon_Savers)
 - [Digimon Fields](https://wikimon.net/Field)
 
-### Official and gameplay Field values
-
-Fields explicitly listed on a species profile are preserved as source-listed values. The remaining species receive a gameplay classification derived from their documented profile traits and the Field descriptions. This fills the in-game classification required by collection filters and profile statistics; it must not be represented as an official Field listing. The species table distinguishes these assignments with `(game classification)`.
-
 ## Fields definidos por espécie
 
-Os Fields sem a marcação abaixo são os que constam no perfil da espécie. Os marcados como **classificação do jogo** foram atribuídos a partir da descrição e da ecologia da espécie para que todos os Digimon tenham ao menos um Field utilizável no jogo; não são listagens oficiais da franquia.
+Somente Fields publicados em fontes oficiais podem constar em `fields`. Não há classificação interna. Espécies sem Field oficial usam uma lista vazia e não são elegíveis para eclosão por Digitama; isso não impede sua presença em spawns selvagens ou nests.
 
-| Espécie             | Field                                    |
-| ------------------- | ---------------------------------------- |
-| Baumon              | Nature Spirits (game classification)     |
-| Bibimon             | Nature Spirits (game classification)     |
-| Bosamon             | Nature Spirits (game classification)     |
-| Budmon              | Jungle Troopers (game classification)    |
-| Chappumon           | Deep Savers (game classification)        |
-| Chicchimon          | Wind Guardians (game classification)     |
-| Chibimon (Chicomon) | Dragon's Roar                            |
-| Chocomon            | Nature Spirits (game classification)     |
-| Dorimon             | Nature Spirits (game classification)     |
-| Furafimon           | Wind Guardians (game classification)     |
-| Furimon             | Dragon's Roar (game classification)      |
-| Gigimon             | Dragon's Roar                            |
-| Gummymon            | Nature Spirits (game classification)     |
-| Hopmon              | Metal Empire                             |
-| Kapurimon           | Metal Empire, Nightmare Soldiers         |
-| Koromon             | Virus Busters                            |
-| Kyokyomon           | Dragon's Roar (game classification)      |
-| Minomon             | Jungle Troopers (game classification)    |
-| Mochimon            | Nature Spirits                           |
-| Munmon              | Nightmare Soldiers (game classification) |
-| Nyaromon            | Virus Busters                            |
-| Pagumon             | Nightmare Soldiers (game classification) |
-| Pokomon             | Nightmare Soldiers (game classification) |
-| Poromon             | Wind Guardians                           |
-| Puchimeramon        | Nightmare Soldiers                       |
-| Pukamon             | Deep Savers                              |
-| Pusurimon           | Nature Spirits (game classification)     |
-| Puyoyomon           | Deep Savers (game classification)        |
-| Pyocomon            | Wind Guardians                           |
-| Sakuttomon          | Metal Empire (game classification)       |
-| Shaomon             | Nature Spirits (game classification)     |
-| Tanemon             | Jungle Troopers (game classification)    |
-| Tokomon             | Virus Busters                            |
-| Tsumemon            | Nightmare Soldiers (game classification) |
-| Tunomon             | Nature Spirits (game classification)     |
-| Upamon              | Deep Savers                              |
-| Wanyamon            | Nature Spirits                           |
-| Yarmon              | Nightmare Soldiers (game classification) |
+### In-Training
 
-Referências: perfis individuais da [Wikimon](https://wikimon.net/Field), incluindo [Chicomon](https://wikimon.net/Chicomon), [Gigimon](https://wikimon.net/Gigimon), [Hopmon](https://wikimon.net/Hopmon), [Koromon](https://wikimon.net/Koromon), [Mochimon](https://wikimon.net/Mochimon), [Nyaromon](https://wikimon.net/Nyaromon), [Poromon](https://wikimon.net/Poromon), [Pukamon](https://wikimon.net/Pukamon), [Pyocomon](https://wikimon.net/Pyocomon), [Tokomon](https://wikimon.net/Tokomon), [Upamon](https://wikimon.net/Upamon) e [Wanyamon](https://wikimon.net/Wanyamon).
+| Species | Official Fields |
+| --- | --- |
+| Baumon | — |
+| Bibimon | — |
+| Bosamon | — |
+| Budmon | — |
+| Chappumon | — |
+| Chibimon | Dragon's Roar |
+| Chicchimon | — |
+| Chocomon | — |
+| Dorimon | — |
+| Furafimon | — |
+| Furimon | — |
+| Gigimon | Dragon's Roar |
+| Gummymon | — |
+| Hopmon | Metal Empire |
+| Kapurimon | Metal Empire, Nightmare Soldiers |
+| Koromon | Virus Busters |
+| Kyokyomon | — |
+| Minomon | — |
+| Mochimon | Nature Spirits |
+| Munmon | — |
+| Nyaromon | Virus Busters |
+| Pagumon | — |
+| Pokomon | — |
+| Poromon | Wind Guardians |
+| Puchimeramon | Nightmare Soldiers |
+| Pukamon | Deep Savers |
+| Pusurimon | — |
+| Puyoyomon | — |
+| Pyocomon | Wind Guardians |
+| Sakuttomon | — |
+| Shaomon | — |
+| Tanemon | — |
+| Tokomon | Virus Busters |
+| Tsumemon | — |
+| Tunomon | — |
+| Upamon | Deep Savers |
+| Wanyamon | Nature Spirits |
+| Yarmon | — |
 
-Additional Rookie import reference: [Liollmon](https://wikimon.net/Liollmon).
+### Rookie
 
-Additional Rookie import reference: [Hagurumon](https://wikimon.net/Hagurumon).
-
-Additional Rookie import reference: [Loogamon](https://wikimon.net/Loogamon).
-
-Additional Rookie import reference: [Angoramon](https://wikimon.net/Angoramon).
-
-Additional Rookie import reference: [Pulsemon](https://wikimon.net/Pulsemon).
-
-Additional Rookie import reference: [Kamemon](https://wikimon.net/Kamemon).
-
-Additional Rookie import reference: [Herissmon](https://wikimon.net/Herissmon).
-
-Additional Rookie import reference: [Jellymon](https://wikimon.net/Jellymon).
-
-Additional Rookie import reference: [Ludomon](https://wikimon.net/Ludomon).
-
-Additional Rookie import reference: [Labramon](https://wikimon.net/Labramon).
-
-Additional Rookie import reference: [Impmon](https://wikimon.net/Impmon).
+Os três Fields anteriormente classificados como internos foram removidos: Pulsemon, Herissmon e Ludomon agora têm `fields: []`. Os demais Fields dos Rookies permanecem apenas quando listados oficialmente em seus perfis de referência.

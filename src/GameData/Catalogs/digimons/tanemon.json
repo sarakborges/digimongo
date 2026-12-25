@@ -2,7 +2,7 @@
   "id": "tanemon",
   "name": "Tanemon",
   "japaneseName": "タネモン",
-  "fields": ["Jungle Troopers"],
+  "fields": [],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -10,11 +10,15 @@
   "description": "A timid bulb Digimon with a sprout growing from its head. When threatened, it buries its body and disguises the sprout as a plant to hide, though herbivores can see through it.",
   "referenceUrl": "https://wikimon.net/Tanemon",
   "image": "/digimons/tanemon.png",
-  "attackIds": ["awa", "nenchakusei-no-awa", "tackle-charged"],
+  "attackIds": [
+    "awa",
+    "nenchakusei-no-awa",
+    "tackle-charged"
+  ],
   "baseStats": {
-    "attack": 22,
-    "defense": 51,
-    "stamina": 56
+    "attack": 53,
+    "defense": 122,
+    "stamina": 134
   },
   "stage": "In-Training",
   "attribute": "No Attribute",
@@ -27,5 +31,7 @@
     "hitboxHeight": 164,
     "movementPatterns": []
   },
-  "patternIds": ["tanemon-to-palmon"]
+  "patternIds": [
+    "tanemon-to-palmon"
+  ]
 }

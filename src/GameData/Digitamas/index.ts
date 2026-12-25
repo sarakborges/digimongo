@@ -1,11 +1,7 @@
 import digitamas from '../Catalogs/digitamas.json'
+import type { DigitamaDefinition } from '../../Types'
 
-export type DigitamaDefinition = {
-  id: string
-  name: string
-  fieldId: string
-  sortOrder: number
-}
+export type { DigitamaDefinition } from '../../Types'
 
 export const DIGITAMA_CATALOG = digitamas as DigitamaDefinition[]
 

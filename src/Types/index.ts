@@ -89,7 +89,11 @@ export type {
   SpawnPosition
 } from './SpawnDataset.type'
 
-export type { PlayerDigitama } from './Digitama.type'
+export type {
+  DigitamaDefinition,
+  DigitamaHatchingChance,
+  PlayerDigitama
+} from './Digitama.type'
 export type {
   WorldSnapshot,
   DungeonFeatureCollection,

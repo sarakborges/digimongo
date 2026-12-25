@@ -2,7 +2,9 @@
   "id": "pyocomon",
   "name": "Pyocomon",
   "japaneseName": "ピョコモン",
-  "fields": ["Wind Guardians"],
+  "fields": [
+    "Wind Guardians"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -10,11 +12,14 @@
   "description": "A bulb-like Digimon with a large flower on its head. It travels with root-like tentacles, can float short distances, and is curious and lively, often living in flocks.",
   "referenceUrl": "https://wikimon.net/Pyocomon",
   "image": "/digimons/pyocomon.png",
-  "attackIds": ["awa", "shabon-flower"],
+  "attackIds": [
+    "awa",
+    "shabon-flower"
+  ],
   "baseStats": {
-    "attack": 24,
-    "defense": 38,
-    "stamina": 58
+    "attack": 58,
+    "defense": 91,
+    "stamina": 139
   },
   "stage": "In-Training",
   "attribute": "No Attribute",
@@ -34,8 +39,14 @@
       "min": 0.5,
       "max": 1.2
     },
-    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ],
     "movementBehavior": "chaotic"
   },
-  "patternIds": ["pyocomon-to-piyomon"]
+  "patternIds": [
+    "pyocomon-to-piyomon"
+  ]
 }

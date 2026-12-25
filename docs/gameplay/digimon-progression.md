@@ -107,7 +107,7 @@ HP = max(10, floor(S * CPM(level)))
 
 O resultado de CP e HP é calculado, não aumentado por um valor fixo por Power Up. O CPM deve corresponder ao nível individual, incluindo os meios-níveis, e o cálculo deve usar dados de CPM consistentes com a referência técnica do Pokémon GO.
 
-A fórmula matemática é a mesma; os atributos-base são próprios de cada espécie e forma de Digimon, definidos pelo balanceamento do Digimongo. Dorimon usa atributos-base de Attack 40, Defense 38 e Stamina 56, conforme o catálogo de espécies.
+A fórmula matemática permanece inalterada; os atributos-base são próprios de cada espécie e forma. O catálogo multiplica os atributos originais de In-Training por 2,4 e os de Rookie por 2,8, arredondando cada resultado para o inteiro mais próximo. Dorimon agora usa Attack 96, Defense 91 e Stamina 134. A simulação de todas as combinações de IVs (0–15), níveis de 1 a 50 em passos de 0,5 e espécies confirmou aumento de CP em cada Power Up: mínimo de +1 CP por treino para In-Training e +8 CP para Rookies. Com nível e IVs iguais, o CP de cada Rookie fica pelo menos 1,8 vez acima de sua forma prévia.
 
 O CP é exclusivamente derivado: não é armazenado em `DigimonEncounter` nem em `CapturedDigimon`. Cada apresentação calcula o valor usando os atributos-base da espécie, o level e os IVs da instância. Assim, alterar os atributos-base atualiza automaticamente o CP exibido de todas as instâncias daquela espécie. Apenas level e IVs individuais são persistidos.
 
@@ -312,11 +312,7 @@ Cada requisito declara:
 - `amountPerUnit`: quantidade do recurso consumida por unidade selecionada (1 no
   catálogo inicial).
 
-O jogador pode compor qualquer combinação entre os requisitos definidos no
-Pattern, limitado ao saldo disponível de cada recurso. A contribuição é a soma
-de `quantity × percentage` em todos os requisitos selecionados. O total deve
-alcançar **100% ou mais** para liberar a confirmação. Não é exigida uma
-combinação fixa nem uma ordem de seleção.
+O jogador pode combinar os requisitos opcionais do Pattern, limitado ao saldo disponível de cada recurso. Field Code contribui 15% por unidade quando a forma prévia possui oficialmente aquele Field e 5% quando não possui. Attribute Code contribui 10% quando a forma prévia e o destino compartilham o mesmo Attribute e 5% quando são diferentes. Species Code mantém a contribuição definida no Pattern (20% no catálogo atual). Como os In-Training usam `No Attribute`, seus Codes de Attribute contribuem atualmente com 5%. Cada Pattern In-Training → Rookie também exige **5.000 Digital Energy obrigatórios**, com 0% de contribuição para a barra. Esse requisito é selecionado automaticamente, não pode ser removido e precisa estar disponível para habilitar a confirmação. A contribuição dos recursos opcionais deve alcançar **100% ou mais**.
 
 Ao confirmar, todas as unidades selecionadas são consumidas, inclusive o
 excedente acima de 100%. O backend valida o Pattern da forma atual, a existência

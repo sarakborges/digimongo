@@ -3,18 +3,23 @@
   "name": "Lopmon",
   "japaneseName": "ロップモン",
   "image": "/digimons/lopmon.png",
-  "fields": ["Nature Spirits"],
+  "fields": [
+    "Nature Spirits"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A rare twin Beast Digimon distinguished by the three horns on its head. Lopmon is more timid and lonely than its twin Terriermon, but it can reveal surprising strength in battle and unleash supercooled air.",
   "referenceUrl": "https://wikimon.net/Lopmon",
-  "attackIds": ["petit-twister", "blazing-ice"],
+  "attackIds": [
+    "petit-twister",
+    "blazing-ice"
+  ],
   "baseStats": {
-    "attack": 53,
-    "defense": 57,
-    "stamina": 64
+    "attack": 148,
+    "defense": 160,
+    "stamina": 179
   },
   "stage": "Rookie",
   "attribute": "Data",
@@ -34,7 +39,11 @@
       "min": 0.15,
       "max": 0.45
     },
-    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ],
     "movementBehavior": "unpredictable"
   },
   "referenceAttacks": [

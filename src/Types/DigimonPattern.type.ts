@@ -6,6 +6,7 @@ export type DigimonPatternRequirement = {
   resourceId: string
   percentage: number
   amountPerUnit: number
+  mandatory?: boolean
 }
 
 export type DigimonPattern = {

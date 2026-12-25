@@ -16,11 +16,14 @@
   },
   "description": "An energetic Small Dragon Digimon descended from an ancient Digital World species. Mischievous and fond of pranks, it also has a strong sense of justice and can unleash hidden power through Armor Evolution.",
   "referenceUrl": "https://wikimon.net/V-mon",
-  "attackIds": ["bunbun-punch", "v-mon-head"],
+  "attackIds": [
+    "bunbun-punch",
+    "v-mon-head"
+  ],
   "baseStats": {
-    "attack": 59,
-    "defense": 53,
-    "stamina": 61
+    "attack": 165,
+    "defense": 148,
+    "stamina": 171
   },
   "stage": "Rookie",
   "attribute": "Vaccine",
@@ -36,7 +39,11 @@
       "max": 41
     },
     "movementFrequency": 0.72,
-    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ],
     "movementBehavior": "chaotic"
   },
   "referenceAttacks": [

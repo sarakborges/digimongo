@@ -15,11 +15,14 @@
   },
   "description": "A Beast Digimon with an outdated interface on its forehead, believed to be an experimental prototype. Its strong combat instincts make it bark and bite at anything, while its Digicore contains powerful life-force data associated with dragons.",
   "referenceUrl": "https://wikimon.net/DORUmon",
-  "attackIds": ["dash-metal", "metal-cannon"],
+  "attackIds": [
+    "dash-metal",
+    "metal-cannon"
+  ],
   "baseStats": {
-    "attack": 56,
-    "defense": 53,
-    "stamina": 62
+    "attack": 157,
+    "defense": 148,
+    "stamina": 174
   },
   "stage": "Rookie",
   "attribute": "Data",
@@ -35,7 +38,11 @@
       "max": 40
     },
     "movementFrequency": 0.72,
-    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ],
     "movementBehavior": "chaotic"
   },
   "referenceAttacks": [

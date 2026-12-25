@@ -2,7 +2,9 @@
   "id": "puchimeramon",
   "name": "Puchimeramon",
   "japaneseName": "プチメラモン",
-  "fields": ["Nightmare Soldiers"],
+  "fields": [
+    "Nightmare Soldiers"
+  ],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -10,11 +12,14 @@
   "description": "A tiny fire Digimon whose intensely burning Digicore keeps its body ablaze and gives it a wild temperament.",
   "referenceUrl": "https://wikimon.net/Peti_Meramon",
   "image": "/digimons/puchimeramon.png",
-  "attackIds": ["charge", "chisana-kaendan"],
+  "attackIds": [
+    "charge",
+    "chisana-kaendan"
+  ],
   "baseStats": {
-    "attack": 44,
-    "defense": 36,
-    "stamina": 52
+    "attack": 106,
+    "defense": 86,
+    "stamina": 125
   },
   "stage": "In-Training",
   "attribute": "No Attribute",
@@ -25,8 +30,14 @@
     "movementSpeed": 21,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
-    "movementPatterns": ["horizontal", "vertical", "diagonal"],
+    "movementPatterns": [
+      "horizontal",
+      "vertical",
+      "diagonal"
+    ],
     "movementBehavior": "chaotic"
   },
-  "patternIds": ["puchimeramon-to-candmon"]
+  "patternIds": [
+    "puchimeramon-to-candmon"
+  ]
 }
