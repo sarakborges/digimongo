@@ -1,0 +1,61 @@
+name: Temporary Field Code recalculation
+
+on:
+  push:
+    branches:
+      - fix/evolution-field-code-weights
+
+permissions:
+  contents: write
+
+jobs:
+  recalculate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/evolution-field-code-weights
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+      - name: Recalculate Field Code weights
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFile, writeFile } from 'node:fs/promises'
+
+          const catalogDirectory = 'src/GameData/Catalogs/digimons'
+          const patternsPath = 'src/GameData/Catalogs/patterns.json'
+          const patterns = JSON.parse(await readFile(patternsPath, 'utf8'))
+          const speciesCache = new Map()
+
+          for (const pattern of patterns) {
+            if (!speciesCache.has(pattern.sourceSpeciesId)) {
+              const path = catalogDirectory + '/' + pattern.sourceSpeciesId + '.json'
+              const species = JSON.parse(await readFile(path, 'utf8'))
+              speciesCache.set(pattern.sourceSpeciesId, species)
+            }
+
+            const source = speciesCache.get(pattern.sourceSpeciesId)
+            for (const requirement of pattern.requirements) {
+              if (requirement.type === 'fieldCode') {
+                requirement.percentage = (source.fields ?? []).includes(requirement.resourceId) ? 15 : 5
+              }
+            }
+          }
+
+          await writeFile(patternsPath, JSON.stringify(patterns, null, 2) + '\n', 'utf8')
+          NODE
+      - run: npx prettier --write src/GameData/Catalogs/patterns.json
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/GameData/Catalogs/patterns.json
+          if git diff --cached --quiet; then
+            echo "Field Code weights are already current."
+            exit 0
+          fi
+          git commit -m "fix(catalog): recalculate source-based Field Code weights"
+          git push origin HEAD:fix/evolution-field-code-weights
