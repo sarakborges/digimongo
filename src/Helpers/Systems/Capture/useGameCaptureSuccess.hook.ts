@@ -105,8 +105,6 @@ export function useGameCaptureSuccess({
     } catch (error) {
       console.error('Could not retry the captured Digimon save.', error)
       setCaptureSaveError(getTexts('GAME_CAPTURE_SAVE_ERROR'))
-    } finally {
-      setIsSavingCapture(false)
     }
   }, [isSavingCapture, saveCapture])
 
