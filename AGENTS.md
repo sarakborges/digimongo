@@ -143,7 +143,10 @@ Exemplos do padrão real:
 
 Regras para classes:
 
-- Usar uma classe raiz para identificar o componente e nomes compostos por hífen para as partes internas e estados, como `.dialog-speaker` e `.dialog-hidden`.
+- Cada elemento do DOM deve ter **no máximo uma classe CSS**. Não empilhar a classe-base com classes de estado, layout ou aparência; não montar arrays de classes, usar `join` ou alternar `className` condicionalmente.
+- Usar uma única classe semântica e estável para identificar o elemento/componente. Estados, posições e diferenças de apresentação devem ser expressos por atributos `data-*`.
+- Variantes dos componentes de `DesignSystem` devem ser declaradas por props semânticas, como `variant` e `size`, e refletidas em atributos `data-*`. Não usar `className` arbitrário para personalizar esses componentes.
+- Primitivos compartilhados do design system, como `Button`, `Input` e `Modal`, não devem expor passagem livre de `className`; adicionar uma variante/prop explícita quando uma necessidade de apresentação for realmente compartilhada.
 - Não usar delimitadores BEM `__` ou `--` em novas classes.
 - Manter os nomes semânticos e específicos do componente; não usar nomes vagos como `.wrapper`, `.container`, `.content` ou `.active` sem contexto.
 - Usar nesting dos estilos quando isso melhorar a leitura; no CSS atual, manter seletores explícitos e próximos ao componente.
