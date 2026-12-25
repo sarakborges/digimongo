@@ -78,3 +78,7 @@
   height: 52px;
   color: var(--palette-cyan);
 }
+
+.digimon-details-screen-hero[data-show-progress='false'] {
+  width: 100%;
+}
