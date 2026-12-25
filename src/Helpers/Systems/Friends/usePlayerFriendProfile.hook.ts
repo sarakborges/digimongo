@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react'
 
 import type { PlayerFriendGiftActionResult } from '../../../Types'
+import { usePlayerCloudState } from '../PlayerCloud'
 import {
-  refreshPlayerFriendsState,
-  usePlayerCloudState
-} from '../PlayerCloud'
-import { performPlayerFriendGiftAction } from '../PlayerCloud/playerCloudStore.helper'
+  performPlayerFriendGiftAction,
+  refreshPlayerFriendsState
+} from '../PlayerCloud/playerCloudStore.helper'
 
 export function usePlayerFriendProfile(friendId: string) {
   const { data: cloudState } = usePlayerCloudState()
