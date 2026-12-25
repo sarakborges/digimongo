@@ -23,10 +23,12 @@ type UseSpawnTokensProps = {
 }
 
 export function useSpawnTokens({ position }: UseSpawnTokensProps) {
-  const { data: cloudState } = usePlayerCloudState()
+  const { data: cloudSpawnState } = usePlayerCloudState(
+    (state) => state.spawnState
+  )
   const { mutateAsync: runPlayerAction } = usePlayerCloudActionMutation()
   const [playerState, setPlayerState] = useState<SpawnPlayerState>(() =>
-    readSpawnPlayerState(cloudState?.spawnState)
+    readSpawnPlayerState(cloudSpawnState)
   )
   const [currentTime, setCurrentTime] = useState(() => Date.now())
   const playerStateRef = useRef(playerState)
@@ -34,12 +36,12 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
   playerStateRef.current = playerState
 
   useEffect(() => {
-    const remoteState = readSpawnPlayerState(cloudState?.spawnState)
+    const remoteState = readSpawnPlayerState(cloudSpawnState)
     setPlayerState((currentState) => ({
       ...remoteState,
       encounters: currentState.encounters
     }))
-  }, [cloudState?.spawnState.dismissed])
+  }, [cloudSpawnState?.dismissed])
 
   useEffect(() => {
     const interval = window.setInterval(
