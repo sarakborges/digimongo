@@ -1,6 +1,7 @@
 import { Button } from '../Button'
 import type { GameDataTableEntryProps } from './GameDataTableEntry.type'
 
+import '../SharedStyles/ContainedMedia.style.css'
 import './GameDataTableEntry.style.css'
 import './GameDataTableEntryVariants.style.css'
 
