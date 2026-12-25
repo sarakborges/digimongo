@@ -1,6 +1,7 @@
 import { Button } from '../Button'
 import type { GameListItemProps } from './GameListItem.type'
 
+import '../SharedStyles/ContainedMedia.style.css'
 import './GameListItem.style.css'
 import './GameListItemVariants.style.css'
 
