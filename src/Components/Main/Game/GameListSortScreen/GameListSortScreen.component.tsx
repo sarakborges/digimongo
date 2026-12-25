@@ -15,17 +15,13 @@ export function GameListSortScreen({
   sortOptions,
   sortMenuLabel,
   sortButtonLabel,
+  directionLabel,
   onSortChange
 }: GameListSortScreenProps) {
   const [open, setOpen] = useState(false)
   const screenId = useId()
   const selectedOption = sortOptions.find(
     (option) => option.value === sortValue
-  )
-  const directionLabel = getTexts(
-    sortDirection === 'ascending'
-      ? 'GAME_COLLECTION_SORT_ASCENDING'
-      : 'GAME_COLLECTION_SORT_DESCENDING'
   )
 
   useEffect(() => {

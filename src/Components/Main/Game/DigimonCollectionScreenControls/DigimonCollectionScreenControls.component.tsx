@@ -1,5 +1,5 @@
-import type { DigimonCollectionSortMethod } from '../../../../Types'
 import { FaArrowDownAZ, FaBolt, FaClock } from 'react-icons/fa6'
+import type { DigimonCollectionSortMethod } from '../../../../Types'
 import type { DigimonCollectionScreenControlsProps } from './DigimonCollectionScreenControls.type'
 
 import { getTexts } from '../../../../Helpers/Language'

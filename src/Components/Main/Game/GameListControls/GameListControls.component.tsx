@@ -60,6 +60,7 @@ export function GameListControls({
         sortOptions={sortOptions}
         sortMenuLabel={sortMenuLabel}
         sortButtonLabel={sortButtonLabel}
+        directionLabel={directionLabel}
         onSortChange={onSortChange}
       />
     </div>

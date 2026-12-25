@@ -12,5 +12,6 @@ export type GameListSortScreenProps = {
   sortOptions: GameListSortOption[]
   sortMenuLabel: string
   sortButtonLabel: string
+  directionLabel: string
   onSortChange: (value: string) => void
 }
