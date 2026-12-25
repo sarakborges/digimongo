@@ -1,0 +1,51 @@
+name: Format PR branch
+
+on:
+  push:
+    branches:
+      - refactor/shared-digimon-list-entry
+    paths:
+      - .github/workflows/format-pr-branch.yml
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Format changed files
+        shell: bash
+        run: |
+          git fetch origin main
+          changed_files="$(git diff --name-only --diff-filter=ACMRT origin/main...HEAD | grep -E '\\.(css|html|js|jsx|json|md|mdx|mjs|scss|ts|tsx|yaml|yml)$' || true)"
+          if [ -n "$changed_files" ]; then
+            printf '%s\\n' "$changed_files" | xargs -r npx prettier --write
+          fi
+
+      - name: Commit formatting
+        shell: bash
+        run: |
+          if git diff --quiet; then
+            echo "All changed files are already formatted."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git commit -m "style: apply Prettier to PR changes"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
