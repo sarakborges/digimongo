@@ -4,7 +4,7 @@ import { GameListControls } from './GameListControls.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Design System/GameListControls/GameListControls',
+  title: 'Game/GameListControls',
   component: GameListControls,
   tags: ['autodocs']
 } satisfies Meta<typeof GameListControls>

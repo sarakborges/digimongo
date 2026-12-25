@@ -1,4 +1,4 @@
-import { GameListControls } from '../../../../DesignSystem/GameListControls'
+import { GameListControls } from '../GameListControls'
 import { FaArrowDownAZ, FaLayerGroup, FaShieldHalved } from 'react-icons/fa6'
 import type { DigitalEncyclopediaScreenControlsProps } from './DigitalEncyclopediaScreenControls.type'
 

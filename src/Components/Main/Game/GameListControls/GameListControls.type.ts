@@ -1,4 +1,4 @@
-import type { GameListSortOption } from '../../Components/Main/Game/GameListSortScreen'
+import type { GameListSortOption } from '../GameListSortScreen'
 
 export type GameListControlsProps = {
   format: 'table' | 'list'

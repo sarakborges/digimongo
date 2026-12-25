@@ -1,4 +1,4 @@
-import { GameListControls } from '../../../../DesignSystem/GameListControls'
+import { GameListControls } from '../GameListControls'
 import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
 import type { InventoryScreenControlsProps } from './InventoryScreenControls.type'
 

@@ -1,4 +1,4 @@
-import { GameListControls } from '../../../../DesignSystem/GameListControls'
+import { GameListControls } from '../GameListControls'
 import type { DigimonCollectionSortMethod } from '../../../../Types'
 import { FaArrowDownAZ, FaBolt, FaClock } from 'react-icons/fa6'
 import type { DigimonCollectionScreenControlsProps } from './DigimonCollectionScreenControls.type'
