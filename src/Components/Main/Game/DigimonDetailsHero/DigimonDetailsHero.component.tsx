@@ -23,7 +23,7 @@ export function DigimonDetailsHero({
   onRequestRename
 }: DigimonDetailsHeroProps) {
   return (
-    <section className="digimon-details-screen-hero">
+    <section className="digimon-details-screen-hero" data-show-progress={showProgress}>
       {showProgress && (
         <>
           <GameCp value={cp} variant="details" />
