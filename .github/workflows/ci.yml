@@ -28,9 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Print formatted authentication hook
-        run: npx prettier src/Helpers/Systems/Authentication/useAppAuthentication.hook.ts
-
       - name: Check formatting
         run: npm run format:check
 
