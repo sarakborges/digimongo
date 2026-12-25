@@ -1,9 +1,9 @@
-export type InventorySortMethod = 'name' | 'quantity'
+import type { InventorySortMethod, InventorySortDirection } from '../../../../Helpers/Systems/Inventory'
 
 export type InventoryScreenControlsProps = {
   format: 'table' | 'list'
   sortMethod: InventorySortMethod
-  sortDirection: 'ascending' | 'descending'
+  sortDirection: InventorySortDirection
   onFormatChange: (format: 'table' | 'list') => void
   onSortChange: (method: InventorySortMethod) => void
 }

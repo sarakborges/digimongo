@@ -9,27 +9,9 @@ import type {
 } from '../../../Types'
 import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
 import { getTextLocale, getTexts } from '../../Language'
-
-type UseDigimonCollectionScreenProps = {
-  collection: CapturedDigimon[]
-  speciesById: Record<string, DigimonSpecies>
-  sortPreferences?: DigimonCollectionSort
-  onVisibleDigimonIdsChange: (ids: string[]) => void
-  onSortPreferencesChange: (
-    preferences: DigimonCollectionSort
-  ) => void | Promise<void>
-}
-
-const getSortLabel = (method: DigimonCollectionSortMethod) => {
-  switch (method) {
-    case 'recent':
-      return getTexts('GAME_COLLECTION_SORT_RECENT')
-    case 'name':
-      return getTexts('GAME_COLLECTION_SORT_NAME')
-    case 'cp':
-      return getTexts('GAME_COLLECTION_SORT_CP')
-  }
-}
+import { getNextSortDirection } from '../Sorting'
+import { getDigimonCollectionSortLabel } from './getDigimonCollectionSortLabel.helper'
+import type { UseDigimonCollectionScreenProps } from './useDigimonCollectionScreen.type'
 
 export function useDigimonCollectionScreen({
   collection,
@@ -118,14 +100,12 @@ export function useDigimonCollectionScreen({
 
   const handleSortMethodChange = useCallback(
     async (method: DigimonCollectionSortMethod) => {
-      const nextDirection =
-        method === sortMethod
-          ? sortDirection === 'ascending'
-            ? 'descending'
-            : 'ascending'
-          : method === 'name'
-            ? 'ascending'
-            : 'descending'
+      const nextDirection = getNextSortDirection(
+        sortMethod,
+        sortDirection,
+        method,
+        method === 'name' ? 'ascending' : 'descending'
+      )
 
       try {
         await onSortPreferencesChange({ method, direction: nextDirection })
@@ -151,7 +131,7 @@ export function useDigimonCollectionScreen({
     sortMethod,
     sortDirection,
     visibleDigimons,
-    sortLabel: getSortLabel(sortMethod),
+    sortLabel: getDigimonCollectionSortLabel(sortMethod),
     sortDirectionLabel:
       sortDirection === 'ascending'
         ? getTexts('GAME_COLLECTION_SORT_ASCENDING')

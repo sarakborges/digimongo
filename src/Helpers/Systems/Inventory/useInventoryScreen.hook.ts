@@ -1,24 +1,22 @@
 import { createElement, useMemo, useState } from 'react'
-import type { ReactNode } from 'react'
 
 import { ITEM_CATALOG, ITEM_CATEGORIES } from '../../../GameData/Items'
-import type { CatalogItem, ItemCategory } from '../../../Types'
+import type { PlayerInventoryItem } from '../../../Types'
 import { getTextLocale, getTexts } from '../../Language'
 import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
+import { getNextSortDirection } from '../Sorting'
+import type {
+  InventoryCategoryGroup,
+  InventoryScreenTab,
+  InventorySortDirection,
+  InventorySortMethod,
+  OwnedCatalogItem
+} from './Inventory.type'
 import { getInventoryCodeCategories } from './getInventoryCodeCategories.helper'
 import { getInventoryItemTexts } from './getInventoryItemTexts.helper'
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
-
-type OwnedItem = CatalogItem & {
-  quantity: number
-  icon?: ReactNode
-}
-type OwnedCategory = { category: ItemCategory; items: OwnedItem[] }
-type InventorySortMethod = 'name' | 'quantity'
-type SortDirection = 'ascending' | 'descending'
-export type InventoryScreenTab = 'items' | 'resources'
 
 const inventoryCategoryTextKeys: Partial<
   Record<string, Parameters<typeof getTexts>[0]>
@@ -27,7 +25,7 @@ const inventoryCategoryTextKeys: Partial<
 }
 
 export function useInventoryScreen(
-  inventory: { itemId: string; quantity: number }[],
+  inventory: PlayerInventoryItem[],
   availableGifts: number,
   digitalEnergy: number,
   codeFragments: number,
@@ -40,7 +38,8 @@ export function useInventoryScreen(
     'digimongo.items.display-format'
   )
   const [sortMethod, setSortMethod] = useState<InventorySortMethod>('name')
-  const [sortDirection, setSortDirection] = useState<SortDirection>('ascending')
+  const [sortDirection, setSortDirection] =
+    useState<InventorySortDirection>('ascending')
 
   const { itemCategories, resourceCategories } = useMemo(() => {
     const quantities = new Map<string, number>(
@@ -51,7 +50,7 @@ export function useInventoryScreen(
     if (availableGifts > 0) {
       quantities.set('gift', availableGifts)
     }
-    const sortItems = (first: OwnedItem, second: OwnedItem) => {
+    const sortItems = (first: OwnedCatalogItem, second: OwnedCatalogItem) => {
       const comparison =
         sortMethod === 'quantity'
           ? first.quantity - second.quantity
@@ -98,7 +97,7 @@ export function useInventoryScreen(
       })
       .filter((category) => category.items.length > 0)
 
-    const sharedResources: OwnedCategory = {
+    const sharedResources: InventoryCategoryGroup = {
       category: {
         id: 'shared-resources',
         name: getTexts('GAME_INVENTORY_SHARED_RESOURCES_TITLE'),
@@ -124,7 +123,7 @@ export function useInventoryScreen(
       ]
     }
     const speciesCodeItems = Object.entries(speciesCodes)
-      .flatMap(([speciesId, quantity]): OwnedItem[] => {
+      .flatMap(([speciesId, quantity]): OwnedCatalogItem[] => {
         const species = DIGIMON_SPECIES[speciesId]
         if (!species || quantity <= 0) return []
 
@@ -142,7 +141,7 @@ export function useInventoryScreen(
         ]
       })
       .sort(sortItems)
-    const speciesCodesCategory: OwnedCategory = {
+    const speciesCodesCategory: InventoryCategoryGroup = {
       category: {
         id: 'species-code',
         name: getTexts('GAME_INVENTORY_SPECIES_CODE_TITLE'),
@@ -176,17 +175,11 @@ export function useInventoryScreen(
     speciesCodes
   ])
 
-  function handleSortChange(value: string) {
-    const nextMethod = value as InventorySortMethod
-    if (nextMethod === sortMethod) {
-      setSortDirection((current) =>
-        current === 'ascending' ? 'descending' : 'ascending'
-      )
-      return
-    }
-
-    setSortMethod(nextMethod)
-    setSortDirection('ascending')
+  function handleSortChange(method: InventorySortMethod) {
+    setSortDirection((current) =>
+      getNextSortDirection(sortMethod, current, method)
+    )
+    setSortMethod(method)
   }
 
   return {

@@ -1,11 +1,4 @@
-import type { ReactNode } from 'react'
-
-import type { CatalogItem } from '../../../../Types'
-
-export type OwnedCatalogItem = CatalogItem & {
-  quantity: number
-  icon?: ReactNode
-}
+import type { OwnedCatalogItem } from '../../../../Helpers/Systems/Inventory/Inventory.type'
 
 export type InventoryItemProps = {
   item: OwnedCatalogItem

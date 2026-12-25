@@ -46,6 +46,8 @@ export type {
   DigimonCollectionSortDirection,
   DigimonCollectionSortMethod
 } from './DigimonCollectionSort.type'
+export type { DigitalEncyclopediaSortMethod } from './DigitalEncyclopediaSort.type'
+export type { SortDirection } from './Sort.type'
 export type { Coordinates } from './Coordinates.type'
 export type { PlayerProfile } from './PlayerProfile.type'
 export type {

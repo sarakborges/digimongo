@@ -9,11 +9,12 @@ import type { InventoryScreenProps } from './InventoryScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
-import { usePlayerInventory } from '../../../../Helpers/Systems/Inventory'
 import {
-  type InventoryScreenTab,
-  useInventoryScreen
-} from '../../../../Helpers/Systems/Inventory/useInventoryScreen.hook'
+  useInventoryScreen,
+  usePlayerInventory
+} from '../../../../Helpers/Systems/Inventory'
+import type { InventoryScreenTab } from '../../../../Helpers/Systems/Inventory'
+
 import { usePlayerProfile } from '../../../../Helpers/Systems/Profile'
 
 import './InventoryScreen.style.css'
