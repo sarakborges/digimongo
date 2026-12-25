@@ -1,8 +1,8 @@
 import { Button } from '../../../../DesignSystem/Button'
 import { FaMinus, FaPlus } from 'react-icons/fa6'
-import type { DigimonEvolutionRequirementProps } from './DigimonEvolutionRequirement.type'
 
 import { getTexts } from '../../../../Helpers/Language'
+import type { DigimonEvolutionRequirementProps } from './DigimonEvolutionRequirement.type'
 
 import './DigimonEvolutionRequirement.style.css'
 
@@ -61,7 +61,9 @@ export function DigimonEvolutionRequirement({
             '{{NAME}}': label
           })}
           onClick={onIncrease}
-          disabled={disabled || mandatory || increaseDisabled || quantity >= available}
+          disabled={
+            disabled || mandatory || increaseDisabled || quantity >= available
+          }
         >
           <FaPlus aria-hidden="true" />
         </Button>

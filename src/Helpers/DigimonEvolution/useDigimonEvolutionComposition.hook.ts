@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import type {
   DigimonEvolutionResources,
@@ -36,15 +36,18 @@ export function useDigimonEvolutionComposition({
   onConfirm,
   onComplete
 }: UseDigimonEvolutionCompositionProps) {
-  const [selection, setSelection] = useState<Record<string, number>>(() =>
-    getMandatorySelection(pattern, resources)
-  )
+  const [selection, setSelection] = useState<Record<string, number>>({})
   const [isSaving, setIsSaving] = useState(false)
   const [hasError, setHasError] = useState(false)
+  const effectiveSelection = {
+    ...selection,
+    ...getMandatorySelection(pattern, resources)
+  }
   const progress = pattern.requirements.reduce(
     (total, item) =>
       total +
-      (selection[item.type + ':' + item.resourceId] ?? 0) * item.percentage,
+      (effectiveSelection[item.type + ':' + item.resourceId] ?? 0) *
+        item.percentage,
     0
   )
   const mandatoryRequirements = pattern.requirements.filter(
@@ -57,14 +60,6 @@ export function useDigimonEvolutionComposition({
     progress >= 100 &&
     mandatoryRequirements.length > 0 &&
     canPayMandatoryRequirements
-
-  useEffect(() => {
-    setSelection((current) => ({
-      ...current,
-      ...getMandatorySelection(pattern, resources)
-    }))
-    setHasError(false)
-  }, [pattern.id, resources.digitalEnergy])
 
   const changeQuantity = (item: DigimonPatternRequirement, change: number) => {
     if (item.mandatory) return
@@ -85,7 +80,7 @@ export function useDigimonEvolutionComposition({
     setHasError(false)
     const composition = getDigimonEvolutionComposition(
       pattern.requirements,
-      selection
+      effectiveSelection
     )
 
     try {
@@ -99,7 +94,7 @@ export function useDigimonEvolutionComposition({
   }
 
   return {
-    selection,
+    selection: effectiveSelection,
     progress,
     canConfirm,
     isSaving,
