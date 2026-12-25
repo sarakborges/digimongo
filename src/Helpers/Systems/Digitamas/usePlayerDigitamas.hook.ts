@@ -4,8 +4,13 @@ import { usePlayerCloudState } from '../PlayerCloud'
 import { readPlayerDigitamas } from './digitamasStorage.helper'
 
 export function usePlayerDigitamas() {
-  const { data: cloudState } = usePlayerCloudState()
-  const digitamas = useMemo(() => readPlayerDigitamas(cloudState), [cloudState])
+  const { data: storedDigitamas } = usePlayerCloudState(
+    (state) => state.digitamas
+  )
+  const digitamas = useMemo(
+    () => readPlayerDigitamas(storedDigitamas),
+    [storedDigitamas]
+  )
 
   return { digitamas }
 }
