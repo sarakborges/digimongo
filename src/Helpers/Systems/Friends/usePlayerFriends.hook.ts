@@ -1,26 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 
-import {
-  getPlayerCloudState,
-  performPlayerFriendsAction,
-  subscribePlayerCloudState
-} from '../PlayerCloud/playerCloudStore.helper'
+import { performPlayerFriendsAction, usePlayerCloudState } from '../PlayerCloud'
 import type { PlayerFriendsRealtimeAction } from '../WorldRealtime/playerFriendsRealtime.helper'
 
 export function usePlayerFriends() {
-  const [friends, setFriends] = useState(
-    () => getPlayerCloudState()?.friends ?? null
-  )
+  const { data: cloudState } = usePlayerCloudState()
   const [isBusy, setIsBusy] = useState(false)
   const isBusyRef = useRef(false)
-
-  useEffect(
-    () =>
-      subscribePlayerCloudState(() => {
-        setFriends(getPlayerCloudState()?.friends ?? null)
-      }),
-    []
-  )
+  const friends = cloudState?.friends ?? null
 
   const runAction = useCallback(
     async (
