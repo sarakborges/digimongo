@@ -9,6 +9,7 @@ export {
   getPlayerCloudState,
   getPlayerCloudStateQueryOptions,
   performPlayerCaptureAction,
+  performPlayerFriendsAction,
   performPlayerFriendGiftAction,
   resetPlayerCloudSession,
   subscribePlayerCloudState,
