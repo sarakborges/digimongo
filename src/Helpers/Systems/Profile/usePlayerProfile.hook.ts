@@ -10,12 +10,17 @@ import { readPlayerProfile } from './readPlayerProfile.helper'
 import { writePlayerProfile } from './writePlayerProfile.helper'
 
 export function usePlayerProfile() {
-  const { data: cloudState } = usePlayerCloudState()
+  const { data: storedProfile } = usePlayerCloudState(
+    (state) => state.profile
+  )
   const { mutateAsync: saveProfileMutation } = useMutation({
     mutationKey: ['player-cloud', 'profile'],
     mutationFn: persistPlayerProfile,
   })
-  const profile = useMemo(() => readPlayerProfile(cloudState), [cloudState])
+  const profile = useMemo(
+    () => readPlayerProfile(storedProfile),
+    [storedProfile]
+  )
 
   async function saveProfile(name: string): Promise<void> {
     const savedProfile = writePlayerProfile({
