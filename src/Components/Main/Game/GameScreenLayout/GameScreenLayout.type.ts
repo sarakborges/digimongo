@@ -8,4 +8,5 @@ export type GameScreenLayoutProps = Omit<
   closeButton?: ReactNode
   tabs?: ReactNode
   controls?: ReactNode
+  controlsAlignment?: 'end' | 'center'
 }
