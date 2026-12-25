@@ -8,7 +8,10 @@ import type {
 import { getDistanceInMeters } from '../../Geo'
 import { getActiveEncounters, readSpawnPlayerState } from '../../Spawns'
 import { mergeSpawnInstancesIntoPlayerState } from '../../Spawns/mergeSpawnInstancesIntoPlayerState.helper'
-import { performPlayerCloudAction, usePlayerCloudState } from '../PlayerCloud'
+import {
+  performPlayerCloudAction,
+  usePlayerCloudState
+} from '../PlayerCloud'
 
 import {
   SPAWN_RADIUS_METERS,
@@ -80,10 +83,9 @@ export function useSpawnTokens({ position }: UseSpawnTokensProps) {
       if (!savedEncounter) return true
 
       try {
-        await performPlayerCloudAction(
-          '/api/spawns/dismiss',
-          { spawnId: encounterId }
-        )
+        await performPlayerCloudAction('/api/spawns/dismiss', {
+          spawnId: encounterId
+        })
 
         setPlayerState((currentState) => {
           const encounters = { ...currentState.encounters }
