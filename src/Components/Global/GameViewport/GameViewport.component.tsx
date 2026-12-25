@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import { ModalPortalTargetContext } from '../../../DesignSystem/Modal'
+import { ModalPortalTargetContext } from '../../../DesignSystem/Modal/ModalPortalTarget.context'
 import type { GameViewportProps } from './GameViewport.type'
 
 import './GameViewport.style.css'
