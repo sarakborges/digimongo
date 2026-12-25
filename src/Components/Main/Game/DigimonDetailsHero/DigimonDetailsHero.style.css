@@ -7,15 +7,6 @@
   text-align: center;
 }
 
-.game-cp[data-variant='digimon-details'] {
-  position: relative;
-  z-index: 3;
-  margin: 0;
-  font-size: var(--font-size-2xl);
-  font-weight: 900;
-  line-height: 1.05;
-}
-
 .digimon-details-screen-cp-arc {
   position: absolute;
   z-index: 2;
