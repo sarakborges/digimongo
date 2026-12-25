@@ -10,10 +10,7 @@
   },
   "description": "A curious but cautious Mammal Digimon with hard, needle-like quills. When frightened, it raises its quills and curls into a ball until danger passes. It becomes strongly attached to those it trusts and keeps favorite treasures hidden in its fur.",
   "referenceUrl": "https://wikimon.net/Herissmon",
-  "attackIds": [
-    "lightning-fur",
-    "kenzan-dive"
-  ],
+  "attackIds": ["lightning-fur", "kenzan-dive"],
   "baseStats": {
     "attack": 151,
     "defense": 154,
@@ -33,15 +30,8 @@
       "max": 37
     },
     "movementFrequency": 0.68,
-    "movementPatterns": [
-      "horizontal",
-      "vertical",
-      "diagonal"
-    ],
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
     "movementBehavior": "chaotic"
   },
-  "referenceAttacks": [
-    "Lightning Fur",
-    "Kenzan Dive"
-  ]
+  "referenceAttacks": ["Lightning Fur", "Kenzan Dive"]
 }

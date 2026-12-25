@@ -2,10 +2,7 @@
   "id": "tokomon",
   "name": "Tokomon",
   "japaneseName": "トコモン",
-  "fields": [
-    "Virus Busters",
-    "Wind Guardians"
-  ],
+  "fields": ["Virus Busters", "Wind Guardians"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
@@ -13,11 +10,7 @@
   "description": "A tiny Digimon with limb-like protrusions beneath its body. Despite its adorable appearance and innocent nature, it may suddenly open its wide mouth and bite with densely packed fangs.",
   "referenceUrl": "https://wikimon.net/Tokomon",
   "image": "/digimons/tokomon.png",
-  "attackIds": [
-    "awa",
-    "kamitsuki",
-    "san-no-awa-charged"
-  ],
+  "attackIds": ["awa", "kamitsuki", "san-no-awa-charged"],
   "baseStats": {
     "attack": 91,
     "defense": 74,
@@ -37,14 +30,8 @@
       "max": 38
     },
     "movementFrequency": 1,
-    "movementPatterns": [
-      "horizontal",
-      "vertical",
-      "diagonal"
-    ],
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
     "movementBehavior": "chaotic"
   },
-  "patternIds": [
-    "tokomon-to-patamon"
-  ]
+  "patternIds": ["tokomon-to-patamon"]
 }

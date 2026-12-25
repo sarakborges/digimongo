@@ -10,10 +10,7 @@
   "description": "A jellyfish-like Baby Digimon whose body developed tentacles after absorbing jellyfish data.",
   "referenceUrl": "https://wikimon.net/Puyoyomon",
   "image": "/digimons/puyoyomon.png",
-  "attackIds": [
-    "awa",
-    "zone-pachipachi"
-  ],
+  "attackIds": ["awa", "zone-pachipachi"],
   "baseStats": {
     "attack": 89,
     "defense": 103,
@@ -28,11 +25,7 @@
     "movementSpeed": 17,
     "hitboxWidth": 164,
     "hitboxHeight": 164,
-    "movementPatterns": [
-      "vertical"
-    ]
+    "movementPatterns": ["vertical"]
   },
-  "patternIds": [
-    "puyoyomon-to-jellymon"
-  ]
+  "patternIds": ["puyoyomon-to-jellymon"]
 }

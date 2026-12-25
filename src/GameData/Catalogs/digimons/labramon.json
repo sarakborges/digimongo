@@ -3,20 +3,14 @@
   "name": "Labramon",
   "japaneseName": "ラブラモン",
   "image": "/digimons/labramon.png",
-  "fields": [
-    "Nature Spirits",
-    "Nightmare Soldiers"
-  ],
+  "fields": ["Nature Spirits", "Nightmare Soldiers"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A Beast Digimon with the appearance of a real dog. It is extremely loyal to its Tamer and considers protecting them its mission. Cure Liqueur repairs and optimizes the data of weakened Digimon, while Retriever-bark creates powerful ultrasonic vibrations with a forceful bark.",
   "referenceUrl": "https://wikimon.net/Labramon",
-  "attackIds": [
-    "cure-liqueur",
-    "retriever-bark"
-  ],
+  "attackIds": ["cure-liqueur", "retriever-bark"],
   "baseStats": {
     "attack": 137,
     "defense": 157,
@@ -40,15 +34,8 @@
       "min": 0.12,
       "max": 0.4
     },
-    "movementPatterns": [
-      "horizontal",
-      "vertical",
-      "diagonal"
-    ],
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
     "movementBehavior": "unpredictable"
   },
-  "referenceAttacks": [
-    "Cure Liqueur",
-    "Retriever-bark"
-  ]
+  "referenceAttacks": ["Cure Liqueur", "Retriever-bark"]
 }

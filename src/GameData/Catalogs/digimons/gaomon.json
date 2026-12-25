@@ -3,20 +3,14 @@
   "name": "Gaomon",
   "japaneseName": "ガオモン",
   "image": "/digimons/gaomon.png",
-  "fields": [
-    "Nature Spirits"
-  ],
+  "fields": ["Nature Spirits"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A Beast Digimon thought to be a subspecies of the sharp-clawed Gazimon. Its keen movements make it adept at hit-and-away attacks, and it protects the claws on its hands with gloves until they are fully grown. It is calm, disciplined, and loyal to its partner.",
   "referenceUrl": "https://wikimon.net/Gaomon",
-  "attackIds": [
-    "rolling-upper",
-    "double-backhand",
-    "gao-rush"
-  ],
+  "attackIds": ["rolling-upper", "double-backhand", "gao-rush"],
   "baseStats": {
     "attack": 154,
     "defense": 146,
@@ -40,11 +34,7 @@
       "min": 0.1,
       "max": 0.35
     },
-    "movementPatterns": [
-      "horizontal",
-      "vertical",
-      "diagonal"
-    ],
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
     "movementBehavior": "unpredictable"
   },
   "referenceAttacks": [

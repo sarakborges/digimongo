@@ -3,21 +3,14 @@
   "name": "Renamon",
   "japaneseName": "レナモン",
   "image": "/digimons/renamon.png",
-  "fields": [
-    "Nature Spirits",
-    "Nightmare Soldiers",
-    "Virus Busters"
-  ],
+  "fields": ["Nature Spirits", "Nightmare Soldiers", "Virus Busters"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A Beast Man Digimon with the appearance of a golden fox. Calm, disciplined, and highly intelligent, Renamon emphasizes speed and agility over raw power, using varied techniques to outmaneuver opponents.",
   "referenceUrl": "https://wikimon.net/Renamon",
-  "attackIds": [
-    "kohenkyo",
-    "koyosetsu"
-  ],
+  "attackIds": ["kohenkyo", "koyosetsu"],
   "baseStats": {
     "attack": 160,
     "defense": 140,
@@ -41,11 +34,7 @@
       "min": 0.1,
       "max": 0.35
     },
-    "movementPatterns": [
-      "horizontal",
-      "vertical",
-      "diagonal"
-    ],
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
     "movementBehavior": "unpredictable"
   },
   "referenceAttacks": [

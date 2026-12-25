@@ -3,21 +3,14 @@
   "name": "DORUmon",
   "japaneseName": "ドルモン",
   "image": "/digimons/dorumon.png",
-  "fields": [
-    "Dragon's Roar",
-    "Nature Spirits",
-    "Virus Busters"
-  ],
+  "fields": ["Dragon's Roar", "Nature Spirits", "Virus Busters"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A Beast Digimon with an outdated interface on its forehead, believed to be an experimental prototype. Its strong combat instincts make it bark and bite at anything, while its Digicore contains powerful life-force data associated with dragons.",
   "referenceUrl": "https://wikimon.net/DORUmon",
-  "attackIds": [
-    "dash-metal",
-    "metal-cannon"
-  ],
+  "attackIds": ["dash-metal", "metal-cannon"],
   "baseStats": {
     "attack": 157,
     "defense": 148,
@@ -37,11 +30,7 @@
       "max": 40
     },
     "movementFrequency": 0.72,
-    "movementPatterns": [
-      "horizontal",
-      "vertical",
-      "diagonal"
-    ],
+    "movementPatterns": ["horizontal", "vertical", "diagonal"],
     "movementBehavior": "chaotic"
   },
   "referenceAttacks": [

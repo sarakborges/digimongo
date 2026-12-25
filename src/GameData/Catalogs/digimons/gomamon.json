@@ -3,20 +3,14 @@
   "name": "Gomamon",
   "japaneseName": "ゴマモン",
   "image": "/digimons/gomamon.png",
-  "fields": [
-    "Deep Savers",
-    "Nature Spirits"
-  ],
+  "fields": ["Deep Savers", "Nature Spirits"],
   "codeFragmentDrop": {
     "min": 1,
     "max": 2
   },
   "description": "A Marine Beast Digimon that can move on land and is covered in temperature-maintaining fur. Its mischievous personality makes it fiddle with everything it sees, while its powerful claws can break through solid ice. It commands small fish followers to attack together.",
   "referenceUrl": "https://wikimon.net/Gomamon",
-  "attackIds": [
-    "surudoi-tsume",
-    "marching-fishes"
-  ],
+  "attackIds": ["surudoi-tsume", "marching-fishes"],
   "baseStats": {
     "attack": 140,
     "defense": 160,
@@ -36,9 +30,7 @@
       "max": 27
     },
     "movementFrequency": 0.95,
-    "movementPatterns": [
-      "horizontal"
-    ]
+    "movementPatterns": ["horizontal"]
   },
   "referenceAttacks": [
     "Marching Fishes",
