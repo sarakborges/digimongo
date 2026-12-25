@@ -7,24 +7,16 @@ import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.consta
 export function readPlayerDigitamas(
   digitamas = getPlayerCloudState()?.digitamas
 ): PlayerDigitama[] {
-  if (digitamas === undefined && typeof window === 'undefined') {
-    return []
-  }
+  if (digitamas !== undefined) return digitamas
+  if (typeof window === 'undefined') return []
 
   try {
-    const storedDigitamas =
-      digitamas === undefined
-        ? window.localStorage.getItem(PLAYER_DIGITAMAS_STORAGE_KEY)
-        : null
+    const storedDigitamas = window.localStorage.getItem(
+      PLAYER_DIGITAMAS_STORAGE_KEY
+    )
+    if (!storedDigitamas) return []
 
-    if (digitamas === undefined && !storedDigitamas) {
-      return []
-    }
-
-    const parsedDigitamas: unknown =
-      digitamas === undefined
-        ? JSON.parse(storedDigitamas as string)
-        : digitamas
+    const parsedDigitamas: unknown = JSON.parse(storedDigitamas)
 
     return Array.isArray(parsedDigitamas)
       ? parsedDigitamas.filter(isPlayerDigitama)
