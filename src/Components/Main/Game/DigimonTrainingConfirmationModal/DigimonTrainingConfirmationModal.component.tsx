@@ -1,8 +1,7 @@
-import { Button } from '../../../../DesignSystem/Button'
 import { Modal } from '../../../../DesignSystem/Modal'
 import { DigimonTrainingPanelResources } from '../DigimonTrainingPanelResources'
+import { GameConfirmationButtons } from '../GameConfirmationButtons'
 import type { DigimonTrainingConfirmationModalProps } from './DigimonTrainingConfirmationModal.type'
-import { FaCheck, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
@@ -47,27 +46,12 @@ export function DigimonTrainingConfirmationModal({
             speciesCodeInsufficient={speciesCodeInsufficient}
           />
         </div>
-        <div className="digimon-training-confirmation-modal-actions">
-          <Button
-            type="button"
-            variant="secondary"
-            size="control"
-            aria-label={getTexts('GAME_TRAINING_CANCEL_LABEL')}
-            title={getTexts('GAME_TRAINING_CANCEL_LABEL')}
-            onClick={onCancel}
-          >
-            <FaXmark aria-hidden="true" />
-          </Button>
-          <Button
-            type="button"
-            size="control"
-            aria-label={getTexts('GAME_TRAINING_CONFIRM_LABEL')}
-            title={getTexts('GAME_TRAINING_CONFIRM_LABEL')}
-            onClick={onConfirm}
-          >
-            <FaCheck aria-hidden="true" />
-          </Button>
-        </div>
+        <GameConfirmationButtons
+          cancelLabel={getTexts('GAME_TRAINING_CANCEL_LABEL')}
+          confirmLabel={getTexts('GAME_TRAINING_CONFIRM_LABEL')}
+          onCancel={onCancel}
+          onConfirm={onConfirm}
+        />>
       </div>
     </Modal>
   )
