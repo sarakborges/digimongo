@@ -8,7 +8,7 @@ Every species has one canonical JSON record under `src/GameData/Catalogs/digimon
 
 The Digital Encyclopedia is accessible from the main menu. Its species list supports searching by name, Japanese name, stage, attribute, and Field. Selecting a species displays its artwork, canonical name, stage, attribute, Fields, description, base stats, and the attacks referenced by its `attackIds`. Do not display a numeric list index, Japanese name, species ID, reference link, or capture profile on the Encyclopedia detail screen. Keep the screen data-driven: update species data in the species record and attack data in the central attack registry.
 
-The catalogue contains 38 In-Training species and is being extended with their primary Rookie evolutions. Rookie records use the same canonical JSON + typed-adapter structure and are excluded from wild spawn pools unless a later spawn change explicitly opts them in.
+The catalogue contains 38 In-Training species and 38 primary Rookie evolutions. Both stages use the same canonical JSON + typed-adapter structure. The wild and nest pools explicitly include the 76 catalogued species.
 
 ## In-Training roster
 
@@ -112,15 +112,15 @@ The roster contains 38 distinct In-Training species. Shared species such as Poro
 
 - **Bosamon → Angoramon:** the direct evolution listed in the Vital Bracelet Digital Monster and other Wikimon references; Angoramon is Ruri's partner in Digimon Ghost Game.
 
-- **Bibimon → Pulsemon:** the direct evolution listed for the Vital Bracelet Digital Monster and Vital Bracelet BE, and in the Digimon Seekers partner profile for Leon Alexander. Nature Spirits is an internal gameplay Field classification, not an official Field listing.
+- **Bibimon → Pulsemon:** the direct evolution listed for the Vital Bracelet Digital Monster and Vital Bracelet BE, and in the Digimon Seekers partner profile for Leon Alexander. The Digimon Fandom profile does not list a family for Bibimon; its `fields` array is empty.
 
 - **Chappumon (Chapmon) → Kamemon:** a direct evolution listed in the Digivice iC 20X route; Kamemon's profile lists Data, Deep Savers, Pointer Arrow, and 'met Tackle.
 
-- **Pusurimon → Herissmon:** the evolved form stated in the V-Jump reference; the profile lists Data, Lightning Fur, and Kenzan Dive. Nature Spirits is an internal gameplay Field classification, not an official listing.
+- **Pusurimon → Herissmon:** the evolved form stated in the V-Jump reference; the profile lists Data, Lightning Fur, and Kenzan Dive. The Digimon Fandom profile does not list a family for Pusurimon; its `fields` array is empty.
 
 - **Puyoyomon → Jellymon:** an evolution listed in the Vital Bracelet Digital Monster and Vital Bracelet BE, and shown in the EX12-023 card. Jellymon's profile confirms Data, Deep Savers, Bibi Thunder, and Volt Knuckle.
 
-- **Sakuttomon → Ludomon:** the direct route listed in Wikimon's Virtual Pet and Digimon Card Game evolution references. The profile confirms Data and Wall Rake; Metal Empire is an internal gameplay Field classification.
+- **Sakuttomon → Ludomon:** the direct route listed in Wikimon's Virtual Pet and Digimon Card Game evolution references. The profile confirms Data and Wall Rake; The Digimon Fandom profile does not list a family for Ludomon; its `fields` array is empty.
 
 - **Shaomon (Xiaomon) → Labramon:** the direct evolution listed in Labramon's Wikimon profile; the profile confirms Vaccine, Nature Spirits, Nightmare Soldiers, Cure Liqueur, and Retriever-bark.
 
