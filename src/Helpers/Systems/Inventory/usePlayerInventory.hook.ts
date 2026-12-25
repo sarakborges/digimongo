@@ -9,10 +9,13 @@ type PlayerInventoryState = {
 }
 
 export function usePlayerInventory(): PlayerInventoryState {
-  const { data: cloudState } = usePlayerCloudState()
+  const { data: inventoryState } = usePlayerCloudState((state) => ({
+    items: state.inventory,
+    status: state.inventoryStatus
+  }))
 
   return {
-    items: cloudState?.inventory ?? [],
-    status: cloudState?.inventoryStatus ?? 'loading'
+    items: inventoryState?.items ?? [],
+    status: inventoryState?.status ?? 'loading'
   }
 }

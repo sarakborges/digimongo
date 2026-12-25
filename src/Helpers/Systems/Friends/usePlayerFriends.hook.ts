@@ -10,9 +10,9 @@ type PlayerFriendsMutationVariables = {
 }
 
 export function usePlayerFriends() {
-  const { data: cloudState } = usePlayerCloudState()
+  const { data: friends } = usePlayerCloudState((state) => state.friends)
   const isBusyRef = useRef(false)
-  const friends = cloudState?.friends ?? null
+  const playerFriends = friends ?? null
   const { mutateAsync: runPlayerFriendsAction, isPending: isBusy } =
     useMutation({
       mutationKey: ['player-cloud', 'friends'],
@@ -40,7 +40,7 @@ export function usePlayerFriends() {
   )
 
   return {
-    friends,
+    friends: playerFriends,
     isBusy,
     sendFriendRequest: (friendCode: string) =>
       runAction('send', { friendCode }),

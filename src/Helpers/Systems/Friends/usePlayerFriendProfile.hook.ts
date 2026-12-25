@@ -7,13 +7,18 @@ import {
 import { useMutation } from '@tanstack/react-query'
 
 export function usePlayerFriendProfile(friendId: string) {
-  const { data: cloudState } = usePlayerCloudState()
-  const friend = cloudState?.friends?.friends.find(({ id }) => id === friendId)
+  const { data: playerState } = usePlayerCloudState((state) => ({
+    friends: state.friends,
+    availableGifts: state.profile?.availableGifts
+  }))
+  const friend = playerState?.friends?.friends.find(
+    ({ id }) => id === friendId
+  )
   const profile = friend?.profile
     ? {
         ...friend.profile,
         availableGifts:
-          cloudState?.profile?.availableGifts ?? friend.profile.availableGifts
+          playerState?.availableGifts ?? friend.profile.availableGifts
       }
     : null
   const { mutateAsync: runGiftAction, isPending: isBusy } = useMutation<
