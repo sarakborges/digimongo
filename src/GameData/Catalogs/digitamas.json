@@ -324,6 +324,10 @@
       {
         "speciesId": "labramon",
         "weight": 1
+      },
+      {
+        "speciesId": "tunomon",
+        "weight": 2
       }
     ]
   },
