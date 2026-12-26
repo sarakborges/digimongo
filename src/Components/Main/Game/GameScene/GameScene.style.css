@@ -64,12 +64,12 @@
   text-align: center;
 }
 
-.game-session-error h1 {
+.game-session-error [data-slot='title'] {
   margin: 0;
   font-size: 18px;
 }
 
-.game-session-error p {
+.game-session-error [data-slot='description'] {
   max-width: 280px;
   margin: 0;
   color: var(--palette-white);

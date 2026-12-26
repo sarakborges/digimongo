@@ -47,8 +47,12 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
         <div className="game-canvas-layer">
           {playerSessionError ? (
             <div className="game-session-error" role="alert">
-              <h1>{getTexts('GAME_PLAYER_SESSION_ERROR_TITLE')}</h1>
-              <p>{getTexts('GAME_PLAYER_SESSION_ERROR_DESCRIPTION')}</p>
+              <h1 data-slot="title">
+                {getTexts('GAME_PLAYER_SESSION_ERROR_TITLE')}
+              </h1>
+              <p data-slot="description">
+                {getTexts('GAME_PLAYER_SESSION_ERROR_DESCRIPTION')}
+              </p>
             </div>
           ) : isLoading ? (
             <LoadingScreen
