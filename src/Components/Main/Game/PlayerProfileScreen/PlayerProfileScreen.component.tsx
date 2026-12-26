@@ -25,6 +25,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
   return (
     <GameScreenLayout
       data-screen="player-profile"
+      enterAnimation="fade"
       data-friend-selected={screen.selectedFriend ? 'true' : undefined}
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
       closeButton={
