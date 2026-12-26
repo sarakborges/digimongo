@@ -9,9 +9,9 @@ import type {
   GameMapSessionState,
   WorldSnapshotHandler
 } from './GameMapSessionState.type'
-import { applyWorldSnapshotToMap } from './applyWorldSnapshotToMap.helper'
 import { resolveMapColorToken } from './resolveMapColorToken.helper'
 import { startGameMapRangeAnimation } from './startGameMapRangeAnimation.helper'
+import { useApplyWorldSnapshot } from './useApplyWorldSnapshot.hook'
 
 import {
   GAME_ZOOM,
@@ -54,6 +54,10 @@ export function useGameMap({
   const mapRef = useRef<MapLibreMap | null>(null)
   const worldSnapshotHandlerRef = useRef<WorldSnapshotHandler | null>(null)
   const pendingWorldSnapshotRef = useRef<WorldSnapshot | null>(null)
+  const applyWorldSnapshot = useApplyWorldSnapshot(
+    worldSnapshotHandlerRef,
+    pendingWorldSnapshotRef
+  )
   const onEncounterSelectRef = useRef(onEncounterSelect)
   const onPointOfInterestSelectRef = useRef(onPointOfInterestSelect)
   const onDungeonSelectRef = useRef(onDungeonSelect)
@@ -251,11 +255,6 @@ export function useGameMap({
     mapRef,
     mapReady,
     pointsOfInterestReady,
-    applyWorldSnapshot: (snapshot: WorldSnapshot) =>
-      applyWorldSnapshotToMap(
-        snapshot,
-        worldSnapshotHandlerRef.current,
-        pendingWorldSnapshotRef
-      )
+    applyWorldSnapshot
   }
 }
