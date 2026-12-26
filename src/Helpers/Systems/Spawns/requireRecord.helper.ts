@@ -1,4 +1,4 @@
-import { isRecord } from './isRecord.helper'
+import { isRecord } from '../../Validation/isRecord.helper'
 
 export function requireRecord(
   value: unknown,
