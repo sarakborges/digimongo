@@ -40,6 +40,39 @@
   pointer-events: auto;
 }
 
+.game-screen-content-panel[data-variant='capture-success'] {
+  display: grid;
+  flex: 0 1 auto;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  animation: capture-success-enter var(--game-screen-enter-duration) ease-out
+    both;
+}
+
+@keyframes capture-success-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.game-screen-content-panel[data-variant='loading'] {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 0 1 auto;
+  width: 240px;
+  justify-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
 .game-screen-content-panel[data-animation='slide-in'] {
   animation: game-screen-content-panel-slide-in 220ms ease-out both;
 }
