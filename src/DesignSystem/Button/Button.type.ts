@@ -5,6 +5,7 @@ export type ButtonProps = Omit<
   'className'
 > & {
   variant?: 'primary' | 'secondary' | 'ghost' | 'violet' | 'danger' | 'tab'
-  size?: 'default' | 'control'
+  size?: 'default' | 'control' | 'control-large'
   small?: boolean
+  fullWidth?: boolean
 }

@@ -59,16 +59,18 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
         <div className="capture-rewards-list-experience">
           {experienceEntries.map((entry) => (
             <div className="capture-rewards-list-entry" key={entry.label}>
-              <span>{entry.label}</span>
-              <strong>{entry.value}</strong>
+              <span data-slot="entry-label">{entry.label}</span>
+              <strong data-slot="entry-value">{entry.value}</strong>
             </div>
           ))}
         </div>
       )}
       {totalExperience > 0 && (
         <div className="capture-rewards-list-total">
-          <span>{getTexts('GAME_CAPTURE_TOTAL_EXP_LABEL')}</span>
-          <strong>
+          <span data-slot="total-label">
+            {getTexts('GAME_CAPTURE_TOTAL_EXP_LABEL')}
+          </span>
+          <strong data-slot="total-value">
             {getTexts('GAME_REWARD_EXP_VALUE', {
               '{{COUNT}}': new Intl.NumberFormat(getTextLocale()).format(
                 totalExperience

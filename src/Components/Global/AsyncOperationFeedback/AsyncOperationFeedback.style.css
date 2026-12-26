@@ -10,17 +10,3 @@
   color: var(--palette-white);
   font-weight: 700;
 }
-
-.button[data-control='async-operation-retry'] {
-  display: grid;
-  place-items: center;
-  width: var(--control-height-large);
-  height: var(--control-height-large);
-  padding: 0;
-  border-radius: 50%;
-}
-
-.button[data-control='async-operation-retry'] svg {
-  width: 15px;
-  height: 15px;
-}

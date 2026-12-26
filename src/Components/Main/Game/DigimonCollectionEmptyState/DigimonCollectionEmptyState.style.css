@@ -27,7 +27,7 @@
   letter-spacing: var(--letter-spacing-wider);
 }
 
-.digimon-collection-empty-state p {
+.digimon-collection-empty-state [data-slot='description'] {
   max-width: 240px;
   margin: 0;
   color: color-mix(in srgb, var(--palette-white) 74%, transparent);

@@ -26,7 +26,7 @@ export function AuthenticationForm({
 
   return (
     <form className="authentication-form" onSubmit={submit}>
-      <h1>
+      <h1 data-slot="title">
         {getTexts(
           mode === 'login'
             ? 'AUTHENTICATION_LOGIN_TITLE'
@@ -63,7 +63,12 @@ export function AuthenticationForm({
       )}
 
       <div className="authentication-actions">
-        <Button type="submit" disabled={isLoading} aria-busy={isLoading}>
+        <Button
+          type="submit"
+          fullWidth
+          disabled={isLoading}
+          aria-busy={isLoading}
+        >
           {getTexts(
             isLoading
               ? 'AUTHENTICATION_LOADING'
@@ -74,6 +79,7 @@ export function AuthenticationForm({
         </Button>
         <Button
           type="button"
+          fullWidth
           variant="secondary"
           onClick={onToggleMode}
           disabled={isLoading}

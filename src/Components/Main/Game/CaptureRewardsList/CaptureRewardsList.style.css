@@ -20,7 +20,7 @@
   min-width: 0;
 }
 
-.capture-rewards-list-entry span {
+.capture-rewards-list-entry [data-slot='entry-label'] {
   min-width: 0;
   overflow: hidden;
   color: color-mix(in srgb, var(--palette-white) 82%, transparent);
@@ -31,7 +31,7 @@
   white-space: nowrap;
 }
 
-.capture-rewards-list-entry strong {
+.capture-rewards-list-entry [data-slot='entry-value'] {
   flex: 0 0 auto;
   color: var(--palette-cyan);
   font-size: var(--font-size-sm);
@@ -53,7 +53,7 @@
   text-align: left;
 }
 
-.capture-rewards-list-total span {
+.capture-rewards-list-total [data-slot='total-label'] {
   color: var(--palette-white);
   font-size: var(--font-size-sm);
   font-weight: 850;
@@ -61,7 +61,7 @@
   text-transform: uppercase;
 }
 
-.capture-rewards-list-total strong {
+.capture-rewards-list-total [data-slot='total-value'] {
   color: var(--palette-cyan);
   font-size: var(--font-size-xl);
   font-weight: 900;
