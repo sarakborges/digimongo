@@ -4,8 +4,6 @@ import type { PlayerProfileFriendsProps } from './PlayerProfileFriends.type'
 
 import { usePlayerFriendActions } from '../../../../Helpers/Systems/Friends'
 
-import './PlayerProfileFriends.style.css'
-
 export function PlayerProfileFriends({
   notifyGameEvent,
   friendsListResetKey,
