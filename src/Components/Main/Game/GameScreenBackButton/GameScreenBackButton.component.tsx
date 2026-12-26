@@ -1,8 +1,6 @@
-import { Button } from '../../../../DesignSystem/Button'
+import { GameScreenBottomControl } from '../GameScreenBottomControl'
 import type { GameScreenBackButtonProps } from './GameScreenBackButton.type'
 import { FaXmark } from 'react-icons/fa6'
-
-import './GameScreenBackButton.style.css'
 
 export function GameScreenBackButton({
   ariaLabel,
@@ -10,16 +8,11 @@ export function GameScreenBackButton({
   onClick
 }: GameScreenBackButtonProps) {
   return (
-    <div className="game-screen-back-button">
-      <Button
-        type="button"
-        size="control"
-        aria-label={ariaLabel}
-        title={title}
-        onClick={onClick}
-      >
-        <FaXmark aria-hidden="true" />
-      </Button>
-    </div>
+    <GameScreenBottomControl
+      icon={<FaXmark aria-hidden="true" />}
+      ariaLabel={ariaLabel}
+      title={title}
+      onClick={onClick}
+    />
   )
 }
