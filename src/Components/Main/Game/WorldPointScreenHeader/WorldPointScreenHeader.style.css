@@ -6,6 +6,18 @@
   width: 100%;
 }
 
+.world-point-screen-header-content[data-accent='blue'] {
+  --world-point-screen-accent: var(--palette-blue);
+}
+
+.world-point-screen-header-content[data-accent='yellow'] {
+  --world-point-screen-accent: var(--palette-yellow);
+}
+
+.world-point-screen-header-content[data-accent='lilac'] {
+  --world-point-screen-accent: var(--palette-lilac);
+}
+
 .world-point-screen-hero {
   display: grid;
   justify-items: center;
@@ -20,7 +32,8 @@
   text-align: center;
 }
 
-.world-point-screen-dungeon .world-point-screen-header {
+.world-point-screen-header-content[data-variant='dungeon']
+  .world-point-screen-header {
   gap: var(--space-2);
 }
 

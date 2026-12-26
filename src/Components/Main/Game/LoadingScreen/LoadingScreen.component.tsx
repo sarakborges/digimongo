@@ -1,6 +1,7 @@
 import type { FC, TransitionEvent } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { LoadingSpinner } from '../../../../DesignSystem/LoadingSpinner'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
 import type { LoadingScreenProps } from './LoadingScreen.type'
@@ -29,23 +30,25 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
 
   return (
     <GameScreenLayout
-      data-screen="loading"
-      data-leaving={isReady ? 'true' : undefined}
+      layer="background"
+      insets="loading"
+      contentAlignment="center"
+      enterAnimation={isReady ? undefined : 'slide-up'}
+      exitAnimation="fade"
+      isExiting={isReady}
       role="status"
       aria-live="polite"
       aria-busy={!isReady && !error}
       onTransitionEnd={handleTransitionEnd}
     >
       <GameScreenContentPanel variant="loading">
-        {!error && (
-          <span className="loading-screen-spinner" aria-hidden="true" />
-        )}
-        <h1>
+        {!error && <LoadingSpinner size="small" speed="fast" />}
+        <h1 className="loading-screen-title">
           {error
             ? getTexts('GAME_LOCATION_UNAVAILABLE_TITLE')
             : getTexts('GAME_LOADING_TITLE')}
         </h1>
-        {error && <p>{error}</p>}
+        {error && <p className="loading-screen-description">{error}</p>}
         {error && (
           <Button type="button" onClick={onRetry}>
             {getTexts('GAME_LOCATION_TRY_AGAIN')}
