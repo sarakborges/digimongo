@@ -1,5 +1,5 @@
-import { updatePlayerRangeAnimationFrame } from './updatePlayerRangeAnimationFrame.helper'
 import type { PlayerRangeAnimationState } from './PlayerRangeAnimation.type'
+import { updatePlayerRangeAnimationFrame } from './updatePlayerRangeAnimationFrame.helper'
 
 export function startPlayerRangeAnimationFrame(
   state: PlayerRangeAnimationState

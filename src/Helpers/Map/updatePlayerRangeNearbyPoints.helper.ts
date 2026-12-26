@@ -1,6 +1,6 @@
 import type { Coordinates } from '../../Types'
-import { setWorldMarkerVisibility } from './setWorldMarkerVisibility.helper'
 import type { PlayerRangeAnimationState } from './PlayerRangeAnimation.type'
+import { setWorldMarkerVisibility } from './setWorldMarkerVisibility.helper'
 
 export function updatePlayerRangeNearbyPoints(
   state: PlayerRangeAnimationState,
@@ -15,7 +15,8 @@ export function updatePlayerRangeNearbyPoints(
     state.nearbyPointsUpdatePending = true
     setWorldMarkerVisibility(state, false)
 
-    void state.updateNearbyPoints(position)
+    void state
+      .updateNearbyPoints(position)
       .then(() => {
         state.nearbyPointsUpdatePending = false
 

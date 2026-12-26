@@ -1,7 +1,7 @@
 import { createRadiusPolygon } from '../Geo'
-import { updatePlayerRangeNearbyPoints } from './updatePlayerRangeNearbyPoints.helper'
-import { PLAYER_RANGE_ANIMATION_FRAME_INTERVAL_MS } from './playerRangeAnimation.constants'
 import type { PlayerRangeAnimationState } from './PlayerRangeAnimation.type'
+import { PLAYER_RANGE_ANIMATION_FRAME_INTERVAL_MS } from './playerRangeAnimation.constants'
+import { updatePlayerRangeNearbyPoints } from './updatePlayerRangeNearbyPoints.helper'
 import type { GeoJSONSource } from 'maplibre-gl'
 
 import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
@@ -42,8 +42,7 @@ export function updatePlayerRangeAnimationFrame(
     const rangeOpacity = 1 - easedFadeProgress
     const currentPosition = state.positionRef.current ?? state.initialPosition
     const rangeSource = state.map.getSource('player-range') as
-      | GeoJSONSource
-      | undefined
+      GeoJSONSource | undefined
 
     updatePlayerRangeNearbyPoints(state, currentPosition)
 

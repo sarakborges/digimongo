@@ -25,9 +25,8 @@ export function startPlayerRangeAnimation({
     shouldUpdateNearbyPoints,
     updateNearbyPoints,
     mapContainer: map.getContainer(),
-    prefersReducedMotion: window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches,
+    prefersReducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)')
+      .matches,
     lastFrame: 0,
     animationFrame: null,
     nearbyPointsUpdatePending: false,

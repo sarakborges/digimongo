@@ -1,4 +1,5 @@
 import type { MutableRefObject } from 'react'
+
 import type { Coordinates } from '../../Types'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
