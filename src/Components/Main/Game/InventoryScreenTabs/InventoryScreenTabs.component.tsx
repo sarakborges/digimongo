@@ -1,4 +1,4 @@
-import { GameTabsSwipePages } from '../GameTabs'
+import { GameSwipePages } from '../GameSwipePages'
 import { InventoryScreenTabPage } from '../InventoryScreenTabPage'
 import type { InventoryScreenTabsProps } from './InventoryScreenTabs.type'
 
@@ -11,13 +11,14 @@ export function InventoryScreenTabs({
   onTransitionEnd
 }: InventoryScreenTabsProps) {
   return (
-    <GameTabsSwipePages
-      activeTab={screen.activeTab}
-      tabValues={inventoryTabValues}
+    <GameSwipePages
+      items={inventoryTabValues}
+        activeIndex={inventoryTabValues.indexOf(screen.activeTab)}
+        getKey={(item) => item}
       pageStyle={pageStyle}
       interactionState={interactionState}
       onTransitionEnd={onTransitionEnd}
-      renderTab={(tab) => (
+      renderPage={(tab) => (
         <InventoryScreenTabPage
           tab={tab}
           itemCategories={screen.itemCategories}

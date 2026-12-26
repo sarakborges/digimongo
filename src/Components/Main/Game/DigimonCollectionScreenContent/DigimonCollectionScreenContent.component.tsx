@@ -4,7 +4,7 @@ import { DIGIMON_COLLECTION_TAB_VALUES } from '../DigimonCollectionTabs'
 import { DigitamaCollectionList } from '../DigitamaCollectionList'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { GameTabsSwipePages } from '../GameTabs'
+import { GameSwipePages } from '../GameSwipePages'
 import type { DigimonCollectionScreenContentProps } from './DigimonCollectionScreenContent.type'
 
 export function DigimonCollectionScreenContent({
@@ -22,13 +22,14 @@ export function DigimonCollectionScreenContent({
   onSelect
 }: DigimonCollectionScreenContentProps) {
   return (
-    <GameTabsSwipePages
-      activeTab={activeTab}
-      tabValues={DIGIMON_COLLECTION_TAB_VALUES}
+    <GameSwipePages
+      items={DIGIMON_COLLECTION_TAB_VALUES}
+        activeIndex={DIGIMON_COLLECTION_TAB_VALUES.indexOf(activeTab)}
+        getKey={(item) => item}
       pageStyle={pageStyle}
       interactionState={interactionState}
       onTransitionEnd={onTransitionEnd}
-      renderTab={(tab) => (
+      renderPage={(tab) => (
         <GameScreenContentPanel role="tabpanel">
           {tab === 'digimons' && (
             <DigimonCollectionSearch
