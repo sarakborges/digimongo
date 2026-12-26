@@ -11,25 +11,29 @@
   min-width: 0;
 }
 
-.player-friend-add-own-code {
+.player-friend-add-code-card {
   display: grid;
   justify-items: center;
   gap: var(--space-2);
   width: 100%;
-  margin-block: auto;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-lg);
+  color: inherit;
+  background: color-mix(in srgb, var(--palette-navy) 96%, transparent);
+  box-shadow: var(--shadow-surface);
+  text-align: center;
+}
+
+.player-friend-add-code-heading {
   color: var(--palette-white);
-  text-align: center;
-}
-
-.player-friend-add-own-code span {
-  color: color-mix(in srgb, var(--palette-white) 72%, transparent);
   font-size: var(--font-size-sm);
-  font-weight: 700;
+  font-weight: 750;
   letter-spacing: var(--letter-spacing-wide);
-  text-align: center;
+  text-transform: uppercase;
 }
 
-.player-friend-add-own-code strong {
+.player-friend-add-code-card strong {
   color: var(--palette-cyan);
   font-size: var(--font-size-xl);
   font-weight: 900;

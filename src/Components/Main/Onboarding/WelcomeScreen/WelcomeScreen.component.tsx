@@ -11,7 +11,7 @@ export const WelcomeScreen: FC<WelcomeScreenProps> = ({
   onCreateAccount,
   onSignIn
 }) => (
-  <section className="welcome-screen" data-surface="game">
+  <section className="welcome-screen">
     <div className="welcome-screen-atmosphere" aria-hidden="true" />
 
     <div className="welcome-screen-content">

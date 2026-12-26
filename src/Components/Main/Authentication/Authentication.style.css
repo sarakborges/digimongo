@@ -8,5 +8,37 @@
   padding: var(--space-6) var(--space-6);
   overflow: hidden;
   color: var(--palette-white);
-  animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--palette-blue) 2.4%, transparent) 1px,
+      transparent 1px
+    ) 0 0 / 28px 28px,
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--palette-blue) 2.4%, transparent) 1px,
+      transparent 1px
+    ) 0 0 / 28px 28px,
+    radial-gradient(
+      ellipse at 88% 48%,
+      color-mix(in srgb, var(--palette-blue) 20%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
+      color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
+      var(--palette-navy)
+    );
+  animation: authentication-screen-enter var(--game-screen-enter-duration) ease-out both;
+}
+
+@keyframes authentication-screen-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }

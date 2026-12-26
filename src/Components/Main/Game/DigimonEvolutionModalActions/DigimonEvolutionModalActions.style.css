@@ -1,0 +1,11 @@
+.digimon-evolution-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.digimon-evolution-modal-actions > p {
+  flex: 1;
+  align-self: center;
+}
