@@ -18,6 +18,7 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
 }) => (
   <GameScreenLayout
     data-screen="quests"
+    enterAnimation="fade"
     aria-label={getTexts('GAME_QUESTS_TITLE')}
     closeButton={
       <GameScreenBackButton
