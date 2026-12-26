@@ -12,9 +12,11 @@ export function DigitalEncyclopediaDetailFacts({
     <>
       <section className="digital-encyclopedia-screen-section">
         <div className="digital-encyclopedia-screen-facts">
-          <div>
-            <span>{getTexts('GAME_ENCYCLOPEDIA_STAGE_LABEL')}</span>
-            <strong>{species.stage}</strong>
+          <div data-slot="fact">
+            <span data-slot="fact-label">
+              {getTexts('GAME_ENCYCLOPEDIA_STAGE_LABEL')}
+            </span>
+            <strong data-slot="fact-value">{species.stage}</strong>
           </div>
         </div>
       </section>
@@ -43,28 +45,31 @@ export function DigitalEncyclopediaDetailFacts({
             <span
               className="digital-encyclopedia-detail-facts-heading"
               data-variant="digimon-details-card-title"
+              data-slot="stat-label"
             >
               {getTexts('DIGIMON_STAT_ATTACK')}
             </span>
-            <strong>{species.baseStats.attack}</strong>
+            <strong data-slot="stat-value">{species.baseStats.attack}</strong>
           </GameSurfaceCard>
           <GameSurfaceCard variant="stat">
             <span
               className="digital-encyclopedia-detail-facts-heading"
               data-variant="digimon-details-card-title"
+              data-slot="stat-label"
             >
               {getTexts('DIGIMON_STAT_DEFENSE')}
             </span>
-            <strong>{species.baseStats.defense}</strong>
+            <strong data-slot="stat-value">{species.baseStats.defense}</strong>
           </GameSurfaceCard>
           <GameSurfaceCard variant="stat">
             <span
               className="digital-encyclopedia-detail-facts-heading"
               data-variant="digimon-details-card-title"
+              data-slot="stat-label"
             >
               {getTexts('DIGIMON_STAT_STAMINA')}
             </span>
-            <strong>{species.baseStats.stamina}</strong>
+            <strong data-slot="stat-value">{species.baseStats.stamina}</strong>
           </GameSurfaceCard>
         </div>
       </section>

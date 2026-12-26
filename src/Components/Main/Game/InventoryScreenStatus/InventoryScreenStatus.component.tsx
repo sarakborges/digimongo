@@ -17,10 +17,12 @@ export function InventoryScreenStatus({ status }: InventoryScreenStatusProps) {
 
   return (
     <div className="inventory-screen-status" role="alert">
-      <h2 className="inventory-screen-status-heading">
+      <h2 className="inventory-screen-status-heading" data-slot="title">
         {getTexts('GAME_INVENTORY_ERROR_TITLE')}
       </h2>
-      <p>{getTexts('GAME_INVENTORY_ERROR_DESCRIPTION')}</p>
+      <p data-slot="description">
+        {getTexts('GAME_INVENTORY_ERROR_DESCRIPTION')}
+      </p>
     </div>
   )
 }

@@ -6,7 +6,7 @@
   text-align: center;
 }
 
-.first-visit-introduction-modal-content h2 {
+.first-visit-introduction-modal-content [data-slot='title'] {
   margin: 0;
   color: var(--palette-cyan);
   font-size: var(--font-size-lg);
@@ -14,13 +14,9 @@
   letter-spacing: var(--letter-spacing-wider);
 }
 
-.first-visit-introduction-modal-content p {
+.first-visit-introduction-modal-content [data-slot='description'] {
   margin: 0;
   color: color-mix(in srgb, var(--palette-white) 82%, transparent);
   font-size: var(--font-size-sm);
   line-height: 1.6;
-}
-
-.first-visit-introduction-modal-content button {
-  width: 100%;
 }
