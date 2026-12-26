@@ -28,6 +28,27 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Capture canonical Prettier output
+        run: |
+          files=(
+            src/Helpers/Systems/WorldRealtime/clearWorldRealtimeConnection.helper.ts
+            src/Helpers/Systems/WorldRealtime/consumePlayerFriendsRealtimeMessage.helper.ts
+            src/Helpers/Systems/WorldRealtime/isSpawnInstance.helper.ts
+            src/Helpers/Systems/WorldRealtime/isWorldPointFeatureCollection.helper.ts
+            src/Helpers/Systems/WorldRealtime/notifyPlayerFriendsRealtimeConnectionWaiters.helper.ts
+            src/Helpers/Systems/WorldRealtime/parseWorldSnapshot.helper.ts
+            src/Helpers/Systems/WorldRealtime/parseWorldSpawnSnapshot.helper.ts
+            src/Helpers/Systems/WorldRealtime/performPlayerFriendsRealtimeAction.helper.ts
+            src/Helpers/Systems/WorldRealtime/PlayerFriendsRealtime.type.ts
+            src/Helpers/Systems/WorldRealtime/setWorldRealtimeConnection.helper.ts
+            src/Helpers/Systems/WorldRealtime/waitForAuthenticatedPlayerFriendsRealtimeSocket.helper.ts
+          )
+          for file in "${files[@]}"; do
+            echo "===PRETTIER_FILE:$file==="
+            npx prettier "$file" | base64 -w0
+            echo
+          done
+
       - name: Check formatting
         run: npm run format:check
 
