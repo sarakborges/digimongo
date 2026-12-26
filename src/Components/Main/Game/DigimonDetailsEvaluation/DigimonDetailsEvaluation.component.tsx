@@ -43,7 +43,9 @@ export function DigimonDetailsEvaluation({
               <span data-slot="stat-name">{iv.name}</span>
               <strong data-slot="stat-value">
                 {iv.value}
-                <small data-slot="stat-maximum">{getTexts('DIGIMON_IV_MAXIMUM')}</small>
+                <small data-slot="stat-maximum">
+                  {getTexts('DIGIMON_IV_MAXIMUM')}
+                </small>
               </strong>
             </div>
             <div
