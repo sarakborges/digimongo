@@ -29,9 +29,7 @@ export type SwipeGestureContext<Target> = {
   dragStartRef: MutableRefObject<SwipeDragStart | null>
   surfaceRef: MutableRefObject<HTMLElement | null>
   swipeState: SwipeGestureState<Target> | null
-  setSwipeState: Dispatch<
-    SetStateAction<SwipeGestureState<Target> | null>
-  >
+  setSwipeState: Dispatch<SetStateAction<SwipeGestureState<Target> | null>>
   getNavigationTarget: (direction: SwipeDirection) => Target | null
   onNavigate: (target: Target) => void
   getViewport?: (surface: HTMLElement) => HTMLElement

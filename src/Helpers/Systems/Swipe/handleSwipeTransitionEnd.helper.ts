@@ -9,10 +9,7 @@ export function handleSwipeTransitionEnd<Target>(
 ) {
   const completedSwipe = context.swipeState
 
-  if (
-    !completedSwipe ||
-    !isSwipeTransitionEnd(event, completedSwipe.status)
-  ) {
+  if (!completedSwipe || !isSwipeTransitionEnd(event, completedSwipe.status)) {
     return
   }
 

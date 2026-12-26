@@ -39,7 +39,11 @@ export function handleSwipePointerUp<Target>(
     return
   }
 
-  if (shouldNavigate && target === null && context.onBoundarySwipe?.(direction)) {
+  if (
+    shouldNavigate &&
+    target === null &&
+    context.onBoundarySwipe?.(direction)
+  ) {
     resetSwipeGesture(context.setSwipeState)
     return
   }

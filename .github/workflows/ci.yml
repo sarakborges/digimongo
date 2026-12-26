@@ -28,20 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Capture canonical Prettier output
-        run: |
-          files=(
-            src/Helpers/Systems/Swipe/handleSwipePointerUp.helper.ts
-            src/Helpers/Systems/Swipe/handleSwipeTransitionEnd.helper.ts
-            src/Helpers/Systems/Swipe/resetSwipeGesture.helper.ts
-            src/Helpers/Systems/Swipe/useSwipeGesture.type.ts
-          )
-          for file in "${files[@]}"; do
-            echo "===PRETTIER_FILE:$file==="
-            npx prettier "$file" | base64 -w0
-            echo
-          done
-
       - name: Check formatting
         run: npm run format:check
 
