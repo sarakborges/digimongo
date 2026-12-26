@@ -3,8 +3,6 @@ import type { GameProps } from './Game.type'
 
 import { useGameController } from '../../../Helpers/Systems/Game'
 
-import './Game.style.css'
-
 export function Game({ onLogout }: GameProps) {
   const controller = useGameController()
 
