@@ -1,4 +1,3 @@
-
 import type { Coordinates, PlayerProfile, WorldSnapshot } from '../../../Types'
 import { getTexts } from '../../Language'
 import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
