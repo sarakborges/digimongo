@@ -1,31 +1,12 @@
 import type { Coordinates } from '../../Types'
-import {
-  getAccessPointCellIds,
-  initializeAccessPointRepository,
-  loadAccessPointCells
-} from '../AccessPoints'
-import { getDistanceInMeters } from '../Geo'
-import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
-import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 
-import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
-
-import {
-  ACCESS_POINTS_API_BASE_URL,
-  ACCESS_POINT_VISIBILITY_REFRESH_METERS
-} from '../../Constants/AccessPoints.constants'
-import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
-
-type IndexedPoint = {
-  feature: AccessPointFeature
-  latitude: number
-  longitude: number
-}
-
-type PointCollection = {
-  type: 'FeatureCollection'
-  features: AccessPointFeature[]
-}
+import { disposeRemotePointOfInterestMap } from './disposeRemotePointOfInterestMap.helper'
+import { getRemotePointOfInterestCollection } from './getRemotePointOfInterestCollection.helper'
+import { loadRemotePointOfInterestMap } from './loadRemotePointOfInterestMap.helper'
+import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.type'
+import { shouldUpdateRemotePointOfInterestMap } from './shouldUpdateRemotePointOfInterestMap.helper'
+import { updateRemotePointOfInterestMap } from './updateRemotePointOfInterestMap.helper'
 
 export function createRemotePointOfInterestMap(
   map: MapLibreMap,
@@ -33,127 +14,31 @@ export function createRemotePointOfInterestMap(
   positionRef: { current: Coordinates | null },
   canFetchMissingCells: () => boolean
 ) {
-  let collection: PointCollection = {
-    type: 'FeatureCollection',
-    features: []
-  }
-  let indexedPoints: IndexedPoint[] = []
-  let lastPosition: Coordinates | null = null
-  let lastCellSignature = ''
-  let lastCanFetchMissingCells = canFetchMissingCells()
-  let lastFailedAt = 0
-  let requestRevision = 0
-  let isDisposed = false
-  const updateVisiblePointOfInterests = async (center: Coordinates) => {
-    const cellIds = getAccessPointCellIds(center)
-    const canFetch = canFetchMissingCells()
-    const revision = ++requestRevision
-
-    lastPosition = center
-    lastCellSignature = cellIds.join('|')
-
-    let features: AccessPointFeature[]
-
-    try {
-      features = await loadAccessPointCells(
-        ACCESS_POINTS_API_BASE_URL,
-        cellIds,
-        canFetch
-      )
-      lastFailedAt = 0
-    } catch (error) {
-      lastFailedAt = Date.now()
-      throw error
-    }
-
-    if (isDisposed || revision !== requestRevision) {
-      return
-    }
-
-    collection = { type: 'FeatureCollection', features }
-    indexedPoints = features.flatMap((feature) => {
-      const coordinates =
-        normalizePointCoordinates(feature.properties?.originalCoordinates) ??
-        normalizePointCoordinates(feature.geometry.coordinates)
-
-      if (!coordinates) {
-        return []
-      }
-
-      return [
-        {
-          feature,
-          longitude: coordinates[0],
-          latitude: coordinates[1]
-        }
-      ]
-    })
-
-    const visiblePoints = indexedPoints.filter(
-      (point) =>
-        getDistanceInMeters(center, {
-          latitude: point.latitude,
-          longitude: point.longitude
-        }) <= SPAWN_RADIUS_METERS
-    )
-    const source = map.getSource('pois') as GeoJSONSource | undefined
-
-    if (!source) {
-      return
-    }
-
-    await source.setData({
+  const state: RemotePointOfInterestMapState = {
+    map,
+    initialPosition,
+    positionRef,
+    canFetchMissingCells,
+    collection: {
       type: 'FeatureCollection',
-      features: visiblePoints.map(({ feature, latitude, longitude }) => ({
-        ...feature,
-        properties: {
-          ...(feature.properties ?? {}),
-          originalCoordinates: JSON.stringify([longitude, latitude]),
-          tags: JSON.stringify(feature.properties?.tags ?? {})
-        }
-      }))
-    })
-  }
-
-  const load = async () => {
-    await initializeAccessPointRepository(ACCESS_POINTS_API_BASE_URL)
-    await updateVisiblePointOfInterests(positionRef.current ?? initialPosition)
-    return true
-  }
-
-  const dispose = () => {
-    isDisposed = true
-    requestRevision += 1
-  }
-
-  const shouldUpdate = (position: Coordinates) => {
-    const canFetch = canFetchMissingCells()
-    const resumedAfterFastMovement = canFetch && !lastCanFetchMissingCells
-    lastCanFetchMissingCells = canFetch
-
-    if (!canFetch) {
-      return false
-    }
-
-    const cellSignature = getAccessPointCellIds(position).join('|')
-    const distanceFromLastUpdate = lastPosition
-      ? getDistanceInMeters(lastPosition, position)
-      : Number.POSITIVE_INFINITY
-
-    return (
-      resumedAfterFastMovement ||
-      lastPosition === null ||
-      distanceFromLastUpdate >= ACCESS_POINT_VISIBILITY_REFRESH_METERS ||
-      cellSignature !== lastCellSignature ||
-      (lastFailedAt > 0 && Date.now() - lastFailedAt >= 10000)
-    )
+      features: []
+    },
+    indexedPoints: [],
+    lastPosition: null,
+    lastCellSignature: '',
+    lastCanFetchMissingCells: canFetchMissingCells(),
+    lastFailedAt: 0,
+    requestRevision: 0,
+    isDisposed: false
   }
 
   return {
-    load,
-    updateVisiblePointOfInterests,
-    getCollection: () => collection,
-    shouldUpdate,
-    dispose
+    load: () => loadRemotePointOfInterestMap(state),
+    updateVisiblePointOfInterests: (center: Coordinates) =>
+      updateRemotePointOfInterestMap(state, center),
+    getCollection: () => getRemotePointOfInterestCollection(state),
+    shouldUpdate: (position: Coordinates) =>
+      shouldUpdateRemotePointOfInterestMap(state, position),
+    dispose: () => disposeRemotePointOfInterestMap(state)
   }
 }
