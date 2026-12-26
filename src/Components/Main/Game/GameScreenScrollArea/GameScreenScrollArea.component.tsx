@@ -1,6 +1,7 @@
 import type { GameScreenScrollAreaProps } from './GameScreenScrollArea.type'
 
 import './GameScreenScrollArea.style.css'
+import './GameScreenScrollAreaVariants.style.css'
 
 export function GameScreenScrollArea({
   children,
