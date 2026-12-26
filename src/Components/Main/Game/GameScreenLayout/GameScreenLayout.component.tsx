@@ -1,6 +1,7 @@
 import type { GameScreenLayoutProps } from './GameScreenLayout.type'
 
 import './GameScreenLayout.style.css'
+import './GameScreenLayoutMotion.style.css'
 
 export function GameScreenLayout({
   children,
