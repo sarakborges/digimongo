@@ -1,8 +1,7 @@
-import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import { Modal } from '../../../../DesignSystem/Modal'
+import { GameConfirmationButtons } from '../GameConfirmationButtons'
 import type { NameEditModalProps } from './NameEditModal.type'
-import { FaCheck, FaXmark } from 'react-icons/fa6'
 
 import './NameEditModal.style.css'
 
@@ -50,28 +49,14 @@ export function NameEditModal({
             onChange={(event) => onChange(event.target.value)}
           />
           {operationFeedback}
-          <div className="name-edit-modal-actions">
-            <Button
-              type="button"
-              variant="secondary"
-              size="control"
-              aria-label={cancelLabel}
-              title={cancelLabel}
-              onClick={onCancel}
-              disabled={isSaving}
-            >
-              <FaXmark aria-hidden="true" />
-            </Button>
-            <Button
-              type="submit"
-              size="control"
-              disabled={isSaving}
-              aria-label={saveLabel}
-              title={saveLabel}
-            >
-              <FaCheck aria-hidden="true" />
-            </Button>
-          </div>
+          <GameConfirmationButtons
+            cancelLabel={cancelLabel}
+            confirmLabel={saveLabel}
+            onCancel={onCancel}
+            confirmType="submit"
+            cancelDisabled={isSaving}
+            confirmDisabled={isSaving}
+          />
         </div>
       </form>
     </Modal>
