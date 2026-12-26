@@ -17,6 +17,6 @@ export {
   performPlayerFriendGiftAction,
   performPlayerFriendsAction,
   refreshPlayerFriendsState,
-  flushPlayerCloudPersistence as flushPlayerCloudChanges,
+  flushPlayerCloudChanges,
   runPlayerCloudBatch
 } from './playerCloudStore.helper'
