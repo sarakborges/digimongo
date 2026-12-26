@@ -8,8 +8,6 @@ import type { PlayerFriendProfileScreenProps } from './PlayerFriendProfileScreen
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerFriendProfile } from '../../../../Helpers/Systems/Friends'
 
-import './PlayerFriendProfileScreen.style.css'
-
 export function PlayerFriendProfileScreen({
   friend,
   onBack,
@@ -22,7 +20,19 @@ export function PlayerFriendProfileScreen({
 
   return (
     <GameScreenContentPanel
-      variant="friend-profile"
+      controlsPlacement="overlay"
+      controls={
+        <PlayerFriendProfileActions
+          profile={profile}
+          isBusy={isBusy}
+          onSendGift={sendGift}
+          onOpenGift={openGift}
+          friendshipId={friend.friendshipId}
+          onRemoveFriend={onRemoveFriend}
+          notifyGameEvent={notifyGameEvent}
+          onBack={onBack}
+        />
+      }
       aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
       role="tabpanel"
     >
@@ -35,18 +45,6 @@ export function PlayerFriendProfileScreen({
           />
         )}
       </GameScreenScrollArea>
-      <div className="player-friend-profile-controls">
-        <PlayerFriendProfileActions
-          profile={profile}
-          isBusy={isBusy}
-          onSendGift={sendGift}
-          onOpenGift={openGift}
-          friendshipId={friend.friendshipId}
-          onRemoveFriend={onRemoveFriend}
-          notifyGameEvent={notifyGameEvent}
-          onBack={onBack}
-        />
-      </div>
     </GameScreenContentPanel>
   )
 }
