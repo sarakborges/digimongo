@@ -4,7 +4,7 @@
   padding-top: var(--space-2);
 }
 
-.player-friend-requests-section h3 {
+.player-friend-requests-section [data-slot='section-title'] {
   margin: 0;
   color: var(--palette-white);
   font-size: var(--font-size-sm);

@@ -25,7 +25,7 @@ export function PlayerFriendRequestsPage({
       className="player-friend-requests-section"
       aria-label={sectionTitle}
     >
-      <h3>{sectionTitle}</h3>
+      <h3 data-slot="section-title">{sectionTitle}</h3>
       <div className="player-friend-requests-list" role="list">
         {requests.length === 0 ? (
           <div className="player-friend-requests-empty" role="listitem">
