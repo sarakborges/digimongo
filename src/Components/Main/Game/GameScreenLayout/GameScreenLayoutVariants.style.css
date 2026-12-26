@@ -32,6 +32,7 @@
 
 .game-screen-layout[data-touch-action='pan-y'] {
   touch-action: pan-y;
+  overscroll-behavior-x: contain;
 }
 
 .game-screen-layout[data-touch-action='manipulation'] {
