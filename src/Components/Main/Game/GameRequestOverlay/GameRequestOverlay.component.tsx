@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { LoadingSpinner } from '../../../../DesignSystem/LoadingSpinner'
 import type {
   GameRequestEvent,
   GameRequestOverlayPhase,
@@ -74,7 +75,7 @@ export function GameRequestOverlay({
       aria-label={getTexts('GAME_REQUEST_OVERLAY_LABEL')}
       onAnimationEnd={handleAnimationEnd}
     >
-      <span className="game-request-overlay-spinner" aria-hidden="true" />
+      <LoadingSpinner size="large" speed="normal" />
     </div>
   )
 }

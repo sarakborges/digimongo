@@ -1,5 +1,8 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
+type GameScreenLayer =
+  'background' | 'default' | 'foreground' | 'overlay' | 'dialog' | 'modal'
+
 export type GameScreenLayoutProps = Omit<
   HTMLAttributes<HTMLElement>,
   'children' | 'className'
@@ -10,8 +13,15 @@ export type GameScreenLayoutProps = Omit<
   controls?: ReactNode
   controlsAlignment?: 'end' | 'center'
   controlsPlacement?: 'flow' | 'overlay'
-  enterAnimation?: 'fade' | 'slide-up'
-  layer?: 'background' | 'default' | 'foreground' | 'overlay' | 'modal'
+  controlsPadding?: 'action-safe-area'
+  enterAnimation?: 'fade' | 'slide-up' | 'slide-up-large'
+  exitAnimation?: 'fade'
+  isExiting?: boolean
+  alignItems?: 'center'
+  contentAlignment?: 'center'
+  contentGap?: 'normal'
+  insets?: 'capture' | 'world-point' | 'dialog' | 'loading'
+  layer?: GameScreenLayer
   spacing?: 'relaxed'
   topPadding?: 'none' | 'header'
   touchAction?: 'pan-y' | 'manipulation'

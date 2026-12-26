@@ -1,56 +1,11 @@
-.game-screen-layout[data-screen='loading'] {
-  z-index: 1000;
-  padding: var(--space-6) 40px var(--space-15);
-  opacity: 1;
-  transition: opacity var(--game-screen-transition-duration) ease;
-  will-change: opacity;
-}
-
-.game-screen-layout[data-screen='loading'] .game-screen-layout-content {
-  display: grid;
-  place-items: center;
-}
-
-.game-screen-layout[data-screen='loading'][data-leaving='true'] {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.game-screen-layout[data-screen='loading']:not([data-leaving='true']) {
-  animation: loading-screen-enter var(--game-screen-enter-duration) ease-out;
-}
-
-@keyframes loading-screen-enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.loading-screen-spinner {
-  display: block;
-  width: 34px;
-  height: 34px;
-  border: 3px solid color-mix(in srgb, var(--palette-white) 22%, transparent);
-  border-top-color: var(--palette-cyan);
-  border-right-color: var(--palette-cyan);
-  border-radius: 50%;
-  animation: loading-spin 0.6s linear infinite;
-}
-
-.game-screen-layout[data-screen='loading'] h1 {
+.loading-screen-title {
   margin: var(--space-1) 0 0;
   font-size: var(--font-size-xl);
   font-weight: 700;
   text-transform: uppercase;
 }
 
-.game-screen-layout[data-screen='loading'] p {
+.loading-screen-description {
   box-sizing: border-box;
   max-width: 340px;
   margin: 0;
@@ -58,10 +13,4 @@
   color: color-mix(in srgb, var(--palette-white) 72%, transparent);
   font-size: var(--font-size-md);
   line-height: 1.55;
-}
-
-@keyframes loading-spin {
-  to {
-    transform: rotate(360deg);
-  }
 }

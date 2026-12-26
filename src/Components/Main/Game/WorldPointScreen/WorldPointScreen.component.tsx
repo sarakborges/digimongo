@@ -6,8 +6,6 @@ import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import { WorldPointScreenHeader } from '../WorldPointScreenHeader'
 import type { WorldPointScreenProps } from './WorldPointScreen.type'
 
-import './WorldPointScreen.style.css'
-
 export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   variant,
   ariaLabel,
@@ -18,26 +16,35 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   closeButton,
   controls,
   available = true
-}) => (
-  <GameScreenLayout
-    data-screen="world-point"
-    data-variant={variant}
-    data-unavailable={!available ? 'true' : undefined}
-    aria-label={ariaLabel}
-    closeButton={closeButton}
-    controls={controls}
-    controlsAlignment="center"
-  >
-    <GameScreenContentPanel>
-      <GameScreenScrollArea gutter="none">
-        <WorldPointScreenHeader
-          variant={variant}
-          categoryLabel={categoryLabel}
-          name={name}
-          imageUrl={imageUrl}
-        />
-        {children}
-      </GameScreenScrollArea>
-    </GameScreenContentPanel>
-  </GameScreenLayout>
-)
+}) => {
+  const accent = variant === 'dungeon' ? 'yellow' : available ? 'blue' : 'lilac'
+
+  return (
+    <GameScreenLayout
+      layer="overlay"
+      insets="world-point"
+      alignItems="center"
+      enterAnimation="slide-up"
+      controlsPadding={
+        variant === 'access-point' ? 'action-safe-area' : undefined
+      }
+      aria-label={ariaLabel}
+      closeButton={closeButton}
+      controls={controls}
+      controlsAlignment="center"
+    >
+      <GameScreenContentPanel>
+        <GameScreenScrollArea gutter="none">
+          <WorldPointScreenHeader
+            variant={variant}
+            accent={accent}
+            categoryLabel={categoryLabel}
+            name={name}
+            imageUrl={imageUrl}
+          />
+          {children}
+        </GameScreenScrollArea>
+      </GameScreenContentPanel>
+    </GameScreenLayout>
+  )
+}

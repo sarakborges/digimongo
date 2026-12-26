@@ -35,3 +35,31 @@
   pointer-events: none;
   animation: none;
 }
+
+.game-screen-layout[data-enter-animation='slide-up-large'] {
+  animation: game-screen-layout-slide-up-large var(--game-screen-enter-duration)
+    ease-out both;
+}
+
+@keyframes game-screen-layout-slide-up-large {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.game-screen-layout[data-exit-animation='fade'] {
+  opacity: 1;
+  transition: opacity var(--game-screen-transition-duration) ease;
+  will-change: opacity;
+}
+
+.game-screen-layout[data-exit-animation='fade'][data-exiting='true'] {
+  opacity: 0;
+  pointer-events: none;
+}

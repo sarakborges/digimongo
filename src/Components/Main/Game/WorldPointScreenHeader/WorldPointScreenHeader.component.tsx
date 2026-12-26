@@ -6,6 +6,7 @@ import './WorldPointScreenHeader.style.css'
 
 export function WorldPointScreenHeader({
   variant,
+  accent,
   categoryLabel,
   name,
   imageUrl
@@ -24,7 +25,11 @@ export function WorldPointScreenHeader({
   )
 
   return (
-    <div className="world-point-screen-header-content">
+    <div
+      className="world-point-screen-header-content"
+      data-variant={variant}
+      data-accent={accent}
+    >
       {variant === 'access-point' ? (
         <div className="world-point-screen-hero">
           {category}

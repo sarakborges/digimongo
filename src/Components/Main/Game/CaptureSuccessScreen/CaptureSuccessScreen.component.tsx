@@ -20,7 +20,9 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   onReturnToMap
 }) => (
   <GameScreenLayout
-    data-screen="capture-success"
+    layer="dialog"
+    insets="dialog"
+    contentAlignment="center"
     role="dialog"
     aria-modal="true"
     aria-label={saveError ?? getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
