@@ -26,7 +26,7 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
       />
     }
   >
-    <GameScreenContentPanel variant="quests">
+    <GameScreenContentPanel variant="centered">
       <GameWorkInProgress />
     </GameScreenContentPanel>
     {showIntroduction && (
