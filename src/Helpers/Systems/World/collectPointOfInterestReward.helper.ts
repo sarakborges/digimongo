@@ -2,10 +2,7 @@ import type { AccessPointInteractionResult } from '../../../Types'
 import { isRecord } from '../../Validation/isRecord.helper'
 import { isPlayerDigitama } from '../PlayerCloud/isPlayerDigitama.helper'
 import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
-
-function isNonNegativeSafeInteger(value: unknown): value is number {
-  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
-}
+import { isNonNegativeSafeInteger } from './isNonNegativeSafeInteger.helper'
 
 export async function collectPointOfInterestReward(
   pointId: string,
