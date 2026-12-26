@@ -10,7 +10,12 @@ export function GameScreenLayout({
   tabs,
   controls,
   controlsAlignment = 'end',
+  controlsPlacement = 'flow',
   enterAnimation,
+  layer,
+  spacing,
+  topPadding,
+  touchAction,
   ...attributes
 }: GameScreenLayoutProps) {
   return (
@@ -18,7 +23,12 @@ export function GameScreenLayout({
       {...attributes}
       className="game-screen-layout"
       data-controls-alignment={controlsAlignment}
+      data-controls-placement={controlsPlacement}
       data-enter-animation={enterAnimation}
+      data-layer={layer}
+      data-spacing={spacing}
+      data-top-padding={topPadding}
+      data-touch-action={touchAction}
     >
       <MainScreenBackdrop />
       {tabs != null && <div className="game-screen-layout-tabs">{tabs}</div>}
