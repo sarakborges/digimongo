@@ -2,7 +2,8 @@
   z-index: 1000;
   gap: var(--space-6);
   padding-top: 0;
-  animation: main-menu-screen-enter var(--main-menu-screen-enter-duration) ease-out both;
+  animation: main-menu-screen-enter
+    var(--main-menu-screen-enter-duration) ease-out both;
 }
 
 @keyframes main-menu-screen-enter {
