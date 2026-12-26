@@ -1,3 +1,4 @@
+
 import type { Coordinates, PlayerProfile, WorldSnapshot } from '../../../Types'
 import { getTexts } from '../../Language'
 import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
@@ -453,4 +454,3 @@ export async function updatePlayerCloudProfile(
     }
   }
 }
-2026-12-26T19:52:09.7199191Z
