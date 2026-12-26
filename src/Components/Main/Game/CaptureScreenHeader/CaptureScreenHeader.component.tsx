@@ -16,16 +16,17 @@ export function CaptureScreenHeader({
   return (
     <>
       {showExit && (
-        <Button
-          type="button"
-          size="control"
-          data-control="abandon-capture"
-          aria-label={getTexts('GAME_CAPTURE_ABANDON_LABEL')}
-          title={getTexts('GAME_CAPTURE_ABANDON_TITLE')}
-          onClick={onExit}
-        >
-          <FaPersonRunning aria-hidden="true" />
-        </Button>
+        <div className="capture-screen-abandon">
+          <Button
+            type="button"
+            size="control"
+            aria-label={getTexts('GAME_CAPTURE_ABANDON_LABEL')}
+            title={getTexts('GAME_CAPTURE_ABANDON_TITLE')}
+            onClick={onExit}
+          >
+            <FaPersonRunning aria-hidden="true" />
+          </Button>
+        </div>
       )}
       <header className="capture-screen-header">
         <div className="capture-screen-identity">

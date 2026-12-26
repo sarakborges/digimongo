@@ -24,13 +24,19 @@ export const WelcomeScreen: FC<WelcomeScreenProps> = ({
 
       <div className="welcome-screen-actions">
         {onSignIn && (
-          <Button type="button" data-control="sign-in" onClick={onSignIn}>
+          <Button
+            type="button"
+            size="action-large"
+            fullWidth
+            onClick={onSignIn}
+          >
             {getTexts('ONBOARDING_SIGN_IN')}
           </Button>
         )}
         <Button
           type="button"
-          data-control="create-account"
+          size="action-large"
+          fullWidth
           variant={onSignIn ? 'secondary' : 'primary'}
           onClick={onCreateAccount}
         >

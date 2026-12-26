@@ -10,15 +10,16 @@ export function GameScreenBackButton({
   onClick
 }: GameScreenBackButtonProps) {
   return (
-    <Button
-      type="button"
-      size="control"
-      data-control="game-screen-back"
-      aria-label={ariaLabel}
-      title={title}
-      onClick={onClick}
-    >
-      <FaXmark aria-hidden="true" />
-    </Button>
+    <div className="game-screen-back-button">
+      <Button
+        type="button"
+        size="control"
+        aria-label={ariaLabel}
+        title={title}
+        onClick={onClick}
+      >
+        <FaXmark aria-hidden="true" />
+      </Button>
+    </div>
   )
 }

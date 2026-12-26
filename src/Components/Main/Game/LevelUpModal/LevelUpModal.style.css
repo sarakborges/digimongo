@@ -23,6 +23,6 @@
   text-shadow: 0 0 28px var(--palette-cyan);
 }
 
-.button[data-control='level-up-close'] {
+.level-up-modal-close {
   margin-top: var(--space-3);
 }

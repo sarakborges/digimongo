@@ -17,10 +17,3 @@
   font-size: var(--font-size-sm);
   line-height: 1.45;
 }
-
-.button[data-control='player-name-submit'] {
-  width: 100%;
-  min-height: 48px;
-  border-radius: var(--radius-md);
-  letter-spacing: var(--letter-spacing-wide);
-}

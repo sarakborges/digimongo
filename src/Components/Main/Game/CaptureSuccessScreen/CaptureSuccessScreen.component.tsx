@@ -50,7 +50,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
           <Button
             autoFocus
             type="button"
-            data-control="capture-success-action"
+            fullWidth
             onClick={onViewDigimon}
           >
             {getTexts('UI_VIEW_DIGIMON')}
@@ -59,7 +59,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
         <Button
           type="button"
           variant="secondary"
-          data-control="capture-success-action"
+          fullWidth
           onClick={onReturnToMap}
         >
           {getTexts('UI_RETURN_TO_MAP')}

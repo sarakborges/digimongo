@@ -40,14 +40,6 @@
   width: 280px;
 }
 
-.button[data-control='sign-in'],
-.button[data-control='create-account'] {
-  width: 100%;
-  min-height: 52px;
-  border-radius: var(--radius-md);
-  letter-spacing: var(--letter-spacing-wide);
-}
-
 @keyframes welcome-screen-enter {
   from {
     opacity: 0;
