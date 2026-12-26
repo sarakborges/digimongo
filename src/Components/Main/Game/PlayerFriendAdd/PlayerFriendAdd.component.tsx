@@ -3,6 +3,7 @@ import { type FormEvent, useState } from 'react'
 import { Button } from '../../../../DesignSystem/Button'
 import { Input } from '../../../../DesignSystem/Input'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
+import { GameSurfaceCard } from '../GameSurfaceCard'
 import type { PlayerFriendAddProps } from './PlayerFriendAdd.type'
 import { FaUserPlus } from 'react-icons/fa6'
 
@@ -65,14 +66,13 @@ export function PlayerFriendAdd({
           <FaUserPlus aria-hidden="true" />
         </Button>
       </form>
-      <section
-        className="player-friend-add-code-card"
-        data-variant="friend-code"
-      >
+      <GameSurfaceCard variant="friend-code">
         <span className="player-friend-add-code-heading">
           {getTexts('GAME_FRIENDS_YOUR_FRIEND_CODE')}
         </span>
-        <strong>{formatFriendCode(friendCode)}</strong>
+        <strong className="player-friend-add-code-value">
+          {formatFriendCode(friendCode)}
+        </strong>
         <Button
           type="button"
           data-control="friend-code-copy"
@@ -81,7 +81,7 @@ export function PlayerFriendAdd({
         >
           {getTexts('GAME_FRIENDS_COPY_FRIEND_CODE')}
         </Button>
-      </section>
+      </GameSurfaceCard>
     </GameScreenScrollArea>
   )
 }
