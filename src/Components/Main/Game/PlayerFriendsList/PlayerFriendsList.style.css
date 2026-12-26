@@ -1,7 +1,3 @@
-.game-screen-scroll-area[data-variant='friends-list'] {
-  padding-bottom: var(--space-3);
-}
-
 .player-friends-list-gift-status-group {
   display: flex;
   flex-direction: column;
