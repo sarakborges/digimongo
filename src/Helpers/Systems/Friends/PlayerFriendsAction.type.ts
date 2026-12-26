@@ -11,3 +11,16 @@ export type PlayerFriendsActionMethods = {
   cancelFriendRequest: (requestId: string) => Promise<boolean>
   removeFriend: (friendshipId: string) => Promise<boolean>
 }
+
+export type PlayerFriendsMutationVariables = {
+  action: 'send' | 'accept' | 'reject' | 'cancel' | 'remove'
+  body: Record<string, string>
+}
+
+export type PlayerFriendsBusyRef = {
+  current: boolean
+}
+
+export type PlayerFriendsMutation = (
+  variables: PlayerFriendsMutationVariables
+) => Promise<unknown>

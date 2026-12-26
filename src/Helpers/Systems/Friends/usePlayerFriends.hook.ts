@@ -1,56 +1,53 @@
-import { useCallback, useRef } from 'react'
+import { useMutation } from '@tanstack/react-query'
+import { useRef } from 'react'
 
 import { performPlayerFriendsAction, usePlayerCloudState } from '../PlayerCloud'
-import type { PlayerFriendsRealtimeAction } from '../WorldRealtime/playerFriendsRealtime.helper'
-import { useMutation } from '@tanstack/react-query'
-
-type PlayerFriendsMutationVariables = {
-  action: Exclude<PlayerFriendsRealtimeAction, 'list'>
-  body: Record<string, string>
-}
+import type { PlayerFriendsMutationVariables } from './PlayerFriendsAction.type'
+import { runPlayerFriendsAction } from './runPlayerFriendsAction.helper'
 
 export function usePlayerFriends() {
   const { data: friends } = usePlayerCloudState((state) => state.friends)
   const isBusyRef = useRef(false)
   const playerFriends = friends ?? null
-  const { mutateAsync: runPlayerFriendsAction, isPending: isBusy } =
+  const { mutateAsync: runPlayerFriendsActionMutation, isPending: isBusy } =
     useMutation({
       mutationKey: ['player-cloud', 'friends'],
       mutationFn: ({ action, body }: PlayerFriendsMutationVariables) =>
         performPlayerFriendsAction(action, body)
     })
 
-  const runAction = useCallback(
-    async (
-      action: Exclude<PlayerFriendsRealtimeAction, 'list'>,
-      body: Record<string, string> = {}
-    ): Promise<boolean> => {
-      if (isBusyRef.current) return false
-
-      isBusyRef.current = true
-
-      try {
-        await runPlayerFriendsAction({ action, body })
-        return true
-      } finally {
-        isBusyRef.current = false
-      }
-    },
-    [runPlayerFriendsAction]
-  )
-
   return {
     friends: playerFriends,
     isBusy,
     sendFriendRequest: (friendCode: string) =>
-      runAction('send', { friendCode }),
+      runPlayerFriendsAction(
+        isBusyRef,
+        runPlayerFriendsActionMutation,
+        { action: 'send', body: { friendCode } }
+      ),
     acceptFriendRequest: (requestId: string) =>
-      runAction('accept', { requestId }),
+      runPlayerFriendsAction(
+        isBusyRef,
+        runPlayerFriendsActionMutation,
+        { action: 'accept', body: { requestId } }
+      ),
     rejectFriendRequest: (requestId: string) =>
-      runAction('reject', { requestId }),
+      runPlayerFriendsAction(
+        isBusyRef,
+        runPlayerFriendsActionMutation,
+        { action: 'reject', body: { requestId } }
+      ),
     cancelFriendRequest: (requestId: string) =>
-      runAction('cancel', { requestId }),
+      runPlayerFriendsAction(
+        isBusyRef,
+        runPlayerFriendsActionMutation,
+        { action: 'cancel', body: { requestId } }
+      ),
     removeFriend: (friendshipId: string) =>
-      runAction('remove', { friendshipId })
+      runPlayerFriendsAction(
+        isBusyRef,
+        runPlayerFriendsActionMutation,
+        { action: 'remove', body: { friendshipId } }
+      )
   }
 }
