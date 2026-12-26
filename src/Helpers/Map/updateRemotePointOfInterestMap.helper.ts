@@ -1,13 +1,12 @@
 import type { Coordinates } from '../../Types'
-import {
-  ACCESS_POINTS_API_BASE_URL
-} from '../../Constants/AccessPoints.constants'
-import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
 import { getAccessPointCellIds, loadAccessPointCells } from '../AccessPoints'
 import { getDistanceInMeters } from '../Geo'
+import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.type'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import type { GeoJSONSource } from 'maplibre-gl'
-import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.type'
+
+import { ACCESS_POINTS_API_BASE_URL } from '../../Constants/AccessPoints.constants'
+import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
 
 export async function updateRemotePointOfInterestMap(
   state: RemotePointOfInterestMapState,
@@ -58,7 +57,6 @@ export async function updateRemotePointOfInterestMap(
       getDistanceInMeters(center, {
         latitude: point.latitude,
         longitude: point.longitude,
-        accuracy: center.accuracy
       }) <= SPAWN_RADIUS_METERS
   )
   const source = state.map.getSource('pois') as GeoJSONSource | undefined

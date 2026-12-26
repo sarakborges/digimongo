@@ -1,7 +1,8 @@
-import { ACCESS_POINTS_API_BASE_URL } from '../../Constants/AccessPoints.constants'
 import { initializeAccessPointRepository } from '../AccessPoints'
-import { updateRemotePointOfInterestMap } from './updateRemotePointOfInterestMap.helper'
 import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.type'
+import { updateRemotePointOfInterestMap } from './updateRemotePointOfInterestMap.helper'
+
+import { ACCESS_POINTS_API_BASE_URL } from '../../Constants/AccessPoints.constants'
 
 export async function loadRemotePointOfInterestMap(
   state: RemotePointOfInterestMapState

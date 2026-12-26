@@ -1,12 +1,11 @@
 import type { Coordinates } from '../../Types'
-import type { Map as MapLibreMap } from 'maplibre-gl'
-
+import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.type'
 import { disposeRemotePointOfInterestMap } from './disposeRemotePointOfInterestMap.helper'
 import { getRemotePointOfInterestCollection } from './getRemotePointOfInterestCollection.helper'
 import { loadRemotePointOfInterestMap } from './loadRemotePointOfInterestMap.helper'
-import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.type'
 import { shouldUpdateRemotePointOfInterestMap } from './shouldUpdateRemotePointOfInterestMap.helper'
 import { updateRemotePointOfInterestMap } from './updateRemotePointOfInterestMap.helper'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 
 export function createRemotePointOfInterestMap(
   map: MapLibreMap,

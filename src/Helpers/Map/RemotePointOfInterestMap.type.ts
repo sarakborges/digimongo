@@ -1,6 +1,7 @@
 import type { Coordinates } from '../../Types'
-import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
 
 export type IndexedRemotePoint = {
   feature: AccessPointFeature

@@ -1,18 +1,16 @@
-import {
-  ACCESS_POINT_VISIBILITY_REFRESH_METERS
-} from '../../Constants/AccessPoints.constants'
-import { getDistanceInMeters } from '../Geo'
-import { getAccessPointCellIds } from '../AccessPoints'
 import type { Coordinates } from '../../Types'
+import { getAccessPointCellIds } from '../AccessPoints'
+import { getDistanceInMeters } from '../Geo'
 import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.type'
+
+import { ACCESS_POINT_VISIBILITY_REFRESH_METERS } from '../../Constants/AccessPoints.constants'
 
 export function shouldUpdateRemotePointOfInterestMap(
   state: RemotePointOfInterestMapState,
   position: Coordinates
 ) {
   const canFetch = state.canFetchMissingCells()
-  const resumedAfterFastMovement =
-    canFetch && !state.lastCanFetchMissingCells
+  const resumedAfterFastMovement = canFetch && !state.lastCanFetchMissingCells
   state.lastCanFetchMissingCells = canFetch
 
   if (!canFetch) return false
