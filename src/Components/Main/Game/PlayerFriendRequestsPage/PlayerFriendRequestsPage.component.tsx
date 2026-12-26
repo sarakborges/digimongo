@@ -35,6 +35,7 @@ export function PlayerFriendRequestsPage({
                   ? 'GAME_FRIENDS_RECEIVED_EMPTY_TITLE'
                   : 'GAME_FRIENDS_SENT_EMPTY_TITLE'
               )}
+              fullWidth
             />
           </div>
         ) : (
