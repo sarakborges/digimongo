@@ -1,14 +1,17 @@
-import { type MutableRefObject, useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { Map as MapLibreMap, setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
-import type {
-  Coordinates,
-  DigimonEncounter,
-  PointOfInterest
-} from '../../../Types'
 import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
+import type { UseGameMapProps } from './UseGameMapProps.type'
+import type {
+  GameMapSessionState,
+  WorldSnapshotHandler
+} from './GameMapSessionState.type'
+import { applyWorldSnapshotToMap } from './applyWorldSnapshotToMap.helper'
+import { resolveMapColorToken } from './resolveMapColorToken.helper'
+import { startGameMapRangeAnimation } from './startGameMapRangeAnimation.helper'
 
 import {
   GAME_ZOOM,
@@ -18,7 +21,6 @@ import {
   MAP_PITCH,
   MAP_STYLE_URL
 } from '../../../Constants/Game.constants'
-
 import {
   addDungeonLayers,
   addGameMapSources,
@@ -29,26 +31,15 @@ import {
   addSpawnTokenLayers,
   applyMapPalette,
   attachMapBearingRotation,
-  createPointOfInterestMap,
   createDungeonMap,
+  createPointOfInterestMap,
   loadDigimonTokenImages,
   registerMapDungeonClick,
   registerMapHoverInteractions,
-  registerMapPointOfInterestClick,
-  startPlayerRangeAnimation
+  registerMapPointOfInterestClick
 } from '../../Map'
 
 setWorkerUrl(workerUrl)
-
-type UseGameMapProps = {
-  initialPosition: Coordinates | null
-  positionRef: MutableRefObject<Coordinates | null>
-  tokensRef: MutableRefObject<DigimonEncounter[]>
-  canInteractWithWorld: () => boolean
-  onEncounterSelect: (encounter: DigimonEncounter) => void
-  onPointOfInterestSelect: (point: PointOfInterest) => void
-  onDungeonSelect: (dungeon: PointOfInterest) => void
-}
 
 export function useGameMap({
   initialPosition: playerPosition,
@@ -61,9 +52,7 @@ export function useGameMap({
 }: UseGameMapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
-  const worldSnapshotHandlerRef = useRef<
-    ((snapshot: WorldSnapshot) => Promise<void>) | null
-  >(null)
+  const worldSnapshotHandlerRef = useRef<WorldSnapshotHandler | null>(null)
   const pendingWorldSnapshotRef = useRef<WorldSnapshot | null>(null)
   const onEncounterSelectRef = useRef(onEncounterSelect)
   const onPointOfInterestSelectRef = useRef(onPointOfInterestSelect)
@@ -71,19 +60,6 @@ export function useGameMap({
   const [mapReady, setMapReady] = useState(false)
   const [pointsOfInterestReady, setPointsOfInterestReady] = useState(false)
   const hasInitialPosition = playerPosition !== null
-
-  const applyWorldSnapshot = useCallback((snapshot: WorldSnapshot) => {
-    const handler = worldSnapshotHandlerRef.current
-
-    if (handler) {
-      void handler(snapshot).catch((error: unknown) => {
-        console.error('Could not apply the world snapshot.', error)
-      })
-      return
-    }
-
-    pendingWorldSnapshotRef.current = snapshot
-  }, [])
 
   useEffect(() => {
     onEncounterSelectRef.current = onEncounterSelect
@@ -105,10 +81,6 @@ export function useGameMap({
     }
 
     setPointsOfInterestReady(false)
-
-    const rootStyles = getComputedStyle(document.documentElement)
-    const resolveColorToken = (token: string) =>
-      rootStyles.getPropertyValue(token).trim()
 
     const initialPosition = playerPosition
     const coordinates: [number, number] = [
@@ -142,11 +114,12 @@ export function useGameMap({
     map.touchZoomRotate.disableRotation()
 
     const mapBearingRotation = attachMapBearingRotation(map)
-
-    let mapDisposed = false
-    let dungeonMapReady = false
-    let rangeAnimationStarted = false
-    let stopPlayerRangeAnimation: () => void = () => undefined
+    const sessionState: GameMapSessionState = {
+      isDisposed: false,
+      dungeonMapReady: false,
+      rangeAnimationStarted: false,
+      stopPlayerRangeAnimation: null
+    }
     const resizeObserver =
       typeof ResizeObserver === 'undefined'
         ? null
@@ -157,32 +130,7 @@ export function useGameMap({
     resizeObserver?.observe(mapContainer)
 
     const poiMap = createPointOfInterestMap(map, initialPosition, positionRef)
-
     const dungeonMap = createDungeonMap(map, initialPosition, positionRef)
-
-    const startRangeAnimation = () => {
-      if (rangeAnimationStarted || mapDisposed) {
-        return
-      }
-
-      rangeAnimationStarted = true
-      stopPlayerRangeAnimation = startPlayerRangeAnimation({
-        map,
-        initialPosition,
-        positionRef,
-        isDisposed: () => mapDisposed,
-        canInteractWithWorld,
-        isDungeonMapReady: () => dungeonMapReady,
-        shouldUpdateNearbyPoints: (position) =>
-          poiMap.shouldUpdate(position) || dungeonMap.shouldUpdate(position),
-        updateNearbyPoints: async (position) => {
-          await Promise.all([
-            poiMap.updateVisiblePointOfInterests(position),
-            dungeonMap.updateVisibleDungeons(position)
-          ])
-        }
-      })
-    }
 
     map.once('load', () => {
       for (const layer of map.getStyle().layers ?? []) {
@@ -191,8 +139,8 @@ export function useGameMap({
         }
       }
 
-      applyMapPalette(map, resolveColorToken)
-      addPlayerRangeLayer(map, initialPosition, resolveColorToken)
+      applyMapPalette(map, resolveMapColorToken)
+      addPlayerRangeLayer(map, initialPosition, resolveMapColorToken)
       addGameMapSources(map, initialPosition)
 
       worldSnapshotHandlerRef.current = async (snapshot) => {
@@ -201,12 +149,18 @@ export function useGameMap({
           dungeonMap.load(snapshot.dungeons)
         ])
 
-        if (mapDisposed) {
-          return
-        }
+        if (sessionState.isDisposed) return
 
-        dungeonMapReady = true
-        startRangeAnimation()
+        sessionState.dungeonMapReady = true
+        startGameMapRangeAnimation({
+          state: sessionState,
+          map,
+          initialPosition,
+          positionRef,
+          canInteractWithWorld,
+          poiMap,
+          dungeonMap
+        })
         setPointsOfInterestReady(true)
       }
 
@@ -217,11 +171,11 @@ export function useGameMap({
         void worldSnapshotHandlerRef.current(pendingSnapshot)
       }
 
-      addPlayerPositionGlowLayer(map, resolveColorToken)
-      addPlayerProfileMarker(map, resolveColorToken)
-      addSpawnTokenLayers(map, resolveColorToken)
-      addPointOfInterestLayers(map, resolveColorToken)
-      addDungeonLayers(map, resolveColorToken)
+      addPlayerPositionGlowLayer(map, resolveMapColorToken)
+      addPlayerProfileMarker(map, resolveMapColorToken)
+      addSpawnTokenLayers(map, resolveMapColorToken)
+      addPointOfInterestLayers(map, resolveMapColorToken)
+      addDungeonLayers(map, resolveMapColorToken)
       for (const layerId of [
         'dungeon-glow',
         'dungeon-shadow',
@@ -249,7 +203,7 @@ export function useGameMap({
         map,
         poiMap,
         isClickSuppressed: mapBearingRotation.isClickSuppressed,
-        isDisposed: () => mapDisposed,
+        isDisposed: () => sessionState.isDisposed,
         positionRef,
         canInteract: canInteractWithWorld,
         onSelect: (dungeon) => onDungeonSelectRef.current(dungeon)
@@ -259,21 +213,17 @@ export function useGameMap({
         map,
         positionRef,
         tokensRef,
-        isDisposed: () => mapDisposed,
+        isDisposed: () => sessionState.isDisposed,
         isClickSuppressed: mapBearingRotation.isClickSuppressed,
         canInteract: canInteractWithWorld,
         onEncounterSelect: (encounter) =>
           onEncounterSelectRef.current(encounter)
       })
         .then(() => {
-          if (!mapDisposed) {
-            setMapReady(true)
-          }
+          if (!sessionState.isDisposed) setMapReady(true)
         })
         .catch((imageError: unknown) => {
-          if (mapDisposed) {
-            return
-          }
+          if (sessionState.isDisposed) return
 
           console.error('Could not load Digimon art.', imageError)
           setMapReady(true)
@@ -281,12 +231,12 @@ export function useGameMap({
     })
 
     return () => {
-      mapDisposed = true
+      sessionState.isDisposed = true
       worldSnapshotHandlerRef.current = null
       pendingWorldSnapshotRef.current = null
       poiMap.dispose()
       dungeonMap.dispose()
-      stopPlayerRangeAnimation()
+      sessionState.stopPlayerRangeAnimation?.()
       mapBearingRotation.cleanup()
       resizeObserver?.disconnect()
       map.remove()
@@ -296,5 +246,16 @@ export function useGameMap({
     }
   }, [hasInitialPosition, canInteractWithWorld])
 
-  return { mapContainerRef, mapRef, mapReady, pointsOfInterestReady, applyWorldSnapshot }
+  return {
+    mapContainerRef,
+    mapRef,
+    mapReady,
+    pointsOfInterestReady,
+    applyWorldSnapshot: (snapshot: WorldSnapshot) =>
+      applyWorldSnapshotToMap(
+        snapshot,
+        worldSnapshotHandlerRef.current,
+        pendingWorldSnapshotRef
+      )
+  }
 }
