@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameTabs } from '../GameTabs'
 import { GameSwipePages } from '../GameSwipePages'
+import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileFriendsTabPage } from '../PlayerProfileFriendsTabPage'
 import type {

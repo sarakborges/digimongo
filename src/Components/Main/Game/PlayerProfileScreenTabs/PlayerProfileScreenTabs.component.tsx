@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameTabs } from '../GameTabs'
 import { GameSwipePages } from '../GameSwipePages'
+import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileScreenTabContent } from '../PlayerProfileScreenTabContent'
 import type { PlayerProfileScreenTabsProps } from './PlayerProfileScreenTabs.type'

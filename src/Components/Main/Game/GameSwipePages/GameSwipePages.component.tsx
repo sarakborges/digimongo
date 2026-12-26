@@ -24,6 +24,7 @@ export function GameSwipePages<Item>({
         <div
           key={getKey(previousItem)}
           className="game-swipe-page"
+          data-variant={variant}
           data-position="previous"
           data-interaction={interactionState}
           style={pageStyle}
@@ -35,6 +36,7 @@ export function GameSwipePages<Item>({
       <div
         key={getKey(activeItem)}
         className="game-swipe-page"
+        data-variant={variant}
         data-position="current"
         data-interaction={interactionState}
         style={pageStyle}
@@ -46,6 +48,7 @@ export function GameSwipePages<Item>({
         <div
           key={getKey(nextItem)}
           className="game-swipe-page"
+          data-variant={variant}
           data-position="next"
           data-interaction={interactionState}
           style={pageStyle}

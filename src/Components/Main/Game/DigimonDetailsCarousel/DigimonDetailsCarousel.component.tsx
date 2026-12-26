@@ -1,5 +1,5 @@
-import { GameSwipePages } from '../GameSwipePages'
 import { DigimonDetailsCarouselPage } from '../DigimonDetailsCarouselPage'
+import { GameSwipePages } from '../GameSwipePages'
 import type { DigimonDetailsCarouselProps } from './DigimonDetailsCarousel.type'
 
 export function DigimonDetailsCarousel({
@@ -48,9 +48,7 @@ export function DigimonDetailsCarousel({
           attributeCodes={attributeCodes}
           onEvolve={position === 'current' ? onEvolve : undefined}
           onTrain={onTrain}
-          onRequestRename={
-            position === 'current' ? onRequestRename : undefined
-          }
+          onRequestRename={position === 'current' ? onRequestRename : undefined}
         />
       )}
     />

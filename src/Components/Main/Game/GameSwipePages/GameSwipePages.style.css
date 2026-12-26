@@ -31,7 +31,7 @@
   pointer-events: none;
 }
 
-.game-swipe-pages[data-variant='details'] .game-swipe-page {
+.game-swipe-page[data-variant='details'] {
   gap: 0;
   overflow: hidden;
   padding-inline: 0;
@@ -57,17 +57,13 @@
   z-index: 1;
 }
 
-.game-swipe-pages[data-variant='tabs']
-  .game-swipe-page[data-position='previous'],
-.game-swipe-pages[data-variant='tabs']
-  .game-swipe-page[data-position='next'] {
+.game-swipe-page[data-variant='tabs'][data-position='previous'],
+.game-swipe-page[data-variant='tabs'][data-position='next'] {
   visibility: hidden;
 }
 
-.game-swipe-pages[data-variant='tabs']
-  .game-swipe-page[data-position='previous'][data-interaction],
-.game-swipe-pages[data-variant='tabs']
-  .game-swipe-page[data-position='next'][data-interaction] {
+.game-swipe-page[data-variant='tabs'][data-position='previous'][data-interaction],
+.game-swipe-page[data-variant='tabs'][data-position='next'][data-interaction] {
   visibility: visible;
 }
 
