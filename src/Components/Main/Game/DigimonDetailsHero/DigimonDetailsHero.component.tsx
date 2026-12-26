@@ -41,6 +41,7 @@ export function DigimonDetailsHero({
       )}
       <div className="digimon-details-screen-visual">
         <DigimonArtwork
+          className="digimon-details-screen-artwork"
           src={speciesImage}
           alt={speciesName ?? ''}
           draggable={false}

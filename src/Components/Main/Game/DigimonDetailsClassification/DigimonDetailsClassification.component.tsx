@@ -38,6 +38,7 @@ export function DigimonDetailsClassification({
         <img
           src={attributeImage}
           alt={attribute}
+          data-slot="attribute-image"
           title={attribute}
           draggable={false}
         />
@@ -56,6 +57,7 @@ export function DigimonDetailsClassification({
               key={field}
               src={image}
               alt={field}
+              data-slot="field-image"
               title={field}
               draggable={false}
             />
