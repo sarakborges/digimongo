@@ -5,7 +5,6 @@ import type {
 } from '../../../Types'
 import { getTexts } from '../../Language'
 import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
-import { isRecord } from '../../Validation/isRecord.helper'
 import {
   type CaptureActionResult,
   isCaptureActionResult
@@ -32,6 +31,7 @@ import { normalizePlayerFriendsState } from './normalizePlayerFriendsState.helpe
 import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
 import { readPlayerInventoryItems } from './readPlayerInventoryItems.helper'
 import { requestPlayerCloud } from './requestPlayerCloud.helper'
+import { isRecord } from '../../Validation/isRecord.helper'
 
 import { PLAYER_COLLECTION_STORAGE_KEY } from '../../../Constants/Collection.constants'
 import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
