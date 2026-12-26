@@ -1,5 +1,4 @@
 .player-friend-profile-actions-feedback {
-  max-width: min(260px, 70vw);
   margin: 0;
   color: var(--palette-cyan);
   font-size: var(--font-size-sm);
