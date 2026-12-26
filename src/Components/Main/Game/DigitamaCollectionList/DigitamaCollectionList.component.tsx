@@ -43,7 +43,11 @@ export function DigitamaCollectionList({
             <GameDataTableEntry
               visual={
                 presentation.image ? (
-                  <img src={presentation.image} alt="" />
+                  <img
+                    className="digitama-collection-list-artwork"
+                    src={presentation.image}
+                    alt=""
+                  />
                 ) : null
               }
               title={presentation.name}

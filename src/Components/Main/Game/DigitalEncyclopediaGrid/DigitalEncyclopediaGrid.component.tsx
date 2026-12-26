@@ -4,6 +4,8 @@ import { DigimonArtwork } from '../DigimonArtwork'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import type { DigitalEncyclopediaGridProps } from './DigitalEncyclopediaGrid.type'
 
+import './DigitalEncyclopediaGrid.style.css'
+
 export function DigitalEncyclopediaGrid({
   speciesList,
   onSelectSpecies
@@ -17,6 +19,7 @@ export function DigitalEncyclopediaGrid({
           <GameDataTableEntry
             visual={
               <DigimonArtwork
+                className="digital-encyclopedia-grid-artwork"
                 src={species.image}
                 alt=""
                 loading="lazy"
