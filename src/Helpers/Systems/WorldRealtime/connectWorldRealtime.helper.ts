@@ -1,11 +1,11 @@
 import { getPlayerCloudAccessToken } from '../PlayerCloud/playerCloudStore.helper'
-import { setWorldRealtimeConnection } from './playerFriendsRealtime.helper'
+import type { WorldRealtimeSession } from './WorldRealtimeSession.type'
 import { handleWorldRealtimeClose } from './handleWorldRealtimeClose.helper'
 import { handleWorldRealtimeError } from './handleWorldRealtimeError.helper'
 import { handleWorldRealtimeMessage } from './handleWorldRealtimeMessage.helper'
 import { handleWorldRealtimeOpen } from './handleWorldRealtimeOpen.helper'
+import { setWorldRealtimeConnection } from './playerFriendsRealtime.helper'
 import { scheduleWorldRealtimeReconnect } from './scheduleWorldRealtimeReconnect.helper'
-import type { WorldRealtimeSession } from './WorldRealtimeSession.type'
 
 export function connectWorldRealtime(session: WorldRealtimeSession) {
   if (!session.active || session.socket?.readyState === WebSocket.CONNECTING) {

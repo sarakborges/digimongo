@@ -28,24 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Capture canonical Prettier output
-        run: |
-          files=(
-            src/Helpers/Systems/WorldRealtime/cleanupWorldRealtimeSession.helper.ts
-            src/Helpers/Systems/WorldRealtime/connectWorldRealtime.helper.ts
-            src/Helpers/Systems/WorldRealtime/handleWorldRealtimeClose.helper.ts
-            src/Helpers/Systems/WorldRealtime/handleWorldRealtimeMessage.helper.ts
-            src/Helpers/Systems/WorldRealtime/handleWorldRealtimeOnline.helper.ts
-            src/Helpers/Systems/WorldRealtime/handleWorldRealtimeVisibilityChange.helper.ts
-            src/Helpers/Systems/WorldRealtime/sendWorldRealtimePosition.helper.ts
-            src/Helpers/Systems/WorldRealtime/useWorldRealtime.hook.ts
-          )
-          for file in "${files[@]}"; do
-            echo "===PRETTIER_FILE:$file==="
-            npx prettier "$file" | base64 -w0
-            echo
-          done
-
       - name: Check formatting
         run: npm run format:check
 
