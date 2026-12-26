@@ -28,6 +28,24 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Capture canonical Prettier output
+        run: |
+          files=(
+            src/Helpers/AccessPoints/fetchMissingAccessPointCells.helper.ts
+            src/Helpers/AccessPoints/getAccessPointCellIds.helper.ts
+            src/Helpers/AccessPoints/initializeAccessPointCache.helper.ts
+            src/Helpers/AccessPoints/initializeAccessPointRepository.helper.ts
+            src/Helpers/AccessPoints/loadAccessPointCells.helper.ts
+            src/Helpers/AccessPoints/openAccessPointDatabase.helper.ts
+            src/Helpers/AccessPoints/readCachedAccessPointCellsIntoMemory.helper.ts
+            src/Helpers/Map/createRemotePointOfInterestMap.helper.ts
+          )
+          for file in "${files[@]}"; do
+            echo "===PRETTIER_FILE:$file==="
+            npx prettier "$file" | base64 -w0
+            echo
+          done
+
       - name: Check formatting
         run: npm run format:check
 
