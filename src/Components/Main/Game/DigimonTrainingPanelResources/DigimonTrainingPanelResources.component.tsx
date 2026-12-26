@@ -30,7 +30,7 @@ export function DigimonTrainingPanelResources({
             {getTexts('DIGIMON_TRAINING_CP_LABEL')}
           </span>
           <span className="game-list-item-trailing">
-            <strong>
+            <strong data-slot="resource-value">
               {currentCp ?? '—'} → {nextCp ?? '—'}
             </strong>
           </span>
@@ -45,6 +45,7 @@ export function DigimonTrainingPanelResources({
         </span>
         <span className="game-list-item-trailing">
           <strong
+            data-slot="resource-value"
             data-insufficient={energyInsufficient ? 'true' : undefined}
             aria-label={energyAriaLabel}
           >
@@ -63,6 +64,7 @@ export function DigimonTrainingPanelResources({
         </span>
         <span className="game-list-item-trailing">
           <strong
+            data-slot="resource-value"
             data-insufficient={speciesCodeInsufficient ? 'true' : undefined}
             aria-label={speciesCodeAriaLabel}
           >

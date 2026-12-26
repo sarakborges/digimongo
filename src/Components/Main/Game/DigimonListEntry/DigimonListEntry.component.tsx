@@ -14,7 +14,13 @@ export function DigimonListEntry({
   return (
     <GameListItem ariaLabel={ariaLabel} onClick={onClick}>
       <span className="game-list-item-leading">
-        <DigimonArtwork src={image} alt="" loading="lazy" draggable={false} />
+        <DigimonArtwork
+          className="digimon-list-entry-artwork"
+          src={image}
+          alt=""
+          loading="lazy"
+          draggable={false}
+        />
       </span>
       <span className="game-list-item-copy">
         <strong className="game-list-item-title">{name}</strong>
