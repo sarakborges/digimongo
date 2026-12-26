@@ -9,7 +9,6 @@ import type { PlayerProfileScreenProps } from './PlayerProfileScreen.type'
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerProfileScreenState } from '../../../../Helpers/Systems/Profile'
 
-
 export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
   const screen = usePlayerProfileScreenState()
   const handleClose = () => {
