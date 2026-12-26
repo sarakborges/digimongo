@@ -1,7 +1,8 @@
 .game-screen-layout[data-screen='research'] {
   z-index: 1000;
   gap: var(--space-6);
-  animation: research-screen-enter var(--research-screen-enter-duration) ease-out both;
+  animation: research-screen-enter
+    var(--research-screen-enter-duration) ease-out both;
 }
 
 .game-screen-content-panel[data-variant='research'] {
