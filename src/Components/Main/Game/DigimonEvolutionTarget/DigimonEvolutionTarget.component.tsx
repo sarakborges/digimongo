@@ -35,6 +35,7 @@ export function DigimonEvolutionTarget({
           attribute={attribute}
           attributeImage={attributeImage}
           fields={species.fields ?? []}
+          alignment="start"
         />
       </span>
     </button>

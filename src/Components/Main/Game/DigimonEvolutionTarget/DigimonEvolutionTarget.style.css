@@ -46,7 +46,3 @@
   font-weight: 850;
   overflow-wrap: anywhere;
 }
-
-.digimon-evolution-card-target-info > .digimon-details-screen-classifications {
-  justify-self: start;
-}
