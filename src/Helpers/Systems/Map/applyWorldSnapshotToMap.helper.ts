@@ -1,7 +1,8 @@
 import type { MutableRefObject } from 'react'
 
-import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
 import type { WorldSnapshotHandler } from './GameMapSessionState.type'
+
+import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
 
 export function applyWorldSnapshotToMap(
   snapshot: WorldSnapshot,

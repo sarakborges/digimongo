@@ -1,11 +1,11 @@
-import type { Coordinates } from '../../../Types'
-import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
-import type { Map as MapLibreMap } from 'maplibre-gl'
 import type { MutableRefObject } from 'react'
 
-export type WorldSnapshotHandler = (
-  snapshot: WorldSnapshot
-) => Promise<void>
+import type { Coordinates } from '../../../Types'
+import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
+
+export type WorldSnapshotHandler = (snapshot: WorldSnapshot) => Promise<void>
 
 export type GameMapSessionState = {
   isDisposed: boolean
