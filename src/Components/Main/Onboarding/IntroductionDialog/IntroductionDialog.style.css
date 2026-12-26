@@ -81,7 +81,6 @@
   letter-spacing: var(--letter-spacing-wider);
 }
 
-
 @keyframes introduction-dialog-enter {
   from {
     opacity: 0;
