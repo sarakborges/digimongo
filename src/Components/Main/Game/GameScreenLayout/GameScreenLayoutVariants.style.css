@@ -26,8 +26,13 @@
   padding-top: 44px;
 }
 
-.game-screen-layout[data-touch-action='pan-y'] {
+.game-screen-layout[data-touch-action='pan-y'],
+.game-screen-layout[data-game-tabs-swipe] {
   touch-action: pan-y;
+}
+
+.game-screen-layout[data-game-tabs-swipe] {
+  overscroll-behavior-x: contain;
 }
 
 .game-screen-layout[data-touch-action='manipulation'] {
