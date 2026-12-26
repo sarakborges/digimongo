@@ -22,28 +22,22 @@ export function DigimonTrainingPanelResources({
   return (
     <div className="digimon-training-panel-resources" role="list">
       {currentCp !== undefined && nextCp !== undefined && (
-        <GameListItem variant="training-resource">
-          <span className="game-list-item-leading">
-            <FaGaugeHigh aria-hidden="true" />
-          </span>
-          <span className="game-list-item-copy">
-            {getTexts('DIGIMON_TRAINING_CP_LABEL')}
-          </span>
-          <span className="game-list-item-trailing">
+        <GameListItem
+          variant="training-resource"
+          leading={<FaGaugeHigh aria-hidden="true" />}
+          title={getTexts('DIGIMON_TRAINING_CP_LABEL')}
+          trailing={
             <strong data-slot="resource-value">
-              {currentCp ?? '—'} → {nextCp ?? '—'}
+              {currentCp} → {nextCp}
             </strong>
-          </span>
-        </GameListItem>
+          }
+        />
       )}
-      <GameListItem variant="training-resource">
-        <span className="game-list-item-leading">
-          <FaBolt aria-hidden="true" />
-        </span>
-        <span className="game-list-item-copy">
-          {getTexts('DIGITAL_ENERGY_LABEL')}
-        </span>
-        <span className="game-list-item-trailing">
+      <GameListItem
+        variant="training-resource"
+        leading={<FaBolt aria-hidden="true" />}
+        title={getTexts('DIGITAL_ENERGY_LABEL')}
+        trailing={
           <strong
             data-slot="resource-value"
             data-insufficient={energyInsufficient ? 'true' : undefined}
@@ -51,18 +45,15 @@ export function DigimonTrainingPanelResources({
           >
             {energyValue} / {energyRequired}
           </strong>
-        </span>
-      </GameListItem>
-      <GameListItem variant="training-resource">
-        <span className="game-list-item-leading">
-          <FaMicrochip aria-hidden="true" />
-        </span>
-        <span className="game-list-item-copy">
-          {getTexts('DIGIMON_SPECIES_CODE_LABEL', {
-            '{{NAME}}': speciesName
-          })}
-        </span>
-        <span className="game-list-item-trailing">
+        }
+      />
+      <GameListItem
+        variant="training-resource"
+        leading={<FaMicrochip aria-hidden="true" />}
+        title={getTexts('DIGIMON_SPECIES_CODE_LABEL', {
+          '{{NAME}}': speciesName
+        })}
+        trailing={
           <strong
             data-slot="resource-value"
             data-insufficient={speciesCodeInsufficient ? 'true' : undefined}
@@ -70,8 +61,8 @@ export function DigimonTrainingPanelResources({
           >
             {speciesCodeValue} / {speciesCodeRequired}
           </strong>
-        </span>
-      </GameListItem>
+        }
+      />
     </div>
   )
 }

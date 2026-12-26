@@ -1,8 +1,19 @@
-.game-list-item[data-variant='inventory'] .game-list-item-description {
+.game-list-item[data-variant='inventory'] [data-slot='leading'] {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
+  border-radius: var(--radius-md);
+  color: var(--palette-cyan);
+  background: color-mix(in srgb, var(--palette-blue) 12%, transparent);
+  font-size: var(--font-size-xl);
+}
+
+.game-list-item[data-variant='inventory'] [data-slot='description'] {
   text-align: left;
 }
 
-.game-list-item[data-variant='inventory'] .game-list-item-title {
+.game-list-item[data-variant='inventory'] [data-slot='title'] {
   text-transform: none;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -13,14 +24,15 @@
   border: 0;
 }
 
+.game-list-item[data-variant='training-resource'] [data-slot='control'],
 .game-list-item[data-variant='training-resource']
-  :is(.game-list-item-control, .button[data-control='game-list-item-control']) {
+  .button[data-control='game-list-item-control'] {
   min-height: 0;
   gap: var(--space-2);
   padding: 0;
 }
 
-.game-list-item[data-variant='training-resource'] .game-list-item-leading {
+.game-list-item[data-variant='training-resource'] [data-slot='leading'] {
   flex: 0 0 16px;
   width: 16px;
   height: 16px;
@@ -28,15 +40,18 @@
   font-size: 13px;
 }
 
-.game-list-item[data-variant='training-resource'] .game-list-item-copy {
+.game-list-item[data-variant='training-resource'] [data-slot='copy'] {
   display: block;
+}
+
+.game-list-item[data-variant='training-resource'] [data-slot='title'] {
   color: color-mix(in srgb, var(--palette-white) 82%, transparent);
   font-size: var(--font-size-xs);
   font-weight: 750;
 }
 
 .game-list-item[data-variant='training-resource']
-  .game-list-item-trailing
+  [data-slot='trailing']
   [data-slot='resource-value'] {
   color: var(--palette-white);
   font-size: var(--font-size-sm);
@@ -46,7 +61,7 @@
 }
 
 .game-list-item[data-variant='training-resource']
-  .game-list-item-trailing
+  [data-slot='trailing']
   [data-slot='resource-value'][data-insufficient='true'] {
   color: var(--palette-red);
 }

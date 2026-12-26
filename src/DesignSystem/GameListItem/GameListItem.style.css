@@ -9,7 +9,7 @@
   border-bottom: 0;
 }
 
-.game-list-item-control,
+.game-list-item [data-slot='control'],
 .button[data-control='game-list-item-control'] {
   display: flex;
   align-items: center;
@@ -23,7 +23,7 @@
   text-align: left;
 }
 
-.game-list-item-leading {
+.game-list-item [data-slot='leading'] {
   display: grid;
   flex: 0 0 var(--list-item-icon-size);
   place-items: center;
@@ -31,14 +31,14 @@
   height: var(--list-item-icon-size);
 }
 
-.game-list-item-copy {
+.game-list-item [data-slot='copy'] {
   display: grid;
   flex: 1;
   gap: var(--space-1);
   min-width: 0;
 }
 
-.game-list-item-title {
+.game-list-item [data-slot='title'] {
   overflow: hidden;
   color: var(--palette-white);
   font-size: var(--font-size-sm);
@@ -48,7 +48,7 @@
   white-space: nowrap;
 }
 
-.game-list-item-description {
+.game-list-item [data-slot='description'] {
   overflow: hidden;
   color: color-mix(in srgb, var(--palette-white) 58%, transparent);
   font-size: var(--font-size-xs);
@@ -56,7 +56,7 @@
   text-overflow: ellipsis;
 }
 
-.game-list-item-trailing {
+.game-list-item [data-slot='trailing'] {
   display: flex;
   flex: 0 0 auto;
   align-items: center;

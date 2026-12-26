@@ -36,17 +36,12 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
   }
 
   return (
-    <GameListItem variant="inventory">
-      <span className="game-list-item-leading" data-variant="inventory-icon">
-        {icon}
-      </span>
-      <span className="game-list-item-copy">
-        <strong className="game-list-item-title">{item.name}</strong>
-        {item.description && (
-          <span className="game-list-item-description">{item.description}</span>
-        )}
-      </span>
-      <span className="game-list-item-trailing">{quantity}</span>
-    </GameListItem>
+    <GameListItem
+      variant="inventory"
+      leading={icon}
+      title={item.name}
+      description={item.description}
+      trailing={quantity}
+    />
   )
 }

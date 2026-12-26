@@ -1,16 +1,3 @@
-.game-list-item-leading[data-variant='inventory-icon'] {
-  display: grid;
-  flex: 0 0 56px;
-  width: 56px;
-  height: 56px;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
-  border-radius: var(--radius-md);
-  color: var(--palette-cyan);
-  background: color-mix(in srgb, var(--palette-blue) 12%, transparent);
-  font-size: var(--font-size-xl);
-}
-
 .inventory-item-quantity {
   color: var(--palette-cyan);
   font-size: var(--font-size-sm);
