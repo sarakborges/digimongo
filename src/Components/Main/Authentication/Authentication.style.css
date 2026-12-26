@@ -21,8 +21,8 @@
       color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
       var(--palette-navy)
     );
-  animation: authentication-screen-enter
-    var(--game-screen-enter-duration) ease-out both;
+  animation: authentication-screen-enter var(--game-screen-enter-duration)
+    ease-out both;
 }
 
 .authentication-screen::before {
