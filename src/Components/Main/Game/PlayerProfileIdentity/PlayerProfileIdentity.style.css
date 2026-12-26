@@ -21,7 +21,7 @@
   box-shadow: 0 0 28px color-mix(in srgb, var(--palette-blue) 24%, transparent);
 }
 
-.player-profile-identity-avatar svg {
+.player-profile-identity-avatar [data-slot='avatar-icon'] {
   width: 42px;
   height: 42px;
 }
@@ -34,7 +34,7 @@
   max-width: 100%;
 }
 
-.player-profile-identity-name-row h1 {
+.player-profile-identity-name-row [data-slot='name'] {
   min-width: 0;
   margin: 0;
   overflow: hidden;
@@ -45,7 +45,7 @@
   white-space: nowrap;
 }
 
-.player-profile-identity-name-row h1 span {
+.player-profile-identity-name-row [data-slot='name-label'] {
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;

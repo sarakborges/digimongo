@@ -24,10 +24,10 @@ export function PlayerProfileStreaks({
       className="player-profile-streaks"
       aria-label={getTexts('GAME_PLAYER_PROFILE_STREAKS_TITLE')}
     >
-      <h2>{getTexts('GAME_PLAYER_PROFILE_STREAKS_TITLE')}</h2>
+      <h2 data-slot="title">{getTexts('GAME_PLAYER_PROFILE_STREAKS_TITLE')}</h2>
       {streaks.map(({ label, days }) => (
         <div className="player-profile-streak" key={label}>
-          <h3>{label}</h3>
+          <h3 data-slot="label">{label}</h3>
           <div
             className="player-profile-streak-spheres"
             role="img"
@@ -38,6 +38,7 @@ export function PlayerProfileStreaks({
             {Array.from({ length: 7 }, (_, index) => (
               <FaCircle
                 key={index}
+                data-slot="day-indicator"
                 data-state={index < Math.min(days, 7) ? 'active' : 'inactive'}
                 aria-hidden="true"
               />

@@ -52,7 +52,7 @@
     0 0 14px color-mix(in srgb, var(--palette-blue) 16%, transparent);
 }
 
-.player-profile-button-progress span {
+.player-profile-button-progress [data-slot='progress-fill'] {
   display: block;
   width: 100%;
   height: 100%;
