@@ -43,11 +43,7 @@
   height: var(--icon-size-sm);
   place-items: center;
   color: color-mix(in srgb, var(--palette-white) 58%, transparent);
-}
-
-.input-field-icon svg {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
+  font-size: var(--icon-size-sm);
 }
 
 .input-field-control {
