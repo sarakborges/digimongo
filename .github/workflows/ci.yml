@@ -28,6 +28,10 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Capture canonical Prettier output
+        run: |
+          npx prettier src/Helpers/Systems/Friends/usePlayerFriends.hook.ts | base64 -w0
+
       - name: Check formatting
         run: npm run format:check
 
