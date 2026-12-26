@@ -13,7 +13,9 @@ export function consumePlayerFriendsRealtimeMessage(
 
   if (typeof message.actionId !== 'string') return true
 
-  const pending = playerFriendsRealtimeState.pendingActions.get(message.actionId)
+  const pending = playerFriendsRealtimeState.pendingActions.get(
+    message.actionId
+  )
   if (!pending) return true
 
   playerFriendsRealtimeState.pendingActions.delete(message.actionId)

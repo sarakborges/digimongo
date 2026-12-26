@@ -1,8 +1,6 @@
 import { isRecord } from '../../Validation/isRecord.helper'
 
-export function isWorldPointFeatureCollection(
-  value: unknown
-): value is {
+export function isWorldPointFeatureCollection(value: unknown): value is {
   type: 'FeatureCollection'
   features: Record<string, unknown>[]
 } {

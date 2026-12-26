@@ -1,5 +1,5 @@
-import { getAuthenticatedPlayerFriendsRealtimeSocket } from './getAuthenticatedPlayerFriendsRealtimeSocket.helper'
 import { playerFriendsRealtimeState } from './PlayerFriendsRealtime.state'
+import { getAuthenticatedPlayerFriendsRealtimeSocket } from './getAuthenticatedPlayerFriendsRealtimeSocket.helper'
 
 export function notifyPlayerFriendsRealtimeConnectionWaiters() {
   const socket = getAuthenticatedPlayerFriendsRealtimeSocket()

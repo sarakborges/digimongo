@@ -1,8 +1,8 @@
-import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
-
 import { isRecord } from '../../Validation/isRecord.helper'
-import { parseWorldSpawnSnapshot } from './parseWorldSpawnSnapshot.helper'
 import { isWorldPointFeatureCollection } from './isWorldPointFeatureCollection.helper'
+import { parseWorldSpawnSnapshot } from './parseWorldSpawnSnapshot.helper'
+
+import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
 
 export function parseWorldSnapshot(value: unknown): WorldSnapshot | null {
   if (

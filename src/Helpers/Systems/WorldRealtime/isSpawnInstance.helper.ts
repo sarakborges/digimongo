@@ -1,5 +1,4 @@
 import type { SpawnInstance } from '../../../Types'
-
 import { isRecord } from '../../Validation/isRecord.helper'
 import { isSpawnEncounter } from './isSpawnEncounter.helper'
 
