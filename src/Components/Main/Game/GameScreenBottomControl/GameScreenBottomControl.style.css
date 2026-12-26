@@ -1,8 +1,8 @@
-.main-menu-button {
-  pointer-events: auto;
+.game-screen-bottom-control {
   position: absolute;
   z-index: 40;
   bottom: 18px;
   left: 50%;
+  pointer-events: auto;
   transform: translateX(-50%);
 }

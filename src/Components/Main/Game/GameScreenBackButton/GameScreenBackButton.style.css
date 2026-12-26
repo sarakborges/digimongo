@@ -1,7 +1,0 @@
-.game-screen-back-button {
-  position: absolute;
-  z-index: 40;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-}
