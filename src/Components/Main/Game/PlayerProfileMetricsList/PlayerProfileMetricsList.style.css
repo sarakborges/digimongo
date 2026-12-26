@@ -4,12 +4,17 @@
   margin: 0;
 }
 
-.player-profile-metrics-list section {
+.player-profile-metrics-list [data-slot='metric-group'] {
   display: grid;
   gap: var(--space-1);
 }
 
-.player-profile-metrics-list h3 {
+.player-profile-metrics-list [data-slot='category-group'] {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.player-profile-metrics-list [data-slot='group-title'] {
   margin: 0;
   color: var(--palette-blue);
   font-size: var(--font-size-xs);
@@ -17,13 +22,13 @@
   letter-spacing: var(--letter-spacing-wider);
 }
 
-.player-profile-metrics-list dl {
+.player-profile-metrics-list [data-slot='metric-summary'] {
   display: grid;
   gap: 0;
   margin: 0;
 }
 
-.player-profile-metrics-list-summary > div {
+.player-profile-metrics-list [data-slot='metric-row'] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -34,7 +39,7 @@
     color-mix(in srgb, var(--palette-white) 10%, transparent);
 }
 
-.player-profile-metrics-list dt {
+.player-profile-metrics-list [data-slot='metric-label'] {
   min-width: 0;
   color: color-mix(in srgb, var(--palette-white) 78%, transparent);
   font-size: var(--font-size-sm);
@@ -42,27 +47,28 @@
   letter-spacing: var(--letter-spacing-wide);
 }
 
-.player-profile-metrics-list dd {
+.player-profile-metrics-list [data-slot='metric-value'],
+.player-profile-metrics-list [data-slot='category-value'] {
   margin: 0;
   color: var(--palette-cyan);
-  font-size: var(--font-size-lg);
-  font-weight: 850;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.player-profile-metrics-list-category {
-  gap: var(--space-2);
+.player-profile-metrics-list [data-slot='metric-value'] {
+  font-size: var(--font-size-lg);
+  font-weight: 850;
 }
 
-.player-profile-metrics-list dl.player-profile-metrics-list-category-grid {
+.player-profile-metrics-list [data-slot='category-grid'] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3) var(--space-4);
+  margin: 0;
 }
 
-.player-profile-metrics-list-category-grid > div {
+.player-profile-metrics-list [data-slot='category-item'] {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -73,7 +79,7 @@
   background: transparent;
 }
 
-.player-profile-metrics-list-category-grid dt {
+.player-profile-metrics-list [data-slot='category-icon'] {
   display: flex;
   flex: 0 0 32px;
   align-items: center;
@@ -82,8 +88,7 @@
   height: 32px;
 }
 
-.player-profile-metrics-list-category-grid dt img,
-.player-profile-metrics-list-category-grid dt svg {
+.player-profile-metrics-list [data-slot='category-artwork'] {
   display: block;
   width: 100%;
   height: 100%;
@@ -91,7 +96,6 @@
   color: var(--palette-blue);
 }
 
-.player-profile-metrics-list-category-grid dd {
-  color: var(--palette-cyan);
+.player-profile-metrics-list [data-slot='category-value'] {
   font-size: var(--font-size-md);
 }

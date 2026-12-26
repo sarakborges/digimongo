@@ -27,13 +27,19 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
   return (
     <div className="player-profile-metrics-list">
       {metricGroups.map((group) => (
-        <section key={group.title} aria-label={group.title}>
-          <h3>{group.title}</h3>
-          <dl className="player-profile-metrics-list-summary">
+        <section
+          key={group.title}
+          aria-label={group.title}
+          data-slot="metric-group"
+        >
+          <h3 data-slot="group-title">{group.title}</h3>
+          <dl data-slot="metric-summary">
             {group.metrics.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{numberFormatter.format(value)}</dd>
+              <div key={label} data-slot="metric-row">
+                <dt data-slot="metric-label">{label}</dt>
+                <dd data-slot="metric-value">
+                  {numberFormatter.format(value)}
+                </dd>
               </div>
             ))}
           </dl>
@@ -41,22 +47,32 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
       ))}
       {categoryGroups.map((group) => (
         <section
-          className="player-profile-metrics-list-category"
           key={group.title}
           aria-label={group.title}
+          data-slot="category-group"
         >
-          <h3>{group.title}</h3>
-          <dl className="player-profile-metrics-list-category-grid">
+          <h3 data-slot="group-title">{group.title}</h3>
+          <dl data-slot="category-grid">
             {group.metrics.map((metric) => (
-              <div key={metric.label}>
-                <dt>
+              <div key={metric.label} data-slot="category-item">
+                <dt data-slot="category-icon">
                   {metric.imagePath ? (
-                    <img src={metric.imagePath} alt={metric.label} />
+                    <img
+                      src={metric.imagePath}
+                      alt={metric.label}
+                      data-slot="category-artwork"
+                    />
                   ) : (
-                    <FaCircleQuestion role="img" aria-label={metric.label} />
+                    <FaCircleQuestion
+                      role="img"
+                      aria-label={metric.label}
+                      data-slot="category-artwork"
+                    />
                   )}
                 </dt>
-                <dd>{numberFormatter.format(metric.value)}</dd>
+                <dd data-slot="category-value">
+                  {numberFormatter.format(metric.value)}
+                </dd>
               </div>
             ))}
           </dl>
