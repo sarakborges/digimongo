@@ -1,5 +1,6 @@
 import type { FC } from 'react'
 
+import { PlayerProfileMetricGroup } from '../PlayerProfileMetricGroup'
 import type { PlayerProfileMetricsListProps } from './PlayerProfileMetricsList.type'
 import { FaCircleQuestion } from 'react-icons/fa6'
 
@@ -27,12 +28,7 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
   return (
     <div className="player-profile-metrics-list">
       {metricGroups.map((group) => (
-        <section
-          key={group.title}
-          aria-label={group.title}
-          data-slot="metric-group"
-        >
-          <h3 data-slot="group-title">{group.title}</h3>
+        <PlayerProfileMetricGroup key={group.title} title={group.title}>
           <dl data-slot="metric-summary">
             {group.metrics.map(([label, value]) => (
               <div key={label} data-slot="metric-row">
@@ -43,15 +39,14 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
               </div>
             ))}
           </dl>
-        </section>
+        </PlayerProfileMetricGroup>
       ))}
       {categoryGroups.map((group) => (
-        <section
+        <PlayerProfileMetricGroup
           key={group.title}
-          aria-label={group.title}
-          data-slot="category-group"
+          title={group.title}
+          variant="categories"
         >
-          <h3 data-slot="group-title">{group.title}</h3>
           <dl data-slot="category-grid">
             {group.metrics.map((metric) => (
               <div key={metric.label} data-slot="category-item">
@@ -76,7 +71,7 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
               </div>
             ))}
           </dl>
-        </section>
+        </PlayerProfileMetricGroup>
       ))}
     </div>
   )
