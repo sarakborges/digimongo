@@ -65,7 +65,10 @@ export function PlayerFriendAdd({
           <FaUserPlus aria-hidden="true" />
         </Button>
       </form>
-      <section className="player-friend-add-code-card" data-variant="friend-code">
+      <section
+        className="player-friend-add-code-card"
+        data-variant="friend-code"
+      >
         <span className="player-friend-add-code-heading">
           {getTexts('GAME_FRIENDS_YOUR_FRIEND_CODE')}
         </span>
