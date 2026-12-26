@@ -9,6 +9,10 @@
   border-radius: 32px;
 }
 
+.digimon-details-screen-classifications[data-alignment='start'] {
+  justify-self: start;
+}
+
 .digimon-details-screen-classifications > img,
 .digimon-details-screen-fields img {
   display: block;
