@@ -1,0 +1,36 @@
+.button[data-button-variant='menu-option'] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: color-mix(in srgb, var(--palette-white) 76%, transparent);
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    color 180ms ease,
+    text-shadow 180ms ease;
+}
+
+.button[data-button-variant='menu-option']:hover,
+.button[data-button-variant='menu-option']:focus-visible {
+  color: var(--palette-cyan);
+  background: transparent;
+  box-shadow: none;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+}
+
+.button[data-button-variant='menu-option']:active {
+  transform: none;
+}
+
+.button[data-button-variant='menu-option']:focus-visible {
+  outline: 2px solid var(--palette-cyan);
+  outline-offset: -3px;
+}

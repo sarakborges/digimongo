@@ -1,62 +1,14 @@
-.button[data-control='main-menu-option'] {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--space-2);
-  width: 100%;
-  min-height: 60px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  color: color-mix(in srgb, var(--palette-white) 76%, transparent);
-  background: transparent;
-  box-shadow: none;
-  cursor: pointer;
-  text-align: left;
-  transition:
-    color 180ms ease,
-    text-shadow 180ms ease;
-}
-
-.button[data-control='main-menu-option']:hover,
-.button[data-control='main-menu-option']:focus-visible {
-  color: var(--palette-cyan);
-  background: transparent;
-  box-shadow: none;
-  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
-}
-
-.button[data-control='main-menu-option']:active {
-  transform: none;
-}
-
-.button[data-control='main-menu-option']:focus-visible {
-  outline: 2px solid var(--palette-cyan);
-  outline-offset: -3px;
-}
-
 .main-menu-screen-option-icon {
   display: grid;
   flex: 0 0 48px;
   place-items: center;
   width: 48px;
   height: 48px;
+  color: var(--palette-blue);
+  font-size: 24px;
   filter: drop-shadow(
     0 0 10px color-mix(in srgb, var(--palette-blue) 28%, transparent)
   );
-}
-
-.main-menu-screen-option-icon img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.main-menu-screen-option-icon svg {
-  width: 24px;
-  height: 24px;
-  color: var(--palette-blue);
 }
 
 .main-menu-screen-option-copy {
@@ -66,14 +18,14 @@
   min-width: 0;
 }
 
-.main-menu-screen-option-copy strong {
+.main-menu-screen-option-copy [data-slot='title'] {
   color: inherit;
   font-size: var(--font-size-md);
   font-weight: 800;
   letter-spacing: var(--letter-spacing-wider);
 }
 
-.main-menu-screen-option-copy span {
+.main-menu-screen-option-copy [data-slot='description'] {
   color: color-mix(in srgb, var(--palette-white) 64%, transparent);
   font-size: var(--font-size-xs);
   line-height: 1.35;

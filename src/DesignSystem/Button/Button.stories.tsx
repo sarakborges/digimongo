@@ -20,6 +20,10 @@ export const Tab: Story = {
   args: { variant: 'tab', children: 'Overview' }
 }
 
+export const MenuOption: Story = {
+  args: { variant: 'menu-option', children: 'Menu option' }
+}
+
 export const FullWidth: Story = {
   args: { fullWidth: true, children: 'Continue' }
 }

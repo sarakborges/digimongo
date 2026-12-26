@@ -18,6 +18,7 @@ export function PlayerFriendsListControls({
         label={getTexts('GAME_FRIENDS_LIST_SEARCH_LABEL')}
         icon={<FaMagnifyingGlass aria-hidden="true" />}
         type="search"
+        grow
         value={searchTerm}
         placeholder={getTexts('GAME_FRIENDS_LIST_SEARCH_PLACEHOLDER')}
         onChange={(event) => onSearchChange(event.target.value)}
