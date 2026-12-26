@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 
 import { Button } from './Button.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { FaArrowUp } from 'react-icons/fa6'
+import { FaArrowUp, FaPencil } from 'react-icons/fa6'
 
 const meta = {
   title: 'Design System/Button/Button',
@@ -43,4 +43,8 @@ export const FullWidth: Story = {
 
 export const LargeControl: Story = {
   args: { size: 'control-large', children: 'Retry' }
+}
+
+export const MiniControl: Story = {
+  args: { size: 'control-mini', children: <FaPencil /> }
 }
