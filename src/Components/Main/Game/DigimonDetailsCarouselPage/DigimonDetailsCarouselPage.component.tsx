@@ -1,34 +1,23 @@
+import { Fragment } from 'react'
+
 import { MainScreenBackdrop } from '../../MainScreenBackdrop'
 import { DigimonDetailsScreenPage } from '../DigimonDetailsScreenPage'
 import type { DigimonDetailsCarouselPageProps } from './DigimonDetailsCarouselPage.type'
 
-import './DigimonDetailsCarouselPage.style.css'
-
 export function DigimonDetailsCarouselPage({
   digimon,
   species,
-  position,
   idSuffix,
   digitalEnergy,
   speciesCodes,
   fieldCodes,
   attributeCodes,
   onEvolve,
-  pageStyle,
-  interactionState,
   onTrain,
-  onRequestRename,
-  onTransitionEnd
+  onRequestRename
 }: DigimonDetailsCarouselPageProps) {
   return (
-    <div
-      className="digimon-details-screen-page"
-      data-position={position}
-      data-interaction={interactionState}
-      style={pageStyle}
-      aria-hidden={position === 'current' ? undefined : true}
-      onTransitionEnd={onTransitionEnd}
-    >
+    <Fragment>
       <MainScreenBackdrop />
       <DigimonDetailsScreenPage
         key={digimon.id}
@@ -40,9 +29,9 @@ export function DigimonDetailsCarouselPage({
         fieldCodes={fieldCodes}
         attributeCodes={attributeCodes}
         onTrain={onTrain}
-        onEvolve={position === 'current' ? onEvolve : undefined}
+        onEvolve={onEvolve}
         onRequestRename={onRequestRename}
       />
-    </div>
+    </Fragment>
   )
 }
