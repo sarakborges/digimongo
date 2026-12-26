@@ -6,6 +6,7 @@ import './GameListItemVariants.style.css'
 
 export function GameListItem({
   leading,
+  leadingVariant,
   title,
   description,
   status,
@@ -17,7 +18,11 @@ export function GameListItem({
 }: GameListItemProps) {
   const content = (
     <>
-      {leading != null && <span data-slot="leading">{leading}</span>}
+      {leading != null && (
+        <span data-slot="leading" data-variant={leadingVariant}>
+          {leading}
+        </span>
+      )}
       <span data-slot="copy">
         <strong data-slot="title">{title}</strong>
         {description != null && (

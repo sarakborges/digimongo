@@ -1,3 +1,11 @@
+.game-list-item [data-slot='leading'][data-variant='player-avatar'] {
+  border: 1px solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
+  border-radius: 50%;
+  color: var(--palette-cyan);
+  background: color-mix(in srgb, var(--palette-blue) 12%, transparent);
+  font-size: 20px;
+}
+
 .game-list-item[data-variant='inventory'] [data-slot='leading'] {
   flex: 0 0 56px;
   width: 56px;

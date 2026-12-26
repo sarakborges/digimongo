@@ -1,6 +1,6 @@
 import { GameListItem } from '../../../../DesignSystem/GameListItem'
-import { PlayerAvatarIcon } from '../PlayerAvatarIcon'
 import type { PlayerFriendListItemProps } from './PlayerFriendListItem.type'
+import { FaUser } from 'react-icons/fa6'
 
 import { formatFriendCode } from '../../../../Helpers/Systems/Friends'
 
@@ -14,7 +14,8 @@ export function PlayerFriendListItem({
 }: PlayerFriendListItemProps) {
   return (
     <GameListItem
-      leading={<PlayerAvatarIcon />}
+      leading={<FaUser aria-hidden="true" />}
+      leadingVariant="player-avatar"
       title={name}
       description={formatFriendCode(friendCode)}
       status={status}
