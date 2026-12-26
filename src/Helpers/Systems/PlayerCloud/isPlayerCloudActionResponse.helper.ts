@@ -1,9 +1,7 @@
+import { isRecord } from '../../Validation/isRecord.helper'
+
 export type PlayerCloudActionResponse = Record<string, unknown> & {
   state: Record<string, unknown>
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 export function isPlayerCloudActionResponse(

@@ -7,11 +7,16 @@ export {
   getPlayerCloudApiBaseUrl,
   getPlayerCloudState,
   getPlayerCloudStateQueryOptions,
-  performPlayerCaptureAction,
-  performPlayerCloudAction,
-  performPlayerFriendsAction,
-  performPlayerFriendGiftAction,
   resetPlayerCloudSession,
+  initializePlayerCloudSession,
+  clearLegacyPlayerStorage,
+  performPlayerCloudAction,
+  performPlayerCaptureAction,
+  updatePlayerCloudProfile,
   updatePlayerFriendProfile,
-  updatePlayerCloudProfile
+  performPlayerFriendGiftAction,
+  performPlayerFriendsAction,
+  refreshPlayerFriendsState,
+  flushPlayerCloudChanges,
+  runPlayerCloudBatch
 } from './playerCloudStore.helper'

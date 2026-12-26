@@ -1,9 +1,9 @@
 import type { PlayerFriendGiftActionResult } from '../../../Types'
-import { usePlayerCloudState } from '../PlayerCloud'
 import {
   performPlayerFriendGiftAction,
-  refreshPlayerFriendsState
-} from '../PlayerCloud/playerCloudStore.helper'
+  refreshPlayerFriendsState,
+  usePlayerCloudState
+} from '../PlayerCloud'
 import { useMutation } from '@tanstack/react-query'
 
 export function usePlayerFriendProfile(friendId: string) {
