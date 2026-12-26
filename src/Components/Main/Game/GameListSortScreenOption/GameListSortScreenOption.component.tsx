@@ -13,8 +13,7 @@ export function GameListSortScreenOption<Value extends string>({
   return (
     <Button
       type="button"
-      variant="ghost"
-      data-control="sort-option"
+      variant="sort-option"
       role="menuitemradio"
       aria-checked={active}
       onClick={() => onSelect(option.value)}
