@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { GameListSortScreenOption } from '../GameListSortScreenOption'
+import { MainScreenBackdrop } from '../../MainScreenBackdrop'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import type { GameListSortScreenProps } from './GameListSortScreen.type'
 
@@ -55,6 +56,7 @@ export function GameListSortScreen<Value extends string>({
       </Button>
       {open && (
         <div className="game-list-sort-screen-panel">
+          <MainScreenBackdrop />
           <div
             className="game-list-sort-screen-options"
             id={screenId}
