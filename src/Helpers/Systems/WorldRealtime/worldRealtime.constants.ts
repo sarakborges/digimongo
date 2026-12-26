@@ -1,0 +1,1 @@
+export const POSITION_SYNC_INTERVAL_MS = 5000
