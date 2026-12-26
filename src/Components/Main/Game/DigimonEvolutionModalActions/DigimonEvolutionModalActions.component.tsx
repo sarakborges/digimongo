@@ -29,7 +29,7 @@ export function DigimonEvolutionModalActions({
           onConfirm={onConfirm}
           cancelDisabled={isSaving}
           confirmDisabled={isSaving || !canConfirm}
-        />>
+        />
       </div>
     </>
   )
