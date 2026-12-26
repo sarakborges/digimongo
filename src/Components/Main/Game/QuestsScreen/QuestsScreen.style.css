@@ -1,6 +1,0 @@
-.game-screen-layout[data-screen='quests'] {
-  z-index: 1600;
-  gap: var(--space-6);
-  padding-top: 44px;
-  touch-action: manipulation;
-}

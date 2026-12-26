@@ -9,7 +9,6 @@ import type { MainMenuScreenProps } from './MainMenuScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-import './MainMenuScreen.style.css'
 
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onClose,
@@ -23,7 +22,9 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
 
   return (
     <GameScreenLayout
-      data-screen="main-menu"
+      layer="background"
+      spacing="relaxed"
+      topPadding="none"
       enterAnimation="fade"
       aria-label={getTexts('GAME_PLAYER_OPTIONS')}
       closeButton={

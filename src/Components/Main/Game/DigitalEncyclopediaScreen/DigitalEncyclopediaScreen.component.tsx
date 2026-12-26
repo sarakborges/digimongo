@@ -8,7 +8,6 @@ import type { DigitalEncyclopediaScreenProps } from './DigitalEncyclopediaScreen
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
 
-import './DigitalEncyclopediaScreen.style.css'
 
 export function DigitalEncyclopediaScreen({
   speciesById,
@@ -20,7 +19,7 @@ export function DigitalEncyclopediaScreen({
 
   return (
     <GameScreenLayout
-      data-screen="digital-encyclopedia"
+      layer="foreground"
       enterAnimation="fade"
       data-details-open={screen.selectedSpecies ? 'true' : undefined}
       aria-label={getTexts('GAME_ENCYCLOPEDIA_SCREEN_LABEL')}
