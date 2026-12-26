@@ -12,6 +12,7 @@ export type ButtonProps = Omit<
     | 'danger'
     | 'tab'
     | 'menu-option'
+    | 'sort-option'
     | 'training-action'
     | 'dialog-action'
   size?:
