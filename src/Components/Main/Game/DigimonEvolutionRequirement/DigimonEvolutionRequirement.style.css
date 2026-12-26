@@ -18,14 +18,14 @@
   gap: var(--space-1);
 }
 
-.digimon-evolution-modal-requirement-label strong {
+.digimon-evolution-modal-requirement-label [data-slot='label'] {
   color: var(--palette-white);
   font-size: var(--font-size-sm);
   font-weight: 800;
 }
 
-.digimon-evolution-modal-requirement-label span,
-.digimon-evolution-modal-requirement-info > span:last-child {
+.digimon-evolution-modal-requirement-label [data-slot='available'],
+.digimon-evolution-modal-requirement-info [data-slot='detail'] {
   color: var(--palette-cyan);
   font-size: var(--font-size-xs);
   font-variant-numeric: tabular-nums;

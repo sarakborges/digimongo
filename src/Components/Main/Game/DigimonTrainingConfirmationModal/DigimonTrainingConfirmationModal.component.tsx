@@ -30,7 +30,7 @@ export function DigimonTrainingConfirmationModal({
   return (
     <Modal label={title}>
       <div className="digimon-training-confirmation-modal">
-        <p>{getTexts('GAME_TRAINING_CONFIRMATION_DESCRIPTION')}</p>
+        <p data-slot="description">{getTexts('GAME_TRAINING_CONFIRMATION_DESCRIPTION')}</p>
         <div className="digimon-training-confirmation-modal-summary">
           <DigimonTrainingPanelResources
             speciesName={speciesName}

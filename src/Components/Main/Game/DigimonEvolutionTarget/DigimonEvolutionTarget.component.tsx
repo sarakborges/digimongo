@@ -23,6 +23,7 @@ export function DigimonEvolutionTarget({
     >
       <span className="digimon-evolution-card-target-visual">
         <DigimonArtwork
+          className="digimon-evolution-card-target-artwork"
           src={species.image}
           alt=""
           loading="lazy"
@@ -30,7 +31,7 @@ export function DigimonEvolutionTarget({
         />
       </span>
       <span className="digimon-evolution-card-target-info">
-        <strong>{species.name}</strong>
+        <strong data-slot="name">{species.name}</strong>
         <DigimonDetailsClassification
           attribute={attribute}
           attributeImage={attributeImage}

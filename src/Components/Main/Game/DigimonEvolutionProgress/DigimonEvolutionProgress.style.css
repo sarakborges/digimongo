@@ -5,7 +5,7 @@
   gap: var(--space-2);
 }
 
-.digimon-evolution-modal-progress strong {
+.digimon-evolution-modal-progress [data-slot='progress-label'] {
   color: var(--palette-cyan);
   font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
@@ -18,7 +18,7 @@
   background: color-mix(in srgb, var(--palette-white) 14%, transparent);
 }
 
-.digimon-evolution-modal-progress-track span {
+.digimon-evolution-modal-progress-track [data-slot='track-fill'] {
   display: block;
   height: 100%;
   border-radius: inherit;

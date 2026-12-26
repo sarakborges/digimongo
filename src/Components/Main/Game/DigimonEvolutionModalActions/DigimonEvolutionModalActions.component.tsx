@@ -16,12 +16,18 @@ export function DigimonEvolutionModalActions({
   const confirmLabel = getTexts('DIGIMON_EVOLUTION_CONFIRM')
 
   return (
-    <>
+    <div className="digimon-evolution-modal-actions">
       {hasError && (
-        <p role="alert">{getTexts('DIGIMON_EVOLUTION_ACTION_ERROR')}</p>
+        <p data-slot="error-message" role="alert">
+          {getTexts('DIGIMON_EVOLUTION_ACTION_ERROR')}
+        </p>
       )}
-      <div className="digimon-evolution-modal-actions">
-        {!canConfirm && <p>{getTexts('DIGIMON_EVOLUTION_REQUIRES_100')}</p>}
+      <div className="digimon-evolution-modal-actions-controls">
+        {!canConfirm && (
+          <p data-slot="requirements-message">
+            {getTexts('DIGIMON_EVOLUTION_REQUIRES_100')}
+          </p>
+        )}
         <GameConfirmationButtons
           cancelLabel={cancelLabel}
           confirmLabel={confirmLabel}
@@ -31,6 +37,6 @@ export function DigimonEvolutionModalActions({
           confirmDisabled={isSaving || !canConfirm}
         />
       </div>
-    </>
+    </div>
   )
 }
