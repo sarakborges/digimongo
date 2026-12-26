@@ -13,13 +13,13 @@
   margin-left: auto;
 }
 
-.digimon-training-panel-cp > span {
+.digimon-training-panel-cp [data-slot='cp-label'] {
   color: color-mix(in srgb, var(--palette-white) 72%, transparent);
   font-size: var(--font-size-xs);
   font-weight: 750;
 }
 
-.digimon-training-panel-cp > strong {
+.digimon-training-panel-cp [data-slot='cp-values'] {
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
@@ -29,9 +29,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-.digimon-training-panel-cp > strong svg {
+.digimon-training-panel-cp [data-slot='cp-arrow'] {
   flex: 0 0 auto;
-  width: 11px;
-  height: 11px;
   color: var(--palette-white);
+  font-size: 11px;
 }

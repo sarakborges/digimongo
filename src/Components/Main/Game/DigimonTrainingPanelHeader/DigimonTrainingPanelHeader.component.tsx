@@ -15,10 +15,12 @@ export function DigimonTrainingPanelHeader({
         {getTexts('DIGIMON_TRAINING_LABEL')}
       </h2>
       <div className="digimon-training-panel-cp">
-        <span>{getTexts('DIGIMON_TRAINING_CP_LABEL')}</span>
-        <strong>
+        <span data-slot="cp-label">
+          {getTexts('DIGIMON_TRAINING_CP_LABEL')}
+        </span>
+        <strong data-slot="cp-values">
           {currentCp ?? '—'}
-          <FaArrowRight aria-hidden="true" />
+          <FaArrowRight data-slot="cp-arrow" aria-hidden="true" />
           {nextCp ?? '—'}
         </strong>
       </div>

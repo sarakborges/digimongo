@@ -45,7 +45,7 @@ export function DigimonTrainingPanelAction({
     <>
       <Button
         type="button"
-        data-control="training-action"
+        variant="training-action"
         disabled={!canTrain}
         onClick={() => setConfirmationOpen(true)}
         aria-label={buttonLabel}
