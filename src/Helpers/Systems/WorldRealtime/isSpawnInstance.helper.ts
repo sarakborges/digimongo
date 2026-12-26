@@ -1,0 +1,22 @@
+import type { SpawnInstance } from '../../../Types'
+import { isRecord } from '../../Validation/isRecord.helper'
+import { isSpawnEncounter } from './isSpawnEncounter.helper'
+
+export function isSpawnInstance(value: unknown): value is SpawnInstance {
+  return (
+    isRecord(value) &&
+    typeof value.id === 'string' &&
+    typeof value.spawnPointId === 'string' &&
+    typeof value.speciesId === 'string' &&
+    typeof value.latitude === 'number' &&
+    Number.isFinite(value.latitude) &&
+    typeof value.longitude === 'number' &&
+    Number.isFinite(value.longitude) &&
+    typeof value.spawnedAt === 'number' &&
+    typeof value.expiresAt === 'number' &&
+    value.source === 'natural' &&
+    isRecord(value.context) &&
+    isRecord(value.modifierVersions) &&
+    isSpawnEncounter(value.encounter)
+  )
+}
