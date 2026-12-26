@@ -11,6 +11,7 @@ export {
   performPlayerCloudAction,
   performPlayerFriendsAction,
   performPlayerFriendGiftAction,
+  refreshPlayerFriendsState,
   resetPlayerCloudSession,
   updatePlayerFriendProfile,
   updatePlayerCloudProfile

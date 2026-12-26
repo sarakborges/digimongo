@@ -1,8 +1,5 @@
+import { isRecord } from '../../Validation/isRecord.helper'
 import type { PlayerInventoryItem } from '../../../Types'
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
 
 export function mergePlayerInventoryRewards(
   inventory: PlayerInventoryItem[],
