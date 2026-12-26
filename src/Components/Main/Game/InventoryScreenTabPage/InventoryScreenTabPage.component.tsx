@@ -16,7 +16,11 @@ export function InventoryScreenTabPage({
 
   return (
     <GameScreenContentPanel role="tabpanel">
-      <GameScreenScrollArea variant="inventory-content" gutter="wide">
+      <GameScreenScrollArea
+        contentSpacing="screen"
+        contentGap="relaxed"
+        gutter="wide"
+      >
         {categories.length > 0 ? (
           categories.map(({ category, items }) => (
             <InventoryCategory

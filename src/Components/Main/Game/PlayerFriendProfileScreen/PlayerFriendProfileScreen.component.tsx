@@ -26,7 +26,7 @@ export function PlayerFriendProfileScreen({
       aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
       role="tabpanel"
     >
-      <GameScreenScrollArea variant="player-friend-profile" gutter="none">
+      <GameScreenScrollArea bottomPadding="controls" gutter="none">
         <PlayerProfileIdentity name={profile?.name ?? friend.name} readOnly />
         {profile && (
           <PlayerProfileLevelProgress

@@ -16,7 +16,7 @@ export function PlayerProfileMeTab({
 }: PlayerProfileMeTabProps) {
   return (
     <GameScreenContentPanel role="tabpanel">
-      <GameScreenScrollArea variant="player-profile" gutter="none">
+      <GameScreenScrollArea bottomPadding="large" gutter="none">
         <PlayerProfileIdentity name={name} onRename={onRenamePlayerName} />
         <PlayerProfileActivity
           experience={experience}

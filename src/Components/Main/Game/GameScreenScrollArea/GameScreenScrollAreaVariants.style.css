@@ -1,26 +1,23 @@
-.game-screen-scroll-area[data-content-spacing='screen'],
-.game-screen-scroll-area[data-variant='inventory-content'] {
-  padding-block: var(--space-3) 60px;
-}
-
-.game-screen-scroll-area[data-variant='collection-results'] {
+.game-screen-scroll-area[data-content-spacing='compact'] {
   padding-block: var(--space-3);
 }
 
-.game-screen-scroll-area[data-variant='friends-list'] {
-  padding-bottom: var(--space-3);
+.game-screen-scroll-area[data-content-spacing='screen'] {
+  padding-block: var(--space-3) 60px;
 }
 
-.game-screen-scroll-area[data-variant='inventory-content'] {
+.game-screen-scroll-area[data-content-gap='relaxed'] {
   gap: var(--space-6);
 }
 
-.game-screen-scroll-area[data-variant='player-friend-profile'] {
-  flex: 1 1 auto;
-  min-height: 0;
-  padding-bottom: 88px;
+.game-screen-scroll-area[data-bottom-padding='compact'] {
+  padding-bottom: var(--space-3);
 }
 
-.game-screen-scroll-area[data-variant='player-profile'] {
+.game-screen-scroll-area[data-bottom-padding='large'] {
   padding-bottom: var(--space-15);
+}
+
+.game-screen-scroll-area[data-bottom-padding='controls'] {
+  padding-bottom: 88px;
 }

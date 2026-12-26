@@ -7,7 +7,8 @@ export function GameScreenScrollArea({
   children,
   gutter = 'wide',
   contentSpacing = 'none',
-  variant,
+  contentGap,
+  bottomPadding,
   ...attributes
 }: GameScreenScrollAreaProps) {
   return (
@@ -16,7 +17,8 @@ export function GameScreenScrollArea({
       className="game-screen-scroll-area"
       data-gutter={gutter}
       data-content-spacing={contentSpacing}
-      data-variant={variant}
+      data-content-gap={contentGap}
+      data-bottom-padding={bottomPadding}
     >
       {children}
     </div>
