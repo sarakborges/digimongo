@@ -1,4 +1,5 @@
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react'
+
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
 export type PointOfInterestCooldownState = {

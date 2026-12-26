@@ -1,5 +1,5 @@
-import { applyPointOfInterestCooldowns } from './applyPointOfInterestCooldowns.helper'
 import type { PointOfInterestCooldownState } from './PointOfInterestCooldownState.type'
+import { applyPointOfInterestCooldowns } from './applyPointOfInterestCooldowns.helper'
 
 export function handlePointOfInterestSourceData(
   state: PointOfInterestCooldownState,

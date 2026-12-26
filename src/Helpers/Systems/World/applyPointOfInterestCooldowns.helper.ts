@@ -15,10 +15,7 @@ export function applyPointOfInterestCooldowns(
     )
 
     if (!isAvailable) {
-      nextCooldownExpiration = Math.min(
-        nextCooldownExpiration,
-        cooldownUntil
-      )
+      nextCooldownExpiration = Math.min(nextCooldownExpiration, cooldownUntil)
     }
   })
 

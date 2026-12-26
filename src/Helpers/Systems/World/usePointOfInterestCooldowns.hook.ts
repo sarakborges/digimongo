@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { MutableRefObject } from 'react'
-import type { Map as MapLibreMap } from 'maplibre-gl'
 
+import type { PointOfInterestCooldownState } from './PointOfInterestCooldownState.type'
 import { applyPointOfInterestCooldowns } from './applyPointOfInterestCooldowns.helper'
 import { handlePointOfInterestSourceData } from './handlePointOfInterestSourceData.helper'
-import type { PointOfInterestCooldownState } from './PointOfInterestCooldownState.type'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 
 type UsePointOfInterestCooldownsProps = {
   mapRef: MutableRefObject<MapLibreMap | null>
@@ -31,10 +31,7 @@ export function usePointOfInterestCooldowns({
       expirationTimeoutRef,
       setCooldownRefresh
     }
-    const sourceDataListener = handlePointOfInterestSourceData.bind(
-      null,
-      state
-    )
+    const sourceDataListener = handlePointOfInterestSourceData.bind(null, state)
 
     map.on('sourcedata', sourceDataListener)
 
