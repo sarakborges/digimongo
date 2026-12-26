@@ -9,4 +9,5 @@ export type InputProps = Omit<
   hideLabel?: boolean
   icon?: ReactNode
   trailing?: ReactNode
+  grow?: boolean
 }

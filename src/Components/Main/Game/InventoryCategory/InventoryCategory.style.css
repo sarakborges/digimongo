@@ -32,7 +32,7 @@
   outline-offset: var(--space-1);
 }
 
-.inventory-category-toggle svg {
+.inventory-category-toggle [data-slot='toggle-icon'] {
   flex: 0 0 auto;
   width: var(--icon-size-xs);
   height: var(--icon-size-xs);

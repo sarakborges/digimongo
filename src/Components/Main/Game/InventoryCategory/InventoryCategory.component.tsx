@@ -27,9 +27,9 @@ export function InventoryCategory({
         >
           <span>{category.name}</span>
           {expanded ? (
-            <FaChevronDown aria-hidden="true" />
+            <FaChevronDown data-slot="toggle-icon" aria-hidden="true" />
           ) : (
-            <FaChevronRight aria-hidden="true" />
+            <FaChevronRight data-slot="toggle-icon" aria-hidden="true" />
           )}
         </button>
       </h2>

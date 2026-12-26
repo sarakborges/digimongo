@@ -9,6 +9,7 @@ export function Input({
   hideLabel = false,
   icon,
   trailing,
+  grow = false,
   ...rest
 }: InputProps) {
   return (
@@ -16,6 +17,7 @@ export function Input({
       className="input-field"
       data-has-icon={icon ? 'true' : undefined}
       data-has-trailing={trailing ? 'true' : undefined}
+      data-grow={grow ? 'true' : undefined}
     >
       {icon && <span className="input-field-icon">{icon}</span>}
       <label
