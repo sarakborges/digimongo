@@ -1,8 +1,8 @@
 import type { ComponentProps } from 'react'
 
-import { FaXmark } from 'react-icons/fa6'
 import { GameScreenBottomControl } from './GameScreenBottomControl.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { FaXmark } from 'react-icons/fa6'
 
 const meta = {
   title: 'Components/Main/Game/GameScreenBottomControl',
