@@ -3,6 +3,7 @@ import type { FC } from 'react'
 import type { ButtonProps } from './Button.type'
 
 import './Button.style.css'
+import './ButtonTab.style.css'
 import './ButtonVariants.style.css'
 
 export const Button: FC<ButtonProps> = ({

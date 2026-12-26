@@ -1,0 +1,39 @@
+.button[data-button-variant='tab'] {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  gap: 3px;
+  padding: var(--space-1) 0;
+  border: 0;
+  border-radius: 0;
+  color: color-mix(in srgb, var(--palette-white) 68%, transparent);
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    text-shadow 180ms ease;
+}
+
+.button[data-button-variant='tab']:hover,
+.button[data-button-variant='tab'][data-active='true'] {
+  color: var(--palette-cyan);
+  background: transparent;
+  box-shadow: none;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+}
+
+.button[data-button-variant='tab']:active {
+  transform: none;
+}
+
+.button[data-button-variant='tab']:focus-visible {
+  outline: 2px solid var(--palette-cyan);
+  outline-offset: 5px;
+}

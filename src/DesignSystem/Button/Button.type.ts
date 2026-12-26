@@ -4,7 +4,7 @@ export type ButtonProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   'className'
 > & {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'violet' | 'danger'
+  variant?: 'primary' | 'secondary' | 'ghost' | 'violet' | 'danger' | 'tab'
   size?: 'default' | 'control'
   small?: boolean
 }

@@ -17,8 +17,8 @@ export function GameTabs<Value extends string>({
         <Fragment key={tab.value}>
           <Button
             type="button"
+            variant="tab"
             role="tab"
-            data-component="game-tab"
             data-active={activeTab === tab.value}
             aria-selected={activeTab === tab.value}
             onClick={() => onChange(tab.value)}
