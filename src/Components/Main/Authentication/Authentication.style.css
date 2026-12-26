@@ -20,8 +20,7 @@
       color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
       color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
       var(--palette-navy)
-    );  animation: authentication-screen-enter var(--game-screen-enter-duration) ease-out both;
-}
+    );}
 
 .authentication-screen::before {
   position: absolute;
@@ -42,7 +41,6 @@
   opacity: 0.3;
   pointer-events: none;
 }
-
 
 @keyframes authentication-screen-enter {
   from {
