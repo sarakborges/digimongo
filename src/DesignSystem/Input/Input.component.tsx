@@ -10,6 +10,7 @@ export function Input({
   icon,
   trailing,
   grow = false,
+  variant = 'default',
   ...rest
 }: InputProps) {
   return (
@@ -18,6 +19,7 @@ export function Input({
       data-has-icon={icon ? 'true' : undefined}
       data-has-trailing={trailing ? 'true' : undefined}
       data-grow={grow ? 'true' : undefined}
+      data-input-variant={variant === 'default' ? undefined : variant}
     >
       {icon && <span className="input-field-icon">{icon}</span>}
       <label

@@ -26,3 +26,11 @@ export const Grow: Story = {
     grow: true
   }
 }
+
+export const Modal: Story = {
+  args: {
+    id: 'modal-input',
+    label: 'Modal input',
+    variant: 'modal'
+  }
+}

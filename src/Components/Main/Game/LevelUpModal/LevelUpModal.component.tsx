@@ -12,7 +12,7 @@ import './LevelUpModal.style.css'
 export const LevelUpModal: FC<LevelUpModalProps> = ({ level, onClose }) => (
   <Modal variant="level-up" label={getTexts('GAME_LEVEL_UP_TITLE')}>
     <div className="level-up-modal-content">
-      <h1 className="level-up-modal-title">
+      <h1 className="level-up-modal-title" data-modal-slot="title">
         {getTexts('GAME_LEVEL_UP_TITLE')}
       </h1>
       <strong className="level-up-modal-level">{level}</strong>
