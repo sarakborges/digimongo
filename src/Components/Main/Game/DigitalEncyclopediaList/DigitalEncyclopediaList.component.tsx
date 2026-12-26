@@ -1,5 +1,5 @@
 import { Input } from '../../../../DesignSystem/Input'
-import { DigimonListEntry } from '../DigimonListEntry'
+import { DigimonList } from '../DigimonList'
 import { DigitalEncyclopediaGrid } from '../DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
@@ -17,6 +17,15 @@ export function DigitalEncyclopediaList({
   onSearchChange,
   onSelectSpecies
 }: DigitalEncyclopediaListProps) {
+  const items = speciesList.map((species) => ({
+    key: species.id,
+    value: species.id,
+    image: species.image,
+    name: species.name,
+    description: species.stage,
+    ariaLabel: species.name
+  }))
+
   return (
     <GameScreenContentPanel animation="slide-in">
       <div className="digital-encyclopedia-screen-search">
@@ -38,21 +47,8 @@ export function DigitalEncyclopediaList({
             onSelectSpecies={onSelectSpecies}
           />
         ) : (
-          <GameScreenScrollArea
-            gutter="wide"
-            contentSpacing="screen"
-            role="list"
-          >
-            {speciesList.map((species) => (
-              <DigimonListEntry
-                key={species.id}
-                image={species.image}
-                name={species.name}
-                description={species.stage}
-                ariaLabel={species.name}
-                onClick={() => onSelectSpecies(species.id)}
-              />
-            ))}
+          <GameScreenScrollArea gutter="wide" contentSpacing="screen">
+            <DigimonList items={items} onSelect={onSelectSpecies} />
           </GameScreenScrollArea>
         )
       ) : (
