@@ -18,7 +18,12 @@ export function CaptureScreenTarget({
       style={{ width: `${width}px`, height: `${height}px` }}
       aria-hidden="true"
     >
-      <DigimonArtwork src={image} alt="" draggable={false} />
+      <DigimonArtwork
+        className="capture-screen-target-artwork"
+        src={image}
+        alt=""
+        draggable={false}
+      />
     </div>
   )
 }
