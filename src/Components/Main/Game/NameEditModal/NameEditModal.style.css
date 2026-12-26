@@ -20,12 +20,6 @@
   width: 100%;
 }
 
-.name-edit-modal-controls .input-field {
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-}
-
 .name-edit-modal-actions {
   display: flex;
   flex: 0 0 auto;

@@ -17,8 +17,14 @@ export const FirstVisitIntroductionModal: FC<
     variant="first-visit"
   >
     <div className="first-visit-introduction-modal-content">
-      <h2 data-slot="title">{title}</h2>
-      <p id="first-visit-introduction-description" data-slot="description">
+      <h2 data-slot="title" data-modal-slot="title">
+        {title}
+      </h2>
+      <p
+        id="first-visit-introduction-description"
+        data-slot="description"
+        data-modal-slot="description"
+      >
         {description}
       </p>
       <Button fullWidth autoFocus type="button" onClick={onContinue}>

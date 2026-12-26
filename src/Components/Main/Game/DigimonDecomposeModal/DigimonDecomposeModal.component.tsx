@@ -25,12 +25,18 @@ export function DigimonDecomposeModal({
       })}
     >
       <div className="digimon-details-screen-decompose-modal">
-        <h2 className="digimon-details-screen-nickname-modal-title">
+        <h2
+          className="digimon-details-screen-nickname-modal-title"
+          data-modal-slot="title"
+        >
           {getTexts('GAME_DETAILS_DECOMPOSE_CONFIRMATION_TITLE', {
             '{{NAME}}': displayName
           })}
         </h2>
-        <p className="digimon-details-screen-decompose-modal-description">
+        <p
+          className="digimon-details-screen-decompose-modal-description"
+          data-modal-slot="description"
+        >
           {getTexts('GAME_DETAILS_DECOMPOSE_CONFIRMATION_DESCRIPTION')}
         </p>
         {operationFeedback}

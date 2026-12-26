@@ -33,12 +33,15 @@ export function NameEditModal({
           onSave()
         }}
       >
-        <h2 className="name-edit-modal-title">{title}</h2>
+        <h2 className="name-edit-modal-title" data-modal-slot="title">
+          {title}
+        </h2>
         <div className="name-edit-modal-controls">
           <Input
             id={inputId}
             label={inputLabel}
             value={value}
+            variant="modal"
             maxLength={maxLength}
             required={required}
             autoComplete="off"

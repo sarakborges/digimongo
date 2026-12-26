@@ -10,4 +10,5 @@ export type InputProps = Omit<
   icon?: ReactNode
   trailing?: ReactNode
   grow?: boolean
+  variant?: 'default' | 'modal'
 }
