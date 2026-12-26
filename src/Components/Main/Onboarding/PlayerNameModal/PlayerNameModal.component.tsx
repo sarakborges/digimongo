@@ -29,10 +29,7 @@ export const PlayerNameModal: FC<PlayerNameModalProps> = ({
   return (
     <Modal label={getTexts('ONBOARDING_CREATE_PROFILE_LABEL')}>
       <form className="player-name-modal" onSubmit={handleSubmit}>
-        <h2
-          className="player-name-modal-title"
-          data-modal-slot="title"
-        >
+        <h2 className="player-name-modal-title" data-modal-slot="title">
           {getTexts('ONBOARDING_PLAYER_NAME_QUESTION')}
         </h2>
 
