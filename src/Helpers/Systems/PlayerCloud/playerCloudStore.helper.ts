@@ -12,6 +12,10 @@ export { updatePlayerFriendProfile } from './updatePlayerFriendProfile.helper'
 export { performPlayerFriendGiftAction } from './performPlayerFriendGiftAction.helper'
 export { performPlayerFriendsAction } from './performPlayerFriendsAction.helper'
 export { refreshPlayerFriendsState } from './refreshPlayerFriendsState.helper'
-export { PLAYER_CLOUD_TOKEN_STORAGE_KEY, PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY, PLAYER_CLOUD_STATE_QUERY_KEY } from './PlayerCloud.constants'
+export {
+  PLAYER_CLOUD_TOKEN_STORAGE_KEY,
+  PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
+  PLAYER_CLOUD_STATE_QUERY_KEY
+} from './PlayerCloud.constants'
 export { flushPlayerCloudPersistence as flushPlayerCloudChanges } from './flushPlayerCloudPersistence.helper'
 export { runPlayerCloudBatch } from './runPlayerCloudBatch.helper'
