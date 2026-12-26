@@ -13,7 +13,9 @@ export function DigitalEncyclopediaDetailFacts({
       <section className="digital-encyclopedia-screen-section">
         <div className="digital-encyclopedia-screen-facts">
           <div data-slot="fact">
-            <span data-slot="fact-label">{getTexts('GAME_ENCYCLOPEDIA_STAGE_LABEL')}</span>
+            <span data-slot="fact-label">
+              {getTexts('GAME_ENCYCLOPEDIA_STAGE_LABEL')}
+            </span>
             <strong data-slot="fact-value">{species.stage}</strong>
           </div>
         </div>
@@ -47,7 +49,9 @@ export function DigitalEncyclopediaDetailFacts({
             >
               {getTexts('DIGIMON_STAT_ATTACK')}
             </span>
-            <strong data-slot="stat-value">{species.baseStats.attack}</strong>
+            <strong data-slot="stat-value">
+              {species.baseStats.attack}
+            </strong>
           </GameSurfaceCard>
           <GameSurfaceCard variant="stat">
             <span
@@ -57,7 +61,9 @@ export function DigitalEncyclopediaDetailFacts({
             >
               {getTexts('DIGIMON_STAT_DEFENSE')}
             </span>
-            <strong data-slot="stat-value">{species.baseStats.defense}</strong>
+            <strong data-slot="stat-value">
+              {species.baseStats.defense}
+            </strong>
           </GameSurfaceCard>
           <GameSurfaceCard variant="stat">
             <span
@@ -67,7 +73,9 @@ export function DigitalEncyclopediaDetailFacts({
             >
               {getTexts('DIGIMON_STAT_STAMINA')}
             </span>
-            <strong data-slot="stat-value">{species.baseStats.stamina}</strong>
+            <strong data-slot="stat-value">
+              {species.baseStats.stamina}
+            </strong>
           </GameSurfaceCard>
         </div>
       </section>
