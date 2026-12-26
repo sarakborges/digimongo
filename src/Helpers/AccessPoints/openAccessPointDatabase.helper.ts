@@ -1,10 +1,11 @@
+import { accessPointDatabaseState } from './AccessPointDatabase.state'
+
 import {
   ACCESS_POINT_CACHE_CELLS_STORE,
   ACCESS_POINT_CACHE_DATABASE_NAME,
   ACCESS_POINT_CACHE_DATABASE_VERSION,
   ACCESS_POINT_CACHE_METADATA_STORE
 } from '../../Constants/AccessPoints.constants'
-import { accessPointDatabaseState } from './AccessPointDatabase.state'
 
 export function openAccessPointDatabase(): Promise<IDBDatabase> {
   if (typeof indexedDB === 'undefined') {

@@ -1,9 +1,9 @@
-import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
-
 import { accessPointRepositoryState } from './AccessPointRepository.state'
 import { fetchMissingAccessPointCells } from './fetchMissingAccessPointCells.helper'
 import { initializeAccessPointRepository } from './initializeAccessPointRepository.helper'
 import { readCachedAccessPointCellsIntoMemory } from './readCachedAccessPointCellsIntoMemory.helper'
+
+import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
 
 export async function loadAccessPointCells(
   apiBaseUrl: string,

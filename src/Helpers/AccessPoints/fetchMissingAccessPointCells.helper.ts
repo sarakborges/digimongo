@@ -1,7 +1,7 @@
+import { accessPointRepositoryState } from './AccessPointRepository.state'
 import { fetchAccessPointCells } from './fetchAccessPointCells.helper'
 import { groupAccessPointFeaturesByCell } from './groupAccessPointFeaturesByCell.helper'
 import { saveAccessPointCells } from './saveAccessPointCells.helper'
-import { accessPointRepositoryState } from './AccessPointRepository.state'
 
 export function fetchMissingAccessPointCells(
   apiBaseUrl: string,
@@ -11,10 +11,7 @@ export function fetchMissingAccessPointCells(
 
   const request = fetchAccessPointCells(apiBaseUrl, cellIds)
     .then(async (collection) => {
-      const cells = groupAccessPointFeaturesByCell(
-        collection.features,
-        cellIds
-      )
+      const cells = groupAccessPointFeaturesByCell(collection.features, cellIds)
 
       cells.forEach(({ cellId, features }) =>
         accessPointRepositoryState.memoryCache.set(cellId, features)

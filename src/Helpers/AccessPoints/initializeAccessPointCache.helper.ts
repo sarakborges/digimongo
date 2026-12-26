@@ -1,7 +1,7 @@
+import { accessPointRepositoryState } from './AccessPointRepository.state'
 import { fetchAccessPointDatabaseVersion } from './fetchAccessPointDatabaseVersion.helper'
 import { openAccessPointDatabase } from './openAccessPointDatabase.helper'
 import { synchronizeAccessPointCacheVersion } from './synchronizeAccessPointCacheVersion.helper'
-import { accessPointRepositoryState } from './AccessPointRepository.state'
 
 export async function initializeAccessPointCache(apiBaseUrl: string) {
   const version = await fetchAccessPointDatabaseVersion(apiBaseUrl)

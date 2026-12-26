@@ -1,10 +1,10 @@
 import type { Coordinates } from '../../Types'
-import { getDistanceInMeters } from '../Geo'
 import {
   getAccessPointCellIds,
   initializeAccessPointRepository,
   loadAccessPointCells
 } from '../AccessPoints'
+import { getDistanceInMeters } from '../Geo'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 
