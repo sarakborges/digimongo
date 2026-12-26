@@ -22,9 +22,7 @@ export function PlayerFriendListItem({
         </span>
         {status}
       </span>
-      {actions && (
-        <span className="game-list-item-trailing">{actions}</span>
-      )}
+      {actions && <span className="game-list-item-trailing">{actions}</span>}
     </GameListItem>
   )
 }
