@@ -1,5 +1,8 @@
+import { MainScreenBackdrop } from '../../MainScreenBackdrop'
 import { DigimonDetailsScreenPage } from '../DigimonDetailsScreenPage'
 import type { DigimonDetailsCarouselPageProps } from './DigimonDetailsCarouselPage.type'
+
+import './DigimonDetailsCarouselPage.style.css'
 
 export function DigimonDetailsCarouselPage({
   digimon,
@@ -26,6 +29,7 @@ export function DigimonDetailsCarouselPage({
       aria-hidden={position === 'current' ? undefined : true}
       onTransitionEnd={onTransitionEnd}
     >
+      <MainScreenBackdrop />
       <DigimonDetailsScreenPage
         key={digimon.id}
         digimon={digimon}

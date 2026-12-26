@@ -1,7 +1,6 @@
 .game-screen-layout[data-screen='player-profile'] {
   z-index: 1050;
   padding-inline: 0;
-  animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
 
 .game-screen-layout[data-screen='player-profile'][data-friend-selected='true'] {

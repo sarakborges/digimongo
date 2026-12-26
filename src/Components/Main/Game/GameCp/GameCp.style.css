@@ -1,4 +1,3 @@
-/* One CP presentation pattern shared by every game screen. */
 .game-cp {
   color: var(--palette-white);
   font-size: var(--font-size-2xl);
@@ -8,4 +7,12 @@
     0 1px 4px color-mix(in srgb, var(--palette-navy) 88%, transparent),
     0 0 10px color-mix(in srgb, var(--palette-navy) 48%, transparent);
   white-space: nowrap;
+}
+
+.game-cp[data-variant='details'] {
+  position: relative;
+  z-index: 3;
+  margin: 0;
+  font-weight: 900;
+  line-height: 1.05;
 }

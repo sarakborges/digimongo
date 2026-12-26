@@ -9,4 +9,5 @@ export type GameScreenLayoutProps = Omit<
   tabs?: ReactNode
   controls?: ReactNode
   controlsAlignment?: 'end' | 'center'
+  enterAnimation?: 'fade'
 }

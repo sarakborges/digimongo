@@ -1,10 +1,4 @@
 .game-screen-layout[data-screen='research'] {
   z-index: 1000;
   gap: var(--space-6);
-  animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
-}
-
-.game-screen-content-panel[data-variant='research'] {
-  display: grid;
-  place-items: center;
 }

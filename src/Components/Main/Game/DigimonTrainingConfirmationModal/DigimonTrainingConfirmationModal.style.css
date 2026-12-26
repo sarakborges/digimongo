@@ -15,10 +15,3 @@
   display: grid;
   gap: var(--space-3);
 }
-
-.digimon-training-confirmation-modal-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--space-2);
-}

@@ -38,9 +38,10 @@
     calc(var(--space-10) + var(--control-height));
   overflow: auto;
   pointer-events: auto;
+  isolation: isolate;
+
   animation: game-list-sort-screen-enter 240ms ease-out both;
 }
-
 .game-list-sort-screen-options {
   position: relative;
   display: flex;

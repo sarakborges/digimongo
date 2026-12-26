@@ -5,20 +5,3 @@
   align-items: center;
   width: 100%;
 }
-
-.digital-encyclopedia-screen-detail-header .digimon-details-screen-hero {
-  width: 100%;
-}
-
-.digital-encyclopedia-screen-detail-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1) var(--space-3);
-  width: 100%;
-  margin: 0;
-  color: color-mix(in srgb, var(--palette-white) 62%, transparent);
-  font-size: var(--font-size-xs);
-  line-height: 1.4;
-  text-align: center;
-}

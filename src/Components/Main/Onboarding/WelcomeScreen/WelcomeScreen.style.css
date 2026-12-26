@@ -8,21 +8,7 @@
   padding: var(--space-6);
   overflow: hidden;
   color: var(--palette-white);
-}
-
-.welcome-screen-atmosphere {
-  position: absolute;
-  top: 18%;
-  left: 50%;
-  width: 360px;
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--palette-cyan) 18%, transparent);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 24px color-mix(in srgb, var(--palette-cyan) 3%, transparent),
-    0 0 0 52px color-mix(in srgb, var(--palette-cyan) 2%, transparent),
-    inset 0 0 48px color-mix(in srgb, var(--palette-blue) 12%, transparent);
-  transform: translateX(-50%);
+  isolation: isolate;
 }
 
 .welcome-screen-content {

@@ -1,4 +1,3 @@
 .game-screen-layout[data-screen='digital-encyclopedia'] {
   z-index: 1150;
-  animation: game-screen-enter var(--game-screen-enter-duration) ease-out both;
 }

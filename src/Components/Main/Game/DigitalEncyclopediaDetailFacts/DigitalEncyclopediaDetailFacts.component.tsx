@@ -1,3 +1,4 @@
+import { GameSurfaceCard } from '../GameSurfaceCard'
 import type { DigitalEncyclopediaDetailFactsProps } from './DigitalEncyclopediaDetailFacts.type'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -20,7 +21,7 @@ export function DigitalEncyclopediaDetailFacts({
 
       <section className="digital-encyclopedia-screen-section">
         <h2
-          className="game-ui-heading"
+          className="digital-encyclopedia-detail-facts-heading"
           data-variant="digimon-details-card-title"
         >
           {getTexts('GAME_ENCYCLOPEDIA_DESCRIPTION_LABEL')}
@@ -32,39 +33,39 @@ export function DigitalEncyclopediaDetailFacts({
 
       <section className="digital-encyclopedia-screen-section">
         <h2
-          className="game-ui-heading"
+          className="digital-encyclopedia-detail-facts-heading"
           data-variant="digimon-details-card-title"
         >
           {getTexts('GAME_ENCYCLOPEDIA_BASE_STATS_LABEL')}
         </h2>
         <div className="digital-encyclopedia-screen-stats">
-          <div className="game-card">
+          <GameSurfaceCard variant="stat">
             <span
-              className="game-ui-heading"
+              className="digital-encyclopedia-detail-facts-heading"
               data-variant="digimon-details-card-title"
             >
               {getTexts('DIGIMON_STAT_ATTACK')}
             </span>
             <strong>{species.baseStats.attack}</strong>
-          </div>
-          <div className="game-card">
+          </GameSurfaceCard>
+          <GameSurfaceCard variant="stat">
             <span
-              className="game-ui-heading"
+              className="digital-encyclopedia-detail-facts-heading"
               data-variant="digimon-details-card-title"
             >
               {getTexts('DIGIMON_STAT_DEFENSE')}
             </span>
             <strong>{species.baseStats.defense}</strong>
-          </div>
-          <div className="game-card">
+          </GameSurfaceCard>
+          <GameSurfaceCard variant="stat">
             <span
-              className="game-ui-heading"
+              className="digital-encyclopedia-detail-facts-heading"
               data-variant="digimon-details-card-title"
             >
               {getTexts('DIGIMON_STAT_STAMINA')}
             </span>
             <strong>{species.baseStats.stamina}</strong>
-          </div>
+          </GameSurfaceCard>
         </div>
       </section>
     </>

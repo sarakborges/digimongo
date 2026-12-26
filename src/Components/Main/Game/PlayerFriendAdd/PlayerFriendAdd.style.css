@@ -10,26 +10,15 @@
   flex: 1 1 auto;
   min-width: 0;
 }
-
-.player-friend-add-own-code {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-2);
-  width: 100%;
-  margin-block: auto;
+.player-friend-add-code-heading {
   color: var(--palette-white);
-  text-align: center;
-}
-
-.player-friend-add-own-code span {
-  color: color-mix(in srgb, var(--palette-white) 72%, transparent);
   font-size: var(--font-size-sm);
-  font-weight: 700;
+  font-weight: 750;
   letter-spacing: var(--letter-spacing-wide);
-  text-align: center;
+  text-transform: uppercase;
 }
 
-.player-friend-add-own-code strong {
+.player-friend-add-code-value {
   color: var(--palette-cyan);
   font-size: var(--font-size-xl);
   font-weight: 900;

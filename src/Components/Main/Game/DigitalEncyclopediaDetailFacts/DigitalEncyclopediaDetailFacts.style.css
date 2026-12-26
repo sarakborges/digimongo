@@ -1,56 +1,31 @@
-.digital-encyclopedia-screen-facts,
-.digital-encyclopedia-screen-capture {
+.digital-encyclopedia-screen-section {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-10);
+}
+
+.digital-encyclopedia-screen-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
 }
 
-.digital-encyclopedia-screen-facts > div,
-.digital-encyclopedia-screen-capture > div {
+.digital-encyclopedia-screen-facts > div {
   display: grid;
   gap: var(--space-1);
 }
 
-.digital-encyclopedia-screen-facts span,
-.digital-encyclopedia-screen-capture span {
+.digital-encyclopedia-screen-facts span {
   color: color-mix(in srgb, var(--palette-white) 55%, transparent);
   font-size: var(--font-size-xs);
   font-weight: 750;
   letter-spacing: var(--letter-spacing-wide);
 }
 
-.digital-encyclopedia-screen-facts strong,
-.digital-encyclopedia-screen-capture strong {
+.digital-encyclopedia-screen-facts strong {
   font-size: var(--font-size-sm);
   font-weight: 800;
   text-transform: uppercase;
-}
-
-.digital-encyclopedia-screen-fields {
-  margin-top: var(--space-4);
-}
-
-.digital-encyclopedia-screen-fields h2 {
-  margin-bottom: var(--space-2);
-}
-
-.digital-encyclopedia-screen-fields p {
-  margin: 0;
-  font-size: var(--font-size-sm);
-}
-
-.digital-encyclopedia-screen-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
-
-.digital-encyclopedia-screen-tags span {
-  padding: var(--space-1) var(--space-2);
-  border: 1px solid color-mix(in srgb, var(--palette-blue) 40%, transparent);
-  border-radius: var(--radius-sm);
-  color: var(--palette-white);
-  font-size: var(--font-size-xs);
 }
 
 .digital-encyclopedia-screen-description {
@@ -65,13 +40,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2);
 }
-
-.digital-encyclopedia-screen-stats > div {
-  display: grid;
-  gap: var(--space-1);
-  text-align: center;
-}
-
 .digital-encyclopedia-screen-stats span {
   color: var(--palette-white);
   font-size: var(--font-size-xs);
@@ -84,4 +52,8 @@
   font-size: var(--font-size-lg);
   font-weight: 900;
   font-variant-numeric: tabular-nums;
+}
+
+.digital-encyclopedia-detail-facts-heading {
+  text-transform: uppercase;
 }

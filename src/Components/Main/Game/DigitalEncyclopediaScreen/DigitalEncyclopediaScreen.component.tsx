@@ -21,6 +21,7 @@ export function DigitalEncyclopediaScreen({
   return (
     <GameScreenLayout
       data-screen="digital-encyclopedia"
+      enterAnimation="fade"
       data-details-open={screen.selectedSpecies ? 'true' : undefined}
       aria-label={getTexts('GAME_ENCYCLOPEDIA_SCREEN_LABEL')}
       closeButton={

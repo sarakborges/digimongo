@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import { Button } from '../../../../DesignSystem/Button'
 import { DigimonArtwork } from '../DigimonArtwork'
 import { DigimonDetailsClassification } from '../DigimonDetailsClassification'
+import { GameCp } from '../GameCp'
 import type { DigimonDetailsHeroProps } from './DigimonDetailsHero.type'
 import { FaPencil } from 'react-icons/fa6'
 
@@ -24,12 +25,13 @@ export function DigimonDetailsHero({
   onRequestRename
 }: DigimonDetailsHeroProps) {
   return (
-    <section className="digimon-details-screen-hero">
+    <section
+      className="digimon-details-screen-hero"
+      data-show-progress={showProgress}
+    >
       {showProgress && (
         <>
-          <p className="game-cp" data-variant="digimon-details">
-            {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
-          </p>
+          <GameCp value={cp} variant="details" />
           <div
             className="digimon-details-screen-cp-arc"
             style={{ '--level-progress': levelProgress + '%' } as CSSProperties}
