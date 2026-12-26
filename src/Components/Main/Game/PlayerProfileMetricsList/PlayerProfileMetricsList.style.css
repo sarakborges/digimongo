@@ -4,24 +4,6 @@
   margin: 0;
 }
 
-.player-profile-metrics-list [data-slot='metric-group'] {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.player-profile-metrics-list [data-slot='category-group'] {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.player-profile-metrics-list [data-slot='group-title'] {
-  margin: 0;
-  color: var(--palette-blue);
-  font-size: var(--font-size-xs);
-  font-weight: 900;
-  letter-spacing: var(--letter-spacing-wider);
-}
-
 .player-profile-metrics-list [data-slot='metric-summary'] {
   display: grid;
   gap: 0;
