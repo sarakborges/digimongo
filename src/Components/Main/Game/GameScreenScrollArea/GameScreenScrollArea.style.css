@@ -53,7 +53,3 @@
   margin-inline: 0;
   padding-inline: 0;
 }
-
-.game-screen-scroll-area[data-content-spacing='screen'] {
-  padding-block: var(--space-3) 60px;
-}

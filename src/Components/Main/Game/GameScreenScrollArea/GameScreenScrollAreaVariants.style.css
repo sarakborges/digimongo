@@ -1,3 +1,8 @@
+.game-screen-scroll-area[data-content-spacing='screen'],
+.game-screen-scroll-area[data-variant='inventory-content'] {
+  padding-block: var(--space-3) 60px;
+}
+
 .game-screen-scroll-area[data-variant='collection-results'] {
   padding-block: var(--space-3);
 }
@@ -26,9 +31,7 @@
 }
 
 .game-screen-scroll-area[data-variant='inventory-content'] {
-  flex-direction: column;
   gap: var(--space-6);
-  padding-block: var(--space-3) 60px;
 }
 
 .game-screen-scroll-area[data-variant='player-friend-profile'] {
