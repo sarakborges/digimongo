@@ -22,11 +22,7 @@ export const IntroductionDialog: FC<IntroductionDialogProps> = ({
       <p className="introduction-dialog-text">
         {getTexts('ONBOARDING_DIALOG_STATUS')}
       </p>
-      <Button
-        type="button"
-        variant="dialog-action"
-        onClick={onContinue}
-      >
+      <Button type="button" variant="dialog-action" onClick={onContinue}>
         {getTexts('ONBOARDING_CONTINUE')}
       </Button>
     </div>
