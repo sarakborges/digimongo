@@ -11,14 +11,14 @@
   text-align: center;
 }
 
-.digital-encyclopedia-screen-empty h2 {
+.digital-encyclopedia-screen-empty [data-slot='title'] {
   margin: 0;
   font-size: var(--font-size-md);
   font-weight: 850;
   letter-spacing: var(--letter-spacing-wider);
 }
 
-.digital-encyclopedia-screen-empty p {
+.digital-encyclopedia-screen-empty [data-slot='description'] {
   max-width: 250px;
   margin: 0;
   color: color-mix(in srgb, var(--palette-white) 64%, transparent);

@@ -3,11 +3,11 @@
   gap: var(--space-4);
 }
 
-.logout-confirmation-modal h2 {
+.logout-confirmation-modal [data-slot='title'] {
   margin: 0;
 }
 
-.logout-confirmation-modal p {
+.logout-confirmation-modal [data-slot='description'] {
   margin: 0;
   color: color-mix(in srgb, var(--palette-white) 78%, transparent);
   font-size: var(--font-size-md);

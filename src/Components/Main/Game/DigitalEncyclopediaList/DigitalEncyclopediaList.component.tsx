@@ -57,8 +57,8 @@ export function DigitalEncyclopediaList({
         )
       ) : (
         <div className="digital-encyclopedia-screen-empty">
-          <h2>{getTexts('GAME_ENCYCLOPEDIA_NO_RESULTS_TITLE')}</h2>
-          <p>{getTexts('GAME_ENCYCLOPEDIA_NO_RESULTS_DESCRIPTION')}</p>
+          <h2 data-slot="title">{getTexts('GAME_ENCYCLOPEDIA_NO_RESULTS_TITLE')}</h2>
+          <p data-slot="description">{getTexts('GAME_ENCYCLOPEDIA_NO_RESULTS_DESCRIPTION')}</p>
         </div>
       )}
     </GameScreenContentPanel>
