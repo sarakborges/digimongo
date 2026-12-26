@@ -25,7 +25,7 @@ export function PlayerFriendGiftStatus({
     <span className="player-friend-gift-status-group">
       {receivedAt && (
         <span className="player-friend-gift-status" data-state="received">
-          <FaGift aria-hidden="true" />
+          <FaGift data-slot="gift-icon" aria-hidden="true" />
           {getTexts('GAME_FRIENDS_GIFT_TO_OPEN_LABEL', {
             '{{DATE}}': formatGiftSentAt(receivedAt)
           })}
@@ -38,7 +38,7 @@ export function PlayerFriendGiftStatus({
           aria-label={getTexts('GAME_FRIENDS_GIFT_PENDING_LABEL')}
           title={formatGiftSentAt(sentAt)}
         >
-          <FaGift aria-hidden="true" />
+          <FaGift data-slot="gift-icon" aria-hidden="true" />
           {formatGiftSentAt(sentAt)}
         </span>
       )}
