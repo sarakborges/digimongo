@@ -30,6 +30,22 @@
   animation: modal-dialog-enter 240ms ease-out both;
 }
 
+.modal[data-variant='level-up'] {
+  z-index: 1600;
+}
+
+.modal[data-variant='level-up'] .modal-dialog {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 320px);
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.modal[data-variant='first-visit'] {
+  z-index: 1400;
+}
+
 .modal-dialog h1,
 .modal-dialog h2 {
   width: 100%;
