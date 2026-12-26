@@ -6,6 +6,8 @@ import type { PlayerProfileRenameControlProps } from './PlayerProfileRenameContr
 import { FaPencil } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
+
+import './PlayerProfileRenameControl.style.css'
 import { isPlayerCloudConflictError } from '../../../../Helpers/Systems/PlayerCloud'
 
 export function PlayerProfileRenameControl({
