@@ -19,3 +19,11 @@ export const Default: Story = {
 export const Tab: Story = {
   args: { variant: 'tab', children: 'Overview' }
 }
+
+export const FullWidth: Story = {
+  args: { fullWidth: true, children: 'Continue' }
+}
+
+export const LargeControl: Story = {
+  args: { size: 'control-large', children: 'Retry' }
+}

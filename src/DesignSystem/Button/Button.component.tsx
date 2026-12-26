@@ -11,6 +11,7 @@ export const Button: FC<ButtonProps> = ({
   variant = 'primary',
   size = 'default',
   small = false,
+  fullWidth = false,
   ...rest
 }) => (
   <button
@@ -18,6 +19,7 @@ export const Button: FC<ButtonProps> = ({
     data-button-variant={variant}
     data-button-size={size}
     data-button-small={small && size === 'control' ? 'true' : undefined}
+    data-button-full-width={fullWidth ? 'true' : undefined}
     {...rest}
   >
     {children}

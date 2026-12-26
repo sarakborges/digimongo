@@ -15,7 +15,7 @@ export function DigimonCollectionEmptyState({
       data-width={fullWidth ? 'full' : undefined}
     >
       <span className="digimon-collection-empty-state-title">{title}</span>
-      {description && <p>{description}</p>}
+      {description && <p data-slot="description">{description}</p>}
     </div>
   )
 }

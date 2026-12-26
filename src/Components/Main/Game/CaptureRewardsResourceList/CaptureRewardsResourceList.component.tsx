@@ -16,8 +16,8 @@ export function CaptureRewardsResourceList({
         <div className="capture-rewards-list-resources">
           {entries.map((entry) => (
             <div className="capture-rewards-list-resource" key={entry.label}>
-              <span>{entry.label}</span>
-              <strong>{entry.value}</strong>
+              <span data-slot="resource-label">{entry.label}</span>
+              <strong data-slot="resource-value">{entry.value}</strong>
             </div>
           ))}
         </div>

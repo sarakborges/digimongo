@@ -76,3 +76,23 @@
   background-color: var(--palette-red);
   box-shadow: 0 7px 18px color-mix(in srgb, var(--palette-red) 42%, transparent);
 }
+
+.button[data-button-size='control-large'] {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--control-height-large);
+  width: var(--control-height-large);
+  height: var(--control-height-large);
+  min-height: var(--control-height-large);
+  padding: 0;
+  border-radius: 50%;
+}
+
+.button[data-button-size='control-large'] svg {
+  width: 15px;
+  height: 15px;
+}
+
+.button[data-button-full-width='true'] {
+  width: 100%;
+}
