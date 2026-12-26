@@ -34,7 +34,7 @@ export function DigimonEvolutionModal({
   return (
     <Modal label={title}>
       <div className="digimon-evolution-modal">
-        <h2>{title}</h2>
+        <h2 data-slot="title">{title}</h2>
         <DigimonEvolutionRequirementsList
           requirements={pattern.requirements}
           resources={resources}

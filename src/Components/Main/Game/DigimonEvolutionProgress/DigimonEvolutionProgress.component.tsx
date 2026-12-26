@@ -22,9 +22,9 @@ export function DigimonEvolutionProgress({
         aria-valuenow={progressValue}
         aria-label={label}
       >
-        <span style={{ width: progressValue + '%' }} />
+        <span data-slot="track-fill" style={{ width: progressValue + '%' }} />
       </div>
-      <strong>{label}</strong>
+      <strong data-slot="progress-label">{label}</strong>
     </div>
   )
 }

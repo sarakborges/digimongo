@@ -1,11 +1,23 @@
 .digimon-evolution-modal-actions {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.digimon-evolution-modal-actions-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
 }
 
-.digimon-evolution-modal-actions > p {
+.digimon-evolution-modal-actions [data-slot='error-message'],
+.digimon-evolution-modal-actions [data-slot='requirements-message'] {
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 78%, transparent);
+  font-size: var(--font-size-xs);
+}
+
+.digimon-evolution-modal-actions-controls [data-slot='requirements-message'] {
   flex: 1;
   align-self: center;
 }

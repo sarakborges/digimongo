@@ -31,10 +31,10 @@ export function DigimonEvolutionRequirement({
     <div className="digimon-evolution-modal-requirement">
       <div className="digimon-evolution-modal-requirement-info">
         <div className="digimon-evolution-modal-requirement-label">
-          <strong>{upperLabel}</strong>
-          <span>({available})</span>
+          <strong data-slot="label">{upperLabel}</strong>
+          <span data-slot="available">({available})</span>
         </div>
-        <span>{detail}</span>
+        <span data-slot="detail">{detail}</span>
       </div>
       <div className="digimon-evolution-modal-requirement-controls">
         <Button

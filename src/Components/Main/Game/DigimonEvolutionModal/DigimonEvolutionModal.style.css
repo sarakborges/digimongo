@@ -4,18 +4,9 @@
   width: 100%;
 }
 
-.digimon-evolution-modal h2,
-.digimon-evolution-modal p {
+.digimon-evolution-modal [data-slot='title'] {
   margin: 0;
-}
-
-.digimon-evolution-modal h2 {
   color: var(--palette-white);
   font-size: var(--font-size-md);
   font-weight: 900;
-}
-
-.digimon-evolution-modal p {
-  color: color-mix(in srgb, var(--palette-white) 78%, transparent);
-  font-size: var(--font-size-xs);
 }
