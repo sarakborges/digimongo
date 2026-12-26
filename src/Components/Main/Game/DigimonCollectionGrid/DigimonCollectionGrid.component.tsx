@@ -11,6 +11,8 @@ import {
 } from '../../../../Helpers/Digimon'
 import { getTexts } from '../../../../Helpers/Language'
 
+import './DigimonCollectionGrid.style.css'
+
 export function DigimonCollectionGrid({
   digimons,
   collectionCount,
@@ -60,6 +62,7 @@ export function DigimonCollectionGrid({
           <GameDataTableEntry
             visual={
               <DigimonArtwork
+                className="digimon-collection-grid-artwork"
                 src={species?.image}
                 alt=""
                 loading="lazy"
