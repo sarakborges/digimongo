@@ -4,9 +4,9 @@ import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
 import { DigimonDetailsCapturedAt } from '../DigimonDetailsCapturedAt'
 import { DigimonDetailsEvaluation } from '../DigimonDetailsEvaluation'
 import { DigimonDetailsHero } from '../DigimonDetailsHero'
-import { DigimonDetailsScrollArea } from '../DigimonDetailsScrollArea'
 import { DigimonEvolutionCard } from '../DigimonEvolutionCard'
 import { DigimonTrainingPanel } from '../DigimonTrainingPanel'
+import { GameScreenScrollArea } from '../GameScreenScrollArea'
 import type { DigimonDetailsScreenPageProps } from './DigimonDetailsScreenPage.type'
 
 import {
@@ -53,7 +53,7 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
     'digimon-details-screen-evaluation-title-' + idSuffix
 
   return (
-    <DigimonDetailsScrollArea>
+    <GameScreenScrollArea gutter="medium">
       <DigimonDetailsHero
         displayName={displayName}
         cp={cp}
@@ -87,6 +87,6 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
         capturedAt={digimon.capturedAt}
         city={digimon.city}
       />
-    </DigimonDetailsScrollArea>
+    </GameScreenScrollArea>
   )
 }
