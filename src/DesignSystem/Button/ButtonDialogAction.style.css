@@ -1,0 +1,11 @@
+.button[data-button-variant='dialog-action'] {
+  justify-self: end;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-1) var(--space-2) var(--space-4);
+  border-radius: 0;
+  color: var(--palette-white);
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--font-size-md);
+  letter-spacing: var(--letter-spacing-wider);
+}
