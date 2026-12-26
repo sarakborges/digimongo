@@ -24,9 +24,7 @@ export function PlayerProfileStreaks({
       className="player-profile-streaks"
       aria-label={getTexts('GAME_PLAYER_PROFILE_STREAKS_TITLE')}
     >
-      <h2 data-slot="title">
-        {getTexts('GAME_PLAYER_PROFILE_STREAKS_TITLE')}
-      </h2>
+      <h2 data-slot="title">{getTexts('GAME_PLAYER_PROFILE_STREAKS_TITLE')}</h2>
       {streaks.map(({ label, days }) => (
         <div className="player-profile-streak" key={label}>
           <h3 data-slot="label">{label}</h3>
