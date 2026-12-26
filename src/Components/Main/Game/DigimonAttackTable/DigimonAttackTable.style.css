@@ -70,11 +70,11 @@
 }
 
 .digimon-attack-table-damage,
-.digimon-attack-table-header > span:nth-child(3) {
+.digimon-attack-table-header [data-column='damage'] {
   text-align: center;
 }
 
 .digimon-attack-table-cooldown,
-.digimon-attack-table-header > span:nth-child(4) {
+.digimon-attack-table-header [data-column='cooldown'] {
   text-align: right;
 }
