@@ -1,11 +1,13 @@
-import { isRecord } from '../../Validation/isRecord.helper'
 import type {
   PlayerFriendGiftActionResult,
   PlayerFriendProfile,
   PlayerFriendsState
 } from '../../../Types'
-import { performPlayerFriendsRealtimeAction } from '../WorldRealtime/playerFriendsRealtime.helper'
-import type { PlayerFriendsRealtimeAction } from '../WorldRealtime/playerFriendsRealtime.helper'
+import { isRecord } from '../../Validation/isRecord.helper'
+import {
+  type PlayerFriendsRealtimeAction,
+  performPlayerFriendsRealtimeAction
+} from '../WorldRealtime/playerFriendsRealtime.helper'
 import type { PlayerCloudState } from './PlayerCloudState.type'
 import { normalizePlayerFriendsState } from './normalizePlayerFriendsState.helper'
 

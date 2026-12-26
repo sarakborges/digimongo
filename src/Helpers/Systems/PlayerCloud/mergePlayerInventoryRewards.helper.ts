@@ -1,5 +1,5 @@
-import { isRecord } from '../../Validation/isRecord.helper'
 import type { PlayerInventoryItem } from '../../../Types'
+import { isRecord } from '../../Validation/isRecord.helper'
 
 export function mergePlayerInventoryRewards(
   inventory: PlayerInventoryItem[],
