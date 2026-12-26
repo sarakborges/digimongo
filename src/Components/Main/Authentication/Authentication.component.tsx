@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import type { AuthenticationProps } from './Authentication.type'
 import { AuthenticationForm } from './AuthenticationForm'
+import { MainScreenBackdrop } from '../MainScreenBackdrop'
 
 import {
   type AuthenticationMode,
@@ -48,6 +49,7 @@ export function Authentication({
 
   return (
     <main className="authentication-screen">
+      <MainScreenBackdrop />
       <AuthenticationForm
         mode={mode}
         message={message}

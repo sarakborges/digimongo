@@ -1,6 +1,7 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { MainScreenBackdrop } from '../../MainScreenBackdrop'
 import { IntroductionDialogEnvironment } from '../IntroductionDialogEnvironment'
 import { IntroductionDialogSpeaker } from '../IntroductionDialogSpeaker'
 import type { IntroductionDialogProps } from './IntroductionDialog.type'
@@ -14,6 +15,7 @@ export const IntroductionDialog: FC<IntroductionDialogProps> = ({
   speaker
 }) => (
   <section className="introduction-dialog">
+    <MainScreenBackdrop pattern="scanlines" />
     <IntroductionDialogEnvironment />
     <div className="introduction-dialog-panel">
       {speaker && <IntroductionDialogSpeaker {...speaker} />}

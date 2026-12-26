@@ -1,6 +1,7 @@
 import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
+import { MainScreenBackdrop } from '../../MainScreenBackdrop'
 import { WelcomeScreenAtmosphere } from '../WelcomeScreenAtmosphere'
 import type { WelcomeScreenProps } from './WelcomeScreen.type'
 
@@ -13,6 +14,7 @@ export const WelcomeScreen: FC<WelcomeScreenProps> = ({
   onSignIn
 }) => (
   <section className="welcome-screen">
+    <MainScreenBackdrop />
     <WelcomeScreenAtmosphere />
 
     <div className="welcome-screen-content">
