@@ -24,8 +24,8 @@ export function DigimonCollectionScreenContent({
   return (
     <GameSwipePages
       items={DIGIMON_COLLECTION_TAB_VALUES}
-        activeIndex={DIGIMON_COLLECTION_TAB_VALUES.indexOf(activeTab)}
-        getKey={(item) => item}
+      activeIndex={DIGIMON_COLLECTION_TAB_VALUES.indexOf(activeTab)}
+      getKey={(item) => item}
       pageStyle={pageStyle}
       interactionState={interactionState}
       onTransitionEnd={onTransitionEnd}

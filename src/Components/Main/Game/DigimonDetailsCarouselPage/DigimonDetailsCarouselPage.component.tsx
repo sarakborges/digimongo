@@ -1,5 +1,3 @@
-import { Fragment } from 'react'
-
 import { MainScreenBackdrop } from '../../MainScreenBackdrop'
 import { DigimonDetailsScreenPage } from '../DigimonDetailsScreenPage'
 import type { DigimonDetailsCarouselPageProps } from './DigimonDetailsCarouselPage.type'
@@ -17,7 +15,7 @@ export function DigimonDetailsCarouselPage({
   onRequestRename
 }: DigimonDetailsCarouselPageProps) {
   return (
-    <Fragment>
+    <>
       <MainScreenBackdrop />
       <DigimonDetailsScreenPage
         key={digimon.id}
@@ -32,6 +30,6 @@ export function DigimonDetailsCarouselPage({
         onEvolve={onEvolve}
         onRequestRename={onRequestRename}
       />
-    </Fragment>
+    </>
   )
 }

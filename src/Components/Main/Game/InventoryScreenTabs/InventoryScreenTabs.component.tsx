@@ -13,8 +13,8 @@ export function InventoryScreenTabs({
   return (
     <GameSwipePages
       items={inventoryTabValues}
-        activeIndex={inventoryTabValues.indexOf(screen.activeTab)}
-        getKey={(item) => item}
+      activeIndex={inventoryTabValues.indexOf(screen.activeTab)}
+      getKey={(item) => item}
       pageStyle={pageStyle}
       interactionState={interactionState}
       onTransitionEnd={onTransitionEnd}
