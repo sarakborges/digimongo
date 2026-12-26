@@ -10,15 +10,6 @@
   color: var(--palette-white);
   isolation: isolate;
   background:
-    linear-gradient(
-      color-mix(in srgb, var(--palette-blue) 2.4%, transparent) 1px,
-      transparent 1px
-    ) 0 0 / 28px 28px,
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--palette-blue) 2.4%, transparent) 1px,
-      transparent 1px
-    ) 0 0 / 28px 28px,
     radial-gradient(
       ellipse at 88% 48%,
       color-mix(in srgb, var(--palette-blue) 20%, transparent),
@@ -29,9 +20,29 @@
       color-mix(in srgb, var(--palette-blue) 22%, var(--palette-navy)),
       color-mix(in srgb, var(--palette-violet) 20%, var(--palette-navy)) 54%,
       var(--palette-navy)
-    );
-  animation: authentication-screen-enter var(--game-screen-enter-duration) ease-out both;
+    );  animation: authentication-screen-enter var(--game-screen-enter-duration) ease-out both;
 }
+
+.authentication-screen::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--palette-blue) 8%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--palette-blue) 8%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+  content: '';
+  opacity: 0.3;
+  pointer-events: none;
+}
+
 
 @keyframes authentication-screen-enter {
   from {
