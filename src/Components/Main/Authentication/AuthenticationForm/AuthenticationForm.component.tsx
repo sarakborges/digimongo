@@ -63,7 +63,12 @@ export function AuthenticationForm({
       )}
 
       <div className="authentication-actions">
-        <Button type="submit" fullWidth disabled={isLoading} aria-busy={isLoading}>
+        <Button
+          type="submit"
+          fullWidth
+          disabled={isLoading}
+          aria-busy={isLoading}
+        >
           {getTexts(
             isLoading
               ? 'AUTHENTICATION_LOADING'
