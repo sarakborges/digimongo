@@ -14,6 +14,9 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    children: 'Sample content'
+    leading: 'Icon',
+    title: 'Sample title',
+    description: 'Sample description',
+    trailing: 'Meta'
   } as unknown as ComponentProps<typeof GameListItem>
 }

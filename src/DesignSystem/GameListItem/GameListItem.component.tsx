@@ -5,12 +5,30 @@ import './GameListItem.style.css'
 import './GameListItemVariants.style.css'
 
 export function GameListItem({
-  children,
+  leading,
+  title,
+  description,
+  status,
+  trailing,
   ariaLabel,
   onClick,
   disabled = false,
   variant
 }: GameListItemProps) {
+  const content = (
+    <>
+      {leading != null && <span data-slot="leading">{leading}</span>}
+      <span data-slot="copy">
+        <strong data-slot="title">{title}</strong>
+        {description != null && (
+          <span data-slot="description">{description}</span>
+        )}
+        {status}
+      </span>
+      {trailing != null && <span data-slot="trailing">{trailing}</span>}
+    </>
+  )
+
   return (
     <div className="game-list-item" data-variant={variant} role="listitem">
       {onClick ? (
@@ -22,10 +40,10 @@ export function GameListItem({
           disabled={disabled}
           onClick={onClick}
         >
-          {children}
+          {content}
         </Button>
       ) : (
-        <div className="game-list-item-control">{children}</div>
+        <div data-slot="control">{content}</div>
       )}
     </div>
   )

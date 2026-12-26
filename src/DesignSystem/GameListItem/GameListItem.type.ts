@@ -1,7 +1,11 @@
 import type { ReactNode } from 'react'
 
 export type GameListItemProps = {
-  children: ReactNode
+  leading?: ReactNode
+  title: ReactNode
+  description?: ReactNode
+  status?: ReactNode
+  trailing?: ReactNode
   ariaLabel?: string
   onClick?: () => void
   disabled?: boolean
