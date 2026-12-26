@@ -9,8 +9,6 @@ import type { PlayerProfileScreenProps } from './PlayerProfileScreen.type'
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerProfileScreenState } from '../../../../Helpers/Systems/Profile'
 
-import './PlayerProfileScreen.style.css'
-
 export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
   const screen = usePlayerProfileScreenState()
   const handleClose = () => {
@@ -24,9 +22,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
 
   return (
     <GameScreenLayout
-      data-screen="player-profile"
       enterAnimation="fade"
-      data-friend-selected={screen.selectedFriend ? 'true' : undefined}
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
       closeButton={
         <GameScreenBackButton

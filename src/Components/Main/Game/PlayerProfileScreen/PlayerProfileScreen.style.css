@@ -1,8 +1,0 @@
-.game-screen-layout[data-screen='player-profile'] {
-  z-index: 1050;
-  padding-inline: 0;
-}
-
-.game-screen-layout[data-screen='player-profile'][data-friend-selected='true'] {
-  padding-bottom: 0;
-}
