@@ -63,7 +63,6 @@
   animation: game-list-sort-screen-enter 240ms ease-out both;
 }
 
-
 .game-list-sort-screen-options {
   position: relative;
   display: flex;
