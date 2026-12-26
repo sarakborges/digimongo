@@ -3,8 +3,8 @@
   gap: var(--space-6);
   padding-top: 44px;
   touch-action: manipulation;
-  animation: quests-screen-enter
-    var(--quests-screen-enter-duration) ease-out both;
+  animation: quests-screen-enter var(--quests-screen-enter-duration)
+    ease-out both;
 }
 
 .game-screen-content-panel[data-variant='quests'] {
