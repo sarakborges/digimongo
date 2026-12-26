@@ -7,7 +7,7 @@ import type {
 } from '../../../Types'
 import { getTexts } from '../../Language'
 import { readPlayerCollection } from '../Collection/readPlayerCollection.helper'
-import { performPlayerCaptureAction } from '../PlayerCloud/playerCloudStore.helper'
+import { performPlayerCaptureAction } from '../PlayerCloud'
 import { useMutation } from '@tanstack/react-query'
 
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
