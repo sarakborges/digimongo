@@ -28,6 +28,21 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Capture canonical Prettier output
+        run: |
+          files=(
+            src/Helpers/Map/createRemotePointOfInterestMap.helper.ts
+            src/Helpers/Map/loadRemotePointOfInterestMap.helper.ts
+            src/Helpers/Map/RemotePointOfInterestMap.type.ts
+            src/Helpers/Map/shouldUpdateRemotePointOfInterestMap.helper.ts
+            src/Helpers/Map/updateRemotePointOfInterestMap.helper.ts
+          )
+          for file in "${files[@]}"; do
+            echo "===PRETTIER_FILE:$file==="
+            npx prettier "$file" | base64 -w0
+            echo
+          done
+
       - name: Check formatting
         run: npm run format:check
 
