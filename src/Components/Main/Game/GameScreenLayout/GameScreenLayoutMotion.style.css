@@ -1,0 +1,14 @@
+.game-screen-layout[data-enter-animation='fade'] {
+  animation: game-screen-layout-fade-in var(--game-screen-enter-duration)
+    ease-out both;
+}
+
+@keyframes game-screen-layout-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
