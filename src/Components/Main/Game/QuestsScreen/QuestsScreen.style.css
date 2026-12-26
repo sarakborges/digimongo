@@ -3,16 +3,4 @@
   gap: var(--space-6);
   padding-top: 44px;
   touch-action: manipulation;
-  animation: quests-screen-enter var(--quests-screen-enter-duration) ease-out
-    both;
-}
-
-@keyframes quests-screen-enter {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
 }
