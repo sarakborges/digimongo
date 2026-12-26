@@ -18,9 +18,7 @@ export function CaptureScreenFailureResult({
   return (
     <div ref={resultRef} className="capture-screen-result" data-state="failed">
       <div ref={messageRef} className="capture-screen-failure-message">
-        <h2 data-slot="title">
-          {getTexts('GAME_CAPTURE_FAILURE_TITLE')}
-        </h2>
+        <h2 data-slot="title">{getTexts('GAME_CAPTURE_FAILURE_TITLE')}</h2>
         <p data-slot="description">
           {getTexts('GAME_CAPTURE_FAILURE_DESCRIPTION')}
         </p>
