@@ -9,7 +9,6 @@ import type { MainMenuScreenProps } from './MainMenuScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onClose,
   onLogout,

@@ -9,7 +9,6 @@ import type { QuestsScreenProps } from './QuestsScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-
 export const QuestsScreen: FC<QuestsScreenProps> = ({
   showIntroduction,
   onDismissIntroduction,

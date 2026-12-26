@@ -12,7 +12,6 @@ import type { ResearchScreenProps, ResearchTab } from './ResearchScreen.type'
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 
-
 export const ResearchScreen: FC<ResearchScreenProps> = ({
   showIntroduction,
   onDismissIntroduction,

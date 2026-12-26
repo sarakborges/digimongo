@@ -10,7 +10,6 @@ import { GameScreenBackButton } from '../GameScreenBackButton'
 import * as CollectionTabs from '../DigimonCollectionTabs'
 import type { DigimonCollectionScreenProps } from './DigimonCollectionScreen.type'
 
-
 export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   collection,
   digitamas,

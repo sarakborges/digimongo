@@ -16,7 +16,6 @@ import {
 } from '../../../../Helpers/Systems/Inventory'
 import { usePlayerProfile } from '../../../../Helpers/Systems/Profile'
 
-
 const inventoryTabValues: readonly InventoryScreenTab[] = ['items', 'resources']
 
 export function InventoryScreen({ onBack }: InventoryScreenProps) {

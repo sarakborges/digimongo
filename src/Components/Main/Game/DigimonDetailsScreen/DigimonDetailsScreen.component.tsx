@@ -14,7 +14,6 @@ import {
   useDigimonDetailsScreenDialogs
 } from '../../../../Helpers/Systems/DigimonDetails'
 
-
 export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   digimon,
   species,

@@ -8,7 +8,6 @@ import type { DigitalEncyclopediaScreenProps } from './DigitalEncyclopediaScreen
 import { getTexts } from '../../../../Helpers/Language'
 import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
 
-
 export function DigitalEncyclopediaScreen({
   speciesById,
   showIntroduction,
