@@ -11,12 +11,7 @@ export function IntroductionDialogSpeaker({
     <div className="introduction-dialog-speaker">
       <span className="introduction-dialog-avatar">
         {avatar ? (
-          <img
-            data-slot="avatar-image"
-            src={avatar}
-            alt=""
-            draggable={false}
-          />
+          <img data-slot="avatar-image" src={avatar} alt="" draggable={false} />
         ) : (
           <FaUser data-slot="avatar-icon" aria-hidden="true" />
         )}
