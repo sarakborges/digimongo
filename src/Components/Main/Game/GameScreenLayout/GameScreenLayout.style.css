@@ -15,7 +15,16 @@
   color: var(--palette-white);
   pointer-events: auto;
   isolation: isolate;
-  background:
+background:
+    linear-gradient(
+      color-mix(in srgb, var(--palette-blue) 2.4%, transparent) 1px,
+      transparent 1px
+    ) 0 0 / 28px 28px,
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--palette-blue) 2.4%, transparent) 1px,
+      transparent 1px
+    ) 0 0 / 28px 28px,
     radial-gradient(
       ellipse at 88% 48%,
       color-mix(in srgb, var(--palette-blue) 20%, transparent),
