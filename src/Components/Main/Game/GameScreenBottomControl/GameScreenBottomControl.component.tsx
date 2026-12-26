@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react'
-
 import { Button } from '../../../../DesignSystem/Button'
 import type { GameScreenBottomControlProps } from './GameScreenBottomControl.type'
 
