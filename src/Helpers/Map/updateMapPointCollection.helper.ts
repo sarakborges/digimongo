@@ -1,8 +1,8 @@
 import type { Coordinates } from '../../Types'
 import { getDistanceInMeters } from '../Geo'
+import type { MapPointCollectionState } from './MapPointCollection.type'
 import { findFirstPointAtLatitude } from './findFirstPointAtLatitude.helper'
 import type { GeoJSONSource } from 'maplibre-gl'
-import type { MapPointCollectionState } from './MapPointCollection.type'
 
 import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
 
@@ -43,9 +43,7 @@ export function updateMapPointCollection(
   )
   const visibleIds = visiblePoints
     .map(({ feature }) =>
-      String(
-        feature.properties?.[state.featureIdProperty] ?? feature.id ?? ''
-      )
+      String(feature.properties?.[state.featureIdProperty] ?? feature.id ?? '')
     )
     .join('|')
 
@@ -56,8 +54,7 @@ export function updateMapPointCollection(
   state.lastVisibleIds = visibleIds
 
   const source = state.map.getSource(state.sourceId) as
-    | GeoJSONSource
-    | undefined
+    GeoJSONSource | undefined
 
   if (!source) return Promise.resolve()
 

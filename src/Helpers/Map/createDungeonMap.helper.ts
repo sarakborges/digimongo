@@ -1,9 +1,9 @@
 import type { Coordinates } from '../../Types'
+import type { MapPointCollection } from './MapPointCollection.type'
 import { createMapPointCollectionState } from './createMapPointCollectionState.helper'
 import { loadMapPointCollection } from './loadMapPointCollection.helper'
 import { shouldUpdateMapPointCollection } from './shouldUpdateMapPointCollection.helper'
 import { updateMapPointCollection } from './updateMapPointCollection.helper'
-import type { MapPointCollection } from './MapPointCollection.type'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
 import { ACCESS_POINT_VISIBILITY_REFRESH_METERS } from '../../Constants/AccessPoints.constants'

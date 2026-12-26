@@ -1,10 +1,9 @@
-import type { Coordinates } from '../../Types'
-import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
-import { updateMapPointCollection } from './updateMapPointCollection.helper'
 import type {
   MapPointCollection,
   MapPointCollectionState
 } from './MapPointCollection.type'
+import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
+import { updateMapPointCollection } from './updateMapPointCollection.helper'
 import type { GeoJSONSource } from 'maplibre-gl'
 
 export async function loadMapPointCollection(
@@ -12,8 +11,7 @@ export async function loadMapPointCollection(
   incomingCollection?: MapPointCollection
 ) {
   const source = state.map.getSource(state.sourceId) as
-    | GeoJSONSource
-    | undefined
+    GeoJSONSource | undefined
 
   if (!source) {
     throw new Error(state.sourceUnavailableMessage)
