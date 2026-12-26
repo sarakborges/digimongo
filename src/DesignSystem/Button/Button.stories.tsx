@@ -26,7 +26,11 @@ export const MenuOption: Story = {
 }
 
 export const SortOption: Story = {
-  args: { variant: 'sort-option', children: 'Sort option', role: 'menuitemradio' }
+  args: {
+    variant: 'sort-option',
+    children: 'Sort option',
+    role: 'menuitemradio'
+  }
 }
 
 export const TrainingAction: Story = {
