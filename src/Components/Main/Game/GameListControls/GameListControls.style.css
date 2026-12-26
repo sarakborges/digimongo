@@ -1,12 +1,6 @@
-.game-list-controls {
-  position: absolute;
-  z-index: 1100;
-  inset: 0;
-  pointer-events: none;
-}
-
 .button[data-control='view'] {
   position: absolute;
+  z-index: 1100;
   right: var(--screen-gutter);
   bottom: calc(var(--control-height) + var(--space-6) + var(--space-1));
   pointer-events: auto;
