@@ -51,7 +51,7 @@ export function DigimonTrainingConfirmationModal({
           confirmLabel={getTexts('GAME_TRAINING_CONFIRM_LABEL')}
           onCancel={onCancel}
           onConfirm={onConfirm}
-        />>
+        />
       </div>
     </Modal>
   )
