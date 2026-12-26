@@ -11,11 +11,6 @@
   font-size: var(--font-size-xl);
 }
 
-.game-list-item-leading[data-variant='inventory-icon'] svg {
-  width: 20px;
-  height: 20px;
-}
-
 .inventory-item-quantity {
   color: var(--palette-cyan);
   font-size: var(--font-size-sm);

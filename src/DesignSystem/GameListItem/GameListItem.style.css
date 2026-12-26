@@ -31,14 +31,6 @@
   height: var(--list-item-icon-size);
 }
 
-.game-list-item-leading img,
-.game-list-item-leading svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
 .game-list-item-copy {
   display: grid;
   flex: 1;

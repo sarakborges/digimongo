@@ -25,11 +25,7 @@
   width: 16px;
   height: 16px;
   color: var(--palette-white);
-}
-
-.game-list-item[data-variant='training-resource'] .game-list-item-leading svg {
-  width: 13px;
-  height: 13px;
+  font-size: 13px;
 }
 
 .game-list-item[data-variant='training-resource'] .game-list-item-copy {
@@ -41,7 +37,7 @@
 
 .game-list-item[data-variant='training-resource']
   .game-list-item-trailing
-  strong {
+  [data-slot='resource-value'] {
   color: var(--palette-white);
   font-size: var(--font-size-sm);
   font-weight: 850;
@@ -51,6 +47,6 @@
 
 .game-list-item[data-variant='training-resource']
   .game-list-item-trailing
-  strong[data-insufficient='true'] {
+  [data-slot='resource-value'][data-insufficient='true'] {
   color: var(--palette-red);
 }
