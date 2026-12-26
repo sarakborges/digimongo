@@ -19,7 +19,9 @@ export function LogoutConfirmationModal({
   return (
     <Modal label={title} descriptionId="logout-confirmation-description">
       <div className="logout-confirmation-modal">
-        <h2 data-slot="title" data-modal-slot="title">{title}</h2>
+        <h2 data-slot="title" data-modal-slot="title">
+          {title}
+        </h2>
         <p
           id="logout-confirmation-description"
           data-slot="description"
