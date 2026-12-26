@@ -15,3 +15,7 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {} as unknown as ComponentProps<typeof Button>
 }
+
+export const Tab: Story = {
+  args: { variant: 'tab', children: 'Overview' }
+}

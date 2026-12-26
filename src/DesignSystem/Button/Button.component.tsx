@@ -4,6 +4,7 @@ import type { ButtonProps } from './Button.type'
 
 import './Button.style.css'
 import './ButtonVariants.style.css'
+import './ButtonTab.style.css'
 
 export const Button: FC<ButtonProps> = ({
   children,
