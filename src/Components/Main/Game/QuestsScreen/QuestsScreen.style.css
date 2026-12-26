@@ -7,11 +7,6 @@
     both;
 }
 
-.game-screen-content-panel[data-variant='quests'] {
-  display: grid;
-  place-items: center;
-}
-
 @keyframes quests-screen-enter {
   from {
     opacity: 0;
