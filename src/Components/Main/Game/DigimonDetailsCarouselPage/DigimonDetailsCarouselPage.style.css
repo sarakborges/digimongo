@@ -8,8 +8,8 @@
   overflow: hidden;
   isolation: isolate;
   pointer-events: none;
-
 }
+
 .digimon-details-screen-page[data-position='previous'] {
   left: -100%;
   z-index: 1;

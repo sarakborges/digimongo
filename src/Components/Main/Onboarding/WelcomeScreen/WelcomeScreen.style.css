@@ -9,8 +9,8 @@
   overflow: hidden;
   color: var(--palette-white);
   isolation: isolate;
-
 }
+
 .welcome-screen-content {
   position: relative;
   z-index: 1;

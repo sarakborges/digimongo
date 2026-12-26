@@ -1,5 +1,5 @@
-import { DigimonDetailsScreenPage } from '../DigimonDetailsScreenPage'
 import { MainScreenBackdrop } from '../../MainScreenBackdrop'
+import { DigimonDetailsScreenPage } from '../DigimonDetailsScreenPage'
 import type { DigimonDetailsCarouselPageProps } from './DigimonDetailsCarouselPage.type'
 
 import './DigimonDetailsCarouselPage.style.css'

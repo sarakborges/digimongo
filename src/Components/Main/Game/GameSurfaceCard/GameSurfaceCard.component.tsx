@@ -8,11 +8,7 @@ export function GameSurfaceCard({
   ...attributes
 }: GameSurfaceCardProps) {
   return (
-    <div
-      {...attributes}
-      className="game-surface-card"
-      data-variant={variant}
-    >
+    <div {...attributes} className="game-surface-card" data-variant={variant}>
       {children}
     </div>
   )

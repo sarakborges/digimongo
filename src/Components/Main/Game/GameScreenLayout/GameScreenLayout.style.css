@@ -15,8 +15,8 @@
   color: var(--palette-white);
   pointer-events: auto;
   isolation: isolate;
-
 }
+
 .game-screen-layout-tabs,
 .game-screen-layout-controls {
   display: flex;

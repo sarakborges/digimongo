@@ -1,6 +1,5 @@
-import type { DigitalEncyclopediaDetailFactsProps } from './DigitalEncyclopediaDetailFacts.type'
-
 import { GameSurfaceCard } from '../GameSurfaceCard'
+import type { DigitalEncyclopediaDetailFactsProps } from './DigitalEncyclopediaDetailFacts.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 

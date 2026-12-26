@@ -1,8 +1,8 @@
 import { useEffect, useId, useState } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
-import { GameListSortScreenOption } from '../GameListSortScreenOption'
 import { MainScreenBackdrop } from '../../MainScreenBackdrop'
+import { GameListSortScreenOption } from '../GameListSortScreenOption'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import type { GameListSortScreenProps } from './GameListSortScreen.type'
 

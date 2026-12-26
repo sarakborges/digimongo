@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
+import { MainScreenBackdrop } from '../MainScreenBackdrop'
 import type { AuthenticationProps } from './Authentication.type'
 import { AuthenticationForm } from './AuthenticationForm'
-import { MainScreenBackdrop } from '../MainScreenBackdrop'
 
 import {
   type AuthenticationMode,

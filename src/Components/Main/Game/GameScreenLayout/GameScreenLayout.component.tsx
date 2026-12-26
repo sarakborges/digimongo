@@ -1,5 +1,5 @@
-import type { GameScreenLayoutProps } from './GameScreenLayout.type'
 import { MainScreenBackdrop } from '../../MainScreenBackdrop'
+import type { GameScreenLayoutProps } from './GameScreenLayout.type'
 
 import './GameScreenLayout.style.css'
 import './GameScreenLayoutMotion.style.css'
