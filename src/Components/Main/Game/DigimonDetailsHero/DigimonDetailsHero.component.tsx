@@ -2,8 +2,8 @@ import type { CSSProperties } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { DigimonArtwork } from '../DigimonArtwork'
-import { GameCp } from '../GameCp'
 import { DigimonDetailsClassification } from '../DigimonDetailsClassification'
+import { GameCp } from '../GameCp'
 import type { DigimonDetailsHeroProps } from './DigimonDetailsHero.type'
 
 import { getTexts } from '../../../../Helpers/Language'
@@ -25,7 +25,10 @@ export function DigimonDetailsHero({
   onRequestRename
 }: DigimonDetailsHeroProps) {
   return (
-    <section className="digimon-details-screen-hero" data-show-progress={showProgress}>
+    <section
+      className="digimon-details-screen-hero"
+      data-show-progress={showProgress}
+    >
       {showProgress && (
         <>
           <GameCp value={cp} variant="details" />
