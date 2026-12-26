@@ -1,18 +1,14 @@
 import { useMemo, useState } from 'react'
 
-import { GameListItem } from '../../../../DesignSystem/GameListItem'
 import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
 import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { PlayerAvatarIcon } from '../PlayerAvatarIcon'
 import { PlayerFriendGiftStatus } from '../PlayerFriendGiftStatus'
+import { PlayerFriendListItem } from '../PlayerFriendListItem'
 import { PlayerFriendsListControls } from '../PlayerFriendsListControls'
 import type { PlayerFriendsListProps } from './PlayerFriendsList.type'
 
 import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-import {
-  formatFriendCode,
-  getVisibleFriends
-} from '../../../../Helpers/Systems/Friends'
+import { getVisibleFriends } from '../../../../Helpers/Systems/Friends'
 
 export function PlayerFriendsList({
   friends,
@@ -48,25 +44,21 @@ export function PlayerFriendsList({
           role="list"
         >
           {visibleFriends.map((friend) => (
-            <GameListItem
+            <PlayerFriendListItem
               key={friend.id}
+              name={friend.name}
+              friendCode={friend.friendCode}
               ariaLabel={getTexts('GAME_FRIENDS_OPEN_PROFILE_LABEL', {
                 '{{NAME}}': friend.name
               })}
               onClick={() => onSelect(friend)}
-            >
-              <PlayerAvatarIcon />
-              <span className="game-list-item-copy">
-                <strong className="game-list-item-title">{friend.name}</strong>
-                <span className="game-list-item-description">
-                  {formatFriendCode(friend.friendCode)}
-                </span>
+              status={
                 <PlayerFriendGiftStatus
                   receivedAt={friend.pendingGiftReceivedAt}
                   sentAt={friend.pendingGiftSentAt}
                 />
-              </span>
-            </GameListItem>
+              }
+            />
           ))}
         </GameScreenScrollArea>
       ) : (
