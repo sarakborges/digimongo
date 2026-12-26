@@ -37,7 +37,7 @@ export function DigimonCollectionScreenContent({
               onChange={onSearchChange}
             />
           )}
-          <GameScreenScrollArea variant="collection-results" gutter="wide">
+          <GameScreenScrollArea contentSpacing="compact" gutter="wide">
             {tab === 'digimons' ? (
               <DigimonCollectionGrid
                 digimons={visibleDigimons}

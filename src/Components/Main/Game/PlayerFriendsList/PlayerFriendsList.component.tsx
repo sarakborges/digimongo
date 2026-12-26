@@ -43,7 +43,7 @@ export function PlayerFriendsList({
       />
       {visibleFriends.length > 0 ? (
         <GameScreenScrollArea
-          variant="friends-list"
+          bottomPadding="compact"
           gutter="compact"
           role="list"
         >

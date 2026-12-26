@@ -1,15 +1,16 @@
-import type { HTMLAttributes } from 'react'
+import type { HTMLAttributes, ReactNode } from 'react'
 
 export type GameScreenContentPanelProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'className'
 > & {
+  controls?: ReactNode
+  controlsPlacement?: 'overlay'
   variant?:
     | 'capture-success'
     | 'detail-carousel'
     | 'loading'
     | 'centered'
-    | 'friend-profile'
     | 'menu-options'
   animation?: 'slide-in'
 }

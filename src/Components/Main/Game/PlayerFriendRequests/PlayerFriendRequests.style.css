@@ -1,14 +1,19 @@
-.player-friend-requests-section {
+.player-friend-requests {
+  position: relative;
   display: grid;
-  gap: var(--space-3);
-  padding-top: var(--space-2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-4);
+  min-height: 100%;
 }
 
-.player-friend-requests-section h3 {
-  margin: 0;
-  color: var(--palette-white);
-  font-size: var(--font-size-sm);
-  font-weight: 850;
-  letter-spacing: var(--letter-spacing-wider);
-  text-align: center;
+.player-friend-requests::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: color-mix(in srgb, var(--palette-cyan) 30%, transparent);
+  content: '';
+  pointer-events: none;
 }

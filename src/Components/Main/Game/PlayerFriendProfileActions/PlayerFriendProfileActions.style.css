@@ -1,0 +1,8 @@
+.player-friend-profile-actions-feedback {
+  margin: 0;
+  color: var(--palette-cyan);
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: right;
+}

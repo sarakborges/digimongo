@@ -1,0 +1,23 @@
+.game-screen-scroll-area[data-content-spacing='compact'] {
+  padding-block: var(--space-3);
+}
+
+.game-screen-scroll-area[data-content-spacing='screen'] {
+  padding-block: var(--space-3) 60px;
+}
+
+.game-screen-scroll-area[data-content-gap='relaxed'] {
+  gap: var(--space-6);
+}
+
+.game-screen-scroll-area[data-bottom-padding='compact'] {
+  padding-bottom: var(--space-3);
+}
+
+.game-screen-scroll-area[data-bottom-padding='large'] {
+  padding-bottom: var(--space-15);
+}
+
+.game-screen-scroll-area[data-bottom-padding='controls'] {
+  padding-bottom: 88px;
+}

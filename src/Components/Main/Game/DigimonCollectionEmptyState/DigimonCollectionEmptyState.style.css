@@ -16,6 +16,10 @@
   box-sizing: border-box;
 }
 
+.digimon-collection-empty-state[data-width='full'] {
+  width: 100%;
+}
+
 .digimon-collection-empty-state-title {
   color: var(--palette-white);
   font-size: var(--font-size-sm);

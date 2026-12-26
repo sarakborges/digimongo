@@ -8,8 +8,6 @@ import type { PlayerFriendProfileScreenProps } from './PlayerFriendProfileScreen
 import { getTexts } from '../../../../Helpers/Language'
 import { usePlayerFriendProfile } from '../../../../Helpers/Systems/Friends'
 
-import './PlayerFriendProfileScreen.style.css'
-
 export function PlayerFriendProfileScreen({
   friend,
   onBack,
@@ -22,20 +20,8 @@ export function PlayerFriendProfileScreen({
 
   return (
     <GameScreenContentPanel
-      variant="friend-profile"
-      aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
-      role="tabpanel"
-    >
-      <GameScreenScrollArea variant="player-friend-profile" gutter="none">
-        <PlayerProfileIdentity name={profile?.name ?? friend.name} readOnly />
-        {profile && (
-          <PlayerProfileLevelProgress
-            experience={profile.experience}
-            showProgress={false}
-          />
-        )}
-      </GameScreenScrollArea>
-      <div className="player-friend-profile-controls">
+      controlsPlacement="overlay"
+      controls={
         <PlayerFriendProfileActions
           profile={profile}
           isBusy={isBusy}
@@ -46,7 +32,19 @@ export function PlayerFriendProfileScreen({
           notifyGameEvent={notifyGameEvent}
           onBack={onBack}
         />
-      </div>
+      }
+      aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
+      role="tabpanel"
+    >
+      <GameScreenScrollArea bottomPadding="controls" gutter="none">
+        <PlayerProfileIdentity name={profile?.name ?? friend.name} readOnly />
+        {profile && (
+          <PlayerProfileLevelProgress
+            experience={profile.experience}
+            showProgress={false}
+          />
+        )}
+      </GameScreenScrollArea>
     </GameScreenContentPanel>
   )
 }

@@ -13,23 +13,25 @@ export function PlayerFriendRequests({
   onCancel
 }: PlayerFriendRequestsProps) {
   return (
-    <GameScreenScrollArea variant="friend-requests" gutter="compact">
-      <PlayerFriendRequestsPage
-        requests={sent}
-        mode="sent"
-        disabled={disabled}
-        onAccept={onAccept}
-        onReject={onReject}
-        onCancel={onCancel}
-      />
-      <PlayerFriendRequestsPage
-        requests={received}
-        mode="received"
-        disabled={disabled}
-        onAccept={onAccept}
-        onReject={onReject}
-        onCancel={onCancel}
-      />
+    <GameScreenScrollArea gutter="compact">
+      <div className="player-friend-requests">
+        <PlayerFriendRequestsPage
+          requests={sent}
+          mode="sent"
+          disabled={disabled}
+          onAccept={onAccept}
+          onReject={onReject}
+          onCancel={onCancel}
+        />
+        <PlayerFriendRequestsPage
+          requests={received}
+          mode="received"
+          disabled={disabled}
+          onAccept={onAccept}
+          onReject={onReject}
+          onCancel={onCancel}
+        />
+      </div>
     </GameScreenScrollArea>
   )
 }

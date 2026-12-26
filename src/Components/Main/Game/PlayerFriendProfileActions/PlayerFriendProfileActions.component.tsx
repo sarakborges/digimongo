@@ -6,6 +6,8 @@ import { FaGift, FaUserMinus } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
 
+import './PlayerFriendProfileActions.style.css'
+
 export function PlayerFriendProfileActions({
   profile,
   isBusy,
@@ -54,34 +56,32 @@ export function PlayerFriendProfileActions({
   return (
     <>
       {feedback && (
-        <p className="player-friend-profile-feedback" role="status">
+        <p className="player-friend-profile-actions-feedback" role="status">
           {feedback}
         </p>
       )}
-      <div className="player-friend-profile-actions">
-        <Button
-          type="button"
-          size="control"
-          aria-label={getTexts(giftLabel)}
-          title={getTexts(giftLabel)}
-          disabled={giftDisabled}
-          onClick={handleGiftAction}
-        >
-          <FaGift aria-hidden="true" />
-        </Button>
-        <Button
-          type="button"
-          size="control"
-          variant="danger"
-          data-control="friend-remove"
-          aria-label={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}
-          title={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}
-          disabled={isBusy}
-          onClick={handleRemoveFriend}
-        >
-          <FaUserMinus aria-hidden="true" />
-        </Button>
-      </div>
+      <Button
+        type="button"
+        size="control"
+        aria-label={getTexts(giftLabel)}
+        title={getTexts(giftLabel)}
+        disabled={giftDisabled}
+        onClick={handleGiftAction}
+      >
+        <FaGift aria-hidden="true" />
+      </Button>
+      <Button
+        type="button"
+        size="control"
+        variant="danger"
+        data-control="friend-remove"
+        aria-label={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}
+        title={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}
+        disabled={isBusy}
+        onClick={handleRemoveFriend}
+      >
+        <FaUserMinus aria-hidden="true" />
+      </Button>
     </>
   )
 }

@@ -6,12 +6,7 @@ export type GameScreenScrollAreaProps = Omit<
 > & {
   children: ReactNode
   gutter?: 'none' | 'compact' | 'medium' | 'wide'
-  contentSpacing?: 'none' | 'screen'
-  variant?:
-    | 'collection-results'
-    | 'friend-requests'
-    | 'friends-list'
-    | 'inventory-content'
-    | 'player-friend-profile'
-    | 'player-profile'
+  contentSpacing?: 'none' | 'compact' | 'screen'
+  contentGap?: 'relaxed'
+  bottomPadding?: 'compact' | 'large' | 'controls'
 }

@@ -32,17 +32,6 @@
   }
 }
 
-.game-screen-content-panel[data-variant='loading'] {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  flex: 0 1 auto;
-  width: 240px;
-  justify-items: center;
-  gap: var(--space-4);
-  text-align: center;
-}
-
 .loading-screen-spinner {
   display: block;
   width: 34px;
