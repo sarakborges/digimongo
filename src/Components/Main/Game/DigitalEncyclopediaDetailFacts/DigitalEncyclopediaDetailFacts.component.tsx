@@ -49,9 +49,7 @@ export function DigitalEncyclopediaDetailFacts({
             >
               {getTexts('DIGIMON_STAT_ATTACK')}
             </span>
-            <strong data-slot="stat-value">
-              {species.baseStats.attack}
-            </strong>
+            <strong data-slot="stat-value">{species.baseStats.attack}</strong>
           </GameSurfaceCard>
           <GameSurfaceCard variant="stat">
             <span
@@ -61,9 +59,7 @@ export function DigitalEncyclopediaDetailFacts({
             >
               {getTexts('DIGIMON_STAT_DEFENSE')}
             </span>
-            <strong data-slot="stat-value">
-              {species.baseStats.defense}
-            </strong>
+            <strong data-slot="stat-value">{species.baseStats.defense}</strong>
           </GameSurfaceCard>
           <GameSurfaceCard variant="stat">
             <span
@@ -73,9 +69,7 @@ export function DigitalEncyclopediaDetailFacts({
             >
               {getTexts('DIGIMON_STAT_STAMINA')}
             </span>
-            <strong data-slot="stat-value">
-              {species.baseStats.stamina}
-            </strong>
+            <strong data-slot="stat-value">{species.baseStats.stamina}</strong>
           </GameSurfaceCard>
         </div>
       </section>
