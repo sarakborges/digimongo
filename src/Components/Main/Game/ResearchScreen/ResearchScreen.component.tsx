@@ -34,6 +34,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
   return (
     <GameScreenLayout
       data-screen="research"
+      enterAnimation="fade"
       tabs={
         <GameTabs
           activeTab={activeTab}
