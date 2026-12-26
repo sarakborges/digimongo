@@ -1,11 +1,7 @@
-import type { Coordinates, PlayerProfile, WorldSnapshot } from '../../../Types'
+import type { Coordinates, WorldSnapshot } from '../../../Types'
 import { getTexts } from '../../Language'
 import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
 import { isRecord } from '../../Validation/isRecord.helper'
-import {
-  type CaptureActionResult,
-  isCaptureActionResult
-} from '../Capture/isCaptureActionResult.helper'
 import { isCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
 import { createEmptyPlayerProfileStatistics } from '../Profile/createEmptyPlayerProfileStatistics.helper'
 import {
@@ -15,15 +11,10 @@ import {
 import { normalizeDailyActivityStreak } from '../Profile/normalizeDailyActivityStreak.helper'
 import { queryClient } from '../Query/queryClient.helper'
 import { parseWorldSnapshot } from '../WorldRealtime/parseWorldSnapshot.helper'
-import { PlayerCloudRequestError } from './PlayerCloudRequestError.helper'
 import type { PlayerCloudState } from './PlayerCloudState.type'
+import { createPlayerCloudActionsStore } from './createPlayerCloudActionsStore.helper'
 import { createPlayerCloudFriendsStore } from './createPlayerCloudFriendsStore.helper'
-import {
-  type PlayerCloudActionResponse,
-  isPlayerCloudActionResponse
-} from './isPlayerCloudActionResponse.helper'
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
-import { mergePlayerInventoryRewards } from './mergePlayerInventoryRewards.helper'
 import { normalizePlayerFriendsState } from './normalizePlayerFriendsState.helper'
 import { createPlayerCloudPersistence } from './playerCloudPersistence.helper'
 import { readPlayerInventoryItems } from './readPlayerInventoryItems.helper'
@@ -317,6 +308,23 @@ async function requestPlayerCloudAction(
   return result
 }
 
+const playerCloudActionsStore = createPlayerCloudActionsStore({
+  requireState: requirePlayerCloudState,
+  setState: setPlayerCloudState,
+  normalizeState: normalizePlayerCloudState,
+  requestAction: requestPlayerCloudAction,
+  persistence: playerCloudPersistence
+})
+
+export const performPlayerCloudAction =
+  playerCloudActionsStore.performPlayerCloudAction
+
+export const performPlayerCaptureAction =
+  playerCloudActionsStore.performPlayerCaptureAction
+
+export const updatePlayerCloudProfile =
+  playerCloudActionsStore.updatePlayerCloudProfile
+
 const playerCloudFriendsStore = createPlayerCloudFriendsStore({
   getState: getPlayerCloudState,
   setState: setPlayerCloudState,
@@ -337,119 +345,3 @@ export const performPlayerFriendsAction =
 
 export const refreshPlayerFriendsState =
   playerCloudFriendsStore.refreshPlayerFriendsState
-
-export async function performPlayerCloudAction(
-  path: string,
-  body: Record<string, string | number | boolean>,
-  idempotencyKey?: string
-): Promise<PlayerCloudActionResponse> {
-  const result = await requestPlayerCloudAction(path, body, idempotencyKey)
-
-  if (!isPlayerCloudActionResponse(result)) {
-    throw new Error('O servidor retornou um estado de jogador inválido.')
-  }
-
-  const currentState = requirePlayerCloudState()
-  const currentInventory = currentState.inventory
-  const currentFriends = currentState.friends
-  const updatedInventory = mergePlayerInventoryRewards(
-    currentInventory,
-    result.rewards
-  )
-  const updatedState = normalizePlayerCloudState(result.state)
-  setPlayerCloudState({
-    ...updatedState,
-    friends: updatedState.friends ?? currentFriends,
-    inventory: updatedInventory,
-    inventoryStatus:
-      updatedInventory === currentInventory
-        ? currentState.inventoryStatus
-        : 'ready'
-  })
-
-  return result
-}
-
-export async function performPlayerCaptureAction(
-  spawnId: string,
-  noErrors: boolean
-): Promise<CaptureActionResult> {
-  const result = await requestPlayerCloudAction('/api/players/captures', {
-    spawnId,
-    noErrors
-  })
-
-  if (!isCaptureActionResult(result)) {
-    throw new Error('O servidor retornou uma resposta de captura inválida.')
-  }
-
-  const currentState = requirePlayerCloudState()
-  const encounters = { ...currentState.spawnState.encounters }
-  const localSpawnExpiry = encounters[spawnId]?.expiresAt
-  delete encounters[spawnId]
-
-  const dismissed = { ...currentState.spawnState.dismissed }
-  const spawnExpiresAt = result.spawnExpiresAt || localSpawnExpiry
-
-  if (spawnExpiresAt) {
-    dismissed[spawnId] = spawnExpiresAt
-  }
-
-  setPlayerCloudState({
-    ...currentState,
-    profile: result.profile,
-    collection: [
-      ...currentState.collection.filter(
-        (digimon) => digimon.id !== result.digimon.id
-      ),
-      result.digimon
-    ],
-    spawnState: { encounters, dismissed }
-  })
-
-  return result
-}
-
-export async function updatePlayerCloudProfile(
-  profile: PlayerProfile
-): Promise<void> {
-  const currentState = requirePlayerCloudState()
-
-  const profilePatch: EditablePlayerProfile = {
-    name: profile.name,
-    seenPages: [...profile.seenPages],
-    ...(profile.digimonCollectionSort
-      ? {
-          digimonCollectionSort: {
-            method: profile.digimonCollectionSort.method,
-            direction: profile.digimonCollectionSort.direction
-          }
-        }
-      : {})
-  }
-
-  const previousProfile = currentState.profile
-  setPlayerCloudState({
-    ...currentState,
-    profile: { ...(currentState.profile ?? {}), ...profile }
-  })
-  playerCloudPersistence.enqueueProfilePatch(profilePatch)
-
-  if (!playerCloudPersistence.isBatching()) {
-    try {
-      await playerCloudPersistence.flush()
-    } catch (error) {
-      const isClientError =
-        error instanceof PlayerCloudRequestError &&
-        error.status >= 400 &&
-        error.status < 500
-
-      if (isClientError) {
-        const latestState = requirePlayerCloudState()
-        setPlayerCloudState({ ...latestState, profile: previousProfile })
-      }
-
-      throw error
-    }
-  }
-}

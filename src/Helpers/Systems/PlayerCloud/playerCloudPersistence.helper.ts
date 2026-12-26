@@ -1,7 +1,7 @@
 import type { PlayerProfile } from '../../../Types'
 import { PlayerCloudRequestError } from './PlayerCloudRequestError.helper'
 
-type EditablePlayerProfile = Partial<
+export type EditablePlayerProfile = Partial<
   Pick<PlayerProfile, 'name' | 'seenPages' | 'digimonCollectionSort'>
 >
 type PendingPlayerCloudPatch = { profile?: EditablePlayerProfile }
