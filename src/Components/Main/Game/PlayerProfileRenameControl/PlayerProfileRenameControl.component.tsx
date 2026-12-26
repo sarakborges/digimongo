@@ -8,6 +8,8 @@ import { FaPencil } from 'react-icons/fa6'
 import { getTexts } from '../../../../Helpers/Language'
 import { isPlayerCloudConflictError } from '../../../../Helpers/Systems/PlayerCloud'
 
+import './PlayerProfileRenameControl.style.css'
+
 export function PlayerProfileRenameControl({
   name,
   onRename
@@ -72,7 +74,7 @@ export function PlayerProfileRenameControl({
         onSave={save}
         operationFeedback={
           error ? (
-            <p className="player-profile-identity-error" role="alert">
+            <p className="player-profile-rename-control-error" role="alert">
               {error}
             </p>
           ) : null

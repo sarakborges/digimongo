@@ -50,23 +50,3 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-.button[data-control='player-profile-rename'] {
-  flex: 0 0 28px;
-  width: 28px;
-  min-height: 28px;
-  height: 28px;
-}
-
-.button.player-profile-identity-edit svg {
-  width: 11px;
-  height: 11px;
-}
-
-.player-profile-identity-error {
-  margin: 0;
-  color: var(--palette-cyan);
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-  text-align: left;
-}
