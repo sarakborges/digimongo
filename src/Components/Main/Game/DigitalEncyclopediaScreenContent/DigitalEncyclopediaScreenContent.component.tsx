@@ -6,8 +6,6 @@ import type { DigitalEncyclopediaScreenContentProps } from './DigitalEncyclopedi
 
 import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
 
-import './DigitalEncyclopediaScreenContent.style.css'
-
 export function DigitalEncyclopediaScreenContent({
   allSpeciesList,
   speciesById,
