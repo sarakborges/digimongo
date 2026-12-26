@@ -9,6 +9,7 @@ export function GameScreenContentPanel({
   animation,
   controls,
   controlsPlacement,
+  touchAction,
   ...attributes
 }: GameScreenContentPanelProps) {
   return (
@@ -18,6 +19,7 @@ export function GameScreenContentPanel({
       data-variant={variant}
       data-animation={animation}
       data-controls-placement={controlsPlacement}
+      data-touch-action={touchAction}
     >
       {children}
       {controls != null && (

@@ -6,6 +6,7 @@ export type GameScreenContentPanelProps = Omit<
 > & {
   controls?: ReactNode
   controlsPlacement?: 'overlay'
+  touchAction?: 'pan-y' | 'manipulation'
   variant?:
     | 'capture-success'
     | 'detail-carousel'

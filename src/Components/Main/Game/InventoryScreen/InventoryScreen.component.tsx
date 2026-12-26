@@ -68,6 +68,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
           />
         ) : null
       }
+      touchAction="pan-y"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
       onPointerMove={swipe.handlePointerMove}

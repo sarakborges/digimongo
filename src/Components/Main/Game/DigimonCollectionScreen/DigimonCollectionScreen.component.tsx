@@ -62,6 +62,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           />
         ) : null
       }
+      touchAction="pan-y"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
       onPointerMove={swipe.handlePointerMove}

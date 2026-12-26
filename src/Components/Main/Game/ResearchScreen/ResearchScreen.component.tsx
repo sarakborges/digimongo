@@ -49,6 +49,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
           onClick={onBack}
         />
       }
+      touchAction="pan-y"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
       onPointerMove={swipe.handlePointerMove}
