@@ -33,7 +33,7 @@
   padding-bottom: var(--space-2);
 }
 
-.digimon-attack-table-header > span {
+.digimon-attack-table-header [data-slot='header-cell'] {
   min-width: 0;
   overflow: hidden;
   color: var(--palette-white);
@@ -44,7 +44,7 @@
   white-space: nowrap;
 }
 
-.digimon-attack-table-row > * {
+.digimon-attack-table-row [data-slot='cell'] {
   min-width: 0;
   overflow: hidden;
   color: color-mix(in srgb, var(--palette-white) 88%, transparent);

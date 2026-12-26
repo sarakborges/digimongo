@@ -8,7 +8,7 @@
   box-shadow: none;
 }
 
-.digimon-details-screen-ivs > header {
+.digimon-details-screen-ivs [data-slot='header'] {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -22,19 +22,19 @@
   gap: var(--space-1);
 }
 
-.digimon-details-screen-appraisal svg {
+.digimon-details-screen-appraisal [data-slot='appraisal-star'] {
   width: 13px;
   height: 13px;
 }
 
-.digimon-details-screen-appraisal svg[data-state='active'] {
+.digimon-details-screen-appraisal [data-slot='appraisal-star'][data-state='active'] {
   color: var(--palette-white);
   filter: drop-shadow(
     0 0 4px color-mix(in srgb, var(--palette-white) 42%, transparent)
   );
 }
 
-.digimon-details-screen-appraisal svg[data-state='inactive'] {
+.digimon-details-screen-appraisal [data-slot='appraisal-star'][data-state='inactive'] {
   color: color-mix(in srgb, var(--palette-white) 28%, transparent);
   filter: none;
 }

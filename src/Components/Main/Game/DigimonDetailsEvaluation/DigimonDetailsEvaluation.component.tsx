@@ -15,7 +15,7 @@ export function DigimonDetailsEvaluation({
 }: DigimonDetailsEvaluationProps) {
   return (
     <section className="digimon-details-screen-ivs" aria-labelledby={titleId}>
-      <header>
+      <header data-slot="header">
         <h2 id={titleId} className="digimon-details-screen-card-title">
           {getTexts('DIGIMON_EVALUATION_LABEL')}
         </h2>
@@ -28,6 +28,7 @@ export function DigimonDetailsEvaluation({
         >
           {Array.from({ length: 3 }, (_, index) => (
             <FaStar
+              data-slot="appraisal-star"
               key={index}
               data-state={index < appraisalStars ? 'active' : 'inactive'}
               aria-hidden="true"
@@ -39,10 +40,10 @@ export function DigimonDetailsEvaluation({
         {ivs.map((iv) => (
           <div className="digimon-details-screen-iv" key={iv.name}>
             <div className="digimon-details-screen-iv-heading">
-              <span>{iv.name}</span>
-              <strong>
+              <span data-slot="stat-name">{iv.name}</span>
+              <strong data-slot="stat-value">
                 {iv.value}
-                <small>{getTexts('DIGIMON_IV_MAXIMUM')}</small>
+                <small data-slot="stat-maximum">{getTexts('DIGIMON_IV_MAXIMUM')}</small>
               </strong>
             </div>
             <div
@@ -60,7 +61,7 @@ export function DigimonDetailsEvaluation({
               aria-valuemax={15}
               aria-valuenow={iv.value}
             >
-              <span />
+              <span data-slot="track-fill" />
             </div>
           </div>
         ))}

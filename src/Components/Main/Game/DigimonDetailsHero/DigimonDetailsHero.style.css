@@ -62,7 +62,7 @@
     inset 0 0 24px color-mix(in srgb, var(--palette-cyan) 6%, transparent);
 }
 
-.digimon-details-screen-visual img {
+.digimon-details-screen-artwork {
   display: block;
   width: 82%;
   height: 82%;
@@ -73,11 +73,6 @@
   user-select: none;
 }
 
-.digimon-details-screen-visual svg {
-  width: 52px;
-  height: 52px;
-  color: var(--palette-cyan);
-}
 
 .digimon-details-screen-hero[data-show-progress='false'] {
   width: 100%;

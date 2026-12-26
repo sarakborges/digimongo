@@ -13,8 +13,8 @@
   justify-self: start;
 }
 
-.digimon-details-screen-classifications > img,
-.digimon-details-screen-fields img {
+.digimon-details-screen-classifications [data-slot='attribute-image'],
+.digimon-details-screen-fields [data-slot='field-image'] {
   display: block;
   width: 23px;
   height: 23px;
