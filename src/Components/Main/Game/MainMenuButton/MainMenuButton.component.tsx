@@ -9,14 +9,15 @@ import { getTexts } from '../../../../Helpers/Language'
 import './MainMenuButton.style.css'
 
 export const MainMenuButton: FC<MainMenuButtonProps> = ({ onClick }) => (
-  <Button
-    type="button"
-    size="control"
-    data-control="main-menu-toggle"
-    aria-label={getTexts('GAME_OPEN_MAIN_MENU')}
-    title={getTexts('GAME_OPEN_MAIN_MENU')}
-    onClick={onClick}
-  >
-    <FaBars aria-hidden="true" />
-  </Button>
+  <div className="main-menu-button">
+    <Button
+      type="button"
+      size="control"
+      aria-label={getTexts('GAME_OPEN_MAIN_MENU')}
+      title={getTexts('GAME_OPEN_MAIN_MENU')}
+      onClick={onClick}
+    >
+      <FaBars aria-hidden="true" />
+    </Button>
+  </div>
 )

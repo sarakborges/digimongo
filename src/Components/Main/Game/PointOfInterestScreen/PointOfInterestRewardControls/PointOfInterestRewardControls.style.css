@@ -4,7 +4,3 @@
   gap: var(--space-3);
   width: 100%;
 }
-
-.button[data-control='collect-reward'] {
-  width: 100%;
-}

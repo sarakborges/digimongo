@@ -75,7 +75,7 @@ export function PlayerFriendAdd({
         </strong>
         <Button
           type="button"
-          data-control="friend-code-copy"
+          fullWidth
           disabled={!friendCode}
           onClick={handleCopyFriendCode}
         >

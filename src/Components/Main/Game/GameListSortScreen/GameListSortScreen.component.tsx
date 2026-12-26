@@ -38,22 +38,23 @@ export function GameListSortScreen<Value extends string>({
 
   return (
     <div className="game-list-sort-screen-layer">
-      <Button
-        type="button"
-        size="control"
-        data-control="sort-trigger"
-        aria-label={sortButtonLabel}
-        title={sortButtonLabel}
-        aria-haspopup="menu"
-        aria-controls={screenId}
-        aria-expanded={open}
-        onClick={() => setOpen(true)}
-      >
-        {selectedOption?.icon}
-        <span className="game-list-sort-screen-direction" aria-hidden="true">
-          {sortDirection === 'ascending' ? '↑' : '↓'}
-        </span>
-      </Button>
+      <div className="game-list-sort-screen-trigger">
+        <Button
+          type="button"
+          size="control"
+          aria-label={sortButtonLabel}
+          title={sortButtonLabel}
+          aria-haspopup="menu"
+          aria-controls={screenId}
+          aria-expanded={open}
+          onClick={() => setOpen(true)}
+        >
+          {selectedOption?.icon}
+          <span className="game-list-sort-screen-direction" aria-hidden="true">
+            {sortDirection === 'ascending' ? '↑' : '↓'}
+          </span>
+        </Button>
+      </div>
       {open && (
         <div className="game-list-sort-screen-panel">
           <MainScreenBackdrop />

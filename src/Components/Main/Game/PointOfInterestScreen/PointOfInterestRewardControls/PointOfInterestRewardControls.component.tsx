@@ -30,7 +30,7 @@ export const PointOfInterestRewardControls: FC<
       {!saveError && (
         <Button
           type="button"
-          data-control="collect-reward"
+          fullWidth
           variant={isAvailable ? 'primary' : 'violet'}
           disabled={!isAvailable}
           onClick={handleCollectReward}

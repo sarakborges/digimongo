@@ -5,7 +5,7 @@
   pointer-events: none;
 }
 
-.button[data-control='sort-trigger'] {
+.game-list-sort-screen-trigger {
   position: absolute;
   right: var(--screen-gutter);
   bottom: var(--screen-gutter);
@@ -39,9 +39,9 @@
   overflow: auto;
   pointer-events: auto;
   isolation: isolate;
-
   animation: game-list-sort-screen-enter 240ms ease-out both;
 }
+
 .game-list-sort-screen-options {
   position: relative;
   display: flex;

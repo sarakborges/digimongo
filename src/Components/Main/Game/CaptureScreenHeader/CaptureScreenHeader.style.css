@@ -1,4 +1,4 @@
-.button[data-control='abandon-capture'] {
+.capture-screen-abandon {
   position: absolute;
   z-index: 5;
   top: 18px;

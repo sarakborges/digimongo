@@ -10,6 +10,7 @@
   flex: 1 1 auto;
   min-width: 0;
 }
+
 .player-friend-add-code-heading {
   color: var(--palette-white);
   font-size: var(--font-size-sm);
@@ -24,8 +25,4 @@
   font-weight: 900;
   letter-spacing: var(--letter-spacing-wider);
   overflow-wrap: anywhere;
-}
-
-.button[data-control='friend-code-copy'] {
-  width: 100%;
 }

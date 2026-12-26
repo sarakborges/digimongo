@@ -16,16 +16,17 @@ export const LevelUpModal: FC<LevelUpModalProps> = ({ level, onClose }) => (
         {getTexts('GAME_LEVEL_UP_TITLE')}
       </h1>
       <strong className="level-up-modal-level">{level}</strong>
-      <Button
-        type="button"
-        size="control"
-        data-control="level-up-close"
-        aria-label={getTexts('GAME_LEVEL_UP_CLOSE')}
-        title={getTexts('GAME_LEVEL_UP_CLOSE')}
-        onClick={onClose}
-      >
-        <FaXmark aria-hidden="true" />
-      </Button>
+      <div className="level-up-modal-close">
+        <Button
+          type="button"
+          size="control"
+          aria-label={getTexts('GAME_LEVEL_UP_CLOSE')}
+          title={getTexts('GAME_LEVEL_UP_CLOSE')}
+          onClick={onClose}
+        >
+          <FaXmark aria-hidden="true" />
+        </Button>
+      </div>
     </div>
   </Modal>
 )

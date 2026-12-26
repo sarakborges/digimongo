@@ -1,4 +1,4 @@
-.button[data-control='view'] {
+.game-list-view-control {
   position: absolute;
   z-index: 1100;
   right: var(--screen-gutter);

@@ -55,6 +55,18 @@
   font-size: 11px;
 }
 
+.button[data-button-size='action'] {
+  min-height: 48px;
+  border-radius: var(--radius-md);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.button[data-button-size='action-large'] {
+  min-height: 52px;
+  border-radius: var(--radius-md);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
 .button[data-button-variant='violet'] {
   color: var(--palette-white);
   background-color: var(--palette-violet);

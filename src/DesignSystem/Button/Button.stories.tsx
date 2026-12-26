@@ -45,6 +45,14 @@ export const FullWidth: Story = {
   args: { fullWidth: true, children: 'Continue' }
 }
 
+export const Action: Story = {
+  args: { size: 'action', fullWidth: true, children: 'Submit' }
+}
+
+export const LargeAction: Story = {
+  args: { size: 'action-large', fullWidth: true, children: 'Continue' }
+}
+
 export const LargeControl: Story = {
   args: { size: 'control-large', children: 'Retry' }
 }

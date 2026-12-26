@@ -54,7 +54,8 @@ export const PlayerNameModal: FC<PlayerNameModalProps> = ({
 
         <Button
           type="submit"
-          data-control="player-name-submit"
+          size="action"
+          fullWidth
           disabled={!normalizedName}
         >
           {getTexts('ONBOARDING_CONTINUE')}

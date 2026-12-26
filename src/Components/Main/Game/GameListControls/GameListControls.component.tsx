@@ -36,20 +36,21 @@ export function GameListControls<Value extends string>({
 
   return (
     <>
-      <Button
-        type="button"
-        size="control"
-        data-control="view"
-        aria-label={viewButtonLabel}
-        title={viewButtonLabel}
-        onClick={() => onFormatChange(format === 'table' ? 'list' : 'table')}
-      >
-        {format === 'table' ? (
-          <FaList aria-hidden="true" />
-        ) : (
-          <FaTableCells aria-hidden="true" />
-        )}
-      </Button>
+      <div className="game-list-view-control">
+        <Button
+          type="button"
+          size="control"
+          aria-label={viewButtonLabel}
+          title={viewButtonLabel}
+          onClick={() => onFormatChange(format === 'table' ? 'list' : 'table')}
+        >
+          {format === 'table' ? (
+            <FaList aria-hidden="true" />
+          ) : (
+            <FaTableCells aria-hidden="true" />
+          )}
+        </Button>
+      </div>
       <GameListSortScreen
         sortValue={sortValue}
         sortDirection={sortDirection}
