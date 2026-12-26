@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameTabs, GameTabsSwipePages } from '../GameTabs'
+import { GameSwipePages } from '../GameSwipePages'
+import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { PlayerProfileFriendsTabPage } from '../PlayerProfileFriendsTabPage'
 import type {
@@ -48,13 +49,14 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
         ariaLabel={getTexts('GAME_FRIENDS_TABS_LABEL')}
         onChange={setActiveTab}
       />
-      <GameTabsSwipePages
-        activeTab={activeTab}
-        tabValues={tabValues}
+      <GameSwipePages
+        items={tabValues}
+        activeIndex={tabValues.indexOf(activeTab)}
+        getKey={(item) => item}
         pageStyle={swipe.pageStyle}
         interactionState={swipe.interactionState}
         onTransitionEnd={swipe.handleTransitionEnd}
-        renderTab={(tab) => (
+        renderPage={(tab) => (
           <PlayerProfileFriendsTabPage {...props} tab={tab} />
         )}
       />

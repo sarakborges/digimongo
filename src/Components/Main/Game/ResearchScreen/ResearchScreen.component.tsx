@@ -4,7 +4,8 @@ import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '../GameScreenBackButton'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
 import { GameScreenLayout } from '../GameScreenLayout'
-import { GameTabs, GameTabsSwipePages } from '../GameTabs'
+import { GameSwipePages } from '../GameSwipePages'
+import { GameTabs } from '../GameTabs'
 import type { GameTabOption } from '../GameTabs'
 import { GameWorkInProgress } from '../GameWorkInProgress'
 import type { ResearchScreenProps, ResearchTab } from './ResearchScreen.type'
@@ -55,13 +56,14 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
       onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_RESEARCH_TITLE')}
     >
-      <GameTabsSwipePages
-        activeTab={activeTab}
-        tabValues={tabValues}
+      <GameSwipePages
+        items={tabValues}
+        activeIndex={tabValues.indexOf(activeTab)}
+        getKey={(item) => item}
         pageStyle={swipe.pageStyle}
         interactionState={swipe.interactionState}
         onTransitionEnd={swipe.handleTransitionEnd}
-        renderTab={(tab) => (
+        renderPage={(tab) => (
           <GameScreenContentPanel
             variant="centered"
             role="tabpanel"

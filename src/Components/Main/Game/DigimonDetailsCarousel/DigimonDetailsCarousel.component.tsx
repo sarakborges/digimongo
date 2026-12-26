@@ -1,7 +1,6 @@
 import { DigimonDetailsCarouselPage } from '../DigimonDetailsCarouselPage'
+import { GameSwipePages } from '../GameSwipePages'
 import type { DigimonDetailsCarouselProps } from './DigimonDetailsCarousel.type'
-
-import './DigimonDetailsCarousel.style.css'
 
 export function DigimonDetailsCarousel({
   digimon,
@@ -21,54 +20,37 @@ export function DigimonDetailsCarousel({
   onRequestRename,
   onTransitionEnd
 }: DigimonDetailsCarouselProps) {
+  const pages = [
+    ...(previousDigimon
+      ? [{ digimon: previousDigimon, species: previousSpecies }]
+      : []),
+    { digimon, species },
+    ...(nextDigimon ? [{ digimon: nextDigimon, species: nextSpecies }] : [])
+  ]
+
   return (
-    <div className="digimon-details-carousel-viewport">
-      {previousDigimon && (
+    <GameSwipePages
+      items={pages}
+      activeIndex={previousDigimon ? 1 : 0}
+      getKey={(page) => page.digimon.id}
+      variant="details"
+      pageStyle={pageStyle}
+      interactionState={interactionState}
+      onTransitionEnd={onTransitionEnd}
+      renderPage={(page, position) => (
         <DigimonDetailsCarouselPage
-          digimon={previousDigimon}
-          species={previousSpecies}
-          position="previous"
-          idSuffix="previous"
+          digimon={page.digimon}
+          species={page.species}
+          idSuffix={position}
           digitalEnergy={digitalEnergy}
           speciesCodes={speciesCodes}
           fieldCodes={fieldCodes}
           attributeCodes={attributeCodes}
-          pageStyle={pageStyle}
-          interactionState={interactionState}
+          onEvolve={position === 'current' ? onEvolve : undefined}
           onTrain={onTrain}
+          onRequestRename={position === 'current' ? onRequestRename : undefined}
         />
       )}
-      <DigimonDetailsCarouselPage
-        digimon={digimon}
-        species={species}
-        position="current"
-        idSuffix="current"
-        digitalEnergy={digitalEnergy}
-        speciesCodes={speciesCodes}
-        fieldCodes={fieldCodes}
-        attributeCodes={attributeCodes}
-        onEvolve={onEvolve}
-        pageStyle={pageStyle}
-        interactionState={interactionState}
-        onTrain={onTrain}
-        onRequestRename={onRequestRename}
-        onTransitionEnd={onTransitionEnd}
-      />
-      {nextDigimon && (
-        <DigimonDetailsCarouselPage
-          digimon={nextDigimon}
-          species={nextSpecies}
-          position="next"
-          idSuffix="next"
-          digitalEnergy={digitalEnergy}
-          speciesCodes={speciesCodes}
-          fieldCodes={fieldCodes}
-          attributeCodes={attributeCodes}
-          pageStyle={pageStyle}
-          interactionState={interactionState}
-          onTrain={onTrain}
-        />
-      )}
-    </div>
+    />
   )
 }

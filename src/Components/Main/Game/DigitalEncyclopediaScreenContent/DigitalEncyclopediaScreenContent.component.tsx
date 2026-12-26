@@ -1,7 +1,7 @@
 import { DigitalEncyclopediaDetail } from '../DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '../DigitalEncyclopediaList'
 import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameTabsSwipePages } from '../GameTabs'
+import { GameSwipePages } from '../GameSwipePages'
 import type { DigitalEncyclopediaScreenContentProps } from './DigitalEncyclopediaScreenContent.type'
 
 import { useDigimonDetailsCarousel } from '../../../../Helpers/Systems/DigimonDetails'
@@ -52,13 +52,14 @@ export function DigitalEncyclopediaScreenContent({
       onPointerUp={carousel.handlePointerUp}
       onPointerCancel={carousel.handlePointerCancel}
     >
-      <GameTabsSwipePages
-        activeTab={selectedSpecies.id}
-        tabValues={tabValues}
+      <GameSwipePages
+        items={tabValues}
+        activeIndex={selectedIndex}
+        getKey={(item) => item}
         pageStyle={carousel.pageStyle}
         interactionState={carousel.interactionState}
         onTransitionEnd={carousel.handleTransitionEnd}
-        renderTab={(speciesId) => (
+        renderPage={(speciesId) => (
           <DigitalEncyclopediaDetail
             species={speciesById[speciesId]}
             onSelectSpecies={onSelectSpecies}
