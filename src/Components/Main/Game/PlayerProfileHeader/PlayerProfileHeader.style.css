@@ -33,12 +33,12 @@
   cursor: default;
 }
 
-.player-profile-screen-avatar svg {
+.player-profile-screen-avatar [data-slot='avatar-icon'] {
   width: 42px;
   height: 42px;
 }
 
-.player-profile-screen-identity h1 {
+.player-profile-screen-identity [data-slot='title'] {
   max-width: 100%;
   margin: 0;
   overflow: hidden;

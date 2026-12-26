@@ -45,7 +45,10 @@ export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
         aria-valuemax={progress.nextLevelXp || 1}
         aria-valuenow={progress.currentLevelXp}
       >
-        <span style={{ transform: `scaleX(${progress.progress})` }} />
+        <span
+          data-slot="progress-fill"
+          style={{ transform: `scaleX(${progress.progress})` }}
+        />
       </div>
       <span className="player-profile-button-name">{name}</span>
     </section>

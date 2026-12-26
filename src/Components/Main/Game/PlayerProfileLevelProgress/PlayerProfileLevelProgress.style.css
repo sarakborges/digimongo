@@ -13,7 +13,7 @@
   padding: 0;
 }
 
-.player-profile-screen-level-heading strong {
+.player-profile-screen-level-heading [data-slot='level-value'] {
   color: var(--palette-blue);
   font-size: 42px;
   font-weight: 900;
@@ -21,7 +21,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.player-profile-screen-level-heading span {
+.player-profile-screen-level-heading [data-slot='level-label'] {
   margin-top: 0;
   color: color-mix(in srgb, var(--palette-white) 75%, transparent);
   font-size: var(--font-size-sm);
@@ -40,7 +40,7 @@
     color-mix(in srgb, var(--palette-navy) 40%, transparent);
 }
 
-.player-profile-screen-experience span {
+.player-profile-screen-experience [data-slot='progress-fill'] {
   display: block;
   width: 100%;
   height: 100%;

@@ -13,11 +13,11 @@ export const PlayerProfileIdentity: FC<PlayerProfileIdentityProps> = ({
 }) => (
   <section className="player-profile-identity">
     <div className="player-profile-identity-avatar">
-      <FaUser aria-hidden="true" />
+      <FaUser data-slot="avatar-icon" aria-hidden="true" />
     </div>
     <div className="player-profile-identity-name-row">
-      <h1>
-        <span>{name}</span>
+      <h1 data-slot="name">
+        <span data-slot="name-label">{name}</span>
       </h1>
       {!readOnly && onRename && (
         <PlayerProfileRenameControl name={name} onRename={onRename} />

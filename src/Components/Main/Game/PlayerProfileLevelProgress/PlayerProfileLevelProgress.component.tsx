@@ -22,8 +22,10 @@ export function PlayerProfileLevelProgress({
   return (
     <div className="player-profile-screen-level">
       <div className="player-profile-screen-level-heading">
-        <span>{getTexts('GAME_PLAYER_PROFILE_LEVEL_LABEL')}</span>
-        <strong>{progress.level}</strong>
+        <span data-slot="level-label">
+          {getTexts('GAME_PLAYER_PROFILE_LEVEL_LABEL')}
+        </span>
+        <strong data-slot="level-value">{progress.level}</strong>
       </div>
       {showProgress && (
         <>
@@ -35,9 +37,15 @@ export function PlayerProfileLevelProgress({
             aria-valuemax={Math.max(progress.nextLevelXp, 1)}
             aria-valuenow={progress.currentLevelXp}
           >
-            <span style={{ transform: `scaleX(${progress.progress})` }} />
+            <span
+              data-slot="progress-fill"
+              style={{ transform: `scaleX(${progress.progress})` }}
+            />
           </div>
-          <span className="player-profile-screen-experience-value">
+          <span
+            className="player-profile-screen-experience-value"
+            data-slot="experience-value"
+          >
             {experienceProgressLabel}
           </span>
         </>
