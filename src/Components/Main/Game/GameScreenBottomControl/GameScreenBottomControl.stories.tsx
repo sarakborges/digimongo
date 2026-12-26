@@ -5,7 +5,8 @@ import { GameScreenBottomControl } from './GameScreenBottomControl.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/GameScreenBottomControl/GameScreenBottomControl',
+  title:
+    'Components/Main/Game/GameScreenBottomControl/GameScreenBottomControl',
   component: GameScreenBottomControl,
   tags: ['autodocs']
 } satisfies Meta<typeof GameScreenBottomControl>
