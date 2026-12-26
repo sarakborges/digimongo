@@ -8,6 +8,7 @@ export function GameScreenLayout({
   tabs,
   controls,
   controlsAlignment = 'end',
+  enterAnimation,
   ...attributes
 }: GameScreenLayoutProps) {
   return (
@@ -15,6 +16,7 @@ export function GameScreenLayout({
       {...attributes}
       className="game-screen-layout"
       data-controls-alignment={controlsAlignment}
+      data-enter-animation={enterAnimation}
     >
       {tabs != null && <div className="game-screen-layout-tabs">{tabs}</div>}
       <div className="game-screen-layout-content">{children}</div>
