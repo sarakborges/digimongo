@@ -18,3 +18,11 @@ export const Default: Story = {
     label: 'Sample label'
   } as unknown as ComponentProps<typeof Input>
 }
+
+export const Grow: Story = {
+  args: {
+    id: 'grow-input',
+    label: 'Flexible input',
+    grow: true
+  }
+}

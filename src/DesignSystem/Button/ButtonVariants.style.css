@@ -32,11 +32,7 @@
   min-height: var(--control-height);
   padding: 0;
   border-radius: 50%;
-}
-
-.button[data-button-size='control'] svg {
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
+  font-size: var(--icon-size-sm);
 }
 
 .button[data-button-size='control'][data-button-small='true'] {
@@ -44,11 +40,7 @@
   width: var(--control-height-small);
   height: var(--control-height-small);
   min-height: var(--control-height-small);
-}
-
-.button[data-button-size='control'][data-button-small='true'] svg {
-  width: var(--icon-size-xs);
-  height: var(--icon-size-xs);
+  font-size: var(--icon-size-xs);
 }
 
 .button[data-button-variant='violet'] {
@@ -86,11 +78,7 @@
   min-height: var(--control-height-large);
   padding: 0;
   border-radius: 50%;
-}
-
-.button[data-button-size='control-large'] svg {
-  width: 15px;
-  height: 15px;
+  font-size: 15px;
 }
 
 .button[data-button-full-width='true'] {

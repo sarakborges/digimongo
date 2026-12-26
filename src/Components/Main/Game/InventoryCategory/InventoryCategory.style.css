@@ -34,8 +34,7 @@
 
 .inventory-category-toggle [data-slot='toggle-icon'] {
   flex: 0 0 auto;
-  width: var(--icon-size-xs);
-  height: var(--icon-size-xs);
+  font-size: var(--icon-size-xs);
 }
 
 .inventory-category-content,
