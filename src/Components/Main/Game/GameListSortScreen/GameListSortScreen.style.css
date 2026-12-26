@@ -39,7 +39,7 @@
   overflow: auto;
   pointer-events: auto;
   isolation: isolate;
-background:
+  background:
     linear-gradient(
       color-mix(in srgb, var(--palette-blue) 2.4%, transparent) 1px,
       transparent 1px
@@ -63,25 +63,6 @@ background:
   animation: game-list-sort-screen-enter 240ms ease-out both;
 }
 
-.game-list-sort-screen-panel::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--palette-blue) 8%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--palette-blue) 8%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 28px 28px;
-  content: '';
-  opacity: 0.3;
-  pointer-events: none;
-}
 
 .game-list-sort-screen-options {
   position: relative;
