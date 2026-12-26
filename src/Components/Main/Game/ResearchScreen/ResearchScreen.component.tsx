@@ -12,8 +12,6 @@ import type { ResearchScreenProps, ResearchTab } from './ResearchScreen.type'
 import { getTexts } from '../../../../Helpers/Language'
 import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
 
-import './ResearchScreen.style.css'
-
 export const ResearchScreen: FC<ResearchScreenProps> = ({
   showIntroduction,
   onDismissIntroduction,
@@ -33,7 +31,8 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
 
   return (
     <GameScreenLayout
-      data-screen="research"
+      layer="background"
+      spacing="relaxed"
       enterAnimation="fade"
       tabs={
         <GameTabs

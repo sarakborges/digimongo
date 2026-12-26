@@ -9,15 +9,16 @@ import type { QuestsScreenProps } from './QuestsScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
 
-import './QuestsScreen.style.css'
-
 export const QuestsScreen: FC<QuestsScreenProps> = ({
   showIntroduction,
   onDismissIntroduction,
   onClose
 }) => (
   <GameScreenLayout
-    data-screen="quests"
+    layer="modal"
+    spacing="relaxed"
+    topPadding="header"
+    touchAction="manipulation"
     enterAnimation="fade"
     aria-label={getTexts('GAME_QUESTS_TITLE')}
     closeButton={

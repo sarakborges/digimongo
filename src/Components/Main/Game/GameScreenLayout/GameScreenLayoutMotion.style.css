@@ -12,3 +12,26 @@
     opacity: 1;
   }
 }
+
+.game-screen-layout[data-enter-animation='slide-up'] {
+  animation: game-screen-layout-slide-up var(--game-screen-enter-duration)
+    ease-out both;
+}
+
+@keyframes game-screen-layout-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.game-screen-layout[aria-hidden='true'] {
+  visibility: hidden;
+  pointer-events: none;
+  animation: none;
+}

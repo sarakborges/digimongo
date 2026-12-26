@@ -1,0 +1,52 @@
+.game-screen-layout[data-layer='background'] {
+  z-index: 1000;
+}
+
+.game-screen-layout[data-layer='foreground'] {
+  z-index: 1150;
+}
+
+.game-screen-layout[data-layer='overlay'] {
+  z-index: 1200;
+}
+
+.game-screen-layout[data-layer='modal'] {
+  z-index: 1600;
+}
+
+.game-screen-layout[data-spacing='relaxed'] {
+  gap: var(--space-6);
+}
+
+.game-screen-layout[data-top-padding='none'] {
+  padding-top: 0;
+}
+
+.game-screen-layout[data-top-padding='header'] {
+  padding-top: 44px;
+}
+
+.game-screen-layout[data-touch-action='pan-y'] {
+  touch-action: pan-y;
+}
+
+.game-screen-layout[data-touch-action='manipulation'] {
+  touch-action: manipulation;
+}
+
+.game-screen-layout[data-controls-placement='overlay']
+  > .game-screen-layout-controls {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--screen-gutter);
+  pointer-events: none;
+}
+
+.game-screen-layout[data-controls-placement='overlay']
+  > .game-screen-layout-controls
+  > * {
+  pointer-events: auto;
+}

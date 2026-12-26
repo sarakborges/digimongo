@@ -16,8 +16,6 @@ import {
 } from '../../../../Helpers/Systems/Inventory'
 import { usePlayerProfile } from '../../../../Helpers/Systems/Profile'
 
-import './InventoryScreen.style.css'
-
 const inventoryTabValues: readonly InventoryScreenTab[] = ['items', 'resources']
 
 export function InventoryScreen({ onBack }: InventoryScreenProps) {
@@ -44,7 +42,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
 
   return (
     <GameScreenLayout
-      data-screen="inventory"
+      enterAnimation="slide-up"
       closeButton={
         <GameScreenBackButton
           ariaLabel={getTexts('GAME_INVENTORY_BACK_LABEL')}

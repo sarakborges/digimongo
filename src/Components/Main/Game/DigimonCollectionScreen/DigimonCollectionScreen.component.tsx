@@ -10,8 +10,6 @@ import { GameScreenBackButton } from '../GameScreenBackButton'
 import * as CollectionTabs from '../DigimonCollectionTabs'
 import type { DigimonCollectionScreenProps } from './DigimonCollectionScreen.type'
 
-import './DigimonCollectionScreen.style.css'
-
 export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   collection,
   digitamas,
@@ -38,7 +36,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
 
   return (
     <GameScreenLayout
-      data-screen="digimon-collection"
+      enterAnimation="slide-up"
       closeButton={
         <GameScreenBackButton
           ariaLabel={getTexts('UI_BACK_TO_MENU')}

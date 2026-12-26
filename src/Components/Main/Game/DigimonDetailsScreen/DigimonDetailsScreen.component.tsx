@@ -14,8 +14,6 @@ import {
   useDigimonDetailsScreenDialogs
 } from '../../../../Helpers/Systems/DigimonDetails'
 
-import './DigimonDetailsScreen.style.css'
-
 export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   digimon,
   species,
@@ -50,7 +48,10 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
 
   return (
     <GameScreenLayout
-      data-screen="digimon-details"
+      layer="foreground"
+      touchAction="pan-y"
+      enterAnimation="slide-up"
+      controlsPlacement="overlay"
       closeButton={
         <GameScreenBackButton
           ariaLabel={getTexts('GAME_DETAILS_BACK_LABEL')}
