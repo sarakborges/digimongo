@@ -13,6 +13,7 @@ export type ButtonProps = Omit<
     | 'tab'
     | 'menu-option'
     | 'training-action'
+    | 'dialog-action'
   size?: 'default' | 'control' | 'control-large' | 'control-mini'
   small?: boolean
   fullWidth?: boolean

@@ -37,6 +37,10 @@ export const TrainingAction: Story = {
   }
 }
 
+export const DialogAction: Story = {
+  args: { variant: 'dialog-action', children: 'Continue' }
+}
+
 export const FullWidth: Story = {
   args: { fullWidth: true, children: 'Continue' }
 }
