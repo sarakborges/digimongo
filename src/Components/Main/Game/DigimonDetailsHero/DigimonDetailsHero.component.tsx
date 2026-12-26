@@ -5,6 +5,8 @@ import { DigimonArtwork } from '../DigimonArtwork'
 import { GameCp } from '../GameCp'
 import { DigimonDetailsClassification } from '../DigimonDetailsClassification'
 import type { DigimonDetailsHeroProps } from './DigimonDetailsHero.type'
+
+import { getTexts } from '../../../../Helpers/Language'
 import { FaPencil } from 'react-icons/fa6'
 
 import './DigimonDetailsHero.style.css'
