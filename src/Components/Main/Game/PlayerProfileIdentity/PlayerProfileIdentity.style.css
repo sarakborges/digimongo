@@ -50,11 +50,3 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-.player-profile-identity-error {
-  margin: 0;
-  color: var(--palette-cyan);
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-  text-align: left;
-}

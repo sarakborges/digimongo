@@ -74,7 +74,7 @@ export function PlayerProfileRenameControl({
         onSave={save}
         operationFeedback={
           error ? (
-            <p className="player-profile-identity-error" role="alert">
+            <p className="player-profile-rename-control-error" role="alert">
               {error}
             </p>
           ) : null
