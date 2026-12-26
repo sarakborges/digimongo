@@ -4,16 +4,15 @@ import {
   ACCESS_POINT_CACHE_DATABASE_VERSION,
   ACCESS_POINT_CACHE_METADATA_STORE
 } from '../../Constants/AccessPoints.constants'
-
-let databasePromise: Promise<IDBDatabase> | null = null
+import { accessPointDatabaseState } from './AccessPointDatabase.state'
 
 export function openAccessPointDatabase(): Promise<IDBDatabase> {
   if (typeof indexedDB === 'undefined') {
     return Promise.reject(new Error('IndexedDB is not available.'))
   }
 
-  if (!databasePromise) {
-    databasePromise = new Promise((resolve, reject) => {
+  if (!accessPointDatabaseState.promise) {
+    accessPointDatabaseState.promise = new Promise((resolve, reject) => {
       const request = indexedDB.open(
         ACCESS_POINT_CACHE_DATABASE_NAME,
         ACCESS_POINT_CACHE_DATABASE_VERSION
@@ -41,15 +40,15 @@ export function openAccessPointDatabase(): Promise<IDBDatabase> {
 
       request.onsuccess = () => resolve(request.result)
       request.onerror = () => {
-        databasePromise = null
+        accessPointDatabaseState.promise = null
         reject(request.error ?? new Error('Could not open Access Point cache.'))
       }
       request.onblocked = () => {
-        databasePromise = null
+        accessPointDatabaseState.promise = null
         reject(new Error('Access Point cache upgrade was blocked.'))
       }
     })
   }
 
-  return databasePromise
+  return accessPointDatabaseState.promise
 }

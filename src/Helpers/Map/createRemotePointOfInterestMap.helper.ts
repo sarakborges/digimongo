@@ -1,9 +1,10 @@
 import type { Coordinates } from '../../Types'
-import {
-  createAccessPointRepository,
-  getAccessPointCellIds
-} from '../AccessPoints'
 import { getDistanceInMeters } from '../Geo'
+import {
+  getAccessPointCellIds,
+  initializeAccessPointRepository,
+  loadAccessPointCells
+} from '../AccessPoints'
 import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 
@@ -32,7 +33,6 @@ export function createRemotePointOfInterestMap(
   positionRef: { current: Coordinates | null },
   canFetchMissingCells: () => boolean
 ) {
-  const repository = createAccessPointRepository(ACCESS_POINTS_API_BASE_URL)
   let collection: PointCollection = {
     type: 'FeatureCollection',
     features: []
@@ -55,7 +55,11 @@ export function createRemotePointOfInterestMap(
     let features: AccessPointFeature[]
 
     try {
-      features = await repository.loadCells(cellIds, canFetch)
+      features = await loadAccessPointCells(
+        ACCESS_POINTS_API_BASE_URL,
+        cellIds,
+        canFetch
+      )
       lastFailedAt = 0
     } catch (error) {
       lastFailedAt = Date.now()
@@ -112,7 +116,7 @@ export function createRemotePointOfInterestMap(
   }
 
   const load = async () => {
-    await repository.initialize()
+    await initializeAccessPointRepository(ACCESS_POINTS_API_BASE_URL)
     await updateVisiblePointOfInterests(positionRef.current ?? initialPosition)
     return true
   }
