@@ -5,9 +5,9 @@ import { DigimonArtwork } from '../DigimonArtwork'
 import { DigimonDetailsClassification } from '../DigimonDetailsClassification'
 import { GameCp } from '../GameCp'
 import type { DigimonDetailsHeroProps } from './DigimonDetailsHero.type'
+import { FaPencil } from 'react-icons/fa6'
 
 import { getTexts } from '../../../../Helpers/Language'
-import { FaPencil } from 'react-icons/fa6'
 
 import './DigimonDetailsHero.style.css'
 import './DigimonDetailsHeroIdentity.style.css'
