@@ -1,9 +1,9 @@
-import { useMutation } from '@tanstack/react-query'
 import { useRef } from 'react'
 
 import { performPlayerFriendsAction, usePlayerCloudState } from '../PlayerCloud'
 import type { PlayerFriendsMutationVariables } from './PlayerFriendsAction.type'
 import { runPlayerFriendsAction } from './runPlayerFriendsAction.helper'
+import { useMutation } from '@tanstack/react-query'
 
 export function usePlayerFriends() {
   const { data: friends } = usePlayerCloudState((state) => state.friends)
@@ -20,34 +20,29 @@ export function usePlayerFriends() {
     friends: playerFriends,
     isBusy,
     sendFriendRequest: (friendCode: string) =>
-      runPlayerFriendsAction(
-        isBusyRef,
-        runPlayerFriendsActionMutation,
-        { action: 'send', body: { friendCode } }
-      ),
+      runPlayerFriendsAction(isBusyRef, runPlayerFriendsActionMutation, {
+        action: 'send',
+        body: { friendCode }
+      }),
     acceptFriendRequest: (requestId: string) =>
-      runPlayerFriendsAction(
-        isBusyRef,
-        runPlayerFriendsActionMutation,
-        { action: 'accept', body: { requestId } }
-      ),
+      runPlayerFriendsAction(isBusyRef, runPlayerFriendsActionMutation, {
+        action: 'accept',
+        body: { requestId }
+      }),
     rejectFriendRequest: (requestId: string) =>
-      runPlayerFriendsAction(
-        isBusyRef,
-        runPlayerFriendsActionMutation,
-        { action: 'reject', body: { requestId } }
-      ),
+      runPlayerFriendsAction(isBusyRef, runPlayerFriendsActionMutation, {
+        action: 'reject',
+        body: { requestId }
+      }),
     cancelFriendRequest: (requestId: string) =>
-      runPlayerFriendsAction(
-        isBusyRef,
-        runPlayerFriendsActionMutation,
-        { action: 'cancel', body: { requestId } }
-      ),
+      runPlayerFriendsAction(isBusyRef, runPlayerFriendsActionMutation, {
+        action: 'cancel',
+        body: { requestId }
+      }),
     removeFriend: (friendshipId: string) =>
-      runPlayerFriendsAction(
-        isBusyRef,
-        runPlayerFriendsActionMutation,
-        { action: 'remove', body: { friendshipId } }
-      )
+      runPlayerFriendsAction(isBusyRef, runPlayerFriendsActionMutation, {
+        action: 'remove',
+        body: { friendshipId }
+      })
   }
 }
