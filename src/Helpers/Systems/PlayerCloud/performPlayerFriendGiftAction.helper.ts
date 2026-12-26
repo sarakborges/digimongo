@@ -1,8 +1,8 @@
 import type { PlayerFriendGiftActionResult } from '../../../Types'
 import { isRecord } from '../../Validation/isRecord.helper'
 import { normalizePlayerCloudState } from './normalizePlayerCloudState.helper'
-import { requirePlayerCloudState } from './requirePlayerCloudState.helper'
 import { requestPlayerCloudAction } from './requestPlayerCloudAction.helper'
+import { requirePlayerCloudState } from './requirePlayerCloudState.helper'
 import { setPlayerCloudState } from './setPlayerCloudState.helper'
 
 export async function performPlayerFriendGiftAction(
@@ -32,9 +32,7 @@ export async function performPlayerFriendGiftAction(
             availableGifts: result.availableGifts
           }
         : currentState.profile,
-      inventory: currentState.inventory.filter(
-        (item) => item.itemId !== 'gift'
-      )
+      inventory: currentState.inventory.filter((item) => item.itemId !== 'gift')
     }
   }
 
