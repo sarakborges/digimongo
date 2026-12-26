@@ -14,8 +14,6 @@ import {
   getVisibleFriends
 } from '../../../../Helpers/Systems/Friends'
 
-import './PlayerFriendsList.style.css'
-
 export function PlayerFriendsList({
   friends,
   sortDirection,
