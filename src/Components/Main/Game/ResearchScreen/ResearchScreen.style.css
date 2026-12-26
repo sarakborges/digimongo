@@ -1,16 +1,4 @@
 .game-screen-layout[data-screen='research'] {
   z-index: 1000;
   gap: var(--space-6);
-  animation: research-screen-enter var(--research-screen-enter-duration)
-    ease-out both;
-}
-
-@keyframes research-screen-enter {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
 }
