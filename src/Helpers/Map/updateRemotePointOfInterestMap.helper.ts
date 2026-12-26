@@ -56,7 +56,7 @@ export async function updateRemotePointOfInterestMap(
     (point) =>
       getDistanceInMeters(center, {
         latitude: point.latitude,
-        longitude: point.longitude,
+        longitude: point.longitude
       }) <= SPAWN_RADIUS_METERS
   )
   const source = state.map.getSource('pois') as GeoJSONSource | undefined
