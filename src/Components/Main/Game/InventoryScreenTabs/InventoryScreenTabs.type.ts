@@ -8,5 +8,6 @@ export type InventoryScreenTabsProps = {
   screen: ReturnType<typeof useInventoryScreen>
   pageStyle: CSSProperties
   interactionState?: SwipeInteractionState
+  targetIndex?: number
   onTransitionEnd: TransitionEventHandler<HTMLDivElement>
 }

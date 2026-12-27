@@ -42,7 +42,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
           activeTab={activeTab}
           tabs={tabs}
           ariaLabel={getTexts('GAME_RESEARCH_TABS_LABEL')}
-          onChange={setActiveTab}
+          onChange={swipe.navigateTo}
         />
       }
       closeButton={
@@ -65,6 +65,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
         getKey={(item) => item}
         pageStyle={swipe.pageStyle}
         interactionState={swipe.interactionState}
+        targetIndex={swipe.targetIndex}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => (
           <GameScreenContentPanel

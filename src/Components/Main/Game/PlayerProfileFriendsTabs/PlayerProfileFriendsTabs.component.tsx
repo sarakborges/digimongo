@@ -43,13 +43,14 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
       onPointerUp={swipe.handlePointerUp}
       onPointerCancel={swipe.handlePointerCancel}
       role="tabpanel"
+      variant="subtabs"
     >
       <GameTabs
         activeTab={activeTab}
         tabs={tabs}
         ariaLabel={getTexts('GAME_FRIENDS_TABS_LABEL')}
         size="small"
-        onChange={setActiveTab}
+        onChange={swipe.navigateTo}
       />
       <GameSwipePages
         items={tabValues}
@@ -57,6 +58,7 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
         getKey={(item) => item}
         pageStyle={swipe.pageStyle}
         interactionState={swipe.interactionState}
+        targetIndex={swipe.targetIndex}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => (
           <PlayerProfileFriendsTabPage {...props} tab={tab} />

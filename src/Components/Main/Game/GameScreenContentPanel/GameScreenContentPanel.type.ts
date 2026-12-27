@@ -5,6 +5,7 @@ export type GameScreenContentPanelProps = Omit<
   'className'
 > & {
   controls?: ReactNode
+  variant?: 'subtabs'
   controlsPlacement?: 'overlay'
   touchAction?: 'pan-y' | 'manipulation'
   enterAnimation?: 'slide-in-from-left' | 'slide-in-from-right'
