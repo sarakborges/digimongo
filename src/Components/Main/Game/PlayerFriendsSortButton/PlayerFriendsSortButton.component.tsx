@@ -12,7 +12,11 @@ export function PlayerFriendsSortButton({
   onSortChange
 }: PlayerFriendsSortButtonProps) {
   const directionLabel = getSortDirectionLabel(sortDirection)
-  const methodLabel = getTexts(sortMethod === 'friendCode' ? 'GAME_FRIENDS_FRIEND_CODE_LABEL' : 'GAME_COLLECTION_SORT_NAME')
+  const methodLabel = getTexts(
+    sortMethod === 'friendCode'
+      ? 'GAME_FRIENDS_FRIEND_CODE_LABEL'
+      : 'GAME_COLLECTION_SORT_NAME'
+  )
   const sortLabel = getTexts('GAME_FRIENDS_SORT_BUTTON_LABEL', {
     '{{METHOD}}': methodLabel,
     '{{DIRECTION}}': directionLabel
@@ -23,8 +27,16 @@ export function PlayerFriendsSortButton({
       sortValue={sortMethod}
       sortDirection={sortDirection}
       sortOptions={[
-        { value: 'name', label: getTexts('GAME_COLLECTION_SORT_NAME'), icon: <FaArrowDownAZ aria-hidden="true" /> },
-        { value: 'friendCode', label: getTexts('GAME_FRIENDS_FRIEND_CODE_LABEL'), icon: <FaHashtag aria-hidden="true" /> }
+        {
+          value: 'name',
+          label: getTexts('GAME_COLLECTION_SORT_NAME'),
+          icon: <FaArrowDownAZ aria-hidden="true" />
+        },
+        {
+          value: 'friendCode',
+          label: getTexts('GAME_FRIENDS_FRIEND_CODE_LABEL'),
+          icon: <FaHashtag aria-hidden="true" />
+        }
       ]}
       sortMenuLabel={sortLabel}
       sortButtonLabel={sortLabel}

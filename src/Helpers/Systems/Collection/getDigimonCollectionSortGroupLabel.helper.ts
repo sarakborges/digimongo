@@ -13,10 +13,12 @@ export function getDigimonCollectionSortGroupLabel(
   locale: string
 ) {
   if (sortMethod === 'name') {
-    return getDigimonDisplayName(digimon, species)
-      .trim()
-      .charAt(0)
-      .toLocaleUpperCase(locale) || '#'
+    return (
+      getDigimonDisplayName(digimon, species)
+        .trim()
+        .charAt(0)
+        .toLocaleUpperCase(locale) || '#'
+    )
   }
 
   if (sortMethod === 'recent') {
@@ -32,5 +34,7 @@ export function getDigimonCollectionSortGroupLabel(
   const start = Math.floor(cp / 1000) * 1000
   const numberFormat = new Intl.NumberFormat(locale)
 
-  return `${numberFormat.format(start)}–${numberFormat.format(start + 999)} ${getTexts('DIGIMON_CP_LABEL')}`
+  return `${numberFormat.format(start)}–${numberFormat.format(
+    start + 999
+  )} ${getTexts('DIGIMON_CP_LABEL')}`
 }

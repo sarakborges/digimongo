@@ -1,8 +1,8 @@
 import type {
   GameNotification,
   PlayerFriend,
-  PlayerFriendSortMethod,
-  PlayerFriendRequest
+  PlayerFriendRequest,
+  PlayerFriendSortMethod
 } from '../../../../Types'
 
 export type PlayerFriendsTab = 'list' | 'requests' | 'add'

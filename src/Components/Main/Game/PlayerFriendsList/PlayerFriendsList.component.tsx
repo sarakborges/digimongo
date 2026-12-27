@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react'
 
 import { getTextLocale, getTexts } from '@/Helpers/Language'
-import { getGroupedVisibleFriends, getVisibleFriends } from '@/Helpers/Systems/Friends'
+import {
+  getGroupedVisibleFriends,
+  getVisibleFriends
+} from '@/Helpers/Systems/Friends'
 
 import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
 import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
@@ -20,7 +23,14 @@ export function PlayerFriendsList({
   const [searchTerm, setSearchTerm] = useState('')
   const locale = getTextLocale()
   const visibleFriends = useMemo(
-    () => getVisibleFriends({ friends, searchTerm, locale, sortDirection, sortMethod }),
+    () =>
+      getVisibleFriends({
+        friends,
+        searchTerm,
+        locale,
+        sortDirection,
+        sortMethod
+      }),
     [friends, locale, searchTerm, sortDirection, sortMethod]
   )
   const groupedFriends = useMemo(

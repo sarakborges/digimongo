@@ -1,8 +1,8 @@
 import type {
   GameNotification,
   PlayerFriend,
-  PlayerFriendSortMethod,
   PlayerFriendRequest,
+  PlayerFriendSortMethod,
   SwipeDirection
 } from '../../../../Types'
 
