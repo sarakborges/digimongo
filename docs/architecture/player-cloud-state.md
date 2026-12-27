@@ -2,11 +2,11 @@
 
 ## Initial session
 
-The game waits for the player's first GPS position before initializing the authenticated cloud session. It sends one authenticated request:
+Restoring local authentication does not request player data. When the first GPS position is available, the game sends exactly one authenticated player-data request:
 
 `POST /api/players/bootstrap`
 
-The request contains the starting latitude and longitude. The backend resolves the player identity from the access token and returns the initial player state, inventory, friends, and world snapshot together. The player state is returned at the response root; the world snapshot contains Access Points, dungeons, and nearby spawns.
+The request contains the starting latitude and longitude. Do not call `GET /api/players/state` during this loading sequence; bootstrap already returns the player state, inventory, friends, and world snapshot. The backend resolves the player identity from the access token and returns the initial player state, inventory, friends, and world snapshot together. The player state is returned at the response root; the world snapshot contains Access Points, dungeons, and nearby spawns.
 
 The client normalizes the player state, inventory, and friends, stores the initial world snapshot, and applies it to the map after the map sources are ready. The first realtime position message marks the bootstrap snapshot as already loaded so the WebSocket does not fetch the same initial world again.
 
@@ -38,7 +38,7 @@ The Access Point repository continues to own spatial-cell memory caching, in-fli
 
 ## Boundaries
 
-- Do not fetch `/api/players/state` and `/api/players/inventory` separately during the initial session when the bootstrap endpoint is available.
+- The initial loading sequence must use only `POST /api/players/bootstrap` for player data. Never add a separate `GET /api/players/state` or inventory request to this sequence.
 - Do not fetch the initial world snapshot again over realtime after the bootstrap payload has already been applied.
 - Do not add a second query cache around the Access Point spatial repository.
 - Keep the authenticated player cache in memory only and clear it when the player session ends.
