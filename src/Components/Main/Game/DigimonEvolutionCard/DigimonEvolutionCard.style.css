@@ -25,6 +25,7 @@
   display: grid;
   grid-template-columns: var(--list-item-icon-size) minmax(0, 1fr);
   align-items: center;
+  gap: var(--space-3);
   width: 100%;
   min-width: 0;
   padding: 0;

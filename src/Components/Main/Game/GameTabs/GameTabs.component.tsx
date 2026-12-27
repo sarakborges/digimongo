@@ -1,9 +1,8 @@
 import { Fragment } from 'react'
 
 import { Button } from '@/DesignSystem/Button'
-
-import '@/Components/Main/Game/GameTabs/GameTabs.style.css'
 import type { GameTabsProps } from '@/Components/Main/Game/GameTabs/GameTabs.type'
+import '@/Components/Main/Game/GameTabs/GameTabs.style.css'
 
 export function GameTabs<Value extends string>({
   activeTab,

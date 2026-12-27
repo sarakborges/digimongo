@@ -3,8 +3,8 @@ import { getDigimonAttributePresentation } from '@/Helpers/Digimon'
 import { Button } from '@/DesignSystem/Button'
 import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
 import { DigimonDetailsClassification } from '@/Components/Main/Game/DigimonDetailsClassification'
-import '@/Components/Main/Game/DigimonEvolutionTarget/DigimonEvolutionTarget.style.css'
 import type { DigimonEvolutionTargetProps } from '@/Components/Main/Game/DigimonEvolutionTarget/DigimonEvolutionTarget.type'
+import '@/Components/Main/Game/DigimonEvolutionTarget/DigimonEvolutionTarget.style.css'
 
 export function DigimonEvolutionTarget({
   species,
