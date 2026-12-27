@@ -3,6 +3,10 @@
   flex-direction: column;
 }
 
+.inventory-category + .inventory-category {
+  margin-top: var(--space-6);
+}
+
 .inventory-category-heading {
   margin: 0;
 }
@@ -28,7 +32,7 @@
 }
 
 .inventory-category-toggle:focus-visible {
-  outline: 2px solid var(--palette-blue);
+  outline: var(--border-width-strong) solid var(--palette-blue);
   outline-offset: var(--space-1);
 }
 

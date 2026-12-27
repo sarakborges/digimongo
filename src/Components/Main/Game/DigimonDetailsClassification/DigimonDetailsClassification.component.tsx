@@ -1,8 +1,7 @@
-import type { DigimonDetailsClassificationProps } from './DigimonDetailsClassification.type'
+import { getTexts } from '@/Helpers/Language'
 
-import { getTexts } from '../../../../Helpers/Language'
-
-import './DigimonDetailsClassification.style.css'
+import '@/Components/Main/Game/DigimonDetailsClassification/DigimonDetailsClassification.style.css'
+import type { DigimonDetailsClassificationProps } from '@/Components/Main/Game/DigimonDetailsClassification/DigimonDetailsClassification.type'
 
 const fieldImagePaths: Record<string, string> = {
   'Dark Area': '/fields/da.webp',
@@ -19,8 +18,7 @@ const fieldImagePaths: Record<string, string> = {
 export function DigimonDetailsClassification({
   attribute,
   attributeImage,
-  fields,
-  alignment = 'center'
+  fields
 }: DigimonDetailsClassificationProps) {
   const label = [
     attribute && getTexts('GAME_DETAILS_ATTRIBUTE_LABEL') + ': ' + attribute,
@@ -30,7 +28,6 @@ export function DigimonDetailsClassification({
   return (
     <div
       className="digimon-details-screen-classifications"
-      data-alignment={alignment}
       role="group"
       aria-label={label}
     >

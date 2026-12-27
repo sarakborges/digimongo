@@ -1,8 +1,7 @@
 import { useState } from 'react'
 
-import type { WorldPointScreenHeaderProps } from './WorldPointScreenHeader.type'
-
-import './WorldPointScreenHeader.style.css'
+import '@/Components/Main/Game/WorldPointScreenHeader/WorldPointScreenHeader.style.css'
+import type { WorldPointScreenHeaderProps } from '@/Components/Main/Game/WorldPointScreenHeader/WorldPointScreenHeader.type'
 
 export function WorldPointScreenHeader({
   variant,
@@ -14,14 +13,18 @@ export function WorldPointScreenHeader({
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null)
   const imageVisible = Boolean(imageUrl) && failedImageUrl !== imageUrl
   const category = <p className="world-point-screen-eyebrow">{categoryLabel}</p>
-  const image = imageVisible && (
-    <img
-      className="world-point-screen-image"
-      src={imageUrl}
-      alt={name}
-      loading="lazy"
-      onError={() => setFailedImageUrl(imageUrl ?? null)}
-    />
+  const imageFrame = (
+    <div className="world-point-screen-image-frame">
+      {imageVisible && (
+        <img
+          className="world-point-screen-image"
+          src={imageUrl}
+          alt={name}
+          loading="lazy"
+          onError={() => setFailedImageUrl(imageUrl ?? null)}
+        />
+      )}
+    </div>
   )
 
   return (
@@ -33,10 +36,10 @@ export function WorldPointScreenHeader({
       {variant === 'access-point' ? (
         <div className="world-point-screen-hero">
           {category}
-          {image}
+          {imageFrame}
         </div>
       ) : (
-        image
+        imageFrame
       )}
       <header className="world-point-screen-header">
         {variant === 'dungeon' && category}

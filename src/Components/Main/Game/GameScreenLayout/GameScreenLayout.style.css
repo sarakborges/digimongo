@@ -10,7 +10,6 @@
   height: 100%;
   min-width: 0;
   min-height: 100%;
-  padding: var(--space-4) 0 0;
   overflow: hidden;
   color: var(--palette-white);
   pointer-events: auto;
@@ -26,14 +25,12 @@
   gap: var(--space-2);
 }
 
-.game-screen-layout-controls {
-  justify-content: flex-end;
+.game-screen-layout-tabs {
+  padding-top: var(--space-4);
 }
 
-.game-screen-layout[data-controls-alignment='center']
-  .game-screen-layout-controls {
-  justify-content: center;
-  width: 100%;
+.game-screen-layout-controls {
+  justify-content: flex-end;
 }
 
 .game-screen-layout-header-controls {
@@ -52,6 +49,7 @@
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
+  gap: var(--space-4);
   min-width: 0;
   min-height: 0;
   margin-bottom: calc(-1 * var(--space-4));

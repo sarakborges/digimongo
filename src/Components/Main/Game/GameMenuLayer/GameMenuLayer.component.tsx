@@ -1,12 +1,12 @@
 import type { FC } from 'react'
 
-import { DigitalEncyclopediaScreen } from '../DigitalEncyclopediaScreen'
-import { InventoryScreen } from '../InventoryScreen'
-import { MainMenuScreen } from '../MainMenuScreen'
-import { PlayerProfileScreen } from '../PlayerProfileScreen'
-import { QuestsScreen } from '../QuestsScreen'
-import { ResearchScreen } from '../ResearchScreen'
-import type { GameMenuLayerProps } from './GameMenuLayer.type'
+import { DigitalEncyclopediaScreen } from '@/Components/Main/Game/DigitalEncyclopediaScreen'
+import type { GameMenuLayerProps } from '@/Components/Main/Game/GameMenuLayer/GameMenuLayer.type'
+import { InventoryScreen } from '@/Components/Main/Game/InventoryScreen'
+import { MainMenuScreen } from '@/Components/Main/Game/MainMenuScreen'
+import { PlayerProfileScreen } from '@/Components/Main/Game/PlayerProfileScreen'
+import { QuestsScreen } from '@/Components/Main/Game/QuestsScreen'
+import { ResearchScreen } from '@/Components/Main/Game/ResearchScreen'
 
 export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   screen,

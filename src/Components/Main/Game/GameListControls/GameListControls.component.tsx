@@ -1,12 +1,13 @@
-import { Button } from '../../../../DesignSystem/Button'
-import { GameListSortScreen } from '../GameListSortScreen'
-import type { GameListControlsProps } from './GameListControls.type'
 import { FaList, FaTableCells } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { getSortDirectionLabel } from '../../../../Helpers/Systems/Sorting'
+import { getTexts } from '@/Helpers/Language'
+import { getSortDirectionLabel } from '@/Helpers/Systems/Sorting'
 
-import './GameListControls.style.css'
+import { Button } from '@/DesignSystem/Button'
+
+import '@/Components/Main/Game/GameListControls/GameListControls.style.css'
+import type { GameListControlsProps } from '@/Components/Main/Game/GameListControls/GameListControls.type'
+import { GameListSortScreen } from '@/Components/Main/Game/GameListSortScreen'
 
 export function GameListControls<Value extends string>({
   format,

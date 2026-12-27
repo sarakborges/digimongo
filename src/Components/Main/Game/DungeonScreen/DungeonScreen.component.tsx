@@ -1,11 +1,11 @@
 import type { FC } from 'react'
 
-import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
-import { GameScreenBackButton } from '../GameScreenBackButton'
-import { WorldPointScreen } from '../WorldPointScreen'
-import type { DungeonScreenProps } from './DungeonScreen.type'
+import { getTexts } from '@/Helpers/Language'
 
-import { getTexts } from '../../../../Helpers/Language'
+import type { DungeonScreenProps } from '@/Components/Main/Game/DungeonScreen/DungeonScreen.type'
+import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
+import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { WorldPointScreen } from '@/Components/Main/Game/WorldPointScreen'
 
 export const DungeonScreen: FC<DungeonScreenProps> = ({
   point,

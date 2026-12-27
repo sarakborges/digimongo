@@ -1,13 +1,13 @@
 import type { FC } from 'react'
 
-import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
-import { GameScreenBackButton } from '../GameScreenBackButton'
-import { PointOfInterestRewardControls } from './PointOfInterestRewardControls'
-import { WorldPointScreen } from '../WorldPointScreen'
-import type { PointOfInterestScreenProps } from './PointOfInterestScreen.type'
+import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
+import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { PointOfInterestRewardControls } from '@/Components/Main/Game/PointOfInterestScreen/PointOfInterestRewardControls'
+import { WorldPointScreen } from '@/Components/Main/Game/WorldPointScreen'
+import type { PointOfInterestScreenProps } from '@/Components/Main/Game/PointOfInterestScreen/PointOfInterestScreen.type'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { usePointOfInterestScreen } from '../../../../Helpers/Systems/PointOfInterest'
+import { getTexts } from '@/Helpers/Language'
+import { usePointOfInterestScreen } from '@/Helpers/Systems/PointOfInterest'
 
 export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   point,

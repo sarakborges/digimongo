@@ -1,13 +1,13 @@
 import { memo } from 'react'
 
-import { GameToastStack } from '../GameToastStack'
-import { Joystick } from '../Joystick'
-import { LoadingScreen } from '../LoadingScreen'
-import { MainMenuButton } from '../MainMenuButton'
-import { MapAttribution } from '../MapAttribution'
-import { PlayerProfileButton } from '../PlayerProfileButton'
-import { QuestsButton } from '../QuestsButton'
-import type { GameWorldOverlayProps } from './GameWorldOverlay.type'
+import { GameToastStack } from '@/Components/Main/Game/GameToastStack'
+import type { GameWorldOverlayProps } from '@/Components/Main/Game/GameWorldOverlay/GameWorldOverlay.type'
+import { Joystick } from '@/Components/Main/Game/Joystick'
+import { LoadingScreen } from '@/Components/Main/Game/LoadingScreen'
+import { MainMenuButton } from '@/Components/Main/Game/MainMenuButton'
+import { MapAttribution } from '@/Components/Main/Game/MapAttribution'
+import { PlayerProfileButton } from '@/Components/Main/Game/PlayerProfileButton'
+import { QuestsButton } from '@/Components/Main/Game/QuestsButton'
 
 export const GameWorldOverlay = memo(function GameWorldOverlay({
   isMapActive,

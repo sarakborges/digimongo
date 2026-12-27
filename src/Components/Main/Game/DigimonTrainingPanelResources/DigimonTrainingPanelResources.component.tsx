@@ -1,10 +1,11 @@
-import { GameListItem } from '../../../../DesignSystem/GameListItem'
-import type { DigimonTrainingPanelResourcesProps } from './DigimonTrainingPanelResources.type'
 import { FaBolt, FaGaugeHigh, FaMicrochip } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './DigimonTrainingPanelResources.style.css'
+import { GameListItem } from '@/DesignSystem/GameListItem'
+
+import '@/Components/Main/Game/DigimonTrainingPanelResources/DigimonTrainingPanelResources.style.css'
+import type { DigimonTrainingPanelResourcesProps } from '@/Components/Main/Game/DigimonTrainingPanelResources/DigimonTrainingPanelResources.type'
 
 export function DigimonTrainingPanelResources({
   speciesName,

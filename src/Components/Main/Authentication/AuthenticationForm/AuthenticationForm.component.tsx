@@ -1,13 +1,13 @@
 import type { FormEvent } from 'react'
 import { useState } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { Input } from '../../../../DesignSystem/Input'
-import type { AuthenticationFormProps } from './AuthenticationForm.type'
+import { getTexts } from '@/Helpers/Language'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { Button } from '@/DesignSystem/Button'
+import { Input } from '@/DesignSystem/Input'
 
-import './AuthenticationForm.style.css'
+import '@/Components/Main/Authentication/AuthenticationForm/AuthenticationForm.style.css'
+import type { AuthenticationFormProps } from '@/Components/Main/Authentication/AuthenticationForm/AuthenticationForm.type'
 
 export function AuthenticationForm({
   mode,

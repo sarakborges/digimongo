@@ -1,8 +1,8 @@
-import { PlayerFriendProfileScreen } from '../PlayerFriendProfileScreen'
-import { PlayerProfileFriendsTabs } from '../PlayerProfileFriendsTabs'
-import type { PlayerProfileFriendsProps } from './PlayerProfileFriends.type'
+import { usePlayerFriendActions } from '@/Helpers/Systems/Friends'
 
-import { usePlayerFriendActions } from '../../../../Helpers/Systems/Friends'
+import { PlayerFriendProfileScreen } from '@/Components/Main/Game/PlayerFriendProfileScreen'
+import type { PlayerProfileFriendsProps } from '@/Components/Main/Game/PlayerProfileFriends/PlayerProfileFriends.type'
+import { PlayerProfileFriendsTabs } from '@/Components/Main/Game/PlayerProfileFriendsTabs'
 
 export function PlayerProfileFriends({
   notifyGameEvent,

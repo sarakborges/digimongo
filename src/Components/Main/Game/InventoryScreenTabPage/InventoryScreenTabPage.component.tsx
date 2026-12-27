@@ -1,10 +1,10 @@
-import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { InventoryCategory } from '../InventoryCategory'
-import type { InventoryScreenTabPageProps } from './InventoryScreenTabPage.type'
+import { getTexts } from '@/Helpers/Language'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
+import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import { InventoryCategory } from '@/Components/Main/Game/InventoryCategory'
+import type { InventoryScreenTabPageProps } from '@/Components/Main/Game/InventoryScreenTabPage/InventoryScreenTabPage.type'
 
 export function InventoryScreenTabPage({
   tab,
@@ -16,11 +16,7 @@ export function InventoryScreenTabPage({
 
   return (
     <GameScreenContentPanel role="tabpanel">
-      <GameScreenScrollArea
-        contentSpacing="screen"
-        contentGap="relaxed"
-        gutter="wide"
-      >
+      <GameScreenScrollArea>
         {categories.length > 0 ? (
           categories.map(({ category, items }) => (
             <InventoryCategory

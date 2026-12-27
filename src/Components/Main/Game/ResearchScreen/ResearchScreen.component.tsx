@@ -1,17 +1,20 @@
 import { type FC, useState } from 'react'
 
-import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
-import { GameScreenBackButton } from '../GameScreenBackButton'
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameScreenLayout } from '../GameScreenLayout'
-import { GameSwipePages } from '../GameSwipePages'
-import { GameTabs } from '../GameTabs'
-import type { GameTabOption } from '../GameTabs'
-import { GameWorkInProgress } from '../GameWorkInProgress'
-import type { ResearchScreenProps, ResearchTab } from './ResearchScreen.type'
+import { getTexts } from '@/Helpers/Language'
+import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
+import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
+import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
+import { GameTabs } from '@/Components/Main/Game/GameTabs'
+import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
+import { GameWorkInProgress } from '@/Components/Main/Game/GameWorkInProgress'
+import type {
+  ResearchScreenProps,
+  ResearchTab
+} from '@/Components/Main/Game/ResearchScreen/ResearchScreen.type'
 
 export const ResearchScreen: FC<ResearchScreenProps> = ({
   showIntroduction,
@@ -33,7 +36,6 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
   return (
     <GameScreenLayout
       layer="background"
-      spacing="relaxed"
       enterAnimation="fade"
       tabs={
         <GameTabs
@@ -66,7 +68,6 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => (
           <GameScreenContentPanel
-            variant="centered"
             role="tabpanel"
             aria-label={getTexts(
               tab === 'compose'

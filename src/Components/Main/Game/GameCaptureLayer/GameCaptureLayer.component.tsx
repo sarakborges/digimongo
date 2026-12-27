@@ -1,8 +1,8 @@
 import type { FC } from 'react'
 
-import { CaptureScreen } from '../CaptureScreen'
-import { CaptureSuccessScreen } from '../CaptureSuccessScreen'
-import type { GameCaptureLayerProps } from './GameCaptureLayer.type'
+import { CaptureScreen } from '@/Components/Main/Game/CaptureScreen'
+import { CaptureSuccessScreen } from '@/Components/Main/Game/CaptureSuccessScreen'
+import type { GameCaptureLayerProps } from '@/Components/Main/Game/GameCaptureLayer/GameCaptureLayer.type'
 
 export const GameCaptureLayer: FC<GameCaptureLayerProps> = ({
   encounter,

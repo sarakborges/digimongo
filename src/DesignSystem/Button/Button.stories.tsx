@@ -1,8 +1,9 @@
 import type { ComponentProps } from 'react'
 
-import { Button } from './Button.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FaArrowUp, FaPencil } from 'react-icons/fa6'
+
+import { Button } from '@/DesignSystem/Button/Button.component'
 
 const meta = {
   title: 'Design System/Button/Button',

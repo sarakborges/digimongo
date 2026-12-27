@@ -12,7 +12,7 @@
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 1px;
+  width: var(--border-width);
   background: color-mix(in srgb, var(--palette-cyan) 30%, transparent);
   content: '';
   pointer-events: none;

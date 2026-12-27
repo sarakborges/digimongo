@@ -1,7 +1,7 @@
 import type {
   DigimonCollectionSortDirection,
   DigimonCollectionSortMethod
-} from '../../../../Types'
+} from '@/Types'
 
 export type DigimonCollectionScreenControlsProps = {
   format: 'table' | 'list'

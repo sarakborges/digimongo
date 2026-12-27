@@ -1,8 +1,7 @@
-import { Button } from '../Button'
-import type { GameDataTableEntryProps } from './GameDataTableEntry.type'
-
-import './GameDataTableEntry.style.css'
-import './GameDataTableEntryVariants.style.css'
+import { Button } from '@/DesignSystem/Button'
+import '@/DesignSystem/GameDataTableEntry/GameDataTableEntry.style.css'
+import type { GameDataTableEntryProps } from '@/DesignSystem/GameDataTableEntry/GameDataTableEntry.type'
+import '@/DesignSystem/GameDataTableEntry/GameDataTableEntryVariants.style.css'
 
 export function GameDataTableEntry({
   visual,

@@ -1,15 +1,14 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
-import { CaptureRewardsList } from '../CaptureRewardsList'
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameScreenLayout } from '../GameScreenLayout'
-import type { CaptureSuccessScreenProps } from './CaptureSuccessScreen.type'
+import { getTexts } from '@/Helpers/Language'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { Button } from '@/DesignSystem/Button'
 
-import './CaptureSuccessScreen.style.css'
+import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback'
+import { CaptureRewardsList } from '@/Components/Main/Game/CaptureRewardsList'
+import '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.style.css'
+import type { CaptureSuccessScreenProps } from '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.type'
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 
 export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   species,
@@ -21,13 +20,12 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
 }) => (
   <GameScreenLayout
     layer="dialog"
-    insets="dialog"
-    contentAlignment="center"
+    data-capture-success-screen
     role="dialog"
     aria-modal="true"
     aria-label={saveError ?? getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
   >
-    <GameScreenContentPanel variant="capture-success">
+    <div className="capture-success-screen-content">
       {!saveError && (
         <>
           <p
@@ -60,6 +58,6 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
           {getTexts('UI_RETURN_TO_MAP')}
         </Button>
       </div>
-    </GameScreenContentPanel>
+    </div>
   </GameScreenLayout>
 )

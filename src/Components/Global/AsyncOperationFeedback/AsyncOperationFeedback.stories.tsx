@@ -1,7 +1,8 @@
 import type { ComponentProps } from 'react'
 
-import { AsyncOperationFeedback } from './AsyncOperationFeedback.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback/AsyncOperationFeedback.component'
 
 const meta = {
   title: 'Components/Global/AsyncOperationFeedback/AsyncOperationFeedback',

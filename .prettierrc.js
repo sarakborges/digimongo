@@ -10,6 +10,7 @@ export default {
     '^.*Types/',
     '^.*Constants/',
     '^.*Helpers/',
+    '^.*DesignSystem/',
     '^.*Components/',
     '^(.*).css$'
   ],

@@ -1,11 +1,8 @@
-import { DigimonList } from '../DigimonList'
-import type { DigimonCollectionListProps } from './DigimonCollectionList.type'
+import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon'
+import { getTexts } from '@/Helpers/Language'
 
-import {
-  getDigimonCp,
-  getDigimonDisplayName
-} from '../../../../Helpers/Digimon'
-import { getTexts } from '../../../../Helpers/Language'
+import type { DigimonCollectionListProps } from '@/Components/Main/Game/DigimonCollectionList/DigimonCollectionList.type'
+import { DigimonList } from '@/Components/Main/Game/DigimonList'
 
 export function DigimonCollectionList({
   digimons,

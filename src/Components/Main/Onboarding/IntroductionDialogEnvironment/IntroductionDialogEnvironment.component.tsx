@@ -1,4 +1,4 @@
-import './IntroductionDialogEnvironment.style.css'
+import '@/Components/Main/Onboarding/IntroductionDialogEnvironment/IntroductionDialogEnvironment.style.css'
 
 export function IntroductionDialogEnvironment() {
   return (

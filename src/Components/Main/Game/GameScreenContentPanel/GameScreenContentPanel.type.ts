@@ -7,11 +7,5 @@ export type GameScreenContentPanelProps = Omit<
   controls?: ReactNode
   controlsPlacement?: 'overlay'
   touchAction?: 'pan-y' | 'manipulation'
-  variant?:
-    | 'capture-success'
-    | 'detail-carousel'
-    | 'loading'
-    | 'centered'
-    | 'menu-options'
-  animation?: 'slide-in'
+  enterAnimation?: 'slide-in-from-left' | 'slide-in-from-right'
 }

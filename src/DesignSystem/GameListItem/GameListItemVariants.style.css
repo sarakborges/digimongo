@@ -1,8 +1,9 @@
 .game-list-item[data-variant='inventory'] [data-slot='leading'] {
-  flex: 0 0 56px;
-  width: 56px;
-  height: 56px;
-  border: 1px solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
+  flex: 0 0 var(--list-item-artwork-size);
+  width: var(--list-item-artwork-size);
+  height: var(--list-item-artwork-size);
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--palette-cyan) 42%, transparent);
   border-radius: var(--radius-md);
   color: var(--palette-cyan);
   background: color-mix(in srgb, var(--palette-blue) 12%, transparent);
@@ -33,18 +34,16 @@
 }
 
 .game-list-item[data-variant='training-resource'] [data-slot='leading'] {
-  flex: 0 0 16px;
-  width: 16px;
-  height: 16px;
+  flex: 0 0 var(--icon-size-sm);
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
   color: var(--palette-white);
-  font-size: 13px;
-}
-
-.game-list-item[data-variant='training-resource'] [data-slot='copy'] {
-  display: block;
+  font-size: var(--font-size-sm);
 }
 
 .game-list-item[data-variant='training-resource'] [data-slot='title'] {
+  flex: 1 1 auto;
+  min-width: 0;
   color: color-mix(in srgb, var(--palette-white) 82%, transparent);
   font-size: var(--font-size-xs);
   font-weight: 750;

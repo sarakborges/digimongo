@@ -1,14 +1,13 @@
-import { Input } from '../../../../DesignSystem/Input'
-import { DigimonList } from '../DigimonList'
-import { DigitalEncyclopediaGrid } from '../DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import type { DigitalEncyclopediaListProps } from './DigitalEncyclopediaList.type'
-import { FaMagnifyingGlass } from 'react-icons/fa6'
+import { getTexts } from '@/Helpers/Language'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 
-import './DigitalEncyclopediaList.style.css'
+import { DigimonList } from '@/Components/Main/Game/DigimonList'
+import { DigitalEncyclopediaGrid } from '@/Components/Main/Game/DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
+import '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.style.css'
+import type { DigitalEncyclopediaListProps } from '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.type'
+import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 
 export function DigitalEncyclopediaList({
   speciesList,
@@ -27,18 +26,14 @@ export function DigitalEncyclopediaList({
   }))
 
   return (
-    <GameScreenContentPanel animation="slide-in">
-      <div className="digital-encyclopedia-screen-search">
-        <Input
-          id="digital-encyclopedia-search"
-          label={getTexts('GAME_ENCYCLOPEDIA_SEARCH_LABEL')}
-          icon={<FaMagnifyingGlass aria-hidden="true" />}
-          type="search"
-          value={searchTerm}
-          placeholder={getTexts('GAME_ENCYCLOPEDIA_SEARCH_PLACEHOLDER')}
-          onChange={(event) => onSearchChange(event.target.value)}
-        />
-      </div>
+    <GameScreenContentPanel enterAnimation="slide-in-from-left">
+      <HeaderSearch
+        id="digital-encyclopedia-search"
+        label={getTexts('GAME_ENCYCLOPEDIA_SEARCH_LABEL')}
+        placeholder={getTexts('GAME_ENCYCLOPEDIA_SEARCH_PLACEHOLDER')}
+        value={searchTerm}
+        onChange={onSearchChange}
+      />
 
       {speciesList.length > 0 ? (
         viewFormat === 'table' ? (
@@ -47,7 +42,7 @@ export function DigitalEncyclopediaList({
             onSelectSpecies={onSelectSpecies}
           />
         ) : (
-          <GameScreenScrollArea gutter="wide" contentSpacing="screen">
+          <GameScreenScrollArea>
             <DigimonList items={items} onSelect={onSelectSpecies} />
           </GameScreenScrollArea>
         )

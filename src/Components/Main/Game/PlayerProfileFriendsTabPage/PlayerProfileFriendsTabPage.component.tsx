@@ -1,7 +1,7 @@
-import { PlayerFriendAdd } from '../PlayerFriendAdd'
-import { PlayerFriendRequests } from '../PlayerFriendRequests'
-import { PlayerFriendsList } from '../PlayerFriendsList'
-import type { PlayerProfileFriendsTabPageProps } from './PlayerProfileFriendsTabPage.type'
+import { PlayerFriendAdd } from '@/Components/Main/Game/PlayerFriendAdd'
+import { PlayerFriendRequests } from '@/Components/Main/Game/PlayerFriendRequests'
+import { PlayerFriendsList } from '@/Components/Main/Game/PlayerFriendsList'
+import type { PlayerProfileFriendsTabPageProps } from '@/Components/Main/Game/PlayerProfileFriendsTabPage/PlayerProfileFriendsTabPage.type'
 
 export function PlayerProfileFriendsTabPage({
   tab,

@@ -1,10 +1,10 @@
-import { Modal } from '../../../../DesignSystem/Modal'
-import { GameConfirmationButtons } from '../GameConfirmationButtons'
-import type { LogoutConfirmationModalProps } from './LogoutConfirmationModal.type'
+import { getTexts } from '@/Helpers/Language'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { Modal } from '@/DesignSystem/Modal'
 
-import './LogoutConfirmationModal.style.css'
+import { GameConfirmationButtons } from '@/Components/Main/Game/GameConfirmationButtons'
+import '@/Components/Main/Game/LogoutConfirmationModal/LogoutConfirmationModal.style.css'
+import type { LogoutConfirmationModalProps } from '@/Components/Main/Game/LogoutConfirmationModal/LogoutConfirmationModal.type'
 
 export function LogoutConfirmationModal({
   open,

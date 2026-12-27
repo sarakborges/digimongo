@@ -1,12 +1,6 @@
-export type DigimonDetailsHeroProps = {
-  displayName: string
+import type { DigimonSpeciesIdentityProps } from '@/Components/Main/Game/DigimonSpeciesIdentity'
+
+export type DigimonDetailsHeroProps = DigimonSpeciesIdentityProps & {
   cp: number | null
   levelProgress: number
-  speciesImage?: string
-  speciesName?: string
-  attribute: string
-  attributeImage?: string
-  fields: string[]
-  showProgress?: boolean
-  onRequestRename?: () => void
 }

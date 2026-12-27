@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import type { FC } from 'react'
 
-import { GameScreenBackButton } from '../GameScreenBackButton'
-import { GameScreenLayout } from '../GameScreenLayout'
-import { LogoutConfirmationModal } from '../LogoutConfirmationModal'
-import { MainMenuScreenOptions } from '../MainMenuScreenOptions'
-import type { MainMenuScreenProps } from './MainMenuScreen.type'
+import { getTexts } from '@/Helpers/Language'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { LogoutConfirmationModal } from '@/Components/Main/Game/LogoutConfirmationModal'
+import type { MainMenuScreenProps } from '@/Components/Main/Game/MainMenuScreen/MainMenuScreen.type'
+import { MainMenuScreenOptions } from '@/Components/Main/Game/MainMenuScreenOptions'
 
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onClose,
@@ -22,8 +22,6 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   return (
     <GameScreenLayout
       layer="background"
-      spacing="relaxed"
-      topPadding="none"
       enterAnimation="fade"
       aria-label={getTexts('GAME_PLAYER_OPTIONS')}
       closeButton={

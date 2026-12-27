@@ -1,5 +1,6 @@
-import { LoadingSpinner } from './LoadingSpinner.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner/LoadingSpinner.component'
 
 const meta = {
   title: 'Design System/LoadingSpinner',

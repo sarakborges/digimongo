@@ -1,13 +1,13 @@
 import type { FC } from 'react'
 
-import { PlayerProfileMetricGroup } from '../PlayerProfileMetricGroup'
-import type { PlayerProfileMetricsListProps } from './PlayerProfileMetricsList.type'
 import { FaCircleQuestion } from 'react-icons/fa6'
 
-import { getTextLocale } from '../../../../Helpers/Language'
-import { getPlayerProfileMetricGroups } from '../../../../Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper'
+import { getTextLocale } from '@/Helpers/Language'
+import { getPlayerProfileMetricGroups } from '@/Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper'
 
-import './PlayerProfileMetricsList.style.css'
+import { PlayerProfileMetricGroup } from '@/Components/Main/Game/PlayerProfileMetricGroup'
+import '@/Components/Main/Game/PlayerProfileMetricsList/PlayerProfileMetricsList.style.css'
+import type { PlayerProfileMetricsListProps } from '@/Components/Main/Game/PlayerProfileMetricsList/PlayerProfileMetricsList.type'
 
 export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
   codeFragments,
@@ -42,11 +42,7 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
         </PlayerProfileMetricGroup>
       ))}
       {categoryGroups.map((group) => (
-        <PlayerProfileMetricGroup
-          key={group.title}
-          title={group.title}
-          variant="categories"
-        >
+        <PlayerProfileMetricGroup key={group.title} title={group.title}>
           <dl data-slot="category-grid">
             {group.metrics.map((metric) => (
               <div key={metric.label} data-slot="category-item">

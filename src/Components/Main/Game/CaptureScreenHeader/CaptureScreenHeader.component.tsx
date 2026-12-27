@@ -1,11 +1,12 @@
-import { Button } from '../../../../DesignSystem/Button'
-import { GameCp } from '../GameCp'
-import type { CaptureScreenHeaderProps } from './CaptureScreenHeader.type'
 import { FaPersonRunning } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './CaptureScreenHeader.style.css'
+import { Button } from '@/DesignSystem/Button'
+
+import '@/Components/Main/Game/CaptureScreenHeader/CaptureScreenHeader.style.css'
+import type { CaptureScreenHeaderProps } from '@/Components/Main/Game/CaptureScreenHeader/CaptureScreenHeader.type'
+import { GameCp } from '@/Components/Main/Game/GameCp'
 
 export function CaptureScreenHeader({
   name,

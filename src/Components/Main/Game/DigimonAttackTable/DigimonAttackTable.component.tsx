@@ -1,22 +1,22 @@
-import type { DigimonAttackTableProps } from './DigimonAttackTable.type'
+import { getTexts } from '@/Helpers/Language'
 
-import { getTexts } from '../../../../Helpers/Language'
-
-import './DigimonAttackTable.style.css'
-import './DigimonAttackTableVariants.style.css'
+import '@/Components/Main/Game/DigimonAttackTable/DigimonAttackTable.style.css'
+import type { DigimonAttackTableProps } from '@/Components/Main/Game/DigimonAttackTable/DigimonAttackTable.type'
 
 export function DigimonAttackTable({
   rows,
-  variant,
   ariaLabel,
   title
 }: DigimonAttackTableProps) {
+  const columnLabels = {
+    name: getTexts('DIGIMON_ATTACK_COLUMN_ATTACK'),
+    element: getTexts('DIGIMON_ATTACK_COLUMN_ELEMENT'),
+    damage: getTexts('DIGIMON_ATTACK_COLUMN_DAMAGE'),
+    cooldown: getTexts('DIGIMON_ATTACK_COLUMN_COOLDOWN')
+  }
+
   return (
-    <section
-      className="digimon-attack-table"
-      data-variant={variant}
-      aria-label={ariaLabel}
-    >
+    <section className="digimon-attack-table" aria-label={ariaLabel}>
       {title && <h3 className="digimon-attack-table-title">{title}</h3>}
       <div
         className="digimon-attack-table-content"
@@ -24,73 +24,46 @@ export function DigimonAttackTable({
         aria-label={ariaLabel}
       >
         <div className="digimon-attack-table-header" role="row">
-          <span
-            data-slot="header-cell"
-            data-column="attack"
-            role="columnheader"
-          >
-            {getTexts('DIGIMON_ATTACK_COLUMN_ATTACK')}
-          </span>
-          <span
-            data-slot="header-cell"
-            data-column="element"
-            role="columnheader"
-          >
-            {getTexts('DIGIMON_ATTACK_COLUMN_ELEMENT')}
-          </span>
-          <span
-            data-slot="header-cell"
-            data-column="damage"
-            role="columnheader"
-          >
-            {getTexts('DIGIMON_ATTACK_COLUMN_DAMAGE')}
-          </span>
-          <span
-            data-slot="header-cell"
-            data-column="cooldown"
-            role="columnheader"
-          >
-            {getTexts('DIGIMON_ATTACK_COLUMN_COOLDOWN')}
-          </span>
+          {Object.keys(columnLabels).map((column) => (
+            <span
+              key={column}
+              data-slot="header-cell"
+              data-column={column}
+              role="columnheader"
+            >
+              {columnLabels[column as keyof typeof columnLabels]}
+            </span>
+          ))}
         </div>
         <div className="digimon-attack-table-rows" role="rowgroup">
-          {rows.map((row) => (
-            <div
-              className="digimon-attack-table-row"
-              key={row.id}
-              role="row"
-              aria-label={row.ariaLabel}
-            >
-              <strong
-                className="digimon-attack-table-name"
-                data-slot="cell"
-                role="cell"
+          {rows.map((row) => {
+            const { id, ariaLabel: rowAriaLabel, ...cells } = row
+
+            return (
+              <div
+                className="digimon-attack-table-row"
+                key={id}
+                role="row"
+                aria-label={rowAriaLabel}
               >
-                {row.name}
-              </strong>
-              <span
-                className="digimon-attack-table-element"
-                data-slot="cell"
-                role="cell"
-              >
-                {row.element}
-              </span>
-              <span
-                className="digimon-attack-table-damage"
-                data-slot="cell"
-                role="cell"
-              >
-                {row.damage}
-              </span>
-              <span
-                className="digimon-attack-table-cooldown"
-                data-slot="cell"
-                role="cell"
-              >
-                {row.cooldown}
-              </span>
-            </div>
-          ))}
+                {Object.keys(cells).map((column) => {
+                  const cell = column as keyof typeof cells
+                  const Cell = cell === 'name' ? 'strong' : 'span'
+
+                  return (
+                    <Cell
+                      className={'digimon-attack-table-' + cell}
+                      data-slot="cell"
+                      key={cell}
+                      role="cell"
+                    >
+                      {cells[cell]}
+                    </Cell>
+                  )
+                })}
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>

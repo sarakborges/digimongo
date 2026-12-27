@@ -1,10 +1,11 @@
 import type { FC } from 'react'
 
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameScreenLayout } from '../GameScreenLayout'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { WorldPointScreenHeader } from '../WorldPointScreenHeader'
-import type { WorldPointScreenProps } from './WorldPointScreen.type'
+import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import '@/Components/Main/Game/WorldPointScreen/WorldPointScreen.style.css'
+import type { WorldPointScreenProps } from '@/Components/Main/Game/WorldPointScreen/WorldPointScreen.type'
+import { WorldPointScreenHeader } from '@/Components/Main/Game/WorldPointScreenHeader'
 
 export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   variant,
@@ -22,19 +23,14 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   return (
     <GameScreenLayout
       layer="overlay"
-      insets="world-point"
-      alignItems="center"
+      data-world-point-screen
       enterAnimation="slide-up"
-      controlsPadding={
-        variant === 'access-point' ? 'action-safe-area' : undefined
-      }
       aria-label={ariaLabel}
       closeButton={closeButton}
       controls={controls}
-      controlsAlignment="center"
     >
       <GameScreenContentPanel>
-        <GameScreenScrollArea gutter="none">
+        <GameScreenScrollArea>
           <WorldPointScreenHeader
             variant={variant}
             accent={accent}

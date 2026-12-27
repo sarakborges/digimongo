@@ -1,11 +1,11 @@
-import { DigimonCollectionGrid } from '../DigimonCollectionGrid'
-import { DigimonCollectionSearch } from '../DigimonCollectionSearch'
-import { DIGIMON_COLLECTION_TAB_VALUES } from '../DigimonCollectionTabs'
-import { DigitamaCollectionList } from '../DigitamaCollectionList'
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { GameSwipePages } from '../GameSwipePages'
-import type { DigimonCollectionScreenContentProps } from './DigimonCollectionScreenContent.type'
+import { DigimonCollectionGrid } from '@/Components/Main/Game/DigimonCollectionGrid'
+import type { DigimonCollectionScreenContentProps } from '@/Components/Main/Game/DigimonCollectionScreenContent/DigimonCollectionScreenContent.type'
+import { DigimonCollectionSearch } from '@/Components/Main/Game/DigimonCollectionSearch'
+import { DIGIMON_COLLECTION_TAB_VALUES } from '@/Components/Main/Game/DigimonCollectionTabs'
+import { DigitamaCollectionList } from '@/Components/Main/Game/DigitamaCollectionList'
+import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
 
 export function DigimonCollectionScreenContent({
   activeTab,
@@ -37,7 +37,7 @@ export function DigimonCollectionScreenContent({
               onChange={onSearchChange}
             />
           )}
-          <GameScreenScrollArea contentSpacing="compact" gutter="wide">
+          <GameScreenScrollArea>
             {tab === 'digimons' ? (
               <DigimonCollectionGrid
                 digimons={visibleDigimons}

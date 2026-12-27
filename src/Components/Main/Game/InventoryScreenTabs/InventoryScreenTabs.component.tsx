@@ -1,6 +1,6 @@
-import { GameSwipePages } from '../GameSwipePages'
-import { InventoryScreenTabPage } from '../InventoryScreenTabPage'
-import type { InventoryScreenTabsProps } from './InventoryScreenTabs.type'
+import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
+import { InventoryScreenTabPage } from '@/Components/Main/Game/InventoryScreenTabPage'
+import type { InventoryScreenTabsProps } from '@/Components/Main/Game/InventoryScreenTabs/InventoryScreenTabs.type'
 
 const inventoryTabValues = ['items', 'resources'] as const
 

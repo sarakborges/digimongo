@@ -9,18 +9,18 @@
 }
 
 .loading-spinner[data-size='small'] {
-  width: 34px;
-  height: 34px;
-  border-width: 3px;
+  width: var(--spinner-size-small);
+  height: var(--spinner-size-small);
+  border-width: var(--border-width-emphasis);
   border-color: color-mix(in srgb, var(--palette-white) 22%, transparent);
   border-top-color: var(--palette-cyan);
   border-right-color: var(--palette-cyan);
 }
 
 .loading-spinner[data-size='large'] {
-  width: 48px;
-  height: 48px;
-  border-width: 4px;
+  width: var(--control-height-large);
+  height: var(--control-height-large);
+  border-width: var(--spinner-border-width);
   border-color: color-mix(in srgb, var(--palette-cyan) 24%, transparent);
   border-top-color: var(--palette-cyan);
 }

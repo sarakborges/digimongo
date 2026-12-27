@@ -1,9 +1,10 @@
-import type { GameListSortOption } from '../GameListControls'
-import { GameListControls } from '../GameListControls'
-import type { InventoryScreenControlsProps } from './InventoryScreenControls.type'
 import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
+
+import type { GameListSortOption } from '@/Components/Main/Game/GameListControls'
+import { GameListControls } from '@/Components/Main/Game/GameListControls'
+import type { InventoryScreenControlsProps } from '@/Components/Main/Game/InventoryScreenControls/InventoryScreenControls.type'
 
 export function InventoryScreenControls({
   format,

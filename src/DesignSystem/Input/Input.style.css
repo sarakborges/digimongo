@@ -13,12 +13,14 @@
   border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--palette-navy) 62%, transparent);
   box-shadow:
-    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
-    inset 0 1px color-mix(in srgb, var(--palette-white) 4%, transparent);
+    0 var(--shadow-offset-sm) var(--shadow-blur-sm)
+      color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 var(--border-width)
+      color-mix(in srgb, var(--palette-white) 4%, transparent);
   transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
+    background-color var(--game-screen-transition-duration) ease,
+    border-color var(--game-screen-transition-duration) ease,
+    box-shadow var(--game-screen-transition-duration) ease;
 }
 
 .input-field[data-grow='true'] {

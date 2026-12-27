@@ -1,7 +1,7 @@
 .game-toast {
   max-width: 100%;
   padding: var(--space-2) var(--space-2);
-  border-left: 2px solid var(--palette-blue);
+  border-left: var(--border-width-strong) solid var(--palette-blue);
   border-radius: var(--radius-sm);
   color: var(--palette-white);
   background: color-mix(in srgb, var(--palette-navy) 90%, transparent);
@@ -13,7 +13,7 @@
   line-height: 1.35;
   text-align: right;
   text-transform: uppercase;
-  animation: game-toast-enter 180ms ease-out both;
+  animation: game-toast-enter var(--ui-transition-duration) ease-out both;
 }
 
 @keyframes game-toast-enter {

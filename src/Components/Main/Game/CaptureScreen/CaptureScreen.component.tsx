@@ -1,19 +1,20 @@
 import type { FC } from 'react'
 
-import { CaptureScreenArena } from '../CaptureScreenArena'
-import { CaptureScreenFailureResult } from '../CaptureScreenFailureResult'
-import { CaptureScreenHeader } from '../CaptureScreenHeader'
-import { CaptureScreenInstructions } from '../CaptureScreenInstructions'
-import { GameScreenLayout } from '../GameScreenLayout'
-import type { CaptureScreenProps } from './CaptureScreen.type'
-
-import { getDigimonCp } from '../../../../Helpers/Digimon'
-import { getTexts } from '../../../../Helpers/Language'
+import { getDigimonCp } from '@/Helpers/Digimon'
+import { getTexts } from '@/Helpers/Language'
 import {
   useCaptureFailureFlow,
   useCaptureMinigame,
   useCaptureSuccess
-} from '../../../../Helpers/Systems/Capture'
+} from '@/Helpers/Systems/Capture'
+
+import '@/Components/Main/Game/CaptureScreen/CaptureScreen.style.css'
+import type { CaptureScreenProps } from '@/Components/Main/Game/CaptureScreen/CaptureScreen.type'
+import { CaptureScreenArena } from '@/Components/Main/Game/CaptureScreenArena'
+import { CaptureScreenFailureResult } from '@/Components/Main/Game/CaptureScreenFailureResult'
+import { CaptureScreenHeader } from '@/Components/Main/Game/CaptureScreenHeader'
+import { CaptureScreenInstructions } from '@/Components/Main/Game/CaptureScreenInstructions'
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 
 export const CaptureScreen: FC<CaptureScreenProps> = ({
   encounter,
@@ -40,9 +41,8 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   return (
     <GameScreenLayout
       layer="overlay"
-      insets="capture"
-      contentGap="normal"
-      enterAnimation="slide-up-large"
+      data-capture-screen
+      enterAnimation="slide-up"
       data-capture-status={minigame.status}
       aria-label={getTexts('GAME_CAPTURE_SCREEN_LABEL', {
         '{{NAME}}': encounter.name

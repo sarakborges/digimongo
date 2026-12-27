@@ -1,2 +1,2 @@
-export { LoadingSpinner } from './LoadingSpinner.component'
-export type { LoadingSpinnerProps } from './LoadingSpinner.type'
+export { LoadingSpinner } from '@/DesignSystem/LoadingSpinner/LoadingSpinner.component'
+export type { LoadingSpinnerProps } from '@/DesignSystem/LoadingSpinner/LoadingSpinner.type'

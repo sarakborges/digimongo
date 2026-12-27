@@ -1,6 +1,3 @@
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { MainMenuScreenOption } from '../MainMenuScreenOption'
-import type { MainMenuScreenOptionsProps } from './MainMenuScreenOptions.type'
 import {
   FaBookOpen,
   FaBoxOpen,
@@ -9,9 +6,11 @@ import {
   FaRightFromBracket
 } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './MainMenuScreenOptions.style.css'
+import { MainMenuScreenOption } from '@/Components/Main/Game/MainMenuScreenOption'
+import '@/Components/Main/Game/MainMenuScreenOptions/MainMenuScreenOptions.style.css'
+import type { MainMenuScreenOptionsProps } from '@/Components/Main/Game/MainMenuScreenOptions/MainMenuScreenOptions.type'
 
 export function MainMenuScreenOptions({
   onOpenDigimons,
@@ -48,7 +47,7 @@ export function MainMenuScreenOptions({
   ]
 
   return (
-    <GameScreenContentPanel variant="menu-options">
+    <div className="main-menu-screen-options">
       <div className="main-menu-screen-options-links">
         {options.map((option) => (
           <MainMenuScreenOption key={option.title} {...option} />
@@ -62,6 +61,6 @@ export function MainMenuScreenOptions({
           onClick={onOpenLogout}
         />
       </div>
-    </GameScreenContentPanel>
+    </div>
   )
 }

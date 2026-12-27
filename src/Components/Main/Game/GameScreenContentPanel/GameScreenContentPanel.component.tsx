@@ -1,12 +1,10 @@
-import type { GameScreenContentPanelProps } from './GameScreenContentPanel.type'
-
-import './GameScreenContentPanel.style.css'
-import './GameScreenContentPanelMotion.style.css'
+import '@/Components/Main/Game/GameScreenContentPanel/GameScreenContentPanel.style.css'
+import type { GameScreenContentPanelProps } from '@/Components/Main/Game/GameScreenContentPanel/GameScreenContentPanel.type'
+import '@/Components/Main/Game/GameScreenContentPanel/GameScreenContentPanelMotion.style.css'
 
 export function GameScreenContentPanel({
   children,
-  variant,
-  animation,
+  enterAnimation,
   controls,
   controlsPlacement,
   touchAction,
@@ -16,8 +14,7 @@ export function GameScreenContentPanel({
     <div
       {...attributes}
       className="game-screen-content-panel"
-      data-variant={variant}
-      data-animation={animation}
+      data-enter-animation={enterAnimation}
       data-controls-placement={controlsPlacement}
       data-touch-action={touchAction}
     >

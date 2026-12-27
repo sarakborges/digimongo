@@ -1,9 +1,7 @@
-import { GameSurfaceCard } from '../GameSurfaceCard'
-import type { DigitalEncyclopediaDetailFactsProps } from './DigitalEncyclopediaDetailFacts.type'
+import { getTexts } from '@/Helpers/Language'
 
-import { getTexts } from '../../../../Helpers/Language'
-
-import './DigitalEncyclopediaDetailFacts.style.css'
+import '@/Components/Main/Game/DigitalEncyclopediaDetailFacts/DigitalEncyclopediaDetailFacts.style.css'
+import type { DigitalEncyclopediaDetailFactsProps } from '@/Components/Main/Game/DigitalEncyclopediaDetailFacts/DigitalEncyclopediaDetailFacts.type'
 
 export function DigitalEncyclopediaDetailFacts({
   species
@@ -41,7 +39,7 @@ export function DigitalEncyclopediaDetailFacts({
           {getTexts('GAME_ENCYCLOPEDIA_BASE_STATS_LABEL')}
         </h2>
         <div className="digital-encyclopedia-screen-stats">
-          <GameSurfaceCard variant="stat">
+          <div data-slot="stat">
             <span
               className="digital-encyclopedia-detail-facts-heading"
               data-variant="digimon-details-card-title"
@@ -50,8 +48,8 @@ export function DigitalEncyclopediaDetailFacts({
               {getTexts('DIGIMON_STAT_ATTACK')}
             </span>
             <strong data-slot="stat-value">{species.baseStats.attack}</strong>
-          </GameSurfaceCard>
-          <GameSurfaceCard variant="stat">
+          </div>
+          <div data-slot="stat">
             <span
               className="digital-encyclopedia-detail-facts-heading"
               data-variant="digimon-details-card-title"
@@ -60,8 +58,8 @@ export function DigitalEncyclopediaDetailFacts({
               {getTexts('DIGIMON_STAT_DEFENSE')}
             </span>
             <strong data-slot="stat-value">{species.baseStats.defense}</strong>
-          </GameSurfaceCard>
-          <GameSurfaceCard variant="stat">
+          </div>
+          <div data-slot="stat">
             <span
               className="digital-encyclopedia-detail-facts-heading"
               data-variant="digimon-details-card-title"
@@ -70,7 +68,7 @@ export function DigitalEncyclopediaDetailFacts({
               {getTexts('DIGIMON_STAT_STAMINA')}
             </span>
             <strong data-slot="stat-value">{species.baseStats.stamina}</strong>
-          </GameSurfaceCard>
+          </div>
         </div>
       </section>
     </>

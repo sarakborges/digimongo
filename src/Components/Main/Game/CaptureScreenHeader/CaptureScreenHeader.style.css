@@ -1,16 +1,18 @@
 .capture-screen-abandon {
   position: absolute;
   z-index: 5;
-  top: 18px;
-  left: 18px;
+  top: var(--space-4);
+  left: var(--space-4);
 }
 
 .capture-screen-header {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  grid-template-columns: var(--control-height) minmax(0, 1fr) var(
+      --control-height
+    );
   align-items: center;
   gap: var(--space-2);
-  min-height: 40px;
+  min-height: var(--control-height);
 }
 
 .capture-screen-identity {
@@ -30,5 +32,6 @@
   font-size: var(--font-size-2xl);
   font-weight: 750;
   line-height: 1.1;
-  text-shadow: 0 0 18px color-mix(in srgb, var(--palette-blue) 24%, transparent);
+  text-shadow: 0 0 var(--shadow-blur-md)
+    color-mix(in srgb, var(--palette-blue) 24%, transparent);
 }

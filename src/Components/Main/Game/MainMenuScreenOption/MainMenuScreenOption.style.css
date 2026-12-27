@@ -1,11 +1,11 @@
 .main-menu-screen-option-icon {
   display: grid;
-  flex: 0 0 48px;
+  flex: 0 0 var(--list-item-icon-size);
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: var(--list-item-icon-size);
+  height: var(--list-item-icon-size);
   color: var(--palette-blue);
-  font-size: 24px;
+  font-size: var(--font-size-2xl);
   filter: drop-shadow(
     0 0 10px color-mix(in srgb, var(--palette-blue) 28%, transparent)
   );

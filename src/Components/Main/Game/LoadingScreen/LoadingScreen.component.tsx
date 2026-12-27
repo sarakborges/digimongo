@@ -1,15 +1,14 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { LoadingSpinner } from '../../../../DesignSystem/LoadingSpinner'
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameScreenLayout } from '../GameScreenLayout'
-import type { LoadingScreenProps } from './LoadingScreen.type'
+import { getTexts } from '@/Helpers/Language'
+import { useLoadingScreenCompletion } from '@/Helpers/Systems/Loading'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { useLoadingScreenCompletion } from '../../../../Helpers/Systems/Loading'
+import { Button } from '@/DesignSystem/Button'
+import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner'
 
-import './LoadingScreen.style.css'
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import '@/Components/Main/Game/LoadingScreen/LoadingScreen.style.css'
+import type { LoadingScreenProps } from '@/Components/Main/Game/LoadingScreen/LoadingScreen.type'
 
 export const LoadingScreen: FC<LoadingScreenProps> = ({
   error,
@@ -28,8 +27,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
   return (
     <GameScreenLayout
       layer="background"
-      insets="loading"
-      contentAlignment="center"
+      data-loading-screen
       enterAnimation={isReady ? undefined : 'slide-up'}
       exitAnimation="fade"
       isExiting={isReady}
@@ -38,7 +36,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
       aria-busy={!isReady && !error}
       onTransitionEnd={handleTransitionEnd}
     >
-      <GameScreenContentPanel variant="loading">
+      <div className="loading-screen-content">
         {!error && <LoadingSpinner size="small" speed="fast" />}
         <h1 className="loading-screen-title">
           {error
@@ -51,7 +49,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
             {getTexts('GAME_LOCATION_TRY_AGAIN')}
           </Button>
         )}
-      </GameScreenContentPanel>
+      </div>
     </GameScreenLayout>
   )
 }

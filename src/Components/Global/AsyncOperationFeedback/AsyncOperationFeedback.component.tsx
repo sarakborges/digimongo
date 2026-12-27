@@ -1,10 +1,11 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../DesignSystem/Button'
-import type { AsyncOperationFeedbackProps } from './AsyncOperationFeedback.type'
 import { FaRotate } from 'react-icons/fa6'
 
-import './AsyncOperationFeedback.style.css'
+import { Button } from '@/DesignSystem/Button'
+
+import '@/Components/Global/AsyncOperationFeedback/AsyncOperationFeedback.style.css'
+import type { AsyncOperationFeedbackProps } from '@/Components/Global/AsyncOperationFeedback/AsyncOperationFeedback.type'
 
 export const AsyncOperationFeedback: FC<AsyncOperationFeedbackProps> = ({
   isSaving,

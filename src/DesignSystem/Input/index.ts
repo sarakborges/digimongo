@@ -1,2 +1,2 @@
-export { Input } from './Input.component'
-export type { InputProps } from './Input.type'
+export { Input } from '@/DesignSystem/Input/Input.component'
+export type { InputProps } from '@/DesignSystem/Input/Input.type'

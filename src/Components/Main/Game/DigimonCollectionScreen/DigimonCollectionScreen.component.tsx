@@ -1,14 +1,14 @@
 import type { FC } from 'react'
 
-import { GameScreenLayout } from '../GameScreenLayout'
-import { getTexts } from '../../../../Helpers/Language'
-import { useDigimonCollectionScreen } from '../../../../Helpers/Systems/Collection'
-import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
-import { DigimonCollectionScreenControls } from '../DigimonCollectionScreenControls'
-import { DigimonCollectionScreenContent } from '../DigimonCollectionScreenContent'
-import { GameScreenBackButton } from '../GameScreenBackButton'
-import * as CollectionTabs from '../DigimonCollectionTabs'
-import type { DigimonCollectionScreenProps } from './DigimonCollectionScreen.type'
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { getTexts } from '@/Helpers/Language'
+import { useDigimonCollectionScreen } from '@/Helpers/Systems/Collection'
+import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
+import { DigimonCollectionScreenControls } from '@/Components/Main/Game/DigimonCollectionScreenControls'
+import { DigimonCollectionScreenContent } from '@/Components/Main/Game/DigimonCollectionScreenContent'
+import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import * as CollectionTabs from '@/Components/Main/Game/DigimonCollectionTabs'
+import type { DigimonCollectionScreenProps } from '@/Components/Main/Game/DigimonCollectionScreen/DigimonCollectionScreen.type'
 
 export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   collection,
@@ -33,6 +33,8 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
     tabValues: CollectionTabs.DIGIMON_COLLECTION_TAB_VALUES,
     onNavigate: screen.setActiveTab
   })
+
+  if (hidden) return null
 
   return (
     <GameScreenLayout
@@ -69,7 +71,6 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       onPointerUp={swipe.handlePointerUp}
       onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
-      aria-hidden={hidden}
     >
       <DigimonCollectionScreenContent
         activeTab={screen.activeTab}

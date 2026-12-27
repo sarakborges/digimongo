@@ -15,7 +15,7 @@
 
 .player-profile-screen-level-heading [data-slot='level-value'] {
   color: var(--palette-blue);
-  font-size: 42px;
+  font-size: var(--font-size-display-sm);
   font-weight: 900;
   line-height: 0.95;
   font-variant-numeric: tabular-nums;
@@ -30,13 +30,14 @@
 }
 
 .player-profile-screen-experience {
-  height: 6px;
+  height: var(--space-1-5);
   margin: 0;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--palette-blue) 30%, transparent);
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--palette-blue) 30%, transparent);
   border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
-  box-shadow: inset 0 1px 2px
+  box-shadow: inset 0 var(--border-width) var(--space-0-5)
     color-mix(in srgb, var(--palette-navy) 40%, transparent);
 }
 
@@ -48,7 +49,7 @@
   background: var(--palette-blue);
   box-shadow: 0 0 10px color-mix(in srgb, var(--palette-blue) 50%, transparent);
   transform-origin: left center;
-  transition: transform 280ms ease;
+  transition: transform var(--ui-transition-duration-slow) ease;
 }
 
 .player-profile-screen-experience-value {

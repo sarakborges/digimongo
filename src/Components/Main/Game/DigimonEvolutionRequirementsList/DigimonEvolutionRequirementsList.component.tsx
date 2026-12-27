@@ -1,11 +1,12 @@
-import type { DigimonPatternRequirementType } from '../../../../Types'
-import { DigimonEvolutionRequirement } from '../DigimonEvolutionRequirement'
-import type { DigimonEvolutionRequirementsListProps } from './DigimonEvolutionRequirementsList.type'
+import type { DigimonPatternRequirementType } from '@/Types'
 
 import {
   getDigimonEvolutionAvailableUnits,
   getDigimonEvolutionRequirementLabel
-} from '../../../../Helpers/DigimonEvolution'
+} from '@/Helpers/DigimonEvolution'
+
+import { DigimonEvolutionRequirement } from '@/Components/Main/Game/DigimonEvolutionRequirement'
+import type { DigimonEvolutionRequirementsListProps } from '@/Components/Main/Game/DigimonEvolutionRequirementsList/DigimonEvolutionRequirementsList.type'
 
 const getRequirementKey = (
   type: DigimonPatternRequirementType,

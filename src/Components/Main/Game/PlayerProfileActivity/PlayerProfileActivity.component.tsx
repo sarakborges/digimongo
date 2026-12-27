@@ -1,11 +1,10 @@
 import type { FC } from 'react'
 
-import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'
-import { PlayerProfileMetricsList } from '../PlayerProfileMetricsList'
-import { PlayerProfileStreaks } from '../PlayerProfileStreaks'
-import type { PlayerProfileActivityProps } from './PlayerProfileActivity.type'
-
-import './PlayerProfileActivity.style.css'
+import '@/Components/Main/Game/PlayerProfileActivity/PlayerProfileActivity.style.css'
+import type { PlayerProfileActivityProps } from '@/Components/Main/Game/PlayerProfileActivity/PlayerProfileActivity.type'
+import { PlayerProfileLevelProgress } from '@/Components/Main/Game/PlayerProfileLevelProgress'
+import { PlayerProfileMetricsList } from '@/Components/Main/Game/PlayerProfileMetricsList'
+import { PlayerProfileStreaks } from '@/Components/Main/Game/PlayerProfileStreaks'
 
 export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
   experience,

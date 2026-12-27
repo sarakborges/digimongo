@@ -2,16 +2,17 @@
   pointer-events: auto;
   position: absolute;
   z-index: 30;
-  top: 20px;
-  left: 20px;
-  width: 56px;
-  height: 56px;
+  top: var(--space-5);
+  left: var(--space-5);
+  width: var(--joystick-size);
+  height: var(--joystick-size);
   border: 0;
   border-radius: 50%;
   background: color-mix(in srgb, var(--palette-navy) 78%, transparent);
   box-shadow:
     0 5px 16px color-mix(in srgb, var(--palette-navy) 28%, transparent),
-    0 0 18px color-mix(in srgb, var(--palette-cyan) 10%, transparent);
+    0 0 var(--shadow-blur-md)
+      color-mix(in srgb, var(--palette-cyan) 10%, transparent);
   touch-action: none;
   user-select: none;
   cursor: grab;
@@ -21,8 +22,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 21px;
-  height: 21px;
+  width: var(--joystick-stick-size);
+  height: var(--joystick-stick-size);
   border: 0;
   border-radius: 50%;
   background: var(--palette-blue);
@@ -36,7 +37,8 @@
 .joystick[data-state='active'] {
   box-shadow:
     0 5px 16px color-mix(in srgb, var(--palette-navy) 28%, transparent),
-    0 0 18px color-mix(in srgb, var(--palette-blue) 18%, transparent);
+    0 0 var(--shadow-blur-md)
+      color-mix(in srgb, var(--palette-blue) 18%, transparent);
   cursor: grabbing;
 }
 

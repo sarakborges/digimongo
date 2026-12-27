@@ -1,3 +1,19 @@
+.game-screen-layout[data-loading-screen] {
+  padding: var(--space-6) var(--space-10) var(--space-15);
+}
+
+.loading-screen-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 0 1 auto;
+  width: 240px;
+  justify-items: center;
+  gap: var(--space-4);
+  margin: auto;
+  text-align: center;
+}
+
 .loading-screen-title {
   margin: var(--space-1) 0 0;
   font-size: var(--font-size-xl);

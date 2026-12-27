@@ -1,7 +1,8 @@
-import { DigimonAttackTable } from '../DigimonAttackTable'
-import type { DigimonDetailsAttacksProps } from './DigimonDetailsAttacks.type'
+import { getTexts } from '@/Helpers/Language'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { DigimonAttackTable } from '@/Components/Main/Game/DigimonAttackTable'
+import '@/Components/Main/Game/DigimonDetailsAttacks/DigimonDetailsAttacks.style.css'
+import type { DigimonDetailsAttacksProps } from '@/Components/Main/Game/DigimonDetailsAttacks/DigimonDetailsAttacks.type'
 
 export function DigimonDetailsAttacks({ attacks }: DigimonDetailsAttacksProps) {
   const rows = attacks.map(({ label, attack }) => ({
@@ -30,10 +31,19 @@ export function DigimonDetailsAttacks({ attacks }: DigimonDetailsAttacksProps) {
   }))
 
   return (
-    <DigimonAttackTable
-      rows={rows}
-      variant="details"
-      ariaLabel={getTexts('DIGIMON_ATTACKS_LABEL')}
-    />
+    <div className="digimon-details-attacks">
+      {rows.map((row, index) => {
+        const title = attacks[index].label
+
+        return (
+          <DigimonAttackTable
+            key={row.id}
+            rows={[row]}
+            title={title}
+            ariaLabel={getTexts('DIGIMON_ATTACKS_LABEL') + ': ' + title}
+          />
+        )
+      })}
+    </div>
   )
 }

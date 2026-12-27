@@ -1,9 +1,8 @@
-import { DigimonDetailsHero } from '../DigimonDetailsHero'
-import type { DigitalEncyclopediaDetailHeaderProps } from './DigitalEncyclopediaDetailHeader.type'
+import { getDigimonAttributePresentation } from '@/Helpers/Digimon'
 
-import { getDigimonAttributePresentation } from '../../../../Helpers/Digimon'
-
-import './DigitalEncyclopediaDetailHeader.style.css'
+import { DigimonSpeciesIdentity } from '@/Components/Main/Game/DigimonSpeciesIdentity'
+import '@/Components/Main/Game/DigitalEncyclopediaDetailHeader/DigitalEncyclopediaDetailHeader.style.css'
+import type { DigitalEncyclopediaDetailHeaderProps } from '@/Components/Main/Game/DigitalEncyclopediaDetailHeader/DigitalEncyclopediaDetailHeader.type'
 
 export function DigitalEncyclopediaDetailHeader({
   species
@@ -14,16 +13,13 @@ export function DigitalEncyclopediaDetailHeader({
 
   return (
     <header className="digital-encyclopedia-screen-detail-header">
-      <DigimonDetailsHero
+      <DigimonSpeciesIdentity
         displayName={species.name}
-        cp={null}
-        levelProgress={0}
         speciesImage={species.image}
         speciesName={species.name}
         attribute={attribute}
         attributeImage={attributeImage}
         fields={species.fields}
-        showProgress={false}
       />
     </header>
   )

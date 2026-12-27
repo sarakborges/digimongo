@@ -12,8 +12,10 @@
   color: var(--palette-white);
   background-color: var(--palette-blue);
   box-shadow:
-    0 5px 14px color-mix(in srgb, var(--palette-navy) 28%, transparent),
-    0 0 14px color-mix(in srgb, var(--palette-blue) 16%, transparent);
+    0 var(--shadow-offset-sm) var(--shadow-blur-sm)
+      color-mix(in srgb, var(--palette-navy) 28%, transparent),
+    0 0 var(--shadow-blur-sm)
+      color-mix(in srgb, var(--palette-blue) 16%, transparent);
   transition:
     background-color 180ms ease,
     box-shadow 180ms ease,
@@ -24,8 +26,10 @@
 .button:hover {
   background-color: var(--palette-blue);
   box-shadow:
-    0 7px 18px color-mix(in srgb, var(--palette-navy) 32%, transparent),
-    0 0 18px color-mix(in srgb, var(--palette-blue) 28%, transparent);
+    0 var(--shadow-offset-md) var(--shadow-blur-md)
+      color-mix(in srgb, var(--palette-navy) 32%, transparent),
+    0 0 var(--shadow-blur-md)
+      color-mix(in srgb, var(--palette-blue) 28%, transparent);
 }
 
 .button:active {
@@ -33,8 +37,8 @@
 }
 
 .button:focus-visible {
-  outline: 2px solid var(--palette-white);
-  outline-offset: 2px;
+  outline: var(--border-width-strong) solid var(--palette-white);
+  outline-offset: var(--space-0-5);
 }
 
 .button:disabled {

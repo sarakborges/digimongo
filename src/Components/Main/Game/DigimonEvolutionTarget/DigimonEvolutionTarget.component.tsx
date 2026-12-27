@@ -1,10 +1,9 @@
-import { DigimonArtwork } from '../DigimonArtwork'
-import { DigimonDetailsClassification } from '../DigimonDetailsClassification'
-import type { DigimonEvolutionTargetProps } from './DigimonEvolutionTarget.type'
+import { getDigimonAttributePresentation } from '@/Helpers/Digimon'
 
-import { getDigimonAttributePresentation } from '../../../../Helpers/Digimon'
-
-import './DigimonEvolutionTarget.style.css'
+import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
+import { DigimonDetailsClassification } from '@/Components/Main/Game/DigimonDetailsClassification'
+import '@/Components/Main/Game/DigimonEvolutionTarget/DigimonEvolutionTarget.style.css'
+import type { DigimonEvolutionTargetProps } from '@/Components/Main/Game/DigimonEvolutionTarget/DigimonEvolutionTarget.type'
 
 export function DigimonEvolutionTarget({
   species,
@@ -36,7 +35,6 @@ export function DigimonEvolutionTarget({
           attribute={attribute}
           attributeImage={attributeImage}
           fields={species.fields ?? []}
-          alignment="start"
         />
       </span>
     </button>

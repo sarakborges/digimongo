@@ -1,17 +1,17 @@
-import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
-import { GameDataTableEntry } from '../../../../DesignSystem/GameDataTableEntry'
-import { DigimonArtwork } from '../DigimonArtwork'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import type { DigitalEncyclopediaGridProps } from './DigitalEncyclopediaGrid.type'
+import { GameDataTable } from '@/DesignSystem/GameDataTable'
+import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 
-import './DigitalEncyclopediaGrid.style.css'
+import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
+import '@/Components/Main/Game/DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.style.css'
+import type { DigitalEncyclopediaGridProps } from '@/Components/Main/Game/DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.type'
+import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 
 export function DigitalEncyclopediaGrid({
   speciesList,
   onSelectSpecies
 }: DigitalEncyclopediaGridProps) {
   return (
-    <GameScreenScrollArea gutter="wide" contentSpacing="screen">
+    <GameScreenScrollArea>
       <GameDataTable
         items={speciesList}
         getKey={(species) => species.id}
