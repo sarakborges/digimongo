@@ -6,7 +6,7 @@
   margin-top: var(--space-2);
   padding: var(--space-1) var(--space-4);
   background: var(--palette-navy);
-  border-radius: 32px;
+  border: 32px;
 }
 
 .digimon-details-screen-classifications [data-slot='attribute-image'],
