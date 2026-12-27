@@ -28,13 +28,8 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
   if (displayFormat === 'table') {
     return (
       <GameDataTableEntry
-        visual={
-          item.artwork ? (
-            <img src={item.artwork} alt="" aria-hidden="true" />
-          ) : (
-            icon
-          )
-        }
+        visual={icon}
+        artwork={item.artwork}
         title={item.name}
         meta={quantity}
         variant="inventory"
@@ -46,6 +41,7 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
     <GameListItem
       variant="inventory"
       leading={icon}
+      leadingArtwork={item.artwork}
       title={item.name}
       description={item.description}
       trailing={quantity}

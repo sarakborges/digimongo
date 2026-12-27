@@ -11,6 +11,7 @@ export function GameDataTableEntry({
   onClick,
   metaPosition = 'after-title',
   artworkEffect = 'none',
+  artwork,
   variant
 }: GameDataTableEntryProps) {
   const metaElement =
@@ -20,7 +21,17 @@ export function GameDataTableEntry({
   const content = (
     <>
       {metaPosition === 'before-artwork' && metaElement}
-      <span className="game-data-table-entry-visual">{visual}</span>
+      {artwork ? (
+        <img
+          className="game-data-table-entry-artwork"
+          src={artwork}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+        />
+      ) : (
+        <span className="game-data-table-entry-visual">{visual}</span>
+      )}
       <span className="game-data-table-entry-copy">
         <strong className="game-data-table-entry-title">{title}</strong>
         {metaPosition === 'after-title' && metaElement}

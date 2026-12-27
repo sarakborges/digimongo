@@ -5,6 +5,7 @@ import '@/DesignSystem/GameListItem/GameListItemVariants.style.css'
 
 export function GameListItem({
   leading,
+  leadingArtwork,
   title,
   description,
   status,
@@ -25,7 +26,17 @@ export function GameListItem({
   )
   const content = (
     <>
-      {leading != null && <span data-slot="leading">{leading}</span>}
+      {leadingArtwork ? (
+        <img
+          className="game-list-item-artwork"
+          src={leadingArtwork}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+        />
+      ) : (
+        leading != null && <span data-slot="leading">{leading}</span>
+      )}
       {variant === 'training-resource' ? (
         itemContent
       ) : (

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 export type GameDataTableEntryProps = {
   visual: ReactNode
+  artwork?: string
   title: ReactNode
   meta?: ReactNode
   ariaLabel?: string

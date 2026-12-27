@@ -19,6 +19,14 @@
   place-items: center;
 }
 
+.game-data-table-entry-artwork {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--list-item-artwork-size);
+  height: var(--list-item-artwork-size);
+  object-fit: contain;
+}
+
 .game-data-table-entry-copy {
   display: grid;
   justify-items: center;
