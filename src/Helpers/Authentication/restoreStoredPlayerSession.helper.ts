@@ -5,9 +5,7 @@ import {
 import type { PlayerSessionRestoreResult } from './PlayerSessionRestoreResult.type'
 import { refreshPlayerSession } from './refreshPlayerSession.helper'
 
-export async function restoreStoredPlayerSession(): Promise<
-  PlayerSessionRestoreResult
-> {
+export async function restoreStoredPlayerSession(): Promise<PlayerSessionRestoreResult> {
   const accessToken = window.localStorage.getItem(
     PLAYER_CLOUD_TOKEN_STORAGE_KEY
   )
