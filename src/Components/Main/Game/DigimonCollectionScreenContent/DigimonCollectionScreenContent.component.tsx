@@ -13,6 +13,7 @@ export function DigimonCollectionScreenContent({
   collectionCount,
   searchTerm,
   visibleDigimons,
+  sortMethod,
   digitamas,
   speciesById,
   pageStyle,
@@ -43,6 +44,7 @@ export function DigimonCollectionScreenContent({
                 digimons={visibleDigimons}
                 collectionCount={collectionCount}
                 speciesById={speciesById}
+                sortMethod={sortMethod}
                 onSelect={onSelect}
                 displayFormat={displayFormat}
               />

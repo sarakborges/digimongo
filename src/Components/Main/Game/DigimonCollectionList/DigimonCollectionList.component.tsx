@@ -1,5 +1,6 @@
 import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon'
-import { getTexts } from '@/Helpers/Language'
+import { getTextLocale, getTexts } from '@/Helpers/Language'
+import { getDigimonCollectionSortGroupLabel } from '@/Helpers/Systems/Collection'
 
 import type { DigimonCollectionListProps } from '@/Components/Main/Game/DigimonCollectionList/DigimonCollectionList.type'
 import { DigimonList } from '@/Components/Main/Game/DigimonList'
@@ -7,6 +8,7 @@ import { DigimonList } from '@/Components/Main/Game/DigimonList'
 export function DigimonCollectionList({
   digimons,
   speciesById,
+  sortMethod,
   onSelect
 }: DigimonCollectionListProps) {
   const items = digimons.map((digimon) => {
@@ -29,7 +31,8 @@ export function DigimonCollectionList({
       image: species?.image,
       name,
       description: `${getTexts('DIGIMON_CP_LABEL')} ${cp ?? '—'}`,
-      ariaLabel
+      ariaLabel,
+      group: getDigimonCollectionSortGroupLabel(digimon, species, sortMethod, getTextLocale())
     }
   })
 

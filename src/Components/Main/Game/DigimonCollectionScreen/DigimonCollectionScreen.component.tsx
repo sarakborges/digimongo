@@ -78,6 +78,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         collectionCount={collection.length}
         searchTerm={screen.searchTerm}
         visibleDigimons={screen.visibleDigimons}
+        sortMethod={screen.sortMethod}
         digitamas={digitamas}
         speciesById={speciesById}
         pageStyle={swipe.pageStyle}
