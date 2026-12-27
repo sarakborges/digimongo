@@ -8,6 +8,7 @@ export function InventoryScreenTabs({
   screen,
   pageStyle,
   interactionState,
+  targetIndex,
   onTransitionEnd
 }: InventoryScreenTabsProps) {
   return (
@@ -17,6 +18,7 @@ export function InventoryScreenTabs({
       getKey={(item) => item}
       pageStyle={pageStyle}
       interactionState={interactionState}
+      targetIndex={targetIndex}
       onTransitionEnd={onTransitionEnd}
       renderPage={(tab) => (
         <InventoryScreenTabPage

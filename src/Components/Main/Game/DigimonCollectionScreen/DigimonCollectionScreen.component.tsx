@@ -48,7 +48,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           activeTab={screen.activeTab}
           collectionCount={collection.length}
           digitamaCount={digitamas.length}
-          onChange={screen.setActiveTab}
+          onChange={swipe.navigateTo}
         />
       }
       controls={
@@ -81,6 +81,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         speciesById={speciesById}
         pageStyle={swipe.pageStyle}
         interactionState={swipe.interactionState}
+        targetIndex={swipe.targetIndex}
         onTransitionEnd={swipe.handleTransitionEnd}
         onSearchChange={screen.setSearchTerm}
         onSelect={onSelect}

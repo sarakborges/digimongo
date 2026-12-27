@@ -54,7 +54,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
           activeTab={screen.activeTab}
           tabs={tabs}
           ariaLabel={getTexts('GAME_INVENTORY_TABS_LABEL')}
-          onChange={screen.setActiveTab}
+          onChange={swipe.navigateTo}
         />
       }
       controls={
@@ -82,6 +82,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
           screen={screen}
           pageStyle={swipe.pageStyle}
           interactionState={swipe.interactionState}
+          targetIndex={swipe.targetIndex}
           onTransitionEnd={swipe.handleTransitionEnd}
         />
       )}

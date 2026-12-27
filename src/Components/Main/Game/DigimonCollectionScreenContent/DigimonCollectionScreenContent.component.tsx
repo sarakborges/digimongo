@@ -18,6 +18,7 @@ export function DigimonCollectionScreenContent({
   speciesById,
   pageStyle,
   interactionState,
+  targetIndex,
   onTransitionEnd,
   onSearchChange,
   onSelect
@@ -29,6 +30,7 @@ export function DigimonCollectionScreenContent({
       getKey={(item) => item}
       pageStyle={pageStyle}
       interactionState={interactionState}
+      targetIndex={targetIndex}
       onTransitionEnd={onTransitionEnd}
       renderPage={(tab) => (
         <GameScreenContentPanel role="tabpanel">

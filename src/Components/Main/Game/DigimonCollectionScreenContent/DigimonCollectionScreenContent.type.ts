@@ -18,6 +18,7 @@ export type DigimonCollectionScreenContentProps = {
   speciesById: Record<string, DigimonSpecies>
   pageStyle: CSSProperties
   interactionState?: 'dragging' | 'settling'
+  targetIndex?: number
   onTransitionEnd: TransitionEventHandler<HTMLDivElement>
   onSearchChange: (value: string) => void
   onSelect: (digimon: CapturedDigimon) => void
