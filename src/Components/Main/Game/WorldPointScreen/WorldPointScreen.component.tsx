@@ -10,7 +10,6 @@ import { WorldPointScreenHeader } from '@/Components/Main/Game/WorldPointScreenH
 export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   variant,
   ariaLabel,
-  categoryLabel,
   name,
   imageUrl,
   children,
@@ -32,9 +31,7 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
       <GameScreenContentPanel>
         <GameScreenScrollArea>
           <WorldPointScreenHeader
-            variant={variant}
             accent={accent}
-            categoryLabel={categoryLabel}
             name={name}
             imageUrl={imageUrl}
           />

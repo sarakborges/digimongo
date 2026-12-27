@@ -15,7 +15,7 @@ export function updatePlayerRangeAnimationFrame(
     return
   }
 
-  if (!state.mapContainer.classList.contains('game-map-visible')) {
+  if (state.mapContainer.dataset.visible !== 'true') {
     state.animationFrame = null
     return
   }
@@ -42,7 +42,8 @@ export function updatePlayerRangeAnimationFrame(
     const rangeOpacity = 1 - easedFadeProgress
     const currentPosition = state.positionRef.current ?? state.initialPosition
     const rangeSource = state.map.getSource('player-range') as
-      GeoJSONSource | undefined
+      | GeoJSONSource
+      | undefined
 
     updatePlayerRangeNearbyPoints(state, currentPosition)
 

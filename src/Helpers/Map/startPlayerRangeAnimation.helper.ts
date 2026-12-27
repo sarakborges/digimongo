@@ -39,7 +39,7 @@ export function startPlayerRangeAnimation({
   )
   state.visibilityObserver.observe(state.mapContainer, {
     attributes: true,
-    attributeFilter: ['class']
+    attributeFilter: ['data-visible']
   })
   startPlayerRangeAnimationFrame(state)
 

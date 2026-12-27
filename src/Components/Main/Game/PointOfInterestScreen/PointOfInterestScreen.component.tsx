@@ -25,7 +25,6 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
       ariaLabel={getTexts('GAME_POI_SCREEN_LABEL', {
         '{{NAME}}': point.name
       })}
-      categoryLabel={getTexts('GAME_POI_CATEGORY_LABEL')}
       name={point.name}
       imageUrl={point.imageUrl}
       available={screen.isAvailable}

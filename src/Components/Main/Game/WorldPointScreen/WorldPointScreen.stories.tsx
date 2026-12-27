@@ -16,7 +16,6 @@ export const Default: Story = {
   args: {
     variant: 'access-point',
     ariaLabel: 'Sample value',
-    categoryLabel: 'Sample value',
     name: 'Agumon'
   } as unknown as ComponentProps<typeof WorldPointScreen>
 }
