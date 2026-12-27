@@ -1,8 +1,8 @@
 .player-profile-button {
   position: absolute;
   z-index: 20;
-  bottom: --space-4;
-  left: --space-4;
+  bottom: var(--space-4);
+  left: var(--space-4);
   display: flex;
   flex-direction: column;
   align-items: flex-start;

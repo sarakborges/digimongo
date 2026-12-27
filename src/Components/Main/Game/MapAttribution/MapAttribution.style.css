@@ -1,8 +1,8 @@
 .map-attribution-container {
   position: absolute;
   z-index: 1450;
-  top: max(--space-2, env(safe-area-inset-top));
-  right: --space-2;
+  top: max(var(--space-2), env(safe-area-inset-top));
+  right: var(--space-2);
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -13,7 +13,7 @@
 .map-attribution {
   position: relative;
   width: 128px;
-  padding: --space-1 --space-1-5;
+  padding: var(--space-1) var(--space-1-5);
   border-radius: 5px;
   color: var(--palette-white);
   background: color-mix(in srgb, var(--palette-navy) 82%, transparent);

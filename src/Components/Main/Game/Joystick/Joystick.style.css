@@ -2,8 +2,8 @@
   pointer-events: auto;
   position: absolute;
   z-index: 30;
-  top: --space-5;
-  left: --space-5;
+  top: var(--space-5);
+  left: var(--space-5);
   width: 56px;
   height: 56px;
   border: 0;
