@@ -87,7 +87,8 @@
   /* Shared screen motion timing */
   --ui-transition-duration: 180ms;
   --ui-dialog-enter-duration: 240ms;
-  --ui-page-transition-duration: 280ms;
+  --ui-panel-enter-duration: 220ms;
+  --ui-transition-duration-slow: 280ms;
   --game-screen-transition-duration: 480ms;
   --game-screen-enter-duration: 420ms;
 
