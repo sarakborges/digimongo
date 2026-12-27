@@ -21,24 +21,16 @@ export function DigimonDetailsHero({
   attribute,
   attributeImage,
   fields,
-  showProgress = true,
   onRequestRename
 }: DigimonDetailsHeroProps) {
   return (
-    <section
-      className="digimon-details-screen-hero"
-      data-show-progress={showProgress}
-    >
-      {showProgress && (
-        <>
-          <GameCp value={cp} variant="details" />
-          <div
-            className="digimon-details-screen-cp-arc"
-            style={{ '--level-progress': levelProgress + '%' } as CSSProperties}
-            aria-hidden="true"
-          />
-        </>
-      )}
+    <section className="digimon-details-screen-hero">
+      <GameCp value={cp} />
+      <div
+        className="digimon-details-screen-cp-arc"
+        style={{ '--level-progress': levelProgress + '%' } as CSSProperties}
+        aria-hidden="true"
+      />
       <div className="digimon-details-screen-visual">
         <DigimonArtwork
           className="digimon-details-screen-artwork"

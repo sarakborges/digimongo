@@ -7,6 +7,5 @@ export type DigimonDetailsHeroProps = {
   attribute: string
   attributeImage?: string
   fields: string[]
-  showProgress?: boolean
   onRequestRename?: () => void
 }
