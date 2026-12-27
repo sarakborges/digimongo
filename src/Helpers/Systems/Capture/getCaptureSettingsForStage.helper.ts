@@ -10,35 +10,29 @@ export function getCaptureSettingsForStage(
 ): DigimonCaptureSettings {
   if (stage !== 'Rookie') return settings
 
-  const movementSpeedRange = settings.movementSpeedRange
-    ? {
-        min: Math.max(
-          ROOKIE_MIN_MOVEMENT_SPEED,
-          Math.round(
-            settings.movementSpeedRange.min * ROOKIE_MOVEMENT_SPEED_MULTIPLIER
-          )
-        ),
-        max: 0
-      }
-    : undefined
+  const movementSpeed = Math.max(
+    ROOKIE_MIN_MOVEMENT_SPEED,
+    Math.round(settings.movementSpeed * ROOKIE_MOVEMENT_SPEED_MULTIPLIER)
+  )
+  let movementSpeedRange = settings.movementSpeedRange
 
-  if (movementSpeedRange && settings.movementSpeedRange) {
-    movementSpeedRange.max = Math.max(
-      movementSpeedRange.min + ROOKIE_MIN_MOVEMENT_SPEED_VARIATION,
-      Math.round(
-        settings.movementSpeedRange.max * ROOKIE_MOVEMENT_SPEED_MULTIPLIER
-      )
+  if (movementSpeedRange) {
+    const { min, max } = movementSpeedRange
+    const scaledMin = Math.max(
+      ROOKIE_MIN_MOVEMENT_SPEED,
+      Math.round(min * ROOKIE_MOVEMENT_SPEED_MULTIPLIER)
     )
+    const scaledMax = Math.max(
+      scaledMin + ROOKIE_MIN_MOVEMENT_SPEED_VARIATION,
+      Math.round(max * ROOKIE_MOVEMENT_SPEED_MULTIPLIER)
+    )
+
+    movementSpeedRange = { min: scaledMin, max: scaledMax }
   }
 
   return {
     ...settings,
-    movementSpeed: Math.max(
-      ROOKIE_MIN_MOVEMENT_SPEED,
-      Math.round(
-        settings.movementSpeed * ROOKIE_MOVEMENT_SPEED_MULTIPLIER
-      )
-    ),
+    movementSpeed,
     ...(movementSpeedRange ? { movementSpeedRange } : {})
   }
 }
