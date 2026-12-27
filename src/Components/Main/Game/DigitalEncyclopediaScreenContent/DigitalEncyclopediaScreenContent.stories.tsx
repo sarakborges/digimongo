@@ -19,6 +19,7 @@ export const SpeciesList: Story = {
     allSpeciesList: [species],
     speciesById: { [species.id]: species },
     speciesList: [species],
+    sortMethod: 'name',
     searchTerm: '',
     viewFormat: 'table',
     onSearchChange: () => undefined,
