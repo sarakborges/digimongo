@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 
 import type { GameToast } from '../../../Types'
-import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperienceProgress.helper'
+import {
+  getPlayerExperienceProgress
+} from '../../Progression/getPlayerExperienceProgress.helper'
 import { useDismissGameToast } from './useDismissGameToast.hook'
 import { useDismissLevelUp } from './useDismissLevelUp.hook'
 import { useEnqueueGameToast } from './useEnqueueGameToast.hook'
-import { useGameNotificationEventListeners } from './useGameNotificationEventListeners.hook'
+import {
+  useGameNotificationEventListeners
+} from './useGameNotificationEventListeners.hook'
 import { useNotifyGameEvent } from './useNotifyGameEvent.hook'
 import type { UseGameNotificationsProps } from './useGameNotifications.type'
 

@@ -1,9 +1,5 @@
 import { useCallback } from 'react'
-import type {
-  Dispatch,
-  MutableRefObject,
-  SetStateAction
-} from 'react'
+import type { Dispatch, MutableRefObject, SetStateAction } from 'react'
 
 import type { GameToast } from '../../../Types'
 
