@@ -1,2 +1,2 @@
-export { CaptureScreenTarget } from './CaptureScreenTarget.component'
-export type { CaptureScreenTargetProps } from './CaptureScreenTarget.type'
+export { CaptureScreenTarget } from '@/Components/Main/Game/CaptureScreenTarget/CaptureScreenTarget.component'
+export type { CaptureScreenTargetProps } from '@/Components/Main/Game/CaptureScreenTarget/CaptureScreenTarget.type'

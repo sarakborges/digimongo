@@ -1,2 +1,2 @@
-export { CaptureScreenFeedback } from './CaptureScreenFeedback.component'
-export type { CaptureScreenFeedbackProps } from './CaptureScreenFeedback.type'
+export { CaptureScreenFeedback } from '@/Components/Main/Game/CaptureScreenFeedback/CaptureScreenFeedback.component'
+export type { CaptureScreenFeedbackProps } from '@/Components/Main/Game/CaptureScreenFeedback/CaptureScreenFeedback.type'
