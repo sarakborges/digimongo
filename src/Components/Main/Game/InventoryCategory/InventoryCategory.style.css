@@ -1,57 +1,10 @@
-.inventory-category {
-  display: flex;
-  flex-direction: column;
-}
-
-.inventory-category-heading {
-  margin: 0;
-}
-
-.inventory-category-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  width: 100%;
-  min-width: 0;
-  padding: 0 0 var(--space-2);
-  border: 0;
-  border-bottom: var(--border-width) solid
-    color-mix(in srgb, var(--palette-cyan) 28%, transparent);
-  color: var(--palette-white);
-  background: transparent;
-  font-size: var(--font-size-sm);
-  font-weight: 850;
-  letter-spacing: var(--letter-spacing-wider);
-  text-align: left;
-  cursor: pointer;
-}
-
-.inventory-category-toggle:focus-visible {
-  outline: var(--border-width-strong) solid var(--palette-blue);
-  outline-offset: var(--space-1);
-}
-
-.inventory-category-toggle [data-slot='toggle-icon'] {
-  flex: 0 0 auto;
-  font-size: var(--icon-size-xs);
-}
-
-.inventory-category-content,
 .inventory-category-items {
   display: flex;
   flex-direction: column;
-}
-
-.inventory-category-items {
   margin: 0;
   padding: 0;
 }
 
 .inventory-category-table {
   padding-top: var(--space-2);
-}
-
-.inventory-category-content[hidden] {
-  display: none;
 }
