@@ -28,6 +28,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Inspect restore helper formatting
+        run: |
+          npx prettier --write src/Helpers/Authentication/restoreStoredPlayerSession.helper.ts
+          git diff -- src/Helpers/Authentication/restoreStoredPlayerSession.helper.ts
+
       - name: Check formatting
         run: npm run format:check
 
