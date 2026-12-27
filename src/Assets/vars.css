@@ -18,6 +18,7 @@
   --space-0-75: 3px;
   --space-1: 4px;
   --space-1-5: 6px;
+  --space-1-25: 5px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
@@ -55,6 +56,7 @@
   --border-width: 1px;
   --border-width-strong: 2px;
   --border-width-emphasis: 3px;
+  --indicator-size-small: 10px;
   --letter-spacing-wide: 0.08em;
   --letter-spacing-wider: 0.12em;
   --line-height-tight: 1.2;
@@ -83,6 +85,9 @@
   --spinner-border-width: 4px;
 
   /* Shared screen motion timing */
+  --ui-transition-duration: 180ms;
+  --ui-dialog-enter-duration: 240ms;
+  --ui-page-transition-duration: 280ms;
   --game-screen-transition-duration: 480ms;
   --game-screen-enter-duration: 420ms;
 
