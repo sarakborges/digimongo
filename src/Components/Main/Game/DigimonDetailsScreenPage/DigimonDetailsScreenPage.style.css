@@ -15,5 +15,5 @@
 
 .digimon-details-screen-attack-details {
   display: grid;
-  gap: var(--space-0-5);
+  gap: var(--space-1);
 }

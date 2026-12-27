@@ -5,7 +5,7 @@
 
 .digital-encyclopedia-screen-section {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-1);
 }
 
 .digital-encyclopedia-screen-facts {

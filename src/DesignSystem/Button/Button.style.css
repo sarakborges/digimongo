@@ -33,7 +33,7 @@
 
 .button:focus-visible {
   outline: var(--border-width-strong) solid var(--palette-white);
-  outline-offset: var(--space-0-5);
+  outline-offset: var(--space-1);
 }
 
 .button:disabled {

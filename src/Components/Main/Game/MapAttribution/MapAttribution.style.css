@@ -13,7 +13,7 @@
 
 .map-attribution {
   position: relative;
-  padding: var(--space-1) var(--space-1-5);
+  padding: var(--space-1) var(--space-2);
   border-radius: 5px;
   color: var(--palette-white);
   background: color-mix(in srgb, var(--palette-navy) 82%, transparent);
