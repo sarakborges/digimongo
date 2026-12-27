@@ -5,6 +5,7 @@ export type DigimonListItem<Value> = {
   name: string
   description: string
   ariaLabel: string
+  group?: string
 }
 
 export type DigimonListProps<Value> = {

@@ -4,7 +4,7 @@ import type { GameListGroupProps } from '@/Components/Main/Game/GameListGroup/Ga
 export function GameListGroup({ label, children }: GameListGroupProps) {
   return (
     <section className="game-list-group" aria-label={label}>
-      <h2 className="game-list-group-title">{label}</h2>
+      {label && <h2 className="game-list-group-title">{label}</h2>}
       {children}
     </section>
   )
