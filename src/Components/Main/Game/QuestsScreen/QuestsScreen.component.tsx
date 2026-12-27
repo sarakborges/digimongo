@@ -1,13 +1,13 @@
 import type { FC } from 'react'
 
-import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
-import { GameScreenBackButton } from '../GameScreenBackButton'
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameScreenLayout } from '../GameScreenLayout'
-import { GameWorkInProgress } from '../GameWorkInProgress'
-import type { QuestsScreenProps } from './QuestsScreen.type'
+import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
+import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { GameWorkInProgress } from '@/Components/Main/Game/GameWorkInProgress'
+import type { QuestsScreenProps } from '@/Components/Main/Game/QuestsScreen/QuestsScreen.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
 export const QuestsScreen: FC<QuestsScreenProps> = ({
   showIntroduction,

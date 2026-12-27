@@ -1,12 +1,12 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../../DesignSystem/Button'
-import { AsyncOperationFeedback } from '../../../../Global/AsyncOperationFeedback'
-import type { PointOfInterestRewardControlsProps } from './PointOfInterestRewardControls.type'
+import { Button } from '@/DesignSystem/Button'
+import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback'
+import type { PointOfInterestRewardControlsProps } from '@/Components/Main/Game/PointOfInterestScreen/PointOfInterestRewardControls/PointOfInterestRewardControls.type'
 
-import { getTexts } from '../../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './PointOfInterestRewardControls.style.css'
+import '@/Components/Main/Game/PointOfInterestScreen/PointOfInterestRewardControls/PointOfInterestRewardControls.style.css'
 
 export const PointOfInterestRewardControls: FC<
   PointOfInterestRewardControlsProps

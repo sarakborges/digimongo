@@ -1,6 +1,6 @@
-import { PlayerProfileFriends } from '../PlayerProfileFriends'
-import { PlayerProfileMeTab } from '../PlayerProfileMeTab'
-import type { PlayerProfileScreenTabContentProps } from './PlayerProfileScreenTabContent.type'
+import { PlayerProfileFriends } from '@/Components/Main/Game/PlayerProfileFriends'
+import { PlayerProfileMeTab } from '@/Components/Main/Game/PlayerProfileMeTab'
+import type { PlayerProfileScreenTabContentProps } from '@/Components/Main/Game/PlayerProfileScreenTabContent/PlayerProfileScreenTabContent.type'
 
 export function PlayerProfileScreenTabContent({
   tab,

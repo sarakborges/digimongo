@@ -1,14 +1,14 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { MainScreenBackdrop } from '../../MainScreenBackdrop'
-import { IntroductionDialogEnvironment } from '../IntroductionDialogEnvironment'
-import { IntroductionDialogSpeaker } from '../IntroductionDialogSpeaker'
-import type { IntroductionDialogProps } from './IntroductionDialog.type'
+import { Button } from '@/DesignSystem/Button'
+import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
+import { IntroductionDialogEnvironment } from '@/Components/Main/Onboarding/IntroductionDialogEnvironment'
+import { IntroductionDialogSpeaker } from '@/Components/Main/Onboarding/IntroductionDialogSpeaker'
+import type { IntroductionDialogProps } from '@/Components/Main/Onboarding/IntroductionDialog/IntroductionDialog.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './IntroductionDialog.style.css'
+import '@/Components/Main/Onboarding/IntroductionDialog/IntroductionDialog.style.css'
 
 export const IntroductionDialog: FC<IntroductionDialogProps> = ({
   onContinue,

@@ -1,7 +1,7 @@
-import type { IntroductionDialogSpeakerProps } from './IntroductionDialogSpeaker.type'
+import type { IntroductionDialogSpeakerProps } from '@/Components/Main/Onboarding/IntroductionDialogSpeaker/IntroductionDialogSpeaker.type'
 import { FaUser } from 'react-icons/fa6'
 
-import './IntroductionDialogSpeaker.style.css'
+import '@/Components/Main/Onboarding/IntroductionDialogSpeaker/IntroductionDialogSpeaker.style.css'
 
 export function IntroductionDialogSpeaker({
   name,

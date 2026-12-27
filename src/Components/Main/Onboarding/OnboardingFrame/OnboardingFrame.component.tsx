@@ -1,6 +1,6 @@
-import type { OnboardingFrameProps } from './OnboardingFrame.type'
+import type { OnboardingFrameProps } from '@/Components/Main/Onboarding/OnboardingFrame/OnboardingFrame.type'
 
-import './OnboardingFrame.style.css'
+import '@/Components/Main/Onboarding/OnboardingFrame/OnboardingFrame.style.css'
 
 export function OnboardingFrame({ children }: OnboardingFrameProps) {
   return <section className="onboarding-frame">{children}</section>

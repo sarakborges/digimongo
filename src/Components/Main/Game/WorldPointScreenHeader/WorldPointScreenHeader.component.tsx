@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
-import type { WorldPointScreenHeaderProps } from './WorldPointScreenHeader.type'
+import type { WorldPointScreenHeaderProps } from '@/Components/Main/Game/WorldPointScreenHeader/WorldPointScreenHeader.type'
 
-import './WorldPointScreenHeader.style.css'
+import '@/Components/Main/Game/WorldPointScreenHeader/WorldPointScreenHeader.style.css'
 
 export function WorldPointScreenHeader({
   variant,
