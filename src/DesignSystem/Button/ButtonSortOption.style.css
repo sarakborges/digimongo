@@ -18,8 +18,8 @@
   text-align: right;
   text-transform: none;
   transition:
-    color 180ms ease,
-    text-shadow 180ms ease;
+    color var(--ui-transition-duration) ease,
+    text-shadow var(--ui-transition-duration) ease;
 }
 
 .button[data-button-variant='sort-option']:hover,

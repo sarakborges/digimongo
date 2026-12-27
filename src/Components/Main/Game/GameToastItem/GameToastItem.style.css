@@ -13,7 +13,7 @@
   line-height: 1.35;
   text-align: right;
   text-transform: uppercase;
-  animation: game-toast-enter 180ms ease-out both;
+  animation: game-toast-enter var(--ui-transition-duration) ease-out both;
 }
 
 @keyframes game-toast-enter {
