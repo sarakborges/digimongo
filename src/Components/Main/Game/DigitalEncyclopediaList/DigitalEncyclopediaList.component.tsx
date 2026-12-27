@@ -1,10 +1,9 @@
-import { Input } from '@/DesignSystem/Input'
+import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 import { DigimonList } from '@/Components/Main/Game/DigimonList'
 import { DigitalEncyclopediaGrid } from '@/Components/Main/Game/DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import type { DigitalEncyclopediaListProps } from '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.type'
-import { FaMagnifyingGlass } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
@@ -28,17 +27,13 @@ export function DigitalEncyclopediaList({
 
   return (
     <GameScreenContentPanel enterAnimation="slide-in-from-left">
-      <div className="digital-encyclopedia-screen-search">
-        <Input
-          id="digital-encyclopedia-search"
-          label={getTexts('GAME_ENCYCLOPEDIA_SEARCH_LABEL')}
-          icon={<FaMagnifyingGlass aria-hidden="true" />}
-          type="search"
-          value={searchTerm}
-          placeholder={getTexts('GAME_ENCYCLOPEDIA_SEARCH_PLACEHOLDER')}
-          onChange={(event) => onSearchChange(event.target.value)}
-        />
-      </div>
+      <HeaderSearch
+        id="digital-encyclopedia-search"
+        label={getTexts('GAME_ENCYCLOPEDIA_SEARCH_LABEL')}
+        placeholder={getTexts('GAME_ENCYCLOPEDIA_SEARCH_PLACEHOLDER')}
+        value={searchTerm}
+        onChange={onSearchChange}
+      />
 
       {speciesList.length > 0 ? (
         viewFormat === 'table' ? (
