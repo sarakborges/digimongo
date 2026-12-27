@@ -45,7 +45,6 @@ export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
         <PlayerProfileMetricGroup
           key={group.title}
           title={group.title}
-          variant="categories"
         >
           <dl data-slot="category-grid">
             {group.metrics.map((metric) => (

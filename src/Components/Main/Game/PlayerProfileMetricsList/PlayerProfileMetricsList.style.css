@@ -48,6 +48,7 @@
   align-items: center;
   gap: var(--space-3) var(--space-4);
   margin: 0;
+  padding-top: var(--space-1);
 }
 
 .player-profile-metrics-list [data-slot='category-item'] {
