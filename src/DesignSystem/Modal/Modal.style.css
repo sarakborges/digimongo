@@ -22,7 +22,7 @@
   width: min(100%, 290px);
   padding: var(--space-4);
   border: 0;
-  border-radius: var(--radius-lg);
+  border: var(--radius-lg);
   color: var(--palette-white);
   background: color-mix(in srgb, var(--palette-navy) 96%, transparent);
   box-shadow: var(--shadow-surface);
