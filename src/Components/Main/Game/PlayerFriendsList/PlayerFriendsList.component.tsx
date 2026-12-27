@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react'
 
-import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { PlayerFriendGiftStatus } from '../PlayerFriendGiftStatus'
-import { PlayerFriendListItem } from '../PlayerFriendListItem'
-import { PlayerFriendsListControls } from '../PlayerFriendsListControls'
-import type { PlayerFriendsListProps } from './PlayerFriendsList.type'
+import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
+import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import { PlayerFriendGiftStatus } from '@/Components/Main/Game/PlayerFriendGiftStatus'
+import { PlayerFriendListItem } from '@/Components/Main/Game/PlayerFriendListItem'
+import { PlayerFriendsListControls } from '@/Components/Main/Game/PlayerFriendsListControls'
+import type { PlayerFriendsListProps } from '@/Components/Main/Game/PlayerFriendsList/PlayerFriendsList.type'
 
-import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-import { getVisibleFriends } from '../../../../Helpers/Systems/Friends'
+import { getTextLocale, getTexts } from '@/Helpers/Language'
+import { getVisibleFriends } from '@/Helpers/Systems/Friends'
 
 export function PlayerFriendsList({
   friends,
@@ -39,8 +39,6 @@ export function PlayerFriendsList({
       />
       {visibleFriends.length > 0 ? (
         <GameScreenScrollArea
-          bottomPadding="compact"
-          gutter="compact"
           role="list"
         >
           {visibleFriends.map((friend) => (

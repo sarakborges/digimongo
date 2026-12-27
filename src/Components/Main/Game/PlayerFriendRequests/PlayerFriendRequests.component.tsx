@@ -1,8 +1,8 @@
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { PlayerFriendRequestsPage } from '../PlayerFriendRequestsPage'
-import type { PlayerFriendRequestsProps } from './PlayerFriendRequests.type'
+import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import { PlayerFriendRequestsPage } from '@/Components/Main/Game/PlayerFriendRequestsPage'
+import type { PlayerFriendRequestsProps } from '@/Components/Main/Game/PlayerFriendRequests/PlayerFriendRequests.type'
 
-import './PlayerFriendRequests.style.css'
+import '@/Components/Main/Game/PlayerFriendRequests/PlayerFriendRequests.style.css'
 
 export function PlayerFriendRequests({
   sent,
@@ -13,7 +13,7 @@ export function PlayerFriendRequests({
   onCancel
 }: PlayerFriendRequestsProps) {
   return (
-    <GameScreenScrollArea gutter="compact">
+    <GameScreenScrollArea>
       <div className="player-friend-requests">
         <PlayerFriendRequestsPage
           requests={sent}

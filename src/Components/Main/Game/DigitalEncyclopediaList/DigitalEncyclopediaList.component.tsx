@@ -1,14 +1,14 @@
-import { Input } from '../../../../DesignSystem/Input'
-import { DigimonList } from '../DigimonList'
-import { DigitalEncyclopediaGrid } from '../DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import type { DigitalEncyclopediaListProps } from './DigitalEncyclopediaList.type'
+import { Input } from '@/DesignSystem/Input'
+import { DigimonList } from '@/Components/Main/Game/DigimonList'
+import { DigitalEncyclopediaGrid } from '@/Components/Main/Game/DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
+import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import type { DigitalEncyclopediaListProps } from '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.type'
 import { FaMagnifyingGlass } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './DigitalEncyclopediaList.style.css'
+import '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.style.css'
 
 export function DigitalEncyclopediaList({
   speciesList,
@@ -47,7 +47,7 @@ export function DigitalEncyclopediaList({
             onSelectSpecies={onSelectSpecies}
           />
         ) : (
-          <GameScreenScrollArea gutter="wide" contentSpacing="screen">
+          <GameScreenScrollArea>
             <DigimonList items={items} onSelect={onSelectSpecies} />
           </GameScreenScrollArea>
         )

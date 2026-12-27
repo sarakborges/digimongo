@@ -5,8 +5,4 @@ export type GameScreenScrollAreaProps = Omit<
   'className'
 > & {
   children: ReactNode
-  gutter?: 'none' | 'compact' | 'medium' | 'wide'
-  contentSpacing?: 'none' | 'compact' | 'screen'
-  contentGap?: 'relaxed'
-  bottomPadding?: 'compact' | 'large' | 'controls'
 }

@@ -1,12 +1,12 @@
-import { DigimonDetailsAttacks } from '../DigimonDetailsAttacks'
-import { DigimonEvolutionCard } from '../DigimonEvolutionCard'
-import { DigitalEncyclopediaDetailFacts } from '../DigitalEncyclopediaDetailFacts'
-import { DigitalEncyclopediaDetailHeader } from '../DigitalEncyclopediaDetailHeader'
-import { DigitalEncyclopediaReferenceAttacks } from '../DigitalEncyclopediaReferenceAttacks'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import type { DigitalEncyclopediaDetailProps } from './DigitalEncyclopediaDetail.type'
+import { DigimonDetailsAttacks } from '@/Components/Main/Game/DigimonDetailsAttacks'
+import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
+import { DigitalEncyclopediaDetailFacts } from '@/Components/Main/Game/DigitalEncyclopediaDetailFacts'
+import { DigitalEncyclopediaDetailHeader } from '@/Components/Main/Game/DigitalEncyclopediaDetailHeader'
+import { DigitalEncyclopediaReferenceAttacks } from '@/Components/Main/Game/DigitalEncyclopediaReferenceAttacks'
+import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import type { DigitalEncyclopediaDetailProps } from '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.type'
 
-import { getDigimonAttacks } from '../../../../Helpers/Digimon'
+import { getDigimonAttacks } from '@/Helpers/Digimon'
 
 export function DigitalEncyclopediaDetail({
   species,
@@ -18,7 +18,7 @@ export function DigitalEncyclopediaDetail({
   }))
 
   return (
-    <GameScreenScrollArea gutter="medium">
+    <GameScreenScrollArea>
       <DigitalEncyclopediaDetailHeader species={species} />
       <DigitalEncyclopediaDetailFacts species={species} />
       <DigimonEvolutionCard

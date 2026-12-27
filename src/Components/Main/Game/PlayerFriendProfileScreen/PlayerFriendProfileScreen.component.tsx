@@ -1,12 +1,12 @@
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameScreenScrollArea } from '../GameScreenScrollArea'
-import { PlayerFriendProfileActions } from '../PlayerFriendProfileActions'
-import { PlayerProfileIdentity } from '../PlayerProfileIdentity'
-import { PlayerProfileLevelProgress } from '../PlayerProfileLevelProgress'
-import type { PlayerFriendProfileScreenProps } from './PlayerFriendProfileScreen.type'
+import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import { PlayerFriendProfileActions } from '@/Components/Main/Game/PlayerFriendProfileActions'
+import { PlayerProfileIdentity } from '@/Components/Main/Game/PlayerProfileIdentity'
+import { PlayerProfileLevelProgress } from '@/Components/Main/Game/PlayerProfileLevelProgress'
+import type { PlayerFriendProfileScreenProps } from '@/Components/Main/Game/PlayerFriendProfileScreen/PlayerFriendProfileScreen.type'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { usePlayerFriendProfile } from '../../../../Helpers/Systems/Friends'
+import { getTexts } from '@/Helpers/Language'
+import { usePlayerFriendProfile } from '@/Helpers/Systems/Friends'
 
 export function PlayerFriendProfileScreen({
   friend,
@@ -36,7 +36,7 @@ export function PlayerFriendProfileScreen({
       aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
       role="tabpanel"
     >
-      <GameScreenScrollArea bottomPadding="controls" gutter="none">
+      <GameScreenScrollArea>
         <PlayerProfileIdentity name={profile?.name ?? friend.name} readOnly />
         {profile && (
           <PlayerProfileLevelProgress

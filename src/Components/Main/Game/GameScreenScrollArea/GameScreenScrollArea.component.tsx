@@ -1,25 +1,10 @@
-import type { GameScreenScrollAreaProps } from './GameScreenScrollArea.type'
+import type { GameScreenScrollAreaProps } from '@/Components/Main/Game/GameScreenScrollArea/GameScreenScrollArea.type'
 
-import './GameScreenScrollArea.style.css'
-import './GameScreenScrollAreaVariants.style.css'
+import '@/Components/Main/Game/GameScreenScrollArea/GameScreenScrollArea.style.css'
 
-export function GameScreenScrollArea({
-  children,
-  gutter = 'wide',
-  contentSpacing = 'none',
-  contentGap,
-  bottomPadding,
-  ...attributes
-}: GameScreenScrollAreaProps) {
+export function GameScreenScrollArea({ children, ...attributes }: GameScreenScrollAreaProps) {
   return (
-    <div
-      {...attributes}
-      className="game-screen-scroll-area"
-      data-gutter={gutter}
-      data-content-spacing={contentSpacing}
-      data-content-gap={contentGap}
-      data-bottom-padding={bottomPadding}
-    >
+    <div {...attributes} className="game-screen-scroll-area">
       {children}
     </div>
   )
