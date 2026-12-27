@@ -4,9 +4,7 @@ import type { Dispatch, SetStateAction } from 'react'
 import type { DigimonEncounter } from '../../../Types'
 
 export function useSelectWorldEncounter(
-  setSelectedEncounter: Dispatch<
-    SetStateAction<DigimonEncounter | null>
-  >,
+  setSelectedEncounter: Dispatch<SetStateAction<DigimonEncounter | null>>,
   onTransition: () => void
 ) {
   return useCallback(

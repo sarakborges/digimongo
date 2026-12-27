@@ -1,6 +1,9 @@
 import { useCallback } from 'react'
 
-import type { AccessPointInteractionResult, PointOfInterest } from '../../../Types'
+import type {
+  AccessPointInteractionResult,
+  PointOfInterest
+} from '../../../Types'
 import type {
   CollectPointOfInterestRewardMutation,
   GameEventNotifier

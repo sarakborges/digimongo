@@ -1,14 +1,17 @@
 import { useState } from 'react'
-import type { DigimonEncounter, PointOfInterest } from '../../../Types'
 
-import { useMutation } from '@tanstack/react-query'
+import type { DigimonEncounter, PointOfInterest } from '../../../Types'
+import type {
+  CollectPointOfInterestRewardVariables,
+  UseGameWorldInteractionsProps
+} from './GameWorldInteractions.type'
 import { collectPointOfInterestReward } from './collectPointOfInterestReward.helper'
-import type { CollectPointOfInterestRewardVariables, UseGameWorldInteractionsProps } from './GameWorldInteractions.type'
 import { useClearWorldInteractionSelection } from './useClearWorldInteractionSelection.hook'
 import { useCloseWorldInteractionSelection } from './useCloseWorldInteractionSelection.hook'
 import { useCollectPointOfInterestReward } from './useCollectPointOfInterestReward.hook'
 import { useSelectWorldEncounter } from './useSelectWorldEncounter.hook'
 import { useWorldInteractionSelection } from './useWorldInteractionSelection.hook'
+import { useMutation } from '@tanstack/react-query'
 
 export function useGameWorldInteractions({
   onTransition,
@@ -46,9 +49,8 @@ export function useGameWorldInteractions({
     setSelectedEncounter,
     onTransition
   )
-  const handleClearEncounter = useClearWorldInteractionSelection(
-    setSelectedEncounter
-  )
+  const handleClearEncounter =
+    useClearWorldInteractionSelection(setSelectedEncounter)
   const handleCollectPointOfInterestReward = useCollectPointOfInterestReward(
     selectedPointOfInterest,
     collectReward,
