@@ -5,7 +5,7 @@
   margin-bottom: var(--space-8);
   overflow: hidden;
   border: 0;
-  border-radius: var(--radius-lg);
+  border: var(--radius-lg);
   background:
     radial-gradient(
       ellipse at 50% 42%,
@@ -35,7 +35,7 @@
   aspect-ratio: 1;
   border: var(--border-width) solid
     color-mix(in srgb, var(--palette-blue) 14%, transparent);
-  border-radius: 50%;
+  border: 50%;
   content: '';
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -43,7 +43,7 @@
 
 .capture-screen-arena::after {
   width: 42%;
-  border-color: color-mix(in srgb, var(--palette-blue) 16%, transparent);
+  border: color-mix(in srgb, var(--palette-blue) 16%, transparent);
 }
 
 .capture-screen-arena-grid {
