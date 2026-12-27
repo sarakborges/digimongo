@@ -1,7 +1,4 @@
-import type {
-  PlayerFriend,
-  PlayerFriendSortMethod
-} from '../../../Types'
+import type { PlayerFriend, PlayerFriendSortMethod } from '../../../Types'
 import { formatFriendCode } from './formatFriendCode.helper'
 
 type GetVisibleFriendsProps = {

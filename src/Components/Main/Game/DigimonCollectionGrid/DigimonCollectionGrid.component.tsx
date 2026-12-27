@@ -7,11 +7,11 @@ import { GameDataTable } from '@/DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 
 import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
-import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
 import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
 import '@/Components/Main/Game/DigimonCollectionGrid/DigimonCollectionGrid.style.css'
 import type { DigimonCollectionGridProps } from '@/Components/Main/Game/DigimonCollectionGrid/DigimonCollectionGrid.type'
 import { DigimonCollectionList } from '@/Components/Main/Game/DigimonCollectionList'
+import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
 
 export function DigimonCollectionGrid({
   digimons,

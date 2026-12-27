@@ -1,9 +1,9 @@
 import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 
-import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
 import '@/Components/Main/Game/DigimonList/DigimonList.style.css'
 import type { DigimonListProps } from '@/Components/Main/Game/DigimonList/DigimonList.type'
 import { DigimonListEntry } from '@/Components/Main/Game/DigimonListEntry'
+import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
 
 export function DigimonList<Value>({
   items,

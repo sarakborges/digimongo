@@ -1,9 +1,6 @@
 import { useState } from 'react'
 
-import type {
-  PlayerFriend,
-  PlayerFriendSortMethod
-} from '../../../Types'
+import type { PlayerFriend, PlayerFriendSortMethod } from '../../../Types'
 
 export function usePlayerProfileScreenState() {
   const [selectedFriend, setSelectedFriend] = useState<PlayerFriend | null>(

@@ -1,7 +1,4 @@
-import type {
-  PlayerFriend,
-  PlayerFriendSortMethod
-} from '../../../Types'
+import type { PlayerFriend, PlayerFriendSortMethod } from '../../../Types'
 
 export type PlayerFriendGroup = {
   label: string

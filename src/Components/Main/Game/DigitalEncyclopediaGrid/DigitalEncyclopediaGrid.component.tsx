@@ -6,9 +6,9 @@ import { GameDataTable } from '@/DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 
 import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
-import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
 import '@/Components/Main/Game/DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.style.css'
 import type { DigitalEncyclopediaGridProps } from '@/Components/Main/Game/DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.type'
+import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 
 export function DigitalEncyclopediaGrid({
@@ -17,11 +17,7 @@ export function DigitalEncyclopediaGrid({
   onSelectSpecies
 }: DigitalEncyclopediaGridProps) {
   const groups = groupSortedItems(speciesList, (species) =>
-    getDigitalEncyclopediaSortGroupLabel(
-      species,
-      sortMethod,
-      getTextLocale()
-    )
+    getDigitalEncyclopediaSortGroupLabel(species, sortMethod, getTextLocale())
   )
 
   return (
