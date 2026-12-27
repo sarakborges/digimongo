@@ -1,10 +1,10 @@
-import { Modal } from '../../../../DesignSystem/Modal'
-import { GameConfirmationButtons } from '../GameConfirmationButtons'
-import type { DigimonDecomposeModalProps } from './DigimonDecomposeModal.type'
+import { Modal } from '@/DesignSystem/Modal'
+import { GameConfirmationButtons } from '@/Components/Main/Game/GameConfirmationButtons'
+import type { DigimonDecomposeModalProps } from '@/Components/Main/Game/DigimonDecomposeModal/DigimonDecomposeModal.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './DigimonDecomposeModal.style.css'
+import '@/Components/Main/Game/DigimonDecomposeModal/DigimonDecomposeModal.style.css'
 
 export function DigimonDecomposeModal({
   open,

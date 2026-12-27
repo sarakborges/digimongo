@@ -1,10 +1,10 @@
-import type { DigimonCollectionSortMethod } from '../../../../Types'
-import type { GameListSortOption } from '../GameListControls'
-import { GameListControls } from '../GameListControls'
-import type { DigimonCollectionScreenControlsProps } from './DigimonCollectionScreenControls.type'
+import type { DigimonCollectionSortMethod } from '@/Types'
+import type { GameListSortOption } from '@/Components/Main/Game/GameListControls'
+import { GameListControls } from '@/Components/Main/Game/GameListControls'
+import type { DigimonCollectionScreenControlsProps } from '@/Components/Main/Game/DigimonCollectionScreenControls/DigimonCollectionScreenControls.type'
 import { FaArrowDownAZ, FaBolt, FaClock } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
 export function DigimonCollectionScreenControls({
   format,

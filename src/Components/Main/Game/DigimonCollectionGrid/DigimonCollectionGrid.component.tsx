@@ -1,17 +1,17 @@
-import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
-import { GameDataTableEntry } from '../../../../DesignSystem/GameDataTableEntry'
-import { DigimonArtwork } from '../DigimonArtwork'
-import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
-import { DigimonCollectionList } from '../DigimonCollectionList'
-import type { DigimonCollectionGridProps } from './DigimonCollectionGrid.type'
+import { GameDataTable } from '@/DesignSystem/GameDataTable'
+import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
+import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
+import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
+import { DigimonCollectionList } from '@/Components/Main/Game/DigimonCollectionList'
+import type { DigimonCollectionGridProps } from '@/Components/Main/Game/DigimonCollectionGrid/DigimonCollectionGrid.type'
 
 import {
   getDigimonCp,
   getDigimonDisplayName
-} from '../../../../Helpers/Digimon'
-import { getTexts } from '../../../../Helpers/Language'
+} from '@/Helpers/Digimon'
+import { getTexts } from '@/Helpers/Language'
 
-import './DigimonCollectionGrid.style.css'
+import '@/Components/Main/Game/DigimonCollectionGrid/DigimonCollectionGrid.style.css'
 
 export function DigimonCollectionGrid({
   digimons,

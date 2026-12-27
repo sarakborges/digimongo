@@ -1,9 +1,9 @@
-import type { DigimonAttackTableProps } from './DigimonAttackTable.type'
+import type { DigimonAttackTableProps } from '@/Components/Main/Game/DigimonAttackTable/DigimonAttackTable.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './DigimonAttackTable.style.css'
-import './DigimonAttackTableVariants.style.css'
+import '@/Components/Main/Game/DigimonAttackTable/DigimonAttackTable.style.css'
+import '@/Components/Main/Game/DigimonAttackTable/DigimonAttackTableVariants.style.css'
 
 export function DigimonAttackTable({
   rows,

@@ -1,6 +1,6 @@
-import type { DigimonCollectionEmptyStateProps } from './DigimonCollectionEmptyState.type'
+import type { DigimonCollectionEmptyStateProps } from '@/Components/Main/Game/DigimonCollectionEmptyState/DigimonCollectionEmptyState.type'
 
-import './DigimonCollectionEmptyState.style.css'
+import '@/Components/Main/Game/DigimonCollectionEmptyState/DigimonCollectionEmptyState.style.css'
 
 export function DigimonCollectionEmptyState({
   title,

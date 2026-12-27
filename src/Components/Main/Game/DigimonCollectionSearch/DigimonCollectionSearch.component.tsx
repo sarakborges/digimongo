@@ -1,11 +1,11 @@
-import { Button } from '../../../../DesignSystem/Button'
-import { Input } from '../../../../DesignSystem/Input'
-import type { DigimonCollectionSearchProps } from './DigimonCollectionSearch.type'
+import { Button } from '@/DesignSystem/Button'
+import { Input } from '@/DesignSystem/Input'
+import type { DigimonCollectionSearchProps } from '@/Components/Main/Game/DigimonCollectionSearch/DigimonCollectionSearch.type'
 import { FaMagnifyingGlass, FaXmark } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './DigimonCollectionSearch.style.css'
+import '@/Components/Main/Game/DigimonCollectionSearch/DigimonCollectionSearch.style.css'
 
 export function DigimonCollectionSearch({
   value,

@@ -1,11 +1,11 @@
-import { GameTabs } from '../GameTabs'
-import type { GameTabOption } from '../GameTabs'
+import { GameTabs } from '@/Components/Main/Game/GameTabs'
+import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
 import type {
   CollectionTab,
   DigimonCollectionTabsProps
-} from './DigimonCollectionTabs.type'
+} from '@/Components/Main/Game/DigimonCollectionTabs/DigimonCollectionTabs.type'
 
-import { getTextLocale, getTexts } from '../../../../Helpers/Language'
+import { getTextLocale, getTexts } from '@/Helpers/Language'
 
 export function DigimonCollectionTabs({
   activeTab,
