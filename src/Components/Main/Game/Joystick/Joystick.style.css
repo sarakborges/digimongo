@@ -2,12 +2,12 @@
   pointer-events: auto;
   position: absolute;
   z-index: 30;
-  top: 20px;
-  left: 20px;
+  top: var(--space-5);
+  left: var(--space-5);
   width: 56px;
   height: 56px;
   border: 0;
-  border-radius: 50%;
+  border: 50%;
   background: color-mix(in srgb, var(--palette-navy) 78%, transparent);
   box-shadow:
     0 5px 16px color-mix(in srgb, var(--palette-navy) 28%, transparent),
@@ -24,7 +24,7 @@
   width: 21px;
   height: 21px;
   border: 0;
-  border-radius: 50%;
+  border: 50%;
   background: var(--palette-blue);
   box-shadow: 0 2px 8px color-mix(in srgb, var(--palette-navy) 38%, transparent);
   transform: translate(-50%, -50%);
