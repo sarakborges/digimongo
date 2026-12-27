@@ -198,6 +198,10 @@ Os imports devem manter os grupos visualmente separados por uma linha em branco.
 - Manter estilos globais, reset e variáveis em `src/Assets`.
 - Manter imagens estáticas em `public`, separadas por categoria; não deixar arquivos de imagem soltos dentro de `src`.
 - Reutilizar tokens e variáveis CSS existentes antes de criar valores duplicados.
+- Valores de espaçamento, tipografia, ícones, controles, bordas, raios e tempos de transição devem usar tokens de `src/Assets/vars.css` sempre que existir equivalência semântica. Não repetir valores em px/ms que já tenham token equivalente.
+- Quando um valor se repetir em mais de um componente, criar um token nomeado pela finalidade compartilhada e aplicá-lo em todos os usos. Não criar tokens globais para coordenadas ou dimensões exclusivas de uma ilustração.
+- Não introduzir props/atributos `variant`, `gutter`, `spacing`, `contentSpacing` ou equivalentes sem diferença real de comportamento ou semântica. Variações que só alteram um gap/padding de um único consumidor pertencem ao CSS do componente dono.
+- As telas do jogo devem compartilhar o contrato único de `GameScreenLayout`; não duplicar props de espaçamento nem criar variantes paralelas da mesma área rolável.
 - Priorizar layouts responsivos para touchscreen e desktop.
 - Respeitar safe areas em dispositivos móveis.
 - Usar estados de foco visíveis e semântica acessível.
