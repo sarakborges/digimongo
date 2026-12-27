@@ -33,20 +33,7 @@
 }
 
 .digimon-evolution-card-target-info [data-slot='evolve-button'] {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   min-height: var(--control-height-mini);
   padding: 0 var(--space-3);
-  border-radius: var(--radius-md);
-  color: var(--palette-white);
-  background: var(--palette-blue);
-  box-shadow:
-    0 var(--shadow-offset-sm) var(--shadow-blur-sm)
-      color-mix(in srgb, var(--palette-navy) 28%, transparent),
-    0 0 var(--shadow-blur-sm)
-      color-mix(in srgb, var(--palette-blue) 16%, transparent);
   font-size: var(--font-size-xs);
-  font-weight: 850;
-  letter-spacing: var(--letter-spacing-wide);
 }

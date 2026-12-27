@@ -39,7 +39,7 @@ export function DigimonEvolutionTarget({
           attributeImage={attributeImage}
           fields={species.fields ?? []}
         />
-        <span data-slot="evolve-button">
+        <span className="button" data-slot="evolve-button">
           {getTexts('DIGIMON_EVOLUTION_BUTTON')}
         </span>
       </span>
