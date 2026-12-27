@@ -16,6 +16,7 @@ export function PlayerProfileFriendsTabPage({
   onAcceptRequest,
   onRejectRequest,
   onCancelRequest,
+  friendSortMethod,
   friendSortDirection
 }: PlayerProfileFriendsTabPageProps) {
   if (tab === 'list') {
@@ -23,6 +24,7 @@ export function PlayerProfileFriendsTabPage({
       <PlayerFriendsList
         friends={friends}
         sortDirection={friendSortDirection}
+        sortMethod={friendSortMethod}
         onSelect={onSelectFriend}
       />
     )

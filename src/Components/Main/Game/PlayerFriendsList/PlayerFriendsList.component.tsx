@@ -13,13 +13,14 @@ import { PlayerFriendsListControls } from '@/Components/Main/Game/PlayerFriendsL
 export function PlayerFriendsList({
   friends,
   sortDirection,
+  sortMethod,
   onSelect
 }: PlayerFriendsListProps) {
   const [searchTerm, setSearchTerm] = useState('')
   const locale = getTextLocale()
   const visibleFriends = useMemo(
-    () => getVisibleFriends({ friends, searchTerm, locale, sortDirection }),
-    [friends, locale, searchTerm, sortDirection]
+    () => getVisibleFriends({ friends, searchTerm, locale, sortDirection, sortMethod }),
+    [friends, locale, searchTerm, sortDirection, sortMethod]
   )
 
   if (friends.length === 0) {

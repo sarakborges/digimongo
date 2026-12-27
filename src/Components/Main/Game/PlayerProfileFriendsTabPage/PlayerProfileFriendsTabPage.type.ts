@@ -1,6 +1,7 @@
 import type {
   GameNotification,
   PlayerFriend,
+  PlayerFriendSortMethod,
   PlayerFriendRequest
 } from '../../../../Types'
 
@@ -19,5 +20,6 @@ export type PlayerProfileFriendsTabPageProps = {
   onAcceptRequest: (requestId: string) => Promise<void>
   onRejectRequest: (requestId: string) => Promise<void>
   onCancelRequest: (requestId: string) => Promise<void>
+  friendSortMethod: PlayerFriendSortMethod
   friendSortDirection: 'ascending' | 'descending'
 }

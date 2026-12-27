@@ -10,6 +10,7 @@ export function PlayerProfileFriends({
   onBoundarySwipe,
   selectedFriend,
   onSelectFriend,
+  friendSortMethod,
   friendSortDirection,
   isFriendsTabActive,
   onSortControlVisibilityChange
@@ -47,6 +48,7 @@ export function PlayerProfileFriends({
       onCancelRequest={actions.cancelRequest}
       onBoundarySwipe={onBoundarySwipe}
       notifyGameEvent={notifyGameEvent}
+      friendSortMethod={friendSortMethod}
       friendSortDirection={friendSortDirection}
       isFriendsTabActive={isFriendsTabActive}
       onSortControlVisibilityChange={onSortControlVisibilityChange}
