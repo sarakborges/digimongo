@@ -1,15 +1,15 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
-import { CaptureRewardsList } from '../CaptureRewardsList'
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameScreenLayout } from '../GameScreenLayout'
-import type { CaptureSuccessScreenProps } from './CaptureSuccessScreen.type'
+import { Button } from '@/DesignSystem/Button'
+import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback'
+import { CaptureRewardsList } from '@/Components/Main/Game/CaptureRewardsList'
+import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import type { CaptureSuccessScreenProps } from '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './CaptureSuccessScreen.style.css'
+import '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.style.css'
 
 export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   species,

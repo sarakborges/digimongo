@@ -1,8 +1,8 @@
-import type { CaptureRewardsResourceListProps } from './CaptureRewardsResourceList.type'
+import type { CaptureRewardsResourceListProps } from '@/Components/Main/Game/CaptureRewardsResourceList/CaptureRewardsResourceList.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './CaptureRewardsResourceList.style.css'
+import '@/Components/Main/Game/CaptureRewardsResourceList/CaptureRewardsResourceList.style.css'
 
 export function CaptureRewardsResourceList({
   entries,

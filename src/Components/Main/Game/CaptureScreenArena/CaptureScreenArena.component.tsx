@@ -1,10 +1,10 @@
-import { CaptureScreenFeedback } from '../CaptureScreenFeedback'
-import { CaptureScreenTarget } from '../CaptureScreenTarget'
-import type { CaptureScreenArenaProps } from './CaptureScreenArena.type'
+import { CaptureScreenFeedback } from '@/Components/Main/Game/CaptureScreenFeedback'
+import { CaptureScreenTarget } from '@/Components/Main/Game/CaptureScreenTarget'
+import type { CaptureScreenArenaProps } from '@/Components/Main/Game/CaptureScreenArena/CaptureScreenArena.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './CaptureScreenArena.style.css'
+import '@/Components/Main/Game/CaptureScreenArena/CaptureScreenArena.style.css'
 
 export function CaptureScreenArena({
   arenaRef,

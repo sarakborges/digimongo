@@ -1,6 +1,6 @@
-import type { CaptureScreenFeedbackProps } from './CaptureScreenFeedback.type'
+import type { CaptureScreenFeedbackProps } from '@/Components/Main/Game/CaptureScreenFeedback/CaptureScreenFeedback.type'
 
-import './CaptureScreenFeedback.style.css'
+import '@/Components/Main/Game/CaptureScreenFeedback/CaptureScreenFeedback.style.css'
 
 export function CaptureScreenFeedback({
   id,

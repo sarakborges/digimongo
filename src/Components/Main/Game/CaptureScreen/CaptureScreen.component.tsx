@@ -1,19 +1,19 @@
 import type { FC } from 'react'
 
-import { CaptureScreenArena } from '../CaptureScreenArena'
-import { CaptureScreenFailureResult } from '../CaptureScreenFailureResult'
-import { CaptureScreenHeader } from '../CaptureScreenHeader'
-import { CaptureScreenInstructions } from '../CaptureScreenInstructions'
-import { GameScreenLayout } from '../GameScreenLayout'
-import type { CaptureScreenProps } from './CaptureScreen.type'
+import { CaptureScreenArena } from '@/Components/Main/Game/CaptureScreenArena'
+import { CaptureScreenFailureResult } from '@/Components/Main/Game/CaptureScreenFailureResult'
+import { CaptureScreenHeader } from '@/Components/Main/Game/CaptureScreenHeader'
+import { CaptureScreenInstructions } from '@/Components/Main/Game/CaptureScreenInstructions'
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import type { CaptureScreenProps } from '@/Components/Main/Game/CaptureScreen/CaptureScreen.type'
 
-import { getDigimonCp } from '../../../../Helpers/Digimon'
-import { getTexts } from '../../../../Helpers/Language'
+import { getDigimonCp } from '@/Helpers/Digimon'
+import { getTexts } from '@/Helpers/Language'
 import {
   useCaptureFailureFlow,
   useCaptureMinigame,
   useCaptureSuccess
-} from '../../../../Helpers/Systems/Capture'
+} from '@/Helpers/Systems/Capture'
 
 export const CaptureScreen: FC<CaptureScreenProps> = ({
   encounter,

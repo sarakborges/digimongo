@@ -1,8 +1,8 @@
 import type { AnimationEvent } from 'react'
 
-import type { ScreenTransitionProps } from './ScreenTransition.type'
+import type { ScreenTransitionProps } from '@/Components/Global/ScreenTransition/ScreenTransition.type'
 
-import './ScreenTransition.style.css'
+import '@/Components/Global/ScreenTransition/ScreenTransition.style.css'
 
 export function ScreenTransition({
   transitionKey,

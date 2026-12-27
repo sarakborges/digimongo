@@ -1,7 +1,7 @@
-import { DigimonArtwork } from '../DigimonArtwork'
-import type { CaptureScreenTargetProps } from './CaptureScreenTarget.type'
+import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
+import type { CaptureScreenTargetProps } from '@/Components/Main/Game/CaptureScreenTarget/CaptureScreenTarget.type'
 
-import './CaptureScreenTarget.style.css'
+import '@/Components/Main/Game/CaptureScreenTarget/CaptureScreenTarget.style.css'
 
 export function CaptureScreenTarget({
   targetRef,

@@ -1,6 +1,6 @@
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './CaptureScreenInstructions.style.css'
+import '@/Components/Main/Game/CaptureScreenInstructions/CaptureScreenInstructions.style.css'
 
 export function CaptureScreenInstructions() {
   return (

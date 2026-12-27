@@ -1,10 +1,10 @@
-import { Button } from '../../../../DesignSystem/Button'
-import { AsyncOperationFeedback } from '../../../Global/AsyncOperationFeedback'
-import type { CaptureScreenFailureResultProps } from './CaptureScreenFailureResult.type'
+import { Button } from '@/DesignSystem/Button'
+import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback'
+import type { CaptureScreenFailureResultProps } from '@/Components/Main/Game/CaptureScreenFailureResult/CaptureScreenFailureResult.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './CaptureScreenFailureResult.style.css'
+import '@/Components/Main/Game/CaptureScreenFailureResult/CaptureScreenFailureResult.style.css'
 
 export function CaptureScreenFailureResult({
   resultRef,
