@@ -1,4 +1,8 @@
-import type { CapturedDigimon, DigimonCollectionSortMethod, DigimonSpecies } from '@/Types'
+import type {
+  CapturedDigimon,
+  DigimonCollectionSortMethod,
+  DigimonSpecies
+} from '@/Types'
 
 export type DigimonCollectionGridProps = {
   digimons: CapturedDigimon[]

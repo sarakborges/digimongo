@@ -32,7 +32,12 @@ export function DigimonCollectionList({
       name,
       description: `${getTexts('DIGIMON_CP_LABEL')} ${cp ?? '—'}`,
       ariaLabel,
-      group: getDigimonCollectionSortGroupLabel(digimon, species, sortMethod, getTextLocale())
+      group: getDigimonCollectionSortGroupLabel(
+        digimon,
+        species,
+        sortMethod,
+        getTextLocale()
+      )
     }
   })
 

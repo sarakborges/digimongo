@@ -1,6 +1,11 @@
 import type { CSSProperties, TransitionEventHandler } from 'react'
 
-import type { CapturedDigimon, DigimonCollectionSortMethod, DigimonSpecies, PlayerDigitama } from '@/Types'
+import type {
+  CapturedDigimon,
+  DigimonCollectionSortMethod,
+  DigimonSpecies,
+  PlayerDigitama
+} from '@/Types'
 
 export type DigimonCollectionScreenContentProps = {
   activeTab: 'digimons' | 'digitamas'

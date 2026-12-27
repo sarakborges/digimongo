@@ -25,7 +25,11 @@ export function DigitalEncyclopediaList({
     name: species.name,
     description: species.stage,
     ariaLabel: species.name,
-    group: getDigitalEncyclopediaSortGroupLabel(species, sortMethod, getTextLocale())
+    group: getDigitalEncyclopediaSortGroupLabel(
+      species,
+      sortMethod,
+      getTextLocale()
+    )
   }))
 
   return (

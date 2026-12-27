@@ -1,4 +1,7 @@
-import type { DigimonSpecies, DigitalEncyclopediaSortMethod } from '../../../../Types'
+import type {
+  DigimonSpecies,
+  DigitalEncyclopediaSortMethod
+} from '../../../../Types'
 
 export type DigitalEncyclopediaListProps = {
   speciesList: DigimonSpecies[]

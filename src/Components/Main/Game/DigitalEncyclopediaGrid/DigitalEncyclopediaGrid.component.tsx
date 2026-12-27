@@ -17,7 +17,11 @@ export function DigitalEncyclopediaGrid({
   onSelectSpecies
 }: DigitalEncyclopediaGridProps) {
   const groups = groupSortedItems(speciesList, (species) =>
-    getDigitalEncyclopediaSortGroupLabel(species, sortMethod, getTextLocale())
+    getDigitalEncyclopediaSortGroupLabel(
+      species,
+      sortMethod,
+      getTextLocale()
+    )
   )
 
   return (
