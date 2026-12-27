@@ -6,7 +6,7 @@ import { requirePlayerCloudState } from './requirePlayerCloudState.helper'
 import { setPlayerCloudState } from './setPlayerCloudState.helper'
 
 export async function performPlayerFriendsAction(
-  action: Exclude<PlayerFriendsRealtimeAction, 'list'>,
+  action: PlayerFriendsRealtimeAction,
   body: Record<string, string> = {}
 ): Promise<PlayerFriendsState> {
   const result = await performPlayerFriendsRealtimeAction(action, body)
