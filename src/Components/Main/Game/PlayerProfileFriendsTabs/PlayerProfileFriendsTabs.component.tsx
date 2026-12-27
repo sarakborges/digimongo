@@ -48,6 +48,7 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
         activeTab={activeTab}
         tabs={tabs}
         ariaLabel={getTexts('GAME_FRIENDS_TABS_LABEL')}
+        size="small"
         onChange={setActiveTab}
       />
       <GameSwipePages

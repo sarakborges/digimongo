@@ -27,6 +27,10 @@
   text-align: center;
 }
 
+.game-tabs[data-size='small'] .game-tab-title {
+  font-size: var(--font-size-sm);
+}
+
 .game-tab-subtitle {
   color: color-mix(in srgb, var(--palette-white) 62%, transparent);
   max-width: 100%;
@@ -34,10 +38,6 @@
   font-weight: 750;
   letter-spacing: var(--letter-spacing-wider);
   overflow-wrap: anywhere;
-}
-
-.game-swipe-page .game-tabs .game-tab-title {
-  font-size: var(--font-size-md);
 }
 
 .game-tabs-separator {
