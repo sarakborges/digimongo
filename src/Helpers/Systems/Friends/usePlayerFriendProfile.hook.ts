@@ -1,7 +1,6 @@
 import type { PlayerFriendGiftActionResult } from '../../../Types'
 import {
   performPlayerFriendGiftAction,
-  refreshPlayerFriendsState,
   usePlayerCloudState
 } from '../PlayerCloud'
 import { useMutation } from '@tanstack/react-query'
@@ -25,16 +24,7 @@ export function usePlayerFriendProfile(friendId: string) {
     'send' | 'open'
   >({
     mutationKey: ['player-cloud', 'friend-gift', friendId],
-    mutationFn: async (action) => {
-      const result = await performPlayerFriendGiftAction(friendId, action)
-      await refreshPlayerFriendsState().catch((error) => {
-        console.error(
-          'Could not refresh friend state after a gift action.',
-          error
-        )
-      })
-      return result
-    }
+    mutationFn: (action) => performPlayerFriendGiftAction(friendId, action)
   })
 
   return {

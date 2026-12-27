@@ -11,7 +11,6 @@ export { updatePlayerCloudProfile } from './updatePlayerCloudProfile.helper'
 export { updatePlayerFriendProfile } from './updatePlayerFriendProfile.helper'
 export { performPlayerFriendGiftAction } from './performPlayerFriendGiftAction.helper'
 export { performPlayerFriendsAction } from './performPlayerFriendsAction.helper'
-export { refreshPlayerFriendsState } from './refreshPlayerFriendsState.helper'
 export {
   PLAYER_CLOUD_TOKEN_STORAGE_KEY,
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,

@@ -1,13 +1,9 @@
 import { useEffect, useState } from 'react'
 
 import type { Coordinates, WorldSnapshot } from '../../../Types'
-import {
-  initializePlayerCloudSession,
-  refreshPlayerFriendsState
-} from './playerCloudStore.helper'
+import { initializePlayerCloudSession } from './playerCloudStore.helper'
 import { usePlayerCloudState } from './usePlayerCloudState.hook'
 
-import { FRIENDS_UPDATED_EVENT } from '../../../Constants/Friends.constants'
 
 export function usePlayerCloudSession(position: Coordinates | null) {
   const [hasError, setHasError] = useState(false)
@@ -42,23 +38,6 @@ export function usePlayerCloudSession(position: Coordinates | null) {
       isActive = false
     }
   }, [hasError, position])
-
-  useEffect(() => {
-    const handleFriendsUpdated = () => {
-      void refreshPlayerFriendsState().catch((error) => {
-        console.error(
-          'Could not refresh friends after a realtime update.',
-          error
-        )
-      })
-    }
-
-    window.addEventListener(FRIENDS_UPDATED_EVENT, handleFriendsUpdated)
-
-    return () => {
-      window.removeEventListener(FRIENDS_UPDATED_EVENT, handleFriendsUpdated)
-    }
-  }, [])
 
   return {
     isReady: hasCloudState === true,

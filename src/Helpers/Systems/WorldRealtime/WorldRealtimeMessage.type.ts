@@ -8,4 +8,7 @@ export type WorldRealtimeMessage = {
   requesterName?: string
   friendId?: unknown
   profile?: unknown
+  friends?: unknown
+  state?: unknown
+  inventory?: unknown
 }

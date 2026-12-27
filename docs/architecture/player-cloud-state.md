@@ -32,7 +32,9 @@ Mutations update the cached player state from authoritative server responses. Au
 
 ## Realtime updates and spatial caching
 
-The authenticated WebSocket remains responsible for world snapshots, player presence, and friend actions/notifications. Friend list refreshes are requested over the same socket.
+The authenticated WebSocket is responsible for world snapshots, player presence, and authoritative state updates. After a persisted gameplay/profile mutation, the backend sends `player.state.updated` with the complete player state and inventory to all authenticated sessions for that user. Friendship and gift changes send `friends.state.updated` with the complete friends snapshot. The client applies these messages directly to the existing TanStack Query cache; it does not request a second list/state snapshot.
+
+Gameplay mutations remain HTTP commands so the backend can validate and execute them. Their results are then broadcast through realtime for cross-tab and cross-device synchronization. The initial bootstrap remains the only player-data read during loading.
 
 The Access Point repository continues to own spatial-cell memory caching, in-flight request deduplication, and versioned IndexedDB persistence. The TanStack Query cache does not duplicate that spatial cache.
 
