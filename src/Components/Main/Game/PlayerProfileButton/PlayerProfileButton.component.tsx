@@ -18,40 +18,37 @@ export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
   const progress = getPlayerExperienceProgress(experience)
 
   return (
-    <section
-      className="player-profile-button"
-      aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
-    >
-      <div className="player-profile-button-control">
-        <Button
-          size="control"
-          type="button"
-          aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
-          title={getTexts('GAME_PLAYER_PROFILE_LABEL')}
-          onClick={onClick}
-        >
-          <FaUser aria-hidden="true" />
-        </Button>
-        <span className="player-profile-button-level">
-          {getTexts('GAME_PLAYER_LEVEL', {
-            '{{LEVEL}}': String(progress.level)
-          })}
-        </span>
-      </div>
-      <div
-        className="player-profile-button-progress"
-        role="progressbar"
-        aria-label={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
-        aria-valuemin={0}
-        aria-valuemax={progress.nextLevelXp || 1}
-        aria-valuenow={progress.currentLevelXp}
+    <section className="player-profile-button">
+      <Button
+        variant="ghost"
+        type="button"
+        aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+        title={getTexts('GAME_PLAYER_PROFILE_LABEL')}
+        onClick={onClick}
       >
-        <span
-          data-slot="progress-fill"
-          style={{ transform: `scaleX(${progress.progress})` }}
-        />
-      </div>
-      <span className="player-profile-button-name">{name}</span>
+        <div className="player-profile-button-control">
+          <FaUser aria-hidden="true" />
+          <span className="player-profile-button-level">
+            {getTexts('GAME_PLAYER_LEVEL', {
+              '{{LEVEL}}': String(progress.level)
+            })}
+          </span>
+        </div>
+        <div
+          className="player-profile-button-progress"
+          role="progressbar"
+          aria-label={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
+          aria-valuemin={0}
+          aria-valuemax={progress.nextLevelXp || 1}
+          aria-valuenow={progress.currentLevelXp}
+        >
+          <span
+            data-slot="progress-fill"
+            style={{ transform: `scaleX(${progress.progress})` }}
+          />
+        </div>
+        <span className="player-profile-button-name">{name}</span>
+      </Button>
     </section>
   )
 }
