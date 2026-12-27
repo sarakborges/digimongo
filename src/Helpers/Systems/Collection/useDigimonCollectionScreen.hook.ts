@@ -7,6 +7,7 @@ import type {
 import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
 import { getTextLocale, getTexts } from '../../Language'
 import { getNextSortDirection } from '../Sorting'
+import { getDigimonStageIndex } from './getDigimonStageIndex.helper'
 import { getDigimonCollectionSortLabel } from './getDigimonCollectionSortLabel.helper'
 import type { UseDigimonCollectionScreenProps } from './useDigimonCollectionScreen.type'
 
@@ -28,7 +29,9 @@ export function useDigimonCollectionScreen({
   const [sortDirection, setSortDirection] =
     useState<DigimonCollectionSortDirection>(
       sortPreferences?.direction ??
-        (sortPreferences?.method === 'name' ? 'ascending' : 'descending')
+        (sortPreferences?.method === 'name' || sortPreferences?.method === 'stage'
+          ? 'ascending'
+          : 'descending')
     )
 
   const visibleDigimons = useMemo(() => {
@@ -70,6 +73,11 @@ export function useDigimonCollectionScreen({
               { numeric: true, sensitivity: 'base' }
             )
             break
+          case 'stage':
+            comparison =
+              getDigimonStageIndex(speciesById[left.speciesId]?.stage) -
+              getDigimonStageIndex(speciesById[right.speciesId]?.stage)
+            break
           case 'cp': {
             const leftCp = getDigimonCp(speciesById[left.speciesId], left)
             const rightCp = getDigimonCp(speciesById[right.speciesId], right)
@@ -101,7 +109,7 @@ export function useDigimonCollectionScreen({
         sortMethod,
         sortDirection,
         method,
-        method === 'name' ? 'ascending' : 'descending'
+        method === 'name' || method === 'stage' ? 'ascending' : 'descending'
       )
 
       try {

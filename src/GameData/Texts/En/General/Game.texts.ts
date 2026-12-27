@@ -157,6 +157,7 @@ export const GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL =
 export const GAME_COLLECTION_SORT_MENU_LABEL = 'Sort Digimon collection'
 export const GAME_COLLECTION_SORT_RECENT = 'Recent'
 export const GAME_COLLECTION_SORT_NAME = 'Name'
+export const GAME_COLLECTION_SORT_STAGE = 'Stage'
 export const GAME_COLLECTION_SORT_CP = 'CP'
 export const GAME_COLLECTION_SORT_ASCENDING = 'Ascending'
 export const GAME_COLLECTION_SORT_DESCENDING = 'Descending'

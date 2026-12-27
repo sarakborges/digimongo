@@ -21,6 +21,8 @@ export function getDigimonCollectionSortGroupLabel(
     )
   }
 
+  if (sortMethod === 'stage') return species?.stage ?? '—'
+
   if (sortMethod === 'recent') {
     return new Date(digimon.capturedAt).toLocaleDateString(locale, {
       month: 'long',
