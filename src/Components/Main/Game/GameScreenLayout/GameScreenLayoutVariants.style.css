@@ -22,11 +22,11 @@
   gap: var(--space-6);
 }
 
-.game-screen-layout[data-top-padding='none'] {
+.game-screen-layout[data-top-padding='none'] > .game-screen-layout-tabs {
   padding-top: 0;
 }
 
-.game-screen-layout[data-top-padding='header'] {
+.game-screen-layout[data-top-padding='header'] > .game-screen-layout-tabs {
   padding-top: 44px;
 }
 
@@ -70,19 +70,19 @@
   gap: var(--space-4);
 }
 
-.game-screen-layout[data-insets='world-point'] {
+.game-screen-layout[data-insets='world-point'] > .game-screen-layout-content {
   padding: 88px var(--screen-gutter) var(--space-15);
 }
 
-.game-screen-layout[data-insets='capture'] {
+.game-screen-layout[data-insets='capture'] > .game-screen-layout-content {
   padding: 84px var(--space-8) var(--space-15);
 }
 
-.game-screen-layout[data-insets='dialog'] {
+.game-screen-layout[data-insets='dialog'] > .game-screen-layout-content {
   padding: var(--space-6) var(--space-6) var(--space-15);
 }
 
-.game-screen-layout[data-insets='loading'] {
+.game-screen-layout[data-insets='loading'] > .game-screen-layout-content {
   padding: var(--space-6) 40px var(--space-15);
 }
 

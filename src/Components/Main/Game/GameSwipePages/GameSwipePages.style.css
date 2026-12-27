@@ -27,18 +27,12 @@
   overflow: visible;
   isolation: isolate;
   gap: var(--space-3);
-  padding-inline: var(--space-4);
   pointer-events: none;
 }
 
 .game-swipe-page[data-variant='details'] {
   gap: 0;
   overflow: hidden;
-  padding-inline: 0;
-}
-
-.game-swipe-page .game-swipe-pages > .game-swipe-page {
-  padding-inline: 0;
 }
 
 .game-swipe-page[data-position='previous'] {

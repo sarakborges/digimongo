@@ -34,6 +34,8 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
     onNavigate: screen.setActiveTab
   })
 
+  if (hidden) return null
+
   return (
     <GameScreenLayout
       enterAnimation="slide-up"
@@ -69,7 +71,6 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       onPointerUp={swipe.handlePointerUp}
       onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
-      aria-hidden={hidden}
     >
       <DigimonCollectionScreenContent
         activeTab={screen.activeTab}
