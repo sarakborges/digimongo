@@ -10,6 +10,7 @@ export type ButtonProps = Omit<
     | 'ghost'
     | 'violet'
     | 'danger'
+    | 'navy'
     | 'tab'
     | 'menu-option'
     | 'sort-option'

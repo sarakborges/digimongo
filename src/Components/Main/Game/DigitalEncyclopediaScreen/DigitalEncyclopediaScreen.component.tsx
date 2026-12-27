@@ -1,6 +1,7 @@
 import { getTexts } from '@/Helpers/Language'
 import { useDigitalEncyclopedia } from '@/Helpers/Systems/Encyclopedia'
 
+import '@/Components/Main/Game/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.style.css'
 import type { DigitalEncyclopediaScreenProps } from '@/Components/Main/Game/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.type'
 import { DigitalEncyclopediaScreenContent } from '@/Components/Main/Game/DigitalEncyclopediaScreenContent'
 import { DigitalEncyclopediaScreenControls } from '@/Components/Main/Game/DigitalEncyclopediaScreenControls'
@@ -20,6 +21,7 @@ export function DigitalEncyclopediaScreen({
     <GameScreenLayout
       layer="foreground"
       enterAnimation="fade"
+      data-screen="digital-encyclopedia"
       data-details-open={screen.selectedSpecies ? 'true' : undefined}
       aria-label={getTexts('GAME_ENCYCLOPEDIA_SCREEN_LABEL')}
       closeButton={

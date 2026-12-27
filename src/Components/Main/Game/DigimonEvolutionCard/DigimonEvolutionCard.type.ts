@@ -7,7 +7,6 @@ import type {
 export type DigimonEvolutionCardProps = {
   species?: DigimonSpecies
   resources?: DigimonEvolutionResources
-  title?: string
   onSelectSpecies?: (speciesId: string) => void
   onEvolve?: (
     patternId: string,

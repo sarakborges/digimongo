@@ -17,7 +17,7 @@ export function DigimonEvolutionTarget({
 
   return (
     <Button
-      variant="ghost"
+      variant="navy"
       type="button"
       onClick={onSelect}
       aria-label={species.name}

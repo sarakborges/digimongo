@@ -1,0 +1,4 @@
+.game-screen-layout[data-screen='digital-encyclopedia']
+  > .game-screen-layout-content {
+  padding-top: var(--space-4);
+}

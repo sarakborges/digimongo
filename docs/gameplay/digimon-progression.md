@@ -349,10 +349,10 @@ atributos-base da nova espécie.
 
 ### 9.4 Apresentação
 
-- Os detalhes da Encyclopedia exibem um card de evolução com somente a lista das
-  formas de destino.
-- Os detalhes de Collection exibem o mesmo card, com um botão EVOLVE alinhado à
-  direita de cada forma possível.
+- Os detalhes da Encyclopedia e de Collection exibem o card de evolução
+  com o título localizado **EVOLUTIONS** acima da lista de formas de destino.
+- Nos detalhes de Collection, cada forma possível inclui um botão EVOLVE
+  alinhado à direita.
 - EVOLVE abre um modal com todos os requisitos do Pattern, disponibilidade,
   contribuição por unidade, controles `+` / `-` e barra de progresso.
 - CONFIRM permanece indisponível abaixo de 100%; CANCEL fecha o modal sem

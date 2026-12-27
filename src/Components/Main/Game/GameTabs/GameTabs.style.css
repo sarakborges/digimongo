@@ -28,7 +28,7 @@
 }
 
 .game-tabs[data-size='small'] .game-tab-title {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
 }
 
 .game-tab-subtitle {
