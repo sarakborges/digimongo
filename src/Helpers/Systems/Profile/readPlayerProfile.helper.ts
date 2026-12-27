@@ -101,7 +101,8 @@ export function readPlayerProfile(
               method: parsedProfile.digimonCollectionSort.method,
               direction:
                 parsedProfile.digimonCollectionSort.direction ??
-                (parsedProfile.digimonCollectionSort.method === 'name'
+                (parsedProfile.digimonCollectionSort.method === 'name' ||
+                  parsedProfile.digimonCollectionSort.method === 'stage'
                   ? 'ascending'
                   : 'descending')
             }

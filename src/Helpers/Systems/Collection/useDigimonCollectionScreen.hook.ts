@@ -1,38 +1,29 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import type {
-  DigimonCollectionSortDirection,
-  DigimonCollectionSortMethod
-} from '../../../Types'
+import type { DigimonCollectionSortMethod } from '../../../Types'
 import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
 import { getTextLocale, getTexts } from '../../Language'
 import { getNextSortDirection } from '../Sorting'
 import { getDigimonStageIndex } from './getDigimonStageIndex.helper'
 import { getDigimonCollectionSortLabel } from './getDigimonCollectionSortLabel.helper'
+import { usePersistentDigimonCollectionSort } from './usePersistentDigimonCollectionSort.hook'
 import type { UseDigimonCollectionScreenProps } from './useDigimonCollectionScreen.type'
 
 export function useDigimonCollectionScreen({
   collection,
   speciesById,
   sortPreferences,
-  onVisibleDigimonIdsChange,
-  onSortPreferencesChange
+  onVisibleDigimonIdsChange
 }: UseDigimonCollectionScreenProps) {
   const [searchTerm, setSearchTerm] = useState('')
   const [displayFormat, setDisplayFormat] = useState<'table' | 'list'>('table')
   const [activeTab, setActiveTab] = useState<'digimons' | 'digitamas'>(
     'digimons'
   )
-  const [sortMethod, setSortMethod] = useState<DigimonCollectionSortMethod>(
-    sortPreferences?.method ?? 'recent'
+  const [sort, setSort] = usePersistentDigimonCollectionSort(
+    sortPreferences ?? { method: 'recent', direction: 'descending' }
   )
-  const [sortDirection, setSortDirection] =
-    useState<DigimonCollectionSortDirection>(
-      sortPreferences?.direction ??
-        (sortPreferences?.method === 'name' || sortPreferences?.method === 'stage'
-          ? 'ascending'
-          : 'descending')
-    )
+  const { method: sortMethod, direction: sortDirection } = sort
 
   const visibleDigimons = useMemo(() => {
     const normalizedSearch = searchTerm
@@ -51,9 +42,7 @@ export function useDigimonCollectionScreen({
           displayName
             .toLocaleLowerCase(getTextLocale())
             .includes(normalizedSearch) ||
-          speciesName
-            .toLocaleLowerCase(getTextLocale())
-            .includes(normalizedSearch)
+          speciesName.toLocaleLowerCase(getTextLocale()).includes(normalizedSearch)
         )
       })
       .sort((left, right) => {
@@ -104,26 +93,17 @@ export function useDigimonCollectionScreen({
   }, [onVisibleDigimonIdsChange, visibleDigimons])
 
   const handleSortMethodChange = useCallback(
-    async (method: DigimonCollectionSortMethod) => {
-      const nextDirection = getNextSortDirection(
+    (method: DigimonCollectionSortMethod) => {
+      const direction = getNextSortDirection(
         sortMethod,
         sortDirection,
         method,
         method === 'name' || method === 'stage' ? 'ascending' : 'descending'
       )
 
-      try {
-        await onSortPreferencesChange({ method, direction: nextDirection })
-        setSortMethod(method)
-        setSortDirection(nextDirection)
-      } catch (error) {
-        console.error(
-          'Could not save Digimon collection sort preferences.',
-          error
-        )
-      }
+      setSort({ method, direction })
     },
-    [onSortPreferencesChange, sortDirection, sortMethod]
+    [setSort, sortDirection, sortMethod]
   )
 
   return {

@@ -9,7 +9,4 @@ export type UseDigimonCollectionScreenProps = {
   speciesById: Record<string, DigimonSpecies>
   sortPreferences?: DigimonCollectionSort
   onVisibleDigimonIdsChange: (ids: string[]) => void
-  onSortPreferencesChange: (
-    preferences: DigimonCollectionSort
-  ) => void | Promise<void>
 }
