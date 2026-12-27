@@ -11,10 +11,8 @@ export function moveCurvedCaptureTarget(
 ): CaptureMovementBoundary {
   const steering = 1 - Math.exp(-4 * deltaSeconds)
 
-  motion.velocityX +=
-    (motion.targetVelocityX - motion.velocityX) * steering
-  motion.velocityY +=
-    (motion.targetVelocityY - motion.velocityY) * steering
+  motion.velocityX += (motion.targetVelocityX - motion.velocityX) * steering
+  motion.velocityY += (motion.targetVelocityY - motion.velocityY) * steering
   motion.x += motion.velocityX * speed * deltaSeconds
   motion.y += motion.velocityY * speed * deltaSeconds
 

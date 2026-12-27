@@ -15,8 +15,7 @@ export function getCaptureSettingsForStage(
         min: Math.max(
           ROOKIE_MIN_MOVEMENT_SPEED,
           Math.round(
-            settings.movementSpeedRange.min *
-              ROOKIE_MOVEMENT_SPEED_MULTIPLIER
+            settings.movementSpeedRange.min * ROOKIE_MOVEMENT_SPEED_MULTIPLIER
           )
         ),
         max: 0
@@ -36,7 +35,9 @@ export function getCaptureSettingsForStage(
     ...settings,
     movementSpeed: Math.max(
       ROOKIE_MIN_MOVEMENT_SPEED,
-      Math.round(settings.movementSpeed * ROOKIE_MOVEMENT_SPEED_MULTIPLIER)
+      Math.round(
+        settings.movementSpeed * ROOKIE_MOVEMENT_SPEED_MULTIPLIER
+      )
     ),
     ...(movementSpeedRange ? { movementSpeedRange } : {})
   }

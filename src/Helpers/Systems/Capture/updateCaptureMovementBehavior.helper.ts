@@ -36,8 +36,7 @@ export function updateCaptureMovementBehavior(
     motion.currentPattern = pattern
     setCaptureMovementWaypoint(motion, pattern)
   } else {
-    const trajectory =
-      settings.movementTrajectory ?? 'linear'
+    const trajectory = settings.movementTrajectory ?? 'linear'
     setCaptureMotionPattern(motion, pattern, boundary, trajectory)
   }
 
