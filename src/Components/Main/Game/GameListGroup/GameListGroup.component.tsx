@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+
 import { FaChevronDown, FaChevronRight } from 'react-icons/fa6'
 
 import '@/Components/Main/Game/GameListGroup/GameListGroup.style.css'
