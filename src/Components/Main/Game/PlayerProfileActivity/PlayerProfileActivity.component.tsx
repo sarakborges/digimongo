@@ -4,6 +4,7 @@ import type { PlayerProfileActivityProps } from '@/Components/Main/Game/PlayerPr
 import { PlayerProfileLevelProgress } from '@/Components/Main/Game/PlayerProfileLevelProgress'
 import { PlayerProfileMetricsList } from '@/Components/Main/Game/PlayerProfileMetricsList'
 import { PlayerProfileStreaks } from '@/Components/Main/Game/PlayerProfileStreaks'
+
 import '@/Components/Main/Game/PlayerProfileActivity/PlayerProfileActivity.style.css'
 
 export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({

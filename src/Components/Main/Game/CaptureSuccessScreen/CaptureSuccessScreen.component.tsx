@@ -8,6 +8,7 @@ import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedba
 import { CaptureRewardsList } from '@/Components/Main/Game/CaptureRewardsList'
 import type { CaptureSuccessScreenProps } from '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.type'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+
 import '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.style.css'
 
 export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({

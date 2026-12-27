@@ -7,6 +7,7 @@ import { Input } from '@/DesignSystem/Input'
 import { Modal } from '@/DesignSystem/Modal'
 
 import type { PlayerNameModalProps } from '@/Components/Main/Onboarding/PlayerNameModal/PlayerNameModal.type'
+
 import '@/Components/Main/Onboarding/PlayerNameModal/PlayerNameModal.style.css'
 
 export const PlayerNameModal: FC<PlayerNameModalProps> = ({

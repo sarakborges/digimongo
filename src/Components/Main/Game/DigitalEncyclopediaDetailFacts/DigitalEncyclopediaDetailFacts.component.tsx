@@ -1,6 +1,7 @@
 import { getTexts } from '@/Helpers/Language'
 
 import type { DigitalEncyclopediaDetailFactsProps } from '@/Components/Main/Game/DigitalEncyclopediaDetailFacts/DigitalEncyclopediaDetailFacts.type'
+
 import '@/Components/Main/Game/DigitalEncyclopediaDetailFacts/DigitalEncyclopediaDetailFacts.style.css'
 
 export function DigitalEncyclopediaDetailFacts({

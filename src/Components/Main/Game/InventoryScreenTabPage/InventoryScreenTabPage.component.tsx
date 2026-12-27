@@ -5,6 +5,7 @@ import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContent
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import { InventoryCategory } from '@/Components/Main/Game/InventoryCategory'
 import type { InventoryScreenTabPageProps } from '@/Components/Main/Game/InventoryScreenTabPage/InventoryScreenTabPage.type'
+
 import '@/Components/Main/Game/InventoryScreenTabPage/InventoryScreenTabPage.style.css'
 
 export function InventoryScreenTabPage({

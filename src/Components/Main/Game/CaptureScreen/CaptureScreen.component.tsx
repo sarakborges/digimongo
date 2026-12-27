@@ -14,6 +14,7 @@ import { CaptureScreenFailureResult } from '@/Components/Main/Game/CaptureScreen
 import { CaptureScreenHeader } from '@/Components/Main/Game/CaptureScreenHeader'
 import { CaptureScreenInstructions } from '@/Components/Main/Game/CaptureScreenInstructions'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+
 import '@/Components/Main/Game/CaptureScreen/CaptureScreen.style.css'
 
 export const CaptureScreen: FC<CaptureScreenProps> = ({

@@ -8,6 +8,7 @@ import { Button } from '@/DesignSystem/Button'
 import { Modal } from '@/DesignSystem/Modal'
 
 import type { LevelUpModalProps } from '@/Components/Main/Game/LevelUpModal/LevelUpModal.type'
+
 import '@/Components/Main/Game/LevelUpModal/LevelUpModal.style.css'
 
 export const LevelUpModal: FC<LevelUpModalProps> = ({ level, onClose }) => (

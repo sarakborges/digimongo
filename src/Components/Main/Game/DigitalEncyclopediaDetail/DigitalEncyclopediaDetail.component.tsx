@@ -8,6 +8,7 @@ import { DigitalEncyclopediaDetailFacts } from '@/Components/Main/Game/DigitalEn
 import { DigitalEncyclopediaDetailHeader } from '@/Components/Main/Game/DigitalEncyclopediaDetailHeader'
 import { DigitalEncyclopediaReferenceAttacks } from '@/Components/Main/Game/DigitalEncyclopediaReferenceAttacks'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+
 import '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.style.css'
 
 export function DigitalEncyclopediaDetail({

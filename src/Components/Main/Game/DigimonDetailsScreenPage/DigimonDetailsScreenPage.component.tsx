@@ -16,6 +16,7 @@ import type { DigimonDetailsScreenPageProps } from '@/Components/Main/Game/Digim
 import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
 import { DigimonTrainingPanel } from '@/Components/Main/Game/DigimonTrainingPanel'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+
 import '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.style.css'
 
 export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({

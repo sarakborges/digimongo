@@ -8,6 +8,7 @@ import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner'
 
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import type { LoadingScreenProps } from '@/Components/Main/Game/LoadingScreen/LoadingScreen.type'
+
 import '@/Components/Main/Game/LoadingScreen/LoadingScreen.style.css'
 
 export const LoadingScreen: FC<LoadingScreenProps> = ({
