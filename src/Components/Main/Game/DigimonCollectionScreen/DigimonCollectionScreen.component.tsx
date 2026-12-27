@@ -18,15 +18,13 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   sortPreferences,
   onBack,
   onSelect,
-  onVisibleDigimonIdsChange,
-  onSortPreferencesChange
+  onVisibleDigimonIdsChange
 }) => {
   const screen = useDigimonCollectionScreen({
     collection,
     speciesById,
     sortPreferences,
-    onVisibleDigimonIdsChange,
-    onSortPreferencesChange
+    onVisibleDigimonIdsChange
   })
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,

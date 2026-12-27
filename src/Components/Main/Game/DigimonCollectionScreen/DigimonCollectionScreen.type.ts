@@ -14,5 +14,4 @@ export type DigimonCollectionScreenProps = {
   onBack: () => void
   onSelect: (digimon: CapturedDigimon) => void
   onVisibleDigimonIdsChange: (ids: string[]) => void
-  onSortPreferencesChange: (preferences: DigimonCollectionSort) => void
 }

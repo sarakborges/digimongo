@@ -31,7 +31,6 @@ export function getGameCollectionLayerProps(
     onBack: controller.handleBackToMenu,
     onSelect: controller.handleOpenFromCollection,
     onVisibleIdsChange: controller.handleVisibleIdsChange,
-    onSortPreferencesChange: controller.saveDigimonCollectionSort,
     onTrain: controller.handleTrain,
     onEvolve: controller.handleEvolve,
     onRename: controller.handleRename,
