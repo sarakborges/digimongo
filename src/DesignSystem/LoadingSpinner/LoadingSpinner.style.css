@@ -1,8 +1,8 @@
 .loading-spinner {
   display: block;
   flex: 0 0 auto;
-  border-style: solid;
-  border-radius: 50%;
+  border: solid;
+  border: 50%;
   animation-name: loading-spinner-rotation;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -11,18 +11,18 @@
 .loading-spinner[data-size='small'] {
   width: 34px;
   height: 34px;
-  border-width: 3px;
-  border-color: color-mix(in srgb, var(--palette-white) 22%, transparent);
-  border-top-color: var(--palette-cyan);
-  border-right-color: var(--palette-cyan);
+  border: 3px;
+  border: color-mix(in srgb, var(--palette-white) 22%, transparent);
+  border: var(--palette-cyan);
+  border: var(--palette-cyan);
 }
 
 .loading-spinner[data-size='large'] {
   width: 48px;
   height: 48px;
-  border-width: 4px;
-  border-color: color-mix(in srgb, var(--palette-cyan) 24%, transparent);
-  border-top-color: var(--palette-cyan);
+  border: 4px;
+  border: color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+  border: var(--palette-cyan);
 }
 
 .loading-spinner[data-speed='fast'] {

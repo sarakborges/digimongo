@@ -7,7 +7,7 @@
   min-height: 60px;
   padding: 0;
   border: 0;
-  border-radius: 0;
+  border: 0;
   color: color-mix(in srgb, var(--palette-white) 76%, transparent);
   background: transparent;
   box-shadow: none;

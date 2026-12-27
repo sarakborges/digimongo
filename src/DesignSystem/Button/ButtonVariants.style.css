@@ -31,7 +31,7 @@
   height: var(--control-height);
   min-height: var(--control-height);
   padding: 0;
-  border-radius: 50%;
+  border: 50%;
   font-size: var(--icon-size-sm);
 }
 
@@ -51,19 +51,19 @@
   height: 28px;
   min-height: 28px;
   padding: 0;
-  border-radius: 50%;
+  border: 50%;
   font-size: 11px;
 }
 
 .button[data-button-size='action'] {
   min-height: 48px;
-  border-radius: var(--radius-md);
+  border: var(--radius-md);
   letter-spacing: var(--letter-spacing-wide);
 }
 
 .button[data-button-size='action-large'] {
   min-height: 52px;
-  border-radius: var(--radius-md);
+  border: var(--radius-md);
   letter-spacing: var(--letter-spacing-wide);
 }
 
@@ -101,7 +101,7 @@
   height: var(--control-height-large);
   min-height: var(--control-height-large);
   padding: 0;
-  border-radius: 50%;
+  border: 50%;
   font-size: 15px;
 }
 
