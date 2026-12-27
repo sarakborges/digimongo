@@ -22,8 +22,6 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   return (
     <GameScreenLayout
       layer="background"
-      spacing="relaxed"
-      topPadding="none"
       enterAnimation="fade"
       aria-label={getTexts('GAME_PLAYER_OPTIONS')}
       closeButton={

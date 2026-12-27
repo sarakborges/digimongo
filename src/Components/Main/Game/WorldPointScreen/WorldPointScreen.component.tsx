@@ -25,13 +25,10 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
       insets="world-point"
       alignItems="center"
       enterAnimation="slide-up"
-      controlsPadding={
-        variant === 'access-point' ? 'action-safe-area' : undefined
-      }
+      controlsPlacement={controls ? 'overlay' : 'flow'}
       aria-label={ariaLabel}
       closeButton={closeButton}
       controls={controls}
-      controlsAlignment="center"
     >
       <GameScreenContentPanel>
         <GameScreenScrollArea>

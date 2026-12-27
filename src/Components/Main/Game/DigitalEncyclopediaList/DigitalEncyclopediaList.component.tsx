@@ -27,7 +27,7 @@ export function DigitalEncyclopediaList({
   }))
 
   return (
-    <GameScreenContentPanel animation="slide-in">
+    <GameScreenContentPanel enterAnimation="slide-in-from-left">
       <div className="digital-encyclopedia-screen-search">
         <Input
           id="digital-encyclopedia-search"

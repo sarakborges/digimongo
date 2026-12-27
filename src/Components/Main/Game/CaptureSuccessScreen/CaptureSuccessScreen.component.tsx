@@ -3,7 +3,6 @@ import type { FC } from 'react'
 import { Button } from '@/DesignSystem/Button'
 import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback'
 import { CaptureRewardsList } from '@/Components/Main/Game/CaptureRewardsList'
-import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import type { CaptureSuccessScreenProps } from '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.type'
 
@@ -22,12 +21,11 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   <GameScreenLayout
     layer="dialog"
     insets="dialog"
-    contentAlignment="center"
     role="dialog"
     aria-modal="true"
     aria-label={saveError ?? getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
   >
-    <GameScreenContentPanel variant="capture-success">
+    <div className="capture-success-screen-content">
       {!saveError && (
         <>
           <p
@@ -60,6 +58,6 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
           {getTexts('UI_RETURN_TO_MAP')}
         </Button>
       </div>
-    </GameScreenContentPanel>
+    </div>
   </GameScreenLayout>
 )

@@ -1,29 +1,11 @@
-.game-screen-content-panel[data-variant='capture-success'] {
-  animation: game-screen-content-panel-capture-enter
-    var(--game-screen-enter-duration) ease-out both;
+.game-screen-content-panel[data-enter-animation='slide-in-from-left'] {
+  animation: game-screen-content-panel-slide-in-from-left 220ms ease-out both;
 }
 
-@keyframes game-screen-content-panel-capture-enter {
+@keyframes game-screen-content-panel-slide-in-from-left {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.game-screen-content-panel[data-variant='detail-carousel'] {
-  touch-action: pan-y;
-  animation: game-screen-content-panel-detail-enter 220ms ease-out both;
-}
-
-@keyframes game-screen-content-panel-detail-enter {
-  from {
-    opacity: 0;
-    transform: translateX(14px);
+    transform: translateX(-14px);
   }
 
   to {
@@ -32,14 +14,14 @@
   }
 }
 
-.game-screen-content-panel[data-animation='slide-in'] {
-  animation: game-screen-content-panel-slide-in 220ms ease-out both;
+.game-screen-content-panel[data-enter-animation='slide-in-from-right'] {
+  animation: game-screen-content-panel-slide-in-from-right 220ms ease-out both;
 }
 
-@keyframes game-screen-content-panel-slide-in {
+@keyframes game-screen-content-panel-slide-in-from-right {
   from {
     opacity: 0;
-    transform: translateX(-14px);
+    transform: translateX(14px);
   }
 
   to {

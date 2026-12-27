@@ -41,8 +41,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
     <GameScreenLayout
       layer="overlay"
       insets="capture"
-      contentGap="normal"
-      enterAnimation="slide-up-large"
+      enterAnimation="slide-up"
       data-capture-status={minigame.status}
       aria-label={getTexts('GAME_CAPTURE_SCREEN_LABEL', {
         '{{NAME}}': encounter.name

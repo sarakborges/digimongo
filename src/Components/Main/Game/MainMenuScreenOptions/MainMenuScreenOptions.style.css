@@ -1,3 +1,14 @@
+.main-menu-screen-options {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-4);
+}
+
 .main-menu-screen-options-links {
   display: flex;
   flex-direction: column;

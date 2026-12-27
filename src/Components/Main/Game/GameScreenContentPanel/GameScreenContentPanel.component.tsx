@@ -5,8 +5,7 @@ import '@/Components/Main/Game/GameScreenContentPanel/GameScreenContentPanelMoti
 
 export function GameScreenContentPanel({
   children,
-  variant,
-  animation,
+  enterAnimation,
   controls,
   controlsPlacement,
   touchAction,
@@ -16,8 +15,7 @@ export function GameScreenContentPanel({
     <div
       {...attributes}
       className="game-screen-content-panel"
-      data-variant={variant}
-      data-animation={animation}
+      data-enter-animation={enterAnimation}
       data-controls-placement={controlsPlacement}
       data-touch-action={touchAction}
     >

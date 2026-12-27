@@ -1,4 +1,3 @@
-import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { MainMenuScreenOption } from '@/Components/Main/Game/MainMenuScreenOption'
 import type { MainMenuScreenOptionsProps } from '@/Components/Main/Game/MainMenuScreenOptions/MainMenuScreenOptions.type'
 import {
@@ -48,7 +47,7 @@ export function MainMenuScreenOptions({
   ]
 
   return (
-    <GameScreenContentPanel variant="menu-options">
+    <div className="main-menu-screen-options">
       <div className="main-menu-screen-options-links">
         {options.map((option) => (
           <MainMenuScreenOption key={option.title} {...option} />
@@ -62,6 +61,6 @@ export function MainMenuScreenOptions({
           onClick={onOpenLogout}
         />
       </div>
-    </GameScreenContentPanel>
+    </div>
   )
 }

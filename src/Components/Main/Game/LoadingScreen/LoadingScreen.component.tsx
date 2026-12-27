@@ -2,7 +2,6 @@ import type { FC } from 'react'
 
 import { Button } from '@/DesignSystem/Button'
 import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner'
-import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import type { LoadingScreenProps } from '@/Components/Main/Game/LoadingScreen/LoadingScreen.type'
 
@@ -29,7 +28,6 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
     <GameScreenLayout
       layer="background"
       insets="loading"
-      contentAlignment="center"
       enterAnimation={isReady ? undefined : 'slide-up'}
       exitAnimation="fade"
       isExiting={isReady}
@@ -38,7 +36,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
       aria-busy={!isReady && !error}
       onTransitionEnd={handleTransitionEnd}
     >
-      <GameScreenContentPanel variant="loading">
+      <div className="loading-screen-content">
         {!error && <LoadingSpinner size="small" speed="fast" />}
         <h1 className="loading-screen-title">
           {error
@@ -51,7 +49,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
             {getTexts('GAME_LOCATION_TRY_AGAIN')}
           </Button>
         )}
-      </GameScreenContentPanel>
+      </div>
     </GameScreenLayout>
   )
 }

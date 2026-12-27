@@ -33,7 +33,6 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
   return (
     <GameScreenLayout
       layer="background"
-      spacing="relaxed"
       enterAnimation="fade"
       tabs={
         <GameTabs
@@ -65,15 +64,9 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
         interactionState={swipe.interactionState}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => (
-          <GameScreenContentPanel
-            variant="centered"
-            role="tabpanel"
-            aria-label={getTexts(
-              tab === 'compose'
-                ? 'GAME_RESEARCH_COMPOSE'
-                : 'GAME_RESEARCH_PATTERNS'
-            )}
-          >
+          <GameScreenContentPanel role="tabpanel" aria-label={getTexts(
+            tab === 'compose' ? 'GAME_RESEARCH_COMPOSE' : 'GAME_RESEARCH_PATTERNS'
+          )}>
             <GameWorkInProgress />
           </GameScreenContentPanel>
         )}

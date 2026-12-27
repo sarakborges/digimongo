@@ -16,8 +16,6 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
 }) => (
   <GameScreenLayout
     layer="modal"
-    spacing="relaxed"
-    topPadding="header"
     touchAction="manipulation"
     enterAnimation="fade"
     aria-label={getTexts('GAME_QUESTS_TITLE')}
@@ -28,7 +26,7 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
       />
     }
   >
-    <GameScreenContentPanel variant="centered">
+    <GameScreenContentPanel>
       <GameWorkInProgress />
     </GameScreenContentPanel>
     {showIntroduction && (
