@@ -1,9 +1,9 @@
 import type { MutableRefObject } from 'react'
 
 import type { Coordinates, DigimonEncounter } from '../../Types'
+import { addDigimonTokenArtLayer } from './addDigimonTokenArtLayer.helper'
 import { loadMapImage } from './loadMapImage.helper'
 import { registerSpawnTokenSelection } from './registerSpawnTokenSelection.helper'
-import { addDigimonTokenArtLayer } from './addDigimonTokenArtLayer.helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
 import {

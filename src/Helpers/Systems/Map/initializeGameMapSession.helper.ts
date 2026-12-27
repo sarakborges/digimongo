@@ -1,13 +1,12 @@
-import { Map as MapLibreMap, setWorkerUrl } from 'maplibre-gl'
-import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
-
 import { attachMapBearingRotation } from '../../Map/attachMapBearingRotation.helper'
 import { createDungeonMap } from '../../Map/createDungeonMap.helper'
 import { createPointOfInterestMap } from '../../Map/createPointOfInterestMap.helper'
-import { disposeGameMapSession } from './disposeGameMapSession.helper'
 import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.type'
 import type { GameMapSessionResources } from './GameMapSessionResources.type'
+import { disposeGameMapSession } from './disposeGameMapSession.helper'
 import { initializeLoadedGameMap } from './initializeLoadedGameMap.helper'
+import { Map as MapLibreMap, setWorkerUrl } from 'maplibre-gl'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
 import {
   GAME_ZOOM,

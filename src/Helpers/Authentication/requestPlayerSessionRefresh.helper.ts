@@ -1,6 +1,6 @@
+import { getPlayerCloudApiBaseUrl } from '../Systems/PlayerCloud/getPlayerCloudApiBaseUrl.helper'
 import type { AuthSession } from './authenticate.helper'
 import { isAuthSession } from './isAuthSession.helper'
-import { getPlayerCloudApiBaseUrl } from '../Systems/PlayerCloud/getPlayerCloudApiBaseUrl.helper'
 
 export async function requestPlayerSessionRefresh(
   refreshToken: string

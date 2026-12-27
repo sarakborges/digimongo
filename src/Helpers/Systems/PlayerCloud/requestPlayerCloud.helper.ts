@@ -90,6 +90,9 @@ export async function requestPlayerCloud({
     )
     throw error
   } finally {
-    dispatchPlayerCloudRequestEvent(PLAYER_CLOUD_REQUEST_FINISHED_EVENT, requestId)
+    dispatchPlayerCloudRequestEvent(
+      PLAYER_CLOUD_REQUEST_FINISHED_EVENT,
+      requestId
+    )
   }
 }

@@ -1,7 +1,4 @@
 import type { Coordinates } from '../../../Types'
-import type { Map as MapLibreMap } from 'maplibre-gl'
-import { resolveMapColorToken } from './resolveMapColorToken.helper'
-
 import {
   addDungeonLayers,
   addGameMapSources,
@@ -12,6 +9,8 @@ import {
   addSpawnTokenLayers,
   applyMapPalette
 } from '../../Map'
+import { resolveMapColorToken } from './resolveMapColorToken.helper'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 
 export function initializeGameMapLayers(
   map: MapLibreMap,
@@ -26,11 +25,7 @@ export function initializeGameMapLayers(
   addPointOfInterestLayers(map, resolveMapColorToken)
   addDungeonLayers(map, resolveMapColorToken)
 
-  for (const layerId of [
-    'dungeon-glow',
-    'dungeon-shadow',
-    'dungeon-marker'
-  ]) {
+  for (const layerId of ['dungeon-glow', 'dungeon-shadow', 'dungeon-marker']) {
     map.setLayoutProperty(layerId, 'visibility', 'none')
   }
 }
