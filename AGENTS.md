@@ -164,6 +164,8 @@ Prettier é obrigatório. A configuração do Digimongo deve seguir o estilo uti
 - Aspas simples em JavaScript/TypeScript.
 - Sem vírgula final.
 - Imports ordenados e separados em grupos.
+- Todos os imports internos do projeto devem usar o alias absoluto `@/`, resolvido a partir de `src`. Não usar caminhos relativos (`./` ou `../`) entre módulos do projeto, inclusive componentes, helpers, tipos, constantes e estilos. Imports de pacotes externos permanecem como estão.
+- O alias `@/` deve permanecer configurado em `tsconfig.app.json` e `vite.config.ts`; não criar aliases alternativos.
 - Uma linha em branco entre grupos de imports.
 - Uma linha em branco entre blocos lógicos distintos.
 - JSX organizado em blocos por responsabilidade, sem espaçamento excessivo entre elementos relacionados.
