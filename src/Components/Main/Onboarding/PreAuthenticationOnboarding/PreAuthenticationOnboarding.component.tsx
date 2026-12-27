@@ -1,6 +1,6 @@
-import { OnboardingFrame } from '../OnboardingFrame'
-import { WelcomeScreen } from '../WelcomeScreen'
-import type { PreAuthenticationOnboardingProps } from './PreAuthenticationOnboarding.type'
+import { OnboardingFrame } from '@/Components/Main/Onboarding/OnboardingFrame'
+import { WelcomeScreen } from '@/Components/Main/Onboarding/WelcomeScreen'
+import type { PreAuthenticationOnboardingProps } from '@/Components/Main/Onboarding/PreAuthenticationOnboarding/PreAuthenticationOnboarding.type'
 
 export function PreAuthenticationOnboarding({
   onComplete

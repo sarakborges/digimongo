@@ -1,13 +1,13 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { MainScreenBackdrop } from '../../MainScreenBackdrop'
-import { WelcomeScreenAtmosphere } from '../WelcomeScreenAtmosphere'
-import type { WelcomeScreenProps } from './WelcomeScreen.type'
+import { Button } from '@/DesignSystem/Button'
+import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
+import { WelcomeScreenAtmosphere } from '@/Components/Main/Onboarding/WelcomeScreenAtmosphere'
+import type { WelcomeScreenProps } from '@/Components/Main/Onboarding/WelcomeScreen/WelcomeScreen.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './WelcomeScreen.style.css'
+import '@/Components/Main/Onboarding/WelcomeScreen/WelcomeScreen.style.css'
 
 export const WelcomeScreen: FC<WelcomeScreenProps> = ({
   onCreateAccount,
