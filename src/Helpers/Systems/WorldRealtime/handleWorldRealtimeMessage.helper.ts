@@ -1,6 +1,6 @@
-import { updatePlayerFriendProfile } from '../PlayerCloud/playerCloudStore.helper'
 import { applyPlayerCloudRealtimeState } from '../PlayerCloud/applyPlayerCloudRealtimeState.helper'
 import { applyPlayerFriendsRealtimeState } from '../PlayerCloud/applyPlayerFriendsRealtimeState.helper'
+import { updatePlayerFriendProfile } from '../PlayerCloud/playerCloudStore.helper'
 import type { WorldRealtimeMessage } from './WorldRealtimeMessage.type'
 import type { WorldRealtimeSession } from './WorldRealtimeSession.type'
 import { clearWorldRealtimePositionInterval } from './clearWorldRealtimePositionInterval.helper'
