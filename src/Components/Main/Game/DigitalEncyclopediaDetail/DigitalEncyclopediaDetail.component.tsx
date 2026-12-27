@@ -3,13 +3,13 @@ import { getTexts } from '@/Helpers/Language'
 
 import { DigimonDetailsAttacks } from '@/Components/Main/Game/DigimonDetailsAttacks'
 import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
+import '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.style.css'
 import type { DigitalEncyclopediaDetailProps } from '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.type'
 import { DigitalEncyclopediaDetailFacts } from '@/Components/Main/Game/DigitalEncyclopediaDetailFacts'
 import { DigitalEncyclopediaDetailHeader } from '@/Components/Main/Game/DigitalEncyclopediaDetailHeader'
 import { DigitalEncyclopediaReferenceAttacks } from '@/Components/Main/Game/DigitalEncyclopediaReferenceAttacks'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 
-import '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.style.css'
 
 export function DigitalEncyclopediaDetail({
   species,

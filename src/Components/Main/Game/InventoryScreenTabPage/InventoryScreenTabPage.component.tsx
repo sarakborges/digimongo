@@ -4,9 +4,9 @@ import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonColle
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import { InventoryCategory } from '@/Components/Main/Game/InventoryCategory'
+import '@/Components/Main/Game/InventoryScreenTabPage/InventoryScreenTabPage.style.css'
 import type { InventoryScreenTabPageProps } from '@/Components/Main/Game/InventoryScreenTabPage/InventoryScreenTabPage.type'
 
-import '@/Components/Main/Game/InventoryScreenTabPage/InventoryScreenTabPage.style.css'
 
 export function InventoryScreenTabPage({
   tab,

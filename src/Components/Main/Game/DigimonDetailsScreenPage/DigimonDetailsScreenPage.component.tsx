@@ -12,12 +12,12 @@ import { DigimonDetailsAttacks } from '@/Components/Main/Game/DigimonDetailsAtta
 import { DigimonDetailsCapturedAt } from '@/Components/Main/Game/DigimonDetailsCapturedAt'
 import { DigimonDetailsEvaluation } from '@/Components/Main/Game/DigimonDetailsEvaluation'
 import { DigimonDetailsHero } from '@/Components/Main/Game/DigimonDetailsHero'
+import '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.style.css'
 import type { DigimonDetailsScreenPageProps } from '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.type'
 import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
 import { DigimonTrainingPanel } from '@/Components/Main/Game/DigimonTrainingPanel'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 
-import '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.style.css'
 
 export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   digimon,

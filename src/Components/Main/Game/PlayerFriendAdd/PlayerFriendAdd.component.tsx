@@ -9,9 +9,9 @@ import { Button } from '@/DesignSystem/Button'
 import { Input } from '@/DesignSystem/Input'
 
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import '@/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.style.css'
 import type { PlayerFriendAddProps } from '@/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.type'
 
-import '@/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.style.css'
 
 export function PlayerFriendAdd({
   friendCode,

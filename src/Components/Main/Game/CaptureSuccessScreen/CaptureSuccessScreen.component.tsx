@@ -6,10 +6,10 @@ import { Button } from '@/DesignSystem/Button'
 
 import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback'
 import { CaptureRewardsList } from '@/Components/Main/Game/CaptureRewardsList'
+import '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.style.css'
 import type { CaptureSuccessScreenProps } from '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.type'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 
-import '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.style.css'
 
 export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   species,

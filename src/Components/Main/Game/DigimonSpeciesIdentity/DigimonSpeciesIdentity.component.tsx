@@ -6,9 +6,9 @@ import { Button } from '@/DesignSystem/Button'
 
 import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
 import { DigimonDetailsClassification } from '@/Components/Main/Game/DigimonDetailsClassification'
+import '@/Components/Main/Game/DigimonSpeciesIdentity/DigimonSpeciesIdentity.style.css'
 import type { DigimonSpeciesIdentityProps } from '@/Components/Main/Game/DigimonSpeciesIdentity/DigimonSpeciesIdentity.type'
 
-import '@/Components/Main/Game/DigimonSpeciesIdentity/DigimonSpeciesIdentity.style.css'
 
 export function DigimonSpeciesIdentity({
   displayName,
