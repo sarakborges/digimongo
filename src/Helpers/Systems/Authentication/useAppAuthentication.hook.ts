@@ -4,8 +4,10 @@ import type {
   AuthSession,
   AuthenticationMode
 } from '../../Authentication/authenticate.helper'
-import { refreshPlayerSession } from '../../Authentication/refreshPlayerSession.helper'
+import { persistPlayerSession } from '../../Authentication/persistPlayerSession.helper'
+import { refreshStoredPlayerSessionIfExpiring } from '../../Authentication/refreshStoredPlayerSessionIfExpiring.helper'
 import { restorePlayerSession } from '../../Authentication/restorePlayerSession.helper'
+import { PLAYER_CLOUD_SESSION_EXPIRES_AT_STORAGE_KEY } from '../PlayerCloud/PlayerCloud.constants'
 import {
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
   PLAYER_CLOUD_TOKEN_STORAGE_KEY,
@@ -27,14 +29,7 @@ export function useAppAuthentication() {
 
   const storeSession = useCallback((session: AuthSession) => {
     clearLegacyPlayerStorage()
-    window.localStorage.setItem(
-      PLAYER_CLOUD_TOKEN_STORAGE_KEY,
-      session.access_token
-    )
-    window.localStorage.setItem(
-      PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
-      session.refresh_token
-    )
+    persistPlayerSession(session)
     setIsAuthenticationVisible(false)
     setIsAuthenticated(true)
   }, [])
@@ -43,23 +38,23 @@ export function useAppAuthentication() {
     resetPlayerCloudSession()
     window.localStorage.removeItem(PLAYER_CLOUD_TOKEN_STORAGE_KEY)
     window.localStorage.removeItem(PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY)
+    window.localStorage.removeItem(PLAYER_CLOUD_SESSION_EXPIRES_AT_STORAGE_KEY)
     setInitialAuthenticationMode('login')
     setIsAuthenticationVisible(false)
     setIsAuthenticated(false)
   }, [])
 
-  const refreshSession = useCallback(async () => {
-    const refreshToken = window.localStorage.getItem(
-      PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY
-    )
-    if (!refreshToken) return false
+  const refreshSessionIfExpiring = useCallback(async () => {
+    if (document.visibilityState !== 'visible') return
 
-    const session = await refreshPlayerSession(refreshToken)
-    if (!session) return false
+    try {
+      const refreshed = await refreshStoredPlayerSessionIfExpiring()
 
-    storeSession(session)
-    return true
-  }, [storeSession])
+      if (!refreshed) clearSession()
+    } catch (error) {
+      console.error('Could not refresh the authenticated session.', error)
+    }
+  }, [clearSession])
 
   useEffect(() => {
     let active = true
@@ -85,23 +80,21 @@ export function useAppAuthentication() {
   useEffect(() => {
     if (!isAuthenticated) return
 
-    const interval = window.setInterval(
-      () => {
-        void refreshSession()
-          .then((refreshed) => {
-            if (!refreshed) clearSession()
-          })
-          .catch((error) => {
-            console.error('Could not refresh the authenticated session.', error)
-          })
-      },
-      45 * 60 * 1000
-    )
+    void refreshSessionIfExpiring()
+
+    const interval = window.setInterval(refreshSessionIfExpiring, 30_000)
+
+    window.addEventListener('focus', refreshSessionIfExpiring)
+    window.addEventListener('pageshow', refreshSessionIfExpiring)
+    document.addEventListener('visibilitychange', refreshSessionIfExpiring)
 
     return () => {
       window.clearInterval(interval)
+      window.removeEventListener('focus', refreshSessionIfExpiring)
+      window.removeEventListener('pageshow', refreshSessionIfExpiring)
+      document.removeEventListener('visibilitychange', refreshSessionIfExpiring)
     }
-  }, [clearSession, isAuthenticated, refreshSession])
+  }, [isAuthenticated, refreshSessionIfExpiring])
 
   return {
     isAuthenticated,

@@ -1,4 +1,6 @@
+import { refreshStoredPlayerAccessToken } from '../../Authentication/refreshStoredPlayerAccessToken.helper'
 import { PlayerCloudRequestError } from './PlayerCloudRequestError.helper'
+import { dispatchPlayerCloudRequestEvent } from './dispatchPlayerCloudRequestEvent.helper'
 
 type PlayerCloudRequest = {
   baseUrl: string
@@ -13,18 +15,6 @@ export const PLAYER_CLOUD_REQUEST_STARTED_EVENT = 'digimongo:request-started'
 export const PLAYER_CLOUD_REQUEST_FINISHED_EVENT = 'digimongo:request-finished'
 export const PLAYER_CLOUD_REQUEST_FAILED_EVENT = 'digimongo:request-failed'
 
-function dispatchRequestEvent(
-  name: string,
-  requestId: string,
-  message?: string
-) {
-  if (typeof window === 'undefined') return
-
-  window.dispatchEvent(
-    new CustomEvent(name, { detail: { requestId, message } })
-  )
-}
-
 export async function requestPlayerCloud({
   baseUrl,
   token,
@@ -34,18 +24,32 @@ export async function requestPlayerCloud({
   idempotencyKey
 }: PlayerCloudRequest): Promise<unknown> {
   const requestId = window.crypto.randomUUID()
-  dispatchRequestEvent(PLAYER_CLOUD_REQUEST_STARTED_EVENT, requestId)
+  dispatchPlayerCloudRequestEvent(PLAYER_CLOUD_REQUEST_STARTED_EVENT, requestId)
 
   try {
-    const response = await fetch(baseUrl + path, {
+    const headers: Record<string, string> = {
+      Authorization: 'Bearer ' + token,
+      ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+      ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {})
+    }
+    const requestOptions: RequestInit = {
       method,
-      headers: {
-        Authorization: 'Bearer ' + token,
-        ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
-        ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {})
-      },
+      headers,
       ...(body === undefined ? {} : { body: JSON.stringify(body) })
-    })
+    }
+
+    let response = await fetch(baseUrl + path, requestOptions)
+
+    if (response.status === 401) {
+      const refreshedToken = await refreshStoredPlayerAccessToken(token).catch(
+        () => null
+      )
+
+      if (refreshedToken && refreshedToken !== token) {
+        headers.Authorization = 'Bearer ' + refreshedToken
+        response = await fetch(baseUrl + path, requestOptions)
+      }
+    }
 
     if (!response.ok) {
       const responseBody = await response.text()
@@ -79,13 +83,16 @@ export async function requestPlayerCloud({
       return responseBody
     }
   } catch (error) {
-    dispatchRequestEvent(
+    dispatchPlayerCloudRequestEvent(
       PLAYER_CLOUD_REQUEST_FAILED_EVENT,
       requestId,
       error instanceof Error ? error.message : undefined
     )
     throw error
   } finally {
-    dispatchRequestEvent(PLAYER_CLOUD_REQUEST_FINISHED_EVENT, requestId)
+    dispatchPlayerCloudRequestEvent(
+      PLAYER_CLOUD_REQUEST_FINISHED_EVENT,
+      requestId
+    )
   }
 }

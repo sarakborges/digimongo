@@ -1,3 +1,5 @@
+import { applyPlayerCloudRealtimeState } from '../PlayerCloud/applyPlayerCloudRealtimeState.helper'
+import { applyPlayerFriendsRealtimeState } from '../PlayerCloud/applyPlayerFriendsRealtimeState.helper'
 import { updatePlayerFriendProfile } from '../PlayerCloud/playerCloudStore.helper'
 import type { WorldRealtimeMessage } from './WorldRealtimeMessage.type'
 import type { WorldRealtimeSession } from './WorldRealtimeSession.type'
@@ -11,7 +13,6 @@ import { sendWorldRealtimePosition } from './sendWorldRealtimePosition.helper'
 import { POSITION_SYNC_INTERVAL_MS } from './worldRealtime.constants'
 
 import {
-  FRIENDS_UPDATED_EVENT,
   FRIEND_REQUEST_RECEIVED_EVENT,
   FRIEND_REQUEST_STATUS_EVENT
 } from '../../../Constants/Friends.constants'
@@ -33,6 +34,16 @@ export function handleWorldRealtimeMessage(
   }
 
   if (consumePlayerFriendsRealtimeMessage(message)) return
+
+  if (message.type === 'friends.state.updated') {
+    applyPlayerFriendsRealtimeState(message.friends)
+    return
+  }
+
+  if (message.type === 'player.state.updated') {
+    applyPlayerCloudRealtimeState(message)
+    return
+  }
 
   if (message.type === 'authenticated') {
     session.authenticated = true
@@ -66,23 +77,15 @@ export function handleWorldRealtimeMessage(
     return
   }
 
-  if (message.type === 'friends.gift.updated') {
-    window.dispatchEvent(new Event(FRIENDS_UPDATED_EVENT))
-    return
-  }
+  if (message.type === 'friends.gift.updated') return
 
   if (message.type === 'friends.removed') {
-    window.dispatchEvent(new Event(FRIENDS_UPDATED_EVENT))
     window.dispatchEvent(
       new CustomEvent(FRIEND_REQUEST_STATUS_EVENT, {
         detail: { status: 'removed' }
       })
     )
     return
-  }
-
-  if (message.type?.startsWith('friends.request.')) {
-    window.dispatchEvent(new Event(FRIENDS_UPDATED_EVENT))
   }
 
   if (message.type === 'friends.request.created') {

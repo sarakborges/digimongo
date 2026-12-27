@@ -1,8 +1,11 @@
 import { getPlayerCloudApiBaseUrl } from '../Systems/PlayerCloud/playerCloudStore.helper'
+import { normalizeAuthSession } from './normalizeAuthSession.helper'
 
 export type AuthSession = {
   access_token: string
   refresh_token: string
+  expires_in?: number
+  expires_at?: number
 }
 
 export type AuthenticationMode = 'login' | 'register'
@@ -31,15 +34,5 @@ export async function authenticatePlayer(
     throw new Error(typeof data.message === 'string' ? data.message : '')
   }
 
-  if (
-    typeof data.access_token !== 'string' ||
-    typeof data.refresh_token !== 'string'
-  ) {
-    return null
-  }
-
-  return {
-    access_token: data.access_token,
-    refresh_token: data.refresh_token
-  }
+  return normalizeAuthSession(responseData)
 }

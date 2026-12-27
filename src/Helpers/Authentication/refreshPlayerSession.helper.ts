@@ -1,35 +1,25 @@
-import { getPlayerCloudApiBaseUrl } from '../Systems/PlayerCloud/playerCloudStore.helper'
 import type { AuthSession } from './authenticate.helper'
+import { requestPlayerSessionRefresh } from './requestPlayerSessionRefresh.helper'
 
-function isAuthSession(value: unknown): value is AuthSession {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    return false
-  }
+let refreshPromise: {
+  refreshToken: string
+  promise: Promise<AuthSession | null>
+} | null = null
 
-  const session = value as Record<string, unknown>
-
-  return (
-    typeof session.access_token === 'string' &&
-    typeof session.refresh_token === 'string'
-  )
-}
-
-export async function refreshPlayerSession(
+export function refreshPlayerSession(
   refreshToken: string
 ): Promise<AuthSession | null> {
-  const response = await fetch(
-    getPlayerCloudApiBaseUrl() + '/api/auth/refresh',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refreshToken })
+  if (refreshPromise?.refreshToken === refreshToken) {
+    return refreshPromise.promise
+  }
+
+  const promise = requestPlayerSessionRefresh(refreshToken).finally(() => {
+    if (refreshPromise?.promise === promise) {
+      refreshPromise = null
     }
-  )
+  })
 
-  if ([400, 401, 403].includes(response.status)) return null
-  if (!response.ok) throw new Error('Não foi possível renovar a sessão.')
+  refreshPromise = { refreshToken, promise }
 
-  const session: unknown = await response.json().catch(() => null)
-
-  return isAuthSession(session) ? session : null
+  return promise
 }
