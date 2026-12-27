@@ -1,11 +1,11 @@
-import { Modal } from '../../../../DesignSystem/Modal'
-import { DigimonTrainingPanelResources } from '../DigimonTrainingPanelResources'
-import { GameConfirmationButtons } from '../GameConfirmationButtons'
-import type { DigimonTrainingConfirmationModalProps } from './DigimonTrainingConfirmationModal.type'
+import { Modal } from '@/DesignSystem/Modal'
+import { DigimonTrainingPanelResources } from '@/Components/Main/Game/DigimonTrainingPanelResources'
+import { GameConfirmationButtons } from '@/Components/Main/Game/GameConfirmationButtons'
+import type { DigimonTrainingConfirmationModalProps } from '@/Components/Main/Game/DigimonTrainingConfirmationModal/DigimonTrainingConfirmationModal.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './DigimonTrainingConfirmationModal.style.css'
+import '@/Components/Main/Game/DigimonTrainingConfirmationModal/DigimonTrainingConfirmationModal.style.css'
 
 export function DigimonTrainingConfirmationModal({
   open,

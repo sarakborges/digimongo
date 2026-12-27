@@ -1,7 +1,7 @@
-import { DigimonListEntry } from '../DigimonListEntry'
-import type { DigimonListProps } from './DigimonList.type'
+import { DigimonListEntry } from '@/Components/Main/Game/DigimonListEntry'
+import type { DigimonListProps } from '@/Components/Main/Game/DigimonList/DigimonList.type'
 
-import './DigimonList.style.css'
+import '@/Components/Main/Game/DigimonList/DigimonList.style.css'
 
 export function DigimonList<Value>({
   items,

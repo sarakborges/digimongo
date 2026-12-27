@@ -1,8 +1,8 @@
-import type { DigimonEvolutionProgressProps } from './DigimonEvolutionProgress.type'
+import type { DigimonEvolutionProgressProps } from '@/Components/Main/Game/DigimonEvolutionProgress/DigimonEvolutionProgress.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './DigimonEvolutionProgress.style.css'
+import '@/Components/Main/Game/DigimonEvolutionProgress/DigimonEvolutionProgress.style.css'
 
 export function DigimonEvolutionProgress({
   progress

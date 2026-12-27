@@ -1,16 +1,16 @@
 import type { CSSProperties } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { DigimonArtwork } from '../DigimonArtwork'
-import { DigimonDetailsClassification } from '../DigimonDetailsClassification'
-import { GameCp } from '../GameCp'
-import type { DigimonDetailsHeroProps } from './DigimonDetailsHero.type'
+import { Button } from '@/DesignSystem/Button'
+import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
+import { DigimonDetailsClassification } from '@/Components/Main/Game/DigimonDetailsClassification'
+import { GameCp } from '@/Components/Main/Game/GameCp'
+import type { DigimonDetailsHeroProps } from '@/Components/Main/Game/DigimonDetailsHero/DigimonDetailsHero.type'
 import { FaPencil } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './DigimonDetailsHero.style.css'
-import './DigimonDetailsHeroIdentity.style.css'
+import '@/Components/Main/Game/DigimonDetailsHero/DigimonDetailsHero.style.css'
+import '@/Components/Main/Game/DigimonDetailsHero/DigimonDetailsHeroIdentity.style.css'
 
 export function DigimonDetailsHero({
   displayName,

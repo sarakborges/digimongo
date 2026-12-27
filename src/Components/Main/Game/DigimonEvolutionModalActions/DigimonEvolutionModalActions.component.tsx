@@ -1,9 +1,9 @@
-import { GameConfirmationButtons } from '../GameConfirmationButtons'
-import type { DigimonEvolutionModalActionsProps } from './DigimonEvolutionModalActions.type'
+import { GameConfirmationButtons } from '@/Components/Main/Game/GameConfirmationButtons'
+import type { DigimonEvolutionModalActionsProps } from '@/Components/Main/Game/DigimonEvolutionModalActions/DigimonEvolutionModalActions.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './DigimonEvolutionModalActions.style.css'
+import '@/Components/Main/Game/DigimonEvolutionModalActions/DigimonEvolutionModalActions.style.css'
 
 export function DigimonEvolutionModalActions({
   canConfirm,

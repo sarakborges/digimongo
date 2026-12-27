@@ -1,10 +1,10 @@
-import { Button } from '../../../../DesignSystem/Button'
-import type { DigimonEvolutionRequirementProps } from './DigimonEvolutionRequirement.type'
+import { Button } from '@/DesignSystem/Button'
+import type { DigimonEvolutionRequirementProps } from '@/Components/Main/Game/DigimonEvolutionRequirement/DigimonEvolutionRequirement.type'
 import { FaMinus, FaPlus } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './DigimonEvolutionRequirement.style.css'
+import '@/Components/Main/Game/DigimonEvolutionRequirement/DigimonEvolutionRequirement.style.css'
 
 export function DigimonEvolutionRequirement({
   label,

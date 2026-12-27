@@ -1,9 +1,9 @@
-import { Button } from '../../../../DesignSystem/Button'
-import { DigimonDetailsScreenDialogs } from '../DigimonDetailsScreenDialogs'
-import type { DigimonDetailsScreenActionsProps } from './DigimonDetailsScreenActions.type'
+import { Button } from '@/DesignSystem/Button'
+import { DigimonDetailsScreenDialogs } from '@/Components/Main/Game/DigimonDetailsScreenDialogs'
+import type { DigimonDetailsScreenActionsProps } from '@/Components/Main/Game/DigimonDetailsScreenActions/DigimonDetailsScreenActions.type'
 import { FaTrashCan } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
 export function DigimonDetailsScreenActions({
   displayName,

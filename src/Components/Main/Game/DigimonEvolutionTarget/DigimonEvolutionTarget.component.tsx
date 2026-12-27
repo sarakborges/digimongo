@@ -1,10 +1,10 @@
-import { DigimonArtwork } from '../DigimonArtwork'
-import { DigimonDetailsClassification } from '../DigimonDetailsClassification'
-import type { DigimonEvolutionTargetProps } from './DigimonEvolutionTarget.type'
+import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
+import { DigimonDetailsClassification } from '@/Components/Main/Game/DigimonDetailsClassification'
+import type { DigimonEvolutionTargetProps } from '@/Components/Main/Game/DigimonEvolutionTarget/DigimonEvolutionTarget.type'
 
-import { getDigimonAttributePresentation } from '../../../../Helpers/Digimon'
+import { getDigimonAttributePresentation } from '@/Helpers/Digimon'
 
-import './DigimonEvolutionTarget.style.css'
+import '@/Components/Main/Game/DigimonEvolutionTarget/DigimonEvolutionTarget.style.css'
 
 export function DigimonEvolutionTarget({
   species,
