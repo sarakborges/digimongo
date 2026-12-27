@@ -15,11 +15,15 @@ import type {
 import { getSwipeSettleOffset } from './getSwipeSettleOffset.helper'
 import { getSwipeViewport } from './getSwipeViewport.helper'
 import { handleSwipeBoundary } from './handleSwipeBoundary.helper'
-import { handleSwipePointerCancel } from './handleSwipePointerCancel.helper'
+import {
+  handleSwipePointerCancel
+} from './handleSwipePointerCancel.helper'
 import { handleSwipePointerDown } from './handleSwipePointerDown.helper'
 import { handleSwipePointerMove } from './handleSwipePointerMove.helper'
 import { handleSwipePointerUp } from './handleSwipePointerUp.helper'
-import { handleSwipeTransitionEnd } from './handleSwipeTransitionEnd.helper'
+import {
+  handleSwipeTransitionEnd
+} from './handleSwipeTransitionEnd.helper'
 
 export function useSwipeGesture<Target>({
   getNavigationTarget,
@@ -48,7 +52,11 @@ export function useSwipeGesture<Target>({
   }
 
   return {
-    navigateTo: (target: Target, direction: SwipeDirection, steps = 1) => {
+    navigateTo: (
+      target: Target,
+      direction: SwipeDirection,
+      steps = 1
+    ) => {
       if (swipeState !== null) return
 
       const surface = surfaceRef.current
@@ -73,7 +81,9 @@ export function useSwipeGesture<Target>({
     handlePointerCancel: () => handleSwipePointerCancel(context),
     handleBoundarySwipe: (direction: SwipeDirection) =>
       handleSwipeBoundary(direction, context),
-    handleTransitionEnd: (event: ReactTransitionEvent<HTMLDivElement>) =>
+    handleTransitionEnd: (
+      event: ReactTransitionEvent<HTMLDivElement>
+    ) =>
       handleSwipeTransitionEnd(event, context),
     pageStyle,
     interactionState: swipeState?.status

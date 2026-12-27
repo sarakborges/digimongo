@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
 
-import type { DigimonCollectionSort } from '../../../Types'
 import {
   isPlayerCloudConflictError,
   updatePlayerCloudProfile,

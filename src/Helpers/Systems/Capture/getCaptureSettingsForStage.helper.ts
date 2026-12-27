@@ -1,4 +1,7 @@
-import type { DigimonCaptureSettings, DigimonStage } from '../../../Types'
+import type {
+  DigimonCaptureSettings,
+  DigimonStage
+} from '../../../Types'
 
 const ROOKIE_MOVEMENT_SPEED_MULTIPLIER = 1.25
 

@@ -1,14 +1,20 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import type { DigimonCollectionSortMethod } from '../../../Types'
-import type { UseDigimonCollectionScreenProps } from './useDigimonCollectionScreen.type'
+import type {
+  UseDigimonCollectionScreenProps
+} from './useDigimonCollectionScreen.type'
 
 import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
 import { getTextLocale, getTexts } from '../../Language'
 import { getNextSortDirection } from '../Sorting'
-import { getDigimonStageIndex } from './getDigimonStageIndex.helper'
-import { getDigimonCollectionSortLabel } from './getDigimonCollectionSortLabel.helper'
-import { usePersistentDigimonCollectionSort } from './usePersistentDigimonCollectionSort.hook'
+import {
+  getDigimonCollectionSortLabel
+} from './getDigimonCollectionSortLabel.helper'
+import { getDigimonStageIndex } from './getDigimonCollectionSortLabel.helper'
+import {
+  usePersistentDigimonCollectionSort
+} from './usePersistentDigimonCollectionSort.hook'
 
 export function useDigimonCollectionScreen({
   collection,
@@ -17,7 +23,9 @@ export function useDigimonCollectionScreen({
   onVisibleDigimonIdsChange
 }: UseDigimonCollectionScreenProps) {
   const [searchTerm, setSearchTerm] = useState('')
-  const [displayFormat, setDisplayFormat] = useState<'table' | 'list'>('table')
+  const [displayFormat, setDisplayFormat] = useState<'table' | 'list'>(
+    'table'
+  )
   const [activeTab, setActiveTab] = useState<'digimons' | 'digitamas'>(
     'digimons'
   )
@@ -71,8 +79,14 @@ export function useDigimonCollectionScreen({
               getDigimonStageIndex(speciesById[right.speciesId]?.stage)
             break
           case 'cp': {
-            const leftCp = getDigimonCp(speciesById[left.speciesId], left)
-            const rightCp = getDigimonCp(speciesById[right.speciesId], right)
+            const leftCp = getDigimonCp(
+              speciesById[left.speciesId],
+              left
+            )
+            const rightCp = getDigimonCp(
+              speciesById[right.speciesId],
+              right
+            )
 
             if ((leftCp === null) !== (rightCp === null)) {
               return leftCp === null ? 1 : -1
@@ -92,7 +106,9 @@ export function useDigimonCollectionScreen({
   }, [collection, searchTerm, sortDirection, sortMethod, speciesById])
 
   useEffect(() => {
-    onVisibleDigimonIdsChange(visibleDigimons.map((digimon) => digimon.id))
+    onVisibleDigimonIdsChange(
+      visibleDigimons.map((digimon) => digimon.id)
+    )
   }, [onVisibleDigimonIdsChange, visibleDigimons])
 
   const handleSortMethodChange = useCallback(
@@ -101,7 +117,9 @@ export function useDigimonCollectionScreen({
         sortMethod,
         sortDirection,
         method,
-        method === 'name' || method === 'stage' ? 'ascending' : 'descending'
+        method === 'name' || method === 'stage'
+          ? 'ascending'
+          : 'descending'
       )
 
       setSort({ method, direction })

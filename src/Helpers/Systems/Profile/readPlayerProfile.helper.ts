@@ -4,12 +4,17 @@ import type { StoredPlayerProfile } from './isPlayerProfile.helper'
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 
 import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
-import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
+import {
+  createEmptyPlayerProfileStatistics
+} from './createEmptyPlayerProfileStatistics.helper'
+import { getDigimonCollectionSortDefaultDirection } from './getDigimonCollectionSortDefaultDirection.helper'
 import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 
 export function readPlayerProfile(
-  storedProfile: StoredPlayerProfile | null | undefined = getPlayerCloudState()
-    ?.profile
+  storedProfile:
+    | StoredPlayerProfile
+    | null
+    | undefined = getPlayerCloudState()?.profile
 ): PlayerProfile | null {
   if (!storedProfile) {
     return null
@@ -39,20 +44,23 @@ export function readPlayerProfile(
     delete storedAttributeCounts.None
     if (legacyNoAttributeCount > 0) {
       storedAttributeCounts['No Attribute'] =
-        (storedAttributeCounts['No Attribute'] ?? 0) + legacyNoAttributeCount
+        (storedAttributeCounts['No Attribute'] ?? 0) +
+        legacyNoAttributeCount
     }
 
     const capturedSpeciesWithoutAttribute = (
       storedStatistics?.speciesCaught ?? []
     ).some(
-      (speciesId) => DIGIMON_SPECIES[speciesId]?.attribute === 'No Attribute'
+      (speciesId) =>
+        DIGIMON_SPECIES[speciesId]?.attribute === 'No Attribute'
     )
     const storedAttributesCaught: DigimonAttribute[] = (
       storedStatistics?.attributesCaught ?? []
     ).map((attribute) =>
       String(attribute) === 'None' ? 'No Attribute' : attribute
     )
-    const attributesCaught: DigimonAttribute[] = capturedSpeciesWithoutAttribute
+    const attributesCaught: DigimonAttribute[] =
+      capturedSpeciesWithoutAttribute
       ? [
           ...new Set<DigimonAttribute>([
             ...storedAttributesCaught,
@@ -91,7 +99,8 @@ export function readPlayerProfile(
         ...(parsedProfile.hasSeenPoiIntroduction ? ['poi'] : []),
         ...(parsedProfile.hasSeenDungeonIntroduction ? ['dungeon'] : [])
       ],
-      pointOfInterestCooldowns: parsedProfile.pointOfInterestCooldowns ?? {},
+      pointOfInterestCooldowns:
+        parsedProfile.pointOfInterestCooldowns ?? {},
       dailyStreaks: parsedProfile.dailyStreaks ?? {
         captures: { lastDate: '', days: 0 },
         accessPoints: { lastDate: '', days: 0 }
@@ -102,10 +111,9 @@ export function readPlayerProfile(
               method: parsedProfile.digimonCollectionSort.method,
               direction:
                 parsedProfile.digimonCollectionSort.direction ??
-                (parsedProfile.digimonCollectionSort.method === 'name' ||
-                  parsedProfile.digimonCollectionSort.method === 'stage'
-                  ? 'ascending'
-                  : 'descending')
+                getDigimonCollectionSortDefaultDirection(
+                  parsedProfile.digimonCollectionSort.method
+                )
             }
           }
         : {})

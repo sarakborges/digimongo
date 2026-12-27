@@ -35,7 +35,9 @@ export function getInventoryCodeCategories(
         DIGIMON_FIELD_BY_ID[field]?.image ??
         DIGIMON_FIELD_BY_NAME[field]?.image
     }))
-  const attributeItems: OwnedCatalogItem[] = Object.entries(attributeCodes)
+  const attributeItems: OwnedCatalogItem[] = Object.entries(
+    attributeCodes
+  )
     .filter(([attribute, quantity]) => attribute.trim() && quantity > 0)
     .sort(([first], [second]) => first.localeCompare(second))
     .map(([attribute, quantity]) => {
@@ -47,9 +49,12 @@ export function getInventoryCodeCategories(
         id: 'attribute-code-' + attribute,
         categoryId: 'attribute-code',
         name: presentation.attribute,
-        description: getTexts('GAME_INVENTORY_ATTRIBUTE_CODE_DESCRIPTION', {
-          '{{NAME}}': presentation.attribute
-        }),
+        description: getTexts(
+          'GAME_INVENTORY_ATTRIBUTE_CODE_DESCRIPTION',
+          {
+            '{{NAME}}': presentation.attribute
+          }
+        ),
         quantity,
         icon: createElement(FaMicrochip, { 'aria-hidden': true }),
         artwork: presentation.attributeImage
