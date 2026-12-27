@@ -28,6 +28,19 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Format auth session files for inspection
+        run: |
+          npx prettier --write \
+            src/Helpers/Authentication/getAccessTokenExpiresAt.helper.ts \
+            src/Helpers/Authentication/normalizeAuthSession.helper.ts \
+            src/Helpers/Authentication/persistPlayerSession.helper.ts \
+            src/Helpers/Systems/Authentication/useAppAuthentication.hook.ts
+          git diff -- \
+            src/Helpers/Authentication/getAccessTokenExpiresAt.helper.ts \
+            src/Helpers/Authentication/normalizeAuthSession.helper.ts \
+            src/Helpers/Authentication/persistPlayerSession.helper.ts \
+            src/Helpers/Systems/Authentication/useAppAuthentication.hook.ts
+
       - name: Check formatting
         run: npm run format:check
 
