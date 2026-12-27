@@ -8,45 +8,6 @@ import { getRandomCaptureMovementPattern } from './getRandomCaptureMovementPatte
 import { setCaptureMotionPattern } from './setCaptureMotionPattern.helper'
 import { setCaptureMovementWaypoint } from './setCaptureMovementWaypoint.helper'
 
-function shouldChangeMovement(
-  behavior: DigimonCaptureSettings['movementBehavior'],
-  elapsed: number,
-  nextChange: number,
-  boundary: CaptureMovementBoundary
-) {
-  if (behavior === 'boundary' || !behavior) {
-    return boundary.hitX || boundary.hitY
-  }
-
-  return elapsed >= nextChange
-}
-
-function updateMovementSpeed(
-  motion: CaptureMotionState,
-  settings: DigimonCaptureSettings
-) {
-  const range = settings.movementSpeedRange
-  motion.speed = range
-    ? getRandomBetween(
-        Math.min(range.min, range.max),
-        Math.max(range.min, range.max)
-      )
-    : settings.movementSpeed
-}
-
-function applyMovementPause(
-  motion: CaptureMotionState,
-  settings: DigimonCaptureSettings
-) {
-  const range = settings.movementPauseDuration
-  if (!range || Math.random() >= 0.22) return
-
-  motion.pauseRemaining = getRandomBetween(
-    Math.min(range.min, range.max),
-    Math.max(range.min, range.max)
-  )
-}
-
 export function updateCaptureMovementBehavior(
   motion: CaptureMotionState,
   settings: DigimonCaptureSettings,
@@ -58,17 +19,12 @@ export function updateCaptureMovementBehavior(
     (pattern) => pattern !== 'echoing'
   )
   const behavior = settings.movementBehavior ?? 'boundary'
-  if (
-    !patterns.length ||
-    !shouldChangeMovement(
-      behavior,
-      elapsed,
-      motion.nextBehaviorChange,
-      boundary
-    )
-  ) {
-    return
-  }
+  const shouldChange =
+    behavior === 'boundary'
+      ? boundary.hitX || boundary.hitY
+      : elapsed >= motion.nextBehaviorChange
+
+  if (!patterns.length || !shouldChange) return
 
   const pattern = getRandomCaptureMovementPattern(
     patterns,
@@ -80,10 +36,26 @@ export function updateCaptureMovementBehavior(
     motion.currentPattern = pattern
     setCaptureMovementWaypoint(motion, pattern)
   } else {
-    setCaptureMotionPattern(motion, pattern, boundary)
+    const trajectory =
+      settings.movementTrajectory ?? 'linear'
+    setCaptureMotionPattern(motion, pattern, boundary, trajectory)
   }
 
-  updateMovementSpeed(motion, settings)
-  applyMovementPause(motion, settings)
+  const speedRange = settings.movementSpeedRange
+  motion.speed = speedRange
+    ? getRandomBetween(
+        Math.min(speedRange.min, speedRange.max),
+        Math.max(speedRange.min, speedRange.max)
+      )
+    : settings.movementSpeed
+
+  const pauseRange = settings.movementPauseDuration
+  if (pauseRange && Math.random() < 0.22) {
+    motion.pauseRemaining = getRandomBetween(
+      Math.min(pauseRange.min, pauseRange.max),
+      Math.max(pauseRange.min, pauseRange.max)
+    )
+  }
+
   motion.nextBehaviorChange = elapsed + movementFrequency
 }

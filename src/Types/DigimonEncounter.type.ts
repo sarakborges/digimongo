@@ -9,6 +9,7 @@ export type DigimonMovementPattern =
   'horizontal' | 'vertical' | 'diagonal' | 'echoing'
 
 export type DigimonMovementBehavior = 'boundary' | 'chaotic' | 'unpredictable'
+export type DigimonMovementTrajectory = 'linear' | 'curved'
 
 export type DigimonMovementRange = {
   min: number
@@ -20,6 +21,7 @@ export type DigimonCaptureSettings = {
   missEscapeChanceIncrease: number
   movementPatterns: DigimonMovementPattern[]
   movementBehavior?: DigimonMovementBehavior
+  movementTrajectory?: DigimonMovementTrajectory
   movementSpeed: number
   movementSpeedRange?: DigimonMovementRange
   movementFrequency?: number

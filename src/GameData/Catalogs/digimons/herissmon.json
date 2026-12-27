@@ -29,9 +29,10 @@
       "min": 27,
       "max": 37
     },
-    "movementFrequency": 0.68,
+    "movementFrequency": 1.05,
     "movementPatterns": ["horizontal", "vertical", "diagonal"],
-    "movementBehavior": "chaotic"
+    "movementBehavior": "chaotic",
+    "movementTrajectory": "curved"
   },
   "referenceAttacks": ["Lightning Fur", "Kenzan Dive"]
 }

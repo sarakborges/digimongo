@@ -171,7 +171,23 @@ Exemplo:
 }
 ```
 
-### 6.3 Comportamentos de movimento
+### 6.3 Trajetória de movimento
+
+O campo opcional `movementTrajectory` define como a velocidade é aplicada nos eixos:
+
+#### Linear (`linear`)
+
+Mantém a velocidade constante durante cada trecho. Movimentos horizontais e verticais percorrem somente o respectivo eixo; movimentos diagonais seguem uma linha reta. Mudanças de direção são imediatas.
+
+#### Curva (`curved`)
+
+Os eixos X e Y têm componentes de velocidade independentes. Em movimentos diagonais, cada componente recebe uma velocidade própria. Ao mudar de direção ou velocidade, cada eixo acelera suavemente em direção ao novo valor, produzindo arcos e curvas em vez de quinas rígidas.
+
+Quando omitido, o padrão é `linear` para `boundary` e `chaotic`. O comportamento `unpredictable` mantém sua trajetória suave para destinos quando a propriedade é omitida; pode receber `linear` explicitamente para seguir uma linha direta.
+
+A trajetória não escolhe direções nem destinos: essa continua sendo a responsabilidade de `movementBehavior`. Os movimentos disponíveis continuam limitados por `movementPatterns`.
+
+### 6.4 Comportamentos de movimento
 
 O campo opcional `movementBehavior` define como e quando o Digimon escolhe outra direção ou destino. Quando omitido, o padrão é `boundary`.
 
@@ -181,15 +197,15 @@ O Digimon mantém o movimento atual até atingir uma das bordas da arena. Ao col
 
 #### Caótico (`chaotic`)
 
-O Digimon não precisa alcançar uma borda para mudar de direção. A cada `movementFrequency` segundos, escolhe outro movimento permitido e muda a trajetória imediatamente. O comportamento pode variar a velocidade usando `movementSpeedRange` e aplicar pausas usando `movementPauseDuration`.
+O Digimon não precisa alcançar uma borda para mudar de direção. A cada `movementFrequency` segundos, escolhe outro movimento permitido. Com trajetória `linear`, a mudança é imediata; com trajetória `curved`, os eixos aceleram suavemente em direção às novas velocidades. O comportamento pode variar a velocidade usando `movementSpeedRange` e aplicar pausas usando `movementPauseDuration`.
 
 #### Imprevisível (`unpredictable`)
 
-O Digimon escolhe um destino aleatório compatível com o movimento selecionado e se desloca em direção a ele com uma curva suave. A cada `movementFrequency` segundos, pode escolher um novo destino antes de alcançar o anterior. Não teletransporta o sprite. A velocidade pode variar e podem ocorrer pausas entre mudanças de destino.
+O Digimon escolhe um destino aleatório compatível com o movimento selecionado e se desloca em direção a ele. Por padrão, usa uma curva suave; com `movementTrajectory: "linear"`, segue em linha direta. A cada `movementFrequency` segundos, pode escolher um novo destino antes de alcançar o anterior. Não teletransporta o sprite. A velocidade pode variar e podem ocorrer pausas entre mudanças de destino.
 
 O elemento `echoing`, quando presente, funciona em paralelo aos três comportamentos e não participa da escolha de direção ou destino.
 
-### 6.4 Velocidade, frequência e pausas
+### 6.5 Velocidade, frequência e pausas
 
 - `movementSpeed` define a velocidade-base como porcentagem da menor dimensão de percurso útil por segundo.
 - `movementSpeedRange` define os limites mínimo e máximo da velocidade sorteada quando a direção ou o destino muda.
@@ -206,7 +222,7 @@ As características de captura devem ficar em dados/configuração, não espalha
 | `clicksRequired`               | Quantidade de acertos necessários para concluir a captura. Deve ser um inteiro positivo.                                                                        |
 | `missEscapeChanceIncrease`     | Incremento da chance de fuga por erro, entre 0 e 1. A chance aplicada em cada erro é o total de erros acumulados multiplicado pelo incremento, limitada a 100%. |
 | `movementPatterns`             | Array de movimentos elementares disponíveis: `horizontal`, `vertical`, `diagonal` e/ou `echoing`. Array vazio significa parado.                                 |
-| `movementBehavior`             | Regra de transição: `boundary` (padrão), `chaotic` ou `unpredictable`.                                                                                          |
+| `movementTrajectory`           | Trajetória: `linear` (padrão) ou `curved`, com exceção do `unpredictable`, que mantém curva suave por padrão.                                                   |\n| `movementBehavior`             | Regra de transição: `boundary` (padrão), `chaotic` ou `unpredictable`.                                                                                          |
 | `movementSpeed`                | Percentual da menor dimensão de percurso útil percorrida por segundo.                                                                                           |
 | `movementSpeedRange`           | Faixa mínima/máxima desse percentual, sorteada quando a direção ou o destino muda.                                                                              |
 | `movementFrequency`            | Intervalo, em segundos, entre mudanças nos comportamentos `chaotic` e `unpredictable`.                                                                          |
@@ -232,7 +248,7 @@ A primeira espécie configurada para validar o ciclo é **Dorimon**:
 
 Dorimon exige 5 cliques corretos para completar a barra. Cada erro aumenta em 10 pontos percentuais a chance aplicada ao erro seguinte: 10% no primeiro, 20% no segundo e assim por diante, até 100% no décimo erro.
 
-A implementação usa os movimentos elementares horizontal, vertical, diagonal e ecoante, combináveis no array `movementPatterns`. O campo `movementBehavior` controla se a direção muda na borda, em intervalos caóticos ou seguindo destinos imprevisíveis. O ecoante mantém o alvo centralizado e só permite acertos quando a opacidade atinge pelo menos 50%. Cada espécie pode configurar velocidade, variação, frequência e pausas.
+A implementação usa os movimentos elementares horizontal, vertical, diagonal e ecoante, combináveis no array `movementPatterns`. O campo `movementTrajectory` define trechos retos ou curvas com velocidades independentes em X/Y; `movementBehavior` controla se a direção muda na borda, em intervalos caóticos ou seguindo destinos imprevisíveis. O ecoante mantém o alvo centralizado e só permite acertos quando a opacidade atinge pelo menos 50%. Cada espécie pode configurar velocidade, variação, frequência e pausas.
 
 | Digimon | Movimentos                           | Comportamento   | Comportamento esperado                        |
 | ------- | ------------------------------------ | --------------- | --------------------------------------------- |
@@ -246,7 +262,7 @@ Os valores definitivos devem ser ajustados por testes de jogabilidade.
 
 #### Ajuste por estágio
 
-Digimons do estágio **Rookie** recebem um multiplicador de 1,25 sobre `movementSpeed` e, quando disponível, sobre os limites mínimo e máximo de `movementSpeedRange`. O ajuste é aplicado ao iniciar o minigame; os dados originais da espécie permanecem inalterados. Outros estágios usam os valores definidos na própria espécie.
+Digimons do estágio **Rookie** recebem um multiplicador de 1,5 sobre `movementSpeed` e, quando disponível, sobre `movementSpeedRange`, com velocidade efetiva mínima de 46 em ambos. Isso mantém os Rookies um pouco mais rápidos que os In-Training mais velozes sem aumentar acertos necessários ou risco de fuga. O ajuste é aplicado ao iniciar o minigame; os dados originais da espécie permanecem inalterados. Outros estágios usam os valores definidos na própria espécie.
 
 ### 7.3 Dificuldade como combinação de fatores
 
@@ -427,7 +443,7 @@ A transição para `SUCCESS` ou `FAILED` deve ser definitiva para aquela execuç
 - [ ] Os movimentos horizontal, vertical e diagonal respeitam seus eixos e os limites da arena.
 - [ ] O comportamento `boundary` só troca de movimento ao alcançar uma borda.
 - [ ] O comportamento `chaotic` pode mudar a direção antes de alcançar uma borda, nos intervalos configurados.
-- [ ] O comportamento `unpredictable` segue destinos aleatórios com trajetória suave e pode mudar de destino antes da chegada.
+- [ ] `movementTrajectory: linear` mantém trechos retilíneos; `movementTrajectory: curved` suaviza as mudanças e permite velocidades independentes nos eixos X e Y.\n- [ ] O comportamento `unpredictable` segue destinos aleatórios com trajetória suave por padrão e pode mudar de destino antes da chegada.
 - [ ] `movementSpeedRange` altera a velocidade nas mudanças de direção ou destino.
 - [ ] `movementPauseDuration` permite pausas após mudanças de direção ou destino.
 - [ ] O elemento `echoing` funciona em paralelo e só permite acertos a partir de 50% de opacidade.

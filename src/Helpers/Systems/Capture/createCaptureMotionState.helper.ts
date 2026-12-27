@@ -7,8 +7,10 @@ export function createCaptureMotionState(
   return {
     x: 0,
     y: 0,
-    velocityX: -1,
+    velocityX: 0,
     velocityY: 0,
+    targetVelocityX: 0,
+    targetVelocityY: 0,
     speed: settings.movementSpeed,
     nextBehaviorChange: 0,
     pauseRemaining: 0,

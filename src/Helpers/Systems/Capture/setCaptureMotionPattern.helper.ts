@@ -1,64 +1,76 @@
-import type { DigimonMovementPattern } from '../../../Types'
+import type {
+  DigimonMovementPattern,
+  DigimonMovementTrajectory
+} from '../../../Types'
 import type {
   CaptureMotionState,
   CaptureMovementBoundary
 } from './captureMotion.type'
+import { getRandomBetween } from './getRandomBetween.helper'
 
 const DIAGONAL_COMPONENT = Math.SQRT1_2
-
-function getRandomDirection() {
-  return Math.random() < 0.5 ? -1 : 1
-}
-
-function getInwardDirection(
-  position: number,
-  minimum: number,
-  maximum: number,
-  hitBoundary: boolean
-) {
-  if (!hitBoundary) return getRandomDirection()
-  return position <= minimum
-    ? 1
-    : position >= maximum
-      ? -1
-      : getRandomDirection()
-}
 
 export function setCaptureMotionPattern(
   motion: CaptureMotionState,
   pattern: DigimonMovementPattern,
-  boundary?: CaptureMovementBoundary
+  boundary?: CaptureMovementBoundary,
+  trajectory: DigimonMovementTrajectory = 'linear'
 ) {
   motion.currentPattern = pattern
-  const directionX = getInwardDirection(
-    motion.x,
-    motion.minimumX,
-    motion.maximumX,
-    boundary?.hitX ?? false
-  )
-  const directionY = getInwardDirection(
-    motion.y,
-    motion.minimumY,
-    motion.maximumY,
-    boundary?.hitY ?? false
-  )
+  const directionX = boundary?.hitX
+    ? motion.x <= motion.minimumX
+      ? 1
+      : motion.x >= motion.maximumX
+        ? -1
+        : Math.random() < 0.5
+          ? -1
+          : 1
+    : Math.random() < 0.5
+      ? -1
+      : 1
+  const directionY = boundary?.hitY
+    ? motion.y <= motion.minimumY
+      ? 1
+      : motion.y >= motion.maximumY
+        ? -1
+        : Math.random() < 0.5
+          ? -1
+          : 1
+    : Math.random() < 0.5
+      ? -1
+      : 1
+
+  let targetVelocityX = 0
+  let targetVelocityY = 0
 
   switch (pattern) {
     case 'horizontal':
-      motion.velocityX = directionX
-      motion.velocityY = 0
+      targetVelocityX = directionX
       break
     case 'vertical':
-      motion.velocityX = 0
-      motion.velocityY = directionY
+      targetVelocityY = directionY
       break
     case 'diagonal':
-      motion.velocityX = directionX * DIAGONAL_COMPONENT
-      motion.velocityY = directionY * DIAGONAL_COMPONENT
+      targetVelocityX =
+        directionX *
+        (trajectory === 'curved'
+          ? getRandomBetween(0.45, 1)
+          : DIAGONAL_COMPONENT)
+      targetVelocityY =
+        directionY *
+        (trajectory === 'curved'
+          ? getRandomBetween(0.45, 1)
+          : DIAGONAL_COMPONENT)
       break
     case 'echoing':
-      motion.velocityX = 0
-      motion.velocityY = 0
       break
+  }
+
+  motion.targetVelocityX = targetVelocityX
+  motion.targetVelocityY = targetVelocityY
+
+  if (trajectory === 'linear') {
+    motion.velocityX = targetVelocityX
+    motion.velocityY = targetVelocityY
   }
 }

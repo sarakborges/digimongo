@@ -37,6 +37,7 @@ export type {
   DigimonMovementBehavior,
   DigimonMovementPattern,
   DigimonMovementRange,
+  DigimonMovementTrajectory,
   DigimonRewardRange,
   DigimonSpecies,
   DigimonStage

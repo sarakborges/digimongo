@@ -39,13 +39,18 @@ export function updateCaptureMovementBounds({
 
     const pattern = getRandomCaptureMovementPattern(settings.movementPatterns)
     if (pattern) {
-      setCaptureMotionPattern(motion, pattern)
+      const trajectory =
+        settings.movementTrajectory ??
+        (settings.movementBehavior === 'unpredictable' ? 'curved' : 'linear')
+      setCaptureMotionPattern(motion, pattern, undefined, trajectory)
       if (settings.movementBehavior === 'unpredictable') {
         setCaptureMovementWaypoint(motion, pattern)
       }
     } else {
       motion.velocityX = 0
       motion.velocityY = 0
+      motion.targetVelocityX = 0
+      motion.targetVelocityY = 0
     }
 
     motion.nextBehaviorChange = movementFrequency

@@ -13,6 +13,8 @@ export type CaptureMotionState = {
   y: number
   velocityX: number
   velocityY: number
+  targetVelocityX: number
+  targetVelocityY: number
   speed: number
   nextBehaviorChange: number
   pauseRemaining: number
