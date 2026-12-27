@@ -180,7 +180,8 @@ Ordem dos imports:
 6. Componentes internos.
 7. Arquivo de estilo, sempre por último.
 
-Os imports devem manter os grupos visualmente separados por uma linha em branco. Não introduzir aliases de caminho sem configurar e documentar o suporte no TypeScript e no Vite.
+Os imports devem manter os grupos visualmente separados por uma linha em branco. Em todos os arquivos `.component.tsx` de `src/Components` e `src/DesignSystem`, imports internos devem usar caminhos absolutos pelo alias `@/`, incluindo componentes, tipos, helpers, constantes e estilos. Imports internos relativos (`./` e `../`) não são permitidos nesses arquivos.
+- O alias `@/` deve apontar para `src` em `tsconfig.app.json` e `vite.config.ts`; não criar aliases paralelos.
 
 ## 4. Estilos e interface
 
