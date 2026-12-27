@@ -59,7 +59,7 @@ export function getInventoryResourceCategories(
           }),
           quantity,
           icon: createElement(FaMicrochip, { 'aria-hidden': true }),
-          artwork: species.image
+          artwork: `/digimon-portraits/${species.id}.png`
         }
       ]
     })
