@@ -3,6 +3,8 @@ import type { DigimonDetailsAttacksProps } from '@/Components/Main/Game/DigimonD
 
 import { getTexts } from '@/Helpers/Language'
 
+import '@/Components/Main/Game/DigimonDetailsAttacks/DigimonDetailsAttacks.style.css'
+
 export function DigimonDetailsAttacks({ attacks }: DigimonDetailsAttacksProps) {
   const rows = attacks.map(({ label, attack }) => ({
     id: label,
@@ -30,9 +32,19 @@ export function DigimonDetailsAttacks({ attacks }: DigimonDetailsAttacksProps) {
   }))
 
   return (
-    <DigimonAttackTable
-      rows={rows}
-      ariaLabel={getTexts('DIGIMON_ATTACKS_LABEL')}
-    />
+    <div className="digimon-details-attacks">
+      {rows.map((row, index) => {
+        const title = attacks[index].label
+
+        return (
+          <DigimonAttackTable
+            key={row.id}
+            rows={[row]}
+            title={title}
+            ariaLabel={getTexts('DIGIMON_ATTACKS_LABEL') + ': ' + title}
+          />
+        )
+      })}
+    </div>
   )
 }

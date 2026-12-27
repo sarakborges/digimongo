@@ -15,16 +15,23 @@ export function GameListItem({
   disabled = false,
   variant
 }: GameListItemProps) {
+  const itemContent = (
+    <>
+      <strong data-slot="title">{title}</strong>
+      {description != null && (
+        <span data-slot="description">{description}</span>
+      )}
+      {status}
+    </>
+  )
   const content = (
     <>
       {leading != null && <span data-slot="leading">{leading}</span>}
-      <span data-slot="copy">
-        <strong data-slot="title">{title}</strong>
-        {description != null && (
-          <span data-slot="description">{description}</span>
-        )}
-        {status}
-      </span>
+      {variant === 'training-resource' ? (
+        itemContent
+      ) : (
+        <span data-slot="copy">{itemContent}</span>
+      )}
       {trailing != null && <span data-slot="trailing">{trailing}</span>}
     </>
   )

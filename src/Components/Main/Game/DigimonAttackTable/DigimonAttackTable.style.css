@@ -16,7 +16,7 @@
 .digimon-attack-table-content,
 .digimon-attack-table-rows {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
   min-width: 0;
 }
 
@@ -38,10 +38,6 @@
   min-width: 0;
 }
 
-.digimon-attack-table-header {
-  padding-bottom: var(--space-2);
-}
-
 .digimon-attack-table-header [data-slot='header-cell'] {
   min-width: 0;
   overflow: hidden;
@@ -51,12 +47,6 @@
   letter-spacing: var(--letter-spacing-wider);
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.digimon-attack-table-row {
-  padding-top: var(--space-2);
-  border-top: var(--border-width) solid
-    color-mix(in srgb, var(--palette-white) 12%, transparent);
 }
 
 .digimon-attack-table-row [data-slot='cell'] {

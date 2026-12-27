@@ -40,15 +40,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2);
 }
-.digital-encyclopedia-screen-stat-card {
+
+.digital-encyclopedia-screen-stats [data-slot='stat'] {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-4);
-  border: 0;
-  border-radius: var(--radius-lg);
-  color: inherit;
-  background: color-mix(in srgb, var(--palette-navy) 96%, transparent);
-  box-shadow: var(--shadow-surface);
+  text-align: center;
 }
 
 .digital-encyclopedia-screen-stats [data-slot='stat-label'] {

@@ -40,11 +40,9 @@
   font-size: var(--font-size-sm);
 }
 
-.game-list-item[data-variant='training-resource'] [data-slot='copy'] {
-  display: block;
-}
-
 .game-list-item[data-variant='training-resource'] [data-slot='title'] {
+  flex: 1 1 auto;
+  min-width: 0;
   color: color-mix(in srgb, var(--palette-white) 82%, transparent);
   font-size: var(--font-size-xs);
   font-weight: 750;

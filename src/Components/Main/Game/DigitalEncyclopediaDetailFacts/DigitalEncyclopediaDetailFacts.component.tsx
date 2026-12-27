@@ -40,7 +40,7 @@ export function DigitalEncyclopediaDetailFacts({
           {getTexts('GAME_ENCYCLOPEDIA_BASE_STATS_LABEL')}
         </h2>
         <div className="digital-encyclopedia-screen-stats">
-          <div className="digital-encyclopedia-screen-stat-card">
+          <div data-slot="stat">
             <span
               className="digital-encyclopedia-detail-facts-heading"
               data-variant="digimon-details-card-title"
@@ -50,7 +50,7 @@ export function DigitalEncyclopediaDetailFacts({
             </span>
             <strong data-slot="stat-value">{species.baseStats.attack}</strong>
           </div>
-          <div className="digital-encyclopedia-screen-stat-card">
+          <div data-slot="stat">
             <span
               className="digital-encyclopedia-detail-facts-heading"
               data-variant="digimon-details-card-title"
@@ -60,7 +60,7 @@ export function DigitalEncyclopediaDetailFacts({
             </span>
             <strong data-slot="stat-value">{species.baseStats.defense}</strong>
           </div>
-          <div className="digital-encyclopedia-screen-stat-card">
+          <div data-slot="stat">
             <span
               className="digital-encyclopedia-detail-facts-heading"
               data-variant="digimon-details-card-title"
