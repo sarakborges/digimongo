@@ -4,7 +4,7 @@ import type {
   CapturedDigimon,
   DigimonSpecies,
   PlayerDigitama
-} from '../../../../Types'
+} from '@/Types'
 
 export type DigimonCollectionScreenContentProps = {
   activeTab: 'digimons' | 'digitamas'

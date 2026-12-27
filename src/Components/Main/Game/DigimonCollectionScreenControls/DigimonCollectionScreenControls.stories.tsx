@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { DigimonCollectionScreenControls } from './DigimonCollectionScreenControls.component'
+import { DigimonCollectionScreenControls } from '@/Components/Main/Game/DigimonCollectionScreenControls/DigimonCollectionScreenControls.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
