@@ -1,5 +1,5 @@
-import { restoreStoredPlayerSession } from './restoreStoredPlayerSession.helper'
 import type { PlayerSessionRestoreResult } from './PlayerSessionRestoreResult.type'
+import { restoreStoredPlayerSession } from './restoreStoredPlayerSession.helper'
 
 let restorePromise: Promise<PlayerSessionRestoreResult> | null = null
 
