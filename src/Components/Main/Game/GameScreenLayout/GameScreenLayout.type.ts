@@ -2,7 +2,6 @@ import type { HTMLAttributes, ReactNode } from 'react'
 
 type GameScreenLayer =
   | 'background'
-  | 'default'
   | 'foreground'
   | 'overlay'
   | 'dialog'
@@ -16,7 +15,7 @@ export type GameScreenLayoutProps = Omit<
   closeButton?: ReactNode
   tabs?: ReactNode
   controls?: ReactNode
-  controlsPlacement?: 'flow' | 'overlay'
+  controlsPlacement?: 'overlay'
   enterAnimation?: 'fade' | 'slide-up'
   exitAnimation?: 'fade'
   isExiting?: boolean

@@ -10,7 +10,7 @@ export function GameScreenLayout({
   closeButton,
   tabs,
   controls,
-  controlsPlacement = 'flow',
+  controlsPlacement,
   enterAnimation,
   exitAnimation,
   isExiting,
