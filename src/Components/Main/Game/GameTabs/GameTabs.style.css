@@ -10,6 +10,7 @@
   min-width: 0;
   box-sizing: border-box;
   margin-inline: auto;
+  padding-inline: var(--space-4);
 }
 
 .game-tab-title {
@@ -33,6 +34,10 @@
   font-weight: 750;
   letter-spacing: var(--letter-spacing-wider);
   overflow-wrap: anywhere;
+}
+
+.game-swipe-page .game-tabs .game-tab-title {
+  font-size: var(--font-size-md);
 }
 
 .game-tabs-separator {
