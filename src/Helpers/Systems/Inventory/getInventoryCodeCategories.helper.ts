@@ -1,19 +1,14 @@
 import { createElement } from 'react'
 
-import { FaMicrochip } from 'react-icons/fa6'
-
-import type { DigimonAttribute } from '../../../Types'
-import type {
-  InventoryCategoryGroup,
-  OwnedCatalogItem
-} from './Inventory.type'
-
 import {
   DIGIMON_FIELD_BY_ID,
   DIGIMON_FIELD_BY_NAME
 } from '../../../GameData/Fields'
+import type { DigimonAttribute } from '../../../Types'
 import { getDigimonAttributePresentation } from '../../Digimon'
 import { getTexts } from '../../Language'
+import type { InventoryCategoryGroup, OwnedCatalogItem } from './Inventory.type'
+import { FaMicrochip } from 'react-icons/fa6'
 
 export function getInventoryCodeCategories(
   fieldCodes: Record<string, number>,
@@ -32,8 +27,7 @@ export function getInventoryCodeCategories(
       quantity,
       icon: createElement(FaMicrochip, { 'aria-hidden': true }),
       artwork:
-        DIGIMON_FIELD_BY_ID[field]?.image ??
-        DIGIMON_FIELD_BY_NAME[field]?.image
+        DIGIMON_FIELD_BY_ID[field]?.image ?? DIGIMON_FIELD_BY_NAME[field]?.image
     }))
   const attributeItems: OwnedCatalogItem[] = Object.entries(attributeCodes)
     .filter(([attribute, quantity]) => attribute.trim() && quantity > 0)

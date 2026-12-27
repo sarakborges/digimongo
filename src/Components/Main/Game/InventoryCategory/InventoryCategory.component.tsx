@@ -1,10 +1,9 @@
-import type {
-  InventoryCategoryProps
-} from '@/Components/Main/Game/InventoryCategory/InventoryCategory.type'
 import { GameDataTable } from '@/DesignSystem/GameDataTable'
+
 import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
-import { InventoryItem } from '@/Components/Main/Game/InventoryItem'
 import '@/Components/Main/Game/InventoryCategory/InventoryCategory.style.css'
+import type { InventoryCategoryProps } from '@/Components/Main/Game/InventoryCategory/InventoryCategory.type'
+import { InventoryItem } from '@/Components/Main/Game/InventoryItem'
 
 export function InventoryCategory({
   category,

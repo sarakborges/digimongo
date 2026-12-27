@@ -1,20 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import type { DigimonCollectionSortMethod } from '../../../Types'
-import type {
-  UseDigimonCollectionScreenProps
-} from './useDigimonCollectionScreen.type'
-
 import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
 import { getTextLocale, getTexts } from '../../Language'
 import { getNextSortDirection } from '../Sorting'
-import {
-  getDigimonCollectionSortLabel
-} from './getDigimonCollectionSortLabel.helper'
+import { getDigimonCollectionSortLabel } from './getDigimonCollectionSortLabel.helper'
 import { getDigimonStageIndex } from './getDigimonStageIndex.helper'
-import {
-  usePersistentDigimonCollectionSort
-} from './usePersistentDigimonCollectionSort.hook'
+import type { UseDigimonCollectionScreenProps } from './useDigimonCollectionScreen.type'
+import { usePersistentDigimonCollectionSort } from './usePersistentDigimonCollectionSort.hook'
 
 export function useDigimonCollectionScreen({
   collection,

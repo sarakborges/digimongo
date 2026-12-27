@@ -28,27 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Generate Prettier formatting diff
-        run: |
-          npx prettier --write \
-            src/Components/Main/Game/GameListGroup/GameListGroup.component.tsx \
-            src/Components/Main/Game/InventoryCategory/InventoryCategory.component.tsx \
-            src/Helpers/Systems/Capture/getCaptureSettingsForStage.helper.ts \
-            src/Helpers/Systems/Collection/useDigimonCollectionScreen.hook.ts \
-            src/Helpers/Systems/Inventory/getInventoryCodeCategories.helper.ts \
-            src/Helpers/Systems/Profile/getDigimonCollectionSortDefaultDirection.helper.ts \
-            src/Helpers/Systems/Profile/readPlayerProfile.helper.ts \
-            src/Helpers/Systems/Swipe/useSwipeGesture.hook.ts
-          git --no-pager diff -- \
-            src/Components/Main/Game/GameListGroup/GameListGroup.component.tsx \
-            src/Components/Main/Game/InventoryCategory/InventoryCategory.component.tsx \
-            src/Helpers/Systems/Capture/getCaptureSettingsForStage.helper.ts \
-            src/Helpers/Systems/Collection/useDigimonCollectionScreen.hook.ts \
-            src/Helpers/Systems/Inventory/getInventoryCodeCategories.helper.ts \
-            src/Helpers/Systems/Profile/getDigimonCollectionSortDefaultDirection.helper.ts \
-            src/Helpers/Systems/Profile/readPlayerProfile.helper.ts \
-            src/Helpers/Systems/Swipe/useSwipeGesture.hook.ts
-
       - name: Check formatting
         run: npm run format:check
 

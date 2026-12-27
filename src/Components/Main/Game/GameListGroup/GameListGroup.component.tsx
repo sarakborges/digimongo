@@ -1,10 +1,8 @@
 import { useId, useState } from 'react'
 import { FaChevronDown, FaChevronRight } from 'react-icons/fa6'
 
-import type {
-  GameListGroupProps
-} from '@/Components/Main/Game/GameListGroup/GameListGroup.type'
 import '@/Components/Main/Game/GameListGroup/GameListGroup.style.css'
+import type { GameListGroupProps } from '@/Components/Main/Game/GameListGroup/GameListGroup.type'
 
 export function GameListGroup({ label, children }: GameListGroupProps) {
   const [expanded, setExpanded] = useState(true)

@@ -17,12 +17,10 @@ export function getCaptureSettingsForStage(
       ? {
           movementSpeedRange: {
             min: Math.round(
-              settings.movementSpeedRange.min *
-                ROOKIE_MOVEMENT_SPEED_MULTIPLIER
+              settings.movementSpeedRange.min * ROOKIE_MOVEMENT_SPEED_MULTIPLIER
             ),
             max: Math.round(
-              settings.movementSpeedRange.max *
-                ROOKIE_MOVEMENT_SPEED_MULTIPLIER
+              settings.movementSpeedRange.max * ROOKIE_MOVEMENT_SPEED_MULTIPLIER
             )
           }
         }
