@@ -1,4 +1,4 @@
-import type { PlayerFriend } from '../../../Types'
+import type { PlayerFriend, PlayerFriendSortMethod } from '../../../Types'
 import { formatFriendCode } from './formatFriendCode.helper'
 
 type GetVisibleFriendsProps = {
@@ -6,13 +6,15 @@ type GetVisibleFriendsProps = {
   searchTerm: string
   locale: string
   sortDirection: 'ascending' | 'descending'
+  sortMethod: PlayerFriendSortMethod
 }
 
 export function getVisibleFriends({
   friends,
   searchTerm,
   locale,
-  sortDirection
+  sortDirection,
+  sortMethod
 }: GetVisibleFriendsProps) {
   const normalizedSearch = searchTerm.trim().toLocaleLowerCase(locale)
 
@@ -29,7 +31,9 @@ export function getVisibleFriends({
       )
     })
     .sort((left, right) => {
-      const comparison = left.name.localeCompare(right.name, locale, {
+      const leftValue = sortMethod === 'friendCode' ? left.friendCode : left.name
+      const rightValue = sortMethod === 'friendCode' ? right.friendCode : right.name
+      const comparison = leftValue.localeCompare(rightValue, locale, {
         numeric: true,
         sensitivity: 'base'
       })

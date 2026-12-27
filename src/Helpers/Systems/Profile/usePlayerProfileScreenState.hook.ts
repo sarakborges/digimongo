@@ -1,11 +1,12 @@
 import { useState } from 'react'
 
-import type { PlayerFriend } from '../../../Types'
+import type { PlayerFriend, PlayerFriendSortMethod } from '../../../Types'
 
 export function usePlayerProfileScreenState() {
   const [selectedFriend, setSelectedFriend] = useState<PlayerFriend | null>(
     null
   )
+  const [friendSortMethod, setFriendSortMethod] = useState<PlayerFriendSortMethod>('name')
   const [friendSortDirection, setFriendSortDirection] = useState<
     'ascending' | 'descending'
   >('ascending')
@@ -16,15 +17,19 @@ export function usePlayerProfileScreenState() {
     setSelectedFriend(friend)
     if (friend) setFriendSortControlVisible(false)
   }
-  const handleFriendSort = () => {
+  const handleFriendSort = (method: PlayerFriendSortMethod) => {
     setFriendSortDirection((direction) =>
-      direction === 'ascending' ? 'descending' : 'ascending'
+      friendSortMethod === method
+        ? direction === 'ascending' ? 'descending' : 'ascending'
+        : 'ascending'
     )
+    setFriendSortMethod(method)
   }
 
   return {
     selectedFriend,
     setSelectedFriend,
+    friendSortMethod,
     friendSortDirection,
     friendSortControlVisible,
     setFriendSortControlVisible,

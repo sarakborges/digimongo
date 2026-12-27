@@ -413,7 +413,7 @@ export const GAME_FRIENDS_LIST_SEARCH_PLACEHOLDER =
   'Search friends or Friend Codes'
 export const GAME_FRIENDS_LIST_CLEAR_SEARCH_LABEL = 'Clear friends search'
 export const GAME_FRIENDS_SORT_BUTTON_LABEL =
-  'Sort friends by name, {{DIRECTION}}'
+  'Sort friends by {{METHOD}}, {{DIRECTION}}'
 export const GAME_FRIENDS_LIST_NO_RESULTS_TITLE = 'NO FRIENDS MATCH'
 export const GAME_FRIENDS_LIST_NO_RESULTS_DESCRIPTION =
   'Try another name or Friend Code.'
