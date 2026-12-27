@@ -24,7 +24,7 @@ export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
     onNavigate: setActiveTab
   })
   const handleTabChange = (tab: 'me' | 'friends') => {
-    setActiveTab(tab)
+    swipe.navigateTo(tab)
 
     if (tab === 'friends') {
       props.onSelectFriend(null)
