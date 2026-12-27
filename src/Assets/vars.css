@@ -37,6 +37,9 @@
   --font-size-lg-plus: 18px;
   --font-size-xl: 20px;
   --font-size-2xl: 24px;
+  --font-size-display-sm: 42px;
+  --font-size-display-md: 46px;
+  --font-size-display-lg: 88px;
 
   /* Shared icon scale */
   --icon-size-xs: 12px;
@@ -56,6 +59,7 @@
   --letter-spacing-wider: 0.12em;
   --line-height-tight: 1.2;
   --line-height-normal: 1.4;
+  --shadow-blur-md: 18px;
   --shadow-surface: 0 0 28px
     color-mix(in srgb, var(--palette-cyan) 12%, transparent);
 
@@ -63,9 +67,20 @@
   --control-height-small: 32px;
   --control-height: 40px;
   --control-height-large: 48px;
+  --control-height-mini: 28px;
+  --control-height-xl: 52px;
   --input-height: 56px;
   --list-item-height: 64px;
   --list-item-icon-size: 48px;
+  --list-item-artwork-size: 56px;
+  --avatar-size-large: 64px;
+  --avatar-size-profile: 112px;
+  --avatar-icon-size-profile: 42px;
+  --profile-button-size: 88px;
+  --joystick-size: 56px;
+  --joystick-stick-size: 21px;
+  --spinner-size-small: 34px;
+  --spinner-border-width: 4px;
 
   /* Shared screen motion timing */
   --game-screen-transition-duration: 480ms;
