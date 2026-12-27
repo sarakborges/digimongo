@@ -2,6 +2,10 @@
   padding: var(--space-6) var(--space-6) var(--space-15);
 }
 
+.game-screen-layout[data-capture-success-screen] > .game-screen-layout-content {
+  justify-content: center;
+}
+
 .capture-success-screen-content {
   display: grid;
   flex: 0 1 auto;
@@ -9,8 +13,19 @@
   gap: var(--space-3);
   width: 100%;
   min-width: 0;
-  margin-block: auto;
   text-align: center;
+}
+
+.capture-success-screen-rewards {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.capture-success-screen-footer {
+  display: grid;
+  gap: calc(var(--space-3) + var(--space-4));
+  width: 100%;
 }
 
 .capture-success-screen-result {
@@ -27,5 +42,4 @@
   display: grid;
   gap: var(--space-2);
   width: 100%;
-  margin-top: var(--space-4);
 }

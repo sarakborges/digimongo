@@ -3,7 +3,6 @@
   width: 100%;
   min-width: 0;
   gap: var(--space-3);
-  margin-bottom: var(--space-6);
 }
 
 .digimon-evolution-card-title {

@@ -6,8 +6,8 @@ import { Button } from '@/DesignSystem/Button'
 import { Input } from '@/DesignSystem/Input'
 import { Modal } from '@/DesignSystem/Modal'
 
-import '@/Components/Main/Onboarding/PlayerNameModal/PlayerNameModal.style.css'
 import type { PlayerNameModalProps } from '@/Components/Main/Onboarding/PlayerNameModal/PlayerNameModal.type'
+import '@/Components/Main/Onboarding/PlayerNameModal/PlayerNameModal.style.css'
 
 export const PlayerNameModal: FC<PlayerNameModalProps> = ({
   error,
@@ -33,24 +33,26 @@ export const PlayerNameModal: FC<PlayerNameModalProps> = ({
           {getTexts('ONBOARDING_PLAYER_NAME_QUESTION')}
         </h2>
 
-        <Input
-          id="player-name"
-          name="playerName"
-          label={getTexts('ONBOARDING_PLAYER_NAME_LABEL')}
-          value={playerName}
-          variant="modal"
-          placeholder={getTexts('ONBOARDING_PLAYER_NAME_PLACEHOLDER')}
-          autoComplete="nickname"
-          autoFocus
-          required
-          onChange={(event) => setPlayerName(event.target.value)}
-        />
+        <div className="player-name-modal-field">
+          <Input
+            id="player-name"
+            name="playerName"
+            label={getTexts('ONBOARDING_PLAYER_NAME_LABEL')}
+            value={playerName}
+            variant="modal"
+            placeholder={getTexts('ONBOARDING_PLAYER_NAME_PLACEHOLDER')}
+            autoComplete="nickname"
+            autoFocus
+            required
+            onChange={(event) => setPlayerName(event.target.value)}
+          />
 
-        {error && (
-          <p className="player-name-modal-error" role="alert">
-            {error}
-          </p>
-        )}
+          {error && (
+            <p className="player-name-modal-error" role="alert">
+              {error}
+            </p>
+          )}
+        </div>
 
         <Button
           type="submit"

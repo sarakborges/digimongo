@@ -1,0 +1,19 @@
+.digimon-details-screen-page-content {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.digimon-details-screen-overview {
+  display: grid;
+  gap: 0;
+}
+
+.digimon-details-screen-evolution-details {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.digimon-details-screen-attack-details {
+  display: grid;
+  gap: var(--space-0-5);
+}

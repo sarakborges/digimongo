@@ -8,6 +8,7 @@ import { DigitalEncyclopediaDetailFacts } from '@/Components/Main/Game/DigitalEn
 import { DigitalEncyclopediaDetailHeader } from '@/Components/Main/Game/DigitalEncyclopediaDetailHeader'
 import { DigitalEncyclopediaReferenceAttacks } from '@/Components/Main/Game/DigitalEncyclopediaReferenceAttacks'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.style.css'
 
 export function DigitalEncyclopediaDetail({
   species,
@@ -22,19 +23,25 @@ export function DigitalEncyclopediaDetail({
 
   return (
     <GameScreenScrollArea>
-      <DigitalEncyclopediaDetailHeader species={species} />
-      <DigitalEncyclopediaDetailFacts species={species} />
-      <DigimonEvolutionCard
-        species={species}
-        onSelectSpecies={onSelectSpecies}
-      />
-      {species.referenceAttacks?.length ? (
-        <DigitalEncyclopediaReferenceAttacks
-          attacks={species.referenceAttacks}
-        />
-      ) : (
-        <DigimonDetailsAttacks attacks={attacks} />
-      )}
+      <div className="digital-encyclopedia-detail-content">
+        <div className="digital-encyclopedia-detail-overview">
+          <DigitalEncyclopediaDetailHeader species={species} />
+          <DigitalEncyclopediaDetailFacts species={species} />
+        </div>
+        <div className="digital-encyclopedia-detail-progression">
+          <DigimonEvolutionCard
+            species={species}
+            onSelectSpecies={onSelectSpecies}
+          />
+          {species.referenceAttacks?.length ? (
+            <DigitalEncyclopediaReferenceAttacks
+              attacks={species.referenceAttacks}
+            />
+          ) : (
+            <DigimonDetailsAttacks attacks={attacks} />
+          )}
+        </div>
+      </div>
     </GameScreenScrollArea>
   )
 }

@@ -2,7 +2,6 @@
   display: grid;
   gap: var(--space-2);
   width: 100%;
-  margin-top: calc(-1 * var(--space-2));
   color: var(--palette-white);
 }
 
@@ -22,7 +21,6 @@
 }
 
 .player-profile-screen-level-heading [data-slot='level-label'] {
-  margin-top: 0;
   color: color-mix(in srgb, var(--palette-white) 75%, transparent);
   font-size: var(--font-size-sm);
   font-weight: 850;

@@ -7,8 +7,8 @@ import { Button } from '@/DesignSystem/Button'
 import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner'
 
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
-import '@/Components/Main/Game/LoadingScreen/LoadingScreen.style.css'
 import type { LoadingScreenProps } from '@/Components/Main/Game/LoadingScreen/LoadingScreen.type'
+import '@/Components/Main/Game/LoadingScreen/LoadingScreen.style.css'
 
 export const LoadingScreen: FC<LoadingScreenProps> = ({
   error,
@@ -37,12 +37,14 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
       onTransitionEnd={handleTransitionEnd}
     >
       <div className="loading-screen-content">
-        {!error && <LoadingSpinner size="small" speed="fast" />}
-        <h1 className="loading-screen-title">
-          {error
-            ? getTexts('GAME_LOCATION_UNAVAILABLE_TITLE')
-            : getTexts('GAME_LOADING_TITLE')}
-        </h1>
+        <div className="loading-screen-heading">
+          {!error && <LoadingSpinner size="small" speed="fast" />}
+          <h1 className="loading-screen-title">
+            {error
+              ? getTexts('GAME_LOCATION_UNAVAILABLE_TITLE')
+              : getTexts('GAME_LOADING_TITLE')}
+          </h1>
+        </div>
         {error && <p className="loading-screen-description">{error}</p>}
         {error && (
           <Button type="button" onClick={onRetry}>

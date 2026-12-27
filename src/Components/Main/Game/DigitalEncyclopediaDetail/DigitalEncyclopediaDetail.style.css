@@ -1,0 +1,15 @@
+.digital-encyclopedia-detail-content {
+  display: grid;
+  gap: var(--space-10);
+  width: 100%;
+}
+
+.digital-encyclopedia-detail-overview {
+  display: grid;
+  gap: 0;
+}
+
+.digital-encyclopedia-detail-progression {
+  display: grid;
+  gap: var(--space-6);
+}

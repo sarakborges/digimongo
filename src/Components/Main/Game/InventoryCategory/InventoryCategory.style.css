@@ -3,10 +3,6 @@
   flex-direction: column;
 }
 
-.inventory-category + .inventory-category {
-  margin-top: var(--space-6);
-}
-
 .inventory-category-heading {
   margin: 0;
 }

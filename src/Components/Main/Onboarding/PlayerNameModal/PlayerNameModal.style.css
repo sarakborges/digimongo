@@ -11,8 +11,13 @@
   line-height: 1.2;
 }
 
+.player-name-modal-field {
+  display: grid;
+  gap: calc(var(--space-6) - var(--space-2));
+}
+
 .player-name-modal-error {
-  margin: calc(-1 * var(--space-2)) 0 0;
+  margin: 0;
   color: var(--palette-red);
   font-size: var(--font-size-sm);
   line-height: 1.45;

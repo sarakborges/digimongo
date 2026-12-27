@@ -5,6 +5,5 @@
   gap: var(--space-1);
   width: 100%;
   min-height: 92px;
-  margin-top: var(--space-1);
   pointer-events: none;
 }

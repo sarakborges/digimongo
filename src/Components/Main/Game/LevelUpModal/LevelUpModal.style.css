@@ -1,8 +1,14 @@
 .level-up-modal-content {
   display: grid;
   justify-items: center;
-  gap: var(--space-3);
+  gap: var(--space-6);
   width: 100%;
+}
+
+.level-up-modal-summary {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
 }
 
 .level-up-modal-title {
@@ -21,8 +27,4 @@
   font-variant-numeric: tabular-nums;
   line-height: 1;
   text-shadow: 0 0 28px var(--palette-cyan);
-}
-
-.level-up-modal-close {
-  margin-top: var(--space-3);
 }

@@ -1,13 +1,13 @@
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/Main/Game/DigitalEncyclopediaDetailFacts/DigitalEncyclopediaDetailFacts.style.css'
 import type { DigitalEncyclopediaDetailFactsProps } from '@/Components/Main/Game/DigitalEncyclopediaDetailFacts/DigitalEncyclopediaDetailFacts.type'
+import '@/Components/Main/Game/DigitalEncyclopediaDetailFacts/DigitalEncyclopediaDetailFacts.style.css'
 
 export function DigitalEncyclopediaDetailFacts({
   species
 }: DigitalEncyclopediaDetailFactsProps) {
   return (
-    <>
+    <div className="digital-encyclopedia-detail-facts">
       <section className="digital-encyclopedia-screen-section">
         <div className="digital-encyclopedia-screen-facts">
           <div data-slot="fact">
@@ -71,6 +71,6 @@ export function DigitalEncyclopediaDetailFacts({
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }

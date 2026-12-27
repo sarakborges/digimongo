@@ -2,6 +2,11 @@
   padding: var(--space-6) var(--space-10) var(--space-15);
 }
 
+.game-screen-layout[data-loading-screen] > .game-screen-layout-content {
+  align-items: center;
+  justify-content: center;
+}
+
 .loading-screen-content {
   position: relative;
   z-index: 1;
@@ -10,12 +15,16 @@
   width: 240px;
   justify-items: center;
   gap: var(--space-4);
-  margin: auto;
   text-align: center;
 }
 
+.loading-screen-heading {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+}
+
 .loading-screen-title {
-  margin: var(--space-1) 0 0;
   font-size: var(--font-size-xl);
   font-weight: 700;
   text-transform: uppercase;

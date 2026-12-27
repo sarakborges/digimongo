@@ -5,6 +5,7 @@ import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContent
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import { InventoryCategory } from '@/Components/Main/Game/InventoryCategory'
 import type { InventoryScreenTabPageProps } from '@/Components/Main/Game/InventoryScreenTabPage/InventoryScreenTabPage.type'
+import '@/Components/Main/Game/InventoryScreenTabPage/InventoryScreenTabPage.style.css'
 
 export function InventoryScreenTabPage({
   tab,
@@ -17,21 +18,23 @@ export function InventoryScreenTabPage({
   return (
     <GameScreenContentPanel role="tabpanel">
       <GameScreenScrollArea>
-        {categories.length > 0 ? (
-          categories.map(({ category, items }) => (
-            <InventoryCategory
-              key={category.id}
-              category={category}
-              items={items}
-              displayFormat={displayFormat}
+        <div className="inventory-screen-categories">
+          {categories.length > 0 ? (
+            categories.map(({ category, items }) => (
+              <InventoryCategory
+                key={category.id}
+                category={category}
+                items={items}
+                displayFormat={displayFormat}
+              />
+            ))
+          ) : (
+            <DigimonCollectionEmptyState
+              title={getTexts('GAME_INVENTORY_NO_ITEMS_TITLE')}
+              description={getTexts('GAME_INVENTORY_NO_ITEMS_DESCRIPTION')}
             />
-          ))
-        ) : (
-          <DigimonCollectionEmptyState
-            title={getTexts('GAME_INVENTORY_NO_ITEMS_TITLE')}
-            description={getTexts('GAME_INVENTORY_NO_ITEMS_DESCRIPTION')}
-          />
-        )}
+          )}
+        </div>
       </GameScreenScrollArea>
     </GameScreenContentPanel>
   )

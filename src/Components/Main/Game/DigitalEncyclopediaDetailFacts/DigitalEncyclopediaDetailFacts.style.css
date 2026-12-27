@@ -1,7 +1,11 @@
+.digital-encyclopedia-detail-facts {
+  display: grid;
+  gap: var(--space-10);
+}
+
 .digital-encyclopedia-screen-section {
   display: grid;
   gap: var(--space-3);
-  margin-bottom: var(--space-10);
 }
 
 .digital-encyclopedia-screen-facts {
