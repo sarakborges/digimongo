@@ -20,6 +20,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
 }) => (
   <GameScreenLayout
     layer="dialog"
+    enterAnimation="fade"
     data-capture-success-screen
     role="dialog"
     aria-modal="true"

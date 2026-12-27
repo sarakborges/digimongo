@@ -36,6 +36,7 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
 
   return (
     <GameScreenContentPanel
+      enterAnimation="slide-in-from-left"
       touchAction="pan-y"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
