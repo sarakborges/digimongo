@@ -1,11 +1,11 @@
-import { Button } from '../../../../DesignSystem/Button'
-import { Input } from '../../../../DesignSystem/Input'
-import type { PlayerFriendsListControlsProps } from './PlayerFriendsListControls.type'
+import { Button } from '@/DesignSystem/Button'
+import { Input } from '@/DesignSystem/Input'
+import type { PlayerFriendsListControlsProps } from '@/Components/Main/Game/PlayerFriendsListControls/PlayerFriendsListControls.type'
 import { FaMagnifyingGlass, FaXmark } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './PlayerFriendsListControls.style.css'
+import '@/Components/Main/Game/PlayerFriendsListControls/PlayerFriendsListControls.style.css'
 
 export function PlayerFriendsListControls({
   searchTerm,

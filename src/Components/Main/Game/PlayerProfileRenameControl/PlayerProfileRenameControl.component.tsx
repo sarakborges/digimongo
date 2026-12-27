@@ -1,14 +1,14 @@
 import { useState } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { NameEditModal } from '../NameEditModal'
-import type { PlayerProfileRenameControlProps } from './PlayerProfileRenameControl.type'
+import { Button } from '@/DesignSystem/Button'
+import { NameEditModal } from '@/Components/Main/Game/NameEditModal'
+import type { PlayerProfileRenameControlProps } from '@/Components/Main/Game/PlayerProfileRenameControl/PlayerProfileRenameControl.type'
 import { FaPencil } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { isPlayerCloudConflictError } from '../../../../Helpers/Systems/PlayerCloud'
+import { getTexts } from '@/Helpers/Language'
+import { isPlayerCloudConflictError } from '@/Helpers/Systems/PlayerCloud'
 
-import './PlayerProfileRenameControl.style.css'
+import '@/Components/Main/Game/PlayerProfileRenameControl/PlayerProfileRenameControl.style.css'
 
 export function PlayerProfileRenameControl({
   name,

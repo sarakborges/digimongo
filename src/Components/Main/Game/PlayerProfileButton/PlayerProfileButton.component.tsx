@@ -1,13 +1,13 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import type { PlayerProfileButtonProps } from './PlayerProfileButton.type'
+import { Button } from '@/DesignSystem/Button'
+import type { PlayerProfileButtonProps } from '@/Components/Main/Game/PlayerProfileButton/PlayerProfileButton.type'
 import { FaUser } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { getPlayerExperienceProgress } from '../../../../Helpers/Progression/getPlayerExperienceProgress.helper'
+import { getTexts } from '@/Helpers/Language'
+import { getPlayerExperienceProgress } from '@/Helpers/Progression/getPlayerExperienceProgress.helper'
 
-import './PlayerProfileButton.style.css'
+import '@/Components/Main/Game/PlayerProfileButton/PlayerProfileButton.style.css'
 
 export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
   name,

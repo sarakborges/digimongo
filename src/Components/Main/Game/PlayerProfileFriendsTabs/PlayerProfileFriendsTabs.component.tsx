@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react'
 
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameSwipePages } from '../GameSwipePages'
-import { GameTabs } from '../GameTabs'
-import type { GameTabOption } from '../GameTabs'
-import { PlayerProfileFriendsTabPage } from '../PlayerProfileFriendsTabPage'
+import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
+import { GameTabs } from '@/Components/Main/Game/GameTabs'
+import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
+import { PlayerProfileFriendsTabPage } from '@/Components/Main/Game/PlayerProfileFriendsTabPage'
 import type {
   PlayerFriendsTab,
   PlayerProfileFriendsTabsProps
-} from './PlayerProfileFriendsTabs.type'
+} from '@/Components/Main/Game/PlayerProfileFriendsTabs/PlayerProfileFriendsTabs.type'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { useGameTabsSwipe } from '../../../../Helpers/Systems/GameTabs'
+import { getTexts } from '@/Helpers/Language'
+import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
 export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')

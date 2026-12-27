@@ -1,13 +1,13 @@
 import type { FC } from 'react'
 
-import { PlayerProfileMetricGroup } from '../PlayerProfileMetricGroup'
-import type { PlayerProfileMetricsListProps } from './PlayerProfileMetricsList.type'
+import { PlayerProfileMetricGroup } from '@/Components/Main/Game/PlayerProfileMetricGroup'
+import type { PlayerProfileMetricsListProps } from '@/Components/Main/Game/PlayerProfileMetricsList/PlayerProfileMetricsList.type'
 import { FaCircleQuestion } from 'react-icons/fa6'
 
-import { getTextLocale } from '../../../../Helpers/Language'
-import { getPlayerProfileMetricGroups } from '../../../../Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper'
+import { getTextLocale } from '@/Helpers/Language'
+import { getPlayerProfileMetricGroups } from '@/Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper'
 
-import './PlayerProfileMetricsList.style.css'
+import '@/Components/Main/Game/PlayerProfileMetricsList/PlayerProfileMetricsList.style.css'
 
 export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
   codeFragments,

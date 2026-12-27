@@ -1,9 +1,9 @@
-import type { PlayerProfileLevelProgressProps } from './PlayerProfileLevelProgress.type'
+import type { PlayerProfileLevelProgressProps } from '@/Components/Main/Game/PlayerProfileLevelProgress/PlayerProfileLevelProgress.type'
 
-import { getTextLocale, getTexts } from '../../../../Helpers/Language'
-import { getPlayerExperienceProgress } from '../../../../Helpers/Progression/getPlayerExperienceProgress.helper'
+import { getTextLocale, getTexts } from '@/Helpers/Language'
+import { getPlayerExperienceProgress } from '@/Helpers/Progression/getPlayerExperienceProgress.helper'
 
-import './PlayerProfileLevelProgress.style.css'
+import '@/Components/Main/Game/PlayerProfileLevelProgress/PlayerProfileLevelProgress.style.css'
 
 export function PlayerProfileLevelProgress({
   experience,
