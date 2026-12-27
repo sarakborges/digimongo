@@ -6,7 +6,7 @@ Restoring local authentication does not request player data. When the first GPS 
 
 `POST /api/players/bootstrap`
 
-The request contains the starting latitude and longitude. Do not call `GET /api/players/state` during this loading sequence; bootstrap already returns the player state, inventory, friends, and world snapshot. The backend resolves the player identity from the access token and returns the initial player state, inventory, friends, and world snapshot together. The player state is returned at the response root; the world snapshot contains Access Points, dungeons, and nearby spawns.
+The request contains the starting latitude and longitude. The legacy `GET /api/players/state` route is removed. Profile edits use `PATCH /api/players/profile`; it is a mutation, not part of initial loading. The backend resolves the player identity from the access token and returns the initial player state, inventory, friends, and world snapshot together. The player state is returned at the response root; the world snapshot contains Access Points, dungeons, and nearby spawns.
 
 The client normalizes the player state, inventory, and friends, stores the initial world snapshot, and applies it to the map after the map sources are ready. The first realtime position message marks the bootstrap snapshot as already loaded so the WebSocket does not fetch the same initial world again.
 
@@ -28,7 +28,7 @@ TanStack Query owns the authenticated player-state cache under:
 
 The cache is memory-only. It is not persisted to local storage or IndexedDB, and the logout/session reset removes the query entry. Profile, collection, Digitamas, and session hooks read from the same query instead of maintaining mirrored copies of the cloud state.
 
-Mutations update the cached player state from authoritative server responses. Automatic mutation retries are disabled; retryable gameplay actions keep their idempotency key for an explicit retry. Editable profile fields continue to use the existing batching and offline synchronization queue.
+Mutations update the cached player state from authoritative server responses. Automatic mutation retries are disabled; retryable gameplay actions keep their idempotency key for an explicit retry. Editable profile fields continue to use the existing batching and offline synchronization queue and are persisted with `PATCH /api/players/profile`.
 
 ## Realtime updates and spatial caching
 
@@ -40,7 +40,7 @@ The Access Point repository continues to own spatial-cell memory caching, in-fli
 
 ## Boundaries
 
-- The initial loading sequence must use only `POST /api/players/bootstrap` for player data. Never add a separate `GET /api/players/state` or inventory request to this sequence.
+- The initial loading sequence must use only `POST /api/players/bootstrap` for player data. No separate player-state or inventory read endpoint exists.
 - Do not fetch the initial world snapshot again over realtime after the bootstrap payload has already been applied.
 - Do not add a second query cache around the Access Point spatial repository.
 - Keep the authenticated player cache in memory only and clear it when the player session ends.

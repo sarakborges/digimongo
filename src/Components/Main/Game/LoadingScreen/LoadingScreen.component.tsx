@@ -1,4 +1,4 @@
-import type { FC, TransitionEvent } from 'react'
+import type { FC } from 'react'
 
 import { Button } from '../../../../DesignSystem/Button'
 import { LoadingSpinner } from '../../../../DesignSystem/LoadingSpinner'
@@ -7,6 +7,7 @@ import { GameScreenLayout } from '../GameScreenLayout'
 import type { LoadingScreenProps } from './LoadingScreen.type'
 
 import { getTexts } from '../../../../Helpers/Language'
+import { useLoadingScreenCompletion } from '../../../../Helpers/Systems/Loading'
 
 import './LoadingScreen.style.css'
 
@@ -22,11 +23,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
   const isReady =
     locationReady && playerSessionReady && mapReady && pointsOfInterestReady
 
-  function handleTransitionEnd(event: TransitionEvent<HTMLElement>) {
-    if (event.propertyName === 'opacity' && isReady) {
-      onFinished()
-    }
-  }
+  const handleTransitionEnd = useLoadingScreenCompletion(isReady, onFinished)
 
   return (
     <GameScreenLayout

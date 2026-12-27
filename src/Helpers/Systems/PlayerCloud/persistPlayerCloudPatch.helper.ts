@@ -16,7 +16,7 @@ export async function persistPlayerCloudPatch(
   await requestPlayerCloud({
     baseUrl,
     token,
-    path: '/api/players/state',
+    path: '/api/players/profile',
     method: 'PATCH',
     body: patch
   })
