@@ -5,6 +5,10 @@
   padding-block: var(--space-1) var(--space-4);
 }
 
+.game-list-group:has(.game-data-table) {
+  gap: var(--space-4);
+}
+
 .game-list-group-heading {
   margin: 0;
 }
