@@ -26,6 +26,7 @@
   background: transparent;
   box-shadow: none;
   text-align: left;
+  pointer-events: auto;
 }
 
 .player-profile-button-control {

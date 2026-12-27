@@ -30,6 +30,7 @@
   --space-20: 80px;
 
   /* Shared typography scale */
+  --font-size-xxs: 6px;
   --font-size-xs: 10px;
   --font-size-sm: 12px;
   --font-size-md: 14px;
