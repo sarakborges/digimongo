@@ -5,7 +5,7 @@
   min-height: var(--control-height);
   padding: 0 var(--space-4);
   border: 0;
-  border: var(--radius-lg);
+  border-radius: var(--radius-lg);
   font: inherit;
   font-size: var(--font-size-md);
   font-weight: 750;
@@ -33,7 +33,7 @@
 }
 
 .button:focus-visible {
-  outline: 2px solid var(--palette-white);
+  outline: var(--border-width-strong) solid var(--palette-white);
   outline-offset: 2px;
 }
 

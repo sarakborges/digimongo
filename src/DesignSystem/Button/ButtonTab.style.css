@@ -7,10 +7,10 @@
   align-items: center;
   justify-content: center;
   min-height: 40px;
-  gap: 3px;
+  gap: --space-0-75;
   padding: var(--space-1) 0;
   border: 0;
-  border: 0;
+  border-radius: 0;
   color: color-mix(in srgb, var(--palette-white) 68%, transparent);
   background: transparent;
   box-shadow: none;
@@ -34,6 +34,6 @@
 }
 
 .button[data-button-variant='tab']:focus-visible {
-  outline: 2px solid var(--palette-cyan);
+  outline: var(--border-width-strong) solid var(--palette-cyan);
   outline-offset: 5px;
 }

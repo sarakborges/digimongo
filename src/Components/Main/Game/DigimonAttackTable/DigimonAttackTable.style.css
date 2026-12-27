@@ -55,7 +55,7 @@
 
 .digimon-attack-table-row {
   padding-top: var(--space-2);
-  border: var(--border-width) solid
+  border-top: var(--border-width) solid
     color-mix(in srgb, var(--palette-white) 12%, transparent);
 }
 

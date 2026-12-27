@@ -1,5 +1,5 @@
 .game-screen-layout[data-loading-screen] {
-  padding: var(--space-6) var(--space-10) var(--space-15);
+  padding: var(--space-6) --space-10 var(--space-15);
 }
 
 .loading-screen-content {

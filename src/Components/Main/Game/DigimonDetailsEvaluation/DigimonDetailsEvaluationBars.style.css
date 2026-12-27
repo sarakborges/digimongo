@@ -39,7 +39,7 @@
   height: 8px;
   overflow: hidden;
   border: 0;
-  border: 999px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
   box-shadow:
     0 2px 8px color-mix(in srgb, var(--palette-navy) 22%, transparent),
@@ -55,7 +55,7 @@
   display: block;
   width: var(--iv-progress);
   height: 100%;
-  border: inherit;
+  border-radius: inherit;
   background: var(--palette-blue);
   box-shadow: 0 0 8px color-mix(in srgb, var(--palette-blue) 34%, transparent);
 }

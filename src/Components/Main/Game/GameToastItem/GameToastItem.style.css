@@ -1,8 +1,8 @@
 .game-toast {
   max-width: 100%;
   padding: var(--space-2) var(--space-2);
-  border: 2px solid var(--palette-blue);
-  border: var(--radius-sm);
+  border-left: var(--border-width-strong) solid var(--palette-blue);
+  border-radius: var(--radius-sm);
   color: var(--palette-white);
   background: color-mix(in srgb, var(--palette-navy) 90%, transparent);
   box-shadow: 0 4px 12px

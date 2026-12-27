@@ -7,7 +7,7 @@
   min-height: 60px;
   padding: 0;
   border: 0;
-  border: 0;
+  border-radius: 0;
   color: color-mix(in srgb, var(--palette-white) 76%, transparent);
   background: transparent;
   box-shadow: none;
@@ -31,6 +31,6 @@
 }
 
 .button[data-button-variant='menu-option']:focus-visible {
-  outline: 2px solid var(--palette-cyan);
+  outline: var(--border-width-strong) solid var(--palette-cyan);
   outline-offset: -3px;
 }

@@ -63,9 +63,9 @@
   width: 224px;
   height: auto;
   aspect-ratio: 1;
-  border: 3px solid
+  border: var(--border-width-emphasis) solid
     color-mix(in srgb, var(--world-point-screen-accent) 54%, transparent);
-  border: 50%;
+  border-radius: 50%;
   object-fit: cover;
   box-shadow:
     0 0 0 8px

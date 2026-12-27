@@ -1,7 +1,7 @@
 .game-screen-bottom-control {
   position: absolute;
   z-index: 40;
-  bottom: 18px;
+  bottom: --space-4-5;
   left: 50%;
   pointer-events: auto;
   transform: translateX(-50%);

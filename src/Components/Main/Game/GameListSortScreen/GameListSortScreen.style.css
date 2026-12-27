@@ -20,7 +20,7 @@
   width: var(--icon-size-xs);
   height: var(--icon-size-xs);
   place-items: center;
-  border: 50%;
+  border-radius: 50%;
   color: var(--palette-white);
   background: var(--palette-navy);
   font-size: var(--font-size-xs);

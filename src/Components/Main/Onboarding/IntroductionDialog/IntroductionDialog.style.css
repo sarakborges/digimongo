@@ -20,7 +20,7 @@
   width: 320px;
   margin-inline: auto;
   padding: var(--space-6) var(--space-6) var(--space-2);
-  border: 0;
+  border-top: 0;
   background: linear-gradient(
     90deg,
     transparent,

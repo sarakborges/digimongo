@@ -27,7 +27,7 @@
 }
 
 .input-field:focus-within {
-  border: color-mix(in srgb, var(--palette-blue) 58%, transparent);
+  border-color: color-mix(in srgb, var(--palette-blue) 58%, transparent);
   background: color-mix(in srgb, var(--palette-navy) 92%, transparent);
   box-shadow:
     0 0 0 2px color-mix(in srgb, var(--palette-blue) 28%, transparent),

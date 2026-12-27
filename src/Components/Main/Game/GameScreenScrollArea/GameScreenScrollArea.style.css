@@ -25,7 +25,7 @@
 
 .game-screen-scroll-area::-webkit-scrollbar-thumb {
   border: var(--border-width) solid transparent;
-  border: var(--radius-lg);
+  border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--palette-cyan) 56%, transparent);
   background-clip: padding-box;
 }

@@ -14,10 +14,14 @@
   --palette-red: #ef4444;
 
   /* Shared spacing scale */
+  --space-0-5: 2px;
+  --space-0-75: 3px;
   --space-1: 4px;
+  --space-1-5: 6px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-4-5: 18px;
   --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
@@ -30,6 +34,7 @@
   --font-size-sm: 12px;
   --font-size-md: 14px;
   --font-size-lg: 16px;
+  --font-size-lg-plus: 18px;
   --font-size-xl: 20px;
   --font-size-2xl: 24px;
 
@@ -43,7 +48,10 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-pill: 999px;
   --border-width: 1px;
+  --border-width-strong: 2px;
+  --border-width-emphasis: 3px;
   --letter-spacing-wide: 0.08em;
   --letter-spacing-wider: 0.12em;
   --line-height-tight: 1.2;

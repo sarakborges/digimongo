@@ -1,8 +1,8 @@
 .capture-screen-abandon {
   position: absolute;
   z-index: 5;
-  top: 18px;
-  left: 18px;
+  top: --space-4-5;
+  left: --space-4-5;
 }
 
 .capture-screen-header {

@@ -1,7 +1,7 @@
 .game-surface-card {
   padding: var(--space-4);
   border: 0;
-  border: var(--radius-lg);
+  border-radius: var(--radius-lg);
   color: inherit;
   background: color-mix(in srgb, var(--palette-navy) 96%, transparent);
   box-shadow: var(--shadow-surface);
