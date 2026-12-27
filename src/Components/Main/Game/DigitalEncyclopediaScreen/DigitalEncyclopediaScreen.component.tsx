@@ -7,6 +7,7 @@ import { DigitalEncyclopediaScreenControls } from '@/Components/Main/Game/Digita
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+
 import '@/Components/Main/Game/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.style.css'
 
 export function DigitalEncyclopediaScreen({

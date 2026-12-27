@@ -28,10 +28,7 @@ export function DigimonEvolutionCard({
 
   return (
     <>
-      <section
-        className="digimon-evolution-card"
-        aria-label={title}
-      >
+      <section className="digimon-evolution-card" aria-label={title}>
         <h2 className="digimon-evolution-card-title">{title}</h2>
         <div className="digimon-evolution-card-targets">
           {patterns.map((pattern) => {
