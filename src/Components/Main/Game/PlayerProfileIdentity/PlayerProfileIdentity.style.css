@@ -15,7 +15,7 @@
   width: 112px;
   height: 112px;
   border: 0;
-  border-radius: 50%;
+  border: 50%;
   color: var(--palette-white);
   background: var(--palette-blue);
   box-shadow: 0 0 28px color-mix(in srgb, var(--palette-blue) 24%, transparent);
