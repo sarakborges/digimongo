@@ -1,9 +1,9 @@
-import { GameSurfaceCard } from '../GameSurfaceCard'
-import type { DigitalEncyclopediaDetailFactsProps } from './DigitalEncyclopediaDetailFacts.type'
+import { GameSurfaceCard } from '@/Components/Main/Game/GameSurfaceCard'
+import type { DigitalEncyclopediaDetailFactsProps } from '@/Components/Main/Game/DigitalEncyclopediaDetailFacts/DigitalEncyclopediaDetailFacts.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './DigitalEncyclopediaDetailFacts.style.css'
+import '@/Components/Main/Game/DigitalEncyclopediaDetailFacts/DigitalEncyclopediaDetailFacts.style.css'
 
 export function DigitalEncyclopediaDetailFacts({
   species

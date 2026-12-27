@@ -1,12 +1,12 @@
-import { DigitalEncyclopediaScreenContent } from '../DigitalEncyclopediaScreenContent'
-import { DigitalEncyclopediaScreenControls } from '../DigitalEncyclopediaScreenControls'
-import { FirstVisitIntroductionModal } from '../FirstVisitIntroductionModal'
-import { GameScreenBackButton } from '../GameScreenBackButton'
-import { GameScreenLayout } from '../GameScreenLayout'
-import type { DigitalEncyclopediaScreenProps } from './DigitalEncyclopediaScreen.type'
+import { DigitalEncyclopediaScreenContent } from '@/Components/Main/Game/DigitalEncyclopediaScreenContent'
+import { DigitalEncyclopediaScreenControls } from '@/Components/Main/Game/DigitalEncyclopediaScreenControls'
+import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
+import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import type { DigitalEncyclopediaScreenProps } from '@/Components/Main/Game/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.type'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { useDigitalEncyclopedia } from '../../../../Helpers/Systems/Encyclopedia'
+import { getTexts } from '@/Helpers/Language'
+import { useDigitalEncyclopedia } from '@/Helpers/Systems/Encyclopedia'
 
 export function DigitalEncyclopediaScreen({
   speciesById,

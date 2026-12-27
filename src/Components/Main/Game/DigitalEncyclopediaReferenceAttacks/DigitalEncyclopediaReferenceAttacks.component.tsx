@@ -1,8 +1,8 @@
-import { DigimonAttackTable } from '../DigimonAttackTable'
-import type { DigitalEncyclopediaReferenceAttacksProps } from './DigitalEncyclopediaReferenceAttacks.type'
+import { DigimonAttackTable } from '@/Components/Main/Game/DigimonAttackTable'
+import type { DigitalEncyclopediaReferenceAttacksProps } from '@/Components/Main/Game/DigitalEncyclopediaReferenceAttacks/DigitalEncyclopediaReferenceAttacks.type'
 
-import { getDigimonReferenceAttacks } from '../../../../Helpers/Digimon'
-import { getTexts } from '../../../../Helpers/Language'
+import { getDigimonReferenceAttacks } from '@/Helpers/Digimon'
+import { getTexts } from '@/Helpers/Language'
 
 export function DigitalEncyclopediaReferenceAttacks({
   attacks

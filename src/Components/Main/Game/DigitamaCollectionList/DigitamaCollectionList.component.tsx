@@ -1,13 +1,13 @@
-import { GameDataTable } from '../../../../DesignSystem/GameDataTable'
-import { GameDataTableEntry } from '../../../../DesignSystem/GameDataTableEntry'
-import { DIGITAMA_BY_ID } from '../../../../GameData/Digitamas'
-import { DIGIMON_FIELD_BY_ID } from '../../../../GameData/Fields'
-import { DigimonCollectionEmptyState } from '../DigimonCollectionEmptyState'
-import type { DigitamaCollectionListProps } from './DigitamaCollectionList.type'
+import { GameDataTable } from '@/DesignSystem/GameDataTable'
+import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
+import { DIGITAMA_BY_ID } from '@/GameData/Digitamas'
+import { DIGIMON_FIELD_BY_ID } from '@/GameData/Fields'
+import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
+import type { DigitamaCollectionListProps } from '@/Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './DigitamaCollectionList.style.css'
+import '@/Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList.style.css'
 
 function getDigitamaPresentation(digitamaId?: string) {
   const fieldId = DIGITAMA_BY_ID[digitamaId ?? '']?.fieldId
