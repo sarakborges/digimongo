@@ -1,9 +1,9 @@
-import { Input } from '../../../../DesignSystem/Input'
-import { Modal } from '../../../../DesignSystem/Modal'
-import { GameConfirmationButtons } from '../GameConfirmationButtons'
-import type { NameEditModalProps } from './NameEditModal.type'
+import { Input } from '@/DesignSystem/Input'
+import { Modal } from '@/DesignSystem/Modal'
+import { GameConfirmationButtons } from '@/Components/Main/Game/GameConfirmationButtons'
+import type { NameEditModalProps } from '@/Components/Main/Game/NameEditModal/NameEditModal.type'
 
-import './NameEditModal.style.css'
+import '@/Components/Main/Game/NameEditModal/NameEditModal.style.css'
 
 export function NameEditModal({
   open,

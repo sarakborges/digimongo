@@ -1,6 +1,6 @@
 import { FaUser } from 'react-icons/fa6'
 
-import './PlayerAvatarIcon.style.css'
+import '@/Components/Main/Game/PlayerAvatarIcon/PlayerAvatarIcon.style.css'
 
 export function PlayerAvatarIcon() {
   return (

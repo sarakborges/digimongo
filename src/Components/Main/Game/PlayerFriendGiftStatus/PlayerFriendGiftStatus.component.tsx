@@ -1,9 +1,9 @@
-import type { PlayerFriendGiftStatusProps } from './PlayerFriendGiftStatus.type'
+import type { PlayerFriendGiftStatusProps } from '@/Components/Main/Game/PlayerFriendGiftStatus/PlayerFriendGiftStatus.type'
 import { FaGift } from 'react-icons/fa6'
 
-import { getTextLocale, getTexts } from '../../../../Helpers/Language'
+import { getTextLocale, getTexts } from '@/Helpers/Language'
 
-import './PlayerFriendGiftStatus.style.css'
+import '@/Components/Main/Game/PlayerFriendGiftStatus/PlayerFriendGiftStatus.style.css'
 
 function formatGiftSentAt(value: string) {
   const date = new Date(value)

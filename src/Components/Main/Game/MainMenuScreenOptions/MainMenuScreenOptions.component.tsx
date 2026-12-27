@@ -1,6 +1,6 @@
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { MainMenuScreenOption } from '../MainMenuScreenOption'
-import type { MainMenuScreenOptionsProps } from './MainMenuScreenOptions.type'
+import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { MainMenuScreenOption } from '@/Components/Main/Game/MainMenuScreenOption'
+import type { MainMenuScreenOptionsProps } from '@/Components/Main/Game/MainMenuScreenOptions/MainMenuScreenOptions.type'
 import {
   FaBookOpen,
   FaBoxOpen,
@@ -9,9 +9,9 @@ import {
   FaRightFromBracket
 } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './MainMenuScreenOptions.style.css'
+import '@/Components/Main/Game/MainMenuScreenOptions/MainMenuScreenOptions.style.css'
 
 export function MainMenuScreenOptions({
   onOpenDigimons,

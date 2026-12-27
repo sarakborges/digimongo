@@ -1,15 +1,15 @@
 import type { FC } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { LoadingSpinner } from '../../../../DesignSystem/LoadingSpinner'
-import { GameScreenContentPanel } from '../GameScreenContentPanel'
-import { GameScreenLayout } from '../GameScreenLayout'
-import type { LoadingScreenProps } from './LoadingScreen.type'
+import { Button } from '@/DesignSystem/Button'
+import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner'
+import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import type { LoadingScreenProps } from '@/Components/Main/Game/LoadingScreen/LoadingScreen.type'
 
-import { getTexts } from '../../../../Helpers/Language'
-import { useLoadingScreenCompletion } from '../../../../Helpers/Systems/Loading'
+import { getTexts } from '@/Helpers/Language'
+import { useLoadingScreenCompletion } from '@/Helpers/Systems/Loading'
 
-import './LoadingScreen.style.css'
+import '@/Components/Main/Game/LoadingScreen/LoadingScreen.style.css'
 
 export const LoadingScreen: FC<LoadingScreenProps> = ({
   error,
