@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { Input } from './Input.component'
+import { Input } from '@/DesignSystem/Input/Input.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
