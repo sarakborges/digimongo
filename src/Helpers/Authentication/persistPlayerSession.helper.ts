@@ -27,8 +27,6 @@ export function persistPlayerSession(session: AuthSession): void {
       String(expiresAt)
     )
   } else {
-    window.localStorage.removeItem(
-      PLAYER_CLOUD_SESSION_EXPIRES_AT_STORAGE_KEY
-    )
+    window.localStorage.removeItem(PLAYER_CLOUD_SESSION_EXPIRES_AT_STORAGE_KEY)
   }
 }

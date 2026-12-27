@@ -1,6 +1,4 @@
-export function getAccessTokenExpiresAt(
-  accessToken: string
-): number | null {
+export function getAccessTokenExpiresAt(accessToken: string): number | null {
   const encodedPayload = accessToken.split('.')[1]
 
   if (!encodedPayload || typeof window === 'undefined') return null

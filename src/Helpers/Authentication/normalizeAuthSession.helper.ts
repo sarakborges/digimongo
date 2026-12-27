@@ -16,9 +16,7 @@ export function normalizeAuthSession(value: unknown): AuthSession | null {
   return {
     access_token: value.access_token,
     refresh_token: value.refresh_token,
-    ...(value.expires_in === undefined
-      ? {}
-      : { expires_in: value.expires_in }),
+    ...(value.expires_in === undefined ? {} : { expires_in: value.expires_in }),
     ...(expiresAt === undefined ? {} : { expires_at: expiresAt })
   }
 }

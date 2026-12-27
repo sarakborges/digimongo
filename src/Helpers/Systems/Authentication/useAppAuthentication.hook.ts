@@ -92,10 +92,7 @@ export function useAppAuthentication() {
       window.clearInterval(interval)
       window.removeEventListener('focus', refreshSessionIfExpiring)
       window.removeEventListener('pageshow', refreshSessionIfExpiring)
-      document.removeEventListener(
-        'visibilitychange',
-        refreshSessionIfExpiring
-      )
+      document.removeEventListener('visibilitychange', refreshSessionIfExpiring)
     }
   }, [isAuthenticated, refreshSessionIfExpiring])
 
