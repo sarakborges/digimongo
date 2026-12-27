@@ -1,5 +1,5 @@
-import { getAccessTokenExpiresAt } from './getAccessTokenExpiresAt.helper'
 import type { AuthSession } from './authenticate.helper'
+import { getAccessTokenExpiresAt } from './getAccessTokenExpiresAt.helper'
 import { isAuthSession } from './isAuthSession.helper'
 
 export function normalizeAuthSession(value: unknown): AuthSession | null {

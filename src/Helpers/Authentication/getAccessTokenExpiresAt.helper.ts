@@ -6,9 +6,7 @@ export function getAccessTokenExpiresAt(
   if (!encodedPayload || typeof window === 'undefined') return null
 
   try {
-    const base64Payload = encodedPayload
-      .replace(/-/g, '+')
-      .replace(/_/g, '/')
+    const base64Payload = encodedPayload.replace(/-/g, '+').replace(/_/g, '/')
     const paddedPayload = base64Payload.padEnd(
       Math.ceil(base64Payload.length / 4) * 4,
       '='
