@@ -16,7 +16,7 @@ export function usePlayerCloudSession(position: Coordinates | null) {
   const { data: hasCloudState } = usePlayerCloudState(() => true)
 
   useEffect(() => {
-    if (!position || hasCloudState !== true || hasError) return
+    if (!position || hasError) return
 
     let isActive = true
 
