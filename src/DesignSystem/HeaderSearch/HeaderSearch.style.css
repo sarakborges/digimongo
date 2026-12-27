@@ -11,5 +11,5 @@
 }
 
 .header-search:first-child {
-  padding-top: 0;
+  padding-block: 0;
 }

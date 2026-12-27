@@ -94,11 +94,11 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
           />
           <div className="digimon-details-screen-attack-details">
             <DigimonDetailsAttacks attacks={attacks} />
-            <DigimonDetailsCapturedAt
-              capturedAt={digimon.capturedAt}
-              city={digimon.city}
-            />
           </div>
+          <DigimonDetailsCapturedAt
+            capturedAt={digimon.capturedAt}
+            city={digimon.city}
+          />
         </div>
       </div>
     </GameScreenScrollArea>

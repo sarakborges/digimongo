@@ -27,6 +27,7 @@
   gap: var(--space-3);
   width: 100%;
   min-width: 0;
+  padding: var(--space-1);
   text-align: start;
 }
 
