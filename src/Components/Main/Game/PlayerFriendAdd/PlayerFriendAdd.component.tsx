@@ -12,7 +12,6 @@ import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollAre
 import '@/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.style.css'
 import type { PlayerFriendAddProps } from '@/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.type'
 
-
 export function PlayerFriendAdd({
   friendCode,
   disabled,

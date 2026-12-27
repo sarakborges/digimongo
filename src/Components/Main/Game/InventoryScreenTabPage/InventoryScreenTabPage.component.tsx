@@ -7,7 +7,6 @@ import { InventoryCategory } from '@/Components/Main/Game/InventoryCategory'
 import '@/Components/Main/Game/InventoryScreenTabPage/InventoryScreenTabPage.style.css'
 import type { InventoryScreenTabPageProps } from '@/Components/Main/Game/InventoryScreenTabPage/InventoryScreenTabPage.type'
 
-
 export function InventoryScreenTabPage({
   tab,
   itemCategories,

@@ -18,7 +18,6 @@ import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCar
 import { DigimonTrainingPanel } from '@/Components/Main/Game/DigimonTrainingPanel'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 
-
 export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   digimon,
   species,

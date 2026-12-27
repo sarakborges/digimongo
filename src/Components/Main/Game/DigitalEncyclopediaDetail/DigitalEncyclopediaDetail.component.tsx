@@ -10,7 +10,6 @@ import { DigitalEncyclopediaDetailHeader } from '@/Components/Main/Game/DigitalE
 import { DigitalEncyclopediaReferenceAttacks } from '@/Components/Main/Game/DigitalEncyclopediaReferenceAttacks'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 
-
 export function DigitalEncyclopediaDetail({
   species,
   onSelectSpecies

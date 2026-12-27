@@ -6,7 +6,6 @@ import { PlayerProfileLevelProgress } from '@/Components/Main/Game/PlayerProfile
 import { PlayerProfileMetricsList } from '@/Components/Main/Game/PlayerProfileMetricsList'
 import { PlayerProfileStreaks } from '@/Components/Main/Game/PlayerProfileStreaks'
 
-
 export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
   experience,
   digitalEnergy,

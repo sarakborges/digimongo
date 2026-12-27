@@ -9,7 +9,6 @@ import { Modal } from '@/DesignSystem/Modal'
 import '@/Components/Main/Onboarding/PlayerNameModal/PlayerNameModal.style.css'
 import type { PlayerNameModalProps } from '@/Components/Main/Onboarding/PlayerNameModal/PlayerNameModal.type'
 
-
 export const PlayerNameModal: FC<PlayerNameModalProps> = ({
   error,
   onSubmit

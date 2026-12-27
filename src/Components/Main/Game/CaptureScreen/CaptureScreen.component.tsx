@@ -16,7 +16,6 @@ import { CaptureScreenHeader } from '@/Components/Main/Game/CaptureScreenHeader'
 import { CaptureScreenInstructions } from '@/Components/Main/Game/CaptureScreenInstructions'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 
-
 export const CaptureScreen: FC<CaptureScreenProps> = ({
   encounter,
   species,

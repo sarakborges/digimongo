@@ -9,7 +9,6 @@ import { DigimonDetailsClassification } from '@/Components/Main/Game/DigimonDeta
 import '@/Components/Main/Game/DigimonSpeciesIdentity/DigimonSpeciesIdentity.style.css'
 import type { DigimonSpeciesIdentityProps } from '@/Components/Main/Game/DigimonSpeciesIdentity/DigimonSpeciesIdentity.type'
 
-
 export function DigimonSpeciesIdentity({
   displayName,
   speciesImage,

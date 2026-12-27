@@ -10,7 +10,6 @@ import '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.style.c
 import type { CaptureSuccessScreenProps } from '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.type'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 
-
 export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   species,
   rewards,

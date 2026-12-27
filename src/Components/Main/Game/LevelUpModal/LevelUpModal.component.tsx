@@ -10,7 +10,6 @@ import { Modal } from '@/DesignSystem/Modal'
 import '@/Components/Main/Game/LevelUpModal/LevelUpModal.style.css'
 import type { LevelUpModalProps } from '@/Components/Main/Game/LevelUpModal/LevelUpModal.type'
 
-
 export const LevelUpModal: FC<LevelUpModalProps> = ({ level, onClose }) => (
   <Modal variant="level-up" label={getTexts('GAME_LEVEL_UP_TITLE')}>
     <div className="level-up-modal-content">

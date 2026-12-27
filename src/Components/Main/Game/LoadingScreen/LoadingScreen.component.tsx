@@ -10,7 +10,6 @@ import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import '@/Components/Main/Game/LoadingScreen/LoadingScreen.style.css'
 import type { LoadingScreenProps } from '@/Components/Main/Game/LoadingScreen/LoadingScreen.type'
 
-
 export const LoadingScreen: FC<LoadingScreenProps> = ({
   error,
   locationReady,
