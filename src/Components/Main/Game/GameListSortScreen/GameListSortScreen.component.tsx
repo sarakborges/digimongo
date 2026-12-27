@@ -1,14 +1,14 @@
 import { useEffect, useId, useState } from 'react'
 
-import { Button } from '../../../../DesignSystem/Button'
-import { MainScreenBackdrop } from '../../MainScreenBackdrop'
-import { GameListSortScreenOption } from '../GameListSortScreenOption'
-import { GameScreenBackButton } from '../GameScreenBackButton'
-import type { GameListSortScreenProps } from './GameListSortScreen.type'
+import { Button } from '@/DesignSystem/Button'
+import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
+import { GameListSortScreenOption } from '@/Components/Main/Game/GameListSortScreenOption'
+import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import type { GameListSortScreenProps } from '@/Components/Main/Game/GameListSortScreen/GameListSortScreen.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './GameListSortScreen.style.css'
+import '@/Components/Main/Game/GameListSortScreen/GameListSortScreen.style.css'
 
 export function GameListSortScreen<Value extends string>({
   sortValue,

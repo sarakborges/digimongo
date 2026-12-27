@@ -1,7 +1,7 @@
-import { Button } from '../../../../DesignSystem/Button'
-import type { GameScreenBottomControlProps } from './GameScreenBottomControl.type'
+import { Button } from '@/DesignSystem/Button'
+import type { GameScreenBottomControlProps } from '@/Components/Main/Game/GameScreenBottomControl/GameScreenBottomControl.type'
 
-import './GameScreenBottomControl.style.css'
+import '@/Components/Main/Game/GameScreenBottomControl/GameScreenBottomControl.style.css'
 
 export function GameScreenBottomControl({
   icon,

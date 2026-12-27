@@ -1,7 +1,7 @@
-import type { GameScreenContentPanelProps } from './GameScreenContentPanel.type'
+import type { GameScreenContentPanelProps } from '@/Components/Main/Game/GameScreenContentPanel/GameScreenContentPanel.type'
 
-import './GameScreenContentPanel.style.css'
-import './GameScreenContentPanelMotion.style.css'
+import '@/Components/Main/Game/GameScreenContentPanel/GameScreenContentPanel.style.css'
+import '@/Components/Main/Game/GameScreenContentPanel/GameScreenContentPanelMotion.style.css'
 
 export function GameScreenContentPanel({
   children,

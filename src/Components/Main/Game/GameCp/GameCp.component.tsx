@@ -1,8 +1,8 @@
-import type { GameCpProps } from './GameCp.type'
+import type { GameCpProps } from '@/Components/Main/Game/GameCp/GameCp.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './GameCp.style.css'
+import '@/Components/Main/Game/GameCp/GameCp.style.css'
 
 export function GameCp({ value, variant }: GameCpProps) {
   return (

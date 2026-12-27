@@ -1,8 +1,8 @@
 import type { FC } from 'react'
 
-import { DigimonCollectionScreen } from '../DigimonCollectionScreen'
-import { DigimonDetailsScreen } from '../DigimonDetailsScreen'
-import type { GameCollectionLayerProps } from './GameCollectionLayer.type'
+import { DigimonCollectionScreen } from '@/Components/Main/Game/DigimonCollectionScreen'
+import { DigimonDetailsScreen } from '@/Components/Main/Game/DigimonDetailsScreen'
+import type { GameCollectionLayerProps } from '@/Components/Main/Game/GameCollectionLayer/GameCollectionLayer.type'
 
 export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
   screen,

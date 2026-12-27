@@ -1,8 +1,8 @@
-import { Button } from '../../../../DesignSystem/Button'
-import type { GameConfirmationButtonsProps } from './GameConfirmationButtons.type'
+import { Button } from '@/DesignSystem/Button'
+import type { GameConfirmationButtonsProps } from '@/Components/Main/Game/GameConfirmationButtons/GameConfirmationButtons.type'
 import { FaCheck, FaXmark } from 'react-icons/fa6'
 
-import './GameConfirmationButtons.style.css'
+import '@/Components/Main/Game/GameConfirmationButtons/GameConfirmationButtons.style.css'
 
 export function GameConfirmationButtons({
   cancelLabel,

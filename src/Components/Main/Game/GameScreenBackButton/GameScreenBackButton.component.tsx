@@ -1,5 +1,5 @@
-import { GameScreenBottomControl } from '../GameScreenBottomControl'
-import type { GameScreenBackButtonProps } from './GameScreenBackButton.type'
+import { GameScreenBottomControl } from '@/Components/Main/Game/GameScreenBottomControl'
+import type { GameScreenBackButtonProps } from '@/Components/Main/Game/GameScreenBackButton/GameScreenBackButton.type'
 import { FaXmark } from 'react-icons/fa6'
 
 export function GameScreenBackButton({

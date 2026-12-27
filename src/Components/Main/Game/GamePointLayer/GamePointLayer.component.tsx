@@ -1,8 +1,8 @@
 import type { FC } from 'react'
 
-import { DungeonScreen } from '../DungeonScreen'
-import { PointOfInterestScreen } from '../PointOfInterestScreen'
-import type { GamePointLayerProps } from './GamePointLayer.type'
+import { DungeonScreen } from '@/Components/Main/Game/DungeonScreen'
+import { PointOfInterestScreen } from '@/Components/Main/Game/PointOfInterestScreen'
+import type { GamePointLayerProps } from '@/Components/Main/Game/GamePointLayer/GamePointLayer.type'
 
 export const GamePointLayer: FC<GamePointLayerProps> = ({
   pointOfInterest,
