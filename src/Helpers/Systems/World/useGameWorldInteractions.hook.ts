@@ -1,18 +1,17 @@
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 
+import type { DigimonEncounter, PointOfInterest } from '../../../Types'
 import type {
-  AccessPointInteractionResult,
-  DigimonEncounter,
-  GameNotification,
-  PointOfInterest
-} from '../../../Types'
+  CollectPointOfInterestRewardVariables,
+  UseGameWorldInteractionsProps
+} from './GameWorldInteractions.type'
 import { collectPointOfInterestReward } from './collectPointOfInterestReward.helper'
+import { useClearWorldInteractionSelection } from './useClearWorldInteractionSelection.hook'
+import { useCloseWorldInteractionSelection } from './useCloseWorldInteractionSelection.hook'
+import { useCollectPointOfInterestReward } from './useCollectPointOfInterestReward.hook'
+import { useSelectWorldEncounter } from './useSelectWorldEncounter.hook'
+import { useWorldInteractionSelection } from './useWorldInteractionSelection.hook'
 import { useMutation } from '@tanstack/react-query'
-
-type UseGameWorldInteractionsProps = {
-  onTransition: () => void
-  notifyGameEvent: (notification: GameNotification) => void
-}
 
 export function useGameWorldInteractions({
   onTransition,
@@ -30,57 +29,32 @@ export function useGameWorldInteractions({
       mutationFn: ({
         pointId,
         idempotencyKey
-      }: {
-        pointId: string
-        idempotencyKey: string
-      }) => collectPointOfInterestReward(pointId, idempotencyKey)
+      }: CollectPointOfInterestRewardVariables) =>
+        collectPointOfInterestReward(pointId, idempotencyKey)
     })
 
-  const handlePointOfInterestSelect = useCallback((point: PointOfInterest) => {
-    setSelectedPointOfInterest(point)
-  }, [])
-
-  const handleClosePointOfInterest = useCallback(() => {
-    setSelectedPointOfInterest(null)
-    onTransition()
-  }, [onTransition])
-
-  const handleDungeonSelect = useCallback((dungeon: PointOfInterest) => {
-    setSelectedDungeon(dungeon)
-  }, [])
-
-  const handleCloseDungeon = useCallback(() => {
-    setSelectedDungeon(null)
-    onTransition()
-  }, [onTransition])
-
-  const handleEncounterSelect = useCallback(
-    (encounter: DigimonEncounter) => {
-      setSelectedEncounter(encounter)
-      onTransition()
-    },
-    [onTransition]
+  const handlePointOfInterestSelect = useWorldInteractionSelection(
+    setSelectedPointOfInterest
   )
-
-  const handleClearEncounter = useCallback(() => {
-    setSelectedEncounter(null)
-  }, [])
-
-  const handleCollectPointOfInterestReward = useCallback(
-    async (idempotencyKey: string): Promise<AccessPointInteractionResult> => {
-      if (!selectedPointOfInterest) {
-        throw new Error('No Access Point is selected.')
-      }
-
-      const result = await collectReward({
-        pointId: selectedPointOfInterest.id,
-        idempotencyKey
-      })
-      notifyGameEvent({ type: 'access-point-rewards', result })
-
-      return result
-    },
-    [collectReward, notifyGameEvent, selectedPointOfInterest]
+  const handleClosePointOfInterest = useCloseWorldInteractionSelection(
+    setSelectedPointOfInterest,
+    onTransition
+  )
+  const handleDungeonSelect = useWorldInteractionSelection(setSelectedDungeon)
+  const handleCloseDungeon = useCloseWorldInteractionSelection(
+    setSelectedDungeon,
+    onTransition
+  )
+  const handleEncounterSelect = useSelectWorldEncounter(
+    setSelectedEncounter,
+    onTransition
+  )
+  const handleClearEncounter =
+    useClearWorldInteractionSelection(setSelectedEncounter)
+  const handleCollectPointOfInterestReward = useCollectPointOfInterestReward(
+    selectedPointOfInterest,
+    collectReward,
+    notifyGameEvent
   )
 
   return {
