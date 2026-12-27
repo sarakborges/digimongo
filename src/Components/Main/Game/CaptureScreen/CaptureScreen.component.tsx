@@ -1,9 +1,11 @@
+import { useMemo } from 'react'
 import type { FC } from 'react'
 
 import { getDigimonCp } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 import {
   useCaptureFailureFlow,
+  getCaptureSettingsForStage,
   useCaptureMinigame,
   useCaptureSuccess
 } from '@/Helpers/Systems/Capture'
@@ -23,7 +25,11 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   onFlee,
   onExit
 }) => {
-  const minigame = useCaptureMinigame(species.capture)
+  const captureSettings = useMemo(
+    () => getCaptureSettingsForStage(species.capture, species.stage),
+    [species.capture, species.stage]
+  )
+  const minigame = useCaptureMinigame(captureSettings)
   const failure = useCaptureFailureFlow({
     encounterId: encounter.id,
     status: minigame.status,
