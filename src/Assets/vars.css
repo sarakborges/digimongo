@@ -59,7 +59,11 @@
   --letter-spacing-wider: 0.12em;
   --line-height-tight: 1.2;
   --line-height-normal: 1.4;
+  --shadow-blur-sm: 14px;
   --shadow-blur-md: 18px;
+  --shadow-blur-lg: 28px;
+  --shadow-offset-sm: 5px;
+  --shadow-offset-md: 7px;
   --shadow-surface: 0 0 28px
     color-mix(in srgb, var(--palette-cyan) 12%, transparent);
 
@@ -68,6 +72,7 @@
   --control-height: 40px;
   --control-height-large: 48px;
   --control-height-mini: 28px;
+  --control-height-compact: 44px;
   --control-height-xl: 52px;
   --input-height: 56px;
   --list-item-height: 64px;
