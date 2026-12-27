@@ -42,8 +42,7 @@ export function updatePlayerRangeAnimationFrame(
     const rangeOpacity = 1 - easedFadeProgress
     const currentPosition = state.positionRef.current ?? state.initialPosition
     const rangeSource = state.map.getSource('player-range') as
-      | GeoJSONSource
-      | undefined
+      GeoJSONSource | undefined
 
     updatePlayerRangeNearbyPoints(state, currentPosition)
 
