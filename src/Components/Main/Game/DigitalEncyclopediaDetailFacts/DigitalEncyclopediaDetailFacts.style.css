@@ -44,7 +44,6 @@
 .digital-encyclopedia-screen-stats [data-slot='stat'] {
   display: grid;
   gap: var(--space-1);
-  text-align: center;
 }
 
 .digital-encyclopedia-screen-stats [data-slot='stat-label'] {

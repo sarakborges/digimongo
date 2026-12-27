@@ -9,10 +9,16 @@ export function GameTabs<Value extends string>({
   activeTab,
   tabs,
   ariaLabel,
+  size = 'default',
   onChange
 }: GameTabsProps<Value>) {
   return (
-    <nav className="game-tabs" role="tablist" aria-label={ariaLabel}>
+    <nav
+      className="game-tabs"
+      role="tablist"
+      aria-label={ariaLabel}
+      data-size={size}
+    >
       {tabs.map((tab, index) => (
         <Fragment key={tab.value}>
           <Button

@@ -1,8 +1,4 @@
 .digimon-details-attacks {
   display: grid;
-  gap: var(--space-4);
-}
-
-.digimon-details-attacks .digimon-attack-table {
-  margin-bottom: 0;
+  gap: var(--space-8);
 }

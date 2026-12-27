@@ -1,5 +1,6 @@
 import { getDigimonAttributePresentation } from '@/Helpers/Digimon'
 
+import { Button } from '@/DesignSystem/Button'
 import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
 import { DigimonDetailsClassification } from '@/Components/Main/Game/DigimonDetailsClassification'
 import '@/Components/Main/Game/DigimonEvolutionTarget/DigimonEvolutionTarget.style.css'
@@ -14,8 +15,8 @@ export function DigimonEvolutionTarget({
   )
 
   return (
-    <button
-      className="digimon-evolution-card-target"
+    <Button
+      variant="ghost"
       type="button"
       onClick={onSelect}
       aria-label={species.name}
@@ -37,6 +38,6 @@ export function DigimonEvolutionTarget({
           fields={species.fields ?? []}
         />
       </span>
-    </button>
+    </Button>
   )
 }

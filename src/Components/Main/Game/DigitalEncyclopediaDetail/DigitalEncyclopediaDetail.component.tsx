@@ -1,4 +1,5 @@
 import { getDigimonAttacks } from '@/Helpers/Digimon'
+import { getTexts } from '@/Helpers/Language'
 
 import { DigimonDetailsAttacks } from '@/Components/Main/Game/DigimonDetailsAttacks'
 import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
@@ -13,7 +14,9 @@ export function DigitalEncyclopediaDetail({
   onSelectSpecies
 }: DigitalEncyclopediaDetailProps) {
   const attacks = getDigimonAttacks(species.attackIds).map((attack) => ({
-    label: attack.id,
+    label: getTexts(
+      attack.type === 'fast' ? 'DIGIMON_ATTACK_FAST' : 'DIGIMON_ATTACK_CHARGED'
+    ),
     attack
   }))
 
