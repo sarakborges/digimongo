@@ -2,8 +2,8 @@ import {
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
   PLAYER_CLOUD_TOKEN_STORAGE_KEY
 } from '../Systems/PlayerCloud/PlayerCloud.constants'
-import { refreshPlayerSession } from './refreshPlayerSession.helper'
 import type { PlayerSessionRestoreResult } from './PlayerSessionRestoreResult.type'
+import { refreshPlayerSession } from './refreshPlayerSession.helper'
 
 export async function restoreStoredPlayerSession(): Promise<
   PlayerSessionRestoreResult
