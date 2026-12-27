@@ -16,9 +16,3 @@
   font-size: var(--font-size-xs);
   line-height: 1.2;
 }
-
-.digimon-attack-table[data-variant='reference'] .digimon-attack-table-row {
-  padding-top: var(--space-2);
-  border-top: 1px solid
-    color-mix(in srgb, var(--palette-white) 12%, transparent);
-}

@@ -55,8 +55,7 @@ export function DigimonDetailsHero({
           {onRequestRename && (
             <Button
               type="button"
-              size="control"
-              small
+              size="control-mini"
               aria-label={getTexts('GAME_DETAILS_RENAME_LABEL', {
                 '{{NAME}}': displayName
               })}

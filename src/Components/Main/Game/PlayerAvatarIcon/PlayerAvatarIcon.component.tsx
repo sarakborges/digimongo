@@ -4,7 +4,7 @@ import './PlayerAvatarIcon.style.css'
 
 export function PlayerAvatarIcon() {
   return (
-    <span className="game-list-item-leading" data-variant="player-avatar">
+    <span className="player-avatar-icon">
       <FaUser aria-hidden="true" />
     </span>
   )

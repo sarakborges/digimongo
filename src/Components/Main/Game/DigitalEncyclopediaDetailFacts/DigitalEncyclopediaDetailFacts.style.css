@@ -40,6 +40,13 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2);
 }
+
+.digital-encyclopedia-screen-stats [data-slot='stat'] {
+  display: grid;
+  gap: var(--space-1);
+  text-align: center;
+}
+
 .digital-encyclopedia-screen-stats [data-slot='stat-label'] {
   color: var(--palette-white);
   font-size: var(--font-size-xs);
