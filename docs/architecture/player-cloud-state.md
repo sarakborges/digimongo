@@ -12,6 +12,14 @@ The client normalizes the player state, inventory, and friends, stores the initi
 
 The loading screen remains active until the location, player session, map art, and initial points of interest are ready.
 
+## Authentication token lifecycle
+
+Login and refresh responses preserve Supabase's `expires_in` metadata and the access JWT's absolute `exp` claim. The JWT expiration is used only to schedule renewal; the backend remains responsible for validating the token.
+
+While the app is visible, the client checks the current stored token every 30 seconds and refreshes it when 60 seconds or less remain. It also checks immediately when the app receives focus, is restored from the back-forward cache, or becomes visible again. The rotating refresh token and its replacement access token are persisted together after a successful refresh.
+
+Concurrent refreshes using the same refresh token share one in-flight request. Player API requests also retain the one-time retry after a `401`, so requests can recover if a token expires between the proactive check and the API call. Transient network failures do not clear the local session.
+
 ## State cache
 
 TanStack Query owns the authenticated player-state cache under:

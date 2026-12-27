@@ -2,6 +2,7 @@ import {
   PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
   PLAYER_CLOUD_TOKEN_STORAGE_KEY
 } from '../Systems/PlayerCloud/PlayerCloud.constants'
+import { persistPlayerSession } from './persistPlayerSession.helper'
 import { refreshPlayerSession } from './refreshPlayerSession.helper'
 
 export async function refreshStoredPlayerAccessToken(
@@ -34,14 +35,7 @@ export async function refreshStoredPlayerAccessToken(
   if (!latestAccessToken) return null
   if (latestAccessToken !== rejectedAccessToken) return latestAccessToken
 
-  window.localStorage.setItem(
-    PLAYER_CLOUD_TOKEN_STORAGE_KEY,
-    session.access_token
-  )
-  window.localStorage.setItem(
-    PLAYER_CLOUD_REFRESH_TOKEN_STORAGE_KEY,
-    session.refresh_token
-  )
+  persistPlayerSession(session)
 
   return session.access_token
 }

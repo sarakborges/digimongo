@@ -1,6 +1,6 @@
 import { getPlayerCloudApiBaseUrl } from '../Systems/PlayerCloud/getPlayerCloudApiBaseUrl.helper'
 import type { AuthSession } from './authenticate.helper'
-import { isAuthSession } from './isAuthSession.helper'
+import { normalizeAuthSession } from './normalizeAuthSession.helper'
 
 export async function requestPlayerSessionRefresh(
   refreshToken: string
@@ -19,5 +19,5 @@ export async function requestPlayerSessionRefresh(
 
   const session: unknown = await response.json().catch(() => null)
 
-  return isAuthSession(session) ? session : null
+  return normalizeAuthSession(session)
 }

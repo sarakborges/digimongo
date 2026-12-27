@@ -9,6 +9,14 @@ export function isAuthSession(value: unknown): value is AuthSession {
 
   return (
     typeof session.access_token === 'string' &&
-    typeof session.refresh_token === 'string'
+    typeof session.refresh_token === 'string' &&
+    (session.expires_in === undefined ||
+      (typeof session.expires_in === 'number' &&
+        Number.isFinite(session.expires_in) &&
+        session.expires_in > 0)) &&
+    (session.expires_at === undefined ||
+      (typeof session.expires_at === 'number' &&
+        Number.isFinite(session.expires_at) &&
+        session.expires_at > 0))
   )
 }
