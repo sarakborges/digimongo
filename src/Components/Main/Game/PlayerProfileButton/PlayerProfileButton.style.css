@@ -28,7 +28,7 @@
   display: grid;
   place-items: center;
   min-width: var(--icon-size-lg);
-  height: 16px;
+  height: var(--icon-size-sm);
   padding: 0 var(--space-1);
   border: 0;
   border-radius: var(--radius-pill);
@@ -42,14 +42,14 @@
 
 .player-profile-button-progress {
   width: 100%;
-  height: 5px;
+  height: var(--space-1-25);
   overflow: hidden;
   border: 0;
   border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--palette-navy) 75%, transparent);
   box-shadow:
-    0 5px 14px color-mix(in srgb, var(--palette-navy) 28%, transparent),
-    0 0 14px color-mix(in srgb, var(--palette-blue) 16%, transparent);
+    0 var(--shadow-offset-sm) var(--shadow-blur-sm) color-mix(in srgb, var(--palette-navy) 28%, transparent),
+    0 0 var(--shadow-blur-sm) color-mix(in srgb, var(--palette-blue) 16%, transparent);
 }
 
 .player-profile-button-progress [data-slot='progress-fill'] {

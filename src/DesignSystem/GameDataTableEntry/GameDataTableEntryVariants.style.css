@@ -23,7 +23,7 @@
 
 .button[data-control='game-data-table-entry']:focus-visible {
   outline: var(--border-width-strong) solid var(--palette-blue);
-  outline-offset: 3px;
+  outline-offset: var(--space-0-75);
 }
 
 .button[data-control='game-data-table-entry']:hover {
@@ -46,10 +46,10 @@
   .game-data-table-entry-visual {
   color: var(--palette-cyan);
   filter: drop-shadow(
-    0 0 8px color-mix(in srgb, var(--palette-blue) 24%, transparent)
+    0 0 var(--space-2) color-mix(in srgb, var(--palette-blue) 24%, transparent)
   );
   user-select: none;
-  transition: filter 180ms ease;
+  transition: filter var(--game-screen-transition-duration) ease;
 }
 
 .button[data-control='game-data-table-entry'][data-artwork-effect='glow']:hover

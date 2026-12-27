@@ -4,7 +4,7 @@
   justify-content: flex-start;
   gap: var(--space-2);
   width: 100%;
-  min-height: 60px;
+  min-height: var(--space-15);
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -14,8 +14,8 @@
   cursor: pointer;
   text-align: left;
   transition:
-    color 180ms ease,
-    text-shadow 180ms ease;
+    color var(--game-screen-transition-duration) ease,
+    text-shadow var(--game-screen-transition-duration) ease;
 }
 
 .button[data-button-variant='menu-option']:hover,
@@ -23,7 +23,7 @@
   color: var(--palette-cyan);
   background: transparent;
   box-shadow: none;
-  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+  text-shadow: 0 0 var(--space-4) color-mix(in srgb, var(--palette-cyan) 34%, transparent);
 }
 
 .button[data-button-variant='menu-option']:active {

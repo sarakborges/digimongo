@@ -38,8 +38,8 @@
 }
 
 .player-profile-streak-spheres [data-slot='day-indicator'] {
-  width: 10px;
-  height: 10px;
+  width: var(--font-size-xs);
+  height: var(--font-size-xs);
 }
 
 .player-profile-streak-spheres

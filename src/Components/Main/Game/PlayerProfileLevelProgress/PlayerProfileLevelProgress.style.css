@@ -30,13 +30,13 @@
 }
 
 .player-profile-screen-experience {
-  height: 6px;
+  height: var(--space-1-5);
   margin: 0;
   overflow: hidden;
   border: var(--border-width) solid color-mix(in srgb, var(--palette-blue) 30%, transparent);
   border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
-  box-shadow: inset 0 1px 2px
+  box-shadow: inset 0 var(--border-width) var(--space-0-5)
     color-mix(in srgb, var(--palette-navy) 40%, transparent);
 }
 

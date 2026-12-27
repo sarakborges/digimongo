@@ -33,9 +33,9 @@
 }
 
 .game-list-item[data-variant='training-resource'] [data-slot='leading'] {
-  flex: 0 0 16px;
-  width: 16px;
-  height: 16px;
+  flex: 0 0 var(--icon-size-sm);
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
   color: var(--palette-white);
   font-size: var(--font-size-sm);
 }

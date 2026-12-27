@@ -15,7 +15,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
-  min-height: 48px;
+  min-height: var(--control-height-large);
   padding: var(--space-2) 0;
   border-bottom: var(--border-width) solid
     color-mix(in srgb, var(--palette-white) 10%, transparent);
@@ -63,11 +63,11 @@
 
 .player-profile-metrics-list [data-slot='category-icon'] {
   display: flex;
-  flex: 0 0 32px;
+  flex: 0 0 var(--control-height-small);
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: var(--control-height-small);
+  height: var(--control-height-small);
 }
 
 .player-profile-metrics-list [data-slot='category-artwork'] {

@@ -37,8 +37,8 @@
 
 .game-tabs-separator {
   align-self: center;
-  flex: 0 0 1px;
-  width: 1px;
-  height: 28px;
+  flex: 0 0 var(--border-width);
+  width: var(--border-width);
+  height: var(--control-height-mini);
   background: color-mix(in srgb, var(--palette-white) 24%, transparent);
 }
