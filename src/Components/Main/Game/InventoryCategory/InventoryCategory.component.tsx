@@ -26,11 +26,7 @@ export function InventoryCategory({
       ) : (
         <div className="inventory-category-items" role="list">
           {items.map((item) => (
-            <InventoryItem
-              key={item.id}
-              item={item}
-              displayFormat="list"
-            />
+            <InventoryItem key={item.id} item={item} displayFormat="list" />
           ))}
         </div>
       )}

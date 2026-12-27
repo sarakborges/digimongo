@@ -24,15 +24,9 @@ export function GameListGroup({ label, children }: GameListGroupProps) {
           >
             <span>{label}</span>
             {expanded ? (
-              <FaChevronDown
-                data-slot="toggle-icon"
-                aria-hidden="true"
-              />
+              <FaChevronDown data-slot="toggle-icon" aria-hidden="true" />
             ) : (
-              <FaChevronRight
-                data-slot="toggle-icon"
-                aria-hidden="true"
-              />
+              <FaChevronRight data-slot="toggle-icon" aria-hidden="true" />
             )}
           </button>
         </h2>
