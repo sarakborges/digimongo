@@ -13,10 +13,12 @@ export function DigimonCollectionScreenContent({
   collectionCount,
   searchTerm,
   visibleDigimons,
+  sortMethod,
   digitamas,
   speciesById,
   pageStyle,
   interactionState,
+  targetIndex,
   onTransitionEnd,
   onSearchChange,
   onSelect
@@ -28,6 +30,7 @@ export function DigimonCollectionScreenContent({
       getKey={(item) => item}
       pageStyle={pageStyle}
       interactionState={interactionState}
+      targetIndex={targetIndex}
       onTransitionEnd={onTransitionEnd}
       renderPage={(tab) => (
         <GameScreenContentPanel role="tabpanel">
@@ -43,6 +46,7 @@ export function DigimonCollectionScreenContent({
                 digimons={visibleDigimons}
                 collectionCount={collectionCount}
                 speciesById={speciesById}
+                sortMethod={sortMethod}
                 onSelect={onSelect}
                 displayFormat={displayFormat}
               />

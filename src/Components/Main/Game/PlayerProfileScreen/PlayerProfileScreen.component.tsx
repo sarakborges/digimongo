@@ -37,8 +37,9 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
       controls={
         screen.friendSortControlVisible && !screen.selectedFriend ? (
           <PlayerFriendsSortButton
+            sortMethod={screen.friendSortMethod}
             sortDirection={screen.friendSortDirection}
-            onToggle={screen.handleFriendSort}
+            onSortChange={screen.handleFriendSort}
           />
         ) : null
       }
@@ -55,6 +56,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
         notifyGameEvent={props.notifyGameEvent}
         selectedFriend={screen.selectedFriend}
         onSelectFriend={screen.handleSelectFriend}
+        friendSortMethod={screen.friendSortMethod}
         friendSortDirection={screen.friendSortDirection}
         onSortControlVisibilityChange={screen.setFriendSortControlVisible}
       />

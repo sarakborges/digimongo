@@ -20,6 +20,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
 }) => (
   <GameScreenLayout
     layer="dialog"
+    enterAnimation="fade"
     data-capture-success-screen
     role="dialog"
     aria-modal="true"
@@ -27,7 +28,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   >
     <div className="capture-success-screen-content">
       {!saveError && (
-        <>
+        <div className="capture-success-screen-rewards">
           <p
             id="capture-success-screen-title"
             className="capture-success-screen-result"
@@ -35,28 +36,30 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
             {getTexts('GAME_CAPTURE_SUCCESS_TITLE')}
           </p>
           <CaptureRewardsList species={species} rewards={rewards} />
-        </>
+        </div>
       )}
-      <AsyncOperationFeedback
-        isSaving={false}
-        errorMessage={saveError}
-        retryLabel={getTexts('GAME_CAPTURE_RETRY')}
-        onRetry={onRetry}
-      />
-      <div className="capture-success-screen-actions">
-        {!saveError && (
-          <Button autoFocus type="button" fullWidth onClick={onViewDigimon}>
-            {getTexts('UI_VIEW_DIGIMON')}
+      <div className="capture-success-screen-footer">
+        <AsyncOperationFeedback
+          isSaving={false}
+          errorMessage={saveError}
+          retryLabel={getTexts('GAME_CAPTURE_RETRY')}
+          onRetry={onRetry}
+        />
+        <div className="capture-success-screen-actions">
+          {!saveError && (
+            <Button autoFocus type="button" fullWidth onClick={onViewDigimon}>
+              {getTexts('UI_VIEW_DIGIMON')}
+            </Button>
+          )}
+          <Button
+            type="button"
+            variant="secondary"
+            fullWidth
+            onClick={onReturnToMap}
+          >
+            {getTexts('UI_RETURN_TO_MAP')}
           </Button>
-        )}
-        <Button
-          type="button"
-          variant="secondary"
-          fullWidth
-          onClick={onReturnToMap}
-        >
-          {getTexts('UI_RETURN_TO_MAP')}
-        </Button>
+        </div>
       </div>
     </div>
   </GameScreenLayout>

@@ -1,6 +1,7 @@
 import type {
   GameNotification,
   PlayerFriend,
+  PlayerFriendSortMethod,
   SwipeDirection
 } from '../../../../Types'
 
@@ -10,6 +11,7 @@ export type PlayerProfileFriendsProps = {
   selectedFriend: PlayerFriend | null
   onSelectFriend: (friend: PlayerFriend | null) => void
   onBoundarySwipe: (direction: SwipeDirection) => boolean
+  friendSortMethod: PlayerFriendSortMethod
   friendSortDirection: 'ascending' | 'descending'
   isFriendsTabActive: boolean
   onSortControlVisibilityChange: (visible: boolean) => void

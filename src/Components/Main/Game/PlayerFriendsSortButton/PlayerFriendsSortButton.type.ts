@@ -1,4 +1,7 @@
+import type { PlayerFriendSortMethod } from '@/Types'
+
 export type PlayerFriendsSortButtonProps = {
+  sortMethod: PlayerFriendSortMethod
   sortDirection: 'ascending' | 'descending'
-  onToggle: () => void
+  onSortChange: (method: PlayerFriendSortMethod) => void
 }

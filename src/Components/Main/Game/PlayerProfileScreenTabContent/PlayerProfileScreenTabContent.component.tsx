@@ -16,6 +16,7 @@ export function PlayerProfileScreenTabContent({
   notifyGameEvent,
   selectedFriend,
   onSelectFriend,
+  friendSortMethod,
   friendSortDirection,
   onSortControlVisibilityChange,
   isFriendsTabActive,
@@ -43,6 +44,7 @@ export function PlayerProfileScreenTabContent({
       onBoundarySwipe={onBoundarySwipe}
       selectedFriend={selectedFriend}
       onSelectFriend={onSelectFriend}
+      friendSortMethod={friendSortMethod}
       friendSortDirection={friendSortDirection}
       isFriendsTabActive={isFriendsTabActive}
       onSortControlVisibilityChange={onSortControlVisibilityChange}

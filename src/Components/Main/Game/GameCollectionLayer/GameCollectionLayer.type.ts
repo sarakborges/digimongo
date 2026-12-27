@@ -24,7 +24,6 @@ export type GameCollectionLayerProps = {
   onBack: () => void
   onSelect: (digimon: CapturedDigimon) => void
   onVisibleIdsChange: (ids: string[]) => void
-  onSortPreferencesChange: (sort: DigimonCollectionSort) => void
   onTrain: () => Promise<boolean>
   onEvolve: (
     patternId: string,

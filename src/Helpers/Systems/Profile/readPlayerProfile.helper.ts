@@ -1,6 +1,7 @@
 import type { DigimonAttribute, PlayerProfile } from '../../../Types'
 import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
+import { getDigimonCollectionSortDefaultDirection } from './getDigimonCollectionSortDefaultDirection.helper'
 import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 import type { StoredPlayerProfile } from './isPlayerProfile.helper'
 
@@ -101,9 +102,9 @@ export function readPlayerProfile(
               method: parsedProfile.digimonCollectionSort.method,
               direction:
                 parsedProfile.digimonCollectionSort.direction ??
-                (parsedProfile.digimonCollectionSort.method === 'name'
-                  ? 'ascending'
-                  : 'descending')
+                getDigimonCollectionSortDefaultDirection(
+                  parsedProfile.digimonCollectionSort.method
+                )
             }
           }
         : {})

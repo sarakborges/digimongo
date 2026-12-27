@@ -58,7 +58,8 @@ export function getInventoryResourceCategories(
             '{{NAME}}': species.name
           }),
           quantity,
-          icon: createElement(FaMicrochip, { 'aria-hidden': true })
+          icon: createElement(FaMicrochip, { 'aria-hidden': true }),
+          artwork: species.image
         }
       ]
     })

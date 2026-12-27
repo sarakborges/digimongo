@@ -22,7 +22,6 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
   onBack,
   onSelect,
   onVisibleIdsChange,
-  onSortPreferencesChange,
   onTrain,
   onEvolve,
   onRename,
@@ -41,7 +40,6 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
         onBack={onBack}
         onSelect={onSelect}
         onVisibleDigimonIdsChange={onVisibleIdsChange}
-        onSortPreferencesChange={onSortPreferencesChange}
       />
     )}
 

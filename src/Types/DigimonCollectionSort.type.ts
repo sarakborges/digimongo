@@ -1,6 +1,6 @@
 import type { SortDirection } from './Sort.type'
 
-export type DigimonCollectionSortMethod = 'recent' | 'name' | 'cp'
+export type DigimonCollectionSortMethod = 'recent' | 'name' | 'stage' | 'cp'
 
 export type DigimonCollectionSortDirection = SortDirection
 

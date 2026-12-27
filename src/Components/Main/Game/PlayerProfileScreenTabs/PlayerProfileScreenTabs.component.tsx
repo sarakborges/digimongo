@@ -24,7 +24,7 @@ export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
     onNavigate: setActiveTab
   })
   const handleTabChange = (tab: 'me' | 'friends') => {
-    setActiveTab(tab)
+    swipe.navigateTo(tab)
 
     if (tab === 'friends') {
       props.onSelectFriend(null)
@@ -34,6 +34,7 @@ export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
 
   return (
     <GameScreenContentPanel
+      variant="subtabs"
       touchAction="pan-y"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
@@ -53,6 +54,7 @@ export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
         getKey={(item) => item}
         pageStyle={swipe.pageStyle}
         interactionState={swipe.interactionState}
+        targetIndex={swipe.targetIndex}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => (
           <PlayerProfileScreenTabContent

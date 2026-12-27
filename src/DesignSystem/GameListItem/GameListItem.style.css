@@ -31,6 +31,14 @@
   height: var(--list-item-icon-size);
 }
 
+.game-list-item-artwork {
+  display: block;
+  flex: 0 0 var(--list-item-artwork-size);
+  width: var(--list-item-artwork-size);
+  height: var(--list-item-artwork-size);
+  object-fit: contain;
+}
+
 .game-list-item [data-slot='copy'] {
   display: grid;
   flex: 1;

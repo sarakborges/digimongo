@@ -7,7 +7,7 @@ export function DigitalEncyclopediaDetailFacts({
   species
 }: DigitalEncyclopediaDetailFactsProps) {
   return (
-    <>
+    <div className="digital-encyclopedia-detail-facts">
       <section className="digital-encyclopedia-screen-section">
         <div className="digital-encyclopedia-screen-facts">
           <div data-slot="fact">
@@ -71,6 +71,6 @@ export function DigitalEncyclopediaDetailFacts({
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }

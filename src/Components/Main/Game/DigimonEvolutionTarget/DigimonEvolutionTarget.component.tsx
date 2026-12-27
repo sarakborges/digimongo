@@ -1,4 +1,5 @@
 import { getDigimonAttributePresentation } from '@/Helpers/Digimon'
+import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
 
@@ -38,6 +39,9 @@ export function DigimonEvolutionTarget({
           attributeImage={attributeImage}
           fields={species.fields ?? []}
         />
+        <span className="button" data-slot="evolve-button">
+          {getTexts('DIGIMON_EVOLUTION_BUTTON')}
+        </span>
       </span>
     </Button>
   )

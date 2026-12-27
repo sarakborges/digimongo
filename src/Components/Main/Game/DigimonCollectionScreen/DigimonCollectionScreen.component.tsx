@@ -18,15 +18,13 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   sortPreferences,
   onBack,
   onSelect,
-  onVisibleDigimonIdsChange,
-  onSortPreferencesChange
+  onVisibleDigimonIdsChange
 }) => {
   const screen = useDigimonCollectionScreen({
     collection,
     speciesById,
     sortPreferences,
-    onVisibleDigimonIdsChange,
-    onSortPreferencesChange
+    onVisibleDigimonIdsChange
   })
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
@@ -50,7 +48,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           activeTab={screen.activeTab}
           collectionCount={collection.length}
           digitamaCount={digitamas.length}
-          onChange={screen.setActiveTab}
+          onChange={swipe.navigateTo}
         />
       }
       controls={
@@ -78,10 +76,12 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         collectionCount={collection.length}
         searchTerm={screen.searchTerm}
         visibleDigimons={screen.visibleDigimons}
+        sortMethod={screen.sortMethod}
         digitamas={digitamas}
         speciesById={speciesById}
         pageStyle={swipe.pageStyle}
         interactionState={swipe.interactionState}
+        targetIndex={swipe.targetIndex}
         onTransitionEnd={swipe.handleTransitionEnd}
         onSearchChange={screen.setSearchTerm}
         onSelect={onSelect}

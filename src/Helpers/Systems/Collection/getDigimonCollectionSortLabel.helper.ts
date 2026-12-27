@@ -9,6 +9,8 @@ export function getDigimonCollectionSortLabel(
       return getTexts('GAME_COLLECTION_SORT_RECENT')
     case 'name':
       return getTexts('GAME_COLLECTION_SORT_NAME')
+    case 'stage':
+      return getTexts('GAME_COLLECTION_SORT_STAGE')
     case 'cp':
       return getTexts('GAME_COLLECTION_SORT_CP')
   }

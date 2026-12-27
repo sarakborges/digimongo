@@ -5,3 +5,8 @@
   gap: var(--space-6);
   padding-bottom: var(--space-4);
 }
+
+.player-profile-activity-progress {
+  display: grid;
+  gap: calc(var(--space-6) + var(--space-3));
+}

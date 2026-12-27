@@ -11,7 +11,6 @@
   width: var(--border-width);
   height: var(--border-width);
   padding: 0;
-  margin: -var(--border-width);
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
@@ -30,7 +29,7 @@
   border-color: color-mix(in srgb, var(--palette-blue) 58%, transparent);
   background: color-mix(in srgb, var(--palette-navy) 92%, transparent);
   box-shadow:
-    0 0 0 var(--space-0-5)
+    0 0 0 var(--space-1)
       color-mix(in srgb, var(--palette-blue) 28%, transparent),
     0 0 var(--space-4) color-mix(in srgb, var(--palette-blue) 14%, transparent),
     0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),

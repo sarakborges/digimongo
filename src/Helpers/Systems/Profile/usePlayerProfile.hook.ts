@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
 
-import type { DigimonCollectionSort } from '../../../Types'
 import {
   isPlayerCloudConflictError,
   updatePlayerCloudProfile,
@@ -57,19 +56,6 @@ export function usePlayerProfile() {
     }
   }
 
-  async function saveDigimonCollectionSort(
-    digimonCollectionSort: DigimonCollectionSort
-  ): Promise<void> {
-    if (!profile) return
-
-    const savedProfile = writePlayerProfile({
-      ...profile,
-      digimonCollectionSort
-    })
-
-    await updatePlayerCloudProfile(savedProfile)
-  }
-
   async function markPageSeen(pageId: string): Promise<boolean> {
     if (!profile || !pageId.trim()) return false
 
@@ -89,7 +75,6 @@ export function usePlayerProfile() {
     profile,
     saveProfile,
     renamePlayerName,
-    saveDigimonCollectionSort,
     markPoiIntroductionSeen: () => markPageSeen('poi'),
     markDungeonIntroductionSeen: () => markPageSeen('dungeon'),
     markPageSeen

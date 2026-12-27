@@ -26,10 +26,12 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
 
   return (
     <section className="player-profile-activity">
-      {showProgress && experience !== undefined && (
-        <PlayerProfileLevelProgress experience={experience} />
-      )}
-      <PlayerProfileStreaks dailyStreaks={dailyStreaks} />
+      <div className="player-profile-activity-progress">
+        {showProgress && experience !== undefined && (
+          <PlayerProfileLevelProgress experience={experience} />
+        )}
+        <PlayerProfileStreaks dailyStreaks={dailyStreaks} />
+      </div>
       {canShowMetrics && (
         <PlayerProfileMetricsList
           codeFragments={codeFragments}

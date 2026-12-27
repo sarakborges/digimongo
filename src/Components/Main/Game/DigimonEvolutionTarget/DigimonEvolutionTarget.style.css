@@ -16,7 +16,7 @@
   display: grid;
   align-content: center;
   justify-items: start;
-  gap: 0;
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -29,4 +29,11 @@
 
 .digimon-evolution-card-target-info .digimon-details-screen-classifications {
   justify-content: flex-start;
+  padding: 0;
+}
+
+.digimon-evolution-card-target-info [data-slot='evolve-button'] {
+  min-height: var(--control-height-mini);
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-xs);
 }

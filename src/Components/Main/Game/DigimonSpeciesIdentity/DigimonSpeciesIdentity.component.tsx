@@ -28,33 +28,35 @@ export function DigimonSpeciesIdentity({
           draggable={false}
         />
       </div>
-      <div className="digimon-species-identity-name-row">
-        <h1 className="digimon-species-identity-name">
-          <span className="digimon-species-identity-name-label">
-            {displayName}
-          </span>
-          {onRequestRename && (
-            <Button
-              type="button"
-              size="control-mini"
-              aria-label={getTexts('GAME_DETAILS_RENAME_LABEL', {
-                '{{NAME}}': displayName
-              })}
-              title={getTexts('GAME_DETAILS_RENAME_LABEL', {
-                '{{NAME}}': displayName
-              })}
-              onClick={onRequestRename}
-            >
-              <FaPencil aria-hidden="true" />
-            </Button>
-          )}
-        </h1>
+      <div className="digimon-species-identity-details">
+        <div className="digimon-species-identity-name-row">
+          <h1 className="digimon-species-identity-name">
+            <span className="digimon-species-identity-name-label">
+              {displayName}
+            </span>
+            {onRequestRename && (
+              <Button
+                type="button"
+                size="control-mini"
+                aria-label={getTexts('GAME_DETAILS_RENAME_LABEL', {
+                  '{{NAME}}': displayName
+                })}
+                title={getTexts('GAME_DETAILS_RENAME_LABEL', {
+                  '{{NAME}}': displayName
+                })}
+                onClick={onRequestRename}
+              >
+                <FaPencil aria-hidden="true" />
+              </Button>
+            )}
+          </h1>
+        </div>
+        <DigimonDetailsClassification
+          attribute={attribute}
+          attributeImage={attributeImage}
+          fields={fields}
+        />
       </div>
-      <DigimonDetailsClassification
-        attribute={attribute}
-        attributeImage={attributeImage}
-        fields={fields}
-      />
     </div>
   )
 }

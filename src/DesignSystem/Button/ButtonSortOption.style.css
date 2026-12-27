@@ -16,7 +16,7 @@
   font-weight: 800;
   letter-spacing: var(--letter-spacing-wider);
   text-align: right;
-  text-transform: none;
+  text-transform: uppercase;
   transition:
     color var(--ui-transition-duration) ease,
     text-shadow var(--ui-transition-duration) ease;

@@ -1,8 +1,10 @@
+import { useMemo } from 'react'
 import type { FC } from 'react'
 
 import { getDigimonCp } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 import {
+  getCaptureSettingsForStage,
   useCaptureFailureFlow,
   useCaptureMinigame,
   useCaptureSuccess
@@ -23,7 +25,11 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   onFlee,
   onExit
 }) => {
-  const minigame = useCaptureMinigame(species.capture)
+  const captureSettings = useMemo(
+    () => getCaptureSettingsForStage(species.capture, species.stage),
+    [species.capture, species.stage]
+  )
+  const minigame = useCaptureMinigame(captureSettings)
   const failure = useCaptureFailureFlow({
     encounterId: encounter.id,
     status: minigame.status,
@@ -54,17 +60,19 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
         showExit={minigame.status !== 'failed' && !isPersisting}
         onExit={onExit}
       />
-      <CaptureScreenArena
-        arenaRef={minigame.arenaRef}
-        targetRef={minigame.targetRef}
-        feedback={minigame.feedback}
-        hitboxWidth={species.capture.hitboxWidth}
-        hitboxHeight={species.capture.hitboxHeight}
-        movementPatterns={species.capture.movementPatterns}
-        image={species.image}
-        onPointerDown={minigame.handleArenaPointerDown}
-      />
-      <CaptureScreenInstructions />
+      <div className="capture-screen-arena-content">
+        <CaptureScreenArena
+          arenaRef={minigame.arenaRef}
+          targetRef={minigame.targetRef}
+          feedback={minigame.feedback}
+          hitboxWidth={species.capture.hitboxWidth}
+          hitboxHeight={species.capture.hitboxHeight}
+          movementPatterns={species.capture.movementPatterns}
+          image={species.image}
+          onPointerDown={minigame.handleArenaPointerDown}
+        />
+        <CaptureScreenInstructions />
+      </div>
       {minigame.status === 'failed' && failure.failureTransitionComplete && (
         <CaptureScreenFailureResult
           resultRef={failure.resultRef}

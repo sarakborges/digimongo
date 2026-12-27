@@ -1,5 +1,5 @@
 import type { DigimonCollectionSortMethod } from '@/Types'
-import { FaArrowDownAZ, FaBolt, FaClock } from 'react-icons/fa6'
+import { FaArrowDownAZ, FaBolt, FaClock, FaLayerGroup } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
@@ -24,6 +24,11 @@ export function DigimonCollectionScreenControls({
       value: 'name',
       label: getTexts('GAME_COLLECTION_SORT_NAME'),
       icon: <FaArrowDownAZ aria-hidden="true" />
+    },
+    {
+      value: 'stage',
+      label: getTexts('GAME_COLLECTION_SORT_STAGE'),
+      icon: <FaLayerGroup aria-hidden="true" />
     },
     {
       value: 'cp',

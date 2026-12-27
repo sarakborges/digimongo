@@ -20,6 +20,7 @@ export function PlayerFriendProfileScreen({
 
   return (
     <GameScreenContentPanel
+      enterAnimation="slide-in-from-right"
       controlsPlacement="overlay"
       controls={
         <PlayerFriendProfileActions

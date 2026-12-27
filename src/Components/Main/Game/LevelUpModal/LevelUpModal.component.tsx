@@ -13,21 +13,21 @@ import type { LevelUpModalProps } from '@/Components/Main/Game/LevelUpModal/Leve
 export const LevelUpModal: FC<LevelUpModalProps> = ({ level, onClose }) => (
   <Modal variant="level-up" label={getTexts('GAME_LEVEL_UP_TITLE')}>
     <div className="level-up-modal-content">
-      <h1 className="level-up-modal-title" data-modal-slot="title">
-        {getTexts('GAME_LEVEL_UP_TITLE')}
-      </h1>
-      <strong className="level-up-modal-level">{level}</strong>
-      <div className="level-up-modal-close">
-        <Button
-          type="button"
-          size="control"
-          aria-label={getTexts('GAME_LEVEL_UP_CLOSE')}
-          title={getTexts('GAME_LEVEL_UP_CLOSE')}
-          onClick={onClose}
-        >
-          <FaXmark aria-hidden="true" />
-        </Button>
+      <div className="level-up-modal-summary">
+        <h1 className="level-up-modal-title" data-modal-slot="title">
+          {getTexts('GAME_LEVEL_UP_TITLE')}
+        </h1>
+        <strong className="level-up-modal-level">{level}</strong>
       </div>
+      <Button
+        type="button"
+        size="control"
+        aria-label={getTexts('GAME_LEVEL_UP_CLOSE')}
+        title={getTexts('GAME_LEVEL_UP_CLOSE')}
+        onClick={onClose}
+      >
+        <FaXmark aria-hidden="true" />
+      </Button>
     </div>
   </Modal>
 )

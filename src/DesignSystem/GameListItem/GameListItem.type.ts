@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 export type GameListItemProps = {
   leading?: ReactNode
+  leadingArtwork?: string
   title: ReactNode
   description?: ReactNode
   status?: ReactNode

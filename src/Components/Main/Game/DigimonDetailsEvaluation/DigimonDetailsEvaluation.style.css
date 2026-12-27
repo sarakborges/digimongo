@@ -1,7 +1,6 @@
 .digimon-details-screen-ivs {
   display: grid;
   gap: var(--space-3);
-  margin-bottom: var(--space-10);
   border: 0;
   border-radius: 0;
   background: transparent;

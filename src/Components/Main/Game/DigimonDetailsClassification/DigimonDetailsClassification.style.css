@@ -2,9 +2,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
-  padding: var(--space-1) var(--space-4);
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
   background: var(--palette-navy);
   border-radius: var(--radius-pill);
 }
@@ -12,8 +11,8 @@
 .digimon-details-screen-classifications [data-slot='attribute-image'],
 .digimon-details-screen-fields [data-slot='field-image'] {
   display: block;
-  width: 23px;
-  height: 23px;
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
   object-fit: contain;
 }
 

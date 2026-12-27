@@ -6,6 +6,8 @@ import type {
 import { useRef, useState } from 'react'
 
 import type { SwipeDirection, SwipeDragStart } from '../../../Types'
+import { getSwipeSettleOffset } from './getSwipeSettleOffset.helper'
+import { getSwipeViewport } from './getSwipeViewport.helper'
 import { handleSwipeBoundary } from './handleSwipeBoundary.helper'
 import { handleSwipePointerCancel } from './handleSwipePointerCancel.helper'
 import { handleSwipePointerDown } from './handleSwipePointerDown.helper'
@@ -45,6 +47,20 @@ export function useSwipeGesture<Target>({
   }
 
   return {
+    navigateTo: (target: Target, direction: SwipeDirection, steps = 1) => {
+      if (swipeState !== null) return
+
+      const surface = surfaceRef.current
+      const viewport = surface ? getSwipeViewport(surface, getViewport) : null
+      const width = viewport?.getBoundingClientRect().width ?? 360
+
+      setSwipeState({
+        offsetX: getSwipeSettleOffset(direction, width * steps),
+        target,
+        status: 'settling'
+      })
+    },
+    navigationTarget: swipeState?.target ?? null,
     handlePointerDown: (event: ReactPointerEvent<HTMLElement>) =>
       handleSwipePointerDown(event, context),
     handlePointerMove: (event: ReactPointerEvent<HTMLElement>) =>

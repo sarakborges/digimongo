@@ -18,8 +18,7 @@
       color-mix(in srgb, var(--palette-blue) 16%, transparent);
   transition:
     background-color 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease;
+    box-shadow 180ms ease;
   cursor: pointer;
 }
 
@@ -32,13 +31,9 @@
       color-mix(in srgb, var(--palette-blue) 28%, transparent);
 }
 
-.button:active {
-  transform: scale(0.97);
-}
-
 .button:focus-visible {
   outline: var(--border-width-strong) solid var(--palette-white);
-  outline-offset: var(--space-0-5);
+  outline-offset: var(--space-1);
 }
 
 .button:disabled {

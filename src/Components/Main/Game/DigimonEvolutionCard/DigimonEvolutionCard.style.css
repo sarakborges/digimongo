@@ -2,8 +2,7 @@
   display: grid;
   width: 100%;
   min-width: 0;
-  gap: var(--space-3);
-  margin-bottom: var(--space-6);
+  gap: var(--space-2);
 }
 
 .digimon-evolution-card-title {
@@ -28,6 +27,7 @@
   gap: var(--space-3);
   width: 100%;
   min-width: 0;
+  padding: var(--space-1);
   text-align: start;
 }
 

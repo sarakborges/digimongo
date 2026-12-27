@@ -12,6 +12,7 @@ import { DigimonDetailsAttacks } from '@/Components/Main/Game/DigimonDetailsAtta
 import { DigimonDetailsCapturedAt } from '@/Components/Main/Game/DigimonDetailsCapturedAt'
 import { DigimonDetailsEvaluation } from '@/Components/Main/Game/DigimonDetailsEvaluation'
 import { DigimonDetailsHero } from '@/Components/Main/Game/DigimonDetailsHero'
+import '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.style.css'
 import type { DigimonDetailsScreenPageProps } from '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.type'
 import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
 import { DigimonTrainingPanel } from '@/Components/Main/Game/DigimonTrainingPanel'
@@ -54,39 +55,52 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
 
   return (
     <GameScreenScrollArea>
-      <DigimonDetailsHero
-        displayName={displayName}
-        cp={cp}
-        levelProgress={levelProgress}
-        speciesImage={species?.image}
-        speciesName={species?.name}
-        attribute={attribute}
-        attributeImage={attributeImage}
-        fields={species?.fields ?? []}
-        onRequestRename={onRequestRename}
-      />
-      <DigimonDetailsEvaluation
-        titleId={evaluationTitleId}
-        appraisalStars={appraisalStars}
-        ivs={ivs}
-      />
-      <DigimonTrainingPanel
-        digimon={digimon}
-        species={species}
-        digitalEnergy={digitalEnergy}
-        speciesCodeCount={speciesCodes[digimon.speciesId] ?? 0}
-        onTrain={onTrain}
-      />
-      <DigimonEvolutionCard
-        species={species}
-        resources={{ digitalEnergy, speciesCodes, fieldCodes, attributeCodes }}
-        onEvolve={onEvolve}
-      />
-      <DigimonDetailsAttacks attacks={attacks} />
-      <DigimonDetailsCapturedAt
-        capturedAt={digimon.capturedAt}
-        city={digimon.city}
-      />
+      <div className="digimon-details-screen-page-content">
+        <div className="digimon-details-screen-overview">
+          <DigimonDetailsHero
+            displayName={displayName}
+            cp={cp}
+            levelProgress={levelProgress}
+            speciesImage={species?.image}
+            speciesName={species?.name}
+            attribute={attribute}
+            attributeImage={attributeImage}
+            fields={species?.fields ?? []}
+            onRequestRename={onRequestRename}
+          />
+          <DigimonDetailsEvaluation
+            titleId={evaluationTitleId}
+            appraisalStars={appraisalStars}
+            ivs={ivs}
+          />
+        </div>
+        <DigimonTrainingPanel
+          digimon={digimon}
+          species={species}
+          digitalEnergy={digitalEnergy}
+          speciesCodeCount={speciesCodes[digimon.speciesId] ?? 0}
+          onTrain={onTrain}
+        />
+        <div className="digimon-details-screen-evolution-details">
+          <DigimonEvolutionCard
+            species={species}
+            resources={{
+              digitalEnergy,
+              speciesCodes,
+              fieldCodes,
+              attributeCodes
+            }}
+            onEvolve={onEvolve}
+          />
+          <div className="digimon-details-screen-attack-details">
+            <DigimonDetailsAttacks attacks={attacks} />
+          </div>
+          <DigimonDetailsCapturedAt
+            capturedAt={digimon.capturedAt}
+            city={digimon.city}
+          />
+        </div>
+      </div>
     </GameScreenScrollArea>
   )
 }

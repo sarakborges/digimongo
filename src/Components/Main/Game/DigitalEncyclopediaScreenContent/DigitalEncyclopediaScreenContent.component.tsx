@@ -11,6 +11,7 @@ export function DigitalEncyclopediaScreenContent({
   speciesById,
   selectedSpecies,
   speciesList,
+  sortMethod,
   searchTerm,
   viewFormat,
   onSearchChange,
@@ -33,6 +34,7 @@ export function DigitalEncyclopediaScreenContent({
     return (
       <DigitalEncyclopediaList
         speciesList={speciesList}
+        sortMethod={sortMethod}
         searchTerm={searchTerm}
         viewFormat={viewFormat}
         onSearchChange={onSearchChange}

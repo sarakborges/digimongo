@@ -1,4 +1,5 @@
-import { getTexts } from '@/Helpers/Language'
+import { getTextLocale, getTexts } from '@/Helpers/Language'
+import { getDigitalEncyclopediaSortGroupLabel } from '@/Helpers/Systems/Encyclopedia'
 
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 
@@ -11,6 +12,7 @@ import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollAre
 
 export function DigitalEncyclopediaList({
   speciesList,
+  sortMethod,
   searchTerm,
   viewFormat,
   onSearchChange,
@@ -22,7 +24,12 @@ export function DigitalEncyclopediaList({
     image: species.image,
     name: species.name,
     description: species.stage,
-    ariaLabel: species.name
+    ariaLabel: species.name,
+    group: getDigitalEncyclopediaSortGroupLabel(
+      species,
+      sortMethod,
+      getTextLocale()
+    )
   }))
 
   return (
@@ -39,6 +46,7 @@ export function DigitalEncyclopediaList({
         viewFormat === 'table' ? (
           <DigitalEncyclopediaGrid
             speciesList={speciesList}
+            sortMethod={sortMethod}
             onSelectSpecies={onSelectSpecies}
           />
         ) : (
