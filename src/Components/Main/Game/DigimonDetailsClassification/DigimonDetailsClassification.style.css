@@ -9,10 +9,6 @@
   border-radius: 32px;
 }
 
-.digimon-details-screen-classifications[data-alignment='start'] {
-  justify-self: start;
-}
-
 .digimon-details-screen-classifications [data-slot='attribute-image'],
 .digimon-details-screen-fields [data-slot='field-image'] {
   display: block;

@@ -1,2 +1,2 @@
-export { ScreenTransition } from '@/Components/Global/ScreenTransition/ScreenTransition.component'
-export type { ScreenTransitionProps } from '@/Components/Global/ScreenTransition/ScreenTransition.type'
+export { ScreenTransition } from './ScreenTransition.component'
+export type { ScreenTransitionProps } from './ScreenTransition.type'

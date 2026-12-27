@@ -32,7 +32,6 @@ export function DigimonDetailsAttacks({ attacks }: DigimonDetailsAttacksProps) {
   return (
     <DigimonAttackTable
       rows={rows}
-      variant="details"
       ariaLabel={getTexts('DIGIMON_ATTACKS_LABEL')}
     />
   )

@@ -1,1 +1,1 @@
-export { DigimonCollectionList } from '@/Components/Main/Game/DigimonCollectionList/DigimonCollectionList.component'
+export { DigimonCollectionList } from './DigimonCollectionList.component'

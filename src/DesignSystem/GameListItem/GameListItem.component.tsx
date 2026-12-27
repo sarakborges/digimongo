@@ -1,8 +1,8 @@
-import { Button } from '@/DesignSystem/Button'
-import type { GameListItemProps } from '@/DesignSystem/GameListItem/GameListItem.type'
+import { Button } from '../Button'
+import type { GameListItemProps } from './GameListItem.type'
 
-import '@/DesignSystem/GameListItem/GameListItem.style.css'
-import '@/DesignSystem/GameListItem/GameListItemVariants.style.css'
+import './GameListItem.style.css'
+import './GameListItemVariants.style.css'
 
 export function GameListItem({
   leading,

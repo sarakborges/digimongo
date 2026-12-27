@@ -1,2 +1,2 @@
-export { AuthenticationForm } from '@/Components/Main/Authentication/AuthenticationForm/AuthenticationForm.component'
-export type { AuthenticationFormProps } from '@/Components/Main/Authentication/AuthenticationForm/AuthenticationForm.type'
+export { AuthenticationForm } from './AuthenticationForm.component'
+export type { AuthenticationFormProps } from './AuthenticationForm.type'

@@ -20,6 +20,15 @@
   min-width: 0;
 }
 
+.digimon-attack-table-rows {
+  max-block-size: calc(5lh + var(--space-10) + var(--space-8) + 5px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  font-size: var(--font-size-xs);
+  line-height: 1.2;
+}
+
 .digimon-attack-table-header,
 .digimon-attack-table-row {
   display: grid;
@@ -44,6 +53,12 @@
   white-space: nowrap;
 }
 
+.digimon-attack-table-row {
+  padding-top: var(--space-2);
+  border-top: 1px solid
+    color-mix(in srgb, var(--palette-white) 12%, transparent);
+}
+
 .digimon-attack-table-row [data-slot='cell'] {
   min-width: 0;
   overflow: hidden;
@@ -56,8 +71,12 @@
 }
 
 .digimon-attack-table-name {
+  overflow: visible;
   color: var(--palette-white);
   font-weight: 850;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .digimon-attack-table-element {

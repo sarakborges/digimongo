@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { DigimonDecomposeModal } from '@/Components/Main/Game/DigimonDecomposeModal/DigimonDecomposeModal.component'
+import { DigimonDecomposeModal } from './DigimonDecomposeModal.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {

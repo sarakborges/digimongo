@@ -30,7 +30,6 @@ export function DigitalEncyclopediaReferenceAttacks({
   return (
     <DigimonAttackTable
       rows={rows}
-      variant="reference"
       ariaLabel={getTexts('DIGIMON_ATTACKS_LABEL')}
       title={getTexts('DIGIMON_ATTACKS_LABEL')}
     />

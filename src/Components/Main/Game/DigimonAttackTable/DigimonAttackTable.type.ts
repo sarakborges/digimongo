@@ -9,7 +9,6 @@ export type DigimonAttackTableRow = {
 
 export type DigimonAttackTableProps = {
   rows: DigimonAttackTableRow[]
-  variant: 'details' | 'reference'
   ariaLabel: string
   title?: string
 }

@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { CaptureScreenFeedback } from '@/Components/Main/Game/CaptureScreenFeedback/CaptureScreenFeedback.component'
+import { CaptureScreenFeedback } from './CaptureScreenFeedback.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {

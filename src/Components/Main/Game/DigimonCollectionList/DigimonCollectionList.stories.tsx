@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { DigimonCollectionList } from '@/Components/Main/Game/DigimonCollectionList/DigimonCollectionList.component'
+import { DigimonCollectionList } from './DigimonCollectionList.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {

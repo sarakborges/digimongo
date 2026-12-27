@@ -1,6 +1,6 @@
-import type { GameDataTableProps } from '@/DesignSystem/GameDataTable/GameDataTable.type'
+import type { GameDataTableProps } from './GameDataTable.type'
 
-import '@/DesignSystem/GameDataTable/GameDataTable.style.css'
+import './GameDataTable.style.css'
 
 export function GameDataTable<Item>({
   items,

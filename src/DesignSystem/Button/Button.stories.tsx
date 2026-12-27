@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { Button } from '@/DesignSystem/Button/Button.component'
+import { Button } from './Button.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FaArrowUp, FaPencil } from 'react-icons/fa6'
 

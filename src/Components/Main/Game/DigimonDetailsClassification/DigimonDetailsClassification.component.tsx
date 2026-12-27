@@ -19,8 +19,7 @@ const fieldImagePaths: Record<string, string> = {
 export function DigimonDetailsClassification({
   attribute,
   attributeImage,
-  fields,
-  alignment = 'center'
+  fields
 }: DigimonDetailsClassificationProps) {
   const label = [
     attribute && getTexts('GAME_DETAILS_ATTRIBUTE_LABEL') + ': ' + attribute,
@@ -30,7 +29,6 @@ export function DigimonDetailsClassification({
   return (
     <div
       className="digimon-details-screen-classifications"
-      data-alignment={alignment}
       role="group"
       aria-label={label}
     >

@@ -1,4 +1,4 @@
-import type { DigimonEncounter, DigimonSpecies } from '@/Types'
+import type { DigimonEncounter, DigimonSpecies } from '../../../../Types'
 
 export type CaptureScreenProps = {
   encounter: DigimonEncounter

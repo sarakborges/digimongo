@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { CaptureRewardsResourceList } from '@/Components/Main/Game/CaptureRewardsResourceList/CaptureRewardsResourceList.component'
+import { CaptureRewardsResourceList } from './CaptureRewardsResourceList.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {

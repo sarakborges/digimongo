@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { GameListItem } from '@/DesignSystem/GameListItem/GameListItem.component'
+import { GameListItem } from './GameListItem.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {

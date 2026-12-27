@@ -1,2 +1,2 @@
-export { CaptureRewardsList } from '@/Components/Main/Game/CaptureRewardsList/CaptureRewardsList.component'
-export type { CaptureRewardsListProps } from '@/Components/Main/Game/CaptureRewardsList/CaptureRewardsList.type'
+export { CaptureRewardsList } from './CaptureRewardsList.component'
+export type { CaptureRewardsListProps } from './CaptureRewardsList.type'

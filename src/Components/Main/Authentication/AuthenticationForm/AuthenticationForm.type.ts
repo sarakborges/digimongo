@@ -1,4 +1,4 @@
-import type { AuthenticationMode } from '@/Helpers/Authentication/authenticate.helper'
+import type { AuthenticationMode } from '../../../../Helpers/Authentication/authenticate.helper'
 
 export type AuthenticationFormProps = {
   mode: AuthenticationMode

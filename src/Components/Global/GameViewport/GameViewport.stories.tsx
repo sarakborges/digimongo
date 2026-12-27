@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { GameViewport } from '@/Components/Global/GameViewport/GameViewport.component'
+import { GameViewport } from './GameViewport.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
