@@ -208,7 +208,7 @@ Na mesma revisão, os 107 arquivos `.style.css` estavam dentro do limite de 100 
 - `README.md` descreve sessão anônima, embora o fluxo atual use autenticação por e-mail/senha.
 - README descreve velocidade de 3 m/s, enquanto a constante atual do jogo é 100 m/s.
 - README descreve alcance de 50 m, enquanto a constante atual é 80 m.
-- README referencia imagem antiga `src/dorimon.webp`; a aplicação usa o asset público `/digimons/dorimon.png`.
+- README referencia imagem antiga `src/dorimon.png`; a aplicação usa o asset público `/digimons/dorimon.png`.
 - README descreve captura por pressão contínua e barra de progresso, divergindo do fluxo documentado atual.
 - README aponta `Components/DesignSystem`, divergindo de `src/DesignSystem` e do `AGENTS.md`.
 - README menciona `npm run test:dungeons`, mas o script não existe no `package.json` inspecionado.
