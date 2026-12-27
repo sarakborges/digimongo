@@ -1,4 +1,4 @@
-import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import type { CapturedDigimon, DigimonSpecies } from '@/Types'
 
 export type DigimonCollectionGridProps = {
   digimons: CapturedDigimon[]

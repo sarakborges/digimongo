@@ -3,7 +3,7 @@ import type {
   DigimonCollectionSort,
   DigimonSpecies,
   PlayerDigitama
-} from '../../../../Types'
+} from '@/Types'
 
 export type DigimonCollectionScreenProps = {
   collection: CapturedDigimon[]
