@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { AuthenticationForm } from './AuthenticationForm.component'
+import { AuthenticationForm } from '@/Components/Main/Authentication/AuthenticationForm/AuthenticationForm.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
