@@ -1,7 +1,7 @@
 import { Button } from '@/DesignSystem/Button'
-import type { MainMenuScreenOptionProps } from '@/Components/Main/Game/MainMenuScreenOption/MainMenuScreenOption.type'
 
 import '@/Components/Main/Game/MainMenuScreenOption/MainMenuScreenOption.style.css'
+import type { MainMenuScreenOptionProps } from '@/Components/Main/Game/MainMenuScreenOption/MainMenuScreenOption.type'
 
 export function MainMenuScreenOption({
   title,

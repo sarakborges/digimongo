@@ -1,12 +1,11 @@
 import type { FC } from 'react'
 
-import { CaptureRewardsResourceList } from '@/Components/Main/Game/CaptureRewardsResourceList'
-import type { CaptureRewardsListProps } from '@/Components/Main/Game/CaptureRewardsList/CaptureRewardsList.type'
-
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 import { getCaptureRewardCategories } from '@/Helpers/Systems/Capture/getCaptureRewardCategories.helper'
 
 import '@/Components/Main/Game/CaptureRewardsList/CaptureRewardsList.style.css'
+import type { CaptureRewardsListProps } from '@/Components/Main/Game/CaptureRewardsList/CaptureRewardsList.type'
+import { CaptureRewardsResourceList } from '@/Components/Main/Game/CaptureRewardsResourceList'
 
 export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
   rewards,

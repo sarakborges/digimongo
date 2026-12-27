@@ -1,6 +1,5 @@
-import type { GameSwipePagesProps } from '@/Components/Main/Game/GameSwipePages/GameSwipePages.type'
-
 import '@/Components/Main/Game/GameSwipePages/GameSwipePages.style.css'
+import type { GameSwipePagesProps } from '@/Components/Main/Game/GameSwipePages/GameSwipePages.type'
 
 export function GameSwipePages<Item>({
   items,

@@ -1,10 +1,9 @@
-import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
-import { PlayerFriendRequestItem } from '@/Components/Main/Game/PlayerFriendRequestItem'
-import type { PlayerFriendRequestsPageProps } from '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage.type'
-
 import { getTexts } from '@/Helpers/Language'
 
+import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
+import { PlayerFriendRequestItem } from '@/Components/Main/Game/PlayerFriendRequestItem'
 import '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage.style.css'
+import type { PlayerFriendRequestsPageProps } from '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage.type'
 
 export function PlayerFriendRequestsPage({
   requests,

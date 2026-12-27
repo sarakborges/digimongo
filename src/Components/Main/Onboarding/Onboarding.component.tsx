@@ -1,12 +1,12 @@
 import type { FC } from 'react'
 
+import { useOnboardingFlow } from '@/Helpers/Systems/Onboarding'
+
 import { ScreenTransition } from '@/Components/Global/ScreenTransition'
 import { IntroductionDialog } from '@/Components/Main/Onboarding/IntroductionDialog'
 import type { OnboardingProps } from '@/Components/Main/Onboarding/Onboarding.type'
 import { OnboardingFrame } from '@/Components/Main/Onboarding/OnboardingFrame'
 import { PlayerNameModal } from '@/Components/Main/Onboarding/PlayerNameModal'
-
-import { useOnboardingFlow } from '@/Helpers/Systems/Onboarding'
 
 export const Onboarding: FC<OnboardingProps> = ({ onProfileCreated }) => {
   const flow = useOnboardingFlow({ onProfileCreated })

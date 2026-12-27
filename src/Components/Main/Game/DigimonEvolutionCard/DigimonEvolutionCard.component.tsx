@@ -1,9 +1,6 @@
 import { useState } from 'react'
 
 import type { DigimonPattern } from '@/Types'
-import { DigimonEvolutionModal } from '@/Components/Main/Game/DigimonEvolutionModal'
-import { DigimonEvolutionTarget } from '@/Components/Main/Game/DigimonEvolutionTarget'
-import type { DigimonEvolutionCardProps } from '@/Components/Main/Game/DigimonEvolutionCard/DigimonEvolutionCard.type'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
@@ -11,6 +8,9 @@ import { getDigimonEvolutionPatterns } from '@/Helpers/DigimonEvolution'
 import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/Main/Game/DigimonEvolutionCard/DigimonEvolutionCard.style.css'
+import type { DigimonEvolutionCardProps } from '@/Components/Main/Game/DigimonEvolutionCard/DigimonEvolutionCard.type'
+import { DigimonEvolutionModal } from '@/Components/Main/Game/DigimonEvolutionModal'
+import { DigimonEvolutionTarget } from '@/Components/Main/Game/DigimonEvolutionTarget'
 
 export function DigimonEvolutionCard({
   species,

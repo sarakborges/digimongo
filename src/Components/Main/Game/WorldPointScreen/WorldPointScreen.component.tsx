@@ -3,10 +3,9 @@ import type { FC } from 'react'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
-import { WorldPointScreenHeader } from '@/Components/Main/Game/WorldPointScreenHeader'
-import type { WorldPointScreenProps } from '@/Components/Main/Game/WorldPointScreen/WorldPointScreen.type'
-
 import '@/Components/Main/Game/WorldPointScreen/WorldPointScreen.style.css'
+import type { WorldPointScreenProps } from '@/Components/Main/Game/WorldPointScreen/WorldPointScreen.type'
+import { WorldPointScreenHeader } from '@/Components/Main/Game/WorldPointScreenHeader'
 
 export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   variant,

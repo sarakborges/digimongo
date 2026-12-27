@@ -1,13 +1,13 @@
-import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
-import { DigimonList } from '@/Components/Main/Game/DigimonList'
-import { DigitalEncyclopediaGrid } from '@/Components/Main/Game/DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
-import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
-import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
-import type { DigitalEncyclopediaListProps } from '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.type'
-
 import { getTexts } from '@/Helpers/Language'
 
+import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
+
+import { DigimonList } from '@/Components/Main/Game/DigimonList'
+import { DigitalEncyclopediaGrid } from '@/Components/Main/Game/DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.component'
 import '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.style.css'
+import type { DigitalEncyclopediaListProps } from '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.type'
+import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 
 export function DigitalEncyclopediaList({
   speciesList,

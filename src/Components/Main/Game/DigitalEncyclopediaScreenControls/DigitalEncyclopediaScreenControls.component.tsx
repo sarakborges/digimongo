@@ -1,9 +1,10 @@
-import type { GameListSortOption } from '@/Components/Main/Game/GameListControls'
-import { GameListControls } from '@/Components/Main/Game/GameListControls'
-import type { DigitalEncyclopediaScreenControlsProps } from '@/Components/Main/Game/DigitalEncyclopediaScreenControls/DigitalEncyclopediaScreenControls.type'
 import { FaArrowDownAZ, FaLayerGroup, FaShieldHalved } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
+
+import type { DigitalEncyclopediaScreenControlsProps } from '@/Components/Main/Game/DigitalEncyclopediaScreenControls/DigitalEncyclopediaScreenControls.type'
+import type { GameListSortOption } from '@/Components/Main/Game/GameListControls'
+import { GameListControls } from '@/Components/Main/Game/GameListControls'
 
 export function DigitalEncyclopediaScreenControls({
   format,

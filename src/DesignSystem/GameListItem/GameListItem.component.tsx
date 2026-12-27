@@ -1,7 +1,6 @@
 import { Button } from '@/DesignSystem/Button'
-import type { GameListItemProps } from '@/DesignSystem/GameListItem/GameListItem.type'
-
 import '@/DesignSystem/GameListItem/GameListItem.style.css'
+import type { GameListItemProps } from '@/DesignSystem/GameListItem/GameListItem.type'
 import '@/DesignSystem/GameListItem/GameListItemVariants.style.css'
 
 export function GameListItem({

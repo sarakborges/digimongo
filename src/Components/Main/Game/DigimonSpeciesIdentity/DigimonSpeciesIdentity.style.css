@@ -61,5 +61,6 @@
   color: var(--palette-white);
   font-size: var(--font-size-2xl);
   font-weight: 900;
-  text-shadow: 0 0 var(--shadow-blur-md) color-mix(in srgb, var(--palette-cyan) 22%, transparent);
+  text-shadow: 0 0 var(--shadow-blur-md)
+    color-mix(in srgb, var(--palette-cyan) 22%, transparent);
 }

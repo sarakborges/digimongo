@@ -19,7 +19,8 @@
   font-size: var(--font-size-lg);
   font-weight: 900;
   letter-spacing: var(--letter-spacing-wider);
-  text-shadow: 0 0 var(--shadow-blur-md) color-mix(in srgb, var(--palette-blue) 22%, transparent);
+  text-shadow: 0 0 var(--shadow-blur-md)
+    color-mix(in srgb, var(--palette-blue) 22%, transparent);
 }
 
 .capture-success-screen-actions {

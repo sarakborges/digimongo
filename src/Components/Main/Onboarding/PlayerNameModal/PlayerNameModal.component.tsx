@@ -1,13 +1,13 @@
 import { type FC, type FormEvent, useState } from 'react'
 
+import { getTexts } from '@/Helpers/Language'
+
 import { Button } from '@/DesignSystem/Button'
 import { Input } from '@/DesignSystem/Input'
 import { Modal } from '@/DesignSystem/Modal'
-import type { PlayerNameModalProps } from '@/Components/Main/Onboarding/PlayerNameModal/PlayerNameModal.type'
-
-import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/Main/Onboarding/PlayerNameModal/PlayerNameModal.style.css'
+import type { PlayerNameModalProps } from '@/Components/Main/Onboarding/PlayerNameModal/PlayerNameModal.type'
 
 export const PlayerNameModal: FC<PlayerNameModalProps> = ({
   error,

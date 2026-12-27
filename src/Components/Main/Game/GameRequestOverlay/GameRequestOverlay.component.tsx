@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner'
-import type {
-  GameRequestEvent,
-  GameRequestOverlayPhase,
-  GameRequestOverlayProps
-} from '@/Components/Main/Game/GameRequestOverlay/GameRequestOverlay.type'
-
 import { getTexts } from '@/Helpers/Language'
 import {
   PLAYER_CLOUD_REQUEST_FINISHED_EVENT,
   PLAYER_CLOUD_REQUEST_STARTED_EVENT
 } from '@/Helpers/Systems/PlayerCloud/requestPlayerCloud.helper'
 
+import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner'
+
 import '@/Components/Main/Game/GameRequestOverlay/GameRequestOverlay.style.css'
+import type {
+  GameRequestEvent,
+  GameRequestOverlayPhase,
+  GameRequestOverlayProps
+} from '@/Components/Main/Game/GameRequestOverlay/GameRequestOverlay.type'
 
 export function GameRequestOverlay({
   enabled,

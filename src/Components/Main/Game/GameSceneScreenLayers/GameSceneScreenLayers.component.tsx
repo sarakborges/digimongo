@@ -1,9 +1,9 @@
 import { GameCollectionLayer } from '@/Components/Main/Game/GameCollectionLayer'
 import { GameMenuLayer } from '@/Components/Main/Game/GameMenuLayer'
-import { GameTransitionLayer } from '@/Components/Main/Game/GameTransitionLayer'
 import type { GameSceneScreenLayersProps } from '@/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.type'
 import { getGameCollectionLayerProps } from '@/Components/Main/Game/GameSceneScreenLayers/getGameCollectionLayerProps.helper'
 import { getGameMenuLayerProps } from '@/Components/Main/Game/GameSceneScreenLayers/getGameMenuLayerProps.helper'
+import { GameTransitionLayer } from '@/Components/Main/Game/GameTransitionLayer'
 
 export function GameSceneScreenLayers({
   controller,

@@ -1,12 +1,12 @@
+import { getDigimonAttacks } from '@/Helpers/Digimon'
+
 import { DigimonDetailsAttacks } from '@/Components/Main/Game/DigimonDetailsAttacks'
 import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
+import type { DigitalEncyclopediaDetailProps } from '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.type'
 import { DigitalEncyclopediaDetailFacts } from '@/Components/Main/Game/DigitalEncyclopediaDetailFacts'
 import { DigitalEncyclopediaDetailHeader } from '@/Components/Main/Game/DigitalEncyclopediaDetailHeader'
 import { DigitalEncyclopediaReferenceAttacks } from '@/Components/Main/Game/DigitalEncyclopediaReferenceAttacks'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
-import type { DigitalEncyclopediaDetailProps } from '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.type'
-
-import { getDigimonAttacks } from '@/Helpers/Digimon'
 
 export function DigitalEncyclopediaDetail({
   species,

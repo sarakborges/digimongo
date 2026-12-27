@@ -1,8 +1,8 @@
 import { GameListItem } from '@/DesignSystem/GameListItem'
-import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
-import type { DigimonListEntryProps } from '@/Components/Main/Game/DigimonListEntry/DigimonListEntry.type'
 
+import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
 import '@/Components/Main/Game/DigimonListEntry/DigimonListEntry.style.css'
+import type { DigimonListEntryProps } from '@/Components/Main/Game/DigimonListEntry/DigimonListEntry.type'
 
 export function DigimonListEntry({
   image,

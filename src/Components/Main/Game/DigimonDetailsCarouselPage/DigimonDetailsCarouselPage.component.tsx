@@ -1,6 +1,6 @@
-import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
-import { DigimonDetailsScreenPage } from '@/Components/Main/Game/DigimonDetailsScreenPage'
 import type { DigimonDetailsCarouselPageProps } from '@/Components/Main/Game/DigimonDetailsCarouselPage/DigimonDetailsCarouselPage.type'
+import { DigimonDetailsScreenPage } from '@/Components/Main/Game/DigimonDetailsScreenPage'
+import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
 
 export function DigimonDetailsCarouselPage({
   digimon,

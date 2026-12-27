@@ -1,7 +1,8 @@
-import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
-import type { PlayerFriendsListControlsProps } from '@/Components/Main/Game/PlayerFriendsListControls/PlayerFriendsListControls.type'
-
 import { getTexts } from '@/Helpers/Language'
+
+import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
+
+import type { PlayerFriendsListControlsProps } from '@/Components/Main/Game/PlayerFriendsListControls/PlayerFriendsListControls.type'
 
 export function PlayerFriendsListControls({
   searchTerm,

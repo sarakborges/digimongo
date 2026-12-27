@@ -1,7 +1,8 @@
 import type { ComponentProps } from 'react'
 
-import { GameDataTable } from '@/DesignSystem/GameDataTable/GameDataTable.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { GameDataTable } from '@/DesignSystem/GameDataTable/GameDataTable.component'
 
 const meta = {
   title: 'Design System/GameDataTable/GameDataTable',

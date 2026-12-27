@@ -1,9 +1,8 @@
-import { DigimonSpeciesIdentity } from '@/Components/Main/Game/DigimonSpeciesIdentity'
-import type { DigitalEncyclopediaDetailHeaderProps } from '@/Components/Main/Game/DigitalEncyclopediaDetailHeader/DigitalEncyclopediaDetailHeader.type'
-
 import { getDigimonAttributePresentation } from '@/Helpers/Digimon'
 
+import { DigimonSpeciesIdentity } from '@/Components/Main/Game/DigimonSpeciesIdentity'
 import '@/Components/Main/Game/DigitalEncyclopediaDetailHeader/DigitalEncyclopediaDetailHeader.style.css'
+import type { DigitalEncyclopediaDetailHeaderProps } from '@/Components/Main/Game/DigitalEncyclopediaDetailHeader/DigitalEncyclopediaDetailHeader.type'
 
 export function DigitalEncyclopediaDetailHeader({
   species

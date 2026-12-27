@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 
+import { getTexts } from '@/Helpers/Language'
+import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
+
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
 import { GameTabs } from '@/Components/Main/Game/GameTabs'
@@ -9,9 +12,6 @@ import type {
   PlayerFriendsTab,
   PlayerProfileFriendsTabsProps
 } from '@/Components/Main/Game/PlayerProfileFriendsTabs/PlayerProfileFriendsTabs.type'
-
-import { getTexts } from '@/Helpers/Language'
-import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
 export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')

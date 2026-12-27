@@ -1,12 +1,13 @@
 import { useState } from 'react'
 
-import { Button } from '@/DesignSystem/Button'
-import type { PlayerFriendProfileActionsProps } from '@/Components/Main/Game/PlayerFriendProfileActions/PlayerFriendProfileActions.type'
 import { FaGift, FaUserMinus } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
+import { Button } from '@/DesignSystem/Button'
+
 import '@/Components/Main/Game/PlayerFriendProfileActions/PlayerFriendProfileActions.style.css'
+import type { PlayerFriendProfileActionsProps } from '@/Components/Main/Game/PlayerFriendProfileActions/PlayerFriendProfileActions.type'
 
 export function PlayerFriendProfileActions({
   profile,

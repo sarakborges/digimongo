@@ -1,10 +1,10 @@
+import { useDigimonDetailsCarousel } from '@/Helpers/Systems/DigimonDetails'
+
 import { DigitalEncyclopediaDetail } from '@/Components/Main/Game/DigitalEncyclopediaDetail'
 import { DigitalEncyclopediaList } from '@/Components/Main/Game/DigitalEncyclopediaList'
+import type { DigitalEncyclopediaScreenContentProps } from '@/Components/Main/Game/DigitalEncyclopediaScreenContent/DigitalEncyclopediaScreenContent.type'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
-import type { DigitalEncyclopediaScreenContentProps } from '@/Components/Main/Game/DigitalEncyclopediaScreenContent/DigitalEncyclopediaScreenContent.type'
-
-import { useDigimonDetailsCarousel } from '@/Helpers/Systems/DigimonDetails'
 
 export function DigitalEncyclopediaScreenContent({
   allSpeciesList,

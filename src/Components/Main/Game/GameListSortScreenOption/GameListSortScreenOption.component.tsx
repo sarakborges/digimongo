@@ -1,7 +1,7 @@
 import { Button } from '@/DesignSystem/Button'
-import type { GameListSortScreenOptionProps } from '@/Components/Main/Game/GameListSortScreenOption/GameListSortScreenOption.type'
 
 import '@/Components/Main/Game/GameListSortScreenOption/GameListSortScreenOption.style.css'
+import type { GameListSortScreenOptionProps } from '@/Components/Main/Game/GameListSortScreenOption/GameListSortScreenOption.type'
 
 export function GameListSortScreenOption<Value extends string>({
   option,

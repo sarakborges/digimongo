@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react'
 
+import { getTextLocale, getTexts } from '@/Helpers/Language'
+import { getVisibleFriends } from '@/Helpers/Systems/Friends'
+
 import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import { PlayerFriendGiftStatus } from '@/Components/Main/Game/PlayerFriendGiftStatus'
 import { PlayerFriendListItem } from '@/Components/Main/Game/PlayerFriendListItem'
-import { PlayerFriendsListControls } from '@/Components/Main/Game/PlayerFriendsListControls'
 import type { PlayerFriendsListProps } from '@/Components/Main/Game/PlayerFriendsList/PlayerFriendsList.type'
-
-import { getTextLocale, getTexts } from '@/Helpers/Language'
-import { getVisibleFriends } from '@/Helpers/Systems/Friends'
+import { PlayerFriendsListControls } from '@/Components/Main/Game/PlayerFriendsListControls'
 
 export function PlayerFriendsList({
   friends,
@@ -38,9 +38,7 @@ export function PlayerFriendsList({
         onSearchChange={setSearchTerm}
       />
       {visibleFriends.length > 0 ? (
-        <GameScreenScrollArea
-          role="list"
-        >
+        <GameScreenScrollArea role="list">
           {visibleFriends.map((friend) => (
             <PlayerFriendListItem
               key={friend.id}

@@ -1,7 +1,8 @@
 import type { ComponentProps } from 'react'
 
-import { DigimonCollectionSearch } from '@/Components/Main/Game/DigimonCollectionSearch/DigimonCollectionSearch.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { DigimonCollectionSearch } from '@/Components/Main/Game/DigimonCollectionSearch/DigimonCollectionSearch.component'
 
 const meta = {
   title: 'Components/Main/Game/DigimonCollectionSearch/DigimonCollectionSearch',

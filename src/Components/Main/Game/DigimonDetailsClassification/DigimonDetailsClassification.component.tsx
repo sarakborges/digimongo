@@ -1,8 +1,7 @@
-import type { DigimonDetailsClassificationProps } from '@/Components/Main/Game/DigimonDetailsClassification/DigimonDetailsClassification.type'
-
 import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/Main/Game/DigimonDetailsClassification/DigimonDetailsClassification.style.css'
+import type { DigimonDetailsClassificationProps } from '@/Components/Main/Game/DigimonDetailsClassification/DigimonDetailsClassification.type'
 
 const fieldImagePaths: Record<string, string> = {
   'Dark Area': '/fields/da.webp',

@@ -1,14 +1,14 @@
 import { useState } from 'react'
 
+import { getTexts } from '@/Helpers/Language'
+import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
+
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
 import { GameTabs } from '@/Components/Main/Game/GameTabs'
 import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
 import { PlayerProfileScreenTabContent } from '@/Components/Main/Game/PlayerProfileScreenTabContent'
 import type { PlayerProfileScreenTabsProps } from '@/Components/Main/Game/PlayerProfileScreenTabs/PlayerProfileScreenTabs.type'
-
-import { getTexts } from '@/Helpers/Language'
-import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
 export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')

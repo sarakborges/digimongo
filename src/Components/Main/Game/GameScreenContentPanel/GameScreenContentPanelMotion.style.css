@@ -1,5 +1,6 @@
 .game-screen-content-panel[data-enter-animation='slide-in-from-left'] {
-  animation: game-screen-content-panel-slide-in-from-left var(--ui-panel-enter-duration) ease-out both;
+  animation: game-screen-content-panel-slide-in-from-left
+    var(--ui-panel-enter-duration) ease-out both;
 }
 
 @keyframes game-screen-content-panel-slide-in-from-left {
@@ -15,7 +16,8 @@
 }
 
 .game-screen-content-panel[data-enter-animation='slide-in-from-right'] {
-  animation: game-screen-content-panel-slide-in-from-right var(--ui-panel-enter-duration) ease-out both;
+  animation: game-screen-content-panel-slide-in-from-right
+    var(--ui-panel-enter-duration) ease-out both;
 }
 
 @keyframes game-screen-content-panel-slide-in-from-right {

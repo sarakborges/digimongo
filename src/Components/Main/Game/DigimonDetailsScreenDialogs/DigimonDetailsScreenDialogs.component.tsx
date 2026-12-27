@@ -1,9 +1,9 @@
+import { getTexts } from '@/Helpers/Language'
+
 import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback'
 import { DigimonDecomposeModal } from '@/Components/Main/Game/DigimonDecomposeModal'
-import { NameEditModal } from '@/Components/Main/Game/NameEditModal'
 import type { DigimonDetailsScreenDialogsProps } from '@/Components/Main/Game/DigimonDetailsScreenDialogs/DigimonDetailsScreenDialogs.type'
-
-import { getTexts } from '@/Helpers/Language'
+import { NameEditModal } from '@/Components/Main/Game/NameEditModal'
 
 export function DigimonDetailsScreenDialogs({
   displayName,

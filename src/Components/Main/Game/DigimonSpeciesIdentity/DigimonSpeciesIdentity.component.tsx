@@ -1,12 +1,13 @@
-import { Button } from '@/DesignSystem/Button'
-import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
-import { DigimonDetailsClassification } from '@/Components/Main/Game/DigimonDetailsClassification'
-import type { DigimonSpeciesIdentityProps } from '@/Components/Main/Game/DigimonSpeciesIdentity/DigimonSpeciesIdentity.type'
 import { FaPencil } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
+import { Button } from '@/DesignSystem/Button'
+
+import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
+import { DigimonDetailsClassification } from '@/Components/Main/Game/DigimonDetailsClassification'
 import '@/Components/Main/Game/DigimonSpeciesIdentity/DigimonSpeciesIdentity.style.css'
+import type { DigimonSpeciesIdentityProps } from '@/Components/Main/Game/DigimonSpeciesIdentity/DigimonSpeciesIdentity.type'
 
 export function DigimonSpeciesIdentity({
   displayName,

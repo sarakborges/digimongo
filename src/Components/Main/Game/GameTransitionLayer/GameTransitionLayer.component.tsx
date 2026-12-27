@@ -1,9 +1,8 @@
 import { ScreenTransition } from '@/Components/Global/ScreenTransition'
 import { GameRequestOverlay } from '@/Components/Main/Game/GameRequestOverlay'
-import { LevelUpModal } from '@/Components/Main/Game/LevelUpModal'
-import type { GameTransitionLayerProps } from '@/Components/Main/Game/GameTransitionLayer/GameTransitionLayer.type'
-
 import '@/Components/Main/Game/GameTransitionLayer/GameTransitionLayer.style.css'
+import type { GameTransitionLayerProps } from '@/Components/Main/Game/GameTransitionLayer/GameTransitionLayer.type'
+import { LevelUpModal } from '@/Components/Main/Game/LevelUpModal'
 
 export function GameTransitionLayer({
   captureFlashVisible,

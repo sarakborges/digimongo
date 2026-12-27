@@ -1,9 +1,8 @@
-import { DigimonAttackTable } from '@/Components/Main/Game/DigimonAttackTable'
-import type { DigimonDetailsAttacksProps } from '@/Components/Main/Game/DigimonDetailsAttacks/DigimonDetailsAttacks.type'
-
 import { getTexts } from '@/Helpers/Language'
 
+import { DigimonAttackTable } from '@/Components/Main/Game/DigimonAttackTable'
 import '@/Components/Main/Game/DigimonDetailsAttacks/DigimonDetailsAttacks.style.css'
+import type { DigimonDetailsAttacksProps } from '@/Components/Main/Game/DigimonDetailsAttacks/DigimonDetailsAttacks.type'
 
 export function DigimonDetailsAttacks({ attacks }: DigimonDetailsAttacksProps) {
   const rows = attacks.map(({ label, attack }) => ({

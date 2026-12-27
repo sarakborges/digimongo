@@ -1,15 +1,16 @@
 import { type FormEvent, useState } from 'react'
 
-import { Button } from '@/DesignSystem/Button'
-import { Input } from '@/DesignSystem/Input'
-import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
-import type { PlayerFriendAddProps } from '@/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.type'
 import { FaUserPlus } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 import { formatFriendCode } from '@/Helpers/Systems/Friends'
 
+import { Button } from '@/DesignSystem/Button'
+import { Input } from '@/DesignSystem/Input'
+
+import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import '@/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.style.css'
+import type { PlayerFriendAddProps } from '@/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.type'
 
 export function PlayerFriendAdd({
   friendCode,

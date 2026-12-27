@@ -1,8 +1,9 @@
+import { formatFriendCode } from '@/Helpers/Systems/Friends'
+
 import { GameListItem } from '@/DesignSystem/GameListItem'
+
 import { PlayerAvatarIcon } from '@/Components/Main/Game/PlayerAvatarIcon'
 import type { PlayerFriendListItemProps } from '@/Components/Main/Game/PlayerFriendListItem/PlayerFriendListItem.type'
-
-import { formatFriendCode } from '@/Helpers/Systems/Friends'
 
 export function PlayerFriendListItem({
   name,

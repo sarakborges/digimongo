@@ -1,9 +1,10 @@
-import { GameListSortScreen } from '@/Components/Main/Game/GameListSortScreen'
-import type { PlayerFriendsSortButtonProps } from '@/Components/Main/Game/PlayerFriendsSortButton/PlayerFriendsSortButton.type'
 import { FaArrowDownAZ } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 import { getSortDirectionLabel } from '@/Helpers/Systems/Sorting'
+
+import { GameListSortScreen } from '@/Components/Main/Game/GameListSortScreen'
+import type { PlayerFriendsSortButtonProps } from '@/Components/Main/Game/PlayerFriendsSortButton/PlayerFriendsSortButton.type'
 
 export function PlayerFriendsSortButton({
   sortDirection,

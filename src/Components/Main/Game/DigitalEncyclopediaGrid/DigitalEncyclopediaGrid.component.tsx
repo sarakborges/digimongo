@@ -1,10 +1,10 @@
 import { GameDataTable } from '@/DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
-import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
-import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
-import type { DigitalEncyclopediaGridProps } from '@/Components/Main/Game/DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.type'
 
+import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
 import '@/Components/Main/Game/DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.style.css'
+import type { DigitalEncyclopediaGridProps } from '@/Components/Main/Game/DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.type'
+import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 
 export function DigitalEncyclopediaGrid({
   speciesList,

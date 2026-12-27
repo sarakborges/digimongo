@@ -1,9 +1,9 @@
-import type { DigimonTrainingPanelHeaderProps } from '@/Components/Main/Game/DigimonTrainingPanelHeader/DigimonTrainingPanelHeader.type'
 import { FaArrowRight } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/Main/Game/DigimonTrainingPanelHeader/DigimonTrainingPanelHeader.style.css'
+import type { DigimonTrainingPanelHeaderProps } from '@/Components/Main/Game/DigimonTrainingPanelHeader/DigimonTrainingPanelHeader.type'
 
 export function DigimonTrainingPanelHeader({
   currentCp,

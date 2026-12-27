@@ -1,5 +1,3 @@
-import { MainMenuScreenOption } from '@/Components/Main/Game/MainMenuScreenOption'
-import type { MainMenuScreenOptionsProps } from '@/Components/Main/Game/MainMenuScreenOptions/MainMenuScreenOptions.type'
 import {
   FaBookOpen,
   FaBoxOpen,
@@ -10,7 +8,9 @@ import {
 
 import { getTexts } from '@/Helpers/Language'
 
+import { MainMenuScreenOption } from '@/Components/Main/Game/MainMenuScreenOption'
 import '@/Components/Main/Game/MainMenuScreenOptions/MainMenuScreenOptions.style.css'
+import type { MainMenuScreenOptionsProps } from '@/Components/Main/Game/MainMenuScreenOptions/MainMenuScreenOptions.type'
 
 export function MainMenuScreenOptions({
   onOpenDigimons,

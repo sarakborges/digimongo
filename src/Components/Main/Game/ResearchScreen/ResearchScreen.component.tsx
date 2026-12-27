@@ -1,5 +1,8 @@
 import { type FC, useState } from 'react'
 
+import { getTexts } from '@/Helpers/Language'
+import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
+
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
@@ -8,10 +11,10 @@ import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
 import { GameTabs } from '@/Components/Main/Game/GameTabs'
 import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
 import { GameWorkInProgress } from '@/Components/Main/Game/GameWorkInProgress'
-import type { ResearchScreenProps, ResearchTab } from '@/Components/Main/Game/ResearchScreen/ResearchScreen.type'
-
-import { getTexts } from '@/Helpers/Language'
-import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
+import type {
+  ResearchScreenProps,
+  ResearchTab
+} from '@/Components/Main/Game/ResearchScreen/ResearchScreen.type'
 
 export const ResearchScreen: FC<ResearchScreenProps> = ({
   showIntroduction,
@@ -64,9 +67,14 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
         interactionState={swipe.interactionState}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => (
-          <GameScreenContentPanel role="tabpanel" aria-label={getTexts(
-            tab === 'compose' ? 'GAME_RESEARCH_COMPOSE' : 'GAME_RESEARCH_PATTERNS'
-          )}>
+          <GameScreenContentPanel
+            role="tabpanel"
+            aria-label={getTexts(
+              tab === 'compose'
+                ? 'GAME_RESEARCH_COMPOSE'
+                : 'GAME_RESEARCH_PATTERNS'
+            )}
+          >
             <GameWorkInProgress />
           </GameScreenContentPanel>
         )}

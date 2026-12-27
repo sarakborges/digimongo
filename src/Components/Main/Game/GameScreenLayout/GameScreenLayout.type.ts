@@ -1,11 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 type GameScreenLayer =
-  | 'background'
-  | 'foreground'
-  | 'overlay'
-  | 'dialog'
-  | 'modal'
+  'background' | 'foreground' | 'overlay' | 'dialog' | 'modal'
 
 export type GameScreenLayoutProps = Omit<
   HTMLAttributes<HTMLElement>,

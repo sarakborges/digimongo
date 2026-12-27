@@ -1,8 +1,7 @@
-import type { DigimonDetailsCapturedAtProps } from '@/Components/Main/Game/DigimonDetailsCapturedAt/DigimonDetailsCapturedAt.type'
-
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 
 import '@/Components/Main/Game/DigimonDetailsCapturedAt/DigimonDetailsCapturedAt.style.css'
+import type { DigimonDetailsCapturedAtProps } from '@/Components/Main/Game/DigimonDetailsCapturedAt/DigimonDetailsCapturedAt.type'
 
 export function DigimonDetailsCapturedAt({
   capturedAt,

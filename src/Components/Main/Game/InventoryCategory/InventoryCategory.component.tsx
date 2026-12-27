@@ -1,11 +1,12 @@
 import { useId, useState } from 'react'
 
-import { GameDataTable } from '@/DesignSystem/GameDataTable'
-import { InventoryItem } from '@/Components/Main/Game/InventoryItem'
-import type { InventoryCategoryProps } from '@/Components/Main/Game/InventoryCategory/InventoryCategory.type'
 import { FaChevronDown, FaChevronRight } from 'react-icons/fa6'
 
+import { GameDataTable } from '@/DesignSystem/GameDataTable'
+
 import '@/Components/Main/Game/InventoryCategory/InventoryCategory.style.css'
+import type { InventoryCategoryProps } from '@/Components/Main/Game/InventoryCategory/InventoryCategory.type'
+import { InventoryItem } from '@/Components/Main/Game/InventoryItem'
 
 export function InventoryCategory({
   category,

@@ -1,8 +1,7 @@
 import type { FC } from 'react'
 
-import type { ButtonProps } from '@/DesignSystem/Button/Button.type'
-
 import '@/DesignSystem/Button/Button.style.css'
+import type { ButtonProps } from '@/DesignSystem/Button/Button.type'
 import '@/DesignSystem/Button/ButtonDialogAction.style.css'
 import '@/DesignSystem/Button/ButtonMenuOption.style.css'
 import '@/DesignSystem/Button/ButtonSortOption.style.css'

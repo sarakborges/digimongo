@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import type { FC } from 'react'
 
+import { getTexts } from '@/Helpers/Language'
+
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import { LogoutConfirmationModal } from '@/Components/Main/Game/LogoutConfirmationModal'
-import { MainMenuScreenOptions } from '@/Components/Main/Game/MainMenuScreenOptions'
 import type { MainMenuScreenProps } from '@/Components/Main/Game/MainMenuScreen/MainMenuScreen.type'
-
-import { getTexts } from '@/Helpers/Language'
+import { MainMenuScreenOptions } from '@/Components/Main/Game/MainMenuScreenOptions'
 
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onClose,

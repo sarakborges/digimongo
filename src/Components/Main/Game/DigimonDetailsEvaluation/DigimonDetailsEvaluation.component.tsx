@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'react'
 
-import type { DigimonDetailsEvaluationProps } from '@/Components/Main/Game/DigimonDetailsEvaluation/DigimonDetailsEvaluation.type'
 import { FaStar } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/Main/Game/DigimonDetailsEvaluation/DigimonDetailsEvaluation.style.css'
+import type { DigimonDetailsEvaluationProps } from '@/Components/Main/Game/DigimonDetailsEvaluation/DigimonDetailsEvaluation.type'
 import '@/Components/Main/Game/DigimonDetailsEvaluation/DigimonDetailsEvaluationBars.style.css'
 
 export function DigimonDetailsEvaluation({

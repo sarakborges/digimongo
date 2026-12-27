@@ -1,9 +1,8 @@
-import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
-import type { GameScreenLayoutProps } from '@/Components/Main/Game/GameScreenLayout/GameScreenLayout.type'
-
 import '@/Components/Main/Game/GameScreenLayout/GameScreenLayout.style.css'
+import type { GameScreenLayoutProps } from '@/Components/Main/Game/GameScreenLayout/GameScreenLayout.type'
 import '@/Components/Main/Game/GameScreenLayout/GameScreenLayoutMotion.style.css'
 import '@/Components/Main/Game/GameScreenLayout/GameScreenLayoutVariants.style.css'
+import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
 
 export function GameScreenLayout({
   children,

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 
 import { ModalPortalTargetContext } from '@/DesignSystem/Modal/ModalPortalTarget.context'
-import type { GameViewportProps } from '@/Components/Global/GameViewport/GameViewport.type'
 
 import '@/Components/Global/GameViewport/GameViewport.style.css'
+import type { GameViewportProps } from '@/Components/Global/GameViewport/GameViewport.type'
 
 const GAME_VIEWPORT_WIDTH = 360
 const GAME_VIEWPORT_HEIGHT = 640

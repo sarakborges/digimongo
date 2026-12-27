@@ -1,10 +1,9 @@
 import type { CSSProperties } from 'react'
 
-import { GameCp } from '@/Components/Main/Game/GameCp'
-import { DigimonSpeciesIdentity } from '@/Components/Main/Game/DigimonSpeciesIdentity'
-import type { DigimonDetailsHeroProps } from '@/Components/Main/Game/DigimonDetailsHero/DigimonDetailsHero.type'
-
 import '@/Components/Main/Game/DigimonDetailsHero/DigimonDetailsHero.style.css'
+import type { DigimonDetailsHeroProps } from '@/Components/Main/Game/DigimonDetailsHero/DigimonDetailsHero.type'
+import { DigimonSpeciesIdentity } from '@/Components/Main/Game/DigimonSpeciesIdentity'
+import { GameCp } from '@/Components/Main/Game/GameCp'
 
 export function DigimonDetailsHero({
   cp,

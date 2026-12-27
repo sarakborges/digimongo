@@ -1,9 +1,5 @@
 import { useState } from 'react'
 
-import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
-import type { AuthenticationProps } from '@/Components/Main/Authentication/Authentication.type'
-import { AuthenticationForm } from '@/Components/Main/Authentication/AuthenticationForm'
-
 import {
   type AuthenticationMode,
   authenticatePlayer
@@ -11,6 +7,9 @@ import {
 import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/Main/Authentication/Authentication.style.css'
+import type { AuthenticationProps } from '@/Components/Main/Authentication/Authentication.type'
+import { AuthenticationForm } from '@/Components/Main/Authentication/AuthenticationForm'
+import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
 
 export function Authentication({
   initialMode = 'login',

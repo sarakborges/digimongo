@@ -1,7 +1,8 @@
-import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
-import type { DigimonCollectionSearchProps } from '@/Components/Main/Game/DigimonCollectionSearch/DigimonCollectionSearch.type'
-
 import { getTexts } from '@/Helpers/Language'
+
+import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
+
+import type { DigimonCollectionSearchProps } from '@/Components/Main/Game/DigimonCollectionSearch/DigimonCollectionSearch.type'
 
 export function DigimonCollectionSearch({
   value,

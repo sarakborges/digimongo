@@ -1,14 +1,5 @@
 import type { FC } from 'react'
 
-import { DigimonDetailsAttacks } from '@/Components/Main/Game/DigimonDetailsAttacks'
-import { DigimonDetailsCapturedAt } from '@/Components/Main/Game/DigimonDetailsCapturedAt'
-import { DigimonDetailsEvaluation } from '@/Components/Main/Game/DigimonDetailsEvaluation'
-import { DigimonDetailsHero } from '@/Components/Main/Game/DigimonDetailsHero'
-import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
-import { DigimonTrainingPanel } from '@/Components/Main/Game/DigimonTrainingPanel'
-import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
-import type { DigimonDetailsScreenPageProps } from '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.type'
-
 import {
   getDigimonAppraisalStars,
   getDigimonAttributePresentation,
@@ -16,6 +7,15 @@ import {
   getDigimonDisplayName
 } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
+
+import { DigimonDetailsAttacks } from '@/Components/Main/Game/DigimonDetailsAttacks'
+import { DigimonDetailsCapturedAt } from '@/Components/Main/Game/DigimonDetailsCapturedAt'
+import { DigimonDetailsEvaluation } from '@/Components/Main/Game/DigimonDetailsEvaluation'
+import { DigimonDetailsHero } from '@/Components/Main/Game/DigimonDetailsHero'
+import type { DigimonDetailsScreenPageProps } from '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.type'
+import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
+import { DigimonTrainingPanel } from '@/Components/Main/Game/DigimonTrainingPanel'
+import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 
 export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   digimon,

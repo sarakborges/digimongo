@@ -1,6 +1,6 @@
+import type { DigimonDetailsCarouselProps } from '@/Components/Main/Game/DigimonDetailsCarousel/DigimonDetailsCarousel.type'
 import { DigimonDetailsCarouselPage } from '@/Components/Main/Game/DigimonDetailsCarouselPage'
 import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
-import type { DigimonDetailsCarouselProps } from '@/Components/Main/Game/DigimonDetailsCarousel/DigimonDetailsCarousel.type'
 
 export function DigimonDetailsCarousel({
   digimon,

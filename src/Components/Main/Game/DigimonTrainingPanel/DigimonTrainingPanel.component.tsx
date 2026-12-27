@@ -1,14 +1,13 @@
 import type { FC } from 'react'
 
+import { getTexts } from '@/Helpers/Language'
+
+import { getDigimonTrainingPanelData } from '@/Components/Main/Game/DigimonTrainingPanel/DigimonTrainingPanel.helper'
+import '@/Components/Main/Game/DigimonTrainingPanel/DigimonTrainingPanel.style.css'
+import type { DigimonTrainingPanelProps } from '@/Components/Main/Game/DigimonTrainingPanel/DigimonTrainingPanel.type'
 import { DigimonTrainingPanelAction } from '@/Components/Main/Game/DigimonTrainingPanelAction'
 import { DigimonTrainingPanelHeader } from '@/Components/Main/Game/DigimonTrainingPanelHeader'
 import { DigimonTrainingPanelResources } from '@/Components/Main/Game/DigimonTrainingPanelResources'
-import { getDigimonTrainingPanelData } from '@/Components/Main/Game/DigimonTrainingPanel/DigimonTrainingPanel.helper'
-import type { DigimonTrainingPanelProps } from '@/Components/Main/Game/DigimonTrainingPanel/DigimonTrainingPanel.type'
-
-import { getTexts } from '@/Helpers/Language'
-
-import '@/Components/Main/Game/DigimonTrainingPanel/DigimonTrainingPanel.style.css'
 
 export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = (props) => {
   const presentation = getDigimonTrainingPanelData(props)

@@ -1,9 +1,9 @@
-import type { PlayerProfileStreaksProps } from '@/Components/Main/Game/PlayerProfileStreaks/PlayerProfileStreaks.type'
 import { FaCircle } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/Main/Game/PlayerProfileStreaks/PlayerProfileStreaks.style.css'
+import type { PlayerProfileStreaksProps } from '@/Components/Main/Game/PlayerProfileStreaks/PlayerProfileStreaks.type'
 
 export function PlayerProfileStreaks({
   dailyStreaks

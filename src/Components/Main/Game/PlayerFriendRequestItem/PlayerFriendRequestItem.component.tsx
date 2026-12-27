@@ -1,9 +1,11 @@
-import { Button } from '@/DesignSystem/Button'
-import { PlayerFriendListItem } from '@/Components/Main/Game/PlayerFriendListItem'
-import type { PlayerFriendRequestItemProps } from '@/Components/Main/Game/PlayerFriendRequestItem/PlayerFriendRequestItem.type'
 import { FaCheck, FaTrash, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
+
+import { Button } from '@/DesignSystem/Button'
+
+import { PlayerFriendListItem } from '@/Components/Main/Game/PlayerFriendListItem'
+import type { PlayerFriendRequestItemProps } from '@/Components/Main/Game/PlayerFriendRequestItem/PlayerFriendRequestItem.type'
 
 export function PlayerFriendRequestItem({
   request,

@@ -1,13 +1,13 @@
 import type { FC } from 'react'
 
+import { getTexts } from '@/Helpers/Language'
+import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile'
+
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import { PlayerFriendsSortButton } from '@/Components/Main/Game/PlayerFriendsSortButton'
-import { PlayerProfileScreenTabs } from '@/Components/Main/Game/PlayerProfileScreenTabs'
 import type { PlayerProfileScreenProps } from '@/Components/Main/Game/PlayerProfileScreen/PlayerProfileScreen.type'
-
-import { getTexts } from '@/Helpers/Language'
-import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile'
+import { PlayerProfileScreenTabs } from '@/Components/Main/Game/PlayerProfileScreenTabs'
 
 export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
   const screen = usePlayerProfileScreenState()

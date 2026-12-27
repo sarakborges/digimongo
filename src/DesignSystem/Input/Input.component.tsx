@@ -1,6 +1,5 @@
-import type { InputProps } from '@/DesignSystem/Input/Input.type'
-
 import '@/DesignSystem/Input/Input.style.css'
+import type { InputProps } from '@/DesignSystem/Input/Input.type'
 import '@/DesignSystem/Input/InputVariants.style.css'
 
 export function Input({

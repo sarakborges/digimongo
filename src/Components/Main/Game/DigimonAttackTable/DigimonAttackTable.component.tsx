@@ -1,10 +1,13 @@
-import type { DigimonAttackTableProps } from '@/Components/Main/Game/DigimonAttackTable/DigimonAttackTable.type'
-
 import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/Main/Game/DigimonAttackTable/DigimonAttackTable.style.css'
+import type { DigimonAttackTableProps } from '@/Components/Main/Game/DigimonAttackTable/DigimonAttackTable.type'
 
-export function DigimonAttackTable({ rows, ariaLabel, title }: DigimonAttackTableProps) {
+export function DigimonAttackTable({
+  rows,
+  ariaLabel,
+  title
+}: DigimonAttackTableProps) {
   const columnLabels = {
     name: getTexts('DIGIMON_ATTACK_COLUMN_ATTACK'),
     element: getTexts('DIGIMON_ATTACK_COLUMN_ELEMENT'),
@@ -15,7 +18,11 @@ export function DigimonAttackTable({ rows, ariaLabel, title }: DigimonAttackTabl
   return (
     <section className="digimon-attack-table" aria-label={ariaLabel}>
       {title && <h3 className="digimon-attack-table-title">{title}</h3>}
-      <div className="digimon-attack-table-content" role="table" aria-label={ariaLabel}>
+      <div
+        className="digimon-attack-table-content"
+        role="table"
+        aria-label={ariaLabel}
+      >
         <div className="digimon-attack-table-header" role="row">
           {Object.keys(columnLabels).map((column) => (
             <span

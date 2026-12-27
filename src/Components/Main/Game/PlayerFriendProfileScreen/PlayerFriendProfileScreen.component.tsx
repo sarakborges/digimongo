@@ -1,12 +1,12 @@
+import { getTexts } from '@/Helpers/Language'
+import { usePlayerFriendProfile } from '@/Helpers/Systems/Friends'
+
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import { PlayerFriendProfileActions } from '@/Components/Main/Game/PlayerFriendProfileActions'
+import type { PlayerFriendProfileScreenProps } from '@/Components/Main/Game/PlayerFriendProfileScreen/PlayerFriendProfileScreen.type'
 import { PlayerProfileIdentity } from '@/Components/Main/Game/PlayerProfileIdentity'
 import { PlayerProfileLevelProgress } from '@/Components/Main/Game/PlayerProfileLevelProgress'
-import type { PlayerFriendProfileScreenProps } from '@/Components/Main/Game/PlayerFriendProfileScreen/PlayerFriendProfileScreen.type'
-
-import { getTexts } from '@/Helpers/Language'
-import { usePlayerFriendProfile } from '@/Helpers/Systems/Friends'
 
 export function PlayerFriendProfileScreen({
   friend,

@@ -1,11 +1,6 @@
 import type { FC } from 'react'
 
 import type { DigimonDetailsScreenProps } from '@/Types'
-import { DigimonDetailsCarousel } from '@/Components/Main/Game/DigimonDetailsCarousel'
-import { DigimonDetailsScreenActions } from '@/Components/Main/Game/DigimonDetailsScreenActions'
-import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
-import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 
 import { getDigimonDisplayName } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
@@ -13,6 +8,12 @@ import {
   useDigimonDetailsCarousel,
   useDigimonDetailsScreenDialogs
 } from '@/Helpers/Systems/DigimonDetails'
+
+import { DigimonDetailsCarousel } from '@/Components/Main/Game/DigimonDetailsCarousel'
+import { DigimonDetailsScreenActions } from '@/Components/Main/Game/DigimonDetailsScreenActions'
+import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 
 export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   digimon,

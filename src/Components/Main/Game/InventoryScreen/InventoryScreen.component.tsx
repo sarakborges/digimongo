@@ -1,12 +1,3 @@
-import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
-import { GameTabs } from '@/Components/Main/Game/GameTabs'
-import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
-import { InventoryScreenControls } from '@/Components/Main/Game/InventoryScreenControls'
-import { InventoryScreenStatus } from '@/Components/Main/Game/InventoryScreenStatus'
-import { InventoryScreenTabs } from '@/Components/Main/Game/InventoryScreenTabs'
-import type { InventoryScreenProps } from '@/Components/Main/Game/InventoryScreen/InventoryScreen.type'
-
 import { getTexts } from '@/Helpers/Language'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 import {
@@ -15,6 +6,15 @@ import {
   usePlayerInventory
 } from '@/Helpers/Systems/Inventory'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
+
+import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { GameTabs } from '@/Components/Main/Game/GameTabs'
+import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
+import type { InventoryScreenProps } from '@/Components/Main/Game/InventoryScreen/InventoryScreen.type'
+import { InventoryScreenControls } from '@/Components/Main/Game/InventoryScreenControls'
+import { InventoryScreenStatus } from '@/Components/Main/Game/InventoryScreenStatus'
+import { InventoryScreenTabs } from '@/Components/Main/Game/InventoryScreenTabs'
 
 const inventoryTabValues: readonly InventoryScreenTab[] = ['items', 'resources']
 

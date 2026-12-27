@@ -14,7 +14,8 @@
     .button[data-control='game-data-table-entry']
   )[data-variant='inventory']
   .game-data-table-entry-visual {
-  border: var(--border-width) solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--palette-cyan) 42%, transparent);
   border-radius: var(--radius-md);
   color: var(--palette-cyan);
   background: color-mix(in srgb, var(--palette-blue) 12%, transparent);

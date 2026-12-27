@@ -1,8 +1,7 @@
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
-import { PlayerFriendRequestsPage } from '@/Components/Main/Game/PlayerFriendRequestsPage'
-import type { PlayerFriendRequestsProps } from '@/Components/Main/Game/PlayerFriendRequests/PlayerFriendRequests.type'
-
 import '@/Components/Main/Game/PlayerFriendRequests/PlayerFriendRequests.style.css'
+import type { PlayerFriendRequestsProps } from '@/Components/Main/Game/PlayerFriendRequests/PlayerFriendRequests.type'
+import { PlayerFriendRequestsPage } from '@/Components/Main/Game/PlayerFriendRequestsPage'
 
 export function PlayerFriendRequests({
   sent,

@@ -1,7 +1,8 @@
 import type { ComponentProps } from 'react'
 
-import { CaptureScreenFailureResult } from '@/Components/Main/Game/CaptureScreenFailureResult/CaptureScreenFailureResult.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { CaptureScreenFailureResult } from '@/Components/Main/Game/CaptureScreenFailureResult/CaptureScreenFailureResult.component'
 
 const meta = {
   title:

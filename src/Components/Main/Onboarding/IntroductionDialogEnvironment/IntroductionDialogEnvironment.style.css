@@ -12,7 +12,8 @@
   left: 50%;
   width: 330px;
   aspect-ratio: 1;
-  border: var(--border-width) solid color-mix(in srgb, var(--palette-blue) 24%, transparent);
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--palette-blue) 24%, transparent);
   border-radius: 50%;
   content: '';
   transform: translate(-50%, -50%);

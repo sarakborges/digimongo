@@ -1,15 +1,15 @@
-import { Modal } from '@/DesignSystem/Modal'
-import { DigimonEvolutionModalActions } from '@/Components/Main/Game/DigimonEvolutionModalActions'
-import { DigimonEvolutionProgress } from '@/Components/Main/Game/DigimonEvolutionProgress'
-import { DigimonEvolutionRequirementsList } from '@/Components/Main/Game/DigimonEvolutionRequirementsList'
-import type { DigimonEvolutionModalProps } from '@/Components/Main/Game/DigimonEvolutionModal/DigimonEvolutionModal.type'
-
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import { useDigimonEvolutionComposition } from '@/Helpers/DigimonEvolution'
 import { getTexts } from '@/Helpers/Language'
 
+import { Modal } from '@/DesignSystem/Modal'
+
 import '@/Components/Main/Game/DigimonEvolutionModal/DigimonEvolutionModal.style.css'
+import type { DigimonEvolutionModalProps } from '@/Components/Main/Game/DigimonEvolutionModal/DigimonEvolutionModal.type'
+import { DigimonEvolutionModalActions } from '@/Components/Main/Game/DigimonEvolutionModalActions'
+import { DigimonEvolutionProgress } from '@/Components/Main/Game/DigimonEvolutionProgress'
+import { DigimonEvolutionRequirementsList } from '@/Components/Main/Game/DigimonEvolutionRequirementsList'
 
 export function DigimonEvolutionModal({
   open,
