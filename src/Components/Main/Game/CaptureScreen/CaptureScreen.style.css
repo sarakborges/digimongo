@@ -1,0 +1,3 @@
+.game-screen-layout[data-capture-screen] {
+  padding: 84px var(--space-8) var(--space-15);
+}

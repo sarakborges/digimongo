@@ -1,3 +1,7 @@
+.game-screen-layout[data-capture-success-screen] {
+  padding: var(--space-6) var(--space-6) var(--space-15);
+}
+
 .capture-success-screen-content {
   display: grid;
   flex: 0 1 auto;

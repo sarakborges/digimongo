@@ -14,8 +14,6 @@ export function GameScreenLayout({
   enterAnimation,
   exitAnimation,
   isExiting,
-  alignItems,
-  insets,
   layer,
   touchAction,
   ...attributes
@@ -28,8 +26,6 @@ export function GameScreenLayout({
       data-enter-animation={enterAnimation}
       data-exit-animation={exitAnimation}
       data-exiting={isExiting ? 'true' : undefined}
-      data-align-items={alignItems}
-      data-insets={insets}
       data-layer={layer}
       data-touch-action={touchAction}
     >

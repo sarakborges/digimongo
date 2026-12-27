@@ -27,7 +27,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
   return (
     <GameScreenLayout
       layer="background"
-      insets="loading"
+      data-loading-screen
       enterAnimation={isReady ? undefined : 'slide-up'}
       exitAnimation="fade"
       isExiting={isReady}

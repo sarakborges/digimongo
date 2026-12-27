@@ -19,8 +19,6 @@ export type GameScreenLayoutProps = Omit<
   enterAnimation?: 'fade' | 'slide-up'
   exitAnimation?: 'fade'
   isExiting?: boolean
-  alignItems?: 'center'
-  insets?: 'capture' | 'world-point' | 'dialog' | 'loading'
   layer?: GameScreenLayer
   touchAction?: 'pan-y' | 'manipulation'
 }

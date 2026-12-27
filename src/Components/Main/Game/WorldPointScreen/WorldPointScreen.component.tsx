@@ -6,6 +6,8 @@ import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollAre
 import { WorldPointScreenHeader } from '@/Components/Main/Game/WorldPointScreenHeader'
 import type { WorldPointScreenProps } from '@/Components/Main/Game/WorldPointScreen/WorldPointScreen.type'
 
+import '@/Components/Main/Game/WorldPointScreen/WorldPointScreen.style.css'
+
 export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   variant,
   ariaLabel,
@@ -22,8 +24,7 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   return (
     <GameScreenLayout
       layer="overlay"
-      insets="world-point"
-      alignItems="center"
+      data-world-point-screen
       enterAnimation="slide-up"
       aria-label={ariaLabel}
       closeButton={closeButton}

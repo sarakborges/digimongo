@@ -43,23 +43,3 @@
   > * {
   pointer-events: auto;
 }
-
-.game-screen-layout[data-align-items='center'] {
-  align-items: center;
-}
-
-.game-screen-layout[data-insets='world-point'] {
-  padding: 88px var(--screen-gutter) var(--space-15);
-}
-
-.game-screen-layout[data-insets='capture'] {
-  padding: 84px var(--space-8) var(--space-15);
-}
-
-.game-screen-layout[data-insets='dialog'] {
-  padding: var(--space-6) var(--space-6) var(--space-15);
-}
-
-.game-screen-layout[data-insets='loading'] {
-  padding: var(--space-6) 40px var(--space-15);
-}

@@ -15,6 +15,8 @@ import {
   useCaptureSuccess
 } from '@/Helpers/Systems/Capture'
 
+import '@/Components/Main/Game/CaptureScreen/CaptureScreen.style.css'
+
 export const CaptureScreen: FC<CaptureScreenProps> = ({
   encounter,
   species,
@@ -40,7 +42,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
   return (
     <GameScreenLayout
       layer="overlay"
-      insets="capture"
+      data-capture-screen
       enterAnimation="slide-up"
       data-capture-status={minigame.status}
       aria-label={getTexts('GAME_CAPTURE_SCREEN_LABEL', {
