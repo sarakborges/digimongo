@@ -17,8 +17,8 @@
 .game-screen-content-panel-controls {
   position: absolute;
   z-index: 2;
-  right: var(--screen-gutter);
-  bottom: var(--screen-gutter);
+  right: var(--space-4);
+  bottom: var(--space-4);
   display: flex;
   flex-direction: column;
   align-items: flex-end;

@@ -34,7 +34,7 @@
   inset: 0;
   align-items: flex-end;
   justify-content: flex-end;
-  padding: var(--screen-gutter);
+  padding: var(--space-4);
   pointer-events: none;
 }
 

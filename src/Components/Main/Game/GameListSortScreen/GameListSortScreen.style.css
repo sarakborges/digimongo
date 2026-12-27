@@ -7,8 +7,8 @@
 
 .game-list-sort-screen-trigger {
   position: absolute;
-  right: var(--screen-gutter);
-  bottom: var(--screen-gutter);
+  right: var(--space-4);
+  bottom: var(--space-4);
   pointer-events: auto;
 }
 
@@ -20,7 +20,7 @@
   width: var(--icon-size-xs);
   height: var(--icon-size-xs);
   place-items: center;
-  border-radius: 50%;
+  border: 50%;
   color: var(--palette-white);
   background: var(--palette-navy);
   font-size: var(--font-size-xs);
