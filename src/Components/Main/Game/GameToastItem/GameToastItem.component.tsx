@@ -1,8 +1,8 @@
 import { type FC, useEffect } from 'react'
 
-import type { GameToastItemProps } from './GameToastItem.type'
+import type { GameToastItemProps } from '@/Components/Main/Game/GameToastItem/GameToastItem.type'
 
-import './GameToastItem.style.css'
+import '@/Components/Main/Game/GameToastItem/GameToastItem.style.css'
 
 export const GameToastItem: FC<GameToastItemProps> = ({ toast, onDismiss }) => {
   useEffect(() => {

@@ -1,11 +1,11 @@
 import type { FC } from 'react'
 
-import { GameToastItem } from '../GameToastItem'
-import type { GameToastStackProps } from './GameToastStack.type'
+import { GameToastItem } from '@/Components/Main/Game/GameToastItem'
+import type { GameToastStackProps } from '@/Components/Main/Game/GameToastStack/GameToastStack.type'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './GameToastStack.style.css'
+import '@/Components/Main/Game/GameToastStack/GameToastStack.style.css'
 
 export const GameToastStack: FC<GameToastStackProps> = ({
   toasts,

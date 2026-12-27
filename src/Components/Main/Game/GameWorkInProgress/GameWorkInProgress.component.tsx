@@ -1,6 +1,6 @@
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './GameWorkInProgress.style.css'
+import '@/Components/Main/Game/GameWorkInProgress/GameWorkInProgress.style.css'
 
 export function GameWorkInProgress() {
   return (

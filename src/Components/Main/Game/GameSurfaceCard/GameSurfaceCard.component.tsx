@@ -1,6 +1,6 @@
-import type { GameSurfaceCardProps } from './GameSurfaceCard.type'
+import type { GameSurfaceCardProps } from '@/Components/Main/Game/GameSurfaceCard/GameSurfaceCard.type'
 
-import './GameSurfaceCard.style.css'
+import '@/Components/Main/Game/GameSurfaceCard/GameSurfaceCard.style.css'
 
 export function GameSurfaceCard({
   children,

@@ -1,11 +1,11 @@
-import { GameDataTableEntry } from '../../../../DesignSystem/GameDataTableEntry'
-import { GameListItem } from '../../../../DesignSystem/GameListItem'
-import type { InventoryItemProps } from './InventoryItem.type'
+import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
+import { GameListItem } from '@/DesignSystem/GameListItem'
+import type { InventoryItemProps } from '@/Components/Main/Game/InventoryItem/InventoryItem.type'
 import { FaBoxOpen, FaGift } from 'react-icons/fa6'
 
-import { getTexts } from '../../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 
-import './InventoryItem.style.css'
+import '@/Components/Main/Game/InventoryItem/InventoryItem.style.css'
 
 export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
   const icon =
