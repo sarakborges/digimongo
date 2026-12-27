@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 
 import { getTextLocale, getTexts } from '@/Helpers/Language'
-import { getVisibleFriends } from '@/Helpers/Systems/Friends'
+import { getGroupedVisibleFriends, getVisibleFriends } from '@/Helpers/Systems/Friends'
 
 import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
+import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import { PlayerFriendGiftStatus } from '@/Components/Main/Game/PlayerFriendGiftStatus'
 import { PlayerFriendListItem } from '@/Components/Main/Game/PlayerFriendListItem'
@@ -21,6 +22,10 @@ export function PlayerFriendsList({
   const visibleFriends = useMemo(
     () => getVisibleFriends({ friends, searchTerm, locale, sortDirection, sortMethod }),
     [friends, locale, searchTerm, sortDirection, sortMethod]
+  )
+  const groupedFriends = useMemo(
+    () => getGroupedVisibleFriends(visibleFriends, sortMethod, locale),
+    [locale, sortMethod, visibleFriends]
   )
 
   if (friends.length === 0) {
@@ -40,22 +45,26 @@ export function PlayerFriendsList({
       />
       {visibleFriends.length > 0 ? (
         <GameScreenScrollArea role="list">
-          {visibleFriends.map((friend) => (
-            <PlayerFriendListItem
-              key={friend.id}
-              name={friend.name}
-              friendCode={friend.friendCode}
-              ariaLabel={getTexts('GAME_FRIENDS_OPEN_PROFILE_LABEL', {
-                '{{NAME}}': friend.name
-              })}
-              onClick={() => onSelect(friend)}
-              status={
-                <PlayerFriendGiftStatus
-                  receivedAt={friend.pendingGiftReceivedAt}
-                  sentAt={friend.pendingGiftSentAt}
+          {groupedFriends.map(({ label, items }) => (
+            <GameListGroup key={label} label={label}>
+              {items.map((friend) => (
+                <PlayerFriendListItem
+                  key={friend.id}
+                  name={friend.name}
+                  friendCode={friend.friendCode}
+                  ariaLabel={getTexts('GAME_FRIENDS_OPEN_PROFILE_LABEL', {
+                    '{{NAME}}': friend.name
+                  })}
+                  onClick={() => onSelect(friend)}
+                  status={
+                    <PlayerFriendGiftStatus
+                      receivedAt={friend.pendingGiftReceivedAt}
+                      sentAt={friend.pendingGiftSentAt}
+                    />
+                  }
                 />
-              }
-            />
+              ))}
+            </GameListGroup>
           ))}
         </GameScreenScrollArea>
       ) : (
