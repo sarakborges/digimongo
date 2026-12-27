@@ -12,6 +12,8 @@ import { handleSwipePointerDown } from './handleSwipePointerDown.helper'
 import { handleSwipePointerMove } from './handleSwipePointerMove.helper'
 import { handleSwipePointerUp } from './handleSwipePointerUp.helper'
 import { handleSwipeTransitionEnd } from './handleSwipeTransitionEnd.helper'
+import { getSwipeSettleOffset } from './getSwipeSettleOffset.helper'
+import { getSwipeViewport } from './getSwipeViewport.helper'
 import type {
   SwipeGestureContext,
   SwipeGestureState,
@@ -45,6 +47,26 @@ export function useSwipeGesture<Target>({
   }
 
   return {
+    navigateTo: (
+      target: Target,
+      direction: SwipeDirection,
+      steps = 1
+    ) => {
+      if (swipeState !== null) return
+
+      const surface = surfaceRef.current
+      const viewport = surface
+        ? getSwipeViewport(surface, getViewport)
+        : null
+      const width = viewport?.getBoundingClientRect().width ?? 360
+
+      setSwipeState({
+        offsetX: getSwipeSettleOffset(direction, width * steps),
+        target,
+        status: 'settling'
+      })
+    },
+    navigationTarget: swipeState?.target ?? null,
     handlePointerDown: (event: ReactPointerEvent<HTMLElement>) =>
       handleSwipePointerDown(event, context),
     handlePointerMove: (event: ReactPointerEvent<HTMLElement>) =>

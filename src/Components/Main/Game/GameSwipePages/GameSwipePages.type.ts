@@ -10,6 +10,7 @@ export type GameSwipePagesProps<Item> = {
   getKey: (item: Item) => string | number
   pageStyle: CSSProperties
   interactionState?: SwipeInteractionState
+  targetIndex?: number
   variant?: 'tabs' | 'details'
   onTransitionEnd: TransitionEventHandler<HTMLDivElement>
   renderPage: (item: Item, position: SwipePagePosition) => ReactNode

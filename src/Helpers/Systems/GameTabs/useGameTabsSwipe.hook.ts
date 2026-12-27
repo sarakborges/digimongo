@@ -7,7 +7,7 @@ export function useGameTabsSwipe<T extends string>({
   onNavigate,
   onBoundarySwipe
 }: UseGameTabsSwipeProps<T>) {
-  return useSwipeGesture({
+  const swipe = useSwipeGesture({
     getNavigationTarget: (direction) =>
       tabValues[tabValues.indexOf(activeTab) + direction] ?? null,
     onNavigate,
@@ -18,4 +18,21 @@ export function useGameTabsSwipe<T extends string>({
       !(event.target instanceof Element) ||
       event.target.closest('[data-game-tabs-swipe]') === event.currentTarget
   })
+
+  return {
+    ...swipe,
+    navigateTo: (target: T) => {
+      const activeIndex = tabValues.indexOf(activeTab)
+      const targetIndex = tabValues.indexOf(target)
+      const steps = Math.abs(targetIndex - activeIndex)
+
+      if (steps === 0) return
+
+      swipe.navigateTo(target, targetIndex > activeIndex ? 1 : -1, steps)
+    },
+    targetIndex:
+      swipe.navigationTarget === null
+        ? undefined
+        : tabValues.indexOf(swipe.navigationTarget)
+  }
 }
