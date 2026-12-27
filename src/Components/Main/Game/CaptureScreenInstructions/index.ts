@@ -1,1 +1,1 @@
-export { CaptureScreenInstructions } from './CaptureScreenInstructions.component'
+export { CaptureScreenInstructions } from '@/Components/Main/Game/CaptureScreenInstructions/CaptureScreenInstructions.component'

@@ -1,5 +1,5 @@
-export { DigimonAttackTable } from './DigimonAttackTable.component'
+export { DigimonAttackTable } from '@/Components/Main/Game/DigimonAttackTable/DigimonAttackTable.component'
 export type {
   DigimonAttackTableProps,
   DigimonAttackTableRow
-} from './DigimonAttackTable.type'
+} from '@/Components/Main/Game/DigimonAttackTable/DigimonAttackTable.type'

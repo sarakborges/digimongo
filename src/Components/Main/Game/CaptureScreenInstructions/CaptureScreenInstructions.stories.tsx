@@ -1,4 +1,4 @@
-import { CaptureScreenInstructions } from './CaptureScreenInstructions.component'
+import { CaptureScreenInstructions } from '@/Components/Main/Game/CaptureScreenInstructions/CaptureScreenInstructions.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {

@@ -1,5 +1,5 @@
-export { CaptureRewardsResourceList } from './CaptureRewardsResourceList.component'
+export { CaptureRewardsResourceList } from '@/Components/Main/Game/CaptureRewardsResourceList/CaptureRewardsResourceList.component'
 export type {
   CaptureRewardsResourceEntry,
   CaptureRewardsResourceListProps
-} from './CaptureRewardsResourceList.type'
+} from '@/Components/Main/Game/CaptureRewardsResourceList/CaptureRewardsResourceList.type'

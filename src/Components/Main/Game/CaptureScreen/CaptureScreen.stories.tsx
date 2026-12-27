@@ -1,8 +1,8 @@
-import type { DigimonEncounter } from '../../../../Types'
-import { CaptureScreen } from './CaptureScreen.component'
+import type { DigimonEncounter } from '@/Types'
+import { CaptureScreen } from '@/Components/Main/Game/CaptureScreen/CaptureScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 const species = Object.values(DIGIMON_SPECIES)[0]
 const encounter: DigimonEncounter = {

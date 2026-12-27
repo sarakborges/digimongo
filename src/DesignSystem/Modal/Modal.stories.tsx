@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { Modal } from './Modal.component'
+import { Modal } from '@/DesignSystem/Modal/Modal.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {

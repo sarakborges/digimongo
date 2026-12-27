@@ -1,2 +1,2 @@
-export { AsyncOperationFeedback } from './AsyncOperationFeedback.component'
-export type { AsyncOperationFeedbackProps } from './AsyncOperationFeedback.type'
+export { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback/AsyncOperationFeedback.component'
+export type { AsyncOperationFeedbackProps } from '@/Components/Global/AsyncOperationFeedback/AsyncOperationFeedback.type'
