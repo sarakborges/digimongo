@@ -51,6 +51,7 @@ export function DigitalEncyclopediaScreen({
         speciesById={speciesById}
         selectedSpecies={screen.selectedSpecies}
         speciesList={screen.speciesList}
+        sortMethod={screen.sortMethod}
         searchTerm={screen.searchTerm}
         viewFormat={screen.viewFormat}
         onSearchChange={screen.handleSearchChange}
