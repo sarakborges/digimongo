@@ -7,7 +7,7 @@ export function startPlayerRangeAnimationFrame(
   if (
     state.animationFrame !== null ||
     state.isDisposed() ||
-    !state.mapContainer.classList.contains('game-map-visible')
+    state.mapContainer.dataset.visible !== 'true'
   ) {
     return
   }

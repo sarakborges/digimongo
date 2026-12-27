@@ -15,7 +15,7 @@ export function updatePlayerRangeAnimationFrame(
     return
   }
 
-  if (!state.mapContainer.classList.contains('game-map-visible')) {
+  if (state.mapContainer.dataset.visible !== 'true') {
     state.animationFrame = null
     return
   }

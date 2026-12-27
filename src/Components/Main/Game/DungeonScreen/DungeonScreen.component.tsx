@@ -18,7 +18,6 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({
     ariaLabel={getTexts('GAME_DUNGEON_SCREEN_LABEL', {
       '{{NAME}}': point.name
     })}
-    categoryLabel={getTexts('GAME_DUNGEON_CATEGORY_LABEL')}
     name={point.name}
     imageUrl={point.imageUrl}
     closeButton={

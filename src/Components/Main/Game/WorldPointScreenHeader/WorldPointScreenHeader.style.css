@@ -18,31 +18,11 @@
   --world-point-screen-accent: var(--palette-lilac);
 }
 
-.world-point-screen-hero {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-6);
-  width: 100%;
-}
-
 .world-point-screen-header {
   display: grid;
   justify-items: center;
   width: 100%;
   text-align: center;
-}
-
-.world-point-screen-header-content[data-variant='dungeon']
-  .world-point-screen-header {
-  gap: var(--space-2);
-}
-
-.world-point-screen-eyebrow {
-  margin: 0;
-  color: var(--world-point-screen-accent);
-  font-size: var(--font-size-xs);
-  font-weight: 850;
-  letter-spacing: var(--letter-spacing-wider);
 }
 
 .world-point-screen-title {
