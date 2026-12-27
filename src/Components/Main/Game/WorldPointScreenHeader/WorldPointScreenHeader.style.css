@@ -53,7 +53,7 @@
   font-weight: 850;
   line-height: 1.12;
   overflow-wrap: anywhere;
-  text-shadow: 0 0 18px
+  text-shadow: 0 0 var(--shadow-blur-md)
     color-mix(in srgb, var(--world-point-screen-accent) 24%, transparent);
 }
 

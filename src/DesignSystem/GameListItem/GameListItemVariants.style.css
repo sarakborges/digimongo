@@ -1,7 +1,7 @@
 .game-list-item[data-variant='inventory'] [data-slot='leading'] {
-  flex: 0 0 56px;
-  width: 56px;
-  height: 56px;
+  flex: 0 0 var(--list-item-artwork-size);
+  width: var(--list-item-artwork-size);
+  height: var(--list-item-artwork-size);
   border: var(--border-width) solid color-mix(in srgb, var(--palette-cyan) 42%, transparent);
   border-radius: var(--radius-md);
   color: var(--palette-cyan);

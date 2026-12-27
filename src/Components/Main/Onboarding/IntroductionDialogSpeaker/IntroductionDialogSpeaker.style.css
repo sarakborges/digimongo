@@ -7,14 +7,14 @@
 .introduction-dialog-avatar {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: var(--avatar-size-large);
+  height: var(--avatar-size-large);
   overflow: hidden;
   border: var(--border-width-strong) solid color-mix(in srgb, var(--palette-cyan) 68%, transparent);
   border-radius: 50%;
   color: var(--palette-white);
   background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--palette-cyan) 24%, transparent);
+  box-shadow: 0 0 var(--shadow-blur-md) color-mix(in srgb, var(--palette-cyan) 24%, transparent);
 }
 
 .introduction-dialog-avatar [data-slot='avatar-image'] {

@@ -32,7 +32,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--palette-cyan);
-  box-shadow: 0 0 18px 5px
+  box-shadow: 0 0 var(--shadow-blur-md) 5px
     color-mix(in srgb, var(--palette-cyan) 50%, transparent);
 }
 

@@ -15,7 +15,7 @@
 
 .player-profile-screen-level-heading [data-slot='level-value'] {
   color: var(--palette-blue);
-  font-size: 42px;
+  font-size: var(--font-size-display-sm);
   font-weight: 900;
   line-height: 0.95;
   font-variant-numeric: tabular-nums;

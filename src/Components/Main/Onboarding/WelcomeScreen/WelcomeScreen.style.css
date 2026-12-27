@@ -25,7 +25,7 @@
   max-width: 380px;
   margin: 0;
   color: var(--palette-white);
-  font-size: 46px;
+  font-size: var(--font-size-display-md);
   font-weight: 900;
   line-height: 0.98;
   letter-spacing: -var(--letter-spacing-wide);
