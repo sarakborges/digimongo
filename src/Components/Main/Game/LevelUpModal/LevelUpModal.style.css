@@ -11,12 +11,12 @@
   font-size: var(--font-size-xl);
   font-weight: 900;
   letter-spacing: var(--letter-spacing-wider);
-  text-shadow: 0 0 18px var(--palette-cyan);
+  text-shadow: 0 0 var(--shadow-blur-md) var(--palette-cyan);
 }
 
 .level-up-modal-level {
   color: var(--palette-white);
-  font-size: 88px;
+  font-size: var(--font-size-display-lg);
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   line-height: 1;

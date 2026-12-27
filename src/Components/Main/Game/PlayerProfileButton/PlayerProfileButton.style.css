@@ -7,7 +7,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-1);
-  width: 88px;
+  width: var(--profile-button-size);
   color: var(--palette-white);
   text-shadow: 0 1px 4px
     color-mix(in srgb, var(--palette-navy) 90%, transparent);
@@ -16,8 +16,8 @@
 
 .player-profile-button-control {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: var(--control-height);
+  height: var(--control-height);
   pointer-events: auto;
 }
 
@@ -27,7 +27,7 @@
   bottom: -4px;
   display: grid;
   place-items: center;
-  min-width: 24px;
+  min-width: var(--icon-size-lg);
   height: 16px;
   padding: 0 var(--space-1);
   border: 0;
