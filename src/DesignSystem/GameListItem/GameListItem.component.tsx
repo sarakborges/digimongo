@@ -15,7 +15,7 @@ export function GameListItem({
   disabled = false,
   variant
 }: GameListItemProps) {
-  const copy = (
+  const itemContent = (
     <>
       <strong data-slot="title">{title}</strong>
       {description != null && (
@@ -28,9 +28,9 @@ export function GameListItem({
     <>
       {leading != null && <span data-slot="leading">{leading}</span>}
       {variant === 'training-resource' ? (
-        copy
+        itemContent
       ) : (
-        <span data-slot="copy">{copy}</span>
+        <span data-slot="copy">{itemContent}</span>
       )}
       {trailing != null && <span data-slot="trailing">{trailing}</span>}
     </>

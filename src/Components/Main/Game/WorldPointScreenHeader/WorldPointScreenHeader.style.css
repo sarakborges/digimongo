@@ -67,7 +67,11 @@
   border: 3px solid
     color-mix(in srgb, var(--world-point-screen-accent) 54%, transparent);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--world-point-screen-accent) 9%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--world-point-screen-accent) 9%,
+    transparent
+  );
   box-shadow:
     0 0 0 8px
       color-mix(in srgb, var(--world-point-screen-accent) 9%, transparent),
