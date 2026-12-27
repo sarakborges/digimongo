@@ -244,6 +244,10 @@ A implementação usa os movimentos elementares horizontal, vertical, diagonal e
 
 Os valores definitivos devem ser ajustados por testes de jogabilidade.
 
+#### Ajuste por estágio
+
+Digimons do estágio **Rookie** recebem um multiplicador de 1,25 sobre `movementSpeed` e, quando disponível, sobre os limites mínimo e máximo de `movementSpeedRange`. O ajuste é aplicado ao iniciar o minigame; os dados originais da espécie permanecem inalterados. Outros estágios usam os valores definidos na própria espécie.
+
 ### 7.3 Dificuldade como combinação de fatores
 
 A dificuldade não deve ser determinada por um único atributo.

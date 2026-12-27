@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import type { DigimonCollectionSortMethod } from '../../../Types'
+import type { UseDigimonCollectionScreenProps } from './useDigimonCollectionScreen.type'
+
 import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
 import { getTextLocale, getTexts } from '../../Language'
 import { getNextSortDirection } from '../Sorting'
 import { getDigimonStageIndex } from './getDigimonStageIndex.helper'
 import { getDigimonCollectionSortLabel } from './getDigimonCollectionSortLabel.helper'
 import { usePersistentDigimonCollectionSort } from './usePersistentDigimonCollectionSort.hook'
-import type { UseDigimonCollectionScreenProps } from './useDigimonCollectionScreen.type'
 
 export function useDigimonCollectionScreen({
   collection,
@@ -42,7 +43,9 @@ export function useDigimonCollectionScreen({
           displayName
             .toLocaleLowerCase(getTextLocale())
             .includes(normalizedSearch) ||
-          speciesName.toLocaleLowerCase(getTextLocale()).includes(normalizedSearch)
+          speciesName
+            .toLocaleLowerCase(getTextLocale())
+            .includes(normalizedSearch)
         )
       })
       .sort((left, right) => {

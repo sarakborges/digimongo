@@ -29,7 +29,11 @@ export function GameListGroup({ label, children }: GameListGroupProps) {
           </button>
         </h2>
       )}
-      <div id={contentId} className="game-list-group-content" hidden={!expanded}>
+      <div
+        id={contentId}
+        className="game-list-group-content"
+        hidden={!expanded}
+      >
         {children}
       </div>
     </section>

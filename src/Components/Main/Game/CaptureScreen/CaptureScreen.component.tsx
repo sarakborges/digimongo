@@ -4,8 +4,8 @@ import type { FC } from 'react'
 import { getDigimonCp } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 import {
-  useCaptureFailureFlow,
   getCaptureSettingsForStage,
+  useCaptureFailureFlow,
   useCaptureMinigame,
   useCaptureSuccess
 } from '@/Helpers/Systems/Capture'

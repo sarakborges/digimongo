@@ -57,7 +57,6 @@ export function usePlayerProfile() {
     }
   }
 
-
   async function markPageSeen(pageId: string): Promise<boolean> {
     if (!profile || !pageId.trim()) return false
 
