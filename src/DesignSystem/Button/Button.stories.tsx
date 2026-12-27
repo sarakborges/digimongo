@@ -18,6 +18,10 @@ export const Default: Story = {
   args: {} as unknown as ComponentProps<typeof Button>
 }
 
+export const Navy: Story = {
+  args: { variant: 'navy', children: 'Navy button' }
+}
+
 export const Tab: Story = {
   args: { variant: 'tab', children: 'Overview' }
 }

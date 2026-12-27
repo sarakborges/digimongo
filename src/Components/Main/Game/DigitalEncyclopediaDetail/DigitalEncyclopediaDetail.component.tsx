@@ -26,7 +26,6 @@ export function DigitalEncyclopediaDetail({
       <DigitalEncyclopediaDetailFacts species={species} />
       <DigimonEvolutionCard
         species={species}
-        title="POSSIBLE EVOLUTIONS"
         onSelectSpecies={onSelectSpecies}
       />
       {species.referenceAttacks?.length ? (

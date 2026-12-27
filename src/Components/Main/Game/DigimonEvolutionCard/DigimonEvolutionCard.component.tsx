@@ -15,10 +15,10 @@ import { DigimonEvolutionTarget } from '@/Components/Main/Game/DigimonEvolutionT
 export function DigimonEvolutionCard({
   species,
   resources,
-  title,
   onSelectSpecies,
   onEvolve
 }: DigimonEvolutionCardProps) {
+  const title = getTexts('DIGIMON_EVOLUTION_TITLE')
   const patterns = getDigimonEvolutionPatterns(species)
   const [selectedPattern, setSelectedPattern] = useState<DigimonPattern | null>(
     null
@@ -30,9 +30,9 @@ export function DigimonEvolutionCard({
     <>
       <section
         className="digimon-evolution-card"
-        aria-label={title ?? getTexts('DIGIMON_EVOLUTION_TITLE')}
+        aria-label={title}
       >
-        {title && <h2 className="digimon-evolution-card-title">{title}</h2>}
+        <h2 className="digimon-evolution-card-title">{title}</h2>
         <div className="digimon-evolution-card-targets">
           {patterns.map((pattern) => {
             const target = DIGIMON_SPECIES[pattern.targetSpeciesId]

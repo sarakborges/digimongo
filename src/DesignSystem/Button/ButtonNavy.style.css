@@ -1,0 +1,11 @@
+.button[data-button-variant='navy'] {
+  color: var(--palette-white);
+  background-color: var(--palette-navy);
+  box-shadow: none;
+}
+
+.button[data-button-variant='navy']:hover {
+  background-color: var(--palette-navy);
+  box-shadow: 0 0 var(--shadow-blur-sm)
+    color-mix(in srgb, var(--palette-navy) 32%, transparent);
+}
