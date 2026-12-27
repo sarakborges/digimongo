@@ -1,0 +1,53 @@
+import { useEffect } from 'react'
+
+import { PLAYER_CLOUD_REQUEST_FAILED_EVENT } from '../PlayerCloud/requestPlayerCloud.helper'
+import { handleFriendRequestReceivedEvent } from './handleFriendRequestReceivedEvent.helper'
+import { handleFriendRequestStatusEvent } from './handleFriendRequestStatusEvent.helper'
+import { handlePlayerCloudRequestFailedEvent } from './handlePlayerCloudRequestFailedEvent.helper'
+import type { NotifyGameEvent } from './useGameNotifications.type'
+
+import {
+  FRIEND_REQUEST_RECEIVED_EVENT,
+  FRIEND_REQUEST_STATUS_EVENT
+} from '../../../Constants/Friends.constants'
+
+export function useGameNotificationEventListeners(
+  notifyGameEvent: NotifyGameEvent
+) {
+  useEffect(() => {
+    const requestFailedListener =
+      handlePlayerCloudRequestFailedEvent.bind(null, notifyGameEvent)
+    const friendRequestReceivedListener =
+      handleFriendRequestReceivedEvent.bind(null, notifyGameEvent)
+    const friendRequestStatusListener =
+      handleFriendRequestStatusEvent.bind(null, notifyGameEvent)
+
+    window.addEventListener(
+      PLAYER_CLOUD_REQUEST_FAILED_EVENT,
+      requestFailedListener
+    )
+    window.addEventListener(
+      FRIEND_REQUEST_RECEIVED_EVENT,
+      friendRequestReceivedListener
+    )
+    window.addEventListener(
+      FRIEND_REQUEST_STATUS_EVENT,
+      friendRequestStatusListener
+    )
+
+    return () => {
+      window.removeEventListener(
+        PLAYER_CLOUD_REQUEST_FAILED_EVENT,
+        requestFailedListener
+      )
+      window.removeEventListener(
+        FRIEND_REQUEST_RECEIVED_EVENT,
+        friendRequestReceivedListener
+      )
+      window.removeEventListener(
+        FRIEND_REQUEST_STATUS_EVENT,
+        friendRequestStatusListener
+      )
+    }
+  }, [notifyGameEvent])
+}
