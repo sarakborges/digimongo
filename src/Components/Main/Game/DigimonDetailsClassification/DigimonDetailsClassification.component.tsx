@@ -4,15 +4,15 @@ import '@/Components/Main/Game/DigimonDetailsClassification/DigimonDetailsClassi
 import type { DigimonDetailsClassificationProps } from '@/Components/Main/Game/DigimonDetailsClassification/DigimonDetailsClassification.type'
 
 const fieldImagePaths: Record<string, string> = {
-  'Dark Area': '/fields/da.webp',
-  "Dragon's Roar": '/fields/dr.webp',
-  'Deep Savers': '/fields/ds.webp',
-  'Jungle Troopers': '/fields/jt.webp',
-  'Metal Empire': '/fields/me.webp',
-  'Nightmare Soldiers': '/fields/nso.webp',
-  'Nature Spirits': '/fields/nsp.webp',
-  'Virus Busters': '/fields/vb.webp',
-  'Wind Guardians': '/fields/wg.webp'
+  'Dark Area': '/fields/da.png',
+  "Dragon's Roar": '/fields/dr.png',
+  'Deep Savers': '/fields/ds.png',
+  'Jungle Troopers': '/fields/jt.png',
+  'Metal Empire': '/fields/me.png',
+  'Nightmare Soldiers': '/fields/nso.png',
+  'Nature Spirits': '/fields/nsp.png',
+  'Virus Busters': '/fields/vb.png',
+  'Wind Guardians': '/fields/wg.png'
 }
 
 export function DigimonDetailsClassification({

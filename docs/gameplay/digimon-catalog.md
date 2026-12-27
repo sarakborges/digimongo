@@ -223,7 +223,7 @@ Cada Digitama lista as espécies com a família correspondente. Para In-Training
 
 ## Artwork
 
-The `image` property is optional. When a species has no dedicated image, or its image fails to load, the shared `DigimonArtwork` component uses `public/digimons/fallback.svg`. Capture, collection, and details screens share this component.
+The `image` property is optional. When a species has no dedicated image, or its image fails to load, the shared `DigimonArtwork` component uses `public/digimons/fallback.png`. Capture, collection, and details screens share this component.
 
 ## Sources
 

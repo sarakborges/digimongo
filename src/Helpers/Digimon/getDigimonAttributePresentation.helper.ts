@@ -9,10 +9,10 @@ const attributeTextKeys: Record<DigimonAttribute, TextKey> = {
 }
 
 const attributeImagePaths: Record<DigimonAttribute, string> = {
-  Data: '/attributes/da.webp',
-  Virus: '/attributes/vi.webp',
-  Vaccine: '/attributes/va.webp',
-  'No Attribute': '/attributes/na.webp'
+  Data: '/attributes/da.png',
+  Virus: '/attributes/vi.png',
+  Vaccine: '/attributes/va.png',
+  'No Attribute': '/attributes/na.png'
 }
 
 export function getDigimonAttributePresentation(attribute?: DigimonAttribute) {
