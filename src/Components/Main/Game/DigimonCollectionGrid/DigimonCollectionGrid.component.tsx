@@ -1,8 +1,7 @@
 import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon'
-import { getTextLocale } from '@/Helpers/Language'
+import { getTextLocale, getTexts } from '@/Helpers/Language'
 import { getDigimonCollectionSortGroupLabel } from '@/Helpers/Systems/Collection'
 import { groupSortedItems } from '@/Helpers/Systems/Sorting'
-import { getTexts } from '@/Helpers/Language'
 
 import { GameDataTable } from '@/DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'

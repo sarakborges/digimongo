@@ -42,6 +42,7 @@ export function DigitalEncyclopediaList({
         viewFormat === 'table' ? (
           <DigitalEncyclopediaGrid
             speciesList={speciesList}
+            sortMethod={sortMethod}
             onSelectSpecies={onSelectSpecies}
           />
         ) : (
