@@ -1,9 +1,10 @@
-import { DIGIMON_FIELD_BY_ID, DIGIMON_FIELD_BY_NAME } from '../../GameData/Fields'
-import { ITEM_CATALOG } from '../../GameData/Catalogs/items'
-import type { DigimonAttribute, DigimonPatternRequirement } from '../../Types'
-import { getDigimonAttributePresentation } from '../Digimon'
+import { ITEM_CATALOG } from '@/GameData/Catalogs/items'
+import { DIGIMON_FIELD_BY_ID, DIGIMON_FIELD_BY_NAME } from '@/GameData/Fields'
+import type { DigimonAttribute, DigimonPatternRequirement } from '@/Types'
 
-import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
+
+import { getDigimonAttributePresentation } from '@/Helpers/Digimon'
 
 export function getDigimonEvolutionRequirementArtwork(
   requirement: DigimonPatternRequirement
