@@ -1,9 +1,11 @@
 import { ITEM_CATALOG } from '../../GameData/Catalogs/items'
 import { DIGIMON_FIELD_BY_ID, DIGIMON_FIELD_BY_NAME } from '../../GameData/Fields'
+
 import type { DigimonAttribute, DigimonPatternRequirement } from '../../Types'
-import { getDigimonAttributePresentation } from '../Digimon'
 
 import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
+
+import { getDigimonAttributePresentation } from '../Digimon'
 
 export function getDigimonEvolutionRequirementArtwork(
   requirement: DigimonPatternRequirement
