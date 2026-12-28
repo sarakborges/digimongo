@@ -11,7 +11,8 @@ import { getInventoryItemTexts } from './getInventoryItemTexts.helper'
 const inventoryCategoryTextKeys: Partial<
   Record<string, Parameters<typeof getTexts>[0]>
 > = {
-  gifts: 'GAME_INVENTORY_CATEGORY_GIFTS'
+  gifts: 'GAME_INVENTORY_CATEGORY_GIFTS',
+  'evolution-materials': 'GAME_INVENTORY_CATEGORY_EVOLUTION_MATERIALS'
 }
 
 export function getInventoryItemCategories(
@@ -46,7 +47,7 @@ export function getInventoryItemCategories(
           ...item,
           ...getInventoryItemTexts(item.id),
           quantity: quantities.get(item.id) ?? 0,
-          artwork: item.id === 'gift' ? '/itens/gift.png' : undefined
+          artwork: item.artwork
         }))
         .sort(sortItems)
 

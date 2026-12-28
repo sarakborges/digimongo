@@ -2,6 +2,7 @@ import type { PlayerCloudActionResponse } from './isPlayerCloudActionResponse.he
 import { isPlayerCloudActionResponse } from './isPlayerCloudActionResponse.helper'
 import { mergePlayerInventoryRewards } from './mergePlayerInventoryRewards.helper'
 import { normalizePlayerCloudState } from './normalizePlayerCloudState.helper'
+import { readPlayerInventoryItems } from './readPlayerInventoryItems.helper'
 import { requestPlayerCloudAction } from './requestPlayerCloudAction.helper'
 import { requirePlayerCloudState } from './requirePlayerCloudState.helper'
 import { setPlayerCloudState } from './setPlayerCloudState.helper'
@@ -20,10 +21,10 @@ export async function performPlayerCloudAction(
   const currentState = requirePlayerCloudState()
   const currentInventory = currentState.inventory
   const currentFriends = currentState.friends
-  const updatedInventory = mergePlayerInventoryRewards(
-    currentInventory,
-    result.rewards
-  )
+  const updatedInventory =
+    result.inventory !== undefined
+      ? readPlayerInventoryItems(result.inventory)
+      : mergePlayerInventoryRewards(currentInventory, result.rewards)
   const updatedState = normalizePlayerCloudState(result.state)
   setPlayerCloudState({
     ...updatedState,

@@ -15,6 +15,7 @@ export type DigimonDetailsScreenProps = {
   speciesCodes: Record<string, number>
   fieldCodes: Record<string, number>
   attributeCodes: Record<string, number>
+  itemQuantities: Record<string, number>
   onEvolve: (
     patternId: string,
     composition: DigimonEvolutionSelection[]

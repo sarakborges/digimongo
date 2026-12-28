@@ -1,5 +1,6 @@
 import { useGameCollection, usePlayerCollection } from '../Collection'
 import { usePlayerDigitamas } from '../Digitamas'
+import { usePlayerInventory } from '../Inventory'
 import { useGameNotifications } from '../Notifications'
 import { usePlayerProfile } from '../Profile'
 
@@ -14,6 +15,10 @@ export function useGamePlayerSession({
 }: UseGamePlayerSessionProps) {
   const profileState = usePlayerProfile()
   const digitamaState = usePlayerDigitamas()
+  const inventoryState = usePlayerInventory()
+  const itemQuantities = Object.fromEntries(
+    inventoryState.items.map(({ itemId, quantity }) => [itemId, quantity])
+  )
   const notifications = useGameNotifications({
     profile: profileState.profile
   })
@@ -35,6 +40,7 @@ export function useGamePlayerSession({
     ...collectionState,
     ...collectionActions,
     ...notifications,
-    ...digitamaState
+    ...digitamaState,
+    itemQuantities
   }
 }

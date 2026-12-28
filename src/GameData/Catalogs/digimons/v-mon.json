@@ -59,5 +59,6 @@
     "Full Power Kick",
     "Heel Kick",
     "Kyoku Bunbun Punch"
-  ]
+  ],
+  "patternIds": ["v-mon-to-fladramon"]
 }

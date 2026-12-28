@@ -26,6 +26,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   speciesCodes,
   fieldCodes,
   attributeCodes,
+  itemQuantities,
   onBack,
   onDecompose,
   onNavigate,
@@ -87,6 +88,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           speciesCodes={speciesCodes}
           fieldCodes={fieldCodes}
           attributeCodes={attributeCodes}
+          itemQuantities={itemQuantities}
           pageStyle={carousel.pageStyle}
           interactionState={carousel.interactionState}
           onTrain={onTrain}

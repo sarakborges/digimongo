@@ -1,11 +1,13 @@
 import type { DigimonPatternRequirementType } from '@/Types'
 
 import {
-  getDigimonEvolutionAvailableUnits,
+  getDigimonEvolutionRequirementAvailableCount,
   getDigimonEvolutionRequirementLabel
 } from '@/Helpers/DigimonEvolution'
+import { getTexts } from '@/Helpers/Language'
 
 import { DigimonEvolutionRequirement } from '@/Components/Main/Game/DigimonEvolutionRequirement'
+import '@/Components/Main/Game/DigimonEvolutionRequirementsList/DigimonEvolutionRequirementsList.style.css'
 import type { DigimonEvolutionRequirementsListProps } from '@/Components/Main/Game/DigimonEvolutionRequirementsList/DigimonEvolutionRequirementsList.type'
 
 const getRequirementKey = (
@@ -21,29 +23,56 @@ export function DigimonEvolutionRequirementsList({
   atLimit,
   onQuantityChange
 }: DigimonEvolutionRequirementsListProps) {
+  const required = requirements.filter((item) => item.mandatory)
+  const composable = requirements.filter((item) => !item.mandatory)
+  const groups = [
+    {
+      key: 'required',
+      label: getTexts('DIGIMON_EVOLUTION_REQUIRED_MATERIALS'),
+      requirements: required
+    },
+    {
+      key: 'composable',
+      label: getTexts('DIGIMON_EVOLUTION_COMPOSABLE_MATERIALS'),
+      requirements: composable
+    }
+  ]
+
   return (
     <>
-      {requirements.map((requirement) => {
-        const key = getRequirementKey(requirement.type, requirement.resourceId)
-        return (
-          <DigimonEvolutionRequirement
-            key={key}
-            label={getDigimonEvolutionRequirementLabel(requirement)}
-            quantity={selection[key] ?? 0}
-            available={getDigimonEvolutionAvailableUnits(
-              requirement,
-              resources
-            )}
-            percentage={requirement.percentage}
-            amountPerUnit={requirement.amountPerUnit}
-            mandatory={requirement.mandatory ?? false}
-            onDecrease={() => onQuantityChange(requirement, -1)}
-            onIncrease={() => onQuantityChange(requirement, 1)}
-            disabled={disabled}
-            increaseDisabled={atLimit}
-          />
+      {groups.map(({ key, label, requirements }) =>
+        requirements.length === 0 ? null : (
+          <section key={key} className="digimon-evolution-modal-material-group">
+            <h3 data-slot="heading">{label}</h3>
+            {requirements.map((requirement) => {
+              const key = getRequirementKey(
+                requirement.type,
+                requirement.resourceId
+              )
+              const available = getDigimonEvolutionRequirementAvailableCount(
+                requirement,
+                resources
+              )
+
+              return (
+                <DigimonEvolutionRequirement
+                  key={key}
+                  label={getDigimonEvolutionRequirementLabel(requirement)}
+                  quantity={selection[key] ?? 0}
+                  available={available}
+                  percentage={requirement.percentage}
+                  amountPerUnit={requirement.amountPerUnit}
+                  mandatory={requirement.mandatory ?? false}
+                  onDecrease={() => onQuantityChange(requirement, -1)}
+                  onIncrease={() => onQuantityChange(requirement, 1)}
+                  disabled={disabled}
+                  increaseDisabled={atLimit}
+                />
+              )
+            })}
+          </section>
         )
-      })}
+      )}
     </>
   )
 }

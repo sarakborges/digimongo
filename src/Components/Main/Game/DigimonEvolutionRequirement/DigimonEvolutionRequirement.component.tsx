@@ -21,9 +21,7 @@ export function DigimonEvolutionRequirement({
 }: DigimonEvolutionRequirementProps) {
   const upperLabel = label.toLocaleUpperCase()
   const detail = mandatory
-    ? getTexts('GAME_EVOLUTION_REQUIREMENT_REQUIRED_AMOUNT', {
-        '{{AMOUNT}}': amountPerUnit.toLocaleString()
-      })
+    ? null
     : getTexts('GAME_EVOLUTION_REQUIREMENT_PERCENTAGE', {
         '{{PERCENT}}': String(percentage)
       })
@@ -35,39 +33,41 @@ export function DigimonEvolutionRequirement({
           <strong data-slot="label">{upperLabel}</strong>
           <span data-slot="available">({available})</span>
         </div>
-        <span data-slot="detail">{detail}</span>
+        {detail && <span data-slot="detail">{detail}</span>}
       </div>
       <div className="digimon-evolution-modal-requirement-controls">
-        <Button
-          type="button"
-          variant="secondary"
-          size="control"
-          small
-          aria-label={getTexts('GAME_EVOLUTION_DECREASE_LABEL', {
-            '{{NAME}}': label
-          })}
-          onClick={onDecrease}
-          disabled={disabled || mandatory || quantity === 0}
-        >
-          <FaMinus aria-hidden="true" />
-        </Button>
+        {!mandatory && (
+          <Button
+            type="button"
+            variant="secondary"
+            size="control"
+            small
+            aria-label={getTexts('GAME_EVOLUTION_DECREASE_LABEL', {
+              '{{NAME}}': label
+            })}
+            onClick={onDecrease}
+            disabled={disabled || quantity === 0}
+          >
+            <FaMinus aria-hidden="true" />
+          </Button>
+        )}
         <strong className="digimon-evolution-modal-requirement-quantity">
-          {quantity}
+          {mandatory ? amountPerUnit.toLocaleString() : quantity}
         </strong>
-        <Button
-          type="button"
-          size="control"
-          small
-          aria-label={getTexts('GAME_EVOLUTION_INCREASE_LABEL', {
-            '{{NAME}}': label
-          })}
-          onClick={onIncrease}
-          disabled={
-            disabled || mandatory || increaseDisabled || quantity >= available
-          }
-        >
-          <FaPlus aria-hidden="true" />
-        </Button>
+        {!mandatory && (
+          <Button
+            type="button"
+            size="control"
+            small
+            aria-label={getTexts('GAME_EVOLUTION_INCREASE_LABEL', {
+              '{{NAME}}': label
+            })}
+            onClick={onIncrease}
+            disabled={disabled || increaseDisabled || quantity >= available}
+          >
+            <FaPlus aria-hidden="true" />
+          </Button>
+        )}
       </div>
     </div>
   )

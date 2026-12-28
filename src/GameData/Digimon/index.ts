@@ -14,6 +14,7 @@ import { CHOCOMON_SPECIES } from './Chocomon.digimon'
 import { DORUMON_SPECIES } from './DORUmon.digimon'
 import { DORIMON_SPECIES } from './Dorimon.digimon'
 import { FALCOMON_2006_SPECIES } from './Falcomon2006.digimon'
+import { FLADRAMON_SPECIES } from './Fladramon.digimon'
 import { FURAFIMON_SPECIES } from './Furafimon.digimon'
 import { FURIMON_SPECIES } from './Furimon.digimon'
 import { GABUMON_SPECIES } from './Gabumon.digimon'
@@ -89,6 +90,7 @@ export {
   HAGURUMON_SPECIES,
   LIOLLMON_SPECIES,
   FALCOMON_2006_SPECIES,
+  FLADRAMON_SPECIES,
   PTEROMON_SPECIES,
   RYUDAMON_SPECIES,
   LUNAMON_SPECIES,
@@ -168,6 +170,7 @@ export const DIGIMON_SPECIES: Record<string, DigimonSpecies> = {
   [HAGURUMON_SPECIES.id]: HAGURUMON_SPECIES,
   [LIOLLMON_SPECIES.id]: LIOLLMON_SPECIES,
   [FALCOMON_2006_SPECIES.id]: FALCOMON_2006_SPECIES,
+  [FLADRAMON_SPECIES.id]: FLADRAMON_SPECIES,
   [PTEROMON_SPECIES.id]: PTEROMON_SPECIES,
   [RYUDAMON_SPECIES.id]: RYUDAMON_SPECIES,
   [LUNAMON_SPECIES.id]: LUNAMON_SPECIES,

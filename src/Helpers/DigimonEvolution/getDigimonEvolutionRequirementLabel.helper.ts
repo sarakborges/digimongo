@@ -1,4 +1,5 @@
 import fields from '../../GameData/Catalogs/fields.json'
+import items from '../../GameData/Catalogs/items.json'
 import type { DigimonPatternRequirement } from '../../Types'
 import { getTexts } from '../Language'
 
@@ -26,5 +27,10 @@ export function getDigimonEvolutionRequirementLabel(
       return getTexts('DIGIMON_EVOLUTION_ATTRIBUTE_CODE', {
         '{{NAME}}': requirement.resourceId
       })
+    case 'item':
+      return (
+        items.find((item) => item.id === requirement.resourceId)?.name ??
+        requirement.resourceId
+      )
   }
 }

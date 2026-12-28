@@ -17,6 +17,7 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
   speciesCodes,
   fieldCodes,
   attributeCodes,
+  itemQuantities,
   selectedIndex,
   visibleCount,
   onBack,
@@ -59,6 +60,7 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
         speciesCodes={speciesCodes}
         fieldCodes={fieldCodes}
         attributeCodes={attributeCodes}
+        itemQuantities={itemQuantities}
         onTrain={onTrain}
         onEvolve={onEvolve}
         onRename={onRename}

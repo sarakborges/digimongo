@@ -10,6 +10,7 @@ export function DigimonDetailsCarouselPage({
   speciesCodes,
   fieldCodes,
   attributeCodes,
+  itemQuantities,
   onEvolve,
   onTrain,
   onRequestRename
@@ -26,6 +27,7 @@ export function DigimonDetailsCarouselPage({
         speciesCodes={speciesCodes}
         fieldCodes={fieldCodes}
         attributeCodes={attributeCodes}
+        itemQuantities={itemQuantities}
         onTrain={onTrain}
         onEvolve={onEvolve}
         onRequestRename={onRequestRename}

@@ -1,5 +1,5 @@
 export type DigimonPatternRequirementType =
-  'digitalEnergy' | 'fieldCode' | 'attributeCode' | 'speciesCode'
+  'digitalEnergy' | 'fieldCode' | 'attributeCode' | 'speciesCode' | 'item'
 
 export type DigimonPatternRequirement = {
   type: DigimonPatternRequirementType
@@ -21,6 +21,7 @@ export type DigimonEvolutionResources = {
   fieldCodes: Record<string, number>
   attributeCodes: Record<string, number>
   speciesCodes: Record<string, number>
+  items?: Record<string, number>
 }
 
 export type DigimonEvolutionSelection = {

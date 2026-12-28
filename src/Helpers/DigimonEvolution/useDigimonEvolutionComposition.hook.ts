@@ -43,13 +43,15 @@ export function useDigimonEvolutionComposition({
     ...selection,
     ...getMandatorySelection(pattern, resources)
   }
-  const progress = pattern.requirements.reduce(
-    (total, item) =>
-      total +
-      (effectiveSelection[item.type + ':' + item.resourceId] ?? 0) *
-        item.percentage,
-    0
-  )
+  const progress = pattern.requirements
+    .filter((item) => !item.mandatory)
+    .reduce(
+      (total, item) =>
+        total +
+        (effectiveSelection[item.type + ':' + item.resourceId] ?? 0) *
+          item.percentage,
+      0
+    )
   const mandatoryRequirements = pattern.requirements.filter(
     (item) => item.mandatory
   )

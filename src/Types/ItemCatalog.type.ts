@@ -10,6 +10,7 @@ export type CatalogItem = {
   categoryId: string
   name: string
   description: string
+  artwork?: string
   action?: string | null
   actionEnabled?: boolean
   maxQuantity?: number | null
