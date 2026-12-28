@@ -98,7 +98,7 @@ public/
 
 - `DesignSystem` fica diretamente em `src/DesignSystem`, fora de `Components`.
 - `Components/Global` é reservado exclusivamente a componentes de interface realmente compartilhados por áreas distintas. Não é uma pasta genérica para componentes que não se encaixam em outro lugar.
-- Componentes de uma área ficam agrupados no contexto correspondente, como `Components/Main/Game` e `Components/Main/Onboarding`. Componentes auxiliares de uma área ficam dentro dela.
+- Componentes de uma área ficam agrupados no contexto correspondente, como `Components/Main/Game` e `Components/Main/Onboarding`. Dentro da área, os diretórios de componentes ficam como irmãos no mesmo nível. Não criar um diretório de componente dentro do diretório de outro componente.
 - CSS global e tokens ficam em `src/Assets`; estilos específicos permanecem ao lado dos componentes.
 - Imagens estáticas servidas sem import ficam em `public/<categoria>`, organizadas por finalidade, como `public/digimons`.
 - Hooks de React ficam em `Helpers/Systems/<System>` e seguem o padrão `use<Name>.hook.ts`.
