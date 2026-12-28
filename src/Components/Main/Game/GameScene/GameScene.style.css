@@ -70,7 +70,7 @@
 }
 
 .game-session-error [data-slot='description'] {
-  max-width: 280px;
+  max-width: var(--game-content-width-wide);
   margin: 0;
   color: var(--palette-white);
   font-size: var(--font-size-md);

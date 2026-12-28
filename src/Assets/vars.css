@@ -85,6 +85,10 @@
   --game-content-width-expanded: 340px;
   --game-content-width-extra-wide: 380px;
   --game-sort-menu-width: 300px;
+  --game-toast-stack-min-height: 92px;
+  --player-profile-identity-min-height: 220px;
+  --map-attribution-width: 172px;
+  --map-attribution-radius: 5px;
   --capture-screen-arena-min-height: 250px;
   --digimon-details-classification-divider-height: 22px;
   --digimon-details-appraisal-star-size: 13px;

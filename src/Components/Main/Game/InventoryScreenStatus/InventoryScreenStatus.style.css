@@ -14,7 +14,7 @@
 
 .inventory-screen-status [data-slot='title'],
 .inventory-screen-status [data-slot='description'] {
-  max-width: 260px;
+  max-width: var(--game-content-width-medium);
   margin: 0;
 }
 

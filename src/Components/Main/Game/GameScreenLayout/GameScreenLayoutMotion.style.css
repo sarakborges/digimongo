@@ -21,7 +21,7 @@
 @keyframes game-screen-layout-slide-up {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(var(--space-2));
   }
 
   to {

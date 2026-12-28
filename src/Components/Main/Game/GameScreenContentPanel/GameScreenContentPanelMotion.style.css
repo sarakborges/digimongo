@@ -6,7 +6,7 @@
 @keyframes game-screen-content-panel-slide-in-from-left {
   from {
     opacity: 0;
-    transform: translateX(-14px);
+    transform: translateX(calc(-1 * var(--ui-panel-slide-distance)));
   }
 
   to {
@@ -23,7 +23,7 @@
 @keyframes game-screen-content-panel-slide-in-from-right {
   from {
     opacity: 0;
-    transform: translateX(14px);
+    transform: translateX(var(--ui-panel-slide-distance));
   }
 
   to {
