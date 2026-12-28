@@ -77,9 +77,6 @@
   /* Shared game and content dimensions */
   --game-viewport-width: 360px;
   --game-viewport-height: 640px;
-  --game-viewport-center-x: 180px;
-  --game-viewport-center-y: 320px;
-  --game-viewport-center-offset: -180px -320px;
   --game-content-width-compact: 240px;
   --game-content-width-narrow: 250px;
   --game-content-width-medium: 260px;
@@ -103,7 +100,6 @@
   --digimon-details-classification-divider-height: 22px;
   --digimon-details-appraisal-star-size: 13px;
   --digimon-details-cp-arc-size: 212px;
-  --digimon-details-cp-arc-left: 74px;
   --digimon-evolution-requirement-quantity-min-width: 18px;
   --digimon-species-identity-visual-size: 204px;
   --digimon-species-identity-artwork-size: 167px;

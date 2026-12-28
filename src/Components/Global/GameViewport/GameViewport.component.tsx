@@ -37,7 +37,7 @@ export function GameViewport({ children }: GameViewportProps) {
         ref={setPortalTarget}
         className="game-viewport-stage"
         style={{
-          transform: `translate(var(--game-viewport-center-offset)) scale(${scale})`
+          transform: `translate(-50%, -50%) scale(${scale})`
         }}
       >
         <ModalPortalTargetContext.Provider value={portalTarget}>
