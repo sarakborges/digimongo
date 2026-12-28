@@ -8,20 +8,10 @@ import { DigimonTrainingPanelResources } from '@/Components/Main/Game/DigimonTra
 import { GameConfirmationButtons } from '@/Components/Main/Game/GameConfirmationButtons'
 
 export function DigimonTrainingConfirmationModal({
+  digimon,
   open,
   onCancel,
-  onConfirm,
-  speciesName,
-  currentCp,
-  nextCp,
-  energyValue,
-  energyRequired,
-  energyAriaLabel,
-  energyInsufficient,
-  speciesCodeValue,
-  speciesCodeRequired,
-  speciesCodeAriaLabel,
-  speciesCodeInsufficient
+  onConfirm
 }: DigimonTrainingConfirmationModalProps) {
   if (!open) return null
 
@@ -34,19 +24,7 @@ export function DigimonTrainingConfirmationModal({
           {getTexts('GAME_TRAINING_CONFIRMATION_DESCRIPTION')}
         </p>
         <div className="digimon-training-confirmation-modal-summary">
-          <DigimonTrainingPanelResources
-            speciesName={speciesName}
-            currentCp={currentCp}
-            nextCp={nextCp}
-            energyValue={energyValue}
-            energyRequired={energyRequired}
-            energyAriaLabel={energyAriaLabel}
-            energyInsufficient={energyInsufficient}
-            speciesCodeValue={speciesCodeValue}
-            speciesCodeRequired={speciesCodeRequired}
-            speciesCodeAriaLabel={speciesCodeAriaLabel}
-            speciesCodeInsufficient={speciesCodeInsufficient}
-          />
+          <DigimonTrainingPanelResources digimon={digimon} />
         </div>
         <GameConfirmationButtons
           cancelLabel={getTexts('GAME_TRAINING_CANCEL_LABEL')}

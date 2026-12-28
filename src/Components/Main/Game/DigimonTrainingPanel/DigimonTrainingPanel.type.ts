@@ -1,9 +1,6 @@
-import type { CapturedDigimon, DigimonSpecies } from '../../../../Types'
+import type { CapturedDigimon } from '../../../../Types'
 
 export type DigimonTrainingPanelProps = {
   digimon: CapturedDigimon
-  species?: DigimonSpecies
-  digitalEnergy: number
-  speciesCodeCount: number
   onTrain: () => Promise<boolean>
 }

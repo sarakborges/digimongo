@@ -1,9 +1,5 @@
-import type { DigimonTrainingConfirmationDetails } from '../DigimonTrainingConfirmationModal'
+import type { CapturedDigimon } from '../../../../Types'
 
-export type DigimonTrainingPanelResourcesProps = Omit<
-  DigimonTrainingConfirmationDetails,
-  'currentCp' | 'nextCp'
-> & {
-  currentCp?: number | null
-  nextCp?: number | null
+export type DigimonTrainingPanelResourcesProps = {
+  digimon: CapturedDigimon
 }

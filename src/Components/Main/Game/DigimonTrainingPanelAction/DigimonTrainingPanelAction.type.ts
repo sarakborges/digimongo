@@ -1,8 +1,8 @@
-import type { DigimonTrainingConfirmationDetails } from '../DigimonTrainingConfirmationModal'
+import type { CapturedDigimon } from '../../../../Types'
 
 export type DigimonTrainingPanelActionProps = {
+  digimon: CapturedDigimon
   canTrain: boolean
   buttonLabel: string
-  confirmationDetails: DigimonTrainingConfirmationDetails
   onTrain: () => Promise<boolean>
 }

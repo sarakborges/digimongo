@@ -13,9 +13,9 @@ import '@/Components/Main/Game/DigimonTrainingPanelAction/DigimonTrainingPanelAc
 import type { DigimonTrainingPanelActionProps } from '@/Components/Main/Game/DigimonTrainingPanelAction/DigimonTrainingPanelAction.type'
 
 export function DigimonTrainingPanelAction({
+  digimon,
   canTrain,
   buttonLabel,
-  confirmationDetails,
   onTrain
 }: DigimonTrainingPanelActionProps) {
   const operation = useAsyncOperation()
@@ -46,22 +46,4 @@ export function DigimonTrainingPanelAction({
     <>
       <Button
         type="button"
-        variant="training-action"
-        disabled={!canTrain}
-        onClick={() => setConfirmationOpen(true)}
-        aria-label={buttonLabel}
-      >
-        {canTrain && <FaArrowUp aria-hidden="true" />}
-        <span className="digimon-training-panel-button-label">
-          {buttonLabel}
-        </span>
-      </Button>
-      <DigimonTrainingConfirmationModal
-        open={confirmationOpen}
-        {...confirmationDetails}
-        onCancel={() => setConfirmationOpen(false)}
-        onConfirm={handleTrain}
-      />
-    </>
-  )
-}
+        variant="t¶»§q«^

@@ -15,14 +15,11 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    speciesName: 'Sample value',
-    energyValue: 'Sample value',
-    energyRequired: 'Sample value',
-    energyAriaLabel: 'Sample value',
-    energyInsufficient: true,
-    speciesCodeValue: 'Sample value',
-    speciesCodeRequired: 'Sample value',
-    speciesCodeAriaLabel: 'Sample value',
-    speciesCodeInsufficient: true
+    digimon: {
+      id: 'sample-id',
+      speciesId: 'agumon',
+      name: 'Agumon',
+      capturedAt: '2026-01-01T12:00:00.000Z'
+    }
   } as unknown as ComponentProps<typeof DigimonTrainingPanelResources>
 }
