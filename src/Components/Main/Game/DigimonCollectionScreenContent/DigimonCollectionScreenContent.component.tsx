@@ -1,11 +1,8 @@
-import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon'
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 import { getDigimonCollectionSortGroupLabel } from '@/Helpers/Systems/Collection'
 
-import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
-
 import type { DigimonCollectionScreenContentProps } from '@/Components/Main/Game/DigimonCollectionScreenContent/DigimonCollectionScreenContent.type'
-import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
+import { DigimonCollectionEntry } from '@/Components/Main/Game/DigimonCollectionEntry'
 import { DigimonCollectionList } from '@/Components/Main/Game/DigimonCollectionList'
 import { DigimonCollectionSearch } from '@/Components/Main/Game/DigimonCollectionSearch'
 import { DIGIMON_COLLECTION_TAB_VALUES } from '@/Components/Main/Game/DigimonCollectionTabs'
@@ -61,39 +58,13 @@ export function DigimonCollectionScreenContent({
           )
         }
         getKey={(digimon) => digimon.id}
-        renderItem={(digimon) => {
-          const species = speciesById[digimon.speciesId]
-          const cp = getDigimonCp(species, digimon)
-          const displayName = getDigimonDisplayName(digimon, species)
-
-          return (
-            <GameDataTableEntry
-              visual={
-                <DigimonArtwork
-                  src={species?.image}
-                  alt=""
-                  loading="lazy"
-                  draggable={false}
-                />
-              }
-              title={displayName}
-              meta={`${getTexts('DIGIMON_CP_LABEL')} ${cp ?? '—'}`}
-              ariaLabel={
-                cp === null
-                  ? getTexts('GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL', {
-                      '{{NAME}}': displayName
-                    })
-                  : getTexts('GAME_COLLECTION_ENTRY_CP_LABEL', {
-                      '{{NAME}}': displayName,
-                      '{{CP}}': String(cp)
-                    })
-              }
-              metaPosition="before-artwork"
-              artworkEffect="glow"
-              onClick={() => onSelect(digimon)}
-            />
-          )
-        }}
+        renderItem={(digimon) => (
+          <DigimonCollectionEntry
+            digimon={digimon}
+            species={speciesById[digimon.speciesId]}
+            onSelect={onSelect}
+          />
+        )}}
       />
     ) : (
       <DigimonCollectionList
