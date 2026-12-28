@@ -1,5 +1,3 @@
-import type { SwipeDirection } from '@/Types'
-
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
@@ -28,8 +26,8 @@ export function GameSwipeTabPanel<Value extends string>({
   })
 
   const handleTabSelect = (tab: Value) => {
-    onTabSelect?.(tab)
     swipe.navigateTo(tab)
+    onTabSelect?.(tab)
   }
 
   return (
