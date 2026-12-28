@@ -46,4 +46,39 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
         <DigimonCollectionScreen
           collection={collection}
           digitamas={digitamas}
-          spe¶»§q«^
+          speciesById={speciesById}
+          hidden={screen === 'details'}
+          sortPreferences={profile?.digimonCollectionSort}
+          onBack={onBack}
+          onSelect={onSelect}
+          onVisibleDigimonIdsChange={onVisibleIdsChange}
+        />
+      )}
+
+      {screen === 'details' && selectedDigimon && (
+        <DigimonDetailsScreen
+          digimon={selectedDigimon}
+          species={speciesById[selectedDigimon.speciesId]}
+          previousDigimon={previousDigimon}
+          previousSpecies={
+            previousDigimon
+              ? speciesById[previousDigimon.speciesId]
+              : undefined
+          }
+          nextDigimon={nextDigimon}
+          nextSpecies={
+            nextDigimon ? speciesById[nextDigimon.speciesId] : undefined
+          }
+          onTrain={onTrain}
+          onEvolve={onEvolve}
+          onRename={onRename}
+          onBack={onBackFromDetails}
+          onDecompose={onDecompose}
+          onNavigate={onNavigate}
+          canNavigatePrevious={selectedIndex > 0}
+          canNavigateNext={selectedIndex >= 0 && selectedIndex < visibleCount - 1}
+        />
+      )}
+    </>
+  )
+}
