@@ -100,13 +100,4 @@
   --ui-transition-duration: 180ms;
 
   --font-family: 'Asap', sans-serif;
-  font-family: var(--font-family);
-  color: var(--palette-white);
-  background: var(--palette-navy);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-optical-sizing: auto;
-  font-weight: 400;
 }
