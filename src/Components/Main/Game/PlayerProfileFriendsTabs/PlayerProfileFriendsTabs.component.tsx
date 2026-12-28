@@ -5,7 +5,9 @@ import { usePlayerCloudState } from '@/Helpers/Systems/PlayerCloud'
 
 import { GameSwipeTabPanel } from '@/Components/Main/Game/GameSwipeTabPanel'
 import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
-import { PlayerProfileFriendsTabPage } from '@/Components/Main/Game/PlayerProfileFriendsTabPage'
+import { PlayerFriendAdd } from '@/Components/Main/Game/PlayerFriendAdd'
+import { PlayerFriendRequests } from '@/Components/Main/Game/PlayerFriendRequests'
+import { PlayerFriendsList } from '@/Components/Main/Game/PlayerFriendsList'
 import type {
   PlayerFriendsTab,
   PlayerProfileFriendsTabsProps
@@ -37,24 +39,40 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
       role="tabpanel"
       onChange={setActiveTab}
       onBoundarySwipe={props.onBoundarySwipe}
-      renderPage={(tab) => (
-        <PlayerProfileFriendsTabPage
-          tab={tab}
-          friends={friends}
-          sentRequests={friendsState?.sentRequests ?? []}
-          receivedRequests={friendsState?.receivedRequests ?? []}
-          friendCode={friendsState?.friendCode ?? ''}
-          disabled={props.disabled}
-          notifyGameEvent={props.notifyGameEvent}
-          onSelectFriend={props.onSelectFriend}
-          onAddFriend={props.onAddFriend}
-          onAcceptRequest={props.onAcceptRequest}
-          onRejectRequest={props.onRejectRequest}
-          onCancelRequest={props.onCancelRequest}
-          friendSortMethod={props.friendSortMethod}
-          friendSortDirection={props.friendSortDirection}
-        />
-      )}
+      renderPage={(tab) => {
+        if (tab === 'list') {
+          return (
+            <PlayerFriendsList
+              friends={friends}
+              sortDirection={props.friendSortDirection}
+              sortMethod={props.friendSortMethod}
+              onSelect={props.onSelectFriend}
+            />
+          )
+        }
+
+        if (tab === 'requests') {
+          return (
+            <PlayerFriendRequests
+              sent={friendsState?.sentRequests ?? []}
+              received={friendsState?.receivedRequests ?? []}
+              disabled={props.disabled}
+              onAccept={props.onAcceptRequest}
+              onReject={props.onRejectRequest}
+              onCancel={props.onCancelRequest}
+            />
+          )
+        }
+
+        return (
+          <PlayerFriendAdd
+            friendCode={friendsState?.friendCode ?? ''}
+            disabled={props.disabled}
+            onAdd={props.onAddFriend}
+            notifyGameEvent={props.notifyGameEvent}
+          />
+        )
+      }}
     />
   )
 }
