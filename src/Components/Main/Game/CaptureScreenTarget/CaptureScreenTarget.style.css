@@ -22,7 +22,7 @@
 }
 
 .capture-screen-target[data-motion='echoing'] {
-  animation: capture-screen-target-echo var(--capture-target-echo-duration)
+  animation: capture-screen-target-echo 2.4s
     steps(1, end) infinite;
 }
 

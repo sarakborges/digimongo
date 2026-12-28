@@ -98,18 +98,6 @@
 
   /* Shared screen motion timing */
   --ui-transition-duration: 180ms;
-  --ui-dialog-enter-duration: 240ms;
-  --ui-panel-enter-duration: 220ms;
-  --ui-transition-duration-slow: 280ms;
-  --game-screen-transition-duration: 480ms;
-  --game-screen-enter-duration: 420ms;
-  --ui-transition-duration-fast: 110ms;
-  --ui-panel-slide-distance: 14px;
-  --capture-feedback-duration: 460ms;
-  --capture-target-echo-duration: 2.4s;
-  --game-capture-flash-duration: 760ms;
-  --spinner-rotation-duration-fast: 600ms;
-  --spinner-rotation-duration: 800ms;
 
   --font-family: 'Asap', sans-serif;
   font-family: var(--font-family);

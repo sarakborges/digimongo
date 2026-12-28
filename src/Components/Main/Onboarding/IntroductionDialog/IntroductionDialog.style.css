@@ -8,7 +8,7 @@
   overflow: hidden;
   color: var(--palette-white);
   isolation: isolate;
-  animation: introduction-dialog-enter var(--game-screen-enter-duration)
+  animation: introduction-dialog-enter var(--ui-transition-duration)
     ease-out both;
 }
 
