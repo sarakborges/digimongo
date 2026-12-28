@@ -4,12 +4,14 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
 
+import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
 import '@/Components/Main/Game/DigimonEvolutionRequirement/DigimonEvolutionRequirement.style.css'
 import type { DigimonEvolutionRequirementProps } from '@/Components/Main/Game/DigimonEvolutionRequirement/DigimonEvolutionRequirement.type'
 
 export function DigimonEvolutionRequirement({
   label,
   artwork,
+  artworkSize,
   quantity,
   available,
   percentage,
@@ -20,7 +22,6 @@ export function DigimonEvolutionRequirement({
   disabled = false,
   increaseDisabled = false
 }: DigimonEvolutionRequirementProps) {
-  const upperLabel = label.toLocaleUpperCase()
   const detail = mandatory
     ? null
     : getTexts('GAME_EVOLUTION_REQUIREMENT_PERCENTAGE', {
@@ -31,19 +32,16 @@ export function DigimonEvolutionRequirement({
     <div className="digimon-evolution-modal-requirement">
       <div className="digimon-evolution-modal-requirement-info">
         <div className="digimon-evolution-modal-requirement-label">
-          {artwork ? (
-            <img
-              data-slot="artwork"
+          <span data-slot="artwork" data-size={artworkSize}>
+            <DigimonArtwork
+              className="digimon-evolution-modal-requirement-artwork-image"
               src={artwork}
               alt={label}
               draggable={false}
             />
-          ) : (
-            <strong data-slot="label">{upperLabel}</strong>
-          )}
+          </span>
           {!mandatory && <span data-slot="available">({available})</span>}
         </div>
-        {detail && <span data-slot="detail">{detail}</span>}
       </div>
       <div className="digimon-evolution-modal-requirement-controls">
         {!mandatory && (
@@ -70,6 +68,7 @@ export function DigimonEvolutionRequirement({
             ? `${available.toLocaleString()} / ${amountPerUnit.toLocaleString()}`
             : quantity}
         </strong>
+        {detail && <span data-slot="detail">{detail}</span>}
         {!mandatory && (
           <Button
             type="button"
