@@ -47,7 +47,9 @@ export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
             style={{ transform: `scaleX(${progress.progress})` }}
           />
         </div>
-        <span className="player-profile-button-name">{profile?.name ?? ''}</span>
+        <span className="player-profile-button-name">
+          {profile?.name ?? ''}
+        </span>
       </Button>
     </section>
   )
