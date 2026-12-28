@@ -10,6 +10,7 @@ import type { DigitalEncyclopediaListProps } from '@/Components/Main/Game/Digita
 import { GameDataGrid } from '@/Components/Main/Game/GameDataGrid'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+
 import '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.style.css'
 
 export function DigitalEncyclopediaList({
