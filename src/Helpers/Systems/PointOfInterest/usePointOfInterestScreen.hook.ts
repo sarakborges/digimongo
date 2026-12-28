@@ -64,8 +64,13 @@ export function usePointOfInterestScreen({
 
     try {
       const result = await onCollectReward(idempotencyKey)
-      setCollectedCooldownUntil(result.cooldownUntil)
-      setNow(Date.now())
+      const clientNow = Date.now()
+      const cooldownRemainingMs = Math.max(
+        result.cooldownUntil - result.serverTime,
+        0
+      )
+      setCollectedCooldownUntil(clientNow + cooldownRemainingMs)
+      setNow(clientNow)
       pendingIdempotencyKey.current = null
     } catch (error) {
       console.error('Could not save Access Point reward.', error)
