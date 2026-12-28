@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import type {
   CapturedDigimon,
   DigimonEvolutionSelection,
@@ -12,6 +14,7 @@ export type DigimonDetailsScreenPageProps = {
   speciesCodes: Record<string, number>
   fieldCodes: Record<string, number>
   attributeCodes: Record<string, number>
+  backdrop?: ReactNode
   onEvolve?: (
     patternId: string,
     composition: DigimonEvolutionSelection[]

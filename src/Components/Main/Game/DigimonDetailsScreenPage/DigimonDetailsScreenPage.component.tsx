@@ -26,18 +26,16 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   speciesCodes,
   fieldCodes,
   attributeCodes,
+  backdrop,
   onTrain,
   onEvolve,
   onRequestRename
 }) => {
   const displayName = getDigimonDisplayName(digimon, species)
-  const cp = getDigimonCp(species, digimon)
-  const appraisalStars = getDigimonAppraisalStars(digimon.ivs)
   const { attribute, attributeImage } = getDigimonAttributePresentation(
     species?.attribute
   )
-  const levelProgress =
-    (Math.min(Math.max(digimon.level ?? 0, 0), 50) / 50) * 100
+  const levelProgress = Math.max(0, Math.min(digimon.level ?? 0, 50)) * 2
   const ivs = [
     { name: getTexts('DIGIMON_STAT_ATTACK'), value: digimon.ivs?.attack || 0 },
     {
@@ -50,16 +48,16 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
     { label: getTexts('DIGIMON_ATTACK_FAST'), attack: digimon.fastAttack },
     { label: getTexts('DIGIMON_ATTACK_CHARGED'), attack: digimon.chargedAttack }
   ]
-  const evaluationTitleId =
-    'digimon-details-screen-evaluation-title-' + idSuffix
+  const evaluationTitleId = 'digimon-evaluation-' + idSuffix
 
   return (
     <GameScreenScrollArea>
+      {backdrop}
       <div className="digimon-details-screen-page-content">
         <div className="digimon-details-screen-overview">
           <DigimonDetailsHero
             displayName={displayName}
-            cp={cp}
+            cp={getDigimonCp(species, digimon)}
             levelProgress={levelProgress}
             speciesImage={species?.image}
             speciesName={species?.name}
@@ -70,7 +68,7 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
           />
           <DigimonDetailsEvaluation
             titleId={evaluationTitleId}
-            appraisalStars={appraisalStars}
+            appraisalStars={getDigimonAppraisalStars(digimon.ivs)}
             ivs={ivs}
           />
         </div>

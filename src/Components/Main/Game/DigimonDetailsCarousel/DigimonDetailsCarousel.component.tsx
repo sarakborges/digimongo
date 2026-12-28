@@ -1,6 +1,7 @@
 import type { DigimonDetailsCarouselProps } from '@/Components/Main/Game/DigimonDetailsCarousel/DigimonDetailsCarousel.type'
-import { DigimonDetailsCarouselPage } from '@/Components/Main/Game/DigimonDetailsCarouselPage'
+import { DigimonDetailsScreenPage } from '@/Components/Main/Game/DigimonDetailsScreenPage'
 import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
+import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
 
 export function DigimonDetailsCarousel({
   digimon,
@@ -38,10 +39,11 @@ export function DigimonDetailsCarousel({
       interactionState={interactionState}
       onTransitionEnd={onTransitionEnd}
       renderPage={(page, position) => (
-        <DigimonDetailsCarouselPage
+        <DigimonDetailsScreenPage
           digimon={page.digimon}
           species={page.species}
           idSuffix={position}
+          backdrop={<MainScreenBackdrop />}
           digitalEnergy={digitalEnergy}
           speciesCodes={speciesCodes}
           fieldCodes={fieldCodes}
