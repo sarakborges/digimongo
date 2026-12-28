@@ -214,6 +214,22 @@ Os imports devem manter os grupos visualmente separados por uma linha em branco.
 - Valores dinâmicos de apresentação podem usar CSS custom properties; não espalhar estilos inline estáticos.
 - Não adicionar dependências visuais ou bibliotecas sem necessidade demonstrável.
 
+## 4.1 Catálogos de gameplay
+
+- Os catálogos-fonte de gameplay em `src/GameData/Catalogs` devem ser módulos
+  TypeScript (`.ts`) com os dados declarados diretamente no próprio arquivo.
+- Cada catálogo deve exportar seus dados com tipos de domínio explícitos,
+  preferencialmente usando `satisfies` ou anotações de tipo; não importar JSON
+  apenas para aplicar casts ou reexportar seu conteúdo.
+- Não criar arquivos adaptadores cuja única responsabilidade seja importar um
+  catálogo JSON e expô-lo como TypeScript. Consumidores devem importar o módulo
+  TypeScript que contém os dados.
+- Manter os registros de espécies em módulos TypeScript individuais dentro de
+  `src/GameData/Catalogs/digimons`; o agregador de espécies pode importar esses
+  módulos para preservar a API pública do catálogo.
+- O arquivo `public/data/spawns/pools.json` permanece no formato atual e está
+  fora desta conversão. Não alterá-lo como parte da migração dos demais catálogos.
+
 ## 4.1 Localização de textos
 
 - Todo texto visível ao jogador deve ficar em catálogos de idioma dentro de `src/GameData/Texts/<Language>`, seguindo a organização do Into the Digital World.
