@@ -1,0 +1,25 @@
+.game-data-view {
+  width: 100%;
+}
+
+.game-data-view[data-format='list'][data-fill='true'] {
+  flex: 1;
+  min-height: 0;
+}
+
+.game-data-view-entry-arrow {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--palette-blue);
+  font-size: var(--font-size-2xl);
+  line-height: 1;
+}
+
+.game-data-view-entry-artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

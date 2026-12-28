@@ -1,8 +1,0 @@
-.digimon-list {
-  width: 100%;
-}
-
-.digimon-list[data-fill='true'] {
-  flex: 1;
-  min-height: 0;
-}

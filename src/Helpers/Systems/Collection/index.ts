@@ -7,3 +7,4 @@ export { getDigimonStageIndex } from './getDigimonStageIndex.helper'
 export { usePersistentDigimonCollectionSort } from './usePersistentDigimonCollectionSort.hook'
 
 export { getDigimonCollectionEmptyState } from './getDigimonCollectionEmptyState.helper'
+export { getDigimonCollectionViewPresentation } from './getDigimonCollectionViewPresentation.helper'
