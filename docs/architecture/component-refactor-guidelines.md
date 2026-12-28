@@ -37,17 +37,17 @@ O inventário deve reconhecer contratos efetivos usando TypeScript, não somente
 
 Para cada componente, registrar:
 
-| Dimensão | Inspeção |
-| --- | --- |
-| Responsabilidade | O que representa e por que muda |
-| Contrato | Tipo de props, callbacks, slots e quantidade efetiva |
+| Dimensão         | Inspeção                                                 |
+| ---------------- | -------------------------------------------------------- |
+| Responsabilidade | O que representa e por que muda                          |
+| Contrato         | Tipo de props, callbacks, slots e quantidade efetiva     |
 | Origem dos dados | Props, hooks, contexto, query, catálogo ou cálculo local |
-| Estado | Remoto, global, local, derivado ou duplicado |
-| Dependências | Hooks, helpers, componentes, serviços e catálogos |
-| Composição | Filhos, consumidores e dados repassados |
-| Apresentação | JSX, stylesheet, tokens e diferenças visuais |
-| Reutilização | Consumidores atuais e oportunidades reais |
-| Risco | Efeito de mover estado, hooks, callbacks ou efeitos |
+| Estado           | Remoto, global, local, derivado ou duplicado             |
+| Dependências     | Hooks, helpers, componentes, serviços e catálogos        |
+| Composição       | Filhos, consumidores e dados repassados                  |
+| Apresentação     | JSX, stylesheet, tokens e diferenças visuais             |
+| Reutilização     | Consumidores atuais e oportunidades reais                |
+| Risco            | Efeito de mover estado, hooks, callbacks ou efeitos      |
 
 Registrar caminhos e evidências concretas. Identificar hipóteses como hipóteses, sem transformá-las em achados confirmados.
 
