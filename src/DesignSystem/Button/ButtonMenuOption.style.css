@@ -14,8 +14,8 @@
   cursor: pointer;
   text-align: left;
   transition:
-    color var(--game-screen-transition-duration) ease,
-    text-shadow var(--game-screen-transition-duration) ease;
+    color var(--ui-transition-duration) ease,
+    text-shadow var(--ui-transition-duration) ease;
 }
 
 .button[data-button-variant='menu-option']:hover,

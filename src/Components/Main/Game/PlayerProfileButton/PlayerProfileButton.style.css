@@ -84,7 +84,7 @@
   border-radius: inherit;
   background: var(--palette-blue);
   transform-origin: left center;
-  transition: transform var(--ui-transition-duration-slow) ease;
+  transition: transform var(--ui-transition-duration) ease;
 }
 
 .player-profile-button-name {

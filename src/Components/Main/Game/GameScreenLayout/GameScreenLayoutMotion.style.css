@@ -1,5 +1,5 @@
 .game-screen-layout[data-enter-animation='fade'] {
-  animation: game-screen-layout-fade-in var(--game-screen-enter-duration)
+  animation: game-screen-layout-fade-in var(--ui-transition-duration)
     ease-out both;
 }
 
@@ -14,7 +14,7 @@
 }
 
 .game-screen-layout[data-enter-animation='slide-up'] {
-  animation: game-screen-layout-slide-up var(--game-screen-enter-duration)
+  animation: game-screen-layout-slide-up var(--ui-transition-duration)
     ease-out both;
 }
 
@@ -38,7 +38,7 @@
 
 .game-screen-layout[data-exit-animation='fade'] {
   opacity: 1;
-  transition: opacity var(--game-screen-transition-duration) ease;
+  transition: opacity var(--ui-transition-duration) ease;
   will-change: opacity;
 }
 

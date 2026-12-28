@@ -5,7 +5,7 @@
   background: color-mix(in srgb, var(--palette-blue) 18%, var(--palette-navy));
   opacity: 1;
   pointer-events: none;
-  animation: screen-transition-fade var(--game-screen-transition-duration)
+  animation: screen-transition-fade var(--ui-transition-duration)
     ease-out forwards;
 }
 
