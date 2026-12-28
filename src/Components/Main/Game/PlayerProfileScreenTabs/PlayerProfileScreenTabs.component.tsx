@@ -15,9 +15,7 @@ export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
     { value: 'friends', label: getTexts('GAME_PLAYER_PROFILE_TAB_FRIENDS') }
   ]
 
-  const handleTabChange = (tab: 'me' | 'friends') => {
-    setActiveTab(tab)
-
+  const handleTabSelect = (tab: 'me' | 'friends') => {
     if (tab === 'friends') {
       props.onSelectFriend(null)
       setFriendsListResetKey((current) => current + 1)
@@ -29,14 +27,15 @@ export function PlayerProfileScreenTabs(props: PlayerProfileScreenTabsProps) {
       activeTab={activeTab}
       tabs={tabs}
       ariaLabel={getTexts('GAME_PLAYER_PROFILE_LABEL')}
-      onChange={handleTabChange}
-      renderPage={(tab) => (
+      onChange={setActiveTab}
+      onTabSelect={handleTabSelect}
+      renderPage={(tab, onBoundarySwipe) => (
         <PlayerProfileScreenTabContent
           {...props}
           tab={tab}
           friendsListResetKey={friendsListResetKey}
           isFriendsTabActive={activeTab === 'friends' && !props.selectedFriend}
-          onBoundarySwipe={() => false}
+          onBoundarySwipe={onBoundarySwipe}
         />
       )}
     />

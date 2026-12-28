@@ -1,3 +1,5 @@
+import type { SwipeDirection } from '@/Types'
+
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
@@ -10,6 +12,7 @@ export function GameSwipeTabPanel<Value extends string>({
   tabs,
   ariaLabel,
   onChange,
+  onTabSelect,
   onBoundarySwipe,
   renderPage,
   size,
@@ -23,6 +26,11 @@ export function GameSwipeTabPanel<Value extends string>({
     onNavigate: onChange,
     onBoundarySwipe
   })
+
+  const handleTabSelect = (tab: Value) => {
+    onTabSelect?.(tab)
+    swipe.navigateTo(tab)
+  }
 
   return (
     <GameScreenContentPanel
@@ -41,7 +49,7 @@ export function GameSwipeTabPanel<Value extends string>({
         tabs={tabs}
         ariaLabel={ariaLabel}
         size={size}
-        onChange={swipe.navigateTo}
+        onChange={handleTabSelect}
       />
       <GameSwipePages
         items={tabValues}
@@ -51,7 +59,7 @@ export function GameSwipeTabPanel<Value extends string>({
         interactionState={swipe.interactionState}
         targetIndex={swipe.targetIndex}
         onTransitionEnd={swipe.handleTransitionEnd}
-        renderPage={renderPage}
+        renderPage={(tab) => renderPage(tab, swipe.handleBoundarySwipe)}
       />
     </GameScreenContentPanel>
   )

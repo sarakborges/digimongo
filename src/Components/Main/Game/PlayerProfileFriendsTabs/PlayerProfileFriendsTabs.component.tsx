@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { getTexts } from '@/Helpers/Language'
 
 import { GameSwipeTabPanel } from '@/Components/Main/Game/GameSwipeTabPanel'
+import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
 import type {
   PlayerFriendsTab,
   PlayerProfileFriendsTabsProps
@@ -11,7 +12,7 @@ import { PlayerProfileFriendsTabPage } from '@/Components/Main/Game/PlayerProfil
 
 export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
-  const tabs = [
+  const tabs: GameTabOption<PlayerFriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
     { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },
     { value: 'add', label: getTexts('GAME_FRIENDS_TAB_ADD') }

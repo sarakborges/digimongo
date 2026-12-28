@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import type { GameScreenContentPanelProps } from '@/Components/Main/Game/GameScreenContentPanel/GameScreenContentPanel.type'
 import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
 import type { SwipeDirection } from '@/Types'
@@ -7,8 +9,12 @@ export type GameSwipeTabPanelProps<Value extends string> = {
   tabs: GameTabOption<Value>[]
   ariaLabel: string
   onChange: (tab: Value) => void
+  onTabSelect?: (tab: Value) => void
   onBoundarySwipe?: (direction: SwipeDirection) => boolean
-  renderPage: (tab: Value) => React.ReactNode
+  renderPage: (
+    tab: Value,
+    onBoundarySwipe: (direction: SwipeDirection) => boolean
+  ) => ReactNode
   size?: 'default' | 'small'
   enterAnimation?: GameScreenContentPanelProps['enterAnimation']
   role?: GameScreenContentPanelProps['role']
