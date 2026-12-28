@@ -5,14 +5,6 @@ import type { PlayerProfileScreenTabContentProps } from '@/Components/Main/Game/
 export function PlayerProfileScreenTabContent({
   tab,
   friendsListResetKey,
-  name,
-  experience,
-  digitalEnergy,
-  codeFragments,
-  discoveredPatternsCount,
-  statistics,
-  dailyStreaks,
-  onRenamePlayerName,
   notifyGameEvent,
   selectedFriend,
   onSelectFriend,
@@ -22,20 +14,7 @@ export function PlayerProfileScreenTabContent({
   isFriendsTabActive,
   onBoundarySwipe
 }: PlayerProfileScreenTabContentProps) {
-  if (tab === 'me') {
-    return (
-      <PlayerProfileMeTab
-        name={name}
-        experience={experience}
-        digitalEnergy={digitalEnergy}
-        codeFragments={codeFragments}
-        discoveredPatternsCount={discoveredPatternsCount}
-        statistics={statistics}
-        dailyStreaks={dailyStreaks}
-        onRenamePlayerName={onRenamePlayerName}
-      />
-    )
-  }
+  if (tab === 'me') return <PlayerProfileMeTab />
 
   return (
     <PlayerProfileFriends
