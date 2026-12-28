@@ -30,7 +30,7 @@
       color-mix(in srgb, var(--palette-blue) 8%, transparent) var(--border-width),
       transparent var(--border-width)
     );
-  background-size: var(--backdrop-grid-size);
+  background-size: var(--backdrop-grid-size) var(--backdrop-grid-size);
   content: '';
   opacity: 0.3;
 }
