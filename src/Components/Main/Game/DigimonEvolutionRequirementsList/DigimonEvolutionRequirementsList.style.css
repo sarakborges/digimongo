@@ -5,7 +5,7 @@
 
 .digimon-evolution-modal-material-group [data-slot='heading'] {
   margin: 0;
-  color: var(--palette-white);
+  color: var(--palette-cyan);
   font-size: var(--font-size-sm);
   font-weight: 900;
 }
