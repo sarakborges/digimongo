@@ -7,9 +7,8 @@ import {
 import { getTexts } from '@/Helpers/Language'
 
 import { DigimonEvolutionRequirement } from '@/Components/Main/Game/DigimonEvolutionRequirement'
-import type { DigimonEvolutionRequirementsListProps } from '@/Components/Main/Game/DigimonEvolutionRequirementsList/DigimonEvolutionRequirementsList.type'
-
 import '@/Components/Main/Game/DigimonEvolutionRequirementsList/DigimonEvolutionRequirementsList.style.css'
+import type { DigimonEvolutionRequirementsListProps } from '@/Components/Main/Game/DigimonEvolutionRequirementsList/DigimonEvolutionRequirementsList.type'
 
 const getRequirementKey = (
   type: DigimonPatternRequirementType,
