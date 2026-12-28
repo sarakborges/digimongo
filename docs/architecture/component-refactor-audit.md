@@ -11,18 +11,18 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 A análise combinou inventário de arquivos, TypeScript Compiler API, resolução dos tipos efetivos de props, leitura dos fluxos de composição e comparação estrutural de JSX.
 
-| Medida | Resultado |
-| --- | ---: |
-| Arquivos `.component.tsx` | 157 |
-| Componentes em `src/Components` | 149 |
-| Componentes em `src/DesignSystem` | 8 |
-| Arquivos TSX, incluindo stories | 282 |
-| Folhas `.style.css` | 122 |
-| Arquivos `.type.ts` | 150 |
-| Declarações JSX identificadas pelo TypeScript | 158 |
-| Declarações com props | 143 |
-| Declarações sem props | 15 |
-| Componentes com 8 ou mais props | 25 |
+| Medida                                        | Resultado |
+| --------------------------------------------- | --------: |
+| Arquivos `.component.tsx`                     |       157 |
+| Componentes em `src/Components`               |       149 |
+| Componentes em `src/DesignSystem`             |         8 |
+| Arquivos TSX, incluindo stories               |       282 |
+| Folhas `.style.css`                           |       122 |
+| Arquivos `.type.ts`                           |       150 |
+| Declarações JSX identificadas pelo TypeScript |       158 |
+| Declarações com props                         |       143 |
+| Declarações sem props                         |        15 |
+| Componentes com 8 ou mais props               |        25 |
 
 Distribuição dos contratos: 0 props: 15 componentes; 1: 21; 2: 33; 3: 16; 4: 16; 5: 12; 6: 13; 7: 7; 8: 6; 9: 4; 10: 5; 11: 1; 12: 2; 14: 4; 15: 1; 16: 1; 17: 1.
 
@@ -35,6 +35,7 @@ O compilador encontrou uma declaração JSX adicional em `DigimonArtwork.compone
 O arquivo no HEAD termina no meio de um atributo JSX, contém bytes inválidos para UTF-8 e não fecha a árvore JSX. O problema já está presente no commit `7cede090`.
 
 Evidências:
+
 - TypeScript acusa TS1490, TS17014, TS1127, TS1003 e TS1005 no arquivo.
 - A leitura como ISO-8859 mostra o fim literal em `spe` seguido de bytes corrompidos; o arquivo possui 1.506 bytes.
 - O diff do próprio commit `7cede090` termina no mesmo atributo incompleto.
@@ -69,6 +70,7 @@ A propriedade de estado deve continuar única:
 `7cede090` removeu coleção, Digitamas, catálogo e preferências de ordenação de `GameCollectionLayer`, mas o layer passou a ler esses dados e encaminhá-los a `DigimonCollectionScreen`. O repasse foi deslocado, não eliminado.
 
 O consumidor da coleção deve ler:
+
 - coleção: `usePlayerCloudState` + `readPlayerCollection`;
 - Digitamas: `usePlayerDigitamas`;
 - catálogo: `DIGIMON_SPECIES`;
@@ -111,33 +113,33 @@ Renderizar esses ramos diretamente no proprietário de cada `renderPage` elimina
 
 ## 6. Classificação dos 25 maiores contratos
 
-| Componente | Props | Diagnóstico |
-| --- | ---: | --- |
-| `GameWorldOverlay` | 17 | Remover loading inalcançável e perfil encaminhado ao botão |
-| `DigimonDetailsCarousel` | 16 | Remover quatro recursos globais encaminhados às páginas |
-| `GameCollectionLayer` | 15 | P0: arquivo truncado; restauração separada do redesenho |
-| `DigimonCollectionScreenContent` | 14 | Remover catálogo/Digitamas globais; revisar contagem derivada |
-| `NameEditModal` | 14 | Manter: formulário controlado reutilizado por jogador e Digimon |
-| `DigimonDetailsScreen` | 14 | Remover recursos globais; preservar ações e interação |
-| `PlayerProfileFriendsTabPage` | 14 | Remover switch-only e renderizar no dono das páginas |
-| `PlayerProfileFriendsTabs` | 12 | Já lê amigos do cache; revisar apenas callbacks de fronteira |
-| `GameCaptureLayer` | 12 | Revisar estados mutuamente exclusivos e catálogo derivável |
-| `DigimonDetailsScreenPage` | 11 | Remover quatro recursos globais repassados à evolução |
-| `GameListItem` | 10 | Revisar variantes de domínio expostas pelo Design System |
-| `DigimonEvolutionRequirement` | 10 | Manter: disponibilidade, restrições, quantidade e ações |
-| `GameSwipeTabPanel` | 10 | Manter: componente genérico de tabs e gestos |
-| `PlayerProfileScreenTabContent` | 10 | Remover switch-only e renderizar no dono das páginas |
-| `GameMenuLayer` | 10 | Revisar contrato por ramo e ações de navegação |
-| `GameDataTableEntry` | 9 | Revisar API duplicada de artwork/visual e variantes |
-| `GameSwipePages` | 9 | Manter: contrato genérico de páginas/transição |
-| `DigitalEncyclopediaScreenContent` | 9 | Remover repasse do catálogo estático |
-| `PlayerProfileFriends` | 9 | Manter coordenação de perfil/ações; rever após remover wrapper |
-| `GameListControls` | 8 | Manter: controles genéricos já compartilhados |
-| `DigimonCollectionScreen` | 8 | Consumir coleção, Digitamas, catálogo e preferências na fonte |
-| `PlayerFriendProfileActions` | 8 | Manter: operações de amizade/gift/remover/voltar |
-| `GameTransitionLayer` | 8 | Remover `loadingFinished` redundante após loading concluído |
-| `CaptureScreenArena` | 8 | Manter: refs, hitbox, movimento, imagem e pointer input |
-| `WorldPointScreen` | 8 | Manter: shell genérico de Access Point e Dungeon |
+| Componente                         | Props | Diagnóstico                                                     |
+| ---------------------------------- | ----: | --------------------------------------------------------------- |
+| `GameWorldOverlay`                 |    17 | Remover loading inalcançável e perfil encaminhado ao botão      |
+| `DigimonDetailsCarousel`           |    16 | Remover quatro recursos globais encaminhados às páginas         |
+| `GameCollectionLayer`              |    15 | P0: arquivo truncado; restauração separada do redesenho         |
+| `DigimonCollectionScreenContent`   |    14 | Remover catálogo/Digitamas globais; revisar contagem derivada   |
+| `NameEditModal`                    |    14 | Manter: formulário controlado reutilizado por jogador e Digimon |
+| `DigimonDetailsScreen`             |    14 | Remover recursos globais; preservar ações e interação           |
+| `PlayerProfileFriendsTabPage`      |    14 | Remover switch-only e renderizar no dono das páginas            |
+| `PlayerProfileFriendsTabs`         |    12 | Já lê amigos do cache; revisar apenas callbacks de fronteira    |
+| `GameCaptureLayer`                 |    12 | Revisar estados mutuamente exclusivos e catálogo derivável      |
+| `DigimonDetailsScreenPage`         |    11 | Remover quatro recursos globais repassados à evolução           |
+| `GameListItem`                     |    10 | Revisar variantes de domínio expostas pelo Design System        |
+| `DigimonEvolutionRequirement`      |    10 | Manter: disponibilidade, restrições, quantidade e ações         |
+| `GameSwipeTabPanel`                |    10 | Manter: componente genérico de tabs e gestos                    |
+| `PlayerProfileScreenTabContent`    |    10 | Remover switch-only e renderizar no dono das páginas            |
+| `GameMenuLayer`                    |    10 | Revisar contrato por ramo e ações de navegação                  |
+| `GameDataTableEntry`               |     9 | Revisar API duplicada de artwork/visual e variantes             |
+| `GameSwipePages`                   |     9 | Manter: contrato genérico de páginas/transição                  |
+| `DigitalEncyclopediaScreenContent` |     9 | Remover repasse do catálogo estático                            |
+| `PlayerProfileFriends`             |     9 | Manter coordenação de perfil/ações; rever após remover wrapper  |
+| `GameListControls`                 |     8 | Manter: controles genéricos já compartilhados                   |
+| `DigimonCollectionScreen`          |     8 | Consumir coleção, Digitamas, catálogo e preferências na fonte   |
+| `PlayerFriendProfileActions`       |     8 | Manter: operações de amizade/gift/remover/voltar                |
+| `GameTransitionLayer`              |     8 | Remover `loadingFinished` redundante após loading concluído     |
+| `CaptureScreenArena`               |     8 | Manter: refs, hitbox, movimento, imagem e pointer input         |
+| `WorldPointScreen`                 |     8 | Manter: shell genérico de Access Point e Dungeon                |
 
 ## 7. Reutilização existente a preservar
 
@@ -169,24 +171,24 @@ Isso conflita com a regra acordada de manter diretórios de componentes irmãos.
 
 A varredura TypeScript encontrou **16 arquivos `.helper.ts` com mais de uma função de topo**:
 
-| Arquivo | Funções detectadas |
-| --- | --- |
-| `Digimon/createRandomDigimonStats.helper.ts` | `getRandomIV`, `createRandomDigimonStats` |
-| `Digimon/getDigimonAppraisalStars.helper.ts` | `normalizeIV`, `getDigimonAppraisalStars` |
-| `Digimon/getDigimonReferenceAttacks.helper.ts` | `normalizeAttackName`, `getDigimonReferenceAttacks` |
-| `Geo/reverseGeocodeCity.helper.ts` | `getPhotonCity`, `getNominatimCity`, `reverseGeocodeCity` |
-| `Language/getTexts.helper.ts` | `getTexts`, `getTextLocale`, `getTextLanguage` |
-| `Map/addSpawnTokenLayers.helper.ts` | `createRadius`, `addSpawnTokenLayers` |
-| `Spawns/normalizeSpawnPlayerEncounter.helper.ts` | `isRecord`, `getAttackId`, `normalizeSpawnPlayerEncounter` |
-| `Spawns/normalizeSpawnPlayerState.helper.ts` | `isRecord`, `normalizeSpawnPlayerState` |
-| `Systems/Capture/isCaptureActionResult.helper.ts` | `isRecord`, `isCaptureCodeReward`, `isCaptureRewards`, `isCaptureActionResult` |
-| `Systems/Collection/isCapturedDigimon.helper.ts` | `isStoredAttackReference`, `isCapturedDigimon` |
-| `Systems/Collection/isDigimonDecomposeActionResult.helper.ts` | `isRecord`, `isDigimonDecomposeActionResult` |
-| `Systems/PlayerCloud/readPlayerInventoryItems.helper.ts` | `isRecord`, `readPlayerInventoryItems` |
-| `Systems/Profile/getDailyActivityProgress.helper.ts` | `getLocalDateKey`, `getDailyActivityProgress` |
-| `Systems/Profile/isPlayerDailyStreaks.helper.ts` | `isDailyStreak`, `isPlayerDailyStreaks` |
-| `Systems/Profile/isPlayerProfileStatistics.helper.ts` | `isValidAttribute`, `isCountRecord`, `isPlayerProfileStatistics` |
-| `Systems/Profile/normalizeDailyActivityStreak.helper.ts` | `getDateKey`, `getPreviousDateKey`, `normalizeDailyActivityStreak` |
+| Arquivo                                                       | Funções detectadas                                                             |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `Digimon/createRandomDigimonStats.helper.ts`                  | `getRandomIV`, `createRandomDigimonStats`                                      |
+| `Digimon/getDigimonAppraisalStars.helper.ts`                  | `normalizeIV`, `getDigimonAppraisalStars`                                      |
+| `Digimon/getDigimonReferenceAttacks.helper.ts`                | `normalizeAttackName`, `getDigimonReferenceAttacks`                            |
+| `Geo/reverseGeocodeCity.helper.ts`                            | `getPhotonCity`, `getNominatimCity`, `reverseGeocodeCity`                      |
+| `Language/getTexts.helper.ts`                                 | `getTexts`, `getTextLocale`, `getTextLanguage`                                 |
+| `Map/addSpawnTokenLayers.helper.ts`                           | `createRadius`, `addSpawnTokenLayers`                                          |
+| `Spawns/normalizeSpawnPlayerEncounter.helper.ts`              | `isRecord`, `getAttackId`, `normalizeSpawnPlayerEncounter`                     |
+| `Spawns/normalizeSpawnPlayerState.helper.ts`                  | `isRecord`, `normalizeSpawnPlayerState`                                        |
+| `Systems/Capture/isCaptureActionResult.helper.ts`             | `isRecord`, `isCaptureCodeReward`, `isCaptureRewards`, `isCaptureActionResult` |
+| `Systems/Collection/isCapturedDigimon.helper.ts`              | `isStoredAttackReference`, `isCapturedDigimon`                                 |
+| `Systems/Collection/isDigimonDecomposeActionResult.helper.ts` | `isRecord`, `isDigimonDecomposeActionResult`                                   |
+| `Systems/PlayerCloud/readPlayerInventoryItems.helper.ts`      | `isRecord`, `readPlayerInventoryItems`                                         |
+| `Systems/Profile/getDailyActivityProgress.helper.ts`          | `getLocalDateKey`, `getDailyActivityProgress`                                  |
+| `Systems/Profile/isPlayerDailyStreaks.helper.ts`              | `isDailyStreak`, `isPlayerDailyStreaks`                                        |
+| `Systems/Profile/isPlayerProfileStatistics.helper.ts`         | `isValidAttribute`, `isCountRecord`, `isPlayerProfileStatistics`               |
+| `Systems/Profile/normalizeDailyActivityStreak.helper.ts`      | `getDateKey`, `getPreviousDateKey`, `normalizeDailyActivityStreak`             |
 
 A lista identifica funções nomeadas de topo. A divisão deve conferir exports, referências e funções internas antes de mover cada função para seu próprio arquivo; não criar API pública desnecessária.
 
