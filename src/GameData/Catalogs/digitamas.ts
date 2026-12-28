@@ -1,7 +1,7 @@
 import type { DigitamaDefinition } from '../../Types'
 
 // prettier-ignore
-export const DIGITAMA_CATALOG = [
+export const DIGITAMA_CATALOG: DigitamaDefinition[] = [
   {
     "id": "digitama-da",
     "name": "Dark Area Digitama",
@@ -514,7 +514,7 @@ export const DIGITAMA_CATALOG = [
       }
     ]
   }
-] satisfies DigitamaDefinition[]
+]
 
 export const DIGITAMA_BY_ID = Object.fromEntries(
   DIGITAMA_CATALOG.map((digitama) => [digitama.id, digitama])

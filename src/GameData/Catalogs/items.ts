@@ -1,7 +1,7 @@
 import type { CatalogItem } from '../../Types'
 
 // prettier-ignore
-export const ITEM_CATALOG = [
+export const ITEM_CATALOG: CatalogItem[] = [
   {
     "id": "gift",
     "categoryId": "gifts",
@@ -24,6 +24,6 @@ export const ITEM_CATALOG = [
     "description": "A Digimental that grants V-mon the power to evolve into Fladramon.",
     "artwork": "/itens/digimental-courage.png"
   }
-] satisfies CatalogItem[]
+]
 
 export default ITEM_CATALOG

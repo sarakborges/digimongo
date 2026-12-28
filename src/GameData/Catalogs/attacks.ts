@@ -1,7 +1,7 @@
 import type { DigimonAttack, DigimonAttackId } from '../../Types'
 
 // prettier-ignore
-export const DIGIMON_ATTACKS = {
+export const DIGIMON_ATTACKS: Record<DigimonAttackId, DigimonAttack> = {
   "charge": {
     "id": "charge",
     "name": "Charge",
@@ -970,6 +970,6 @@ export const DIGIMON_ATTACKS = {
     "damage": 55,
     "cooldown": 10.5
   }
-} satisfies Record<DigimonAttackId, DigimonAttack>
+}
 
 export default DIGIMON_ATTACKS

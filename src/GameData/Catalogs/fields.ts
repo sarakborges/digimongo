@@ -7,7 +7,7 @@ export type DigimonFieldDefinition = {
 }
 
 // prettier-ignore
-export const DIGIMON_FIELDS = [
+export const DIGIMON_FIELDS: DigimonFieldDefinition[] = [
   {
     "id": "da",
     "name": "Dark Area",
@@ -71,7 +71,7 @@ export const DIGIMON_FIELDS = [
     "image": "/fields/wg.png",
     "sortOrder": 9
   }
-] satisfies DigimonFieldDefinition[]
+]
 
 export const DIGIMON_FIELD_BY_ID = Object.fromEntries(
   DIGIMON_FIELDS.map((field) => [field.id, field])

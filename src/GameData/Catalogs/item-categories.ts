@@ -1,7 +1,7 @@
 import type { ItemCategory } from '../../Types'
 
 // prettier-ignore
-export const ITEM_CATEGORIES = [
+export const ITEM_CATEGORIES: ItemCategory[] = [
   {
     "id": "gifts",
     "name": "Gifts",
@@ -14,6 +14,6 @@ export const ITEM_CATEGORIES = [
     "sortOrder": 2,
     "enabled": true
   }
-] satisfies ItemCategory[]
+]
 
 export default ITEM_CATEGORIES

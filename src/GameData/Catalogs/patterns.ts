@@ -1,7 +1,7 @@
 import type { DigimonPattern } from '../../Types'
 
 // prettier-ignore
-export const DIGIMON_PATTERNS = [
+export const DIGIMON_PATTERNS: DigimonPattern[] = [
   {
     "id": "koromon-to-agumon",
     "targetSpeciesId": "agumon",
@@ -1503,6 +1503,6 @@ export const DIGIMON_PATTERNS = [
       }
     ]
   }
-] satisfies DigimonPattern[]
+]
 
 export default DIGIMON_PATTERNS

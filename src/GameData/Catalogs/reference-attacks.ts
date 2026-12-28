@@ -6,7 +6,7 @@ export type ReferenceAttackMetadata = Pick<
 >
 
 // prettier-ignore
-export const REFERENCE_ATTACKS = {
+export const REFERENCE_ATTACKS: Record<string, ReferenceAttackMetadata> = {
   "spitfire": {
     "element": "Fire",
     "damage": 38,
@@ -877,6 +877,6 @@ export const REFERENCE_ATTACKS = {
     "damage": 34,
     "cooldown": 8
   }
-} satisfies Record<string, ReferenceAttackMetadata>
+}
 
 export default REFERENCE_ATTACKS

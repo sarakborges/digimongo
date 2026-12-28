@@ -1,5 +1,5 @@
-import fields from '../../GameData/Catalogs/fields.json'
-import items from '../../GameData/Catalogs/items.json'
+import { DIGIMON_FIELDS } from '../../GameData/Catalogs/fields'
+import { ITEM_CATALOG } from '../../GameData/Catalogs/items'
 import type { DigimonPatternRequirement } from '../../Types'
 import { getTexts } from '../Language'
 
@@ -18,7 +18,7 @@ export function getDigimonEvolutionRequirementLabel(
           requirement.resourceId
       })
     case 'fieldCode': {
-      const field = fields.find((item) => item.name === requirement.resourceId)
+      const field = DIGIMON_FIELDS.find((item) => item.name === requirement.resourceId)
       return getTexts('DIGIMON_EVOLUTION_FIELD_CODE', {
         '{{CODE}}': field?.code ?? requirement.resourceId
       })
@@ -29,7 +29,7 @@ export function getDigimonEvolutionRequirementLabel(
       })
     case 'item':
       return (
-        items.find((item) => item.id === requirement.resourceId)?.name ??
+        ITEM_CATALOG.find((item) => item.id === requirement.resourceId)?.name ??
         requirement.resourceId
       )
   }
