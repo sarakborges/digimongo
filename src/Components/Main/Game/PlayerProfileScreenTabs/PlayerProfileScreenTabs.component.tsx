@@ -4,7 +4,8 @@ import { getTexts } from '@/Helpers/Language'
 
 import { GameSwipeTabPanel } from '@/Components/Main/Game/GameSwipeTabPanel'
 import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
-import { PlayerProfileScreenTabContent } from '@/Components/Main/Game/PlayerProfileScreenTabContent'
+import { PlayerProfileFriends } from '@/Components/Main/Game/PlayerProfileFriends'
+import { PlayerProfileMeTab } from '@/Components/Main/Game/PlayerProfileMeTab'
 import type { PlayerProfileScreenTabsProps } from '@/Components/Main/Game/PlayerProfileScreenTabs/PlayerProfileScreenTabs.type'
 
 export function PlayerProfileScreenTabs({
@@ -34,20 +35,23 @@ export function PlayerProfileScreenTabs({
           setFriendsListResetKey((current) => current + 1)
         }
       }}
-      renderPage={(tab, onBoundarySwipe) => (
-        <PlayerProfileScreenTabContent
-          tab={tab}
-          friendsListResetKey={friendsListResetKey}
-          notifyGameEvent={notifyGameEvent}
-          selectedFriend={selectedFriend}
-          onSelectFriend={onSelectFriend}
-          friendSortMethod={friendSortMethod}
-          friendSortDirection={friendSortDirection}
-          onSortControlVisibilityChange={onSortControlVisibilityChange}
-          isFriendsTabActive={activeTab === 'friends' && !selectedFriend}
-          onBoundarySwipe={onBoundarySwipe}
-        />
-      )}
+      renderPage={(tab, onBoundarySwipe) =>
+        tab === 'me' ? (
+          <PlayerProfileMeTab />
+        ) : (
+          <PlayerProfileFriends
+            notifyGameEvent={notifyGameEvent}
+            friendsListResetKey={friendsListResetKey}
+            selectedFriend={selectedFriend}
+            onSelectFriend={onSelectFriend}
+            onBoundarySwipe={onBoundarySwipe}
+            friendSortMethod={friendSortMethod}
+            friendSortDirection={friendSortDirection}
+            isFriendsTabActive={activeTab === 'friends' && !selectedFriend}
+            onSortControlVisibilityChange={onSortControlVisibilityChange}
+          />
+        )
+      }
     />
   )
 }
