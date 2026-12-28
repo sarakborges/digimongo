@@ -46,7 +46,7 @@
 
 .player-profile-button-level {
   position: absolute;
-  left: calc(-1 * var(--space-1-25));
+  left: calc(-1 * var(--space-1));
   bottom: calc(-1 * var(--space-1));
   display: grid;
   place-items: center;
@@ -65,7 +65,7 @@
 
 .player-profile-button-progress {
   width: 100%;
-  height: var(--space-1-25);
+  height: var(--space-1);
   overflow: hidden;
   border: 0;
   border-radius: var(--radius-sm);

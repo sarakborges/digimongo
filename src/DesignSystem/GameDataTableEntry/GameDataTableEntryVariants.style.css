@@ -24,7 +24,7 @@
 
 .button[data-control='game-data-table-entry']:focus-visible {
   outline: var(--border-width-strong) solid var(--palette-blue);
-  outline-offset: var(--space-0-75);
+  outline-offset: var(--space-1);
 }
 
 .button[data-control='game-data-table-entry']:hover {

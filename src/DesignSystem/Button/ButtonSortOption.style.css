@@ -33,7 +33,7 @@
 
 .button[data-button-variant='sort-option']:focus-visible {
   outline: var(--border-width-strong) solid var(--palette-cyan);
-  outline-offset: calc(-1 * var(--space-0-75));
+  outline-offset: calc(-1 * var(--space-1));
 }
 
 .button[data-button-variant='sort-option']:active {

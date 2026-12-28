@@ -34,7 +34,7 @@
   height: var(--introduction-dialog-signal-size);
   border-radius: var(--radius-pill);
   background: var(--palette-cyan);
-  box-shadow: 0 0 var(--shadow-blur-md) var(--space-1-25)
+  box-shadow: 0 0 var(--shadow-blur-md) var(--space-1)
     color-mix(in srgb, var(--palette-cyan) 50%, transparent);
 }
 
