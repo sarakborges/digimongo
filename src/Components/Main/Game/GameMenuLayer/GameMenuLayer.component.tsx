@@ -24,7 +24,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   onCloseProfile,
   onBackToMenu
 }) => {
-  const { profile, renamePlayerName, markPageSeen } = usePlayerProfile()
+  const { profile, markPageSeen } = usePlayerProfile()
 
   return (
     <>
@@ -63,19 +63,6 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
       )}
       {screen === 'profile' && profile && (
         <PlayerProfileScreen
-          name={profile.name}
-          experience={profile.experience}
-          digitalEnergy={profile.digitalEnergy}
-          codeFragments={profile.codeFragments}
-          discoveredPatternsCount={profile.discoveredPatterns.length}
-          statistics={profile.statistics}
-          dailyStreaks={
-            profile.dailyStreaks ?? {
-              captures: { lastDate: '', days: 0 },
-              accessPoints: { lastDate: '', days: 0 }
-            }
-          }
-          onRenamePlayerName={renamePlayerName}
           notifyGameEvent={notifyGameEvent}
           onClose={onCloseProfile}
         />

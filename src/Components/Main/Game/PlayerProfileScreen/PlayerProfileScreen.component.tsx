@@ -1,7 +1,10 @@
 import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
-import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile'
+import {
+  usePlayerProfile,
+  usePlayerProfileScreenState
+} from '@/Helpers/Systems/Profile'
 
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
@@ -9,15 +12,20 @@ import { PlayerFriendsSortButton } from '@/Components/Main/Game/PlayerFriendsSor
 import type { PlayerProfileScreenProps } from '@/Components/Main/Game/PlayerProfileScreen/PlayerProfileScreen.type'
 import { PlayerProfileScreenTabs } from '@/Components/Main/Game/PlayerProfileScreenTabs'
 
-export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
+export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
+  notifyGameEvent,
+  onClose
+}) => {
+  const { profile, renamePlayerName } = usePlayerProfile()
   const screen = usePlayerProfileScreenState()
+  if (!profile) return null
   const handleClose = () => {
     if (screen.selectedFriend) {
       screen.setSelectedFriend(null)
       return
     }
 
-    props.onClose()
+    onClose()
   }
 
   return (
@@ -45,15 +53,20 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = (props) => {
       }
     >
       <PlayerProfileScreenTabs
-        name={props.name}
-        experience={props.experience}
-        digitalEnergy={props.digitalEnergy}
-        codeFragments={props.codeFragments}
-        discoveredPatternsCount={props.discoveredPatternsCount}
-        statistics={props.statistics}
-        dailyStreaks={props.dailyStreaks}
-        onRenamePlayerName={props.onRenamePlayerName}
-        notifyGameEvent={props.notifyGameEvent}
+        name={profile.name}
+        experience={profile.experience}
+        digitalEnergy={profile.digitalEnergy}
+        codeFragments={profile.codeFragments}
+        discoveredPatternsCount={profile.discoveredPatterns.length}
+        statistics={profile.statistics}
+        dailyStreaks={
+          profile.dailyStreaks ?? {
+            captures: { lastDate: '', days: 0 },
+            accessPoints: { lastDate: '', days: 0 }
+          }
+        }
+        onRenamePlayerName={renamePlayerName}
+        notifyGameEvent={notifyGameEvent}
         selectedFriend={screen.selectedFriend}
         onSelectFriend={screen.handleSelectFriend}
         friendSortMethod={screen.friendSortMethod}
