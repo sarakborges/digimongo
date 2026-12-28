@@ -1,5 +1,3 @@
-import type { DigimonPatternRequirementType } from '@/Types'
-
 import {
   getDigimonEvolutionRequirementArtwork,
   getDigimonEvolutionRequirementAvailableCount,
