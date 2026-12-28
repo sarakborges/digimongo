@@ -7,7 +7,7 @@ import {
 } from '@/Helpers/Systems/Friends'
 
 import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
-import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
+import { GameListGroups } from '@/Components/Main/Game/GameListGroups'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import { PlayerFriendGiftStatus } from '@/Components/Main/Game/PlayerFriendGiftStatus'
 import { PlayerFriendListItem } from '@/Components/Main/Game/PlayerFriendListItem'
@@ -55,9 +55,10 @@ export function PlayerFriendsList({
       />
       {visibleFriends.length > 0 ? (
         <GameScreenScrollArea role="list">
-          {groupedFriends.map(({ label, items }) => (
-            <GameListGroup key={label} label={label}>
-              {items.map((friend) => (
+          <GameListGroups
+            groups={groupedFriends}
+            renderItems={(items) =>
+              items.map((friend) => (
                 <PlayerFriendListItem
                   key={friend.id}
                   name={friend.name}
@@ -73,9 +74,9 @@ export function PlayerFriendsList({
                     />
                   }
                 />
-              ))}
-            </GameListGroup>
-          ))}
+              ))
+            }
+          />
         </GameScreenScrollArea>
       ) : (
         <GameEmptyState

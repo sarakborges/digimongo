@@ -8,7 +8,7 @@ import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
 import '@/Components/Main/Game/DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.style.css'
 import type { DigitalEncyclopediaGridProps } from '@/Components/Main/Game/DigitalEncyclopediaGrid/DigitalEncyclopediaGrid.type'
-import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
+import { GameListGroups } from '@/Components/Main/Game/GameListGroups'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 
 export function DigitalEncyclopediaGrid({
@@ -22,8 +22,9 @@ export function DigitalEncyclopediaGrid({
 
   return (
     <GameScreenScrollArea>
-      {groups.map(({ label, items }) => (
-        <GameListGroup key={label} label={label}>
+      <GameListGroups
+        groups={groups}
+        renderItems={(items) => (
           <GameDataTable
             items={items}
             getKey={(species) => species.id}
@@ -45,8 +46,8 @@ export function DigitalEncyclopediaGrid({
               />
             )}
           />
-        </GameListGroup>
-      ))}
+        )}
+      />
     </GameScreenScrollArea>
   )
 }

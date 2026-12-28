@@ -3,7 +3,7 @@ import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 import '@/Components/Main/Game/DigimonList/DigimonList.style.css'
 import type { DigimonListProps } from '@/Components/Main/Game/DigimonList/DigimonList.type'
 import { DigimonListEntry } from '@/Components/Main/Game/DigimonListEntry'
-import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
+import { GameListGroups } from '@/Components/Main/Game/GameListGroups'
 
 export function DigimonList<Value>({
   items,
@@ -18,9 +18,10 @@ export function DigimonList<Value>({
       data-fill={fill ? 'true' : undefined}
       role="list"
     >
-      {groups.map(({ label, items: groupItems }) => (
-        <GameListGroup key={label} label={label || undefined}>
-          {groupItems.map((item) => (
+      <GameListGroups
+        groups={groups}
+        renderItems={(groupItems) =>
+          groupItems.map((item) => (
             <DigimonListEntry
               key={item.key}
               image={item.image}
@@ -29,9 +30,9 @@ export function DigimonList<Value>({
               ariaLabel={item.ariaLabel}
               onClick={() => onSelect(item.value)}
             />
-          ))}
-        </GameListGroup>
-      ))}
+          ))
+        }
+      />
     </div>
   )
 }
