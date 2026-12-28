@@ -4,6 +4,7 @@ import { FaUser } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 import { getPlayerExperienceProgress } from '@/Helpers/Progression/getPlayerExperienceProgress.helper'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { Button } from '@/DesignSystem/Button'
 
@@ -11,11 +12,10 @@ import '@/Components/Main/Game/PlayerProfileButton/PlayerProfileButton.style.css
 import type { PlayerProfileButtonProps } from '@/Components/Main/Game/PlayerProfileButton/PlayerProfileButton.type'
 
 export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
-  name,
-  experience,
   onClick
 }) => {
-  const progress = getPlayerExperienceProgress(experience)
+  const { profile } = usePlayerProfile()
+  const progress = getPlayerExperienceProgress(profile?.experience ?? 0)
 
   return (
     <section className="player-profile-button">
@@ -47,7 +47,7 @@ export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
             style={{ transform: `scaleX(${progress.progress})` }}
           />
         </div>
-        <span className="player-profile-button-name">{name}</span>
+        <span className="player-profile-button-name">{profile?.name ?? ''}</span>
       </Button>
     </section>
   )

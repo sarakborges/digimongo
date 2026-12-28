@@ -15,18 +15,8 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     isMapActive: true,
-    loadingFinished: true,
-    error: null,
-    locationReady: true,
-    playerSessionReady: true,
-    mapReady: true,
-    pointsOfInterestReady: true,
-    profileName: 'Sample value',
-    experience: 1,
     toasts: [{ id: 'sample-id', message: 'Sample message' }],
     onJoystickInput: () => undefined,
-    onRetryLocation: () => undefined,
-    onLoadingFinished: () => undefined,
     onDismissToast: () => undefined,
     onOpenMenu: () => undefined,
     onOpenProfile: () => undefined,

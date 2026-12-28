@@ -14,8 +14,6 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    name: 'Agumon',
-    experience: 1,
     onClick: () => undefined
   } as unknown as ComponentProps<typeof PlayerProfileButton>
 }

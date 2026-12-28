@@ -9,18 +9,8 @@ export function getGameWorldOverlayProps(
 ): GameWorldOverlayProps {
   return {
     isMapActive: controller.isMapActive,
-    loadingFinished: controller.loadingFinished,
-    error: controller.error,
-    locationReady: controller.position !== null,
-    playerSessionReady: controller.playerSessionReady,
-    mapReady: controller.mapReady,
-    pointsOfInterestReady: controller.pointsOfInterestReady,
-    profileName: controller.profile.name,
-    experience: controller.profile.experience,
     toasts: controller.gameToasts,
     onJoystickInput: controller.handleJoystickInput,
-    onRetryLocation: controller.retryLocation,
-    onLoadingFinished: controller.handleLoadingFinished,
     onDismissToast: controller.dismissGameToast,
     onOpenMenu: controller.handleOpenMenu,
     onOpenProfile: controller.handleOpenProfile,
