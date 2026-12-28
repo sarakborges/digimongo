@@ -13,10 +13,6 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
   selectedDigimon,
   previousDigimon,
   nextDigimon,
-  digitalEnergy,
-  speciesCodes,
-  fieldCodes,
-  attributeCodes,
   selectedIndex,
   visibleCount,
   onBack,
@@ -55,10 +51,6 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
         nextSpecies={
           nextDigimon ? speciesById[nextDigimon.speciesId] : undefined
         }
-        digitalEnergy={digitalEnergy}
-        speciesCodes={speciesCodes}
-        fieldCodes={fieldCodes}
-        attributeCodes={attributeCodes}
         onTrain={onTrain}
         onEvolve={onEvolve}
         onRename={onRename}

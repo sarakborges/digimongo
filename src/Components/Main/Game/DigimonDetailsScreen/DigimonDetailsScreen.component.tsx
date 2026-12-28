@@ -8,6 +8,7 @@ import {
   useDigimonDetailsCarousel,
   useDigimonDetailsScreenDialogs
 } from '@/Helpers/Systems/DigimonDetails'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { DigimonDetailsCarousel } from '@/Components/Main/Game/DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '@/Components/Main/Game/DigimonDetailsScreenActions'
@@ -22,10 +23,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   previousSpecies,
   nextDigimon,
   nextSpecies,
-  digitalEnergy,
-  speciesCodes,
-  fieldCodes,
-  attributeCodes,
   onBack,
   onDecompose,
   onNavigate,
@@ -35,6 +32,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   canNavigateNext,
   onRename
 }) => {
+  const { profile } = usePlayerProfile()
   const dialogs = useDigimonDetailsScreenDialogs({
     digimon,
     onRename,
@@ -83,10 +81,10 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           previousSpecies={previousSpecies}
           nextDigimon={nextDigimon}
           nextSpecies={nextSpecies}
-          digitalEnergy={digitalEnergy}
-          speciesCodes={speciesCodes}
-          fieldCodes={fieldCodes}
-          attributeCodes={attributeCodes}
+          digitalEnergy={profile?.digitalEnergy ?? 0}
+          speciesCodes={profile?.speciesCodes ?? {}}
+          fieldCodes={profile?.fieldCodes ?? {}}
+          attributeCodes={profile?.attributeCodes ?? {}}
           pageStyle={carousel.pageStyle}
           interactionState={carousel.interactionState}
           onTrain={onTrain}

@@ -15,10 +15,6 @@ export type GameCollectionLayerProps = {
   selectedDigimon?: CapturedDigimon
   previousDigimon?: CapturedDigimon
   nextDigimon?: CapturedDigimon
-  digitalEnergy: number
-  speciesCodes: Record<string, number>
-  fieldCodes: Record<string, number>
-  attributeCodes: Record<string, number>
   selectedIndex: number
   visibleCount: number
   onBack: () => void

@@ -20,8 +20,6 @@ export const Default: Story = {
       name: 'Agumon',
       capturedAt: '2026-01-01T12:00:00.000Z'
     },
-    digitalEnergy: 1,
-    speciesCodes: {},
     onBack: () => undefined,
     onDecompose: async () => true,
     onNavigate: () => undefined,

@@ -25,8 +25,6 @@ export const Default: Story = {
     ],
     digitamas: [{ id: 'sample-id', foundAt: 1 }],
     speciesById: {},
-    digitalEnergy: 1,
-    speciesCodes: {},
     selectedIndex: 1,
     visibleCount: 1,
     onBack: () => undefined,
