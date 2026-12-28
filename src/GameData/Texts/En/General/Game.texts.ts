@@ -124,9 +124,15 @@ export const GAME_INVENTORY_NO_ITEMS_DESCRIPTION =
   'Collect rewards from Access Points to fill your inventory.'
 export const GAME_INVENTORY_ITEM_QUANTITY_LABEL = 'Quantity: {{COUNT}}'
 export const GAME_INVENTORY_CATEGORY_GIFTS = 'Gifts'
+export const GAME_INVENTORY_CATEGORY_EVOLUTION_MATERIALS =
+  'Evolution Materials'
 export const GAME_INVENTORY_ITEM_GIFT_NAME = 'Gift'
 export const GAME_INVENTORY_ITEM_GIFT_DESCRIPTION =
   'A gift that you can send to your friends so they get rewards.'
+export const GAME_INVENTORY_ITEM_DIGIMENTAL_OF_COURAGE_NAME =
+  'Digimental of Courage'
+export const GAME_INVENTORY_ITEM_DIGIMENTAL_OF_COURAGE_DESCRIPTION =
+  'A Digimental that grants V-mon the power to Armor Evolve into Fladramon.'
 export const GAME_INVENTORY_SHARED_RESOURCES_TITLE = 'Shared resources'
 export const GAME_INVENTORY_SPECIES_CODE_TITLE = 'Species code'
 export const GAME_INVENTORY_SPECIES_CODE_DESCRIPTION =

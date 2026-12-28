@@ -4,6 +4,10 @@ const inventoryItemTextKeys = {
   gift: {
     name: 'GAME_INVENTORY_ITEM_GIFT_NAME',
     description: 'GAME_INVENTORY_ITEM_GIFT_DESCRIPTION'
+  },
+  'digimental-of-courage': {
+    name: 'GAME_INVENTORY_ITEM_DIGIMENTAL_OF_COURAGE_NAME',
+    description: 'GAME_INVENTORY_ITEM_DIGIMENTAL_OF_COURAGE_DESCRIPTION'
   }
 } as const
 
