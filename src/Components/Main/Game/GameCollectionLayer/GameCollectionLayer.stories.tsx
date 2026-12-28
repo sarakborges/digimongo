@@ -15,23 +15,13 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     screen: 'collection',
-    collection: [
-      {
-        id: 'sample-id',
-        speciesId: 'agumon',
-        name: 'Agumon',
-        capturedAt: '2026-01-01T12:00:00.000Z'
-      }
-    ],
-    digitamas: [{ id: 'sample-id', foundAt: 1 }],
-    speciesById: {},
     selectedIndex: 1,
     visibleCount: 1,
     onBack: () => undefined,
     onSelect: () => undefined,
     onVisibleIdsChange: () => undefined,
-    onSortPreferencesChange: () => undefined,
     onTrain: async () => true,
+    onEvolve: async () => true,
     onRename: async () => true,
     onBackFromDetails: () => undefined,
     onDecompose: async () => true,

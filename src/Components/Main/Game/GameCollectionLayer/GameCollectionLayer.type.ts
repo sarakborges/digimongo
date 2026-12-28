@@ -1,17 +1,7 @@
-import type {
-  CapturedDigimon,
-  DigimonCollectionSort,
-  DigimonEvolutionSelection,
-  DigimonSpecies,
-  PlayerDigitama
-} from '../../../../Types'
+import type { CapturedDigimon, DigimonEvolutionSelection } from '@/Types'
 
 export type GameCollectionLayerProps = {
   screen: 'collection' | 'details' | null
-  collection: CapturedDigimon[]
-  digitamas: PlayerDigitama[]
-  speciesById: Record<string, DigimonSpecies>
-  sortPreferences?: DigimonCollectionSort
   selectedDigimon?: CapturedDigimon
   previousDigimon?: CapturedDigimon
   nextDigimon?: CapturedDigimon
