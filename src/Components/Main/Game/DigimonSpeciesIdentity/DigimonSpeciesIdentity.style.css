@@ -13,6 +13,33 @@
   width: 100%;
 }
 
+.digimon-species-identity-progress-ring:not([data-progress='true']) {
+  display: contents;
+}
+
+.digimon-species-identity-progress-ring[data-progress='true'] {
+  display: grid;
+  place-items: center;
+  width: 212px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  background: conic-gradient(
+    from 0deg,
+    var(--palette-cyan) 0 var(--level-progress),
+    color-mix(in srgb, var(--palette-cyan) 18%, transparent)
+      var(--level-progress) 100%
+  );
+  filter: drop-shadow(
+    0 0 var(--shadow-blur-xs)
+      color-mix(in srgb, var(--palette-blue) 22%, transparent)
+  );
+}
+
+.digimon-species-identity-progress-ring[data-progress='true']
+  .digimon-species-identity-visual {
+  width: 196px;
+}
+
 .digimon-species-identity-visual {
   display: grid;
   flex: 0 0 auto;
@@ -33,36 +60,6 @@
       color-mix(in srgb, var(--palette-blue) 14%, transparent),
     inset 0 0 var(--space-6)
       color-mix(in srgb, var(--palette-cyan) 6%, transparent);
-}
-
-.digimon-species-identity-visual[data-progress='true'] {
-  width: 212px;
-  background: conic-gradient(
-    from 0deg,
-    var(--palette-cyan) 0 var(--level-progress),
-    color-mix(in srgb, var(--palette-cyan) 18%, transparent)
-      var(--level-progress) 100%
-  );
-  filter: drop-shadow(
-    0 0 var(--shadow-blur-xs)
-      color-mix(in srgb, var(--palette-blue) 22%, transparent)
-  );
-}
-
-.digimon-species-identity-visual[data-progress='true']::before {
-  grid-area: 1 / 1;
-  display: block;
-  width: 196px;
-  aspect-ratio: 1;
-  border-radius: var(--radius-pill);
-  background:
-    radial-gradient(
-      circle,
-      color-mix(in srgb, var(--palette-blue) 22%, transparent),
-      transparent 68%
-    ),
-    color-mix(in srgb, var(--palette-navy) 18%, transparent);
-  content: '';
 }
 
 .digimon-species-identity-artwork {

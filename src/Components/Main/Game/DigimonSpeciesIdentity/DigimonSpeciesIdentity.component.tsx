@@ -24,7 +24,7 @@ export function DigimonSpeciesIdentity({
   return (
     <div className="digimon-species-identity">
       <div
-        className="digimon-species-identity-visual"
+        className="digimon-species-identity-progress-ring"
         data-progress={visualProgress !== undefined}
         style={
           visualProgress === undefined
@@ -32,12 +32,14 @@ export function DigimonSpeciesIdentity({
             : ({ '--level-progress': visualProgress + '%' } as CSSProperties)
         }
       >
-        <DigimonArtwork
-          className="digimon-species-identity-artwork"
-          src={speciesImage}
-          alt={speciesName ?? ''}
-          draggable={false}
-        />
+        <div className="digimon-species-identity-visual">
+          <DigimonArtwork
+            className="digimon-species-identity-artwork"
+            src={speciesImage}
+            alt={speciesName ?? ''}
+            draggable={false}
+          />
+        </div>
       </div>
       <div className="digimon-species-identity-details">
         <div className="digimon-species-identity-name-row">
