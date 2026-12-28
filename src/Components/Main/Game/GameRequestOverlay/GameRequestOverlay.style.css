@@ -10,13 +10,13 @@
 }
 
 .game-request-overlay[data-phase='entering'] {
-  animation: game-request-overlay-enter var(--ui-transition-duration)
-    ease-out both;
+  animation: game-request-overlay-enter var(--ui-transition-duration) ease-out
+    both;
 }
 
 .game-request-overlay[data-phase='exiting'] {
-  animation: game-request-overlay-exit var(--ui-transition-duration)
-    ease-out both;
+  animation: game-request-overlay-exit var(--ui-transition-duration) ease-out
+    both;
 }
 
 @keyframes game-request-overlay-enter {

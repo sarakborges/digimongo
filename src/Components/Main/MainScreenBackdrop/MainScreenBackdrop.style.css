@@ -48,8 +48,7 @@
     repeating-linear-gradient(
       0deg,
       transparent 0 calc(6px - var(--border-width)),
-      color-mix(in srgb, var(--palette-cyan) 3%, transparent)
-        6px
+      color-mix(in srgb, var(--palette-cyan) 3%, transparent) 6px
     );
   content: '';
 }

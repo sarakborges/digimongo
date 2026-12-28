@@ -1,6 +1,6 @@
 .game-screen-layout[data-enter-animation='fade'] {
-  animation: game-screen-layout-fade-in var(--ui-transition-duration)
-    ease-out both;
+  animation: game-screen-layout-fade-in var(--ui-transition-duration) ease-out
+    both;
 }
 
 @keyframes game-screen-layout-fade-in {
@@ -14,8 +14,8 @@
 }
 
 .game-screen-layout[data-enter-animation='slide-up'] {
-  animation: game-screen-layout-slide-up var(--ui-transition-duration)
-    ease-out both;
+  animation: game-screen-layout-slide-up var(--ui-transition-duration) ease-out
+    both;
 }
 
 @keyframes game-screen-layout-slide-up {
