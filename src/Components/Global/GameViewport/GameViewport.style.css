@@ -1,8 +1,8 @@
 .game-viewport {
   position: fixed;
   inset: 0;
-  width: var(--window-viewport-width);
-  height: var(--window-viewport-height);
+  width: 100dvw;
+  height: 100dvh;
   overflow: hidden;
   background: var(--palette-navy);
 }

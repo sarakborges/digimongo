@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import type { CSSProperties } from 'react'
 
 import { ModalPortalTargetContext } from '@/DesignSystem/Modal/ModalPortalTarget.context'
 
@@ -18,40 +17,22 @@ function getGameViewportScale() {
 
 export function GameViewport({ children }: GameViewportProps) {
   const [scale, setScale] = useState(getGameViewportScale)
-  const [viewportSize, setViewportSize] = useState({
-    width: window.innerWidth,
-    height: window.innerHeight
-  })
   const [portalTarget, setPortalTarget] = useState<HTMLDivElement | null>(null)
 
   useEffect(() => {
-    const updateViewport = () => {
-      setScale(getGameViewportScale())
-      setViewportSize({
-        width: window.innerWidth,
-        height: window.innerHeight
-      })
-    }
+    const updateScale = () => setScale(getGameViewportScale())
 
-    window.addEventListener('resize', updateViewport)
-    window.addEventListener('orientationchange', updateViewport)
+    window.addEventListener('resize', updateScale)
+    window.addEventListener('orientationchange', updateScale)
 
     return () => {
-      window.removeEventListener('resize', updateViewport)
-      window.removeEventListener('orientationchange', updateViewport)
+      window.removeEventListener('resize', updateScale)
+      window.removeEventListener('orientationchange', updateScale)
     }
   }, [])
 
   return (
-    <div
-      className="game-viewport"
-      style={
-        {
-          '--window-viewport-width': `${viewportSize.width}px`,
-          '--window-viewport-height': `${viewportSize.height}px`
-        } as CSSProperties
-      }
-    >
+    <div className="game-viewport">
       <div
         ref={setPortalTarget}
         className="game-viewport-stage"
