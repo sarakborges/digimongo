@@ -17,7 +17,7 @@
   z-index: 1;
   display: grid;
   gap: var(--space-3);
-  width: var(--game-screen-content-width);
+  width: var(--game-content-width-large);
   margin-inline: auto;
   padding: var(--space-6) var(--space-6) var(--space-2);
   border-top: 0;

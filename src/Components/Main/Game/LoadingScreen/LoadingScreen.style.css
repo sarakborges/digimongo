@@ -12,7 +12,7 @@
   z-index: 1;
   display: grid;
   flex: 0 1 auto;
-  width: var(--game-content-width-compact);
+  width: var(--game-content-width-small);
   justify-items: center;
   gap: var(--space-4);
   text-align: center;

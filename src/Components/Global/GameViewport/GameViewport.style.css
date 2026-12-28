@@ -9,8 +9,8 @@
 
 .game-viewport-stage {
   position: fixed;
-  top: var(--game-viewport-center-y);
-  left: var(--game-viewport-center-x);
+  top: 50%;
+  left: 50%;
   width: var(--game-viewport-width);
   height: var(--game-viewport-height);
   overflow: hidden;

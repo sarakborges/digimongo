@@ -28,7 +28,7 @@
 }
 
 .game-empty-state [data-slot='description'] {
-  max-width: var(--game-content-width-compact);
+  max-width: var(--game-content-width-small);
   margin: 0;
   color: color-mix(in srgb, var(--palette-white) 74%, transparent);
   font-size: var(--font-size-sm);
