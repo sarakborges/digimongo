@@ -22,11 +22,9 @@ export function DigimonEvolutionModalActions({
         </p>
       )}
       <div className="digimon-evolution-modal-actions-controls">
-        {!canConfirm && (
-          <p data-slot="requirements-message">
-            {getTexts('DIGIMON_EVOLUTION_REQUIRES_100')}
-          </p>
-        )}
+        <p data-slot="requirements-message">
+          {getTexts('DIGIMON_EVOLUTION_REQUIRES_100')}
+        </p>
         <GameConfirmationButtons
           cancelLabel={cancelLabel}
           confirmLabel={confirmLabel}
