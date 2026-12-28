@@ -28,16 +28,12 @@ export function DigimonEvolutionRequirementsList({
     {
       key: 'required',
       label: getTexts('DIGIMON_EVOLUTION_REQUIRED_MATERIALS'),
-      requirements: requirements.filter(
-        (requirement) => requirement.mandatory
-      )
+      requirements: requirements.filter((requirement) => requirement.mandatory)
     },
     {
       key: 'composable',
       label: getTexts('DIGIMON_EVOLUTION_COMPOSABLE_MATERIALS'),
-      requirements: requirements.filter(
-        (requirement) => !requirement.mandatory
-      )
+      requirements: requirements.filter((requirement) => !requirement.mandatory)
     }
   ]
 
