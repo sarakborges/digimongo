@@ -15,33 +15,6 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    friends: [
-      {
-        id: 'sample-id',
-        friendshipId: 'Sample value',
-        name: 'Agumon',
-        friendCode: '123456789012',
-        pendingGiftReceivedAt: null,
-        pendingGiftSentAt: null
-      }
-    ],
-    sentRequests: [
-      {
-        id: 'sample-id',
-        name: 'Agumon',
-        friendCode: '123456789012',
-        createdAt: '2026-01-01T12:00:00.000Z'
-      }
-    ],
-    receivedRequests: [
-      {
-        id: 'sample-id',
-        name: 'Agumon',
-        friendCode: '123456789012',
-        createdAt: '2026-01-01T12:00:00.000Z'
-      }
-    ],
-    friendCode: '123456789012',
     disabled: false,
     notifyGameEvent: () => undefined,
     onSelectFriend: () => undefined,

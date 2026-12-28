@@ -36,10 +36,6 @@ export function PlayerProfileFriends({
   return (
     <PlayerProfileFriendsTabs
       key={friendsListResetKey}
-      friends={actions.friends.friends?.friends ?? []}
-      sentRequests={actions.friends.friends?.sentRequests ?? []}
-      receivedRequests={actions.friends.friends?.receivedRequests ?? []}
-      friendCode={actions.friends.friends?.friendCode ?? ''}
       disabled={actions.friends.isBusy}
       onSelectFriend={onSelectFriend}
       onAddFriend={actions.addFriend}

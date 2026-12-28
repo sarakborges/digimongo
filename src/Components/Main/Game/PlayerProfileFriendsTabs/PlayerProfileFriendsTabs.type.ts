@@ -1,7 +1,6 @@
 import type {
   GameNotification,
   PlayerFriend,
-  PlayerFriendRequest,
   PlayerFriendSortMethod,
   SwipeDirection
 } from '../../../../Types'
@@ -9,10 +8,6 @@ import type {
 export type PlayerFriendsTab = 'list' | 'requests' | 'add'
 
 export type PlayerProfileFriendsTabsProps = {
-  friends: PlayerFriend[]
-  sentRequests: PlayerFriendRequest[]
-  receivedRequests: PlayerFriendRequest[]
-  friendCode: string
   disabled: boolean
   notifyGameEvent: (notification: GameNotification) => void
   onSelectFriend: (friend: PlayerFriend) => void
