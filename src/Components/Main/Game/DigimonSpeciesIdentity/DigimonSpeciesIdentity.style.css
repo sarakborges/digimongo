@@ -17,6 +17,10 @@
   display: contents;
 }
 
+.digimon-species-identity-progress-ring-background {
+  display: none;
+}
+
 .digimon-species-identity-progress-ring[data-progress='true'] {
   display: grid;
   place-items: center;
@@ -36,7 +40,18 @@
 }
 
 .digimon-species-identity-progress-ring[data-progress='true']
+  .digimon-species-identity-progress-ring-background {
+  display: block;
+  grid-area: 1 / 1;
+  width: 196px;
+  aspect-ratio: 1;
+  background: var(--palette-navy);
+  border-radius: 100%;
+}
+
+.digimon-species-identity-progress-ring[data-progress='true']
   .digimon-species-identity-visual {
+  grid-area: 1 / 1;
   width: 196px;
 }
 

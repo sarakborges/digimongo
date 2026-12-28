@@ -32,6 +32,7 @@ export function DigimonSpeciesIdentity({
             : ({ '--level-progress': visualProgress + '%' } as CSSProperties)
         }
       >
+        <div className="digimon-species-identity-progress-ring-background" />
         <div className="digimon-species-identity-visual">
           <DigimonArtwork
             className="digimon-species-identity-artwork"
