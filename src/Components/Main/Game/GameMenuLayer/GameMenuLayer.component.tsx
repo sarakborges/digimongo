@@ -1,5 +1,9 @@
 import type { FC } from 'react'
 
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
+
+import { usePlayerProfile } from '@/Helpers/Systems/Profile'
+
 import { DigitalEncyclopediaScreen } from '@/Components/Main/Game/DigitalEncyclopediaScreen'
 import type { GameMenuLayerProps } from '@/Components/Main/Game/GameMenuLayer/GameMenuLayer.type'
 import { InventoryScreen } from '@/Components/Main/Game/InventoryScreen'
@@ -10,78 +14,72 @@ import { ResearchScreen } from '@/Components/Main/Game/ResearchScreen'
 
 export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   screen,
-  speciesById,
-  playerName,
-  experience,
-  digitalEnergy,
-  codeFragments,
-  discoveredPatternsCount,
-  statistics,
-  dailyStreaks,
-  showEncyclopediaIntroduction,
-  showResearchIntroduction,
-  showQuestsIntroduction,
   onCloseMenu,
   onLogout,
   onOpenDigimons,
   onOpenInventory,
   onOpenEncyclopedia,
   onOpenResearch,
-  onDismissEncyclopediaIntroduction,
-  onDismissResearchIntroduction,
-  onDismissQuestsIntroduction,
-  onRenamePlayerName,
   notifyGameEvent,
   onCloseProfile,
   onBackToMenu
-}) => (
-  <>
-    {screen === 'menu' && (
-      <MainMenuScreen
-        onClose={onCloseMenu}
-        onLogout={onLogout}
-        onOpenDigimons={onOpenDigimons}
-        onOpenInventory={onOpenInventory}
-        onOpenEncyclopedia={onOpenEncyclopedia}
-        onOpenResearch={onOpenResearch}
-      />
-    )}
-    {screen === 'inventory' && <InventoryScreen onBack={onBackToMenu} />}
-    {screen === 'encyclopedia' && (
-      <DigitalEncyclopediaScreen
-        speciesById={speciesById}
-        showIntroduction={showEncyclopediaIntroduction}
-        onDismissIntroduction={onDismissEncyclopediaIntroduction}
-        onBack={onBackToMenu}
-      />
-    )}
-    {screen === 'research' && (
-      <ResearchScreen
-        showIntroduction={showResearchIntroduction}
-        onDismissIntroduction={onDismissResearchIntroduction}
-        onBack={onBackToMenu}
-      />
-    )}
-    {screen === 'quests' && (
-      <QuestsScreen
-        showIntroduction={showQuestsIntroduction}
-        onDismissIntroduction={onDismissQuestsIntroduction}
-        onClose={onCloseMenu}
-      />
-    )}
-    {screen === 'profile' && (
-      <PlayerProfileScreen
-        name={playerName}
-        experience={experience}
-        digitalEnergy={digitalEnergy}
-        codeFragments={codeFragments}
-        discoveredPatternsCount={discoveredPatternsCount}
-        statistics={statistics}
-        dailyStreaks={dailyStreaks}
-        onRenamePlayerName={onRenamePlayerName}
-        notifyGameEvent={notifyGameEvent}
-        onClose={onCloseProfile}
-      />
-    )}
-  </>
-)
+}) => {
+  const { profile, renamePlayerName, markPageSeen } = usePlayerProfile()
+
+  return (
+    <>
+      {screen === 'menu' && (
+        <MainMenuScreen
+          onClose={onCloseMenu}
+          onLogout={onLogout}
+          onOpenDigimons={onOpenDigimons}
+          onOpenInventory={onOpenInventory}
+          onOpenEncyclopedia={onOpenEncyclopedia}
+          onOpenResearch={onOpenResearch}
+        />
+      )}
+      {screen === 'inventory' && <InventoryScreen onBack={onBackToMenu} />}
+      {screen === 'encyclopedia' && (
+        <DigitalEncyclopediaScreen
+          speciesById={DIGIMON_SPECIES}
+          showIntroduction={!profile?.seenPages.includes('encyclopedia')}
+          onDismissIntroduction={() => markPageSeen('encyclopedia')}
+          onBack={onBackToMenu}
+        />
+      )}
+      {screen === 'research' && (
+        <ResearchScreen
+          showIntroduction={!profile?.seenPages.includes('research')}
+          onDismissIntroduction={() => markPageSeen('research')}
+          onBack={onBackToMenu}
+        />
+      )}
+      {screen === 'quests' && (
+        <QuestsScreen
+          showIntroduction={!profile?.seenPages.includes('quests')}
+          onDismissIntroduction={() => markPageSeen('quests')}
+          onClose={onCloseMenu}
+        />
+      )}
+      {screen === 'profile' && profile && (
+        <PlayerProfileScreen
+          name={profile.name}
+          experience={profile.experience}
+          digitalEnergy={profile.digitalEnergy}
+          codeFragments={profile.codeFragments}
+          discoveredPatternsCount={profile.discoveredPatterns.length}
+          statistics={profile.statistics}
+          dailyStreaks={
+            profile.dailyStreaks ?? {
+              captures: { lastDate: '', days: 0 },
+              accessPoints: { lastDate: '', days: 0 }
+            }
+          }
+          onRenamePlayerName={renamePlayerName}
+          notifyGameEvent={notifyGameEvent}
+          onClose={onCloseProfile}
+        />
+      )}
+    </>
+  )
+}
