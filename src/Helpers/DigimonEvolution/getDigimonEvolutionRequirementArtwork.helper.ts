@@ -22,7 +22,9 @@ export function getDigimonEvolutionRequirementArtwork(
         requirement.resourceId as DigimonAttribute
       ).attributeImage
     case 'item':
-      return ITEM_CATALOG.find((item) => item.id === requirement.resourceId)?.artwork
+      return ITEM_CATALOG.find(
+        (item) => item.id === requirement.resourceId
+      )?.artwork
     default:
       return undefined
   }

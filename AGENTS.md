@@ -230,7 +230,7 @@ Os imports devem manter os grupos visualmente separados por uma linha em branco.
 - O arquivo `public/data/spawns/pools.json` permanece no formato atual e está
   fora desta conversão. Não alterá-lo como parte da migração dos demais catálogos.
 
-## 4.1 Localização de textos
+## 4.2 Localização de textos
 
 - Todo texto visível ao jogador deve ficar em catálogos de idioma dentro de `src/GameData/Texts/<Language>`, seguindo a organização do Into the Digital World.
 - Componentes e hooks devem obter textos com `getTexts`, de `src/Helpers/Language`; não inserir cópias literais em JSX, atributos acessíveis, títulos, placeholders, mensagens de erro ou notificações.
