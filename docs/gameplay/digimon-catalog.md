@@ -4,11 +4,11 @@ The canonical species name is the Japanese reference romanization used by the Di
 
 ## Species records and Digital Encyclopedia
 
-Every species has one canonical JSON record under `src/GameData/Catalogs/digimons/<id>.ts`. Each record stores its Japanese name, stage, Fields, `attackIds`, base stats, full description, Wikimon reference URL, and capture settings. The files in `src/GameData/Digimon` are typed TypeScript records containing the canonical data directly. Species records contain `attackIds` for combat and may include `referenceAttacks` as display-only names. Combat move names, types, elements, damage, and cooldowns live once in `src/GameData/Catalogs/attacks.ts`; reference-only move metadata lives in `src/GameData/Catalogs/reference-attacks.ts`. Resolve combat moves through `getDigimonAttacks` and reference moves through `getDigimonReferenceAttacks` rather than copying attack definitions into species data. The backend synchronizes these same TypeScript catalog modules into its runtime JSON data during its build; the game does not request static catalog metadata at runtime.
+Every species has one canonical JSON record under `src/GameData/Catalogs/digimons/<id>.json`. Each record stores its Japanese name, stage, Fields, `attackIds`, base stats, full description, Wikimon reference URL, and capture settings. The files in `src/GameData/Digimon` are typed adapters over those JSON records. Species records contain `attackIds` for combat and may include `referenceAttacks` as display-only names. Combat move names, types, elements, damage, and cooldowns live once in `src/GameData/Catalogs/attacks.json`; reference-only move metadata lives in `src/GameData/Catalogs/reference-attacks.json`. Resolve combat moves through `getDigimonAttacks` and reference moves through `getDigimonReferenceAttacks` rather than copying attack definitions into species data. The backend synchronizes these same JSON files during its build; the game does not request static catalog metadata at runtime.
 
 The Digital Encyclopedia is accessible from the main menu. Its species list supports searching by name, Japanese name, stage, attribute, and Field. Selecting a species displays its artwork, canonical name, stage, attribute, Fields, description, base stats, and the attacks referenced by its `attackIds`. Do not display a numeric list index, Japanese name, species ID, reference link, or capture profile on the Encyclopedia detail screen. Keep the screen data-driven: update species data in the species record and attack data in the central attack registry.
 
-The catalogue contains 38 In-Training species, 38 primary Rookie species and catalogued Champion-stage forms. All forms use the same directly typed TypeScript catalog modules. The wild and nest pools explicitly include the 76 wild-eligible In-Training and Rookie species; evolution-only forms are not included by default.
+The catalogue contains 38 In-Training species, 38 primary Rookie species and catalogued Champion-stage forms. All forms use the same canonical JSON + typed-adapter structure. The wild and nest pools explicitly include the 76 wild-eligible In-Training and Rookie species; evolution-only forms are not included by default.
 
 ## In-Training roster
 
@@ -141,9 +141,9 @@ Canonical Japanese romanization takes precedence over localized dub spellings:
 
 ## Fields
 
-The shared Field catalog is defined in `src/GameData/Catalogs/fields.ts`. It contains exactly these nine supported Fields: Dark Area (DA), Dragon's Roar (DR), Deep Savers (DS), Jungle Troopers (JT), Metal Empire (ME), Nightmare Soldiers (NSO), Nature Spirits (NSP), Virus Busters (VB) and Wind Guardians (WG). Species records and Field Codes must use only these canonical names. Field images remain in `public/fields` and use the matching lowercase Field ID as their filename.
+The shared Field catalog is defined in `src/GameData/Catalogs/fields.json`. It contains exactly these nine supported Fields: Dark Area (DA), Dragon's Roar (DR), Deep Savers (DS), Jungle Troopers (JT), Metal Empire (ME), Nightmare Soldiers (NSO), Nature Spirits (NSP), Virus Busters (VB) and Wind Guardians (WG). Species records and Field Codes must use only these canonical names. Field images remain in `public/fields` and use the matching lowercase Field ID as their filename.
 
-Each supported Field has one corresponding Digitama definition in `src/GameData/Catalogs/digitamas.ts`. New Digitamas store that definition's ID in `digitamaId`; older Digitamas without a Field-specific ID remain readable.
+Each supported Field has one corresponding Digitama definition in `src/GameData/Catalogs/digitamas.json`. New Digitamas store that definition's ID in `digitamaId`; older Digitamas without a Field-specific ID remain readable.
 
 Os Fields são sincronizados com as categorias de família listadas nos perfis do Digimon Fandom. Quando não há categoria de família, use `fields: []`; essas espécies continuam elegíveis para spawns selvagens e nests, mas não podem sair de Digitamas vinculados a Fields.
 
@@ -209,7 +209,7 @@ Os atributos continuam preservando as tendências individuais de cada espécie. 
 
 ## Reference attack metadata
 
-`referenceAttacks` preserves the move names listed in each species reference profile. These moves display element, damage, and cooldown from the reference-attack metadata catalog. Existing combat moves reuse their values from `attacks.ts`; additional reference-only moves use the Digimon GO balancing scale. Element assignments follow explicit technique cues where available and use `Null` for physical or ambiguous techniques. Damage and cooldown values are gameplay tuning, not official franchise statistics.
+`referenceAttacks` preserves the move names listed in each species reference profile. These moves display element, damage, and cooldown from the reference-attack metadata catalog. Existing combat moves reuse their values from `attacks.json`; additional reference-only moves use the Digimon GO balancing scale. Element assignments follow explicit technique cues where available and use `Null` for physical or ambiguous techniques. Damage and cooldown values are gameplay tuning, not official franchise statistics.
 
 ## Spawn distribution
 
@@ -241,7 +241,7 @@ Additional references for the imported species: [Agumon](https://wikimon.net/Agu
 
 Os Fields abaixo seguem as categorias de família exibidas nos perfis de espécie do [Digimon Fandom](https://digimon.fandom.com/wiki/Agumon). Foram preservadas todas as famílias listadas para cada espécie, inclusive múltiplas famílias. Quando o perfil não possui categoria de família, `fields` fica vazio; não inferimos classificação pela aparência, atributo ou estágio.
 
-A categoria `Unknown family` do Fandom não foi importada: ela é uma classificação residual e não corresponde a um dos nove Fields/ecossistemas cadastrados no jogo. Os nove Fields suportados permanecem os definidos em `fields.ts`.
+A categoria `Unknown family` do Fandom não foi importada: ela é uma classificação residual e não corresponde a um dos nove Fields/ecossistemas cadastrados no jogo. Os nove Fields suportados permanecem os definidos em `fields.json`.
 
 ### In-Training
 

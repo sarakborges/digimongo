@@ -1,6 +1,16 @@
 import { DIGIMON_ATTACKS } from '../../GameData/Attacks'
-import { REFERENCE_ATTACKS } from '../../GameData/Catalogs/reference-attacks'
+import referenceAttackCatalog from '../../GameData/Catalogs/reference-attacks.json'
 import type { DigimonAttack } from '../../Types'
+
+type ReferenceAttackMetadata = Pick<
+  DigimonAttack,
+  'element' | 'damage' | 'cooldown'
+>
+
+const referenceAttacks = referenceAttackCatalog as Record<
+  string,
+  ReferenceAttackMetadata
+>
 
 function normalizeAttackName(name: string): string {
   return name
@@ -23,7 +33,7 @@ Object.values(DIGIMON_ATTACKS).forEach((attack) => {
 export function getDigimonReferenceAttacks(names: string[]) {
   return names.map((name) => {
     const key = normalizeAttackName(name)
-    const metadata = combatAttacksByName.get(key) ?? REFERENCE_ATTACKS[key]
+    const metadata = combatAttacksByName.get(key) ?? referenceAttacks[key]
 
     if (!metadata) {
       throw new Error(`Missing metadata for reference attack: ${name}`)

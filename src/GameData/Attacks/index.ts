@@ -1,1 +1,1 @@
-export { DIGIMON_ATTACKS } from '../Catalogs/attacks'
+export { DIGIMON_ATTACKS } from './Attacks.catalog'
