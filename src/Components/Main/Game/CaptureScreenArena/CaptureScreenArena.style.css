@@ -1,5 +1,7 @@
 .capture-screen-arena {
   position: relative;
+  display: grid;
+  place-items: center;
   flex: 1;
   min-height: var(--capture-screen-arena-min-height);
   overflow: hidden;
@@ -27,22 +29,19 @@
 
 .capture-screen-arena::before,
 .capture-screen-arena::after {
-  position: absolute;
-  z-index: 0;
-  top: 50%;
-  left: 50%;
-  width: 62%;
+  grid-area: 1 / 1;
+  place-self: center;
+  width: var(--capture-screen-arena-ring-outer-size);
   aspect-ratio: 1;
   border: var(--border-width) solid
     color-mix(in srgb, var(--palette-blue) 14%, transparent);
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   content: '';
-  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
 .capture-screen-arena::after {
-  width: 42%;
+  width: var(--capture-screen-arena-ring-inner-size);
   border-color: color-mix(in srgb, var(--palette-blue) 16%, transparent);
 }
 

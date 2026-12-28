@@ -77,6 +77,10 @@
   /* Shared game and content dimensions */
   --game-viewport-width: 360px;
   --game-viewport-height: 640px;
+  --game-viewport-center-x: 180px;
+  --game-viewport-center-y: 320px;
+  --game-viewport-center-offset: -180px -320px;
+  --game-viewport-center-offset-x: -180px;
   --game-content-width-compact: 240px;
   --game-content-width-narrow: 250px;
   --game-content-width-medium: 260px;
@@ -88,6 +92,8 @@
   --modal-dialog-width: 290px;
   --capture-feedback-glow-blur: 120px;
   --capture-arena-grid-step: 36px;
+  --capture-screen-arena-ring-outer-size: 184px;
+  --capture-screen-arena-ring-inner-size: 124px;
   --backdrop-grid-size: 28px;
   --backdrop-scanline-step: 6px;
   --game-toast-stack-min-height: 92px;
@@ -97,6 +103,23 @@
   --capture-screen-arena-min-height: 250px;
   --digimon-details-classification-divider-height: 22px;
   --digimon-details-appraisal-star-size: 13px;
+  --digimon-details-cp-arc-size: 212px;
+  --digimon-evolution-requirement-quantity-min-width: 18px;
+  --digimon-species-identity-visual-size: 204px;
+  --digimon-species-identity-artwork-size: 167px;
+  --world-point-screen-image-frame-size: 224px;
+  --introduction-dialog-environment-inset: 64px 29px 192px;
+  --introduction-dialog-environment-orbit-outer-size: 330px;
+  --introduction-dialog-environment-orbit-inner-size: 250px;
+  --introduction-dialog-signal-size: 7px;
+  --introduction-dialog-signal-size-small: 4px;
+  --introduction-dialog-signal-size-medium: 5px;
+  --introduction-dialog-signal-first-offset: -110px -54px;
+  --introduction-dialog-signal-second-offset: 92px 38px;
+  --introduction-dialog-signal-third-offset: 12px -126px;
+  --welcome-screen-atmosphere-top: 115px;
+  --welcome-screen-atmosphere-ring-spread: 52px;
+  --welcome-screen-atmosphere-inset-glow-blur: 48px;
 
   /* Shared component dimensions */
   --control-height-small: 32px;

@@ -19,11 +19,11 @@
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 204px;
-  height: 204px;
+  width: var(--digimon-species-identity-visual-size);
+  height: var(--digimon-species-identity-visual-size);
   box-sizing: border-box;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   background:
     radial-gradient(
       circle,
@@ -38,8 +38,8 @@
 
 .digimon-species-identity-artwork {
   display: block;
-  width: 82%;
-  height: 82%;
+  width: var(--digimon-species-identity-artwork-size);
+  height: var(--digimon-species-identity-artwork-size);
   object-fit: contain;
   filter: drop-shadow(
     0 0 var(--space-4) color-mix(in srgb, var(--palette-cyan) 40%, transparent)

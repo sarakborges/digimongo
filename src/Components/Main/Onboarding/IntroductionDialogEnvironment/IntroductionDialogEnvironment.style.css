@@ -1,55 +1,55 @@
 .introduction-dialog-environment {
   position: absolute;
-  inset: 10% 8% 30%;
+  display: grid;
+  place-items: center;
+  inset: var(--introduction-dialog-environment-inset);
   overflow: hidden;
   pointer-events: none;
 }
 
 .introduction-dialog-environment::before,
 .introduction-dialog-environment::after {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 330px;
+  grid-area: 1 / 1;
+  place-self: center;
+  width: var(--introduction-dialog-environment-orbit-outer-size);
   aspect-ratio: 1;
   border: var(--border-width) solid
     color-mix(in srgb, var(--palette-blue) 24%, transparent);
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   content: '';
-  transform: translate(-50%, -50%);
 }
 
 .introduction-dialog-environment::after {
-  width: 250px;
+  width: var(--introduction-dialog-environment-orbit-inner-size);
   border-color: color-mix(in srgb, var(--palette-cyan) 18%, transparent);
   box-shadow: 0 0 var(--shadow-blur-xl) color-mix(in srgb, var(--palette-blue) 18%, transparent);
 }
 
 .introduction-dialog-signal {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
+  position: relative;
+  grid-area: 1 / 1;
+  place-self: center;
+  width: var(--introduction-dialog-signal-size);
+  height: var(--introduction-dialog-signal-size);
+  border-radius: var(--radius-pill);
   background: var(--palette-cyan);
   box-shadow: 0 0 var(--shadow-blur-md) var(--space-1-25)
     color-mix(in srgb, var(--palette-cyan) 50%, transparent);
 }
 
 .introduction-dialog-signal[data-signal='first'] {
-  transform: translate(-110px, -54px);
+  transform: translate(var(--introduction-dialog-signal-first-offset));
 }
 
 .introduction-dialog-signal[data-signal='second'] {
-  width: 4px;
-  height: 4px;
+  width: var(--introduction-dialog-signal-size-small);
+  height: var(--introduction-dialog-signal-size-small);
   background: var(--palette-blue);
-  transform: translate(92px, 38px);
+  transform: translate(var(--introduction-dialog-signal-second-offset));
 }
 
 .introduction-dialog-signal[data-signal='third'] {
-  width: 5px;
-  height: 5px;
-  transform: translate(12px, -126px);
+  width: var(--introduction-dialog-signal-size-medium);
+  height: var(--introduction-dialog-signal-size-medium);
+  transform: translate(var(--introduction-dialog-signal-third-offset));
 }

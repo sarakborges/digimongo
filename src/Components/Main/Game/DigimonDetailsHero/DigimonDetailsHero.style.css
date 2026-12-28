@@ -12,10 +12,10 @@
   position: absolute;
   z-index: 2;
   top: calc(var(--space-10) + var(--space-3));
-  left: 50%;
-  width: 212px;
+  left: var(--game-viewport-center-x);
+  width: var(--digimon-details-cp-arc-size);
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   background: conic-gradient(
     from 0deg,
     var(--palette-cyan) 0 var(--level-progress),
@@ -35,6 +35,6 @@
     transparent 93%,
     var(--palette-navy) 94%
   );
-  transform: translateX(-50%) rotate(-90deg);
+  transform: translateX(var(--game-viewport-center-offset-x)) rotate(-90deg);
   pointer-events: none;
 }

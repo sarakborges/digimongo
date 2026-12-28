@@ -41,12 +41,12 @@
   display: grid;
   flex: 0 0 auto;
   place-items: center;
-  width: 224px;
+  width: var(--world-point-screen-image-frame-size);
   aspect-ratio: 1;
   overflow: hidden;
   border: var(--border-width-emphasis) solid
     color-mix(in srgb, var(--world-point-screen-accent) 54%, transparent);
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   background: color-mix(
     in srgb,
     var(--world-point-screen-accent) 9%,
