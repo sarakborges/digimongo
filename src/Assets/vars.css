@@ -85,6 +85,8 @@
   --game-content-width-expanded: 340px;
   --game-content-width-extra-wide: 380px;
   --game-sort-menu-width: 300px;
+  --modal-dialog-width: 290px;
+  --capture-feedback-glow-blur: 120px;
   --game-toast-stack-min-height: 92px;
   --player-profile-identity-min-height: 220px;
   --map-attribution-width: 172px;

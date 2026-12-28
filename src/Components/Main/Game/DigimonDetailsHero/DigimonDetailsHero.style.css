@@ -23,7 +23,7 @@
       var(--level-progress) 100%
   );
   filter: drop-shadow(
-    0 0 8px color-mix(in srgb, var(--palette-blue) 22%, transparent)
+    0 0 var(--shadow-blur-xs) color-mix(in srgb, var(--palette-blue) 22%, transparent)
   );
   -webkit-mask: radial-gradient(
     farthest-side,

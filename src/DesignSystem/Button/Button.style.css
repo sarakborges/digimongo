@@ -17,8 +17,8 @@
     0 0 var(--shadow-blur-sm)
       color-mix(in srgb, var(--palette-blue) 16%, transparent);
   transition:
-    background-color 180ms ease,
-    box-shadow 180ms ease;
+    background-color var(--ui-transition-duration) ease,
+    box-shadow var(--ui-transition-duration) ease;
   cursor: pointer;
 }
 

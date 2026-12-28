@@ -56,6 +56,6 @@
 .button[data-control='game-data-table-entry'][data-artwork-effect='glow']:hover
   .game-data-table-entry-visual {
   filter: drop-shadow(
-    0 0 12px color-mix(in srgb, var(--palette-blue) 48%, transparent)
+    0 0 var(--space-3) color-mix(in srgb, var(--palette-blue) 48%, transparent)
   );
 }
