@@ -26,7 +26,8 @@
   height: var(--control-height-mini);
 }
 
-.digimon-evolution-modal-requirement-label [data-slot='artwork'][data-size='small'] {
+.digimon-evolution-modal-requirement-label
+  [data-slot='artwork'][data-size='small'] {
   flex-basis: var(--space-4);
   width: var(--space-4);
   height: var(--space-4);

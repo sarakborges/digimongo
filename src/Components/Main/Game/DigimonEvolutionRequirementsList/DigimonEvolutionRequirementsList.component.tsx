@@ -51,7 +51,9 @@ export function DigimonEvolutionRequirementsList({
                   key={requirementKey}
                   label={getDigimonEvolutionRequirementLabel(requirement)}
                   artwork={getDigimonEvolutionRequirementArtwork(requirement)}
-                  artworkSize={requirement.type === 'item' ? 'small' : 'default'}
+                  artworkSize={
+                    requirement.type === 'item' ? 'small' : 'default'
+                  }
                   quantity={selection[requirementKey] ?? 0}
                   available={available}
                   percentage={requirement.percentage}
