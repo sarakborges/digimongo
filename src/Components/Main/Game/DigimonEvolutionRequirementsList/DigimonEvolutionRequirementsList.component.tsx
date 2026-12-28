@@ -42,10 +42,7 @@ export function DigimonEvolutionRequirementsList({
     <>
       {groups.map(({ key, label, requirements }) =>
         requirements.length === 0 ? null : (
-          <section
-            key={key}
-            className="digimon-evolution-modal-material-group"
-          >
+          <section key={key} className="digimon-evolution-modal-material-group">
             <h3 data-slot="heading">{label}</h3>
             {requirements.map((requirement) => {
               const key = getRequirementKey(

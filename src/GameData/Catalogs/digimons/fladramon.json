@@ -14,11 +14,7 @@
   },
   "description": "An Armor-level Dragon Man Digimon that evolved through the power of the Digimental of Courage. It drives its fiery fists into opponents with Knuckle Fire and transforms its body into a flaming rocket with Fire Rocket.",
   "referenceUrl": "https://wikimon.net/Fladramon",
-  "attackIds": [
-    "claw-express",
-    "knuckle-fire",
-    "fire-rocket"
-  ],
+  "attackIds": ["claw-express", "knuckle-fire", "fire-rocket"],
   "baseStats": {
     "attack": 214,
     "defense": 190,
@@ -33,14 +29,7 @@
     "movementSpeed": 32,
     "hitboxWidth": 176,
     "hitboxHeight": 176,
-    "movementPatterns": [
-      "horizontal",
-      "diagonal"
-    ]
+    "movementPatterns": ["horizontal", "diagonal"]
   },
-  "referenceAttacks": [
-    "Knuckle Fire",
-    "Fire Rocket",
-    "Claw Express"
-  ]
+  "referenceAttacks": ["Knuckle Fire", "Fire Rocket", "Claw Express"]
 }
