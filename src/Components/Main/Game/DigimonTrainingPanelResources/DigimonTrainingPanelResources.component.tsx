@@ -43,4 +43,33 @@ export function DigimonTrainingPanelResources({
       <GameListItem
         variant="training-resource"
         leading={<FaBolt aria-hidden="true" />}
-        t¶»§q«^
+        title={getTexts('DIGITAL_ENERGY_LABEL')}
+        trailing={
+          <strong
+            data-slot="resource-value"
+            data-insufficient={energyInsufficient ? 'true' : undefined}
+            aria-label={energyAriaLabel}
+          >
+            {energyValue} / {energyRequired}
+          </strong>
+        }
+      />
+      <GameListItem
+        variant="training-resource"
+        leading={<FaMicrochip aria-hidden="true" />}
+        title={getTexts('DIGIMON_SPECIES_CODE_LABEL', {
+          '{{NAME}}': speciesName
+        })}
+        trailing={
+          <strong
+            data-slot="resource-value"
+            data-insufficient={speciesCodeInsufficient ? 'true' : undefined}
+            aria-label={speciesCodeAriaLabel}
+          >
+            {speciesCodeValue} / {speciesCodeRequired}
+          </strong>
+        }
+      />
+    </div>
+  )
+}

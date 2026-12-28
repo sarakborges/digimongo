@@ -1,10 +1,11 @@
 import type { CapturedDigimon, DigimonSpecies } from '../../Types'
 import type { DigimonTrainingConfirmationDetails } from '../../Types'
-import { getTextLocale, getTexts } from '../Language'
-import { getDigimonCp } from './getDigimonCp.helper'
-import { getDigimonTrainingCost } from './getDigimonTrainingCost.helper'
 
 import { DIGIMON_TRAINING_LEVEL_STEP } from '../../Constants/Progression.constants'
+
+import { getDigimonCp } from './getDigimonCp.helper'
+import { getDigimonTrainingCost } from './getDigimonTrainingCost.helper'
+import { getTextLocale, getTexts } from '../Language'
 
 type GetDigimonTrainingPanelDataProps = {
   digimon: CapturedDigimon
@@ -37,4 +38,36 @@ export function getDigimonTrainingPanelData({
     trainingCost === null
       ? getTexts('DIGIMON_TRAINING_MAX_LEVEL')
       : !canTrain
-        ? getTexts('DIGIMO¶»§q«^
+        ? getTexts('DIGIMON_TRAINING_INSUFFICIENT_RESOURCES')
+        : getTexts('DIGIMON_TRAINING_POWER_UP')
+  const numberFormatter = new Intl.NumberFormat(getTextLocale())
+  const energyRequired = trainingCost
+    ? numberFormatter.format(trainingCost.digitalEnergy)
+    : 'â€”'
+  const speciesCodeRequired = trainingCost
+    ? numberFormatter.format(trainingCost.speciesCode)
+    : 'â€”'
+  const energyAriaLabel = getTexts('DIGIMON_TRAINING_COST_VALUE_LABEL', {
+    '{{REQUIRED}}': energyRequired,
+    '{{AVAILABLE}}': numberFormatter.format(digitalEnergy)
+  })
+  const speciesCodeAriaLabel = getTexts('DIGIMON_TRAINING_COST_VALUE_LABEL', {
+    '{{REQUIRED}}': speciesCodeRequired,
+    '{{AVAILABLE}}': numberFormatter.format(speciesCodeCount)
+  })
+  const confirmationDetails: DigimonTrainingConfirmationDetails = {
+    speciesName,
+    currentCp,
+    nextCp,
+    energyValue: numberFormatter.format(digitalEnergy),
+    energyRequired,
+    energyAriaLabel,
+    energyInsufficient: trainingCost !== null && !hasEnoughEnergy,
+    speciesCodeValue: numberFormatter.format(speciesCodeCount),
+    speciesCodeRequired,
+    speciesCodeAriaLabel,
+    speciesCodeInsufficient: trainingCost !== null && !hasEnoughSpeciesCode
+  }
+
+  return { currentCp, nextCp, canTrain, buttonLabel, confirmationDetails }
+}

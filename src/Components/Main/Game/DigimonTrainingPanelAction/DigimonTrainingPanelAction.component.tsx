@@ -46,4 +46,22 @@ export function DigimonTrainingPanelAction({
     <>
       <Button
         type="button"
-        variant="t¶»§q«^
+        variant="training-action"
+        disabled={!canTrain}
+        onClick={() => setConfirmationOpen(true)}
+        aria-label={buttonLabel}
+      >
+        {canTrain && <FaArrowUp aria-hidden="true" />}
+        <span className="digimon-training-panel-button-label">
+          {buttonLabel}
+        </span>
+      </Button>
+      <DigimonTrainingConfirmationModal
+        digimon={digimon}
+        open={confirmationOpen}
+        onCancel={() => setConfirmationOpen(false)}
+        onConfirm={handleTrain}
+      />
+    </>
+  )
+}
