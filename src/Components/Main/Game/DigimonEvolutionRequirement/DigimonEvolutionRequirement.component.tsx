@@ -11,6 +11,7 @@ import type { DigimonEvolutionRequirementProps } from '@/Components/Main/Game/Di
 export function DigimonEvolutionRequirement({
   label,
   artwork,
+  icon,
   quantity,
   available,
   percentage,
@@ -32,12 +33,14 @@ export function DigimonEvolutionRequirement({
       <div className="digimon-evolution-modal-requirement-info">
         <div className="digimon-evolution-modal-requirement-label">
           <span data-slot="artwork">
-            <DigimonArtwork
-              className="digimon-evolution-modal-requirement-artwork-image"
-              src={artwork}
-              alt={label}
-              draggable={false}
-            />
+            {icon ?? (
+              <DigimonArtwork
+                className="digimon-evolution-modal-requirement-artwork-image"
+                src={artwork}
+                alt={label}
+                draggable={false}
+              />
+            )}
           </span>
           {!mandatory && <span data-slot="available">({available})</span>}
           {detail && <span data-slot="detail">{detail}</span>}

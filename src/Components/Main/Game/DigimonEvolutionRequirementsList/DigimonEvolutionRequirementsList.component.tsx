@@ -1,3 +1,5 @@
+import { FaBolt } from 'react-icons/fa6'
+
 import {
   getDigimonEvolutionRequirementArtwork,
   getDigimonEvolutionRequirementAvailableCount,
@@ -51,6 +53,11 @@ export function DigimonEvolutionRequirementsList({
                   key={requirementKey}
                   label={getDigimonEvolutionRequirementLabel(requirement)}
                   artwork={getDigimonEvolutionRequirementArtwork(requirement)}
+                  icon={
+                    requirement.type === 'digitalEnergy' ? (
+                      <FaBolt aria-hidden="true" />
+                    ) : undefined
+                  }
                   quantity={selection[requirementKey] ?? 0}
                   available={available}
                   percentage={requirement.percentage}

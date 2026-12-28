@@ -26,6 +26,12 @@
   height: var(--space-5);
 }
 
+.digimon-evolution-modal-requirement-label [data-slot='artwork'] svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  color: var(--palette-white);
+}
+
 .digimon-evolution-modal-requirement-artwork-image {
   display: block;
   width: 100%;
