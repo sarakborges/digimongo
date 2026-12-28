@@ -9,5 +9,14 @@
     "sortOrder": 1,
     "enabled": true,
     "description": "A gift that you can send to your friends so they get rewards."
+  },
+  {
+    "id": "digimental-of-courage",
+    "categoryId": "evolution-materials",
+    "name": "Digimental of Courage",
+    "actionEnabled": false,
+    "sortOrder": 1,
+    "enabled": true,
+    "description": "A Digimental that grants V-mon the power to Armor Evolve into Fladramon."
   }
 ]

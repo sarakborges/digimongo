@@ -4,5 +4,11 @@
     "name": "Gifts",
     "sortOrder": 1,
     "enabled": true
+  },
+  {
+    "id": "evolution-materials",
+    "name": "Evolution Materials",
+    "sortOrder": 2,
+    "enabled": true
   }
 ]
