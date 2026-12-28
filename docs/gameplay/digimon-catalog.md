@@ -8,7 +8,7 @@ Every species has one canonical JSON record under `src/GameData/Catalogs/digimon
 
 The Digital Encyclopedia is accessible from the main menu. Its species list supports searching by name, Japanese name, stage, attribute, and Field. Selecting a species displays its artwork, canonical name, stage, attribute, Fields, description, base stats, and the attacks referenced by its `attackIds`. Do not display a numeric list index, Japanese name, species ID, reference link, or capture profile on the Encyclopedia detail screen. Keep the screen data-driven: update species data in the species record and attack data in the central attack registry.
 
-The catalogue contains 38 In-Training species, 38 primary Rookie species and catalogued Armor evolutions. All forms use the same canonical JSON + typed-adapter structure. The wild and nest pools explicitly include the 76 wild-eligible In-Training and Rookie species; evolution-only forms are not included by default.
+The catalogue contains 38 In-Training species, 38 primary Rookie species and catalogued Champion-stage forms. All forms use the same canonical JSON + typed-adapter structure. The wild and nest pools explicitly include the 76 wild-eligible In-Training and Rookie species; evolution-only forms are not included by default.
 
 ## In-Training roster
 
@@ -80,7 +80,7 @@ The roster contains 38 distinct In-Training species. Shared species such as Poro
 - **Dorimon → DORUmon:** the direct evolution listed in the Digimon Reference Book and game evolution references.
 - **Gigimon → Guilmon:** Takato's partner line in Digimon Tamers; Wikimon lists Gigimon among Guilmon's Baby II evolutions.
 - **Chibimon → V-mon:** Daisuke's partner line in Digimon Adventure 02; Wikimon lists V-mon as an evolution of Chibimon.
-- **V-mon → Fladramon:** Armor Evolution through the Digimental of Courage. Fladramon is catalogued as a Champion-stage form and remains outside the natural wild and nest spawn pools.
+- **V-mon → Fladramon:** Champion-stage evolution through the Digimental of Courage. Fladramon is catalogued as a Champion-stage form and remains outside the natural wild and nest spawn pools.
 - **Chocomon → Lopmon:** Lopmon's Baby II form in Digimon Tamers; the Wikimon profile lists Chocomon among its evolutions from Baby II.
 - **Gummymon → Terriermon:** Henry's partner line in Digimon Tamers; the Wikimon profile lists Gummymon among Terriermon's previous forms.
 - **Poromon → Hawkmon:** Miyako's partner line in Digimon Adventure 02; Wikimon lists Poromon among Hawkmon's previous forms.
