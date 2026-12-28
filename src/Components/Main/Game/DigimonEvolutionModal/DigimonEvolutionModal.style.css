@@ -1,7 +1,10 @@
 .digimon-evolution-modal {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-6);
   width: 100%;
+  max-height: calc(100dvh - var(--space-20));
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .digimon-evolution-modal [data-slot='title'] {

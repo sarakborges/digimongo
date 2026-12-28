@@ -1,5 +1,6 @@
 export type DigimonEvolutionRequirementProps = {
   label: string
+  artwork?: string
   quantity: number
   available: number
   percentage: number

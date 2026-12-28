@@ -1,6 +1,5 @@
-import type { DigimonPatternRequirementType } from '@/Types'
-
 import {
+  getDigimonEvolutionRequirementArtwork,
   getDigimonEvolutionRequirementAvailableCount,
   getDigimonEvolutionRequirementLabel
 } from '@/Helpers/DigimonEvolution'
@@ -9,11 +8,6 @@ import { getTexts } from '@/Helpers/Language'
 import { DigimonEvolutionRequirement } from '@/Components/Main/Game/DigimonEvolutionRequirement'
 import '@/Components/Main/Game/DigimonEvolutionRequirementsList/DigimonEvolutionRequirementsList.style.css'
 import type { DigimonEvolutionRequirementsListProps } from '@/Components/Main/Game/DigimonEvolutionRequirementsList/DigimonEvolutionRequirementsList.type'
-
-const getRequirementKey = (
-  type: DigimonPatternRequirementType,
-  resourceId: string
-) => type + ':' + resourceId
 
 export function DigimonEvolutionRequirementsList({
   requirements,
@@ -45,10 +39,8 @@ export function DigimonEvolutionRequirementsList({
           <section key={key} className="digimon-evolution-modal-material-group">
             <h3 data-slot="heading">{label}</h3>
             {requirements.map((requirement) => {
-              const key = getRequirementKey(
-                requirement.type,
-                requirement.resourceId
-              )
+              const requirementKey =
+                requirement.type + ':' + requirement.resourceId
               const available = getDigimonEvolutionRequirementAvailableCount(
                 requirement,
                 resources
@@ -56,9 +48,10 @@ export function DigimonEvolutionRequirementsList({
 
               return (
                 <DigimonEvolutionRequirement
-                  key={key}
+                  key={requirementKey}
                   label={getDigimonEvolutionRequirementLabel(requirement)}
-                  quantity={selection[key] ?? 0}
+                  artwork={getDigimonEvolutionRequirementArtwork(requirement)}
+                  quantity={selection[requirementKey] ?? 0}
                   available={available}
                   percentage={requirement.percentage}
                   amountPerUnit={requirement.amountPerUnit}

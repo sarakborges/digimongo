@@ -9,6 +9,7 @@ import type { DigimonEvolutionRequirementProps } from '@/Components/Main/Game/Di
 
 export function DigimonEvolutionRequirement({
   label,
+  artwork,
   quantity,
   available,
   percentage,
@@ -30,8 +31,17 @@ export function DigimonEvolutionRequirement({
     <div className="digimon-evolution-modal-requirement">
       <div className="digimon-evolution-modal-requirement-info">
         <div className="digimon-evolution-modal-requirement-label">
-          <strong data-slot="label">{upperLabel}</strong>
-          <span data-slot="available">({available})</span>
+          {artwork ? (
+            <img
+              data-slot="artwork"
+              src={artwork}
+              alt={label}
+              draggable={false}
+            />
+          ) : (
+            <strong data-slot="label">{upperLabel}</strong>
+          )}
+          {!mandatory && <span data-slot="available">({available})</span>}
         </div>
         {detail && <span data-slot="detail">{detail}</span>}
       </div>
@@ -40,8 +50,7 @@ export function DigimonEvolutionRequirement({
           <Button
             type="button"
             variant="secondary"
-            size="control"
-            small
+            size="control-mini"
             aria-label={getTexts('GAME_EVOLUTION_DECREASE_LABEL', {
               '{{NAME}}': label
             })}
@@ -51,14 +60,20 @@ export function DigimonEvolutionRequirement({
             <FaMinus aria-hidden="true" />
           </Button>
         )}
-        <strong className="digimon-evolution-modal-requirement-quantity">
-          {mandatory ? amountPerUnit.toLocaleString() : quantity}
+        <strong
+          className="digimon-evolution-modal-requirement-quantity"
+          data-insufficient={
+            mandatory && available < amountPerUnit ? 'true' : undefined
+          }
+        >
+          {mandatory
+            ? `${available.toLocaleString()} / ${amountPerUnit.toLocaleString()}`
+            : quantity}
         </strong>
         {!mandatory && (
           <Button
             type="button"
-            size="control"
-            small
+            size="control-mini"
             aria-label={getTexts('GAME_EVOLUTION_INCREASE_LABEL', {
               '{{NAME}}': label
             })}
