@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 import type { SwipeDirection } from '@/Types'
+
 import type { GameScreenContentPanelProps } from '@/Components/Main/Game/GameScreenContentPanel/GameScreenContentPanel.type'
 import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
 

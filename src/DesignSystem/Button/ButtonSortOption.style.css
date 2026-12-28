@@ -27,7 +27,8 @@
   color: var(--palette-cyan);
   background: transparent;
   box-shadow: none;
-  text-shadow: 0 0 var(--space-4) color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+  text-shadow: 0 0 var(--space-4)
+    color-mix(in srgb, var(--palette-cyan) 34%, transparent);
 }
 
 .button[data-button-variant='sort-option']:focus-visible {

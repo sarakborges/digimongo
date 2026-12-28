@@ -4,8 +4,8 @@ import { getTexts } from '@/Helpers/Language'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 
 import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
-import type { DigimonCollectionGridEntryProps } from '@/Components/Main/Game/DigimonCollectionGridEntry/DigimonCollectionGridEntry.type'
 import '@/Components/Main/Game/DigimonCollectionGridEntry/DigimonCollectionGridEntry.style.css'
+import type { DigimonCollectionGridEntryProps } from '@/Components/Main/Game/DigimonCollectionGridEntry/DigimonCollectionGridEntry.type'
 
 export function DigimonCollectionGridEntry({
   digimon,

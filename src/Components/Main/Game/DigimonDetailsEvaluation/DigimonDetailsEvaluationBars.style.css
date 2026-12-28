@@ -42,8 +42,10 @@
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
   box-shadow:
-    0 var(--shadow-offset-xs) var(--shadow-blur-xs) color-mix(in srgb, var(--palette-navy) 22%, transparent),
-    inset 0 var(--shadow-offset-xs) var(--space-1-25) color-mix(in srgb, var(--palette-navy) 35%, transparent);
+    0 var(--shadow-offset-xs) var(--shadow-blur-xs)
+      color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    inset 0 var(--shadow-offset-xs) var(--space-1-25)
+      color-mix(in srgb, var(--palette-navy) 35%, transparent);
 }
 
 .digimon-details-screen-iv-track [data-slot='track-fill'] {
@@ -57,5 +59,6 @@
   height: 100%;
   border-radius: inherit;
   background: var(--palette-blue);
-  box-shadow: 0 0 var(--shadow-blur-xs) color-mix(in srgb, var(--palette-blue) 34%, transparent);
+  box-shadow: 0 0 var(--shadow-blur-xs)
+    color-mix(in srgb, var(--palette-blue) 34%, transparent);
 }

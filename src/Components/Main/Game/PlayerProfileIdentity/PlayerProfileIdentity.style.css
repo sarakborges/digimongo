@@ -18,7 +18,8 @@
   border-radius: var(--radius-pill);
   color: var(--palette-white);
   background: var(--palette-blue);
-  box-shadow: 0 0 var(--shadow-blur-lg) color-mix(in srgb, var(--palette-blue) 24%, transparent);
+  box-shadow: 0 0 var(--shadow-blur-lg)
+    color-mix(in srgb, var(--palette-blue) 24%, transparent);
 }
 
 .player-profile-identity-avatar [data-slot='avatar-icon'] {

@@ -4,11 +4,11 @@ import { getTexts } from '@/Helpers/Language'
 
 import { GameSwipeTabPanel } from '@/Components/Main/Game/GameSwipeTabPanel'
 import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
+import { PlayerProfileFriendsTabPage } from '@/Components/Main/Game/PlayerProfileFriendsTabPage'
 import type {
   PlayerFriendsTab,
   PlayerProfileFriendsTabsProps
 } from '@/Components/Main/Game/PlayerProfileFriendsTabs/PlayerProfileFriendsTabs.type'
-import { PlayerProfileFriendsTabPage } from '@/Components/Main/Game/PlayerProfileFriendsTabPage'
 
 export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')

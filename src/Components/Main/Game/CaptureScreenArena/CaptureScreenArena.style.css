@@ -19,11 +19,14 @@
       color-mix(in srgb, var(--palette-blue) 3%, var(--palette-navy))
     );
   box-shadow:
-    0 var(--space-2-5) var(--shadow-blur-lg) color-mix(in srgb, var(--palette-navy) 28%, transparent),
+    0 var(--space-2-5) var(--shadow-blur-lg)
+      color-mix(in srgb, var(--palette-navy) 28%, transparent),
     0 0 var(--shadow-blur-md)
       color-mix(in srgb, var(--palette-blue) 5%, transparent),
-    inset 0 0 var(--shadow-blur-xl) color-mix(in srgb, var(--palette-blue) 4%, transparent),
-    inset 0 var(--border-width) color-mix(in srgb, var(--palette-blue) 4%, transparent);
+    inset 0 0 var(--shadow-blur-xl)
+      color-mix(in srgb, var(--palette-blue) 4%, transparent),
+    inset 0 var(--border-width)
+      color-mix(in srgb, var(--palette-blue) 4%, transparent);
   touch-action: none;
 }
 
@@ -54,7 +57,8 @@
   background: repeating-linear-gradient(
     0deg,
     transparent 0 calc(var(--capture-arena-grid-step) - var(--border-width)),
-    color-mix(in srgb, var(--palette-blue) 7%, transparent) var(--capture-arena-grid-step)
+    color-mix(in srgb, var(--palette-blue) 7%, transparent)
+      var(--capture-arena-grid-step)
   );
   pointer-events: none;
 }

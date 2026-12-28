@@ -1,5 +1,5 @@
-import type { GameEmptyStateProps } from '@/Components/Main/Game/GameEmptyState/GameEmptyState.type'
 import '@/Components/Main/Game/GameEmptyState/GameEmptyState.style.css'
+import type { GameEmptyStateProps } from '@/Components/Main/Game/GameEmptyState/GameEmptyState.type'
 
 export function GameEmptyState({
   title,

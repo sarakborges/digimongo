@@ -2,8 +2,8 @@ import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
-import { GameTabs } from '@/Components/Main/Game/GameTabs'
 import type { GameSwipeTabPanelProps } from '@/Components/Main/Game/GameSwipeTabPanel/GameSwipeTabPanel.type'
+import { GameTabs } from '@/Components/Main/Game/GameTabs'
 
 export function GameSwipeTabPanel<Value extends string>({
   activeTab,

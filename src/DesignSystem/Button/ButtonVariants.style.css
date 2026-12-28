@@ -73,7 +73,8 @@
   box-shadow:
     0 var(--shadow-offset-sm) var(--shadow-blur-sm)
       color-mix(in srgb, var(--palette-navy) 28%, transparent),
-    0 0 var(--shadow-blur-sm) color-mix(in srgb, var(--palette-violet) 18%, transparent);
+    0 0 var(--shadow-blur-sm)
+      color-mix(in srgb, var(--palette-violet) 18%, transparent);
 }
 
 .button[data-button-variant='violet']:hover {
@@ -88,7 +89,8 @@
 .button[data-button-variant='danger'] {
   color: var(--palette-white);
   background-color: var(--palette-red);
-  box-shadow: 0 var(--shadow-offset-sm) var(--shadow-blur-sm) color-mix(in srgb, var(--palette-red) 30%, transparent);
+  box-shadow: 0 var(--shadow-offset-sm) var(--shadow-blur-sm)
+    color-mix(in srgb, var(--palette-red) 30%, transparent);
 }
 
 .button[data-button-variant='danger']:hover {

@@ -4,10 +4,10 @@ import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 
 import { GameDataTable } from '@/DesignSystem/GameDataTable'
 
-import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
 import type { DigimonCollectionGridProps } from '@/Components/Main/Game/DigimonCollectionGrid/DigimonCollectionGrid.type'
 import { DigimonCollectionGridEntry } from '@/Components/Main/Game/DigimonCollectionGridEntry'
 import { DigimonCollectionList } from '@/Components/Main/Game/DigimonCollectionList'
+import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
 import { GameListGroups } from '@/Components/Main/Game/GameListGroups'
 
 export function DigimonCollectionGrid({

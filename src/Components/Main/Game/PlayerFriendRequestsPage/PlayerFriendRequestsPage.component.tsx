@@ -1,6 +1,6 @@
 import { getTexts } from '@/Helpers/Language'
 
-import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
+import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
 import { PlayerFriendRequestItem } from '@/Components/Main/Game/PlayerFriendRequestItem'
 import '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage.style.css'
 import type { PlayerFriendRequestsPageProps } from '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage.type'
@@ -28,7 +28,7 @@ export function PlayerFriendRequestsPage({
       <div className="player-friend-requests-list" role="list">
         {requests.length === 0 ? (
           <div className="player-friend-requests-empty" role="listitem">
-            <DigimonCollectionEmptyState
+            <GameEmptyState
               title={getTexts(
                 mode === 'received'
                   ? 'GAME_FRIENDS_RECEIVED_EMPTY_TITLE'

@@ -31,7 +31,8 @@
   letter-spacing: -var(--letter-spacing-wide);
   text-shadow:
     0 var(--space-0-75) 0 var(--palette-blue),
-    0 0 var(--shadow-blur-lg) color-mix(in srgb, var(--palette-cyan) 30%, transparent);
+    0 0 var(--shadow-blur-lg)
+      color-mix(in srgb, var(--palette-cyan) 30%, transparent);
 }
 
 .welcome-screen-actions {

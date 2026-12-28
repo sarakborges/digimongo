@@ -6,9 +6,9 @@ import { getTexts } from '@/Helpers/Language'
 import { GameDataTable } from '@/DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 
-import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
 import '@/Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList.style.css'
 import type { DigitamaCollectionListProps } from '@/Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList.type'
+import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
 
 function getDigitamaPresentation(digitamaId?: string) {
   const fieldId = DIGITAMA_BY_ID[digitamaId ?? '']?.fieldId
@@ -25,7 +25,7 @@ export function DigitamaCollectionList({
 }: DigitamaCollectionListProps) {
   if (digitamas.length === 0) {
     return (
-      <DigimonCollectionEmptyState
+      <GameEmptyState
         title={getTexts('GAME_COLLECTION_NO_DIGITAMAS_TITLE')}
         description={getTexts('GAME_COLLECTION_NO_DIGITAMAS_DESCRIPTION')}
       />

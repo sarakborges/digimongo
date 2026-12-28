@@ -7,7 +7,9 @@
   font-weight: 900;
   line-height: 1.05;
   text-shadow:
-    0 var(--border-width) var(--space-1) color-mix(in srgb, var(--palette-navy) 88%, transparent),
-    0 0 var(--space-2-5) color-mix(in srgb, var(--palette-navy) 48%, transparent);
+    0 var(--border-width) var(--space-1)
+      color-mix(in srgb, var(--palette-navy) 88%, transparent),
+    0 0 var(--space-2-5)
+      color-mix(in srgb, var(--palette-navy) 48%, transparent);
   white-space: nowrap;
 }
