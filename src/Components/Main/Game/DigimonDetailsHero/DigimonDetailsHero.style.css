@@ -1,41 +1,8 @@
 .digimon-details-screen-hero {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-6);
   padding: var(--space-2) 0 var(--space-4);
   text-align: center;
-}
-
-.digimon-details-screen-cp-arc {
-  position: absolute;
-  z-index: 2;
-  top: calc(var(--space-10) + var(--space-3));
-  left: var(--digimon-details-cp-arc-left);
-  width: var(--digimon-details-cp-arc-size);
-  aspect-ratio: 1;
-  border-radius: var(--radius-pill);
-  background: conic-gradient(
-    from 0deg,
-    var(--palette-cyan) 0 var(--level-progress),
-    color-mix(in srgb, var(--palette-cyan) 18%, transparent)
-      var(--level-progress) 100%
-  );
-  filter: drop-shadow(
-    0 0 var(--shadow-blur-xs)
-      color-mix(in srgb, var(--palette-blue) 22%, transparent)
-  );
-  -webkit-mask: radial-gradient(
-    farthest-side,
-    transparent 93%,
-    var(--palette-navy) 94%
-  );
-  mask: radial-gradient(
-    farthest-side,
-    transparent 93%,
-    var(--palette-navy) 94%
-  );
-  transform: rotate(-90deg);
-  pointer-events: none;
 }

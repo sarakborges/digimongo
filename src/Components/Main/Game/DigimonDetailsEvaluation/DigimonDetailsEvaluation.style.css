@@ -22,8 +22,8 @@
 }
 
 .digimon-details-screen-appraisal [data-slot='appraisal-star'] {
-  width: var(--digimon-details-appraisal-star-size);
-  height: var(--digimon-details-appraisal-star-size);
+  width: var(--icon-size-xs);
+  height: var(--icon-size-xs);
 }
 
 .digimon-details-screen-appraisal

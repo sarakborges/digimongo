@@ -68,6 +68,6 @@
 }
 
 .game-swipe-page[data-interaction='settling'] {
-  transition: transform var(--ui-transition-duration-slow)
+  transition: transform var(--ui-transition-duration)
     cubic-bezier(0.22, 0.61, 0.36, 1);
 }

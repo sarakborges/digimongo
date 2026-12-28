@@ -14,12 +14,8 @@
   --palette-red: #ef4444;
 
   /* Shared spacing scale */
-  --space-0-75: 3px;
   --space-1: 4px;
-  --space-1-25: 5px;
-  --space-1-5: 6px;
   --space-2: 8px;
-  --space-2-5: 10px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 20px;
@@ -35,7 +31,6 @@
   --font-size-sm: 12px;
   --font-size-md: 14px;
   --font-size-lg: 16px;
-  --font-size-lg-plus: 18px;
   --font-size-xl: 20px;
   --font-size-2xl: 24px;
   --font-size-display-sm: 42px;
@@ -77,49 +72,10 @@
   /* Shared game and content dimensions */
   --game-viewport-width: 360px;
   --game-viewport-height: 640px;
-  --game-viewport-center-x: 180px;
-  --game-viewport-center-y: 320px;
-  --game-viewport-center-offset: -180px -320px;
-  --game-content-width-compact: 240px;
-  --game-content-width-narrow: 250px;
-  --game-content-width-medium: 260px;
-  --game-content-width-wide: 280px;
-  --game-screen-content-width: 320px;
+  --game-content-width-small: 240px;
+  --game-content-width-medium: 280px;
+  --game-content-width-large: 320px;
   --game-content-width-expanded: 340px;
-  --game-content-width-extra-wide: 380px;
-  --game-sort-menu-width: 300px;
-  --modal-dialog-width: 290px;
-  --capture-feedback-glow-blur: 120px;
-  --capture-arena-grid-step: 36px;
-  --capture-screen-arena-ring-outer-size: 184px;
-  --capture-screen-arena-ring-inner-size: 124px;
-  --backdrop-grid-size: 28px;
-  --backdrop-scanline-step: 6px;
-  --game-toast-stack-min-height: 92px;
-  --player-profile-identity-min-height: 220px;
-  --map-attribution-width: 172px;
-  --map-attribution-radius: 5px;
-  --capture-screen-arena-min-height: 250px;
-  --digimon-details-classification-divider-height: 22px;
-  --digimon-details-appraisal-star-size: 13px;
-  --digimon-details-cp-arc-size: 212px;
-  --digimon-details-cp-arc-left: 74px;
-  --digimon-evolution-requirement-quantity-min-width: 18px;
-  --digimon-species-identity-visual-size: 204px;
-  --digimon-species-identity-artwork-size: 167px;
-  --world-point-screen-image-frame-size: 224px;
-  --introduction-dialog-environment-inset: 64px 29px 192px;
-  --introduction-dialog-environment-orbit-outer-size: 330px;
-  --introduction-dialog-environment-orbit-inner-size: 250px;
-  --introduction-dialog-signal-size: 7px;
-  --introduction-dialog-signal-size-small: 4px;
-  --introduction-dialog-signal-size-medium: 5px;
-  --introduction-dialog-signal-first-offset: -110px -54px;
-  --introduction-dialog-signal-second-offset: 92px 38px;
-  --introduction-dialog-signal-third-offset: 12px -126px;
-  --welcome-screen-atmosphere-top: 115px;
-  --welcome-screen-atmosphere-ring-spread: 52px;
-  --welcome-screen-atmosphere-inset-glow-blur: 48px;
 
   /* Shared component dimensions */
   --control-height-small: 32px;
@@ -142,27 +98,6 @@
 
   /* Shared screen motion timing */
   --ui-transition-duration: 180ms;
-  --ui-dialog-enter-duration: 240ms;
-  --ui-panel-enter-duration: 220ms;
-  --ui-transition-duration-slow: 280ms;
-  --game-screen-transition-duration: 480ms;
-  --game-screen-enter-duration: 420ms;
-  --ui-transition-duration-fast: 110ms;
-  --ui-panel-slide-distance: 14px;
-  --capture-feedback-duration: 460ms;
-  --capture-target-echo-duration: 2.4s;
-  --game-capture-flash-duration: 760ms;
-  --spinner-rotation-duration-fast: 600ms;
-  --spinner-rotation-duration: 800ms;
 
   --font-family: 'Asap', sans-serif;
-  font-family: var(--font-family);
-  color: var(--palette-white);
-  background: var(--palette-navy);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-optical-sizing: auto;
-  font-weight: 400;
 }

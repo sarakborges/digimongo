@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: center;
   min-height: var(--control-height);
-  gap: var(--space-0-75);
+  gap: var(--space-1);
   padding: var(--space-1) 0;
   border: 0;
   border-radius: 0;
@@ -17,8 +17,8 @@
   font: inherit;
   cursor: pointer;
   transition:
-    color var(--game-screen-transition-duration) ease,
-    text-shadow var(--game-screen-transition-duration) ease;
+    color var(--ui-transition-duration) ease,
+    text-shadow var(--ui-transition-duration) ease;
 }
 
 .button[data-button-variant='tab']:hover,
@@ -36,5 +36,5 @@
 
 .button[data-button-variant='tab']:focus-visible {
   outline: var(--border-width-strong) solid var(--palette-cyan);
-  outline-offset: var(--space-1-25);
+  outline-offset: var(--space-1);
 }

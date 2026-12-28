@@ -19,7 +19,7 @@
   gap: var(--space-4);
   isolation: isolate;
   overflow: hidden;
-  width: min(100%, var(--modal-dialog-width));
+  width: min(100%, var(--game-content-width-medium));
   padding: var(--space-4);
   border: 0;
   border-radius: var(--radius-lg);
@@ -27,7 +27,7 @@
   background: color-mix(in srgb, var(--palette-navy) 96%, transparent);
   box-shadow: var(--shadow-surface);
   text-align: left;
-  animation: modal-dialog-enter var(--ui-dialog-enter-duration) ease-out both;
+  animation: modal-dialog-enter var(--ui-transition-duration) ease-out both;
 }
 
 .modal[data-variant='level-up'] {
@@ -37,7 +37,7 @@
 .modal[data-variant='level-up'] .modal-dialog {
   display: grid;
   justify-items: center;
-  width: min(100%, var(--game-screen-content-width));
+  width: min(100%, var(--game-content-width-large));
   padding: var(--space-4);
   text-align: center;
 }

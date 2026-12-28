@@ -1,6 +1,6 @@
 .welcome-screen-atmosphere {
   position: absolute;
-  top: var(--welcome-screen-atmosphere-top);
+  top: 115px;
   right: 0;
   left: 0;
   width: var(--game-viewport-width);
@@ -11,8 +11,6 @@
   border-radius: var(--radius-pill);
   box-shadow:
     0 0 0 var(--space-6) color-mix(in srgb, var(--palette-cyan) 3%, transparent),
-    0 0 0 var(--welcome-screen-atmosphere-ring-spread)
-      color-mix(in srgb, var(--palette-cyan) 2%, transparent),
-    inset 0 0 var(--welcome-screen-atmosphere-inset-glow-blur)
-      color-mix(in srgb, var(--palette-blue) 12%, transparent);
+    0 0 0 52px color-mix(in srgb, var(--palette-cyan) 2%, transparent),
+    inset 0 0 48px color-mix(in srgb, var(--palette-blue) 12%, transparent);
 }

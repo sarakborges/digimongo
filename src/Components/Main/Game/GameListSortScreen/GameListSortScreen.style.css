@@ -39,8 +39,8 @@
   overflow: auto;
   pointer-events: auto;
   isolation: isolate;
-  animation: game-list-sort-screen-enter var(--ui-dialog-enter-duration)
-    ease-out both;
+  animation: game-list-sort-screen-enter var(--ui-transition-duration) ease-out
+    both;
 }
 
 .game-list-sort-screen-options {
@@ -48,7 +48,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  width: min(var(--game-sort-menu-width), 100%);
+  width: min(var(--game-content-width-medium), 100%);
   margin-left: auto;
 }
 

@@ -1,12 +1,12 @@
 .game-screen-content-panel[data-enter-animation='slide-in-from-left'] {
   animation: game-screen-content-panel-slide-in-from-left
-    var(--ui-panel-enter-duration) ease-out both;
+    var(--ui-transition-duration) ease-out both;
 }
 
 @keyframes game-screen-content-panel-slide-in-from-left {
   from {
     opacity: 0;
-    transform: translateX(calc(-1 * var(--ui-panel-slide-distance)));
+    transform: translateX(calc(-1 * 14px));
   }
 
   to {
@@ -17,13 +17,13 @@
 
 .game-screen-content-panel[data-enter-animation='slide-in-from-right'] {
   animation: game-screen-content-panel-slide-in-from-right
-    var(--ui-panel-enter-duration) ease-out both;
+    var(--ui-transition-duration) ease-out both;
 }
 
 @keyframes game-screen-content-panel-slide-in-from-right {
   from {
     opacity: 0;
-    transform: translateX(var(--ui-panel-slide-distance));
+    transform: translateX(14px);
   }
 
   to {

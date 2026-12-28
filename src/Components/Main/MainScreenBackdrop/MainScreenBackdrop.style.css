@@ -32,7 +32,7 @@
         var(--border-width),
       transparent var(--border-width)
     );
-  background-size: var(--backdrop-grid-size) var(--backdrop-grid-size);
+  background-size: 28px 28px;
   content: '';
   opacity: 0.3;
 }
@@ -47,9 +47,8 @@
     ),
     repeating-linear-gradient(
       0deg,
-      transparent 0 calc(var(--backdrop-scanline-step) - var(--border-width)),
-      color-mix(in srgb, var(--palette-cyan) 3%, transparent)
-        var(--backdrop-scanline-step)
+      transparent 0 calc(6px - var(--border-width)),
+      color-mix(in srgb, var(--palette-cyan) 3%, transparent) 6px
     );
   content: '';
 }

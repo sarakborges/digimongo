@@ -18,9 +18,9 @@
     inset 0 var(--border-width)
       color-mix(in srgb, var(--palette-white) 4%, transparent);
   transition:
-    background-color var(--game-screen-transition-duration) ease,
-    border-color var(--game-screen-transition-duration) ease,
-    box-shadow var(--game-screen-transition-duration) ease;
+    background-color var(--ui-transition-duration) ease,
+    border-color var(--ui-transition-duration) ease,
+    box-shadow var(--ui-transition-duration) ease;
 }
 
 .input-field[data-grow='true'] {
