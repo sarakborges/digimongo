@@ -22,7 +22,7 @@
 .introduction-dialog-environment::after {
   width: 250px;
   border-color: color-mix(in srgb, var(--palette-cyan) 18%, transparent);
-  box-shadow: 0 0 36px color-mix(in srgb, var(--palette-blue) 18%, transparent);
+  box-shadow: 0 0 var(--shadow-blur-xl) color-mix(in srgb, var(--palette-blue) 18%, transparent);
 }
 
 .introduction-dialog-signal {
@@ -33,7 +33,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--palette-cyan);
-  box-shadow: 0 0 var(--shadow-blur-md) 5px
+  box-shadow: 0 0 var(--shadow-blur-md) var(--space-1-25)
     color-mix(in srgb, var(--palette-cyan) 50%, transparent);
 }
 
