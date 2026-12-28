@@ -2,7 +2,7 @@ import type { FC } from 'react'
 
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
-import { PointOfInterestRewardControls } from '@/Components/Main/Game/PointOfInterestScreen/PointOfInterestRewardControls'
+import { PointOfInterestRewardControls } from '@/Components/Main/Game/PointOfInterestRewardControls'
 import { WorldPointScreen } from '@/Components/Main/Game/WorldPointScreen'
 import type { PointOfInterestScreenProps } from '@/Components/Main/Game/PointOfInterestScreen/PointOfInterestScreen.type'
 
