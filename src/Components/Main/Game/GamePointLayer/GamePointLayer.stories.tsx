@@ -36,11 +36,8 @@ export const Default: Story = {
       longitude: 1,
       tags: {}
     },
-    showPoiIntroduction: true,
-    showDungeonIntroduction: true,
+    isCollectingReward: false,
     onCollectReward: async () => undefined,
-    onDismissPoiIntroduction: () => undefined,
-    onDismissDungeonIntroduction: () => undefined,
     onClosePointOfInterest: () => undefined,
     onCloseDungeon: () => undefined
   } as unknown as ComponentProps<typeof GamePointLayer>

@@ -1,28 +1,13 @@
-import type { GameSceneController } from '../GameScene/GameScene.type'
-
-type GamePointLayerProps = Parameters<
-  typeof import('../GamePointLayer').GamePointLayer
->[0]
+import type { GamePointLayerProps } from '@/Components/Main/Game/GamePointLayer/GamePointLayer.type'
+import type { GameSceneController } from '@/Components/Main/Game/GameScene/GameScene.type'
 
 export function getGamePointLayerProps(
   controller: GameSceneController
 ): GamePointLayerProps {
-  const { profile, selectedPointOfInterest, isCollectingReward } = controller
-
   return {
-    isCollectingReward,
-    pointOfInterest: selectedPointOfInterest
-      ? {
-          ...selectedPointOfInterest,
-          cooldownUntil:
-            profile.pointOfInterestCooldowns?.[selectedPointOfInterest.id]
-        }
-      : null,
+    isCollectingReward: controller.isCollectingReward,
+    pointOfInterest: controller.selectedPointOfInterest,
     dungeon: controller.selectedDungeon,
-    showPoiIntroduction: !profile.seenPages.includes('poi'),
-    showDungeonIntroduction: !profile.seenPages.includes('dungeon'),
-    onDismissPoiIntroduction: controller.markPoiIntroductionSeen,
-    onDismissDungeonIntroduction: controller.markDungeonIntroductionSeen,
     onCollectReward: controller.handleCollectPointOfInterestReward,
     onClosePointOfInterest: controller.handleClosePointOfInterest,
     onCloseDungeon: controller.handleCloseDungeon
