@@ -18,7 +18,7 @@
 
 .digimon-details-screen-classification-divider {
   width: var(--border-width);
-  height: var(--digimon-details-classification-divider-height);
+  height: 22px;
   background: color-mix(in srgb, var(--palette-white) 42%, transparent);
 }
 

@@ -41,7 +41,7 @@
   display: grid;
   flex: 0 0 auto;
   place-items: center;
-  width: var(--world-point-screen-image-frame-size);
+  width: 224px;
   aspect-ratio: 1;
   overflow: hidden;
   border: var(--border-width-emphasis) solid

@@ -12,8 +12,8 @@
   position: absolute;
   z-index: 2;
   top: calc(var(--space-10) + var(--space-3));
-  left: var(--digimon-details-cp-arc-left);
-  width: var(--digimon-details-cp-arc-size);
+  left: 50%;
+  width: 212px;
   aspect-ratio: 1;
   border-radius: var(--radius-pill);
   background: conic-gradient(
@@ -36,6 +36,6 @@
     transparent 93%,
     var(--palette-navy) 94%
   );
-  transform: rotate(-90deg);
+  transform: translateX(-50%) rotate(-90deg);
   pointer-events: none;
 }

@@ -19,8 +19,8 @@
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: var(--digimon-species-identity-visual-size);
-  height: var(--digimon-species-identity-visual-size);
+  width: 204px;
+  height: 204px;
   box-sizing: border-box;
   border: 0;
   border-radius: var(--radius-pill);
@@ -40,8 +40,8 @@
 
 .digimon-species-identity-artwork {
   display: block;
-  width: var(--digimon-species-identity-artwork-size);
-  height: var(--digimon-species-identity-artwork-size);
+  width: 167px;
+  height: 167px;
   object-fit: contain;
   filter: drop-shadow(
     0 0 var(--space-4) color-mix(in srgb, var(--palette-cyan) 40%, transparent)

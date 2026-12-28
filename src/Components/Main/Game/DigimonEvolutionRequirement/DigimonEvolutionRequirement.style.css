@@ -39,7 +39,7 @@
 }
 
 .digimon-evolution-modal-requirement-quantity {
-  min-width: var(--digimon-evolution-requirement-quantity-min-width);
+  min-width: var(--space-5);
   color: var(--palette-white);
   font-size: var(--font-size-sm);
   text-align: center;

@@ -3,7 +3,7 @@
   display: grid;
   place-items: center;
   flex: 1;
-  min-height: var(--capture-screen-arena-min-height);
+  min-height: 250px;
   overflow: hidden;
   border: 0;
   border-radius: var(--radius-lg);
@@ -35,7 +35,7 @@
   z-index: 0;
   grid-area: 1 / 1;
   place-self: center;
-  width: var(--capture-screen-arena-ring-outer-size);
+  width: 184px;
   aspect-ratio: 1;
   border: var(--border-width) solid
     color-mix(in srgb, var(--palette-blue) 14%, transparent);
@@ -45,7 +45,7 @@
 }
 
 .capture-screen-arena::after {
-  width: var(--capture-screen-arena-ring-inner-size);
+  width: 124px;
   border-color: color-mix(in srgb, var(--palette-blue) 16%, transparent);
 }
 
@@ -56,9 +56,9 @@
   opacity: 0.08;
   background: repeating-linear-gradient(
     0deg,
-    transparent 0 calc(var(--capture-arena-grid-step) - var(--border-width)),
+    transparent 0 calc(36px - var(--border-width)),
     color-mix(in srgb, var(--palette-blue) 7%, transparent)
-      var(--capture-arena-grid-step)
+      36px
   );
   pointer-events: none;
 }
