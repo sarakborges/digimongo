@@ -52,16 +52,17 @@ export function DigimonEvolutionRequirementsList({
                   requirement.type,
                   requirement.resourceId
                 )
+                const available = getDigimonEvolutionRequirementAvailableCount(
+                  requirement,
+                  resources
+                )
 
                 return (
                   <DigimonEvolutionRequirement
                     key={key}
                     label={getDigimonEvolutionRequirementLabel(requirement)}
                     quantity={selection[key] ?? 0}
-                    available={getDigimonEvolutionRequirementAvailableCount(
-                      requirement,
-                      resources
-                    )}
+                    available={available}
                     percentage={requirement.percentage}
                     amountPerUnit={requirement.amountPerUnit}
                     mandatory={requirement.mandatory ?? false}
