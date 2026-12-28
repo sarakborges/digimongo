@@ -42,4 +42,39 @@ export function GameDataView<Item>({
                     title={presentation.title}
                     meta={presentation.meta}
                     ariaLabel={presentation.ariaLabel}
-                    me¶»§q«^
+                    metaPosition={presentation.metaPosition}
+                    artworkEffect={presentation.artworkEffect}
+                    onClick={() => onSelect(item)}
+                  />
+                )
+              }}
+            />
+          ) : (
+            groupItems.map((item) => {
+              const presentation = getPresentation(item)
+
+              return (
+                <GameListItem
+                  key={getKey(item)}
+                  leading={presentation.visual}
+                  title={presentation.title}
+                  description={presentation.description ?? presentation.meta}
+                  trailing={
+                    <span
+                      className="game-data-view-entry-arrow"
+                      aria-hidden="true"
+                    >
+                      â€º
+                    </span>
+                  }
+                  ariaLabel={presentation.ariaLabel}
+                  onClick={() => onSelect(item)}
+                />
+              )
+            })
+          )
+        }
+      />
+    </div>
+  )
+}

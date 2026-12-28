@@ -34,4 +34,67 @@ export function DigimonCollectionScreenContent({
 }: DigimonCollectionScreenContentProps) {
   const digimonContent =
     visibleDigimons.length === 0 ? (
-      <GameEmptyState {...getDigimonCollectionEm¶»§q«^
+      <GameEmptyState {...getDigimonCollectionEmptyState(collectionCount)} />
+    ) : (
+      <GameDataView
+        items={visibleDigimons}
+        displayFormat={displayFormat}
+        getGroupLabel={(digimon) =>
+          getDigimonCollectionSortGroupLabel(
+            digimon,
+            speciesById[digimon.speciesId],
+            sortMethod,
+            getTextLocale()
+          )
+        }
+        getKey={(digimon) => digimon.id}
+        getPresentation={(digimon) => {
+          const species = speciesById[digimon.speciesId]
+
+          return {
+            ...getDigimonCollectionViewPresentation(digimon, species),
+            visual: (
+              <DigimonArtwork
+                className="game-data-view-entry-artwork"
+                src={species?.image}
+                alt=""
+                loading="lazy"
+                draggable={false}
+              />
+            )
+          }
+        }}
+        onSelect={onSelect}
+        fill={displayFormat === 'list'}
+      />
+    )
+
+  return (
+    <GameSwipePages
+      items={DIGIMON_COLLECTION_TAB_VALUES}
+      activeIndex={DIGIMON_COLLECTION_TAB_VALUES.indexOf(activeTab)}
+      getKey={(item) => item}
+      pageStyle={pageStyle}
+      interactionState={interactionState}
+      targetIndex={targetIndex}
+      onTransitionEnd={onTransitionEnd}
+      renderPage={(tab) => (
+        <GameScreenContentPanel role="tabpanel">
+          {tab === 'digimons' && (
+            <DigimonCollectionSearch
+              value={searchTerm}
+              onChange={onSearchChange}
+            />
+          )}
+          <GameScreenScrollArea>
+            {tab === 'digimons' ? (
+              digimonContent
+            ) : (
+              <DigitamaCollectionList digitamas={digitamas} />
+            )}
+          </GameScreenScrollArea>
+        </GameScreenContentPanel>
+      )}
+    />
+  )
+}

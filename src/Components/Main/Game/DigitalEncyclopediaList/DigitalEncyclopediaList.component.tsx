@@ -36,4 +36,37 @@ export function DigitalEncyclopediaList({
             items={speciesList}
             displayFormat={viewFormat}
             getGroupLabel={(species) =>
-              getDigita¶»§q«^
+              getDigitalEncyclopediaSortGroupLabel(species, sortMethod, locale)
+            }
+            getKey={(species) => species.id}
+            getPresentation={(species) => ({
+              visual: (
+                <DigimonArtwork
+                  className="game-data-view-entry-artwork"
+                  src={species.image}
+                  alt=""
+                  loading="lazy"
+                  draggable={false}
+                />
+              ),
+              title: species.name,
+              meta: species.stage,
+              description: species.stage,
+              ariaLabel: species.name
+            })}
+            onSelect={(species) => onSelectSpecies(species.id)}
+          />
+        </GameScreenScrollArea>
+      ) : (
+        <div className="digital-encyclopedia-screen-empty">
+          <h2 data-slot="title">
+            {getTexts('GAME_ENCYCLOPEDIA_NO_RESULTS_TITLE')}
+          </h2>
+          <p data-slot="description">
+            {getTexts('GAME_ENCYCLOPEDIA_NO_RESULTS_DESCRIPTION')}
+          </p>
+        </div>
+      )}
+    </GameScreenContentPanel>
+  )
+}
