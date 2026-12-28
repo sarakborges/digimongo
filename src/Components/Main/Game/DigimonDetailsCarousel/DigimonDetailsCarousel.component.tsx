@@ -13,6 +13,7 @@ export function DigimonDetailsCarousel({
   speciesCodes,
   fieldCodes,
   attributeCodes,
+  itemQuantities,
   onEvolve,
   pageStyle,
   interactionState,
@@ -46,6 +47,7 @@ export function DigimonDetailsCarousel({
           speciesCodes={speciesCodes}
           fieldCodes={fieldCodes}
           attributeCodes={attributeCodes}
+          itemQuantities={itemQuantities}
           onEvolve={position === 'current' ? onEvolve : undefined}
           onTrain={onTrain}
           onRequestRename={position === 'current' ? onRequestRename : undefined}

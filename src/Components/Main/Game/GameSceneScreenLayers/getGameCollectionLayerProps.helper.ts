@@ -26,6 +26,7 @@ export function getGameCollectionLayerProps(
     speciesCodes: profile.speciesCodes,
     fieldCodes: profile.fieldCodes ?? {},
     attributeCodes: profile.attributeCodes ?? {},
+    itemQuantities: controller.itemQuantities,
     selectedIndex: controller.selectedIndex,
     visibleCount: controller.visibleCount,
     onBack: controller.handleBackToMenu,

@@ -26,6 +26,7 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   speciesCodes,
   fieldCodes,
   attributeCodes,
+  itemQuantities,
   onTrain,
   onEvolve,
   onRequestRename
@@ -88,7 +89,8 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
               digitalEnergy,
               speciesCodes,
               fieldCodes,
-              attributeCodes
+              attributeCodes,
+              items: itemQuantities
             }}
             onEvolve={onEvolve}
           />

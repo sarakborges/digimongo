@@ -23,6 +23,9 @@ export function getDigimonEvolutionAvailableUnits(
     case 'speciesCode':
       available = resources.speciesCodes[requirement.resourceId] ?? 0
       break
+    case 'item':
+      available = resources.items?.[requirement.resourceId] ?? 0
+      break
   }
 
   return Math.floor(Math.max(0, available) / amountPerUnit)
