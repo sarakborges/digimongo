@@ -214,7 +214,26 @@ Os imports devem manter os grupos visualmente separados por uma linha em branco.
 - Valores dinâmicos de apresentação podem usar CSS custom properties; não espalhar estilos inline estáticos.
 - Não adicionar dependências visuais ou bibliotecas sem necessidade demonstrável.
 
-## 4.1 Localização de textos
+## 4.1 Catálogos de gameplay
+
+- Os catálogos-fonte de gameplay em `src/GameData/Catalogs` devem ser módulos
+  TypeScript (`.ts`) com os dados declarados diretamente no próprio arquivo.
+- Cada catálogo deve exportar seus dados com tipos de domínio explícitos,
+  preferencialmente usando `satisfies` ou anotações de tipo; não importar JSON
+  apenas para aplicar casts ou reexportar seu conteúdo.
+- Não criar arquivos adaptadores cuja única responsabilidade seja importar um
+  catálogo JSON e expô-lo como TypeScript. Consumidores devem importar o módulo
+  TypeScript que contém os dados.
+- Manter os registros de espécies em módulos TypeScript individuais dentro de
+  `src/GameData/Catalogs/digimons`; o agregador de espécies pode importar esses
+  módulos para preservar a API pública do catálogo.
+- Pools, perfis, modificadores, pontos e áreas de spawn são dados de domínio
+  exclusivos do backend. Não manter cópias desses dados em `public` no frontend.
+- O frontend recebe instâncias já resolvidas em `WorldSnapshot.spawns` pelo
+  `world.snapshot`; não seleciona espécies, aplica pesos/modificadores ou gera
+  encontros naturais.
+
+## 4.2 Localização de textos
 
 - Todo texto visível ao jogador deve ficar em catálogos de idioma dentro de `src/GameData/Texts/<Language>`, seguindo a organização do Into the Digital World.
 - Componentes e hooks devem obter textos com `getTexts`, de `src/Helpers/Language`; não inserir cópias literais em JSX, atributos acessíveis, títulos, placeholders, mensagens de erro ou notificações.

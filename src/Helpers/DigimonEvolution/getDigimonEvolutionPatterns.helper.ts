@@ -1,16 +1,14 @@
-import patternCatalog from '../../GameData/Catalogs/patterns.json'
-import type { DigimonPattern, DigimonSpecies } from '../../Types'
-
-const patterns = patternCatalog as DigimonPattern[]
+import { DIGIMON_PATTERNS } from '../../GameData/Catalogs/patterns'
+import type { DigimonSpecies } from '../../Types'
 
 export function getDigimonEvolutionPatterns(species?: DigimonSpecies) {
   if (!species) return []
 
   const referencedPatterns = (species.patternIds ?? []).flatMap((patternId) => {
-    const pattern = patterns.find((item) => item.id === patternId)
+    const pattern = DIGIMON_PATTERNS.find((item) => item.id === patternId)
     return pattern ? [pattern] : []
   })
-  const sourcePatterns = patterns.filter(
+  const sourcePatterns = DIGIMON_PATTERNS.filter(
     (pattern) => pattern.sourceSpeciesId === species.id
   )
 

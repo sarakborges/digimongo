@@ -119,6 +119,9 @@ export type DigimonAttackId =
   | 'chikuchiku-rolling'
   | 'zone-pachipachi'
   | 'sakusaku'
+  | 'claw-express'
+  | 'knuckle-fire'
+  | 'fire-rocket'
 
 export type DigimonAttackType = 'fast' | 'charged'
 

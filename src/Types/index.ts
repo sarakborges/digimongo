@@ -78,23 +78,9 @@ export type { PlayerInventoryItem } from './PlayerInventory.type'
 
 export type { SpawnContext, SpawnPeriod } from './SpawnContext.type'
 export type { SpawnInstance } from './SpawnInstance.type'
-export type { SpawnModifier } from './SpawnModifier.type'
-export type { SpawnPoint } from './SpawnPoint.type'
-export type { SpawnPool } from './SpawnPool.type'
-export type { SpawnPoolEntry } from './SpawnPoolEntry.type'
-export type { SpawnProfile } from './SpawnProfile.type'
 export type { SpawnSource } from './SpawnSource.type'
-export type { SpawnCycleWindow } from './SpawnCycleWindow.type'
-export type {
-  SpawnAreaFeatureCollection,
-  SpawnAreaGeometry,
-  SpawnDataManifest,
-  SpawnDataset,
-  SpawnPlayerEncounter,
-  SpawnPlayerState,
-  SpawnPointFeatureCollection,
-  SpawnPosition
-} from './SpawnDataset.type'
+export type { SpawnPlayerEncounter } from './SpawnPlayerEncounter.type'
+export type { SpawnPlayerState } from './SpawnPlayerState.type'
 
 export type {
   DigitamaDefinition,

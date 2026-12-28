@@ -1,4 +1,4 @@
-import items from '@/GameData/Catalogs/items.json'
+import { ITEM_CATALOG } from '@/GameData/Catalogs/items'
 import { DIGIMON_FIELD_BY_ID, DIGIMON_FIELD_BY_NAME } from '@/GameData/Fields'
 import type { DigimonAttribute, DigimonPatternRequirement } from '@/Types'
 
@@ -21,8 +21,12 @@ export function getDigimonEvolutionRequirementArtwork(
       return getDigimonAttributePresentation(
         requirement.resourceId as DigimonAttribute
       ).attributeImage
-    case 'item':
-      return items.find((item) => item.id === requirement.resourceId)?.artwork
+    case 'item': {
+      const item = ITEM_CATALOG.find(
+        (catalogItem) => catalogItem.id === requirement.resourceId
+      )
+      return item?.artwork
+    }
     default:
       return undefined
   }
