@@ -1,6 +1,7 @@
 import type { DigimonPatternRequirementType } from '@/Types'
 
 import {
+  getDigimonEvolutionAvailableQuantity,
   getDigimonEvolutionAvailableUnits,
   getDigimonEvolutionRequirementLabel
 } from '@/Helpers/DigimonEvolution'
@@ -58,10 +59,17 @@ export function DigimonEvolutionRequirementsList({
                     key={key}
                     label={getDigimonEvolutionRequirementLabel(requirement)}
                     quantity={selection[key] ?? 0}
-                    available={getDigimonEvolutionAvailableUnits(
-                      requirement,
-                      resources
-                    )}
+                    available={
+                      requirement.mandatory
+                        ? getDigimonEvolutionAvailableQuantity(
+                            requirement,
+                            resources
+                          )
+                        : getDigimonEvolutionAvailableUnits(
+                            requirement,
+                            resources
+                          )
+                    }
                     percentage={requirement.percentage}
                     amountPerUnit={requirement.amountPerUnit}
                     mandatory={requirement.mandatory ?? false}
