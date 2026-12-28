@@ -18,7 +18,9 @@ export function getDigimonEvolutionRequirementLabel(
           requirement.resourceId
       })
     case 'fieldCode': {
-      const field = DIGIMON_FIELDS.find((item) => item.name === requirement.resourceId)
+      const field = DIGIMON_FIELDS.find(
+        (item) => item.name === requirement.resourceId
+      )
       return getTexts('DIGIMON_EVOLUTION_FIELD_CODE', {
         '{{CODE}}': field?.code ?? requirement.resourceId
       })
