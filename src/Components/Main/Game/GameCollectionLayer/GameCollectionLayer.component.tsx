@@ -61,9 +61,7 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
           species={speciesById[selectedDigimon.speciesId]}
           previousDigimon={previousDigimon}
           previousSpecies={
-            previousDigimon
-              ? speciesById[previousDigimon.speciesId]
-              : undefined
+            previousDigimon ? speciesById[previousDigimon.speciesId] : undefined
           }
           nextDigimon={nextDigimon}
           nextSpecies={
@@ -76,7 +74,9 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
           onDecompose={onDecompose}
           onNavigate={onNavigate}
           canNavigatePrevious={selectedIndex > 0}
-          canNavigateNext={selectedIndex >= 0 && selectedIndex < visibleCount - 1}
+          canNavigateNext={
+            selectedIndex >= 0 && selectedIndex < visibleCount - 1
+          }
         />
       )}
     </>
