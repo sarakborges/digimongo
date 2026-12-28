@@ -32,7 +32,12 @@ export function DigimonEvolutionRequirement({
       <div className="digimon-evolution-modal-requirement-info">
         <div className="digimon-evolution-modal-requirement-label">
           {artwork ? (
-            <img data-slot="artwork" src={artwork} alt={label} draggable={false} />
+            <img
+              data-slot="artwork"
+              src={artwork}
+              alt={label}
+              draggable={false}
+            />
           ) : (
             <strong data-slot="label">{upperLabel}</strong>
           )}
