@@ -131,7 +131,7 @@ export const GAME_INVENTORY_ITEM_GIFT_DESCRIPTION =
 export const GAME_INVENTORY_ITEM_DIGIMENTAL_OF_COURAGE_NAME =
   'Digimental of Courage'
 export const GAME_INVENTORY_ITEM_DIGIMENTAL_OF_COURAGE_DESCRIPTION =
-  'A Digimental that grants V-mon the power to Armor Evolve into Fladramon.'
+  'A Digimental that grants V-mon the power to evolve into Fladramon.'
 export const GAME_INVENTORY_SHARED_RESOURCES_TITLE = 'Shared resources'
 export const GAME_INVENTORY_SPECIES_CODE_TITLE = 'Species code'
 export const GAME_INVENTORY_SPECIES_CODE_DESCRIPTION =
