@@ -4,9 +4,9 @@ import {
   getDigimonCollectionSortGroupLabel
 } from '@/Helpers/Systems/Collection'
 
-import type { DigimonCollectionScreenContentProps } from '@/Components/Main/Game/DigimonCollectionScreenContent/DigimonCollectionScreenContent.type'
 import { DigimonCollectionEntry } from '@/Components/Main/Game/DigimonCollectionEntry'
 import { DigimonCollectionList } from '@/Components/Main/Game/DigimonCollectionList'
+import type { DigimonCollectionScreenContentProps } from '@/Components/Main/Game/DigimonCollectionScreenContent/DigimonCollectionScreenContent.type'
 import { DigimonCollectionSearch } from '@/Components/Main/Game/DigimonCollectionSearch'
 import { DIGIMON_COLLECTION_TAB_VALUES } from '@/Components/Main/Game/DigimonCollectionTabs'
 import { DigitamaCollectionList } from '@/Components/Main/Game/DigitamaCollectionList'
