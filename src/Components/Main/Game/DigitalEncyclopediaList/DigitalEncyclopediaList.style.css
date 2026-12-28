@@ -15,7 +15,7 @@
 }
 
 .digital-encyclopedia-screen-empty [data-slot='description'] {
-  max-width: 250px;
+  max-width: var(--game-content-width-narrow);
   margin: 0;
   color: color-mix(in srgb, var(--palette-white) 64%, transparent);
   font-size: var(--font-size-sm);

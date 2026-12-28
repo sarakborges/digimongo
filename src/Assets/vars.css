@@ -17,7 +17,9 @@
   --space-0-75: 3px;
   --space-1: 4px;
   --space-1-25: 5px;
+  --space-1-5: 6px;
   --space-2: 8px;
+  --space-2-5: 10px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 20px;
@@ -59,9 +61,33 @@
   --letter-spacing-wider: 0.12em;
   --line-height-tight: 1.2;
   --line-height-normal: 1.4;
+  --shadow-offset-xs: 2px;
+  --shadow-offset-sm: 5px;
+  --shadow-offset-md: 7px;
+  --shadow-blur-xs: 8px;
+  --shadow-blur-sm: 14px;
   --shadow-blur-md: 18px;
+  --shadow-blur-lg: 28px;
+  --shadow-blur-xl: 36px;
+  --backdrop-blur-sm: 8px;
+  --backdrop-blur-md: 12px;
   --shadow-surface: 0 0 28px
     color-mix(in srgb, var(--palette-cyan) 12%, transparent);
+
+  /* Shared game and content dimensions */
+  --game-viewport-width: 360px;
+  --game-viewport-height: 640px;
+  --game-content-width-compact: 240px;
+  --game-content-width-narrow: 250px;
+  --game-content-width-medium: 260px;
+  --game-content-width-wide: 280px;
+  --game-screen-content-width: 320px;
+  --game-content-width-expanded: 340px;
+  --game-content-width-extra-wide: 380px;
+  --game-sort-menu-width: 300px;
+  --capture-screen-arena-min-height: 250px;
+  --digimon-details-classification-divider-height: 22px;
+  --digimon-details-appraisal-star-size: 13px;
 
   /* Shared component dimensions */
   --control-height-small: 32px;
@@ -89,6 +115,13 @@
   --ui-transition-duration-slow: 280ms;
   --game-screen-transition-duration: 480ms;
   --game-screen-enter-duration: 420ms;
+  --ui-transition-duration-fast: 110ms;
+  --ui-panel-slide-distance: 14px;
+  --capture-feedback-duration: 460ms;
+  --capture-target-echo-duration: 2.4s;
+  --game-capture-flash-duration: 760ms;
+  --spinner-rotation-duration-fast: 600ms;
+  --spinner-rotation-duration: 800ms;
 
   --font-family: 'Asap', sans-serif;
   font-family: var(--font-family);

@@ -1,7 +1,7 @@
 .capture-screen-arena {
   position: relative;
   flex: 1;
-  min-height: 250px;
+  min-height: var(--capture-screen-arena-min-height);
   overflow: hidden;
   border: 0;
   border-radius: var(--radius-lg);
@@ -17,11 +17,11 @@
       color-mix(in srgb, var(--palette-blue) 3%, var(--palette-navy))
     );
   box-shadow:
-    0 10px 28px color-mix(in srgb, var(--palette-navy) 28%, transparent),
+    0 var(--space-2-5) var(--shadow-blur-lg) color-mix(in srgb, var(--palette-navy) 28%, transparent),
     0 0 var(--shadow-blur-md)
       color-mix(in srgb, var(--palette-blue) 5%, transparent),
-    inset 0 0 36px color-mix(in srgb, var(--palette-blue) 4%, transparent),
-    inset 0 1px color-mix(in srgb, var(--palette-blue) 4%, transparent);
+    inset 0 0 var(--shadow-blur-xl) color-mix(in srgb, var(--palette-blue) 4%, transparent),
+    inset 0 var(--border-width) color-mix(in srgb, var(--palette-blue) 4%, transparent);
   touch-action: none;
 }
 
