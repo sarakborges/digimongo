@@ -6,7 +6,7 @@ import {
   getVisibleFriends
 } from '@/Helpers/Systems/Friends'
 
-import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
+import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
 import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import { PlayerFriendGiftStatus } from '@/Components/Main/Game/PlayerFriendGiftStatus'
@@ -40,7 +40,7 @@ export function PlayerFriendsList({
 
   if (friends.length === 0) {
     return (
-      <DigimonCollectionEmptyState
+      <GameEmptyState
         title={getTexts('GAME_FRIENDS_LIST_EMPTY_TITLE')}
         description={getTexts('GAME_FRIENDS_LIST_EMPTY_DESCRIPTION')}
       />
@@ -78,7 +78,7 @@ export function PlayerFriendsList({
           ))}
         </GameScreenScrollArea>
       ) : (
-        <DigimonCollectionEmptyState
+        <GameEmptyState
           title={getTexts('GAME_FRIENDS_LIST_NO_RESULTS_TITLE')}
           description={getTexts('GAME_FRIENDS_LIST_NO_RESULTS_DESCRIPTION')}
         />

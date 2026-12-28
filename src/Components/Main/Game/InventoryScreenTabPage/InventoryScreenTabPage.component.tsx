@@ -1,6 +1,6 @@
 import { getTexts } from '@/Helpers/Language'
 
-import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
+import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import { InventoryCategory } from '@/Components/Main/Game/InventoryCategory'
@@ -29,7 +29,7 @@ export function InventoryScreenTabPage({
               />
             ))
           ) : (
-            <DigimonCollectionEmptyState
+            <GameEmptyState
               title={getTexts('GAME_INVENTORY_NO_ITEMS_TITLE')}
               description={getTexts('GAME_INVENTORY_NO_ITEMS_DESCRIPTION')}
             />

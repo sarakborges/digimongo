@@ -7,7 +7,7 @@ import { GameDataTable } from '@/DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 
 import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
-import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
+import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
 import '@/Components/Main/Game/DigimonCollectionGrid/DigimonCollectionGrid.style.css'
 import type { DigimonCollectionGridProps } from '@/Components/Main/Game/DigimonCollectionGrid/DigimonCollectionGrid.type'
 import { DigimonCollectionList } from '@/Components/Main/Game/DigimonCollectionList'
@@ -24,7 +24,7 @@ export function DigimonCollectionGrid({
   if (digimons.length === 0) {
     const hasNoResults = collectionCount > 0
     return (
-      <DigimonCollectionEmptyState
+      <GameEmptyState
         title={getTexts(
           hasNoResults
             ? 'GAME_COLLECTION_NO_RESULTS_TITLE'
@@ -35,7 +35,7 @@ export function DigimonCollectionGrid({
             ? 'GAME_COLLECTION_NO_RESULTS_DESCRIPTION'
             : 'GAME_COLLECTION_NO_DIGIMONS_DESCRIPTION'
         )}
-        noResults={hasNoResults}
+        state={hasNoResults ? 'no-results' : 'empty'}
       />
     )
   }
