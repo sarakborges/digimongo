@@ -13,10 +13,5 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  args: {
-    dailyStreaks: {
-      captures: { lastDate: 'Sample value', days: 1 },
-      accessPoints: { lastDate: 'Sample value', days: 1 }
-    }
-  } as unknown as ComponentProps<typeof PlayerProfileActivity>
+  args: {} as ComponentProps<typeof PlayerProfileActivity>
 }

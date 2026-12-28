@@ -1,5 +1,7 @@
 import type { FC } from 'react'
 
+import { usePlayerProfile } from '@/Helpers/Systems/Profile'
+
 import '@/Components/Main/Game/PlayerProfileActivity/PlayerProfileActivity.style.css'
 import type { PlayerProfileActivityProps } from '@/Components/Main/Game/PlayerProfileActivity/PlayerProfileActivity.type'
 import { PlayerProfileLevelProgress } from '@/Components/Main/Game/PlayerProfileLevelProgress'
@@ -7,38 +9,32 @@ import { PlayerProfileMetricsList } from '@/Components/Main/Game/PlayerProfileMe
 import { PlayerProfileStreaks } from '@/Components/Main/Game/PlayerProfileStreaks'
 
 export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
-  experience,
-  digitalEnergy,
-  codeFragments,
-  discoveredPatternsCount,
-  statistics,
-  dailyStreaks,
   showProgress = true,
   showMetrics = true
 }) => {
-  const canShowMetrics =
-    showMetrics &&
-    digitalEnergy !== undefined &&
-    codeFragments !== undefined &&
-    discoveredPatternsCount !== undefined &&
-    experience !== undefined &&
-    statistics !== undefined
+  const { profile } = usePlayerProfile()
+  if (!profile) return null
+
+  const dailyStreaks = profile.dailyStreaks ?? {
+    captures: { lastDate: '', days: 0 },
+    accessPoints: { lastDate: '', days: 0 }
+  }
 
   return (
     <section className="player-profile-activity">
       <div className="player-profile-activity-progress">
-        {showProgress && experience !== undefined && (
-          <PlayerProfileLevelProgress experience={experience} />
+        {showProgress && (
+          <PlayerProfileLevelProgress experience={profile.experience} />
         )}
         <PlayerProfileStreaks dailyStreaks={dailyStreaks} />
       </div>
-      {canShowMetrics && (
+      {showMetrics && (
         <PlayerProfileMetricsList
-          codeFragments={codeFragments}
-          digitalEnergy={digitalEnergy}
-          discoveredPatternsCount={discoveredPatternsCount}
-          experience={experience}
-          statistics={statistics}
+          codeFragments={profile.codeFragments}
+          digitalEnergy={profile.digitalEnergy}
+          discoveredPatternsCount={profile.discoveredPatterns.length}
+          experience={profile.experience}
+          statistics={profile.statistics}
         />
       )}
     </section>
