@@ -8,7 +8,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/Main/Authentication/Authentication.style.css'
 import type { AuthenticationProps } from '@/Components/Main/Authentication/Authentication.type'
-import { AuthenticationForm } from '@/Components/Main/Authentication/AuthenticationForm'
+import { AuthenticationForm } from '@/Components/Main/AuthenticationForm'
 import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
 
 export function Authentication({
