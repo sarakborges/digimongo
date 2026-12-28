@@ -942,5 +942,29 @@
     "element": "Dark",
     "damage": 8,
     "cooldown": 1.5
+  },
+  "claw-express": {
+    "id": "claw-express",
+    "name": "Claw Express",
+    "type": "fast",
+    "element": "Null",
+    "damage": 8,
+    "cooldown": 1.5
+  },
+  "knuckle-fire": {
+    "id": "knuckle-fire",
+    "name": "Knuckle Fire",
+    "type": "charged",
+    "element": "Fire",
+    "damage": 40,
+    "cooldown": 8
+  },
+  "fire-rocket": {
+    "id": "fire-rocket",
+    "name": "Fire Rocket",
+    "type": "charged",
+    "element": "Fire",
+    "damage": 55,
+    "cooldown": 10.5
   }
 }
