@@ -1,15 +1,12 @@
-import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon'
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 import { getDigimonCollectionSortGroupLabel } from '@/Helpers/Systems/Collection'
 import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 
 import { GameDataTable } from '@/DesignSystem/GameDataTable'
-import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 
-import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
 import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
-import '@/Components/Main/Game/DigimonCollectionGrid/DigimonCollectionGrid.style.css'
 import type { DigimonCollectionGridProps } from '@/Components/Main/Game/DigimonCollectionGrid/DigimonCollectionGrid.type'
+import { DigimonCollectionGridEntry } from '@/Components/Main/Game/DigimonCollectionGridEntry'
 import { DigimonCollectionList } from '@/Components/Main/Game/DigimonCollectionList'
 import { GameListGroups } from '@/Components/Main/Game/GameListGroups'
 
@@ -67,40 +64,13 @@ export function DigimonCollectionGrid({
         <GameDataTable
           items={items}
           getKey={(digimon) => digimon.id}
-          renderItem={(digimon) => {
-            const species = speciesById[digimon.speciesId]
-            const cp = getDigimonCp(species, digimon)
-            const displayName = getDigimonDisplayName(digimon, species)
-
-            return (
-              <GameDataTableEntry
-                visual={
-                  <DigimonArtwork
-                    className="digimon-collection-grid-artwork"
-                    src={species?.image}
-                    alt=""
-                    loading="lazy"
-                    draggable={false}
-                  />
-                }
-                title={displayName}
-                meta={`${getTexts('DIGIMON_CP_LABEL')} ${cp ?? '—'}`}
-                ariaLabel={
-                  cp === null
-                    ? getTexts('GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL', {
-                        '{{NAME}}': displayName
-                      })
-                    : getTexts('GAME_COLLECTION_ENTRY_CP_LABEL', {
-                        '{{NAME}}': displayName,
-                        '{{CP}}': String(cp)
-                      })
-                }
-                metaPosition="before-artwork"
-                artworkEffect="glow"
-                onClick={() => onSelect(digimon)}
-              />
-            )
-          }}
+          renderItem={(digimon) => (
+            <DigimonCollectionGridEntry
+              digimon={digimon}
+              species={speciesById[digimon.speciesId]}
+              onSelect={onSelect}
+            />
+          )}
         />
       )}
     />
