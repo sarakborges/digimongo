@@ -24,59 +24,58 @@ export function DigimonEvolutionRequirementsList({
   atLimit,
   onQuantityChange
 }: DigimonEvolutionRequirementsListProps) {
+  const required = requirements.filter((item) => item.mandatory)
+  const composable = requirements.filter((item) => !item.mandatory)
   const groups = [
     {
       key: 'required',
       label: getTexts('DIGIMON_EVOLUTION_REQUIRED_MATERIALS'),
-      requirements: requirements.filter(
-        (requirement) => requirement.mandatory
-      )
+      requirements: required
     },
     {
       key: 'composable',
       label: getTexts('DIGIMON_EVOLUTION_COMPOSABLE_MATERIALS'),
-      requirements: requirements.filter((requirement) => !requirement.mandatory)
+      requirements: composable
     }
   ]
 
   return (
     <>
-      {groups.map(
-        (group) =>
-          group.requirements.length > 0 && (
-            <section
-              key={group.key}
-              className="digimon-evolution-modal-material-group"
-            >
-              <h3 data-slot="heading">{group.label}</h3>
-              {group.requirements.map((requirement) => {
-                const key = getRequirementKey(
-                  requirement.type,
-                  requirement.resourceId
-                )
-                const available = getDigimonEvolutionRequirementAvailableCount(
-                  requirement,
-                  resources
-                )
+      {groups.map(({ key, label, requirements }) =>
+        requirements.length === 0 ? null : (
+          <section
+            key={key}
+            className="digimon-evolution-modal-material-group"
+          >
+            <h3 data-slot="heading">{label}</h3>
+            {requirements.map((requirement) => {
+              const key = getRequirementKey(
+                requirement.type,
+                requirement.resourceId
+              )
+              const available = getDigimonEvolutionRequirementAvailableCount(
+                requirement,
+                resources
+              )
 
-                return (
-                  <DigimonEvolutionRequirement
-                    key={key}
-                    label={getDigimonEvolutionRequirementLabel(requirement)}
-                    quantity={selection[key] ?? 0}
-                    available={available}
-                    percentage={requirement.percentage}
-                    amountPerUnit={requirement.amountPerUnit}
-                    mandatory={requirement.mandatory ?? false}
-                    onDecrease={() => onQuantityChange(requirement, -1)}
-                    onIncrease={() => onQuantityChange(requirement, 1)}
-                    disabled={disabled}
-                    increaseDisabled={atLimit}
-                  />
-                )
-              })}
-            </section>
-          )
+              return (
+                <DigimonEvolutionRequirement
+                  key={key}
+                  label={getDigimonEvolutionRequirementLabel(requirement)}
+                  quantity={selection[key] ?? 0}
+                  available={available}
+                  percentage={requirement.percentage}
+                  amountPerUnit={requirement.amountPerUnit}
+                  mandatory={requirement.mandatory ?? false}
+                  onDecrease={() => onQuantityChange(requirement, -1)}
+                  onIncrease={() => onQuantityChange(requirement, 1)}
+                  disabled={disabled}
+                  increaseDisabled={atLimit}
+                />
+              )
+            })}
+          </section>
+        )
       )}
     </>
   )
