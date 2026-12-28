@@ -1,8 +1,8 @@
 # Auditoria arquitetural de componentes
 
-**Branch:** `refactor/shared-game-data-grid`  
-**HEAD analisado:** `b0cc38425de38253a2072341121bc829f2b91aeb`  
-**Escopo:** `src/Components`, `src/DesignSystem` e os sistemas/hooks/helpers que alimentam esses componentes.  
+**Branch:** `refactor/shared-game-data-grid`
+**HEAD analisado:** `b0cc38425de38253a2072341121bc829f2b91aeb`
+**Escopo:** `src/Components`, `src/DesignSystem` e os sistemas/hooks/helpers que alimentam esses componentes.
 **Status:** primeiro diagnóstico integral de contratos e estrutura; refatorações ainda não aplicadas.
 
 Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props é um sinal de investigação, não um critério automático de refatoração. Semelhança visual, por si só, também não justifica fundir componentes.
