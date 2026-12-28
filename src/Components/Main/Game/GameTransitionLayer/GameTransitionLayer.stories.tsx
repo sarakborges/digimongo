@@ -15,7 +15,6 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     captureFlashVisible: true,
-    loadingFinished: true,
     isSavingCapture: true,
     screenTransitionKey: 1,
     levelUpLevel: 1,

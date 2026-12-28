@@ -6,7 +6,6 @@ import { LevelUpModal } from '@/Components/Main/Game/LevelUpModal'
 
 export function GameTransitionLayer({
   captureFlashVisible,
-  loadingFinished,
   isSavingCapture,
   screenTransitionKey,
   levelUpLevel,
@@ -27,10 +26,7 @@ export function GameTransitionLayer({
         transitionKey={screenTransitionKey}
         onTransitionEnd={onTransitionEnd}
       />
-      <GameRequestOverlay
-        enabled={loadingFinished}
-        forceVisible={isSavingCapture}
-      />
+      <GameRequestOverlay enabled forceVisible={isSavingCapture} />
       {levelUpLevel !== null && (
         <LevelUpModal level={levelUpLevel} onClose={onCloseLevelUp} />
       )}
