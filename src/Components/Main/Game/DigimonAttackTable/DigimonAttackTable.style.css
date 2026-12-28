@@ -83,6 +83,6 @@
 }
 
 .digimon-attack-table-cooldown,
-.digimon-attack-table-header [dcolumn='cooldown'] {
+.digimon-attack-table-header [data-column='cooldown'] {
   text-align: right;
 }
