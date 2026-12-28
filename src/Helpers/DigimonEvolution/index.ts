@@ -1,7 +1,6 @@
 export { getDigimonEvolutionAvailableQuantity } from './getDigimonEvolutionAvailableQuantity.helper'
 export { getDigimonEvolutionAvailableUnits } from './getDigimonEvolutionAvailableUnits.helper'
 export { getDigimonEvolutionPatterns } from './getDigimonEvolutionPatterns.helper'
-export { getDigimonEvolutionRequirementArtwork } from './getDigimonEvolutionRequirementArtwork.helper'
 export { getDigimonEvolutionRequirementAvailableCount } from './getDigimonEvolutionRequirementAvailableCount.helper'
 export { getDigimonEvolutionRequirementLabel } from './getDigimonEvolutionRequirementLabel.helper'
 export { getDigimonEvolutionComposition } from './getDigimonEvolutionComposition.helper'
