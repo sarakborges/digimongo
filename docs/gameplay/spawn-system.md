@@ -201,7 +201,7 @@ O perfil local configura ciclos de 30 minutos e uma janela de encontro de 30 min
 
 ### 6.1 Contrato de calendário implementado
 
-O `SpawnPoint` possui `scheduleOffsetSeconds`, um offset estável e não negativo. O `SpawnProfile` fornece `spawnIntervalSeconds` e `encounterDurationSeconds`. Na resolução, o offset é normalizado pelo intervalo atual com módulo, preservando os pontos importados quando a duração do ciclo muda.
+No backend, cada spawn point possui `scheduleOffsetSeconds`, um offset estável e não negativo. O perfil associado fornece `spawnIntervalSeconds` e `encounterDurationSeconds`. Na resolução, o offset é normalizado pelo intervalo atual com módulo, preservando os pontos importados quando a duração do ciclo muda.
 
 O backend calcula a janela do ciclo atual em milissegundos:
 
@@ -211,7 +211,7 @@ O backend calcula a janela do ciclo atual em milissegundos:
 
 `expiresAt = startsAt + duration`
 
-O offset precisa ser finito e não negativo; o helper o normaliza pelo intervalo atual para manter compatibilidade com datasets importados em versões anteriores. A duração precisa ser positiva e não pode ultrapassar o intervalo. Quando o horário consultado está fora da janela de disponibilidade, o helper retorna `null`. Nenhum timer ou hook React é necessário para calcular o resultado.
+O offset precisa ser finito e não negativo; o cálculo o normaliza pelo intervalo atual para manter compatibilidade com datasets importados em versões anteriores. A duração precisa ser positiva e não pode ultrapassar o intervalo. Quando o horário consultado está fora da janela de disponibilidade, o cálculo retorna `null`. Nenhum timer ou hook React é necessário no cliente para apresentar a instância retornada.
 
 ### 6.2 Criação determinística de instância
 
