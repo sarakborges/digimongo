@@ -5,3 +5,5 @@ export { useDigimonCollectionScreen } from './useDigimonCollectionScreen.hook'
 export { getDigimonCollectionSortGroupLabel } from './getDigimonCollectionSortGroupLabel.helper'
 export { getDigimonStageIndex } from './getDigimonStageIndex.helper'
 export { usePersistentDigimonCollectionSort } from './usePersistentDigimonCollectionSort.hook'
+
+export { getDigimonCollectionEmptyState } from './getDigimonCollectionEmptyState.helper'

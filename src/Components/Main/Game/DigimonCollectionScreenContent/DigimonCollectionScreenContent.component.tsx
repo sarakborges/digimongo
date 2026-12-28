@@ -1,5 +1,8 @@
-import { getTextLocale, getTexts } from '@/Helpers/Language'
-import { getDigimonCollectionSortGroupLabel } from '@/Helpers/Systems/Collection'
+import { getTextLocale } from '@/Helpers/Language'
+import {
+  getDigimonCollectionEmptyState,
+  getDigimonCollectionSortGroupLabel
+} from '@/Helpers/Systems/Collection'
 
 import type { DigimonCollectionScreenContentProps } from '@/Components/Main/Game/DigimonCollectionScreenContent/DigimonCollectionScreenContent.type'
 import { DigimonCollectionEntry } from '@/Components/Main/Game/DigimonCollectionEntry'
@@ -30,22 +33,10 @@ export function DigimonCollectionScreenContent({
   onSelect
 }: DigimonCollectionScreenContentProps) {
   const locale = getTextLocale()
-  const hasNoResults = collectionCount > 0
+  const emptyState = getDigimonCollectionEmptyState(collectionCount)
   const digimonContent =
     visibleDigimons.length === 0 ? (
-      <GameEmptyState
-        title={getTexts(
-          hasNoResults
-            ? 'GAME_COLLECTION_NO_RESULTS_TITLE'
-            : 'GAME_COLLECTION_NO_DIGIMONS_TITLE'
-        )}
-        description={getTexts(
-          hasNoResults
-            ? 'GAME_COLLECTION_NO_RESULTS_DESCRIPTION'
-            : 'GAME_COLLECTION_NO_DIGIMONS_DESCRIPTION'
-        )}
-        state={hasNoResults ? 'no-results' : 'empty'}
-      />
+      <GameEmptyState {...emptyState} />
     ) : displayFormat === 'table' ? (
       <GameDataGrid
         items={visibleDigimons}
@@ -64,7 +55,7 @@ export function DigimonCollectionScreenContent({
             species={speciesById[digimon.speciesId]}
             onSelect={onSelect}
           />
-        )}}
+        )}
       />
     ) : (
       <DigimonCollectionList
