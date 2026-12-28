@@ -5,7 +5,7 @@
   left: var(--space-4);
   width: var(--profile-button-size);
   color: var(--palette-white);
-  text-shadow: 0 1px 4px
+  text-shadow: 0 var(--border-width) var(--space-1)
     color-mix(in srgb, var(--palette-navy) 90%, transparent);
   pointer-events: none;
 }
@@ -46,8 +46,8 @@
 
 .player-profile-button-level {
   position: absolute;
-  left: -5px;
-  bottom: -4px;
+  left: calc(-1 * var(--space-1-25));
+  bottom: calc(-1 * var(--space-1));
   display: grid;
   place-items: center;
   min-width: var(--icon-size-lg);

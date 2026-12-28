@@ -17,7 +17,7 @@
   z-index: 1;
   display: grid;
   gap: var(--space-3);
-  width: 320px;
+  width: var(--game-screen-content-width);
   margin-inline: auto;
   padding: var(--space-6) var(--space-6) var(--space-2);
   border-top: 0;
@@ -36,14 +36,14 @@
   font-size: var(--font-size-lg);
   font-weight: 700;
   letter-spacing: var(--letter-spacing-wider);
-  text-shadow: 0 2px 8px
+  text-shadow: 0 var(--shadow-offset-xs) var(--shadow-blur-xs)
     color-mix(in srgb, var(--palette-navy) 70%, transparent);
 }
 
 @keyframes introduction-dialog-enter {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.99);
+    transform: translateY(var(--space-3)) scale(0.99);
   }
 
   to {

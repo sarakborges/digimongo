@@ -65,7 +65,7 @@
 .player-profile-metrics-list [data-slot='category-icon'] {
   display: grid;
   place-items: center;
-  width: 24px;
+  width: var(--icon-size-lg);
 }
 
 .player-profile-metrics-list [data-slot='category-artwork'] {
