@@ -1,10 +1,7 @@
 import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
-import {
-  usePlayerProfile,
-  usePlayerProfileScreenState
-} from '@/Helpers/Systems/Profile'
+import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile'
 
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
@@ -16,9 +13,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
   notifyGameEvent,
   onClose
 }) => {
-  const { profile, renamePlayerName } = usePlayerProfile()
   const screen = usePlayerProfileScreenState()
-  if (!profile) return null
   const handleClose = () => {
     if (screen.selectedFriend) {
       screen.setSelectedFriend(null)
@@ -53,19 +48,6 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
       }
     >
       <PlayerProfileScreenTabs
-        name={profile.name}
-        experience={profile.experience}
-        digitalEnergy={profile.digitalEnergy}
-        codeFragments={profile.codeFragments}
-        discoveredPatternsCount={profile.discoveredPatterns.length}
-        statistics={profile.statistics}
-        dailyStreaks={
-          profile.dailyStreaks ?? {
-            captures: { lastDate: '', days: 0 },
-            accessPoints: { lastDate: '', days: 0 }
-          }
-        }
-        onRenamePlayerName={renamePlayerName}
         notifyGameEvent={notifyGameEvent}
         selectedFriend={screen.selectedFriend}
         onSelectFriend={screen.handleSelectFriend}
