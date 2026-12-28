@@ -1,17 +1,14 @@
-import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon'
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 import { getDigimonCollectionSortGroupLabel } from '@/Helpers/Systems/Collection'
 import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 
 import { GameDataTable } from '@/DesignSystem/GameDataTable'
-import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 
-import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
-import { DigimonCollectionEmptyState } from '@/Components/Main/Game/DigimonCollectionEmptyState'
-import '@/Components/Main/Game/DigimonCollectionGrid/DigimonCollectionGrid.style.css'
 import type { DigimonCollectionGridProps } from '@/Components/Main/Game/DigimonCollectionGrid/DigimonCollectionGrid.type'
+import { DigimonCollectionGridEntry } from '@/Components/Main/Game/DigimonCollectionGridEntry'
 import { DigimonCollectionList } from '@/Components/Main/Game/DigimonCollectionList'
-import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
+import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
+import { GameListGroups } from '@/Components/Main/Game/GameListGroups'
 
 export function DigimonCollectionGrid({
   digimons,
@@ -24,7 +21,7 @@ export function DigimonCollectionGrid({
   if (digimons.length === 0) {
     const hasNoResults = collectionCount > 0
     return (
-      <DigimonCollectionEmptyState
+      <GameEmptyState
         title={getTexts(
           hasNoResults
             ? 'GAME_COLLECTION_NO_RESULTS_TITLE'
@@ -35,7 +32,7 @@ export function DigimonCollectionGrid({
             ? 'GAME_COLLECTION_NO_RESULTS_DESCRIPTION'
             : 'GAME_COLLECTION_NO_DIGIMONS_DESCRIPTION'
         )}
-        noResults={hasNoResults}
+        state={hasNoResults ? 'no-results' : 'empty'}
       />
     )
   }
@@ -61,49 +58,21 @@ export function DigimonCollectionGrid({
   )
 
   return (
-    <>
-      {groups.map(({ label, items }) => (
-        <GameListGroup key={label} label={label}>
-          <GameDataTable
-            items={items}
-            getKey={(digimon) => digimon.id}
-            renderItem={(digimon) => {
-              const species = speciesById[digimon.speciesId]
-              const cp = getDigimonCp(species, digimon)
-              const displayName = getDigimonDisplayName(digimon, species)
-
-              return (
-                <GameDataTableEntry
-                  visual={
-                    <DigimonArtwork
-                      className="digimon-collection-grid-artwork"
-                      src={species?.image}
-                      alt=""
-                      loading="lazy"
-                      draggable={false}
-                    />
-                  }
-                  title={displayName}
-                  meta={`${getTexts('DIGIMON_CP_LABEL')} ${cp ?? '—'}`}
-                  ariaLabel={
-                    cp === null
-                      ? getTexts('GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL', {
-                          '{{NAME}}': displayName
-                        })
-                      : getTexts('GAME_COLLECTION_ENTRY_CP_LABEL', {
-                          '{{NAME}}': displayName,
-                          '{{CP}}': String(cp)
-                        })
-                  }
-                  metaPosition="before-artwork"
-                  artworkEffect="glow"
-                  onClick={() => onSelect(digimon)}
-                />
-              )
-            }}
-          />
-        </GameListGroup>
-      ))}
-    </>
+    <GameListGroups
+      groups={groups}
+      renderItems={(items) => (
+        <GameDataTable
+          items={items}
+          getKey={(digimon) => digimon.id}
+          renderItem={(digimon) => (
+            <DigimonCollectionGridEntry
+              digimon={digimon}
+              species={speciesById[digimon.speciesId]}
+              onSelect={onSelect}
+            />
+          )}
+        />
+      )}
+    />
   )
 }

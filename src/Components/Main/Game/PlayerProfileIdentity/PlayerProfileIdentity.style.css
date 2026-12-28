@@ -1,10 +1,10 @@
 .player-profile-identity {
   display: grid;
-  flex: 0 0 250px;
+  flex: 0 0 var(--game-content-width-narrow);
   justify-items: center;
   align-content: center;
   gap: var(--space-4);
-  min-height: 220px;
+  min-height: var(--player-profile-identity-min-height);
   padding-block: var(--space-3) var(--space-4);
   color: var(--palette-white);
 }
@@ -15,10 +15,11 @@
   width: var(--avatar-size-profile);
   height: var(--avatar-size-profile);
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   color: var(--palette-white);
   background: var(--palette-blue);
-  box-shadow: 0 0 28px color-mix(in srgb, var(--palette-blue) 24%, transparent);
+  box-shadow: 0 0 var(--shadow-blur-lg)
+    color-mix(in srgb, var(--palette-blue) 24%, transparent);
 }
 
 .player-profile-identity-avatar [data-slot='avatar-icon'] {

@@ -33,5 +33,5 @@
 
 .button[data-button-variant='menu-option']:focus-visible {
   outline: var(--border-width-strong) solid var(--palette-cyan);
-  outline-offset: -3px;
+  outline-offset: calc(-1 * var(--space-0-75));
 }

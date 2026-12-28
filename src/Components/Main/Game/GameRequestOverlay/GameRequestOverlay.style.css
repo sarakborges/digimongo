@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   background: color-mix(in srgb, var(--palette-navy) 78%, transparent);
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(var(--space-1-25));
   pointer-events: auto;
 }
 

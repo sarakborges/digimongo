@@ -4,6 +4,6 @@
   align-content: start;
   gap: var(--space-1);
   width: 100%;
-  min-height: 92px;
+  min-height: var(--game-toast-stack-min-height);
   pointer-events: none;
 }

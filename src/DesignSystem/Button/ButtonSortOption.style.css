@@ -27,12 +27,13 @@
   color: var(--palette-cyan);
   background: transparent;
   box-shadow: none;
-  text-shadow: 0 0 16px color-mix(in srgb, var(--palette-cyan) 34%, transparent);
+  text-shadow: 0 0 var(--space-4)
+    color-mix(in srgb, var(--palette-cyan) 34%, transparent);
 }
 
 .button[data-button-variant='sort-option']:focus-visible {
   outline: var(--border-width-strong) solid var(--palette-cyan);
-  outline-offset: -3px;
+  outline-offset: calc(-1 * var(--space-0-75));
 }
 
 .button[data-button-variant='sort-option']:active {

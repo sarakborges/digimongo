@@ -16,7 +16,7 @@
   gap: var(--space-4);
   background: color-mix(in srgb, var(--palette-navy) 82%, transparent);
   opacity: 0;
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--backdrop-blur-md));
 }
 
 .capture-screen-failure-message {

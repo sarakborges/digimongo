@@ -32,7 +32,8 @@
     0 0 0 var(--space-1)
       color-mix(in srgb, var(--palette-blue) 28%, transparent),
     0 0 var(--space-4) color-mix(in srgb, var(--palette-blue) 14%, transparent),
-    0 5px 14px color-mix(in srgb, var(--palette-navy) 22%, transparent),
+    0 var(--shadow-offset-sm) var(--shadow-blur-sm)
+      color-mix(in srgb, var(--palette-navy) 22%, transparent),
     inset 0 var(--border-width)
       color-mix(in srgb, var(--palette-white) 4%, transparent);
 }
@@ -44,6 +45,7 @@
 .input-field[data-input-variant='modal']:focus-within {
   background: color-mix(in srgb, var(--palette-blue) 82%, var(--palette-white));
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--palette-blue) 36%, transparent),
-    0 0 16px color-mix(in srgb, var(--palette-blue) 16%, transparent);
+    0 0 0 var(--border-width-strong)
+      color-mix(in srgb, var(--palette-blue) 36%, transparent),
+    0 0 var(--space-4) color-mix(in srgb, var(--palette-blue) 16%, transparent);
 }

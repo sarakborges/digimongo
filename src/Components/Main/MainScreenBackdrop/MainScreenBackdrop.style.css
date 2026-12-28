@@ -22,15 +22,17 @@
   inset: 0;
   background-image:
     linear-gradient(
-      color-mix(in srgb, var(--palette-blue) 8%, transparent) 1px,
-      transparent 1px
+      color-mix(in srgb, var(--palette-blue) 8%, transparent)
+        var(--border-width),
+      transparent var(--border-width)
     ),
     linear-gradient(
       90deg,
-      color-mix(in srgb, var(--palette-blue) 8%, transparent) 1px,
-      transparent 1px
+      color-mix(in srgb, var(--palette-blue) 8%, transparent)
+        var(--border-width),
+      transparent var(--border-width)
     );
-  background-size: 28px 28px;
+  background-size: var(--backdrop-grid-size) var(--backdrop-grid-size);
   content: '';
   opacity: 0.3;
 }
@@ -45,8 +47,9 @@
     ),
     repeating-linear-gradient(
       0deg,
-      transparent 0 5px,
-      color-mix(in srgb, var(--palette-cyan) 3%, transparent) 6px
+      transparent 0 calc(var(--backdrop-scanline-step) - var(--border-width)),
+      color-mix(in srgb, var(--palette-cyan) 3%, transparent)
+        var(--backdrop-scanline-step)
     );
   content: '';
 }

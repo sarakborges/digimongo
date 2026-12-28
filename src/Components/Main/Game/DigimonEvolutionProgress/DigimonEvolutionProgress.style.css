@@ -12,7 +12,7 @@
 }
 
 .digimon-evolution-modal-progress-track {
-  height: 8px;
+  height: var(--space-2);
   overflow: hidden;
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--palette-white) 14%, transparent);

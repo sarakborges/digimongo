@@ -1,4 +1,4 @@
-.digimon-collection-empty-state {
+.game-empty-state {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -9,26 +9,26 @@
   text-align: center;
 }
 
-.digimon-collection-empty-state[data-state='no-results'] {
+.game-empty-state[data-state='no-results'] {
   width: 100%;
   height: 100%;
   min-height: 100%;
   box-sizing: border-box;
 }
 
-.digimon-collection-empty-state[data-width='full'] {
+.game-empty-state[data-width='full'] {
   width: 100%;
 }
 
-.digimon-collection-empty-state-title {
+.game-empty-state-title {
   color: var(--palette-white);
   font-size: var(--font-size-sm);
   font-weight: 850;
   letter-spacing: var(--letter-spacing-wider);
 }
 
-.digimon-collection-empty-state [data-slot='description'] {
-  max-width: 240px;
+.game-empty-state [data-slot='description'] {
+  max-width: var(--game-content-width-compact);
   margin: 0;
   color: color-mix(in srgb, var(--palette-white) 74%, transparent);
   font-size: var(--font-size-sm);

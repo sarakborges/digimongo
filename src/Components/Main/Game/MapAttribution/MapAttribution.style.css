@@ -7,14 +7,14 @@
   flex-direction: column;
   align-items: flex-end;
   gap: var(--space-1);
-  width: 172px;
+  width: var(--map-attribution-width);
   pointer-events: none;
 }
 
 .map-attribution {
   position: relative;
   padding: var(--space-1) var(--space-2);
-  border-radius: 5px;
+  border-radius: var(--map-attribution-radius);
   color: var(--palette-white);
   background: color-mix(in srgb, var(--palette-navy) 82%, transparent);
   font-size: var(--font-size-xxs);

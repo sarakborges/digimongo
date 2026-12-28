@@ -12,7 +12,7 @@
   overflow: hidden;
   border: var(--border-width-strong) solid
     color-mix(in srgb, var(--palette-cyan) 68%, transparent);
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   color: var(--palette-white);
   background: color-mix(in srgb, var(--palette-navy) 72%, transparent);
   box-shadow: 0 0 var(--shadow-blur-md)
@@ -35,5 +35,6 @@
   font-size: var(--font-size-xs);
   font-weight: 850;
   letter-spacing: var(--letter-spacing-wider);
-  text-shadow: 0 0 12px color-mix(in srgb, var(--palette-cyan) 28%, transparent);
+  text-shadow: 0 0 var(--space-3)
+    color-mix(in srgb, var(--palette-cyan) 28%, transparent);
 }

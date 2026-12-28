@@ -26,5 +26,5 @@
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  text-shadow: 0 0 28px var(--palette-cyan);
+  text-shadow: 0 0 var(--shadow-blur-lg) var(--palette-cyan);
 }

@@ -14,13 +14,13 @@
 
 .game-list-sort-screen-direction {
   position: absolute;
-  right: -2px;
-  bottom: -2px;
+  right: calc(-1 * var(--shadow-offset-xs));
+  bottom: calc(-1 * var(--shadow-offset-xs));
   display: grid;
   width: var(--icon-size-xs);
   height: var(--icon-size-xs);
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   color: var(--palette-white);
   background: var(--palette-navy);
   font-size: var(--font-size-xs);
@@ -48,7 +48,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  width: min(300px, 100%);
+  width: min(var(--game-sort-menu-width), 100%);
   margin-left: auto;
 }
 

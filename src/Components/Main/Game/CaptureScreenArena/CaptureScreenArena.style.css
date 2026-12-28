@@ -1,7 +1,9 @@
 .capture-screen-arena {
   position: relative;
+  display: grid;
+  place-items: center;
   flex: 1;
-  min-height: 250px;
+  min-height: var(--capture-screen-arena-min-height);
   overflow: hidden;
   border: 0;
   border-radius: var(--radius-lg);
@@ -17,32 +19,33 @@
       color-mix(in srgb, var(--palette-blue) 3%, var(--palette-navy))
     );
   box-shadow:
-    0 10px 28px color-mix(in srgb, var(--palette-navy) 28%, transparent),
+    0 var(--space-2-5) var(--shadow-blur-lg)
+      color-mix(in srgb, var(--palette-navy) 28%, transparent),
     0 0 var(--shadow-blur-md)
       color-mix(in srgb, var(--palette-blue) 5%, transparent),
-    inset 0 0 36px color-mix(in srgb, var(--palette-blue) 4%, transparent),
-    inset 0 1px color-mix(in srgb, var(--palette-blue) 4%, transparent);
+    inset 0 0 var(--shadow-blur-xl)
+      color-mix(in srgb, var(--palette-blue) 4%, transparent),
+    inset 0 var(--border-width)
+      color-mix(in srgb, var(--palette-blue) 4%, transparent);
   touch-action: none;
 }
 
 .capture-screen-arena::before,
 .capture-screen-arena::after {
-  position: absolute;
   z-index: 0;
-  top: 50%;
-  left: 50%;
-  width: 62%;
+  grid-area: 1 / 1;
+  place-self: center;
+  width: var(--capture-screen-arena-ring-outer-size);
   aspect-ratio: 1;
   border: var(--border-width) solid
     color-mix(in srgb, var(--palette-blue) 14%, transparent);
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   content: '';
-  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
 .capture-screen-arena::after {
-  width: 42%;
+  width: var(--capture-screen-arena-ring-inner-size);
   border-color: color-mix(in srgb, var(--palette-blue) 16%, transparent);
 }
 
@@ -53,8 +56,9 @@
   opacity: 0.08;
   background: repeating-linear-gradient(
     0deg,
-    transparent 0 35px,
-    color-mix(in srgb, var(--palette-blue) 7%, transparent) 36px
+    transparent 0 calc(var(--capture-arena-grid-step) - var(--border-width)),
+    color-mix(in srgb, var(--palette-blue) 7%, transparent)
+      var(--capture-arena-grid-step)
   );
   pointer-events: none;
 }
