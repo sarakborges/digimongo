@@ -45,7 +45,7 @@
   height: 100%;
   border-radius: inherit;
   background: var(--palette-blue);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--palette-blue) 50%, transparent);
+  box-shadow: 0 0 var(--space-2-5) color-mix(in srgb, var(--palette-blue) 50%, transparent);
   transform-origin: left center;
   transition: transform var(--ui-transition-duration-slow) ease;
 }

@@ -45,5 +45,5 @@
   background: color-mix(in srgb, var(--palette-blue) 82%, var(--palette-white));
   box-shadow:
     0 0 0 var(--border-width-strong) color-mix(in srgb, var(--palette-blue) 36%, transparent),
-    0 0 16px color-mix(in srgb, var(--palette-blue) 16%, transparent);
+    0 0 var(--space-4) color-mix(in srgb, var(--palette-blue) 16%, transparent);
 }

@@ -14,7 +14,7 @@
 
 .capture-screen-feedback[data-type='error'] {
   background: color-mix(in srgb, var(--palette-red) 34%, transparent);
-  box-shadow: inset 0 0 120px
+  box-shadow: inset 0 0 var(--capture-feedback-glow-blur)
     color-mix(in srgb, var(--palette-red) 30%, transparent);
 }
 
