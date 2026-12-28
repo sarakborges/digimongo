@@ -227,8 +227,11 @@ Os imports devem manter os grupos visualmente separados por uma linha em branco.
 - Manter os registros de espécies em módulos TypeScript individuais dentro de
   `src/GameData/Catalogs/digimons`; o agregador de espécies pode importar esses
   módulos para preservar a API pública do catálogo.
-- O arquivo `public/data/spawns/pools.json` permanece no formato atual e está
-  fora desta conversão. Não alterá-lo como parte da migração dos demais catálogos.
+- Pools, perfis, modificadores, pontos e áreas de spawn são dados de domínio
+  exclusivos do backend. Não manter cópias desses dados em `public` no frontend.
+- O frontend recebe instâncias já resolvidas em `WorldSnapshot.spawns` pelo
+  `world.snapshot`; não seleciona espécies, aplica pesos/modificadores ou gera
+  encontros naturais.
 
 ## 4.2 Localização de textos
 

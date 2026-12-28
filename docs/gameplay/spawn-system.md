@@ -18,14 +18,14 @@ O sistema deve:
 - Permitir que ambiente, horário, clima, temporadas, eventos e nests alterem a distribuição sem recriar os pontos geográficos.
 - Entregar os mesmos encontros e horários para jogadores que consultem a mesma região, mantendo estado individual de captura.
 - Consultar e renderizar somente a região relevante para o jogador.
-- Manter os dados geográficos e as configurações do mundo em arquivos JSON/GeoJSON locais e versionados no repositório.
+- Manter as configurações de spawn como fontes versionadas no repositório backend e persistir o mundo no PostgreSQL.
 - Calcular os encontros deterministicamente no backend a partir do dataset e do mesmo ciclo, sem depender do navegador.
 
 ## 2. Conceitos
 
 ### 2.1 Spawn point
 
-Ponto geográfico persistente que funciona como origem de encontros selvagens. Possui identificador estável, coordenadas, habitat opcional, perfil associado, offset de agenda e estado habilitado. O contrato TypeScript atual é `SpawnPoint`. O habitat é estável e pode ser substituído por um valor explícito no contexto usado para uma instância.
+Ponto geográfico persistente que funciona como origem de encontros selvagens. Possui identificador estável, coordenadas, habitat opcional, perfil associado, offset de agenda e estado habilitado. A configuração e o contrato do ponto são mantidos no backend. O habitat é estável e pode ser substituído por um valor explícito no contexto usado para uma instância.
 
 Um spawn point:
 
@@ -39,13 +39,13 @@ A distribuição dos spawn points é responsabilidade da camada geográfica do m
 
 ### 2.2 Spawn profile
 
-Configuração reutilizável associada a um spawn point ou a um grupo de pontos. Define o pool base, sua própria versão, o intervalo entre ciclos e a duração de cada encontro. O contrato atual é `SpawnProfile`.
+Configuração reutilizável associada a um spawn point ou a um grupo de pontos. Define o pool base, sua própria versão, o intervalo entre ciclos e a duração de cada encontro. O perfil é uma configuração mantida no backend.
 
 Perfis permitem que diferentes ambientes tenham distribuições diferentes sem duplicar a lógica de seleção.
 
 ### 2.3 Spawn pool
 
-Conjunto versionado de espécies candidatas. Cada espécie possui um peso relativo: quanto maior o peso, maior sua probabilidade em comparação às demais candidatas do mesmo pool. Os contratos atuais são `SpawnPool` e `SpawnPoolEntry`.
+Conjunto versionado de espécies candidatas. Cada espécie possui um peso relativo: quanto maior o peso, maior sua probabilidade em comparação às demais candidatas do mesmo pool. Pools e entradas são configurações mantidas no backend.
 
 O peso não é uma porcentagem. A probabilidade final é calculada depois da aplicação dos modificadores e da normalização dos pesos.
 
@@ -67,7 +67,7 @@ Modificadores previstos:
 
 Modificadores devem ser dados/configuração, não cadeias de condições específicas dentro de componentes React. Cada modificador possui ID e versão; alterações em suas condições, pesos ou exclusões exigem incrementar a versão.
 
-O contrato `SpawnModifier` aceita condições opcionais em `conditions`. Um modificador sem condições é global. Campos preenchidos em `conditions` precisam corresponder ao contexto atual. Quando `eventIds` possui mais de um ID, todos devem estar ativos para o modificador ser aplicado.
+Cada modificador possui condições opcionais. Um modificador sem condições é global. Campos preenchidos precisam corresponder ao contexto atual. Quando `eventIds` possui mais de um ID, todos devem estar ativos para o modificador ser aplicado.
 
 ### 2.5 Spawn instance
 
@@ -139,21 +139,11 @@ Antes dos modificadores, as probabilidades relativas seriam 60%, 30% e 10%. Esse
 
 ### 4.1 Aplicação de modificadores
 
-O resolver deve receber um contexto explícito e aplicar modificadores de forma previsível. A proposta inicial é usar multiplicadores de peso:
+A aplicação ocorre exclusivamente no backend. O resolver recebe o contexto calculado pelo serviço, seleciona os modificadores compatíveis e aplica multiplicadores e exclusões antes da seleção ponderada. O frontend não recebe pools nem modificadores e não calcula probabilidades; recebe apenas as instâncias resolvidas em `world.snapshot.spawns`.
 
-`pesoFinal = pesoBase × multiplicadorHabitat × multiplicadorHorario × multiplicadorClima × multiplicadorEvento`
+Contextos de clima, horário, temporada e eventos só são aplicados quando o backend disponibilizar esses dados. A existência da estrutura de modificadores não significa que todos esses provedores estejam configurados.
 
-Um multiplicador igual a zero remove a espécie daquele sorteio. Um modificador maior que um aumenta sua presença relativa. Os pesos finais são normalizados no momento do sorteio.
-
-Os helpers `matchesSpawnModifierContext` e `getApplicableSpawnModifiers` já verificam as condições de cada modificador. `resolveSpawnSpecies` aplica somente os modificadores compatíveis com o contexto recebido. `createSpawnInstance` aceita o contexto, inclui as condições aplicáveis na seed determinística e salva uma cópia do contexto na instância.
-
-A infraestrutura ainda não obtém clima, habitat ou eventos automaticamente. Esses dados precisam ser fornecidos por uma camada própria de contexto; os helpers não consultam APIs externas nem o navegador.
-
-Modificadores também podem declarar elegibilidade ou exclusão. Uma espécie fora do catálogo selvagem não pode voltar ao pool apenas porque recebeu um multiplicador positivo.
-
-Os helpers rejeitam IDs duplicados/vazios, pesos negativos ou não finitos, versões inválidas, entradas repetidas da mesma espécie e condições de evento duplicadas. Isso evita que entradas excluídas ou com peso zero escondam duplicidades no pool.
-
-A política de fallback quando nenhum candidato permanece elegível deve ser explícita: usar o pool base sem os modificadores não obrigatórios ou não gerar uma instância e registrar o motivo. Não realizar sorteio sobre uma lista vazia nem escolher silenciosamente uma espécie arbitrária.
+O backend valida IDs, versões, condições, multiplicadores e pesos. Se nenhum candidato permanecer elegível, a regra de fallback deve ser explícita e nunca selecionar uma espécie arbitrária.
 
 ### 4.2 Separação entre frequência e composição
 
@@ -213,7 +203,7 @@ O perfil local configura ciclos de 30 minutos e uma janela de encontro de 30 min
 
 O `SpawnPoint` possui `scheduleOffsetSeconds`, um offset estável e não negativo. O `SpawnProfile` fornece `spawnIntervalSeconds` e `encounterDurationSeconds`. Na resolução, o offset é normalizado pelo intervalo atual com módulo, preservando os pontos importados quando a duração do ciclo muda.
 
-O helper puro `getSpawnCycleWindow` calcula a janela do ciclo atual em milissegundos:
+O backend calcula a janela do ciclo atual em milissegundos:
 
 `cycleIndex = floor((now - offset) / interval)`
 
@@ -225,7 +215,7 @@ O offset precisa ser finito e não negativo; o helper o normaliza pelo intervalo
 
 ### 6.2 Criação determinística de instância
 
-O helper `createSpawnInstance` combina ponto, perfil, pool, modificadores e horário. Ele retorna `null` para pontos desabilitados, ciclos fora da janela ou pools sem candidatos elegíveis.
+O serviço de spawn do backend combina ponto, perfil, pool, modificadores e horário. Não cria instâncias para pontos desabilitados, ciclos fora da janela ou pools sem candidatos elegíveis.
 
 A instância recebe um ID formado pelo identificador do ponto codificado com `encodeURIComponent` e o início do ciclo. A seed usa uma serialização estruturada do ID do ponto, início do ciclo, versões do perfil/pool/modificadores e contexto. Modificadores e eventos são ordenados de forma estável; as espécies do pool também são ordenadas por ID antes do sorteio. Assim, entradas equivalentes produzem a mesma espécie independentemente da ordem recebida.
 
@@ -300,7 +290,7 @@ A separação é:
 - **Cache de encontros ativos:** o frontend mantém em memória os spawns recebidos em `world.snapshot`; reconectar cria uma nova sessão e solicita o snapshot unificado de Access Points, Dungeons e Spawns.
 - **Frontend:** guarda access token e refresh token no `localStorage`; não persiste `spawnState` localmente nem o envia pelo PATCH genérico.
 
-Os contratos TypeScript descrevem pontos, perfis, pools, contexto, modificadores, instâncias e janelas de ciclo. A seleção geográfica, a espécie e os atributos individuais do encontro são resolvidos e persistidos pelo backend; o frontend apenas apresenta os dados recebidos.
+Os contratos de geração e configuração pertencem ao backend. No frontend, os tipos descrevem o snapshot recebido e o estado necessário para apresentar os encontros; o cliente não carrega pontos, perfis, pools ou modificadores e não realiza sorteios.
 
 A sessão é vinculada à conta autenticada. Ao entrar com a mesma conta em outro dispositivo, o estado do jogador é carregado do backend.
 
@@ -308,7 +298,7 @@ A sessão é vinculada à conta autenticada. Ao entrar com a mesma conta em outr
 
 ### Migração para backend
 
-- Contratos TypeScript para pontos, perfis, pools, contexto, modificadores, janelas e estado individual do jogador.
+- Contratos e regras de geração mantidos no backend; o frontend preserva apenas os tipos de resposta do snapshot e de estado individual necessários à apresentação.
 - Geração geográfica de Porto Alegre movida para `scripts/generate-spawns.mjs` no backend.
 - PostgreSQL armazena 31.130 spawn points, 4.158 polígonos de habitat e 1.016 nests após a importação inicial.
 - API de spawns resolve ciclos, pesos, modificadores e migração de nests de forma determinística.
@@ -337,7 +327,7 @@ A migração para o backend está sendo dividida em etapas:
 3. [Concluído] Gerar o dataset de Porto Alegre a partir de vias e polígonos do OpenStreetMap, com cache por tile e retomada.
 4. [Implementado no backend] Criar migrations e importadores para spawn points, habitats, nests, perfis, pools e modificadores.
 5. [Implementado no backend] Resolver ciclos e espécies no servidor e persistir instâncias ativas no PostgreSQL.
-6. [Implementado no frontend] Consultar instâncias próximas pela API e manter os atributos individuais no estado remoto do jogador.
+6. [Implementado no frontend] Receber `world.snapshot`, apresentar as instâncias retornadas e sincronizar o descarte com o backend.
 7. Introduzir detecção de habitat, pools por período do dia, clima, temporada e evento.
 8. Melhorar a consulta regional com indexação espacial quando o volume e as métricas justificarem.
 9. Validar densidade, performance, estabilidade determinística das instâncias e experiência de exploração.
