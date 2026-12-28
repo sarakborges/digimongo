@@ -1,4 +1,5 @@
 import { PLAYER_MAX_LEVEL } from '@/Constants/PlayerProgression.constants'
+
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 import { getPlayerExperienceProgress } from '@/Helpers/Progression/getPlayerExperienceProgress.helper'
 
