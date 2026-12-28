@@ -1,6 +1,5 @@
 import items from '@/GameData/Catalogs/items.json'
 import { DIGIMON_FIELD_BY_ID, DIGIMON_FIELD_BY_NAME } from '@/GameData/Fields'
-
 import type { DigimonAttribute, DigimonPatternRequirement } from '@/Types'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
