@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react'
-
 import '@/Components/Main/Game/DigimonDetailsHero/DigimonDetailsHero.style.css'
 import type { DigimonDetailsHeroProps } from '@/Components/Main/Game/DigimonDetailsHero/DigimonDetailsHero.type'
 import { DigimonSpeciesIdentity } from '@/Components/Main/Game/DigimonSpeciesIdentity'
@@ -13,12 +11,7 @@ export function DigimonDetailsHero({
   return (
     <section className="digimon-details-screen-hero">
       <GameCp value={cp} />
-      <div
-        className="digimon-details-screen-cp-arc"
-        style={{ '--level-progress': levelProgress + '%' } as CSSProperties}
-        aria-hidden="true"
-      />
-      <DigimonSpeciesIdentity {...identity} />
+      <DigimonSpeciesIdentity {...identity} visualProgress={levelProgress} />
     </section>
   )
 }

@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+
 import { FaPencil } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
@@ -16,11 +18,20 @@ export function DigimonSpeciesIdentity({
   attribute,
   attributeImage,
   fields,
-  onRequestRename
+  onRequestRename,
+  visualProgress
 }: DigimonSpeciesIdentityProps) {
   return (
     <div className="digimon-species-identity">
-      <div className="digimon-species-identity-visual">
+      <div
+        className="digimon-species-identity-visual"
+        data-progress={visualProgress !== undefined}
+        style={
+          visualProgress === undefined
+            ? undefined
+            : ({ '--level-progress': visualProgress + '%' } as CSSProperties)
+        }
+      >
         <DigimonArtwork
           className="digimon-species-identity-artwork"
           src={speciesImage}

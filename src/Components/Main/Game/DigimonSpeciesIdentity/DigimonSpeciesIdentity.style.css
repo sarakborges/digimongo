@@ -14,14 +14,11 @@
 }
 
 .digimon-species-identity-visual {
-  position: relative;
-  z-index: 1;
   display: grid;
-  place-items: center;
   flex: 0 0 auto;
+  place-items: center;
   width: 204px;
-  height: 204px;
-  box-sizing: border-box;
+  aspect-ratio: 1;
   border: 0;
   border-radius: var(--radius-pill);
   background:
@@ -38,7 +35,39 @@
       color-mix(in srgb, var(--palette-cyan) 6%, transparent);
 }
 
+.digimon-species-identity-visual[data-progress='true'] {
+  width: 212px;
+  background: conic-gradient(
+    from 0deg,
+    var(--palette-cyan) 0 var(--level-progress),
+    color-mix(in srgb, var(--palette-cyan) 18%, transparent)
+      var(--level-progress) 100%
+  );
+  filter: drop-shadow(
+    0 0 var(--shadow-blur-xs)
+      color-mix(in srgb, var(--palette-blue) 22%, transparent)
+  );
+}
+
+.digimon-species-identity-visual[data-progress='true']::before {
+  grid-area: 1 / 1;
+  display: block;
+  width: 196px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  background:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--palette-blue) 22%, transparent),
+      transparent 68%
+    ),
+    color-mix(in srgb, var(--palette-navy) 18%, transparent);
+  content: '';
+}
+
 .digimon-species-identity-artwork {
+  z-index: 1;
+  grid-area: 1 / 1;
   display: block;
   width: 167px;
   height: 167px;

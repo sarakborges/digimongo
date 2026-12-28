@@ -6,4 +6,5 @@ export type DigimonSpeciesIdentityProps = {
   attributeImage?: string
   fields: string[]
   onRequestRename?: () => void
+  visualProgress?: number
 }
