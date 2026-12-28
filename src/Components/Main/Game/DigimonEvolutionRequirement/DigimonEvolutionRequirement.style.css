@@ -40,7 +40,7 @@
 }
 
 .digimon-evolution-modal-requirement-label [data-slot='available'],
-.digimon-evolution-modal-requirement-controls [data-slot='detail'] {
+.digimon-evolution-modal-requirement-label [data-slot='detail'] {
   color: var(--palette-cyan);
   font-size: var(--font-size-xs);
   font-variant-numeric: tabular-nums;

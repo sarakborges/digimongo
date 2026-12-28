@@ -41,6 +41,7 @@ export function DigimonEvolutionRequirement({
             />
           </span>
           {!mandatory && <span data-slot="available">({available})</span>}
+          {detail && <span data-slot="detail">{detail}</span>}
         </div>
       </div>
       <div className="digimon-evolution-modal-requirement-controls">
@@ -68,7 +69,6 @@ export function DigimonEvolutionRequirement({
             ? `${available.toLocaleString()} / ${amountPerUnit.toLocaleString()}`
             : quantity}
         </strong>
-        {detail && <span data-slot="detail">{detail}</span>}
         {!mandatory && (
           <Button
             type="button"
