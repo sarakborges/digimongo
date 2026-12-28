@@ -2,7 +2,7 @@
   display: block;
   flex: 0 0 auto;
   border-style: solid;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   animation-name: loading-spinner-rotation;
   animation-timing-function: linear;
   animation-iteration-count: infinite;

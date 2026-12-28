@@ -57,8 +57,8 @@
   --border-width-strong: 2px;
   --border-width-emphasis: 3px;
   --indicator-size-small: 10px;
-  --letter-spacing-wide: 0.08em;
-  --letter-spacing-wider: 0.12em;
+  --letter-spacing-wide: 1px;
+  --letter-spacing-wider: 2px;
   --line-height-tight: 1.2;
   --line-height-normal: 1.4;
   --shadow-offset-xs: 2px;

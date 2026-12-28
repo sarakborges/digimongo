@@ -31,7 +31,7 @@
   height: var(--control-height);
   min-height: var(--control-height);
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   font-size: var(--icon-size-sm);
 }
 
@@ -51,7 +51,7 @@
   height: var(--control-height-mini);
   min-height: var(--control-height-mini);
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   font-size: var(--font-size-xs);
 }
 
@@ -105,7 +105,7 @@
   height: var(--control-height-large);
   min-height: var(--control-height-large);
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   font-size: var(--font-size-lg);
 }
 

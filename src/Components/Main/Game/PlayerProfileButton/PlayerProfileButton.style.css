@@ -35,7 +35,7 @@
   width: var(--control-height);
   height: var(--control-height);
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   background: var(--palette-blue);
   box-shadow:
     0 var(--shadow-offset-sm) var(--shadow-blur-sm)
