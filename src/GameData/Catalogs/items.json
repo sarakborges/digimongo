@@ -17,6 +17,7 @@
     "actionEnabled": false,
     "sortOrder": 1,
     "enabled": true,
-    "description": "A Digimental that grants V-mon the power to Armor Evolve into Fladramon."
+    "description": "A Digimental that grants V-mon the power to Armor Evolve into Fladramon.",
+    "artwork": "/itens/digimental-courage.png"
   }
 ]

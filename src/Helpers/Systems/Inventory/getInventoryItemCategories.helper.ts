@@ -47,7 +47,7 @@ export function getInventoryItemCategories(
           ...item,
           ...getInventoryItemTexts(item.id),
           quantity: quantities.get(item.id) ?? 0,
-          artwork: item.id === 'gift' ? '/itens/gift.png' : undefined
+          artwork: item.artwork ?? (item.id === 'gift' ? '/itens/gift.png' : undefined)
         }))
         .sort(sortItems)
 
