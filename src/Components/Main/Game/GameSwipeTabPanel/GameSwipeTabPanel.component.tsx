@@ -25,11 +25,6 @@ export function GameSwipeTabPanel<Value extends string>({
     onBoundarySwipe
   })
 
-  const handleTabSelect = (tab: Value) => {
-    swipe.navigateTo(tab)
-    onTabSelect?.(tab)
-  }
-
   return (
     <GameScreenContentPanel
       enterAnimation={enterAnimation}
@@ -47,7 +42,8 @@ export function GameSwipeTabPanel<Value extends string>({
         tabs={tabs}
         ariaLabel={ariaLabel}
         size={size}
-        onChange={handleTabSelect}
+        onChange={swipe.navigateTo}
+        onTabSelect={onTabSelect}
       />
       <GameSwipePages
         items={tabValues}

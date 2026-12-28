@@ -2,15 +2,16 @@ import { Fragment } from 'react'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/Main/Game/GameTabs/GameTabs.style.css'
 import type { GameTabsProps } from '@/Components/Main/Game/GameTabs/GameTabs.type'
+import '@/Components/Main/Game/GameTabs/GameTabs.style.css'
 
 export function GameTabs<Value extends string>({
   activeTab,
   tabs,
   ariaLabel,
   size = 'default',
-  onChange
+  onChange,
+  onTabSelect
 }: GameTabsProps<Value>) {
   return (
     <nav
@@ -27,7 +28,10 @@ export function GameTabs<Value extends string>({
             role="tab"
             data-active={activeTab === tab.value}
             aria-selected={activeTab === tab.value}
-            onClick={() => onChange(tab.value)}
+            onClick={() => {
+              onChange(tab.value)
+              onTabSelect?.(tab.value)
+            }}
           >
             <span className="game-tab-title">{tab.label}</span>
             {tab.subtitle && (

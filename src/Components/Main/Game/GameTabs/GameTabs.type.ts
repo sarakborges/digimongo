@@ -10,4 +10,5 @@ export type GameTabsProps<Value extends string> = {
   ariaLabel: string
   size?: 'default' | 'small'
   onChange: (tab: Value) => void
+  onTabSelect?: (tab: Value) => void
 }
