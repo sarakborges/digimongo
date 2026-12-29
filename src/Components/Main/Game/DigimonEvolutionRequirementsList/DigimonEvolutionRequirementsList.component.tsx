@@ -1,9 +1,6 @@
 import type { DigimonPatternRequirementType } from '@/Types'
 
-import {
-  getDigimonEvolutionAvailableUnits,
-  getDigimonEvolutionRequirementLabel
-} from '@/Helpers/DigimonEvolution'
+import { getDigimonEvolutionAvailableUnits } from '@/Helpers/DigimonEvolution'
 
 import { DigimonEvolutionRequirement } from '@/Components/Main/Game/DigimonEvolutionRequirement'
 import type { DigimonEvolutionRequirementsListProps } from '@/Components/Main/Game/DigimonEvolutionRequirementsList/DigimonEvolutionRequirementsList.type'
