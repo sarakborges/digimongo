@@ -3,34 +3,34 @@ import { DigimonDetailsScreenPage } from '@/Components/Main/Game/DigimonDetailsS
 import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
 
 export function DigimonDetailsCarousel({
-  digimon,
-  previousDigimon,
-  nextDigimon,
-  onEvolve,
+  pages,
+  activeIndex,
   pageStyle,
-  onTrain,
-  onRequestRename,
-  onTransitionEnd
+  onTransitionEnd,
+  onAction
 }: DigimonDetailsCarouselProps) {
-  const pages = [
-    ...(previousDigimon ? [previousDigimon] : []),
-    digimon,
-    ...(nextDigimon ? [nextDigimon] : [])
-  ]
-
   return (
     <div data-game-swipe-variant="details">
       <GameSwipePages
         items={pages}
-        activeIndex={previousDigimon ? 1 : 0}
+        activeIndex={activeIndex}
         pageStyle={pageStyle}
         onTransitionEnd={onTransitionEnd}
         renderPage={(page, position) => (
           <DigimonDetailsScreenPage
             digimon={page}
-            onEvolve={position === 'current' ? onEvolve : undefined}
-            onTrain={onTrain}
-            onRequestRename={position === 'current' ? onRequestRename : undefined}
+            onEvolve={
+              position === 'current'
+                ? (patternId, composition) =>
+                    onAction({ type: 'evolve', patternId, composition })
+                : undefined
+            }
+            onTrain={() => onAction({ type: 'train' })}
+            onRequestRename={
+              position === 'current'
+                ? () => onAction({ type: 'request-rename' }).then(() => undefined)
+                : undefined
+            }
           />
         )}
       />

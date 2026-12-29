@@ -1,5 +1,7 @@
 import type { FC } from 'react'
 
+import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/dispatchDigimonDetailsAction.helper'
+
 import { DigimonCollectionScreen } from '@/Components/Main/Game/DigimonCollectionScreen'
 import { DigimonDetailsScreen } from '@/Components/Main/Game/DigimonDetailsScreen'
 import type { GameCollectionLayerProps } from '@/Components/Main/Game/GameCollectionLayer/GameCollectionLayer.type'
@@ -31,15 +33,24 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
 
     {screen === 'details' && selectedDigimon && (
       <DigimonDetailsScreen
-        digimon={selectedDigimon}
-        previousDigimon={previousDigimon}
-        nextDigimon={nextDigimon}
-        onTrain={onTrain}
-        onEvolve={onEvolve}
-        onRename={onRename}
-        onBack={onBackFromDetails}
-        onDecompose={onDecompose}
-        onNavigate={onNavigate}
+        pages={[
+          ...(previousDigimon ? [previousDigimon] : []),
+          selectedDigimon,
+          ...(nextDigimon ? [nextDigimon] : [])
+        ]}
+        activeIndex={previousDigimon ? 1 : 0}
+        onNavigate={(target) =>
+          target === 'back' ? onBackFromDetails() : onNavigate(target)
+        }
+        onAction={(action) =>
+          dispatchDigimonDetailsAction(
+            action,
+            onTrain,
+            onEvolve,
+            onRename,
+            onDecompose
+          )
+        }
       />
     )}
   </>

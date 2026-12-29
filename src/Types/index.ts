@@ -1,3 +1,5 @@
+export type { DigimonDetailsNavigationTarget } from './DigimonDetailsNavigationTarget.type'
+export type { DigimonDetailsAction } from './DigimonDetailsAction.type'
 export type {
   AccessPointInteractionResult,
   AccessPointItemReward,

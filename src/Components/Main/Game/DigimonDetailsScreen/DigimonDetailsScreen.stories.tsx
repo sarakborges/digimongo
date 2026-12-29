@@ -14,16 +14,16 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    digimon: {
-      id: 'sample-id',
-      speciesId: 'agumon',
-      name: 'Agumon',
-      capturedAt: '2026-01-01T12:00:00.000Z'
-    },
-    onBack: () => undefined,
-    onDecompose: async () => true,
+    pages: [
+      {
+        id: 'sample-id',
+        speciesId: 'agumon',
+        name: 'Agumon',
+        capturedAt: 1767268800000
+      }
+    ],
+    activeIndex: 0,
     onNavigate: () => undefined,
-    onTrain: async () => true,
-    onRename: async () => true
+    onAction: async () => true
   } as unknown as ComponentProps<typeof DigimonDetailsScreen>
 }

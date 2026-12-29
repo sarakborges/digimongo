@@ -3,8 +3,13 @@ import type {
   DigimonEvolutionSelection
 } from '../../../Types'
 
+type DigimonBackendAction = Exclude<
+  DigimonDetailsAction,
+  { type: 'request-rename' }
+>
+
 export function dispatchDigimonDetailsAction(
-  action: DigimonDetailsAction,
+  action: DigimonBackendAction,
   onTrain: () => Promise<boolean>,
   onEvolve: (
     patternId: string,
@@ -22,7 +27,5 @@ export function dispatchDigimonDetailsAction(
       return onRename(action.digimonId, action.nickname)
     case 'decompose':
       return onDecompose()
-    default:
-      throw new Error('Unsupported Digimon details action')
   }
 }

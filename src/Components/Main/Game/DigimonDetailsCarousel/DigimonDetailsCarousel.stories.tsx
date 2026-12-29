@@ -14,15 +14,17 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    digimon: {
-      id: 'sample-id',
-      speciesId: 'agumon',
-      name: 'Agumon',
-      capturedAt: '2026-01-01T12:00:00.000Z'
-    },
+    pages: [
+      {
+        id: 'sample-id',
+        speciesId: 'agumon',
+        name: 'Agumon',
+        capturedAt: 1767268800000
+      }
+    ],
+    activeIndex: 0,
     pageStyle: {},
-    onTrain: async () => true,
-    onRequestRename: () => undefined,
-    onTransitionEnd: () => undefined
+    onTransitionEnd: () => undefined,
+    onAction: async () => true
   } as unknown as ComponentProps<typeof DigimonDetailsCarousel>
 }

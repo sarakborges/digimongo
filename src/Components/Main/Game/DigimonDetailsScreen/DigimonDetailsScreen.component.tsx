@@ -18,26 +18,28 @@ import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContent
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 
 export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
-  digimon,
-  previousDigimon,
-  nextDigimon,
-  onBack,
-  onDecompose,
+  pages,
+  activeIndex,
   onNavigate,
-  onTrain,
-  onEvolve,
-  onRename
+  onAction
 }) => {
+  const digimon = pages[activeIndex]
+
+  if (!digimon) {
+    throw new Error('DigimonDetailsScreen requires an active Digimon page')
+  }
+
   const species = DIGIMON_SPECIES[digimon.speciesId]
   const dialogs = useDigimonDetailsScreenDialogs({
     digimon,
-    onRename,
-    onDecompose
+    onRename: (digimonId, nickname) =>
+      onAction({ type: 'rename', digimonId, nickname }),
+    onDecompose: () => onAction({ type: 'decompose' })
   })
   const displayName = getDigimonDisplayName(digimon, species)
   const carousel = useDigimonDetailsCarousel({
-    canNavigatePrevious: Boolean(previousDigimon),
-    canNavigateNext: Boolean(nextDigimon),
+    canNavigatePrevious: activeIndex > 0,
+    canNavigateNext: activeIndex < pages.length - 1,
     onNavigate
   })
 
@@ -51,7 +53,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         <GameScreenBackButton
           ariaLabel={getTexts('GAME_DETAILS_BACK_LABEL')}
           title={getTexts('UI_BACK_TO_COLLECTION')}
-          onClick={onBack}
+          onClick={() => onNavigate('back')}
         />
       }
       controls={
@@ -71,14 +73,15 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
     >
       <GameScreenContentPanel>
         <DigimonDetailsCarousel
-          digimon={digimon}
-          previousDigimon={previousDigimon}
-          nextDigimon={nextDigimon}
+          pages={pages}
+          activeIndex={activeIndex}
           pageStyle={carousel.pageStyle}
-          onTrain={onTrain}
-          onEvolve={onEvolve}
-          onRequestRename={dialogs.openNickname}
           onTransitionEnd={carousel.handleTransitionEnd}
+          onAction={(action) =>
+            action.type === 'request-rename'
+              ? Promise.resolve(dialogs.openNickname()).then(() => true)
+              : onAction(action)
+          }
         />
       </GameScreenContentPanel>
     </GameScreenLayout>
