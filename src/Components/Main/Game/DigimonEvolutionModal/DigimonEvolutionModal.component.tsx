@@ -41,9 +41,10 @@ export function DigimonEvolutionModal({
           requirements={pattern.requirements}
           resources={resources}
           selection={evolution.selection}
-          disabled={evolution.isSaving}
           atLimit={evolution.progress >= 100}
-          onQuantityChange={evolution.changeQuantity}
+          onQuantityChange={
+            evolution.isSaving ? undefined : evolution.changeQuantity
+          }
         />
         <DigimonEvolutionProgress progress={evolution.progress} />
         <DigimonEvolutionModalActions

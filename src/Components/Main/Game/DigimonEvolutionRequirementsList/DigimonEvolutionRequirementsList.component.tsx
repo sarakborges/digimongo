@@ -14,7 +14,6 @@ export function DigimonEvolutionRequirementsList({
   requirements,
   resources,
   selection,
-  disabled,
   atLimit,
   onQuantityChange
 }: DigimonEvolutionRequirementsListProps) {
@@ -28,9 +27,11 @@ export function DigimonEvolutionRequirementsList({
           resources
         )
         const canDecrease =
-          !disabled && !requirement.mandatory && quantity > 0
+          Boolean(onQuantityChange) &&
+          !requirement.mandatory &&
+          quantity > 0
         const canIncrease =
-          !disabled &&
+          Boolean(onQuantityChange) &&
           !requirement.mandatory &&
           !atLimit &&
           quantity < available
@@ -43,12 +44,12 @@ export function DigimonEvolutionRequirementsList({
             available={available}
             onDecrease={
               canDecrease
-                ? () => onQuantityChange(requirement, -1)
+                ? () => onQuantityChange?.(requirement, -1)
                 : undefined
             }
             onIncrease={
               canIncrease
-                ? () => onQuantityChange(requirement, 1)
+                ? () => onQuantityChange?.(requirement, 1)
                 : undefined
             }
           />

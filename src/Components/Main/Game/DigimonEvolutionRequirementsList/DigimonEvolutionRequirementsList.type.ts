@@ -7,9 +7,8 @@ export type DigimonEvolutionRequirementsListProps = {
   requirements: DigimonPatternRequirement[]
   resources: DigimonEvolutionResources
   selection: Record<string, number>
-  disabled: boolean
   atLimit: boolean
-  onQuantityChange: (
+  onQuantityChange?: (
     requirement: DigimonPatternRequirement,
     change: number
   ) => void
