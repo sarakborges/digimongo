@@ -1,16 +1,10 @@
-import type { ReactNode } from 'react'
-
 import type {
   CapturedDigimon,
-  DigimonEvolutionSelection,
-  DigimonSpecies
+  DigimonEvolutionSelection
 } from '../../../../Types'
 
 export type DigimonDetailsScreenPageProps = {
   digimon: CapturedDigimon
-  species?: DigimonSpecies
-  idSuffix: string
-  backdrop?: ReactNode
   onEvolve?: (
     patternId: string,
     composition: DigimonEvolutionSelection[]

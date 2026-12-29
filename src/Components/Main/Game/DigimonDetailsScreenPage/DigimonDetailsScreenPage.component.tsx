@@ -1,4 +1,7 @@
+import { useId } from 'react'
 import type { FC } from 'react'
+
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import {
   getDigimonAppraisalStars,
@@ -17,16 +20,15 @@ import type { DigimonDetailsScreenPageProps } from '@/Components/Main/Game/Digim
 import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
 import { DigimonTrainingPanel } from '@/Components/Main/Game/DigimonTrainingPanel'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
 
 export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   digimon,
-  species,
-  idSuffix,
-  backdrop,
   onTrain,
   onEvolve,
   onRequestRename
 }) => {
+  const species = DIGIMON_SPECIES[digimon.speciesId]
   const displayName = getDigimonDisplayName(digimon, species)
   const { attribute, attributeImage } = getDigimonAttributePresentation(
     species?.attribute
@@ -44,11 +46,11 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
     { label: getTexts('DIGIMON_ATTACK_FAST'), attack: digimon.fastAttack },
     { label: getTexts('DIGIMON_ATTACK_CHARGED'), attack: digimon.chargedAttack }
   ]
-  const evaluationTitleId = 'digimon-evaluation-' + idSuffix
+  const evaluationTitleId = useId()
 
   return (
     <GameScreenScrollArea>
-      {backdrop}
+      <MainScreenBackdrop />
       <div className="digimon-details-screen-page-content">
         <div className="digimon-details-screen-overview">
           <DigimonDetailsHero

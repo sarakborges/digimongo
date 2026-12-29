@@ -58,15 +58,8 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
       {screen === 'details' && selectedDigimon && (
         <DigimonDetailsScreen
           digimon={selectedDigimon}
-          species={speciesById[selectedDigimon.speciesId]}
           previousDigimon={previousDigimon}
-          previousSpecies={
-            previousDigimon ? speciesById[previousDigimon.speciesId] : undefined
-          }
           nextDigimon={nextDigimon}
-          nextSpecies={
-            nextDigimon ? speciesById[nextDigimon.speciesId] : undefined
-          }
           onTrain={onTrain}
           onEvolve={onEvolve}
           onRename={onRename}

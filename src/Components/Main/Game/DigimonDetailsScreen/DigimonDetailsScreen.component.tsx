@@ -2,6 +2,8 @@ import type { FC } from 'react'
 
 import type { DigimonDetailsScreenProps } from '@/Types'
 
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
+
 import { getDigimonDisplayName } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 import {
@@ -17,11 +19,8 @@ import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 
 export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   digimon,
-  species,
   previousDigimon,
-  previousSpecies,
   nextDigimon,
-  nextSpecies,
   onBack,
   onDecompose,
   onNavigate,
@@ -31,6 +30,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   canNavigateNext,
   onRename
 }) => {
+  const species = DIGIMON_SPECIES[digimon.speciesId]
   const dialogs = useDigimonDetailsScreenDialogs({
     digimon,
     onRename,
@@ -74,11 +74,8 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       <GameScreenContentPanel>
         <DigimonDetailsCarousel
           digimon={digimon}
-          species={species}
           previousDigimon={previousDigimon}
-          previousSpecies={previousSpecies}
           nextDigimon={nextDigimon}
-          nextSpecies={nextSpecies}
           pageStyle={carousel.pageStyle}
           interactionState={carousel.interactionState}
           onTrain={onTrain}

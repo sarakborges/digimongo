@@ -1,4 +1,4 @@
-import type { CapturedDigimon, DigimonSpecies } from './DigimonEncounter.type'
+import type { CapturedDigimon } from './DigimonEncounter.type'
 import type { DigimonEvolutionSelection } from './DigimonPattern.type'
 import type { SwipeDirection } from './Swipe.type'
 
@@ -6,11 +6,8 @@ export type DigimonDetailsScreenSwipeDirection = SwipeDirection
 
 export type DigimonDetailsScreenProps = {
   digimon: CapturedDigimon
-  species?: DigimonSpecies
   previousDigimon?: CapturedDigimon
-  previousSpecies?: DigimonSpecies
   nextDigimon?: CapturedDigimon
-  nextSpecies?: DigimonSpecies
   onEvolve: (
     patternId: string,
     composition: DigimonEvolutionSelection[]
