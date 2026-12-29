@@ -1,3 +1,4 @@
+export type { DigimonDetailsCarouselAction } from './DigimonDetailsCarouselAction.type'
 export type { DigimonDetailsNavigationTarget } from './DigimonDetailsNavigationTarget.type'
 export type { DigimonDetailsAction } from './DigimonDetailsAction.type'
 export type {

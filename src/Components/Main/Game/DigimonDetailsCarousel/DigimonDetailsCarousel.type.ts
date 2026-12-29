@@ -2,7 +2,7 @@ import type { CSSProperties, TransitionEventHandler } from 'react'
 
 import type {
   CapturedDigimon,
-  DigimonDetailsAction
+  DigimonDetailsCarouselAction
 } from '@/Types'
 
 export type DigimonDetailsCarouselProps = {
@@ -10,5 +10,5 @@ export type DigimonDetailsCarouselProps = {
   activeIndex: number
   pageStyle: CSSProperties
   onTransitionEnd: TransitionEventHandler<HTMLDivElement>
-  onAction: (action: DigimonDetailsAction) => Promise<boolean>
+  onAction: (action: DigimonDetailsCarouselAction) => Promise<boolean>
 }

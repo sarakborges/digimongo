@@ -9,4 +9,3 @@ export type DigimonDetailsAction =
     }
   | { type: 'rename'; digimonId: string; nickname: string }
   | { type: 'decompose' }
-  | { type: 'request-rename' }

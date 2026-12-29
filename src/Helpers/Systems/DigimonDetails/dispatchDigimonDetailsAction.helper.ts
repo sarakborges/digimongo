@@ -3,13 +3,8 @@ import type {
   DigimonEvolutionSelection
 } from '../../../Types'
 
-type DigimonBackendAction = Exclude<
-  DigimonDetailsAction,
-  { type: 'request-rename' }
->
-
 export function dispatchDigimonDetailsAction(
-  action: DigimonBackendAction,
+  action: DigimonDetailsAction,
   onTrain: () => Promise<boolean>,
   onEvolve: (
     patternId: string,
