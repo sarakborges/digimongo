@@ -5,8 +5,6 @@ export type GameCollectionLayerProps = {
   selectedDigimon?: CapturedDigimon
   previousDigimon?: CapturedDigimon
   nextDigimon?: CapturedDigimon
-  selectedIndex: number
-  visibleCount: number
   onBack: () => void
   onSelect: (digimon: CapturedDigimon) => void
   onVisibleIdsChange: (ids: string[]) => void

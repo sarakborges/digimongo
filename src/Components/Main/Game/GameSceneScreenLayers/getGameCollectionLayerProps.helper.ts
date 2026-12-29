@@ -16,8 +16,6 @@ export function getGameCollectionLayerProps(
     selectedDigimon: controller.selectedDigimon,
     previousDigimon: controller.previousDigimon,
     nextDigimon: controller.nextDigimon,
-    selectedIndex: controller.selectedIndex,
-    visibleCount: controller.visibleCount,
     onBack: controller.handleBackToMenu,
     onSelect: controller.handleOpenFromCollection,
     onVisibleIdsChange: controller.handleVisibleIdsChange,

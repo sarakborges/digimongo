@@ -17,6 +17,4 @@ export type DigimonDetailsScreenProps = {
   onNavigate: (direction: DigimonDetailsScreenSwipeDirection) => void
   onTrain: () => Promise<boolean>
   onRename: (digimonId: string, nickname: string) => Promise<boolean>
-  canNavigatePrevious: boolean
-  canNavigateNext: boolean
 }

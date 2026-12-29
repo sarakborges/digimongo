@@ -26,8 +26,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   onNavigate,
   onTrain,
   onEvolve,
-  canNavigatePrevious,
-  canNavigateNext,
   onRename
 }) => {
   const species = DIGIMON_SPECIES[digimon.speciesId]
@@ -38,8 +36,8 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   })
   const displayName = getDigimonDisplayName(digimon, species)
   const carousel = useDigimonDetailsCarousel({
-    canNavigatePrevious,
-    canNavigateNext,
+    canNavigatePrevious: Boolean(previousDigimon),
+    canNavigateNext: Boolean(nextDigimon),
     onNavigate
   })
 

@@ -24,8 +24,6 @@ export const Default: Story = {
     onDecompose: async () => true,
     onNavigate: () => undefined,
     onTrain: async () => true,
-    onRename: async () => true,
-    canNavigatePrevious: true,
-    canNavigateNext: true
+    onRename: async () => true
   } as unknown as ComponentProps<typeof DigimonDetailsScreen>
 }
