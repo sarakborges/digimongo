@@ -1,14 +1,41 @@
 import type { ComponentProps } from 'react'
 
-import type { GameNotification } from '../../../../Types'
+import {
+  PlayerFriendActionsContext,
+  type PlayerFriendActionsContextValue
+} from '@/Helpers/Systems/Friends'
+
 import { PlayerFriendProfileScreen } from './PlayerFriendProfileScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+const contextValue = {
+  actions: {
+    friends: {
+      friends: {
+        friends: [],
+        sentRequests: [],
+        receivedRequests: [],
+        friendCode: ''
+      },
+      isBusy: false
+    },
+    removeFriend: async () => true
+  },
+  notifyGameEvent: () => undefined
+} as unknown as PlayerFriendActionsContextValue
 
 const meta = {
   title:
     'Components/Main/Game/PlayerFriendProfileScreen/PlayerFriendProfileScreen',
   component: PlayerFriendProfileScreen,
-  tags: ['autodocs']
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <PlayerFriendActionsContext.Provider value={contextValue}>
+        <Story />
+      </PlayerFriendActionsContext.Provider>
+    )
+  ]
 } satisfies Meta<typeof PlayerFriendProfileScreen>
 
 export default meta
@@ -24,8 +51,6 @@ export const Default: Story = {
       pendingGiftReceivedAt: null,
       pendingGiftSentAt: null
     },
-    onBack: () => undefined,
-    onRemoveFriend: async () => true,
-    notifyGameEvent: (_notification: GameNotification) => undefined
+    onBack: () => undefined
   } as unknown as ComponentProps<typeof PlayerFriendProfileScreen>
 }

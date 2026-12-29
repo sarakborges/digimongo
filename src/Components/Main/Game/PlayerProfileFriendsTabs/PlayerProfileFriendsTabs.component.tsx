@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
-import { usePlayerCloudState } from '@/Helpers/Systems/PlayerCloud'
+import { usePlayerFriendActionsContext } from '@/Helpers/Systems/Friends'
 
 import { GameSwipeTabPanel } from '@/Components/Main/Game/GameSwipeTabPanel'
 import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
@@ -15,7 +15,8 @@ import type {
 
 export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
-  const { data: friendsState } = usePlayerCloudState((state) => state.friends)
+  const { actions, notifyGameEvent } = usePlayerFriendActionsContext()
+  const friendsState = actions.friends.friends
   const friends = friendsState?.friends ?? []
   const tabs: GameTabOption<PlayerFriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
@@ -56,10 +57,10 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
             <PlayerFriendRequests
               sent={friendsState?.sentRequests ?? []}
               received={friendsState?.receivedRequests ?? []}
-              disabled={props.disabled}
-              onAccept={props.onAcceptRequest}
-              onReject={props.onRejectRequest}
-              onCancel={props.onCancelRequest}
+              disabled={actions.friends.isBusy}
+              onAccept={actions.acceptRequest}
+              onReject={actions.rejectRequest}
+              onCancel={actions.cancelRequest}
             />
           )
         }
@@ -67,9 +68,9 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
         return (
           <PlayerFriendAdd
             friendCode={friendsState?.friendCode ?? ''}
-            disabled={props.disabled}
-            onAdd={props.onAddFriend}
-            notifyGameEvent={props.notifyGameEvent}
+            disabled={actions.friends.isBusy}
+            onAdd={actions.addFriend}
+            notifyGameEvent={notifyGameEvent}
           />
         )
       }}

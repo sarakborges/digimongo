@@ -1,5 +1,8 @@
 import { getTexts } from '@/Helpers/Language'
-import { usePlayerFriendProfile } from '@/Helpers/Systems/Friends'
+import {
+  usePlayerFriendActionsContext,
+  usePlayerFriendProfile
+} from '@/Helpers/Systems/Friends'
 
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
@@ -10,10 +13,9 @@ import { PlayerProfileLevelProgress } from '@/Components/Main/Game/PlayerProfile
 
 export function PlayerFriendProfileScreen({
   friend,
-  onBack,
-  onRemoveFriend,
-  notifyGameEvent
+  onBack
 }: PlayerFriendProfileScreenProps) {
+  const { actions, notifyGameEvent } = usePlayerFriendActionsContext()
   const { profile, isBusy, sendGift, openGift } = usePlayerFriendProfile(
     friend.id
   )
@@ -29,7 +31,7 @@ export function PlayerFriendProfileScreen({
           onSendGift={sendGift}
           onOpenGift={openGift}
           friendshipId={friend.friendshipId}
-          onRemoveFriend={onRemoveFriend}
+          onRemoveFriend={actions.removeFriend}
           notifyGameEvent={notifyGameEvent}
           onBack={onBack}
         />
