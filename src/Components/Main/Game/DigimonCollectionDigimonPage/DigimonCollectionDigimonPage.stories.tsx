@@ -1,5 +1,3 @@
-import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
-
 import { DigimonCollectionDigimonPage } from './DigimonCollectionDigimonPage.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -21,7 +19,7 @@ export const Default: Story = {
         id: 'sample-id',
         speciesId: 'agumon',
         name: 'Agumon',
-        capturedAt: '2026-01-01T12:00:00.000Z'
+        capturedAt: 1767268800000
       }
     ],
     sortMethod: 'recent',
