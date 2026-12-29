@@ -1,4 +1,6 @@
 .game-swipe-pages {
+  --game-swipe-transition-duration: 260ms;
+
   position: relative;
   display: flex;
   flex: 1 1 auto;
@@ -43,7 +45,7 @@
   z-index: 1;
 }
 
-.digimon-details-carousel-pages {
+[data-game-swipe-variant='details'] {
   position: relative;
   display: flex;
   flex: 1 1 auto;
@@ -54,12 +56,12 @@
   isolation: isolate;
 }
 
-.digimon-details-carousel-pages .game-swipe-pages {
+[data-game-swipe-variant='details'] .game-swipe-pages,
+[data-game-swipe-variant='details'] .game-swipe-page {
   overflow: hidden;
 }
 
-.digimon-details-carousel-pages .game-swipe-page {
+[data-game-swipe-variant='details'] .game-swipe-page {
   gap: 0;
-  overflow: hidden;
   visibility: visible;
 }

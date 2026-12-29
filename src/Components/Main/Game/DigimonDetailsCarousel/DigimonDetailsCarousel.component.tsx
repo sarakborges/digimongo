@@ -19,7 +19,7 @@ export function DigimonDetailsCarousel({
   ]
 
   return (
-    <div className="digimon-details-carousel-pages">
+    <div data-game-swipe-variant="details">
       <GameSwipePages
         items={pages}
         activeIndex={previousDigimon ? 1 : 0}

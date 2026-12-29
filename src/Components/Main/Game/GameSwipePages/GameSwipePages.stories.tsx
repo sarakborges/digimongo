@@ -20,6 +20,6 @@ export const Default: Story = {
       transform: 'translate3d(0, 0, 0)'
     },
     onTransitionEnd: () => undefined,
-    renderPage: (item: string) => <div>{item}</div>
+    renderPage: (item: unknown) => <div>{String(item)}</div>
   } as unknown as ComponentProps<typeof GameSwipePages>
 }

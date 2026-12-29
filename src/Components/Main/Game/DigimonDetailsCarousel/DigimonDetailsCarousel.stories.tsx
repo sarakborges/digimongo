@@ -21,7 +21,6 @@ export const Default: Story = {
       capturedAt: '2026-01-01T12:00:00.000Z'
     },
     pageStyle: {},
-    interactionClass: 'Sample value',
     onTrain: async () => true,
     onRequestRename: () => undefined,
     onTransitionEnd: () => undefined
