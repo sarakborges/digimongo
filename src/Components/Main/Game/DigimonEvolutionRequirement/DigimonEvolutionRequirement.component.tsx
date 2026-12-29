@@ -1,5 +1,6 @@
 import { FaMinus, FaPlus } from 'react-icons/fa6'
 
+import { getDigimonEvolutionRequirementLabel } from '@/Helpers/DigimonEvolution'
 import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
@@ -8,31 +9,26 @@ import '@/Components/Main/Game/DigimonEvolutionRequirement/DigimonEvolutionRequi
 import type { DigimonEvolutionRequirementProps } from '@/Components/Main/Game/DigimonEvolutionRequirement/DigimonEvolutionRequirement.type'
 
 export function DigimonEvolutionRequirement({
-  label,
+  requirement,
   quantity,
   available,
-  percentage,
-  amountPerUnit,
-  mandatory = false,
   onDecrease,
-  onIncrease,
-  disabled = false,
-  increaseDisabled = false
+  onIncrease
 }: DigimonEvolutionRequirementProps) {
-  const upperLabel = label.toLocaleUpperCase()
-  const detail = mandatory
+  const label = getDigimonEvolutionRequirementLabel(requirement)
+  const detail = requirement.mandatory
     ? getTexts('GAME_EVOLUTION_REQUIREMENT_REQUIRED_AMOUNT', {
-        '{{AMOUNT}}': amountPerUnit.toLocaleString()
+        '{{AMOUNT}}': requirement.amountPerUnit.toLocaleString()
       })
     : getTexts('GAME_EVOLUTION_REQUIREMENT_PERCENTAGE', {
-        '{{PERCENT}}': String(percentage)
+        '{{PERCENT}}': String(requirement.percentage)
       })
 
   return (
     <div className="digimon-evolution-modal-requirement">
       <div className="digimon-evolution-modal-requirement-info">
         <div className="digimon-evolution-modal-requirement-label">
-          <strong data-slot="label">{upperLabel}</strong>
+          <strong data-slot="label">{label.toLocaleUpperCase()}</strong>
           <span data-slot="available">({available})</span>
         </div>
         <span data-slot="detail">{detail}</span>
@@ -47,7 +43,7 @@ export function DigimonEvolutionRequirement({
             '{{NAME}}': label
           })}
           onClick={onDecrease}
-          disabled={disabled || mandatory || quantity === 0}
+          disabled={!onDecrease}
         >
           <FaMinus aria-hidden="true" />
         </Button>
@@ -62,9 +58,7 @@ export function DigimonEvolutionRequirement({
             '{{NAME}}': label
           })}
           onClick={onIncrease}
-          disabled={
-            disabled || mandatory || increaseDisabled || quantity >= available
-          }
+          disabled={!onIncrease}
         >
           <FaPlus aria-hidden="true" />
         </Button>

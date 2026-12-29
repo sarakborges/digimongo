@@ -13,11 +13,14 @@ type Story = StoryObj<typeof meta>
 
 export const FieldCode: Story = {
   args: {
-    label: 'Nature Spirits Code',
+    requirement: {
+      type: 'fieldCode',
+      resourceId: 'Nature Spirits',
+      percentage: 15,
+      amountPerUnit: 1
+    },
     quantity: 2,
     available: 5,
-    percentage: 15,
-    amountPerUnit: 1,
     onDecrease: () => undefined,
     onIncrease: () => undefined
   }
@@ -25,13 +28,14 @@ export const FieldCode: Story = {
 
 export const MandatoryDigitalEnergy: Story = {
   args: {
-    label: 'Digital Energy',
+    requirement: {
+      type: 'digitalEnergy',
+      resourceId: 'digitalEnergy',
+      percentage: 0,
+      amountPerUnit: 5000,
+      mandatory: true
+    },
     quantity: 1,
-    available: 1,
-    percentage: 0,
-    amountPerUnit: 5000,
-    mandatory: true,
-    onDecrease: () => undefined,
-    onIncrease: () => undefined
+    available: 1
   }
 }

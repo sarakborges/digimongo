@@ -25,22 +25,35 @@ export function DigimonEvolutionRequirementsList({
     <>
       {requirements.map((requirement) => {
         const key = getRequirementKey(requirement.type, requirement.resourceId)
+        const quantity = selection[key] ?? 0
+        const available = getDigimonEvolutionAvailableUnits(
+          requirement,
+          resources
+        )
+        const canDecrease =
+          !disabled && !requirement.mandatory && quantity > 0
+        const canIncrease =
+          !disabled &&
+          !requirement.mandatory &&
+          !atLimit &&
+          quantity < available
+
         return (
           <DigimonEvolutionRequirement
             key={key}
-            label={getDigimonEvolutionRequirementLabel(requirement)}
-            quantity={selection[key] ?? 0}
-            available={getDigimonEvolutionAvailableUnits(
-              requirement,
-              resources
-            )}
-            percentage={requirement.percentage}
-            amountPerUnit={requirement.amountPerUnit}
-            mandatory={requirement.mandatory ?? false}
-            onDecrease={() => onQuantityChange(requirement, -1)}
-            onIncrease={() => onQuantityChange(requirement, 1)}
-            disabled={disabled}
-            increaseDisabled={atLimit}
+            requirement={requirement}
+            quantity={quantity}
+            available={available}
+            onDecrease={
+              canDecrease
+                ? () => onQuantityChange(requirement, -1)
+                : undefined
+            }
+            onIncrease={
+              canIncrease
+                ? () => onQuantityChange(requirement, 1)
+                : undefined
+            }
           />
         )
       })}
