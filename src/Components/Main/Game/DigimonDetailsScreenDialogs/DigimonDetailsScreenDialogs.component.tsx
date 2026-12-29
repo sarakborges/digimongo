@@ -1,7 +1,12 @@
+import { useId } from 'react'
+
+import { Input } from '@/DesignSystem/Input'
+
 import { getTexts } from '@/Helpers/Language'
 
 import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback'
 import { DigimonDecomposeModal } from '@/Components/Main/Game/DigimonDecomposeModal'
+import { GameConfirmationButtons } from '@/Components/Main/Game/GameConfirmationButtons'
 import type { DigimonDetailsScreenDialogsProps } from '@/Components/Main/Game/DigimonDetailsScreenDialogs/DigimonDetailsScreenDialogs.type'
 import { NameEditModal } from '@/Components/Main/Game/NameEditModal'
 
@@ -9,6 +14,7 @@ export function DigimonDetailsScreenDialogs({
   displayName,
   dialogs
 }: DigimonDetailsScreenDialogsProps) {
+  const inputId = useId()
   const {
     nicknameOpen,
     decomposeOpen,
@@ -28,22 +34,24 @@ export function DigimonDetailsScreenDialogs({
 
   return (
     <>
-      <NameEditModal
-        open={nicknameOpen}
-        title={getTexts('GAME_DETAILS_RENAME_LABEL', {
-          '{{NAME}}': displayName
-        })}
-        inputId="digimon-nickname-edit"
-        inputLabel={getTexts('GAME_DETAILS_NICKNAME_LABEL')}
-        value={nickname}
-        saveLabel={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
-        cancelLabel={getTexts('GAME_DETAILS_CANCEL_NICKNAME_LABEL')}
-        maxLength={24}
-        onChange={onNicknameChange}
-        onCancel={onNicknameCancel}
-        onSave={onNicknameSave}
-        isSaving={nicknameIsSaving}
-        operationFeedback={
+      {nicknameOpen && (
+        <NameEditModal
+          title={getTexts('GAME_DETAILS_RENAME_LABEL', {
+            '{{NAME}}': displayName
+          })}
+          onSave={onNicknameSave}
+        >
+          <Input
+            id={inputId}
+            label={getTexts('GAME_DETAILS_NICKNAME_LABEL')}
+            value={nickname}
+            variant="modal"
+            maxLength={24}
+            autoComplete="off"
+            autoFocus
+            disabled={nicknameIsSaving}
+            onChange={(event) => onNicknameChange(event.target.value)}
+          />
           <AsyncOperationFeedback
             isSaving={nicknameIsSaving}
             errorMessage={
@@ -54,8 +62,16 @@ export function DigimonDetailsScreenDialogs({
             retryLabel={getTexts('GAME_DETAILS_ACTION_RETRY')}
             onRetry={async () => onRetryNicknameSave()}
           />
-        }
-      />
+          <GameConfirmationButtons
+            cancelLabel={getTexts('GAME_DETAILS_CANCEL_NICKNAME_LABEL')}
+            confirmLabel={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
+            onCancel={onNicknameCancel}
+            confirmType="submit"
+            cancelDisabled={nicknameIsSaving}
+            confirmDisabled={nicknameIsSaving}
+          />
+        </NameEditModal>
+      )}
       <DigimonDecomposeModal
         open={decomposeOpen}
         displayName={displayName}
