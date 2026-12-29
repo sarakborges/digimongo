@@ -3,23 +3,26 @@ import { useState } from 'react'
 import { FaGift, FaUserMinus } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
+import {
+  usePlayerFriendProfileContext,
+  usePlayerFriendsContext
+} from '@/Helpers/Systems/Friends'
 
 import { Button } from '@/DesignSystem/Button'
 
 import '@/Components/Main/Game/PlayerFriendProfileActions/PlayerFriendProfileActions.style.css'
-import type { PlayerFriendProfileActionsProps } from '@/Components/Main/Game/PlayerFriendProfileActions/PlayerFriendProfileActions.type'
 
-export function PlayerFriendProfileActions({
-  profile,
-  isBusy,
-  onSendGift,
-  onOpenGift,
-  notifyGameEvent,
-  friendshipId,
-  onRemoveFriend,
-  onBack
-}: PlayerFriendProfileActionsProps) {
+export function PlayerFriendProfileActions() {
   const [feedback, setFeedback] = useState('')
+  const { actions, notifyGameEvent } = usePlayerFriendsContext()
+  const {
+    profile,
+    isBusy,
+    sendGift,
+    openGift,
+    friend,
+    onBack
+  } = usePlayerFriendProfileContext()
   const giftReceived = profile?.giftStatus === 'received'
   const giftSent = profile?.giftStatus === 'sent'
   const giftSentToday = profile?.giftStatus === 'sent-today'
@@ -39,7 +42,7 @@ export function PlayerFriendProfileActions({
   async function handleGiftAction() {
     setFeedback('')
     try {
-      const result = await (giftReceived ? onOpenGift() : onSendGift())
+      const result = await (giftReceived ? openGift() : sendGift())
       if (giftReceived && result.rewards) {
         notifyGameEvent({ type: 'friend-gift-opened', rewards: result.rewards })
       } else if (!giftReceived) {
@@ -51,7 +54,7 @@ export function PlayerFriendProfileActions({
   }
 
   async function handleRemoveFriend() {
-    if (await onRemoveFriend(friendshipId)) onBack()
+    if (await actions.removeFriend(friend.friendshipId)) onBack()
   }
 
   return (

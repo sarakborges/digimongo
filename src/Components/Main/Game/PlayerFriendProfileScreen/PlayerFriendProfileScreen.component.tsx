@@ -1,6 +1,6 @@
 import { getTexts } from '@/Helpers/Language'
 import {
-  usePlayerFriendsContext,
+  PlayerFriendProfileContext,
   usePlayerFriendProfile
 } from '@/Helpers/Systems/Friends'
 
@@ -15,39 +15,32 @@ export function PlayerFriendProfileScreen({
   friend,
   onBack
 }: PlayerFriendProfileScreenProps) {
-  const { actions, notifyGameEvent } = usePlayerFriendsContext()
-  const { profile, isBusy, sendGift, openGift } = usePlayerFriendProfile(
-    friend.id
-  )
+  const profileState = usePlayerFriendProfile(friend.id)
 
   return (
-    <GameScreenContentPanel
-      enterAnimation="slide-in-from-right"
-      controlsPlacement="overlay"
-      controls={
-        <PlayerFriendProfileActions
-          profile={profile}
-          isBusy={isBusy}
-          onSendGift={sendGift}
-          onOpenGift={openGift}
-          friendshipId={friend.friendshipId}
-          onRemoveFriend={actions.removeFriend}
-          notifyGameEvent={notifyGameEvent}
-          onBack={onBack}
-        />
-      }
-      aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
-      role="tabpanel"
+    <PlayerFriendProfileContext.Provider
+      value={{ ...profileState, friend, onBack }}
     >
-      <GameScreenScrollArea>
-        <PlayerProfileIdentity name={profile?.name ?? friend.name} readOnly />
-        {profile && (
-          <PlayerProfileLevelProgress
-            experience={profile.experience}
-            showProgress={false}
+      <GameScreenContentPanel
+        enterAnimation="slide-in-from-right"
+        controlsPlacement="overlay"
+        controls={<PlayerFriendProfileActions />}
+        aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
+        role="tabpanel"
+      >
+        <GameScreenScrollArea>
+          <PlayerProfileIdentity
+            name={profileState.profile?.name ?? friend.name}
+            readOnly
           />
-        )}
-      </GameScreenScrollArea>
-    </GameScreenContentPanel>
+          {profileState.profile && (
+            <PlayerProfileLevelProgress
+              experience={profileState.profile.experience}
+              showProgress={false}
+            />
+          )}
+        </GameScreenScrollArea>
+      </GameScreenContentPanel>
+    </PlayerFriendProfileContext.Provider>
   )
 }
