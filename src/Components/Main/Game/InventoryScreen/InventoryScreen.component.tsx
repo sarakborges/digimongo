@@ -2,10 +2,8 @@ import { getTexts } from '@/Helpers/Language'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 import {
   type InventoryScreenTab,
-  useInventoryScreen,
-  usePlayerInventory
+  useInventoryScreen
 } from '@/Helpers/Systems/Inventory'
-import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
@@ -19,17 +17,7 @@ import { InventoryScreenTabs } from '@/Components/Main/Game/InventoryScreenTabs'
 const inventoryTabValues: readonly InventoryScreenTab[] = ['items', 'resources']
 
 export function InventoryScreen({ onBack }: InventoryScreenProps) {
-  const inventory = usePlayerInventory()
-  const { profile } = usePlayerProfile()
-  const screen = useInventoryScreen(
-    inventory.items,
-    profile?.availableGifts ?? 0,
-    profile?.digitalEnergy ?? 0,
-    profile?.codeFragments ?? 0,
-    profile?.speciesCodes ?? {},
-    profile?.fieldCodes ?? {},
-    profile?.attributeCodes ?? {}
-  )
+  const screen = useInventoryScreen()
   const tabs: GameTabOption<InventoryScreenTab>[] = [
     { value: 'items', label: getTexts('GAME_INVENTORY_TAB_ITEMS') },
     { value: 'resources', label: getTexts('GAME_INVENTORY_TAB_RESOURCES') }
@@ -58,7 +46,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
         />
       }
       controls={
-        inventory.status === 'ready' ? (
+        screen.status === 'ready' ? (
           <InventoryScreenControls
             format={screen.displayFormat}
             sortMethod={screen.sortMethod}
@@ -76,8 +64,8 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
       onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_INVENTORY_SCREEN_LABEL')}
     >
-      <InventoryScreenStatus status={inventory.status} />
-      {inventory.status === 'ready' && (
+      <InventoryScreenStatus status={screen.status} />
+      {screen.status === 'ready' && (
         <InventoryScreenTabs
           screen={screen}
           pageStyle={swipe.pageStyle}

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 
-import type { PlayerInventoryItem } from '../../../Types'
 import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
+import { usePlayerProfile } from '../Profile/usePlayerProfile.hook'
 import { getNextSortDirection } from '../Sorting'
 import type {
   InventoryScreenTab,
@@ -11,16 +11,17 @@ import type {
 import { getInventoryItemCategories } from './getInventoryItemCategories.helper'
 import { getInventoryResourceCategories } from './getInventoryResourceCategories.helper'
 import { getInventorySortComparator } from './getInventorySortComparator.helper'
+import { usePlayerInventory } from './usePlayerInventory.hook'
 
-export function useInventoryScreen(
-  inventory: PlayerInventoryItem[],
-  availableGifts: number,
-  digitalEnergy: number,
-  codeFragments: number,
-  speciesCodes: Record<string, number>,
-  fieldCodes: Record<string, number>,
-  attributeCodes: Record<string, number>
-) {
+export function useInventoryScreen() {
+  const { items: inventory, status } = usePlayerInventory()
+  const { profile } = usePlayerProfile()
+  const availableGifts = profile?.availableGifts ?? 0
+  const digitalEnergy = profile?.digitalEnergy ?? 0
+  const codeFragments = profile?.codeFragments ?? 0
+  const speciesCodes = profile?.speciesCodes ?? {}
+  const fieldCodes = profile?.fieldCodes ?? {}
+  const attributeCodes = profile?.attributeCodes ?? {}
   const [activeTab, setActiveTab] = useState<InventoryScreenTab>('items')
   const [displayFormat, setDisplayFormat] = usePersistentDisplayFormat(
     'digimongo.items.display-format'
@@ -67,6 +68,7 @@ export function useInventoryScreen(
   }
 
   return {
+    status,
     activeTab,
     setActiveTab,
     itemCategories,
