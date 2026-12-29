@@ -4,10 +4,9 @@ import type {
 } from '../../../../Types'
 
 export type DigitalEncyclopediaListProps = {
-  speciesList: DigimonSpecies[]
+  allSpeciesList: DigimonSpecies[]
   sortMethod: DigitalEncyclopediaSortMethod
-  searchTerm: string
   viewFormat: 'table' | 'list'
-  onSearchChange: (value: string) => void
   onSelectSpecies: (speciesId: string) => void
+  hidden: boolean
 }

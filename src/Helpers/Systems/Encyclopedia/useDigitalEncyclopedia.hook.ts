@@ -10,7 +10,6 @@ import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentD
 import { getNextSortDirection } from '../Sorting'
 
 export function useDigitalEncyclopedia(onBack: () => void) {
-  const [searchTerm, setSearchTerm] = useState('')
   const [selectedSpeciesId, setSelectedSpeciesId] = useState<string | null>(
     null
   )
@@ -46,26 +45,6 @@ export function useDigitalEncyclopedia(onBack: () => void) {
       }),
     [sortDirection, sortMethod]
   )
-  const speciesList = useMemo(() => {
-    const normalizedSearch = searchTerm
-      .trim()
-      .toLocaleLowerCase(getTextLocale())
-
-    if (!normalizedSearch) return allSpeciesList
-
-    return allSpeciesList.filter((species) =>
-      [
-        species.name,
-        species.japaneseName,
-        species.stage,
-        species.attribute,
-        ...species.fields
-      ].some((value) =>
-        value.toLocaleLowerCase(getTextLocale()).includes(normalizedSearch)
-      )
-    )
-  }, [allSpeciesList, searchTerm])
-
   const selectedSpecies = selectedSpeciesId
     ? DIGIMON_SPECIES[selectedSpeciesId]
     : undefined
@@ -88,16 +67,13 @@ export function useDigitalEncyclopedia(onBack: () => void) {
   )
 
   return {
-    searchTerm,
     selectedSpecies,
-    speciesList,
     allSpeciesList,
     viewFormat,
     setViewFormat,
     sortMethod,
     sortDirection,
     handleBack,
-    handleSearchChange: setSearchTerm,
     handleSelectSpecies: setSelectedSpeciesId,
     handleSortChange
   }

@@ -1,5 +1,3 @@
-import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
-
 import { useDigimonDetailsCarousel } from '@/Helpers/Systems/DigimonDetails'
 
 import { DigitalEncyclopediaDetail } from '@/Components/Main/Game/DigitalEncyclopediaDetail'
@@ -11,11 +9,8 @@ import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
 export function DigitalEncyclopediaScreenContent({
   allSpeciesList,
   selectedSpecies,
-  speciesList,
   sortMethod,
-  searchTerm,
   viewFormat,
-  onSearchChange,
   onSelectSpecies
 }: DigitalEncyclopediaScreenContentProps) {
   const tabValues = allSpeciesList.map(({ id }) => id)
@@ -31,43 +26,43 @@ export function DigitalEncyclopediaScreenContent({
     }
   })
 
-  if (!selectedSpecies) {
-    return (
-      <DigitalEncyclopediaList
-        speciesList={speciesList}
-        sortMethod={sortMethod}
-        searchTerm={searchTerm}
-        viewFormat={viewFormat}
-        onSearchChange={onSearchChange}
-        onSelectSpecies={onSelectSpecies}
-      />
-    )
-  }
-
   return (
-    <GameScreenContentPanel
-      key={selectedSpecies.id}
-      touchAction="pan-y"
-      enterAnimation="slide-in-from-right"
-      onPointerDown={carousel.handlePointerDown}
-      onPointerMove={carousel.handlePointerMove}
-      onPointerUp={carousel.handlePointerUp}
-      onPointerCancel={carousel.handlePointerCancel}
-    >
-      <GameSwipePages
-        items={tabValues}
-        activeIndex={selectedIndex}
-        getKey={(item) => item}
-        pageStyle={carousel.pageStyle}
-        interactionState={carousel.interactionState}
-        onTransitionEnd={carousel.handleTransitionEnd}
-        renderPage={(speciesId) => (
-          <DigitalEncyclopediaDetail
-            species={DIGIMON_SPECIES[speciesId]}
-            onSelectSpecies={onSelectSpecies}
-          />
-        )}
+    <>
+      <DigitalEncyclopediaList
+        allSpeciesList={allSpeciesList}
+        sortMethod={sortMethod}
+        viewFormat={viewFormat}
+        onSelectSpecies={onSelectSpecies}
+        hidden={Boolean(selectedSpecies)}
       />
-    </GameScreenContentPanel>
+      {selectedSpecies && (
+        <GameScreenContentPanel
+          key={selectedSpecies.id}
+          touchAction="pan-y"
+          enterAnimation="slide-in-from-right"
+          onPointerDown={carousel.handlePointerDown}
+          onPointerMove={carousel.handlePointerMove}
+          onPointerUp={carousel.handlePointerUp}
+          onPointerCancel={carousel.handlePointerCancel}
+        >
+          <GameSwipePages
+            items={tabValues}
+            activeIndex={selectedIndex}
+            getKey={(item) => item}
+            pageStyle={carousel.pageStyle}
+            interactionState={carousel.interactionState}
+            onTransitionEnd={carousel.handleTransitionEnd}
+            renderPage={(speciesId) => (
+              <DigitalEncyclopediaDetail
+                species={allSpeciesList.find(
+                  (species) => species.id === speciesId
+                )}
+                onSelectSpecies={onSelectSpecies}
+              />
+            )}
+          />
+        </GameScreenContentPanel>
+      )}
+    </>
   )
 }

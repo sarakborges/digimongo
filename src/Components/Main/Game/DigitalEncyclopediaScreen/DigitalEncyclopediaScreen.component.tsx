@@ -48,11 +48,8 @@ export function DigitalEncyclopediaScreen({
       <DigitalEncyclopediaScreenContent
         allSpeciesList={screen.allSpeciesList}
         selectedSpecies={screen.selectedSpecies}
-        speciesList={screen.speciesList}
         sortMethod={screen.sortMethod}
-        searchTerm={screen.searchTerm}
         viewFormat={screen.viewFormat}
-        onSearchChange={screen.handleSearchChange}
         onSelectSpecies={screen.handleSelectSpecies}
       />
       {showIntroduction && (

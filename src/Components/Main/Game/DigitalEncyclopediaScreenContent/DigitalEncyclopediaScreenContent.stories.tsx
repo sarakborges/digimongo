@@ -17,11 +17,8 @@ type Story = StoryObj<typeof meta>
 export const SpeciesList: Story = {
   args: {
     allSpeciesList: [species],
-    speciesList: [species],
     sortMethod: 'name',
-    searchTerm: '',
     viewFormat: 'table',
-    onSearchChange: () => undefined,
     onSelectSpecies: () => undefined
   }
 }

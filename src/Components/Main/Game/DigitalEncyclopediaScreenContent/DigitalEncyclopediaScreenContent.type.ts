@@ -6,10 +6,7 @@ import type {
 export type DigitalEncyclopediaScreenContentProps = {
   allSpeciesList: DigimonSpecies[]
   selectedSpecies?: DigimonSpecies
-  speciesList: DigimonSpecies[]
   sortMethod: DigitalEncyclopediaSortMethod
-  searchTerm: string
   viewFormat: 'table' | 'list'
-  onSearchChange: (value: string) => void
   onSelectSpecies: (speciesId: string) => void
 }

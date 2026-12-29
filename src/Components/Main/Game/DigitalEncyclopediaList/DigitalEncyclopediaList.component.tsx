@@ -1,3 +1,5 @@
+import { useMemo, useState } from 'react'
+
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 import { getDigitalEncyclopediaSortGroupLabel } from '@/Helpers/Systems/Encyclopedia'
 
@@ -11,23 +13,42 @@ import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContent
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 
 export function DigitalEncyclopediaList({
-  speciesList,
+  allSpeciesList,
   sortMethod,
-  searchTerm,
   viewFormat,
-  onSearchChange,
-  onSelectSpecies
+  onSelectSpecies,
+  hidden
 }: DigitalEncyclopediaListProps) {
+  const [searchTerm, setSearchTerm] = useState('')
   const locale = getTextLocale()
+  const normalizedSearch = searchTerm.trim().toLocaleLowerCase(locale)
+  const speciesList = useMemo(() => {
+    if (!normalizedSearch) return allSpeciesList
+
+    return allSpeciesList.filter((species) =>
+      [
+        species.name,
+        species.japaneseName,
+        species.stage,
+        species.attribute,
+        ...species.fields
+      ].some((value) =>
+        value.toLocaleLowerCase(locale).includes(normalizedSearch)
+      )
+    )
+  }, [allSpeciesList, locale, normalizedSearch])
 
   return (
-    <GameScreenContentPanel enterAnimation="slide-in-from-left">
+    <GameScreenContentPanel
+      enterAnimation="slide-in-from-left"
+      hidden={hidden}
+    >
       <HeaderSearch
         id="digital-encyclopedia-search"
         label={getTexts('GAME_ENCYCLOPEDIA_SEARCH_LABEL')}
         placeholder={getTexts('GAME_ENCYCLOPEDIA_SEARCH_PLACEHOLDER')}
         value={searchTerm}
-        onChange={onSearchChange}
+        onChange={setSearchTerm}
       />
 
       {speciesList.length > 0 ? (

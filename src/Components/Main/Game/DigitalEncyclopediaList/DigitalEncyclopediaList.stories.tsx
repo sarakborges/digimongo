@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    speciesList: [
+    allSpeciesList: [
       {
         id: 'sample-id',
         name: 'Agumon',
@@ -39,9 +39,9 @@ export const Default: Story = {
         }
       }
     ],
-    searchTerm: '',
+    sortMethod: 'name',
     viewFormat: 'table',
-    onSearchChange: () => undefined,
-    onSelectSpecies: () => undefined
+    onSelectSpecies: () => undefined,
+    hidden: false
   } as unknown as ComponentProps<typeof DigitalEncyclopediaList>
 }
