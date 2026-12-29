@@ -1,22 +1,17 @@
-import type { GameNotification } from '../../../../Types'
+import type {
+  GameMenuNavigationTarget,
+  GameNotification,
+  GameScreen
+} from '../../../../Types'
 
-export type MenuScreen =
-  | 'menu'
-  | 'profile'
-  | 'inventory'
-  | 'encyclopedia'
-  | 'research'
-  | 'quests'
+export type MenuScreen = Exclude<
+  GameScreen,
+  'map' | 'collection' | 'details'
+>
 
 export type GameMenuLayerProps = {
   screen: MenuScreen | null
-  onCloseMenu: () => void
+  onNavigate: (destination: GameMenuNavigationTarget) => void
   onLogout: () => void
-  onOpenDigimons: () => void
-  onOpenInventory: () => void
-  onOpenEncyclopedia: () => void
-  onOpenResearch: () => void
   notifyGameEvent: (notification: GameNotification) => void
-  onCloseProfile: () => void
-  onBackToMenu: () => void
 }

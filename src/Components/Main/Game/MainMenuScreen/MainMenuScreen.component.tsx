@@ -10,12 +10,8 @@ import type { MainMenuScreenProps } from '@/Components/Main/Game/MainMenuScreen/
 import { MainMenuScreenOptions } from '@/Components/Main/Game/MainMenuScreenOptions'
 
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({
-  onClose,
-  onLogout,
-  onOpenDigimons,
-  onOpenInventory,
-  onOpenEncyclopedia,
-  onOpenResearch
+  onNavigate,
+  onLogout
 }) => {
   const [logoutConfirmationOpen, setLogoutConfirmationOpen] = useState(false)
 
@@ -28,15 +24,15 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
         <GameScreenBackButton
           ariaLabel={getTexts('GAME_CLOSE_MENU_RETURN_TO_MAP')}
           title={getTexts('GAME_CLOSE_MENU')}
-          onClick={onClose}
+          onClick={() => onNavigate('map')}
         />
       }
     >
       <MainMenuScreenOptions
-        onOpenDigimons={onOpenDigimons}
-        onOpenInventory={onOpenInventory}
-        onOpenEncyclopedia={onOpenEncyclopedia}
-        onOpenResearch={onOpenResearch}
+        onOpenDigimons={() => onNavigate('collection')}
+        onOpenInventory={() => onNavigate('inventory')}
+        onOpenEncyclopedia={() => onNavigate('encyclopedia')}
+        onOpenResearch={() => onNavigate('research')}
         onOpenLogout={() => setLogoutConfirmationOpen(true)}
       />
       <LogoutConfirmationModal

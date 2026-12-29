@@ -1,8 +1,6 @@
+import type { GameMenuNavigationTarget } from '../../../../Types'
+
 export type MainMenuScreenProps = {
-  onClose: () => void
+  onNavigate: (destination: GameMenuNavigationTarget) => void
   onLogout: () => void
-  onOpenDigimons: () => void
-  onOpenInventory: () => void
-  onOpenEncyclopedia: () => void
-  onOpenResearch: () => void
 }

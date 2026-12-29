@@ -12,56 +12,45 @@ import { ResearchScreen } from '@/Components/Main/Game/ResearchScreen'
 
 export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   screen,
-  onCloseMenu,
+  onNavigate,
   onLogout,
-  onOpenDigimons,
-  onOpenInventory,
-  onOpenEncyclopedia,
-  onOpenResearch,
-  notifyGameEvent,
-  onCloseProfile,
-  onBackToMenu
+  notifyGameEvent
 }) => {
   const { profile, markPageSeen } = usePlayerProfile()
 
   return (
     <>
       {screen === 'menu' && (
-        <MainMenuScreen
-          onClose={onCloseMenu}
-          onLogout={onLogout}
-          onOpenDigimons={onOpenDigimons}
-          onOpenInventory={onOpenInventory}
-          onOpenEncyclopedia={onOpenEncyclopedia}
-          onOpenResearch={onOpenResearch}
-        />
+        <MainMenuScreen onNavigate={onNavigate} onLogout={onLogout} />
       )}
-      {screen === 'inventory' && <InventoryScreen onBack={onBackToMenu} />}
+      {screen === 'inventory' && (
+        <InventoryScreen onBack={() => onNavigate('menu')} />
+      )}
       {screen === 'encyclopedia' && (
         <DigitalEncyclopediaScreen
           showIntroduction={!profile?.seenPages.includes('encyclopedia')}
           onDismissIntroduction={() => markPageSeen('encyclopedia')}
-          onBack={onBackToMenu}
+          onBack={() => onNavigate('menu')}
         />
       )}
       {screen === 'research' && (
         <ResearchScreen
           showIntroduction={!profile?.seenPages.includes('research')}
           onDismissIntroduction={() => markPageSeen('research')}
-          onBack={onBackToMenu}
+          onBack={() => onNavigate('menu')}
         />
       )}
       {screen === 'quests' && (
         <QuestsScreen
           showIntroduction={!profile?.seenPages.includes('quests')}
           onDismissIntroduction={() => markPageSeen('quests')}
-          onClose={onCloseMenu}
+          onClose={() => onNavigate('map')}
         />
       )}
       {screen === 'profile' && profile && (
         <PlayerProfileScreen
           notifyGameEvent={notifyGameEvent}
-          onClose={onCloseProfile}
+          onClose={() => onNavigate('map')}
         />
       )}
     </>

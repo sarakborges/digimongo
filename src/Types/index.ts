@@ -29,6 +29,10 @@ export type {
 } from './DigimonPattern.type'
 export type { GameToast } from './GameToast.type'
 export type {
+  GameScreen,
+  GameMenuNavigationTarget
+} from './GameNavigation.type'
+export type {
   CapturedDigimon,
   DigimonBaseStats,
   DigimonCaptureSettings,

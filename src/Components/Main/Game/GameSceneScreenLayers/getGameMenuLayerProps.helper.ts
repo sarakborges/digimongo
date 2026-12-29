@@ -18,14 +18,8 @@ export function getGameMenuLayerProps(
 
   return {
     screen: isMenuScreen ? activeGameScreen : null,
-    onCloseMenu: controller.handleCloseMenu,
+    onNavigate: controller.transitionTo,
     onLogout,
-    onOpenDigimons: controller.handleOpenCollection,
-    onOpenInventory: controller.handleOpenInventory,
-    onOpenEncyclopedia: controller.handleOpenEncyclopedia,
-    onOpenResearch: controller.handleOpenResearch,
-    notifyGameEvent: controller.notifyGameEvent,
-    onCloseProfile: controller.handleCloseProfile,
-    onBackToMenu: controller.handleBackToMenu
+    notifyGameEvent: controller.notifyGameEvent
   }
 }

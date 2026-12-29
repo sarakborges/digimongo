@@ -13,14 +13,8 @@ type Story = StoryObj<typeof meta>
 export const MainMenu: Story = {
   args: {
     screen: 'menu',
-    onCloseMenu: () => undefined,
+    onNavigate: () => undefined,
     onLogout: () => undefined,
-    onOpenDigimons: () => undefined,
-    onOpenInventory: () => undefined,
-    onOpenEncyclopedia: () => undefined,
-    onOpenResearch: () => undefined,
-    notifyGameEvent: () => undefined,
-    onCloseProfile: () => undefined,
-    onBackToMenu: () => undefined
+    notifyGameEvent: () => undefined
   }
 }

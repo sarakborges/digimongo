@@ -14,11 +14,7 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    onClose: () => undefined,
-    onLogout: () => undefined,
-    onOpenDigimons: () => undefined,
-    onOpenInventory: () => undefined,
-    onOpenEncyclopedia: () => undefined,
-    onOpenResearch: () => undefined
+    onNavigate: () => undefined,
+    onLogout: () => undefined
   } as unknown as ComponentProps<typeof MainMenuScreen>
 }

@@ -1,17 +1,7 @@
 import { useCallback, useState } from 'react'
 
+import type { GameScreen } from '../../../Types'
 import { useScreenTransition } from './useScreenTransition.hook'
-
-type GameScreen =
-  | 'map'
-  | 'menu'
-  | 'collection'
-  | 'details'
-  | 'profile'
-  | 'inventory'
-  | 'encyclopedia'
-  | 'research'
-  | 'quests'
 
 type DetailsReturnDestination = 'map' | 'collection'
 
