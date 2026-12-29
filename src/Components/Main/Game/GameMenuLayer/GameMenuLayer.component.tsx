@@ -1,7 +1,5 @@
 import type { FC } from 'react'
 
-import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
-
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { DigitalEncyclopediaScreen } from '@/Components/Main/Game/DigitalEncyclopediaScreen'
@@ -41,7 +39,6 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
       {screen === 'inventory' && <InventoryScreen onBack={onBackToMenu} />}
       {screen === 'encyclopedia' && (
         <DigitalEncyclopediaScreen
-          speciesById={DIGIMON_SPECIES}
           showIntroduction={!profile?.seenPages.includes('encyclopedia')}
           onDismissIntroduction={() => markPageSeen('encyclopedia')}
           onBack={onBackToMenu}

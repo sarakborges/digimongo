@@ -5,7 +5,6 @@ import type {
 
 export type DigitalEncyclopediaScreenContentProps = {
   allSpeciesList: DigimonSpecies[]
-  speciesById: Record<string, DigimonSpecies>
   selectedSpecies?: DigimonSpecies
   speciesList: DigimonSpecies[]
   sortMethod: DigitalEncyclopediaSortMethod

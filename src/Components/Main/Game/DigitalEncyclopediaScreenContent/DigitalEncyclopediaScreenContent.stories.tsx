@@ -17,7 +17,6 @@ type Story = StoryObj<typeof meta>
 export const SpeciesList: Story = {
   args: {
     allSpeciesList: [species],
-    speciesById: { [species.id]: species },
     speciesList: [species],
     sortMethod: 'name',
     searchTerm: '',

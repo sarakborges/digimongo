@@ -1,3 +1,5 @@
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
+
 import { useDigimonDetailsCarousel } from '@/Helpers/Systems/DigimonDetails'
 
 import { DigitalEncyclopediaDetail } from '@/Components/Main/Game/DigitalEncyclopediaDetail'
@@ -8,7 +10,6 @@ import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
 
 export function DigitalEncyclopediaScreenContent({
   allSpeciesList,
-  speciesById,
   selectedSpecies,
   speciesList,
   sortMethod,
@@ -62,7 +63,7 @@ export function DigitalEncyclopediaScreenContent({
         onTransitionEnd={carousel.handleTransitionEnd}
         renderPage={(speciesId) => (
           <DigitalEncyclopediaDetail
-            species={speciesById[speciesId]}
+            species={DIGIMON_SPECIES[speciesId]}
             onSelectSpecies={onSelectSpecies}
           />
         )}

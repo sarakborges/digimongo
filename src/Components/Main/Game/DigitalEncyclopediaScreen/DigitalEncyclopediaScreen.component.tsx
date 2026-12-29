@@ -10,12 +10,11 @@ import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButto
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 
 export function DigitalEncyclopediaScreen({
-  speciesById,
   showIntroduction,
   onDismissIntroduction,
   onBack
 }: DigitalEncyclopediaScreenProps) {
-  const screen = useDigitalEncyclopedia(speciesById, onBack)
+  const screen = useDigitalEncyclopedia(onBack)
 
   return (
     <GameScreenLayout
@@ -48,7 +47,6 @@ export function DigitalEncyclopediaScreen({
     >
       <DigitalEncyclopediaScreenContent
         allSpeciesList={screen.allSpeciesList}
-        speciesById={speciesById}
         selectedSpecies={screen.selectedSpecies}
         speciesList={screen.speciesList}
         sortMethod={screen.sortMethod}

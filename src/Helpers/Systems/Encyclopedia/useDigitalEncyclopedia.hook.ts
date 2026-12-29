@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 
+import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import type {
-  DigimonSpecies,
   DigitalEncyclopediaSortMethod,
   SortDirection
 } from '../../../Types'
@@ -9,10 +9,7 @@ import { getTextLocale } from '../../Language'
 import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
 import { getNextSortDirection } from '../Sorting'
 
-export function useDigitalEncyclopedia(
-  speciesById: Record<string, DigimonSpecies>,
-  onBack: () => void
-) {
+export function useDigitalEncyclopedia(onBack: () => void) {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedSpeciesId, setSelectedSpeciesId] = useState<string | null>(
     null
@@ -26,7 +23,7 @@ export function useDigitalEncyclopedia(
 
   const allSpeciesList = useMemo(
     () =>
-      Object.values(speciesById).sort((left, right) => {
+      Object.values(DIGIMON_SPECIES).sort((left, right) => {
         const leftValue =
           sortMethod === 'stage'
             ? left.stage
@@ -47,7 +44,7 @@ export function useDigitalEncyclopedia(
 
         return sortDirection === 'ascending' ? comparison : -comparison
       }),
-    [sortDirection, sortMethod, speciesById]
+    [sortDirection, sortMethod]
   )
   const speciesList = useMemo(() => {
     const normalizedSearch = searchTerm
@@ -70,7 +67,7 @@ export function useDigitalEncyclopedia(
   }, [allSpeciesList, searchTerm])
 
   const selectedSpecies = selectedSpeciesId
-    ? speciesById[selectedSpeciesId]
+    ? DIGIMON_SPECIES[selectedSpeciesId]
     : undefined
   const handleBack = useCallback(() => {
     if (selectedSpecies) {
