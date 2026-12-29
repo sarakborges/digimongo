@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import { GameListSortScreen } from '@/Components/Main/Game/GameListSortScreen'
 
 import { GameListControls } from './GameListControls.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -15,14 +15,15 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     format: 'table',
-    sortValue: 'Sample value',
-    sortDirection: 'ascending',
-    sortOptions: [
-      { value: 'Sample value', label: 'Sample label', icon: 'Sample content' }
-    ],
-    sortMenuLabel: 'Sample value',
-    defaultSortLabel: 'Sample label',
     onFormatChange: () => undefined,
-    onSortChange: () => undefined
-  } as unknown as ComponentProps<typeof GameListControls>
+    children: (
+      <GameListSortScreen
+        sortValue="name"
+        sortDirection="ascending"
+        sortMenuLabel="Sort items"
+        sortOptions={[{ value: 'name', label: 'Name', icon: 'A–Z' }]}
+        onSortChange={() => undefined}
+      />
+    )
+  }
 }

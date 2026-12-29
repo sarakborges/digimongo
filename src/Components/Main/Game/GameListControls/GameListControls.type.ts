@@ -1,12 +1,7 @@
-import type { GameListSortOption } from '../GameListSortScreen'
+import type { ReactNode } from 'react'
 
-export type GameListControlsProps<Value extends string = string> = {
+export type GameListControlsProps = {
   format: 'table' | 'list'
-  sortValue: Value
-  sortDirection: 'ascending' | 'descending'
-  sortOptions: GameListSortOption<Value>[]
-  sortMenuLabel: string
-  defaultSortLabel: string
   onFormatChange: (format: 'table' | 'list') => void
-  onSortChange: (value: Value) => void
+  children: ReactNode
 }

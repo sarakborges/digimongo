@@ -2,8 +2,9 @@ import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
-import type { GameListSortOption } from '@/Components/Main/Game/GameListControls'
 import { GameListControls } from '@/Components/Main/Game/GameListControls'
+import type { GameListSortOption } from '@/Components/Main/Game/GameListSortScreen'
+import { GameListSortScreen } from '@/Components/Main/Game/GameListSortScreen'
 import type { InventoryScreenControlsProps } from '@/Components/Main/Game/InventoryScreenControls/InventoryScreenControls.type'
 
 export function InventoryScreenControls({
@@ -29,15 +30,14 @@ export function InventoryScreenControls({
   ]
 
   return (
-    <GameListControls
-      format={format}
-      sortValue={sortMethod}
-      sortDirection={sortDirection}
-      sortOptions={sortOptions}
-      sortMenuLabel={getTexts('GAME_INVENTORY_SORT_MENU_LABEL')}
-      defaultSortLabel={getTexts('GAME_INVENTORY_SORT_NAME')}
-      onFormatChange={onFormatChange}
-      onSortChange={onSortChange}
-    />
+    <GameListControls format={format} onFormatChange={onFormatChange}>
+      <GameListSortScreen
+        sortValue={sortMethod}
+        sortDirection={sortDirection}
+        sortOptions={sortOptions}
+        sortMenuLabel={getTexts('GAME_INVENTORY_SORT_MENU_LABEL')}
+        onSortChange={onSortChange}
+      />
+    </GameListControls>
   )
 }

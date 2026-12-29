@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
+import { getSortDirectionLabel } from '@/Helpers/Systems/Sorting'
 
 import { Button } from '@/DesignSystem/Button'
 
@@ -15,8 +16,6 @@ export function GameListSortScreen<Value extends string>({
   sortDirection,
   sortOptions,
   sortMenuLabel,
-  sortButtonLabel,
-  directionLabel,
   onSortChange
 }: GameListSortScreenProps<Value>) {
   const [open, setOpen] = useState(false)
@@ -24,6 +23,12 @@ export function GameListSortScreen<Value extends string>({
   const selectedOption = sortOptions.find(
     (option) => option.value === sortValue
   )
+  const sortLabel = selectedOption?.label ?? sortOptions[0]?.label ?? ''
+  const directionLabel = getSortDirectionLabel(sortDirection)
+  const sortButtonLabel = getTexts('GAME_COLLECTION_SORT_BUTTON_LABEL', {
+    '{{METHOD}}': sortLabel,
+    '{{DIRECTION}}': directionLabel
+  })
 
   useEffect(() => {
     if (!open) return
