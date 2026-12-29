@@ -15,8 +15,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   rewards,
   saveError,
   onRetry,
-  onViewDigimon,
-  onReturnToMap
+  onAction
 }) => (
   <GameScreenLayout
     layer="dialog"
@@ -47,7 +46,12 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
         />
         <div className="capture-success-screen-actions">
           {!saveError && (
-            <Button autoFocus type="button" fullWidth onClick={onViewDigimon}>
+            <Button
+              autoFocus
+              type="button"
+              fullWidth
+              onClick={() => onAction('view-digimon')}
+            >
               {getTexts('UI_VIEW_DIGIMON')}
             </Button>
           )}
@@ -55,7 +59,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
             type="button"
             variant="secondary"
             fullWidth
-            onClick={onReturnToMap}
+            onClick={() => onAction('return-to-map')}
           >
             {getTexts('UI_RETURN_TO_MAP')}
           </Button>

@@ -32,7 +32,6 @@ export const Default: Story = {
     },
     saveError: null,
     onRetry: () => undefined,
-    onViewDigimon: () => undefined,
-    onReturnToMap: () => undefined
+    onAction: () => undefined
   }
 }
