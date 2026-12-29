@@ -8,5 +8,4 @@ export type DigitalEncyclopediaListProps = {
   sortMethod: DigitalEncyclopediaSortMethod
   viewFormat: 'table' | 'list'
   onSelectSpecies: (speciesId: string) => void
-  hidden: boolean
 }

@@ -41,7 +41,6 @@ export const Default: Story = {
     ],
     sortMethod: 'name',
     viewFormat: 'table',
-    onSelectSpecies: () => undefined,
-    hidden: false
+    onSelectSpecies: () => undefined
   } as unknown as ComponentProps<typeof DigitalEncyclopediaList>
 }

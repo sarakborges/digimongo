@@ -16,8 +16,7 @@ export function DigitalEncyclopediaList({
   allSpeciesList,
   sortMethod,
   viewFormat,
-  onSelectSpecies,
-  hidden
+  onSelectSpecies
 }: DigitalEncyclopediaListProps) {
   const [searchTerm, setSearchTerm] = useState('')
   const locale = getTextLocale()
@@ -39,10 +38,7 @@ export function DigitalEncyclopediaList({
   }, [allSpeciesList, locale, normalizedSearch])
 
   return (
-    <GameScreenContentPanel
-      enterAnimation="slide-in-from-left"
-      hidden={hidden}
-    >
+    <GameScreenContentPanel enterAnimation="slide-in-from-left">
       <HeaderSearch
         id="digital-encyclopedia-search"
         label={getTexts('GAME_ENCYCLOPEDIA_SEARCH_LABEL')}
