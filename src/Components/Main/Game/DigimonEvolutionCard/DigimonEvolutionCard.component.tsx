@@ -1,11 +1,12 @@
 import { useState } from 'react'
 
-import type { DigimonPattern } from '@/Types'
+import type { DigimonEvolutionResources, DigimonPattern } from '@/Types'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import { getDigimonEvolutionPatterns } from '@/Helpers/DigimonEvolution'
 import { getTexts } from '@/Helpers/Language'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import '@/Components/Main/Game/DigimonEvolutionCard/DigimonEvolutionCard.style.css'
 import type { DigimonEvolutionCardProps } from '@/Components/Main/Game/DigimonEvolutionCard/DigimonEvolutionCard.type'
@@ -14,10 +15,16 @@ import { DigimonEvolutionTarget } from '@/Components/Main/Game/DigimonEvolutionT
 
 export function DigimonEvolutionCard({
   species,
-  resources,
   onSelectSpecies,
   onEvolve
 }: DigimonEvolutionCardProps) {
+  const { profile } = usePlayerProfile()
+  const resources: DigimonEvolutionResources = {
+    digitalEnergy: profile?.digitalEnergy ?? 0,
+    speciesCodes: profile?.speciesCodes ?? {},
+    fieldCodes: profile?.fieldCodes ?? {},
+    attributeCodes: profile?.attributeCodes ?? {}
+  }
   const title = getTexts('DIGIMON_EVOLUTION_TITLE')
   const patterns = getDigimonEvolutionPatterns(species)
   const [selectedPattern, setSelectedPattern] = useState<DigimonPattern | null>(
@@ -35,7 +42,7 @@ export function DigimonEvolutionCard({
             const target = DIGIMON_SPECIES[pattern.targetSpeciesId]
             if (!target) return null
 
-            const canEvolve = Boolean(onEvolve && resources)
+            const canEvolve = Boolean(onEvolve)
             return (
               <DigimonEvolutionTarget
                 key={pattern.id}
@@ -49,7 +56,7 @@ export function DigimonEvolutionCard({
           })}
         </div>
       </section>
-      {selectedPattern && resources && onEvolve && (
+      {selectedPattern && onEvolve && (
         <DigimonEvolutionModal
           key={selectedPattern.id}
           open

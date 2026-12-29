@@ -14,10 +14,6 @@ export type DigimonDetailsCarouselProps = {
   previousSpecies?: DigimonSpecies
   nextDigimon?: CapturedDigimon
   nextSpecies?: DigimonSpecies
-  digitalEnergy: number
-  speciesCodes: Record<string, number>
-  fieldCodes: Record<string, number>
-  attributeCodes: Record<string, number>
   onEvolve: (
     patternId: string,
     composition: DigimonEvolutionSelection[]

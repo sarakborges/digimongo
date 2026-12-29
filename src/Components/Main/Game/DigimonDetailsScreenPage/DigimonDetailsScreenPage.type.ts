@@ -10,10 +10,6 @@ export type DigimonDetailsScreenPageProps = {
   digimon: CapturedDigimon
   species?: DigimonSpecies
   idSuffix: string
-  digitalEnergy: number
-  speciesCodes: Record<string, number>
-  fieldCodes: Record<string, number>
-  attributeCodes: Record<string, number>
   backdrop?: ReactNode
   onEvolve?: (
     patternId: string,

@@ -22,10 +22,6 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   digimon,
   species,
   idSuffix,
-  digitalEnergy,
-  speciesCodes,
-  fieldCodes,
-  attributeCodes,
   backdrop,
   onTrain,
   onEvolve,
@@ -74,16 +70,7 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
         </div>
         <DigimonTrainingPanel digimon={digimon} onTrain={onTrain} />
         <div className="digimon-details-screen-evolution-details">
-          <DigimonEvolutionCard
-            species={species}
-            resources={{
-              digitalEnergy,
-              speciesCodes,
-              fieldCodes,
-              attributeCodes
-            }}
-            onEvolve={onEvolve}
-          />
+          <DigimonEvolutionCard species={species} onEvolve={onEvolve} />
           <div className="digimon-details-screen-attack-details">
             <DigimonDetailsAttacks attacks={attacks} />
           </div>

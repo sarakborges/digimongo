@@ -10,10 +10,6 @@ export function DigimonDetailsCarousel({
   previousSpecies,
   nextDigimon,
   nextSpecies,
-  digitalEnergy,
-  speciesCodes,
-  fieldCodes,
-  attributeCodes,
   onEvolve,
   pageStyle,
   interactionState,
@@ -44,10 +40,6 @@ export function DigimonDetailsCarousel({
           species={page.species}
           idSuffix={position}
           backdrop={<MainScreenBackdrop />}
-          digitalEnergy={digitalEnergy}
-          speciesCodes={speciesCodes}
-          fieldCodes={fieldCodes}
-          attributeCodes={attributeCodes}
           onEvolve={position === 'current' ? onEvolve : undefined}
           onTrain={onTrain}
           onRequestRename={position === 'current' ? onRequestRename : undefined}
