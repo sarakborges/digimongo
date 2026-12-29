@@ -96,10 +96,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         activeIndex={CollectionTabs.DIGIMON_COLLECTION_TAB_VALUES.indexOf(
           screen.activeTab
         )}
-        getKey={(item) => item}
         pageStyle={swipe.pageStyle}
-        interactionState={swipe.interactionState}
-        targetIndex={swipe.targetIndex}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => (
           <GameScreenContentPanel role="tabpanel">

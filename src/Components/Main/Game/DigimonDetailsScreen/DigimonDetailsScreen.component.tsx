@@ -75,7 +75,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           previousDigimon={previousDigimon}
           nextDigimon={nextDigimon}
           pageStyle={carousel.pageStyle}
-          interactionState={carousel.interactionState}
           onTrain={onTrain}
           onEvolve={onEvolve}
           onRequestRename={dialogs.openNickname}

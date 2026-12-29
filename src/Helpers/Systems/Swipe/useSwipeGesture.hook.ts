@@ -49,7 +49,7 @@ export function useSwipeGesture<Target>({
     transition: isDragging
       ? 'none'
       : isSettling
-        ? 'transform var(--ui-transition-duration-slow) cubic-bezier(0.22, 0.61, 0.36, 1)'
+        ? 'transform var(--game-swipe-transition-duration) cubic-bezier(0.22, 0.61, 0.36, 1)'
         : undefined,
     userSelect: swipeState ? 'none' : undefined,
     willChange: isDragging ? 'transform' : undefined
