@@ -8,7 +8,6 @@ export function DigimonDetailsCarousel({
   nextDigimon,
   onEvolve,
   pageStyle,
-  interactionState,
   onTrain,
   onRequestRename,
   onTransitionEnd
@@ -20,22 +19,21 @@ export function DigimonDetailsCarousel({
   ]
 
   return (
-    <GameSwipePages
-      items={pages}
-      activeIndex={previousDigimon ? 1 : 0}
-      getKey={(page) => page.id}
-      variant="details"
-      pageStyle={pageStyle}
-      interactionState={interactionState}
-      onTransitionEnd={onTransitionEnd}
-      renderPage={(page, position) => (
-        <DigimonDetailsScreenPage
-          digimon={page}
-          onEvolve={position === 'current' ? onEvolve : undefined}
-          onTrain={onTrain}
-          onRequestRename={position === 'current' ? onRequestRename : undefined}
-        />
-      )}
-    />
+    <div className="digimon-details-carousel-pages">
+      <GameSwipePages
+        items={pages}
+        activeIndex={previousDigimon ? 1 : 0}
+        pageStyle={pageStyle}
+        onTransitionEnd={onTransitionEnd}
+        renderPage={(page, position) => (
+          <DigimonDetailsScreenPage
+            digimon={page}
+            onEvolve={position === 'current' ? onEvolve : undefined}
+            onTrain={onTrain}
+            onRequestRename={position === 'current' ? onRequestRename : undefined}
+          />
+        )}
+      />
+    </div>
   )
 }

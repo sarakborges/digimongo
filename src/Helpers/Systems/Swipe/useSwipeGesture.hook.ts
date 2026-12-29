@@ -42,8 +42,17 @@ export function useSwipeGesture<Target>({
     canStart,
     onBoundarySwipe
   }
+  const isDragging = swipeState?.status === 'dragging'
+  const isSettling = swipeState?.status === 'settling'
   const pageStyle: CSSProperties = {
-    transform: 'translate3d(' + (swipeState?.offsetX ?? 0) + 'px, 0, 0)'
+    transform: 'translate3d(' + (swipeState?.offsetX ?? 0) + 'px, 0, 0)',
+    transition: isDragging
+      ? 'none'
+      : isSettling
+        ? 'transform var(--ui-transition-duration-slow) cubic-bezier(0.22, 0.61, 0.36, 1)'
+        : undefined,
+    userSelect: swipeState ? 'none' : undefined,
+    willChange: isDragging ? 'transform' : undefined
   }
 
   return {

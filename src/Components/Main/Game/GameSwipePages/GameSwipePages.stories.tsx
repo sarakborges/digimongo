@@ -16,9 +16,9 @@ export const Default: Story = {
   args: {
     items: ['collection', 'friends'],
     activeIndex: 0,
-    getKey: (item: string) => item,
-    pageStyle: { transform: 'translate3d(0, 0, 0)' },
-    interactionState: 'dragging',
+    pageStyle: {
+      transform: 'translate3d(0, 0, 0)'
+    },
     onTransitionEnd: () => undefined,
     renderPage: (item: string) => <div>{item}</div>
   } as unknown as ComponentProps<typeof GameSwipePages>

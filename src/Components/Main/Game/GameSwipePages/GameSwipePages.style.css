@@ -9,11 +9,6 @@
   overflow-clip-margin: var(--space-6);
 }
 
-.game-swipe-pages[data-variant='details'] {
-  overflow: hidden;
-  isolation: isolate;
-}
-
 .game-swipe-page {
   position: absolute;
   top: 0;
@@ -28,11 +23,7 @@
   isolation: isolate;
   gap: var(--space-3);
   pointer-events: none;
-}
-
-.game-swipe-page[data-variant='details'] {
-  gap: 0;
-  overflow: hidden;
+  visibility: hidden;
 }
 
 .game-swipe-page[data-position='previous'] {
@@ -44,6 +35,7 @@
   left: 0;
   z-index: 2;
   pointer-events: auto;
+  visibility: visible;
 }
 
 .game-swipe-page[data-position='next'] {
@@ -51,23 +43,23 @@
   z-index: 1;
 }
 
-.game-swipe-page[data-variant='tabs'][data-position='previous'],
-.game-swipe-page[data-variant='tabs'][data-position='next'] {
-  visibility: hidden;
+.digimon-details-carousel-pages {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-.game-swipe-page[data-variant='tabs'][data-position='previous'][data-interaction],
-.game-swipe-page[data-variant='tabs'][data-position='next'][data-interaction] {
+.digimon-details-carousel-pages .game-swipe-pages {
+  overflow: hidden;
+}
+
+.digimon-details-carousel-pages .game-swipe-page {
+  gap: 0;
+  overflow: hidden;
   visibility: visible;
-}
-
-.game-swipe-page[data-interaction='dragging'] {
-  transition: none;
-  user-select: none;
-  will-change: transform;
-}
-
-.game-swipe-page[data-interaction='settling'] {
-  transition: transform var(--ui-transition-duration-slow)
-    cubic-bezier(0.22, 0.61, 0.36, 1);
 }
