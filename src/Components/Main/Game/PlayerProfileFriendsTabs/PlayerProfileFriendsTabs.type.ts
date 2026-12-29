@@ -11,6 +11,5 @@ export type PlayerProfileFriendsTabsProps = {
   onBoundarySwipe: (direction: SwipeDirection) => boolean
   friendSortMethod: PlayerFriendSortMethod
   friendSortDirection: 'ascending' | 'descending'
-  isFriendsTabActive: boolean
   onSortControlVisibilityChange: (visible: boolean) => void
 }

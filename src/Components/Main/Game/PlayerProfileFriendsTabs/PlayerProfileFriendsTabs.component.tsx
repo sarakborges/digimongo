@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
-import { usePlayerFriendActionsContext } from '@/Helpers/Systems/Friends'
+import { usePlayerFriendsContext } from '@/Helpers/Systems/Friends'
 
 import { GameSwipeTabPanel } from '@/Components/Main/Game/GameSwipeTabPanel'
 import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
@@ -15,7 +15,8 @@ import type {
 
 export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
-  const { actions, notifyGameEvent } = usePlayerFriendActionsContext()
+  const { actions, notifyGameEvent, isFriendsTabActive } =
+    usePlayerFriendsContext()
   const friendsState = actions.friends.friends
   const friends = friendsState?.friends ?? []
   const tabs: GameTabOption<PlayerFriendsTab>[] = [
@@ -24,7 +25,7 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
     { value: 'add', label: getTexts('GAME_FRIENDS_TAB_ADD') }
   ]
   const shouldShowSortControl =
-    props.isFriendsTabActive && activeTab === 'list' && friends.length > 0
+    isFriendsTabActive && activeTab === 'list' && friends.length > 0
 
   useEffect(() => {
     props.onSortControlVisibilityChange(shouldShowSortControl)

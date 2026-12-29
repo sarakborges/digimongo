@@ -1,5 +1,5 @@
 import {
-  PlayerFriendActionsContext,
+  PlayerFriendsContext,
   usePlayerFriendActions
 } from '@/Helpers/Systems/Friends'
 
@@ -25,7 +25,9 @@ export function PlayerProfileFriends({
     : null
 
   return (
-    <PlayerFriendActionsContext.Provider value={{ actions, notifyGameEvent }}>
+    <PlayerFriendsContext.Provider
+      value={{ actions, notifyGameEvent, isFriendsTabActive }}
+    >
       {friend ? (
         <PlayerFriendProfileScreen
           friend={friend}
@@ -38,10 +40,9 @@ export function PlayerProfileFriends({
           onBoundarySwipe={onBoundarySwipe}
           friendSortMethod={friendSortMethod}
           friendSortDirection={friendSortDirection}
-          isFriendsTabActive={isFriendsTabActive}
           onSortControlVisibilityChange={onSortControlVisibilityChange}
         />
       )}
-    </PlayerFriendActionsContext.Provider>
+    </PlayerFriendsContext.Provider>
   )
 }

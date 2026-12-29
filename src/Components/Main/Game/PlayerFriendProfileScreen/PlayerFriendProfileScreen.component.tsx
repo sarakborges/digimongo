@@ -1,6 +1,6 @@
 import { getTexts } from '@/Helpers/Language'
 import {
-  usePlayerFriendActionsContext,
+  usePlayerFriendsContext,
   usePlayerFriendProfile
 } from '@/Helpers/Systems/Friends'
 
@@ -15,7 +15,7 @@ export function PlayerFriendProfileScreen({
   friend,
   onBack
 }: PlayerFriendProfileScreenProps) {
-  const { actions, notifyGameEvent } = usePlayerFriendActionsContext()
+  const { actions, notifyGameEvent } = usePlayerFriendsContext()
   const { profile, isBusy, sendGift, openGift } = usePlayerFriendProfile(
     friend.id
   )

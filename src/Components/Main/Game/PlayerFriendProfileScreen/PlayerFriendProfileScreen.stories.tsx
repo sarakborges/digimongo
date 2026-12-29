@@ -1,8 +1,8 @@
 import type { ComponentProps } from 'react'
 
 import {
-  PlayerFriendActionsContext,
-  type PlayerFriendActionsContextValue
+  PlayerFriendsContext,
+  type PlayerFriendsContextValue
 } from '@/Helpers/Systems/Friends'
 
 import { PlayerFriendProfileScreen } from './PlayerFriendProfileScreen.component'
@@ -21,8 +21,9 @@ const contextValue = {
     },
     removeFriend: async () => true
   },
-  notifyGameEvent: () => undefined
-} as unknown as PlayerFriendActionsContextValue
+  notifyGameEvent: () => undefined,
+  isFriendsTabActive: true
+} as unknown as PlayerFriendsContextValue
 
 const meta = {
   title:
@@ -31,9 +32,9 @@ const meta = {
   tags: ['autodocs'],
   decorators: [
     (Story) => (
-      <PlayerFriendActionsContext.Provider value={contextValue}>
+      <PlayerFriendsContext.Provider value={contextValue}>
         <Story />
-      </PlayerFriendActionsContext.Provider>
+      </PlayerFriendsContext.Provider>
     )
   ]
 } satisfies Meta<typeof PlayerFriendProfileScreen>

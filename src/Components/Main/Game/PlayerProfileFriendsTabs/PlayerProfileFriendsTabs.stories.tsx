@@ -1,8 +1,8 @@
 import type { ComponentProps } from 'react'
 
 import {
-  PlayerFriendActionsContext,
-  type PlayerFriendActionsContextValue
+  PlayerFriendsContext,
+  type PlayerFriendsContextValue
 } from '@/Helpers/Systems/Friends'
 
 import { PlayerProfileFriendsTabs } from './PlayerProfileFriendsTabs.component'
@@ -24,8 +24,9 @@ const contextValue = {
     rejectRequest: async () => undefined,
     cancelRequest: async () => undefined
   },
-  notifyGameEvent: () => undefined
-} as unknown as PlayerFriendActionsContextValue
+  notifyGameEvent: () => undefined,
+  isFriendsTabActive: true
+} as unknown as PlayerFriendsContextValue
 
 const meta = {
   title:
@@ -34,9 +35,9 @@ const meta = {
   tags: ['autodocs'],
   decorators: [
     (Story) => (
-      <PlayerFriendActionsContext.Provider value={contextValue}>
+      <PlayerFriendsContext.Provider value={contextValue}>
         <Story />
-      </PlayerFriendActionsContext.Provider>
+      </PlayerFriendsContext.Provider>
     )
   ]
 } satisfies Meta<typeof PlayerProfileFriendsTabs>
@@ -50,7 +51,6 @@ export const Default: Story = {
     onBoundarySwipe: () => false,
     friendSortMethod: 'name',
     friendSortDirection: 'ascending',
-    isFriendsTabActive: true,
     onSortControlVisibilityChange: () => undefined
   } as unknown as ComponentProps<typeof PlayerProfileFriendsTabs>
 }
