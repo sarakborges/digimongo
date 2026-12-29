@@ -1,12 +1,4 @@
-import { useMemo } from 'react'
 import type { FC } from 'react'
-
-import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
-
-import { readPlayerCollection } from '@/Helpers/Systems/Collection'
-import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas'
-import { usePlayerCloudState } from '@/Helpers/Systems/PlayerCloud'
-import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { DigimonCollectionScreen } from '@/Components/Main/Game/DigimonCollectionScreen'
 import { DigimonDetailsScreen } from '@/Components/Main/Game/DigimonDetailsScreen'
@@ -26,46 +18,29 @@ export const GameCollectionLayer: FC<GameCollectionLayerProps> = ({
   onBackFromDetails,
   onDecompose,
   onNavigate
-}) => {
-  const { data: storedCollection } = usePlayerCloudState(
-    (state) => state.collection
-  )
-  const collection = useMemo(
-    () => readPlayerCollection(storedCollection),
-    [storedCollection]
-  )
-  const { digitamas } = usePlayerDigitamas()
-  const { profile } = usePlayerProfile()
-  const speciesById = DIGIMON_SPECIES
+}) => (
+  <>
+    {(screen === 'collection' || screen === 'details') && (
+      <DigimonCollectionScreen
+        hidden={screen === 'details'}
+        onBack={onBack}
+        onSelect={onSelect}
+        onVisibleDigimonIdsChange={onVisibleIdsChange}
+      />
+    )}
 
-  return (
-    <>
-      {(screen === 'collection' || screen === 'details') && (
-        <DigimonCollectionScreen
-          collection={collection}
-          digitamas={digitamas}
-          speciesById={speciesById}
-          hidden={screen === 'details'}
-          sortPreferences={profile?.digimonCollectionSort}
-          onBack={onBack}
-          onSelect={onSelect}
-          onVisibleDigimonIdsChange={onVisibleIdsChange}
-        />
-      )}
-
-      {screen === 'details' && selectedDigimon && (
-        <DigimonDetailsScreen
-          digimon={selectedDigimon}
-          previousDigimon={previousDigimon}
-          nextDigimon={nextDigimon}
-          onTrain={onTrain}
-          onEvolve={onEvolve}
-          onRename={onRename}
-          onBack={onBackFromDetails}
-          onDecompose={onDecompose}
-          onNavigate={onNavigate}
-        />
-      )}
-    </>
-  )
-}
+    {screen === 'details' && selectedDigimon && (
+      <DigimonDetailsScreen
+        digimon={selectedDigimon}
+        previousDigimon={previousDigimon}
+        nextDigimon={nextDigimon}
+        onTrain={onTrain}
+        onEvolve={onEvolve}
+        onRename={onRename}
+        onBack={onBackFromDetails}
+        onDecompose={onDecompose}
+        onNavigate={onNavigate}
+      />
+    )}
+  </>
+)

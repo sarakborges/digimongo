@@ -1,9 +1,19 @@
+import { useMemo } from 'react'
 import type { FC } from 'react'
+
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import { getTexts } from '@/Helpers/Language'
-import { useDigimonCollectionScreen } from '@/Helpers/Systems/Collection'
+import {
+  readPlayerCollection,
+  useDigimonCollectionScreen
+} from '@/Helpers/Systems/Collection'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
+import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas'
+import { usePlayerCloudState } from '@/Helpers/Systems/PlayerCloud'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile'
+
 import { DigimonCollectionScreenControls } from '@/Components/Main/Game/DigimonCollectionScreenControls'
 import { DigimonCollectionScreenContent } from '@/Components/Main/Game/DigimonCollectionScreenContent'
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
@@ -11,19 +21,25 @@ import * as CollectionTabs from '@/Components/Main/Game/DigimonCollectionTabs'
 import type { DigimonCollectionScreenProps } from '@/Components/Main/Game/DigimonCollectionScreen/DigimonCollectionScreen.type'
 
 export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
-  collection,
-  digitamas,
-  speciesById,
   hidden = false,
-  sortPreferences,
   onBack,
   onSelect,
   onVisibleDigimonIdsChange
 }) => {
+  const { data: storedCollection } = usePlayerCloudState(
+    (state) => state.collection
+  )
+  const collection = useMemo(
+    () => readPlayerCollection(storedCollection),
+    [storedCollection]
+  )
+  const { digitamas } = usePlayerDigitamas()
+  const { profile } = usePlayerProfile()
+  const speciesById = DIGIMON_SPECIES
   const screen = useDigimonCollectionScreen({
     collection,
     speciesById,
-    sortPreferences,
+    sortPreferences: profile?.digimonCollectionSort,
     onVisibleDigimonIdsChange
   })
   const swipe = useGameTabsSwipe({

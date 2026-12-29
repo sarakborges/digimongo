@@ -15,19 +15,8 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    collection: [
-      {
-        id: 'sample-id',
-        speciesId: 'agumon',
-        name: 'Agumon',
-        capturedAt: '2026-01-01T12:00:00.000Z'
-      }
-    ],
-    digitamas: [{ id: 'sample-id', foundAt: 1 }],
-    speciesById: {},
     onBack: () => undefined,
     onSelect: () => undefined,
-    onVisibleDigimonIdsChange: () => undefined,
-    onSortPreferencesChange: () => undefined
+    onVisibleDigimonIdsChange: () => undefined
   } as unknown as ComponentProps<typeof DigimonCollectionScreen>
 }

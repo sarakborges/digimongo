@@ -15,8 +15,6 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     screen: 'collection',
-    selectedIndex: 1,
-    visibleCount: 1,
     onBack: () => undefined,
     onSelect: () => undefined,
     onVisibleIdsChange: () => undefined,
