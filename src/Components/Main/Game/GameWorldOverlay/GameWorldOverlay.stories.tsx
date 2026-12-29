@@ -18,8 +18,6 @@ export const Default: Story = {
     toasts: [{ id: 'sample-id', message: 'Sample message' }],
     onJoystickInput: () => undefined,
     onDismissToast: () => undefined,
-    onOpenMenu: () => undefined,
-    onOpenProfile: () => undefined,
-    onOpenQuests: () => undefined
+    onNavigate: () => undefined
   } as unknown as ComponentProps<typeof GameWorldOverlay>
 }

@@ -12,8 +12,6 @@ export function getGameWorldOverlayProps(
     toasts: controller.gameToasts,
     onJoystickInput: controller.handleJoystickInput,
     onDismissToast: controller.dismissGameToast,
-    onOpenMenu: controller.handleOpenMenu,
-    onOpenProfile: controller.handleOpenProfile,
-    onOpenQuests: controller.handleOpenQuests
+    onNavigate: controller.transitionTo
   }
 }

@@ -13,9 +13,7 @@ export const GameWorldOverlay = memo(function GameWorldOverlay({
   toasts,
   onJoystickInput,
   onDismissToast,
-  onOpenMenu,
-  onOpenProfile,
-  onOpenQuests
+  onNavigate
 }: GameWorldOverlayProps) {
   return (
     <>
@@ -25,10 +23,12 @@ export const GameWorldOverlay = memo(function GameWorldOverlay({
         <GameToastStack toasts={toasts} onDismiss={onDismissToast} />
       </MapAttribution>
 
-      {isMapActive && <MainMenuButton onClick={onOpenMenu} />}
-      {isMapActive && <QuestsButton onClick={onOpenQuests} />}
+      {isMapActive && <MainMenuButton onClick={() => onNavigate('menu')} />}
+      {isMapActive && <QuestsButton onClick={() => onNavigate('quests')} />}
 
-      {isMapActive && <PlayerProfileButton onClick={onOpenProfile} />}
+      {isMapActive && (
+        <PlayerProfileButton onClick={() => onNavigate('profile')} />
+      )}
     </>
   )
 })
