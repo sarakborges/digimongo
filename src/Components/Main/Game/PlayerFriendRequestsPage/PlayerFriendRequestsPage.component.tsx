@@ -1,3 +1,4 @@
+import { usePlayerFriendsContext } from '@/Helpers/Systems/Friends'
 import { getTexts } from '@/Helpers/Language'
 
 import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
@@ -6,13 +7,14 @@ import '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage
 import type { PlayerFriendRequestsPageProps } from '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage.type'
 
 export function PlayerFriendRequestsPage({
-  requests,
-  mode,
-  disabled,
-  onAccept,
-  onReject,
-  onCancel
+  mode
 }: PlayerFriendRequestsPageProps) {
+  const { actions } = usePlayerFriendsContext()
+  const friends = actions.friends.friends
+  const requests =
+    mode === 'sent'
+      ? friends?.sentRequests ?? []
+      : friends?.receivedRequests ?? []
   const sectionTitle = getTexts(
     mode === 'received'
       ? 'GAME_FRIENDS_REQUESTS_RECEIVED'
@@ -43,10 +45,10 @@ export function PlayerFriendRequestsPage({
               key={request.id}
               request={request}
               mode={mode}
-              disabled={disabled}
-              onAccept={onAccept}
-              onReject={onReject}
-              onCancel={onCancel}
+              disabled={actions.friends.isBusy}
+              onAccept={actions.acceptRequest}
+              onReject={actions.rejectRequest}
+              onCancel={actions.cancelRequest}
             />
           ))
         )}
