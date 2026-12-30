@@ -3,8 +3,6 @@ import { useGameCaptureFlow } from '../Capture'
 import type { usePlayerLocation } from '../Player'
 import { useGameWorld, useGameWorldInteractions } from '../World'
 
-import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
-
 type UseGameWorldSessionProps = {
   profile: Parameters<typeof useGameWorld>[0]['profile']
   location: ReturnType<typeof usePlayerLocation>
@@ -44,20 +42,9 @@ export function useGameWorldSession({
     onReturnToMap
   })
 
-  const selectedSpecies = interactions.selectedEncounter
-    ? DIGIMON_SPECIES[interactions.selectedEncounter.speciesId]
-    : null
-  const capturedSpeciesId =
-    capture.lastCapturedDigimon?.speciesId ?? capture.pendingSpeciesId
-  const capturedSpecies = capturedSpeciesId
-    ? DIGIMON_SPECIES[capturedSpeciesId]
-    : null
-
   return {
     interactions,
     map,
-    capture,
-    selectedSpecies,
-    capturedSpecies
+    capture
   }
 }

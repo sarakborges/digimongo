@@ -1,3 +1,5 @@
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
+
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { CaptureScreen } from '@/Components/Main/Game/CaptureScreen'
@@ -11,8 +13,6 @@ export function GameSceneWorldLayers({
   interactions,
   handleJoystickInput,
   capture,
-  selectedSpecies,
-  capturedSpecies,
   notifications,
   onNavigate,
   isMapActive
@@ -27,6 +27,14 @@ export function GameSceneWorldLayers({
     : null
   const dungeon = interactions.selectedDungeon
   const encounter = interactions.selectedEncounter
+  const selectedSpecies = encounter
+    ? DIGIMON_SPECIES[encounter.speciesId]
+    : null
+  const capturedSpeciesId =
+    capture.lastCapturedDigimon?.speciesId ?? capture.pendingSpeciesId
+  const capturedSpecies = capturedSpeciesId
+    ? DIGIMON_SPECIES[capturedSpeciesId]
+    : null
 
   return (
     <>

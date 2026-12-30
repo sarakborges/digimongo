@@ -5,6 +5,8 @@ import type { useGameWorldSession } from '@/Helpers/Systems/Game/useGameWorldSes
 type WorldCapture = Pick<
   ReturnType<typeof useGameWorldSession>['capture'],
   | 'lastCaptureRewards'
+  | 'lastCapturedDigimon'
+  | 'pendingSpeciesId'
   | 'isSavingCapture'
   | 'captureSaveError'
   | 'retryCaptureSave'
@@ -26,8 +28,6 @@ export type GameSceneWorldLayersProps = {
     typeof useGameWorldSession
   >['map']['handleJoystickInput']
   capture: WorldCapture
-  selectedSpecies: ReturnType<typeof useGameWorldSession>['selectedSpecies']
-  capturedSpecies: ReturnType<typeof useGameWorldSession>['capturedSpecies']
   notifications: WorldNotifications
   onNavigate: ReturnType<typeof useGameNavigation>['transitionTo']
   isMapActive: boolean
