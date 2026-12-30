@@ -1,25 +1,3 @@
-.game-list-item[data-variant='inventory'] [data-slot='leading'] {
-  flex: 0 0 var(--list-item-artwork-size);
-  width: var(--list-item-artwork-size);
-  height: var(--list-item-artwork-size);
-  border: var(--border-width) solid
-    color-mix(in srgb, var(--palette-cyan) 42%, transparent);
-  border-radius: var(--radius-md);
-  color: var(--palette-cyan);
-  background: color-mix(in srgb, var(--palette-blue) 12%, transparent);
-  font-size: var(--font-size-xl);
-}
-
-.game-list-item[data-variant='inventory'] [data-slot='description'] {
-  text-align: left;
-}
-
-.game-list-item[data-variant='inventory'] [data-slot='title'] {
-  text-transform: none;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
 .game-list-item[data-variant='training-resource'] {
   min-height: 0;
   border: 0;

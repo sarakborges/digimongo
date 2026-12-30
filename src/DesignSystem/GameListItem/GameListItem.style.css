@@ -31,12 +31,10 @@
   height: var(--list-item-icon-size);
 }
 
-.game-list-item-artwork {
-  display: block;
-  flex: 0 0 var(--list-item-artwork-size);
+.game-list-item[data-leading-size='artwork'] [data-slot='leading'] {
+  flex-basis: var(--list-item-artwork-size);
   width: var(--list-item-artwork-size);
   height: var(--list-item-artwork-size);
-  object-fit: contain;
 }
 
 .game-list-item [data-slot='copy'] {

@@ -5,6 +5,7 @@ import '@/DesignSystem/GameListItem/GameListItemVariants.style.css'
 
 export function GameListItem({
   leading,
+  leadingSize,
   content,
   trailing,
   onClick,
@@ -19,7 +20,12 @@ export function GameListItem({
   )
 
   return (
-    <div className="game-list-item" data-variant={variant} role="listitem">
+    <div
+      className="game-list-item"
+      data-variant={variant}
+      data-leading-size={leadingSize}
+      role="listitem"
+    >
       {onClick ? (
         <Button
           type="button"

@@ -17,3 +17,30 @@
   background: color-mix(in srgb, var(--palette-blue) 12%, transparent);
   font-size: var(--font-size-xl);
 }
+
+.game-list-item[data-leading-size='artwork'] [data-slot='leading'] {
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--palette-cyan) 42%, transparent);
+  border-radius: var(--radius-md);
+  color: var(--palette-cyan);
+  background: color-mix(in srgb, var(--palette-blue) 12%, transparent);
+  font-size: var(--font-size-xl);
+}
+
+.game-list-item .inventory-item-list-artwork {
+  display: block;
+  flex: 0 0 var(--list-item-artwork-size);
+  width: var(--list-item-artwork-size);
+  height: var(--list-item-artwork-size);
+  object-fit: contain;
+}
+
+.game-list-item [data-slot='title'].inventory-item-title {
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.game-list-item [data-slot='description'].inventory-item-description {
+  text-align: left;
+}
