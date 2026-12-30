@@ -1,18 +1,8 @@
 import type { SpawnPlayerEncounter } from '../../Types'
 import { isDigimonIVs } from '../Systems/Collection/isDigimonIVs.helper'
 import { isRecord } from '../Validation/isRecord.helper'
+import { getSpawnAttackId } from './getSpawnAttackId.helper'
 
-function getAttackId(value: unknown, legacyAttack: unknown): string | null {
-  if (typeof value === 'string') {
-    return value
-  }
-
-  if (isRecord(legacyAttack) && typeof legacyAttack.id === 'string') {
-    return legacyAttack.id
-  }
-
-  return null
-}
 
 export function normalizeSpawnPlayerEncounter(
   value: unknown
@@ -28,8 +18,8 @@ export function normalizeSpawnPlayerEncounter(
   }
 
   const encounter = value.encounter
-  const fastAttackId = getAttackId(encounter.fastAttackId, encounter.fastAttack)
-  const chargedAttackId = getAttackId(
+  const fastAttackId = getSpawnAttackId(encounter.fastAttackId, encounter.fastAttack)
+  const chargedAttackId = getSpawnAttackId(
     encounter.chargedAttackId,
     encounter.chargedAttack
   )
