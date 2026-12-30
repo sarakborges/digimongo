@@ -5,8 +5,8 @@ import { useDigimonTrainingPanelData } from '@/Helpers/Systems/DigimonDetails'
 
 import { GameListItem } from '@/DesignSystem/GameListItem'
 
-import '@/Components/Main/Game/DigimonTrainingPanelResources/DigimonTrainingPanelResources.style.css'
 import type { DigimonTrainingPanelResourcesProps } from '@/Components/Main/Game/DigimonTrainingPanelResources/DigimonTrainingPanelResources.type'
+import '@/Components/Main/Game/DigimonTrainingPanelResources/DigimonTrainingPanelResources.style.css'
 
 export function DigimonTrainingPanelResources({
   digimon
@@ -30,23 +30,37 @@ export function DigimonTrainingPanelResources({
     <div className="digimon-training-panel-resources" role="list">
       {currentCp != null && (
         <GameListItem
-          variant="training-resource"
+          density="compact"
           leading={<FaGaugeHigh aria-hidden="true" />}
-          content={<strong data-slot="title">{getTexts('DIGIMON_TRAINING_CP_LABEL')}</strong>}
+          content={
+            <strong
+              className="digimon-training-panel-resource-title"
+              data-slot="title"
+            >
+              {getTexts('DIGIMON_TRAINING_CP_LABEL')}
+            </strong>
+          }
           trailing={
-            <strong data-slot="resource-value">
+            <strong className="digimon-training-panel-resource-value">
               {currentCp} → {nextCp ?? '—'}
             </strong>
           }
         />
       )}
       <GameListItem
-        variant="training-resource"
+        density="compact"
         leading={<FaBolt aria-hidden="true" />}
-        content={<strong data-slot="title">{getTexts('DIGITAL_ENERGY_LABEL')}</strong>}
+        content={
+          <strong
+            className="digimon-training-panel-resource-title"
+            data-slot="title"
+          >
+            {getTexts('DIGITAL_ENERGY_LABEL')}
+          </strong>
+        }
         trailing={
           <strong
-            data-slot="resource-value"
+            className="digimon-training-panel-resource-value"
             data-insufficient={energyInsufficient ? 'true' : undefined}
             aria-label={energyAriaLabel}
           >
@@ -55,10 +69,13 @@ export function DigimonTrainingPanelResources({
         }
       />
       <GameListItem
-        variant="training-resource"
+        density="compact"
         leading={<FaMicrochip aria-hidden="true" />}
         content={
-          <strong data-slot="title">
+          <strong
+            className="digimon-training-panel-resource-title"
+            data-slot="title"
+          >
             {getTexts('DIGIMON_SPECIES_CODE_LABEL', {
               '{{NAME}}': speciesName
             })}
@@ -66,7 +83,7 @@ export function DigimonTrainingPanelResources({
         }
         trailing={
           <strong
-            data-slot="resource-value"
+            className="digimon-training-panel-resource-value"
             data-insufficient={speciesCodeInsufficient ? 'true' : undefined}
             aria-label={speciesCodeAriaLabel}
           >

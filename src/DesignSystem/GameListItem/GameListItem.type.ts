@@ -2,9 +2,9 @@ import type { ReactNode } from 'react'
 
 export type GameListItemProps = {
   leading?: ReactNode
-  leadingSize?: 'artwork'
+  leadingSize?: 'icon' | 'artwork'
+  density?: 'standard' | 'compact'
   content: ReactNode
   trailing?: ReactNode
   onClick?: () => void
-  variant?: 'training-resource'
 }

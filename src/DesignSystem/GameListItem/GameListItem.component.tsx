@@ -1,15 +1,14 @@
 import { Button } from '@/DesignSystem/Button'
-import '@/DesignSystem/GameListItem/GameListItem.style.css'
 import type { GameListItemProps } from '@/DesignSystem/GameListItem/GameListItem.type'
-import '@/DesignSystem/GameListItem/GameListItemVariants.style.css'
+import '@/DesignSystem/GameListItem/GameListItem.style.css'
 
 export function GameListItem({
   leading,
   leadingSize,
+  density,
   content,
   trailing,
-  onClick,
-  variant
+  onClick
 }: GameListItemProps) {
   const itemContent = (
     <>
@@ -22,7 +21,7 @@ export function GameListItem({
   return (
     <div
       className="game-list-item"
-      data-variant={variant}
+      data-density={density}
       data-leading-size={leadingSize}
       role="listitem"
     >
