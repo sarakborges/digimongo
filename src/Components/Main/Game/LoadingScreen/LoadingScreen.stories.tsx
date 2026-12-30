@@ -15,10 +15,7 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     error: null,
-    locationReady: true,
-    playerSessionReady: true,
-    mapReady: true,
-    pointsOfInterestReady: true,
+    isReady: true,
     onRetry: () => undefined,
     onFinished: () => undefined
   } as unknown as ComponentProps<typeof LoadingScreen>

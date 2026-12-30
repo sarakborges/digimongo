@@ -24,12 +24,12 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
     loadingFinished,
     handleLoadingFinished
   } = controller
-  const isLoading =
-    !playerSessionReady ||
-    !position ||
-    !mapReady ||
-    !pointsOfInterestReady ||
-    !loadingFinished
+  const isReady =
+    position !== null &&
+    playerSessionReady &&
+    mapReady &&
+    pointsOfInterestReady
+  const isLoading = !isReady || !loadingFinished
 
   return (
     <main className="game">
@@ -56,10 +56,7 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
           ) : isLoading ? (
             <LoadingScreen
               error={error}
-              locationReady={position !== null}
-              playerSessionReady={playerSessionReady}
-              mapReady={mapReady}
-              pointsOfInterestReady={pointsOfInterestReady}
+              isReady={isReady}
               onRetry={retryLocation}
               onFinished={handleLoadingFinished}
             />

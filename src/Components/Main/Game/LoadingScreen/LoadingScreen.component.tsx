@@ -12,16 +12,10 @@ import type { LoadingScreenProps } from '@/Components/Main/Game/LoadingScreen/Lo
 
 export const LoadingScreen: FC<LoadingScreenProps> = ({
   error,
-  locationReady,
-  playerSessionReady,
-  mapReady,
-  pointsOfInterestReady,
+  isReady,
   onRetry,
   onFinished
 }) => {
-  const isReady =
-    locationReady && playerSessionReady && mapReady && pointsOfInterestReady
-
   const handleTransitionEnd = useLoadingScreenCompletion(isReady, onFinished)
 
   return (

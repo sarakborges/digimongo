@@ -1,9 +1,6 @@
 export type LoadingScreenProps = {
-  error: string
-  locationReady: boolean
-  playerSessionReady: boolean
-  mapReady: boolean
-  pointsOfInterestReady: boolean
+  error: string | null
+  isReady: boolean
   onRetry: () => void
   onFinished: () => void
 }
