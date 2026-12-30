@@ -1,10 +1,11 @@
 import type { FC } from 'react'
 
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import { getTexts } from '@/Helpers/Language'
 import { useDigimonCollectionScreen } from '@/Helpers/Systems/Collection'
-import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas'
+import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
+
+import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 
 import { DigimonCollectionDigimonPage } from '@/Components/Main/Game/DigimonCollectionDigimonPage'
 import { DigimonCollectionSearch } from '@/Components/Main/Game/DigimonCollectionSearch'

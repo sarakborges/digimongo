@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
+import type { DigimonCollectionSortMethod } from '../../../Types'
+
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
-import type { DigimonCollectionSortMethod } from '../../../Types'
 import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
 import { getTextLocale, getTexts } from '../../Language'
 import { usePlayerCloudState } from '../PlayerCloud'
@@ -37,11 +38,10 @@ export function useDigimonCollectionScreen({
     }
   )
   const { method: sortMethod, direction: sortDirection } = sort
+  const locale = getTextLocale()
 
   const visibleDigimons = useMemo(() => {
-    const normalizedSearch = searchTerm
-      .trim()
-      .toLocaleLowerCase(getTextLocale())
+    const normalizedSearch = searchTerm.trim().toLocaleLowerCase(locale)
 
     return collection
       .filter((digimon) => {
@@ -52,12 +52,8 @@ export function useDigimonCollectionScreen({
         const speciesName = species?.name ?? digimon.name
 
         return (
-          displayName
-            .toLocaleLowerCase(getTextLocale())
-            .includes(normalizedSearch) ||
-          speciesName
-            .toLocaleLowerCase(getTextLocale())
-            .includes(normalizedSearch)
+          displayName.toLocaleLowerCase(locale).includes(normalizedSearch) ||
+          speciesName.toLocaleLowerCase(locale).includes(normalizedSearch)
         )
       })
       .sort((left, right) => {
@@ -72,22 +68,15 @@ export function useDigimonCollectionScreen({
               left,
               DIGIMON_SPECIES[left.speciesId]
             ).localeCompare(
-              getDigimonDisplayName(
-                right,
-                DIGIMON_SPECIES[right.speciesId]
-              ),
-              getTextLocale(),
+              getDigimonDisplayName(right, DIGIMON_SPECIES[right.speciesId]),
+              locale,
               { numeric: true, sensitivity: 'base' }
             )
             break
           case 'stage':
             comparison =
-              getDigimonStageIndex(
-                DIGIMON_SPECIES[left.speciesId]?.stage
-              ) -
-              getDigimonStageIndex(
-                DIGIMON_SPECIES[right.speciesId]?.stage
-              )
+              getDigimonStageIndex(DIGIMON_SPECIES[left.speciesId]?.stage) -
+              getDigimonStageIndex(DIGIMON_SPECIES[right.speciesId]?.stage)
             break
           case 'cp': {
             const leftCp = getDigimonCp(
@@ -114,7 +103,7 @@ export function useDigimonCollectionScreen({
 
         return sortDirection === 'ascending' ? comparison : -comparison
       })
-  }, [collection, searchTerm, sortDirection, sortMethod])
+  }, [collection, locale, searchTerm, sortDirection, sortMethod])
 
   useEffect(() => {
     onVisibleDigimonIdsChange(visibleDigimons.map((digimon) => digimon.id))
