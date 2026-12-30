@@ -22,7 +22,6 @@ const interactions = new Proxy(
 const capture = new Proxy(
   {
     lastCaptureRewards: null,
-    lastCapturedDigimon: null,
     pendingSpeciesId: null,
     captureSaveError: null,
     isSavingCapture: false

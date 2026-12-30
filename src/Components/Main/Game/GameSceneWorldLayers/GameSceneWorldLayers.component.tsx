@@ -30,10 +30,8 @@ export function GameSceneWorldLayers({
   const selectedSpecies = encounter
     ? DIGIMON_SPECIES[encounter.speciesId]
     : null
-  const capturedSpeciesId =
-    capture.lastCapturedDigimon?.speciesId ?? capture.pendingSpeciesId
-  const capturedSpecies = capturedSpeciesId
-    ? DIGIMON_SPECIES[capturedSpeciesId]
+  const capturedSpecies = capture.pendingSpeciesId
+    ? DIGIMON_SPECIES[capture.pendingSpeciesId]
     : null
 
   return (
