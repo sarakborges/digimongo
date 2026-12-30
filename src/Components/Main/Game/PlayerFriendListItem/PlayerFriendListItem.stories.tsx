@@ -16,7 +16,6 @@ export const Default: Story = {
   args: {
     name: 'Agumon',
     friendCode: '123456789012',
-    ariaLabel: 'Open Agumon',
     onClick: () => undefined
   } as unknown as ComponentProps<typeof PlayerFriendListItem>
 }

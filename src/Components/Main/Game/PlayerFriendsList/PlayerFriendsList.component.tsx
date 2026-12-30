@@ -63,9 +63,6 @@ export function PlayerFriendsList({
                   key={friend.id}
                   name={friend.name}
                   friendCode={friend.friendCode}
-                  ariaLabel={getTexts('GAME_FRIENDS_OPEN_PROFILE_LABEL', {
-                    '{{NAME}}': friend.name
-                  })}
                   onClick={() => onSelect(friend)}
                   status={
                     <PlayerFriendGiftStatus
