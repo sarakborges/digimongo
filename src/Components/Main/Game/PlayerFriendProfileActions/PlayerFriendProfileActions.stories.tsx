@@ -1,12 +1,12 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+
 import {
-  PlayerFriendProfileContext,
   PlayerFriendsContext,
-  type PlayerFriendProfileContextValue,
   type PlayerFriendsContextValue
 } from '@/Helpers/Systems/Friends'
 
-import { PlayerFriendProfileActions } from './PlayerFriendProfileActions.component'
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import { PlayerFriendProfileActions } from '@/Components/Main/Game/PlayerFriendProfileActions'
+import type { PlayerFriendProfileActionsProps } from '@/Components/Main/Game/PlayerFriendProfileActions/PlayerFriendProfileActions.type'
 
 const friendsContextValue = {
   actions: {
@@ -25,7 +25,7 @@ const friendsContextValue = {
   isFriendsTabActive: true
 } as unknown as PlayerFriendsContextValue
 
-const profileContextValue = {
+const actionsProps = {
   friend: {
     id: 'sample-id',
     friendshipId: 'Sample value',
@@ -35,21 +35,23 @@ const profileContextValue = {
     pendingGiftSentAt: null
   },
   onBack: () => undefined,
-  profile: {
-    id: 'sample-id',
-    name: 'Agumon',
-    experience: 1,
-    dailyStreaks: {
-      captures: { lastDate: 'Sample value', days: 1 },
-      accessPoints: { lastDate: 'Sample value', days: 1 }
+  profileState: {
+    profile: {
+      id: 'sample-id',
+      name: 'Agumon',
+      experience: 1,
+      dailyStreaks: {
+        captures: { lastDate: 'Sample value', days: 1 },
+        accessPoints: { lastDate: 'Sample value', days: 1 }
+      },
+      availableGifts: 1,
+      giftStatus: 'none'
     },
-    availableGifts: 1,
-    giftStatus: 'none'
-  },
-  isBusy: false,
-  sendGift: async () => ({}),
-  openGift: async () => ({})
-} as unknown as PlayerFriendProfileContextValue
+    isBusy: false,
+    sendGift: async () => ({}),
+    openGift: async () => ({})
+  }
+} as unknown as PlayerFriendProfileActionsProps
 
 const meta = {
   title:
@@ -59,9 +61,7 @@ const meta = {
   decorators: [
     (Story) => (
       <PlayerFriendsContext.Provider value={friendsContextValue}>
-        <PlayerFriendProfileContext.Provider value={profileContextValue}>
-          <Story />
-        </PlayerFriendProfileContext.Provider>
+        <Story />
       </PlayerFriendsContext.Provider>
     )
   ]
@@ -70,4 +70,4 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = { args: actionsProps }
