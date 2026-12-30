@@ -10,23 +10,23 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const AccessPoint: Story = {
+export const Blue: Story = {
   args: {
     accent: 'blue',
-    name: 'Central Access Point'
+    name: 'Access Point'
   }
 }
 
-export const UnavailableAccessPoint: Story = {
-  args: {
-    accent: 'lilac',
-    name: 'Temporarily unavailable access point'
-  }
-}
-
-export const Dungeon: Story = {
+export const Yellow: Story = {
   args: {
     accent: 'yellow',
-    name: 'Digital Dungeon'
+    name: 'Training Point'
+  }
+}
+
+export const Lilac: Story = {
+  args: {
+    accent: 'lilac',
+    name: 'Dungeon'
   }
 }
