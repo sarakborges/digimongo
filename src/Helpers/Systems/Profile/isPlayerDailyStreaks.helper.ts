@@ -1,28 +1,21 @@
 import type { PlayerDailyStreaks } from '../../../Types'
+import { isRecord } from '../../Validation/isRecord.helper'
 
 function isDailyStreak(value: unknown): boolean {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    return false
-  }
-
-  const streak = value as Record<string, unknown>
+  if (!isRecord(value)) return false
 
   return (
-    typeof streak.lastDate === 'string' &&
-    typeof streak.days === 'number' &&
-    Number.isSafeInteger(streak.days) &&
-    streak.days >= 0
+    typeof value.lastDate === 'string' &&
+    typeof value.days === 'number' &&
+    Number.isSafeInteger(value.days) &&
+    value.days >= 0
   )
 }
 
 export function isPlayerDailyStreaks(
   value: unknown
 ): value is PlayerDailyStreaks {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    return false
-  }
+  if (!isRecord(value)) return false
 
-  const streaks = value as Record<string, unknown>
-
-  return isDailyStreak(streaks.captures) && isDailyStreak(streaks.accessPoints)
+  return isDailyStreak(value.captures) && isDailyStreak(value.accessPoints)
 }
