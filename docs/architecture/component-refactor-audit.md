@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `d61f0c2cb273f2b194b25c4cfe79df3600fd0a74`.
+**HEAD atualizado:** `8f5788d339bbd9378bedc0658571c5d3ce510773`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -26,6 +26,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Coleção:** `useDigimonCollectionScreen` passou a ler a coleção do TanStack Query, normalizá-la, obter as preferências do perfil e consultar `DIGIMON_SPECIES` em seu próprio fluxo. A tela deixou de montar e repassar esses dados; o hook recebe apenas o callback necessário para atualizar os IDs visíveis compartilhados com o mapa.
 - **Design System:** `GameDataTableEntry` não expõe mais as variantes de gameplay `inventory` e `digitama`; seu stylesheet de variantes foi removido. `GameListItem` também não expõe mais `inventory` ou `training-resource`: usa opções genéricas de apresentação (`leadingSize` e `density`), enquanto os estilos de inventário e treinamento pertencem aos consumidores. O stylesheet de variantes de `GameListItem` também foi removido.
 - **Digitamas:** a apresentação local de cada Digitama é calculada diretamente no `renderItem` de `DigitamaCollectionList`; foi removida a função auxiliar de uso único.
+- **Camada do mundo:** `selectedSpecies` e `capturedSpecies` deixaram de ser calculados/retornados por `useGameWorldSession` e passados separadamente para `GameSceneWorldLayers`; a camada resolve o catálogo usando os IDs de encontro e captura que já possui.
 - **Componente P0 antigo:** `GameCollectionLayer.component.tsx`, citado na seção 2, não existe mais na árvore atual. O bloqueio específico daquele caminho está obsoleto; isso não comprova que o build atual esteja correto.
 
 ### Inventário estrutural do HEAD atual
