@@ -77,11 +77,8 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
             />
           ) : (
             <>
-              <GameSceneWorldLayers controller={{ ...controller, profile }} />
-              <GameSceneScreenLayers
-                controller={{ ...controller, profile }}
-                onLogout={onLogout}
-              />
+              <GameSceneWorldLayers controller={controller} />
+              <GameSceneScreenLayers controller={controller} onLogout={onLogout} />
             </>
           )}
         </div>
