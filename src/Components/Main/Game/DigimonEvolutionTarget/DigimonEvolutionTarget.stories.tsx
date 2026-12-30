@@ -22,6 +22,6 @@ export const Default: Story = {
 export const Selectable: Story = {
   args: {
     species: AGUMON_SPECIES,
-    onSelect: () => window.alert('Agumon selected')
+    onSelect: () => undefined
   }
 }
