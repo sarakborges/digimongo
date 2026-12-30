@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
-import {
-  usePlayerFriendActions,
-  usePlayerFriends
-} from '@/Helpers/Systems/Friends'
+import { usePlayerFriends } from '@/Helpers/Systems/Friends'
 
 import { GameSwipeTabPanel } from '@/Components/Main/Game/GameSwipeTabPanel'
 import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
@@ -18,7 +15,6 @@ import type {
 
 export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
-  const actions = usePlayerFriendActions()
   const friendsState = usePlayerFriends()
   const friends = friendsState?.friends ?? []
   const tabs: GameTabOption<PlayerFriendsTab>[] = [
