@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `85db21d8dec175783084f49be55eb354ca54522e`.
+**HEAD atualizado:** `83ada3cb32f5dbe6378e3ea358ef853852cc7e0d`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -19,7 +19,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Camadas de jogo:** `GameSceneScreenLayers` e `GameSceneWorldLayers` recebem contratos específicos dos domínios consumidos, em vez do controller completo. Foram removidos os helpers de repasse `getGameMenuLayerProps` e `getGameWorldOverlayProps`.
 - **Inventário:** `InventoryScreenTabs` foi removido; `InventoryScreen` compõe diretamente `GameSwipePages`. `useInventoryScreen` não recebe mais sete argumentos posicionais: lê inventário e perfil por seus hooks proprietários.
 - **Overlay de requisições:** a prop `enabled` foi removida de `GameRequestOverlay`, pois o consumidor sempre passava `true`.
-- **Amizades:** `PlayerFriendProfileContext` e seu hook foram removidos; o estado de perfil do amigo é passado diretamente ao componente de ações. Cinco helpers de ações de amizade foram consolidados em `executePlayerFriendAction`.
+- **Amizades:** `PlayerFriendProfileContext` e `PlayerFriendsContext` foram removidos. O store Zustand `usePlayerFriendsStore` possui o estado ocupado e as ações de amizade; `useGameNotifications` registra nele o callback de notificação. `PlayerFriendAdd`, pedidos, perfil e abas consomem hooks diretamente. Os dados remotos de amigos continuam no TanStack Query. Cinco helpers de ações de amizade foram consolidados em `executePlayerFriendAction`.
 - **Validação:** guardas locais equivalentes foram substituídos por `isRecord`; foi criado `isIntegerRecord` para mapas de inteiros; `isDailyActivityStreak` foi extraído como type guard; validações de código e recompensas da captura foram separadas.
 - **Tipos:** `StoredCapturedDigimon`, `StoredPlayerProfile` e `CaptureActionResult` foram movidos para arquivos `.type.ts` próprios.
 - **Contratos previamente reduzidos:** no HEAD atual, `GameWorldOverlay` e `DigimonDetailsCarousel` recebem cinco props cada; `PlayerProfileFriendsTabs` recebe cinco props. Esses contratos foram revisados individualmente, não reduzidos por uma meta numérica.
@@ -43,7 +43,9 @@ Essas contagens descrevem arquivos, não contratos efetivos de props. O inventá
 
 ### Contexto e estado global
 
-`PlayerFriendsContext` continua presente e limitado ao fluxo de amizades. Seu valor contém ações, o callback `notifyGameEvent` e `isFriendsTabActive`; não é a fonte de verdade dos dados remotos do jogador, que permanece no TanStack Query. Nenhum novo Context foi introduzido nesta sequência. A preferência por Zustand deve orientar estado compartilhado real, não transformar callbacks de serviço em estado global apenas para evitar props. O Context existente ainda pode ser reavaliado como decisão arquitetural separada.
+`PlayerFriendsContext` foi removido. O estado compartilhado de operações de amizade (`isBusy`), suas ações e o callback de notificação pertencem ao store Zustand `usePlayerFriendsStore`. O callback é registrado por `useGameNotifications` e limpo quando o hook desmonta. Os dados remotos de amizades continuam exclusivamente no cache do TanStack Query; o store não mantém cópias de amigos, pedidos ou perfis.
+
+O único Context de React que permanece na árvore atual é `ModalPortalTarget.context.ts`, usado para localizar o destino de portal do Design System. Não foram introduzidos novos Contexts.
 
 ### Validação pendente
 
