@@ -1,22 +1,22 @@
 import type { FC } from 'react'
 
+import { getTexts } from '@/Helpers/Language'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile'
+import { usePointOfInterestScreen } from '@/Helpers/Systems/PointOfInterest'
+
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { PointOfInterestRewardControls } from '@/Components/Main/Game/PointOfInterestRewardControls'
 import { WorldPointScreen } from '@/Components/Main/Game/WorldPointScreen'
 import type { PointOfInterestScreenProps } from '@/Components/Main/Game/PointOfInterestScreen/PointOfInterestScreen.type'
 
-import { getTexts } from '@/Helpers/Language'
-import { usePointOfInterestScreen } from '@/Helpers/Systems/PointOfInterest'
-
 export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   point,
   isSaving,
-  showIntroduction,
-  onDismissIntroduction,
   onCollectReward,
   onClose
 }) => {
+  const { profile, markPoiIntroductionSeen } = usePlayerProfile()
   const screen = usePointOfInterestScreen({ point, isSaving, onCollectReward })
 
   return (
@@ -38,11 +38,11 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
       }
       controls={<PointOfInterestRewardControls {...screen} />}
     >
-      {showIntroduction && (
+      {!profile?.seenPages.includes('poi') && (
         <FirstVisitIntroductionModal
           title={getTexts('GAME_POI_INTRODUCTION_TITLE')}
           description={getTexts('GAME_POI_INTRODUCTION_DESCRIPTION')}
-          onContinue={onDismissIntroduction}
+          onContinue={markPoiIntroductionSeen}
         />
       )}
     </WorldPointScreen>

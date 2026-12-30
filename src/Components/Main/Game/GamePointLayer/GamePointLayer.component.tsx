@@ -14,8 +14,7 @@ export const GamePointLayer: FC<GamePointLayerProps> = ({
   onClosePointOfInterest,
   onCloseDungeon
 }) => {
-  const { profile, markPoiIntroductionSeen, markDungeonIntroductionSeen } =
-    usePlayerProfile()
+  const { profile, markDungeonIntroductionSeen } = usePlayerProfile()
   const point = pointOfInterest
     ? {
         ...pointOfInterest,
@@ -29,8 +28,6 @@ export const GamePointLayer: FC<GamePointLayerProps> = ({
         <PointOfInterestScreen
           point={point}
           isSaving={isCollectingReward}
-          showIntroduction={!profile?.seenPages.includes('poi')}
-          onDismissIntroduction={markPoiIntroductionSeen}
           onCollectReward={onCollectReward}
           onClose={onClosePointOfInterest}
         />

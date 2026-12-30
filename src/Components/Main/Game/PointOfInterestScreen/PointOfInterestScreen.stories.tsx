@@ -25,8 +25,7 @@ export const Default: Story = {
       longitude: 1,
       tags: {}
     },
-    showIntroduction: true,
-    onDismissIntroduction: () => undefined,
+    isSaving: false,
     onCollectReward: async () => undefined,
     onClose: () => undefined
   } as unknown as ComponentProps<typeof PointOfInterestScreen>
