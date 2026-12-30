@@ -1,7 +1,6 @@
 import type { DailyActivityStreak } from '../../../Types'
 import { getLocalActivityDateKey } from './getLocalActivityDateKey.helper'
 
-
 export function getDailyActivityProgress(
   previous: DailyActivityStreak | undefined,
   now = new Date()
@@ -19,7 +18,8 @@ export function getDailyActivityProgress(
 
   const yesterday = new Date(now)
   yesterday.setDate(yesterday.getDate() - 1)
-  const isConsecutive = previous?.lastDate === getLocalActivityDateKey(yesterday)
+  const isConsecutive =
+    previous?.lastDate === getLocalActivityDateKey(yesterday)
   const days = isConsecutive ? (previous.days % 7) + 1 : 1
   const isSeventhDay = days === 7
 
