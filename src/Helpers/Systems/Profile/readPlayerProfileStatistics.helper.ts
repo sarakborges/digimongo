@@ -35,18 +35,21 @@ export function readPlayerProfileStatistics(
   ).some(
     (speciesId) => DIGIMON_SPECIES[speciesId]?.attribute === 'No Attribute'
   )
-  const attributesCaught: DigimonAttribute[] = [
-    ...new Set<DigimonAttribute>(
-      (storedStatistics?.attributesCaught ?? []).map((attribute) =>
-        String(attribute) === 'None' ? 'No Attribute' : attribute
-      )
-    )
-  ]
+  const storedAttributesCaught: DigimonAttribute[] = (
+    storedStatistics?.attributesCaught ?? []
+  ).map((attribute) =>
+    String(attribute) === 'None' ? 'No Attribute' : attribute
+  )
+  const attributesCaught: DigimonAttribute[] = hasCapturedSpeciesWithoutAttribute
+    ? [
+        ...new Set<DigimonAttribute>([
+          ...storedAttributesCaught,
+          'No Attribute'
+        ])
+      ]
+    : storedAttributesCaught
 
   if (hasCapturedSpeciesWithoutAttribute) {
-    if (!attributesCaught.includes('No Attribute')) {
-      attributesCaught.push('No Attribute')
-    }
     attributeCaptureCounts['No Attribute'] = Math.max(
       1,
       attributeCaptureCounts['No Attribute'] ?? 0
