@@ -15,11 +15,7 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({
 }) => (
   <WorldPointScreen
     variant="dungeon"
-    ariaLabel={getTexts('GAME_DUNGEON_SCREEN_LABEL', {
-      '{{NAME}}': point.name
-    })}
-    name={point.name}
-    imageUrl={point.imageUrl}
+    point={point}
     closeButton={
       <GameScreenBackButton
         ariaLabel={getTexts('GAME_POI_BACK_LABEL')}

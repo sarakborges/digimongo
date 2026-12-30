@@ -22,12 +22,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   return (
     <WorldPointScreen
       variant="access-point"
-      ariaLabel={getTexts('GAME_POI_SCREEN_LABEL', {
-        '{{NAME}}': point.name
-      })}
-      name={point.name}
-      imageUrl={point.imageUrl}
-      available={screen.isAvailable}
+      point={{ ...point, available: screen.isAvailable }}
       closeButton={
         !screen.saveError ? (
           <GameScreenBackButton

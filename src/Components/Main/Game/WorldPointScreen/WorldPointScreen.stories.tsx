@@ -15,7 +15,16 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     variant: 'access-point',
-    ariaLabel: 'Sample value',
-    name: 'Agumon'
+    point: {
+      id: 'sample-id',
+      name: 'Agumon',
+      category: 'Sample value',
+      categoryValue: 'Sample value',
+      available: true,
+      osmUrl: 'Sample value',
+      latitude: 1,
+      longitude: 1,
+      tags: {}
+    }
   } as unknown as ComponentProps<typeof WorldPointScreen>
 }

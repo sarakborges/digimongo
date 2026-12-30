@@ -1,5 +1,7 @@
 import type { FC } from 'react'
 
+import { getTexts } from '@/Helpers/Language'
+
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
@@ -9,15 +11,19 @@ import { WorldPointScreenHeader } from '@/Components/Main/Game/WorldPointScreenH
 
 export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   variant,
-  ariaLabel,
-  name,
-  imageUrl,
+  point,
   children,
   closeButton,
-  controls,
-  available = true
+  controls
 }) => {
-  const accent = variant === 'dungeon' ? 'yellow' : available ? 'blue' : 'lilac'
+  const accent =
+    variant === 'dungeon' ? 'yellow' : point.available ? 'blue' : 'lilac'
+  const ariaLabel = getTexts(
+    variant === 'dungeon'
+      ? 'GAME_DUNGEON_SCREEN_LABEL'
+      : 'GAME_POI_SCREEN_LABEL',
+    { '{{NAME}}': point.name }
+  )
 
   return (
     <GameScreenLayout
@@ -32,8 +38,8 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
         <GameScreenScrollArea>
           <WorldPointScreenHeader
             accent={accent}
-            name={name}
-            imageUrl={imageUrl}
+            name={point.name}
+            imageUrl={point.imageUrl}
           />
           {children}
         </GameScreenScrollArea>
