@@ -1,4 +1,3 @@
-import type { GameNotification } from '../../../Types'
 import type {
   PlayerFriendActionNotifier,
   PlayerFriendOperation,
