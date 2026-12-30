@@ -75,7 +75,6 @@ export function GameListSortScreen<Value extends string>({
                 option={option}
                 active={option.value === sortValue}
                 sortDirection={sortDirection}
-                directionLabel={directionLabel}
                 onSelect={onSortChange}
               />
             ))}

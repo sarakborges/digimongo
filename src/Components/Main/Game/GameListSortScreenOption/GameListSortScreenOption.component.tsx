@@ -1,3 +1,5 @@
+import { getSortDirectionLabel } from '@/Helpers/Systems/Sorting'
+
 import { Button } from '@/DesignSystem/Button'
 
 import '@/Components/Main/Game/GameListSortScreenOption/GameListSortScreenOption.style.css'
@@ -7,7 +9,6 @@ export function GameListSortScreenOption<Value extends string>({
   option,
   active,
   sortDirection,
-  directionLabel,
   onSelect
 }: GameListSortScreenOptionProps<Value>) {
   return (
@@ -23,7 +24,7 @@ export function GameListSortScreenOption<Value extends string>({
       <span
         className="game-list-sort-screen-selected"
         data-active={active ? 'true' : undefined}
-        aria-label={active ? directionLabel : undefined}
+        aria-label={active ? getSortDirectionLabel(sortDirection) : undefined}
         aria-hidden={!active}
       >
         {sortDirection === 'ascending' ? '↑' : '↓'}
