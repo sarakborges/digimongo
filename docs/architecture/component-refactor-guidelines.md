@@ -81,6 +81,8 @@ Respeitar as fronteiras existentes:
 - **Atualizações remotas:** respostas autoritativas do backend e eventos realtime atualizam o cache existente. Não criar cópias paralelas nem sincronizações manuais.
 - **Cache espacial de Access Points:** permanece sob responsabilidade do repositório espacial. Não criar outro cache de query para os mesmos dados.
 - **Estado local de interface:** fica no componente ou hook que possui a interação e o ciclo de vida.
+- **Estado compartilhado de interface e operações do cliente:** preferir Zustand. O store deve conter apenas estado/ações realmente compartilhados; não duplicar nele dados remotos já mantidos pelo TanStack Query.
+- **React Context:** não introduzir novos Contexts sem discutir a necessidade arquitetural. Context só é apropriado quando o valor tem escopo e ciclo de vida claramente delimitados por um provider e não representa estado compartilhado melhor atendido por Zustand. Não criar Context apenas para eliminar props.
 - **Estado derivado:** calcular a partir da fonte de verdade; não armazenar cópias que precisem ser sincronizadas.
 - **Navegação e transições:** pertencem ao sistema que coordena a navegação. Não duplicar controladores em componentes descendentes.
 
