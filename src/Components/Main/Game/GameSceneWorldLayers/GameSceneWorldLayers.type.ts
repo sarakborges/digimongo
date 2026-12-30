@@ -21,8 +21,19 @@ type WorldNotifications = Pick<
   'gameToasts' | 'dismissGameToast'
 >
 
+type WorldInteractions = Pick<
+  ReturnType<typeof useGameWorldSession>['interactions'],
+  | 'selectedEncounter'
+  | 'selectedPointOfInterest'
+  | 'selectedDungeon'
+  | 'isCollectingReward'
+  | 'handleCollectPointOfInterestReward'
+  | 'handleClosePointOfInterest'
+  | 'handleCloseDungeon'
+>
+
 export type GameSceneWorldLayersProps = {
-  interactions: ReturnType<typeof useGameWorldSession>['interactions']
+  interactions: WorldInteractions
   handleJoystickInput: ReturnType<
     typeof useGameWorldSession
   >['map']['handleJoystickInput']

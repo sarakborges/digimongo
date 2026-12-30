@@ -3,21 +3,15 @@ import type { GameSceneWorldLayersProps } from '@/Components/Main/Game/GameScene
 import { GameSceneWorldLayers } from './GameSceneWorldLayers.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-const interactions = new Proxy(
-  {
-    selectedPointOfInterest: null,
-    selectedDungeon: null,
-    selectedEncounter: null,
-    isCollectingReward: false
-  },
-  {
-    get(target, property) {
-      return Reflect.has(target, property)
-        ? Reflect.get(target, property)
-        : () => undefined
-    }
-  }
-)
+const interactions = {
+  selectedPointOfInterest: null,
+  selectedDungeon: null,
+  selectedEncounter: null,
+  isCollectingReward: false,
+  handleCollectPointOfInterestReward: async () => undefined,
+  handleClosePointOfInterest: () => undefined,
+  handleCloseDungeon: () => undefined
+}
 
 const capture = new Proxy(
   {
