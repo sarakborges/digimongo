@@ -1,5 +1,3 @@
-import type { DigimonIVs } from '../../Types'
-
 import {
   MAX_WILD_DIGIMON_LEVEL,
   MIN_WILD_DIGIMON_LEVEL
