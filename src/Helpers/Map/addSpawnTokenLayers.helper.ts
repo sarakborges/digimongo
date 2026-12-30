@@ -1,34 +1,6 @@
-import type { ExpressionSpecification, Map as MapLibreMap } from 'maplibre-gl'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 
-import {
-  GAME_ZOOM,
-  MAP_MAX_ZOOM,
-  MAP_MIN_ZOOM
-} from '../../Constants/Game.constants'
-
-type ZoomRadius = {
-  minimum: number
-  game: number
-  maximum: number
-}
-
-function createRadius({
-  minimum,
-  game,
-  maximum
-}: ZoomRadius): ExpressionSpecification {
-  return [
-    'interpolate',
-    ['linear'],
-    ['zoom'],
-    MAP_MIN_ZOOM,
-    minimum,
-    GAME_ZOOM,
-    game,
-    MAP_MAX_ZOOM,
-    maximum
-  ]
-}
+import { createZoomRadiusExpression } from './createZoomRadiusExpression.helper'
 
 export function addSpawnTokenLayers(
   map: MapLibreMap,
@@ -69,7 +41,7 @@ export function addSpawnTokenLayers(
       type: 'circle',
       source: 'spawn-tokens',
       paint: {
-        'circle-radius': createRadius(layer.radius),
+        'circle-radius': createZoomRadiusExpression(layer.radius),
         'circle-color': resolveColorToken(layer.color),
         ...(layer.opacity === undefined
           ? {}
