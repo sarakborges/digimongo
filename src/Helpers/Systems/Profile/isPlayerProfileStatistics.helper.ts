@@ -2,7 +2,6 @@ import type { PlayerProfileStatistics } from '../../../Types'
 import { isIntegerRecord } from '../../Validation/isIntegerRecord.helper'
 import { isSupportedProfileAttribute } from './isSupportedProfileAttribute.helper'
 
-
 export function isPlayerProfileStatistics(
   value: unknown
 ): value is PlayerProfileStatistics {
@@ -14,7 +13,9 @@ export function isPlayerProfileStatistics(
   const validAttributeCounts =
     statistics.attributeCaptureCounts === undefined ||
     (isIntegerRecord(statistics.attributeCaptureCounts) &&
-      Object.keys(statistics.attributeCaptureCounts).every(isSupportedProfileAttribute))
+      Object.keys(statistics.attributeCaptureCounts).every(
+        isSupportedProfileAttribute
+      ))
 
   return (
     Number.isSafeInteger(statistics.totalDigimonsCaught) &&
@@ -30,7 +31,7 @@ export function isPlayerProfileStatistics(
     Array.isArray(statistics.attributesCaught) &&
     statistics.attributesCaught.every(
       (attribute) =>
-        typeof attribute === 'string' && isValidAttribute(attribute)
+        typeof attribute === 'string' && isSupportedProfileAttribute(attribute)
     ) &&
     (statistics.fieldCaptureCounts === undefined ||
       isIntegerRecord(statistics.fieldCaptureCounts)) &&
