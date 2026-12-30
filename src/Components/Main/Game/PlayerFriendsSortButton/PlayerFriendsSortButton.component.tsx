@@ -38,7 +38,6 @@ export function PlayerFriendsSortButton({
           icon: <FaHashtag aria-hidden="true" />
         }
       ]}
-      sortMenuLabel={sortLabel}
       sortButtonLabel={sortLabel}
       onSortChange={onSortChange}
     />

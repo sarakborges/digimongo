@@ -70,7 +70,7 @@ export function GameListSortScreen<Value extends string>({
             className="game-list-sort-screen-options"
             id={screenId}
             role="menu"
-            aria-label={sortMenuLabel}
+            aria-label={sortMenuLabel ?? sortButtonLabel}
           >
             {sortOptions.map((option) => (
               <GameListSortScreenOption
