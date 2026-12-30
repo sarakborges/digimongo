@@ -3,11 +3,52 @@
 **Branch:** `refactor/shared-game-data-grid`
 **HEAD analisado:** `b0cc38425de38253a2072341121bc829f2b91aeb`
 **Escopo:** `src/Components`, `src/DesignSystem` e os sistemas/hooks/helpers que alimentam esses componentes.
-**Status:** primeiro diagnóstico integral de contratos e estrutura; refatorações ainda não aplicadas.
+**Status:** snapshot histórico do diagnóstico inicial. A seção 0 registra as refatorações aplicadas e o estado conhecido no HEAD atual; as seções seguintes preservam evidências do snapshot original e não devem ser tratadas como inventário atual.
 
 Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props é um sinal de investigação, não um critério automático de refatoração. Semelhança visual, por si só, também não justifica fundir componentes.
 
-## 1. Inventário técnico
+## 0. Estado atual da refatoração
+
+**HEAD atualizado:** `21e776d98683bc47ef9ff764e67d6cfc67ab613f`.
+
+As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
+
+### Alterações aplicadas desde o snapshot
+
+- **Controller:** `useGameController` não achata mais os retornos dos hooks por spread. Expõe os grupos `location`, `cloudSession`, `navigation`, `player` e `world`, além do estado de loading e de mapa ativo. `useGamePlayerSession` agrupa perfil, Digitamas, coleção e notificações; `useGameWorldSession` agrupa interações, mapa e captura.
+- **Camadas de jogo:** `GameSceneScreenLayers` e `GameSceneWorldLayers` recebem contratos específicos dos domínios consumidos, em vez do controller completo. Foram removidos os helpers de repasse `getGameMenuLayerProps` e `getGameWorldOverlayProps`.
+- **Inventário:** `InventoryScreenTabs` foi removido; `InventoryScreen` compõe diretamente `GameSwipePages`. `useInventoryScreen` não recebe mais sete argumentos posicionais: lê inventário e perfil por seus hooks proprietários.
+- **Overlay de requisições:** a prop `enabled` foi removida de `GameRequestOverlay`, pois o consumidor sempre passava `true`.
+- **Amizades:** `PlayerFriendProfileContext` e seu hook foram removidos; o estado de perfil do amigo é passado diretamente ao componente de ações. Cinco helpers de ações de amizade foram consolidados em `executePlayerFriendAction`.
+- **Validação:** guardas locais equivalentes foram substituídos por `isRecord`; foi criado `isIntegerRecord` para mapas de inteiros; `isDailyActivityStreak` foi extraído como type guard; validações de código e recompensas da captura foram separadas.
+- **Tipos:** `StoredCapturedDigimon`, `StoredPlayerProfile` e `CaptureActionResult` foram movidos para arquivos `.type.ts` próprios.
+- **Contratos previamente reduzidos:** no HEAD atual, `GameWorldOverlay` e `DigimonDetailsCarousel` recebem cinco props cada; `PlayerProfileFriendsTabs` recebe cinco props. Esses contratos foram revisados individualmente, não reduzidos por uma meta numérica.
+- **Componente P0 antigo:** `GameCollectionLayer.component.tsx`, citado na seção 2, não existe mais na árvore atual. O bloqueio específico daquele caminho está obsoleto; isso não comprova que o build atual esteja correto.
+
+### Inventário estrutural do HEAD atual
+
+| Medida | Resultado |
+| --- | ---: |
+| Componentes em `src/Components` | 141 |
+| Componentes em `src/DesignSystem` | 8 |
+| Arquivos `.type.ts` em `src/Components` | 134 |
+| Arquivos `.type.ts` em `src/DesignSystem` | 8 |
+| Arquivos TSX, incluindo stories | 278 |
+| Folhas `.style.css` | 122 |
+
+Essas contagens descrevem arquivos, não contratos efetivos de props. O inventário inicial baseado na Compiler API e a classificação dos 25 maiores contratos pertencem ao snapshot antigo; não usar essa tabela como ranking atual sem nova análise.
+
+### Contexto e estado global
+
+`PlayerFriendsContext` continua presente e limitado ao fluxo de amizades. Seu valor contém ações, o callback `notifyGameEvent` e `isFriendsTabActive`; não é a fonte de verdade dos dados remotos do jogador, que permanece no TanStack Query. Nenhum novo Context foi introduzido nesta sequência. A preferência por Zustand deve orientar estado compartilhado real, não transformar callbacks de serviço em estado global apenas para evitar props. O Context existente ainda pode ser reavaliado como decisão arquitetural separada.
+
+### Validação pendente
+
+Os checks do GitHub e as execuções de workflow consultadas para o HEAD atual não retornaram verificações publicadas. `npm run format:check` e `npm run build` não foram executados neste ambiente. Não declarar compilação, formatação ou comportamento visual validados até que esses comandos e os fluxos relevantes sejam executados.
+
+---
+
+## 1. Inventário técnico (snapshot inicial)
 
 A análise combinou inventário de arquivos, TypeScript Compiler API, resolução dos tipos efetivos de props, leitura dos fluxos de composição e comparação estrutural de JSX.
 
@@ -28,7 +69,7 @@ Distribuição dos contratos: 0 props: 15 componentes; 1: 21; 2: 33; 3: 16; 4: 1
 
 O compilador encontrou uma declaração JSX adicional em `DigimonArtwork.component.tsx`: o módulo contém `DigimonArtworkImage` e `DigimonArtwork`.
 
-## 2. Bloqueio P0
+## 2. Bloqueio P0 (snapshot inicial)
 
 ### `GameCollectionLayer.component.tsx` está truncado
 
@@ -44,7 +85,7 @@ Evidências:
 
 **Ação:** restaurar o componente completo, em UTF-8, em uma unidade isolada. Preservar o contrato atual durante essa restauração; redesenhar a responsabilidade de coleção em uma tarefa separada.
 
-## 3. Controller de 88 propriedades
+## 3. Controller de 88 propriedades (snapshot inicial; refatorado no HEAD atual)
 
 `useGameController` agrega por spread navegação, sessão do jogador e mundo/captura. Seu retorno tem **88 propriedades**. Esse contrato inteiro é passado para:
 
@@ -63,7 +104,7 @@ A propriedade de estado deve continuar única:
 
 **Diretriz:** contratos de composição separados por domínio, com somente os dados e callbacks consumidos por cada camada. Não substituir o objeto de 88 campos por outro objeto genérico `controller`, contexto ou manager; não duplicar hooks proprietários nem transformar callbacks do pai em estado global.
 
-## 4. Prop drilling e estado global confirmados
+## 4. Prop drilling e estado global confirmados (snapshot inicial; revalidar antes de agir)
 
 ### Coleção
 
@@ -100,7 +141,7 @@ São recursos globais repassados por três níveis. O consumidor da evolução d
 
 `profileName` e `experience` também percorrem o overlay só para chegar a `PlayerProfileButton`, que pode ler o perfil diretamente. Toasts, joystick e callbacks de navegação pertencem ao proprietário atual: não criar uma segunda instância de notificações/navegação.
 
-## 5. Componentes roteadores sem responsabilidade própria
+## 5. Componentes roteadores sem responsabilidade própria (snapshot inicial)
 
 Dois componentes apenas escolhem um ramo e encaminham props:
 
@@ -111,7 +152,7 @@ Renderizar esses ramos diretamente no proprietário de cada `renderPage` elimina
 
 `GameMenuLayer` e `GameCaptureLayer` também fazem roteamento, mas têm responsabilidade de composição real. Seus contratos devem ser revisados por ramo; não devem receber um controller global.
 
-## 6. Classificação dos 25 maiores contratos
+## 6. Classificação dos 25 maiores contratos (snapshot inicial; não representa o HEAD atual)
 
 | Componente                         | Props | Diagnóstico                                                     |
 | ---------------------------------- | ----: | --------------------------------------------------------------- |
@@ -141,7 +182,7 @@ Renderizar esses ramos diretamente no proprietário de cada `renderPage` elimina
 | `CaptureScreenArena`               |     8 | Manter: refs, hitbox, movimento, imagem e pointer input         |
 | `WorldPointScreen`                 |     8 | Manter: shell genérico de Access Point e Dungeon                |
 
-## 7. Reutilização existente a preservar
+## 7. Reutilização existente a preservar (snapshot inicial)
 
 A comparação semântica encontrou abstrações boas que devem ser ampliadas, não substituídas:
 
@@ -156,7 +197,7 @@ A comparação semântica encontrou abstrações boas que devem ser ampliadas, n
 
 `GameListItem` e `GameDataTableEntry` têm layouts diferentes e devem continuar distintos. Revisar duplicação da entrada de artwork e nomes de domínio em variantes (`inventory`, `training-resource`, `digitama`) antes de definir uma API de apresentação genérica. Design System não deve conhecer regras de gameplay.
 
-## 8. Estrutura e organização
+## 8. Estrutura e organização (snapshot inicial)
 
 ### Diretórios de componentes
 
@@ -199,7 +240,7 @@ A lista identifica funções nomeadas de topo. A divisão deve conferir exports,
 - Não foram encontrados arquivos `.tsx` em `src/GameData`; os catálogos estão em TypeScript.
 - O limite de linhas não comprova responsabilidade única.
 
-## 9. Ordem recomendada
+## 9. Ordem recomendada (snapshot inicial; reordenar após nova auditoria)
 
 1. Restaurar compilação: reconstruir `GameCollectionLayer.component.tsx` completo e UTF-8, sem misturar redesenho do contrato.
 2. Corrigir a fronteira do controller de 88 propriedades, preservando o dono de navegação, coleção, notificações e captura.
@@ -213,7 +254,7 @@ A lista identifica funções nomeadas de topo. A divisão deve conferir exports,
 
 Cada etapa deve ser subdividida em commits pequenos por responsabilidade. Essa ordem não permite juntar migração de diretórios, divisão de helpers e alterações de telas em um único commit.
 
-## 10. Validação inicial
+## 10. Validação inicial do snapshot original
 
 No HEAD analisado:
 
