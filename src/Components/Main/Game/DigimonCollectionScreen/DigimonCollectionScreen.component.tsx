@@ -1,18 +1,10 @@
-import { useMemo } from 'react'
 import type { FC } from 'react'
-
-import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import { getTexts } from '@/Helpers/Language'
-import {
-  readPlayerCollection,
-  useDigimonCollectionScreen
-} from '@/Helpers/Systems/Collection'
+import { useDigimonCollectionScreen } from '@/Helpers/Systems/Collection'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas'
-import { usePlayerCloudState } from '@/Helpers/Systems/PlayerCloud'
-import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { DigimonCollectionDigimonPage } from '@/Components/Main/Game/DigimonCollectionDigimonPage'
 import { DigimonCollectionSearch } from '@/Components/Main/Game/DigimonCollectionSearch'
@@ -31,22 +23,8 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   onSelect,
   onVisibleDigimonIdsChange
 }) => {
-  const { data: storedCollection } = usePlayerCloudState(
-    (state) => state.collection
-  )
-  const collection = useMemo(
-    () => readPlayerCollection(storedCollection),
-    [storedCollection]
-  )
   const { digitamas } = usePlayerDigitamas()
-  const { profile } = usePlayerProfile()
-  const speciesById = DIGIMON_SPECIES
-  const screen = useDigimonCollectionScreen({
-    collection,
-    speciesById,
-    sortPreferences: profile?.digimonCollectionSort,
-    onVisibleDigimonIdsChange
-  })
+  const screen = useDigimonCollectionScreen({ onVisibleDigimonIdsChange })
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
     tabValues: CollectionTabs.DIGIMON_COLLECTION_TAB_VALUES,
@@ -67,7 +45,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       tabs={
         <CollectionTabs.DigimonCollectionTabs
           activeTab={screen.activeTab}
-          collectionCount={collection.length}
+          collectionCount={screen.collectionCount}
           digitamaCount={digitamas.length}
           onChange={swipe.navigateTo}
         />
@@ -109,7 +87,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
             <GameScreenScrollArea>
               {tab === 'digimons' ? (
                 <DigimonCollectionDigimonPage
-                  collectionCount={collection.length}
+                  collectionCount={screen.collectionCount}
                   displayFormat={screen.displayFormat}
                   visibleDigimons={screen.visibleDigimons}
                   sortMethod={screen.sortMethod}
