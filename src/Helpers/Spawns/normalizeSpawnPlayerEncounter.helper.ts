@@ -1,9 +1,6 @@
 import type { SpawnPlayerEncounter } from '../../Types'
 import { isDigimonIVs } from '../Systems/Collection/isDigimonIVs.helper'
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
+import { isRecord } from '../Validation/isRecord.helper'
 
 function getAttackId(value: unknown, legacyAttack: unknown): string | null {
   if (typeof value === 'string') {
