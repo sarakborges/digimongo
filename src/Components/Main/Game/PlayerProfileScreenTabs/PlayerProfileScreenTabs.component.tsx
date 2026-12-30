@@ -29,21 +29,21 @@ export function PlayerProfileScreenTabs({
     : null
   const tabs: GameTabOption<'me' | 'friends'>[] = [
     { value: 'me', label: getTexts('GAME_PLAYER_PROFILE_TAB_ME') },
-    { value: 'friends', label: getTexts('GAME_PLAYER_PROFILE_TAB_FRIENDS') }
+    {
+      value: 'friends',
+      label: getTexts('GAME_PLAYER_PROFILE_TAB_FRIENDS'),
+      onSelect: () => {
+        onSelectFriend(null)
+        setFriendsListResetKey((current) => current + 1)
+      }
+    }
   ]
 
   return (
     <GameSwipeTabPanel
       activeTab={activeTab}
       tabs={tabs}
-      ariaLabel={getTexts('GAME_PLAYER_PROFILE_LABEL')}
       onChange={setActiveTab}
-      onTabSelect={(tab) => {
-        if (tab === 'friends') {
-          onSelectFriend(null)
-          setFriendsListResetKey((current) => current + 1)
-        }
-      }}
       renderPage={(tab, onBoundarySwipe) =>
         tab === 'me' ? (
           <PlayerProfileMeTab />

@@ -8,16 +8,12 @@ import { GameTabs } from '@/Components/Main/Game/GameTabs'
 export function GameSwipeTabPanel<Value extends string>({
   activeTab,
   tabs,
-  ariaLabel,
   onChange,
-  onTabSelect,
   onBoundarySwipe,
-  renderPage,
-  size,
-  enterAnimation,
-  role
+  renderPage
 }: GameSwipeTabPanelProps<Value>) {
   const tabValues = tabs.map(({ value }) => value)
+  const compact = tabs.length > 2
   const swipe = useGameTabsSwipe({
     activeTab,
     tabValues,
@@ -27,25 +23,22 @@ export function GameSwipeTabPanel<Value extends string>({
 
   return (
     <GameScreenContentPanel
-      enterAnimation={enterAnimation}
+      enterAnimation={compact ? 'slide-in-from-left' : undefined}
       touchAction="pan-y"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
       onPointerMove={swipe.handlePointerMove}
       onPointerUp={swipe.handlePointerUp}
       onPointerCancel={swipe.handlePointerCancel}
-      role={role}
+      role="tabpanel"
       variant="subtabs"
     >
       <GameTabs
         activeTab={activeTab}
         tabs={tabs}
-        ariaLabel={ariaLabel}
-        size={size}
-        onChange={(tab) => {
-          swipe.navigateTo(tab)
-          onTabSelect?.(tab)
-        }}
+        ariaLabel={tabs.map(({ label }) => label).join(', ')}
+        size={compact ? 'small' : 'default'}
+        onChange={swipe.navigateTo}
       />
       <GameSwipePages
         items={tabValues}

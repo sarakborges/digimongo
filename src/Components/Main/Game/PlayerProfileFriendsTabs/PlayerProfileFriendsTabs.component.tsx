@@ -35,10 +35,6 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
     <GameSwipeTabPanel
       activeTab={activeTab}
       tabs={tabs}
-      ariaLabel={getTexts('GAME_FRIENDS_TABS_LABEL')}
-      size="small"
-      enterAnimation="slide-in-from-left"
-      role="tabpanel"
       onChange={setActiveTab}
       onBoundarySwipe={props.onBoundarySwipe}
       renderPage={(tab) => {

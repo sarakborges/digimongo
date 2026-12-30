@@ -2,6 +2,7 @@ export type GameTabOption<Value extends string> = {
   value: Value
   label: string
   subtitle?: string
+  onSelect?: (tab: Value) => void
 }
 
 export type GameTabsProps<Value extends string> = {

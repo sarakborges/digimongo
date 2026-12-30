@@ -27,7 +27,10 @@ export function GameTabs<Value extends string>({
             role="tab"
             data-active={activeTab === tab.value}
             aria-selected={activeTab === tab.value}
-            onClick={() => onChange(tab.value)}
+            onClick={() => {
+              onChange(tab.value)
+              tab.onSelect?.(tab.value)
+            }}
           >
             <span className="game-tab-title">{tab.label}</span>
             {tab.subtitle && (
