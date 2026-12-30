@@ -7,7 +7,7 @@ import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/d
 import { GameMenuLayer } from '@/Components/Main/Game/GameMenuLayer'
 import type { GameSceneScreenLayersProps } from '@/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.type'
 import { getGameMenuLayerProps } from '@/Components/Main/Game/GameSceneScreenLayers/getGameMenuLayerProps.helper'
-import '@/Components/Main/Game/GameTransitionLayer/GameTransitionLayer.style.css'
+import '@/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.style.css'
 
 export function GameSceneScreenLayers({
   controller,
