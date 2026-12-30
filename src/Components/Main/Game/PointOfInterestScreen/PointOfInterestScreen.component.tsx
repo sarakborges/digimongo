@@ -36,7 +36,15 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
           />
         ) : null
       }
-      controls={<PointOfInterestRewardControls {...screen} />}
+      controls={
+        <PointOfInterestRewardControls
+          isSaving={screen.isSaving}
+          saveError={screen.saveError}
+          isAvailable={screen.isAvailable}
+          cooldownRemainingMs={screen.cooldownRemainingMs}
+          handleCollectReward={screen.handleCollectReward}
+        />
+      }
     >
       {!profile?.seenPages.includes('poi') && (
         <FirstVisitIntroductionModal

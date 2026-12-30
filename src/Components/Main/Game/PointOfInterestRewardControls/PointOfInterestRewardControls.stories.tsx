@@ -18,9 +18,7 @@ export const Default: Story = {
     isSaving: false,
     saveError: null,
     isAvailable: true,
-    cooldownRemainingMs: 1,
-    remainingTime: 'Sample value',
-    handleCollectReward: async () => undefined,
-    handleRetry: async () => undefined
+    cooldownRemainingMs: 1000,
+    handleCollectReward: async () => undefined
   } as unknown as ComponentProps<typeof PointOfInterestRewardControls>
 }

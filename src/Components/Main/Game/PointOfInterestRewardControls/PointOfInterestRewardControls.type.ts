@@ -3,7 +3,5 @@ export type PointOfInterestRewardControlsProps = {
   saveError: string | null
   isAvailable: boolean
   cooldownRemainingMs: number
-  remainingTime: string
   handleCollectReward: () => Promise<void>
-  handleRetry: () => Promise<void>
 }

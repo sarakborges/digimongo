@@ -1,5 +1,6 @@
 import type { FC } from 'react'
 
+import { formatCooldownRemaining } from '@/Helpers/Systems/PointOfInterest/formatCooldownRemaining.helper'
 import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
@@ -15,17 +16,17 @@ export const PointOfInterestRewardControls: FC<
   saveError,
   isAvailable,
   cooldownRemainingMs,
-  remainingTime,
-  handleCollectReward,
-  handleRetry
+  handleCollectReward
 }) => {
+  const remainingTime = formatCooldownRemaining(cooldownRemainingMs)
+
   return (
     <div className="point-of-interest-screen-reward">
       <AsyncOperationFeedback
         isSaving={isSaving}
         errorMessage={saveError}
         retryLabel={getTexts('GAME_POI_RETRY')}
-        onRetry={handleRetry}
+        onRetry={handleCollectReward}
       />
       {!saveError && (
         <Button

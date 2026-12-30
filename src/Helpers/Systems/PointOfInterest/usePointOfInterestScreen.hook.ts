@@ -5,7 +5,6 @@ import type {
   PointOfInterest
 } from '../../../Types'
 import { getTexts } from '../../Language'
-import { formatCooldownRemaining } from './formatCooldownRemaining.helper'
 
 type UsePointOfInterestScreenProps = {
   point: PointOfInterest
@@ -80,8 +79,6 @@ export function usePointOfInterestScreen({
     isAvailable: point.available && !isCoolingDown,
     isSaving,
     saveError,
-    remainingTime: formatCooldownRemaining(cooldownRemainingMs),
-    handleCollectReward,
-    handleRetry: handleCollectReward
+    handleCollectReward
   }
 }
