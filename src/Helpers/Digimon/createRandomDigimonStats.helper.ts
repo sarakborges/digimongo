@@ -1,16 +1,16 @@
 import type { DigimonIVs } from '../../Types'
-import { getRandomDigimonIV } from './getRandomDigimonIV.helper'
 
 import {
   MAX_WILD_DIGIMON_LEVEL,
   MIN_WILD_DIGIMON_LEVEL
 } from '../../Constants/Game.constants'
 
+import { getRandomDigimonIV } from './getRandomDigimonIV.helper'
+
 type RandomDigimonStats = {
   level: number
   ivs: DigimonIVs
 }
-
 
 export function createRandomDigimonStats(): RandomDigimonStats {
   const availableHalfLevels =
