@@ -3,7 +3,6 @@ import { isDigimonIVs } from '../Systems/Collection/isDigimonIVs.helper'
 import { isRecord } from '../Validation/isRecord.helper'
 import { getSpawnAttackId } from './getSpawnAttackId.helper'
 
-
 export function normalizeSpawnPlayerEncounter(
   value: unknown
 ): SpawnPlayerEncounter | null {
@@ -18,7 +17,10 @@ export function normalizeSpawnPlayerEncounter(
   }
 
   const encounter = value.encounter
-  const fastAttackId = getSpawnAttackId(encounter.fastAttackId, encounter.fastAttack)
+  const fastAttackId = getSpawnAttackId(
+    encounter.fastAttackId,
+    encounter.fastAttack
+  )
   const chargedAttackId = getSpawnAttackId(
     encounter.chargedAttackId,
     encounter.chargedAttack
