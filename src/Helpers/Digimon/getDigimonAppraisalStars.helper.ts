@@ -1,18 +1,12 @@
 import type { DigimonIVs } from '../../Types'
+import { normalizeDigimonIV } from './normalizeDigimonIV.helper'
 
-function normalizeIV(value: number | undefined): number {
-  if (value === undefined || !Number.isFinite(value)) {
-    return 0
-  }
-
-  return Math.min(15, Math.max(0, Math.trunc(value)))
-}
 
 export function getDigimonAppraisalStars(ivs: DigimonIVs | undefined): number {
   const totalIVs =
-    normalizeIV(ivs?.attack) +
-    normalizeIV(ivs?.defense) +
-    normalizeIV(ivs?.stamina)
+    normalizeDigimonIV(ivs?.attack) +
+    normalizeDigimonIV(ivs?.defense) +
+    normalizeDigimonIV(ivs?.stamina)
 
   if (totalIVs >= 37) {
     return 3
