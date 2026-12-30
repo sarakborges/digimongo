@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `0d8644de67e2b78f98735a0f5a1a680db100ca76`.
+**HEAD atualizado:** `20fed205c7480681f4c163b6e247db3f5cef93f5`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
