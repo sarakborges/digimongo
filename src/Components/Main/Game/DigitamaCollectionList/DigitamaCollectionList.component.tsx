@@ -10,16 +10,6 @@ import type { DigitamaCollectionListProps } from '@/Components/Main/Game/Digitam
 import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
 import '@/Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList.style.css'
 
-function getDigitamaPresentation(digitamaId?: string) {
-  const fieldId = DIGITAMA_BY_ID[digitamaId ?? '']?.fieldId
-  const field = DIGIMON_FIELD_BY_ID[fieldId ?? '']
-
-  return {
-    name: field?.name ?? getTexts('DIGIMON_FIELD_UNKNOWN'),
-    image: field ? `/digitamas/${field.id}.png` : undefined
-  }
-}
-
 export function DigitamaCollectionList({
   digitamas
 }: DigitamaCollectionListProps) {
@@ -38,20 +28,21 @@ export function DigitamaCollectionList({
         items={digitamas}
         getKey={(digitama) => digitama.id}
         renderItem={(digitama) => {
-          const presentation = getDigitamaPresentation(digitama.digitamaId)
+          const fieldId = DIGITAMA_BY_ID[digitama.digitamaId ?? '']?.fieldId
+          const field = DIGIMON_FIELD_BY_ID[fieldId ?? '']
 
           return (
             <GameDataTableEntry
               visual={
-                presentation.image ? (
+                field ? (
                   <img
                     className="digitama-collection-list-artwork"
-                    src={presentation.image}
+                    src={`/digitamas/${field.id}.png`}
                     alt=""
                   />
                 ) : null
               }
-              title={presentation.name}
+              title={field?.name ?? getTexts('DIGIMON_FIELD_UNKNOWN')}
             />
           )
         }}
