@@ -1,6 +1,6 @@
-import type { useGameNavigation } from '@/Helpers/Systems/Navigation/useGameNavigation.hook'
 import type { useGamePlayerSession } from '@/Helpers/Systems/Game/useGamePlayerSession.hook'
 import type { useGameWorldSession } from '@/Helpers/Systems/Game/useGameWorldSession.hook'
+import type { GameWorldOverlayScreen } from '@/Components/Main/Game/GameWorldOverlay/GameWorldOverlay.type'
 
 type WorldCapture = Pick<
   ReturnType<typeof useGameWorldSession>['capture'],
@@ -39,6 +39,6 @@ export type GameSceneWorldLayersProps = {
   >['map']['handleJoystickInput']
   capture: WorldCapture
   notifications: WorldNotifications
-  onNavigate: ReturnType<typeof useGameNavigation>['transitionTo']
+  onNavigate: (screen: GameWorldOverlayScreen) => void
   isMapActive: boolean
 }
