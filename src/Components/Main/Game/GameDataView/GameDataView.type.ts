@@ -8,8 +8,6 @@ export type GameDataViewItemPresentation = {
   meta?: ReactNode
   description?: ReactNode
   ariaLabel: string
-  metaPosition?: 'before-artwork' | 'after-title'
-  artworkEffect?: 'none' | 'glow'
 }
 
 export type GameDataViewProps<Item extends { id: string | number }> = {

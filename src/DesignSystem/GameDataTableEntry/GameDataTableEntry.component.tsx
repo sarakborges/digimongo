@@ -7,34 +7,17 @@ export function GameDataTableEntry({
   visual,
   title,
   meta,
-  ariaLabel,
   onClick,
-  metaPosition = 'after-title',
-  artworkEffect = 'none',
-  artwork,
   variant
 }: GameDataTableEntryProps) {
-  const metaElement =
-    meta === undefined || meta === null ? null : (
-      <span className="game-data-table-entry-meta">{meta}</span>
-    )
   const content = (
     <>
-      {metaPosition === 'before-artwork' && metaElement}
-      {artwork ? (
-        <img
-          className="game-data-table-entry-artwork"
-          src={artwork}
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-        />
-      ) : (
-        <span className="game-data-table-entry-visual">{visual}</span>
-      )}
+      <span className="game-data-table-entry-visual">{visual}</span>
       <span className="game-data-table-entry-copy">
         <strong className="game-data-table-entry-title">{title}</strong>
-        {metaPosition === 'after-title' && metaElement}
+        {meta != null && (
+          <span className="game-data-table-entry-meta">{meta}</span>
+        )}
       </span>
     </>
   )
@@ -52,10 +35,7 @@ export function GameDataTableEntry({
       type="button"
       variant="ghost"
       data-control="game-data-table-entry"
-      aria-label={ariaLabel}
       onClick={onClick}
-      data-meta-position={metaPosition}
-      data-artwork-effect={artworkEffect}
       data-variant={variant}
     >
       {content}

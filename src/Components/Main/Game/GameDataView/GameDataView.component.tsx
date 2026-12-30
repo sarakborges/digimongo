@@ -33,9 +33,6 @@ export function GameDataView<Item extends { id: string | number }>({
                     visual={presentation.visual}
                     title={presentation.title}
                     meta={presentation.meta}
-                    ariaLabel={presentation.ariaLabel}
-                    metaPosition={presentation.metaPosition}
-                    artworkEffect={presentation.artworkEffect}
                     onClick={() => onSelect(item)}
                   />
                 )
