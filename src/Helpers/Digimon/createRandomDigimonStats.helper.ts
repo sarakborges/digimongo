@@ -7,12 +7,7 @@ import {
 
 import { getRandomDigimonIV } from './getRandomDigimonIV.helper'
 
-type RandomDigimonStats = {
-  level: number
-  ivs: DigimonIVs
-}
-
-export function createRandomDigimonStats(): RandomDigimonStats {
+export function createRandomDigimonStats() {
   const availableHalfLevels =
     (MAX_WILD_DIGIMON_LEVEL - MIN_WILD_DIGIMON_LEVEL) * 2 + 1
   const level =
