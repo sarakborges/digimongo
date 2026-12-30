@@ -40,7 +40,6 @@ export function PlayerFriendsSortButton({
       ]}
       sortMenuLabel={sortLabel}
       sortButtonLabel={sortLabel}
-      directionLabel={directionLabel}
       onSortChange={onSortChange}
     />
   )
