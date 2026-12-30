@@ -1,3 +1,6 @@
+import { useEffect, useRef } from 'react'
+
+import { animateCaptureFailureResult } from '@/Helpers/Systems/Capture/animateCaptureFailureResult.helper'
 import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
@@ -7,14 +10,32 @@ import '@/Components/Main/Game/CaptureScreenFailureResult/CaptureScreenFailureRe
 import type { CaptureScreenFailureResultProps } from '@/Components/Main/Game/CaptureScreenFailureResult/CaptureScreenFailureResult.type'
 
 export function CaptureScreenFailureResult({
-  resultRef,
-  messageRef,
-  actionRef,
-  isSavingDismissal,
-  dismissSaveError,
+  status,
   onRetryDismissal,
   onExit
 }: CaptureScreenFailureResultProps) {
+  const resultRef = useRef<HTMLDivElement | null>(null)
+  const messageRef = useRef<HTMLDivElement | null>(null)
+  const actionRef = useRef<HTMLDivElement | null>(null)
+  const isSavingDismissal = status === 'saving'
+  const dismissSaveError = status === 'error'
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+    const animations = animateCaptureFailureResult(
+      {
+        result: resultRef.current,
+        message: messageRef.current,
+        action: actionRef.current
+      },
+      reducedMotion
+    )
+
+    return () => animations.forEach((animation) => animation.cancel())
+  }, [])
+
   return (
     <div ref={resultRef} className="capture-screen-result" data-state="failed">
       <div ref={messageRef} className="capture-screen-failure-message">

@@ -72,11 +72,13 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
       </div>
       {minigame.status === 'failed' && failure.failureTransitionComplete && (
         <CaptureScreenFailureResult
-          resultRef={failure.resultRef}
-          messageRef={failure.messageRef}
-          actionRef={failure.actionRef}
-          isSavingDismissal={failure.isSavingDismissal}
-          dismissSaveError={failure.dismissSaveError}
+          status={
+            failure.isSavingDismissal
+              ? 'saving'
+              : failure.dismissSaveError
+                ? 'error'
+                : 'idle'
+          }
           onRetryDismissal={failure.retryFlee}
           onExit={onExit}
         />

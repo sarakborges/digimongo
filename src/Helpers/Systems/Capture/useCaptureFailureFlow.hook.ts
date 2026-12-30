@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { RefObject } from 'react'
 
 import { useAsyncOperation } from '../AsyncOperation'
-import { animateCaptureFailureResult } from './animateCaptureFailureResult.helper'
 import { animateDigimonEscape } from './animateDigimonEscape.helper'
 
 type UseCaptureFailureFlowProps = {
@@ -28,9 +27,6 @@ export function useCaptureFailureFlow({
   const retryFlee = useCallback(async () => {
     await dismissalOperation.retry()
   }, [dismissalOperation.retry])
-  const resultRef = useRef<HTMLDivElement | null>(null)
-  const messageRef = useRef<HTMLDivElement | null>(null)
-  const actionRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     if (status !== 'failed') return
@@ -62,31 +58,10 @@ export function useCaptureFailureFlow({
     }
   }, [persistFlee, status, targetRef])
 
-  useEffect(() => {
-    if (!failureTransitionComplete) return
-
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-    const animations = animateCaptureFailureResult(
-      {
-        result: resultRef.current,
-        message: messageRef.current,
-        action: actionRef.current
-      },
-      reducedMotion
-    )
-
-    return () => animations.forEach((animation) => animation.cancel())
-  }, [failureTransitionComplete])
-
   return {
     failureTransitionComplete,
     isSavingDismissal: dismissalOperation.isRunning,
     dismissSaveError: dismissalOperation.hasError,
-    retryFlee,
-    resultRef,
-    messageRef,
-    actionRef
+    retryFlee
   }
 }
