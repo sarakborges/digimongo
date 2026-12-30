@@ -1,5 +1,3 @@
-import type { ComponentProps } from 'react'
-
 import { GameListGroups } from './GameListGroups.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -13,17 +11,19 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  args: {
-    groups: [
-      { label: 'First group', items: ['Alpha', 'Beta'] },
-      { label: 'Second group', items: ['Gamma', 'Delta'] }
-    ],
-    renderItems: (items: readonly unknown[]) => (
-      <ul>
-        {items.map((item, index) => (
-          <li key={index}>{String(item)}</li>
-        ))}
-      </ul>
-    )
-  } as unknown as ComponentProps<typeof GameListGroups>
+  render: () => (
+    <GameListGroups
+      groups={[
+        { label: 'First group', items: ['Alpha', 'Beta'] },
+        { label: 'Second group', items: ['Gamma', 'Delta'] }
+      ]}
+      renderItems={(items) => (
+        <ul>
+          {items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      )}
+    />
+  )
 }
