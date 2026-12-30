@@ -1,3 +1,6 @@
+import { getNominatimCity } from './getNominatimCity.helper'
+import { getPhotonCity } from './getPhotonCity.helper'
+
 const CITY_LOOKUP_CACHE = new Map<string, Promise<string | undefined>>()
 
 export function reverseGeocodeCity(
@@ -15,16 +18,9 @@ export function reverseGeocodeCity(
     return cachedLookup
   }
 
-  const lookup = import('./getPhotonCity.helper')
-    .then(({ getPhotonCity }) => getPhotonCity(coordinates, language))
+  const lookup = getPhotonCity(coordinates, language)
     .catch(() => undefined)
-    .then(
-      (city) =>
-        city ??
-        import('./getNominatimCity.helper').then(({ getNominatimCity }) =>
-          getNominatimCity(coordinates, language)
-        )
-    )
+    .then((city) => city ?? getNominatimCity(coordinates, language))
     .catch(() => undefined)
     .then((city) => {
       if (!city) {
