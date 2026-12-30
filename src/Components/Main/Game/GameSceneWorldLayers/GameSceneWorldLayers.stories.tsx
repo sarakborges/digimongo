@@ -22,6 +22,8 @@ const interactions = new Proxy(
 const capture = new Proxy(
   {
     lastCaptureRewards: null,
+    lastCapturedDigimon: null,
+    pendingSpeciesId: null,
     captureSaveError: null,
     isSavingCapture: false
   },
@@ -38,8 +40,6 @@ const args = {
   interactions,
   handleJoystickInput: () => undefined,
   capture,
-  selectedSpecies: null,
-  capturedSpecies: null,
   notifications: {
     gameToasts: [],
     dismissGameToast: () => undefined

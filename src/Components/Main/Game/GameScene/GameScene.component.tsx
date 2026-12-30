@@ -77,8 +77,6 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
                 interactions={world.interactions}
                 handleJoystickInput={world.map.handleJoystickInput}
                 capture={world.capture}
-                selectedSpecies={world.selectedSpecies}
-                capturedSpecies={world.capturedSpecies}
                 notifications={player.notifications}
                 onNavigate={controller.navigation.transitionTo}
                 isMapActive={isMapActive}
