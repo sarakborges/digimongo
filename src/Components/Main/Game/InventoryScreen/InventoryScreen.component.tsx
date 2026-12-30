@@ -7,12 +7,13 @@ import {
 
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
 import { GameTabs } from '@/Components/Main/Game/GameTabs'
 import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
 import type { InventoryScreenProps } from '@/Components/Main/Game/InventoryScreen/InventoryScreen.type'
 import { InventoryScreenControls } from '@/Components/Main/Game/InventoryScreenControls'
 import { InventoryScreenStatus } from '@/Components/Main/Game/InventoryScreenStatus'
-import { InventoryScreenTabs } from '@/Components/Main/Game/InventoryScreenTabs'
+import { InventoryScreenTabPage } from '@/Components/Main/Game/InventoryScreenTabPage'
 
 const inventoryTabValues: readonly InventoryScreenTab[] = ['items', 'resources']
 
@@ -66,12 +67,19 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
     >
       <InventoryScreenStatus status={screen.status} />
       {screen.status === 'ready' && (
-        <InventoryScreenTabs
-          screen={screen}
+        <GameSwipePages
+          items={inventoryTabValues}
+          activeIndex={inventoryTabValues.indexOf(screen.activeTab)}
           pageStyle={swipe.pageStyle}
-          interactionState={swipe.interactionState}
-          targetIndex={swipe.targetIndex}
           onTransitionEnd={swipe.handleTransitionEnd}
+          renderPage={(tab) => (
+            <InventoryScreenTabPage
+              tab={tab}
+              itemCategories={screen.itemCategories}
+              resourceCategories={screen.resourceCategories}
+              displayFormat={screen.displayFormat}
+            />
+          )}
         />
       )}
     </GameScreenLayout>
