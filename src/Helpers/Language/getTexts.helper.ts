@@ -2,15 +2,15 @@ import * as EnTexts from '../../GameData/Texts/En'
 
 import {
   DEFAULT_LANGUAGE,
-  type SupportedLanguage,
-  TEXT_LOCALES
+  type SupportedLanguage
 } from '../../Constants/Language.constants'
+import type { TextKey } from './TextKey.type'
 
 const translations = {
   en: { ...EnTexts }
 }
 
-export type TextKey = keyof typeof EnTexts
+export type { TextKey }
 
 export function getTexts(
   key: TextKey,
@@ -32,16 +32,4 @@ export function getTexts(
     (text, replaceKey) => text.replaceAll(replaceKey, replace[replaceKey]),
     value
   )
-}
-
-export function getTextLocale(
-  language: SupportedLanguage = DEFAULT_LANGUAGE
-): string {
-  return TEXT_LOCALES[language]
-}
-
-export function getTextLanguage(
-  language: SupportedLanguage = DEFAULT_LANGUAGE
-): string {
-  return language
 }
