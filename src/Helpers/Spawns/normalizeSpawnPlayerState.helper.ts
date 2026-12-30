@@ -1,9 +1,6 @@
 import type { SpawnPlayerState } from '../../Types'
+import { isRecord } from '../Validation/isRecord.helper'
 import { normalizeSpawnPlayerEncounter } from './normalizeSpawnPlayerEncounter.helper'
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
 
 export function normalizeSpawnPlayerState(value: unknown): SpawnPlayerState {
   if (!isRecord(value)) {
