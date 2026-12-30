@@ -1,5 +1,6 @@
 import { FaPencil } from 'react-icons/fa6'
 
+import { getDigimonAttributePresentation } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
@@ -11,20 +12,20 @@ import type { DigimonSpeciesIdentityProps } from '@/Components/Main/Game/Digimon
 
 export function DigimonSpeciesIdentity({
   displayName,
-  speciesImage,
-  speciesName,
-  attribute,
-  attributeImage,
-  fields,
+  species,
   onRequestRename
 }: DigimonSpeciesIdentityProps) {
+  const { attribute, attributeImage } = getDigimonAttributePresentation(
+    species?.attribute
+  )
+
   return (
     <div className="digimon-species-identity">
       <div className="digimon-species-identity-visual">
         <DigimonArtwork
           className="digimon-species-identity-artwork"
-          src={speciesImage}
-          alt={speciesName ?? ''}
+          src={species?.image}
+          alt={species?.name ?? ''}
           draggable={false}
         />
       </div>
@@ -54,7 +55,7 @@ export function DigimonSpeciesIdentity({
         <DigimonDetailsClassification
           attribute={attribute}
           attributeImage={attributeImage}
-          fields={fields}
+          fields={species?.fields ?? []}
         />
       </div>
     </div>

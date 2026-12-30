@@ -5,7 +5,6 @@ import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import {
   getDigimonAppraisalStars,
-  getDigimonAttributePresentation,
   getDigimonCp,
   getDigimonDisplayName
 } from '@/Helpers/Digimon'
@@ -30,9 +29,6 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
 }) => {
   const species = DIGIMON_SPECIES[digimon.speciesId]
   const displayName = getDigimonDisplayName(digimon, species)
-  const { attribute, attributeImage } = getDigimonAttributePresentation(
-    species?.attribute
-  )
   const levelProgress = Math.max(0, Math.min(digimon.level ?? 0, 50)) * 2
   const ivs = [
     { name: getTexts('DIGIMON_STAT_ATTACK'), value: digimon.ivs?.attack || 0 },
@@ -57,11 +53,7 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
             displayName={displayName}
             cp={getDigimonCp(species, digimon)}
             levelProgress={levelProgress}
-            speciesImage={species?.image}
-            speciesName={species?.name}
-            attribute={attribute}
-            attributeImage={attributeImage}
-            fields={species?.fields ?? []}
+            species={species}
             onRequestRename={onRequestRename}
           />
           <DigimonDetailsEvaluation

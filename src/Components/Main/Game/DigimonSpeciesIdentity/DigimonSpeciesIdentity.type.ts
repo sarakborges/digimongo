@@ -1,9 +1,7 @@
+import type { DigimonSpecies } from '../../../../Types'
+
 export type DigimonSpeciesIdentityProps = {
   displayName: string
-  speciesImage?: string
-  speciesName?: string
-  attribute: string
-  attributeImage?: string
-  fields: string[]
+  species?: DigimonSpecies
   onRequestRename?: () => void
 }

@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import { AGUMON_SPECIES } from '@/GameData/Digimon'
 
 import { DigimonDetailsHero } from './DigimonDetailsHero.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -14,10 +14,9 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    displayName: 'Sample value',
+    displayName: 'Agumon',
+    species: AGUMON_SPECIES,
     cp: 125,
-    levelProgress: 1,
-    attribute: 'Vaccine',
-    fields: ['Sample value']
-  } as unknown as ComponentProps<typeof DigimonDetailsHero>
+    levelProgress: 1
+  }
 }
