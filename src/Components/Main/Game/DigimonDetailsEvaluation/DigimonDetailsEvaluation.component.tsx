@@ -10,7 +10,9 @@ import '@/Components/Main/Game/DigimonDetailsEvaluation/DigimonDetailsEvaluation
 import type { DigimonDetailsEvaluationProps } from '@/Components/Main/Game/DigimonDetailsEvaluation/DigimonDetailsEvaluation.type'
 import '@/Components/Main/Game/DigimonDetailsEvaluation/DigimonDetailsEvaluationBars.style.css'
 
-export function DigimonDetailsEvaluation({ ivs }: DigimonDetailsEvaluationProps) {
+export function DigimonDetailsEvaluation({
+  ivs
+}: DigimonDetailsEvaluationProps) {
   const titleId = useId()
   const appraisalStars = getDigimonAppraisalStars(ivs)
   const stats = [
