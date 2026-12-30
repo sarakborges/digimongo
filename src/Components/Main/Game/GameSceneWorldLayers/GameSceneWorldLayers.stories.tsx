@@ -13,21 +13,18 @@ const interactions = {
   handleCloseDungeon: () => undefined
 }
 
-const capture = new Proxy(
-  {
-    lastCaptureRewards: null,
-    pendingSpeciesId: null,
-    captureSaveError: null,
-    isSavingCapture: false
-  },
-  {
-    get(target, property) {
-      return Reflect.has(target, property)
-        ? Reflect.get(target, property)
-        : () => undefined
-    }
-  }
-)
+const capture = {
+  lastCaptureRewards: null,
+  pendingSpeciesId: null,
+  captureSaveError: null,
+  isSavingCapture: false,
+  retryCaptureSave: () => undefined,
+  handleCaptureSuccess: () => undefined,
+  handleCaptureFlee: async () => true,
+  handleCaptureExit: () => undefined,
+  handleViewCapturedDigimon: () => undefined,
+  handleSuccessReturn: () => undefined
+}
 
 const args = {
   interactions,
