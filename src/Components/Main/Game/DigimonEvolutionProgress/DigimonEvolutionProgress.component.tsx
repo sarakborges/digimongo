@@ -8,7 +8,7 @@ export function DigimonEvolutionProgress({
 }: DigimonEvolutionProgressProps) {
   const progressValue = Math.min(Math.max(progress, 0), 100)
   const label = getTexts('DIGIMON_EVOLUTION_PROGRESS', {
-    '{{PERCENT}}': String(progress)
+    '{{PERCENT}}': String(progressValue)
   })
 
   return (
