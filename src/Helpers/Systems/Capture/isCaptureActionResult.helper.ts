@@ -3,16 +3,13 @@ import type { StoredCapturedDigimon } from '../Collection/isCapturedDigimon.help
 import { isCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
 import type { StoredPlayerProfile } from '../Profile/isPlayerProfile.helper'
 import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
+import { isRecord } from '../../Validation/isRecord.helper'
 
 export type CaptureActionResult = {
   digimon: StoredCapturedDigimon
   rewards: CaptureRewards
   profile: StoredPlayerProfile
   spawnExpiresAt: number
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 function isCaptureCodeReward(
