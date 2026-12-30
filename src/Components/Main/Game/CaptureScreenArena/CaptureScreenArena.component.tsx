@@ -9,10 +9,7 @@ export function CaptureScreenArena({
   arenaRef,
   targetRef,
   feedback,
-  hitboxWidth,
-  hitboxHeight,
-  movementPatterns,
-  image,
+  species,
   onPointerDown
 }: CaptureScreenArenaProps) {
   return (
@@ -30,10 +27,10 @@ export function CaptureScreenArena({
         <div className="capture-screen-arena-grid" aria-hidden="true" />
         <CaptureScreenTarget
           targetRef={targetRef}
-          width={hitboxWidth}
-          height={hitboxHeight}
-          movementPatterns={movementPatterns}
-          image={image}
+          width={species.capture.hitboxWidth}
+          height={species.capture.hitboxHeight}
+          movementPatterns={species.capture.movementPatterns}
+          image={species.image}
         />
       </div>
     </>

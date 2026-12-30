@@ -1,5 +1,7 @@
 import type { ComponentProps } from 'react'
 
+import { AGUMON_SPECIES } from '@/GameData/Digimon'
+
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { CaptureScreenArena } from '@/Components/Main/Game/CaptureScreenArena/CaptureScreenArena.component'
@@ -17,9 +19,8 @@ export const Default: Story = {
   args: {
     arenaRef: { current: null },
     targetRef: { current: null },
-    feedback: { id: 'sample-id', type: 'success' },
-    hitboxWidth: 1,
-    hitboxHeight: 1,
+    feedback: { id: 1, type: 'success' },
+    species: AGUMON_SPECIES,
     onPointerDown: () => undefined
   } as unknown as ComponentProps<typeof CaptureScreenArena>
 }

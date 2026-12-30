@@ -1,14 +1,11 @@
 import type { PointerEventHandler, RefObject } from 'react'
 
-import type { DigimonMovementPattern } from '@/Types'
+import type { DigimonSpecies } from '@/Types'
 
 export type CaptureScreenArenaProps = {
   arenaRef: RefObject<HTMLDivElement | null>
   targetRef: RefObject<HTMLDivElement | null>
   feedback: { id: number; type: 'success' | 'error' } | null
-  hitboxWidth: number
-  hitboxHeight: number
-  movementPatterns: DigimonMovementPattern[]
-  image?: string
+  species: DigimonSpecies
   onPointerDown: PointerEventHandler<HTMLDivElement>
 }

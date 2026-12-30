@@ -65,10 +65,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           arenaRef={minigame.arenaRef}
           targetRef={minigame.targetRef}
           feedback={minigame.feedback}
-          hitboxWidth={species.capture.hitboxWidth}
-          hitboxHeight={species.capture.hitboxHeight}
-          movementPatterns={species.capture.movementPatterns}
-          image={species.image}
+          species={species}
           onPointerDown={minigame.handleArenaPointerDown}
         />
         <CaptureScreenInstructions />
