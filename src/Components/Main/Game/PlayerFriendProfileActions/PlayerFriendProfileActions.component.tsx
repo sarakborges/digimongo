@@ -16,13 +16,13 @@ export function PlayerFriendProfileActions({
   profileState
 }: PlayerFriendProfileActionsProps) {
   const [feedback, setFeedback] = useState('')
-  const { removeFriend, notifyGameEvent } = usePlayerFriendActions()
-  const { profile, isBusy, sendGift, openGift } = profileState
+  const actions = usePlayerFriendActions()
+  const { profile, isBusy: isGiftBusy, sendGift, openGift } = profileState
   const giftReceived = profile?.giftStatus === 'received'
   const giftSent = profile?.giftStatus === 'sent'
   const giftSentToday = profile?.giftStatus === 'sent-today'
   const giftDisabled =
-    isBusy ||
+    isGiftBusy ||
     giftSent ||
     giftSentToday ||
     (!giftReceived && (profile?.availableGifts ?? 0) <= 0)
@@ -39,9 +39,9 @@ export function PlayerFriendProfileActions({
     try {
       const result = await (giftReceived ? openGift() : sendGift())
       if (giftReceived && result.rewards) {
-        notifyGameEvent({ type: 'friend-gift-opened', rewards: result.rewards })
+        actions.notifyGameEvent({ type: 'friend-gift-opened', rewards: result.rewards })
       } else if (!giftReceived) {
-        notifyGameEvent({ type: 'friend-gift-sent' })
+        actions.notifyGameEvent({ type: 'friend-gift-sent' })
       }
     } catch {
       setFeedback(getTexts('GAME_FRIENDS_GIFT_ACTION_ERROR'))
@@ -49,7 +49,7 @@ export function PlayerFriendProfileActions({
   }
 
   async function handleRemoveFriend() {
-    if (await removeFriend(friend.friendshipId)) onBack()
+    if (await actions.removeFriend(friend.friendshipId)) onBack()
   }
 
   return (
@@ -76,7 +76,7 @@ export function PlayerFriendProfileActions({
         data-control="friend-remove"
         aria-label={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}
         title={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}
-        disabled={isBusy}
+        disabled={actions.friends.isBusy}
         onClick={handleRemoveFriend}
       >
         <FaUserMinus aria-hidden="true" />
