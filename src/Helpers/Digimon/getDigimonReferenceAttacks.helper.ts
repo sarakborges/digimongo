@@ -13,7 +13,6 @@ const referenceAttacks = referenceAttackCatalog as Record<
   ReferenceAttackMetadata
 >
 
-
 const combatAttacksByName = new Map<string, DigimonAttack>()
 
 Object.values(DIGIMON_ATTACKS).forEach((attack) => {
