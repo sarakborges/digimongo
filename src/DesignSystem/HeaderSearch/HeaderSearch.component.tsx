@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { FaMagnifyingGlass, FaXmark } from 'react-icons/fa6'
 
 import { Button } from '@/DesignSystem/Button'
@@ -6,13 +7,14 @@ import type { HeaderSearchProps } from '@/DesignSystem/HeaderSearch/HeaderSearch
 import { Input } from '@/DesignSystem/Input'
 
 export function HeaderSearch({
-  id,
   label,
   placeholder,
   value,
   clearLabel,
   onChange
 }: HeaderSearchProps) {
+  const id = useId()
+
   return (
     <div className="header-search">
       <Input

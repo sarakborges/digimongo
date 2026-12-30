@@ -48,7 +48,6 @@ export function DigitalEncyclopediaList({
   return (
     <GameScreenContentPanel enterAnimation="slide-in-from-left">
       <HeaderSearch
-        id="digital-encyclopedia-search"
         label={getTexts('GAME_ENCYCLOPEDIA_SEARCH_LABEL')}
         placeholder={getTexts('GAME_ENCYCLOPEDIA_SEARCH_PLACEHOLDER')}
         value={searchTerm}

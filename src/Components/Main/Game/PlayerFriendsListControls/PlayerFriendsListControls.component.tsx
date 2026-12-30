@@ -10,7 +10,6 @@ export function PlayerFriendsListControls({
 }: PlayerFriendsListControlsProps) {
   return (
     <HeaderSearch
-      id="player-friends-list-search"
       label={getTexts('GAME_FRIENDS_LIST_SEARCH_LABEL')}
       placeholder={getTexts('GAME_FRIENDS_LIST_SEARCH_PLACEHOLDER')}
       value={searchTerm}
