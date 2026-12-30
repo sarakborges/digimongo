@@ -8,7 +8,7 @@ export type GameTabOption<Value extends string> = {
 export type GameTabsProps<Value extends string> = {
   activeTab: Value
   tabs: GameTabOption<Value>[]
-  ariaLabel: string
+  ariaLabel?: string
   size?: 'default' | 'small'
   onChange: (tab: Value) => void
 }

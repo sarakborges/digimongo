@@ -36,7 +36,6 @@ export function GameSwipeTabPanel<Value extends string>({
       <GameTabs
         activeTab={activeTab}
         tabs={tabs}
-        ariaLabel={tabs.map(({ label }) => label).join(', ')}
         size={compact ? 'small' : 'default'}
         onChange={swipe.navigateTo}
       />

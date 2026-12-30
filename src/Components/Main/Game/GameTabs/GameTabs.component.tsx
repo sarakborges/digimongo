@@ -12,11 +12,14 @@ export function GameTabs<Value extends string>({
   size = 'default',
   onChange
 }: GameTabsProps<Value>) {
+  const accessibleLabel =
+    ariaLabel ?? tabs.map(({ label }) => label).join(', ')
+
   return (
     <nav
       className="game-tabs"
       role="tablist"
-      aria-label={ariaLabel}
+      aria-label={accessibleLabel}
       data-size={size}
     >
       {tabs.map((tab, index) => (

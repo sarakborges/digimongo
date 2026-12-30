@@ -1,10 +1,8 @@
-import type { ComponentProps } from 'react'
-
 import { GameTabs } from './GameTabs.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/GameTabs/GameTabs',
+  title: 'Components/Main/Game/GameTabs',
   component: GameTabs,
   tags: ['autodocs']
 } satisfies Meta<typeof GameTabs>
@@ -14,9 +12,11 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    activeTab: {},
-    tabs: [{ value: 'Sample value', label: 'Sample label' }],
-    ariaLabel: 'Sample value',
+    activeTab: 'first',
+    tabs: [
+      { value: 'first', label: 'First' },
+      { value: 'second', label: 'Second' }
+    ],
     onChange: () => undefined
-  } as unknown as ComponentProps<typeof GameTabs>
+  }
 }
