@@ -1,13 +1,8 @@
-import { useId } from 'react'
 import type { FC } from 'react'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
-import {
-  getDigimonAppraisalStars,
-  getDigimonCp,
-  getDigimonDisplayName
-} from '@/Helpers/Digimon'
+import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 
 import { DigimonDetailsAttacks } from '@/Components/Main/Game/DigimonDetailsAttacks'
@@ -30,19 +25,10 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   const species = DIGIMON_SPECIES[digimon.speciesId]
   const displayName = getDigimonDisplayName(digimon, species)
   const levelProgress = Math.max(0, Math.min(digimon.level ?? 0, 50)) * 2
-  const ivs = [
-    { name: getTexts('DIGIMON_STAT_ATTACK'), value: digimon.ivs?.attack || 0 },
-    {
-      name: getTexts('DIGIMON_STAT_DEFENSE'),
-      value: digimon.ivs?.defense || 0
-    },
-    { name: getTexts('DIGIMON_STAT_STAMINA'), value: digimon.ivs?.stamina || 0 }
-  ]
   const attacks = [
     { label: getTexts('DIGIMON_ATTACK_FAST'), attack: digimon.fastAttack },
     { label: getTexts('DIGIMON_ATTACK_CHARGED'), attack: digimon.chargedAttack }
   ]
-  const evaluationTitleId = useId()
 
   return (
     <GameScreenScrollArea>
@@ -56,11 +42,7 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
             species={species}
             onRequestRename={onRequestRename}
           />
-          <DigimonDetailsEvaluation
-            titleId={evaluationTitleId}
-            appraisalStars={getDigimonAppraisalStars(digimon.ivs)}
-            ivs={ivs}
-          />
+          <DigimonDetailsEvaluation ivs={digimon.ivs} />
         </div>
         <DigimonTrainingPanel digimon={digimon} onTrain={onTrain} />
         <div className="digimon-details-screen-evolution-details">

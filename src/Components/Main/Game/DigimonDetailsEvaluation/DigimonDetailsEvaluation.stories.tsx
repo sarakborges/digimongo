@@ -1,5 +1,3 @@
-import type { ComponentProps } from 'react'
-
 import { DigimonDetailsEvaluation } from './DigimonDetailsEvaluation.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -15,8 +13,16 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    titleId: 'Sample value',
-    appraisalStars: 1,
-    ivs: [{ name: 'Agumon', value: 'Sample value' }]
-  } as unknown as ComponentProps<typeof DigimonDetailsEvaluation>
+    ivs: { attack: 12, defense: 8, stamina: 15 }
+  }
+}
+
+export const NoAppraisal: Story = {
+  args: {
+    ivs: { attack: 2, defense: 3, stamina: 4 }
+  }
+}
+
+export const MissingValues: Story = {
+  args: {}
 }
