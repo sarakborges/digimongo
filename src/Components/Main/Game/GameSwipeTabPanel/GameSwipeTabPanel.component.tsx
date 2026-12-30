@@ -42,8 +42,10 @@ export function GameSwipeTabPanel<Value extends string>({
         tabs={tabs}
         ariaLabel={ariaLabel}
         size={size}
-        onChange={swipe.navigateTo}
-        onTabSelect={onTabSelect}
+        onChange={(tab) => {
+          swipe.navigateTo(tab)
+          onTabSelect?.(tab)
+        }}
       />
       <GameSwipePages
         items={tabValues}

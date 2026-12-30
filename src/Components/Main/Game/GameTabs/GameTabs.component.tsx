@@ -10,8 +10,7 @@ export function GameTabs<Value extends string>({
   tabs,
   ariaLabel,
   size = 'default',
-  onChange,
-  onTabSelect
+  onChange
 }: GameTabsProps<Value>) {
   return (
     <nav
@@ -28,10 +27,7 @@ export function GameTabs<Value extends string>({
             role="tab"
             data-active={activeTab === tab.value}
             aria-selected={activeTab === tab.value}
-            onClick={() => {
-              onChange(tab.value)
-              onTabSelect?.(tab.value)
-            }}
+            onClick={() => onChange(tab.value)}
           >
             <span className="game-tab-title">{tab.label}</span>
             {tab.subtitle && (
