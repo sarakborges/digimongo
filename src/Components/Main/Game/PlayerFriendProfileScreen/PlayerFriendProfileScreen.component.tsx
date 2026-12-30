@@ -1,8 +1,5 @@
 import { getTexts } from '@/Helpers/Language'
-import {
-  PlayerFriendProfileContext,
-  usePlayerFriendProfile
-} from '@/Helpers/Systems/Friends'
+import { usePlayerFriendProfile } from '@/Helpers/Systems/Friends'
 
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
@@ -18,29 +15,31 @@ export function PlayerFriendProfileScreen({
   const profileState = usePlayerFriendProfile(friend.id)
 
   return (
-    <PlayerFriendProfileContext.Provider
-      value={{ ...profileState, friend, onBack }}
+    <GameScreenContentPanel
+      enterAnimation="slide-in-from-right"
+      controlsPlacement="overlay"
+      controls={
+        <PlayerFriendProfileActions
+          friend={friend}
+          onBack={onBack}
+          profileState={profileState}
+        />
+      }
+      aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
+      role="tabpanel"
     >
-      <GameScreenContentPanel
-        enterAnimation="slide-in-from-right"
-        controlsPlacement="overlay"
-        controls={<PlayerFriendProfileActions />}
-        aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
-        role="tabpanel"
-      >
-        <GameScreenScrollArea>
-          <PlayerProfileIdentity
-            name={profileState.profile?.name ?? friend.name}
-            readOnly
+      <GameScreenScrollArea>
+        <PlayerProfileIdentity
+          name={profileState.profile?.name ?? friend.name}
+          readOnly
+        />
+        {profileState.profile && (
+          <PlayerProfileLevelProgress
+            experience={profileState.profile.experience}
+            showProgress={false}
           />
-          {profileState.profile && (
-            <PlayerProfileLevelProgress
-              experience={profileState.profile.experience}
-              showProgress={false}
-            />
-          )}
-        </GameScreenScrollArea>
-      </GameScreenContentPanel>
-    </PlayerFriendProfileContext.Provider>
+        )}
+      </GameScreenScrollArea>
+    </GameScreenContentPanel>
   )
 }

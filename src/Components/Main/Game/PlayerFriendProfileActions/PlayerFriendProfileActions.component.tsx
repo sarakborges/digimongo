@@ -3,26 +3,21 @@ import { useState } from 'react'
 import { FaGift, FaUserMinus } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
-import {
-  usePlayerFriendProfileContext,
-  usePlayerFriendsContext
-} from '@/Helpers/Systems/Friends'
+import { usePlayerFriendsContext } from '@/Helpers/Systems/Friends'
 
 import { Button } from '@/DesignSystem/Button'
 
 import '@/Components/Main/Game/PlayerFriendProfileActions/PlayerFriendProfileActions.style.css'
+import type { PlayerFriendProfileActionsProps } from '@/Components/Main/Game/PlayerFriendProfileActions/PlayerFriendProfileActions.type'
 
-export function PlayerFriendProfileActions() {
+export function PlayerFriendProfileActions({
+  friend,
+  onBack,
+  profileState
+}: PlayerFriendProfileActionsProps) {
   const [feedback, setFeedback] = useState('')
   const { actions, notifyGameEvent } = usePlayerFriendsContext()
-  const {
-    profile,
-    isBusy,
-    sendGift,
-    openGift,
-    friend,
-    onBack
-  } = usePlayerFriendProfileContext()
+  const { profile, isBusy, sendGift, openGift } = profileState
   const giftReceived = profile?.giftStatus === 'received'
   const giftSent = profile?.giftStatus === 'sent'
   const giftSentToday = profile?.giftStatus === 'sent-today'
