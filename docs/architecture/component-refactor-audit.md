@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `dafb161fca006f8ccb1215a6a2d195514218d58e`.
+**HEAD atualizado:** `b0af15ee2436fb16407a01476dc67d1425aee54b`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -39,6 +39,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Avaliação de IVs:** `DigimonDetailsEvaluation` passou a receber apenas `ivs`; calcula as estrelas e gera internamente o ID acessível. `DigimonDetailsScreenPage` deixou de montar os rótulos/valores dos três atributos e de passar duas propriedades derivadas.
 - **Swipe de abas:** `useGameTabsSwipe` deixou de espalhar todo o retorno de `useSwipeGesture` e agora expõe apenas callbacks de ponteiro/navegação, `pageStyle` e `handleTransitionEnd`. `targetIndex` e `interactionState` não eram usados; `GameSwipeTabPanel` também deixou de passar props não declaradas por `GameSwipePages`.
 - **Rótulo das abas:** `GameTabs` deriva `aria-label` dos rótulos das opções quando não recebe um rótulo específico. `GameSwipeTabPanel` deixou de repetir essa derivação; o inventário mantém seu rótulo acessível contextual.
+- **Rótulos de ordenação:** `GameListSortScreen` permite omitir `sortMenuLabel` e usa o rótulo do botão como fallback. `PlayerFriendsSortButton` deixou de passar duas vezes o mesmo texto; o inventário preserva seu rótulo específico.
 - **Componente P0 antigo:** `GameCollectionLayer.component.tsx`, citado na seção 2, não existe mais na árvore atual. O bloqueio específico daquele caminho está obsoleto; isso não comprova que o build atual esteja correto.
 
 ### Inventário estrutural do HEAD atual
