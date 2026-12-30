@@ -6,9 +6,7 @@ export type InputProps = Omit<
 > & {
   id: string
   label: string
-  hideLabel?: boolean
   icon?: ReactNode
   trailing?: ReactNode
-  grow?: boolean
   variant?: 'default' | 'modal'
 }

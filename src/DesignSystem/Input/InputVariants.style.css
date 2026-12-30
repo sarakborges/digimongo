@@ -6,17 +6,6 @@
   grid-column: 2;
 }
 
-.input-field-label[data-hidden='true'] {
-  position: absolute;
-  width: var(--border-width);
-  height: var(--border-width);
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .input-field[data-has-icon='true'] .input-field-control {
   grid-column: 2;
 }

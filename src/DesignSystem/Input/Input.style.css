@@ -23,11 +23,6 @@
     box-shadow var(--game-screen-transition-duration) ease;
 }
 
-.input-field[data-grow='true'] {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
 .input-field-label {
   grid-column: 1;
   grid-row: 1;

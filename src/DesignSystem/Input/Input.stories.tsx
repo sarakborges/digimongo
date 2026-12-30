@@ -20,14 +20,6 @@ export const Default: Story = {
   } as unknown as ComponentProps<typeof Input>
 }
 
-export const Grow: Story = {
-  args: {
-    id: 'grow-input',
-    label: 'Flexible input',
-    grow: true
-  }
-}
-
 export const Modal: Story = {
   args: {
     id: 'modal-input',
