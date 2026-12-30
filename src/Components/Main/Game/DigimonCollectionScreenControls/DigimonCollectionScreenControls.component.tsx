@@ -3,9 +3,10 @@ import { FaArrowDownAZ, FaBolt, FaClock, FaLayerGroup } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
-import type { DigimonCollectionScreenControlsProps } from '@/Components/Main/Game/DigimonCollectionScreenControls/DigimonCollectionScreenControls.type'
-import type { GameListSortOption } from '@/Components/Main/Game/GameListControls'
 import { GameListControls } from '@/Components/Main/Game/GameListControls'
+import { GameListSortScreen } from '@/Components/Main/Game/GameListSortScreen'
+import type { GameListSortOption } from '@/Components/Main/Game/GameListSortScreen'
+import type { DigimonCollectionScreenControlsProps } from '@/Components/Main/Game/DigimonCollectionScreenControls/DigimonCollectionScreenControls.type'
 
 export function DigimonCollectionScreenControls({
   format,
@@ -38,15 +39,14 @@ export function DigimonCollectionScreenControls({
   ]
 
   return (
-    <GameListControls
-      format={format}
-      sortValue={sortMethod}
-      sortDirection={sortDirection}
-      sortOptions={sortOptions}
-      sortMenuLabel={getTexts('GAME_COLLECTION_SORT_MENU_LABEL')}
-      defaultSortLabel={getTexts('GAME_COLLECTION_SORT_RECENT')}
-      onFormatChange={onFormatChange}
-      onSortChange={onSortChange}
-    />
+    <GameListControls format={format} onFormatChange={onFormatChange}>
+      <GameListSortScreen
+        sortValue={sortMethod}
+        sortDirection={sortDirection}
+        sortOptions={sortOptions}
+        sortMenuLabel={getTexts('GAME_COLLECTION_SORT_MENU_LABEL')}
+        onSortChange={onSortChange}
+      />
+    </GameListControls>
   )
 }
