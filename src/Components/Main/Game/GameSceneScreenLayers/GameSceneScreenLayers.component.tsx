@@ -1,10 +1,13 @@
+import { ScreenTransition } from '@/Components/Global/ScreenTransition'
+import { GameRequestOverlay } from '@/Components/Main/Game/GameRequestOverlay'
+import { LevelUpModal } from '@/Components/Main/Game/LevelUpModal'
 import { DigimonDetailsScreen } from '@/Components/Main/Game/DigimonDetailsScreen'
 import { DigimonCollectionScreen } from '@/Components/Main/Game/DigimonCollectionScreen'
 import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/dispatchDigimonDetailsAction.helper'
 import { GameMenuLayer } from '@/Components/Main/Game/GameMenuLayer'
 import type { GameSceneScreenLayersProps } from '@/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.type'
 import { getGameMenuLayerProps } from '@/Components/Main/Game/GameSceneScreenLayers/getGameMenuLayerProps.helper'
-import { GameTransitionLayer } from '@/Components/Main/Game/GameTransitionLayer'
+import '@/Components/Main/Game/GameTransitionLayer/GameTransitionLayer.style.css'
 
 export function GameSceneScreenLayers({
   controller,
@@ -56,15 +59,21 @@ export function GameSceneScreenLayers({
           }
         />
       )}
-      <GameTransitionLayer
-        captureFlashVisible={captureFlashVisible}
-        isSavingCapture={isSavingCapture}
-        screenTransitionKey={screenTransitionKey}
-        levelUpLevel={isMapActive ? levelUpLevel : null}
-        onCaptureFlashEnd={handleCaptureFlashEnd}
+      {captureFlashVisible && (
+        <div
+          className="game-capture-transition"
+          aria-hidden="true"
+          onAnimationEnd={handleCaptureFlashEnd}
+        />
+      )}
+      <ScreenTransition
+        transitionKey={screenTransitionKey}
         onTransitionEnd={completeTransition}
-        onCloseLevelUp={dismissLevelUp}
       />
+      <GameRequestOverlay enabled forceVisible={isSavingCapture} />
+      {isMapActive && levelUpLevel !== null && (
+        <LevelUpModal level={levelUpLevel} onClose={dismissLevelUp} />
+      )}
     </>
   )
 }
