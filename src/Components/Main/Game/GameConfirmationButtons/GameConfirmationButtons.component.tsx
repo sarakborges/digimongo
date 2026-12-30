@@ -10,10 +10,8 @@ export function GameConfirmationButtons({
   confirmLabel,
   onCancel,
   onConfirm,
-  confirmType = 'button',
   cancelDisabled = false,
-  confirmDisabled = false,
-  showConfirm = true
+  confirmDisabled = false
 }: GameConfirmationButtonsProps) {
   return (
     <div className="game-confirmation-buttons">
@@ -28,13 +26,13 @@ export function GameConfirmationButtons({
       >
         <FaXmark aria-hidden="true" />
       </Button>
-      {showConfirm && (
+      {onConfirm && (
         <Button
-          type={confirmType}
+          type="button"
           size="control"
           aria-label={confirmLabel}
           title={confirmLabel}
-          onClick={confirmType === 'button' ? onConfirm : undefined}
+          onClick={onConfirm}
           disabled={confirmDisabled}
         >
           <FaCheck aria-hidden="true" />

@@ -45,10 +45,9 @@ export function DigimonDecomposeModal({
           cancelLabel={cancelLabel}
           confirmLabel={confirmLabel}
           onCancel={onCancel}
-          onConfirm={onConfirm}
+          onConfirm={hasError ? undefined : onConfirm}
           cancelDisabled={isSaving}
           confirmDisabled={isSaving}
-          showConfirm={!hasError}
         />
       </div>
     </Modal>
