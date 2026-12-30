@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `e8a15d130ec6baa86959d75b6abfbe63d4c09038`.
+**HEAD atualizado:** `3c82f64bed5c5aaab19d070c4f88ad40dcac5c1b`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -29,7 +29,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Camada do mundo:** `selectedSpecies` e `capturedSpecies` deixaram de ser calculados/retornados por `useGameWorldSession` e passados separadamente para `GameSceneWorldLayers`; a camada resolve o catálogo usando os IDs de encontro e captura que já possui. A camada de captura recebe apenas `pendingSpeciesId` para a tela de sucesso; o registro completo `lastCapturedDigimon` permanece encapsulado no hook, que o usa para abrir os detalhes do Digimon.
 - **Ordenação:** `GameListSortScreenOption` deixou de receber `directionLabel`, pois o texto é derivável de `sortDirection`. A opção resolve o rótulo localmente e ganhou stories para os estados ativo/ascendente e inativo/descendente.
 - **Confirmação:** `GameConfirmationButtons` usa a presença de `onConfirm` para mostrar o botão; os modos redundantes `confirmType` e `showConfirm` foram removidos. O componente ganhou stories para os estados com confirmação e somente cancelamento.
-- **Camada do mundo:** `GameSceneWorldLayers` recebe somente os sete membros de `interactions` que consome. A story agora declara explicitamente esses callbacks em vez de usar `Proxy` para criar valores padrão implícitos. A story de `GameSceneScreenLayers` também substitui `Proxy` por fixtures explícitas e remove o `notifyGameEvent` obsoleto.
+- **Camada do mundo:** `GameSceneWorldLayers` recebe somente os sete membros de `interactions` que consome. A story agora declara explicitamente esses callbacks em vez de usar `Proxy` para criar valores padrão implícitos. A story de `GameSceneScreenLayers` também substitui `Proxy` por fixtures explícitas e remove o `notifyGameEvent` obsoleto. `GameSceneWorldLayers` também passou a declarar explicitamente os campos de captura, sem fallback dinâmico.
 - **Componente P0 antigo:** `GameCollectionLayer.component.tsx`, citado na seção 2, não existe mais na árvore atual. O bloqueio específico daquele caminho está obsoleto; isso não comprova que o build atual esteja correto.
 
 ### Inventário estrutural do HEAD atual
