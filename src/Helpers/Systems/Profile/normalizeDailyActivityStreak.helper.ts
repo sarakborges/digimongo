@@ -1,4 +1,5 @@
 import type { DailyActivityStreak } from '../../../Types'
+import { isRecord } from '../../Validation/isRecord.helper'
 
 const PLAYER_TIME_ZONE = 'America/Sao_Paulo'
 
@@ -31,15 +32,14 @@ export function normalizeDailyActivityStreak(
   value: unknown,
   now = new Date()
 ): DailyActivityStreak {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+  if (!isRecord(value)) {
     return { lastDate: '', days: 0 }
   }
 
-  const streak = value as Record<string, unknown>
-  const lastDate = typeof streak.lastDate === 'string' ? streak.lastDate : ''
+  const lastDate = typeof value.lastDate === 'string' ? value.lastDate : ''
   const days =
-    Number.isSafeInteger(streak.days) && Number(streak.days) >= 0
-      ? Number(streak.days)
+    Number.isSafeInteger(value.days) && Number(value.days) >= 0
+      ? Number(value.days)
       : 0
   const today = getDateKey(now)
 
