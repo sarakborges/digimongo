@@ -4,26 +4,13 @@ import { isCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
 import type { StoredPlayerProfile } from '../Profile/isPlayerProfile.helper'
 import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
 import { isRecord } from '../../Validation/isRecord.helper'
+import { isCaptureCodeReward } from './isCaptureCodeReward.helper'
 
 export type CaptureActionResult = {
   digimon: StoredCapturedDigimon
   rewards: CaptureRewards
   profile: StoredPlayerProfile
   spawnExpiresAt: number
-}
-
-function isCaptureCodeReward(
-  value: unknown,
-  key: 'field' | 'attribute'
-): boolean {
-  return (
-    isRecord(value) &&
-    typeof value[key] === 'string' &&
-    value[key].trim().length > 0 &&
-    typeof value.quantity === 'number' &&
-    Number.isSafeInteger(value.quantity) &&
-    value.quantity > 0
-  )
 }
 
 function isCaptureRewards(value: unknown): value is CaptureRewards {
