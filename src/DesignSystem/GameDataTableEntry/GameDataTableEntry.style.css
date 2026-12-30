@@ -59,3 +59,16 @@
   height: 100%;
   object-fit: contain;
 }
+
+.button[data-control='game-data-table-entry']:focus-visible {
+  outline: var(--border-width-strong) solid var(--palette-blue);
+  outline-offset: var(--space-0-75);
+}
+
+.button[data-control='game-data-table-entry']:hover {
+  color: var(--palette-white);
+}
+
+.button[data-control='game-data-table-entry']:active {
+  transform: none;
+}

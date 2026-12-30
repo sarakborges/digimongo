@@ -1,14 +1,12 @@
 import { Button } from '@/DesignSystem/Button'
 import '@/DesignSystem/GameDataTableEntry/GameDataTableEntry.style.css'
 import type { GameDataTableEntryProps } from '@/DesignSystem/GameDataTableEntry/GameDataTableEntry.type'
-import '@/DesignSystem/GameDataTableEntry/GameDataTableEntryVariants.style.css'
 
 export function GameDataTableEntry({
   visual,
   title,
   meta,
-  onClick,
-  variant
+  onClick
 }: GameDataTableEntryProps) {
   const content = (
     <>
@@ -23,11 +21,7 @@ export function GameDataTableEntry({
   )
 
   if (!onClick) {
-    return (
-      <article className="game-data-table-entry" data-variant={variant}>
-        {content}
-      </article>
-    )
+    return <article className="game-data-table-entry">{content}</article>
   }
 
   return (
@@ -36,7 +30,6 @@ export function GameDataTableEntry({
       variant="ghost"
       data-control="game-data-table-entry"
       onClick={onClick}
-      data-variant={variant}
     >
       {content}
     </Button>

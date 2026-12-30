@@ -5,5 +5,4 @@ export type GameDataTableEntryProps = {
   title: ReactNode
   meta?: ReactNode
   onClick?: () => void
-  variant?: 'digitama' | 'inventory'
 }

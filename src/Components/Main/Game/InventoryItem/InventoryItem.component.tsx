@@ -34,6 +34,11 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
   ) : (
     icon
   )
+  const tableVisual = item.artwork ? (
+    <img src={item.artwork} alt="" draggable={false} />
+  ) : (
+    icon
+  )
   const content = (
     <>
       <strong data-slot="title">{item.name}</strong>
@@ -47,15 +52,10 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
     return (
       <GameDataTableEntry
         visual={
-          item.artwork ? (
-            <img src={item.artwork} alt="" draggable={false} />
-          ) : (
-            icon
-          )
+          <span className="inventory-item-table-visual">{tableVisual}</span>
         }
         title={item.name}
         meta={quantity}
-        variant="inventory"
       />
     )
   }

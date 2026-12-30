@@ -52,7 +52,6 @@ export function DigitamaCollectionList({
                 ) : null
               }
               title={presentation.name}
-              variant="digitama"
             />
           )
         }}
