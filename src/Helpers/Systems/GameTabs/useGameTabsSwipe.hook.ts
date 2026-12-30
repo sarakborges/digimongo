@@ -20,7 +20,6 @@ export function useGameTabsSwipe<T extends string>({
   })
 
   return {
-    ...swipe,
     navigateTo: (target: T) => {
       const activeIndex = tabValues.indexOf(activeTab)
       const targetIndex = tabValues.indexOf(target)
@@ -30,9 +29,12 @@ export function useGameTabsSwipe<T extends string>({
 
       swipe.navigateTo(target, targetIndex > activeIndex ? 1 : -1, steps)
     },
-    targetIndex:
-      swipe.navigationTarget === null
-        ? undefined
-        : tabValues.indexOf(swipe.navigationTarget)
+    handlePointerDown: swipe.handlePointerDown,
+    handlePointerMove: swipe.handlePointerMove,
+    handlePointerUp: swipe.handlePointerUp,
+    handlePointerCancel: swipe.handlePointerCancel,
+    handleBoundarySwipe: swipe.handleBoundarySwipe,
+    handleTransitionEnd: swipe.handleTransitionEnd,
+    pageStyle: swipe.pageStyle
   }
 }
