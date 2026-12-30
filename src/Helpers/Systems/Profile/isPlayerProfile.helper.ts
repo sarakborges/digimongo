@@ -1,4 +1,5 @@
 import type { PlayerProfile } from '../../../Types'
+import { isIntegerRecord } from '../../Validation/isIntegerRecord.helper'
 import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 import { isPlayerDailyStreaks } from './isPlayerDailyStreaks.helper'
 import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
@@ -65,52 +66,15 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
       ))
   const validSpeciesCodes =
     profile.speciesCodes === undefined ||
-    (typeof profile.speciesCodes === 'object' &&
-      profile.speciesCodes !== null &&
-      !Array.isArray(profile.speciesCodes) &&
-      Object.entries(profile.speciesCodes).every(
-        ([key, count]) =>
-          key.trim().length > 0 &&
-          typeof count === 'number' &&
-          Number.isSafeInteger(count) &&
-          count >= 0
-      ))
+    isIntegerRecord(profile.speciesCodes)
   const validFieldCodes =
-    profile.fieldCodes === undefined ||
-    (typeof profile.fieldCodes === 'object' &&
-      profile.fieldCodes !== null &&
-      !Array.isArray(profile.fieldCodes) &&
-      Object.entries(profile.fieldCodes).every(
-        ([key, count]) =>
-          key.trim().length > 0 &&
-          typeof count === 'number' &&
-          Number.isSafeInteger(count) &&
-          count >= 0
-      ))
+    profile.fieldCodes === undefined || isIntegerRecord(profile.fieldCodes)
   const validAttributeCodes =
     profile.attributeCodes === undefined ||
-    (typeof profile.attributeCodes === 'object' &&
-      profile.attributeCodes !== null &&
-      !Array.isArray(profile.attributeCodes) &&
-      Object.entries(profile.attributeCodes).every(
-        ([key, count]) =>
-          key.trim().length > 0 &&
-          typeof count === 'number' &&
-          Number.isSafeInteger(count) &&
-          count >= 0
-      ))
+    isIntegerRecord(profile.attributeCodes)
   const validCooldowns =
     profile.pointOfInterestCooldowns === undefined ||
-    (typeof profile.pointOfInterestCooldowns === 'object' &&
-      profile.pointOfInterestCooldowns !== null &&
-      !Array.isArray(profile.pointOfInterestCooldowns) &&
-      Object.entries(profile.pointOfInterestCooldowns).every(
-        ([key, timestamp]) =>
-          key.trim().length > 0 &&
-          typeof timestamp === 'number' &&
-          Number.isSafeInteger(timestamp) &&
-          timestamp > 0
-      ))
+    isIntegerRecord(profile.pointOfInterestCooldowns, 1)
   const validStatistics =
     profile.statistics === undefined ||
     isPlayerProfileStatistics(profile.statistics)
