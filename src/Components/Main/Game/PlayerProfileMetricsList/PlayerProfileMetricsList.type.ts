@@ -1,9 +1,5 @@
-import type { PlayerProfileStatistics } from '../../../../Types'
+import type { PlayerProfile } from '../../../../Types'
 
 export type PlayerProfileMetricsListProps = {
-  codeFragments: number
-  digitalEnergy: number
-  discoveredPatternsCount: number
-  experience: number
-  statistics: PlayerProfileStatistics
+  profile: PlayerProfile
 }

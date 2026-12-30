@@ -1,4 +1,4 @@
-import type { PlayerProfileStatistics } from '../../../Types'
+import type { PlayerProfile } from '../../../Types'
 import { getTexts } from '../../Language'
 import {
   type PlayerProfileCategoryMetricGroup,
@@ -15,21 +15,10 @@ export type PlayerProfileMetricGroups = {
   categoryGroups: PlayerProfileCategoryMetricGroup[]
 }
 
-type GetPlayerProfileMetricGroupsArgs = {
-  codeFragments: number
-  digitalEnergy: number
-  discoveredPatternsCount: number
-  experience: number
-  statistics: PlayerProfileStatistics
-}
-
-export function getPlayerProfileMetricGroups({
-  codeFragments,
-  digitalEnergy,
-  discoveredPatternsCount,
-  experience,
-  statistics
-}: GetPlayerProfileMetricGroupsArgs): PlayerProfileMetricGroups {
+export function getPlayerProfileMetricGroups(
+  profile: PlayerProfile
+): PlayerProfileMetricGroups {
+  const statistics = profile.statistics
   const collectionMetrics: [string, number][] = [
     [
       getTexts('GAME_PLAYER_PROFILE_TOTAL_DIGIMONS_CAUGHT'),
@@ -51,14 +40,17 @@ export function getPlayerProfileMetricGroups({
       {
         title: getTexts('GAME_PLAYER_PROFILE_METRICS_RESOURCES'),
         metrics: [
-          [getTexts('GAME_PLAYER_PROFILE_TOTAL_EXPERIENCE_LABEL'), experience],
+          [
+            getTexts('GAME_PLAYER_PROFILE_TOTAL_EXPERIENCE_LABEL'),
+            profile.experience
+          ],
           [
             getTexts('GAME_PLAYER_PROFILE_TOTAL_DIGITAL_ENERGY_LABEL'),
-            digitalEnergy
+            profile.digitalEnergy
           ],
           [
             getTexts('GAME_PLAYER_PROFILE_TOTAL_CODE_FRAGMENTS_LABEL'),
-            codeFragments
+            profile.codeFragments
           ]
         ]
       },
@@ -67,7 +59,7 @@ export function getPlayerProfileMetricGroups({
         metrics: [
           [
             getTexts('GAME_PLAYER_PROFILE_DISCOVERED_PATTERNS'),
-            discoveredPatternsCount
+            profile.discoveredPatterns.length
           ],
           [
             getTexts('GAME_PLAYER_PROFILE_DIGIMONS_COMPOSED'),

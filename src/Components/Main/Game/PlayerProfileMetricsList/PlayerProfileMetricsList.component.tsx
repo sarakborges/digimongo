@@ -10,20 +10,10 @@ import '@/Components/Main/Game/PlayerProfileMetricsList/PlayerProfileMetricsList
 import type { PlayerProfileMetricsListProps } from '@/Components/Main/Game/PlayerProfileMetricsList/PlayerProfileMetricsList.type'
 
 export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
-  codeFragments,
-  digitalEnergy,
-  discoveredPatternsCount,
-  experience,
-  statistics
+  profile
 }) => {
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
-  const { metricGroups, categoryGroups } = getPlayerProfileMetricGroups({
-    codeFragments,
-    digitalEnergy,
-    discoveredPatternsCount,
-    experience,
-    statistics
-  })
+  const { metricGroups, categoryGroups } = getPlayerProfileMetricGroups(profile)
 
   return (
     <div className="player-profile-metrics-list">

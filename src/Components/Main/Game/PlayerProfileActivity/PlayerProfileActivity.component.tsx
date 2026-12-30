@@ -29,13 +29,7 @@ export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
         <PlayerProfileStreaks dailyStreaks={dailyStreaks} />
       </div>
       {showMetrics && (
-        <PlayerProfileMetricsList
-          codeFragments={profile.codeFragments}
-          digitalEnergy={profile.digitalEnergy}
-          discoveredPatternsCount={profile.discoveredPatterns.length}
-          experience={profile.experience}
-          statistics={profile.statistics}
-        />
+        <PlayerProfileMetricsList profile={profile} />
       )}
     </section>
   )
