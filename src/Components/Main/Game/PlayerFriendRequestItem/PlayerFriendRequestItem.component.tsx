@@ -1,5 +1,6 @@
 import { FaCheck, FaTrash, FaXmark } from 'react-icons/fa6'
 
+import { usePlayerFriendsContext } from '@/Helpers/Systems/Friends'
 import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
@@ -9,13 +10,11 @@ import type { PlayerFriendRequestItemProps } from '@/Components/Main/Game/Player
 
 export function PlayerFriendRequestItem({
   request,
-  mode,
-  disabled,
-  onAccept,
-  onReject,
-  onCancel
+  mode
 }: PlayerFriendRequestItemProps) {
-  const actions =
+  const { actions } = usePlayerFriendsContext()
+  const disabled = actions.friends.isBusy
+  const requestActions =
     mode === 'received' ? (
       <>
         <Button
@@ -24,7 +23,7 @@ export function PlayerFriendRequestItem({
           aria-label={getTexts('GAME_FRIENDS_ACCEPT_REQUEST_LABEL')}
           title={getTexts('GAME_FRIENDS_ACCEPT_REQUEST_LABEL')}
           disabled={disabled}
-          onClick={() => onAccept(request.id)}
+          onClick={() => actions.acceptRequest(request.id)}
         >
           <FaCheck aria-hidden="true" />
         </Button>
@@ -35,7 +34,7 @@ export function PlayerFriendRequestItem({
           aria-label={getTexts('GAME_FRIENDS_REJECT_REQUEST_LABEL')}
           title={getTexts('GAME_FRIENDS_REJECT_REQUEST_LABEL')}
           disabled={disabled}
-          onClick={() => onReject(request.id)}
+          onClick={() => actions.rejectRequest(request.id)}
         >
           <FaXmark aria-hidden="true" />
         </Button>
@@ -48,7 +47,7 @@ export function PlayerFriendRequestItem({
         aria-label={getTexts('GAME_FRIENDS_REMOVE_REQUEST_LABEL')}
         title={getTexts('GAME_FRIENDS_REMOVE_REQUEST_LABEL')}
         disabled={disabled}
-        onClick={() => onCancel(request.id)}
+        onClick={() => actions.cancelRequest(request.id)}
       >
         <FaTrash aria-hidden="true" />
       </Button>
@@ -58,7 +57,7 @@ export function PlayerFriendRequestItem({
     <PlayerFriendListItem
       name={request.name}
       friendCode={request.friendCode}
-      actions={actions}
+      actions={requestActions}
     />
   )
 }

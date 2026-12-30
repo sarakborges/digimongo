@@ -45,10 +45,6 @@ export function PlayerFriendRequestsPage({
               key={request.id}
               request={request}
               mode={mode}
-              disabled={actions.friends.isBusy}
-              onAccept={actions.acceptRequest}
-              onReject={actions.rejectRequest}
-              onCancel={actions.cancelRequest}
             />
           ))
         )}
