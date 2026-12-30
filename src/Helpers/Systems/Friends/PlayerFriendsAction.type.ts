@@ -24,10 +24,3 @@ export type PlayerFriendsMutationVariables = {
   body: Record<string, string>
 }
 
-export type PlayerFriendsBusyRef = {
-  current: boolean
-}
-
-export type PlayerFriendsMutation = (
-  variables: PlayerFriendsMutationVariables
-) => Promise<unknown>

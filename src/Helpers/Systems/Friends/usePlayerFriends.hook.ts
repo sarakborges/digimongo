@@ -1,48 +1,30 @@
-import { useRef } from 'react'
-
-import { performPlayerFriendsAction, usePlayerCloudState } from '../PlayerCloud'
-import type { PlayerFriendsMutationVariables } from './PlayerFriendsAction.type'
-import { runPlayerFriendsAction } from './runPlayerFriendsAction.helper'
-import { useMutation } from '@tanstack/react-query'
+import { usePlayerCloudState } from '../PlayerCloud'
+import { usePlayerFriendsStore } from './playerFriends.store'
 
 export function usePlayerFriends() {
   const { data: friends } = usePlayerCloudState((state) => state.friends)
-  const isBusyRef = useRef(false)
-  const playerFriends = friends ?? null
-  const { mutateAsync: runPlayerFriendsActionMutation, isPending: isBusy } =
-    useMutation({
-      mutationKey: ['player-cloud', 'friends'],
-      mutationFn: ({ action, body }: PlayerFriendsMutationVariables) =>
-        performPlayerFriendsAction(action, body)
-    })
+  const isBusy = usePlayerFriendsStore((state) => state.isBusy)
+  const sendFriendRequest = usePlayerFriendsStore(
+    (state) => state.sendFriendRequest
+  )
+  const acceptFriendRequest = usePlayerFriendsStore(
+    (state) => state.acceptFriendRequest
+  )
+  const rejectFriendRequest = usePlayerFriendsStore(
+    (state) => state.rejectFriendRequest
+  )
+  const cancelFriendRequest = usePlayerFriendsStore(
+    (state) => state.cancelFriendRequest
+  )
+  const removeFriend = usePlayerFriendsStore((state) => state.removeFriend)
 
   return {
-    friends: playerFriends,
+    friends: friends ?? null,
     isBusy,
-    sendFriendRequest: (friendCode: string) =>
-      runPlayerFriendsAction(isBusyRef, runPlayerFriendsActionMutation, {
-        action: 'send',
-        body: { friendCode }
-      }),
-    acceptFriendRequest: (requestId: string) =>
-      runPlayerFriendsAction(isBusyRef, runPlayerFriendsActionMutation, {
-        action: 'accept',
-        body: { requestId }
-      }),
-    rejectFriendRequest: (requestId: string) =>
-      runPlayerFriendsAction(isBusyRef, runPlayerFriendsActionMutation, {
-        action: 'reject',
-        body: { requestId }
-      }),
-    cancelFriendRequest: (requestId: string) =>
-      runPlayerFriendsAction(isBusyRef, runPlayerFriendsActionMutation, {
-        action: 'cancel',
-        body: { requestId }
-      }),
-    removeFriend: (friendshipId: string) =>
-      runPlayerFriendsAction(isBusyRef, runPlayerFriendsActionMutation, {
-        action: 'remove',
-        body: { friendshipId }
-      })
+    sendFriendRequest,
+    acceptFriendRequest,
+    rejectFriendRequest,
+    cancelFriendRequest,
+    removeFriend
   }
 }
