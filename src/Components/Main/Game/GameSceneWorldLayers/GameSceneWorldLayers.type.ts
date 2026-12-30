@@ -5,6 +5,7 @@ import type { useGameWorldSession } from '@/Helpers/Systems/Game/useGameWorldSes
 type WorldCapture = Pick<
   ReturnType<typeof useGameWorldSession>['capture'],
   | 'lastCaptureRewards'
+  | 'isSavingCapture'
   | 'captureSaveError'
   | 'retryCaptureSave'
   | 'handleCaptureSuccess'
