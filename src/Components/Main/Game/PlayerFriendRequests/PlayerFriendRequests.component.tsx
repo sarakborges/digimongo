@@ -1,34 +1,31 @@
+import { usePlayerFriendsContext } from '@/Helpers/Systems/Friends'
+
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import '@/Components/Main/Game/PlayerFriendRequests/PlayerFriendRequests.style.css'
-import type { PlayerFriendRequestsProps } from '@/Components/Main/Game/PlayerFriendRequests/PlayerFriendRequests.type'
 import { PlayerFriendRequestsPage } from '@/Components/Main/Game/PlayerFriendRequestsPage'
 
-export function PlayerFriendRequests({
-  sent,
-  received,
-  disabled,
-  onAccept,
-  onReject,
-  onCancel
-}: PlayerFriendRequestsProps) {
+export function PlayerFriendRequests() {
+  const { actions } = usePlayerFriendsContext()
+  const friends = actions.friends.friends
+
   return (
     <GameScreenScrollArea>
       <div className="player-friend-requests">
         <PlayerFriendRequestsPage
-          requests={sent}
+          requests={friends?.sentRequests ?? []}
           mode="sent"
-          disabled={disabled}
-          onAccept={onAccept}
-          onReject={onReject}
-          onCancel={onCancel}
+          disabled={actions.friends.isBusy}
+          onAccept={actions.acceptRequest}
+          onReject={actions.rejectRequest}
+          onCancel={actions.cancelRequest}
         />
         <PlayerFriendRequestsPage
-          requests={received}
+          requests={friends?.receivedRequests ?? []}
           mode="received"
-          disabled={disabled}
-          onAccept={onAccept}
-          onReject={onReject}
-          onCancel={onCancel}
+          disabled={actions.friends.isBusy}
+          onAccept={actions.acceptRequest}
+          onReject={actions.rejectRequest}
+          onCancel={actions.cancelRequest}
         />
       </div>
     </GameScreenScrollArea>

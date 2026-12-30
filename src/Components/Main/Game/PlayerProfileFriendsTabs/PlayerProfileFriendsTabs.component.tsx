@@ -54,16 +54,7 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
         }
 
         if (tab === 'requests') {
-          return (
-            <PlayerFriendRequests
-              sent={friendsState?.sentRequests ?? []}
-              received={friendsState?.receivedRequests ?? []}
-              disabled={actions.friends.isBusy}
-              onAccept={actions.acceptRequest}
-              onReject={actions.rejectRequest}
-              onCancel={actions.cancelRequest}
-            />
-          )
+          return <PlayerFriendRequests />
         }
 
         return (
