@@ -18,10 +18,7 @@ export function normalizeDailyActivityStreak(
       : 0
   const today = getPlayerDateKey(now)
 
-  if (
-    lastDate === today ||
-    lastDate === getPreviousPlayerDateKey(today)
-  ) {
+  if (lastDate === today || lastDate === getPreviousPlayerDateKey(today)) {
     return { lastDate, days }
   }
 
