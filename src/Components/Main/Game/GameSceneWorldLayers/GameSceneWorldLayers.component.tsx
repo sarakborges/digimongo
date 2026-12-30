@@ -6,7 +6,6 @@ import { CaptureSuccessScreen } from '@/Components/Main/Game/CaptureSuccessScree
 import { DungeonScreen } from '@/Components/Main/Game/DungeonScreen'
 import type { GameSceneWorldLayersProps } from '@/Components/Main/Game/GameSceneWorldLayers/GameSceneWorldLayers.type'
 import { PointOfInterestScreen } from '@/Components/Main/Game/PointOfInterestScreen'
-import { getGameWorldOverlayProps } from '@/Components/Main/Game/GameSceneWorldLayers/getGameWorldOverlayProps.helper'
 import { GameWorldOverlay } from '@/Components/Main/Game/GameWorldOverlay'
 
 export function GameSceneWorldLayers({
@@ -29,7 +28,13 @@ export function GameSceneWorldLayers({
 
   return (
     <>
-      <GameWorldOverlay {...getGameWorldOverlayProps(controller)} />
+      <GameWorldOverlay
+        isMapActive={controller.isMapActive}
+        toasts={controller.gameToasts}
+        onJoystickInput={controller.handleJoystickInput}
+        onDismissToast={controller.dismissGameToast}
+        onNavigate={controller.transitionTo}
+      />
 
       {point && (
         <PointOfInterestScreen
