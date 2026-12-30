@@ -1,6 +1,7 @@
 import { DIGIMON_ATTACKS } from '../../GameData/Attacks'
 import referenceAttackCatalog from '../../GameData/Catalogs/reference-attacks.json'
 import type { DigimonAttack } from '../../Types'
+import { normalizeDigimonAttackName } from './normalizeDigimonAttackName.helper'
 
 type ReferenceAttackMetadata = Pick<
   DigimonAttack,
@@ -12,18 +13,11 @@ const referenceAttacks = referenceAttackCatalog as Record<
   ReferenceAttackMetadata
 >
 
-function normalizeAttackName(name: string): string {
-  return name
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, '')
-}
 
 const combatAttacksByName = new Map<string, DigimonAttack>()
 
 Object.values(DIGIMON_ATTACKS).forEach((attack) => {
-  const key = normalizeAttackName(attack.name)
+  const key = normalizeDigimonAttackName(attack.name)
 
   if (!combatAttacksByName.has(key)) {
     combatAttacksByName.set(key, attack)
@@ -32,7 +26,7 @@ Object.values(DIGIMON_ATTACKS).forEach((attack) => {
 
 export function getDigimonReferenceAttacks(names: string[]) {
   return names.map((name) => {
-    const key = normalizeAttackName(name)
+    const key = normalizeDigimonAttackName(name)
     const metadata = combatAttacksByName.get(key) ?? referenceAttacks[key]
 
     if (!metadata) {
