@@ -6,9 +6,9 @@ import { getTexts } from '@/Helpers/Language'
 import { GameDataTable } from '@/DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 
-import '@/Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList.style.css'
 import type { DigitamaCollectionListProps } from '@/Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList.type'
 import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
+import '@/Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList.style.css'
 
 function getDigitamaPresentation(digitamaId?: string) {
   const fieldId = DIGITAMA_BY_ID[digitamaId ?? '']?.fieldId

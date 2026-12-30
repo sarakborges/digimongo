@@ -5,8 +5,8 @@ import { getTexts } from '@/Helpers/Language'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 import { GameListItem } from '@/DesignSystem/GameListItem'
 
-import '@/Components/Main/Game/InventoryItem/InventoryItem.style.css'
 import type { InventoryItemProps } from '@/Components/Main/Game/InventoryItem/InventoryItem.type'
+import '@/Components/Main/Game/InventoryItem/InventoryItem.style.css'
 
 export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
   const icon =
@@ -24,15 +24,14 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
       x{item.quantity}
     </span>
   )
-  const leading = item.artwork ? (
-    <img
-      className="inventory-item-list-artwork"
-      src={item.artwork}
-      alt=""
-      draggable={false}
-    />
-  ) : (
-    icon
+  const leading = (
+    <span className="inventory-item-list-visual">
+      {item.artwork ? (
+        <img src={item.artwork} alt="" draggable={false} />
+      ) : (
+        icon
+      )}
+    </span>
   )
   const tableVisual = item.artwork ? (
     <img src={item.artwork} alt="" draggable={false} />
@@ -41,10 +40,7 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
   )
   const content = (
     <>
-      <strong
-        className="inventory-item-title"
-        data-slot="title"
-      >
+      <strong className="inventory-item-title" data-slot="title">
         {item.name}
       </strong>
       {item.description && (
