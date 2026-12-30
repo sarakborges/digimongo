@@ -1,26 +1,8 @@
-import type { CapturedDigimon, DigimonAttack } from '../../../Types'
-import { isDigimonAttack } from './isDigimonAttack.helper'
+import type { StoredCapturedDigimon } from './StoredCapturedDigimon.type'
 import { isDigimonIVs } from './isDigimonIVs.helper'
+import { isStoredAttackReference } from './isStoredAttackReference.helper'
 
-type StoredAttackReference = DigimonAttack | string
-
-export type StoredCapturedDigimon = Omit<
-  CapturedDigimon,
-  'fastAttack' | 'chargedAttack'
-> & {
-  fastAttack?: StoredAttackReference
-  chargedAttack?: StoredAttackReference
-}
-
-function isStoredAttackReference(
-  value: unknown,
-  expectedType: DigimonAttack['type']
-): value is StoredAttackReference {
-  return (
-    (typeof value === 'string' && value.trim().length > 0) ||
-    (isDigimonAttack(value) && value.type === expectedType)
-  )
-}
+export type { StoredCapturedDigimon } from './StoredCapturedDigimon.type'
 
 export function isCapturedDigimon(
   value: unknown
