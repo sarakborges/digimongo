@@ -12,10 +12,10 @@ export function useGamePlayerSession({
   onAfterDecompose,
   openDetails
 }: UseGamePlayerSessionProps) {
-  const profileState = usePlayerProfile()
-  const digitamaState = usePlayerDigitamas()
+  const profile = usePlayerProfile()
+  const digitamas = usePlayerDigitamas()
   const notifications = useGameNotifications({
-    profile: profileState.profile
+    profile: profile.profile
   })
   const collectionState = usePlayerCollection({
     notifyGameEvent: notifications.notifyGameEvent
@@ -31,10 +31,12 @@ export function useGamePlayerSession({
   })
 
   return {
-    ...profileState,
-    ...collectionState,
-    ...collectionActions,
-    ...notifications,
-    ...digitamaState
+    profile,
+    digitamas,
+    collection: {
+      ...collectionState,
+      ...collectionActions
+    },
+    notifications
   }
 }

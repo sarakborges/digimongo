@@ -54,9 +54,9 @@ export function useGameWorldSession({
     : null
 
   return {
-    ...interactions,
-    ...map,
-    ...capture,
+    interactions,
+    map,
+    capture,
     selectedSpecies,
     capturedSpecies
   }

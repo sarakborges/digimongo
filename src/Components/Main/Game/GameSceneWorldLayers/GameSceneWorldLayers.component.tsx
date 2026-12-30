@@ -1,4 +1,3 @@
-import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { CaptureScreen } from '@/Components/Main/Game/CaptureScreen'
@@ -9,39 +8,42 @@ import type { GameSceneWorldLayersProps } from '@/Components/Main/Game/GameScene
 import { PointOfInterestScreen } from '@/Components/Main/Game/PointOfInterestScreen'
 
 export function GameSceneWorldLayers({
-  controller
+  interactions,
+  handleJoystickInput,
+  capture,
+  selectedSpecies,
+  capturedSpecies,
+  notifications,
+  onNavigate,
+  isMapActive
 }: GameSceneWorldLayersProps) {
   const { profile, markDungeonIntroductionSeen } = usePlayerProfile()
-  const pointOfInterest = controller.selectedPointOfInterest
+  const pointOfInterest = interactions.selectedPointOfInterest
   const point = pointOfInterest
     ? {
         ...pointOfInterest,
         cooldownUntil: profile?.pointOfInterestCooldowns?.[pointOfInterest.id]
       }
     : null
-  const dungeon = controller.selectedDungeon
-  const encounter = controller.selectedEncounter
-  const encounterSpecies = encounter
-    ? DIGIMON_SPECIES[encounter.speciesId]
-    : undefined
-  const capturedSpecies = controller.capturedSpecies ?? undefined
+  const dungeon = interactions.selectedDungeon
+  const encounter = interactions.selectedEncounter
 
   return (
     <>
       <GameWorldOverlay
-        isMapActive={controller.isMapActive}
-        toasts={controller.gameToasts}
-        onJoystickInput={controller.handleJoystickInput}
-        onDismissToast={controller.dismissGameToast}
-        onNavigate={controller.transitionTo}
+        isMapActive={isMapActive}
+        toasts={notifications.gameToasts}
+        onJoystickInput={handleJoystickInput}
+        onDismissToast={notifications.dismissGameToast}
+        onNavigate={onNavigate}
       />
 
       {point && (
         <PointOfInterestScreen
           point={point}
-          isSaving={controller.isCollectingReward}
-          onCollectReward={controller.handleCollectPointOfInterestReward}
-          onClose={controller.handleClosePointOfInterest}
+          isSaving={interactions.isCollectingReward}
+          onCollectReward={interactions.handleCollectPointOfInterestReward}
+          onClose={interactions.handleClosePointOfInterest}
         />
       )}
 
@@ -50,30 +52,30 @@ export function GameSceneWorldLayers({
           point={dungeon}
           showIntroduction={!profile?.seenPages.includes('dungeon')}
           onDismissIntroduction={markDungeonIntroductionSeen}
-          onClose={controller.handleCloseDungeon}
+          onClose={interactions.handleCloseDungeon}
         />
       )}
 
-      {encounter && encounterSpecies && (
+      {encounter && selectedSpecies && (
         <CaptureScreen
           encounter={encounter}
-          species={encounterSpecies}
-          onSuccess={controller.handleCaptureSuccess}
-          onFlee={controller.handleCaptureFlee}
-          onExit={controller.handleCaptureExit}
+          species={selectedSpecies}
+          onSuccess={capture.handleCaptureSuccess}
+          onFlee={capture.handleCaptureFlee}
+          onExit={capture.handleCaptureExit}
         />
       )}
 
-      {capturedSpecies && !controller.isSavingCapture && (
+      {capturedSpecies && !capture.isSavingCapture && (
         <CaptureSuccessScreen
           species={capturedSpecies}
-          rewards={controller.lastCaptureRewards}
-          saveError={controller.captureSaveError}
-          onRetry={controller.retryCaptureSave}
+          rewards={capture.lastCaptureRewards}
+          saveError={capture.captureSaveError}
+          onRetry={capture.retryCaptureSave}
           onAction={(action) =>
             action === 'view-digimon'
-              ? controller.handleViewCapturedDigimon()
-              : controller.handleSuccessReturn()
+              ? capture.handleViewCapturedDigimon()
+              : capture.handleSuccessReturn()
           }
         />
       )}

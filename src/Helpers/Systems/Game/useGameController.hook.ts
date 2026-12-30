@@ -17,13 +17,13 @@ export function useGameController() {
     openDetails: navigation.openDetails
   })
   const world = useGameWorldSession({
-    profile: cloudSession.isReady ? player.profile : null,
+    profile: cloudSession.isReady ? player.profile.profile : null,
     location,
     initialWorldSnapshot: cloudSession.initialWorldSnapshot,
     onTransition: navigation.triggerTransition,
     onReturnToMap: navigation.handleReturnToMap,
-    onViewCapturedDigimon: player.handleOpenFromMap,
-    notifyGameEvent: player.notifyGameEvent
+    onViewCapturedDigimon: player.collection.handleOpenFromMap,
+    notifyGameEvent: player.notifications.notifyGameEvent
   })
 
   const handleLoadingFinished = useCallback(() => {
@@ -31,21 +31,21 @@ export function useGameController() {
   }, [])
 
   const isMapActive =
-    world.mapReady &&
+    world.map.mapReady &&
     loadingFinished &&
     navigation.activeGameScreen === 'map' &&
-    !world.selectedEncounter &&
-    !world.selectedPointOfInterest &&
-    !world.selectedDungeon &&
-    !world.lastCapturedDigimon
+    !world.interactions.selectedEncounter &&
+    !world.interactions.selectedPointOfInterest &&
+    !world.interactions.selectedDungeon &&
+    !world.capture.lastCapturedDigimon
 
   return {
-    ...navigation,
-    ...player,
-    ...world,
+    location,
+    cloudSession,
+    navigation,
+    player,
+    world,
     loadingFinished,
-    playerSessionReady: cloudSession.isReady,
-    playerSessionError: cloudSession.hasError,
     handleLoadingFinished,
     isMapActive
   }

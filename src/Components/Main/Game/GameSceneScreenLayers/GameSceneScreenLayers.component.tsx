@@ -6,74 +6,85 @@ import { DigimonDetailsScreen } from '@/Components/Main/Game/DigimonDetailsScree
 import { GameMenuLayer } from '@/Components/Main/Game/GameMenuLayer'
 import { GameRequestOverlay } from '@/Components/Main/Game/GameRequestOverlay'
 import type { GameSceneScreenLayersProps } from '@/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.type'
-import { getGameMenuLayerProps } from '@/Components/Main/Game/GameSceneScreenLayers/getGameMenuLayerProps.helper'
 import { LevelUpModal } from '@/Components/Main/Game/LevelUpModal'
 import '@/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.style.css'
 
 export function GameSceneScreenLayers({
-  controller,
+  navigation,
+  collection,
+  notifications,
+  capture,
+  isMapActive,
   onLogout
 }: GameSceneScreenLayersProps) {
-  const {
-    captureFlashVisible,
-    isSavingCapture,
-    handleCaptureFlashEnd,
-    screenTransitionKey,
-    completeTransition,
-    levelUpLevel,
-    isMapActive,
-    dismissLevelUp
-  } = controller
+  const { activeGameScreen } = navigation
+  const menuScreen =
+    activeGameScreen === 'menu' ||
+    activeGameScreen === 'profile' ||
+    activeGameScreen === 'inventory' ||
+    activeGameScreen === 'encyclopedia' ||
+    activeGameScreen === 'research' ||
+    activeGameScreen === 'quests'
+      ? activeGameScreen
+      : null
 
   return (
     <>
-      <GameMenuLayer {...getGameMenuLayerProps(controller, onLogout)} />
-      {(controller.activeGameScreen === 'collection' || controller.activeGameScreen === 'details') && (
+      <GameMenuLayer
+        screen={menuScreen}
+        onNavigate={navigation.transitionTo}
+        onLogout={onLogout}
+        notifyGameEvent={notifications.notifyGameEvent}
+      />
+      {(activeGameScreen === 'collection' || activeGameScreen === 'details') && (
         <DigimonCollectionScreen
-          hidden={controller.activeGameScreen === 'details'}
-          onBack={controller.handleBackToMenu}
-          onSelect={controller.handleOpenFromCollection}
-          onVisibleDigimonIdsChange={controller.handleVisibleIdsChange}
+          hidden={activeGameScreen === 'details'}
+          onBack={navigation.handleBackToMenu}
+          onSelect={collection.handleOpenFromCollection}
+          onVisibleDigimonIdsChange={collection.handleVisibleIdsChange}
         />
       )}
-      {controller.activeGameScreen === 'details' && controller.selectedDigimon && (
+      {activeGameScreen === 'details' && collection.selectedDigimon && (
         <DigimonDetailsScreen
           pages={[
-            ...(controller.previousDigimon ? [controller.previousDigimon] : []),
-            controller.selectedDigimon,
-            ...(controller.nextDigimon ? [controller.nextDigimon] : [])
+            ...(collection.previousDigimon ? [collection.previousDigimon] : []),
+            collection.selectedDigimon,
+            ...(collection.nextDigimon ? [collection.nextDigimon] : [])
           ]}
-          activeIndex={controller.previousDigimon ? 1 : 0}
+          activeIndex={collection.previousDigimon ? 1 : 0}
           onNavigate={(target) =>
             target === 'back'
-              ? controller.returnFromDetails()
-              : controller.handleNavigate(target)
+              ? navigation.returnFromDetails()
+              : collection.handleNavigate(target)
           }
           onAction={(action) =>
             dispatchDigimonDetailsAction(
               action,
-              controller.handleTrain,
-              controller.handleEvolve,
-              controller.handleRename,
-              controller.handleDecompose
+              collection.handleTrain,
+              collection.handleEvolve,
+              collection.handleRename,
+              collection.handleDecompose
             )
           }
         />
       )}
-      {captureFlashVisible && (
+      {capture.captureFlashVisible && (
         <div
           className="game-capture-transition"
           aria-hidden="true"
-          onAnimationEnd={handleCaptureFlashEnd}
+          onAnimationEnd={capture.handleCaptureFlashEnd}
         />
       )}
       <ScreenTransition
-        transitionKey={screenTransitionKey}
-        onTransitionEnd={completeTransition}
+        transitionKey={navigation.screenTransitionKey}
+        onTransitionEnd={navigation.completeTransition}
       />
-      <GameRequestOverlay forceVisible={isSavingCapture} />
-      {isMapActive && levelUpLevel !== null && (
-        <LevelUpModal level={levelUpLevel} onClose={dismissLevelUp} />
+      <GameRequestOverlay forceVisible={capture.isSavingCapture} />
+      {isMapActive && notifications.levelUpLevel !== null && (
+        <LevelUpModal
+          level={notifications.levelUpLevel}
+          onClose={notifications.dismissLevelUp}
+        />
       )}
     </>
   )

@@ -9,24 +9,20 @@ import { Onboarding } from '@/Components/Main/Onboarding'
 
 export function GameScene({ controller, onLogout }: GameSceneProps) {
   const {
-    profile,
-    position,
-    mapContainerRef,
-    isMapActive,
-    saveProfile,
-    renamePlayerName,
-    playerSessionReady,
-    playerSessionError,
-    error,
-    retryLocation,
-    mapReady,
-    pointsOfInterestReady,
+    location,
+    cloudSession,
+    player,
+    world,
     loadingFinished,
-    handleLoadingFinished
+    handleLoadingFinished,
+    isMapActive
   } = controller
+  const { profile, saveProfile, renamePlayerName } = player.profile
+  const { position, error, retryLocation } = location
+  const { mapContainerRef, mapReady, pointsOfInterestReady } = world.map
   const isReady =
     position !== null &&
-    playerSessionReady &&
+    cloudSession.isReady &&
     mapReady &&
     pointsOfInterestReady
   const isLoading = !isReady || !loadingFinished
@@ -44,7 +40,7 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
 
       <div className="game-canvas">
         <div className="game-canvas-layer">
-          {playerSessionError ? (
+          {cloudSession.hasError ? (
             <div className="game-session-error" role="alert">
               <h1 data-slot="title">
                 {getTexts('GAME_PLAYER_SESSION_ERROR_TITLE')}
@@ -77,8 +73,24 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
             />
           ) : (
             <>
-              <GameSceneWorldLayers controller={controller} />
-              <GameSceneScreenLayers controller={controller} onLogout={onLogout} />
+              <GameSceneWorldLayers
+                interactions={world.interactions}
+                handleJoystickInput={world.map.handleJoystickInput}
+                capture={world.capture}
+                selectedSpecies={world.selectedSpecies}
+                capturedSpecies={world.capturedSpecies}
+                notifications={player.notifications}
+                onNavigate={controller.navigation.transitionTo}
+                isMapActive={isMapActive}
+              />
+              <GameSceneScreenLayers
+                navigation={controller.navigation}
+                collection={player.collection}
+                notifications={player.notifications}
+                capture={world.capture}
+                isMapActive={isMapActive}
+                onLogout={onLogout}
+              />
             </>
           )}
         </div>
