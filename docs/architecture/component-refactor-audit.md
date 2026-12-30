@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `507e947298454a17063ca8ca91b8b2278b37bd7b`.
+**HEAD atualizado:** `1ba9d6535d855720e1c7c5bfc5f0e57c69762fdc`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -27,6 +27,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Design System:** `GameDataTableEntry` não expõe mais as variantes de gameplay `inventory` e `digitama`; seu stylesheet de variantes foi removido. `GameListItem` também não expõe mais `inventory` ou `training-resource`: usa opções genéricas de apresentação (`leadingSize` e `density`), enquanto os estilos de inventário e treinamento pertencem aos consumidores. O stylesheet de variantes de `GameListItem` também foi removido.
 - **Digitamas:** a apresentação local de cada Digitama é calculada diretamente no `renderItem` de `DigitamaCollectionList`; foi removida a função auxiliar de uso único.
 - **Camada do mundo:** `selectedSpecies` e `capturedSpecies` deixaram de ser calculados/retornados por `useGameWorldSession` e passados separadamente para `GameSceneWorldLayers`; a camada resolve o catálogo usando os IDs de encontro e captura que já possui. A camada de captura recebe apenas `pendingSpeciesId` para a tela de sucesso; o registro completo `lastCapturedDigimon` permanece encapsulado no hook, que o usa para abrir os detalhes do Digimon.
+- **Ordenação:** `GameListSortScreenOption` deixou de receber `directionLabel`, pois o texto é derivável de `sortDirection`. A opção resolve o rótulo localmente e ganhou stories para os estados ativo/ascendente e inativo/descendente.
 - **Componente P0 antigo:** `GameCollectionLayer.component.tsx`, citado na seção 2, não existe mais na árvore atual. O bloqueio específico daquele caminho está obsoleto; isso não comprova que o build atual esteja correto.
 
 ### Inventário estrutural do HEAD atual
