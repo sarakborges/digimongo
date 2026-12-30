@@ -72,26 +72,32 @@ export function DigimonDetailsScreenDialogs({
           />
         </NameEditModal>
       )}
-      <DigimonDecomposeModal
-        open={decomposeOpen}
-        displayName={displayName}
-        onCancel={onDecomposeCancel}
-        onConfirm={onDecomposeConfirm}
-        isSaving={decomposeIsSaving}
-        hasError={decomposeHasError}
-        operationFeedback={
-          <AsyncOperationFeedback
-            isSaving={decomposeIsSaving}
-            errorMessage={
-              decomposeHasError
-                ? getTexts('GAME_DETAILS_ACTION_SAVE_ERROR')
-                : null
-            }
-            retryLabel={getTexts('GAME_DETAILS_ACTION_RETRY')}
-            onRetry={onRetryDecompose}
-          />
-        }
-      />
+      {decomposeOpen && (
+        <DigimonDecomposeModal
+          displayName={displayName}
+          onCancel={onDecomposeCancel}
+          onConfirm={onDecomposeConfirm}
+          status={
+            decomposeIsSaving
+              ? 'saving'
+              : decomposeHasError
+                ? 'error'
+                : 'idle'
+          }
+          operationFeedback={
+            <AsyncOperationFeedback
+              isSaving={decomposeIsSaving}
+              errorMessage={
+                decomposeHasError
+                  ? getTexts('GAME_DETAILS_ACTION_SAVE_ERROR')
+                  : null
+              }
+              retryLabel={getTexts('GAME_DETAILS_ACTION_RETRY')}
+              onRetry={onRetryDecompose}
+            />
+          }
+        />
+      )}
     </>
   )
 }

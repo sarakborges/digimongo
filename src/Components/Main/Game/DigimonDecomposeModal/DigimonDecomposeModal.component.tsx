@@ -7,16 +7,14 @@ import type { DigimonDecomposeModalProps } from '@/Components/Main/Game/DigimonD
 import { GameConfirmationButtons } from '@/Components/Main/Game/GameConfirmationButtons'
 
 export function DigimonDecomposeModal({
-  open,
   displayName,
   onCancel,
   onConfirm,
   operationFeedback,
-  isSaving = false,
-  hasError = false
+  status
 }: DigimonDecomposeModalProps) {
-  if (!open) return null
-
+  const isSaving = status === 'saving'
+  const hasError = status === 'error'
   const title = getTexts('GAME_DETAILS_DECOMPOSE_CONFIRMATION_TITLE', {
     '{{NAME}}': displayName
   })

@@ -15,9 +15,9 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    open: true,
-    displayName: 'Sample value',
+    displayName: 'Agumon',
     onCancel: () => undefined,
-    onConfirm: () => undefined
+    onConfirm: () => undefined,
+    status: 'idle'
   } as unknown as ComponentProps<typeof DigimonDecomposeModal>
 }
