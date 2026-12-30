@@ -2,7 +2,7 @@ import type { StoredCapturedDigimon } from './StoredCapturedDigimon.type'
 import { isDigimonIVs } from './isDigimonIVs.helper'
 import { isStoredAttackReference } from './isStoredAttackReference.helper'
 
-export type { StoredCapturedDigimon } from './StoredCapturedDigimon.type'
+export type { StoredCapturedDigimon }
 
 export function isCapturedDigimon(
   value: unknown
