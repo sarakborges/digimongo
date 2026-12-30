@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `5a442290cad467c4d6e47882a236286a98560ca0`.
+**HEAD atualizado:** `ff04f26a1331a6afefa16a6390b4a5cec6c1761d`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -30,7 +30,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Ordenação:** `GameListSortScreenOption` deixou de receber `directionLabel`, pois o texto é derivável de `sortDirection`. A opção resolve o rótulo localmente e ganhou stories para os estados ativo/ascendente e inativo/descendente.
 - **Confirmação:** `GameConfirmationButtons` usa a presença de `onConfirm` para mostrar o botão; os modos redundantes `confirmType` e `showConfirm` foram removidos. O componente ganhou stories para os estados com confirmação e somente cancelamento.
 - **Camada do mundo:** `GameSceneWorldLayers` recebe somente os sete membros de `interactions` que consome. A story agora declara explicitamente esses callbacks em vez de usar `Proxy` para criar valores padrão implícitos. A story de `GameSceneScreenLayers` também substitui `Proxy` por fixtures explícitas e remove o `notifyGameEvent` obsoleto. `GameSceneWorldLayers` também passou a declarar explicitamente os campos de captura, sem fallback dinâmico. A story de `GameScene` agora usa um controller mínimo válido e demonstra o estado de erro de sessão; o fixture anterior `{ current: null }` quebrava durante o render.
-- **Stories:** foi criada a story própria de `PlayerAvatarIcon`. O inventário atual contém 149 componentes e 129 stories; 20 componentes ainda não têm story e permanecem na lista de trabalho.
+- **Stories:** foram criadas stories próprias para `PlayerAvatarIcon` e `GameScreenContentPanel` (padrão, subtabs e controles sobrepostos). O inventário atual contém 149 componentes e 130 stories; 19 componentes ainda não têm story e permanecem na lista de trabalho.
 - **Componente P0 antigo:** `GameCollectionLayer.component.tsx`, citado na seção 2, não existe mais na árvore atual. O bloqueio específico daquele caminho está obsoleto; isso não comprova que o build atual esteja correto.
 
 ### Inventário estrutural do HEAD atual
