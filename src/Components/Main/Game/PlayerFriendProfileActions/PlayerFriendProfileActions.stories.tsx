@@ -1,29 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import {
-  PlayerFriendsContext,
-  type PlayerFriendsContextValue
-} from '@/Helpers/Systems/Friends'
-
 import { PlayerFriendProfileActions } from '@/Components/Main/Game/PlayerFriendProfileActions'
 import type { PlayerFriendProfileActionsProps } from '@/Components/Main/Game/PlayerFriendProfileActions/PlayerFriendProfileActions.type'
-
-const friendsContextValue = {
-  actions: {
-    friends: {
-      friends: {
-        friends: [],
-        sentRequests: [],
-        receivedRequests: [],
-        friendCode: ''
-      },
-      isBusy: false
-    },
-    removeFriend: async () => true
-  },
-  notifyGameEvent: () => undefined,
-  isFriendsTabActive: true
-} as unknown as PlayerFriendsContextValue
 
 const actionsProps = {
   friend: {
@@ -57,14 +35,7 @@ const meta = {
   title:
     'Components/Main/Game/PlayerFriendProfileActions/PlayerFriendProfileActions',
   component: PlayerFriendProfileActions,
-  tags: ['autodocs'],
-  decorators: [
-    (Story) => (
-      <PlayerFriendsContext.Provider value={friendsContextValue}>
-        <Story />
-      </PlayerFriendsContext.Provider>
-    )
-  ]
+  tags: ['autodocs']
 } satisfies Meta<typeof PlayerFriendProfileActions>
 
 export default meta

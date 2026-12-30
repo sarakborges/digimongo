@@ -1,10 +1,7 @@
 import { useState } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
-import {
-  PlayerFriendsContext,
-  usePlayerFriendsContext
-} from '@/Helpers/Systems/Friends'
+import { usePlayerFriends } from '@/Helpers/Systems/Friends'
 
 import { GameSwipeTabPanel } from '@/Components/Main/Game/GameSwipeTabPanel'
 import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
@@ -22,9 +19,9 @@ export function PlayerProfileScreenTabs({
 }: PlayerProfileScreenTabsProps) {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
   const [friendsListResetKey, setFriendsListResetKey] = useState(0)
-  const { actions, notifyGameEvent } = usePlayerFriendsContext()
+  const { friends } = usePlayerFriends()
   const friend = selectedFriend
-    ? actions.friends.friends?.friends.find(({ id }) => id === selectedFriend.id) ??
+    ? friends?.friends.find(({ id }) => id === selectedFriend.id) ??
       selectedFriend
     : null
   const tabs: GameTabOption<'me' | 'friends'>[] = [
@@ -47,30 +44,20 @@ export function PlayerProfileScreenTabs({
       renderPage={(tab, onBoundarySwipe) =>
         tab === 'me' ? (
           <PlayerProfileMeTab />
+        ) : friend ? (
+          <PlayerFriendProfileScreen
+            friend={friend}
+            onBack={() => onSelectFriend(null)}
+          />
         ) : (
-          <PlayerFriendsContext.Provider
-            value={{
-              actions,
-              notifyGameEvent,
-              isFriendsTabActive: activeTab === 'friends' && !friend
-            }}
-          >
-            {friend ? (
-              <PlayerFriendProfileScreen
-                friend={friend}
-                onBack={() => onSelectFriend(null)}
-              />
-            ) : (
-              <PlayerProfileFriendsTabs
-                key={friendsListResetKey}
-                onSelectFriend={onSelectFriend}
-                onBoundarySwipe={onBoundarySwipe}
-                friendSortMethod={friendSortMethod}
-                friendSortDirection={friendSortDirection}
-                onSortControlVisibilityChange={onSortControlVisibilityChange}
-              />
-            )}
-          </PlayerFriendsContext.Provider>
+          <PlayerProfileFriendsTabs
+            key={friendsListResetKey}
+            onSelectFriend={onSelectFriend}
+            onBoundarySwipe={onBoundarySwipe}
+            friendSortMethod={friendSortMethod}
+            friendSortDirection={friendSortDirection}
+            onSortControlVisibilityChange={onSortControlVisibilityChange}
+          />
         )
       }
     />

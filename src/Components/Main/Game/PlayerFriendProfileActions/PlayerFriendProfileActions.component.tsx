@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { FaGift, FaUserMinus } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
-import { usePlayerFriendsContext } from '@/Helpers/Systems/Friends'
+import { usePlayerFriendActions } from '@/Helpers/Systems/Friends'
 
 import { Button } from '@/DesignSystem/Button'
 
@@ -16,7 +16,7 @@ export function PlayerFriendProfileActions({
   profileState
 }: PlayerFriendProfileActionsProps) {
   const [feedback, setFeedback] = useState('')
-  const { actions, notifyGameEvent } = usePlayerFriendsContext()
+  const { removeFriend, notifyGameEvent } = usePlayerFriendActions()
   const { profile, isBusy, sendGift, openGift } = profileState
   const giftReceived = profile?.giftStatus === 'received'
   const giftSent = profile?.giftStatus === 'sent'
@@ -49,7 +49,7 @@ export function PlayerFriendProfileActions({
   }
 
   async function handleRemoveFriend() {
-    if (await actions.removeFriend(friend.friendshipId)) onBack()
+    if (await removeFriend(friend.friendshipId)) onBack()
   }
 
   return (

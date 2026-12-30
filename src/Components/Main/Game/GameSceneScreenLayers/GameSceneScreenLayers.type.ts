@@ -28,7 +28,7 @@ type ScreenCollection = Pick<
 
 type ScreenNotifications = Pick<
   ReturnType<typeof useGamePlayerSession>['notifications'],
-  'levelUpLevel' | 'dismissLevelUp' | 'notifyGameEvent'
+  'levelUpLevel' | 'dismissLevelUp'
 >
 
 type ScreenCapture = Pick<

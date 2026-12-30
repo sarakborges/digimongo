@@ -1,16 +1,15 @@
-import { usePlayerFriendsContext } from '@/Helpers/Systems/Friends'
 import { getTexts } from '@/Helpers/Language'
+import { usePlayerFriends } from '@/Helpers/Systems/Friends'
 
 import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
 import { PlayerFriendRequestItem } from '@/Components/Main/Game/PlayerFriendRequestItem'
-import '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage.style.css'
 import type { PlayerFriendRequestsPageProps } from '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage.type'
+import '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage.style.css'
 
 export function PlayerFriendRequestsPage({
   mode
 }: PlayerFriendRequestsPageProps) {
-  const { actions } = usePlayerFriendsContext()
-  const friends = actions.friends.friends
+  const { friends } = usePlayerFriends()
   const requests =
     mode === 'sent'
       ? friends?.sentRequests ?? []

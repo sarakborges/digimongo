@@ -13,8 +13,7 @@ import { ResearchScreen } from '@/Components/Main/Game/ResearchScreen'
 export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   screen,
   onNavigate,
-  onLogout,
-  notifyGameEvent
+  onLogout
 }) => {
   const { profile, markPageSeen } = usePlayerProfile()
 
@@ -48,10 +47,7 @@ export const GameMenuLayer: FC<GameMenuLayerProps> = ({
         />
       )}
       {screen === 'profile' && profile && (
-        <PlayerProfileScreen
-          notifyGameEvent={notifyGameEvent}
-          onClose={() => onNavigate('map')}
-        />
+        <PlayerProfileScreen onClose={() => onNavigate('map')} />
       )}
     </>
   )

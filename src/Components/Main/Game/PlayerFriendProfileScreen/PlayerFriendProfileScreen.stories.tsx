@@ -1,42 +1,13 @@
 import type { ComponentProps } from 'react'
 
-import {
-  PlayerFriendsContext,
-  type PlayerFriendsContextValue
-} from '@/Helpers/Systems/Friends'
-
 import { PlayerFriendProfileScreen } from './PlayerFriendProfileScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-
-const contextValue = {
-  actions: {
-    friends: {
-      friends: {
-        friends: [],
-        sentRequests: [],
-        receivedRequests: [],
-        friendCode: ''
-      },
-      isBusy: false
-    },
-    removeFriend: async () => true
-  },
-  notifyGameEvent: () => undefined,
-  isFriendsTabActive: true
-} as unknown as PlayerFriendsContextValue
 
 const meta = {
   title:
     'Components/Main/Game/PlayerFriendProfileScreen/PlayerFriendProfileScreen',
   component: PlayerFriendProfileScreen,
-  tags: ['autodocs'],
-  decorators: [
-    (Story) => (
-      <PlayerFriendsContext.Provider value={contextValue}>
-        <Story />
-      </PlayerFriendsContext.Provider>
-    )
-  ]
+  tags: ['autodocs']
 } satisfies Meta<typeof PlayerFriendProfileScreen>
 
 export default meta

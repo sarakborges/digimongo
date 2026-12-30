@@ -3,28 +3,25 @@ import { type FormEvent, useState } from 'react'
 import { FaUserPlus } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
-import { formatFriendCode } from '@/Helpers/Systems/Friends'
+import { formatFriendCode, usePlayerFriendActions } from '@/Helpers/Systems/Friends'
 
 import { Button } from '@/DesignSystem/Button'
 import { Input } from '@/DesignSystem/Input'
 
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import '@/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.style.css'
-import type { PlayerFriendAddProps } from '@/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.type'
 
-export function PlayerFriendAdd({
-  friendCode,
-  disabled,
-  onAdd,
-  notifyGameEvent
-}: PlayerFriendAddProps) {
+export function PlayerFriendAdd() {
   const [draft, setDraft] = useState('')
+  const { friends, isBusy, addFriend, notifyGameEvent } =
+    usePlayerFriendActions()
+  const friendCode = friends.friends?.friendCode ?? ''
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const normalizedCode = draft.replace(/\D/g, '').slice(0, 12)
-    if (normalizedCode.length !== 12 || disabled) return
-    if (await onAdd(normalizedCode)) setDraft('')
+    if (normalizedCode.length !== 12 || isBusy) return
+    if (await addFriend(normalizedCode)) setDraft('')
   }
 
   async function handleCopyFriendCode() {
@@ -51,7 +48,7 @@ export function PlayerFriendAdd({
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
-              disabled={disabled}
+              disabled={isBusy}
               onChange={(event) =>
                 setDraft(event.target.value.replace(/\D/g, '').slice(0, 12))
               }
@@ -62,7 +59,7 @@ export function PlayerFriendAdd({
             size="control"
             aria-label={getTexts('GAME_FRIENDS_ADD_BUTTON')}
             title={getTexts('GAME_FRIENDS_ADD_BUTTON')}
-            disabled={disabled || draft.length !== 12}
+            disabled={isBusy || draft.length !== 12}
           >
             <FaUserPlus aria-hidden="true" />
           </Button>

@@ -6,6 +6,8 @@ import { runPlayerFriendsStoreAction } from './runPlayerFriendsStoreAction.helpe
 export const usePlayerFriendsStore = create<PlayerFriendsStoreState>(
   (set, get) => ({
     isBusy: false,
+    notifyGameEvent: () => undefined,
+    setNotifyGameEvent: (notifyGameEvent) => set({ notifyGameEvent }),
     sendFriendRequest: (friendCode) =>
       runPlayerFriendsStoreAction(
         get().isBusy,

@@ -1,7 +1,7 @@
 import { FaCheck, FaTrash, FaXmark } from 'react-icons/fa6'
 
-import { usePlayerFriendsContext } from '@/Helpers/Systems/Friends'
 import { getTexts } from '@/Helpers/Language'
+import { usePlayerFriendActions } from '@/Helpers/Systems/Friends'
 
 import { Button } from '@/DesignSystem/Button'
 
@@ -12,7 +12,7 @@ export function PlayerFriendRequestItem({
   request,
   mode
 }: PlayerFriendRequestItemProps) {
-  const { actions } = usePlayerFriendsContext()
+  const actions = usePlayerFriendActions()
   const disabled = actions.friends.isBusy
   const requestActions =
     mode === 'received' ? (

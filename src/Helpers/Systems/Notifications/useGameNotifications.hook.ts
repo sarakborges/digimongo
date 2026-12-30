@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import type { GameToast } from '../../../Types'
 import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperienceProgress.helper'
+import { usePlayerFriendsStore } from '../Friends/playerFriends.store'
 import { useDismissGameToast } from './useDismissGameToast.hook'
 import { useDismissLevelUp } from './useDismissLevelUp.hook'
 import { useEnqueueGameToast } from './useEnqueueGameToast.hook'
@@ -18,10 +19,19 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
 
   const enqueueGameToast = useEnqueueGameToast(gameToastIdRef, setGameToasts)
   const notifyGameEvent = useNotifyGameEvent(enqueueGameToast)
+  const setFriendNotificationHandler = usePlayerFriendsStore(
+    (state) => state.setNotifyGameEvent
+  )
   const dismissGameToast = useDismissGameToast(setGameToasts)
   const dismissLevelUp = useDismissLevelUp(setLevelUpLevel)
 
   useGameNotificationEventListeners(notifyGameEvent)
+
+  useEffect(() => {
+    setFriendNotificationHandler(notifyGameEvent)
+
+    return () => setFriendNotificationHandler(() => undefined)
+  }, [notifyGameEvent, setFriendNotificationHandler])
 
   useEffect(() => {
     if (!profile) {

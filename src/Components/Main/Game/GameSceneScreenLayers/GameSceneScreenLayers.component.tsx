@@ -34,7 +34,6 @@ export function GameSceneScreenLayers({
         screen={menuScreen}
         onNavigate={navigation.transitionTo}
         onLogout={onLogout}
-        notifyGameEvent={notifications.notifyGameEvent}
       />
       {(activeGameScreen === 'collection' || activeGameScreen === 'details') && (
         <DigimonCollectionScreen

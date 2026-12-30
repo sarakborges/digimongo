@@ -1,8 +1,4 @@
-import type {
-  GameMenuNavigationTarget,
-  GameNotification,
-  GameScreen
-} from '../../../../Types'
+import type { GameMenuNavigationTarget, GameScreen } from '../../../../Types'
 
 export type MenuScreen = Exclude<
   GameScreen,
@@ -13,5 +9,4 @@ export type GameMenuLayerProps = {
   screen: MenuScreen | null
   onNavigate: (destination: GameMenuNavigationTarget) => void
   onLogout: () => void
-  notifyGameEvent: (notification: GameNotification) => void
 }
