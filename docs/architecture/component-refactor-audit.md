@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `022f63ba60874ae3173b6af69b28174c23d40627`.
+**HEAD atualizado:** `6c81d45b31289e6c30c95bce95d52772ffe9fb69`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -34,6 +34,8 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Stories:** a varredura da árvore atual confirma uma story para cada componente: 149 componentes e 149 stories, sem lacunas. A cobertura inclui os estados de interação, variações visuais e fixtures explícitas dos componentes recentemente revisados.
 - **Progresso de evolução:** `DigimonEvolutionProgress` agora usa o valor já limitado a 0–100 tanto na barra/atributo ARIA quanto no texto percentual, evitando discrepância para valores fora do intervalo.
 - **Perfil:** a normalização de estatísticas armazenadas foi extraída de `readPlayerProfile` para `readPlayerProfileStatistics`, separando migrações legadas de `"None"` e contagens por campo do mapeamento geral do perfil. A lógica preserva a ordem de merge e a deduplicação condicional original.
+- **Métricas do perfil:** `PlayerProfileMetricsList` e `getPlayerProfileMetricGroups` recebem agora um único `PlayerProfile`, em vez de cinco campos escalares. `PlayerProfileActivity` passa a fonte completa; a lista deriva dela apenas as métricas que exibe.
+- **Controles da coleção:** `DigimonCollectionScreenControls` compõe `GameListSortScreen` como filho de `GameListControls`, respeitando o contrato do wrapper e evitando passar props de ordenação que ele não suporta.
 - **Componente P0 antigo:** `GameCollectionLayer.component.tsx`, citado na seção 2, não existe mais na árvore atual. O bloqueio específico daquele caminho está obsoleto; isso não comprova que o build atual esteja correto.
 
 ### Inventário estrutural do HEAD atual
