@@ -1,11 +1,12 @@
+import type { GameSceneScreenLayersProps } from '@/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.type'
+import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/dispatchDigimonDetailsAction.helper'
+
 import { ScreenTransition } from '@/Components/Global/ScreenTransition'
+import { DigimonCollectionScreen } from '@/Components/Main/Game/DigimonCollectionScreen'
+import { DigimonDetailsScreen } from '@/Components/Main/Game/DigimonDetailsScreen'
+import { GameMenuLayer } from '@/Components/Main/Game/GameMenuLayer'
 import { GameRequestOverlay } from '@/Components/Main/Game/GameRequestOverlay'
 import { LevelUpModal } from '@/Components/Main/Game/LevelUpModal'
-import { DigimonDetailsScreen } from '@/Components/Main/Game/DigimonDetailsScreen'
-import { DigimonCollectionScreen } from '@/Components/Main/Game/DigimonCollectionScreen'
-import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/dispatchDigimonDetailsAction.helper'
-import { GameMenuLayer } from '@/Components/Main/Game/GameMenuLayer'
-import type { GameSceneScreenLayersProps } from '@/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.type'
 import { getGameMenuLayerProps } from '@/Components/Main/Game/GameSceneScreenLayers/getGameMenuLayerProps.helper'
 import '@/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.style.css'
 

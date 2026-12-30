@@ -1,5 +1,6 @@
-import { GameRequestOverlay } from './GameRequestOverlay.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { GameRequestOverlay } from './GameRequestOverlay.component'
 
 const meta = {
   title: 'Components/Main/Game/GameRequestOverlay/GameRequestOverlay',

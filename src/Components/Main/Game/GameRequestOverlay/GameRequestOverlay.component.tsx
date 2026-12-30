@@ -8,12 +8,13 @@ import {
 
 import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner'
 
-import '@/Components/Main/Game/GameRequestOverlay/GameRequestOverlay.style.css'
 import type {
   GameRequestEvent,
   GameRequestOverlayPhase,
   GameRequestOverlayProps
 } from '@/Components/Main/Game/GameRequestOverlay/GameRequestOverlay.type'
+
+import '@/Components/Main/Game/GameRequestOverlay/GameRequestOverlay.style.css'
 
 export function GameRequestOverlay({
   forceVisible = false
