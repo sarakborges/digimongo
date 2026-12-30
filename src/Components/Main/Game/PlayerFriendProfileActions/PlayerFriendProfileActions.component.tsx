@@ -39,7 +39,10 @@ export function PlayerFriendProfileActions({
     try {
       const result = await (giftReceived ? openGift() : sendGift())
       if (giftReceived && result.rewards) {
-        actions.notifyGameEvent({ type: 'friend-gift-opened', rewards: result.rewards })
+        actions.notifyGameEvent({
+          type: 'friend-gift-opened',
+          rewards: result.rewards
+        })
       } else if (!giftReceived) {
         actions.notifyGameEvent({ type: 'friend-gift-sent' })
       }
@@ -76,7 +79,7 @@ export function PlayerFriendProfileActions({
         data-control="friend-remove"
         aria-label={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}
         title={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}
-        disabled={actions.friends.isBusy}
+        disabled={actions.isBusy}
         onClick={handleRemoveFriend}
       >
         <FaUserMinus aria-hidden="true" />

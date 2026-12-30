@@ -19,7 +19,7 @@ export function PlayerProfileScreenTabs({
 }: PlayerProfileScreenTabsProps) {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
   const [friendsListResetKey, setFriendsListResetKey] = useState(0)
-  const { friends } = usePlayerFriends()
+  const friends = usePlayerFriends()
   const friend = selectedFriend
     ? friends?.friends.find(({ id }) => id === selectedFriend.id) ??
       selectedFriend

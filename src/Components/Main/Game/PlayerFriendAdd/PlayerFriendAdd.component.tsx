@@ -3,7 +3,11 @@ import { type FormEvent, useState } from 'react'
 import { FaUserPlus } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
-import { formatFriendCode, usePlayerFriendActions } from '@/Helpers/Systems/Friends'
+import {
+  formatFriendCode,
+  usePlayerFriendActions,
+  usePlayerFriends
+} from '@/Helpers/Systems/Friends'
 
 import { Button } from '@/DesignSystem/Button'
 import { Input } from '@/DesignSystem/Input'
@@ -13,23 +17,23 @@ import '@/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.style.css'
 
 export function PlayerFriendAdd() {
   const [draft, setDraft] = useState('')
-  const { friends, isBusy, addFriend, notifyGameEvent } =
-    usePlayerFriendActions()
-  const friendCode = friends.friends?.friendCode ?? ''
+  const actions = usePlayerFriendActions()
+  const friends = usePlayerFriends()
+  const friendCode = friends?.friendCode ?? ''
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const normalizedCode = draft.replace(/\D/g, '').slice(0, 12)
-    if (normalizedCode.length !== 12 || isBusy) return
-    if (await addFriend(normalizedCode)) setDraft('')
+    if (normalizedCode.length !== 12 || actions.isBusy) return
+    if (await actions.addFriend(normalizedCode)) setDraft('')
   }
 
   async function handleCopyFriendCode() {
     try {
       await navigator.clipboard.writeText(friendCode)
-      notifyGameEvent({ type: 'friend-code-copy-result', success: true })
+      actions.notifyGameEvent({ type: 'friend-code-copy-result', success: true })
     } catch {
-      notifyGameEvent({ type: 'friend-code-copy-result', success: false })
+      actions.notifyGameEvent({ type: 'friend-code-copy-result', success: false })
     }
   }
 
@@ -48,7 +52,7 @@ export function PlayerFriendAdd() {
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
-              disabled={isBusy}
+              disabled={actions.isBusy}
               onChange={(event) =>
                 setDraft(event.target.value.replace(/\D/g, '').slice(0, 12))
               }
@@ -59,7 +63,7 @@ export function PlayerFriendAdd() {
             size="control"
             aria-label={getTexts('GAME_FRIENDS_ADD_BUTTON')}
             title={getTexts('GAME_FRIENDS_ADD_BUTTON')}
-            disabled={isBusy || draft.length !== 12}
+            disabled={actions.isBusy || draft.length !== 12}
           >
             <FaUserPlus aria-hidden="true" />
           </Button>

@@ -1,19 +1,15 @@
 import { executePlayerFriendAction } from './executePlayerFriendAction.helper'
 import type { PlayerFriendOperation } from './PlayerFriendsAction.type'
 import { usePlayerFriendsStore } from './playerFriends.store'
-import { usePlayerFriends } from './usePlayerFriends.hook'
 
 export function usePlayerFriendActions() {
-  const friends = usePlayerFriends()
-  const notifyGameEvent = usePlayerFriendsStore(
-    (state) => state.notifyGameEvent
-  )
+  const store = usePlayerFriendsStore()
   const runAction = (operation: PlayerFriendOperation) =>
-    executePlayerFriendAction(friends, notifyGameEvent, operation)
+    executePlayerFriendAction(store, store.notifyGameEvent, operation)
 
   return {
-    friends,
-    notifyGameEvent,
+    isBusy: store.isBusy,
+    notifyGameEvent: store.notifyGameEvent,
     addFriend: (friendCode: string) =>
       runAction({ type: 'add', friendCode }),
     acceptRequest: async (requestId: string) => {

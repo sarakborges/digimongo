@@ -13,7 +13,7 @@ export function PlayerFriendRequestItem({
   mode
 }: PlayerFriendRequestItemProps) {
   const actions = usePlayerFriendActions()
-  const disabled = actions.friends.isBusy
+  const disabled = actions.isBusy
   const requestActions =
     mode === 'received' ? (
       <>

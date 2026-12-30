@@ -9,7 +9,7 @@ import '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage
 export function PlayerFriendRequestsPage({
   mode
 }: PlayerFriendRequestsPageProps) {
-  const { friends } = usePlayerFriends()
+  const friends = usePlayerFriends()
   const requests =
     mode === 'sent'
       ? friends?.sentRequests ?? []
