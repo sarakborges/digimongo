@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `d17ab9378451745d74480cd9d79046618c087e94`.
+**HEAD atualizado:** `d0db32c9e328f48896fc08ba727d202b1ad559a7`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -222,7 +222,7 @@ Isso conflita com a regra acordada de manter diretórios de componentes irmãos.
 
 ### Helpers
 
-A varredura TypeScript encontrou **16 arquivos `.helper.ts` com mais de uma função de topo**:
+No snapshot inicial, a varredura TypeScript encontrou **16 arquivos `.helper.ts` com mais de uma função de topo**. A tabela abaixo preserva os nomes e as funções detectadas naquele snapshot. **Revalidação no HEAD atual:** os 16 arquivos foram conferidos novamente e cada um contém uma única função de topo; essa divisão não é mais uma pendência.
 
 | Arquivo                                                       | Funções detectadas                                                             |
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------ |
