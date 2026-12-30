@@ -4,6 +4,13 @@ export type PlayerFriendActionNotifier = (
   notification: GameNotification
 ) => void
 
+export type PlayerFriendOperation =
+  | { type: 'add'; friendCode: string }
+  | { type: 'accept'; requestId: string }
+  | { type: 'reject'; requestId: string }
+  | { type: 'cancel'; requestId: string }
+  | { type: 'remove'; friendshipId: string }
+
 export type PlayerFriendsActionMethods = {
   sendFriendRequest: (friendCode: string) => Promise<boolean>
   acceptFriendRequest: (requestId: string) => Promise<boolean>

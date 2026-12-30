@@ -1,9 +1,6 @@
 import type { GameNotification } from '../../../Types'
-import { acceptPlayerFriendRequest } from './acceptPlayerFriendRequest.helper'
-import { addPlayerFriend } from './addPlayerFriend.helper'
-import { cancelPlayerFriendRequest } from './cancelPlayerFriendRequest.helper'
-import { rejectPlayerFriendRequest } from './rejectPlayerFriendRequest.helper'
-import { removePlayerFriend } from './removePlayerFriend.helper'
+import { executePlayerFriendAction } from './executePlayerFriendAction.helper'
+import type { PlayerFriendOperation } from './PlayerFriendsAction.type'
 import { usePlayerFriends } from './usePlayerFriends.hook'
 
 type UsePlayerFriendActionsProps = {
@@ -14,18 +11,23 @@ export function usePlayerFriendActions({
   notifyGameEvent
 }: UsePlayerFriendActionsProps) {
   const friends = usePlayerFriends()
+  const runAction = (operation: PlayerFriendOperation) =>
+    executePlayerFriendAction(friends, notifyGameEvent, operation)
 
   return {
     friends,
     addFriend: (friendCode: string) =>
-      addPlayerFriend(friends, notifyGameEvent, friendCode),
-    acceptRequest: (requestId: string) =>
-      acceptPlayerFriendRequest(friends, notifyGameEvent, requestId),
-    rejectRequest: (requestId: string) =>
-      rejectPlayerFriendRequest(friends, notifyGameEvent, requestId),
-    cancelRequest: (requestId: string) =>
-      cancelPlayerFriendRequest(friends, notifyGameEvent, requestId),
+      runAction({ type: 'add', friendCode }),
+    acceptRequest: async (requestId: string) => {
+      await runAction({ type: 'accept', requestId })
+    },
+    rejectRequest: async (requestId: string) => {
+      await runAction({ type: 'reject', requestId })
+    },
+    cancelRequest: async (requestId: string) => {
+      await runAction({ type: 'cancel', requestId })
+    },
     removeFriend: (friendshipId: string) =>
-      removePlayerFriend(friends, notifyGameEvent, friendshipId)
+      runAction({ type: 'remove', friendshipId })
   }
 }
