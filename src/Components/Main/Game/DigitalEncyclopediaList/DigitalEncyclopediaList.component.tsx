@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 import { getDigitalEncyclopediaSortGroupLabel } from '@/Helpers/Systems/Encyclopedia'
+import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 
@@ -36,6 +37,13 @@ export function DigitalEncyclopediaList({
       )
     )
   }, [allSpeciesList, locale, normalizedSearch])
+  const groups = useMemo(
+    () =>
+      groupSortedItems(speciesList, (species) =>
+        getDigitalEncyclopediaSortGroupLabel(species, sortMethod, locale)
+      ),
+    [locale, sortMethod, speciesList]
+  )
 
   return (
     <GameScreenContentPanel enterAnimation="slide-in-from-left">
@@ -50,12 +58,8 @@ export function DigitalEncyclopediaList({
       {speciesList.length > 0 ? (
         <GameScreenScrollArea>
           <GameDataView
-            items={speciesList}
+            groups={groups}
             displayFormat={viewFormat}
-            getGroupLabel={(species) =>
-              getDigitalEncyclopediaSortGroupLabel(species, sortMethod, locale)
-            }
-            getKey={(species) => species.id}
             getPresentation={(species) => ({
               visual: (
                 <DigimonArtwork

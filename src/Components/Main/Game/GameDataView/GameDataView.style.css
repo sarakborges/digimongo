@@ -2,11 +2,6 @@
   width: 100%;
 }
 
-.game-data-view[data-format='list'][data-fill='true'] {
-  flex: 1;
-  min-height: 0;
-}
-
 .game-data-view-entry-arrow {
   display: flex;
   flex: 0 0 auto;

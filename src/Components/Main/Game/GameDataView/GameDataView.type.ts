@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 
+import type { SortedItemGroup } from '@/Helpers/Systems/Sorting/groupSortedItems.helper'
+
 export type GameDataViewItemPresentation = {
   visual: ReactNode
   title: ReactNode
@@ -10,12 +12,9 @@ export type GameDataViewItemPresentation = {
   artworkEffect?: 'none' | 'glow'
 }
 
-export type GameDataViewProps<Item> = {
-  items: readonly Item[]
+export type GameDataViewProps<Item extends { id: string | number }> = {
+  groups: readonly SortedItemGroup<Item>[]
   displayFormat: 'table' | 'list'
-  getGroupLabel: (item: Item) => string
-  getKey: (item: Item) => string | number
   getPresentation: (item: Item) => GameDataViewItemPresentation
   onSelect: (item: Item) => void
-  fill?: boolean
 }

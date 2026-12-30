@@ -1,5 +1,3 @@
-import { groupSortedItems } from '@/Helpers/Systems/Sorting'
-
 import { GameDataTable } from '@/DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 import { GameListItem } from '@/DesignSystem/GameListItem'
@@ -8,22 +6,16 @@ import '@/Components/Main/Game/GameDataView/GameDataView.style.css'
 import type { GameDataViewProps } from '@/Components/Main/Game/GameDataView/GameDataView.type'
 import { GameListGroups } from '@/Components/Main/Game/GameListGroups'
 
-export function GameDataView<Item>({
-  items,
+export function GameDataView<Item extends { id: string | number }>({
+  groups,
   displayFormat,
-  getGroupLabel,
-  getKey,
   getPresentation,
-  onSelect,
-  fill = false
+  onSelect
 }: GameDataViewProps<Item>) {
-  const groups = groupSortedItems(items, getGroupLabel)
-
   return (
     <div
       className="game-data-view"
       data-format={displayFormat}
-      data-fill={fill ? 'true' : undefined}
       role={displayFormat === 'list' ? 'list' : undefined}
     >
       <GameListGroups
@@ -32,7 +24,7 @@ export function GameDataView<Item>({
           displayFormat === 'table' ? (
             <GameDataTable
               items={groupItems}
-              getKey={getKey}
+              getKey={(item) => item.id}
               renderItem={(item) => {
                 const presentation = getPresentation(item)
 
@@ -55,7 +47,7 @@ export function GameDataView<Item>({
 
               return (
                 <GameListItem
-                  key={getKey(item)}
+                  key={item.id}
                   leading={presentation.visual}
                   title={presentation.title}
                   description={presentation.description ?? presentation.meta}
