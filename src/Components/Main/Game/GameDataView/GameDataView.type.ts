@@ -7,7 +7,6 @@ export type GameDataViewItemPresentation = {
   title: ReactNode
   meta?: ReactNode
   description?: ReactNode
-  ariaLabel: string
 }
 
 export type GameDataViewProps<Item extends { id: string | number }> = {

@@ -1,4 +1,3 @@
-import { getTexts } from '@/Helpers/Language'
 import { formatFriendCode } from '@/Helpers/Systems/Friends'
 
 import { GameListItem } from '@/DesignSystem/GameListItem'
@@ -16,17 +15,14 @@ export function PlayerFriendListItem({
   return (
     <GameListItem
       leading={<PlayerAvatarIcon />}
-      title={name}
-      description={formatFriendCode(friendCode)}
-      status={status}
-      trailing={actions}
-      ariaLabel={
-        onClick
-          ? getTexts('GAME_FRIENDS_OPEN_PROFILE_LABEL', {
-              '{{NAME}}': name
-            })
-          : undefined
+      content={
+        <>
+          <strong data-slot="title">{name}</strong>
+          <span data-slot="description">{formatFriendCode(friendCode)}</span>
+          {status}
+        </>
       }
+      trailing={actions}
       onClick={onClick}
     />
   )

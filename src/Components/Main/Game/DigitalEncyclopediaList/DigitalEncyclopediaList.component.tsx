@@ -71,8 +71,7 @@ export function DigitalEncyclopediaList({
               ),
               title: species.name,
               meta: species.stage,
-              description: species.stage,
-              ariaLabel: species.name
+              description: species.stage
             })}
             onSelect={(species) => onSelectSpecies(species.id)}
           />

@@ -24,6 +24,24 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
       x{item.quantity}
     </span>
   )
+  const leading = item.artwork ? (
+    <img
+      className="game-list-item-artwork"
+      src={item.artwork}
+      alt=""
+      draggable={false}
+    />
+  ) : (
+    icon
+  )
+  const content = (
+    <>
+      <strong data-slot="title">{item.name}</strong>
+      {item.description && (
+        <span data-slot="description">{item.description}</span>
+      )}
+    </>
+  )
 
   if (displayFormat === 'table') {
     return (
@@ -45,10 +63,8 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
   return (
     <GameListItem
       variant="inventory"
-      leading={icon}
-      leadingArtwork={item.artwork}
-      title={item.name}
-      description={item.description}
+      leading={leading}
+      content={content}
       trailing={quantity}
     />
   )

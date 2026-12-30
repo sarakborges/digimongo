@@ -1,8 +1,7 @@
 import type { ComponentProps } from 'react'
 
+import { GameListItem } from './GameListItem.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-
-import { GameListItem } from '@/DesignSystem/GameListItem/GameListItem.component'
 
 const meta = {
   title: 'Design System/GameListItem/GameListItem',
@@ -16,8 +15,12 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     leading: 'Icon',
-    title: 'Sample title',
-    description: 'Sample description',
+    content: (
+      <>
+        <strong data-slot="title">Sample title</strong>
+        <span data-slot="description">Sample description</span>
+      </>
+    ),
     trailing: 'Meta'
   } as unknown as ComponentProps<typeof GameListItem>
 }

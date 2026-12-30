@@ -46,8 +46,16 @@ export function GameDataView<Item extends { id: string | number }>({
                 <GameListItem
                   key={item.id}
                   leading={presentation.visual}
-                  title={presentation.title}
-                  description={presentation.description ?? presentation.meta}
+                  content={
+                    <>
+                      <strong data-slot="title">{presentation.title}</strong>
+                      {(presentation.description ?? presentation.meta) != null && (
+                        <span data-slot="description">
+                          {presentation.description ?? presentation.meta}
+                        </span>
+                      )}
+                    </>
+                  }
                   trailing={
                     <span
                       className="game-data-view-entry-arrow"
@@ -56,7 +64,6 @@ export function GameDataView<Item extends { id: string | number }>({
                       ›
                     </span>
                   }
-                  ariaLabel={presentation.ariaLabel}
                   onClick={() => onSelect(item)}
                 />
               )

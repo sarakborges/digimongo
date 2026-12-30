@@ -32,7 +32,7 @@ export function DigimonTrainingPanelResources({
         <GameListItem
           variant="training-resource"
           leading={<FaGaugeHigh aria-hidden="true" />}
-          title={getTexts('DIGIMON_TRAINING_CP_LABEL')}
+          content={<strong data-slot="title">{getTexts('DIGIMON_TRAINING_CP_LABEL')}</strong>}
           trailing={
             <strong data-slot="resource-value">
               {currentCp} → {nextCp ?? '—'}
@@ -43,7 +43,7 @@ export function DigimonTrainingPanelResources({
       <GameListItem
         variant="training-resource"
         leading={<FaBolt aria-hidden="true" />}
-        title={getTexts('DIGITAL_ENERGY_LABEL')}
+        content={<strong data-slot="title">{getTexts('DIGITAL_ENERGY_LABEL')}</strong>}
         trailing={
           <strong
             data-slot="resource-value"
@@ -57,9 +57,13 @@ export function DigimonTrainingPanelResources({
       <GameListItem
         variant="training-resource"
         leading={<FaMicrochip aria-hidden="true" />}
-        title={getTexts('DIGIMON_SPECIES_CODE_LABEL', {
-          '{{NAME}}': speciesName
-        })}
+        content={
+          <strong data-slot="title">
+            {getTexts('DIGIMON_SPECIES_CODE_LABEL', {
+              '{{NAME}}': speciesName
+            })}
+          </strong>
+        }
         trailing={
           <strong
             data-slot="resource-value"

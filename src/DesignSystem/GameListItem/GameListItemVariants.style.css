@@ -41,6 +41,14 @@
   font-size: var(--font-size-sm);
 }
 
+.game-list-item[data-variant='training-resource'] [data-slot='copy'] {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  gap: var(--space-2);
+}
+
 .game-list-item[data-variant='training-resource'] [data-slot='title'] {
   flex: 1 1 auto;
   min-width: 0;

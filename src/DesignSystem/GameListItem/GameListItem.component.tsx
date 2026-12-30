@@ -5,43 +5,15 @@ import '@/DesignSystem/GameListItem/GameListItemVariants.style.css'
 
 export function GameListItem({
   leading,
-  leadingArtwork,
-  title,
-  description,
-  status,
+  content,
   trailing,
-  ariaLabel,
   onClick,
-  disabled = false,
   variant
 }: GameListItemProps) {
   const itemContent = (
     <>
-      <strong data-slot="title">{title}</strong>
-      {description != null && (
-        <span data-slot="description">{description}</span>
-      )}
-      {status}
-    </>
-  )
-  const content = (
-    <>
-      {leadingArtwork ? (
-        <img
-          className="game-list-item-artwork"
-          src={leadingArtwork}
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-        />
-      ) : (
-        leading != null && <span data-slot="leading">{leading}</span>
-      )}
-      {variant === 'training-resource' ? (
-        itemContent
-      ) : (
-        <span data-slot="copy">{itemContent}</span>
-      )}
+      {leading != null && <span data-slot="leading">{leading}</span>}
+      <span data-slot="copy">{content}</span>
       {trailing != null && <span data-slot="trailing">{trailing}</span>}
     </>
   )
@@ -53,14 +25,12 @@ export function GameListItem({
           type="button"
           variant="ghost"
           data-control="game-list-item-control"
-          aria-label={ariaLabel}
-          disabled={disabled}
           onClick={onClick}
         >
-          {content}
+          {itemContent}
         </Button>
       ) : (
-        <div data-slot="control">{content}</div>
+        <div data-slot="control">{itemContent}</div>
       )}
     </div>
   )
