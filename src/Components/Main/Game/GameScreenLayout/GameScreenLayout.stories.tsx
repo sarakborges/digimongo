@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>
 
 export const Basic: Story = {
   render: () => (
-    <div style={{ position: 'relative', minHeight: '640px' }}>
+    <div style={{ position: 'relative', height: '640px' }}>
       <GameScreenLayout layer="background" enterAnimation="fade">
         <div style={{ padding: '24px' }}>
           <h1>Screen title</h1>
@@ -27,7 +27,7 @@ export const Basic: Story = {
 
 export const TabsAndOverlayControls: Story = {
   render: () => (
-    <div style={{ position: 'relative', minHeight: '640px' }}>
+    <div style={{ position: 'relative', height: '640px' }}>
       <GameScreenLayout
         layer="foreground"
         touchAction="pan-y"
@@ -47,7 +47,7 @@ export const TabsAndOverlayControls: Story = {
 
 export const Exiting: Story = {
   render: () => (
-    <div style={{ position: 'relative', minHeight: '640px' }}>
+    <div style={{ position: 'relative', height: '640px' }}>
       <GameScreenLayout exitAnimation="fade" isExiting>
         <div style={{ padding: '24px' }}>
           <h1>Closing screen</h1>
