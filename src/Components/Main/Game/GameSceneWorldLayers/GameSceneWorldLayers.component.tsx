@@ -4,9 +4,9 @@ import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 import { CaptureScreen } from '@/Components/Main/Game/CaptureScreen'
 import { CaptureSuccessScreen } from '@/Components/Main/Game/CaptureSuccessScreen'
 import { DungeonScreen } from '@/Components/Main/Game/DungeonScreen'
+import { GameWorldOverlay } from '@/Components/Main/Game/GameWorldOverlay'
 import type { GameSceneWorldLayersProps } from '@/Components/Main/Game/GameSceneWorldLayers/GameSceneWorldLayers.type'
 import { PointOfInterestScreen } from '@/Components/Main/Game/PointOfInterestScreen'
-import { GameWorldOverlay } from '@/Components/Main/Game/GameWorldOverlay'
 
 export function GameSceneWorldLayers({
   controller
