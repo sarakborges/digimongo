@@ -31,7 +31,8 @@ export function isPlayerProfileStatistics(
     Array.isArray(statistics.attributesCaught) &&
     statistics.attributesCaught.every(
       (attribute) =>
-        typeof attribute === 'string' && isSupportedProfileAttribute(attribute)
+        typeof attribute === 'string' &&
+        isSupportedProfileAttribute(attribute)
     ) &&
     (statistics.fieldCaptureCounts === undefined ||
       isIntegerRecord(statistics.fieldCaptureCounts)) &&
