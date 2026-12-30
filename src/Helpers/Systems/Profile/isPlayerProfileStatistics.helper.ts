@@ -1,19 +1,7 @@
-import type { DigimonAttribute, PlayerProfileStatistics } from '../../../Types'
+import type { PlayerProfileStatistics } from '../../../Types'
 import { isIntegerRecord } from '../../Validation/isIntegerRecord.helper'
+import { isSupportedProfileAttribute } from './isSupportedProfileAttribute.helper'
 
-const DIGIMON_ATTRIBUTES: DigimonAttribute[] = [
-  'Data',
-  'Virus',
-  'Vaccine',
-  'No Attribute'
-]
-
-function isValidAttribute(attribute: string): boolean {
-  return (
-    DIGIMON_ATTRIBUTES.includes(attribute as DigimonAttribute) ||
-    attribute === 'None'
-  )
-}
 
 export function isPlayerProfileStatistics(
   value: unknown
@@ -26,7 +14,7 @@ export function isPlayerProfileStatistics(
   const validAttributeCounts =
     statistics.attributeCaptureCounts === undefined ||
     (isIntegerRecord(statistics.attributeCaptureCounts) &&
-      Object.keys(statistics.attributeCaptureCounts).every(isValidAttribute))
+      Object.keys(statistics.attributeCaptureCounts).every(isSupportedProfileAttribute))
 
   return (
     Number.isSafeInteger(statistics.totalDigimonsCaught) &&
