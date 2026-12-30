@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `6c81d45b31289e6c30c95bce95d52772ffe9fb69`.
+**HEAD atualizado:** `a8897de4ae347ce510a89144b7b76b6bc5cdbc2e`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -36,6 +36,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Perfil:** a normalização de estatísticas armazenadas foi extraída de `readPlayerProfile` para `readPlayerProfileStatistics`, separando migrações legadas de `"None"` e contagens por campo do mapeamento geral do perfil. A lógica preserva a ordem de merge e a deduplicação condicional original.
 - **Métricas do perfil:** `PlayerProfileMetricsList` e `getPlayerProfileMetricGroups` recebem agora um único `PlayerProfile`, em vez de cinco campos escalares. `PlayerProfileActivity` passa a fonte completa; a lista deriva dela apenas as métricas que exibe.
 - **Controles da coleção:** `DigimonCollectionScreenControls` compõe `GameListSortScreen` como filho de `GameListControls`, respeitando o contrato do wrapper e evitando passar props de ordenação que ele não suporta.
+- **Avaliação de IVs:** `DigimonDetailsEvaluation` passou a receber apenas `ivs`; calcula as estrelas e gera internamente o ID acessível. `DigimonDetailsScreenPage` deixou de montar os rótulos/valores dos três atributos e de passar duas propriedades derivadas.
 - **Componente P0 antigo:** `GameCollectionLayer.component.tsx`, citado na seção 2, não existe mais na árvore atual. O bloqueio específico daquele caminho está obsoleto; isso não comprova que o build atual esteja correto.
 
 ### Inventário estrutural do HEAD atual
