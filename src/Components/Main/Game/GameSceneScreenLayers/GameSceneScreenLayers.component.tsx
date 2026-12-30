@@ -70,7 +70,7 @@ export function GameSceneScreenLayers({
         transitionKey={screenTransitionKey}
         onTransitionEnd={completeTransition}
       />
-      <GameRequestOverlay enabled forceVisible={isSavingCapture} />
+      <GameRequestOverlay forceVisible={isSavingCapture} />
       {isMapActive && levelUpLevel !== null && (
         <LevelUpModal level={levelUpLevel} onClose={dismissLevelUp} />
       )}

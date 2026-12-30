@@ -1,5 +1,3 @@
-import type { ComponentProps } from 'react'
-
 import { GameRequestOverlay } from './GameRequestOverlay.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -12,8 +10,4 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
-  args: {
-    enabled: true
-  } as unknown as ComponentProps<typeof GameRequestOverlay>
-}
+export const Default: Story = {}

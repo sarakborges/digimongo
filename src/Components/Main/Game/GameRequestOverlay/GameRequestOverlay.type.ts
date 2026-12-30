@@ -1,5 +1,4 @@
 export type GameRequestOverlayProps = {
-  enabled: boolean
   forceVisible?: boolean
 }
 

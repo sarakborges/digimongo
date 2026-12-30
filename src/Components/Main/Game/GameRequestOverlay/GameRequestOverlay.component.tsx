@@ -16,7 +16,6 @@ import type {
 } from '@/Components/Main/Game/GameRequestOverlay/GameRequestOverlay.type'
 
 export function GameRequestOverlay({
-  enabled,
   forceVisible = false
 }: GameRequestOverlayProps) {
   const requestsRef = useRef(new Set<string>())
@@ -64,7 +63,7 @@ export function GameRequestOverlay({
 
   const visiblePhase = forceVisible ? 'active' : phase
 
-  if (!enabled || visiblePhase === null) return null
+  if (visiblePhase === null) return null
 
   return (
     <div
