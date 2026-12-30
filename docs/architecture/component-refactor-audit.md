@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `21e776d98683bc47ef9ff764e67d6cfc67ab613f`.
+**HEAD atualizado:** `85db21d8dec175783084f49be55eb354ca54522e`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -23,6 +23,9 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Validação:** guardas locais equivalentes foram substituídos por `isRecord`; foi criado `isIntegerRecord` para mapas de inteiros; `isDailyActivityStreak` foi extraído como type guard; validações de código e recompensas da captura foram separadas.
 - **Tipos:** `StoredCapturedDigimon`, `StoredPlayerProfile` e `CaptureActionResult` foram movidos para arquivos `.type.ts` próprios.
 - **Contratos previamente reduzidos:** no HEAD atual, `GameWorldOverlay` e `DigimonDetailsCarousel` recebem cinco props cada; `PlayerProfileFriendsTabs` recebe cinco props. Esses contratos foram revisados individualmente, não reduzidos por uma meta numérica.
+- **Coleção:** `useDigimonCollectionScreen` passou a ler a coleção do TanStack Query, normalizá-la, obter as preferências do perfil e consultar `DIGIMON_SPECIES` em seu próprio fluxo. A tela deixou de montar e repassar esses dados; o hook recebe apenas o callback necessário para atualizar os IDs visíveis compartilhados com o mapa.
+- **Design System:** `GameDataTableEntry` não expõe mais as variantes de gameplay `inventory` e `digitama`; seu stylesheet de variantes foi removido. `GameListItem` também não expõe mais `inventory` ou `training-resource`: usa opções genéricas de apresentação (`leadingSize` e `density`), enquanto os estilos de inventário e treinamento pertencem aos consumidores. O stylesheet de variantes de `GameListItem` também foi removido.
+- **Digitamas:** a apresentação local de cada Digitama é calculada diretamente no `renderItem` de `DigitamaCollectionList`; foi removida a função auxiliar de uso único.
 - **Componente P0 antigo:** `GameCollectionLayer.component.tsx`, citado na seção 2, não existe mais na árvore atual. O bloqueio específico daquele caminho está obsoleto; isso não comprova que o build atual esteja correto.
 
 ### Inventário estrutural do HEAD atual
@@ -34,7 +37,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 | Arquivos `.type.ts` em `src/Components` | 134 |
 | Arquivos `.type.ts` em `src/DesignSystem` | 8 |
 | Arquivos TSX, incluindo stories | 278 |
-| Folhas `.style.css` | 122 |
+| Folhas `.style.css` | 120 |
 
 Essas contagens descrevem arquivos, não contratos efetivos de props. O inventário inicial baseado na Compiler API e a classificação dos 25 maiores contratos pertencem ao snapshot antigo; não usar essa tabela como ranking atual sem nova análise.
 
@@ -44,7 +47,7 @@ Essas contagens descrevem arquivos, não contratos efetivos de props. O inventá
 
 ### Validação pendente
 
-Os checks do GitHub e as execuções de workflow consultadas para o HEAD atual não retornaram verificações publicadas. `npm run format:check` e `npm run build` não foram executados neste ambiente. Não declarar compilação, formatação ou comportamento visual validados até que esses comandos e os fluxos relevantes sejam executados.
+Os checks do GitHub e as execuções de workflow consultadas para o HEAD atual não retornaram verificações publicadas. `npm run format:check` e `npm run build` não foram executados: este ambiente não possui checkout local nem as dependências do repositório. A revisão estática confirmou os arquivos, contratos, referências e remoção dos stylesheets de variantes, mas não substitui build, formatação, testes ou validação visual. Não declarar esses itens como validados até que sejam executados.
 
 ---
 
