@@ -1,17 +1,10 @@
-import type { CaptureRewards } from '../../../Types'
-import type { StoredCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
-import { isCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
-import type { StoredPlayerProfile } from '../Profile/isPlayerProfile.helper'
-import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
+import type { CaptureActionResult } from './CaptureActionResult.type'
 import { isRecord } from '../../Validation/isRecord.helper'
+import { isCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
+import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
 import { isCaptureRewards } from './isCaptureRewards.helper'
 
-export type CaptureActionResult = {
-  digimon: StoredCapturedDigimon
-  rewards: CaptureRewards
-  profile: StoredPlayerProfile
-  spawnExpiresAt: number
-}
+export type { CaptureActionResult }
 
 export function isCaptureActionResult(
   value: unknown
