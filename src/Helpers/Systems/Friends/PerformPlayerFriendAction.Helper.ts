@@ -1,5 +1,5 @@
 import type { GameNotification } from '../../../Types'
-import type { PlayerFriendActionNotifier } from './PlayerFriendsAction.type'
+import type { PlayerFriendActionNotifier } from './PlayerFriendsAction.Type'
 import { showPlayerFriendActionError } from './ShowPlayerFriendActionError.Helper'
 
 export async function performPlayerFriendAction(

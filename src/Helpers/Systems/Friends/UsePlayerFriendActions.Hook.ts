@@ -2,7 +2,7 @@ import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 import { usePlayerFriendsStore } from '@/stores/playerFriends.store'
 
 import { executePlayerFriendAction } from './ExecutePlayerFriendAction.Helper'
-import type { PlayerFriendOperation } from './PlayerFriendsAction.type'
+import type { PlayerFriendOperation } from './PlayerFriendsAction.Type'
 
 export function usePlayerFriendActions() {
   const store = usePlayerFriendsStore()

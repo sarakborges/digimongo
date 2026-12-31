@@ -1,4 +1,4 @@
-import type { PlayerFriendActionNotifier } from './PlayerFriendsAction.type'
+import type { PlayerFriendActionNotifier } from './PlayerFriendsAction.Type'
 
 export function showPlayerFriendActionError(
   notifyGameEvent: PlayerFriendActionNotifier,

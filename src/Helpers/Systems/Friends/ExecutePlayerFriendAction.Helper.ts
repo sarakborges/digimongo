@@ -2,7 +2,7 @@ import type {
   PlayerFriendActionNotifier,
   PlayerFriendOperation,
   PlayerFriendsActionMethods
-} from './PlayerFriendsAction.type'
+} from './PlayerFriendsAction.Type'
 import { performPlayerFriendAction } from './PerformPlayerFriendAction.Helper'
 
 export function executePlayerFriendAction(

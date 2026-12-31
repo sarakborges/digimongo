@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 
-import type { PlayerFriendActionNotifier } from './PlayerFriendsAction.type'
+import type { PlayerFriendActionNotifier } from './PlayerFriendsAction.Type'
 
 export function usePlayerFriendCodeCopy(
   friendCode: string,
