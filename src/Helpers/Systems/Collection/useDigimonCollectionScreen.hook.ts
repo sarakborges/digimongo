@@ -9,15 +9,13 @@ import { getTextLocale, getTexts } from '../../Language'
 import { usePlayerCloudState } from '../PlayerCloud'
 import { usePlayerProfile } from '../Profile'
 import { getNextSortDirection } from '../Sorting'
+import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { getDigimonCollectionSortLabel } from './getDigimonCollectionSortLabel.helper'
 import { getDigimonStageIndex } from './getDigimonStageIndex.helper'
 import { readPlayerCollection } from './readPlayerCollection.helper'
-import type { UseDigimonCollectionScreenProps } from './useDigimonCollectionScreen.type'
 import { usePersistentDigimonCollectionSort } from './usePersistentDigimonCollectionSort.hook'
 
-export function useDigimonCollectionScreen({
-  onVisibleDigimonIdsChange
-}: UseDigimonCollectionScreenProps) {
+export function useDigimonCollectionScreen() {
   const { data: storedCollection } = usePlayerCloudState(
     (state) => state.collection
   )
@@ -26,6 +24,9 @@ export function useDigimonCollectionScreen({
     [storedCollection]
   )
   const { profile } = usePlayerProfile()
+  const setVisibleDigimonIds = useDigimonCollectionStore(
+    (state) => state.setVisibleDigimonIds
+  )
   const [searchTerm, setSearchTerm] = useState('')
   const [displayFormat, setDisplayFormat] = useState<'table' | 'list'>('table')
   const [activeTab, setActiveTab] = useState<'digimons' | 'digitamas'>(
@@ -106,8 +107,8 @@ export function useDigimonCollectionScreen({
   }, [collection, locale, searchTerm, sortDirection, sortMethod])
 
   useEffect(() => {
-    onVisibleDigimonIdsChange(visibleDigimons.map((digimon) => digimon.id))
-  }, [onVisibleDigimonIdsChange, visibleDigimons])
+    setVisibleDigimonIds(visibleDigimons.map((digimon) => digimon.id))
+  }, [setVisibleDigimonIds, visibleDigimons])
 
   const handleSortMethodChange = useCallback(
     (method: DigimonCollectionSortMethod) => {

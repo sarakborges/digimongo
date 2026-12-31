@@ -1,6 +1,8 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 
 import type { CapturedDigimon, DigimonEvolutionSelection } from '../../../Types'
+
+import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 
 type UseGameCollectionProps = {
   collection: CapturedDigimon[]
@@ -28,10 +30,16 @@ export function useGameCollection({
   openDetails,
   onAfterDecompose
 }: UseGameCollectionProps) {
-  const [selectedDigimonId, setSelectedDigimonId] = useState<string | null>(
-    null
+  const selectedDigimonId = useDigimonCollectionStore(
+    (state) => state.selectedDigimonId
   )
-  const [visibleDigimonIds, setVisibleDigimonIds] = useState<string[]>([])
+  const visibleDigimonIds = useDigimonCollectionStore(
+    (state) => state.visibleDigimonIds
+  )
+  const selectDigimon = useDigimonCollectionStore((state) => state.selectDigimon)
+  const reset = useDigimonCollectionStore((state) => state.reset)
+
+  useEffect(() => () => reset(), [reset])
 
   const selectedDigimon = useMemo(
     () => collection.find((digimon) => digimon.id === selectedDigimonId),
@@ -49,29 +57,20 @@ export function useGameCollection({
   )
   const nextDigimon = collection.find((digimon) => digimon.id === nextDigimonId)
 
-  const handleVisibleIdsChange = useCallback((ids: string[]) => {
-    setVisibleDigimonIds((currentIds) =>
-      currentIds.length === ids.length &&
-      currentIds.every((id, index) => id === ids[index])
-        ? currentIds
-        : ids
-    )
-  }, [])
-
   const handleOpenFromMap = useCallback(
     (digimonId: string) => {
-      setSelectedDigimonId(digimonId)
+      selectDigimon(digimonId)
       openDetails('map')
     },
-    [openDetails]
+    [openDetails, selectDigimon]
   )
 
   const handleOpenFromCollection = useCallback(
     (digimon: CapturedDigimon) => {
-      setSelectedDigimonId(digimon.id)
+      selectDigimon(digimon.id)
       openDetails('collection')
     },
-    [openDetails]
+    [openDetails, selectDigimon]
   )
 
   const handleRename = useCallback(
@@ -99,9 +98,9 @@ export function useGameCollection({
       if (selectedIndex < 0) return
 
       const nextId = visibleDigimonIds[selectedIndex + direction]
-      if (nextId) setSelectedDigimonId(nextId)
+      if (nextId) selectDigimon(nextId)
     },
-    [selectedIndex, visibleDigimonIds]
+    [selectedIndex, selectDigimon, visibleDigimonIds]
   )
 
   const handleDecompose = useCallback(async (): Promise<boolean> => {
@@ -110,10 +109,10 @@ export function useGameCollection({
     const succeeded = await decomposeDigimon(selectedDigimon.id)
     if (!succeeded) return false
 
-    setSelectedDigimonId(null)
+    selectDigimon(null)
     onAfterDecompose()
     return true
-  }, [decomposeDigimon, onAfterDecompose, selectedDigimon])
+  }, [decomposeDigimon, onAfterDecompose, selectDigimon, selectedDigimon])
 
   return {
     selectedDigimon,
@@ -121,7 +120,6 @@ export function useGameCollection({
     nextDigimon,
     selectedIndex,
     visibleCount: visibleDigimonIds.length,
-    handleVisibleIdsChange,
     handleOpenFromMap,
     handleOpenFromCollection,
     handleRename,

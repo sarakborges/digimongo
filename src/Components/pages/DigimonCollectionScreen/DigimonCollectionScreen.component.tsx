@@ -22,11 +22,10 @@ import type { DigimonCollectionScreenProps } from '@/Components/pages/DigimonCol
 export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   hidden = false,
   onBack,
-  onSelect,
-  onVisibleDigimonIdsChange
+  onSelect
 }) => {
   const { digitamas } = usePlayerDigitamas()
-  const screen = useDigimonCollectionScreen({ onVisibleDigimonIdsChange })
+  const screen = useDigimonCollectionScreen()
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
     tabValues: DIGIMON_COLLECTION_TAB_VALUES,

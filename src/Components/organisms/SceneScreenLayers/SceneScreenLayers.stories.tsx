@@ -16,7 +16,6 @@ const args: SceneScreenLayersProps = {
     selectedDigimon: null,
     previousDigimon: null,
     nextDigimon: null,
-    handleVisibleIdsChange: () => undefined,
     handleOpenFromCollection: () => undefined,
     handleNavigate: () => undefined,
     handleTrain: async () => true,

@@ -37,7 +37,6 @@ export function SceneScreenLayers({
           hidden={activeGameScreen === 'details'}
           onBack={navigation.handleBackToMenu}
           onSelect={collection.handleOpenFromCollection}
-          onVisibleDigimonIdsChange={collection.handleVisibleIdsChange}
         />
       )}
       {activeGameScreen === 'details' && collection.selectedDigimon && (

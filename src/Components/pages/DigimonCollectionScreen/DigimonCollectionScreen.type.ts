@@ -4,5 +4,4 @@ export type DigimonCollectionScreenProps = {
   hidden?: boolean
   onBack: () => void
   onSelect: (digimon: CapturedDigimon) => void
-  onVisibleDigimonIdsChange: (ids: string[]) => void
 }

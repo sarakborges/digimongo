@@ -17,7 +17,6 @@ type ScreenCollection = Pick<
   | 'selectedDigimon'
   | 'previousDigimon'
   | 'nextDigimon'
-  | 'handleVisibleIdsChange'
   | 'handleOpenFromCollection'
   | 'handleNavigate'
   | 'handleTrain'
