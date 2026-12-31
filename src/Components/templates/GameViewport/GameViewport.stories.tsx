@@ -2,10 +2,10 @@ import type { ComponentProps } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { GameViewport } from '@/Components/Global/GameViewport/GameViewport.component'
+import { GameViewport } from '@/Components/templates/GameViewport/GameViewport.component'
 
 const meta = {
-  title: 'Components/Global/GameViewport/GameViewport',
+  title: 'Components/templates/GameViewport/GameViewport',
   component: GameViewport,
   tags: ['autodocs']
 } satisfies Meta<typeof GameViewport>

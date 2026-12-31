@@ -2,10 +2,10 @@ import type { ComponentProps } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { ScreenTransition } from '@/Components/Global/ScreenTransition/ScreenTransition.component'
+import { ScreenTransition } from '@/Components/templates/ScreenTransition/ScreenTransition.component'
 
 const meta = {
-  title: 'Components/Global/ScreenTransition/ScreenTransition',
+  title: 'Components/templates/ScreenTransition/ScreenTransition',
   component: ScreenTransition,
   tags: ['autodocs']
 } satisfies Meta<typeof ScreenTransition>
