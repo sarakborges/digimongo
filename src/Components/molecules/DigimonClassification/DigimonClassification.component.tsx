@@ -1,7 +1,7 @@
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/Main/Game/DigimonDetailsClassification/DigimonDetailsClassification.style.css'
-import type { DigimonDetailsClassificationProps } from '@/Components/Main/Game/DigimonDetailsClassification/DigimonDetailsClassification.type'
+import '@/Components/molecules/DigimonClassification/DigimonClassification.style.css'
+import type { DigimonClassificationProps } from '@/Components/molecules/DigimonClassification/DigimonClassification.type'
 
 const fieldImagePaths: Record<string, string> = {
   'Dark Area': '/fields/da.png',
@@ -15,11 +15,11 @@ const fieldImagePaths: Record<string, string> = {
   'Wind Guardians': '/fields/wg.png'
 }
 
-export function DigimonDetailsClassification({
+export function DigimonClassification({
   attribute,
   attributeImage,
   fields
-}: DigimonDetailsClassificationProps) {
+}: DigimonClassificationProps) {
   const label = [
     attribute && getTexts('GAME_DETAILS_ATTRIBUTE_LABEL') + ': ' + attribute,
     ...fields.map((field) => getTexts('DIGIMON_FIELDS_LABEL') + ': ' + field)

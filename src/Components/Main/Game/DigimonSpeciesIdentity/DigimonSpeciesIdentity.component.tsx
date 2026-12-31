@@ -6,7 +6,7 @@ import { getTexts } from '@/Helpers/Language'
 import { Button } from '@/DesignSystem/Button'
 
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
-import { DigimonDetailsClassification } from '@/Components/Main/Game/DigimonDetailsClassification'
+import { DigimonClassification } from '@/Components/molecules/DigimonClassification'
 import '@/Components/Main/Game/DigimonSpeciesIdentity/DigimonSpeciesIdentity.style.css'
 import type { DigimonSpeciesIdentityProps } from '@/Components/Main/Game/DigimonSpeciesIdentity/DigimonSpeciesIdentity.type'
 
@@ -52,7 +52,7 @@ export function DigimonSpeciesIdentity({
             )}
           </h1>
         </div>
-        <DigimonDetailsClassification
+        <DigimonClassification
           attribute={attribute}
           attributeImage={attributeImage}
           fields={species?.fields ?? []}

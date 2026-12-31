@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 import { Button } from '@/DesignSystem/Button'
 
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
-import { DigimonDetailsClassification } from '@/Components/Main/Game/DigimonDetailsClassification'
+import { DigimonClassification } from '@/Components/molecules/DigimonClassification'
 import '@/Components/Main/Game/DigimonEvolutionTarget/DigimonEvolutionTarget.style.css'
 import type { DigimonEvolutionTargetProps } from '@/Components/Main/Game/DigimonEvolutionTarget/DigimonEvolutionTarget.type'
 
@@ -34,7 +34,7 @@ export function DigimonEvolutionTarget({
       </span>
       <span className="digimon-evolution-card-target-info">
         <strong data-slot="name">{species.name}</strong>
-        <DigimonDetailsClassification
+        <DigimonClassification
           attribute={attribute}
           attributeImage={attributeImage}
           fields={species.fields ?? []}
