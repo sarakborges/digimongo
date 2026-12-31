@@ -1,6 +1,6 @@
 import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
 import { isRecord } from '../../Validation/isRecord.helper'
-import { isCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
+import { isCapturedDigimon } from '../Collection/IsCapturedDigimon.Helper'
 import type { PlayerCloudState } from './PlayerCloudState.type'
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
 import { normalizePlayerFriendsState } from './normalizePlayerFriendsState.helper'
