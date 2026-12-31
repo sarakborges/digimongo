@@ -1,2 +1,2 @@
-export { ProfileLevelProgress } from './ProfileLevelProgress.component'
-export type { ProfileLevelProgressProps } from './ProfileLevelProgress.type'
+export { ProfileLevelProgress } from './ProfileLevelProgress.Component'
+export type { ProfileLevelProgressProps } from './ProfileLevelProgress.Type'
