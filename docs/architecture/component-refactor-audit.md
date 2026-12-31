@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**Snapshot de código revisado:** `75c018d3ca7897712053fcd9aeb2bfcd2546c34d`.
+**Snapshot de código revisado:** `b5e8a38da301b4e60e115fd4e83d66905ec65a32`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -78,6 +78,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **DataView:** corrigido o tipo `SortedItemGroup` para importar de `SortedItemGroup.Type`; o caminho anterior `groupSortedItems.helper` não existia. Componente, tipo, story, stylesheet e barrel foram padronizados para PascalCase; os três consumidores agora importam por `DataView/Index`.
 - **Nomenclatura:** nomes de arquivos dos diretórios da Enciclopédia, Inventário e `DataView` foram migrados para os sufixos PascalCase. Barrels diretamente envolvidos passaram a `Index.ts` e as referências foram atualizadas.
 - **Friends — nomenclatura:** hooks, helpers, tipo de ações e barrel foram migrados para PascalCase com sufixos `.Hook`, `.Helper`, `.Type` e `Index.ts`. As importações internas foram atualizadas e nove consumidores passaram a importar explicitamente por `Helpers/Systems/Friends/Index`. A árvore completa do Git confirma que os 14 arquivos do diretório estão em PascalCase; os nomes antigos não permanecem.
+- **Collection — nomenclatura e imports:** os helpers, hooks, tipos e o barrel foram migrados para PascalCase com sufixos `.Helper`, `.Hook`, `.Type` e `Index.ts`. Os consumidores diretos, inclusive PlayerCloud, Capture e DigimonDetails, tiveram imports atualizados. `StoredCapturedDigimon` e `StoredAttackReference` agora vivem em arquivos de tipo próprios, sem reexport pelos validadores. A varredura dos 18 arquivos do diretório confirmou que todos os nomes estão em PascalCase; referências antigas encontradas fora dele também foram corrigidas.
 - **DataView — contrato de apresentação:** `description` foi removido de `DataViewItemPresentation` porque os consumidores existentes já usam `meta` como texto secundário. A renderização em lista consome esse campo diretamente; a Enciclopédia deixou de repetir o estágio em duas propriedades, e a apresentação da Coleção deixou de retornar campos antigos não consumidos (`ariaLabel`, `metaPosition` e `artworkEffect`).
 - **Ordenação alfabética:** `getSortGroupInitialLabel` foi adicionado a `Systems/Sorting` para concentrar a regra localizada de inicial/fallback usada tanto pela Coleção quanto pela Enciclopédia.
 - **Verificação estática:** os caminhos antigos de `DataView` e `InventoryScreenStatus` não existem mais; os novos arquivos e imports foram conferidos no HEAD. Os helpers `requireRecord` e `requireString` de Spawns seguem pendentes: não são exportados pelo barrel nem aparecem nos fluxos revisados, mas a busca global do GitHub foi incompleta, então não foram removidos.
