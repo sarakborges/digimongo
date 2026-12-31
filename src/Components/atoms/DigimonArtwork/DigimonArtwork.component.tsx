@@ -4,21 +4,21 @@ import { DIGIMON_FALLBACK_ARTWORK } from '@/Constants/Digimon.constants'
 
 import type { DigimonArtworkProps } from '@/Components/atoms/DigimonArtwork/DigimonArtwork.type'
 
-const DigimonArtworkImage: FC<DigimonArtworkProps> = ({
+export const DigimonArtwork: FC<DigimonArtworkProps> = ({
   src,
   ...imageProps
 }) => {
-  const [useFallback, setUseFallback] = useState(!src)
+  const [imageState, setImageState] = useState({ src, failed: !src })
+
+  if (imageState.src !== src) {
+    setImageState({ src, failed: !src })
+  }
 
   return (
     <img
       {...imageProps}
-      src={useFallback || !src ? DIGIMON_FALLBACK_ARTWORK : src}
-      onError={() => setUseFallback(true)}
+      src={!src || imageState.failed ? DIGIMON_FALLBACK_ARTWORK : src}
+      onError={() => setImageState({ src, failed: true })}
     />
   )
 }
-
-export const DigimonArtwork: FC<DigimonArtworkProps> = (props) => (
-  <DigimonArtworkImage key={props.src ?? 'fallback'} {...props} />
-)
