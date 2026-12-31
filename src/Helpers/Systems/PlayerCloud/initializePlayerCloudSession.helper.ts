@@ -1,5 +1,5 @@
 import type { Coordinates, WorldSnapshot } from '../../../Types'
-import { bootstrapPlayerCloudSession } from './bootstrapPlayerCloudSession.helper'
+import { bootstrapPlayerCloudSession } from './BootstrapPlayerCloudSession.Helper'
 import { getPlayerCloudState } from './getPlayerCloudState.helper'
 import { playerCloudSessionState } from './playerCloudSession.state'
 
