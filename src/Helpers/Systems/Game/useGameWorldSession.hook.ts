@@ -8,7 +8,6 @@ type UseGameWorldSessionProps = {
   location: ReturnType<typeof usePlayerLocation>
   initialWorldSnapshot: WorldSnapshot | null
   onTransition: () => void
-  onReturnToMap: () => void
   onViewCapturedDigimon: (digimonId: string) => void
 }
 
@@ -17,7 +16,6 @@ export function useGameWorldSession({
   location,
   initialWorldSnapshot,
   onTransition,
-  onReturnToMap,
   onViewCapturedDigimon
 }: UseGameWorldSessionProps) {
   const interactions = useGameWorldInteractions()
@@ -34,7 +32,6 @@ export function useGameWorldSession({
     onTransition,
     onClearEncounter: interactions.handleClearEncounter,
     onViewCapturedDigimon,
-    onReturnToMap
   })
 
   return {
