@@ -91,7 +91,7 @@ Um elemento nativo isolado, como um `span`, não justifica por si só um compone
 
 ### GameData e catálogos
 
-- Cada entidade individual deve ter um arquivo próprio dentro do diretório do seu domínio, com nome kebab-case e sufixo semântico, por exemplo `src/GameData/Items/digimental-courage.item.ts`.
+- Cada entidade individual deve ter um arquivo `.ts` próprio no diretório do domínio, com sufixo semântico. O nome-base preserva o identificador canônico do catálogo: Digimons mantêm a grafia oficial em PascalCase (`Agumon.digimon.ts`, `DORUmon.digimon.ts`); catálogos com identificadores normalizados usam kebab-case (`san-no-awa-fast.attack.ts`, `digimental-courage.item.ts`, `baumon-to-loogamon.pattern.ts`); `ReferenceAttacks` preserva os identificadores estáveis em minúsculas (`drillhornspecial.reference-attack.ts`). Não alterar a grafia de nomes oficiais nem inventar separadores para IDs que não os possuem.
 - O `index.ts` do domínio exporta explicitamente as entidades desse diretório. Não criar arquivos que apenas reexportem módulos intermediários sem agregar uma API útil.
 - Não manter catálogos de entidades como grandes arrays JSON quando cada entrada pode ser um arquivo tipado individual.
 - Reservar `src/GameData/Catalogs` para conjuntos de dados do mundo e composições que sejam catálogos de fato, como wild Digimon pools, nests e configurações equivalentes.
@@ -173,7 +173,7 @@ A nomenclatura é definida pela responsabilidade do módulo. Não aplicar uma ú
 | Módulo de estado | `stateName.state.ts` | `playerCloudSession.state.ts` |
 | Classe de erro | `ErrorName.error.ts` | `PlayerCloudRequestError.error.ts` |
 | Tipo compartilhado | `TypeName.type.ts` | `DigimonField.type.ts` |
-| Entidade de GameData | `entity-name.entity-type.ts` | `digimental-courage.item.ts` |
+| Entidade de GameData | `<catalog-key>.<entity-type>.ts` | `Agumon.digimon.ts`, `digimental-courage.item.ts` |
 | Textos de interface | `DomainName.texts.ts` | `Authentication.texts.ts` |
 | Barrel público | `index.ts` | `Components/organisms/DataView/index.ts` |
 
@@ -183,7 +183,7 @@ Regras complementares:
 - Arquivos de componentes, estilos, stories e tipos locais repetem exatamente o nome PascalCase do componente/diretório. Não abreviar nem introduzir variações de caixa entre o diretório e seus arquivos.
 - Tipos usados por um único componente podem ficar em seu diretório como `ComponentName.type.ts`. Tipos compartilhados ficam em `src/Types`, em arquivos próprios `TypeName.type.ts`.
 - Cada função helper fica em arquivo próprio. Não agrupar helpers independentes no mesmo módulo.
-- Cada entidade individual de `GameData` fica em arquivo próprio `.ts`, com nome kebab-case e sufixo semântico. Catálogos e dados não usam `.tsx`.
+- Cada entidade individual de `GameData` fica em arquivo `.ts` próprio, com o identificador canônico do catálogo e sufixo semântico. Preservar a grafia oficial das espécies Digimon; usar kebab-case nos domínios com IDs normalizados e minúsculas nos identificadores estáveis de `ReferenceAttacks`. Catálogos e dados não usam `.tsx`.
 - Não criar arquivos de passagem que apenas reexportem outro módulo, nem diretórios cujo único papel seja repetir o nome do domínio.
 - Ao renomear, atualizar o caminho, o nome exportado quando aplicável, todos os imports, barrels, stories, títulos de stories e seletores CSS no mesmo conjunto de mudança.
 
