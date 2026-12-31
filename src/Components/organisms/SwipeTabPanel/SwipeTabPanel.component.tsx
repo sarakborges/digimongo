@@ -1,9 +1,9 @@
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
-import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
-import { SwipePages } from '@/Components/Main/Game/SwipePages'
-import type { SwipeTabPanelProps } from '@/Components/Main/Game/SwipeTabPanel/SwipeTabPanel.type'
-import { TabBar } from '@/Components/Main/Game/TabBar'
+import { ContentPanel } from '@/Components/molecules/ContentPanel'
+import { SwipePages } from '@/Components/molecules/SwipePages'
+import type { SwipeTabPanelProps } from '@/Components/organisms/SwipeTabPanel/SwipeTabPanel.type'
+import { TabBar } from '@/Components/molecules/TabBar'
 
 export function SwipeTabPanel<Value extends string>({
   activeTab,
@@ -22,7 +22,7 @@ export function SwipeTabPanel<Value extends string>({
   })
 
   return (
-    <GameScreenContentPanel
+    <ContentPanel
       enterAnimation={compact ? 'slide-in-from-left' : undefined}
       touchAction="pan-y"
       data-game-tabs-swipe
@@ -46,6 +46,6 @@ export function SwipeTabPanel<Value extends string>({
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => renderPage(tab, swipe.handleBoundarySwipe)}
       />
-    </GameScreenContentPanel>
+    </ContentPanel>
   )
 }

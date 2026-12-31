@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerFriends } from '@/Helpers/Systems/Friends'
 
-import { SwipeTabPanel } from '@/Components/Main/Game/SwipeTabPanel'
+import { SwipeTabPanel } from '@/Components/organisms/SwipeTabPanel'
 import type { TabOption } from '@/Components/molecules/TabBar'
 import { FriendProfile } from '@/Components/organisms/FriendProfile'
 import { FriendsTabs } from '@/Components/organisms/FriendsTabs'
