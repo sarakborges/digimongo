@@ -1,7 +1,6 @@
-import type { ComponentProps } from 'react'
-
-import { DigimonAttacksSection } from './DigimonAttacksSection.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { DigimonAttacksSection } from '@/Components/organisms/DigimonAttacksSection'
 
 const meta = {
   title: 'Components/organisms/DigimonAttacksSection',
@@ -14,6 +13,6 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    attacks: [{ label: 'Sample label' }]
-  } as unknown as ComponentProps<typeof DigimonAttacksSection>
+    attacks: [{ label: 'Fast attack' }]
+  }
 }
