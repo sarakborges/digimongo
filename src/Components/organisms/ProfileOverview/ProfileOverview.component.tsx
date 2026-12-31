@@ -1,4 +1,4 @@
-import { usePlayerProfile } from '@/Helpers/Systems/Profile'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
 
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'

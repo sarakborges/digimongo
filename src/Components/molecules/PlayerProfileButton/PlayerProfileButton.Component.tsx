@@ -4,7 +4,7 @@ import { FaUser } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 import { getPlayerExperienceProgress } from '@/Helpers/Progression/getPlayerExperienceProgress.helper'
-import { usePlayerProfile } from '@/Helpers/Systems/Profile'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
 
 import { Button } from '@/DesignSystem/Button'
 import { ProgressBar } from '@/DesignSystem/ProgressBar/Index'

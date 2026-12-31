@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 
-import { usePlayerProfile } from '@/Helpers/Systems/Profile'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
 
 import '@/Components/organisms/ProfileActivity/ProfileActivity.style.css'
 import type { ProfileActivityProps } from '@/Components/organisms/ProfileActivity/ProfileActivity.type'

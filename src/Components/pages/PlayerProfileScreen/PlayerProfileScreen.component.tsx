@@ -1,6 +1,6 @@
 import { getTexts } from '@/Helpers/Language'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
-import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile'
+import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile/Index'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'

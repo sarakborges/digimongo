@@ -6,7 +6,7 @@ import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import { getDigimonEvolutionPatterns } from '@/Helpers/DigimonEvolution'
 import { getTexts } from '@/Helpers/Language'
-import { usePlayerProfile } from '@/Helpers/Systems/Profile'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
 
 import '@/Components/organisms/DigimonEvolutionCard/DigimonEvolutionCard.style.css'
 import type { DigimonEvolutionCardProps } from '@/Components/organisms/DigimonEvolutionCard/DigimonEvolutionCard.type'
