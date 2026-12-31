@@ -43,7 +43,6 @@ export const MenuLayer: FC<MenuLayerProps> = ({ onLogout }) => {
         <QuestsScreen
           showIntroduction={!profile?.seenPages.includes('quests')}
           onDismissIntroduction={() => markPageSeen('quests')}
-          onClose={navigation.handleReturnToMap}
         />
       )}
       {activeGameScreen === 'profile' && profile && (
