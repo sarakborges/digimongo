@@ -12,9 +12,6 @@ export function usePlayerProfileScreenState() {
   const selectFriend = usePlayerProfileScreenStore(
     (state) => state.selectFriend
   )
-  const setFriendSortControlVisible = usePlayerProfileScreenStore(
-    (state) => state.setFriendSortControlVisible
-  )
   const reset = usePlayerProfileScreenStore((state) => state.reset)
 
   useEffect(() => () => reset(), [reset])
@@ -23,6 +20,5 @@ export function usePlayerProfileScreenState() {
     selectedFriendId,
     setSelectedFriendId: selectFriend,
     friendSortControlVisible,
-    setFriendSortControlVisible
   }
 }
