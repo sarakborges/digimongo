@@ -7,9 +7,6 @@ import { SceneScreenLayers } from '@/Components/organisms/SceneScreenLayers'
 
 const args: SceneScreenLayersProps = {
   collection: {
-    selectedDigimon: null,
-    previousDigimon: null,
-    nextDigimon: null,
     handleTrain: async () => true,
     handleEvolve: async () => true,
     handleRename: async () => true,

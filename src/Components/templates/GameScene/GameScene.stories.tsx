@@ -20,9 +20,6 @@ const controller = {
       renamePlayerName: async () => true
     },
     collection: {
-      selectedDigimon: undefined,
-      previousDigimon: undefined,
-      nextDigimon: undefined,
       handleTrain: async () => true,
       handleEvolve: async () => true,
       handleRename: async () => true,

@@ -8,6 +8,7 @@ import { getDigimonDisplayName } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 import {
   useDigimonDetailsCarousel,
+  useDigimonDetailsPages,
   useDigimonDetailsScreenDialogs
 } from '@/Helpers/Systems/DigimonDetails'
 import { useGameNavigation } from '@/Helpers/Systems/Navigation'
@@ -21,10 +22,9 @@ import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
 export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
-  pages,
-  activeIndex,
   onAction
 }) => {
+  const { pages, activeIndex } = useDigimonDetailsPages()
   const digimon = pages[activeIndex]
 
   if (!digimon) {

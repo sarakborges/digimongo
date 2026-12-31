@@ -33,9 +33,6 @@ export function useGameCollection({
   const selectedDigimonId = useDigimonCollectionStore(
     (state) => state.selectedDigimonId
   )
-  const visibleDigimonIds = useDigimonCollectionStore(
-    (state) => state.visibleDigimonIds
-  )
   const selectDigimon = useDigimonCollectionStore((state) => state.selectDigimon)
   const reset = useDigimonCollectionStore((state) => state.reset)
 
@@ -45,17 +42,6 @@ export function useGameCollection({
     () => collection.find((digimon) => digimon.id === selectedDigimonId),
     [collection, selectedDigimonId]
   )
-  const selectedIndex = visibleDigimonIds.indexOf(selectedDigimonId ?? '')
-  const previousDigimonId =
-    selectedIndex > 0 ? visibleDigimonIds[selectedIndex - 1] : null
-  const nextDigimonId =
-    selectedIndex >= 0 && selectedIndex < visibleDigimonIds.length - 1
-      ? visibleDigimonIds[selectedIndex + 1]
-      : null
-  const previousDigimon = collection.find(
-    (digimon) => digimon.id === previousDigimonId
-  )
-  const nextDigimon = collection.find((digimon) => digimon.id === nextDigimonId)
 
   const handleOpenFromMap = useCallback(
     (digimonId: string) => {
@@ -97,9 +83,6 @@ export function useGameCollection({
   }, [decomposeDigimon, onAfterDecompose, selectDigimon, selectedDigimon])
 
   return {
-    selectedDigimon,
-    previousDigimon,
-    nextDigimon,
     handleOpenFromMap,
     handleRename,
     handleTrain,

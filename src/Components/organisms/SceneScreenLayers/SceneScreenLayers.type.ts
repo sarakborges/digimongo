@@ -3,13 +3,7 @@ import type { useGameWorldSession } from '@/Helpers/Systems/Game/useGameWorldSes
 
 type ScreenCollection = Pick<
   ReturnType<typeof useGamePlayerSession>['collection'],
-  | 'selectedDigimon'
-  | 'previousDigimon'
-  | 'nextDigimon'
-  | 'handleTrain'
-  | 'handleEvolve'
-  | 'handleRename'
-  | 'handleDecompose'
+  'handleTrain' | 'handleEvolve' | 'handleRename' | 'handleDecompose'
 >
 
 type ScreenCapture = Pick<

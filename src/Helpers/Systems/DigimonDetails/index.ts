@@ -3,3 +3,4 @@ export { useDigimonDetailsScreenDialogs } from './useDigimonDetailsScreenDialogs
 export { useDigimonTrainingPanelData } from './useDigimonTrainingPanelData.hook'
 export type { UseDigimonDetailsCarouselProps } from './useDigimonDetailsCarousel.type'
 export type { DigimonDetailsScreenDialogsState } from './useDigimonDetailsScreenDialogs.hook'
+export { useDigimonDetailsPages } from './useDigimonDetailsPages.hook'

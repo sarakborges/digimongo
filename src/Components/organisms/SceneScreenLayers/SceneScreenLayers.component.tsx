@@ -1,6 +1,8 @@
 import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/dispatchDigimonDetailsAction.helper'
 import { useGameNavigation } from '@/Helpers/Systems/Navigation'
 
+import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
+
 import { ScreenTransition } from '@/Components/templates/ScreenTransition'
 import { DigimonCollectionScreen } from '@/Components/pages/DigimonCollectionScreen'
 import { DigimonDetailsScreen } from '@/Components/pages/DigimonDetailsScreen'
@@ -16,6 +18,9 @@ export function SceneScreenLayers({
 }: SceneScreenLayersProps) {
   const navigation = useGameNavigation()
   const { activeGameScreen } = navigation
+  const selectedDigimonId = useDigimonCollectionStore(
+    (state) => state.selectedDigimonId
+  )
 
   return (
     <>
@@ -23,14 +28,8 @@ export function SceneScreenLayers({
       {(activeGameScreen === 'collection' || activeGameScreen === 'details') && (
         <DigimonCollectionScreen hidden={activeGameScreen === 'details'} />
       )}
-      {activeGameScreen === 'details' && collection.selectedDigimon && (
+      {activeGameScreen === 'details' && selectedDigimonId && (
         <DigimonDetailsScreen
-          pages={[
-            ...(collection.previousDigimon ? [collection.previousDigimon] : []),
-            collection.selectedDigimon,
-            ...(collection.nextDigimon ? [collection.nextDigimon] : [])
-          ]}
-          activeIndex={collection.previousDigimon ? 1 : 0}
           onAction={(action) =>
             dispatchDigimonDetailsAction(
               action,
