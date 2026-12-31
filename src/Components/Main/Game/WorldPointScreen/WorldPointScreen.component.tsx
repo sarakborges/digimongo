@@ -27,9 +27,9 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
 
   return (
     <GameScreenLayout
-      layer="overlay"
+      data-layer="overlay"
       data-world-point-screen
-      enterAnimation="slide-up"
+      data-enter-animation="slide-up"
       aria-label={ariaLabel}
       closeButton={closeButton}
       controls={controls}

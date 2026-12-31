@@ -18,8 +18,8 @@ export function DigitalEncyclopediaScreen({
 
   return (
     <GameScreenLayout
-      layer="foreground"
-      enterAnimation="fade"
+      data-layer="foreground"
+      data-enter-animation="fade"
       data-screen="digital-encyclopedia"
       data-details-open={screen.selectedSpecies ? 'true' : undefined}
       aria-label={getTexts('GAME_ENCYCLOPEDIA_SCREEN_LABEL')}

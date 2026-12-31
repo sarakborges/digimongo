@@ -18,8 +18,8 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   onAction
 }) => (
   <GameScreenLayout
-    layer="dialog"
-    enterAnimation="fade"
+    data-layer="dialog"
+    data-enter-animation="fade"
     data-capture-success-screen
     role="dialog"
     aria-modal="true"

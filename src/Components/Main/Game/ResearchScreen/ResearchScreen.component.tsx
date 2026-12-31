@@ -35,8 +35,8 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
 
   return (
     <GameScreenLayout
-      layer="background"
-      enterAnimation="fade"
+      data-layer="background"
+      data-enter-animation="fade"
       tabs={
         <GameTabs
           activeTab={activeTab}
@@ -51,7 +51,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
           onClick={onBack}
         />
       }
-      touchAction="pan-y"
+      data-touch-action="pan-y"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
       onPointerMove={swipe.handlePointerMove}

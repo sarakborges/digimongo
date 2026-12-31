@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>
 export const Basic: Story = {
   render: () => (
     <div style={{ position: 'relative', height: '640px' }}>
-      <GameScreenLayout layer="background" enterAnimation="fade">
+      <GameScreenLayout data-layer="background" data-enter-animation="fade">
         <div style={{ padding: '24px' }}>
           <h1>Screen title</h1>
           <p>Primary screen content.</p>
@@ -29,11 +29,11 @@ export const TabsAndOverlayControls: Story = {
   render: () => (
     <div style={{ position: 'relative', height: '640px' }}>
       <GameScreenLayout
-        layer="foreground"
-        touchAction="pan-y"
+        data-layer="foreground"
+        data-touch-action="pan-y"
         tabs={<Button variant="tab">Overview</Button>}
         controls={<Button size="control">+</Button>}
-        controlsPlacement="overlay"
+        data-controls-placement="overlay"
         closeButton={<Button size="control">×</Button>}
       >
         <div style={{ padding: '24px' }}>
@@ -48,7 +48,7 @@ export const TabsAndOverlayControls: Story = {
 export const Exiting: Story = {
   render: () => (
     <div style={{ position: 'relative', height: '640px' }}>
-      <GameScreenLayout exitAnimation="fade" isExiting>
+      <GameScreenLayout data-exit-animation="fade" data-exiting="true">
         <div style={{ padding: '24px' }}>
           <h1>Closing screen</h1>
           <p>This story demonstrates the exiting state.</p>

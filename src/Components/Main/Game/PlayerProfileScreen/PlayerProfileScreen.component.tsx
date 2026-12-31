@@ -24,7 +24,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
 
   return (
     <GameScreenLayout
-      enterAnimation="fade"
+      data-enter-animation="fade"
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
       closeButton={
         <GameScreenBackButton

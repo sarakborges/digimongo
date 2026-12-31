@@ -15,9 +15,9 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
   onClose
 }) => (
   <GameScreenLayout
-    layer="modal"
-    touchAction="manipulation"
-    enterAnimation="fade"
+    data-layer="modal"
+    data-touch-action="manipulation"
+    data-enter-animation="fade"
     aria-label={getTexts('GAME_QUESTS_TITLE')}
     closeButton={
       <GameScreenBackButton

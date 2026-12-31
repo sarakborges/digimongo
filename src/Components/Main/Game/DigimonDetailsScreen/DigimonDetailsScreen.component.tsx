@@ -45,10 +45,10 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
 
   return (
     <GameScreenLayout
-      layer="foreground"
-      touchAction="pan-y"
-      enterAnimation="slide-up"
-      controlsPlacement="overlay"
+      data-layer="foreground"
+      data-touch-action="pan-y"
+      data-enter-animation="slide-up"
+      data-controls-placement="overlay"
       closeButton={
         <GameScreenBackButton
           ariaLabel={getTexts('GAME_DETAILS_BACK_LABEL')}

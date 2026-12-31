@@ -9,25 +9,10 @@ export function GameScreenLayout({
   closeButton,
   tabs,
   controls,
-  controlsPlacement,
-  enterAnimation,
-  exitAnimation,
-  isExiting,
-  layer,
-  touchAction,
   ...attributes
 }: GameScreenLayoutProps) {
   return (
-    <section
-      {...attributes}
-      className="game-screen-layout"
-      data-controls-placement={controlsPlacement}
-      data-enter-animation={enterAnimation}
-      data-exit-animation={exitAnimation}
-      data-exiting={isExiting ? 'true' : undefined}
-      data-layer={layer}
-      data-touch-action={touchAction}
-    >
+    <section {...attributes} className="game-screen-layout">
       <MainScreenBackdrop />
       {tabs != null && <div className="game-screen-layout-tabs">{tabs}</div>}
       <div className="game-screen-layout-content">{children}</div>

@@ -31,7 +31,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
 
   return (
     <GameScreenLayout
-      enterAnimation="slide-up"
+      data-enter-animation="slide-up"
       closeButton={
         <GameScreenBackButton
           ariaLabel={getTexts('GAME_INVENTORY_BACK_LABEL')}
@@ -57,7 +57,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
           />
         ) : null
       }
-      touchAction="pan-y"
+      data-touch-action="pan-y"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
       onPointerMove={swipe.handlePointerMove}
