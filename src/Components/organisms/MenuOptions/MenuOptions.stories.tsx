@@ -1,11 +1,11 @@
-import { MainMenuScreenOptions } from './MainMenuScreenOptions.component'
+import { MenuOptions } from './MenuOptions.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/MainMenuScreenOptions',
-  component: MainMenuScreenOptions,
+  title: 'Components/organisms/MenuOptions',
+  component: MenuOptions,
   tags: ['autodocs']
-} satisfies Meta<typeof MainMenuScreenOptions>
+} satisfies Meta<typeof MenuOptions>
 
 export default meta
 type Story = StoryObj<typeof meta>

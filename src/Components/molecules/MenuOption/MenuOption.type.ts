@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type MainMenuScreenOptionProps = {
+export type MenuOptionProps = {
   title: string
   description: string
   icon: ReactNode

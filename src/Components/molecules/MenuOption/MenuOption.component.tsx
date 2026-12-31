@@ -1,14 +1,14 @@
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/Main/Game/MainMenuScreenOption/MainMenuScreenOption.style.css'
-import type { MainMenuScreenOptionProps } from '@/Components/Main/Game/MainMenuScreenOption/MainMenuScreenOption.type'
+import '@/Components/Main/Game/MenuOption/MenuOption.style.css'
+import type { MenuOptionProps } from '@/Components/Main/Game/MenuOption/MenuOption.type'
 
-export function MainMenuScreenOption({
+export function MenuOption({
   title,
   description,
   icon,
   onClick
-}: MainMenuScreenOptionProps) {
+}: MenuOptionProps) {
   return (
     <Button type="button" variant="menu-option" onClick={onClick}>
       <span className="main-menu-screen-option-icon">{icon}</span>

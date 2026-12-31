@@ -9,16 +9,16 @@ import {
 import { getTexts } from '@/Helpers/Language'
 
 import { MainMenuScreenOption } from '@/Components/Main/Game/MainMenuScreenOption'
-import '@/Components/Main/Game/MainMenuScreenOptions/MainMenuScreenOptions.style.css'
-import type { MainMenuScreenOptionsProps } from '@/Components/Main/Game/MainMenuScreenOptions/MainMenuScreenOptions.type'
+import '@/Components/Main/Game/MenuOptions/MenuOptions.style.css'
+import type { MenuOptionsProps } from '@/Components/Main/Game/MenuOptions/MenuOptions.type'
 
-export function MainMenuScreenOptions({
+export function MenuOptions({
   onOpenDigimons,
   onOpenInventory,
   onOpenEncyclopedia,
   onOpenResearch,
   onOpenLogout
-}: MainMenuScreenOptionsProps) {
+}: MenuOptionsProps) {
   const options = [
     {
       title: getTexts('GAME_MENU_DIGIMONS_TITLE'),

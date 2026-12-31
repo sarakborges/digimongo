@@ -1,4 +1,4 @@
-export type MainMenuScreenOptionsProps = {
+export type MenuOptionsProps = {
   onOpenDigimons: () => void
   onOpenInventory: () => void
   onOpenEncyclopedia: () => void

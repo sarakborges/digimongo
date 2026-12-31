@@ -1,13 +1,13 @@
 import type { ComponentProps } from 'react'
 
-import { MainMenuScreenOption } from './MainMenuScreenOption.component'
+import { MenuOption } from './MenuOption.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/MainMenuScreenOption/MainMenuScreenOption',
-  component: MainMenuScreenOption,
+  title: 'Components/molecules/MenuOption',
+  component: MenuOption,
   tags: ['autodocs']
-} satisfies Meta<typeof MainMenuScreenOption>
+} satisfies Meta<typeof MenuOption>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -18,5 +18,5 @@ export const Default: Story = {
     description: 'A small reptilian Digimon with a brave personality.',
     icon: 'Sample content',
     onClick: () => undefined
-  } as unknown as ComponentProps<typeof MainMenuScreenOption>
+  } as unknown as ComponentProps<typeof MenuOption>
 }

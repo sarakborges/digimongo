@@ -7,7 +7,7 @@ import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { LogoutConfirmationModal } from '@/Components/Main/Game/LogoutConfirmationModal'
 import type { MainMenuScreenProps } from '@/Components/pages/MainMenuScreen/MainMenuScreen.type'
-import { MainMenuScreenOptions } from '@/Components/Main/Game/MainMenuScreenOptions'
+import { MenuOptions } from '@/Components/organisms/MenuOptions'
 
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onNavigate,
@@ -28,7 +28,7 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
         />
       }
     >
-      <MainMenuScreenOptions
+      <MenuOptions
         onOpenDigimons={() => onNavigate('collection')}
         onOpenInventory={() => onNavigate('inventory')}
         onOpenEncyclopedia={() => onNavigate('encyclopedia')}

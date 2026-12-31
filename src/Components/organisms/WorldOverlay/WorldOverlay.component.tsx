@@ -4,7 +4,7 @@ import { GameToastStack } from '@/Components/Main/Game/GameToastStack'
 import type { WorldOverlayProps } from '@/Components/organisms/WorldOverlay/WorldOverlay.type'
 import { Joystick } from '@/Components/atoms/Joystick'
 import { MapAttribution } from '@/Components/atoms/MapAttribution'
-import { MainMenuButton } from '@/Components/Main/Game/MainMenuButton'
+import { MainMenuButton } from '@/Components/atoms/MainMenuButton'
 import { PlayerProfileButton } from '@/Components/Main/Game/PlayerProfileButton'
 import { QuestsButton } from '@/Components/Main/Game/QuestsButton'
 
