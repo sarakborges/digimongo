@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
-import { useGameNavigation } from '../Navigation'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { usePlayerLocation } from '../Player'
 import { usePlayerCloudSession } from '../PlayerCloud'
 import { useGamePlayerSession } from './useGamePlayerSession.hook'
@@ -12,7 +12,10 @@ export function useGameController() {
   const [loadingFinished, setLoadingFinished] = useState(false)
   const location = usePlayerLocation()
   const cloudSession = usePlayerCloudSession(location.position)
-  const navigation = useGameNavigation()
+  const resetNavigation = useGameNavigationStore((state) => state.reset)
+  const activeGameScreen = useGameNavigationStore(
+    (state) => state.activeGameScreen
+  )
   const player = useGamePlayerSession()
   const world = useGameWorldSession({
     profile: cloudSession.isReady ? player.profile.profile : null,
@@ -30,10 +33,10 @@ export function useGameController() {
 
   useEffect(
     () => () => {
-      navigation.reset()
+      resetNavigation()
       useWorldInteractionStore.getState().reset()
     },
-    [navigation.reset]
+    [resetNavigation]
   )
 
   const handleLoadingFinished = useCallback(() => {
@@ -43,7 +46,7 @@ export function useGameController() {
   const isMapActive =
     world.map.mapReady &&
     loadingFinished &&
-    navigation.activeGameScreen === 'map' &&
+    activeGameScreen === 'map' &&
     !hasActiveWorldInteraction &&
     !world.capture.lastCapturedDigimon
 
