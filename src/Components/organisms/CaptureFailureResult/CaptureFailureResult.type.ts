@@ -1,4 +1,4 @@
-export type CaptureScreenFailureResultProps = {
+export type CaptureFailureResultProps = {
   status: 'idle' | 'saving' | 'error'
   onRetryDismissal: () => void
   onExit: () => void

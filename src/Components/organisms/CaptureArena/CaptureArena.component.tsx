@@ -2,8 +2,8 @@ import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/organisms/CaptureArena/CaptureArena.style.css'
 import type { CaptureArenaProps } from '@/Components/organisms/CaptureArena/CaptureArena.type'
-import { CaptureScreenFeedback } from '@/Components/Main/Game/CaptureScreenFeedback'
-import { CaptureScreenTarget } from '@/Components/Main/Game/CaptureScreenTarget'
+import { CaptureFeedback } from '@/Components/molecules/CaptureFeedback'
+import { CaptureTarget } from '@/Components/molecules/CaptureTarget'
 
 export function CaptureArena({
   arenaRef,
@@ -15,7 +15,7 @@ export function CaptureArena({
   return (
     <>
       {feedback && (
-        <CaptureScreenFeedback id={feedback.id} type={feedback.type} />
+        <CaptureFeedback id={feedback.id} type={feedback.type} />
       )}
       <div
         ref={arenaRef}
@@ -25,7 +25,7 @@ export function CaptureArena({
         onPointerDown={onPointerDown}
       >
         <div className="capture-screen-arena-grid" aria-hidden="true" />
-        <CaptureScreenTarget
+        <CaptureTarget
           targetRef={targetRef}
           width={species.capture.hitboxWidth}
           height={species.capture.hitboxHeight}

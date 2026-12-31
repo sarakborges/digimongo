@@ -5,15 +5,15 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
 
-import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback'
-import '@/Components/Main/Game/CaptureScreenFailureResult/CaptureScreenFailureResult.style.css'
-import type { CaptureScreenFailureResultProps } from '@/Components/Main/Game/CaptureScreenFailureResult/CaptureScreenFailureResult.type'
+import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback'
+import '@/Components/organisms/CaptureFailureResult/CaptureFailureResult.style.css'
+import type { CaptureFailureResultProps } from '@/Components/organisms/CaptureFailureResult/CaptureFailureResult.type'
 
-export function CaptureScreenFailureResult({
+export function CaptureFailureResult({
   status,
   onRetryDismissal,
   onExit
-}: CaptureScreenFailureResultProps) {
+}: CaptureFailureResultProps) {
   const resultRef = useRef<HTMLDivElement | null>(null)
   const messageRef = useRef<HTMLDivElement | null>(null)
   const actionRef = useRef<HTMLDivElement | null>(null)

@@ -2,13 +2,13 @@ import type { ComponentProps } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CaptureScreenHeader } from '@/Components/Main/Game/CaptureScreenHeader/CaptureScreenHeader.component'
+import { CaptureHeader } from '@/Components/molecules/CaptureHeader/CaptureHeader.component'
 
 const meta = {
-  title: 'Components/Main/Game/CaptureScreenHeader/CaptureScreenHeader',
-  component: CaptureScreenHeader,
+  title: 'Components/molecules/CaptureHeader',
+  component: CaptureHeader,
   tags: ['autodocs']
-} satisfies Meta<typeof CaptureScreenHeader>
+} satisfies Meta<typeof CaptureHeader>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -19,5 +19,5 @@ export const Default: Story = {
     cp: 125,
     showExit: true,
     onExit: () => undefined
-  } as unknown as ComponentProps<typeof CaptureScreenHeader>
+  } as unknown as ComponentProps<typeof CaptureHeader>
 }

@@ -1,8 +1,8 @@
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/Main/Game/CaptureScreenInstructions/CaptureScreenInstructions.style.css'
+import '@/Components/molecules/CaptureInstructions/CaptureInstructions.style.css'
 
-export function CaptureScreenInstructions() {
+export function CaptureInstructions() {
   return (
     <div className="capture-screen-status">
       <p className="capture-screen-instruction">

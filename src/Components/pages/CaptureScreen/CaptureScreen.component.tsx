@@ -13,9 +13,9 @@ import {
 import '@/Components/pages/CaptureScreen/CaptureScreen.style.css'
 import type { CaptureScreenProps } from '@/Components/pages/CaptureScreen/CaptureScreen.type'
 import { CaptureArena } from '@/Components/organisms/CaptureArena'
-import { CaptureScreenFailureResult } from '@/Components/Main/Game/CaptureScreenFailureResult'
-import { CaptureScreenHeader } from '@/Components/Main/Game/CaptureScreenHeader'
-import { CaptureScreenInstructions } from '@/Components/Main/Game/CaptureScreenInstructions'
+import { CaptureFailureResult } from '@/Components/organisms/CaptureFailureResult'
+import { CaptureHeader } from '@/Components/molecules/CaptureHeader'
+import { CaptureInstructions } from '@/Components/molecules/CaptureInstructions'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
 export const CaptureScreen: FC<CaptureScreenProps> = ({
@@ -54,7 +54,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
         '{{NAME}}': encounter.name
       })}
     >
-      <CaptureScreenHeader
+      <CaptureHeader
         name={encounter.name}
         cp={getDigimonCp(species, encounter)}
         showExit={minigame.status !== 'failed' && !isPersisting}
@@ -68,10 +68,10 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           species={species}
           onPointerDown={minigame.handleArenaPointerDown}
         />
-        <CaptureScreenInstructions />
+        <CaptureInstructions />
       </div>
       {minigame.status === 'failed' && failure.failureTransitionComplete && (
-        <CaptureScreenFailureResult
+        <CaptureFailureResult
           status={
             failure.isSavingDismissal
               ? 'saving'

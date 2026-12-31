@@ -4,16 +4,15 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/Main/Game/CaptureScreenHeader/CaptureScreenHeader.style.css'
-import type { CaptureScreenHeaderProps } from '@/Components/Main/Game/CaptureScreenHeader/CaptureScreenHeader.type'
-import { CpValue } from '@/Components/atoms/CpValue'
+import '@/Components/molecules/CaptureHeader/CaptureHeader.style.css'
+import type { CaptureHeaderProps } from '@/Components/molecules/CaptureHeader/CaptureHeader.type'
 
-export function CaptureScreenHeader({
+export function CaptureHeader({
   name,
   cp,
   showExit,
   onExit
-}: CaptureScreenHeaderProps) {
+}: CaptureHeaderProps) {
   return (
     <>
       {showExit && (
@@ -32,7 +31,7 @@ export function CaptureScreenHeader({
       <header className="capture-screen-header">
         <div className="capture-screen-identity">
           <h1 className="capture-screen-name">{name}</h1>
-          <CpValue value={cp} />
+          <span data-slot="cp">CP {cp == null ? '—' : cp.toLocaleString()}</span>
         </div>
       </header>
     </>
