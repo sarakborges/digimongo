@@ -1,7 +1,7 @@
 import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/dispatchDigimonDetailsAction.helper'
-import { useGameNavigation } from '@/Helpers/Systems/Navigation'
 
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { ScreenTransition } from '@/Components/templates/ScreenTransition'
 import { DigimonCollectionScreen } from '@/Components/pages/DigimonCollectionScreen'
@@ -16,8 +16,15 @@ export function SceneScreenLayers({
   capture,
   onLogout
 }: SceneScreenLayersProps) {
-  const navigation = useGameNavigation()
-  const { activeGameScreen } = navigation
+  const activeGameScreen = useGameNavigationStore(
+    (state) => state.activeGameScreen
+  )
+  const screenTransitionKey = useGameNavigationStore(
+    (state) => state.screenTransitionKey
+  )
+  const completeTransition = useGameNavigationStore(
+    (state) => state.completeTransition
+  )
   const selectedDigimonId = useDigimonCollectionStore(
     (state) => state.selectedDigimonId
   )
@@ -49,8 +56,8 @@ export function SceneScreenLayers({
         />
       )}
       <ScreenTransition
-        transitionKey={navigation.screenTransitionKey}
-        onTransitionEnd={navigation.completeTransition}
+        transitionKey={screenTransitionKey}
+        onTransitionEnd={completeTransition}
       />
       <RequestOverlay forceVisible={capture.isSavingCapture} />
     </>
