@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
 
-import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback'
+import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback'
 import { CaptureRewardsList } from '@/Components/Main/Game/CaptureRewardsList'
 import '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.style.css'
 import type { CaptureSuccessScreenProps } from '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.type'

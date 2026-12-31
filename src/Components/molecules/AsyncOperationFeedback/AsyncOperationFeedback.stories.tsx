@@ -2,10 +2,10 @@ import type { ComponentProps } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback/AsyncOperationFeedback.component'
+import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback/AsyncOperationFeedback.component'
 
 const meta = {
-  title: 'Components/Global/AsyncOperationFeedback/AsyncOperationFeedback',
+  title: 'Components/molecules/AsyncOperationFeedback/AsyncOperationFeedback',
   component: AsyncOperationFeedback,
   tags: ['autodocs']
 } satisfies Meta<typeof AsyncOperationFeedback>
