@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 
-import { readPlayerCollection } from '../Collection'
+import { readPlayerCollection } from '../Collection/Index'
 import { usePlayerCloudState } from '../PlayerCloud'
 
 export function useDigimonDetailsPages() {

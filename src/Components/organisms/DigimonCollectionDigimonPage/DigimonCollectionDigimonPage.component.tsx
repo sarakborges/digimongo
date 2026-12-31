@@ -8,7 +8,7 @@ import {
   getDigimonCollectionEmptyState,
   getDigimonCollectionSortGroupLabel,
   getDigimonCollectionViewPresentation
-} from '@/Helpers/Systems/Collection'
+} from '@/Helpers/Systems/Collection/Index'
 import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'

@@ -2,7 +2,7 @@ import { useCallback } from 'react'
 
 import type { DigimonDetailsAction } from '@/Types'
 
-import { useGameCollection } from '@/Helpers/Systems/Collection'
+import { useGameCollection } from '@/Helpers/Systems/Collection/Index'
 
 import { dispatchDigimonDetailsAction } from './DispatchDigimonDetailsAction.Helper'
 
