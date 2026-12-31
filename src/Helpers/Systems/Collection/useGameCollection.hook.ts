@@ -5,7 +5,7 @@ import type { DigimonEvolutionSelection } from '../../../Types'
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
-import { usePlayerCollection } from './usePlayerCollection.hook'
+import { usePlayerCollection } from './UsePlayerCollection.Hook'
 
 export function useGameCollection() {
   const {
