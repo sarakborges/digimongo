@@ -11,8 +11,8 @@ import { Button } from '@/DesignSystem/Button'
 
 import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
 import { NameEditModal } from '@/Components/organisms/NameEditModal'
-import '@/Components/molecules/ProfileRenameControl/ProfileRenameControl.style.css'
-import type { ProfileRenameControlProps } from '@/Components/molecules/ProfileRenameControl/ProfileRenameControl.type'
+import '@/Components/molecules/ProfileRenameControl/ProfileRenameControl.Style.css'
+import type { ProfileRenameControlProps } from '@/Components/molecules/ProfileRenameControl/ProfileRenameControl.Type'
 
 export function ProfileRenameControl({
   name,

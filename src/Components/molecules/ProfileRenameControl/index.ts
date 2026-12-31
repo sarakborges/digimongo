@@ -1,2 +1,2 @@
-export { ProfileRenameControl } from './ProfileRenameControl.component'
-export type { ProfileRenameControlProps } from './ProfileRenameControl.type'
+export { ProfileRenameControl } from './ProfileRenameControl.Component'
+export type { ProfileRenameControlProps } from './ProfileRenameControl.Type'
