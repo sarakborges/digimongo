@@ -1,2 +1,1 @@
-export { DigitalEncyclopediaScreen } from './DigitalEncyclopediaScreen.component'
-export type { DigitalEncyclopediaScreenProps } from './DigitalEncyclopediaScreen.type'
+export { DigitalEncyclopediaScreen } from './DigitalEncyclopediaScreen.Component'

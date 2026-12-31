@@ -1,2 +1,2 @@
-export { DigitalEncyclopediaList } from '@/Components/organisms/DigitalEncyclopediaList/DigitalEncyclopediaList.component'
-export type { DigitalEncyclopediaListProps } from '@/Components/organisms/DigitalEncyclopediaList/DigitalEncyclopediaList.type'
+export { DigitalEncyclopediaList } from '@/Components/organisms/DigitalEncyclopediaList/DigitalEncyclopediaList.Component'
+export type { DigitalEncyclopediaListProps } from '@/Components/organisms/DigitalEncyclopediaList/DigitalEncyclopediaList.Type'

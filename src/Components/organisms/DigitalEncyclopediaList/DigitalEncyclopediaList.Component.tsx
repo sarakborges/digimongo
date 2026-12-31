@@ -12,8 +12,8 @@ import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
 import { DataView } from '@/Components/organisms/DataView'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
-import '@/Components/organisms/DigitalEncyclopediaList/DigitalEncyclopediaList.style.css'
-import type { DigitalEncyclopediaListProps } from '@/Components/organisms/DigitalEncyclopediaList/DigitalEncyclopediaList.type'
+import '@/Components/organisms/DigitalEncyclopediaList/DigitalEncyclopediaList.Style.css'
+import type { DigitalEncyclopediaListProps } from '@/Components/organisms/DigitalEncyclopediaList/DigitalEncyclopediaList.Type'
 
 export function DigitalEncyclopediaList({
   allSpeciesList,

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DigitalEncyclopediaScreen } from '@/Components/pages/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.component'
+import { DigitalEncyclopediaScreen } from '@/Components/pages/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.Component'
 
 const meta = {
   title: 'Components/pages/DigitalEncyclopediaScreen',
