@@ -1,6 +1,6 @@
-import '@/Components/Main/Game/ContentPanel/ContentPanel.style.css'
-import type { ContentPanelProps } from '@/Components/Main/Game/ContentPanel/ContentPanel.type'
-import '@/Components/Main/Game/ContentPanel/ContentPanelMotion.style.css'
+import '@/Components/molecules/ContentPanel/ContentPanel.style.css'
+import type { ContentPanelProps } from '@/Components/molecules/ContentPanel/ContentPanel.type'
+import '@/Components/molecules/ContentPanel/ContentPanelMotion.style.css'
 
 export function ContentPanel({
   children,
