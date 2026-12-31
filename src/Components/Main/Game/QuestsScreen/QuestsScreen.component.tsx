@@ -3,7 +3,7 @@ import type { FC } from 'react'
 import { getTexts } from '@/Helpers/Language'
 
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
-import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import { GameWorkInProgress } from '@/Components/Main/Game/GameWorkInProgress'
@@ -20,7 +20,7 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
     data-enter-animation="fade"
     aria-label={getTexts('GAME_QUESTS_TITLE')}
     closeButton={
-      <GameScreenBackButton
+      <ScreenCloseButton
         ariaLabel={getTexts('GAME_CLOSE_MENU')}
         onClick={onClose}
       />
