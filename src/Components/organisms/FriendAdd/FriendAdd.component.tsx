@@ -8,7 +8,7 @@ import {
   usePlayerFriendActions,
   usePlayerFriends
 } from '@/Helpers/Systems/Friends'
-import { useFriendAddSubmit } from '@/Helpers/Systems/Friends/useFriendAddSubmit.hook'
+import { usePlayerFriendAddSubmit } from '@/Helpers/Systems/Friends/UsePlayerFriendAddSubmit.Hook'
 import { usePlayerFriendCodeCopy } from '@/Helpers/Systems/Friends/usePlayerFriendCodeCopy.hook'
 
 import { Button } from '@/DesignSystem/Button'
@@ -22,7 +22,7 @@ export function FriendAdd() {
   const actions = usePlayerFriendActions()
   const friends = usePlayerFriends()
   const friendCode = friends?.friendCode ?? ''
-  const handleSubmit = useFriendAddSubmit(
+  const handleSubmit = usePlayerFriendAddSubmit(
     draft,
     setDraft,
     actions.isBusy,
