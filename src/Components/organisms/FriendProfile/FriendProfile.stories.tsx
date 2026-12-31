@@ -1,11 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { FriendProfile } from './FriendProfile.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { FriendProfile } from '@/Components/organisms/FriendProfile'
+
 const meta = {
-  title:
-    'Components/organisms/FriendProfile/FriendProfile',
+  title: 'Components/organisms/FriendProfile',
   component: FriendProfile,
   tags: ['autodocs']
 } satisfies Meta<typeof FriendProfile>
@@ -17,12 +15,12 @@ export const Default: Story = {
   args: {
     friend: {
       id: 'sample-id',
-      friendshipId: 'Sample value',
+      friendshipId: 'friendship-id',
       name: 'Agumon',
       friendCode: '123456789012',
       pendingGiftReceivedAt: null,
       pendingGiftSentAt: null
     },
     onBack: () => undefined
-  } as unknown as ComponentProps<typeof FriendProfile>
+  }
 }

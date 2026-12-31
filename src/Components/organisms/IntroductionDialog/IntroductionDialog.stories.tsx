@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { IntroductionDialog } from './IntroductionDialog.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { IntroductionDialog } from '@/Components/organisms/IntroductionDialog'
+
 const meta = {
-  title: 'Components/organisms/IntroductionDialog/IntroductionDialog',
+  title: 'Components/organisms/IntroductionDialog',
   component: IntroductionDialog,
   tags: ['autodocs']
 } satisfies Meta<typeof IntroductionDialog>
@@ -15,5 +14,5 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     onContinue: () => undefined
-  } as unknown as ComponentProps<typeof IntroductionDialog>
+  }
 }

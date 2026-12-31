@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { FriendList } from './FriendList.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { FriendList } from '@/Components/organisms/FriendList'
+
 const meta = {
-  title: 'Components/organisms/FriendList/FriendList',
+  title: 'Components/organisms/FriendList',
   component: FriendList,
   tags: ['autodocs']
 } satisfies Meta<typeof FriendList>
@@ -17,13 +16,15 @@ export const Default: Story = {
     friends: [
       {
         id: 'sample-id',
-        friendshipId: 'Sample value',
+        friendshipId: 'friendship-id',
         name: 'Agumon',
         friendCode: '123456789012',
         pendingGiftReceivedAt: null,
         pendingGiftSentAt: null
       }
     ],
+    sortDirection: 'ascending',
+    sortMethod: 'name',
     onSelect: () => undefined
-  } as unknown as ComponentProps<typeof FriendList>
+  }
 }
