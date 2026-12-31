@@ -24,19 +24,16 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
       x{item.quantity}
     </span>
   )
-  const leading = (
-    <span className="inventory-item-list-visual">
-      {item.artwork ? (
-        <img src={item.artwork} alt="" draggable={false} />
-      ) : (
-        icon
-      )}
-    </span>
-  )
-  const tableVisual = item.artwork ? (
+  const visual = item.artwork ? (
     <img src={item.artwork} alt="" draggable={false} />
   ) : (
     icon
+  )
+  const leading = (
+    <span className="inventory-item-list-visual">{visual}</span>
+  )
+  const tableVisual = (
+    <span className="inventory-item-table-visual">{visual}</span>
   )
   const content = (
     <>
@@ -57,9 +54,7 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
   if (displayFormat === 'table') {
     return (
       <DataGridEntry
-        visual={
-          <span className="inventory-item-table-visual">{tableVisual}</span>
-        }
+        visual={tableVisual}
         title={item.name}
         meta={quantity}
       />
