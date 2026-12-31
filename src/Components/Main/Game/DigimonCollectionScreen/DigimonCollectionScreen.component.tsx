@@ -5,7 +5,7 @@ import { useDigimonCollectionScreen } from '@/Helpers/Systems/Collection'
 import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
 import { DigimonCollectionDigimonPage } from '@/Components/Main/Game/DigimonCollectionDigimonPage'
 import { DigimonCollectionSearch } from '@/Components/Main/Game/DigimonCollectionSearch'
@@ -35,7 +35,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   if (hidden) return null
 
   return (
-    <GameScreenLayout
+    <ScreenLayout
       enterAnimation="slide-up"
       closeButton={
         <ScreenCloseButton
@@ -101,6 +101,6 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
           </GameScreenContentPanel>
         )}
       />
-    </GameScreenLayout>
+    </ScreenLayout>
   )
 }

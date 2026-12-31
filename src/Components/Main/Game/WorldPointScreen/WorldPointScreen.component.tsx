@@ -3,7 +3,7 @@ import type { FC } from 'react'
 import { getTexts } from '@/Helpers/Language'
 
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import '@/Components/Main/Game/WorldPointScreen/WorldPointScreen.style.css'
 import type { WorldPointScreenProps } from '@/Components/Main/Game/WorldPointScreen/WorldPointScreen.type'
@@ -26,7 +26,7 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   )
 
   return (
-    <GameScreenLayout
+    <ScreenLayout
       data-layer="overlay"
       data-world-point-screen
       data-enter-animation="slide-up"
@@ -44,6 +44,6 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
           {children}
         </GameScreenScrollArea>
       </GameScreenContentPanel>
-    </GameScreenLayout>
+    </ScreenLayout>
   )
 }

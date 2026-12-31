@@ -6,7 +6,7 @@ import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { SwipePages } from '@/Components/Main/Game/SwipePages'
 import { TabBar } from '@/Components/Main/Game/TabBar'
 import type { TabOption } from '@/Components/Main/Game/TabBar'
@@ -34,7 +34,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
   })
 
   return (
-    <GameScreenLayout
+    <ScreenLayout
       data-layer="background"
       data-enter-animation="fade"
       tabs={
@@ -84,6 +84,6 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
           onContinue={onDismissIntroduction}
         />
       )}
-    </GameScreenLayout>
+    </ScreenLayout>
   )
 }

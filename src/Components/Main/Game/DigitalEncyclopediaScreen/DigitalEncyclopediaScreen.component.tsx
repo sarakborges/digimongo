@@ -7,7 +7,7 @@ import { DigitalEncyclopediaScreenContent } from '@/Components/Main/Game/Digital
 import { DigitalEncyclopediaScreenControls } from '@/Components/Main/Game/DigitalEncyclopediaScreenControls'
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
 export function DigitalEncyclopediaScreen({
   showIntroduction,
@@ -17,7 +17,7 @@ export function DigitalEncyclopediaScreen({
   const screen = useDigitalEncyclopedia(onBack)
 
   return (
-    <GameScreenLayout
+    <ScreenLayout
       data-layer="foreground"
       data-enter-animation="fade"
       data-screen="digital-encyclopedia"
@@ -59,6 +59,6 @@ export function DigitalEncyclopediaScreen({
           onContinue={onDismissIntroduction}
         />
       )}
-    </GameScreenLayout>
+    </ScreenLayout>
   )
 }

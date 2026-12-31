@@ -15,7 +15,7 @@ import { DigimonDetailsCarousel } from '@/Components/Main/Game/DigimonDetailsCar
 import { DigimonDetailsScreenActions } from '@/Components/Main/Game/DigimonDetailsScreenActions'
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
 export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   pages,
@@ -44,7 +44,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   })
 
   return (
-    <GameScreenLayout
+    <ScreenLayout
       data-layer="foreground"
       data-touch-action="pan-y"
       data-enter-animation="slide-up"
@@ -84,6 +84,6 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           }
         />
       </GameScreenContentPanel>
-    </GameScreenLayout>
+    </ScreenLayout>
   )
 }

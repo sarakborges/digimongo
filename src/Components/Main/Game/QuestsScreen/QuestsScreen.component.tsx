@@ -5,7 +5,7 @@ import { getTexts } from '@/Helpers/Language'
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { GameWorkInProgress } from '@/Components/Main/Game/GameWorkInProgress'
 import type { QuestsScreenProps } from '@/Components/Main/Game/QuestsScreen/QuestsScreen.type'
 
@@ -14,7 +14,7 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
   onDismissIntroduction,
   onClose
 }) => (
-  <GameScreenLayout
+  <ScreenLayout
     data-layer="modal"
     data-touch-action="manipulation"
     data-enter-animation="fade"
@@ -36,5 +36,5 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
         onContinue={onDismissIntroduction}
       />
     )}
-  </GameScreenLayout>
+  </ScreenLayout>
 )
