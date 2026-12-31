@@ -7,7 +7,7 @@ import ReactDOM from 'react-dom/client'
 import { getTextLanguage, getTexts } from './Helpers/Language'
 import { queryClient } from './Helpers/Systems/Query/queryClient.helper'
 
-import './Assets/main.css'
+import './Assets/Main.css'
 import 'maplibre-gl/dist/maplibre-gl.css'
 
 document.documentElement.lang = getTextLanguage()

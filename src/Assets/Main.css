@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,300..900;1,300..900&display=swap');
 
-@import url('./vars.css');
-@import url('./reset.css');
+@import url('./Vars.css');
+@import url('./Reset.css');
 
 body {
   background: var(--palette-navy);
