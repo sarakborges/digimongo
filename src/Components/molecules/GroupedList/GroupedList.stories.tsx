@@ -2,7 +2,7 @@ import { GroupedList } from './GroupedList.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/GroupedList',
+  title: 'Components/molecules/GroupedList',
   component: GroupedList,
   tags: ['autodocs']
 } satisfies Meta<typeof GroupedList>

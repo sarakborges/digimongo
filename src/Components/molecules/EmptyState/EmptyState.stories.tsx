@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { EmptyState } from '@/Components/Main/Game/EmptyState'
+import { EmptyState } from '@/Components/molecules/EmptyState'
 
 const meta = {
-  title: 'Components/Main/Game/EmptyState',
+  title: 'Components/molecules/EmptyState',
   component: EmptyState,
   tags: ['autodocs']
 } satisfies Meta<typeof EmptyState>

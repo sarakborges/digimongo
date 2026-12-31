@@ -2,8 +2,8 @@ import { useId, useState } from 'react'
 
 import { FaChevronDown, FaChevronRight } from 'react-icons/fa6'
 
-import '@/Components/Main/Game/CollapsibleListGroup/CollapsibleListGroup.style.css'
-import type { CollapsibleListGroupProps } from '@/Components/Main/Game/CollapsibleListGroup/CollapsibleListGroup.type'
+import '@/Components/molecules/CollapsibleListGroup/CollapsibleListGroup.style.css'
+import type { CollapsibleListGroupProps } from '@/Components/molecules/CollapsibleListGroup/CollapsibleListGroup.type'
 
 export function CollapsibleListGroup({
   label,

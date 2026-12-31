@@ -2,7 +2,7 @@ import { CollapsibleListGroup } from './CollapsibleListGroup.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/CollapsibleListGroup',
+  title: 'Components/molecules/CollapsibleListGroup',
   component: CollapsibleListGroup,
   tags: ['autodocs']
 } satisfies Meta<typeof CollapsibleListGroup>
