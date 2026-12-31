@@ -4,7 +4,7 @@ import type { DigimonDetailsAction } from '@/Types'
 
 import { useGameCollection } from '@/Helpers/Systems/Collection'
 
-import { dispatchDigimonDetailsAction } from './dispatchDigimonDetailsAction.helper'
+import { dispatchDigimonDetailsAction } from './DispatchDigimonDetailsAction.Helper'
 
 export function useDigimonDetailsAction() {
   const {
