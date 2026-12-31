@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**Snapshot de código revisado:** `6ef39961aad6c8ffc1fa32966439738c30867eda`.
+**Snapshot de código revisado:** `4acc9cc1808bc7c8826f43dc1032c83ef88db69d`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -74,6 +74,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Coleção — retorno do hook:** removidos `sortLabel` e `sortDirectionLabel`, que não tinham consumidores. O helper exclusivo `getDigimonCollectionSortLabel` também foi excluído.
 - **Inventário — composição das abas:** `InventoryScreen` seleciona a lista de categorias correspondente à aba ativa. `InventoryScreenTabPage` recebe agora somente `categories` e `displayFormat`, em vez de quatro props.
 - **Inventário — status:** `InventoryScreenStatus` só aceita `loading` ou `error`; a página não monta o componente quando o estado é `ready`. O ramo que retornava `null` foi removido.
+- **Textos do inventário:** `GetInventoryItemTexts.Helper.ts` foi removido por ter um único consumidor e tratar somente o item `gift`. A tradução de `gift` foi incorporada a `getInventoryItemCategories`; demais itens preservam os textos declarados no catálogo.
 - **DataView:** corrigido o tipo `SortedItemGroup` para importar de `SortedItemGroup.Type`; o caminho anterior `groupSortedItems.helper` não existia. Componente, tipo, story, stylesheet e barrel foram padronizados para PascalCase; os três consumidores agora importam por `DataView/Index`.
 - **Nomenclatura:** nomes de arquivos dos diretórios da Enciclopédia, Inventário e `DataView` foram migrados para os sufixos PascalCase. Barrels diretamente envolvidos passaram a `Index.ts` e as referências foram atualizadas.
 - **Verificação estática:** os caminhos antigos de `DataView` e `InventoryScreenStatus` não existem mais; os novos arquivos e imports foram conferidos no HEAD. Os helpers `requireRecord` e `requireString` de Spawns seguem pendentes: não são exportados pelo barrel nem aparecem nos fluxos revisados, mas a busca global do GitHub foi incompleta, então não foram removidos.
