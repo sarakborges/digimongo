@@ -1,5 +1,5 @@
 import { ListSortScreen } from './ListSortScreen.component'
-import type { GameListSortOption } from './ListSortScreen.type'
+import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const sortOptions: GameListSortOption<'name' | 'quantity'>[] = [

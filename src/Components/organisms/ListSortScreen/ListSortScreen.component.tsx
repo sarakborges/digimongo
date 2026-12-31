@@ -7,7 +7,7 @@ import { Button } from '@/DesignSystem/Button'
 
 import '@/Components/organisms/ListSortScreen/ListSortScreen.style.css'
 import type { ListSortScreenProps } from '@/Components/organisms/ListSortScreen/ListSortScreen.type'
-import { ListSortScreenOption } from '@/Components/organisms/ListSortScreenOption'
+import { ListSortScreenOption } from '@/Components/molecules/ListSortOption'
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop'
 
