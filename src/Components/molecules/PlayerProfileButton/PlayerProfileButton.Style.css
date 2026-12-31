@@ -77,8 +77,6 @@
       color-mix(in srgb, var(--palette-blue) 16%, transparent);
 }
 
-
-
 .player-profile-button-name {
   align-self: flex-start;
   max-width: 100%;

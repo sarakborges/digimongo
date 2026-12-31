@@ -1,7 +1,7 @@
 import { getTextLocale, getTexts } from '@/Helpers/Language'
+import { getPlayerExperienceProgress } from '@/Helpers/Progression/getPlayerExperienceProgress.helper'
 
 import { ProgressBar } from '@/DesignSystem/ProgressBar/Index'
-import { getPlayerExperienceProgress } from '@/Helpers/Progression/getPlayerExperienceProgress.helper'
 
 import '@/Components/molecules/ProfileLevelProgress/ProfileLevelProgress.Style.css'
 import type { ProfileLevelProgressProps } from '@/Components/molecules/ProfileLevelProgress/ProfileLevelProgress.Type'

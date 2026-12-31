@@ -1,5 +1,6 @@
-import '@/DesignSystem/ProgressBar/ProgressBar.Style.css'
 import type { ProgressBarProps } from '@/DesignSystem/ProgressBar/ProgressBar.Type'
+
+import '@/DesignSystem/ProgressBar/ProgressBar.Style.css'
 
 export function ProgressBar({
   label,
