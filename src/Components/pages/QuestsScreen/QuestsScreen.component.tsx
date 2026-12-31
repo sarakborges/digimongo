@@ -1,5 +1,5 @@
 import { getTexts } from '@/Helpers/Language'
-import { useGameNavigation } from '@/Helpers/Systems/Navigation'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
@@ -9,7 +9,9 @@ import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { WorkInProgress } from '@/Components/atoms/WorkInProgress'
 
 export function QuestsScreen() {
-  const navigation = useGameNavigation()
+  const handleReturnToMap = useGameNavigationStore(
+    (state) => state.handleReturnToMap
+  )
   const { profile, markPageSeen } = usePlayerProfile()
   const showIntroduction = !profile?.seenPages.includes('quests')
 
@@ -22,7 +24,7 @@ export function QuestsScreen() {
       closeButton={
         <ScreenCloseButton
           ariaLabel={getTexts('GAME_CLOSE_MENU')}
-          onClick={navigation.handleReturnToMap}
+          onClick={handleReturnToMap}
         />
       }
     >
