@@ -7,6 +7,7 @@ import { getPlayerExperienceProgress } from '@/Helpers/Progression/getPlayerExpe
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { Button } from '@/DesignSystem/Button'
+import { ProgressBar } from '@/DesignSystem/ProgressBar/Index'
 
 import '@/Components/molecules/PlayerProfileButton/PlayerProfileButton.Style.css'
 import type { PlayerProfileButtonProps } from '@/Components/molecules/PlayerProfileButton/PlayerProfileButton.Type'
@@ -34,19 +35,13 @@ export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
             })}
           </span>
         </div>
-        <div
+        <ProgressBar
           className="player-profile-button-progress"
-          role="progressbar"
-          aria-label={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
-          aria-valuemin={0}
-          aria-valuemax={progress.nextLevelXp || 1}
-          aria-valuenow={progress.currentLevelXp}
-        >
-          <span
-            data-slot="progress-fill"
-            style={{ transform: `scaleX(${progress.progress})` }}
-          />
-        </div>
+          label={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
+          value={progress.currentLevelXp}
+          max={progress.nextLevelXp || 1}
+          progress={progress.progress}
+        />
         <span className="player-profile-button-name">
           {profile?.name ?? ''}
         </span>

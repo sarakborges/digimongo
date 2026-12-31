@@ -1,4 +1,6 @@
 import { getTextLocale, getTexts } from '@/Helpers/Language'
+
+import { ProgressBar } from '@/DesignSystem/ProgressBar/Index'
 import { getPlayerExperienceProgress } from '@/Helpers/Progression/getPlayerExperienceProgress.helper'
 
 import '@/Components/molecules/ProfileLevelProgress/ProfileLevelProgress.Style.css'
@@ -28,19 +30,13 @@ export function ProfileLevelProgress({
       </div>
       {showProgress && (
         <>
-          <div
+          <ProgressBar
             className="player-profile-screen-experience"
-            role="progressbar"
-            aria-label={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
-            aria-valuemin={0}
-            aria-valuemax={Math.max(progress.nextLevelXp, 1)}
-            aria-valuenow={progress.currentLevelXp}
-          >
-            <span
-              data-slot="progress-fill"
-              style={{ transform: `scaleX(${progress.progress})` }}
-            />
-          </div>
+            label={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
+            value={progress.currentLevelXp}
+            max={Math.max(progress.nextLevelXp, 1)}
+            progress={progress.progress}
+          />
           <span
             className="player-profile-screen-experience-value"
             data-slot="experience-value"
