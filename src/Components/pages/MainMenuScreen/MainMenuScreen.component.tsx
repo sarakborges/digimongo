@@ -7,7 +7,7 @@ import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { LogoutConfirmationModal } from '@/Components/Main/Game/LogoutConfirmationModal'
 import type { MainMenuScreenProps } from '@/Components/pages/MainMenuScreen/MainMenuScreen.type'
-import { MainMenuScreenOptions } from '@/Components/pages/MainMenuScreenOptions'
+import { MainMenuScreenOptions } from '@/Components/Main/Game/MainMenuScreenOptions'
 
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   onNavigate,
