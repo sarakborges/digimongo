@@ -7,4 +7,4 @@ export type {
   InventorySortDirection,
   InventorySortMethod,
   OwnedCatalogItem
-} from './Inventory.type'
+} from './Inventory.Type'
