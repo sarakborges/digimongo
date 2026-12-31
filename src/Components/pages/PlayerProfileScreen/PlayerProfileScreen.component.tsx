@@ -7,7 +7,7 @@ import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { PlayerFriendsSortButton } from '@/Components/Main/Game/PlayerFriendsSortButton'
 import type { PlayerProfileScreenProps } from '@/Components/pages/PlayerProfileScreen/PlayerProfileScreen.type'
-import { PlayerProfileScreenTabs } from '@/Components/Main/Game/PlayerProfileScreenTabs'
+import { ProfileTabs } from '@/Components/organisms/ProfileTabs'
 
 export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
   onClose
@@ -46,7 +46,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
         ) : null
       }
     >
-      <PlayerProfileScreenTabs
+      <ProfileTabs
         selectedFriend={screen.selectedFriend}
         onSelectFriend={screen.handleSelectFriend}
         friendSortMethod={screen.friendSortMethod}

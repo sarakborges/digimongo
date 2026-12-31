@@ -8,15 +8,15 @@ import type { TabOption } from '@/Components/Main/Game/TabBar'
 import { FriendProfile } from '@/Components/organisms/FriendProfile'
 import { FriendsTabs } from '@/Components/organisms/FriendsTabs'
 import { PlayerProfileMeTab } from '@/Components/Main/Game/PlayerProfileMeTab'
-import type { PlayerProfileScreenTabsProps } from '@/Components/Main/Game/PlayerProfileScreenTabs/PlayerProfileScreenTabs.type'
+import type { ProfileTabsProps } from '@/Components/organisms/ProfileTabs/ProfileTabs.type'
 
-export function PlayerProfileScreenTabs({
+export function ProfileTabs({
   selectedFriend,
   onSelectFriend,
   friendSortMethod,
   friendSortDirection,
   onSortControlVisibilityChange
-}: PlayerProfileScreenTabsProps) {
+}: ProfileTabsProps) {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
   const [friendsListResetKey, setFriendsListResetKey] = useState(0)
   const friends = usePlayerFriends()

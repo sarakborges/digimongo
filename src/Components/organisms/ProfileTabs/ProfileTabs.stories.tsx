@@ -5,7 +5,7 @@ import {
   type PlayerFriendsContextValue
 } from '@/Helpers/Systems/Friends'
 
-import { PlayerProfileScreenTabs } from './PlayerProfileScreenTabs.component'
+import { ProfileTabs } from './ProfileTabs.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const contextValue = {
@@ -30,8 +30,8 @@ const contextValue = {
 } as unknown as PlayerFriendsContextValue
 
 const meta = {
-  title: 'Components/Main/Game/PlayerProfileScreenTabs/PlayerProfileScreenTabs',
-  component: PlayerProfileScreenTabs,
+  title: 'Components/organisms/ProfileTabs/ProfileTabs',
+  component: ProfileTabs,
   tags: ['autodocs'],
   decorators: [
     (Story) => (
@@ -40,7 +40,7 @@ const meta = {
       </PlayerFriendsContext.Provider>
     )
   ]
-} satisfies Meta<typeof PlayerProfileScreenTabs>
+} satisfies Meta<typeof ProfileTabs>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -52,5 +52,5 @@ export const Default: Story = {
     friendSortMethod: 'name',
     friendSortDirection: 'ascending',
     onSortControlVisibilityChange: () => undefined
-  } as ComponentProps<typeof PlayerProfileScreenTabs>
+  } as ComponentProps<typeof ProfileTabs>
 }

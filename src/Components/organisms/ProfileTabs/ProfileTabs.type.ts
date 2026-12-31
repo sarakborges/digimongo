@@ -1,9 +1,9 @@
 import type {
   PlayerFriend,
   PlayerFriendSortMethod
-} from '../../../../Types'
+} from '@/Types'
 
-export type PlayerProfileScreenTabsProps = {
+export type ProfileTabsProps = {
   selectedFriend: PlayerFriend | null
   onSelectFriend: (friend: PlayerFriend | null) => void
   friendSortMethod: PlayerFriendSortMethod
