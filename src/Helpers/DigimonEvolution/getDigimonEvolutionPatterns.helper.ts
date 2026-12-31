@@ -1,7 +1,7 @@
-import patternCatalog from '../../GameData/Catalogs/patterns.json'
+import { DIGIMON_PATTERNS } from '../../GameData/Patterns'
 import type { DigimonPattern, DigimonSpecies } from '../../Types'
 
-const patterns = patternCatalog as DigimonPattern[]
+const patterns: DigimonPattern[] = DIGIMON_PATTERNS
 
 export function getDigimonEvolutionPatterns(species?: DigimonSpecies) {
   if (!species) return []
