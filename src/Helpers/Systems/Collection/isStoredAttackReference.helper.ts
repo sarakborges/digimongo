@@ -1,6 +1,6 @@
 import type { DigimonAttack } from '../../../Types'
 import type { StoredAttackReference } from './StoredAttackReference.Type'
-import { isDigimonAttack } from './isDigimonAttack.helper'
+import { isDigimonAttack } from './IsDigimonAttack.Helper'
 
 export function isStoredAttackReference(
   value: unknown,
