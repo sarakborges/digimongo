@@ -1,8 +1,9 @@
-import { type FC, useState } from 'react'
+import { useState } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 import { useGameNavigation } from '@/Helpers/Systems/Navigation'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
@@ -12,16 +13,12 @@ import { SwipePages } from '@/Components/molecules/SwipePages'
 import { TabBar } from '@/Components/molecules/TabBar'
 import type { TabOption } from '@/Components/molecules/TabBar'
 import { WorkInProgress } from '@/Components/atoms/WorkInProgress'
-import type {
-  ResearchScreenProps,
-  ResearchTab
-} from '@/Components/pages/ResearchScreen/ResearchScreen.type'
+import type { ResearchTab } from '@/Components/pages/ResearchScreen/ResearchScreen.type'
 
-export const ResearchScreen: FC<ResearchScreenProps> = ({
-  showIntroduction,
-  onDismissIntroduction
-}) => {
+export function ResearchScreen() {
   const navigation = useGameNavigation()
+  const { profile, markPageSeen } = usePlayerProfile()
+  const showIntroduction = !profile?.seenPages.includes('research')
   const [activeTab, setActiveTab] = useState<ResearchTab>('compose')
   const tabs: TabOption<ResearchTab>[] = [
     { value: 'compose', label: getTexts('GAME_RESEARCH_COMPOSE') },
@@ -82,7 +79,9 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
         <FirstVisitIntroductionModal
           title={getTexts('GAME_RESEARCH_INTRODUCTION_TITLE')}
           description={getTexts('GAME_RESEARCH_INTRODUCTION_DESCRIPTION')}
-          onContinue={onDismissIntroduction}
+          onContinue={() => {
+            void markPageSeen('research')
+          }}
         />
       )}
     </ScreenLayout>
