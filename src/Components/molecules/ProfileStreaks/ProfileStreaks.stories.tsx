@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { ProfileStreaks } from './ProfileStreaks.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { ProfileStreaks } from '@/Components/molecules/ProfileStreaks'
+
 const meta = {
-  title: 'Components/molecules/ProfileStreaks/ProfileStreaks',
+  title: 'Components/molecules/ProfileStreaks',
   component: ProfileStreaks,
   tags: ['autodocs']
 } satisfies Meta<typeof ProfileStreaks>
@@ -15,8 +14,8 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     dailyStreaks: {
-      captures: { lastDate: 'Sample value', days: 1 },
-      accessPoints: { lastDate: 'Sample value', days: 1 }
+      captures: { lastDate: '2026-12-31', days: 1 },
+      accessPoints: { lastDate: '2026-12-31', days: 1 }
     }
-  } as unknown as ComponentProps<typeof ProfileStreaks>
+  }
 }

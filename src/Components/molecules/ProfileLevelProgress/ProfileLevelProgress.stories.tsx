@@ -1,11 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { ProfileLevelProgress } from './ProfileLevelProgress.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { ProfileLevelProgress } from '@/Components/molecules/ProfileLevelProgress'
+
 const meta = {
-  title:
-    'Components/molecules/ProfileLevelProgress/ProfileLevelProgress',
+  title: 'Components/molecules/ProfileLevelProgress',
   component: ProfileLevelProgress,
   tags: ['autodocs']
 } satisfies Meta<typeof ProfileLevelProgress>
@@ -16,5 +14,12 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     experience: 1
-  } as unknown as ComponentProps<typeof ProfileLevelProgress>
+  }
+}
+
+export const WithoutProgress: Story = {
+  args: {
+    experience: 1,
+    showProgress: false
+  }
 }

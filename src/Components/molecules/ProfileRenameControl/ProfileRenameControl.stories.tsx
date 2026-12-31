@@ -1,11 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { ProfileRenameControl } from './ProfileRenameControl.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { ProfileRenameControl } from '@/Components/molecules/ProfileRenameControl'
+
 const meta = {
-  title:
-    'Components/molecules/ProfileRenameControl/ProfileRenameControl',
+  title: 'Components/molecules/ProfileRenameControl',
   component: ProfileRenameControl,
   tags: ['autodocs']
 } satisfies Meta<typeof ProfileRenameControl>
@@ -17,5 +15,5 @@ export const Default: Story = {
   args: {
     name: 'Agumon',
     onRename: async () => true
-  } as unknown as ComponentProps<typeof ProfileRenameControl>
+  }
 }
