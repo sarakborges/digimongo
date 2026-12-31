@@ -12,7 +12,7 @@ import {
 } from '@/Helpers/Systems/DigimonDetails'
 
 import { DigimonDetailsCarousel } from '@/Components/organisms/DigimonDetailsCarousel'
-import { DigimonDetailsScreenActions } from '@/Components/Main/Game/DigimonDetailsScreenActions'
+import { DigimonDetailsScreenActions } from '@/Components/organisms/DigimonDetailsScreenActions'
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'

@@ -1,4 +1,4 @@
-import type { DigimonDetailsScreenDialogsState } from '../../../../Helpers/Systems/DigimonDetails'
+import type { DigimonDetailsScreenDialogsState } from '@/Helpers/Systems/DigimonDetails'
 
 export type DigimonDetailsScreenActionsProps = {
   displayName: string
