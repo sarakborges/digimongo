@@ -1,5 +1,0 @@
-export * from './UI.texts'
-export * from './Onboarding.texts'
-export * from './Authentication.texts'
-export * from './Game.texts'
-export * from './Digimon.texts'
