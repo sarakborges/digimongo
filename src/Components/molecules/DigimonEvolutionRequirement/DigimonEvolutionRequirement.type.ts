@@ -1,4 +1,4 @@
-import type { DigimonPatternRequirement } from '../../../../Types'
+import type { DigimonPatternRequirement } from '@/Types'
 
 export type DigimonEvolutionRequirementProps = {
   requirement: DigimonPatternRequirement

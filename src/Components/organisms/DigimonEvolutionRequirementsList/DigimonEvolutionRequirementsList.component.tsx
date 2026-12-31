@@ -1,6 +1,6 @@
 import { getDigimonEvolutionAvailableUnits } from '@/Helpers/DigimonEvolution'
 
-import { DigimonEvolutionRequirement } from '@/Components/Main/Game/DigimonEvolutionRequirement'
+import { DigimonEvolutionRequirement } from '@/Components/molecules/DigimonEvolutionRequirement'
 import type { DigimonEvolutionRequirementsListProps } from '@/Components/organisms/DigimonEvolutionRequirementsList/DigimonEvolutionRequirementsList.type'
 
 export function DigimonEvolutionRequirementsList({

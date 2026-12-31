@@ -1,9 +1,9 @@
-import { DigimonEvolutionRequirement } from './DigimonEvolutionRequirement.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { DigimonEvolutionRequirement } from '@/Components/molecules/DigimonEvolutionRequirement'
+
 const meta = {
-  title:
-    'Components/Main/Game/DigimonEvolutionRequirement/DigimonEvolutionRequirement',
+  title: 'Components/molecules/DigimonEvolutionRequirement',
   component: DigimonEvolutionRequirement,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonEvolutionRequirement>
