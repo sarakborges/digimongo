@@ -1,7 +1,7 @@
 import type {
   InventoryCategoryGroup,
   InventoryScreenTab
-} from '../../../../Helpers/Systems/Inventory'
+} from '@/Helpers/Systems/Inventory'
 
 export type InventoryScreenTabPageProps = {
   tab: InventoryScreenTab

@@ -13,7 +13,7 @@ import type { TabOption } from '@/Components/molecules/TabBar'
 import { InventoryScreenStatus } from '@/Components/molecules/InventoryScreenStatus'
 import type { InventoryScreenProps } from '@/Components/pages/InventoryScreen/InventoryScreen.type'
 import { InventoryScreenControls } from '@/Components/organisms/InventoryScreenControls'
-import { InventoryScreenTabPage } from '@/Components/Main/Game/InventoryScreenTabPage'
+import { InventoryScreenTabPage } from '@/Components/organisms/InventoryScreenTabPage'
 
 const inventoryTabValues: readonly InventoryScreenTab[] = ['items', 'resources']
 

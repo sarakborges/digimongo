@@ -4,8 +4,8 @@ import { EmptyState } from '@/Components/molecules/EmptyState'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { InventoryCategory } from '@/Components/organisms/InventoryCategory'
-import '@/Components/Main/Game/InventoryScreenTabPage/InventoryScreenTabPage.style.css'
-import type { InventoryScreenTabPageProps } from '@/Components/Main/Game/InventoryScreenTabPage/InventoryScreenTabPage.type'
+import '@/Components/organisms/InventoryScreenTabPage/InventoryScreenTabPage.style.css'
+import type { InventoryScreenTabPageProps } from '@/Components/organisms/InventoryScreenTabPage/InventoryScreenTabPage.type'
 
 export function InventoryScreenTabPage({
   tab,
