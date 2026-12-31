@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
-import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import { SwipePages } from '@/Components/Main/Game/SwipePages'
@@ -46,7 +46,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
         />
       }
       closeButton={
-        <GameScreenBackButton
+        <ScreenCloseButton
           ariaLabel={getTexts('GAME_CLOSE_MENU')}
           onClick={onBack}
         />

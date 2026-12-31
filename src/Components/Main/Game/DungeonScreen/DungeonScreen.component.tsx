@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import type { DungeonScreenProps } from '@/Components/Main/Game/DungeonScreen/DungeonScreen.type'
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
-import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { WorldPointScreen } from '@/Components/Main/Game/WorldPointScreen'
 
 export const DungeonScreen: FC<DungeonScreenProps> = ({
@@ -17,7 +17,7 @@ export const DungeonScreen: FC<DungeonScreenProps> = ({
     variant="dungeon"
     point={point}
     closeButton={
-      <GameScreenBackButton
+      <ScreenCloseButton
         ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
         onClick={onClose}
       />

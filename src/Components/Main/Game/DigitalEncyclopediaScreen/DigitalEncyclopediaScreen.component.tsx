@@ -6,7 +6,7 @@ import type { DigitalEncyclopediaScreenProps } from '@/Components/Main/Game/Digi
 import { DigitalEncyclopediaScreenContent } from '@/Components/Main/Game/DigitalEncyclopediaScreenContent'
 import { DigitalEncyclopediaScreenControls } from '@/Components/Main/Game/DigitalEncyclopediaScreenControls'
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
-import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 
 export function DigitalEncyclopediaScreen({
@@ -24,7 +24,7 @@ export function DigitalEncyclopediaScreen({
       data-details-open={screen.selectedSpecies ? 'true' : undefined}
       aria-label={getTexts('GAME_ENCYCLOPEDIA_SCREEN_LABEL')}
       closeButton={
-        <GameScreenBackButton
+        <ScreenCloseButton
           ariaLabel={
             screen.selectedSpecies
               ? getTexts('GAME_ENCYCLOPEDIA_LIST_BACK_LABEL')

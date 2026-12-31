@@ -10,7 +10,7 @@ import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import { DigimonCollectionDigimonPage } from '@/Components/Main/Game/DigimonCollectionDigimonPage'
 import { DigimonCollectionSearch } from '@/Components/Main/Game/DigimonCollectionSearch'
 import { DigimonCollectionScreenControls } from '@/Components/Main/Game/DigimonCollectionScreenControls'
-import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import * as CollectionTabs from '@/Components/Main/Game/DigimonCollectionTabs'
 import { DigitamaCollectionList } from '@/Components/Main/Game/DigitamaCollectionList'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
@@ -38,7 +38,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
     <GameScreenLayout
       enterAnimation="slide-up"
       closeButton={
-        <GameScreenBackButton
+        <ScreenCloseButton
           ariaLabel={getTexts('UI_BACK_TO_MENU')}
           onClick={onBack}
         />

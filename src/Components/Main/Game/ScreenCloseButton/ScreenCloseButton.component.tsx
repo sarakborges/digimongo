@@ -1,13 +1,13 @@
 import { FaXmark } from 'react-icons/fa6'
 
 import { BottomScreenControl } from '@/Components/Main/Game/BottomScreenControl'
-import type { GameScreenBackButtonProps } from '@/Components/Main/Game/GameScreenBackButton/GameScreenBackButton.type'
+import type { ScreenCloseButtonProps } from '@/Components/Main/Game/ScreenCloseButton/ScreenCloseButton.type'
 
-export function GameScreenBackButton({
+export function ScreenCloseButton({
   ariaLabel,
   title = ariaLabel,
   onClick
-}: GameScreenBackButtonProps) {
+}: ScreenCloseButtonProps) {
   return (
     <BottomScreenControl
       icon={<FaXmark aria-hidden="true" />}

@@ -3,7 +3,7 @@ import type { FC } from 'react'
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile'
 
-import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import { PlayerFriendsSortButton } from '@/Components/Main/Game/PlayerFriendsSortButton'
 import type { PlayerProfileScreenProps } from '@/Components/Main/Game/PlayerProfileScreen/PlayerProfileScreen.type'
@@ -27,7 +27,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
       data-enter-animation="fade"
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
       closeButton={
-        <GameScreenBackButton
+        <ScreenCloseButton
           ariaLabel={
             screen.selectedFriend
               ? getTexts('GAME_FRIENDS_PROFILE_BACK_LABEL')

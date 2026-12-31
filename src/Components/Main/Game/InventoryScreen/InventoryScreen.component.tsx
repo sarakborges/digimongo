@@ -5,7 +5,7 @@ import {
   useInventoryScreen
 } from '@/Helpers/Systems/Inventory'
 
-import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import { SwipePages } from '@/Components/Main/Game/SwipePages'
 import { TabBar } from '@/Components/Main/Game/TabBar'
@@ -33,7 +33,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
     <GameScreenLayout
       data-enter-animation="slide-up"
       closeButton={
-        <GameScreenBackButton
+        <ScreenCloseButton
           ariaLabel={getTexts('GAME_INVENTORY_BACK_LABEL')}
           onClick={onBack}
         />

@@ -5,7 +5,7 @@ import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 import { usePointOfInterestScreen } from '@/Helpers/Systems/PointOfInterest'
 
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
-import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { PointOfInterestRewardControls } from '@/Components/Main/Game/PointOfInterestRewardControls'
 import { WorldPointScreen } from '@/Components/Main/Game/WorldPointScreen'
 import type { PointOfInterestScreenProps } from '@/Components/Main/Game/PointOfInterestScreen/PointOfInterestScreen.type'
@@ -25,7 +25,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
       point={{ ...point, available: screen.isAvailable }}
       closeButton={
         !screen.saveError ? (
-          <GameScreenBackButton
+          <ScreenCloseButton
             ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
             onClick={onClose}
           />
