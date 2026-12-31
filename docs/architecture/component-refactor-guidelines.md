@@ -25,7 +25,7 @@ O critério de sucesso é reduzir acoplamento e duplicação, esclarecer quem po
 
 ## 2. Cobertura integral
 
-A auditoria deve percorrer todos os componentes de `src/Components/Global`, `src/Components/Main` (todas as áreas) e `src/DesignSystem`.
+A auditoria deve percorrer todos os componentes das cinco camadas de Atomic Design em `src/Components/{atoms,molecules,organisms,templates,pages}` e todos os componentes de `src/DesignSystem`. Incluir também os hooks, stores, helpers, tipos, catálogos, estilos, exports e consumidores que participam de cada fluxo. Pastas legadas por área ou domínio não são categorias de organização válidas.
 
 Incluir páginas, layers, containers, controles, cards, tabelas, listas, modais, diálogos, componentes auxiliares e de composição. Inspecionar também hooks, tipos, helpers, stores, caches, catálogos, estilos e consumidores que participam dos fluxos.
 
