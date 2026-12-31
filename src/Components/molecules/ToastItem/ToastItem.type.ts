@@ -1,4 +1,4 @@
-import type { GameToast } from '../../../../Types'
+import type { GameToast } from '@/Types'
 
 export type ToastItemProps = {
   toast: GameToast

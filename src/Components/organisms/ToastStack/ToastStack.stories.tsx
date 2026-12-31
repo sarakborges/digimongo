@@ -1,7 +1,6 @@
-import type { ComponentProps } from 'react'
-
-import { ToastStack } from './ToastStack.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { ToastStack } from '@/Components/organisms/ToastStack'
 
 const meta = {
   title: 'Components/organisms/ToastStack',
@@ -14,7 +13,7 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    toasts: [{ id: 'sample-id', message: 'Sample message' }],
+    toasts: [{ id: 1, message: 'Sample message' }],
     onDismiss: () => undefined
-  } as unknown as ComponentProps<typeof ToastStack>
+  }
 }
