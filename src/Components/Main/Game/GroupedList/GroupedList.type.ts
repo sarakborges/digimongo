@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type GameListGroupsProps<Item> = {
+export type GroupedListProps<Item> = {
   groups: readonly {
     label: string
     items: readonly Item[]

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type GameListGroupProps = {
+export type CollapsibleListGroupProps = {
   label?: string
   children: ReactNode
 }

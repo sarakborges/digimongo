@@ -1,19 +1,19 @@
-.game-list-group {
+.collapsible-list-group {
   display: flex;
   flex-direction: column;
   min-width: 0;
   padding-block: var(--space-1) var(--space-4);
 }
 
-.game-list-group:has(.game-data-table) {
+.collapsible-list-group:has(.game-data-table) {
   gap: var(--space-4);
 }
 
-.game-list-group-heading {
+.collapsible-list-group-heading {
   margin: 0;
 }
 
-.game-list-group-title {
+.collapsible-list-group-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -33,21 +33,21 @@
   cursor: pointer;
 }
 
-.game-list-group-title:focus-visible {
+.collapsible-list-group-title:focus-visible {
   outline: var(--border-width-strong) solid var(--palette-blue);
   outline-offset: var(--space-1);
 }
 
-.game-list-group-title [data-slot='toggle-icon'] {
+.collapsible-list-group-title [data-slot='toggle-icon'] {
   flex: 0 0 auto;
   font-size: var(--icon-size-xs);
 }
 
-.game-list-group-content {
+.collapsible-list-group-content {
   display: flex;
   flex-direction: column;
 }
 
-.game-list-group-content[hidden] {
+.collapsible-list-group-content[hidden] {
   display: none;
 }

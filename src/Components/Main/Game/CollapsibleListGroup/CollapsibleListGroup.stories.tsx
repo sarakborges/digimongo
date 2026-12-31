@@ -1,11 +1,11 @@
-import { GameListGroup } from './GameListGroup.component'
+import { CollapsibleListGroup } from './CollapsibleListGroup.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/GameListGroup',
-  component: GameListGroup,
+  title: 'Components/Main/Game/CollapsibleListGroup',
+  component: CollapsibleListGroup,
   tags: ['autodocs']
-} satisfies Meta<typeof GameListGroup>
+} satisfies Meta<typeof CollapsibleListGroup>
 
 export default meta
 type Story = StoryObj<typeof meta>

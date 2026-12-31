@@ -1,18 +1,18 @@
-import { GameListGroups } from './GameListGroups.component'
+import { GroupedList } from './GroupedList.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/GameListGroups',
-  component: GameListGroups,
+  title: 'Components/Main/Game/GroupedList',
+  component: GroupedList,
   tags: ['autodocs']
-} satisfies Meta<typeof GameListGroups>
+} satisfies Meta<typeof GroupedList>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   render: () => (
-    <GameListGroups
+    <GroupedList
       groups={[
         { label: 'First group', items: ['Alpha', 'Beta'] },
         { label: 'Second group', items: ['Gamma', 'Delta'] }

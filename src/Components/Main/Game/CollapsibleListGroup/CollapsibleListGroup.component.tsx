@@ -2,21 +2,24 @@ import { useId, useState } from 'react'
 
 import { FaChevronDown, FaChevronRight } from 'react-icons/fa6'
 
-import '@/Components/Main/Game/GameListGroup/GameListGroup.style.css'
-import type { GameListGroupProps } from '@/Components/Main/Game/GameListGroup/GameListGroup.type'
+import '@/Components/Main/Game/CollapsibleListGroup/CollapsibleListGroup.style.css'
+import type { CollapsibleListGroupProps } from '@/Components/Main/Game/CollapsibleListGroup/CollapsibleListGroup.type'
 
-export function GameListGroup({ label, children }: GameListGroupProps) {
+export function CollapsibleListGroup({
+  label,
+  children
+}: CollapsibleListGroupProps) {
   const [expanded, setExpanded] = useState(true)
   const contentId = useId()
 
   return (
-    <section className="game-list-group" aria-label={label}>
+    <section className="collapsible-list-group" aria-label={label}>
       {label && (
-        <h2 className="game-list-group-heading">
+        <h2 className="collapsible-list-group-heading">
           <button
             type="button"
             id={contentId + '-toggle'}
-            className="game-list-group-title"
+            className="collapsible-list-group-title"
             aria-expanded={expanded}
             aria-controls={contentId}
             onClick={() => setExpanded((current) => !current)}
@@ -32,7 +35,7 @@ export function GameListGroup({ label, children }: GameListGroupProps) {
       )}
       <div
         id={contentId}
-        className="game-list-group-content"
+        className="collapsible-list-group-content"
         hidden={!expanded}
       >
         {children}
