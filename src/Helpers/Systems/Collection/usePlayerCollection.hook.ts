@@ -4,7 +4,7 @@ import type { DigimonEvolutionSelection } from '../../../Types'
 import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 
 import { performPlayerCloudAction, usePlayerCloudState } from '../PlayerCloud'
-import { isDigimonDecomposeActionResult } from './isDigimonDecomposeActionResult.helper'
+import { isDigimonDecomposeActionResult } from './IsDigimonDecomposeActionResult.Helper'
 import { readPlayerCollection } from './ReadPlayerCollection.Helper'
 
 export function usePlayerCollection() {
