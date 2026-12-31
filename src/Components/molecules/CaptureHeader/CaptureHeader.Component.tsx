@@ -4,8 +4,8 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/molecules/CaptureHeader/CaptureHeader.style.css'
-import type { CaptureHeaderProps } from '@/Components/molecules/CaptureHeader/CaptureHeader.type'
+import '@/Components/molecules/CaptureHeader/CaptureHeader.Style.css'
+import type { CaptureHeaderProps } from '@/Components/molecules/CaptureHeader/CaptureHeader.Type'
 
 export function CaptureHeader({
   name,
