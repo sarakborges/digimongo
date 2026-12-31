@@ -25,7 +25,7 @@ type WorldInteractions = Pick<
   | 'handleCloseDungeon'
 >
 
-export type GameSceneWorldLayersProps = {
+export type SceneWorldLayersProps = {
   interactions: WorldInteractions
   capture: WorldCapture
 }

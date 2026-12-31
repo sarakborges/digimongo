@@ -31,7 +31,7 @@ type ScreenCapture = Pick<
   'captureFlashVisible' | 'isSavingCapture' | 'handleCaptureFlashEnd'
 >
 
-export type GameSceneScreenLayersProps = {
+export type SceneScreenLayersProps = {
   navigation: ScreenNavigation
   collection: ScreenCollection
   capture: ScreenCapture

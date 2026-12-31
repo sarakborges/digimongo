@@ -5,13 +5,13 @@ import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 import { CaptureScreen } from '@/Components/Main/Game/CaptureScreen'
 import { CaptureSuccessScreen } from '@/Components/Main/Game/CaptureSuccessScreen'
 import { DungeonScreen } from '@/Components/Main/Game/DungeonScreen'
-import type { GameSceneWorldLayersProps } from '@/Components/Main/Game/GameSceneWorldLayers/GameSceneWorldLayers.type'
+import type { SceneWorldLayersProps } from '@/Components/Main/Game/SceneWorldLayers/SceneWorldLayers.type'
 import { PointOfInterestScreen } from '@/Components/Main/Game/PointOfInterestScreen'
 
-export function GameSceneWorldLayers({
+export function SceneWorldLayers({
   interactions,
   capture
-}: GameSceneWorldLayersProps) {
+}: SceneWorldLayersProps) {
   const { profile, markDungeonIntroductionSeen } = usePlayerProfile()
   const pointOfInterest = interactions.selectedPointOfInterest
   const point = pointOfInterest

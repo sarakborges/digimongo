@@ -1,9 +1,9 @@
-import type { GameSceneWorldLayersProps } from '@/Components/Main/Game/GameSceneWorldLayers/GameSceneWorldLayers.type'
+import type { SceneWorldLayersProps } from '@/Components/Main/Game/SceneWorldLayers/SceneWorldLayers.type'
 
-import { GameSceneWorldLayers } from './GameSceneWorldLayers.component'
+import { SceneWorldLayers } from './SceneWorldLayers.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-const interactions: GameSceneWorldLayersProps['interactions'] = {
+const interactions: SceneWorldLayersProps['interactions'] = {
   selectedPointOfInterest: null,
   selectedDungeon: null,
   selectedEncounter: null,
@@ -22,7 +22,7 @@ const interactions: GameSceneWorldLayersProps['interactions'] = {
   handleCloseDungeon: () => undefined
 }
 
-const capture: GameSceneWorldLayersProps['capture'] = {
+const capture: SceneWorldLayersProps['capture'] = {
   lastCaptureRewards: {
     digitalEnergy: 0,
     speciesCode: 0,
@@ -46,13 +46,13 @@ const capture: GameSceneWorldLayersProps['capture'] = {
   handleSuccessReturn: () => undefined
 }
 
-const args = { interactions, capture } satisfies GameSceneWorldLayersProps
+const args = { interactions, capture } satisfies SceneWorldLayersProps
 
 const meta = {
-  title: 'Components/Main/Game/GameSceneWorldLayers',
-  component: GameSceneWorldLayers,
+  title: 'Components/Main/Game/SceneWorldLayers',
+  component: SceneWorldLayers,
   tags: ['autodocs']
-} satisfies Meta<typeof GameSceneWorldLayers>
+} satisfies Meta<typeof SceneWorldLayers>
 
 export default meta
 type Story = StoryObj<typeof meta>

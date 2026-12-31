@@ -1,6 +1,6 @@
-import type { GameSceneScreenLayersProps } from '@/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.type'
+import type { SceneScreenLayersProps } from '@/Components/Main/Game/SceneScreenLayers/SceneScreenLayers.type'
 
-import { GameSceneScreenLayers } from './GameSceneScreenLayers.component'
+import { SceneScreenLayers } from './SceneScreenLayers.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const args = {
@@ -30,13 +30,13 @@ const args = {
     handleCaptureFlashEnd: () => undefined
   },
   onLogout: () => undefined
-} as unknown as GameSceneScreenLayersProps
+} as unknown as SceneScreenLayersProps
 
 const meta = {
-  title: 'Components/Main/Game/GameSceneScreenLayers',
-  component: GameSceneScreenLayers,
+  title: 'Components/Main/Game/SceneScreenLayers',
+  component: SceneScreenLayers,
   tags: ['autodocs']
-} satisfies Meta<typeof GameSceneScreenLayers>
+} satisfies Meta<typeof SceneScreenLayers>
 
 export default meta
 type Story = StoryObj<typeof meta>

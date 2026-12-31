@@ -1,19 +1,19 @@
 import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/dispatchDigimonDetailsAction.helper'
 
-import { ScreenTransition } from '@/Components/Global/ScreenTransition'
+import { ScreenTransition } from '@/Components/templates/ScreenTransition'
 import { DigimonCollectionScreen } from '@/Components/Main/Game/DigimonCollectionScreen'
 import { DigimonDetailsScreen } from '@/Components/Main/Game/DigimonDetailsScreen'
 import { GameMenuLayer } from '@/Components/Main/Game/GameMenuLayer'
 import { GameRequestOverlay } from '@/Components/Main/Game/GameRequestOverlay'
-import type { GameSceneScreenLayersProps } from '@/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.type'
-import '@/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.style.css'
+import type { SceneScreenLayersProps } from '@/Components/Main/Game/SceneScreenLayers/SceneScreenLayers.type'
+import '@/Components/Main/Game/SceneScreenLayers/SceneScreenLayers.style.css'
 
-export function GameSceneScreenLayers({
+export function SceneScreenLayers({
   navigation,
   collection,
   capture,
   onLogout
-}: GameSceneScreenLayersProps) {
+}: SceneScreenLayersProps) {
   const { activeGameScreen } = navigation
   const menuScreen =
     activeGameScreen === 'menu' ||
