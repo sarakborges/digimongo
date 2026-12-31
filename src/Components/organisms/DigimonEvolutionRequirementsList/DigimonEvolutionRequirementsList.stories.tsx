@@ -1,8 +1,9 @@
 import { KOROMON_SPECIES } from '@/GameData/Digimon'
 import { getDigimonEvolutionPatterns } from '@/Helpers/DigimonEvolution'
 
-import { DigimonEvolutionRequirementsList } from './DigimonEvolutionRequirementsList.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { DigimonEvolutionRequirementsList } from '@/Components/organisms/DigimonEvolutionRequirementsList'
 
 const pattern = getDigimonEvolutionPatterns(KOROMON_SPECIES).find(
   ({ id }) => id === 'koromon-to-agumon'
@@ -21,7 +22,7 @@ const resources = {
 }
 
 const meta = {
-  title: 'Components/Main/Game/DigimonEvolutionRequirementsList',
+  title: 'Components/organisms/DigimonEvolutionRequirementsList',
   component: DigimonEvolutionRequirementsList,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonEvolutionRequirementsList>

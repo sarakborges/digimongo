@@ -1,7 +1,7 @@
 import type {
   DigimonEvolutionResources,
   DigimonPatternRequirement
-} from '../../../../Types'
+} from '@/Types'
 
 export type DigimonEvolutionRequirementsListProps = {
   requirements: DigimonPatternRequirement[]
