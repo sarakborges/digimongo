@@ -2,7 +2,7 @@ import { ScreenBackdrop } from './ScreenBackdrop.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/ScreenBackdrop',
+  title: 'Components/atoms/ScreenBackdrop',
   component: ScreenBackdrop,
   tags: ['autodocs']
 } satisfies Meta<typeof ScreenBackdrop>
