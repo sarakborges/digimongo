@@ -2,6 +2,7 @@ import { type FC, useState } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
+import { useGameNavigation } from '@/Helpers/Systems/Navigation'
 
 import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
@@ -21,6 +22,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
   onDismissIntroduction,
   onBack
 }) => {
+  const navigation = useGameNavigation()
   const [activeTab, setActiveTab] = useState<ResearchTab>('compose')
   const tabs: TabOption<ResearchTab>[] = [
     { value: 'compose', label: getTexts('GAME_RESEARCH_COMPOSE') },
@@ -48,7 +50,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
       closeButton={
         <ScreenCloseButton
           ariaLabel={getTexts('GAME_CLOSE_MENU')}
-          onClick={onBack}
+          onClick={navigation.handleOpenMenu}
         />
       }
       data-touch-action="pan-y"
