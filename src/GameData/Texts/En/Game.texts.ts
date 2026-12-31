@@ -6,7 +6,7 @@ export const GAME_CLOSE_MENU_RETURN_TO_MAP = 'Close menu and return to map'
 export const GAME_CLOSE_MENU = 'Close menu'
 export const GAME_PLAYER_OPTIONS = 'Player options'
 export const GAME_PLAYER_PROFILE_LABEL = 'Player profile'
-export const GAME_PLAYER_LEVEL = 'LV. {{LEVEL}}'
+export const GAME_PLAYER_LEVEL = `LV. {{LEVEL}}`
 export const GAME_PLAYER_EXPERIENCE_LABEL = 'EXP progress'
 export const GAME_LEVEL_UP_TITLE = 'LEVEL UP!'
 export const GAME_LEVEL_UP_CLOSE = 'Close level up modal'
@@ -51,7 +51,7 @@ export const GAME_PLAYER_SESSION_ERROR_DESCRIPTION =
   'The game could not connect to your player data. Check your connection and reload the game.'
 
 // Capture flow
-export const GAME_CAPTURE_SCREEN_LABEL = 'Capture {{NAME}}'
+export const GAME_CAPTURE_SCREEN_LABEL = `Capture {{NAME}}`
 export const GAME_CAPTURE_ABANDON_LABEL = 'Abandon capture and return to map'
 export const GAME_CAPTURE_ABANDON_TITLE = 'Run away and abandon capture'
 export const GAME_CAPTURE_ARENA_LABEL =
@@ -73,31 +73,31 @@ export const GAME_CAPTURE_DISMISS_SAVE_ERROR =
   'Could not save the Digimon escape. Try again.'
 export const GAME_CAPTURE_DISMISS_RETRY = 'Retry saving Digimon escape'
 export const GAME_CAPTURE_RETRY = 'Retry saving capture'
-export const GAME_CAPTURE_REWARD_EXPERIENCE = '+{{COUNT}} EXP'
-export const GAME_CAPTURE_NO_ERRORS_BONUS = 'NO ERRORS +{{COUNT}} EXP'
+export const GAME_CAPTURE_REWARD_EXPERIENCE = `+{{COUNT}} EXP`
+export const GAME_CAPTURE_NO_ERRORS_BONUS = `NO ERRORS +{{COUNT}} EXP`
 export const GAME_CAPTURE_NO_ERRORS_BONUS_LABEL = 'NO ERRORS BONUS'
 export const GAME_CAPTURE_FIRST_SPECIES_BONUS_LABEL =
   'FIRST SPECIES CAPTURE BONUS'
 export const GAME_CAPTURE_DAILY_BONUS_LABEL = 'DAILY CAPTURE STREAK BONUS'
 export const GAME_CAPTURE_TOTAL_EXP_LABEL = 'TOTAL EXP'
 export const GAME_CAPTURE_BASE_EXP_LABEL = 'BASE EXP'
-export const GAME_REWARD_EXP_VALUE = '+{{COUNT}} EXP'
+export const GAME_REWARD_EXP_VALUE = `+{{COUNT}} EXP`
 
 // Access Point details
-export const GAME_POI_SCREEN_LABEL = '{{NAME}} details'
+export const GAME_POI_SCREEN_LABEL = `{{NAME}} details`
 export const GAME_POI_CATEGORY_LABEL = 'ACCESS POINT'
-export const GAME_DUNGEON_SCREEN_LABEL = '{{NAME}} dungeon details'
+export const GAME_DUNGEON_SCREEN_LABEL = `{{NAME}} dungeon details`
 export const GAME_DUNGEON_CATEGORY_LABEL = 'DUNGEON'
 export const GAME_POI_STATUS_AVAILABLE = 'AVAILABLE'
 export const GAME_POI_STATUS_UNAVAILABLE = 'UNAVAILABLE'
 export const GAME_POI_ADDRESS_LABEL = 'ADDRESS'
 export const GAME_POI_BACK_LABEL = 'Back to map'
-export const GAME_POI_REWARD_EXPERIENCE = '+{{COUNT}} EXP'
+export const GAME_POI_REWARD_EXPERIENCE = `+{{COUNT}} EXP`
 export const GAME_POI_REWARD_DAILY_BONUS =
-  'DAILY ACCESS POINT STREAK BONUS +{{COUNT}} EXP'
-export const GAME_POI_REWARD_DIGITAL_ENERGY = '+{{COUNT}} DIGITAL ENERGY'
-export const GAME_POI_REWARD_ITEM = '+{{COUNT}} {{NAME}}'
-export const GAME_POI_REWARD_DIGITAMA = '+{{COUNT}} {{NAME}}'
+  `DAILY ACCESS POINT STREAK BONUS +{{COUNT}} EXP`
+export const GAME_POI_REWARD_DIGITAL_ENERGY = `+{{COUNT}} DIGITAL ENERGY`
+export const GAME_POI_REWARD_ITEM = `+{{COUNT}} {{NAME}}`
+export const GAME_POI_REWARD_DIGITAMA = `+{{COUNT}} {{NAME}}`
 export const GAME_POI_REWARDS_RECEIVED_LABEL = 'Rewards received'
 export const GAME_POI_COLLECT_REWARD = 'COLLECT REWARD'
 export const GAME_POI_SAVING = 'SAVING REWARD...'
@@ -105,7 +105,7 @@ export const GAME_POI_SAVE_ERROR = 'Could not save the reward. Try again.'
 export const GAME_POI_RETRY = 'Retry saving reward'
 export const GAME_PLAYER_SYNC_PENDING_ERROR =
   'Recent player changes are still syncing. Try again.'
-export const GAME_POI_COOLDOWN_REMAINING = 'RECHARGING · {{TIME}}'
+export const GAME_POI_COOLDOWN_REMAINING = `RECHARGING · {{TIME}}`
 
 // Main menu and collection
 export const GAME_COLLECTION_SCREEN_LABEL = 'Digimon collection'
@@ -122,7 +122,7 @@ export const GAME_INVENTORY_ERROR_DESCRIPTION =
 export const GAME_INVENTORY_NO_ITEMS_TITLE = 'NO ITEMS YET'
 export const GAME_INVENTORY_NO_ITEMS_DESCRIPTION =
   'Collect rewards from Access Points to fill your inventory.'
-export const GAME_INVENTORY_ITEM_QUANTITY_LABEL = 'Quantity: {{COUNT}}'
+export const GAME_INVENTORY_ITEM_QUANTITY_LABEL = `Quantity: {{COUNT}}`
 export const GAME_INVENTORY_CATEGORY_GIFTS = 'Gifts'
 export const GAME_INVENTORY_ITEM_GIFT_NAME = 'Gift'
 export const GAME_INVENTORY_ITEM_GIFT_DESCRIPTION =
@@ -130,18 +130,18 @@ export const GAME_INVENTORY_ITEM_GIFT_DESCRIPTION =
 export const GAME_INVENTORY_SHARED_RESOURCES_TITLE = 'Shared resources'
 export const GAME_INVENTORY_SPECIES_CODE_TITLE = 'Species code'
 export const GAME_INVENTORY_SPECIES_CODE_DESCRIPTION =
-  'Species Code used to power up {{NAME}}.'
+  `Species Code used to power up {{NAME}}.`
 export const GAME_INVENTORY_FIELD_CODE_TITLE = 'Field code'
 export const GAME_INVENTORY_FIELD_CODE_DESCRIPTION =
-  'Code earned by capturing Digimon associated with the {{NAME}} field.'
+  `Code earned by capturing Digimon associated with the {{NAME}} field.`
 export const GAME_INVENTORY_ATTRIBUTE_CODE_TITLE = 'Attribute code'
 export const GAME_INVENTORY_ATTRIBUTE_CODE_DESCRIPTION =
-  'Code earned by capturing Digimon with the {{NAME}} attribute.'
+  `Code earned by capturing Digimon with the {{NAME}} attribute.`
 export const GAME_INVENTORY_SORT_MENU_LABEL = 'Sort inventory items'
 export const GAME_INVENTORY_SORT_NAME = 'Name'
 export const GAME_INVENTORY_SORT_QUANTITY = 'Quantity'
 export const GAME_COLLECTION_TITLE = 'COLLECTION'
-export const GAME_COLLECTION_CAPTURED_COUNT = '{{COUNT}} CAPTURED'
+export const GAME_COLLECTION_CAPTURED_COUNT = `{{COUNT}} CAPTURED`
 export const GAME_COLLECTION_SEARCH_PLACEHOLDER = 'Search Digimons'
 export const GAME_COLLECTION_SEARCH_LABEL = 'Search captured Digimons'
 export const GAME_COLLECTION_CLEAR_SEARCH_LABEL = 'Clear search'
@@ -151,9 +151,9 @@ export const GAME_COLLECTION_NO_DIGIMONS_DESCRIPTION =
 export const GAME_COLLECTION_NO_RESULTS_TITLE = 'NO RESULTS'
 export const GAME_COLLECTION_NO_RESULTS_DESCRIPTION =
   'No captured Digimon matches this search.'
-export const GAME_COLLECTION_ENTRY_CP_LABEL = '{{NAME}}, CP {{CP}}'
+export const GAME_COLLECTION_ENTRY_CP_LABEL = `{{NAME}}, CP {{CP}}`
 export const GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL =
-  '{{NAME}}, CP unavailable'
+  `{{NAME}}, CP unavailable`
 export const GAME_COLLECTION_SORT_MENU_LABEL = 'Sort Digimon collection'
 export const GAME_COLLECTION_SORT_RECENT = 'Recent'
 export const GAME_COLLECTION_SORT_NAME = 'Name'
@@ -162,14 +162,14 @@ export const GAME_COLLECTION_SORT_CP = 'CP'
 export const GAME_COLLECTION_SORT_ASCENDING = 'Ascending'
 export const GAME_COLLECTION_SORT_DESCENDING = 'Descending'
 export const GAME_COLLECTION_SORT_BUTTON_LABEL =
-  'Open sorting options. Current method: {{METHOD}}. {{DIRECTION}}'
-export const GAME_COLLECTION_SORT_BUTTON_TITLE = 'Sort by {{METHOD}}'
+  `Open sorting options. Current method: {{METHOD}}. {{DIRECTION}}`
+export const GAME_COLLECTION_SORT_BUTTON_TITLE = `Sort by {{METHOD}}`
 export const GAME_COLLECTION_VIEW_LIST = 'List'
 export const GAME_COLLECTION_VIEW_TABLE = 'Table'
-export const GAME_COLLECTION_VIEW_BUTTON_LABEL = 'Switch to {{FORMAT}} view'
+export const GAME_COLLECTION_VIEW_BUTTON_LABEL = `Switch to {{FORMAT}} view`
 
 // Friend profiles and gifts
-export const GAME_FRIENDS_OPEN_PROFILE_LABEL = 'Open {{NAME}} profile'
+export const GAME_FRIENDS_OPEN_PROFILE_LABEL = `Open {{NAME}} profile`
 export const GAME_FRIENDS_PROFILE_LABEL = 'Friend profile'
 export const GAME_FRIENDS_PROFILE_LOADING = 'LOADING PLAYER PROFILE...'
 export const GAME_FRIENDS_PROFILE_ERROR = 'Could not load this player profile.'
@@ -179,21 +179,21 @@ export const GAME_FRIENDS_GIFT_PENDING_LABEL = 'Gift pending'
 export const GAME_FRIENDS_GIFT_SENT_TODAY_LABEL = 'Gift already sent today'
 export const GAME_FRIENDS_GIFT_OPEN_LABEL = 'Open gift'
 export const GAME_FRIENDS_GIFT_SENT_TOAST = 'GIFT SENT'
-export const GAME_FRIENDS_GIFT_EXP_REWARD_TOAST = '+{{COUNT}} EXP'
-export const GAME_FRIENDS_GIFT_ENERGY_REWARD_TOAST = '+{{COUNT}} DIGITAL ENERGY'
-export const GAME_FRIENDS_GIFT_DIGITAMA_REWARD_TOAST = '+{{COUNT}} DIGITAMA'
-export const GAME_FRIENDS_GIFT_TO_OPEN_LABEL = 'GIFT TO OPEN · SENT {{DATE}}'
+export const GAME_FRIENDS_GIFT_EXP_REWARD_TOAST = `+{{COUNT}} EXP`
+export const GAME_FRIENDS_GIFT_ENERGY_REWARD_TOAST = `+{{COUNT}} DIGITAL ENERGY`
+export const GAME_FRIENDS_GIFT_DIGITAMA_REWARD_TOAST = `+{{COUNT}} DIGITAMA`
+export const GAME_FRIENDS_GIFT_TO_OPEN_LABEL = `GIFT TO OPEN · SENT {{DATE}}`
 export const GAME_FRIENDS_GIFT_SENT_WAITING_LABEL =
-  'GIFT SENT · {{DATE}} · WAITING FOR OPENING'
+  `GIFT SENT · {{DATE}} · WAITING FOR OPENING`
 export const GAME_FRIENDS_GIFT_ACTION_ERROR =
   'Could not process this gift. Try again.'
 export const GAME_FRIENDS_GIFT_REWARDS_RECEIVED =
-  'Received: +{{EXP}} EXP · +{{ENERGY}} DIGITAL ENERGY · +{{DIGITAMAS}} DIGITAMAS'
+  `Received: +{{EXP}} EXP · +{{ENERGY}} DIGITAL ENERGY · +{{DIGITAMAS}} DIGITAMAS`
 
 // Digimon details
-export const GAME_DETAILS_SCREEN_LABEL = '{{NAME}} details'
+export const GAME_DETAILS_SCREEN_LABEL = `{{NAME}} details`
 export const GAME_DETAILS_NICKNAME_LABEL = 'Nickname'
-export const GAME_DETAILS_RENAME_LABEL = 'Rename {{NAME}}'
+export const GAME_DETAILS_RENAME_LABEL = `Rename {{NAME}}`
 export const GAME_DETAILS_SAVE_NICKNAME_LABEL = 'Save nickname'
 export const GAME_DETAILS_ACTION_SAVING = 'Saving Digimon changes...'
 export const GAME_DETAILS_ACTION_SAVE_ERROR =
@@ -210,25 +210,25 @@ export const GAME_DETAILS_BACK_LABEL = 'Back to Digimon collection'
 export const GAME_DETAILS_ATTRIBUTE_LABEL = 'ATTRIBUTE'
 export const GAME_DETAILS_CAUGHT_LABEL = 'CAUGHT'
 export const GAME_DETAILS_FOUND_IN_LABEL = 'FOUND IN'
-export const GAME_DETAILS_CAUGHT_AT_LABEL = 'Caught in {{PLACE}} at {{TIME}}'
+export const GAME_DETAILS_CAUGHT_AT_LABEL = `Caught in {{PLACE}} at {{TIME}}`
 export const GAME_DETAILS_UNKNOWN_PLACE_LABEL = 'an unknown location'
 export const GAME_DETAILS_STATS_LABEL = 'STATS'
-export const GAME_DETAILS_DECOMPOSE_LABEL = 'Decompose {{NAME}}'
+export const GAME_DETAILS_DECOMPOSE_LABEL = `Decompose {{NAME}}`
 export const GAME_DETAILS_DECOMPOSE_TITLE = 'Decompose Digimon'
-export const GAME_DETAILS_DECOMPOSE_CONFIRMATION_TITLE = 'Decompose {{NAME}}?'
+export const GAME_DETAILS_DECOMPOSE_CONFIRMATION_TITLE = `Decompose {{NAME}}?`
 export const GAME_DETAILS_DECOMPOSE_CONFIRMATION_DESCRIPTION =
   'Confirming will permanently remove this Digimon from your collection and grant +1 Species Code for its species.'
-export const GAME_DETAILS_CANCEL_DECOMPOSE_LABEL = 'Keep {{NAME}}'
-export const GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL = 'Confirm decompose {{NAME}}'
+export const GAME_DETAILS_CANCEL_DECOMPOSE_LABEL = `Keep {{NAME}}`
+export const GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL = `Confirm decompose {{NAME}}`
 export const GAME_DETAILS_IV_APPRAISAL_LABEL =
-  'IV appraisal: {{COUNT}} of 3 stars'
-export const GAME_DETAILS_IV_ARIA_LABEL = '{{STAT}} IV'
+  `IV appraisal: {{COUNT}} of 3 stars`
+export const GAME_DETAILS_IV_ARIA_LABEL = `{{STAT}} IV`
 
 export const GAME_CAPTURE_REWARDS_LABEL = 'Capture rewards'
-export const GAME_CAPTURE_REWARD_DIGITAL_ENERGY = '+{{COUNT}} DIGITAL ENERGY'
-export const GAME_CAPTURE_REWARD_SPECIES_CODE = '+{{COUNT}} {{NAME}} CODE'
-export const GAME_CAPTURE_FIELD_CODE_SHORT_LABEL = '{{NAME}} Code'
-export const GAME_CAPTURE_ATTRIBUTE_CODE_SHORT_LABEL = '{{NAME}} Code'
+export const GAME_CAPTURE_REWARD_DIGITAL_ENERGY = `+{{COUNT}} DIGITAL ENERGY`
+export const GAME_CAPTURE_REWARD_SPECIES_CODE = `+{{COUNT}} {{NAME}} CODE`
+export const GAME_CAPTURE_FIELD_CODE_SHORT_LABEL = `{{NAME}} Code`
+export const GAME_CAPTURE_ATTRIBUTE_CODE_SHORT_LABEL = `{{NAME}} Code`
 
 // Player profile
 export const GAME_PLAYER_PROFILE_TAB_ME = 'ME'
@@ -240,7 +240,7 @@ export const GAME_PLAYER_PROFILE_STREAKS_TITLE = 'WEEKLY STREAKS'
 export const GAME_PLAYER_PROFILE_STREAK_WEEKLY = 'WEEKLY'
 export const GAME_PLAYER_PROFILE_CAPTURE_STREAK = 'CAPTURE STREAK'
 export const GAME_PLAYER_PROFILE_ACCESS_POINT_STREAK = 'ACCESS POINT STREAK'
-export const GAME_PLAYER_PROFILE_STREAK_DAYS = '{{COUNT}} DAYS'
+export const GAME_PLAYER_PROFILE_STREAK_DAYS = `{{COUNT}} DAYS`
 export const GAME_PLAYER_PROFILE_DIGIMONS_LABEL = 'DIGIMONS'
 export const GAME_PLAYER_PROFILE_TOTAL_EXPERIENCE_LABEL = 'TOTAL EXP'
 export const GAME_PLAYER_PROFILE_TOTAL_DIGITAL_ENERGY_LABEL =
@@ -250,7 +250,7 @@ export const GAME_PLAYER_PROFILE_TOTAL_CODE_FRAGMENTS_LABEL =
 export const GAME_PLAYER_PROFILE_LEVEL_LABEL = 'LEVEL'
 export const GAME_PLAYER_PROFILE_MAX_LEVEL = 'MAX LEVEL'
 export const GAME_PLAYER_PROFILE_EXPERIENCE_PROGRESS_VALUE =
-  '{{CURRENT}} / {{NEXT}} EXP'
+  `{{CURRENT}} / {{NEXT}} EXP`
 export const GAME_PLAYER_PROFILE_FRIENDS_EMPTY = 'WORK IN PROGRESS'
 export const GAME_PLAYER_PROFILE_RENAME_NAME_LABEL = 'Change player name'
 export const GAME_PLAYER_PROFILE_RENAME_NAME_TITLE = 'Change your player name'
@@ -261,7 +261,7 @@ export const GAME_PLAYER_PROFILE_CANCEL_NAME_LABEL =
 
 // Digitama collection
 export const GAME_COLLECTION_DIGITAMAS_TITLE = 'DIGITAMAS'
-export const GAME_COLLECTION_DIGITAMA_FOUND_COUNT = '{{COUNT}} FOUND'
+export const GAME_COLLECTION_DIGITAMA_FOUND_COUNT = `{{COUNT}} FOUND`
 export const GAME_COLLECTION_DIGITAMA_ENTRY_TITLE = 'DIGITAMA'
 export const GAME_COLLECTION_DIGITAMA_UNKNOWN = 'Unknown Digitama'
 export const GAME_COLLECTION_NO_DIGITAMAS_TITLE = 'NO DIGITAMAS YET'
@@ -278,7 +278,7 @@ export const GAME_ENCYCLOPEDIA_INTRODUCTION_DESCRIPTION =
   'Browse Digimon species, including their attributes, Fields, attacks, base stats, and capture profiles.'
 export const GAME_ENCYCLOPEDIA_SEARCH_LABEL = 'Search species'
 export const GAME_ENCYCLOPEDIA_SEARCH_PLACEHOLDER = 'Search Digimon species'
-export const GAME_ENCYCLOPEDIA_SPECIES_COUNT = '{{COUNT}} SPECIES'
+export const GAME_ENCYCLOPEDIA_SPECIES_COUNT = `{{COUNT}} SPECIES`
 export const GAME_ENCYCLOPEDIA_NO_RESULTS_TITLE = 'NO SPECIES FOUND'
 export const GAME_ENCYCLOPEDIA_NO_RESULTS_DESCRIPTION =
   'Try another name, stage, or Field.'
@@ -335,7 +335,7 @@ export const GAME_DUNGEON_INTRODUCTION_DESCRIPTION =
 
 export const GAME_CAPTURE_PATTERN_DISCOVERED_LABEL = 'DIGIMON PATTERN'
 export const GAME_CAPTURE_PATTERN_DISCOVERED_VALUE = 'DISCOVERED'
-export const GAME_CAPTURE_PATTERN_ACQUIRED = '{{NAME}} pattern acquired'
+export const GAME_CAPTURE_PATTERN_ACQUIRED = `{{NAME}} pattern acquired`
 export const GAME_PLAYER_PROFILE_DISCOVERED_PATTERNS = 'PATTERNS FOUND'
 
 export const GAME_MENU_RESEARCH_TITLE = 'RESEARCH'
@@ -414,7 +414,7 @@ export const GAME_FRIENDS_LIST_SEARCH_PLACEHOLDER =
   'Search friends or Friend Codes'
 export const GAME_FRIENDS_LIST_CLEAR_SEARCH_LABEL = 'Clear friends search'
 export const GAME_FRIENDS_SORT_BUTTON_LABEL =
-  'Sort friends by {{METHOD}}, {{DIRECTION}}'
+  `Sort friends by {{METHOD}}, {{DIRECTION}}`
 export const GAME_FRIENDS_LIST_NO_RESULTS_TITLE = 'NO FRIENDS MATCH'
 export const GAME_FRIENDS_LIST_NO_RESULTS_DESCRIPTION =
   'Try another name or Friend Code.'
@@ -444,10 +444,10 @@ export const GAME_FRIENDS_REQUEST_REJECTED_TOAST = 'Friend request declined'
 export const GAME_FRIENDS_REQUEST_REMOVED_TOAST = 'Friend request removed'
 
 export const GAME_FRIENDS_FRIEND_REMOVED_TOAST = 'Friend removed'
-export const GAME_FRIENDS_REMOVE_FRIEND_LABEL = 'Remove {{NAME}} from friends'
+export const GAME_FRIENDS_REMOVE_FRIEND_LABEL = `Remove {{NAME}} from friends`
 
 export const GAME_FRIENDS_NEW_REQUEST_TOAST =
-  '{{NAME}} sent you a friend request'
+  `{{NAME}} sent you a friend request`
 
 export const GAME_FRIENDS_REQUEST_ACCEPTED_NOTIFICATION =
   'Your friend request was accepted'
