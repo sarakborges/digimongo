@@ -296,6 +296,6 @@ Para interpolações de JavaScript, usar template literals com `${content}`, em 
 
 ### GameData
 
-Cada entidade de catálogo deve ser um arquivo `.ts` individual no diretório do domínio, como `Items/digimental-courage.item.ts`, e ser exportada por `Items/index.ts`. Não manter arquivos intermediários de simples reexportação nem `catalog-manifest`. `Catalogs` fica reservado a catálogos coletivos do mundo, como wild Digimon pools e nests. Não reintroduzir pools no frontend.
+Cada entidade de catálogo deve ser um arquivo `.ts` individual no diretório do domínio e ser exportada pelo `index.ts` desse domínio. O nome-base preserva o identificador canônico: Digimons mantêm a grafia oficial em PascalCase (`Digimon/Agumon.digimon.ts`), catálogos com IDs normalizados usam kebab-case (`Items/digimental-courage.item.ts`, `Attacks/san-no-awa-fast.attack.ts`, `Patterns/baumon-to-loogamon.pattern.ts`) e `ReferenceAttacks` preserva seus identificadores estáveis em minúsculas (`ReferenceAttacks/drillhornspecial.reference-attack.ts`). Não reformatar nomes próprios nem inventar separadores para identificadores existentes. Não manter arquivos intermediários de simples reexportação nem `catalog-manifest`. `Catalogs` fica reservado a catálogos coletivos do mundo, como wild Digimon pools e nests. Não reintroduzir pools no frontend.
 
 Essas regras complementam as etapas pequenas e verificáveis descritas acima; não autorizam uma migração massiva em um único commit.
