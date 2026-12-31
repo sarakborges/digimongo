@@ -2,14 +2,14 @@ import { createRef } from 'react'
 
 import { AGUMON_SPECIES } from '@/GameData/Digimon'
 
-import { CaptureScreenTarget } from './CaptureScreenTarget.component'
+import { CaptureTarget } from './CaptureTarget.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/CaptureScreenTarget',
-  component: CaptureScreenTarget,
+  title: 'Components/molecules/CaptureTarget',
+  component: CaptureTarget,
   tags: ['autodocs']
-} satisfies Meta<typeof CaptureScreenTarget>
+} satisfies Meta<typeof CaptureTarget>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -24,7 +24,7 @@ export const Default: Story = {
         background: 'var(--palette-navy)'
       }}
     >
-      <CaptureScreenTarget
+      <CaptureTarget
         targetRef={createRef<HTMLDivElement>()}
         width={164}
         height={164}
@@ -45,7 +45,7 @@ export const Echoing: Story = {
         background: 'var(--palette-navy)'
       }}
     >
-      <CaptureScreenTarget
+      <CaptureTarget
         targetRef={createRef<HTMLDivElement>()}
         width={164}
         height={164}

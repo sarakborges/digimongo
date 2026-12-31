@@ -1,14 +1,14 @@
-import '@/Components/Main/Game/CaptureScreenTarget/CaptureScreenTarget.style.css'
-import type { CaptureScreenTargetProps } from '@/Components/Main/Game/CaptureScreenTarget/CaptureScreenTarget.type'
+import '@/Components/molecules/CaptureTarget/CaptureTarget.style.css'
+import type { CaptureTargetProps } from '@/Components/molecules/CaptureTarget/CaptureTarget.type'
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
 
-export function CaptureScreenTarget({
+export function CaptureTarget({
   targetRef,
   width,
   height,
   movementPatterns,
   image
-}: CaptureScreenTargetProps) {
+}: CaptureTargetProps) {
   return (
     <div
       ref={targetRef}

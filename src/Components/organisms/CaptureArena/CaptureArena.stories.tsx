@@ -4,13 +4,13 @@ import { AGUMON_SPECIES } from '@/GameData/Digimon'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CaptureScreenArena } from '@/Components/Main/Game/CaptureScreenArena/CaptureScreenArena.component'
+import { CaptureArena } from '@/Components/organisms/CaptureArena/CaptureArena.component'
 
 const meta = {
-  title: 'Components/Main/Game/CaptureScreenArena/CaptureScreenArena',
-  component: CaptureScreenArena,
+  title: 'Components/organisms/CaptureArena',
+  component: CaptureArena,
   tags: ['autodocs']
-} satisfies Meta<typeof CaptureScreenArena>
+} satisfies Meta<typeof CaptureArena>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -22,5 +22,5 @@ export const Default: Story = {
     feedback: { id: 1, type: 'success' },
     species: AGUMON_SPECIES,
     onPointerDown: () => undefined
-  } as unknown as ComponentProps<typeof CaptureScreenArena>
+  } as unknown as ComponentProps<typeof CaptureArena>
 }

@@ -1,17 +1,17 @@
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/Main/Game/CaptureScreenArena/CaptureScreenArena.style.css'
-import type { CaptureScreenArenaProps } from '@/Components/Main/Game/CaptureScreenArena/CaptureScreenArena.type'
+import '@/Components/organisms/CaptureArena/CaptureArena.style.css'
+import type { CaptureArenaProps } from '@/Components/organisms/CaptureArena/CaptureArena.type'
 import { CaptureScreenFeedback } from '@/Components/Main/Game/CaptureScreenFeedback'
 import { CaptureScreenTarget } from '@/Components/Main/Game/CaptureScreenTarget'
 
-export function CaptureScreenArena({
+export function CaptureArena({
   arenaRef,
   targetRef,
   feedback,
   species,
   onPointerDown
-}: CaptureScreenArenaProps) {
+}: CaptureArenaProps) {
   return (
     <>
       {feedback && (

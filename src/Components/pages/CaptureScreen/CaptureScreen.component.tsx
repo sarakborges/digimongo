@@ -12,7 +12,7 @@ import {
 
 import '@/Components/pages/CaptureScreen/CaptureScreen.style.css'
 import type { CaptureScreenProps } from '@/Components/pages/CaptureScreen/CaptureScreen.type'
-import { CaptureScreenArena } from '@/Components/Main/Game/CaptureScreenArena'
+import { CaptureArena } from '@/Components/organisms/CaptureArena'
 import { CaptureScreenFailureResult } from '@/Components/Main/Game/CaptureScreenFailureResult'
 import { CaptureScreenHeader } from '@/Components/Main/Game/CaptureScreenHeader'
 import { CaptureScreenInstructions } from '@/Components/Main/Game/CaptureScreenInstructions'
@@ -61,7 +61,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
         onExit={onExit}
       />
       <div className="capture-screen-arena-content">
-        <CaptureScreenArena
+        <CaptureArena
           arenaRef={minigame.arenaRef}
           targetRef={minigame.targetRef}
           feedback={minigame.feedback}
