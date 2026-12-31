@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { FriendListItem } from './FriendListItem.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { FriendListItem } from '@/Components/molecules/FriendListItem'
+
 const meta = {
-  title: 'Components/molecules/FriendListItem/FriendListItem',
+  title: 'Components/molecules/FriendListItem',
   component: FriendListItem,
   tags: ['autodocs']
 } satisfies Meta<typeof FriendListItem>
@@ -17,5 +16,14 @@ export const Default: Story = {
     name: 'Agumon',
     friendCode: '123456789012',
     onClick: () => undefined
-  } as unknown as ComponentProps<typeof FriendListItem>
+  }
+}
+
+export const WithActions: Story = {
+  args: {
+    name: 'Gabumon',
+    friendCode: '987654321098',
+    onClick: () => undefined,
+    actions: 'Gift pending'
+  }
 }

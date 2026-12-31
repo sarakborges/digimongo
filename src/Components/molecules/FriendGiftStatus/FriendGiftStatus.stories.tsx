@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { FriendGiftStatus } from './FriendGiftStatus.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { FriendGiftStatus } from '@/Components/molecules/FriendGiftStatus'
+
 const meta = {
-  title: 'Components/molecules/FriendGiftStatus/FriendGiftStatus',
+  title: 'Components/molecules/FriendGiftStatus',
   component: FriendGiftStatus,
   tags: ['autodocs']
 } satisfies Meta<typeof FriendGiftStatus>
@@ -12,9 +11,23 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const NoPendingGift: Story = {
   args: {
     receivedAt: null,
     sentAt: null
-  } as unknown as ComponentProps<typeof FriendGiftStatus>
+  }
+}
+
+export const GiftReceived: Story = {
+  args: {
+    receivedAt: '2026-12-31T12:00:00.000Z',
+    sentAt: null
+  }
+}
+
+export const GiftSent: Story = {
+  args: {
+    receivedAt: null,
+    sentAt: '2026-12-31T12:00:00.000Z'
+  }
 }

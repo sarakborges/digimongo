@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { PlayerProfileButton } from './PlayerProfileButton.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { PlayerProfileButton } from '@/Components/molecules/PlayerProfileButton'
+
 const meta = {
-  title: 'Components/molecules/PlayerProfileButton/PlayerProfileButton',
+  title: 'Components/molecules/PlayerProfileButton',
   component: PlayerProfileButton,
   tags: ['autodocs']
 } satisfies Meta<typeof PlayerProfileButton>
@@ -15,5 +14,5 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     onClick: () => undefined
-  } as unknown as ComponentProps<typeof PlayerProfileButton>
+  }
 }

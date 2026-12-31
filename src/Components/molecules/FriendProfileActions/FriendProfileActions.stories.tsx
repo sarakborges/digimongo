@@ -5,8 +5,8 @@ import type { FriendProfileActionsProps } from '@/Components/molecules/FriendPro
 
 const actionsProps = {
   friend: {
-    id: 'sample-id',
-    friendshipId: 'Sample value',
+    id: 'friend-id',
+    friendshipId: 'friendship-id',
     name: 'Agumon',
     friendCode: '123456789012',
     pendingGiftReceivedAt: null,
@@ -15,12 +15,12 @@ const actionsProps = {
   onBack: () => undefined,
   profileState: {
     profile: {
-      id: 'sample-id',
+      id: 'friend-id',
       name: 'Agumon',
       experience: 1,
       dailyStreaks: {
-        captures: { lastDate: 'Sample value', days: 1 },
-        accessPoints: { lastDate: 'Sample value', days: 1 }
+        captures: { lastDate: '2026-12-31', days: 1 },
+        accessPoints: { lastDate: '2026-12-31', days: 1 }
       },
       availableGifts: 1,
       giftStatus: 'none'
@@ -29,11 +29,10 @@ const actionsProps = {
     sendGift: async () => ({}),
     openGift: async () => ({})
   }
-} as unknown as FriendProfileActionsProps
+} satisfies FriendProfileActionsProps
 
 const meta = {
-  title:
-    'Components/molecules/FriendProfileActions/FriendProfileActions',
+  title: 'Components/molecules/FriendProfileActions',
   component: FriendProfileActions,
   tags: ['autodocs']
 } satisfies Meta<typeof FriendProfileActions>
