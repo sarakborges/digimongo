@@ -1,11 +1,9 @@
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/molecules/InventoryScreenStatus/InventoryScreenStatus.style.css'
-import type { InventoryScreenStatusProps } from '@/Components/molecules/InventoryScreenStatus/InventoryScreenStatus.type'
+import '@/Components/molecules/InventoryScreenStatus/InventoryScreenStatus.Style.css'
+import type { InventoryScreenStatusProps } from '@/Components/molecules/InventoryScreenStatus/InventoryScreenStatus.Type'
 
 export function InventoryScreenStatus({ status }: InventoryScreenStatusProps) {
-  if (status === 'ready') return null
-
   if (status === 'loading') {
     return (
       <p className="inventory-screen-status" role="status">

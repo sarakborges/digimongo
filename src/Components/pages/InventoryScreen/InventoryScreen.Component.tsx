@@ -14,7 +14,7 @@ import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { SwipePages } from '@/Components/molecules/SwipePages'
 import { TabBar } from '@/Components/molecules/TabBar'
 import type { TabOption } from '@/Components/molecules/TabBar'
-import { InventoryScreenStatus } from '@/Components/molecules/InventoryScreenStatus'
+import { InventoryScreenStatus } from '@/Components/molecules/InventoryScreenStatus/Index'
 import { ListViewControls } from '@/Components/molecules/ListViewControls'
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
@@ -90,7 +90,9 @@ export function InventoryScreen() {
       onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_INVENTORY_SCREEN_LABEL')}
     >
-      <InventoryScreenStatus status={screen.status} />
+      {screen.status !== 'ready' && (
+        <InventoryScreenStatus status={screen.status} />
+      )}
       {screen.status === 'ready' && (
         <SwipePages
           items={inventoryTabValues}

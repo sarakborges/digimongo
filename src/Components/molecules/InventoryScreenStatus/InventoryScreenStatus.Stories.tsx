@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { InventoryScreenStatus } from '@/Components/molecules/InventoryScreenStatus'
+import { InventoryScreenStatus } from '@/Components/molecules/InventoryScreenStatus/Index'
 
 const meta = {
   title: 'Components/molecules/InventoryScreenStatus',
