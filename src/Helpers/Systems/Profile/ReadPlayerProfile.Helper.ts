@@ -1,6 +1,6 @@
 import type { PlayerProfile } from '../../../Types'
 import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
-import { readPlayerProfileStatistics } from './readPlayerProfileStatistics.helper'
+import { readPlayerProfileStatistics } from './ReadPlayerProfileStatistics.Helper'
 import { getDigimonCollectionSortDefaultDirection } from './GetDigimonCollectionSortDefaultDirection.Helper'
 import { isDigimonCollectionSort } from './IsDigimonCollectionSort.Helper'
 import type { StoredPlayerProfile } from './StoredPlayerProfile.Type'
