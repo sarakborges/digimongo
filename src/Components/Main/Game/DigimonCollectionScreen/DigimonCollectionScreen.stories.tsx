@@ -1,5 +1,3 @@
-import type { ComponentProps } from 'react'
-
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { DigimonCollectionScreen } from '@/Components/Main/Game/DigimonCollectionScreen/DigimonCollectionScreen.component'
@@ -18,5 +16,5 @@ export const Default: Story = {
     onBack: () => undefined,
     onSelect: () => undefined,
     onVisibleDigimonIdsChange: () => undefined
-  } as unknown as ComponentProps<typeof DigimonCollectionScreen>
+  }
 }
