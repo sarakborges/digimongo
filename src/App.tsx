@@ -1,4 +1,4 @@
-import { useAppAuthentication } from './Helpers/Systems/Authentication'
+import { useAppAuthentication } from './Helpers/Systems/Authentication/Index'
 
 import { GameViewport } from './Components/templates/GameViewport/Index'
 import { Authentication } from './Components/pages/Authentication'
