@@ -10,7 +10,7 @@ import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import { SwipePages } from '@/Components/Main/Game/SwipePages'
 import { TabBar } from '@/Components/Main/Game/TabBar'
 import type { TabOption } from '@/Components/Main/Game/TabBar'
-import { GameWorkInProgress } from '@/Components/Main/Game/GameWorkInProgress'
+import { WorkInProgress } from '@/Components/Main/Game/WorkInProgress'
 import type {
   ResearchScreenProps,
   ResearchTab
@@ -73,7 +73,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
                 : 'GAME_RESEARCH_PATTERNS'
             )}
           >
-            <GameWorkInProgress />
+            <WorkInProgress />
           </GameScreenContentPanel>
         )}
       />
