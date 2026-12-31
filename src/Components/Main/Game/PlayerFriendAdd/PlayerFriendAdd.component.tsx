@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react'
+import { useState } from 'react'
 
 import { FaUserPlus } from 'react-icons/fa6'
 
@@ -8,6 +8,8 @@ import {
   usePlayerFriendActions,
   usePlayerFriends
 } from '@/Helpers/Systems/Friends'
+import { usePlayerFriendAddSubmit } from '@/Helpers/Systems/Friends/usePlayerFriendAddSubmit.hook'
+import { usePlayerFriendCodeCopy } from '@/Helpers/Systems/Friends/usePlayerFriendCodeCopy.hook'
 
 import { Button } from '@/DesignSystem/Button'
 import { Input } from '@/DesignSystem/Input'
@@ -20,22 +22,16 @@ export function PlayerFriendAdd() {
   const actions = usePlayerFriendActions()
   const friends = usePlayerFriends()
   const friendCode = friends?.friendCode ?? ''
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const normalizedCode = draft.replace(/\D/g, '').slice(0, 12)
-    if (normalizedCode.length !== 12 || actions.isBusy) return
-    if (await actions.addFriend(normalizedCode)) setDraft('')
-  }
-
-  async function handleCopyFriendCode() {
-    try {
-      await navigator.clipboard.writeText(friendCode)
-      actions.notifyGameEvent({ type: 'friend-code-copy-result', success: true })
-    } catch {
-      actions.notifyGameEvent({ type: 'friend-code-copy-result', success: false })
-    }
-  }
+  const handleSubmit = usePlayerFriendAddSubmit(
+    draft,
+    setDraft,
+    actions.isBusy,
+    actions.addFriend
+  )
+  const handleCopyFriendCode = usePlayerFriendCodeCopy(
+    friendCode,
+    actions.notifyGameEvent
+  )
 
   return (
     <GameScreenScrollArea>
