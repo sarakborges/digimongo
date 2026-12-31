@@ -1,0 +1,20 @@
+.map-action-button {
+  position: absolute;
+  bottom: var(--space-4);
+  pointer-events: auto;
+}
+
+.map-action-button[data-position='center'] {
+  left: 50%;
+  z-index: 40;
+  transform: translateX(-50%);
+}
+
+.map-action-button[data-position='right'] {
+  right: var(--space-4);
+  z-index: 1451;
+}
+
+.map-action-button[data-stop-propagation='true'] {
+  touch-action: manipulation;
+}
