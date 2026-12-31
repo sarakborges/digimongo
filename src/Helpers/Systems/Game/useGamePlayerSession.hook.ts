@@ -5,12 +5,10 @@ import { usePlayerProfile } from '../Profile'
 
 type UseGamePlayerSessionProps = {
   onAfterDecompose: () => void
-  openDetails: (destination: 'map' | 'collection') => void
 }
 
 export function useGamePlayerSession({
   onAfterDecompose,
-  openDetails
 }: UseGamePlayerSessionProps) {
   const profile = usePlayerProfile()
   const digitamas = usePlayerDigitamas()
@@ -22,7 +20,6 @@ export function useGamePlayerSession({
     updateDigimonNickname: collectionState.updateDigimonNickname,
     decomposeDigimon: collectionState.decomposeDigimon,
     evolveDigimon: collectionState.evolveDigimon,
-    openDetails,
     onAfterDecompose
   })
 

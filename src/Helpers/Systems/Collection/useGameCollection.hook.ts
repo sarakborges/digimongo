@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo } from 'react'
 import type { CapturedDigimon, DigimonEvolutionSelection } from '../../../Types'
 
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 type UseGameCollectionProps = {
   collection: CapturedDigimon[]
@@ -17,7 +18,6 @@ type UseGameCollectionProps = {
     patternId: string,
     composition: DigimonEvolutionSelection[]
   ) => Promise<boolean>
-  openDetails: (destination: 'map' | 'collection') => void
   onAfterDecompose: () => void
 }
 
@@ -27,13 +27,13 @@ export function useGameCollection({
   updateDigimonNickname,
   decomposeDigimon,
   evolveDigimon,
-  openDetails,
   onAfterDecompose
 }: UseGameCollectionProps) {
   const selectedDigimonId = useDigimonCollectionStore(
     (state) => state.selectedDigimonId
   )
   const selectDigimon = useDigimonCollectionStore((state) => state.selectDigimon)
+  const openDetails = useGameNavigationStore((state) => state.openDetails)
   const reset = useDigimonCollectionStore((state) => state.reset)
 
   useEffect(() => () => reset(), [reset])

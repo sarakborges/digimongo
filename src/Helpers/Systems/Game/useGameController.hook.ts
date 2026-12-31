@@ -15,8 +15,7 @@ export function useGameController() {
   const navigation = useGameNavigation()
   const player = useGamePlayerSession({
     onAfterDecompose: () =>
-      navigation.transitionTo(navigation.detailsReturnDestination),
-    openDetails: navigation.openDetails
+      navigation.transitionTo(navigation.detailsReturnDestination)
   })
   const world = useGameWorldSession({
     profile: cloudSession.isReady ? player.profile.profile : null,
