@@ -163,7 +163,7 @@ Manter classes semânticas e escopadas, uma classe por elemento, estados em atri
 
 Evitar prefixos que apenas repetem o diretório de contexto. Em `src/Components/Main/Game`, não prefixar componentes com `Game` só porque pertencem à área de jogo; o nome deve identificar sua responsabilidade. Reservar `Game` para conceitos em que a palavra faça parte do domínio ou diferencie semanticamente o componente, não como namespace implícito.
 
-Preferir nomes que descrevam o papel observável do componente. Por exemplo, `GameListGroup` deve explicitar que é recolhível (`CollapsibleListGroup`) e `GameListGroups` deve descrever a composição (`GroupedList`).
+Preferir nomes que descrevam o papel observável do componente. Por exemplo, `GameListGroup` deve explicitar que é recolhível (`CollapsibleListGroup`) e `GameListGroups` deve descrever a composição (`GroupedList`). Da mesma forma, `GameTabs` vira `TabBar`, `GameSwipePages` vira `SwipePages` e `GameSwipeTabPanel` vira `SwipeTabPanel`.
 
 Ao renomear, atualizar em conjunto diretório, arquivos, componente exportado, props type, barrel, imports, story title, fixtures e prefixos CSS. Não manter aliases antigos nem criar wrappers de compatibilidade sem consumidor real.
 
