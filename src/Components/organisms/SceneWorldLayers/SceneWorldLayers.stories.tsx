@@ -1,4 +1,4 @@
-import type { SceneWorldLayersProps } from '@/Components/Main/Game/SceneWorldLayers/SceneWorldLayers.type'
+import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.type'
 
 import { SceneWorldLayers } from './SceneWorldLayers.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -49,7 +49,7 @@ const capture: SceneWorldLayersProps['capture'] = {
 const args = { interactions, capture } satisfies SceneWorldLayersProps
 
 const meta = {
-  title: 'Components/Main/Game/SceneWorldLayers',
+  title: 'Components/organisms/SceneWorldLayers',
   component: SceneWorldLayers,
   tags: ['autodocs']
 } satisfies Meta<typeof SceneWorldLayers>

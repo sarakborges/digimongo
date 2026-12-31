@@ -1,4 +1,4 @@
-import type { SceneScreenLayersProps } from '@/Components/Main/Game/SceneScreenLayers/SceneScreenLayers.type'
+import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.type'
 
 import { SceneScreenLayers } from './SceneScreenLayers.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -33,7 +33,7 @@ const args = {
 } as unknown as SceneScreenLayersProps
 
 const meta = {
-  title: 'Components/Main/Game/SceneScreenLayers',
+  title: 'Components/organisms/SceneScreenLayers',
   component: SceneScreenLayers,
   tags: ['autodocs']
 } satisfies Meta<typeof SceneScreenLayers>

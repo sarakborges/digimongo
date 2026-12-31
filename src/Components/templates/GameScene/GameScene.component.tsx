@@ -2,8 +2,8 @@ import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/templates/GameScene/GameScene.style.css'
 import type { GameSceneProps } from '@/Components/templates/GameScene/GameScene.type'
-import { GameSceneScreenLayers } from '@/Components/organisms/SceneScreenLayers'
-import { GameSceneWorldLayers } from '@/Components/organisms/SceneWorldLayers'
+import { SceneScreenLayers } from '@/Components/organisms/SceneScreenLayers'
+import { SceneWorldLayers } from '@/Components/organisms/SceneWorldLayers'
 import { LevelUpModal } from '@/Components/Main/Game/LevelUpModal'
 import { GameWorldOverlay } from '@/Components/Main/Game/GameWorldOverlay'
 import { LoadingScreen } from '@/Components/Main/Game/LoadingScreen'
@@ -82,11 +82,11 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
                 onDismissToast={player.notifications.dismissGameToast}
                 onNavigate={controller.navigation.transitionTo}
               />
-              <GameSceneWorldLayers
+              <SceneWorldLayers
                 interactions={world.interactions}
                 capture={world.capture}
               />
-              <GameSceneScreenLayers
+              <SceneScreenLayers
                 navigation={controller.navigation}
                 collection={player.collection}
                 capture={world.capture}

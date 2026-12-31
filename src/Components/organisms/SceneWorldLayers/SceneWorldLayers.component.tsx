@@ -5,7 +5,7 @@ import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 import { CaptureScreen } from '@/Components/Main/Game/CaptureScreen'
 import { CaptureSuccessScreen } from '@/Components/Main/Game/CaptureSuccessScreen'
 import { DungeonScreen } from '@/Components/Main/Game/DungeonScreen'
-import type { SceneWorldLayersProps } from '@/Components/Main/Game/SceneWorldLayers/SceneWorldLayers.type'
+import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.type'
 import { PointOfInterestScreen } from '@/Components/Main/Game/PointOfInterestScreen'
 
 export function SceneWorldLayers({

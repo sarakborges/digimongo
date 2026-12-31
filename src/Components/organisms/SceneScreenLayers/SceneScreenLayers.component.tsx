@@ -5,8 +5,8 @@ import { DigimonCollectionScreen } from '@/Components/Main/Game/DigimonCollectio
 import { DigimonDetailsScreen } from '@/Components/Main/Game/DigimonDetailsScreen'
 import { GameMenuLayer } from '@/Components/Main/Game/GameMenuLayer'
 import { GameRequestOverlay } from '@/Components/Main/Game/GameRequestOverlay'
-import type { SceneScreenLayersProps } from '@/Components/Main/Game/SceneScreenLayers/SceneScreenLayers.type'
-import '@/Components/Main/Game/SceneScreenLayers/SceneScreenLayers.style.css'
+import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.type'
+import '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.style.css'
 
 export function SceneScreenLayers({
   navigation,
