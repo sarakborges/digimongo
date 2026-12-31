@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
-import { useLoadingScreenCompletion } from '@/Helpers/Systems/Loading'
+import { useLoadingScreenCompletion } from '@/Helpers/Systems/Loading/Index'
 
 import { Button } from '@/DesignSystem/Button'
 import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner'
