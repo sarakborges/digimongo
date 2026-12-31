@@ -1,6 +1,6 @@
 import type { DigimonSpecies } from '../../../../Types'
 
-export type DigimonEvolutionTargetProps = {
+export type EvolutionTargetProps = {
   species: DigimonSpecies
   onSelect: () => void
 }

@@ -11,7 +11,7 @@ import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 import '@/Components/Main/Game/DigimonEvolutionCard/DigimonEvolutionCard.style.css'
 import type { DigimonEvolutionCardProps } from '@/Components/Main/Game/DigimonEvolutionCard/DigimonEvolutionCard.type'
 import { DigimonEvolutionModal } from '@/Components/Main/Game/DigimonEvolutionModal'
-import { DigimonEvolutionTarget } from '@/Components/Main/Game/DigimonEvolutionTarget'
+import { EvolutionTarget } from '@/Components/molecules/EvolutionTarget'
 
 export function DigimonEvolutionCard({
   species,
@@ -44,7 +44,7 @@ export function DigimonEvolutionCard({
 
             const canEvolve = Boolean(onEvolve)
             return (
-              <DigimonEvolutionTarget
+              <EvolutionTarget
                 key={pattern.id}
                 species={target}
                 onSelect={() => {

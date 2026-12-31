@@ -5,13 +5,13 @@ import { Button } from '@/DesignSystem/Button'
 
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
 import { DigimonClassification } from '@/Components/molecules/DigimonClassification'
-import '@/Components/Main/Game/DigimonEvolutionTarget/DigimonEvolutionTarget.style.css'
-import type { DigimonEvolutionTargetProps } from '@/Components/Main/Game/DigimonEvolutionTarget/DigimonEvolutionTarget.type'
+import '@/Components/molecules/EvolutionTarget/EvolutionTarget.style.css'
+import type { EvolutionTargetProps } from '@/Components/molecules/EvolutionTarget/EvolutionTarget.type'
 
-export function DigimonEvolutionTarget({
+export function EvolutionTarget({
   species,
   onSelect
-}: DigimonEvolutionTargetProps) {
+}: EvolutionTargetProps) {
   const { attribute, attributeImage } = getDigimonAttributePresentation(
     species.attribute
   )
