@@ -3,7 +3,7 @@ import type {
   PlayerFriendOperation,
   PlayerFriendsActionMethods
 } from './PlayerFriendsAction.type'
-import { performPlayerFriendAction } from './performPlayerFriendAction.helper'
+import { performPlayerFriendAction } from './PerformPlayerFriendAction.Helper'
 
 export function executePlayerFriendAction(
   friends: PlayerFriendsActionMethods,
