@@ -3,7 +3,6 @@ export type ItemCategory = {
   name: string
   sortOrder?: number
   enabled?: boolean
-  artwork?: string
 }
 
 export type CatalogItem = {
@@ -16,4 +15,5 @@ export type CatalogItem = {
   maxQuantity?: number | null
   sortOrder?: number
   enabled?: boolean
+  artwork?: string
 }
