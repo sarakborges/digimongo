@@ -1,10 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import type {
-  Coordinates,
-  SpawnInstance,
-  SpawnPlayerState
-} from '../../../Types'
+import type { SpawnInstance, SpawnPlayerState } from '../../../Types'
+import type { UseSpawnTokensProps } from './UseSpawnTokens.Type'
 import { getDistanceInMeters } from '../../Geo'
 import { getActiveEncounters, readSpawnPlayerState } from '../../Spawns'
 import { mergeSpawnInstancesIntoPlayerState } from '../../Spawns/mergeSpawnInstancesIntoPlayerState.helper'
@@ -14,10 +11,6 @@ import {
   SPAWN_RADIUS_METERS,
   SPAWN_REFRESH_INTERVAL_MS
 } from '../../../Constants/Game.constants'
-
-type UseSpawnTokensProps = {
-  position: Coordinates | null
-}
 
 export function useSpawnTokens({ position }: UseSpawnTokensProps) {
   const { data: cloudSpawnState } = usePlayerCloudState(
