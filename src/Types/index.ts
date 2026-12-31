@@ -78,7 +78,6 @@ export type { PointOfInterest } from './PointOfInterest.type'
 export type { DigimonTrainingCost } from './DigimonTraining.type'
 export type { TestToken } from './TestToken.type'
 export type {
-  DigimonDetailsScreenProps,
   DigimonDetailsScreenSwipeDirection
 } from './DigimonDetailsScreen.type'
 export type { CatalogItem, ItemCategory } from './ItemCatalog.type'
