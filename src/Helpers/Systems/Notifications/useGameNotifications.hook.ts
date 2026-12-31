@@ -12,6 +12,9 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
     (state) => state.setLevelUpLevel
   )
   const reset = useGameNotificationsStore((state) => state.reset)
+  const notifyGameEvent = useGameNotificationsStore(
+    (state) => state.notifyGameEvent
+  )
 
   useGameNotificationEventListeners(notifyGameEvent)
 
