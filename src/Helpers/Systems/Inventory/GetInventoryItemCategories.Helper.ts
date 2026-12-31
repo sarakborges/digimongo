@@ -6,7 +6,6 @@ import type {
   InventorySortComparator,
   OwnedCatalogItem
 } from './Inventory.Type'
-import { getInventoryItemTexts } from './GetInventoryItemTexts.Helper'
 
 const inventoryCategoryTextKeys: Partial<
   Record<string, Parameters<typeof getTexts>[0]>
@@ -42,11 +41,21 @@ export function getInventoryItemCategories(
           item.categoryId === category.id &&
           (quantities.get(item.id) ?? 0) > 0
       )
-        .map((item) => ({
-          ...item,
-          ...getInventoryItemTexts(item.id),
-          quantity: quantities.get(item.id) ?? 0
-        }))
+        .map((item) => {
+          const localizedTexts =
+            item.id === 'gift'
+              ? {
+                  name: getTexts('GAME_INVENTORY_ITEM_GIFT_NAME'),
+                  description: getTexts('GAME_INVENTORY_ITEM_GIFT_DESCRIPTION')
+                }
+              : {}
+
+          return {
+            ...item,
+            ...localizedTexts,
+            quantity: quantities.get(item.id) ?? 0
+          }
+        })
         .sort(sortItems)
 
       return {
