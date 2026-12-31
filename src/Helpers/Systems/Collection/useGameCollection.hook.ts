@@ -18,7 +18,6 @@ type UseGameCollectionProps = {
     patternId: string,
     composition: DigimonEvolutionSelection[]
   ) => Promise<boolean>
-  onAfterDecompose: () => void
 }
 
 export function useGameCollection({
@@ -26,14 +25,16 @@ export function useGameCollection({
   powerUpDigimon,
   updateDigimonNickname,
   decomposeDigimon,
-  evolveDigimon,
-  onAfterDecompose
+  evolveDigimon
 }: UseGameCollectionProps) {
   const selectedDigimonId = useDigimonCollectionStore(
     (state) => state.selectedDigimonId
   )
   const selectDigimon = useDigimonCollectionStore((state) => state.selectDigimon)
   const openDetails = useGameNavigationStore((state) => state.openDetails)
+  const returnFromDetails = useGameNavigationStore(
+    (state) => state.returnFromDetails
+  )
   const reset = useDigimonCollectionStore((state) => state.reset)
 
   useEffect(() => () => reset(), [reset])
@@ -78,9 +79,9 @@ export function useGameCollection({
     if (!succeeded) return false
 
     selectDigimon(null)
-    onAfterDecompose()
+    returnFromDetails()
     return true
-  }, [decomposeDigimon, onAfterDecompose, selectDigimon, selectedDigimon])
+  }, [decomposeDigimon, returnFromDetails, selectDigimon, selectedDigimon])
 
   return {
     handleOpenFromMap,

@@ -13,10 +13,7 @@ export function useGameController() {
   const location = usePlayerLocation()
   const cloudSession = usePlayerCloudSession(location.position)
   const navigation = useGameNavigation()
-  const player = useGamePlayerSession({
-    onAfterDecompose: () =>
-      navigation.transitionTo(navigation.detailsReturnDestination)
-  })
+  const player = useGamePlayerSession()
   const world = useGameWorldSession({
     profile: cloudSession.isReady ? player.profile.profile : null,
     location,
