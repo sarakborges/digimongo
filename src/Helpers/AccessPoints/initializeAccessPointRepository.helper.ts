@@ -1,4 +1,4 @@
-import { accessPointRepositoryState } from './AccessPointRepository.state'
+import { accessPointRepositoryState } from './accessPointRepository.state'
 import { initializeAccessPointCache } from './initializeAccessPointCache.helper'
 
 export function initializeAccessPointRepository(apiBaseUrl: string) {

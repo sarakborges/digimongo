@@ -1,4 +1,4 @@
-import { playerFriendsRealtimeState } from './PlayerFriendsRealtime.state'
+import { playerFriendsRealtimeState } from './playerFriendsRealtime.state'
 import type { PlayerFriendsRealtimeAction } from './PlayerFriendsRealtime.type'
 import { createPlayerFriendsRealtimeActionId } from './createPlayerFriendsRealtimeActionId.helper'
 import { getAuthenticatedPlayerFriendsRealtimeSocket } from './getAuthenticatedPlayerFriendsRealtimeSocket.helper'

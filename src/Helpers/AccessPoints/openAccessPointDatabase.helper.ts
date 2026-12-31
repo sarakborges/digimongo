@@ -1,4 +1,4 @@
-import { accessPointDatabaseState } from './AccessPointDatabase.state'
+import { accessPointDatabaseState } from './accessPointDatabase.state'
 
 import {
   ACCESS_POINT_CACHE_CELLS_STORE,

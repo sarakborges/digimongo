@@ -1,4 +1,4 @@
-import { accessPointRepositoryState } from './AccessPointRepository.state'
+import { accessPointRepositoryState } from './accessPointRepository.state'
 import { fetchAccessPointDatabaseVersion } from './fetchAccessPointDatabaseVersion.helper'
 import { openAccessPointDatabase } from './openAccessPointDatabase.helper'
 import { synchronizeAccessPointCacheVersion } from './synchronizeAccessPointCacheVersion.helper'

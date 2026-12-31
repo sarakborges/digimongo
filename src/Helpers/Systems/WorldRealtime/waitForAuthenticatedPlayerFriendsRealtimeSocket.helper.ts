@@ -1,4 +1,4 @@
-import { playerFriendsRealtimeState } from './PlayerFriendsRealtime.state'
+import { playerFriendsRealtimeState } from './playerFriendsRealtime.state'
 import { getAuthenticatedPlayerFriendsRealtimeSocket } from './getAuthenticatedPlayerFriendsRealtimeSocket.helper'
 
 export function waitForAuthenticatedPlayerFriendsRealtimeSocket(): Promise<WebSocket> {

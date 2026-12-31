@@ -1,4 +1,4 @@
-import { playerFriendsRealtimeState } from './PlayerFriendsRealtime.state'
+import { playerFriendsRealtimeState } from './playerFriendsRealtime.state'
 
 export function rejectPendingPlayerFriendsRealtimeActions(message: string) {
   playerFriendsRealtimeState.pendingActions.forEach((pending) => {
