@@ -1,45 +1,11 @@
-import type { ComponentProps } from 'react'
-
-import {
-  PlayerFriendsContext,
-  type PlayerFriendsContextValue
-} from '@/Helpers/Systems/Friends'
-
-import { ProfileTabs } from './ProfileTabs.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-const contextValue = {
-  actions: {
-    friends: {
-      friends: {
-        friends: [],
-        sentRequests: [],
-        receivedRequests: [],
-        friendCode: ''
-      },
-      isBusy: false
-    },
-    addFriend: async () => true,
-    acceptRequest: async () => undefined,
-    rejectRequest: async () => undefined,
-    cancelRequest: async () => undefined,
-    removeFriend: async () => true
-  },
-  notifyGameEvent: () => undefined,
-  isFriendsTabActive: false
-} as unknown as PlayerFriendsContextValue
+import { ProfileTabs } from '@/Components/organisms/ProfileTabs'
 
 const meta = {
-  title: 'Components/organisms/ProfileTabs/ProfileTabs',
+  title: 'Components/organisms/ProfileTabs',
   component: ProfileTabs,
-  tags: ['autodocs'],
-  decorators: [
-    (Story) => (
-      <PlayerFriendsContext.Provider value={contextValue}>
-        <Story />
-      </PlayerFriendsContext.Provider>
-    )
-  ]
+  tags: ['autodocs']
 } satisfies Meta<typeof ProfileTabs>
 
 export default meta
@@ -52,5 +18,5 @@ export const Default: Story = {
     friendSortMethod: 'name',
     friendSortDirection: 'ascending',
     onSortControlVisibilityChange: () => undefined
-  } as ComponentProps<typeof ProfileTabs>
+  }
 }

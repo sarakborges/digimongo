@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { PlayerNameModal } from './PlayerNameModal.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { PlayerNameModal } from '@/Components/organisms/PlayerNameModal'
+
 const meta = {
-  title: 'Components/organisms/PlayerNameModal/PlayerNameModal',
+  title: 'Components/organisms/PlayerNameModal',
   component: PlayerNameModal,
   tags: ['autodocs']
 } satisfies Meta<typeof PlayerNameModal>
@@ -14,7 +13,7 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    error: null,
+    error: '',
     onSubmit: () => undefined
-  } as unknown as ComponentProps<typeof PlayerNameModal>
+  }
 }
