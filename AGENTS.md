@@ -63,6 +63,40 @@ Regras:
   ter módulo independente.
 - Exceção técnica atualmente revisada: `src/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.component.tsx` permanece acima de 100 linhas porque é exclusivamente a raiz de composição que conecta o controller às três camadas de tela já separadas. Dividi-la em wrappers de repasse acrescentaria indireção sem responsabilidade própria; passar o controller inteiro às camadas aumentaria o acoplamento. Reavaliar quando os contratos dessas camadas mudarem.
 
+
+### Atomic Design — obrigatório
+
+Todos os componentes de aplicação devem ser organizados diretamente em uma destas categorias:
+
+```text
+src/Components/
+  atoms/
+  molecules/
+  organisms/
+  templates/
+  pages/
+```
+
+- **Atoms:** unidades visuais fundamentais, sem composição de outras partes da aplicação.
+- **Molecules:** combinações coesas de átomos que executam uma função de interface.
+- **Organisms:** seções completas da interface, compostas por átomos e moléculas.
+- **Templates:** estruturas de página e layouts reutilizáveis, sem conteúdo de uma tela específica.
+- **Pages:** telas concretas, conectadas aos dados e aos sistemas da aplicação.
+
+Cada componente deve estar em exatamente uma camada. Classificar pela responsabilidade real, não pelo tamanho, nome atual ou consumidor. Não manter diretórios adicionais por área ou domínio abaixo dessas camadas.
+
+O `DesignSystem`, mantido diretamente em `src/` e independente de gameplay, fica restrito a primitivos compartilhados, conceitualmente pertencentes à camada de atoms. Não duplicar um primitivo no `DesignSystem` e em `Components/atoms`.
+
+Um elemento nativo isolado, como um `span`, não justifica por si só um componente. Criar um átomo somente quando houver semântica, apresentação, comportamento, acessibilidade ou reutilização próprios.
+
+### GameData e catálogos
+
+- Cada entidade individual deve ter um arquivo próprio dentro do diretório do seu domínio, com nome kebab-case e sufixo semântico, por exemplo `src/GameData/Items/digimental-courage.item.ts`.
+- O `index.ts` do domínio exporta explicitamente as entidades desse diretório. Não criar arquivos que apenas reexportem módulos intermediários sem agregar uma API útil.
+- Não manter catálogos de entidades como grandes arrays JSON quando cada entrada pode ser um arquivo tipado individual.
+- Reservar `src/GameData/Catalogs` para conjuntos de dados do mundo e composições que sejam catálogos de fato, como wild Digimon pools, nests e configurações equivalentes.
+- Não usar `catalog-manifest`; a lista de entidades é determinada pelos exports do diretório do domínio.
+
 ### Sistemas, helpers e domínio
 
 Organizar código por responsabilidade, seguindo a separação usada no Into the Digital World:
@@ -74,13 +108,13 @@ src/
     reset.css
     vars.css
   Components/
-    Global/
-    Main/
-      Game/
-      Onboarding/
+    atoms/
+    molecules/
+    organisms/
+    templates/
+    pages/
   DesignSystem/
-    Button/
-    Input/
+  stores/
   Helpers/
     Systems/
       SystemName/
@@ -97,8 +131,8 @@ public/
 ```
 
 - `DesignSystem` fica diretamente em `src/DesignSystem`, fora de `Components`.
-- `Components/Global` é reservado exclusivamente a componentes de interface realmente compartilhados por áreas distintas. Não é uma pasta genérica para componentes que não se encaixam em outro lugar.
-- Componentes de uma área ficam agrupados no contexto correspondente, como `Components/Main/Game` e `Components/Main/Onboarding`. Dentro da área, os diretórios de componentes ficam como irmãos no mesmo nível. Não criar um diretório de componente dentro do diretório de outro componente.
+- Os componentes de aplicação ficam exclusivamente nas cinco camadas de Atomic Design; não manter agrupamentos paralelos por área (`Global`, `Main`, `Game`) ou diretórios de contexto que recriem hierarquias arbitrárias.
+- Os diretórios de cada componente ficam como irmãos dentro da camada correspondente. Nunca aninhar um componente no diretório de outro.
 - CSS global e tokens ficam em `src/Assets`; estilos específicos permanecem ao lado dos componentes.
 - Imagens estáticas servidas sem import ficam em `public/<categoria>`, organizadas por finalidade, como `public/digimons`.
 - Hooks de React ficam em `Helpers/Systems/<System>` e seguem o padrão `use<Name>.hook.ts`.
@@ -109,6 +143,7 @@ public/
 - Não colocar regras de gameplay dentro de componentes de apresentação.
 - Não acessar APIs externas, armazenamento ou DOM em helpers que deveriam ser funções puras.
 - Manter uma única fonte de verdade para cada estado. Não duplicar estado derivável.
+- Stores Zustand ficam em `src/stores`, separados dos hooks de integração e dos helpers. Um store representa somente estado/ações realmente compartilhados; dados remotos permanecem no TanStack Query.
 
 ## 2. Convenções de nomenclatura
 
@@ -219,6 +254,8 @@ Os imports devem manter os grupos visualmente separados por uma linha em branco.
 - Componentes e hooks devem obter textos com `getTexts`, de `src/Helpers/Language`; não inserir cópias literais em JSX, atributos acessíveis, títulos, placeholders, mensagens de erro ou notificações.
 - Textos compartilhados ficam agrupados por domínio em arquivos `*.texts.ts`, exportados pelo `index.ts` do idioma.
 - Use chaves explícitas e parâmetros nomeados no formato `{{NAME}}` para valores dinâmicos. Não concatenar frases localizadas em componentes.
+- Strings com interpolação JavaScript devem usar template literals (crases) e interpolação real, como `Hello ${content}`; não escrever `{content}` como placeholder literal dentro de uma string entre aspas simples.
+- Não manter `General` como diretório intermediário quando for a única subdivisão do idioma; os arquivos `*.texts.ts` ficam diretamente em `src/GameData/Texts/<Language>`, com o `index.ts` do idioma exportando-os.
 - `getTextLocale` fornece a localidade para datas e formatação dependente do idioma.
 - Nomes próprios, nomes de espécies e dados fornecidos pelo jogador não são textos de interface e não devem ser traduzidos automaticamente.
 - Ao adicionar um idioma, criar seu catálogo completo, registrá-lo em `src/Constants/Language.constants.ts` e incluí-lo no mapa de traduções de `getTexts`.

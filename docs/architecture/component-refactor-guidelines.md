@@ -273,3 +273,29 @@ O PR #193 permanece aberto. Esta documentação não autoriza merge ou deploy ne
 ---
 
 **Regra central:** entender o fluxo completo antes de modificar o componente; corrigir a responsabilidade real; validar e reportar uma unidade por vez.
+
+## 12. Regras arquiteturais adicionais — Atomic Design, stores, textos e GameData
+
+### Atomic Design
+
+A estrutura definitiva de componentes de aplicação é `src/Components/{atoms,molecules,organisms,templates,pages}`. Cada componente deve existir diretamente dentro de uma única camada, sem pastas intermediárias por área/domínio. `Global`, `Main` e `Main/Game` são estruturas legadas a eliminar progressivamente. Não aninhar diretórios de componentes.
+
+O `DesignSystem` continua independente de gameplay e reservado a primitivos compartilhados, conceitualmente átomos; não duplicar seus componentes dentro de `Components/atoms`. Elementos HTML isolados não justificam um componente por si só.
+
+### Nomenclatura
+
+Evitar o prefixo `Game` usado apenas como namespace da antiga pasta `Main/Game`. Manter o prefixo somente quando fizer parte do conceito de domínio ou distinguir responsabilidades. Não renomear mecanicamente: avaliar o significado, os consumidores, as stories e os imports em cada família.
+
+### Zustand
+
+Todo store Zustand fica em `src/stores`. Hooks permanecem em `Helpers/Systems`; helpers continuam separados por função. Não duplicar dados remotos do TanStack Query nos stores.
+
+### Textos
+
+Para interpolações de JavaScript, usar template literals com `${content}`, em vez de placeholders `{content}` dentro de strings entre aspas. Remover `General` quando for a única subdivisão do idioma; os arquivos `*.texts.ts` ficam diretamente em `Texts/<Language>`.
+
+### GameData
+
+Cada entidade de catálogo deve ser um arquivo `.ts` individual no diretório do domínio, como `Items/digimental-courage.item.ts`, e ser exportada por `Items/index.ts`. Não manter arquivos intermediários de simples reexportação nem `catalog-manifest`. `Catalogs` fica reservado a catálogos coletivos do mundo, como wild Digimon pools e nests. Não reintroduzir pools no frontend.
+
+Essas regras complementam as etapas pequenas e verificáveis descritas acima; não autorizam uma migração massiva em um único commit.
