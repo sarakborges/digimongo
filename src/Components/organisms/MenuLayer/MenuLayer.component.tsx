@@ -26,12 +26,7 @@ export const MenuLayer: FC<MenuLayerProps> = ({ onLogout }) => {
         <DigitalEncyclopediaScreen />
       )}
       {activeGameScreen === 'research' && <ResearchScreen />}
-      {activeGameScreen === 'quests' && (
-        <QuestsScreen
-          showIntroduction={!profile?.seenPages.includes('quests')}
-          onDismissIntroduction={() => markPageSeen('quests')}
-        />
-      )}
+      {activeGameScreen === 'quests' && <QuestsScreen />}
       {activeGameScreen === 'profile' && profile && <PlayerProfileScreen />}
     </>
   )
