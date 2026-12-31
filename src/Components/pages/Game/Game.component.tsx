@@ -1,5 +1,5 @@
-import { GameScene } from '@/Components/Main/Game/GameScene'
-import type { GameProps } from '@/Components/Main/Game/Game.type'
+import { GameScene } from '@/Components/templates/GameScene'
+import type { GameProps } from '@/Components/pages/Game/Game.type'
 
 import { useGameController } from '@/Helpers/Systems/Game'
 

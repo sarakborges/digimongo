@@ -1,13 +1,13 @@
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/Main/Game/GameScene/GameScene.style.css'
-import type { GameSceneProps } from '@/Components/Main/Game/GameScene/GameScene.type'
-import { GameSceneScreenLayers } from '@/Components/Main/Game/GameSceneScreenLayers'
-import { GameSceneWorldLayers } from '@/Components/Main/Game/GameSceneWorldLayers'
+import '@/Components/templates/GameScene/GameScene.style.css'
+import type { GameSceneProps } from '@/Components/templates/GameScene/GameScene.type'
+import { GameSceneScreenLayers } from '@/Components/templates/GameSceneScreenLayers'
+import { GameSceneWorldLayers } from '@/Components/templates/GameSceneWorldLayers'
 import { LevelUpModal } from '@/Components/Main/Game/LevelUpModal'
-import { GameWorldOverlay } from '@/Components/Main/Game/GameWorldOverlay'
+import { GameWorldOverlay } from '@/Components/pages/GameWorldOverlay'
 import { LoadingScreen } from '@/Components/Main/Game/LoadingScreen'
-import { Onboarding } from '@/Components/Main/Onboarding'
+import { Onboarding } from '@/Components/pages/Onboarding'
 
 export function GameScene({ controller, onLogout }: GameSceneProps) {
   const {

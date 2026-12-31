@@ -33,7 +33,7 @@ const controller = {
 } as unknown as GameSceneController
 
 const meta = {
-  title: 'Components/Main/Game/GameScene/GameScene',
+  title: 'Components/templates/GameScene/GameScene',
   component: GameScene,
   tags: ['autodocs']
 } satisfies Meta<typeof GameScene>
