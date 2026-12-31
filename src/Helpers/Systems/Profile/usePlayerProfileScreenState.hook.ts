@@ -6,20 +6,11 @@ export function usePlayerProfileScreenState() {
   const selectedFriend = usePlayerProfileScreenStore(
     (state) => state.selectedFriend
   )
-  const friendSortMethod = usePlayerProfileScreenStore(
-    (state) => state.friendSortMethod
-  )
-  const friendSortDirection = usePlayerProfileScreenStore(
-    (state) => state.friendSortDirection
-  )
   const friendSortControlVisible = usePlayerProfileScreenStore(
     (state) => state.friendSortControlVisible
   )
   const selectFriend = usePlayerProfileScreenStore(
     (state) => state.selectFriend
-  )
-  const sortFriendsBy = usePlayerProfileScreenStore(
-    (state) => state.sortFriendsBy
   )
   const setFriendSortControlVisible = usePlayerProfileScreenStore(
     (state) => state.setFriendSortControlVisible
@@ -31,11 +22,7 @@ export function usePlayerProfileScreenState() {
   return {
     selectedFriend,
     setSelectedFriend: selectFriend,
-    friendSortMethod,
-    friendSortDirection,
     friendSortControlVisible,
-    setFriendSortControlVisible,
-    handleSelectFriend: selectFriend,
-    handleFriendSort: sortFriendsBy
+    setFriendSortControlVisible
   }
 }

@@ -4,9 +4,9 @@ import { getTexts } from '@/Helpers/Language'
 import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
-import { FriendSortButton } from '@/Components/atoms/FriendSortButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import type { PlayerProfileScreenProps } from '@/Components/pages/PlayerProfileScreen/PlayerProfileScreen.type'
+import { FriendSortButton } from '@/Components/organisms/FriendSortButton'
 import { ProfileTabs } from '@/Components/organisms/ProfileTabs'
 
 export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
@@ -38,21 +38,11 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
       }
       controls={
         screen.friendSortControlVisible && !screen.selectedFriend ? (
-          <FriendSortButton
-            sortMethod={screen.friendSortMethod}
-            sortDirection={screen.friendSortDirection}
-            onSortChange={screen.handleFriendSort}
-          />
+          <FriendSortButton />
         ) : null
       }
     >
-      <ProfileTabs
-        selectedFriend={screen.selectedFriend}
-        onSelectFriend={screen.handleSelectFriend}
-        friendSortMethod={screen.friendSortMethod}
-        friendSortDirection={screen.friendSortDirection}
-        onSortControlVisibilityChange={screen.setFriendSortControlVisible}
-      />
+      <ProfileTabs />
     </ScreenLayout>
   )
 }
