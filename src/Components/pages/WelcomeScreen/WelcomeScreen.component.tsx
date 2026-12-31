@@ -4,17 +4,17 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
 
-import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
+import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop'
 import '@/Components/pages/WelcomeScreen/WelcomeScreen.style.css'
 import type { WelcomeScreenProps } from '@/Components/pages/WelcomeScreen/WelcomeScreen.type'
-import { WelcomeScreenAtmosphere } from '@/Components/pages/WelcomeScreenAtmosphere'
+import { WelcomeScreenAtmosphere } from '@/Components/atoms/WelcomeScreenAtmosphere'
 
 export const WelcomeScreen: FC<WelcomeScreenProps> = ({
   onCreateAccount,
   onSignIn
 }) => (
   <section className="welcome-screen">
-    <MainScreenBackdrop />
+    <ScreenBackdrop />
     <WelcomeScreenAtmosphere />
 
     <div className="welcome-screen-content">

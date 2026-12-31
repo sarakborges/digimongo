@@ -1,11 +1,11 @@
-import { MainScreenBackdrop } from './MainScreenBackdrop.component'
+import { ScreenBackdrop } from './ScreenBackdrop.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/MainScreenBackdrop',
-  component: MainScreenBackdrop,
+  title: 'Components/Main/ScreenBackdrop',
+  component: ScreenBackdrop,
   tags: ['autodocs']
-} satisfies Meta<typeof MainScreenBackdrop>
+} satisfies Meta<typeof ScreenBackdrop>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -19,7 +19,7 @@ export const Grid: Story = {
         minHeight: '320px'
       }}
     >
-      <MainScreenBackdrop pattern="grid" />
+      <ScreenBackdrop pattern="grid" />
       <h2>Grid backdrop</h2>
     </div>
   )
@@ -34,7 +34,7 @@ export const Scanlines: Story = {
         minHeight: '320px'
       }}
     >
-      <MainScreenBackdrop pattern="scanlines" />
+      <ScreenBackdrop pattern="scanlines" />
       <h2>Scanline backdrop</h2>
     </div>
   )

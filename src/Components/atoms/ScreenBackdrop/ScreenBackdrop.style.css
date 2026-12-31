@@ -1,4 +1,4 @@
-.main-screen-backdrop {
+.screen-backdrop {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -17,7 +17,7 @@
     );
 }
 
-.main-screen-backdrop[data-pattern='grid']::before {
+.screen-backdrop[data-pattern='grid']::before {
   position: absolute;
   inset: 0;
   background-image:
@@ -37,7 +37,7 @@
   opacity: 0.3;
 }
 
-.main-screen-backdrop[data-pattern='scanlines']::before {
+.screen-backdrop[data-pattern='scanlines']::before {
   position: absolute;
   inset: 0;
   background:

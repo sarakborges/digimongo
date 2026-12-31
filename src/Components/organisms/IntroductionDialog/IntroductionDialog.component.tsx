@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
 
-import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
+import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop'
 import '@/Components/organisms/IntroductionDialog/IntroductionDialog.style.css'
 import type { IntroductionDialogProps } from '@/Components/organisms/IntroductionDialog/IntroductionDialog.type'
 import { IntroductionDialogEnvironment } from '@/Components/atoms/IntroductionDialogEnvironment'
@@ -15,7 +15,7 @@ export const IntroductionDialog: FC<IntroductionDialogProps> = ({
   speaker
 }) => (
   <section className="introduction-dialog">
-    <MainScreenBackdrop pattern="scanlines" />
+    <ScreenBackdrop pattern="scanlines" />
     <IntroductionDialogEnvironment />
     <div className="introduction-dialog-panel">
       {speaker && <IntroductionDialogSpeaker {...speaker} />}
