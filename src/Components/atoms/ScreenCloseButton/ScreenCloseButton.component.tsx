@@ -1,7 +1,8 @@
 import { FaXmark } from 'react-icons/fa6'
 
-import { BottomScreenControl } from '@/Components/Main/Game/BottomScreenControl'
+import { Button } from '@/DesignSystem/Button'
 import type { ScreenCloseButtonProps } from '@/Components/atoms/ScreenCloseButton/ScreenCloseButton.type'
+import '@/Components/atoms/ScreenCloseButton/ScreenCloseButton.style.css'
 
 export function ScreenCloseButton({
   ariaLabel,
@@ -9,11 +10,16 @@ export function ScreenCloseButton({
   onClick
 }: ScreenCloseButtonProps) {
   return (
-    <BottomScreenControl
-      icon={<FaXmark aria-hidden="true" />}
-      ariaLabel={ariaLabel}
-      title={title}
-      onClick={onClick}
-    />
+    <div className="screen-close-button">
+      <Button
+        type="button"
+        size="control"
+        aria-label={ariaLabel}
+        title={title}
+        onClick={onClick}
+      >
+        <FaXmark aria-hidden="true" />
+      </Button>
+    </div>
   )
 }
