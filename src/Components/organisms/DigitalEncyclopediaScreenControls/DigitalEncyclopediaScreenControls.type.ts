@@ -1,7 +1,7 @@
 import type {
   DigitalEncyclopediaSortMethod,
   SortDirection
-} from '../../../../Types'
+} from '@/Types'
 
 export type DigitalEncyclopediaScreenControlsProps = {
   format: 'table' | 'list'

@@ -1,11 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { DigitalEncyclopediaScreenControls } from './DigitalEncyclopediaScreenControls.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { DigitalEncyclopediaScreenControls } from '@/Components/organisms/DigitalEncyclopediaScreenControls'
+
 const meta = {
-  title:
-    'Components/Main/Game/DigitalEncyclopediaScreenControls/DigitalEncyclopediaScreenControls',
+  title: 'Components/organisms/DigitalEncyclopediaScreenControls',
   component: DigitalEncyclopediaScreenControls,
   tags: ['autodocs']
 } satisfies Meta<typeof DigitalEncyclopediaScreenControls>
@@ -20,5 +18,5 @@ export const Default: Story = {
     sortDirection: 'ascending',
     onFormatChange: () => undefined,
     onSortChange: () => undefined
-  } as unknown as ComponentProps<typeof DigitalEncyclopediaScreenControls>
+  }
 }

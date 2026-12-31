@@ -5,7 +5,7 @@ import { getTexts } from '@/Helpers/Language'
 import { ListViewControls } from '@/Components/molecules/ListViewControls'
 import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
-import type { DigitalEncyclopediaScreenControlsProps } from '@/Components/Main/Game/DigitalEncyclopediaScreenControls/DigitalEncyclopediaScreenControls.type'
+import type { DigitalEncyclopediaScreenControlsProps } from '@/Components/organisms/DigitalEncyclopediaScreenControls/DigitalEncyclopediaScreenControls.type'
 
 export function DigitalEncyclopediaScreenControls({
   format,
