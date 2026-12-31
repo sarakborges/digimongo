@@ -1,5 +1,7 @@
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
+import { useDigitalEncyclopediaStore } from '@/stores/digitalEncyclopedia.store'
+
 import { useDigimonDetailsCarousel } from '@/Helpers/Systems/DigimonDetails'
 
 import { DigitalEncyclopediaDetail } from '@/Components/organisms/DigitalEncyclopediaDetail'
@@ -10,21 +12,28 @@ import { SwipePages } from '@/Components/molecules/SwipePages'
 
 export function DigitalEncyclopediaScreenContent({
   allSpeciesList,
-  selectedSpecies,
   sortMethod,
-  viewFormat,
-  onSelectSpecies
+  viewFormat
 }: DigitalEncyclopediaScreenContentProps) {
+  const selectedSpeciesId = useDigitalEncyclopediaStore(
+    (state) => state.selectedSpeciesId
+  )
+  const selectSpecies = useDigitalEncyclopediaStore(
+    (state) => state.selectSpecies
+  )
+  const selectedSpecies = selectedSpeciesId
+    ? DIGIMON_SPECIES[selectedSpeciesId]
+    : undefined
   const tabValues = allSpeciesList.map(({ id }) => id)
-  const selectedIndex = selectedSpecies
-    ? tabValues.indexOf(selectedSpecies.id)
+  const selectedIndex = selectedSpeciesId
+    ? tabValues.indexOf(selectedSpeciesId)
     : -1
   const carousel = useDigimonDetailsCarousel({
     canNavigatePrevious: selectedIndex > 0,
     canNavigateNext: selectedIndex >= 0 && selectedIndex < tabValues.length - 1,
     onNavigate: (direction) => {
       const speciesId = tabValues[selectedIndex + direction]
-      if (speciesId) onSelectSpecies(speciesId)
+      if (speciesId) selectSpecies(speciesId)
     }
   })
 
@@ -35,7 +44,6 @@ export function DigitalEncyclopediaScreenContent({
           allSpeciesList={allSpeciesList}
           sortMethod={sortMethod}
           viewFormat={viewFormat}
-          onSelectSpecies={onSelectSpecies}
         />
       </div>
       {selectedSpecies && (
@@ -56,7 +64,6 @@ export function DigitalEncyclopediaScreenContent({
             renderPage={(speciesId) => (
               <DigitalEncyclopediaDetail
                 species={DIGIMON_SPECIES[speciesId]}
-                onSelectSpecies={onSelectSpecies}
               />
             )}
           />

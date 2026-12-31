@@ -16,7 +16,6 @@ export const Default: Story = {
   args: {
     allSpeciesList: Object.values(DIGIMON_SPECIES),
     sortMethod: 'name',
-    viewFormat: 'table',
-    onSelectSpecies: () => undefined
+    viewFormat: 'table'
   }
 }

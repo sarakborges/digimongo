@@ -14,7 +14,6 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    species: Object.values(DIGIMON_SPECIES)[0],
-    onSelectSpecies: () => undefined
+    species: Object.values(DIGIMON_SPECIES)[0]
   }
 }

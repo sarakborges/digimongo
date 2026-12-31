@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 
+import { useDigitalEncyclopediaStore } from '@/stores/digitalEncyclopedia.store'
+
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 import { getDigitalEncyclopediaSortGroupLabel } from '@/Helpers/Systems/Encyclopedia'
 import { groupSortedItems } from '@/Helpers/Systems/Sorting'
@@ -16,9 +18,11 @@ import type { DigitalEncyclopediaListProps } from '@/Components/organisms/Digita
 export function DigitalEncyclopediaList({
   allSpeciesList,
   sortMethod,
-  viewFormat,
-  onSelectSpecies
+  viewFormat
 }: DigitalEncyclopediaListProps) {
+  const selectSpecies = useDigitalEncyclopediaStore(
+    (state) => state.selectSpecies
+  )
   const [searchTerm, setSearchTerm] = useState('')
   const locale = getTextLocale()
   const normalizedSearch = searchTerm.trim().toLocaleLowerCase(locale)
@@ -73,7 +77,7 @@ export function DigitalEncyclopediaList({
               meta: species.stage,
               description: species.stage
             })}
-            onSelect={(species) => onSelectSpecies(species.id)}
+            onSelect={(species) => selectSpecies(species.id)}
           />
         </ScrollArea>
       ) : (

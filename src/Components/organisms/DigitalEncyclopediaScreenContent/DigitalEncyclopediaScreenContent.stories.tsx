@@ -18,7 +18,6 @@ export const SpeciesList: Story = {
   args: {
     allSpeciesList: [species],
     sortMethod: 'name',
-    viewFormat: 'table',
-    onSelectSpecies: () => undefined
+    viewFormat: 'table'
   }
 }

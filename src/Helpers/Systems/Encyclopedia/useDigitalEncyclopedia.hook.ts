@@ -1,5 +1,6 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
+import { useDigitalEncyclopediaStore } from '@/stores/digitalEncyclopedia.store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
@@ -15,15 +16,21 @@ export function useDigitalEncyclopedia() {
   const handleOpenMenu = useGameNavigationStore(
     (state) => state.handleOpenMenu
   )
-  const [selectedSpeciesId, setSelectedSpeciesId] = useState<string | null>(
-    null
+  const selectedSpeciesId = useDigitalEncyclopediaStore(
+    (state) => state.selectedSpeciesId
   )
+  const selectSpecies = useDigitalEncyclopediaStore(
+    (state) => state.selectSpecies
+  )
+  const reset = useDigitalEncyclopediaStore((state) => state.reset)
   const [viewFormat, setViewFormat] = usePersistentDisplayFormat(
     'digimongo.encyclopedia.display-format'
   )
   const [sortMethod, setSortMethod] =
     useState<DigitalEncyclopediaSortMethod>('name')
   const [sortDirection, setSortDirection] = useState<SortDirection>('ascending')
+
+  useEffect(() => () => reset(), [reset])
 
   const allSpeciesList = useMemo(
     () =>
@@ -55,12 +62,12 @@ export function useDigitalEncyclopedia() {
     : undefined
   const handleBack = useCallback(() => {
     if (selectedSpecies) {
-      setSelectedSpeciesId(null)
+      selectSpecies(null)
       return
     }
 
     handleOpenMenu()
-  }, [handleOpenMenu, selectedSpecies])
+  }, [handleOpenMenu, selectSpecies, selectedSpecies])
   const handleSortChange = useCallback(
     (method: DigitalEncyclopediaSortMethod) => {
       setSortDirection((current) =>
@@ -79,7 +86,6 @@ export function useDigitalEncyclopedia() {
     sortMethod,
     sortDirection,
     handleBack,
-    handleSelectSpecies: setSelectedSpeciesId,
     handleSortChange
   }
 }

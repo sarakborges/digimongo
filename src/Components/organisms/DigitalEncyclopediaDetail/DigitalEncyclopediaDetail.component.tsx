@@ -1,3 +1,5 @@
+import { useDigitalEncyclopediaStore } from '@/stores/digitalEncyclopedia.store'
+
 import { getDigimonAttacks } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 
@@ -10,9 +12,11 @@ import { SpeciesIdentity } from '@/Components/molecules/SpeciesIdentity'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 
 export function DigitalEncyclopediaDetail({
-  species,
-  onSelectSpecies
+  species
 }: DigitalEncyclopediaDetailProps) {
+  const selectSpecies = useDigitalEncyclopediaStore(
+    (state) => state.selectSpecies
+  )
   const attacks = getDigimonAttacks(species.attackIds).map((attack) => ({
     label: getTexts(
       attack.type === 'fast' ? 'DIGIMON_ATTACK_FAST' : 'DIGIMON_ATTACK_CHARGED'
@@ -32,7 +36,7 @@ export function DigitalEncyclopediaDetail({
         <div className="digital-encyclopedia-detail-progression">
           <DigimonEvolutionCard
             species={species}
-            onSelectSpecies={onSelectSpecies}
+            onSelectSpecies={selectSpecies}
           />
           {species.referenceAttacks?.length ? (
             <DigimonAttacksSection
