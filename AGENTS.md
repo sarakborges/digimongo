@@ -147,20 +147,51 @@ public/
 
 ## 2. Convenções de nomenclatura
 
-- Componentes e tipos: `PascalCase`.
-- Funções, variáveis, props e hooks: `camelCase`.
-- Constantes globais: `SCREAMING_SNAKE_CASE`.
-- Arquivos de componente: `ComponentName.component.tsx`.
-- Arquivos de hook: `useFeatureName.hook.ts`.
-- Arquivos de estilo: `ComponentName.style.css`.
-- Arquivos de tipos: `TypeName.type.ts`, em PascalCase.
-- Classes de erro: `ErrorName.error.ts`, em PascalCase.
-- Módulos de estado mutável: `stateName.state.ts`, em camelCase.
-- Classes CSS: nomes semânticos, em kebab-case e escopados pelo componente.
+A nomenclatura é definida pela responsabilidade do módulo. Não aplicar uma única convenção de caixa a todos os caminhos.
 
-Seguir o padrão de classes usado no Into the Digital World: nomes planos, semânticos e em kebab-case, com o nome do componente como prefixo. O projeto não utiliza a sintaxe BEM.
+### Diretórios
 
-Exemplos do padrão real:
+- As cinco camadas de Atomic Design usam nomes fixos em minúsculas: `atoms`, `molecules`, `organisms`, `templates` e `pages`.
+- Cada diretório de componente é nomeado em PascalCase e fica diretamente dentro de sua camada: `Components/organisms/DataView`. Não criar subdiretórios por domínio dentro das camadas nem aninhar um componente no diretório de outro.
+- Os diretórios de componentes do `DesignSystem` também usam PascalCase: `DesignSystem/DataGrid`.
+- Diretórios de domínio/sistema em `Helpers` e `GameData` usam PascalCase: `Helpers/Systems/PlayerCloud`, `Helpers/DigimonEvolution`, `GameData/ReferenceAttacks`.
+- Os diretórios-raiz definidos pela arquitetura mantêm exatamente a grafia estabelecida: `Assets`, `Components`, `Constants`, `DesignSystem`, `GameData`, `Helpers`, `Types` e `stores`.
+- Diretórios de idioma usam o código adotado pelo projeto em PascalCase, como `Texts/En`. Não criar `General` ou outra pasta intermediária quando ela for a única subdivisão; os arquivos de texto ficam diretamente no diretório do idioma.
+- Categorias em `public` usam kebab-case, por exemplo `public/digimons`.
+
+### Arquivos
+
+| Responsabilidade | Padrão | Exemplo |
+| --- | --- | --- |
+| Componente | `ComponentName.component.tsx` | `DataView.component.tsx` |
+| Estilo do componente | `ComponentName.style.css` | `DataView.style.css` |
+| Story do componente | `ComponentName.stories.tsx` | `DataView.stories.tsx` |
+| Tipo local do componente | `ComponentName.type.ts` | `DataView.type.ts` |
+| Hook React | `useFeatureName.hook.ts` | `usePlayerProfile.hook.ts` |
+| Função helper | `functionName.helper.ts` | `getPlayerLevel.helper.ts` |
+| Store Zustand | `storeName.store.ts` | `gameNavigation.store.ts` |
+| Módulo de estado | `stateName.state.ts` | `playerCloudSession.state.ts` |
+| Classe de erro | `ErrorName.error.ts` | `PlayerCloudRequestError.error.ts` |
+| Tipo compartilhado | `TypeName.type.ts` | `DigimonField.type.ts` |
+| Entidade de GameData | `entity-name.entity-type.ts` | `digimental-courage.item.ts` |
+| Textos de interface | `DomainName.texts.ts` | `Authentication.texts.ts` |
+| Barrel público | `index.ts` | `Components/organisms/DataView/index.ts` |
+
+Regras complementares:
+
+- Componentes, tipos e classes de erro usam PascalCase. Funções, variáveis, propriedades, hooks, stores e módulos de estado usam camelCase. Constantes globais usam SCREAMING_SNAKE_CASE.
+- Arquivos de componentes, estilos, stories e tipos locais repetem exatamente o nome PascalCase do componente/diretório. Não abreviar nem introduzir variações de caixa entre o diretório e seus arquivos.
+- Tipos usados por um único componente podem ficar em seu diretório como `ComponentName.type.ts`. Tipos compartilhados ficam em `src/Types`, em arquivos próprios `TypeName.type.ts`.
+- Cada função helper fica em arquivo próprio. Não agrupar helpers independentes no mesmo módulo.
+- Cada entidade individual de `GameData` fica em arquivo próprio `.ts`, com nome kebab-case e sufixo semântico. Catálogos e dados não usam `.tsx`.
+- Não criar arquivos de passagem que apenas reexportem outro módulo, nem diretórios cujo único papel seja repetir o nome do domínio.
+- Ao renomear, atualizar o caminho, o nome exportado quando aplicável, todos os imports, barrels, stories, títulos de stories e seletores CSS no mesmo conjunto de mudança.
+
+### Classes CSS
+
+Classes CSS usam nomes semânticos em kebab-case, escopados pelo componente. Seguir o padrão plano do Into the Digital World; o projeto não utiliza BEM.
+
+Exemplos do padrão:
 
 ```css
 .dialog {
@@ -192,7 +223,6 @@ Regras para classes:
 - Não usar IDs como mecanismo de estilização.
 - Não criar classes para elementos que não precisem de estilo ou identificação própria.
 - Ao alterar código legado, preservar classes existentes que não façam parte do escopo; renomeá-las apenas quando a migração estiver incluída na tarefa.
-
 ## 3. Formatação e organização do código
 
 Prettier é obrigatório. A configuração do Digimongo deve seguir o estilo utilizado no Into the Digital World:
