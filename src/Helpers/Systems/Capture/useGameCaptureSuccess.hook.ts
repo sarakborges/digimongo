@@ -6,7 +6,7 @@ import type {
   DigimonEncounter
 } from '../../../Types'
 import { getTexts } from '../../Language'
-import { readPlayerCollection } from '../Collection/readPlayerCollection.helper'
+import { readPlayerCollection } from '../Collection/ReadPlayerCollection.Helper'
 import { performPlayerCaptureAction } from '../PlayerCloud'
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
