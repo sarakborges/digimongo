@@ -1,24 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { useIsMutating } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 
-import type {
-  AccessPointInteractionResult,
-  PointOfInterest
-} from '../../../Types'
+import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
+
+import { collectPointOfInterestReward } from './collectPointOfInterestReward.helper'
+
+import type { PointOfInterest } from '../../../Types'
 import { getTexts } from '../../Language'
 
 type UsePointOfInterestScreenProps = {
   point: PointOfInterest | null
-  onCollectReward: (
-    idempotencyKey: string
-  ) => Promise<AccessPointInteractionResult>
 }
 
-export function usePointOfInterestScreen({
-  point,
-  onCollectReward
-}: UsePointOfInterestScreenProps) {
+export function usePointOfInterestScreen({ point }: UsePointOfInterestScreenProps) {
   const [now, setNow] = useState(() => Date.now())
   const [saveError, setSaveError] = useState<string | null>(null)
   const [collectedCooldownUntil, setCollectedCooldownUntil] = useState(
@@ -26,8 +21,16 @@ export function usePointOfInterestScreen({
   )
   const pendingIdempotencyKey = useRef<string | null>(null)
   const isSavingRef = useRef(false)
-  const isSaving =
-    useIsMutating({ mutationKey: ['player-cloud', 'access-point'] }) > 0
+  const notifyGameEvent = useGameNotificationsStore(
+    (state) => state.notifyGameEvent
+  )
+  const { mutateAsync: collectReward, isPending: isSaving } = useMutation({
+    mutationKey: ['player-cloud', 'access-point'],
+    mutationFn: ({ idempotencyKey }: { idempotencyKey: string }) => {
+      if (!point) throw new Error('No Access Point is selected.')
+      return collectPointOfInterestReward(point.id, idempotencyKey)
+    }
+  })
   const cooldownUntil = Math.max(
     point?.cooldownUntil ?? 0,
     collectedCooldownUntil
@@ -64,7 +67,8 @@ export function usePointOfInterestScreen({
     pendingIdempotencyKey.current = idempotencyKey
 
     try {
-      const result = await onCollectReward(idempotencyKey)
+      const result = await collectReward({ idempotencyKey })
+      notifyGameEvent({ type: 'access-point-rewards', result })
       setCollectedCooldownUntil(result.cooldownUntil)
       setNow(Date.now())
       pendingIdempotencyKey.current = null

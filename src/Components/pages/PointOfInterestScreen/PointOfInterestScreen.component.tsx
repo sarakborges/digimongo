@@ -11,11 +11,8 @@ import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIn
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { PointOfInterestRewardControls } from '@/Components/molecules/PointOfInterestRewardControls'
 import { WorldPointDetails } from '@/Components/organisms/WorldPointDetails'
-import type { PointOfInterestScreenProps } from '@/Components/pages/PointOfInterestScreen/PointOfInterestScreen.type'
 
-export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
-  onCollectReward
-}) => {
+export const PointOfInterestScreen: FC = () => {
   const { profile, markPoiIntroductionSeen } = usePlayerProfile()
   const pointSelection = useWorldInteractionStore(
     (state) => state.selectedPointOfInterest
@@ -30,7 +27,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
         cooldownUntil: profile?.pointOfInterestCooldowns?.[pointSelection.id]
       }
     : null
-  const screen = usePointOfInterestScreen({ point, onCollectReward })
+  const screen = usePointOfInterestScreen({ point })
 
   if (!point) return null
 

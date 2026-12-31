@@ -8,10 +8,7 @@ import { DungeonScreen } from '@/Components/pages/DungeonScreen'
 import { PointOfInterestScreen } from '@/Components/pages/PointOfInterestScreen'
 import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.type'
 
-export function SceneWorldLayers({
-  capture,
-  onCollectPointOfInterestReward
-}: SceneWorldLayersProps) {
+export function SceneWorldLayers({ capture }: SceneWorldLayersProps) {
   const encounter = useWorldInteractionStore((state) => state.selectedEncounter)
   const selectedSpecies = encounter
     ? DIGIMON_SPECIES[encounter.speciesId]
@@ -22,9 +19,7 @@ export function SceneWorldLayers({
 
   return (
     <>
-      <PointOfInterestScreen
-        onCollectReward={onCollectPointOfInterestReward}
-      />
+      <PointOfInterestScreen />
       <DungeonScreen />
 
       {encounter && selectedSpecies && (

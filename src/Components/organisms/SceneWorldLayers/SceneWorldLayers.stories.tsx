@@ -28,17 +28,7 @@ const args = {
     handleCaptureExit: () => undefined,
     handleViewCapturedDigimon: () => undefined,
     handleSuccessReturn: () => undefined
-  },
-  onCollectPointOfInterestReward: async () => ({
-    cooldownUntil: 0,
-    rewards: {
-      experience: 0,
-      dailyBonus: 0,
-      digitalEnergy: 0,
-      items: [],
-      digitamas: []
-    }
-  })
+  }
 } satisfies SceneWorldLayersProps
 
 const meta = {

@@ -28,7 +28,6 @@ export function useGameWorldSession({
   })
 
   return {
-    interactions,
     map,
     capture
   }

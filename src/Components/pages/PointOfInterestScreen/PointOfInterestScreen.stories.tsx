@@ -15,7 +15,7 @@ const meta = {
         name: 'Agumon',
         category: 'Access point',
         categoryValue: 'Community landmark',
-        available: true,
+        available: false,
         osmUrl: 'https://www.openstreetmap.org/',
         latitude: -30.0346,
         longitude: -51.2177,
@@ -30,16 +30,5 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  args: {
-    onCollectReward: async () => ({
-      cooldownUntil: 1767272400000,
-      rewards: {
-        experience: 10,
-        dailyBonus: 0,
-        digitalEnergy: 5,
-        items: [],
-        digitamas: []
-      }
-    })
-  }
+  args: {}
 }

@@ -81,12 +81,7 @@ export function GameScene({ onLogout }: GameSceneProps) {
                 isMapActive={isMapActive}
                 onJoystickInput={world.map.handleJoystickInput}
               />
-              <SceneWorldLayers
-                capture={world.capture}
-                onCollectPointOfInterestReward={
-                  world.interactions.handleCollectPointOfInterestReward
-                }
-              />
+              <SceneWorldLayers capture={world.capture} />
               <SceneScreenLayers
                 collection={player.collection}
                 capture={world.capture}

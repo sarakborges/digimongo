@@ -16,7 +16,4 @@ type WorldCapture = Pick<
 
 export type SceneWorldLayersProps = {
   capture: WorldCapture
-  onCollectPointOfInterestReward: ReturnType<
-    typeof useGameWorldSession
-  >['interactions']['handleCollectPointOfInterestReward']
 }
