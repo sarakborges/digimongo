@@ -17,7 +17,7 @@
   text-align: left;
 }
 
-.capture-rewards-list-resource[data-density='compact'] [data-slot='resource-label'] {
+.capture-rewards-list-resources[data-density='compact'] .capture-rewards-list-resource [data-slot='resource-label'] {
   flex: 0 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
