@@ -2,7 +2,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 
-import type { DigimonCollectionSearchProps } from '@/Components/Main/Game/DigimonCollectionSearch/DigimonCollectionSearch.type'
+import type { DigimonCollectionSearchProps } from '@/Components/molecules/DigimonCollectionSearch/DigimonCollectionSearch.type'
 
 export function DigimonCollectionSearch({
   value,
