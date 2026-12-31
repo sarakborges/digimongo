@@ -2,8 +2,8 @@ import { GameDataTable } from '@/DesignSystem/GameDataTable'
 
 import { CollapsibleListGroup } from '@/Components/molecules/CollapsibleListGroup'
 import { InventoryItem } from '@/Components/molecules/InventoryItem'
-import '@/Components/Main/Game/InventoryCategory/InventoryCategory.style.css'
-import type { InventoryCategoryProps } from '@/Components/Main/Game/InventoryCategory/InventoryCategory.type'
+import '@/Components/organisms/InventoryCategory/InventoryCategory.style.css'
+import type { InventoryCategoryProps } from '@/Components/organisms/InventoryCategory/InventoryCategory.type'
 
 export function InventoryCategory({
   category,
