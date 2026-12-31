@@ -1,7 +1,7 @@
 import { useAppAuthentication } from './Helpers/Systems/Authentication'
 
 import { GameViewport } from './Components/templates/GameViewport'
-import { Authentication } from './Components/Main/Authentication'
+import { Authentication } from './Components/pages/Authentication'
 import { Game } from './Components/Main/Game'
 import { PreAuthenticationOnboarding } from './Components/pages/PreAuthenticationOnboarding'
 

@@ -6,10 +6,10 @@ import {
 } from '@/Helpers/Authentication/authenticate.helper'
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/Main/Authentication/Authentication.style.css'
-import type { AuthenticationProps } from '@/Components/Main/Authentication/Authentication.type'
-import { AuthenticationForm } from '@/Components/Main/AuthenticationForm'
-import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
+import '@/Components/pages/Authentication/Authentication.style.css'
+import type { AuthenticationProps } from '@/Components/pages/Authentication/Authentication.type'
+import { AuthenticationForm } from '@/Components/organisms/AuthenticationForm'
+import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop'
 
 export function Authentication({
   initialMode = 'login',
@@ -48,7 +48,7 @@ export function Authentication({
 
   return (
     <main className="authentication-screen">
-      <MainScreenBackdrop />
+      <ScreenBackdrop />
       <AuthenticationForm
         mode={mode}
         message={message}

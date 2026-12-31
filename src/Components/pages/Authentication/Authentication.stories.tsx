@@ -2,10 +2,10 @@ import type { ComponentProps } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Authentication } from '@/Components/Main/Authentication/Authentication.component'
+import { Authentication } from '@/Components/pages/Authentication/Authentication.component'
 
 const meta = {
-  title: 'Components/Main/Authentication/Authentication',
+  title: 'Components/pages/Authentication/Authentication',
   component: Authentication,
   tags: ['autodocs']
 } satisfies Meta<typeof Authentication>
