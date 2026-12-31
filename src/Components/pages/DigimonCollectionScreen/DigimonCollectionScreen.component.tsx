@@ -4,8 +4,10 @@ import { FaArrowDownAZ, FaBolt, FaClock, FaLayerGroup } from 'react-icons/fa6'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { DIGIMON_COLLECTION_TAB_VALUES } from '@/Constants/DigimonCollection.constants'
-import { getTexts } from '@/Helpers/Language'
+import { getTextLocale, getTexts } from '@/Helpers/Language'
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
+import { TabBar } from '@/Components/molecules/TabBar'
+import type { TabOption } from '@/Components/molecules/TabBar'
 import { useDigimonCollectionScreen } from '@/Helpers/Systems/Collection'
 import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
@@ -14,7 +16,6 @@ import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
-import { DigimonCollectionTabs } from '@/Components/molecules/DigimonCollectionTabs'
 import { ListViewControls } from '@/Components/molecules/ListViewControls'
 import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
@@ -33,6 +34,22 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   const handleBackToMenu = useGameNavigationStore(
     (state) => state.handleBackToMenu
   )
+  const tabs: TabOption<(typeof DIGIMON_COLLECTION_TAB_VALUES)[number]>[] = [
+    {
+      value: 'digimons',
+      label: getTexts('GAME_COLLECTION_TITLE'),
+      subtitle: getTexts('GAME_COLLECTION_CAPTURED_COUNT', {
+        '{{COUNT}}': screen.collectionCount.toLocaleString(getTextLocale())
+      })
+    },
+    {
+      value: 'digitamas',
+      label: getTexts('GAME_COLLECTION_DIGITAMAS_TITLE'),
+      subtitle: getTexts('GAME_COLLECTION_DIGITAMA_FOUND_COUNT', {
+        '{{COUNT}}': digitamas.length.toLocaleString(getTextLocale())
+      })
+    }
+  ]
   const sortOptions: ListSortOption<DigimonCollectionSortMethod>[] = [
     {
       value: 'recent',
@@ -73,10 +90,10 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         />
       }
       tabs={
-        <DigimonCollectionTabs
+        <TabBar
           activeTab={screen.activeTab}
-          collectionCount={screen.collectionCount}
-          digitamaCount={digitamas.length}
+          tabs={tabs}
+          ariaLabel={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
           onChange={swipe.navigateTo}
         />
       }
