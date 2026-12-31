@@ -1,20 +1,20 @@
 import { memo } from 'react'
 
 import { GameToastStack } from '@/Components/Main/Game/GameToastStack'
-import type { GameWorldOverlayProps } from '@/Components/Main/Game/GameWorldOverlay/GameWorldOverlay.type'
+import type { WorldOverlayProps } from '@/Components/organisms/WorldOverlay/WorldOverlay.type'
 import { Joystick } from '@/Components/Main/Game/Joystick'
 import { MainMenuButton } from '@/Components/Main/Game/MainMenuButton'
 import { MapAttribution } from '@/Components/Main/Game/MapAttribution'
 import { PlayerProfileButton } from '@/Components/Main/Game/PlayerProfileButton'
 import { QuestsButton } from '@/Components/Main/Game/QuestsButton'
 
-export const GameWorldOverlay = memo(function GameWorldOverlay({
+export const WorldOverlay = memo(function WorldOverlay({
   isMapActive,
   toasts,
   onJoystickInput,
   onDismissToast,
   onNavigate
-}: GameWorldOverlayProps) {
+}: WorldOverlayProps) {
   return (
     <>
       {isMapActive && <Joystick onInputChange={onJoystickInput} />}

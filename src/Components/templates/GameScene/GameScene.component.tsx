@@ -5,7 +5,7 @@ import type { GameSceneProps } from '@/Components/templates/GameScene/GameScene.
 import { SceneScreenLayers } from '@/Components/organisms/SceneScreenLayers'
 import { SceneWorldLayers } from '@/Components/organisms/SceneWorldLayers'
 import { LevelUpModal } from '@/Components/Main/Game/LevelUpModal'
-import { GameWorldOverlay } from '@/Components/Main/Game/GameWorldOverlay'
+import { WorldOverlay } from '@/Components/organisms/WorldOverlay'
 import { LoadingScreen } from '@/Components/Main/Game/LoadingScreen'
 import { Onboarding } from '@/Components/pages/Onboarding'
 
@@ -75,7 +75,7 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
             />
           ) : (
             <>
-              <GameWorldOverlay
+              <WorldOverlay
                 isMapActive={isMapActive}
                 toasts={player.notifications.gameToasts}
                 onJoystickInput={world.map.handleJoystickInput}
