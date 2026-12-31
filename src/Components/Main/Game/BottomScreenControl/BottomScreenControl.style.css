@@ -1,4 +1,4 @@
-.game-screen-bottom-control {
+.bottom-screen-control {
   position: absolute;
   z-index: 40;
   bottom: var(--space-4);

@@ -1,7 +1,7 @@
 import { FaXmark } from 'react-icons/fa6'
 
+import { BottomScreenControl } from '@/Components/Main/Game/BottomScreenControl'
 import type { GameScreenBackButtonProps } from '@/Components/Main/Game/GameScreenBackButton/GameScreenBackButton.type'
-import { GameScreenBottomControl } from '@/Components/Main/Game/GameScreenBottomControl'
 
 export function GameScreenBackButton({
   ariaLabel,
@@ -9,7 +9,7 @@ export function GameScreenBackButton({
   onClick
 }: GameScreenBackButtonProps) {
   return (
-    <GameScreenBottomControl
+    <BottomScreenControl
       icon={<FaXmark aria-hidden="true" />}
       ariaLabel={ariaLabel}
       title={title}
