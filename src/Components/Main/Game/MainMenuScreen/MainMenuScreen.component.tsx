@@ -3,7 +3,7 @@ import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
 
-import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
 import { LogoutConfirmationModal } from '@/Components/Main/Game/LogoutConfirmationModal'
 import type { MainMenuScreenProps } from '@/Components/Main/Game/MainMenuScreen/MainMenuScreen.type'
@@ -21,7 +21,7 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
       data-enter-animation="fade"
       aria-label={getTexts('GAME_PLAYER_OPTIONS')}
       closeButton={
-        <GameScreenBackButton
+        <ScreenCloseButton
           ariaLabel={getTexts('GAME_CLOSE_MENU_RETURN_TO_MAP')}
           title={getTexts('GAME_CLOSE_MENU')}
           onClick={() => onNavigate('map')}
