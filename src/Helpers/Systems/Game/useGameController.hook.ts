@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 import { useGameNavigation } from '../Navigation'
 import { usePlayerLocation } from '../Player'
@@ -25,6 +25,8 @@ export function useGameController() {
     onViewCapturedDigimon: player.collection.handleOpenFromMap,
     notifyGameEvent: player.notifications.notifyGameEvent
   })
+
+  useEffect(() => () => navigation.reset(), [navigation.reset])
 
   const handleLoadingFinished = useCallback(() => {
     setLoadingFinished(true)

@@ -16,6 +16,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 ### Alterações aplicadas desde o snapshot
 
 - **Controller:** `useGameController` não achata mais os retornos dos hooks por spread. Expõe os grupos `location`, `cloudSession`, `navigation`, `player` e `world`, além do estado de loading e de mapa ativo. `useGamePlayerSession` agrupa perfil, Digitamas, coleção e notificações; `useGameWorldSession` agrupa interações, mapa e captura.
+- **Navegação global:** `useGameNavigation` consome o store Zustand `useGameNavigationStore`, que centraliza tela ativa, destino de retorno dos detalhes e chave de transição. `useGameController` mantém a instância compartilhada e reseta o store ao desmontar a sessão. Nesta unidade, a API do hook foi preservada; a retirada dos repasses de navegação entre `GameScene`, `SceneScreenLayers`, `WorldOverlay` e `MenuLayer` fica para a próxima etapa.
 - **Camadas de jogo:** `GameSceneScreenLayers` e `GameSceneWorldLayers` recebem contratos específicos dos domínios consumidos, em vez do controller completo. Foram removidos os helpers de repasse `getGameMenuLayerProps` e `getGameWorldOverlayProps`.
 - **Inventário:** `InventoryScreenTabs` foi removido; `InventoryScreen` compõe diretamente `GameSwipePages`. `useInventoryScreen` não recebe mais sete argumentos posicionais: lê inventário e perfil por seus hooks proprietários.
 - **Overlay de requisições:** a prop `enabled` foi removida de `GameRequestOverlay`, pois o consumidor sempre passava `true`.
