@@ -1,7 +1,7 @@
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerFriends } from '@/Helpers/Systems/Friends'
 
-import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
+import { EmptyState } from '@/Components/Main/Game/EmptyState'
 import { PlayerFriendRequestItem } from '@/Components/Main/Game/PlayerFriendRequestItem'
 import type { PlayerFriendRequestsPageProps } from '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage.type'
 import '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage.style.css'
@@ -29,7 +29,7 @@ export function PlayerFriendRequestsPage({
       <div className="player-friend-requests-list" role="list">
         {requests.length === 0 ? (
           <div className="player-friend-requests-empty" role="listitem">
-            <GameEmptyState
+            <EmptyState
               title={getTexts(
                 mode === 'received'
                   ? 'GAME_FRIENDS_RECEIVED_EMPTY_TITLE'

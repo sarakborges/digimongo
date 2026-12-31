@@ -1,4 +1,4 @@
-export type GameEmptyStateProps = {
+export type EmptyStateProps = {
   title: string
   description?: string
   state?: 'empty' | 'no-results'

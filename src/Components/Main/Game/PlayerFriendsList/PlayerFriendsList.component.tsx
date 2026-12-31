@@ -6,7 +6,7 @@ import {
   getVisibleFriends
 } from '@/Helpers/Systems/Friends'
 
-import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
+import { EmptyState } from '@/Components/Main/Game/EmptyState'
 import { GroupedList } from '@/Components/Main/Game/GroupedList'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import { PlayerFriendGiftStatus } from '@/Components/Main/Game/PlayerFriendGiftStatus'
@@ -40,7 +40,7 @@ export function PlayerFriendsList({
 
   if (friends.length === 0) {
     return (
-      <GameEmptyState
+      <EmptyState
         title={getTexts('GAME_FRIENDS_LIST_EMPTY_TITLE')}
         description={getTexts('GAME_FRIENDS_LIST_EMPTY_DESCRIPTION')}
       />
@@ -76,7 +76,7 @@ export function PlayerFriendsList({
           />
         </GameScreenScrollArea>
       ) : (
-        <GameEmptyState
+        <EmptyState
           title={getTexts('GAME_FRIENDS_LIST_NO_RESULTS_TITLE')}
           description={getTexts('GAME_FRIENDS_LIST_NO_RESULTS_DESCRIPTION')}
         />

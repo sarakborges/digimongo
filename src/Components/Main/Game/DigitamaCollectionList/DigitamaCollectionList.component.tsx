@@ -7,7 +7,7 @@ import { GameDataTable } from '@/DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 
 import type { DigitamaCollectionListProps } from '@/Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList.type'
-import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
+import { EmptyState } from '@/Components/Main/Game/EmptyState'
 import '@/Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList.style.css'
 
 export function DigitamaCollectionList({
@@ -15,7 +15,7 @@ export function DigitamaCollectionList({
 }: DigitamaCollectionListProps) {
   if (digitamas.length === 0) {
     return (
-      <GameEmptyState
+      <EmptyState
         title={getTexts('GAME_COLLECTION_NO_DIGITAMAS_TITLE')}
         description={getTexts('GAME_COLLECTION_NO_DIGITAMAS_DESCRIPTION')}
       />
