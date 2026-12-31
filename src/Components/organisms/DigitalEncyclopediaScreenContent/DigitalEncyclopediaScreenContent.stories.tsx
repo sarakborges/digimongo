@@ -1,12 +1,12 @@
-import { DigitalEncyclopediaScreenContent } from './DigitalEncyclopediaScreenContent.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DIGIMON_SPECIES } from '../../../../Constants/Digimon.constants'
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
+import { DigitalEncyclopediaScreenContent } from '@/Components/organisms/DigitalEncyclopediaScreenContent'
 
 const species = Object.values(DIGIMON_SPECIES)[0]
 
 const meta = {
-  title: 'Components/Main/Game/DigitalEncyclopediaScreenContent',
+  title: 'Components/organisms/DigitalEncyclopediaScreenContent',
   component: DigitalEncyclopediaScreenContent,
   tags: ['autodocs']
 } satisfies Meta<typeof DigitalEncyclopediaScreenContent>

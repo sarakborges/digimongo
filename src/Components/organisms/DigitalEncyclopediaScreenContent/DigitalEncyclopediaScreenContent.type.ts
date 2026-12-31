@@ -1,7 +1,7 @@
 import type {
   DigimonSpecies,
   DigitalEncyclopediaSortMethod
-} from '../../../../Types'
+} from '@/Types'
 
 export type DigitalEncyclopediaScreenContentProps = {
   allSpeciesList: DigimonSpecies[]

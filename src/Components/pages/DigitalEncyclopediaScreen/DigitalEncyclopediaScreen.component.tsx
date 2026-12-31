@@ -3,7 +3,7 @@ import { useDigitalEncyclopedia } from '@/Helpers/Systems/Encyclopedia'
 
 import '@/Components/pages/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.style.css'
 import type { DigitalEncyclopediaScreenProps } from '@/Components/pages/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.type'
-import { DigitalEncyclopediaScreenContent } from '@/Components/Main/Game/DigitalEncyclopediaScreenContent'
+import { DigitalEncyclopediaScreenContent } from '@/Components/organisms/DigitalEncyclopediaScreenContent'
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { DigitalEncyclopediaScreenControls } from '@/Components/organisms/DigitalEncyclopediaScreenControls'
