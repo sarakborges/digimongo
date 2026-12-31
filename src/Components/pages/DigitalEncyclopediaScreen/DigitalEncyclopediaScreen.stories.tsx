@@ -1,11 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { DigitalEncyclopediaScreen } from './DigitalEncyclopediaScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { DigitalEncyclopediaScreen } from '@/Components/pages/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.component'
+
 const meta = {
-  title:
-    'Components/pages/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen',
+  title: 'Components/pages/DigitalEncyclopediaScreen',
   component: DigitalEncyclopediaScreen,
   tags: ['autodocs']
 } satisfies Meta<typeof DigitalEncyclopediaScreen>
@@ -18,5 +16,5 @@ export const Default: Story = {
     showIntroduction: true,
     onDismissIntroduction: () => undefined,
     onBack: () => undefined
-  } as unknown as ComponentProps<typeof DigitalEncyclopediaScreen>
+  }
 }

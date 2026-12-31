@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { MainMenuScreen } from './MainMenuScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { MainMenuScreen } from '@/Components/pages/MainMenuScreen/MainMenuScreen.component'
+
 const meta = {
-  title: 'Components/pages/MainMenuScreen/MainMenuScreen',
+  title: 'Components/pages/MainMenuScreen',
   component: MainMenuScreen,
   tags: ['autodocs']
 } satisfies Meta<typeof MainMenuScreen>
@@ -16,5 +15,5 @@ export const Default: Story = {
   args: {
     onNavigate: () => undefined,
     onLogout: () => undefined
-  } as unknown as ComponentProps<typeof MainMenuScreen>
+  }
 }

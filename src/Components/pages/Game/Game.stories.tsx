@@ -1,7 +1,6 @@
-import type { ComponentProps } from 'react'
-
-import { Game } from './Game.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { Game } from '@/Components/pages/Game/Game.component'
 
 const meta = {
   title: 'Components/pages/Game',
@@ -15,5 +14,5 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     onLogout: () => undefined
-  } as unknown as ComponentProps<typeof Game>
+  }
 }

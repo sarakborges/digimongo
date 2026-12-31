@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { DungeonScreen } from './DungeonScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { DungeonScreen } from '@/Components/pages/DungeonScreen/DungeonScreen.component'
+
 const meta = {
-  title: 'Components/pages/DungeonScreen/DungeonScreen',
+  title: 'Components/pages/DungeonScreen',
   component: DungeonScreen,
   tags: ['autodocs']
 } satisfies Meta<typeof DungeonScreen>
@@ -17,16 +16,16 @@ export const Default: Story = {
     point: {
       id: 'sample-id',
       name: 'Agumon',
-      category: 'Sample value',
-      categoryValue: 'Sample value',
+      category: 'Dungeon',
+      categoryValue: 'Training ground',
       available: true,
-      osmUrl: 'Sample value',
-      latitude: 1,
-      longitude: 1,
+      osmUrl: 'https://www.openstreetmap.org/',
+      latitude: -30.0346,
+      longitude: -51.2177,
       tags: {}
     },
     showIntroduction: true,
     onDismissIntroduction: () => undefined,
     onClose: () => undefined
-  } as unknown as ComponentProps<typeof DungeonScreen>
+  }
 }

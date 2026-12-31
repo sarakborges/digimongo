@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { DigimonDetailsScreen } from './DigimonDetailsScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { DigimonDetailsScreen } from '@/Components/pages/DigimonDetailsScreen/DigimonDetailsScreen.component'
+
 const meta = {
-  title: 'Components/pages/DigimonDetailsScreen/DigimonDetailsScreen',
+  title: 'Components/pages/DigimonDetailsScreen',
   component: DigimonDetailsScreen,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonDetailsScreen>
@@ -25,5 +24,5 @@ export const Default: Story = {
     activeIndex: 0,
     onNavigate: () => undefined,
     onAction: async () => true
-  } as unknown as ComponentProps<typeof DigimonDetailsScreen>
+  }
 }
