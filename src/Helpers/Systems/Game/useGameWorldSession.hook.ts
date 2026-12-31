@@ -7,7 +7,6 @@ type UseGameWorldSessionProps = {
   profile: Parameters<typeof useGameWorld>[0]['profile']
   location: ReturnType<typeof usePlayerLocation>
   initialWorldSnapshot: WorldSnapshot | null
-  onTransition: () => void
   onViewCapturedDigimon: (digimonId: string) => void
 }
 
@@ -15,7 +14,6 @@ export function useGameWorldSession({
   profile,
   location,
   initialWorldSnapshot,
-  onTransition,
   onViewCapturedDigimon
 }: UseGameWorldSessionProps) {
   const interactions = useGameWorldInteractions()
@@ -29,7 +27,6 @@ export function useGameWorldSession({
   })
   const capture = useGameCaptureFlow({
     removeEncounter: map.removeEncounter,
-    onTransition,
     onClearEncounter: interactions.handleClearEncounter,
     onViewCapturedDigimon,
   })

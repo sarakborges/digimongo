@@ -6,19 +6,20 @@ import { useGameCaptureSuccess } from './useGameCaptureSuccess.hook'
 
 type UseGameCaptureFlowProps = {
   removeEncounter: (encounterId: string) => Promise<boolean>
-  onTransition: () => void
   onClearEncounter: () => void
   onViewCapturedDigimon: (digimonId: string) => void
 }
 
 export function useGameCaptureFlow({
   removeEncounter,
-  onTransition,
   onClearEncounter,
   onViewCapturedDigimon
 }: UseGameCaptureFlowProps) {
   const handleReturnToMap = useGameNavigationStore(
     (state) => state.handleReturnToMap
+  )
+  const triggerTransition = useGameNavigationStore(
+    (state) => state.triggerTransition
   )
   const captureSuccess = useGameCaptureSuccess({ onClearEncounter })
   const { lastCapturedDigimon, clearLastCapture } = captureSuccess
@@ -30,8 +31,8 @@ export function useGameCaptureFlow({
 
   const handleCaptureExit = useCallback(() => {
     onClearEncounter()
-    onTransition()
-  }, [onClearEncounter, onTransition])
+    triggerTransition()
+  }, [onClearEncounter, triggerTransition])
 
   const handleViewCapturedDigimon = useCallback(() => {
     if (!lastCapturedDigimon) return

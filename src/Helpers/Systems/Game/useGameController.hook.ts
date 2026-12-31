@@ -18,7 +18,6 @@ export function useGameController() {
     profile: cloudSession.isReady ? player.profile.profile : null,
     location,
     initialWorldSnapshot: cloudSession.initialWorldSnapshot,
-    onTransition: navigation.triggerTransition,
     onViewCapturedDigimon: player.collection.handleOpenFromMap
   })
   const hasActiveWorldInteraction = useWorldInteractionStore(
