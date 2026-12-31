@@ -1,13 +1,13 @@
 import type { ComponentProps } from 'react'
 
-import { QuestsScreen } from './QuestsScreen.component'
+import { ResearchScreen } from './ResearchScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/QuestsScreen/QuestsScreen',
-  component: QuestsScreen,
+  title: 'Components/pages/ResearchScreen/ResearchScreen',
+  component: ResearchScreen,
   tags: ['autodocs']
-} satisfies Meta<typeof QuestsScreen>
+} satisfies Meta<typeof ResearchScreen>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -16,6 +16,6 @@ export const Default: Story = {
   args: {
     showIntroduction: true,
     onDismissIntroduction: () => undefined,
-    onClose: () => undefined
-  } as unknown as ComponentProps<typeof QuestsScreen>
+    onBack: () => undefined
+  } as unknown as ComponentProps<typeof ResearchScreen>
 }

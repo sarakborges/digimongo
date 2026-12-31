@@ -14,7 +14,7 @@ import { WorkInProgress } from '@/Components/Main/Game/WorkInProgress'
 import type {
   ResearchScreenProps,
   ResearchTab
-} from '@/Components/Main/Game/ResearchScreen/ResearchScreen.type'
+} from '@/Components/pages/ResearchScreen/ResearchScreen.type'
 
 export const ResearchScreen: FC<ResearchScreenProps> = ({
   showIntroduction,

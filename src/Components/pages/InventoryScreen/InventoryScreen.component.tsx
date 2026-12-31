@@ -10,10 +10,10 @@ import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { SwipePages } from '@/Components/Main/Game/SwipePages'
 import { TabBar } from '@/Components/Main/Game/TabBar'
 import type { TabOption } from '@/Components/Main/Game/TabBar'
-import type { InventoryScreenProps } from '@/Components/Main/Game/InventoryScreen/InventoryScreen.type'
-import { InventoryScreenControls } from '@/Components/Main/Game/InventoryScreenControls'
-import { InventoryScreenStatus } from '@/Components/Main/Game/InventoryScreenStatus'
-import { InventoryScreenTabPage } from '@/Components/Main/Game/InventoryScreenTabPage'
+import type { InventoryScreenProps } from '@/Components/pages/InventoryScreen/InventoryScreen.type'
+import { InventoryScreenControls } from '@/Components/pages/InventoryScreenControls'
+import { InventoryScreenStatus } from '@/Components/pages/InventoryScreenStatus'
+import { InventoryScreenTabPage } from '@/Components/pages/InventoryScreenTabPage'
 
 const inventoryTabValues: readonly InventoryScreenTab[] = ['items', 'resources']
 

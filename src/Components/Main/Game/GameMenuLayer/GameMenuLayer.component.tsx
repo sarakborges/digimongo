@@ -4,11 +4,11 @@ import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { DigitalEncyclopediaScreen } from '@/Components/pages/DigitalEncyclopediaScreen'
 import type { GameMenuLayerProps } from '@/Components/Main/Game/GameMenuLayer/GameMenuLayer.type'
-import { InventoryScreen } from '@/Components/Main/Game/InventoryScreen'
-import { MainMenuScreen } from '@/Components/Main/Game/MainMenuScreen'
-import { PlayerProfileScreen } from '@/Components/Main/Game/PlayerProfileScreen'
-import { QuestsScreen } from '@/Components/Main/Game/QuestsScreen'
-import { ResearchScreen } from '@/Components/Main/Game/ResearchScreen'
+import { InventoryScreen } from '@/Components/pages/InventoryScreen'
+import { MainMenuScreen } from '@/Components/pages/MainMenuScreen'
+import { PlayerProfileScreen } from '@/Components/pages/PlayerProfileScreen'
+import { QuestsScreen } from '@/Components/pages/QuestsScreen'
+import { ResearchScreen } from '@/Components/pages/ResearchScreen'
 
 export const GameMenuLayer: FC<GameMenuLayerProps> = ({
   screen,

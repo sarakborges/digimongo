@@ -7,7 +7,7 @@ import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { GameWorkInProgress } from '@/Components/Main/Game/GameWorkInProgress'
-import type { QuestsScreenProps } from '@/Components/Main/Game/QuestsScreen/QuestsScreen.type'
+import type { QuestsScreenProps } from '@/Components/pages/QuestsScreen/QuestsScreen.type'
 
 export const QuestsScreen: FC<QuestsScreenProps> = ({
   showIntroduction,

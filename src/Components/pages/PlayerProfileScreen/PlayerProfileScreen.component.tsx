@@ -6,8 +6,8 @@ import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile'
 import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { PlayerFriendsSortButton } from '@/Components/Main/Game/PlayerFriendsSortButton'
-import type { PlayerProfileScreenProps } from '@/Components/Main/Game/PlayerProfileScreen/PlayerProfileScreen.type'
-import { PlayerProfileScreenTabs } from '@/Components/Main/Game/PlayerProfileScreenTabs'
+import type { PlayerProfileScreenProps } from '@/Components/pages/PlayerProfileScreen/PlayerProfileScreen.type'
+import { PlayerProfileScreenTabs } from '@/Components/pages/PlayerProfileScreenTabs'
 
 export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
   onClose

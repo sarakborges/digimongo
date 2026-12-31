@@ -4,7 +4,7 @@ import { MainMenuScreen } from './MainMenuScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/MainMenuScreen/MainMenuScreen',
+  title: 'Components/pages/MainMenuScreen/MainMenuScreen',
   component: MainMenuScreen,
   tags: ['autodocs']
 } satisfies Meta<typeof MainMenuScreen>
