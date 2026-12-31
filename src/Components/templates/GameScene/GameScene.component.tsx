@@ -6,7 +6,7 @@ import { SceneScreenLayers } from '@/Components/organisms/SceneScreenLayers'
 import { SceneWorldLayers } from '@/Components/organisms/SceneWorldLayers'
 import { LevelUpModal } from '@/Components/organisms/LevelUpModal'
 import { WorldOverlay } from '@/Components/organisms/WorldOverlay'
-import { LoadingScreen } from '@/Components/Main/Game/LoadingScreen'
+import { LoadingScreen } from '@/Components/organisms/LoadingScreen'
 import { Onboarding } from '@/Components/pages/Onboarding'
 
 export function GameScene({ controller, onLogout }: GameSceneProps) {
