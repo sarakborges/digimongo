@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
   title:
-    'Components/Main/Game/ProfileLevelProgress/ProfileLevelProgress',
+    'Components/molecules/ProfileLevelProgress/ProfileLevelProgress',
   component: ProfileLevelProgress,
   tags: ['autodocs']
 } satisfies Meta<typeof ProfileLevelProgress>

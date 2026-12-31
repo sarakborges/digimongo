@@ -7,8 +7,8 @@ import { usePlayerFriendActions } from '@/Helpers/Systems/Friends'
 
 import { Button } from '@/DesignSystem/Button'
 
-import type { FriendProfileActionsProps } from '@/Components/Main/Game/FriendProfileActions/FriendProfileActions.type'
-import '@/Components/Main/Game/FriendProfileActions/FriendProfileActions.style.css'
+import type { FriendProfileActionsProps } from '@/Components/molecules/FriendProfileActions/FriendProfileActions.type'
+import '@/Components/molecules/FriendProfileActions/FriendProfileActions.style.css'
 
 export function FriendProfileActions({
   friend,

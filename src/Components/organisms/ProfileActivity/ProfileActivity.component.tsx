@@ -2,9 +2,9 @@ import type { FC } from 'react'
 
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
-import '@/Components/Main/Game/ProfileActivity/ProfileActivity.style.css'
-import type { ProfileActivityProps } from '@/Components/Main/Game/ProfileActivity/ProfileActivity.type'
-import { PlayerProfileLevelProgress } from '@/Components/Main/Game/PlayerProfileLevelProgress'
+import '@/Components/organisms/ProfileActivity/ProfileActivity.style.css'
+import type { ProfileActivityProps } from '@/Components/organisms/ProfileActivity/ProfileActivity.type'
+import { ProfileLevelProgress } from '@/Components/molecules/ProfileLevelProgress'
 import { PlayerProfileMetricsList } from '@/Components/Main/Game/PlayerProfileMetricsList'
 import { PlayerProfileStreaks } from '@/Components/Main/Game/PlayerProfileStreaks'
 
@@ -24,7 +24,7 @@ export const ProfileActivity: FC<ProfileActivityProps> = ({
     <section className="player-profile-activity">
       <div className="player-profile-activity-progress">
         {showProgress && (
-          <PlayerProfileLevelProgress experience={profile.experience} />
+          <ProfileLevelProgress experience={profile.experience} />
         )}
         <PlayerProfileStreaks dailyStreaks={dailyStreaks} />
       </div>

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { FriendProfileActions } from '@/Components/Main/Game/FriendProfileActions'
-import type { FriendProfileActionsProps } from '@/Components/Main/Game/FriendProfileActions/FriendProfileActions.type'
+import { FriendProfileActions } from '@/Components/molecules/FriendProfileActions'
+import type { FriendProfileActionsProps } from '@/Components/molecules/FriendProfileActions/FriendProfileActions.type'
 
 const actionsProps = {
   friend: {
@@ -33,7 +33,7 @@ const actionsProps = {
 
 const meta = {
   title:
-    'Components/Main/Game/FriendProfileActions/FriendProfileActions',
+    'Components/molecules/FriendProfileActions/FriendProfileActions',
   component: FriendProfileActions,
   tags: ['autodocs']
 } satisfies Meta<typeof FriendProfileActions>

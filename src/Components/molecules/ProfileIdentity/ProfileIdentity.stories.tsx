@@ -4,7 +4,7 @@ import { ProfileIdentity } from './ProfileIdentity.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/ProfileIdentity/ProfileIdentity',
+  title: 'Components/molecules/ProfileIdentity/ProfileIdentity',
   component: ProfileIdentity,
   tags: ['autodocs']
 } satisfies Meta<typeof ProfileIdentity>
