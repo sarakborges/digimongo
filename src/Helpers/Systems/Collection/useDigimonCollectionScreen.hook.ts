@@ -10,7 +10,7 @@ import { usePlayerCloudState } from '../PlayerCloud'
 import { usePlayerProfile } from '../Profile'
 import { getNextSortDirection } from '../Sorting/Index'
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
-import { getDigimonStageIndex } from './getDigimonStageIndex.helper'
+import { getDigimonStageIndex } from './GetDigimonStageIndex.Helper'
 import { readPlayerCollection } from './readPlayerCollection.helper'
 import { usePersistentDigimonCollectionSort } from './usePersistentDigimonCollectionSort.hook'
 

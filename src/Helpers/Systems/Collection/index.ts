@@ -3,7 +3,7 @@ export { usePlayerCollection } from './usePlayerCollection.hook'
 export { useGameCollection } from './useGameCollection.hook'
 export { useDigimonCollectionScreen } from './useDigimonCollectionScreen.hook'
 export { getDigimonCollectionSortGroupLabel } from './GetDigimonCollectionSortGroupLabel.Helper'
-export { getDigimonStageIndex } from './getDigimonStageIndex.helper'
+export { getDigimonStageIndex } from './GetDigimonStageIndex.Helper'
 export { usePersistentDigimonCollectionSort } from './usePersistentDigimonCollectionSort.hook'
 
 export { getDigimonCollectionEmptyState } from './GetDigimonCollectionEmptyState.Helper'
