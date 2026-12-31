@@ -255,6 +255,7 @@ Os imports devem manter os grupos visualmente separados por uma linha em branco.
 - Textos compartilhados ficam agrupados por domínio em arquivos `*.texts.ts`, exportados pelo `index.ts` do idioma.
 - Use chaves explícitas e parâmetros nomeados no formato `{{NAME}}` para valores dinâmicos. Não concatenar frases localizadas em componentes.
 - Strings com interpolação JavaScript devem usar template literals (crases) e interpolação real, como `Hello ${content}`; não escrever `{content}` como placeholder literal dentro de uma string entre aspas simples.
+- Para textos localizados em `*.texts.ts` com tokens substituídos por `getTexts` (ex.: `{{NAME}}`), usar template literals com crases, preservando os tokens; não trocar esses marcadores por `${NAME}` nem alterar o contrato do helper.
 - Não manter `General` como diretório intermediário quando for a única subdivisão do idioma; os arquivos `*.texts.ts` ficam diretamente em `src/GameData/Texts/<Language>`, com o `index.ts` do idioma exportando-os.
 - `getTextLocale` fornece a localidade para datas e formatação dependente do idioma.
 - Nomes próprios, nomes de espécies e dados fornecidos pelo jogador não são textos de interface e não devem ser traduzidos automaticamente.

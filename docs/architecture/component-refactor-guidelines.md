@@ -292,7 +292,7 @@ Todo store Zustand fica em `src/stores`. Hooks permanecem em `Helpers/Systems`; 
 
 ### Textos
 
-Para interpolações de JavaScript, usar template literals com `${content}`, em vez de placeholders `{content}` dentro de strings entre aspas. Remover `General` quando for a única subdivisão do idioma; os arquivos `*.texts.ts` ficam diretamente em `Texts/<Language>`.
+Para interpolações de JavaScript, usar template literals com `${content}`, em vez de placeholders `{content}` dentro de strings entre aspas. Em `*.texts.ts`, tokens processados por `getTexts` (como `{{NAME}}`) ficam em template literals com crases, preservando o formato de substituição. Remover `General` quando for a única subdivisão do idioma; os arquivos `*.texts.ts` ficam diretamente em `Texts/<Language>`.
 
 ### GameData
 
