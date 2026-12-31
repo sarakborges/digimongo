@@ -1,15 +1,17 @@
-import { useEffect } from 'react'
+import { useMutation } from '@tanstack/react-query'
 
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
-import type { CollectPointOfInterestRewardVariables, UseGameWorldInteractionsProps } from './GameWorldInteractions.type'
+import type {
+  CollectPointOfInterestRewardVariables,
+  UseGameWorldInteractionsProps
+} from './GameWorldInteractions.type'
 import { collectPointOfInterestReward } from './collectPointOfInterestReward.helper'
 import { useClearWorldInteractionSelection } from './useClearWorldInteractionSelection.hook'
 import { useCloseWorldInteractionSelection } from './useCloseWorldInteractionSelection.hook'
 import { useCollectPointOfInterestReward } from './useCollectPointOfInterestReward.hook'
 import { useSelectWorldEncounter } from './useSelectWorldEncounter.hook'
 import { useWorldInteractionSelection } from './useWorldInteractionSelection.hook'
-import { useMutation } from '@tanstack/react-query'
 
 export function useGameWorldInteractions({
   onTransition,
@@ -27,7 +29,6 @@ export function useGameWorldInteractions({
   const setSelectedDungeon = useWorldInteractionStore(
     (state) => state.setSelectedDungeon
   )
-  const reset = useWorldInteractionStore((state) => state.reset)
   const { mutateAsync: collectReward, isPending: isCollectingReward } =
     useMutation({
       mutationKey: ['player-cloud', 'access-point'],
@@ -37,8 +38,6 @@ export function useGameWorldInteractions({
       }: CollectPointOfInterestRewardVariables) =>
         collectPointOfInterestReward(pointId, idempotencyKey)
     })
-
-  useEffect(() => () => reset(), [reset])
 
   const handlePointOfInterestSelect = useWorldInteractionSelection(
     setSelectedPointOfInterest
