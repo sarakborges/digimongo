@@ -8,7 +8,7 @@ import type {
   InventorySortDirection,
   InventorySortMethod
 } from './Inventory.type'
-import { getInventoryItemCategories } from './getInventoryItemCategories.helper'
+import { getInventoryItemCategories } from './GetInventoryItemCategories.Helper'
 import { getInventoryResourceCategories } from './GetInventoryResourceCategories.Helper'
 import { getInventorySortComparator } from './getInventorySortComparator.helper'
 import { usePlayerInventory } from './usePlayerInventory.hook'
