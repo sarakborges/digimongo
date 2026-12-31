@@ -10,7 +10,7 @@ import type {
 } from './Inventory.type'
 import { getInventoryItemCategories } from './GetInventoryItemCategories.Helper'
 import { getInventoryResourceCategories } from './GetInventoryResourceCategories.Helper'
-import { getInventorySortComparator } from './getInventorySortComparator.helper'
+import { getInventorySortComparator } from './GetInventorySortComparator.Helper'
 import { usePlayerInventory } from './usePlayerInventory.hook'
 
 export function useInventoryScreen() {
