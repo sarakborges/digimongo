@@ -16,7 +16,6 @@ export function ListSortScreen<Value extends string>({
   sortDirection,
   sortOptions,
   sortMenuLabel,
-  sortButtonLabel: customSortButtonLabel,
   onSortChange
 }: ListSortScreenProps<Value>) {
   const [open, setOpen] = useState(false)
@@ -26,12 +25,10 @@ export function ListSortScreen<Value extends string>({
   )
   const sortLabel = selectedOption?.label ?? sortOptions[0]?.label ?? ''
   const directionLabel = getSortDirectionLabel(sortDirection)
-  const sortButtonLabel =
-    customSortButtonLabel ??
-    getTexts('GAME_COLLECTION_SORT_BUTTON_LABEL', {
-      '{{METHOD}}': sortLabel,
-      '{{DIRECTION}}': directionLabel
-    })
+  const sortButtonLabel = getTexts('GAME_COLLECTION_SORT_BUTTON_LABEL', {
+    '{{METHOD}}': sortLabel,
+    '{{DIRECTION}}': directionLabel
+  })
 
   useEffect(() => {
     if (!open) return

@@ -5,6 +5,5 @@ export type ListSortScreenProps<Value extends string = string> = {
   sortDirection: 'ascending' | 'descending'
   sortOptions: ListSortOption<Value>[]
   sortMenuLabel?: string
-  sortButtonLabel?: string
   onSortChange: (value: Value) => void
 }

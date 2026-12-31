@@ -1,14 +1,14 @@
-import { ListSortScreen } from './ListSortScreen.component'
 import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
+import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-const sortOptions: GameListSortOption<'name' | 'quantity'>[] = [
+const sortOptions: ListSortOption<'name' | 'quantity'>[] = [
   { value: 'name', label: 'Name', icon: 'A–Z' },
   { value: 'quantity', label: 'Quantity', icon: '123' }
 ]
 
 const meta = {
-  title: 'Game/ListSortScreen',
+  title: 'Components/organisms/ListSortScreen',
   component: ListSortScreen,
   tags: ['autodocs']
 } satisfies Meta<typeof ListSortScreen>

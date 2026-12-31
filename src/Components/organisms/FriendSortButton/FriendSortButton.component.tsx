@@ -1,7 +1,6 @@
 import { FaArrowDownAZ, FaHashtag } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
-import { getSortDirectionLabel } from '@/Helpers/Systems/Sorting'
 import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
@@ -16,16 +15,6 @@ export function FriendSortButton() {
   const sortFriendsBy = usePlayerProfileScreenStore(
     (state) => state.sortFriendsBy
   )
-  const directionLabel = getSortDirectionLabel(sortDirection)
-  const methodLabel = getTexts(
-    sortMethod === 'friendCode'
-      ? 'GAME_FRIENDS_FRIEND_CODE_LABEL'
-      : 'GAME_COLLECTION_SORT_NAME'
-  )
-  const sortLabel = getTexts('GAME_FRIENDS_SORT_BUTTON_LABEL', {
-    '{{METHOD}}': methodLabel,
-    '{{DIRECTION}}': directionLabel
-  })
 
   return (
     <ListSortScreen
@@ -43,7 +32,6 @@ export function FriendSortButton() {
           icon: <FaHashtag aria-hidden="true" />
         }
       ]}
-      sortButtonLabel={sortLabel}
       onSortChange={sortFriendsBy}
     />
   )
