@@ -6,8 +6,8 @@ import { Button } from '@/DesignSystem/Button'
 
 import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback'
 import { CaptureRewardsList } from '@/Components/Main/Game/CaptureRewardsList'
-import '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.style.css'
-import type { CaptureSuccessScreenProps } from '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.type'
+import '@/Components/pages/CaptureSuccessScreen/CaptureSuccessScreen.style.css'
+import type { CaptureSuccessScreenProps } from '@/Components/pages/CaptureSuccessScreen/CaptureSuccessScreen.type'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
 export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({

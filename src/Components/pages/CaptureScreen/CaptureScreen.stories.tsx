@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
-import { CaptureScreen } from '@/Components/Main/Game/CaptureScreen/CaptureScreen.component'
+import { CaptureScreen } from '@/Components/pages/CaptureScreen/CaptureScreen.component'
 
 const species = Object.values(DIGIMON_SPECIES)[0]
 const encounter: DigimonEncounter = {
@@ -33,7 +33,7 @@ const encounter: DigimonEncounter = {
 }
 
 const meta = {
-  title: 'Components/Main/Game/CaptureScreen',
+  title: 'Components/pages/CaptureScreen',
   component: CaptureScreen,
   tags: ['autodocs']
 } satisfies Meta<typeof CaptureScreen>

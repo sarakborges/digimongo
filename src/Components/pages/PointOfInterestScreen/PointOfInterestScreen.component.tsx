@@ -8,7 +8,7 @@ import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIn
 import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { PointOfInterestRewardControls } from '@/Components/Main/Game/PointOfInterestRewardControls'
 import { WorldPointScreen } from '@/Components/Main/Game/WorldPointScreen'
-import type { PointOfInterestScreenProps } from '@/Components/Main/Game/PointOfInterestScreen/PointOfInterestScreen.type'
+import type { PointOfInterestScreenProps } from '@/Components/pages/PointOfInterestScreen/PointOfInterestScreen.type'
 
 export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   point,

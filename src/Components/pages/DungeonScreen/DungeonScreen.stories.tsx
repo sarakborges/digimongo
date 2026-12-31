@@ -4,7 +4,7 @@ import { DungeonScreen } from './DungeonScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/DungeonScreen/DungeonScreen',
+  title: 'Components/pages/DungeonScreen/DungeonScreen',
   component: DungeonScreen,
   tags: ['autodocs']
 } satisfies Meta<typeof DungeonScreen>

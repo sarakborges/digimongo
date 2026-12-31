@@ -2,7 +2,7 @@ import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
 
-import type { DungeonScreenProps } from '@/Components/Main/Game/DungeonScreen/DungeonScreen.type'
+import type { DungeonScreenProps } from '@/Components/pages/DungeonScreen/DungeonScreen.type'
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { WorldPointScreen } from '@/Components/Main/Game/WorldPointScreen'

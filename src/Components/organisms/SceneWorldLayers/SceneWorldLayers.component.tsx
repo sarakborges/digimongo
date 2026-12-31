@@ -2,11 +2,11 @@ import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
-import { CaptureScreen } from '@/Components/Main/Game/CaptureScreen'
-import { CaptureSuccessScreen } from '@/Components/Main/Game/CaptureSuccessScreen'
-import { DungeonScreen } from '@/Components/Main/Game/DungeonScreen'
+import { CaptureScreen } from '@/Components/pages/CaptureScreen'
+import { CaptureSuccessScreen } from '@/Components/pages/CaptureSuccessScreen'
+import { DungeonScreen } from '@/Components/pages/DungeonScreen'
 import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.type'
-import { PointOfInterestScreen } from '@/Components/Main/Game/PointOfInterestScreen'
+import { PointOfInterestScreen } from '@/Components/pages/PointOfInterestScreen'
 
 export function SceneWorldLayers({
   interactions,

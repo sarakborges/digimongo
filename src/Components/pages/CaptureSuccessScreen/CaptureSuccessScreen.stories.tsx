@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
-import { CaptureSuccessScreen } from '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.component'
+import { CaptureSuccessScreen } from '@/Components/pages/CaptureSuccessScreen/CaptureSuccessScreen.component'
 
 const species = Object.values(DIGIMON_SPECIES)[0]
 
 const meta = {
-  title: 'Components/Main/Game/CaptureSuccessScreen',
+  title: 'Components/pages/CaptureSuccessScreen',
   component: CaptureSuccessScreen,
   tags: ['autodocs']
 } satisfies Meta<typeof CaptureSuccessScreen>

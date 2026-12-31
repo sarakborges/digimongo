@@ -4,7 +4,7 @@ import { PointOfInterestScreen } from './PointOfInterestScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/PointOfInterestScreen/PointOfInterestScreen',
+  title: 'Components/pages/PointOfInterestScreen/PointOfInterestScreen',
   component: PointOfInterestScreen,
   tags: ['autodocs']
 } satisfies Meta<typeof PointOfInterestScreen>
