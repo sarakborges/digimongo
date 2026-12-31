@@ -1,8 +1,8 @@
 import { getTexts } from '@/Helpers/Language'
 import { useGameController } from '@/Helpers/Systems/Game'
 
-import '@/Components/templates/GameScene/GameScene.style.css'
-import type { GameSceneProps } from '@/Components/templates/GameScene/GameScene.type'
+import '@/Components/templates/GameScene/GameScene.Style.css'
+import type { GameSceneProps } from '@/Components/templates/GameScene/GameScene.Type'
 import { SceneScreenLayers } from '@/Components/organisms/SceneScreenLayers'
 import { SceneWorldLayers } from '@/Components/organisms/SceneWorldLayers'
 import { LevelUpModal } from '@/Components/organisms/LevelUpModal'

@@ -1,2 +1,2 @@
-export { GameScene } from './GameScene.component'
-export type { GameSceneProps } from './GameScene.type'
+export { GameScene } from './GameScene.Component'
+export type { GameSceneProps } from './GameScene.Type'
