@@ -7,7 +7,7 @@ import {
   useDigimonDetailsCarousel,
   useDigimonDetailsPages,
   useDigimonDetailsScreenDialogs
-} from '@/Helpers/Systems/DigimonDetails'
+} from '@/Helpers/Systems/DigimonDetails/Index'
 
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'

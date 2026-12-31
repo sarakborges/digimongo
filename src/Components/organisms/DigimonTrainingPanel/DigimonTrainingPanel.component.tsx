@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
-import { useDigimonTrainingPanelData } from '@/Helpers/Systems/DigimonDetails'
+import { useDigimonTrainingPanelData } from '@/Helpers/Systems/DigimonDetails/Index'
 
 import '@/Components/organisms/DigimonTrainingPanel/DigimonTrainingPanel.style.css'
 import type { DigimonTrainingPanelProps } from '@/Components/organisms/DigimonTrainingPanel/DigimonTrainingPanel.type'

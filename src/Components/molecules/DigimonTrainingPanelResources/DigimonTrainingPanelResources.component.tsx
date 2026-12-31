@@ -1,7 +1,7 @@
 import { FaBolt, FaGaugeHigh, FaMicrochip } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
-import { useDigimonTrainingPanelData } from '@/Helpers/Systems/DigimonDetails'
+import { useDigimonTrainingPanelData } from '@/Helpers/Systems/DigimonDetails/Index'
 
 import { GameListItem } from '@/DesignSystem/GameListItem'
 
