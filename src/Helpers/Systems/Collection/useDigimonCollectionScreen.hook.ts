@@ -5,12 +5,11 @@ import type { DigimonCollectionSortMethod } from '../../../Types'
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
-import { getTextLocale, getTexts } from '../../Language'
+import { getTextLocale } from '../../Language'
 import { usePlayerCloudState } from '../PlayerCloud'
 import { usePlayerProfile } from '../Profile'
 import { getNextSortDirection } from '../Sorting/Index'
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
-import { getDigimonCollectionSortLabel } from './getDigimonCollectionSortLabel.helper'
 import { getDigimonStageIndex } from './getDigimonStageIndex.helper'
 import { readPlayerCollection } from './readPlayerCollection.helper'
 import { usePersistentDigimonCollectionSort } from './usePersistentDigimonCollectionSort.hook'
@@ -135,11 +134,6 @@ export function useDigimonCollectionScreen() {
     sortMethod,
     sortDirection,
     visibleDigimons,
-    sortLabel: getDigimonCollectionSortLabel(sortMethod),
-    sortDirectionLabel:
-      sortDirection === 'ascending'
-        ? getTexts('GAME_COLLECTION_SORT_ASCENDING')
-        : getTexts('GAME_COLLECTION_SORT_DESCENDING'),
     handleSortMethodChange
   }
 }
