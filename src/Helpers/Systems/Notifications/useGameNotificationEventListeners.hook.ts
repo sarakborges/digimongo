@@ -4,7 +4,7 @@ import { PLAYER_CLOUD_REQUEST_FAILED_EVENT } from '../PlayerCloud/requestPlayerC
 import { handleFriendRequestReceivedEvent } from './handleFriendRequestReceivedEvent.helper'
 import { handleFriendRequestStatusEvent } from './handleFriendRequestStatusEvent.helper'
 import { handlePlayerCloudRequestFailedEvent } from './handlePlayerCloudRequestFailedEvent.helper'
-import type { NotifyGameEvent } from './UseGameNotifications.type'
+import type { NotifyGameEvent } from './UseGameNotifications.Type'
 
 import {
   FRIEND_REQUEST_RECEIVED_EVENT,
