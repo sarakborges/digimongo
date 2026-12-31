@@ -1,11 +1,11 @@
-import { WorldPointScreenHeader } from './WorldPointScreenHeader.component'
+import { WorldPointHeader } from './WorldPointHeader.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/WorldPointScreenHeader',
-  component: WorldPointScreenHeader,
+  title: 'Components/molecules/WorldPointHeader',
+  component: WorldPointHeader,
   tags: ['autodocs']
-} satisfies Meta<typeof WorldPointScreenHeader>
+} satisfies Meta<typeof WorldPointHeader>
 
 export default meta
 type Story = StoryObj<typeof meta>

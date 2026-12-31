@@ -1,13 +1,13 @@
 import { useState } from 'react'
 
-import '@/Components/Main/Game/WorldPointScreenHeader/WorldPointScreenHeader.style.css'
-import type { WorldPointScreenHeaderProps } from '@/Components/Main/Game/WorldPointScreenHeader/WorldPointScreenHeader.type'
+import '@/Components/molecules/WorldPointHeader/WorldPointHeader.style.css'
+import type { WorldPointHeaderProps } from '@/Components/molecules/WorldPointHeader/WorldPointHeader.type'
 
-export function WorldPointScreenHeader({
+export function WorldPointHeader({
   accent,
   name,
   imageUrl
-}: WorldPointScreenHeaderProps) {
+}: WorldPointHeaderProps) {
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null)
   const imageVisible = Boolean(imageUrl) && failedImageUrl !== imageUrl
 
