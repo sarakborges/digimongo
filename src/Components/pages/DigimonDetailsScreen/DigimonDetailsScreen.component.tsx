@@ -11,9 +11,9 @@ import {
   useDigimonDetailsPages,
   useDigimonDetailsScreenDialogs
 } from '@/Helpers/Systems/DigimonDetails'
-import { useGameNavigation } from '@/Helpers/Systems/Navigation'
 
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { DigimonDetailsCarousel } from '@/Components/organisms/DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '@/Components/organisms/DigimonDetailsScreenActions'
@@ -32,7 +32,9 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   }
 
   const species = DIGIMON_SPECIES[digimon.speciesId]
-  const navigation = useGameNavigation()
+  const returnFromDetails = useGameNavigationStore(
+    (state) => state.returnFromDetails
+  )
   const navigateSelectedDigimon = useDigimonCollectionStore(
     (state) => state.navigateSelectedDigimon
   )
@@ -59,7 +61,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         <ScreenCloseButton
           ariaLabel={getTexts('GAME_DETAILS_BACK_LABEL')}
           title={getTexts('UI_BACK_TO_COLLECTION')}
-          onClick={navigation.returnFromDetails}
+          onClick={returnFromDetails}
         />
       }
       controls={
