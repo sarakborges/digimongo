@@ -6,6 +6,7 @@ import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
 import { getTextLocale } from '../../Language'
+import { getDigimonCollectionSortDefaultDirection } from '../Profile/GetDigimonCollectionSortDefaultDirection.Helper'
 import { usePlayerProfile } from '../Profile'
 import { getNextSortDirection } from '../Sorting/Index'
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
@@ -108,7 +109,7 @@ export function useDigimonCollectionScreen() {
         sortMethod,
         sortDirection,
         method,
-        method === 'name' || method === 'stage' ? 'ascending' : 'descending'
+        getDigimonCollectionSortDefaultDirection(method)
       )
 
       setSort({ method, direction })
