@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { WorldPointDetails } from './WorldPointDetails.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { WorldPointDetails } from '@/Components/organisms/WorldPointDetails'
+
 const meta = {
-  title: 'Components/organisms/WorldPointDetails/WorldPointDetails',
+  title: 'Components/organisms/WorldPointDetails',
   component: WorldPointDetails,
   tags: ['autodocs']
 } satisfies Meta<typeof WorldPointDetails>
@@ -18,13 +17,13 @@ export const Default: Story = {
     point: {
       id: 'sample-id',
       name: 'Agumon',
-      category: 'Sample value',
-      categoryValue: 'Sample value',
+      category: 'Access point',
+      categoryValue: 'Community landmark',
       available: true,
-      osmUrl: 'Sample value',
-      latitude: 1,
-      longitude: 1,
+      osmUrl: 'https://www.openstreetmap.org/',
+      latitude: -30.0346,
+      longitude: -51.2177,
       tags: {}
     }
-  } as unknown as ComponentProps<typeof WorldPointDetails>
+  }
 }

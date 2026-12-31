@@ -1,9 +1,9 @@
 import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.type'
 
-import { SceneScreenLayers } from './SceneScreenLayers.component'
+import { SceneScreenLayers } from '@/Components/organisms/SceneScreenLayers'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-const args = {
+const args: SceneScreenLayersProps = {
   navigation: {
     activeGameScreen: 'menu',
     screenTransitionKey: 0,
@@ -30,7 +30,7 @@ const args = {
     handleCaptureFlashEnd: () => undefined
   },
   onLogout: () => undefined
-} as unknown as SceneScreenLayersProps
+}
 
 const meta = {
   title: 'Components/organisms/SceneScreenLayers',
