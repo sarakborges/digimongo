@@ -1,5 +1,5 @@
 import { PLAYER_CLOUD_STATE_QUERY_KEY } from './PlayerCloud.constants'
-import { getPlayerCloudState } from './getPlayerCloudState.helper'
+import { getPlayerCloudState } from './GetPlayerCloudState.Helper'
 import { requirePlayerCloudState } from './requirePlayerCloudState.helper'
 
 export function getPlayerCloudStateQueryOptions() {
