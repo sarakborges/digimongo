@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import type { PointOfInterest } from '../../../../Types'
+import type { PointOfInterest } from '@/Types'
 
 export type WorldPointDetailsVariant = 'access-point' | 'dungeon'
 

@@ -7,7 +7,7 @@ import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import '@/Components/organisms/WorldPointDetails/WorldPointDetails.style.css'
 import type { WorldPointDetailsProps } from '@/Components/organisms/WorldPointDetails/WorldPointDetails.type'
-import { WorldPointDetailsHeader } from '@/Components/organisms/WorldPointDetailsHeader'
+import { WorldPointDetailsHeader } from '@/Components/Main/Game/WorldPointScreenHeader'
 
 export const WorldPointDetails: FC<WorldPointDetailsProps> = ({
   variant,
