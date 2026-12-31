@@ -1,6 +1,9 @@
-import type { CatalogItem, ItemCategory } from '../../Types'
-import categories from '../Catalogs/item-categories.json'
-import items from '../Catalogs/items.json'
+import type { CatalogItem } from '@/Types'
 
-export const ITEM_CATEGORIES = categories as ItemCategory[]
-export const ITEM_CATALOG = items as CatalogItem[]
+import { GIFT_ITEM } from './gift.item'
+import { ITEM_CATEGORIES } from './item-categories.catalog'
+
+export { GIFT_ITEM } from './gift.item'
+export { ITEM_CATEGORIES } from './item-categories.catalog'
+
+export const ITEM_CATALOG: CatalogItem[] = [GIFT_ITEM]

@@ -13,7 +13,6 @@ export type InventorySortComparator = (
 export type OwnedCatalogItem = CatalogItem & {
   quantity: number
   icon?: ReactNode
-  artwork?: string
 }
 
 export type InventoryCategoryGroup = {
