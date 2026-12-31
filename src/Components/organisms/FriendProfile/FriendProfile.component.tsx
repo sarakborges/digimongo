@@ -8,10 +8,7 @@ import type { FriendProfileProps } from '@/Components/organisms/FriendProfile/Fr
 import { ProfileIdentity } from '@/Components/molecules/ProfileIdentity'
 import { ProfileLevelProgress } from '@/Components/molecules/ProfileLevelProgress'
 
-export function FriendProfile({
-  friend,
-  onBack
-}: FriendProfileProps) {
+export function FriendProfile({ friend }: FriendProfileProps) {
   const profileState = usePlayerFriendProfile(friend.id)
 
   return (
@@ -21,7 +18,6 @@ export function FriendProfile({
       controls={
         <FriendProfileActions
           friend={friend}
-          onBack={onBack}
           profileState={profileState}
         />
       }

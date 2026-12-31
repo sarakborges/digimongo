@@ -3,6 +3,5 @@ import type { usePlayerFriendProfile } from '@/Helpers/Systems/Friends/usePlayer
 
 export type FriendProfileActionsProps = {
   friend: PlayerFriend
-  onBack: () => void
   profileState: ReturnType<typeof usePlayerFriendProfile>
 }

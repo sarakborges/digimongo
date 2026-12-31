@@ -4,6 +4,7 @@ import { FaGift, FaUserMinus } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerFriendActions } from '@/Helpers/Systems/Friends'
+import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 
 import { Button } from '@/DesignSystem/Button'
 
@@ -12,11 +13,13 @@ import '@/Components/molecules/FriendProfileActions/FriendProfileActions.style.c
 
 export function FriendProfileActions({
   friend,
-  onBack,
   profileState
 }: FriendProfileActionsProps) {
   const [feedback, setFeedback] = useState('')
   const actions = usePlayerFriendActions()
+  const selectFriend = usePlayerProfileScreenStore(
+    (state) => state.selectFriend
+  )
   const { profile, isBusy: isGiftBusy, sendGift, openGift } = profileState
   const giftReceived = profile?.giftStatus === 'received'
   const giftSent = profile?.giftStatus === 'sent'
@@ -52,7 +55,7 @@ export function FriendProfileActions({
   }
 
   async function handleRemoveFriend() {
-    if (await actions.removeFriend(friend.friendshipId)) onBack()
+    if (await actions.removeFriend(friend.friendshipId)) selectFriend(null)
   }
 
   return (

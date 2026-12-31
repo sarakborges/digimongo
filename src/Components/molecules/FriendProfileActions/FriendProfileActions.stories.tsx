@@ -12,7 +12,6 @@ const actionsProps = {
     pendingGiftReceivedAt: null,
     pendingGiftSentAt: null
   },
-  onBack: () => undefined,
   profileState: {
     profile: {
       id: 'friend-id',

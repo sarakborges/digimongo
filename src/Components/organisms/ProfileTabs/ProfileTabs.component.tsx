@@ -44,10 +44,7 @@ export function ProfileTabs() {
         tab === 'me' ? (
           <ProfileOverview />
         ) : friend ? (
-          <FriendProfile
-            friend={friend}
-            onBack={() => selectFriend(null)}
-          />
+          <FriendProfile friend={friend} />
         ) : (
           <FriendsTabs
             key={friendsListResetKey}

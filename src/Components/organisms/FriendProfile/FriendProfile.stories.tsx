@@ -21,6 +21,5 @@ export const Default: Story = {
       pendingGiftReceivedAt: null,
       pendingGiftSentAt: null
     },
-    onBack: () => undefined
   }
 }
