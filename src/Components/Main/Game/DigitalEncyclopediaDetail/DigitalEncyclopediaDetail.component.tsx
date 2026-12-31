@@ -7,7 +7,7 @@ import '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDeta
 import type { DigitalEncyclopediaDetailProps } from '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.type'
 import { DigitalEncyclopediaDetailFacts } from '@/Components/molecules/DigitalEncyclopediaDetailFacts'
 import { EncyclopediaDetailHeader } from '@/Components/organisms/EncyclopediaDetailHeader'
-import { DigitalEncyclopediaReferenceAttacks } from '@/Components/Main/Game/DigitalEncyclopediaReferenceAttacks'
+import { DigitalEncyclopediaReferenceAttacks } from '@/Components/organisms/DigitalEncyclopediaReferenceAttacks'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 
 export function DigitalEncyclopediaDetail({

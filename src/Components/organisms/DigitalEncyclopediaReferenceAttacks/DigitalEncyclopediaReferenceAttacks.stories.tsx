@@ -1,8 +1,9 @@
-import { DigitalEncyclopediaReferenceAttacks } from './DigitalEncyclopediaReferenceAttacks.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { DigitalEncyclopediaReferenceAttacks } from '@/Components/organisms/DigitalEncyclopediaReferenceAttacks'
+
 const meta = {
-  title: 'Components/Main/Game/DigitalEncyclopediaReferenceAttacks',
+  title: 'Components/organisms/DigitalEncyclopediaReferenceAttacks',
   component: DigitalEncyclopediaReferenceAttacks,
   tags: ['autodocs']
 } satisfies Meta<typeof DigitalEncyclopediaReferenceAttacks>

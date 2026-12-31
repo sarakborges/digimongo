@@ -2,7 +2,7 @@ import { getDigimonReferenceAttacks } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 
 import { DigimonAttackTable } from '@/Components/organisms/DigimonAttackTable'
-import type { DigitalEncyclopediaReferenceAttacksProps } from '@/Components/Main/Game/DigitalEncyclopediaReferenceAttacks/DigitalEncyclopediaReferenceAttacks.type'
+import type { DigitalEncyclopediaReferenceAttacksProps } from '@/Components/organisms/DigitalEncyclopediaReferenceAttacks/DigitalEncyclopediaReferenceAttacks.type'
 
 export function DigitalEncyclopediaReferenceAttacks({
   attacks
