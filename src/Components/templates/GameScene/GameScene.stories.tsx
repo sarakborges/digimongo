@@ -42,24 +42,16 @@ const controller = {
       pointsOfInterestReady: false,
       handleJoystickInput: () => undefined
     },
-    interactions: {
-      selectedEncounter: null,
-      selectedPointOfInterest: null,
-      selectedDungeon: null,
-      isCollectingReward: false,
-      handleCollectPointOfInterestReward: async () => ({
-        cooldownUntil: 0,
-        rewards: {
-          experience: 0,
-          dailyBonus: 0,
-          digitalEnergy: 0,
-          items: [],
-          digitamas: []
-        }
-      }),
-      handleClosePointOfInterest: () => undefined,
-      handleCloseDungeon: () => undefined
-    },
+    onCollectPointOfInterestReward: async () => ({
+      cooldownUntil: 0,
+      rewards: {
+        experience: 0,
+        dailyBonus: 0,
+        digitalEnergy: 0,
+        items: [],
+        digitamas: []
+      }
+    }),
     capture: {
       lastCaptureRewards: {
         digitalEnergy: 0,

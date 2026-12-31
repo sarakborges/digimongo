@@ -82,8 +82,10 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
                 onDismissToast={player.notifications.dismissGameToast}
               />
               <SceneWorldLayers
-                interactions={world.interactions}
                 capture={world.capture}
+                onCollectPointOfInterestReward={
+                  world.interactions.handleCollectPointOfInterestReward
+                }
               />
               <SceneScreenLayers
                 collection={player.collection}

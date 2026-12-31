@@ -30,7 +30,7 @@ export type GameSceneController = {
       ReturnType<typeof useGameWorldSession>['map'],
       'mapContainerRef' | 'mapReady' | 'pointsOfInterestReady' | 'handleJoystickInput'
     >
-    interactions: SceneWorldLayersProps['interactions']
+    onCollectPointOfInterestReward: SceneWorldLayersProps['onCollectPointOfInterestReward']
     capture: SceneWorldLayersProps['capture'] & SceneScreenLayersProps['capture']
   }
   loadingFinished: boolean

@@ -1,21 +1,17 @@
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
-import { usePlayerProfile } from '@/Helpers/Systems/Profile'
-
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
 import { CaptureScreen } from '@/Components/pages/CaptureScreen'
 import { CaptureSuccessScreen } from '@/Components/pages/CaptureSuccessScreen'
 import { DungeonScreen } from '@/Components/pages/DungeonScreen'
-import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.type'
 import { PointOfInterestScreen } from '@/Components/pages/PointOfInterestScreen'
+import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.type'
 
 export function SceneWorldLayers({
-  interactions,
-  capture
+  capture,
+  onCollectPointOfInterestReward
 }: SceneWorldLayersProps) {
-  const { profile, markDungeonIntroductionSeen } = usePlayerProfile()
-  const dungeon = useWorldInteractionStore((state) => state.selectedDungeon)
   const encounter = useWorldInteractionStore((state) => state.selectedEncounter)
   const selectedSpecies = encounter
     ? DIGIMON_SPECIES[encounter.speciesId]
@@ -27,17 +23,9 @@ export function SceneWorldLayers({
   return (
     <>
       <PointOfInterestScreen
-        onCollectReward={interactions.handleCollectPointOfInterestReward}
+        onCollectReward={onCollectPointOfInterestReward}
       />
-
-      {dungeon && (
-        <DungeonScreen
-          point={dungeon}
-          showIntroduction={!profile?.seenPages.includes('dungeon')}
-          onDismissIntroduction={markDungeonIntroductionSeen}
-          onClose={interactions.handleCloseDungeon}
-        />
-      )}
+      <DungeonScreen />
 
       {encounter && selectedSpecies && (
         <CaptureScreen
