@@ -5,6 +5,7 @@ import { FaBars } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 import { useGameNavigation } from '@/Helpers/Systems/Navigation'
+import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 
 import { ToastStack } from '@/Components/organisms/ToastStack'
 import type { WorldOverlayProps } from '@/Components/organisms/WorldOverlay/WorldOverlay.type'
@@ -15,18 +16,20 @@ import { PlayerProfileButton } from '@/Components/molecules/PlayerProfileButton'
 
 export const WorldOverlay = memo(function WorldOverlay({
   isMapActive,
-  toasts,
-  onJoystickInput,
-  onDismissToast
+  onJoystickInput
 }: WorldOverlayProps) {
   const navigation = useGameNavigation()
+  const toasts = useGameNotificationsStore((state) => state.gameToasts)
+  const dismissGameToast = useGameNotificationsStore(
+    (state) => state.dismissGameToast
+  )
 
   return (
     <>
       {isMapActive && <Joystick onInputChange={onJoystickInput} />}
 
       <MapAttribution visible={isMapActive}>
-        <ToastStack toasts={toasts} onDismiss={onDismissToast} />
+        <ToastStack toasts={toasts} onDismiss={dismissGameToast} />
       </MapAttribution>
 
       {isMapActive && (

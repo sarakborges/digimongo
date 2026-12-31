@@ -27,12 +27,6 @@ const controller = {
       handleEvolve: async () => true,
       handleRename: async () => true,
       handleDecompose: async () => true
-    },
-    notifications: {
-      gameToasts: [],
-      dismissGameToast: () => undefined,
-      levelUpLevel: null,
-      dismissLevelUp: () => undefined
     }
   },
   world: {

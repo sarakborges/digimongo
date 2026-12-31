@@ -20,10 +20,6 @@ export type GameSceneController = {
       'profile' | 'saveProfile' | 'renamePlayerName'
     >
     collection: SceneScreenLayersProps['collection']
-    notifications: Pick<
-      ReturnType<typeof useGamePlayerSession>['notifications'],
-      'gameToasts' | 'dismissGameToast' | 'levelUpLevel' | 'dismissLevelUp'
-    >
   }
   world: {
     map: Pick<
