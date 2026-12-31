@@ -2,7 +2,6 @@ import { getTexts } from '@/Helpers/Language'
 import { useGameController } from '@/Helpers/Systems/Game'
 
 import '@/Components/pages/Game/Game.Style.css'
-import type { GameProps } from '@/Components/pages/Game/Game.Type'
 import { SceneScreenLayers } from '@/Components/organisms/SceneScreenLayers'
 import { SceneWorldLayers } from '@/Components/organisms/SceneWorldLayers'
 import { LevelUpModal } from '@/Components/organisms/LevelUpModal'
@@ -10,7 +9,7 @@ import { WorldOverlay } from '@/Components/organisms/WorldOverlay'
 import { LoadingScreen } from '@/Components/organisms/LoadingScreen'
 import { Onboarding } from '@/Components/pages/Onboarding'
 
-export function Game({ onLogout }: GameProps) {
+export function Game() {
   const controller = useGameController()
   const {
     location,
@@ -84,7 +83,6 @@ export function Game({ onLogout }: GameProps) {
               <SceneWorldLayers capture={world.capture} />
               <SceneScreenLayers
                 capture={world.capture}
-                onLogout={onLogout}
               />
               {isMapActive && <LevelUpModal />}
             </>

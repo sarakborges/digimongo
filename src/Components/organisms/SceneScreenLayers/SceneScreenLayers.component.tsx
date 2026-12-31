@@ -10,8 +10,7 @@ import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenL
 import '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.style.css'
 
 export function SceneScreenLayers({
-  capture,
-  onLogout
+  capture
 }: SceneScreenLayersProps) {
   const activeGameScreen = useGameNavigationStore(
     (state) => state.activeGameScreen

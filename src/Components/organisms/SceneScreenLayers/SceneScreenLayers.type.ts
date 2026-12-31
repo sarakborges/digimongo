@@ -7,5 +7,4 @@ type ScreenCapture = Pick<
 
 export type SceneScreenLayersProps = {
   capture: ScreenCapture
-  onLogout: () => void
 }

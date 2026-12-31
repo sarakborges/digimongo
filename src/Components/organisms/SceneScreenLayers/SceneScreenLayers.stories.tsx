@@ -16,8 +16,7 @@ const args: SceneScreenLayersProps = {
     captureFlashVisible: false,
     isSavingCapture: false,
     handleCaptureFlashEnd: () => undefined
-  },
-  onLogout: () => undefined
+  }
 }
 
 const meta = {

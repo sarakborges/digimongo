@@ -12,8 +12,7 @@ export function App() {
     isAuthenticationVisible,
     initialAuthenticationMode,
     beginAuthentication,
-    storeSession,
-    clearSession
+    storeSession
   } = useAppAuthentication()
 
   if (isCheckingSession) return null
@@ -30,7 +29,7 @@ export function App() {
           <PreAuthenticationOnboarding onComplete={beginAuthentication} />
         )
       ) : (
-        <Game onLogout={clearSession} />
+        <Game />
       )}
     </GameViewport>
   )
