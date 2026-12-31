@@ -3,33 +3,50 @@ import type { GameSceneWorldLayersProps } from '@/Components/Main/Game/GameScene
 import { GameSceneWorldLayers } from './GameSceneWorldLayers.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-const interactions = {
+const interactions: GameSceneWorldLayersProps['interactions'] = {
   selectedPointOfInterest: null,
   selectedDungeon: null,
   selectedEncounter: null,
   isCollectingReward: false,
-  handleCollectPointOfInterestReward: async () => undefined,
+  handleCollectPointOfInterestReward: async () => ({
+    cooldownUntil: 0,
+    rewards: {
+      experience: 0,
+      dailyBonus: 0,
+      digitalEnergy: 0,
+      items: [],
+      digitamas: []
+    }
+  }),
   handleClosePointOfInterest: () => undefined,
   handleCloseDungeon: () => undefined
 }
 
-const capture = {
-  lastCaptureRewards: null,
+const capture: GameSceneWorldLayersProps['capture'] = {
+  lastCaptureRewards: {
+    digitalEnergy: 0,
+    speciesCode: 0,
+    fieldCodes: [],
+    attributeCodes: [],
+    codeFragments: 0,
+    patternDiscovered: false,
+    experience: 0,
+    firstSpeciesBonus: 0,
+    dailyBonus: 0,
+    noErrorsBonus: 0
+  },
   pendingSpeciesId: null,
   captureSaveError: null,
   isSavingCapture: false,
-  retryCaptureSave: () => undefined,
-  handleCaptureSuccess: () => undefined,
+  retryCaptureSave: async () => undefined,
+  handleCaptureSuccess: async () => undefined,
   handleCaptureFlee: async () => true,
   handleCaptureExit: () => undefined,
   handleViewCapturedDigimon: () => undefined,
   handleSuccessReturn: () => undefined
 }
 
-const args = {
-  interactions,
-  capture,
-} as unknown as GameSceneWorldLayersProps
+const args = { interactions, capture } satisfies GameSceneWorldLayersProps
 
 const meta = {
   title: 'Components/Main/Game/GameSceneWorldLayers',
