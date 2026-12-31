@@ -1,5 +1,5 @@
 import type { DigimonAttack } from '../../../Types'
-import type { StoredAttackReference } from './StoredCapturedDigimon.type'
+import type { StoredAttackReference } from './StoredAttackReference.Type'
 import { isDigimonAttack } from './isDigimonAttack.helper'
 
 export function isStoredAttackReference(
