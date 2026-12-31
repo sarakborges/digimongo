@@ -2,9 +2,9 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Modal } from '@/DesignSystem/Modal'
 
-import { ConfirmationButtons } from '@/Components/Main/Game/ConfirmationButtons'
-import '@/Components/Main/Game/LogoutConfirmationModal/LogoutConfirmationModal.style.css'
-import type { LogoutConfirmationModalProps } from '@/Components/Main/Game/LogoutConfirmationModal/LogoutConfirmationModal.type'
+import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
+import '@/Components/organisms/LogoutConfirmationModal/LogoutConfirmationModal.style.css'
+import type { LogoutConfirmationModalProps } from '@/Components/organisms/LogoutConfirmationModal/LogoutConfirmationModal.type'
 
 export function LogoutConfirmationModal({
   open,

@@ -5,7 +5,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
-import { LogoutConfirmationModal } from '@/Components/Main/Game/LogoutConfirmationModal'
+import { LogoutConfirmationModal } from '@/Components/organisms/LogoutConfirmationModal'
 import type { MainMenuScreenProps } from '@/Components/pages/MainMenuScreen/MainMenuScreen.type'
 import { MenuOptions } from '@/Components/organisms/MenuOptions'
 

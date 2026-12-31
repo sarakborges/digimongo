@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { LogoutConfirmationModal } from './LogoutConfirmationModal.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { LogoutConfirmationModal } from '@/Components/organisms/LogoutConfirmationModal'
+
 const meta = {
-  title: 'Components/Main/Game/LogoutConfirmationModal/LogoutConfirmationModal',
+  title: 'Components/organisms/LogoutConfirmationModal',
   component: LogoutConfirmationModal,
   tags: ['autodocs']
 } satisfies Meta<typeof LogoutConfirmationModal>
@@ -17,5 +16,13 @@ export const Default: Story = {
     open: true,
     onCancel: () => undefined,
     onConfirm: () => undefined
-  } as unknown as ComponentProps<typeof LogoutConfirmationModal>
+  }
+}
+
+export const Closed: Story = {
+  args: {
+    open: false,
+    onCancel: () => undefined,
+    onConfirm: () => undefined
+  }
 }
