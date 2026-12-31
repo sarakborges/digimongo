@@ -2,11 +2,11 @@ import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
 
-import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
+import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
-import { GameWorkInProgress } from '@/Components/Main/Game/GameWorkInProgress'
+import { WorkInProgress } from '@/Components/atoms/WorkInProgress'
 import type { QuestsScreenProps } from '@/Components/pages/QuestsScreen/QuestsScreen.type'
 
 export const QuestsScreen: FC<QuestsScreenProps> = ({
@@ -27,7 +27,7 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
     }
   >
     <ContentPanel>
-      <GameWorkInProgress />
+      <WorkInProgress />
     </ContentPanel>
     {showIntroduction && (
       <FirstVisitIntroductionModal

@@ -1,8 +1,9 @@
-import { WorkInProgress } from './WorkInProgress.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { WorkInProgress } from '@/Components/atoms/WorkInProgress'
+
 const meta = {
-  title: 'Components/Main/Game/WorkInProgress',
+  title: 'Components/atoms/WorkInProgress',
   component: WorkInProgress,
   tags: ['autodocs']
 } satisfies Meta<typeof WorkInProgress>

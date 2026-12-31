@@ -3,14 +3,14 @@ import { type FC, useState } from 'react'
 import { getTexts } from '@/Helpers/Language'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
-import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
+import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { SwipePages } from '@/Components/molecules/SwipePages'
 import { TabBar } from '@/Components/molecules/TabBar'
 import type { TabOption } from '@/Components/molecules/TabBar'
-import { WorkInProgress } from '@/Components/Main/Game/WorkInProgress'
+import { WorkInProgress } from '@/Components/atoms/WorkInProgress'
 import type {
   ResearchScreenProps,
   ResearchTab
