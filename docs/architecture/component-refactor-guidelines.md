@@ -159,6 +159,16 @@ Não criar subdiretórios para aninhar componentes. Componentes extraídos devem
 
 Manter classes semânticas e escopadas, uma classe por elemento, estados em atributos `data-*`, sem BEM ou classes condicionais empilhadas. Não introduzir estilos globais improvisados nem medidas fixas fora dos tokens de `src/Assets/vars.css`.
 
+### Nomes por responsabilidade
+
+Evitar prefixos que apenas repetem o diretório de contexto. Em `src/Components/Main/Game`, não prefixar componentes com `Game` só porque pertencem à área de jogo; o nome deve identificar sua responsabilidade. Reservar `Game` para conceitos em que a palavra faça parte do domínio ou diferencie semanticamente o componente, não como namespace implícito.
+
+Preferir nomes que descrevam o papel observável do componente. Por exemplo, `GameListGroup` deve explicitar que é recolhível (`CollapsibleListGroup`) e `GameListGroups` deve descrever a composição (`GroupedList`).
+
+Ao renomear, atualizar em conjunto diretório, arquivos, componente exportado, props type, barrel, imports, story title, fixtures e prefixos CSS. Não manter aliases antigos nem criar wrappers de compatibilidade sem consumidor real.
+
+Renomear em famílias pequenas e coerentes. Não remover `Game` de nomes de forma automática: `GameScene` e o componente raiz `Game` devem ser avaliados pelo significado de domínio antes de qualquer alteração.
+
 ## 7. Método de auditoria
 
 A auditoria deve preceder patches orientados apenas por contagem de props.
