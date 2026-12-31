@@ -1,0 +1,53 @@
+.introduction-dialog {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-4);
+  overflow: hidden;
+  color: var(--palette-white);
+  isolation: isolate;
+  animation: introduction-dialog-enter var(--game-screen-enter-duration)
+    ease-out both;
+}
+
+.introduction-dialog-panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-3);
+  width: var(--game-screen-content-width);
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-6) var(--space-2);
+  border-top: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--palette-navy) 76%, transparent) 12%,
+    color-mix(in srgb, var(--palette-navy) 76%, transparent) 88%,
+    transparent
+  );
+}
+
+.introduction-dialog-text {
+  margin: 0;
+  color: var(--palette-white);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-wider);
+  text-shadow: 0 var(--shadow-offset-xs) var(--shadow-blur-xs)
+    color-mix(in srgb, var(--palette-navy) 70%, transparent);
+}
+
+@keyframes introduction-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-3)) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

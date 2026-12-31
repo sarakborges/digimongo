@@ -1,0 +1,54 @@
+.welcome-screen {
+  animation: welcome-screen-enter var(--game-screen-enter-duration) ease-out
+    both;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  overflow: hidden;
+  color: var(--palette-white);
+  isolation: isolate;
+}
+
+.welcome-screen-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  width: var(--game-screen-content-width);
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.welcome-screen-title {
+  max-width: var(--game-content-width-extra-wide);
+  margin: 0;
+  color: var(--palette-white);
+  font-size: var(--font-size-display-md);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -var(--letter-spacing-wide);
+  text-shadow:
+    0 var(--space-0-75) 0 var(--palette-blue),
+    0 0 var(--shadow-blur-lg)
+      color-mix(in srgb, var(--palette-cyan) 30%, transparent);
+}
+
+.welcome-screen-actions {
+  display: grid;
+  gap: var(--space-3);
+  width: var(--game-content-width-wide);
+}
+
+@keyframes welcome-screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2-5));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

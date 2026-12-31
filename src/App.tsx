@@ -3,7 +3,7 @@ import { useAppAuthentication } from './Helpers/Systems/Authentication'
 import { GameViewport } from './Components/Global/GameViewport'
 import { Authentication } from './Components/Main/Authentication'
 import { Game } from './Components/Main/Game'
-import { PreAuthenticationOnboarding } from './Components/Main/Onboarding'
+import { PreAuthenticationOnboarding } from './Components/pages/PreAuthenticationOnboarding'
 
 export function App() {
   const {
