@@ -9,8 +9,8 @@ import { Button } from '@/DesignSystem/Button'
 
 import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback'
 import { DigimonTrainingConfirmationModal } from '@/Components/organisms/DigimonTrainingConfirmationModal'
-import '@/Components/Main/Game/DigimonTrainingPanelAction/DigimonTrainingPanelAction.style.css'
-import type { DigimonTrainingPanelActionProps } from '@/Components/Main/Game/DigimonTrainingPanelAction/DigimonTrainingPanelAction.type'
+import '@/Components/organisms/DigimonTrainingPanelAction/DigimonTrainingPanelAction.style.css'
+import type { DigimonTrainingPanelActionProps } from '@/Components/organisms/DigimonTrainingPanelAction/DigimonTrainingPanelAction.type'
 
 export function DigimonTrainingPanelAction({
   digimon,
