@@ -15,7 +15,7 @@ import * as CollectionTabs from '@/Components/Main/Game/DigimonCollectionTabs'
 import { DigitamaCollectionList } from '@/Components/Main/Game/DigitamaCollectionList'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
-import { SwipePages } from '@/Components/Main/Game/SwipePages'
+import { SwipePages } from '@/Components/molecules/SwipePages'
 import type { DigimonCollectionScreenProps } from '@/Components/pages/DigimonCollectionScreen/DigimonCollectionScreen.type'
 
 export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({

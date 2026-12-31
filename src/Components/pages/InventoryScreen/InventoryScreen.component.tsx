@@ -7,9 +7,9 @@ import {
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
-import { SwipePages } from '@/Components/Main/Game/SwipePages'
-import { TabBar } from '@/Components/Main/Game/TabBar'
-import type { TabOption } from '@/Components/Main/Game/TabBar'
+import { SwipePages } from '@/Components/molecules/SwipePages'
+import { TabBar } from '@/Components/molecules/TabBar'
+import type { TabOption } from '@/Components/molecules/TabBar'
 import type { InventoryScreenProps } from '@/Components/pages/InventoryScreen/InventoryScreen.type'
 import { InventoryScreenControls } from '@/Components/Main/Game/InventoryScreenControls'
 import { InventoryScreenStatus } from '@/Components/Main/Game/InventoryScreenStatus'

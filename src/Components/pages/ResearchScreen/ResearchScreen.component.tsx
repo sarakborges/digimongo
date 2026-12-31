@@ -7,9 +7,9 @@ import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIn
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
-import { SwipePages } from '@/Components/Main/Game/SwipePages'
-import { TabBar } from '@/Components/Main/Game/TabBar'
-import type { TabOption } from '@/Components/Main/Game/TabBar'
+import { SwipePages } from '@/Components/molecules/SwipePages'
+import { TabBar } from '@/Components/molecules/TabBar'
+import type { TabOption } from '@/Components/molecules/TabBar'
 import { WorkInProgress } from '@/Components/Main/Game/WorkInProgress'
 import type {
   ResearchScreenProps,
