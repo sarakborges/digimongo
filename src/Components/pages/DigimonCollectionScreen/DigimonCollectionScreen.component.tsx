@@ -9,7 +9,7 @@ import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 import { TabBar } from '@/Components/molecules/TabBar'
 import type { TabOption } from '@/Components/molecules/TabBar'
 import { useDigimonCollectionScreen } from '@/Helpers/Systems/Collection'
-import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas'
+import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas/Index'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'

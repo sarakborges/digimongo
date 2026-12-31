@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 
 import { usePlayerCloudState } from '../PlayerCloud'
-import { readPlayerDigitamas } from './digitamasStorage.helper'
+import { readPlayerDigitamas } from './DigitamasStorage.Helper'
 
 export function usePlayerDigitamas() {
   const { data: storedDigitamas } = usePlayerCloudState(
