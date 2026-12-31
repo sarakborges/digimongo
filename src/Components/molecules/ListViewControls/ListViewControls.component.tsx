@@ -4,14 +4,14 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/Main/Game/GameListControls/GameListControls.style.css'
-import type { GameListControlsProps } from '@/Components/Main/Game/GameListControls/GameListControls.type'
+import '@/Components/molecules/ListViewControls/ListViewControls.style.css'
+import type { ListViewControlsProps } from '@/Components/molecules/ListViewControls/ListViewControls.type'
 
-export function GameListControls({
+export function ListViewControls({
   format,
   onFormatChange,
   children
-}: GameListControlsProps) {
+}: ListViewControlsProps) {
   const viewButtonLabel = getTexts('GAME_COLLECTION_VIEW_BUTTON_LABEL', {
     '{{FORMAT}}': getTexts(
       format === 'table'
@@ -22,7 +22,7 @@ export function GameListControls({
 
   return (
     <>
-      <div className="game-list-view-control">
+      <div className="list-view-control">
         <Button
           type="button"
           size="control"

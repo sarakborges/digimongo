@@ -2,9 +2,9 @@ import { FaArrowDownAZ, FaLayerGroup, FaShieldHalved } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
-import { GameListControls } from '@/Components/Main/Game/GameListControls'
-import type { GameListSortOption } from '@/Components/Main/Game/GameListSortScreen'
-import { GameListSortScreen } from '@/Components/Main/Game/GameListSortScreen'
+import { ListViewControls } from '@/Components/molecules/ListViewControls'
+import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
+import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 import type { DigitalEncyclopediaScreenControlsProps } from '@/Components/Main/Game/DigitalEncyclopediaScreenControls/DigitalEncyclopediaScreenControls.type'
 
 export function DigitalEncyclopediaScreenControls({
@@ -14,7 +14,7 @@ export function DigitalEncyclopediaScreenControls({
   onFormatChange,
   onSortChange
 }: DigitalEncyclopediaScreenControlsProps) {
-  const sortOptions: GameListSortOption<
+  const sortOptions: ListSortOption<
     DigitalEncyclopediaScreenControlsProps['sortMethod']
   >[] = [
     {
@@ -35,14 +35,14 @@ export function DigitalEncyclopediaScreenControls({
   ]
 
   return (
-    <GameListControls format={format} onFormatChange={onFormatChange}>
-      <GameListSortScreen
+    <ListViewControls format={format} onFormatChange={onFormatChange}>
+      <ListSortScreen
         sortValue={sortMethod}
         sortDirection={sortDirection}
         sortOptions={sortOptions}
         sortMenuLabel={getTexts('GAME_ENCYCLOPEDIA_SORT_MENU_LABEL')}
         onSortChange={onSortChange}
       />
-    </GameListControls>
+    </ListViewControls>
   )
 }

@@ -1,13 +1,13 @@
-import { GameListSortScreen } from '@/Components/Main/Game/GameListSortScreen'
+import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 
-import { GameListControls } from './GameListControls.component'
+import { ListViewControls } from './ListViewControls.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Game/GameListControls',
-  component: GameListControls,
+  title: 'Components/molecules/ListViewControls',
+  component: ListViewControls,
   tags: ['autodocs']
-} satisfies Meta<typeof GameListControls>
+} satisfies Meta<typeof ListViewControls>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -17,7 +17,7 @@ export const Default: Story = {
     format: 'table',
     onFormatChange: () => undefined,
     children: (
-      <GameListSortScreen
+      <ListSortScreen
         sortValue="name"
         sortDirection="ascending"
         sortMenuLabel="Sort items"

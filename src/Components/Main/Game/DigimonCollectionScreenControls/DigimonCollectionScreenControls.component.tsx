@@ -3,7 +3,7 @@ import { FaArrowDownAZ, FaBolt, FaClock, FaLayerGroup } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
-import { GameListControls } from '@/Components/Main/Game/GameListControls'
+import { ListViewControls } from '@/Components/molecules/ListViewControls'
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
 import type { DigimonCollectionScreenControlsProps } from '@/Components/Main/Game/DigimonCollectionScreenControls/DigimonCollectionScreenControls.type'
@@ -39,7 +39,7 @@ export function DigimonCollectionScreenControls({
   ]
 
   return (
-    <GameListControls format={format} onFormatChange={onFormatChange}>
+    <ListViewControls format={format} onFormatChange={onFormatChange}>
       <ListSortScreen
         sortValue={sortMethod}
         sortDirection={sortDirection}
@@ -47,6 +47,6 @@ export function DigimonCollectionScreenControls({
         sortMenuLabel={getTexts('GAME_COLLECTION_SORT_MENU_LABEL')}
         onSortChange={onSortChange}
       />
-    </GameListControls>
+    </ListViewControls>
   )
 }
