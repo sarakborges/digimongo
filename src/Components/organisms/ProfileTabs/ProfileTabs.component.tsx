@@ -7,7 +7,7 @@ import { SwipeTabPanel } from '@/Components/Main/Game/SwipeTabPanel'
 import type { TabOption } from '@/Components/Main/Game/TabBar'
 import { FriendProfile } from '@/Components/organisms/FriendProfile'
 import { FriendsTabs } from '@/Components/organisms/FriendsTabs'
-import { PlayerProfileMeTab } from '@/Components/Main/Game/PlayerProfileMeTab'
+import { ProfileOverview } from '@/Components/organisms/ProfileOverview'
 import type { ProfileTabsProps } from '@/Components/organisms/ProfileTabs/ProfileTabs.type'
 
 export function ProfileTabs({
@@ -43,7 +43,7 @@ export function ProfileTabs({
       onChange={setActiveTab}
       renderPage={(tab, onBoundarySwipe) =>
         tab === 'me' ? (
-          <PlayerProfileMeTab />
+          <ProfileOverview />
         ) : friend ? (
           <FriendProfile
             friend={friend}

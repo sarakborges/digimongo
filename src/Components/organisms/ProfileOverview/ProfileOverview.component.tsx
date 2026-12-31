@@ -5,7 +5,7 @@ import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { PlayerProfileActivity } from '@/Components/Main/Game/PlayerProfileActivity'
 import { PlayerProfileIdentity } from '@/Components/Main/Game/PlayerProfileIdentity'
 
-export function PlayerProfileMeTab() {
+export function ProfileOverview() {
   const { profile, renamePlayerName } = usePlayerProfile()
   if (!profile) return null
 
