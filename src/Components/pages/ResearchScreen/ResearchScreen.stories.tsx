@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { ResearchScreen } from './ResearchScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { ResearchScreen } from '@/Components/pages/ResearchScreen/ResearchScreen.component'
+
 const meta = {
-  title: 'Components/pages/ResearchScreen/ResearchScreen',
+  title: 'Components/pages/ResearchScreen',
   component: ResearchScreen,
   tags: ['autodocs']
 } satisfies Meta<typeof ResearchScreen>
@@ -17,5 +16,5 @@ export const Default: Story = {
     showIntroduction: true,
     onDismissIntroduction: () => undefined,
     onBack: () => undefined
-  } as unknown as ComponentProps<typeof ResearchScreen>
+  }
 }
