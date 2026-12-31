@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `ee87485f16025d4e66e106a95904feac22d865c0`.
+**HEAD atualizado:** `3610ab07399aa4432b6398e9e87f883e6c591c32`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -229,7 +229,7 @@ Isso conflita com a regra acordada de manter diretórios de componentes irmãos.
 
 ### Helpers
 
-No snapshot inicial, a varredura TypeScript encontrou **16 arquivos `.helper.ts` com mais de uma função de topo**. A tabela abaixo preserva os nomes e as funções detectadas naquele snapshot. **Revalidação no HEAD atual:** os 16 arquivos foram conferidos novamente e cada um contém uma única função de topo; essa divisão não é mais uma pendência. `PlayerFriendAdd` também não mantém mais os handlers nomeados dentro do componente: envio e cópia foram extraídos para `usePlayerFriendAddSubmit` e `usePlayerFriendCodeCopy`, cada um em seu próprio arquivo.
+No snapshot inicial, a varredura TypeScript encontrou **16 arquivos `.helper.ts` com mais de uma função de topo**. A tabela abaixo preserva os nomes e as funções detectadas naquele snapshot. **Revalidação no HEAD atual:** os 16 arquivos foram conferidos novamente e cada um contém uma única função de topo; essa divisão não é mais uma pendência. `PlayerFriendAdd` também não mantém mais os handlers nomeados dentro do componente: envio e cópia foram extraídos para `usePlayerFriendAddSubmit` e `usePlayerFriendCodeCopy`, cada um em seu próprio arquivo. A story de `DigimonCollectionScreen` também passou a validar as props diretamente, sem cast para `unknown`.
 
 | Arquivo                                                       | Funções detectadas                                                             |
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------ |
