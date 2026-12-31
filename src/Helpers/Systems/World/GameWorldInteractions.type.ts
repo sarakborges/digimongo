@@ -1,5 +1,3 @@
-import type { Dispatch, SetStateAction } from 'react'
-
 import type {
   AccessPointInteractionResult,
   GameNotification
@@ -10,9 +8,9 @@ export type UseGameWorldInteractionsProps = {
   notifyGameEvent: (notification: GameNotification) => void
 }
 
-export type InteractionSelectionSetter<Value> = Dispatch<
-  SetStateAction<Value | null>
->
+export type InteractionSelectionSetter<Value> = (
+  value: Value | null
+) => void
 
 export type CollectPointOfInterestRewardVariables = {
   pointId: string

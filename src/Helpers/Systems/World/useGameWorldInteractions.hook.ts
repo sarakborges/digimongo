@@ -1,10 +1,8 @@
-import { useState } from 'react'
+import { useEffect } from 'react'
 
-import type { DigimonEncounter, PointOfInterest } from '../../../Types'
-import type {
-  CollectPointOfInterestRewardVariables,
-  UseGameWorldInteractionsProps
-} from './GameWorldInteractions.type'
+import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
+
+import type { CollectPointOfInterestRewardVariables, UseGameWorldInteractionsProps } from './GameWorldInteractions.type'
 import { collectPointOfInterestReward } from './collectPointOfInterestReward.helper'
 import { useClearWorldInteractionSelection } from './useClearWorldInteractionSelection.hook'
 import { useCloseWorldInteractionSelection } from './useCloseWorldInteractionSelection.hook'
@@ -17,12 +15,19 @@ export function useGameWorldInteractions({
   onTransition,
   notifyGameEvent
 }: UseGameWorldInteractionsProps) {
-  const [selectedEncounter, setSelectedEncounter] =
-    useState<DigimonEncounter | null>(null)
-  const [selectedPointOfInterest, setSelectedPointOfInterest] =
-    useState<PointOfInterest | null>(null)
-  const [selectedDungeon, setSelectedDungeon] =
-    useState<PointOfInterest | null>(null)
+  const selectedPointOfInterest = useWorldInteractionStore(
+    (state) => state.selectedPointOfInterest
+  )
+  const setSelectedEncounter = useWorldInteractionStore(
+    (state) => state.setSelectedEncounter
+  )
+  const setSelectedPointOfInterest = useWorldInteractionStore(
+    (state) => state.setSelectedPointOfInterest
+  )
+  const setSelectedDungeon = useWorldInteractionStore(
+    (state) => state.setSelectedDungeon
+  )
+  const reset = useWorldInteractionStore((state) => state.reset)
   const { mutateAsync: collectReward, isPending: isCollectingReward } =
     useMutation({
       mutationKey: ['player-cloud', 'access-point'],
@@ -32,6 +37,8 @@ export function useGameWorldInteractions({
       }: CollectPointOfInterestRewardVariables) =>
         collectPointOfInterestReward(pointId, idempotencyKey)
     })
+
+  useEffect(() => () => reset(), [reset])
 
   const handlePointOfInterestSelect = useWorldInteractionSelection(
     setSelectedPointOfInterest
@@ -58,9 +65,6 @@ export function useGameWorldInteractions({
   )
 
   return {
-    selectedEncounter,
-    selectedPointOfInterest,
-    selectedDungeon,
     isCollectingReward,
     handlePointOfInterestSelect,
     handleClosePointOfInterest,

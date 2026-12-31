@@ -1,12 +1,11 @@
-import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.type'
-
-import { SceneWorldLayers } from './SceneWorldLayers.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
+
+import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.type'
+import { SceneWorldLayers } from '@/Components/organisms/SceneWorldLayers'
+
 const interactions: SceneWorldLayersProps['interactions'] = {
-  selectedPointOfInterest: null,
-  selectedDungeon: null,
-  selectedEncounter: null,
   isCollectingReward: false,
   handleCollectPointOfInterestReward: async () => ({
     cooldownUntil: 0,
@@ -51,7 +50,11 @@ const args = { interactions, capture } satisfies SceneWorldLayersProps
 const meta = {
   title: 'Components/organisms/SceneWorldLayers',
   component: SceneWorldLayers,
-  tags: ['autodocs']
+  tags: ['autodocs'],
+  beforeEach: () => {
+    useWorldInteractionStore.getState().reset()
+    return () => useWorldInteractionStore.getState().reset()
+  }
 } satisfies Meta<typeof SceneWorldLayers>
 
 export default meta

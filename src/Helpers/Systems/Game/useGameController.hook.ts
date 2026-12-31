@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 
+import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
+
 import { useGameNavigation } from '../Navigation'
 import { usePlayerLocation } from '../Player'
 import { usePlayerCloudSession } from '../PlayerCloud'
@@ -25,8 +27,22 @@ export function useGameController() {
     onViewCapturedDigimon: player.collection.handleOpenFromMap,
     notifyGameEvent: player.notifications.notifyGameEvent
   })
+  const hasActiveWorldInteraction = useWorldInteractionStore(
+    (state) =>
+      Boolean(
+        state.selectedEncounter ||
+          state.selectedPointOfInterest ||
+          state.selectedDungeon
+      )
+  )
 
-  useEffect(() => () => navigation.reset(), [navigation.reset])
+  useEffect(
+    () => () => {
+      navigation.reset()
+      useWorldInteractionStore.getState().reset()
+    },
+    [navigation.reset]
+  )
 
   const handleLoadingFinished = useCallback(() => {
     setLoadingFinished(true)
@@ -36,9 +52,7 @@ export function useGameController() {
     world.map.mapReady &&
     loadingFinished &&
     navigation.activeGameScreen === 'map' &&
-    !world.interactions.selectedEncounter &&
-    !world.interactions.selectedPointOfInterest &&
-    !world.interactions.selectedDungeon &&
+    !hasActiveWorldInteraction &&
     !world.capture.lastCapturedDigimon
 
   return {

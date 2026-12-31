@@ -2,26 +2,27 @@ import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
+import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
+
 import { CaptureScreen } from '@/Components/pages/CaptureScreen'
 import { CaptureSuccessScreen } from '@/Components/pages/CaptureSuccessScreen'
 import { DungeonScreen } from '@/Components/pages/DungeonScreen'
 import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.type'
 import { PointOfInterestScreen } from '@/Components/pages/PointOfInterestScreen'
 
-export function SceneWorldLayers({
-  interactions,
-  capture
-}: SceneWorldLayersProps) {
+export function SceneWorldLayers({ capture, interactions }: SceneWorldLayersProps) {
   const { profile, markDungeonIntroductionSeen } = usePlayerProfile()
-  const pointOfInterest = interactions.selectedPointOfInterest
+  const pointOfInterest = useWorldInteractionStore(
+    (state) => state.selectedPointOfInterest
+  )
+  const dungeon = useWorldInteractionStore((state) => state.selectedDungeon)
+  const encounter = useWorldInteractionStore((state) => state.selectedEncounter)
   const point = pointOfInterest
     ? {
         ...pointOfInterest,
         cooldownUntil: profile?.pointOfInterestCooldowns?.[pointOfInterest.id]
       }
     : null
-  const dungeon = interactions.selectedDungeon
-  const encounter = interactions.selectedEncounter
   const selectedSpecies = encounter
     ? DIGIMON_SPECIES[encounter.speciesId]
     : null

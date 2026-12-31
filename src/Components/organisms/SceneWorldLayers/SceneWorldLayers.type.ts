@@ -16,9 +16,6 @@ type WorldCapture = Pick<
 
 type WorldInteractions = Pick<
   ReturnType<typeof useGameWorldSession>['interactions'],
-  | 'selectedEncounter'
-  | 'selectedPointOfInterest'
-  | 'selectedDungeon'
   | 'isCollectingReward'
   | 'handleCollectPointOfInterestReward'
   | 'handleClosePointOfInterest'
