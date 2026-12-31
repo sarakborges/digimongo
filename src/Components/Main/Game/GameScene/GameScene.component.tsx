@@ -4,6 +4,7 @@ import '@/Components/Main/Game/GameScene/GameScene.style.css'
 import type { GameSceneProps } from '@/Components/Main/Game/GameScene/GameScene.type'
 import { GameSceneScreenLayers } from '@/Components/Main/Game/GameSceneScreenLayers'
 import { GameSceneWorldLayers } from '@/Components/Main/Game/GameSceneWorldLayers'
+import { GameWorldOverlay } from '@/Components/Main/Game/GameWorldOverlay'
 import { LoadingScreen } from '@/Components/Main/Game/LoadingScreen'
 import { Onboarding } from '@/Components/Main/Onboarding'
 
@@ -73,13 +74,16 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
             />
           ) : (
             <>
+              <GameWorldOverlay
+                isMapActive={isMapActive}
+                toasts={player.notifications.gameToasts}
+                onJoystickInput={world.map.handleJoystickInput}
+                onDismissToast={player.notifications.dismissGameToast}
+                onNavigate={controller.navigation.transitionTo}
+              />
               <GameSceneWorldLayers
                 interactions={world.interactions}
-                handleJoystickInput={world.map.handleJoystickInput}
                 capture={world.capture}
-                notifications={player.notifications}
-                onNavigate={controller.navigation.transitionTo}
-                isMapActive={isMapActive}
               />
               <GameSceneScreenLayers
                 navigation={controller.navigation}

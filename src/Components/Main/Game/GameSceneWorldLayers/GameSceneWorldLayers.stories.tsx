@@ -28,14 +28,7 @@ const capture = {
 
 const args = {
   interactions,
-  handleJoystickInput: () => undefined,
   capture,
-  notifications: {
-    gameToasts: [],
-    dismissGameToast: () => undefined
-  },
-  onNavigate: () => undefined,
-  isMapActive: true
 } as unknown as GameSceneWorldLayersProps
 
 const meta = {

@@ -1,6 +1,4 @@
-import type { useGamePlayerSession } from '@/Helpers/Systems/Game/useGamePlayerSession.hook'
 import type { useGameWorldSession } from '@/Helpers/Systems/Game/useGameWorldSession.hook'
-import type { GameWorldOverlayScreen } from '@/Components/Main/Game/GameWorldOverlay/GameWorldOverlay.type'
 
 type WorldCapture = Pick<
   ReturnType<typeof useGameWorldSession>['capture'],
@@ -16,11 +14,6 @@ type WorldCapture = Pick<
   | 'handleSuccessReturn'
 >
 
-type WorldNotifications = Pick<
-  ReturnType<typeof useGamePlayerSession>['notifications'],
-  'gameToasts' | 'dismissGameToast'
->
-
 type WorldInteractions = Pick<
   ReturnType<typeof useGameWorldSession>['interactions'],
   | 'selectedEncounter'
@@ -34,11 +27,5 @@ type WorldInteractions = Pick<
 
 export type GameSceneWorldLayersProps = {
   interactions: WorldInteractions
-  handleJoystickInput: ReturnType<
-    typeof useGameWorldSession
-  >['map']['handleJoystickInput']
   capture: WorldCapture
-  notifications: WorldNotifications
-  onNavigate: (screen: GameWorldOverlayScreen) => void
-  isMapActive: boolean
 }
