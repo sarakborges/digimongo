@@ -5,8 +5,8 @@ import { getTexts } from '@/Helpers/Language'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 import { GameListItem } from '@/DesignSystem/GameListItem'
 
-import type { InventoryItemProps } from '@/Components/Main/Game/InventoryItem/InventoryItem.type'
-import '@/Components/Main/Game/InventoryItem/InventoryItem.style.css'
+import type { InventoryItemProps } from '@/Components/molecules/InventoryItem/InventoryItem.type'
+import '@/Components/molecules/InventoryItem/InventoryItem.style.css'
 
 export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
   const icon =

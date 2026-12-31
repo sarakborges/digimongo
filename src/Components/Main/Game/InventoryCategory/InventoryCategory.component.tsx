@@ -1,9 +1,9 @@
 import { GameDataTable } from '@/DesignSystem/GameDataTable'
 
-import { GameListGroup } from '@/Components/Main/Game/GameListGroup'
+import { CollapsibleListGroup } from '@/Components/molecules/CollapsibleListGroup'
+import { InventoryItem } from '@/Components/molecules/InventoryItem'
 import '@/Components/Main/Game/InventoryCategory/InventoryCategory.style.css'
 import type { InventoryCategoryProps } from '@/Components/Main/Game/InventoryCategory/InventoryCategory.type'
-import { InventoryItem } from '@/Components/Main/Game/InventoryItem'
 
 export function InventoryCategory({
   category,
@@ -11,7 +11,7 @@ export function InventoryCategory({
   displayFormat
 }: InventoryCategoryProps) {
   return (
-    <GameListGroup label={category.name}>
+    <CollapsibleListGroup label={category.name}>
       {displayFormat === 'table' ? (
         <div className="inventory-category-table">
           <GameDataTable
@@ -29,6 +29,6 @@ export function InventoryCategory({
           ))}
         </div>
       )}
-    </GameListGroup>
+    </CollapsibleListGroup>
   )
 }

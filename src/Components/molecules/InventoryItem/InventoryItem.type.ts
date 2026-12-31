@@ -1,4 +1,4 @@
-import type { OwnedCatalogItem } from '../../../../Helpers/Systems/Inventory/Inventory.type'
+import type { OwnedCatalogItem } from '@/Helpers/Systems/Inventory'
 
 export type InventoryItemProps = {
   item: OwnedCatalogItem
