@@ -7,7 +7,7 @@ import '@/Components/organisms/DigimonTrainingPanel/DigimonTrainingPanel.style.c
 import type { DigimonTrainingPanelProps } from '@/Components/organisms/DigimonTrainingPanel/DigimonTrainingPanel.type'
 import { DigimonTrainingPanelAction } from '@/Components/Main/Game/DigimonTrainingPanelAction'
 import { DigimonTrainingPanelHeader } from '@/Components/Main/Game/DigimonTrainingPanelHeader'
-import { DigimonTrainingPanelResources } from '@/Components/Main/Game/DigimonTrainingPanelResources'
+import { DigimonTrainingPanelResources } from '@/Components/molecules/DigimonTrainingPanelResources'
 
 export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({
   digimon,
