@@ -10,7 +10,10 @@ import { DungeonScreen } from '@/Components/pages/DungeonScreen'
 import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.type'
 import { PointOfInterestScreen } from '@/Components/pages/PointOfInterestScreen'
 
-export function SceneWorldLayers({ capture, interactions }: SceneWorldLayersProps) {
+export function SceneWorldLayers({
+  capture,
+  interactions
+}: SceneWorldLayersProps) {
   const { profile, markDungeonIntroductionSeen } = usePlayerProfile()
   const pointOfInterest = useWorldInteractionStore(
     (state) => state.selectedPointOfInterest
