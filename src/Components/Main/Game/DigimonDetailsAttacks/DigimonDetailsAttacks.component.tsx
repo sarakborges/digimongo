@@ -1,6 +1,6 @@
 import { getTexts } from '@/Helpers/Language'
 
-import { DigimonAttackTable } from '@/Components/Main/Game/DigimonAttackTable'
+import { DigimonAttackTable } from '@/Components/organisms/DigimonAttackTable'
 import '@/Components/Main/Game/DigimonDetailsAttacks/DigimonDetailsAttacks.style.css'
 import type { DigimonDetailsAttacksProps } from '@/Components/Main/Game/DigimonDetailsAttacks/DigimonDetailsAttacks.type'
 

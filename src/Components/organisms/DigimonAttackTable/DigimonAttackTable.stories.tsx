@@ -21,7 +21,7 @@ const rows = [
 ]
 
 const meta = {
-  title: 'Components/Main/Game/DigimonAttackTable',
+  title: 'Components/organisms/DigimonAttackTable',
   component: DigimonAttackTable,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonAttackTable>
