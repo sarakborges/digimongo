@@ -1,8 +1,9 @@
-import { DigimonEvolutionModalActions } from './DigimonEvolutionModalActions.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { DigimonEvolutionModalActions } from '@/Components/molecules/DigimonEvolutionModalActions'
+
 const meta = {
-  title: 'Components/Main/Game/DigimonEvolutionModalActions',
+  title: 'Components/molecules/DigimonEvolutionModalActions',
   component: DigimonEvolutionModalActions,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonEvolutionModalActions>

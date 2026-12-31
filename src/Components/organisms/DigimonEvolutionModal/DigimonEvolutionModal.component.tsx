@@ -7,7 +7,7 @@ import { Modal } from '@/DesignSystem/Modal'
 
 import '@/Components/organisms/DigimonEvolutionModal/DigimonEvolutionModal.style.css'
 import type { DigimonEvolutionModalProps } from '@/Components/organisms/DigimonEvolutionModal/DigimonEvolutionModal.type'
-import { DigimonEvolutionModalActions } from '@/Components/Main/Game/DigimonEvolutionModalActions'
+import { DigimonEvolutionModalActions } from '@/Components/molecules/DigimonEvolutionModalActions'
 import { DigimonEvolutionProgress } from '@/Components/Main/Game/DigimonEvolutionProgress'
 import { DigimonEvolutionRequirementsList } from '@/Components/Main/Game/DigimonEvolutionRequirementsList'
 
