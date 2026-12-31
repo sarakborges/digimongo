@@ -1,6 +1,6 @@
 export { formatFriendCode } from './FormatFriendCode.Helper'
 export { getVisibleFriends } from './GetVisibleFriends.Helper'
-export { getGroupedVisibleFriends } from './getGroupedVisibleFriends.helper'
+export { getGroupedVisibleFriends } from './GetGroupedVisibleFriends.Helper'
 export { usePlayerFriends } from './UsePlayerFriends.Hook'
 export { usePlayerFriendActions } from './UsePlayerFriendActions.Hook'
 export { usePlayerFriendProfile } from './UsePlayerFriendProfile.Hook'
