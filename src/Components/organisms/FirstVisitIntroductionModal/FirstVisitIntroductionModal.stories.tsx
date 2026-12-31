@@ -1,11 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { FirstVisitIntroductionModal } from './FirstVisitIntroductionModal.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
+
 const meta = {
-  title:
-    'Components/Main/Game/FirstVisitIntroductionModal/FirstVisitIntroductionModal',
+  title: 'Components/organisms/FirstVisitIntroductionModal',
   component: FirstVisitIntroductionModal,
   tags: ['autodocs']
 } satisfies Meta<typeof FirstVisitIntroductionModal>
@@ -18,5 +16,5 @@ export const Default: Story = {
     title: 'Sample title',
     description: 'A small reptilian Digimon with a brave personality.',
     onContinue: () => undefined
-  } as unknown as ComponentProps<typeof FirstVisitIntroductionModal>
+  }
 }
