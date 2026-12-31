@@ -5,7 +5,7 @@ import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 
 import { performPlayerCloudAction, usePlayerCloudState } from '../PlayerCloud'
 import { isDigimonDecomposeActionResult } from './isDigimonDecomposeActionResult.helper'
-import { readPlayerCollection } from './readPlayerCollection.helper'
+import { readPlayerCollection } from './ReadPlayerCollection.Helper'
 
 export function usePlayerCollection() {
   const notifyGameEvent = useGameNotificationsStore(
