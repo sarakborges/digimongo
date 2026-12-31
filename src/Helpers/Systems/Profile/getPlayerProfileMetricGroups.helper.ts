@@ -1,6 +1,6 @@
 import type { PlayerProfile } from '../../../Types'
 import { getTexts } from '../../Language'
-import { getPlayerProfileCategoryMetrics } from './getPlayerProfileCategoryMetrics.helper'
+import { getPlayerProfileCategoryMetrics } from './GetPlayerProfileCategoryMetrics.Helper'
 
 import type { PlayerProfileMetricGroup } from './PlayerProfileMetricGroup.Type'
 import type { PlayerProfileMetricGroups } from './PlayerProfileMetricGroups.Type'
