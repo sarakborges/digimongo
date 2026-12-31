@@ -1,5 +1,5 @@
 import type { PlayerProfile } from '../../../Types'
-import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
+import { isPlayerProfileStatistics } from './IsPlayerProfileStatistics.Helper'
 import { normalizePlayerCountRecord } from './normalizePlayerCountRecord.helper'
 
 export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
