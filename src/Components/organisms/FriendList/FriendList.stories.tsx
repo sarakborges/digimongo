@@ -11,20 +11,4 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
-  args: {
-    friends: [
-      {
-        id: 'sample-id',
-        friendshipId: 'friendship-id',
-        name: 'Agumon',
-        friendCode: '123456789012',
-        pendingGiftReceivedAt: null,
-        pendingGiftSentAt: null
-      }
-    ],
-    sortDirection: 'ascending',
-    sortMethod: 'name',
-    onSelect: () => undefined
-  }
-}
+export const Empty: Story = {}

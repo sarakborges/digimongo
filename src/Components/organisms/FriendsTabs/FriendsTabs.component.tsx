@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerFriends } from '@/Helpers/Systems/Friends'
+import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 
 import { SwipeTabPanel } from '@/Components/organisms/SwipeTabPanel'
 import type { TabOption } from '@/Components/molecules/TabBar'
@@ -13,9 +14,12 @@ import type {
   FriendsTabsProps
 } from '@/Components/organisms/FriendsTabs/FriendsTabs.type'
 
-export function FriendsTabs(props: FriendsTabsProps) {
+export function FriendsTabs({ onBoundarySwipe }: FriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<FriendsTab>('list')
   const friendsState = usePlayerFriends()
+  const setSortControlVisibility = usePlayerProfileScreenStore(
+    (state) => state.setFriendSortControlVisible
+  )
   const friends = friendsState?.friends ?? []
   const tabs: TabOption<FriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
@@ -25,30 +29,18 @@ export function FriendsTabs(props: FriendsTabsProps) {
   const shouldShowSortControl = activeTab === 'list' && friends.length > 0
 
   useEffect(() => {
-    props.onSortControlVisibilityChange(shouldShowSortControl)
-  }, [props.onSortControlVisibilityChange, shouldShowSortControl])
+    setSortControlVisibility(shouldShowSortControl)
+  }, [setSortControlVisibility, shouldShowSortControl])
 
   return (
     <SwipeTabPanel
       activeTab={activeTab}
       tabs={tabs}
       onChange={setActiveTab}
-      onBoundarySwipe={props.onBoundarySwipe}
+      onBoundarySwipe={onBoundarySwipe}
       renderPage={(tab) => {
-        if (tab === 'list') {
-          return (
-            <FriendList
-              friends={friends}
-              sortDirection={props.friendSortDirection}
-              sortMethod={props.friendSortMethod}
-              onSelect={props.onSelectFriend}
-            />
-          )
-        }
-
-        if (tab === 'requests') {
-          return <FriendRequestsPanel />
-        }
+        if (tab === 'list') return <FriendList />
+        if (tab === 'requests') return <FriendRequestsPanel />
 
         return <FriendAdd />
       }}

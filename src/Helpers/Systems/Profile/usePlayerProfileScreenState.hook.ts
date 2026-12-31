@@ -1,40 +1,41 @@
-import { useState } from 'react'
+import { useEffect } from 'react'
 
-import type { PlayerFriend, PlayerFriendSortMethod } from '../../../Types'
+import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 
 export function usePlayerProfileScreenState() {
-  const [selectedFriend, setSelectedFriend] = useState<PlayerFriend | null>(
-    null
+  const selectedFriend = usePlayerProfileScreenStore(
+    (state) => state.selectedFriend
   )
-  const [friendSortMethod, setFriendSortMethod] =
-    useState<PlayerFriendSortMethod>('name')
-  const [friendSortDirection, setFriendSortDirection] = useState<
-    'ascending' | 'descending'
-  >('ascending')
-  const [friendSortControlVisible, setFriendSortControlVisible] =
-    useState(false)
+  const friendSortMethod = usePlayerProfileScreenStore(
+    (state) => state.friendSortMethod
+  )
+  const friendSortDirection = usePlayerProfileScreenStore(
+    (state) => state.friendSortDirection
+  )
+  const friendSortControlVisible = usePlayerProfileScreenStore(
+    (state) => state.friendSortControlVisible
+  )
+  const selectFriend = usePlayerProfileScreenStore(
+    (state) => state.selectFriend
+  )
+  const sortFriendsBy = usePlayerProfileScreenStore(
+    (state) => state.sortFriendsBy
+  )
+  const setFriendSortControlVisible = usePlayerProfileScreenStore(
+    (state) => state.setFriendSortControlVisible
+  )
+  const reset = usePlayerProfileScreenStore((state) => state.reset)
 
-  const handleSelectFriend = (friend: PlayerFriend | null) => {
-    setSelectedFriend(friend)
-    if (friend) setFriendSortControlVisible(false)
-  }
-  const handleFriendSort = (method: PlayerFriendSortMethod) => {
-    setFriendSortDirection((direction) => {
-      if (friendSortMethod !== method) return 'ascending'
-
-      return direction === 'ascending' ? 'descending' : 'ascending'
-    })
-    setFriendSortMethod(method)
-  }
+  useEffect(() => () => reset(), [reset])
 
   return {
     selectedFriend,
-    setSelectedFriend,
+    setSelectedFriend: selectFriend,
     friendSortMethod,
     friendSortDirection,
     friendSortControlVisible,
     setFriendSortControlVisible,
-    handleSelectFriend,
-    handleFriendSort
+    handleSelectFriend: selectFriend,
+    handleFriendSort: sortFriendsBy
   }
 }

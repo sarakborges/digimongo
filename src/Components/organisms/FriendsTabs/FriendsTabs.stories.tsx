@@ -13,10 +13,6 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    onSelectFriend: () => undefined,
-    onBoundarySwipe: () => false,
-    friendSortMethod: 'name',
-    friendSortDirection: 'ascending',
-    onSortControlVisibilityChange: () => undefined
+    onBoundarySwipe: () => false
   }
 }

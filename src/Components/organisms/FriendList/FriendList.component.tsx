@@ -3,24 +3,31 @@ import { useMemo, useState } from 'react'
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 import {
   getGroupedVisibleFriends,
-  getVisibleFriends
+  getVisibleFriends,
+  usePlayerFriends
 } from '@/Helpers/Systems/Friends'
+import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 
 import { EmptyState } from '@/Components/molecules/EmptyState'
 import { GroupedList } from '@/Components/molecules/GroupedList'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { FriendGiftStatus } from '@/Components/molecules/FriendGiftStatus'
 import { FriendListItem } from '@/Components/molecules/FriendListItem'
-import type { FriendListProps } from '@/Components/organisms/FriendList/FriendList.type'
 import { FriendListControls } from '@/Components/molecules/FriendListControls'
 
-export function FriendList({
-  friends,
-  sortDirection,
-  sortMethod,
-  onSelect
-}: FriendListProps) {
+export function FriendList() {
   const [searchTerm, setSearchTerm] = useState('')
+  const friendsState = usePlayerFriends()
+  const friends = friendsState?.friends ?? []
+  const sortDirection = usePlayerProfileScreenStore(
+    (state) => state.friendSortDirection
+  )
+  const sortMethod = usePlayerProfileScreenStore(
+    (state) => state.friendSortMethod
+  )
+  const selectFriend = usePlayerProfileScreenStore(
+    (state) => state.selectFriend
+  )
   const locale = getTextLocale()
   const visibleFriends = useMemo(
     () =>
@@ -63,7 +70,7 @@ export function FriendList({
                   key={friend.id}
                   name={friend.name}
                   friendCode={friend.friendCode}
-                  onClick={() => onSelect(friend)}
+                  onClick={() => selectFriend(friend)}
                   status={
                     <FriendGiftStatus
                       receivedAt={friend.pendingGiftReceivedAt}

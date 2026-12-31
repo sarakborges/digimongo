@@ -11,12 +11,4 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
-  args: {
-    selectedFriend: null,
-    onSelectFriend: () => undefined,
-    friendSortMethod: 'name',
-    friendSortDirection: 'ascending',
-    onSortControlVisibilityChange: () => undefined
-  }
-}
+export const Default: Story = {}
