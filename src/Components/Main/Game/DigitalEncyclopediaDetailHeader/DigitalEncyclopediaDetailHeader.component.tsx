@@ -1,6 +1,6 @@
 import { getDigimonAttributePresentation } from '@/Helpers/Digimon'
 
-import { DigimonSpeciesIdentity } from '@/Components/Main/Game/DigimonSpeciesIdentity'
+import { SpeciesIdentity } from '@/Components/molecules/SpeciesIdentity'
 import '@/Components/Main/Game/DigitalEncyclopediaDetailHeader/DigitalEncyclopediaDetailHeader.style.css'
 import type { DigitalEncyclopediaDetailHeaderProps } from '@/Components/Main/Game/DigitalEncyclopediaDetailHeader/DigitalEncyclopediaDetailHeader.type'
 
@@ -13,7 +13,7 @@ export function DigitalEncyclopediaDetailHeader({
 
   return (
     <header className="digital-encyclopedia-screen-detail-header">
-      <DigimonSpeciesIdentity
+      <SpeciesIdentity
         displayName={species.name}
         speciesImage={species.image}
         speciesName={species.name}

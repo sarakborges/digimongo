@@ -7,14 +7,14 @@ import { Button } from '@/DesignSystem/Button'
 
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
 import { DigimonClassification } from '@/Components/molecules/DigimonClassification'
-import '@/Components/Main/Game/DigimonSpeciesIdentity/DigimonSpeciesIdentity.style.css'
-import type { DigimonSpeciesIdentityProps } from '@/Components/Main/Game/DigimonSpeciesIdentity/DigimonSpeciesIdentity.type'
+import '@/Components/molecules/SpeciesIdentity/SpeciesIdentity.style.css'
+import type { SpeciesIdentityProps } from '@/Components/molecules/SpeciesIdentity/SpeciesIdentity.type'
 
-export function DigimonSpeciesIdentity({
+export function SpeciesIdentity({
   displayName,
   species,
   onRequestRename
-}: DigimonSpeciesIdentityProps) {
+}: SpeciesIdentityProps) {
   const { attribute, attributeImage } = getDigimonAttributePresentation(
     species?.attribute
   )

@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/Main/Game/DigimonDetailsHero/DigimonDetailsHero.style.css'
 import type { DigimonDetailsHeroProps } from '@/Components/Main/Game/DigimonDetailsHero/DigimonDetailsHero.type'
-import { DigimonSpeciesIdentity } from '@/Components/Main/Game/DigimonSpeciesIdentity'
+import { SpeciesIdentity } from '@/Components/molecules/SpeciesIdentity'
 
 export function DigimonDetailsHero({
   cp,
@@ -21,7 +21,7 @@ export function DigimonDetailsHero({
         style={{ '--level-progress': levelProgress + '%' } as CSSProperties}
         aria-hidden="true"
       />
-      <DigimonSpeciesIdentity {...identity} />
+      <SpeciesIdentity {...identity} />
     </section>
   )
 }
