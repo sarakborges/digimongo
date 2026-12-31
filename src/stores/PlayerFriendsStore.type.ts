@@ -1,7 +1,7 @@
 import type {
   PlayerFriendActionNotifier,
   PlayerFriendsActionMethods
-} from './PlayerFriendsAction.type'
+} from '@/Helpers/Systems/Friends/PlayerFriendsAction.type'
 
 export type PlayerFriendsStoreState = PlayerFriendsActionMethods & {
   isBusy: boolean

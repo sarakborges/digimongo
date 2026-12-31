@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import type { GameToast } from '../../../Types'
 import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperienceProgress.helper'
-import { usePlayerFriendsStore } from '../Friends/playerFriends.store'
+import { usePlayerFriendsStore } from '@/stores/playerFriends.store'
 import { useDismissGameToast } from './useDismissGameToast.hook'
 import { useDismissLevelUp } from './useDismissLevelUp.hook'
 import { useEnqueueGameToast } from './useEnqueueGameToast.hook'

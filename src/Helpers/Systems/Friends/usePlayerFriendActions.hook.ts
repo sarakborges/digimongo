@@ -1,6 +1,6 @@
 import { executePlayerFriendAction } from './executePlayerFriendAction.helper'
 import type { PlayerFriendOperation } from './PlayerFriendsAction.type'
-import { usePlayerFriendsStore } from './playerFriends.store'
+import { usePlayerFriendsStore } from '@/stores/playerFriends.store'
 
 export function usePlayerFriendActions() {
   const store = usePlayerFriendsStore()
