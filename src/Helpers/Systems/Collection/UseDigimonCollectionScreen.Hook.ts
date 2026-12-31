@@ -6,22 +6,15 @@ import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
 import { getTextLocale } from '../../Language'
-import { usePlayerCloudState } from '../PlayerCloud'
 import { usePlayerProfile } from '../Profile'
 import { getNextSortDirection } from '../Sorting/Index'
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { getDigimonStageIndex } from './GetDigimonStageIndex.Helper'
-import { readPlayerCollection } from './ReadPlayerCollection.Helper'
+import { usePlayerCollectionData } from './UsePlayerCollectionData.Hook'
 import { usePersistentDigimonCollectionSort } from './UsePersistentDigimonCollectionSort.Hook'
 
 export function useDigimonCollectionScreen() {
-  const { data: storedCollection } = usePlayerCloudState(
-    (state) => state.collection
-  )
-  const collection = useMemo(
-    () => readPlayerCollection(storedCollection),
-    [storedCollection]
-  )
+  const collection = usePlayerCollectionData()
   const { profile } = usePlayerProfile()
   const setVisibleDigimonIds = useDigimonCollectionStore(
     (state) => state.setVisibleDigimonIds

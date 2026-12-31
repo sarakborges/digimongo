@@ -1,23 +1,17 @@
-import { useCallback, useMemo, useRef } from 'react'
+import { useCallback, useRef } from 'react'
 
 import type { DigimonEvolutionSelection } from '../../../Types'
 import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 
-import { performPlayerCloudAction, usePlayerCloudState } from '../PlayerCloud'
+import { performPlayerCloudAction } from '../PlayerCloud'
 import { isDigimonDecomposeActionResult } from './IsDigimonDecomposeActionResult.Helper'
-import { readPlayerCollection } from './ReadPlayerCollection.Helper'
+import { usePlayerCollectionData } from './UsePlayerCollectionData.Hook'
 
 export function usePlayerCollection() {
   const notifyGameEvent = useGameNotificationsStore(
     (state) => state.notifyGameEvent
   )
-  const { data: storedCollection } = usePlayerCloudState(
-    (state) => state.collection
-  )
-  const collection = useMemo(
-    () => readPlayerCollection(storedCollection),
-    [storedCollection]
-  )
+  const collection = usePlayerCollectionData()
   const pendingActionKeys = useRef(new Map<string, string>())
   const inFlightActions = useRef(new Set<string>())
 

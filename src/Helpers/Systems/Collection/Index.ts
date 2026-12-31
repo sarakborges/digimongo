@@ -1,4 +1,5 @@
 export { readPlayerCollection } from './ReadPlayerCollection.Helper'
+export { usePlayerCollectionData } from './UsePlayerCollectionData.Hook'
 export { usePlayerCollection } from './UsePlayerCollection.Hook'
 export { useGameCollection } from './UseGameCollection.Hook'
 export { useDigimonCollectionScreen } from './UseDigimonCollectionScreen.Hook'

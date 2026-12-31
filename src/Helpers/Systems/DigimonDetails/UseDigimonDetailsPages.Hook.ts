@@ -2,8 +2,7 @@ import { useMemo } from 'react'
 
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 
-import { readPlayerCollection } from '../Collection/Index'
-import { usePlayerCloudState } from '../PlayerCloud'
+import { usePlayerCollectionData } from '../Collection/Index'
 
 export function useDigimonDetailsPages() {
   const selectedDigimonId = useDigimonCollectionStore(
@@ -12,13 +11,7 @@ export function useDigimonDetailsPages() {
   const visibleDigimonIds = useDigimonCollectionStore(
     (state) => state.visibleDigimonIds
   )
-  const { data: storedCollection } = usePlayerCloudState(
-    (state) => state.collection
-  )
-  const collection = useMemo(
-    () => readPlayerCollection(storedCollection),
-    [storedCollection]
-  )
+  const collection = usePlayerCollectionData()
   const selectedIndex = visibleDigimonIds.indexOf(selectedDigimonId ?? '')
   const selectedDigimon = collection.find(
     (digimon) => digimon.id === selectedDigimonId
