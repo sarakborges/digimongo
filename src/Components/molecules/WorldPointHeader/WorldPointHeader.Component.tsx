@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
-import '@/Components/molecules/WorldPointHeader/WorldPointHeader.style.css'
-import type { WorldPointHeaderProps } from '@/Components/molecules/WorldPointHeader/WorldPointHeader.type'
+import '@/Components/molecules/WorldPointHeader/WorldPointHeader.Style.css'
+import type { WorldPointHeaderProps } from '@/Components/molecules/WorldPointHeader/WorldPointHeader.Type'
 
 export function WorldPointHeader({
   accent,

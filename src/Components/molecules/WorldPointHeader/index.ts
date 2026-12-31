@@ -1,2 +1,2 @@
-export { WorldPointHeader } from './WorldPointHeader.component'
-export type { WorldPointHeaderProps } from './WorldPointHeader.type'
+export { WorldPointHeader } from './WorldPointHeader.Component'
+export type { WorldPointHeaderProps } from './WorldPointHeader.Type'
