@@ -49,7 +49,7 @@ export function DigimonCollectionDigimonPage({
           ...getDigimonCollectionViewPresentation(digimon, species),
           visual: (
             <DigimonArtwork
-              className="game-data-view-entry-artwork"
+              className="data-view-entry-artwork"
               src={species?.image}
               alt=""
               loading="lazy"

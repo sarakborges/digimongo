@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type GameDataTableEntryProps = {
+export type DataGridEntryProps = {
   visual: ReactNode
   title: ReactNode
   meta?: ReactNode

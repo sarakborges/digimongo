@@ -1,4 +1,4 @@
-:is(.game-data-table-entry, .button[data-control='game-data-table-entry']) {
+:is(.data-grid-entry, .button[data-control='data-grid-entry']) {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -11,7 +11,7 @@
   text-align: center;
 }
 
-.game-data-table-entry-visual {
+.data-grid-entry-visual {
   display: grid;
   flex: 0 0 auto;
   width: var(--list-item-artwork-size);
@@ -19,7 +19,7 @@
   place-items: center;
 }
 
-.game-data-table-entry-artwork {
+.data-grid-entry-artwork {
   display: block;
   flex: 0 0 auto;
   width: var(--list-item-artwork-size);
@@ -27,7 +27,7 @@
   object-fit: contain;
 }
 
-.game-data-table-entry-copy {
+.data-grid-entry-copy {
   display: grid;
   justify-items: center;
   gap: var(--space-1);
@@ -35,7 +35,7 @@
   min-width: 0;
 }
 
-.game-data-table-entry-title {
+.data-grid-entry-title {
   width: 100%;
   margin: 0;
   min-width: 0;
@@ -46,29 +46,29 @@
   overflow-wrap: anywhere;
 }
 
-.game-data-table-entry-meta {
+.data-grid-entry-meta {
   color: color-mix(in srgb, var(--palette-white) 60%, transparent);
   font-size: var(--font-size-xs);
   line-height: var(--line-height-normal);
   text-align: center;
 }
 
-.game-data-table-entry-visual img {
+.data-grid-entry-visual img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.button[data-control='game-data-table-entry']:focus-visible {
+.button[data-control='data-grid-entry']:focus-visible {
   outline: var(--border-width-strong) solid var(--palette-blue);
   outline-offset: var(--space-0-75);
 }
 
-.button[data-control='game-data-table-entry']:hover {
+.button[data-control='data-grid-entry']:hover {
   color: var(--palette-white);
 }
 
-.button[data-control='game-data-table-entry']:active {
+.button[data-control='data-grid-entry']:active {
   transform: none;
 }

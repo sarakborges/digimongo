@@ -2,13 +2,13 @@ import type { ComponentProps } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { GameDataTable } from '@/DesignSystem/GameDataTable/GameDataTable.component'
+import { DataGrid } from '@/DesignSystem/DataGrid'
 
 const meta = {
-  title: 'Design System/GameDataTable/GameDataTable',
-  component: GameDataTable,
+  title: 'Design System/DataGrid/DataGrid',
+  component: DataGrid,
   tags: ['autodocs']
-} satisfies Meta<typeof GameDataTable>
+} satisfies Meta<typeof DataGrid>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -18,5 +18,5 @@ export const Default: Story = {
     items: [{}],
     getKey: () => undefined,
     renderItem: 'Sample content'
-  } as unknown as ComponentProps<typeof GameDataTable>
+  } as unknown as ComponentProps<typeof DataGrid>
 }

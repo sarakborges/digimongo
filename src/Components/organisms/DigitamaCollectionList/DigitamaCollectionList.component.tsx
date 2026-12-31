@@ -3,8 +3,8 @@ import { DIGIMON_FIELD_BY_ID } from '@/GameData/Fields'
 
 import { getTexts } from '@/Helpers/Language'
 
-import { GameDataTable } from '@/DesignSystem/GameDataTable'
-import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
+import { DataGrid } from '@/DesignSystem/DataGrid'
+import { DataGridEntry } from '@/DesignSystem/DataGridEntry'
 
 import type { DigitamaCollectionListProps } from '@/Components/organisms/DigitamaCollectionList/DigitamaCollectionList.type'
 import { EmptyState } from '@/Components/molecules/EmptyState'
@@ -24,7 +24,7 @@ export function DigitamaCollectionList({
 
   return (
     <div className="digimon-collection-screen-digitama-list">
-      <GameDataTable
+      <DataGrid
         items={digitamas}
         getKey={(digitama) => digitama.id}
         renderItem={(digitama) => {
@@ -32,7 +32,7 @@ export function DigitamaCollectionList({
           const field = DIGIMON_FIELD_BY_ID[fieldId ?? '']
 
           return (
-            <GameDataTableEntry
+            <DataGridEntry
               visual={
                 field ? (
                   <img

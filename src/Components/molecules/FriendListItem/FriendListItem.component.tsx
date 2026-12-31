@@ -1,6 +1,6 @@
 import { formatFriendCode } from '@/Helpers/Systems/Friends'
 
-import { GameListItem } from '@/DesignSystem/GameListItem'
+import { ListItem } from '@/DesignSystem/ListItem'
 
 import { PlayerAvatarIcon } from '@/Components/atoms/PlayerAvatarIcon'
 import type { FriendListItemProps } from '@/Components/molecules/FriendListItem/FriendListItem.type'
@@ -13,7 +13,7 @@ export function FriendListItem({
   actions
 }: FriendListItemProps) {
   return (
-    <GameListItem
+    <ListItem
       leading={<PlayerAvatarIcon />}
       content={
         <>

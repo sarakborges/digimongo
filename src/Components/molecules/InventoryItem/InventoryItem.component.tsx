@@ -2,8 +2,8 @@ import { FaBoxOpen, FaGift } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
-import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
-import { GameListItem } from '@/DesignSystem/GameListItem'
+import { DataGridEntry } from '@/DesignSystem/DataGridEntry'
+import { ListItem } from '@/DesignSystem/ListItem'
 
 import type { InventoryItemProps } from '@/Components/molecules/InventoryItem/InventoryItem.type'
 import '@/Components/molecules/InventoryItem/InventoryItem.style.css'
@@ -56,7 +56,7 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
 
   if (displayFormat === 'table') {
     return (
-      <GameDataTableEntry
+      <DataGridEntry
         visual={
           <span className="inventory-item-table-visual">{tableVisual}</span>
         }
@@ -67,7 +67,7 @@ export function InventoryItem({ item, displayFormat }: InventoryItemProps) {
   }
 
   return (
-    <GameListItem
+    <ListItem
       leadingSize="artwork"
       leading={leading}
       content={content}

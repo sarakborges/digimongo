@@ -1,6 +1,6 @@
-import { GameDataTable } from '@/DesignSystem/GameDataTable'
-import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
-import { GameListItem } from '@/DesignSystem/GameListItem'
+import { DataGrid } from '@/DesignSystem/DataGrid'
+import { DataGridEntry } from '@/DesignSystem/DataGridEntry'
+import { ListItem } from '@/DesignSystem/ListItem'
 
 import '@/Components/organisms/DataView/DataView.style.css'
 import type { DataViewProps } from '@/Components/organisms/DataView/DataView.type'
@@ -14,7 +14,7 @@ export function DataView<Item extends { id: string | number }>({
 }: DataViewProps<Item>) {
   return (
     <div
-      className="game-data-view"
+      className="data-view"
       data-format={displayFormat}
       role={displayFormat === 'list' ? 'list' : undefined}
     >
@@ -22,14 +22,14 @@ export function DataView<Item extends { id: string | number }>({
         groups={groups}
         renderItems={(groupItems) =>
           displayFormat === 'table' ? (
-            <GameDataTable
+            <DataGrid
               items={groupItems}
               getKey={(item) => item.id}
               renderItem={(item) => {
                 const presentation = getPresentation(item)
 
                 return (
-                  <GameDataTableEntry
+                  <DataGridEntry
                     visual={presentation.visual}
                     title={presentation.title}
                     meta={presentation.meta}
@@ -43,7 +43,7 @@ export function DataView<Item extends { id: string | number }>({
               const presentation = getPresentation(item)
 
               return (
-                <GameListItem
+                <ListItem
                   key={item.id}
                   leading={presentation.visual}
                   content={
@@ -58,7 +58,7 @@ export function DataView<Item extends { id: string | number }>({
                   }
                   trailing={
                     <span
-                      className="game-data-view-entry-arrow"
+                      className="data-view-entry-arrow"
                       aria-hidden="true"
                     >
                       ›

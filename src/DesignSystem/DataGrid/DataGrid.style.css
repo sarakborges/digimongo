@@ -1,4 +1,4 @@
-.game-data-table {
+.data-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-content: start;
@@ -6,6 +6,6 @@
   min-width: 0;
 }
 
-.game-data-table-item {
+.data-grid-item {
   min-width: 0;
 }

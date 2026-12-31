@@ -1,4 +1,4 @@
-import { GameDataTable } from '@/DesignSystem/GameDataTable'
+import { DataGrid } from '@/DesignSystem/DataGrid'
 
 import { CollapsibleListGroup } from '@/Components/molecules/CollapsibleListGroup'
 import { InventoryItem } from '@/Components/molecules/InventoryItem'
@@ -14,7 +14,7 @@ export function InventoryCategory({
     <CollapsibleListGroup label={category.name}>
       {displayFormat === 'table' ? (
         <div className="inventory-category-table">
-          <GameDataTable
+          <DataGrid
             items={items}
             getKey={(item) => item.id}
             renderItem={(item) => (
