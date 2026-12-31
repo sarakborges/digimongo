@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-export type GameScreenLayoutProps = Omit<
+export type ScreenLayoutProps = Omit<
   HTMLAttributes<HTMLElement>,
   'children' | 'className'
 > & {

@@ -8,7 +8,7 @@ import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedba
 import { CaptureRewardsList } from '@/Components/Main/Game/CaptureRewardsList'
 import '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.style.css'
 import type { CaptureSuccessScreenProps } from '@/Components/Main/Game/CaptureSuccessScreen/CaptureSuccessScreen.type'
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
 export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   species,
@@ -17,7 +17,7 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   onRetry,
   onAction
 }) => (
-  <GameScreenLayout
+  <ScreenLayout
     data-layer="dialog"
     data-enter-animation="fade"
     data-capture-success-screen
@@ -66,5 +66,5 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
         </div>
       </div>
     </div>
-  </GameScreenLayout>
+  </ScreenLayout>
 )

@@ -1,0 +1,48 @@
+.screen-layout[data-enter-animation='fade'] {
+  animation: screen-layout-fade-in var(--game-screen-enter-duration)
+    ease-out both;
+}
+
+@keyframes screen-layout-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.screen-layout[data-enter-animation='slide-up'] {
+  animation: screen-layout-slide-up var(--game-screen-enter-duration)
+    ease-out both;
+}
+
+@keyframes screen-layout-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screen-layout[aria-hidden='true'] {
+  visibility: hidden;
+  pointer-events: none;
+  animation: none;
+}
+
+.screen-layout[data-exit-animation='fade'] {
+  opacity: 1;
+  transition: opacity var(--game-screen-transition-duration) ease;
+  will-change: opacity;
+}
+
+.screen-layout[data-exit-animation='fade'][data-exiting='true'] {
+  opacity: 0;
+  pointer-events: none;
+}

@@ -6,7 +6,7 @@ import {
 } from '@/Helpers/Systems/Inventory'
 
 import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { SwipePages } from '@/Components/Main/Game/SwipePages'
 import { TabBar } from '@/Components/Main/Game/TabBar'
 import type { TabOption } from '@/Components/Main/Game/TabBar'
@@ -30,7 +30,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
   })
 
   return (
-    <GameScreenLayout
+    <ScreenLayout
       data-enter-animation="slide-up"
       closeButton={
         <ScreenCloseButton
@@ -82,6 +82,6 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
           )}
         />
       )}
-    </GameScreenLayout>
+    </ScreenLayout>
   )
 }

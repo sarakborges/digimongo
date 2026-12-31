@@ -6,7 +6,7 @@ import { useLoadingScreenCompletion } from '@/Helpers/Systems/Loading'
 import { Button } from '@/DesignSystem/Button'
 import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner'
 
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import '@/Components/Main/Game/LoadingScreen/LoadingScreen.style.css'
 import type { LoadingScreenProps } from '@/Components/Main/Game/LoadingScreen/LoadingScreen.type'
 
@@ -19,7 +19,7 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
   const handleTransitionEnd = useLoadingScreenCompletion(isReady, onFinished)
 
   return (
-    <GameScreenLayout
+    <ScreenLayout
       layer="background"
       data-loading-screen
       enterAnimation={isReady ? undefined : 'slide-up'}
@@ -46,6 +46,6 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
           </Button>
         )}
       </div>
-    </GameScreenLayout>
+    </ScreenLayout>
   )
 }

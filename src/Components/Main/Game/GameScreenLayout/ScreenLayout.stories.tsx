@@ -1,13 +1,13 @@
 import { Button } from '@/DesignSystem/Button'
 
-import { GameScreenLayout } from './GameScreenLayout.component'
+import { ScreenLayout } from './ScreenLayout.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/GameScreenLayout',
-  component: GameScreenLayout,
+  title: 'Components/Main/Game/ScreenLayout',
+  component: ScreenLayout,
   tags: ['autodocs']
-} satisfies Meta<typeof GameScreenLayout>
+} satisfies Meta<typeof ScreenLayout>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -15,12 +15,12 @@ type Story = StoryObj<typeof meta>
 export const Basic: Story = {
   render: () => (
     <div style={{ position: 'relative', height: '640px' }}>
-      <GameScreenLayout data-layer="background" data-enter-animation="fade">
+      <ScreenLayout data-layer="background" data-enter-animation="fade">
         <div style={{ padding: '24px' }}>
           <h1>Screen title</h1>
           <p>Primary screen content.</p>
         </div>
-      </GameScreenLayout>
+      </ScreenLayout>
     </div>
   )
 }
@@ -28,7 +28,7 @@ export const Basic: Story = {
 export const TabsAndOverlayControls: Story = {
   render: () => (
     <div style={{ position: 'relative', height: '640px' }}>
-      <GameScreenLayout
+      <ScreenLayout
         data-layer="foreground"
         data-touch-action="pan-y"
         tabs={<Button variant="tab">Overview</Button>}
@@ -40,7 +40,7 @@ export const TabsAndOverlayControls: Story = {
           <h1>Tabbed screen</h1>
           <p>Content with navigation, close and overlay controls.</p>
         </div>
-      </GameScreenLayout>
+      </ScreenLayout>
     </div>
   )
 }
@@ -48,12 +48,12 @@ export const TabsAndOverlayControls: Story = {
 export const Exiting: Story = {
   render: () => (
     <div style={{ position: 'relative', height: '640px' }}>
-      <GameScreenLayout data-exit-animation="fade" data-exiting="true">
+      <ScreenLayout data-exit-animation="fade" data-exiting="true">
         <div style={{ padding: '24px' }}>
           <h1>Closing screen</h1>
           <p>This story demonstrates the exiting state.</p>
         </div>
-      </GameScreenLayout>
+      </ScreenLayout>
     </div>
   )
 }

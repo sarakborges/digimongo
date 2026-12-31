@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile'
 
 import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { PlayerFriendsSortButton } from '@/Components/Main/Game/PlayerFriendsSortButton'
 import type { PlayerProfileScreenProps } from '@/Components/Main/Game/PlayerProfileScreen/PlayerProfileScreen.type'
 import { PlayerProfileScreenTabs } from '@/Components/Main/Game/PlayerProfileScreenTabs'
@@ -23,7 +23,7 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
   }
 
   return (
-    <GameScreenLayout
+    <ScreenLayout
       data-enter-animation="fade"
       aria-label={getTexts('GAME_PLAYER_PROFILE_LABEL')}
       closeButton={
@@ -53,6 +53,6 @@ export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
         friendSortDirection={screen.friendSortDirection}
         onSortControlVisibilityChange={screen.setFriendSortControlVisible}
       />
-    </GameScreenLayout>
+    </ScreenLayout>
   )
 }

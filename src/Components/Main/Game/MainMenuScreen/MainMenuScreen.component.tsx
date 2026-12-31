@@ -4,7 +4,7 @@ import type { FC } from 'react'
 import { getTexts } from '@/Helpers/Language'
 
 import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { LogoutConfirmationModal } from '@/Components/Main/Game/LogoutConfirmationModal'
 import type { MainMenuScreenProps } from '@/Components/Main/Game/MainMenuScreen/MainMenuScreen.type'
 import { MainMenuScreenOptions } from '@/Components/Main/Game/MainMenuScreenOptions'
@@ -16,7 +16,7 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
   const [logoutConfirmationOpen, setLogoutConfirmationOpen] = useState(false)
 
   return (
-    <GameScreenLayout
+    <ScreenLayout
       data-layer="background"
       data-enter-animation="fade"
       aria-label={getTexts('GAME_PLAYER_OPTIONS')}
@@ -40,6 +40,6 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
         onCancel={() => setLogoutConfirmationOpen(false)}
         onConfirm={onLogout}
       />
-    </GameScreenLayout>
+    </ScreenLayout>
   )
 }

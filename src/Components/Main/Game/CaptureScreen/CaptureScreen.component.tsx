@@ -16,7 +16,7 @@ import { CaptureScreenArena } from '@/Components/Main/Game/CaptureScreenArena'
 import { CaptureScreenFailureResult } from '@/Components/Main/Game/CaptureScreenFailureResult'
 import { CaptureScreenHeader } from '@/Components/Main/Game/CaptureScreenHeader'
 import { CaptureScreenInstructions } from '@/Components/Main/Game/CaptureScreenInstructions'
-import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
 export const CaptureScreen: FC<CaptureScreenProps> = ({
   encounter,
@@ -45,7 +45,7 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
 
   const isPersisting = minigame.status === 'success'
   return (
-    <GameScreenLayout
+    <ScreenLayout
       data-layer="overlay"
       data-capture-screen
       data-enter-animation="slide-up"
@@ -83,6 +83,6 @@ export const CaptureScreen: FC<CaptureScreenProps> = ({
           onExit={onExit}
         />
       )}
-    </GameScreenLayout>
+    </ScreenLayout>
   )
 }

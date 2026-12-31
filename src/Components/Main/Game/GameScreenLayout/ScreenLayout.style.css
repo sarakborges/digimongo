@@ -1,4 +1,4 @@
-.game-screen-layout {
+.screen-layout {
   box-sizing: border-box;
   position: absolute;
   z-index: 1050;
@@ -16,8 +16,8 @@
   isolation: isolate;
 }
 
-.game-screen-layout-tabs,
-.game-screen-layout-controls {
+.screen-layout-tabs,
+.screen-layout-controls {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -25,15 +25,15 @@
   gap: var(--space-2);
 }
 
-.game-screen-layout-tabs {
+.screen-layout-tabs {
   padding-top: var(--space-4);
 }
 
-.game-screen-layout-controls {
+.screen-layout-controls {
   justify-content: flex-end;
 }
 
-.game-screen-layout-header-controls {
+.screen-layout-header-controls {
   position: absolute;
   z-index: 40;
   inset: 0;
@@ -41,11 +41,11 @@
   pointer-events: none;
 }
 
-.game-screen-layout-header-controls > * {
+.screen-layout-header-controls > * {
   pointer-events: auto;
 }
 
-.game-screen-layout-content {
+.screen-layout-content {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;

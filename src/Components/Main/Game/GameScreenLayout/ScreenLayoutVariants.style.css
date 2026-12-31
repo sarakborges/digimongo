@@ -1,0 +1,45 @@
+.screen-layout[data-layer='background'] {
+  z-index: 1000;
+}
+
+.screen-layout[data-layer='foreground'] {
+  z-index: 1150;
+}
+
+.screen-layout[data-layer='overlay'] {
+  z-index: 1200;
+}
+
+.screen-layout[data-layer='dialog'] {
+  z-index: 1300;
+}
+
+.screen-layout[data-layer='modal'] {
+  z-index: 1600;
+}
+
+.screen-layout[data-touch-action='pan-y'] {
+  touch-action: pan-y;
+  overscroll-behavior-x: contain;
+}
+
+.screen-layout[data-touch-action='manipulation'] {
+  touch-action: manipulation;
+}
+
+.screen-layout[data-controls-placement='overlay']
+  > .screen-layout-controls {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--space-4);
+  pointer-events: none;
+}
+
+.screen-layout[data-controls-placement='overlay']
+  > .screen-layout-controls
+  > * {
+  pointer-events: auto;
+}
