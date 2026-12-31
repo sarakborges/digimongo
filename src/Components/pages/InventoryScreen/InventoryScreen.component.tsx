@@ -2,6 +2,7 @@ import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
+import { useGameNavigation } from '@/Helpers/Systems/Navigation'
 import {
   type InventoryScreenTab,
   type InventorySortMethod,
@@ -17,13 +18,13 @@ import { InventoryScreenStatus } from '@/Components/molecules/InventoryScreenSta
 import { ListViewControls } from '@/Components/molecules/ListViewControls'
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
-import type { InventoryScreenProps } from '@/Components/pages/InventoryScreen/InventoryScreen.type'
 import { InventoryScreenTabPage } from '@/Components/organisms/InventoryScreenTabPage'
 
 const inventoryTabValues: readonly InventoryScreenTab[] = ['items', 'resources']
 
-export function InventoryScreen({ onBack }: InventoryScreenProps) {
+export function InventoryScreen() {
   const screen = useInventoryScreen()
+  const navigation = useGameNavigation()
   const tabs: TabOption<InventoryScreenTab>[] = [
     { value: 'items', label: getTexts('GAME_INVENTORY_TAB_ITEMS') },
     { value: 'resources', label: getTexts('GAME_INVENTORY_TAB_RESOURCES') }
@@ -52,7 +53,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
       closeButton={
         <ScreenCloseButton
           ariaLabel={getTexts('GAME_INVENTORY_BACK_LABEL')}
-          onClick={onBack}
+          onClick={navigation.handleOpenMenu}
         />
       }
       tabs={
