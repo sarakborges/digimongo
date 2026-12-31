@@ -1,1 +1,1 @@
-export { GameMenuLayer } from './GameMenuLayer.component'
+export { MenuLayer } from './MenuLayer.component'
