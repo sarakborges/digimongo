@@ -1,10 +1,11 @@
 import { KOROMON_SPECIES } from '@/GameData/Digimon'
 
-import { DigimonEvolutionCard } from './DigimonEvolutionCard.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { DigimonEvolutionCard } from '@/Components/organisms/DigimonEvolutionCard'
+
 const meta = {
-  title: 'Components/Main/Game/DigimonEvolutionCard',
+  title: 'Components/organisms/DigimonEvolutionCard',
   component: DigimonEvolutionCard,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonEvolutionCard>

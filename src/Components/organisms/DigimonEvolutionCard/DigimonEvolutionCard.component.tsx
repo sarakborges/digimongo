@@ -8,8 +8,8 @@ import { getDigimonEvolutionPatterns } from '@/Helpers/DigimonEvolution'
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
-import '@/Components/Main/Game/DigimonEvolutionCard/DigimonEvolutionCard.style.css'
-import type { DigimonEvolutionCardProps } from '@/Components/Main/Game/DigimonEvolutionCard/DigimonEvolutionCard.type'
+import '@/Components/organisms/DigimonEvolutionCard/DigimonEvolutionCard.style.css'
+import type { DigimonEvolutionCardProps } from '@/Components/organisms/DigimonEvolutionCard/DigimonEvolutionCard.type'
 import { DigimonEvolutionModal } from '@/Components/Main/Game/DigimonEvolutionModal'
 import { EvolutionTarget } from '@/Components/molecules/EvolutionTarget'
 

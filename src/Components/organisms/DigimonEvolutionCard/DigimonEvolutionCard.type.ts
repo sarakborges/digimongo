@@ -1,10 +1,10 @@
 import type {
   DigimonEvolutionSelection,
   DigimonSpecies
-} from '../../../../Types'
+} from '@/Types'
 
 export type DigimonEvolutionCardProps = {
-  species?: DigimonSpecies
+  species: DigimonSpecies
   onSelectSpecies?: (speciesId: string) => void
   onEvolve?: (
     patternId: string,

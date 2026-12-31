@@ -2,7 +2,7 @@ import { getDigimonAttacks } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 
 import { DigimonAttacksSection } from '@/Components/organisms/DigimonAttacksSection'
-import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
+import { DigimonEvolutionCard } from '@/Components/organisms/DigimonEvolutionCard'
 import '@/Components/organisms/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.style.css'
 import type { DigitalEncyclopediaDetailProps } from '@/Components/organisms/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.type'
 import { DigitalEncyclopediaDetailFacts } from '@/Components/molecules/DigitalEncyclopediaDetailFacts'
