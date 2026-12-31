@@ -11,7 +11,7 @@ import { usePlayerProfile } from '../Profile'
 import { getNextSortDirection } from '../Sorting/Index'
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { getDigimonStageIndex } from './GetDigimonStageIndex.Helper'
-import { readPlayerCollection } from './readPlayerCollection.helper'
+import { readPlayerCollection } from './ReadPlayerCollection.Helper'
 import { usePersistentDigimonCollectionSort } from './usePersistentDigimonCollectionSort.hook'
 
 export function useDigimonCollectionScreen() {
