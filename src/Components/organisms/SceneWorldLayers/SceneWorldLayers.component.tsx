@@ -11,21 +11,12 @@ import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLay
 import { PointOfInterestScreen } from '@/Components/pages/PointOfInterestScreen'
 
 export function SceneWorldLayers({
-  capture,
-  interactions
+  interactions,
+  capture
 }: SceneWorldLayersProps) {
   const { profile, markDungeonIntroductionSeen } = usePlayerProfile()
-  const pointOfInterest = useWorldInteractionStore(
-    (state) => state.selectedPointOfInterest
-  )
   const dungeon = useWorldInteractionStore((state) => state.selectedDungeon)
   const encounter = useWorldInteractionStore((state) => state.selectedEncounter)
-  const point = pointOfInterest
-    ? {
-        ...pointOfInterest,
-        cooldownUntil: profile?.pointOfInterestCooldowns?.[pointOfInterest.id]
-      }
-    : null
   const selectedSpecies = encounter
     ? DIGIMON_SPECIES[encounter.speciesId]
     : null
@@ -35,14 +26,9 @@ export function SceneWorldLayers({
 
   return (
     <>
-      {point && (
-        <PointOfInterestScreen
-          point={point}
-          isSaving={interactions.isCollectingReward}
-          onCollectReward={interactions.handleCollectPointOfInterestReward}
-          onClose={interactions.handleClosePointOfInterest}
-        />
-      )}
+      <PointOfInterestScreen
+        onCollectReward={interactions.handleCollectPointOfInterestReward}
+      />
 
       {dungeon && (
         <DungeonScreen

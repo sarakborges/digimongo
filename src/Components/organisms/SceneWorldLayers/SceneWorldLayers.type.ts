@@ -16,10 +16,7 @@ type WorldCapture = Pick<
 
 type WorldInteractions = Pick<
   ReturnType<typeof useGameWorldSession>['interactions'],
-  | 'isCollectingReward'
-  | 'handleCollectPointOfInterestReward'
-  | 'handleClosePointOfInterest'
-  | 'handleCloseDungeon'
+  'handleCollectPointOfInterestReward' | 'handleCloseDungeon'
 >
 
 export type SceneWorldLayersProps = {

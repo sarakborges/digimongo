@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { useIsMutating } from '@tanstack/react-query'
+
 import type {
   AccessPointInteractionResult,
   PointOfInterest
@@ -7,8 +9,7 @@ import type {
 import { getTexts } from '../../Language'
 
 type UsePointOfInterestScreenProps = {
-  point: PointOfInterest
-  isSaving: boolean
+  point: PointOfInterest | null
   onCollectReward: (
     idempotencyKey: string
   ) => Promise<AccessPointInteractionResult>
@@ -16,18 +17,19 @@ type UsePointOfInterestScreenProps = {
 
 export function usePointOfInterestScreen({
   point,
-  isSaving,
   onCollectReward
 }: UsePointOfInterestScreenProps) {
   const [now, setNow] = useState(() => Date.now())
   const [saveError, setSaveError] = useState<string | null>(null)
   const [collectedCooldownUntil, setCollectedCooldownUntil] = useState(
-    () => point.cooldownUntil ?? 0
+    () => point?.cooldownUntil ?? 0
   )
   const pendingIdempotencyKey = useRef<string | null>(null)
   const isSavingRef = useRef(false)
+  const isSaving =
+    useIsMutating({ mutationKey: ['player-cloud', 'access-point'] }) > 0
   const cooldownUntil = Math.max(
-    point.cooldownUntil ?? 0,
+    point?.cooldownUntil ?? 0,
     collectedCooldownUntil
   )
   const cooldownRemainingMs = Math.max(cooldownUntil - now, 0)
@@ -43,17 +45,17 @@ export function usePointOfInterestScreen({
 
   useEffect(() => {
     pendingIdempotencyKey.current = null
-    setCollectedCooldownUntil(point.cooldownUntil ?? 0)
-  }, [point.id])
+    setCollectedCooldownUntil(point?.cooldownUntil ?? 0)
+  }, [point?.id])
 
   useEffect(() => {
     setCollectedCooldownUntil((current) =>
-      Math.max(current, point.cooldownUntil ?? 0)
+      Math.max(current, point?.cooldownUntil ?? 0)
     )
-  }, [point.cooldownUntil])
+  }, [point?.cooldownUntil])
 
   const handleCollectReward = async () => {
-    if (isSavingRef.current) return
+    if (!point || isSavingRef.current) return
 
     isSavingRef.current = true
     setSaveError(null)
@@ -76,7 +78,7 @@ export function usePointOfInterestScreen({
 
   return {
     cooldownRemainingMs,
-    isAvailable: point.available && !isCoolingDown,
+    isAvailable: Boolean(point?.available && !isCoolingDown),
     isSaving,
     saveError,
     handleCollectReward

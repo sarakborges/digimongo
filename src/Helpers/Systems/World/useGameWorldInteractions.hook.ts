@@ -29,28 +29,23 @@ export function useGameWorldInteractions({
   const setSelectedDungeon = useWorldInteractionStore(
     (state) => state.setSelectedDungeon
   )
-  const { mutateAsync: collectReward, isPending: isCollectingReward } =
-    useMutation({
-      mutationKey: ['player-cloud', 'access-point'],
-      mutationFn: ({
-        pointId,
-        idempotencyKey
-      }: CollectPointOfInterestRewardVariables) =>
-        collectPointOfInterestReward(pointId, idempotencyKey)
-    })
+  const { mutateAsync: collectReward } = useMutation({
+    mutationKey: ['player-cloud', 'access-point'],
+    mutationFn: ({
+      pointId,
+      idempotencyKey
+    }: CollectPointOfInterestRewardVariables) =>
+      collectPointOfInterestReward(pointId, idempotencyKey)
+  })
 
   const handlePointOfInterestSelect = useWorldInteractionSelection(
     setSelectedPointOfInterest
   )
-  const handleClosePointOfInterest = useCloseWorldInteractionSelection(
-    setSelectedPointOfInterest,
-    onTransition
-  )
-  const handleDungeonSelect = useWorldInteractionSelection(setSelectedDungeon)
   const handleCloseDungeon = useCloseWorldInteractionSelection(
     setSelectedDungeon,
     onTransition
   )
+  const handleDungeonSelect = useWorldInteractionSelection(setSelectedDungeon)
   const handleEncounterSelect = useSelectWorldEncounter(
     setSelectedEncounter,
     onTransition
@@ -64,11 +59,9 @@ export function useGameWorldInteractions({
   )
 
   return {
-    isCollectingReward,
     handlePointOfInterestSelect,
-    handleClosePointOfInterest,
-    handleDungeonSelect,
     handleCloseDungeon,
+    handleDungeonSelect,
     handleEncounterSelect,
     handleClearEncounter,
     handleCollectPointOfInterestReward
