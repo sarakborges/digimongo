@@ -13,7 +13,7 @@ import {
 
 import { DigimonDetailsCarousel } from '@/Components/organisms/DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '@/Components/organisms/DigimonDetailsScreenActions'
-import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
@@ -50,7 +50,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
       data-enter-animation="slide-up"
       data-controls-placement="overlay"
       closeButton={
-        <GameScreenBackButton
+        <ScreenCloseButton
           ariaLabel={getTexts('GAME_DETAILS_BACK_LABEL')}
           title={getTexts('UI_BACK_TO_COLLECTION')}
           onClick={() => onNavigate('back')}

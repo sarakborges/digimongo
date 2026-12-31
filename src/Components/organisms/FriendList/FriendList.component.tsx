@@ -6,8 +6,8 @@ import {
   getVisibleFriends
 } from '@/Helpers/Systems/Friends'
 
-import { EmptyState } from '@/Components/Main/Game/EmptyState'
-import { GroupedList } from '@/Components/Main/Game/GroupedList'
+import { EmptyState } from '@/Components/molecules/EmptyState'
+import { GroupedList } from '@/Components/molecules/GroupedList'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { FriendGiftStatus } from '@/Components/molecules/FriendGiftStatus'
 import { FriendListItem } from '@/Components/molecules/FriendListItem'

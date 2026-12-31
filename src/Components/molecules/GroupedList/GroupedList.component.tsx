@@ -1,4 +1,4 @@
-import { CollapsibleListGroup } from '@/Components/Main/Game/CollapsibleListGroup'
+import { CollapsibleListGroup } from '@/Components/molecules/CollapsibleListGroup'
 import type { GroupedListProps } from '@/Components/molecules/GroupedList/GroupedList.type'
 
 export function GroupedList<Item>({

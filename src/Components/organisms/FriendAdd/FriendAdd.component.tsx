@@ -14,7 +14,7 @@ import { usePlayerFriendCodeCopy } from '@/Helpers/Systems/Friends/usePlayerFrie
 import { Button } from '@/DesignSystem/Button'
 import { Input } from '@/DesignSystem/Input'
 
-import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import '@/Components/organisms/FriendAdd/FriendAdd.style.css'
 
 export function FriendAdd() {
@@ -34,7 +34,7 @@ export function FriendAdd() {
   )
 
   return (
-    <GameScreenScrollArea>
+    <ScrollArea>
       <div className="player-friend-add-content">
         <form className="player-friend-add-form" onSubmit={handleSubmit}>
           <div className="player-friend-add-input">
@@ -81,6 +81,6 @@ export function FriendAdd() {
           </Button>
         </div>
       </div>
-    </GameScreenScrollArea>
+    </ScrollArea>
   )
 }

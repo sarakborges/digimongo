@@ -9,8 +9,8 @@ import { isPlayerCloudConflictError } from '@/Helpers/Systems/PlayerCloud'
 
 import { Button } from '@/DesignSystem/Button'
 
-import { ConfirmationButtons } from '@/Components/Main/Game/ConfirmationButtons'
-import { NameEditModal } from '@/Components/Main/Game/NameEditModal'
+import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
+import { NameEditModal } from '@/Components/organisms/NameEditModal'
 import '@/Components/molecules/ProfileRenameControl/ProfileRenameControl.style.css'
 import type { ProfileRenameControlProps } from '@/Components/molecules/ProfileRenameControl/ProfileRenameControl.type'
 
