@@ -1,4 +1,4 @@
-export { getPlayerCloudAccessToken } from './getPlayerCloudAccessToken.helper'
+export { getPlayerCloudAccessToken } from './GetPlayerCloudAccessToken.Helper'
 export { getPlayerCloudApiBaseUrl } from './getPlayerCloudApiBaseUrl.helper'
 export { getPlayerCloudState } from './getPlayerCloudState.helper'
 export { getPlayerCloudStateQueryOptions } from './getPlayerCloudStateQueryOptions.helper'
