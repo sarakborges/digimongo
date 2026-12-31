@@ -1,3 +1,15 @@
+.player-profile-metrics-list [data-slot='metric-group'] {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.player-profile-metrics-list [data-slot='metric-group-title'] {
+  color: var(--palette-blue);
+  font-size: var(--font-size-xs);
+  font-weight: 900;
+  letter-spacing: var(--letter-spacing-wider);
+}
+
 .player-profile-metrics-list {
   display: grid;
   gap: var(--space-6);

@@ -5,7 +5,6 @@ import { FaCircleQuestion } from 'react-icons/fa6'
 import { getTextLocale } from '@/Helpers/Language'
 import { getPlayerProfileMetricGroups } from '@/Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper'
 
-import { PlayerProfileMetricGroup } from '@/Components/molecules/PlayerProfileMetricGroup'
 import '@/Components/molecules/ProfileMetricsList/ProfileMetricsList.style.css'
 import type { ProfileMetricsListProps } from '@/Components/molecules/ProfileMetricsList/ProfileMetricsList.type'
 
@@ -18,7 +17,8 @@ export const ProfileMetricsList: FC<ProfileMetricsListProps> = ({
   return (
     <div className="player-profile-metrics-list">
       {metricGroups.map((group) => (
-        <PlayerProfileMetricGroup key={group.title} title={group.title}>
+        <section key={group.title} data-slot="metric-group" aria-label={group.title}>
+          <h3 data-slot="metric-group-title">{group.title}</h3>
           <dl data-slot="metric-summary">
             {group.metrics.map(([label, value]) => (
               <div key={label} data-slot="metric-row">
@@ -29,10 +29,11 @@ export const ProfileMetricsList: FC<ProfileMetricsListProps> = ({
               </div>
             ))}
           </dl>
-        </PlayerProfileMetricGroup>
+        </section>
       ))}
       {categoryGroups.map((group) => (
-        <PlayerProfileMetricGroup key={group.title} title={group.title}>
+        <section key={group.title} data-slot="metric-group" aria-label={group.title}>
+          <h3 data-slot="metric-group-title">{group.title}</h3>
           <dl data-slot="category-grid">
             {group.metrics.map((metric) => (
               <div key={metric.label} data-slot="category-item">
@@ -57,7 +58,7 @@ export const ProfileMetricsList: FC<ProfileMetricsListProps> = ({
               </div>
             ))}
           </dl>
-        </PlayerProfileMetricGroup>
+        </section>
       ))}
     </div>
   )
