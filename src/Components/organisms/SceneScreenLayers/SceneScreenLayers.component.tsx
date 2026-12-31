@@ -21,11 +21,7 @@ export function SceneScreenLayers({
     <>
       <MenuLayer onLogout={onLogout} />
       {(activeGameScreen === 'collection' || activeGameScreen === 'details') && (
-        <DigimonCollectionScreen
-          hidden={activeGameScreen === 'details'}
-          onBack={navigation.handleBackToMenu}
-          onSelect={collection.handleOpenFromCollection}
-        />
+        <DigimonCollectionScreen hidden={activeGameScreen === 'details'} />
       )}
       {activeGameScreen === 'details' && collection.selectedDigimon && (
         <DigimonDetailsScreen
@@ -35,11 +31,6 @@ export function SceneScreenLayers({
             ...(collection.nextDigimon ? [collection.nextDigimon] : [])
           ]}
           activeIndex={collection.previousDigimon ? 1 : 0}
-          onNavigate={(target) =>
-            target === 'back'
-              ? navigation.returnFromDetails()
-              : collection.handleNavigate(target)
-          }
           onAction={(action) =>
             dispatchDigimonDetailsAction(
               action,

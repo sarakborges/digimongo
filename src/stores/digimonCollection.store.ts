@@ -20,5 +20,16 @@ export const useDigimonCollectionStore =
           ? state
           : { visibleDigimonIds }
       ),
+    navigateSelectedDigimon: (direction) =>
+      set((state) => {
+        const selectedIndex = state.visibleDigimonIds.indexOf(
+          state.selectedDigimonId ?? ''
+        )
+        const nextDigimonId = state.visibleDigimonIds[selectedIndex + direction]
+
+        return selectedIndex >= 0 && nextDigimonId
+          ? { selectedDigimonId: nextDigimonId }
+          : state
+      }),
     reset: () => set(initialState)
   }))

@@ -22,7 +22,6 @@ export const Default: Story = {
       }
     ],
     activeIndex: 0,
-    onNavigate: () => undefined,
     onAction: async () => true
   }
 }

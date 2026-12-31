@@ -23,8 +23,6 @@ const controller = {
       selectedDigimon: undefined,
       previousDigimon: undefined,
       nextDigimon: undefined,
-      handleOpenFromCollection: () => undefined,
-      handleNavigate: () => undefined,
       handleTrain: async () => true,
       handleEvolve: async () => true,
       handleRename: async () => true,

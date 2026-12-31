@@ -6,8 +6,6 @@ type ScreenCollection = Pick<
   | 'selectedDigimon'
   | 'previousDigimon'
   | 'nextDigimon'
-  | 'handleOpenFromCollection'
-  | 'handleNavigate'
   | 'handleTrain'
   | 'handleEvolve'
   | 'handleRename'

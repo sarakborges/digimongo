@@ -65,14 +65,6 @@ export function useGameCollection({
     [openDetails, selectDigimon]
   )
 
-  const handleOpenFromCollection = useCallback(
-    (digimon: CapturedDigimon) => {
-      selectDigimon(digimon.id)
-      openDetails('collection')
-    },
-    [openDetails, selectDigimon]
-  )
-
   const handleRename = useCallback(
     (digimonId: string, nickname: string) =>
       updateDigimonNickname(digimonId, nickname),
@@ -93,16 +85,6 @@ export function useGameCollection({
     [evolveDigimon, selectedDigimon]
   )
 
-  const handleNavigate = useCallback(
-    (direction: -1 | 1) => {
-      if (selectedIndex < 0) return
-
-      const nextId = visibleDigimonIds[selectedIndex + direction]
-      if (nextId) selectDigimon(nextId)
-    },
-    [selectedIndex, selectDigimon, visibleDigimonIds]
-  )
-
   const handleDecompose = useCallback(async (): Promise<boolean> => {
     if (!selectedDigimon) return false
 
@@ -118,14 +100,10 @@ export function useGameCollection({
     selectedDigimon,
     previousDigimon,
     nextDigimon,
-    selectedIndex,
-    visibleCount: visibleDigimonIds.length,
     handleOpenFromMap,
-    handleOpenFromCollection,
     handleRename,
     handleTrain,
     handleEvolve,
-    handleNavigate,
     handleDecompose
   }
 }
