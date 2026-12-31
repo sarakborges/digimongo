@@ -1,7 +1,7 @@
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
-import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
-import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import { ContentPanel } from '@/Components/molecules/ContentPanel'
+import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { PlayerProfileActivity } from '@/Components/Main/Game/PlayerProfileActivity'
 import { PlayerProfileIdentity } from '@/Components/Main/Game/PlayerProfileIdentity'
 
@@ -10,14 +10,14 @@ export function PlayerProfileMeTab() {
   if (!profile) return null
 
   return (
-    <GameScreenContentPanel role="tabpanel">
-      <GameScreenScrollArea>
+    <ContentPanel role="tabpanel">
+      <ScrollArea>
         <PlayerProfileIdentity
           name={profile.name}
           onRename={renamePlayerName}
         />
         <PlayerProfileActivity />
-      </GameScreenScrollArea>
-    </GameScreenContentPanel>
+      </ScrollArea>
+    </ContentPanel>
   )
 }

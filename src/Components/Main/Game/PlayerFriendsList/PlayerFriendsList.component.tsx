@@ -8,7 +8,7 @@ import {
 
 import { EmptyState } from '@/Components/Main/Game/EmptyState'
 import { GroupedList } from '@/Components/Main/Game/GroupedList'
-import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { PlayerFriendGiftStatus } from '@/Components/Main/Game/PlayerFriendGiftStatus'
 import { PlayerFriendListItem } from '@/Components/Main/Game/PlayerFriendListItem'
 import type { PlayerFriendsListProps } from '@/Components/Main/Game/PlayerFriendsList/PlayerFriendsList.type'
@@ -54,7 +54,7 @@ export function PlayerFriendsList({
         onSearchChange={setSearchTerm}
       />
       {visibleFriends.length > 0 ? (
-        <GameScreenScrollArea role="list">
+        <ScrollArea role="list">
           <GroupedList
             groups={groupedFriends}
             renderItems={(items) =>
@@ -74,7 +74,7 @@ export function PlayerFriendsList({
               ))
             }
           />
-        </GameScreenScrollArea>
+        </ScrollArea>
       ) : (
         <EmptyState
           title={getTexts('GAME_FRIENDS_LIST_NO_RESULTS_TITLE')}

@@ -9,7 +9,7 @@ import '@/Components/Main/Game/GameListSortScreen/GameListSortScreen.style.css'
 import type { GameListSortScreenProps } from '@/Components/Main/Game/GameListSortScreen/GameListSortScreen.type'
 import { GameListSortScreenOption } from '@/Components/Main/Game/GameListSortScreenOption'
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
-import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
+import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop'
 
 export function GameListSortScreen<Value extends string>({
   sortValue,
@@ -65,7 +65,7 @@ export function GameListSortScreen<Value extends string>({
       </div>
       {open && (
         <div className="game-list-sort-screen-panel">
-          <MainScreenBackdrop />
+          <ScreenBackdrop />
           <div
             className="game-list-sort-screen-options"
             id={screenId}
