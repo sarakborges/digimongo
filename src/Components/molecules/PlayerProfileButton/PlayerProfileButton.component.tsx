@@ -8,8 +8,8 @@ import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/Main/Game/PlayerProfileButton/PlayerProfileButton.style.css'
-import type { PlayerProfileButtonProps } from '@/Components/Main/Game/PlayerProfileButton/PlayerProfileButton.type'
+import '@/Components/molecules/PlayerProfileButton/PlayerProfileButton.style.css'
+import type { PlayerProfileButtonProps } from '@/Components/molecules/PlayerProfileButton/PlayerProfileButton.type'
 
 export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
   onClick

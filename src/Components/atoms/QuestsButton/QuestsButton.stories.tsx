@@ -4,7 +4,7 @@ import { QuestsButton } from './QuestsButton.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/QuestsButton/QuestsButton',
+  title: 'Components/atoms/QuestsButton/QuestsButton',
   component: QuestsButton,
   tags: ['autodocs']
 } satisfies Meta<typeof QuestsButton>

@@ -6,8 +6,8 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/Main/Game/QuestsButton/QuestsButton.style.css'
-import type { QuestsButtonProps } from '@/Components/Main/Game/QuestsButton/QuestsButton.type'
+import '@/Components/atoms/QuestsButton/QuestsButton.style.css'
+import type { QuestsButtonProps } from '@/Components/atoms/QuestsButton/QuestsButton.type'
 
 export const QuestsButton: FC<QuestsButtonProps> = ({ onClick }) => (
   <div className="quests-button">

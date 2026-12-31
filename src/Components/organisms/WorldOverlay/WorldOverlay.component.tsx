@@ -5,8 +5,8 @@ import type { WorldOverlayProps } from '@/Components/organisms/WorldOverlay/Worl
 import { Joystick } from '@/Components/atoms/Joystick'
 import { MapAttribution } from '@/Components/atoms/MapAttribution'
 import { MainMenuButton } from '@/Components/atoms/MainMenuButton'
-import { PlayerProfileButton } from '@/Components/Main/Game/PlayerProfileButton'
-import { QuestsButton } from '@/Components/Main/Game/QuestsButton'
+import { PlayerProfileButton } from '@/Components/molecules/PlayerProfileButton'
+import { QuestsButton } from '@/Components/atoms/QuestsButton'
 
 export const WorldOverlay = memo(function WorldOverlay({
   isMapActive,

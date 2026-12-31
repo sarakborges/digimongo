@@ -4,7 +4,7 @@ import { PlayerProfileButton } from './PlayerProfileButton.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/PlayerProfileButton/PlayerProfileButton',
+  title: 'Components/molecules/PlayerProfileButton/PlayerProfileButton',
   component: PlayerProfileButton,
   tags: ['autodocs']
 } satisfies Meta<typeof PlayerProfileButton>
