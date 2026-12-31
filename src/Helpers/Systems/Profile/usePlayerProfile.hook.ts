@@ -6,7 +6,7 @@ import {
   usePlayerCloudState
 } from '../PlayerCloud'
 import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
-import { readPlayerProfile } from './readPlayerProfile.helper'
+import { readPlayerProfile } from './ReadPlayerProfile.Helper'
 import { writePlayerProfile } from './writePlayerProfile.helper'
 
 export function usePlayerProfile() {
