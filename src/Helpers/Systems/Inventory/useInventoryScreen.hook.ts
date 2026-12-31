@@ -11,7 +11,7 @@ import type {
 import { getInventoryItemCategories } from './GetInventoryItemCategories.Helper'
 import { getInventoryResourceCategories } from './GetInventoryResourceCategories.Helper'
 import { getInventorySortComparator } from './GetInventorySortComparator.Helper'
-import { usePlayerInventory } from './usePlayerInventory.hook'
+import { usePlayerInventory } from './UsePlayerInventory.Hook'
 
 export function useInventoryScreen() {
   const { items: inventory, status } = usePlayerInventory()

@@ -1,4 +1,4 @@
-export { usePlayerInventory } from './usePlayerInventory.hook'
+export { usePlayerInventory } from './UsePlayerInventory.Hook'
 export { useInventoryScreen } from './useInventoryScreen.hook'
 export type {
   InventoryCategoryGroup,
