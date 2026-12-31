@@ -4,7 +4,7 @@ export { useGameCollection } from './useGameCollection.hook'
 export { useDigimonCollectionScreen } from './useDigimonCollectionScreen.hook'
 export { getDigimonCollectionSortGroupLabel } from './GetDigimonCollectionSortGroupLabel.Helper'
 export { getDigimonStageIndex } from './GetDigimonStageIndex.Helper'
-export { usePersistentDigimonCollectionSort } from './usePersistentDigimonCollectionSort.hook'
+export { usePersistentDigimonCollectionSort } from './UsePersistentDigimonCollectionSort.Hook'
 
 export { getDigimonCollectionEmptyState } from './GetDigimonCollectionEmptyState.Helper'
 export { getDigimonCollectionViewPresentation } from './GetDigimonCollectionViewPresentation.Helper'

@@ -12,7 +12,7 @@ import { getNextSortDirection } from '../Sorting/Index'
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { getDigimonStageIndex } from './GetDigimonStageIndex.Helper'
 import { readPlayerCollection } from './ReadPlayerCollection.Helper'
-import { usePersistentDigimonCollectionSort } from './usePersistentDigimonCollectionSort.hook'
+import { usePersistentDigimonCollectionSort } from './UsePersistentDigimonCollectionSort.Hook'
 
 export function useDigimonCollectionScreen() {
   const { data: storedCollection } = usePlayerCloudState(
