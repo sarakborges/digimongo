@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 
-import { useOnboardingFlow } from '@/Helpers/Systems/Onboarding'
+import { useOnboardingFlow } from '@/Helpers/Systems/Onboarding/Index'
 
 import { ScreenTransition } from '@/Components/templates/ScreenTransition'
 import { IntroductionDialog } from '@/Components/organisms/IntroductionDialog'
