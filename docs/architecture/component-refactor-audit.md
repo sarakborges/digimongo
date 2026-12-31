@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `5e5864042c52639d85d7ba84f50065e2e53906a2`.
+**HEAD atualizado:** `09cae35a15e8c3df08b3d6ac86e0c4585d3fecff`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -30,6 +30,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Navegação do overlay:** `GameSceneWorldLayers` recebe `onNavigate` restrito aos destinos `menu`, `profile` e `quests`, conforme o contrato de `GameWorldOverlay`; não depende mais do tipo genérico do hook de navegação.
 - **GameScreenLayout:** o contrato foi reduzido de 10 para 4 props explícitas (`children`, `tabs`, `controls`, `closeButton`). Camada, animações, estado de saída e gesto agora são atributos `data-*` repassados diretamente ao elemento; os 10 consumidores revisados foram migrados e não mantêm chamadas com a API antiga.
 - **GameSceneWorldLayers:** o overlay de mapa foi movido para `GameScene`, que já possui mapa, notificações e navegação. A camada de telas de mundo deixou de encaminhar joystick, notificações, navegação e estado do mapa; seu contrato caiu de 6 para 2 props (`interactions` e `capture`), sem duplicar stores ou hooks.
+- **GameSceneScreenLayers:** `LevelUpModal` foi movido para `GameScene`, onde `isMapActive` e notificações já pertencem ao controller. A condição e a ordem de exibição foram preservadas; o contrato caiu de 6 para 4 props (`navigation`, `collection`, `capture`, `onLogout`).
 - **Ordenação:** `GameListSortScreenOption` deixou de receber `directionLabel`, pois o texto é derivável de `sortDirection`. A opção resolve o rótulo localmente e ganhou stories para os estados ativo/ascendente e inativo/descendente.
 - **Confirmação:** `GameConfirmationButtons` usa a presença de `onConfirm` para mostrar o botão; os modos redundantes `confirmType` e `showConfirm` foram removidos. O componente ganhou stories para os estados com confirmação e somente cancelamento.
 - **Camada do mundo:** `GameSceneWorldLayers` recebe somente os sete membros de `interactions` que consome. A story agora declara explicitamente esses callbacks em vez de usar `Proxy` para criar valores padrão implícitos. A story de `GameSceneScreenLayers` também substitui `Proxy` por fixtures explícitas e remove o `notifyGameEvent` obsoleto. `GameSceneWorldLayers` também passou a declarar explicitamente os campos de captura, sem fallback dinâmico. A story de `GameScene` agora usa um controller mínimo válido e demonstra o estado de erro de sessão; o fixture anterior `{ current: null }` quebrava durante o render.
