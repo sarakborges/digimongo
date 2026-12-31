@@ -1,5 +1,5 @@
 import { getTexts } from '@/Helpers/Language'
-import { useGameNavigation } from '@/Helpers/Systems/Navigation'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
@@ -9,14 +9,16 @@ import { ProfileTabs } from '@/Components/organisms/ProfileTabs'
 
 export function PlayerProfileScreen() {
   const screen = usePlayerProfileScreenState()
-  const navigation = useGameNavigation()
+  const handleReturnToMap = useGameNavigationStore(
+    (state) => state.handleReturnToMap
+  )
   const handleClose = () => {
     if (screen.selectedFriend) {
       screen.setSelectedFriend(null)
       return
     }
 
-    navigation.handleReturnToMap()
+    handleReturnToMap()
   }
 
   return (
