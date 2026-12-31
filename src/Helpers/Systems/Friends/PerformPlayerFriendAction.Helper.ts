@@ -1,6 +1,6 @@
 import type { GameNotification } from '../../../Types'
 import type { PlayerFriendActionNotifier } from './PlayerFriendsAction.type'
-import { showPlayerFriendActionError } from './showPlayerFriendActionError.helper'
+import { showPlayerFriendActionError } from './ShowPlayerFriendActionError.Helper'
 
 export async function performPlayerFriendAction(
   action: () => Promise<boolean>,
