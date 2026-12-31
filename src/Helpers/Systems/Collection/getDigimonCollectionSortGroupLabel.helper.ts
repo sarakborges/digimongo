@@ -5,6 +5,7 @@ import type {
 } from '../../../Types'
 import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
 import { getTexts } from '../../Language'
+import { getSortGroupInitialLabel } from '../Sorting/Index'
 
 export function getDigimonCollectionSortGroupLabel(
   digimon: CapturedDigimon,
@@ -13,11 +14,9 @@ export function getDigimonCollectionSortGroupLabel(
   locale: string
 ) {
   if (sortMethod === 'name') {
-    return (
-      getDigimonDisplayName(digimon, species)
-        .trim()
-        .charAt(0)
-        .toLocaleUpperCase(locale) || '#'
+    return getSortGroupInitialLabel(
+      getDigimonDisplayName(digimon, species),
+      locale
     )
   }
 

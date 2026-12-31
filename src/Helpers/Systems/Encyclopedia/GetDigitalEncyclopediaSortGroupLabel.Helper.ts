@@ -3,6 +3,7 @@ import type {
   DigitalEncyclopediaSortMethod
 } from '../../../Types'
 import { getTexts } from '../../Language'
+import { getSortGroupInitialLabel } from '../Sorting/Index'
 
 export function getDigitalEncyclopediaSortGroupLabel(
   species: DigimonSpecies,
@@ -14,5 +15,5 @@ export function getDigitalEncyclopediaSortGroupLabel(
     return species.attribute || getTexts('DIGIMON_ATTRIBUTE_UNKNOWN')
   }
 
-  return species.name.trim().charAt(0).toLocaleUpperCase(locale) || '#'
+  return getSortGroupInitialLabel(species.name, locale)
 }
