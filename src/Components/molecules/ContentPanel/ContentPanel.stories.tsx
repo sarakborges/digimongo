@@ -1,13 +1,13 @@
 import { Button } from '@/DesignSystem/Button'
 
-import { GameScreenContentPanel } from './GameScreenContentPanel.component'
+import { ContentPanel } from './ContentPanel.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/GameScreenContentPanel',
-  component: GameScreenContentPanel,
+  title: 'Components/Main/Game/ContentPanel',
+  component: ContentPanel,
   tags: ['autodocs']
-} satisfies Meta<typeof GameScreenContentPanel>
+} satisfies Meta<typeof ContentPanel>
 
 export default meta
 type Story = StoryObj<typeof meta>

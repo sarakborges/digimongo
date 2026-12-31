@@ -13,7 +13,7 @@ import { DigimonCollectionScreenControls } from '@/Components/Main/Game/DigimonC
 import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import * as CollectionTabs from '@/Components/Main/Game/DigimonCollectionTabs'
 import { DigitamaCollectionList } from '@/Components/Main/Game/DigitamaCollectionList'
-import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import { SwipePages } from '@/Components/Main/Game/SwipePages'
 import type { DigimonCollectionScreenProps } from '@/Components/Main/Game/DigimonCollectionScreen/DigimonCollectionScreen.type'
@@ -78,7 +78,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         pageStyle={swipe.pageStyle}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => (
-          <GameScreenContentPanel role="tabpanel">
+          <ContentPanel role="tabpanel">
             {tab === 'digimons' && (
               <DigimonCollectionSearch
                 value={screen.searchTerm}
@@ -98,7 +98,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                 <DigitamaCollectionList digitamas={digitamas} />
               )}
             </GameScreenScrollArea>
-          </GameScreenContentPanel>
+          </ContentPanel>
         )}
       />
     </ScreenLayout>

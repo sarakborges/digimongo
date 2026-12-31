@@ -14,7 +14,7 @@ import {
 import { DigimonDetailsCarousel } from '@/Components/Main/Game/DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '@/Components/Main/Game/DigimonDetailsScreenActions'
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
-import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
 export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
@@ -71,7 +71,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
         '{{NAME}}': displayName
       })}
     >
-      <GameScreenContentPanel>
+      <ContentPanel>
         <DigimonDetailsCarousel
           pages={pages}
           activeIndex={activeIndex}
@@ -83,7 +83,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
               : onAction(action)
           }
         />
-      </GameScreenContentPanel>
+      </ContentPanel>
     </ScreenLayout>
   )
 }

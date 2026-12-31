@@ -2,7 +2,7 @@ import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
 
-import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 import '@/Components/Main/Game/WorldPointScreen/WorldPointScreen.style.css'
@@ -34,7 +34,7 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
       closeButton={closeButton}
       controls={controls}
     >
-      <GameScreenContentPanel>
+      <ContentPanel>
         <GameScreenScrollArea>
           <WorldPointScreenHeader
             accent={accent}
@@ -43,7 +43,7 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
           />
           {children}
         </GameScreenScrollArea>
-      </GameScreenContentPanel>
+      </ContentPanel>
     </ScreenLayout>
   )
 }

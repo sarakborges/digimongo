@@ -5,7 +5,7 @@ import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
-import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { SwipePages } from '@/Components/Main/Game/SwipePages'
 import { TabBar } from '@/Components/Main/Game/TabBar'
@@ -65,7 +65,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
         pageStyle={swipe.pageStyle}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => (
-          <GameScreenContentPanel
+          <ContentPanel
             role="tabpanel"
             aria-label={getTexts(
               tab === 'compose'
@@ -74,7 +74,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
             )}
           >
             <WorkInProgress />
-          </GameScreenContentPanel>
+          </ContentPanel>
         )}
       />
       {showIntroduction && (

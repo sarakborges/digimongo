@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
-import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
+import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { GameWorkInProgress } from '@/Components/Main/Game/GameWorkInProgress'
 import type { QuestsScreenProps } from '@/Components/Main/Game/QuestsScreen/QuestsScreen.type'
@@ -26,9 +26,9 @@ export const QuestsScreen: FC<QuestsScreenProps> = ({
       />
     }
   >
-    <GameScreenContentPanel>
+    <ContentPanel>
       <GameWorkInProgress />
-    </GameScreenContentPanel>
+    </ContentPanel>
     {showIntroduction && (
       <FirstVisitIntroductionModal
         title={getTexts('GAME_QUESTS_INTRODUCTION_TITLE')}

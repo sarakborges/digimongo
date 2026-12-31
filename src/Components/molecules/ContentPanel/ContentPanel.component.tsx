@@ -1,8 +1,8 @@
-import '@/Components/Main/Game/GameScreenContentPanel/GameScreenContentPanel.style.css'
-import type { GameScreenContentPanelProps } from '@/Components/Main/Game/GameScreenContentPanel/GameScreenContentPanel.type'
-import '@/Components/Main/Game/GameScreenContentPanel/GameScreenContentPanelMotion.style.css'
+import '@/Components/Main/Game/ContentPanel/ContentPanel.style.css'
+import type { ContentPanelProps } from '@/Components/Main/Game/ContentPanel/ContentPanel.type'
+import '@/Components/Main/Game/ContentPanel/ContentPanelMotion.style.css'
 
-export function GameScreenContentPanel({
+export function ContentPanel({
   children,
   enterAnimation,
   controls,
@@ -10,7 +10,7 @@ export function GameScreenContentPanel({
   touchAction,
   variant,
   ...attributes
-}: GameScreenContentPanelProps) {
+}: ContentPanelProps) {
   return (
     <div
       {...attributes}

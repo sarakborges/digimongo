@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-export type GameScreenContentPanelProps = Omit<
+export type ContentPanelProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'className'
 > & {
