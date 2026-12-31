@@ -1,10 +1,13 @@
 import type { FC } from 'react'
 
+import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
+
 import { DIGIMON_COLLECTION_TAB_VALUES } from '@/Constants/DigimonCollection.constants'
 import { getTexts } from '@/Helpers/Language'
 import { useDigimonCollectionScreen } from '@/Helpers/Systems/Collection'
 import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
+import { useGameNavigation } from '@/Helpers/Systems/Navigation'
 
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
@@ -20,12 +23,14 @@ import { DigitamaCollectionList } from '@/Components/organisms/DigitamaCollectio
 import type { DigimonCollectionScreenProps } from '@/Components/pages/DigimonCollectionScreen/DigimonCollectionScreen.type'
 
 export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
-  hidden = false,
-  onBack,
-  onSelect
+  hidden = false
 }) => {
   const { digitamas } = usePlayerDigitamas()
   const screen = useDigimonCollectionScreen()
+  const selectDigimon = useDigimonCollectionStore(
+    (state) => state.selectDigimon
+  )
+  const navigation = useGameNavigation()
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
     tabValues: DIGIMON_COLLECTION_TAB_VALUES,
@@ -40,7 +45,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       closeButton={
         <ScreenCloseButton
           ariaLabel={getTexts('UI_BACK_TO_MENU')}
-          onClick={onBack}
+          onClick={navigation.handleBackToMenu}
         />
       }
       tabs={
@@ -90,7 +95,10 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                   displayFormat={screen.displayFormat}
                   visibleDigimons={screen.visibleDigimons}
                   sortMethod={screen.sortMethod}
-                  onSelect={onSelect}
+                  onSelect={(digimon) => {
+                    selectDigimon(digimon.id)
+                    navigation.openDetails('collection')
+                  }}
                 />
               ) : (
                 <DigitamaCollectionList digitamas={digitamas} />
