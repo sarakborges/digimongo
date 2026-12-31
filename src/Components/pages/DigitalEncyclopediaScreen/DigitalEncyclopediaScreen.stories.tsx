@@ -14,7 +14,6 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     showIntroduction: true,
-    onDismissIntroduction: () => undefined,
-    onBack: () => undefined
+    onDismissIntroduction: () => undefined
   }
 }

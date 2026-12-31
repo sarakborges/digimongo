@@ -1,5 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
+
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import type {
   DigitalEncyclopediaSortMethod,
@@ -9,7 +11,10 @@ import { getTextLocale } from '../../Language'
 import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
 import { getNextSortDirection } from '../Sorting'
 
-export function useDigitalEncyclopedia(onBack: () => void) {
+export function useDigitalEncyclopedia() {
+  const handleOpenMenu = useGameNavigationStore(
+    (state) => state.handleOpenMenu
+  )
   const [selectedSpeciesId, setSelectedSpeciesId] = useState<string | null>(
     null
   )
@@ -54,8 +59,8 @@ export function useDigitalEncyclopedia(onBack: () => void) {
       return
     }
 
-    onBack()
-  }, [onBack, selectedSpecies])
+    handleOpenMenu()
+  }, [handleOpenMenu, selectedSpecies])
   const handleSortChange = useCallback(
     (method: DigitalEncyclopediaSortMethod) => {
       setSortDirection((current) =>

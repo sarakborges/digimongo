@@ -31,7 +31,6 @@ export const MenuLayer: FC<MenuLayerProps> = ({ onLogout }) => {
         <DigitalEncyclopediaScreen
           showIntroduction={!profile?.seenPages.includes('encyclopedia')}
           onDismissIntroduction={() => markPageSeen('encyclopedia')}
-          onBack={navigation.handleOpenMenu}
         />
       )}
       {activeGameScreen === 'research' && (

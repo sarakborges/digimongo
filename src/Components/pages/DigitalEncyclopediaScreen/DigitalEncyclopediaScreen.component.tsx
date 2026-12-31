@@ -16,10 +16,9 @@ import type { DigitalEncyclopediaSortMethod } from '@/Types'
 
 export function DigitalEncyclopediaScreen({
   showIntroduction,
-  onDismissIntroduction,
-  onBack
+  onDismissIntroduction
 }: DigitalEncyclopediaScreenProps) {
-  const screen = useDigitalEncyclopedia(onBack)
+  const screen = useDigitalEncyclopedia()
   const sortOptions: ListSortOption<DigitalEncyclopediaSortMethod>[] = [
     {
       value: 'name',
