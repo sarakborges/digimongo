@@ -2,7 +2,7 @@ import type { PlayerProfile } from '../../../Types'
 import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
 import { readPlayerProfileStatistics } from './readPlayerProfileStatistics.helper'
 import { getDigimonCollectionSortDefaultDirection } from './GetDigimonCollectionSortDefaultDirection.Helper'
-import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
+import { isDigimonCollectionSort } from './IsDigimonCollectionSort.Helper'
 import type { StoredPlayerProfile } from './StoredPlayerProfile.Type'
 
 export function readPlayerProfile(

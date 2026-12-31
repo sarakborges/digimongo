@@ -1,6 +1,6 @@
 import type { StoredPlayerProfile } from './StoredPlayerProfile.Type'
 import { isIntegerRecord } from '../../Validation/isIntegerRecord.helper'
-import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
+import { isDigimonCollectionSort } from './IsDigimonCollectionSort.Helper'
 import { isPlayerDailyStreaks } from './isPlayerDailyStreaks.helper'
 import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
 
