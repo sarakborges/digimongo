@@ -4,14 +4,14 @@ import { usePlayerFriendProfile } from '@/Helpers/Systems/Friends'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { PlayerFriendProfileActions } from '@/Components/Main/Game/PlayerFriendProfileActions'
-import type { PlayerFriendProfileScreenProps } from '@/Components/Main/Game/PlayerFriendProfileScreen/PlayerFriendProfileScreen.type'
+import type { FriendProfileProps } from '@/Components/organisms/FriendProfile/FriendProfile.type'
 import { PlayerProfileIdentity } from '@/Components/Main/Game/PlayerProfileIdentity'
 import { PlayerProfileLevelProgress } from '@/Components/Main/Game/PlayerProfileLevelProgress'
 
-export function PlayerFriendProfileScreen({
+export function FriendProfile({
   friend,
   onBack
-}: PlayerFriendProfileScreenProps) {
+}: FriendProfileProps) {
   const profileState = usePlayerFriendProfile(friend.id)
 
   return (

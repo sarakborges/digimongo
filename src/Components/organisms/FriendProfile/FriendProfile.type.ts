@@ -1,6 +1,6 @@
 import type { PlayerFriend } from '../../../../Types'
 
-export type PlayerFriendProfileScreenProps = {
+export type FriendProfileProps = {
   friend: PlayerFriend
   onBack: () => void
 }

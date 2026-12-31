@@ -1,14 +1,14 @@
 import type { ComponentProps } from 'react'
 
-import { PlayerFriendProfileScreen } from './PlayerFriendProfileScreen.component'
+import { FriendProfile } from './FriendProfile.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
   title:
-    'Components/Main/Game/PlayerFriendProfileScreen/PlayerFriendProfileScreen',
-  component: PlayerFriendProfileScreen,
+    'Components/organisms/FriendProfile/FriendProfile',
+  component: FriendProfile,
   tags: ['autodocs']
-} satisfies Meta<typeof PlayerFriendProfileScreen>
+} satisfies Meta<typeof FriendProfile>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -24,5 +24,5 @@ export const Default: Story = {
       pendingGiftSentAt: null
     },
     onBack: () => undefined
-  } as unknown as ComponentProps<typeof PlayerFriendProfileScreen>
+  } as unknown as ComponentProps<typeof FriendProfile>
 }
