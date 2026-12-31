@@ -3,9 +3,9 @@ import type { FC } from 'react'
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 import { getCaptureRewardCategories } from '@/Helpers/Systems/Capture/getCaptureRewardCategories.helper'
 
-import '@/Components/Main/Game/CaptureRewardsList/CaptureRewardsList.style.css'
-import type { CaptureRewardsListProps } from '@/Components/Main/Game/CaptureRewardsList/CaptureRewardsList.type'
-import { CaptureRewardsResourceList } from '@/Components/Main/Game/CaptureRewardsResourceList'
+import '@/Components/organisms/CaptureRewardsList/CaptureRewardsList.style.css'
+import type { CaptureRewardsListProps } from '@/Components/organisms/CaptureRewardsList/CaptureRewardsList.type'
+import { CaptureRewardsResourceList } from '@/Components/molecules/CaptureRewardsResourceList'
 
 export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
   rewards,

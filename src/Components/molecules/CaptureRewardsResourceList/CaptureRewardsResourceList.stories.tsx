@@ -2,11 +2,11 @@ import type { ComponentProps } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CaptureRewardsResourceList } from '@/Components/Main/Game/CaptureRewardsResourceList/CaptureRewardsResourceList.component'
+import { CaptureRewardsResourceList } from '@/Components/molecules/CaptureRewardsResourceList/CaptureRewardsResourceList.component'
 
 const meta = {
   title:
-    'Components/Main/Game/CaptureRewardsResourceList/CaptureRewardsResourceList',
+    'Components/molecules/CaptureRewardsResourceList/CaptureRewardsResourceList',
   component: CaptureRewardsResourceList,
   tags: ['autodocs']
 } satisfies Meta<typeof CaptureRewardsResourceList>
