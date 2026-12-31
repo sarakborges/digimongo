@@ -3,8 +3,8 @@ import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
 import { getTexts } from '@/Helpers/Language'
 
 import { GameListControls } from '@/Components/Main/Game/GameListControls'
-import type { GameListSortOption } from '@/Components/Main/Game/GameListSortScreen'
-import { GameListSortScreen } from '@/Components/Main/Game/GameListSortScreen'
+import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
+import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 import type { InventoryScreenControlsProps } from '@/Components/Main/Game/InventoryScreenControls/InventoryScreenControls.type'
 
 export function InventoryScreenControls({
@@ -14,7 +14,7 @@ export function InventoryScreenControls({
   onFormatChange,
   onSortChange
 }: InventoryScreenControlsProps) {
-  const sortOptions: GameListSortOption<
+  const sortOptions: ListSortOption<
     InventoryScreenControlsProps['sortMethod']
   >[] = [
     {
@@ -31,7 +31,7 @@ export function InventoryScreenControls({
 
   return (
     <GameListControls format={format} onFormatChange={onFormatChange}>
-      <GameListSortScreen
+      <ListSortScreen
         sortValue={sortMethod}
         sortDirection={sortDirection}
         sortOptions={sortOptions}

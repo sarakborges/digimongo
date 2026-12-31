@@ -6,7 +6,7 @@ export type GameListSortOption<Value extends string = string> = {
   icon: ReactNode
 }
 
-export type GameListSortScreenProps<Value extends string = string> = {
+export type ListSortScreenProps<Value extends string = string> = {
   sortValue: Value
   sortDirection: 'ascending' | 'descending'
   sortOptions: GameListSortOption<Value>[]

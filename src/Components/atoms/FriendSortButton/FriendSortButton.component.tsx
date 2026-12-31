@@ -3,7 +3,7 @@ import { FaArrowDownAZ, FaHashtag } from 'react-icons/fa6'
 import { getTexts } from '@/Helpers/Language'
 import { getSortDirectionLabel } from '@/Helpers/Systems/Sorting'
 
-import { GameListSortScreen } from '@/Components/Main/Game/GameListSortScreen'
+import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 import type { FriendSortButtonProps } from '@/Components/atoms/FriendSortButton/FriendSortButton.type'
 
 export function FriendSortButton({
@@ -23,7 +23,7 @@ export function FriendSortButton({
   })
 
   return (
-    <GameListSortScreen
+    <ListSortScreen
       sortValue={sortMethod}
       sortDirection={sortDirection}
       sortOptions={[

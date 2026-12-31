@@ -4,8 +4,8 @@ import { FaArrowDownAZ, FaBolt, FaClock, FaLayerGroup } from 'react-icons/fa6'
 import { getTexts } from '@/Helpers/Language'
 
 import { GameListControls } from '@/Components/Main/Game/GameListControls'
-import { GameListSortScreen } from '@/Components/Main/Game/GameListSortScreen'
-import type { GameListSortOption } from '@/Components/Main/Game/GameListSortScreen'
+import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
+import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
 import type { DigimonCollectionScreenControlsProps } from '@/Components/Main/Game/DigimonCollectionScreenControls/DigimonCollectionScreenControls.type'
 
 export function DigimonCollectionScreenControls({
@@ -15,7 +15,7 @@ export function DigimonCollectionScreenControls({
   onFormatChange,
   onSortChange
 }: DigimonCollectionScreenControlsProps) {
-  const sortOptions: GameListSortOption<DigimonCollectionSortMethod>[] = [
+  const sortOptions: ListSortOption<DigimonCollectionSortMethod>[] = [
     {
       value: 'recent',
       label: getTexts('GAME_COLLECTION_SORT_RECENT'),
@@ -40,7 +40,7 @@ export function DigimonCollectionScreenControls({
 
   return (
     <GameListControls format={format} onFormatChange={onFormatChange}>
-      <GameListSortScreen
+      <ListSortScreen
         sortValue={sortMethod}
         sortDirection={sortDirection}
         sortOptions={sortOptions}

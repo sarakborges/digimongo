@@ -5,20 +5,20 @@ import { getSortDirectionLabel } from '@/Helpers/Systems/Sorting'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/Main/Game/GameListSortScreen/GameListSortScreen.style.css'
-import type { GameListSortScreenProps } from '@/Components/Main/Game/GameListSortScreen/GameListSortScreen.type'
-import { GameListSortScreenOption } from '@/Components/Main/Game/GameListSortScreenOption'
+import '@/Components/organisms/ListSortScreen/ListSortScreen.style.css'
+import type { ListSortScreenProps } from '@/Components/organisms/ListSortScreen/ListSortScreen.type'
+import { ListSortScreenOption } from '@/Components/organisms/ListSortScreenOption'
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop'
 
-export function GameListSortScreen<Value extends string>({
+export function ListSortScreen<Value extends string>({
   sortValue,
   sortDirection,
   sortOptions,
   sortMenuLabel,
   sortButtonLabel: customSortButtonLabel,
   onSortChange
-}: GameListSortScreenProps<Value>) {
+}: ListSortScreenProps<Value>) {
   const [open, setOpen] = useState(false)
   const screenId = useId()
   const selectedOption = sortOptions.find(
@@ -73,7 +73,7 @@ export function GameListSortScreen<Value extends string>({
             aria-label={sortMenuLabel ?? sortButtonLabel}
           >
             {sortOptions.map((option) => (
-              <GameListSortScreenOption
+              <ListSortScreenOption
                 key={option.value}
                 option={option}
                 active={option.value === sortValue}

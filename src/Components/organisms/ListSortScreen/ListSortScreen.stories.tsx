@@ -1,5 +1,5 @@
-import { GameListSortScreen } from './GameListSortScreen.component'
-import type { GameListSortOption } from './GameListSortScreen.type'
+import { ListSortScreen } from './ListSortScreen.component'
+import type { GameListSortOption } from './ListSortScreen.type'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const sortOptions: GameListSortOption<'name' | 'quantity'>[] = [
@@ -8,10 +8,10 @@ const sortOptions: GameListSortOption<'name' | 'quantity'>[] = [
 ]
 
 const meta = {
-  title: 'Game/GameListSortScreen',
-  component: GameListSortScreen,
+  title: 'Game/ListSortScreen',
+  component: ListSortScreen,
   tags: ['autodocs']
-} satisfies Meta<typeof GameListSortScreen>
+} satisfies Meta<typeof ListSortScreen>
 
 export default meta
 type Story = StoryObj<typeof meta>

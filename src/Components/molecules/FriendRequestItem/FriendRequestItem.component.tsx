@@ -5,7 +5,7 @@ import { usePlayerFriendActions } from '@/Helpers/Systems/Friends'
 
 import { Button } from '@/DesignSystem/Button'
 
-import { PlayerFriendListItem } from '@/Components/Main/Game/PlayerFriendListItem'
+import { FriendListItem } from '@/Components/molecules/FriendListItem'
 import type { FriendRequestItemProps } from '@/Components/molecules/FriendRequestItem/FriendRequestItem.type'
 
 export function FriendRequestItem({
@@ -54,7 +54,7 @@ export function FriendRequestItem({
     )
 
   return (
-    <PlayerFriendListItem
+    <FriendListItem
       name={request.name}
       friendCode={request.friendCode}
       actions={requestActions}

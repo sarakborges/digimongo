@@ -2,15 +2,15 @@ import { getSortDirectionLabel } from '@/Helpers/Systems/Sorting'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/Main/Game/GameListSortScreenOption/GameListSortScreenOption.style.css'
-import type { GameListSortScreenOptionProps } from '@/Components/Main/Game/GameListSortScreenOption/GameListSortScreenOption.type'
+import '@/Components/molecules/ListSortOption/ListSortOption.style.css'
+import type { ListSortOptionProps } from '@/Components/molecules/ListSortOption/ListSortOption.type'
 
-export function GameListSortScreenOption<Value extends string>({
+export function ListSortOption<Value extends string>({
   option,
   active,
   sortDirection,
   onSelect
-}: GameListSortScreenOptionProps<Value>) {
+}: ListSortOptionProps<Value>) {
   return (
     <Button
       type="button"
