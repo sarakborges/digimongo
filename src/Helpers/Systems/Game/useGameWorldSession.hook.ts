@@ -20,7 +20,7 @@ export function useGameWorldSession({
   onReturnToMap,
   onViewCapturedDigimon
 }: UseGameWorldSessionProps) {
-  const interactions = useGameWorldInteractions({ onTransition })
+  const interactions = useGameWorldInteractions()
   const map = useGameWorld({
     profile,
     location,

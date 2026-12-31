@@ -1,21 +1,20 @@
 import { useMutation } from '@tanstack/react-query'
 
 import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
-import type {
-  CollectPointOfInterestRewardVariables,
-  UseGameWorldInteractionsProps
-} from './GameWorldInteractions.type'
+import type { CollectPointOfInterestRewardVariables } from './GameWorldInteractions.type'
 import { collectPointOfInterestReward } from './collectPointOfInterestReward.helper'
 import { useClearWorldInteractionSelection } from './useClearWorldInteractionSelection.hook'
 import { useCollectPointOfInterestReward } from './useCollectPointOfInterestReward.hook'
 import { useSelectWorldEncounter } from './useSelectWorldEncounter.hook'
 import { useWorldInteractionSelection } from './useWorldInteractionSelection.hook'
 
-export function useGameWorldInteractions({
-  onTransition
-}: UseGameWorldInteractionsProps) {
+export function useGameWorldInteractions() {
+  const onTransition = useGameNavigationStore(
+    (state) => state.triggerTransition
+  )
   const selectedPointOfInterest = useWorldInteractionStore(
     (state) => state.selectedPointOfInterest
   )
