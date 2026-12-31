@@ -1,7 +1,7 @@
 export { getPlayerCloudAccessToken } from './GetPlayerCloudAccessToken.Helper'
 export { getPlayerCloudApiBaseUrl } from './GetPlayerCloudApiBaseUrl.Helper'
 export { getPlayerCloudState } from './GetPlayerCloudState.Helper'
-export { getPlayerCloudStateQueryOptions } from './getPlayerCloudStateQueryOptions.helper'
+export { getPlayerCloudStateQueryOptions } from './GetPlayerCloudStateQueryOptions.Helper'
 export { resetPlayerCloudSession } from './resetPlayerCloudSession.helper'
 export { initializePlayerCloudSession } from './InitializePlayerCloudSession.Helper'
 export { clearLegacyPlayerStorage } from './clearLegacyPlayerStorage.helper'
