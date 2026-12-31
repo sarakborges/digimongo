@@ -2,7 +2,7 @@ import type {
   DigimonEvolutionResources,
   DigimonEvolutionSelection,
   DigimonPattern
-} from '../../../../Types'
+} from '@/Types'
 
 export type DigimonEvolutionModalProps = {
   open: boolean
