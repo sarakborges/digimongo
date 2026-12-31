@@ -1,10 +1,8 @@
-import type { StoredPlayerProfile } from './StoredPlayerProfile.type'
+import type { StoredPlayerProfile } from './StoredPlayerProfile.Type'
 import { isIntegerRecord } from '../../Validation/isIntegerRecord.helper'
 import { isDigimonCollectionSort } from './isDigimonCollectionSort.helper'
 import { isPlayerDailyStreaks } from './isPlayerDailyStreaks.helper'
 import { isPlayerProfileStatistics } from './isPlayerProfileStatistics.helper'
-
-export type { StoredPlayerProfile }
 
 export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   if (typeof value !== 'object' || value === null || !('name' in value)) {
