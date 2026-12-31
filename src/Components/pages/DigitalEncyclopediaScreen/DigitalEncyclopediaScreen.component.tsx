@@ -1,7 +1,7 @@
 import { FaArrowDownAZ, FaLayerGroup, FaShieldHalved } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
-import { useDigitalEncyclopedia } from '@/Helpers/Systems/Encyclopedia'
+import { useDigitalEncyclopedia } from '@/Helpers/Systems/Encyclopedia/Index'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { ListViewControls } from '@/Components/molecules/ListViewControls'

@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { useDigitalEncyclopediaStore } from '@/stores/digitalEncyclopedia.store'
 
 import { getTextLocale, getTexts } from '@/Helpers/Language'
-import { getDigitalEncyclopediaSortGroupLabel } from '@/Helpers/Systems/Encyclopedia'
+import { getDigitalEncyclopediaSortGroupLabel } from '@/Helpers/Systems/Encyclopedia/Index'
 import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
