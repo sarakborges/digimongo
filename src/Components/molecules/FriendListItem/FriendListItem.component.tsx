@@ -3,15 +3,15 @@ import { formatFriendCode } from '@/Helpers/Systems/Friends'
 import { GameListItem } from '@/DesignSystem/GameListItem'
 
 import { PlayerAvatarIcon } from '@/Components/Main/Game/PlayerAvatarIcon'
-import type { PlayerFriendListItemProps } from '@/Components/Main/Game/PlayerFriendListItem/PlayerFriendListItem.type'
+import type { FriendListItemProps } from '@/Components/molecules/FriendListItem/FriendListItem.type'
 
-export function PlayerFriendListItem({
+export function FriendListItem({
   name,
   friendCode,
   onClick,
   status,
   actions
-}: PlayerFriendListItemProps) {
+}: FriendListItemProps) {
   return (
     <GameListItem
       leading={<PlayerAvatarIcon />}

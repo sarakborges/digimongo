@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type PlayerFriendListItemProps = {
+export type FriendListItemProps = {
   name: string
   friendCode: string
   onClick?: () => void

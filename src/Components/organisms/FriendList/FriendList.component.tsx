@@ -9,10 +9,10 @@ import {
 import { EmptyState } from '@/Components/Main/Game/EmptyState'
 import { GroupedList } from '@/Components/Main/Game/GroupedList'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
-import { PlayerFriendGiftStatus } from '@/Components/Main/Game/PlayerFriendGiftStatus'
-import { PlayerFriendListItem } from '@/Components/Main/Game/PlayerFriendListItem'
+import { FriendGiftStatus } from '@/Components/molecules/FriendGiftStatus'
+import { FriendListItem } from '@/Components/molecules/FriendListItem'
 import type { FriendListProps } from '@/Components/organisms/FriendList/FriendList.type'
-import { FriendListControls } from '@/Components/organisms/FriendListControls'
+import { FriendListControls } from '@/Components/molecules/FriendListControls'
 
 export function FriendList({
   friends,
@@ -59,13 +59,13 @@ export function FriendList({
             groups={groupedFriends}
             renderItems={(items) =>
               items.map((friend) => (
-                <PlayerFriendListItem
+                <FriendListItem
                   key={friend.id}
                   name={friend.name}
                   friendCode={friend.friendCode}
                   onClick={() => onSelect(friend)}
                   status={
-                    <PlayerFriendGiftStatus
+                    <FriendGiftStatus
                       receivedAt={friend.pendingGiftReceivedAt}
                       sentAt={friend.pendingGiftSentAt}
                     />

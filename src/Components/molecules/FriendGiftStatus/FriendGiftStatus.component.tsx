@@ -2,8 +2,8 @@ import { FaGift } from 'react-icons/fa6'
 
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 
-import '@/Components/Main/Game/PlayerFriendGiftStatus/PlayerFriendGiftStatus.style.css'
-import type { PlayerFriendGiftStatusProps } from '@/Components/Main/Game/PlayerFriendGiftStatus/PlayerFriendGiftStatus.type'
+import '@/Components/molecules/FriendGiftStatus/FriendGiftStatus.style.css'
+import type { FriendGiftStatusProps } from '@/Components/molecules/FriendGiftStatus/FriendGiftStatus.type'
 
 function formatGiftSentAt(value: string) {
   const date = new Date(value)
@@ -15,10 +15,10 @@ function formatGiftSentAt(value: string) {
   }).format(date)
 }
 
-export function PlayerFriendGiftStatus({
+export function FriendGiftStatus({
   receivedAt,
   sentAt
-}: PlayerFriendGiftStatusProps) {
+}: FriendGiftStatusProps) {
   if (!receivedAt && !sentAt) return null
 
   return (
