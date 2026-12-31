@@ -49,10 +49,8 @@ export function DataView<Item extends { id: string | number }>({
                   content={
                     <>
                       <strong data-slot="title">{presentation.title}</strong>
-                      {(presentation.description ?? presentation.meta) != null && (
-                        <span data-slot="description">
-                          {presentation.description ?? presentation.meta}
-                        </span>
+                      {presentation.meta != null && (
+                        <span data-slot="description">{presentation.meta}</span>
                       )}
                     </>
                   }
