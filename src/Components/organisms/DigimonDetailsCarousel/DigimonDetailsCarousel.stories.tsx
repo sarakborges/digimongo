@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { DigimonDetailsCarousel } from './DigimonDetailsCarousel.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { DigimonDetailsCarousel } from '@/Components/organisms/DigimonDetailsCarousel'
+
 const meta = {
-  title: 'Components/Main/Game/DigimonDetailsCarousel/DigimonDetailsCarousel',
+  title: 'Components/organisms/DigimonDetailsCarousel',
   component: DigimonDetailsCarousel,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonDetailsCarousel>
@@ -26,5 +25,5 @@ export const Default: Story = {
     pageStyle: {},
     onTransitionEnd: () => undefined,
     onAction: async () => true
-  } as unknown as ComponentProps<typeof DigimonDetailsCarousel>
+  }
 }

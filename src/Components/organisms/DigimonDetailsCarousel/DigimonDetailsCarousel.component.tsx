@@ -1,4 +1,4 @@
-import type { DigimonDetailsCarouselProps } from '@/Components/Main/Game/DigimonDetailsCarousel/DigimonDetailsCarousel.type'
+import type { DigimonDetailsCarouselProps } from '@/Components/organisms/DigimonDetailsCarousel/DigimonDetailsCarousel.type'
 import { DigimonDetailsScreenPage } from '@/Components/organisms/DigimonDetailsScreenPage'
 import { SwipePages } from '@/Components/molecules/SwipePages'
 

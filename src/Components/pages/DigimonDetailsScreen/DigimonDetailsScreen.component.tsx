@@ -11,7 +11,7 @@ import {
   useDigimonDetailsScreenDialogs
 } from '@/Helpers/Systems/DigimonDetails'
 
-import { DigimonDetailsCarousel } from '@/Components/Main/Game/DigimonDetailsCarousel'
+import { DigimonDetailsCarousel } from '@/Components/organisms/DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '@/Components/Main/Game/DigimonDetailsScreenActions'
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
