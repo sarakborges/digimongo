@@ -4,7 +4,7 @@ import type {
   PlayerInventoryItem,
   SpawnPlayerState
 } from '../../../Types'
-import type { StoredCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
+import type { StoredCapturedDigimon } from '../Collection/StoredCapturedDigimon.Type'
 import type { StoredPlayerProfile } from '../Profile/isPlayerProfile.helper'
 
 type PlayerInventoryStatus = 'loading' | 'ready' | 'error'
