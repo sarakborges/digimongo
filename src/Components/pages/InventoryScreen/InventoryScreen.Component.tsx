@@ -99,9 +99,11 @@ export function InventoryScreen() {
           onTransitionEnd={swipe.handleTransitionEnd}
           renderPage={(tab) => (
             <InventoryScreenTabPage
-              tab={tab}
-              itemCategories={screen.itemCategories}
-              resourceCategories={screen.resourceCategories}
+              categories={
+                tab === 'items'
+                  ? screen.itemCategories
+                  : screen.resourceCategories
+              }
               displayFormat={screen.displayFormat}
             />
           )}

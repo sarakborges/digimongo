@@ -28,18 +28,14 @@ type Story = StoryObj<typeof meta>
 
 export const Items: Story = {
   args: {
-    tab: 'items',
-    itemCategories,
-    resourceCategories: [],
+    categories: itemCategories,
     displayFormat: 'table'
   }
 }
 
 export const EmptyResources: Story = {
   args: {
-    tab: 'resources',
-    itemCategories,
-    resourceCategories: [],
+    categories: [],
     displayFormat: 'list'
   }
 }

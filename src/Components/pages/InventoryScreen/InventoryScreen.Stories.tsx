@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { InventoryScreen } from '@/Components/pages/InventoryScreen/InventoryScreen.component'
+import { InventoryScreen } from '@/Components/pages/InventoryScreen/InventoryScreen.Component'
 
 const meta = {
   title: 'Components/pages/InventoryScreen',

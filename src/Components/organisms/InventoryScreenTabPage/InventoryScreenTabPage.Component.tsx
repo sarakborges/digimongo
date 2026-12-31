@@ -4,17 +4,13 @@ import { EmptyState } from '@/Components/molecules/EmptyState'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { InventoryCategory } from '@/Components/organisms/InventoryCategory'
-import '@/Components/organisms/InventoryScreenTabPage/InventoryScreenTabPage.style.css'
-import type { InventoryScreenTabPageProps } from '@/Components/organisms/InventoryScreenTabPage/InventoryScreenTabPage.type'
+import '@/Components/organisms/InventoryScreenTabPage/InventoryScreenTabPage.Style.css'
+import type { InventoryScreenTabPageProps } from '@/Components/organisms/InventoryScreenTabPage/InventoryScreenTabPage.Type'
 
 export function InventoryScreenTabPage({
-  tab,
-  itemCategories,
-  resourceCategories,
+  categories,
   displayFormat
 }: InventoryScreenTabPageProps) {
-  const categories = tab === 'items' ? itemCategories : resourceCategories
-
   return (
     <ContentPanel role="tabpanel">
       <ScrollArea>
