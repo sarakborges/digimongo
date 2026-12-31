@@ -1,7 +1,7 @@
 import type { Coordinates, WorldSnapshot } from '../../../Types'
 import { isRecord } from '../../Validation/isRecord.helper'
 import { parseWorldSnapshot } from '../WorldRealtime/parseWorldSnapshot.helper'
-import { clearLegacyPlayerStorage } from './clearLegacyPlayerStorage.helper'
+import { clearLegacyPlayerStorage } from './ClearLegacyPlayerStorage.Helper'
 import { getPlayerCloudAccessToken } from './getPlayerCloudAccessToken.helper'
 import { getPlayerCloudApiBaseUrl } from './getPlayerCloudApiBaseUrl.helper'
 import { handlePlayerCloudOnline } from './handlePlayerCloudOnline.helper'
