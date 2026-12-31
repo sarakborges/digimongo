@@ -3,8 +3,8 @@ import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/d
 import { ScreenTransition } from '@/Components/templates/ScreenTransition'
 import { DigimonCollectionScreen } from '@/Components/pages/DigimonCollectionScreen'
 import { DigimonDetailsScreen } from '@/Components/pages/DigimonDetailsScreen'
-import { GameMenuLayer } from '@/Components/Main/Game/GameMenuLayer'
-import { GameRequestOverlay } from '@/Components/Main/Game/GameRequestOverlay'
+import { MenuLayer } from '@/Components/organisms/MenuLayer'
+import { RequestOverlay } from '@/Components/organisms/RequestOverlay'
 import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.type'
 import '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.style.css'
 
@@ -27,7 +27,7 @@ export function SceneScreenLayers({
 
   return (
     <>
-      <GameMenuLayer
+      <MenuLayer
         screen={menuScreen}
         onNavigate={navigation.transitionTo}
         onLogout={onLogout}
@@ -75,7 +75,7 @@ export function SceneScreenLayers({
         transitionKey={navigation.screenTransitionKey}
         onTransitionEnd={navigation.completeTransition}
       />
-      <GameRequestOverlay forceVisible={capture.isSavingCapture} />
+      <RequestOverlay forceVisible={capture.isSavingCapture} />
     </>
   )
 }

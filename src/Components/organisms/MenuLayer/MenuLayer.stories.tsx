@@ -1,11 +1,11 @@
-import { GameMenuLayer } from './GameMenuLayer.component'
+import { MenuLayer } from './MenuLayer.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/GameMenuLayer',
-  component: GameMenuLayer,
+  title: 'Components/organisms/MenuLayer',
+  component: MenuLayer,
   tags: ['autodocs']
-} satisfies Meta<typeof GameMenuLayer>
+} satisfies Meta<typeof MenuLayer>
 
 export default meta
 type Story = StoryObj<typeof meta>

@@ -10,17 +10,17 @@ import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner'
 
 import type {
   GameRequestEvent,
-  GameRequestOverlayPhase,
-  GameRequestOverlayProps
-} from '@/Components/Main/Game/GameRequestOverlay/GameRequestOverlay.type'
+  RequestOverlayPhase,
+  RequestOverlayProps
+} from '@/Components/organisms/RequestOverlay/RequestOverlay.type'
 
-import '@/Components/Main/Game/GameRequestOverlay/GameRequestOverlay.style.css'
+import '@/Components/organisms/RequestOverlay/RequestOverlay.style.css'
 
-export function GameRequestOverlay({
+export function RequestOverlay({
   forceVisible = false
-}: GameRequestOverlayProps) {
+}: RequestOverlayProps) {
   const requestsRef = useRef(new Set<string>())
-  const [phase, setPhase] = useState<GameRequestOverlayPhase>(null)
+  const [phase, setPhase] = useState<RequestOverlayPhase>(null)
 
   useEffect(() => {
     const handleStart = (event: Event) => {
