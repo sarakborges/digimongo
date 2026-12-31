@@ -1,6 +1,6 @@
-import type { DigimonSpeciesIdentityProps } from '@/Components/Main/Game/DigimonSpeciesIdentity'
+import type { SpeciesIdentityProps } from '@/Components/molecules/SpeciesIdentity'
 
-export type DigimonHeroProps = DigimonSpeciesIdentityProps & {
+export type DigimonHeroProps = SpeciesIdentityProps & {
   cp: number | null
   levelProgress: number
 }

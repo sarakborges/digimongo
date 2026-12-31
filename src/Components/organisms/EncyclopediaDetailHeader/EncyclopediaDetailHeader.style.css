@@ -1,8 +1,0 @@
-.digital-encyclopedia-screen-detail-header {
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  padding-top: var(--space-6);
-}

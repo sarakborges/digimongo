@@ -9,6 +9,15 @@
   gap: 0;
 }
 
+.digital-encyclopedia-screen-detail-header {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-top: var(--space-6);
+}
+
 .digital-encyclopedia-detail-progression {
   display: grid;
   gap: var(--space-6);

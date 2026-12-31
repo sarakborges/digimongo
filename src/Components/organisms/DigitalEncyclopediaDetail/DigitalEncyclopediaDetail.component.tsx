@@ -6,8 +6,8 @@ import { DigimonEvolutionCard } from '@/Components/organisms/DigimonEvolutionCar
 import '@/Components/organisms/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.style.css'
 import type { DigitalEncyclopediaDetailProps } from '@/Components/organisms/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.type'
 import { DigitalEncyclopediaDetailFacts } from '@/Components/molecules/DigitalEncyclopediaDetailFacts'
-import { EncyclopediaDetailHeader } from '@/Components/organisms/EncyclopediaDetailHeader'
 import { DigitalEncyclopediaReferenceAttacks } from '@/Components/organisms/DigitalEncyclopediaReferenceAttacks'
+import { SpeciesIdentity } from '@/Components/molecules/SpeciesIdentity'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 
 export function DigitalEncyclopediaDetail({
@@ -25,7 +25,9 @@ export function DigitalEncyclopediaDetail({
     <ScrollArea>
       <div className="digital-encyclopedia-detail-content">
         <div className="digital-encyclopedia-detail-overview">
-          <EncyclopediaDetailHeader species={species} />
+          <header className="digital-encyclopedia-screen-detail-header">
+            <SpeciesIdentity displayName={species.name} species={species} />
+          </header>
           <DigitalEncyclopediaDetailFacts species={species} />
         </div>
         <div className="digital-encyclopedia-detail-progression">
