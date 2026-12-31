@@ -5,6 +5,7 @@ import '@/Components/molecules/SwipePages/SwipePages.style.css'
 export function SwipePages<Item>({
   items,
   activeIndex,
+  targetIndex,
   pageStyle,
   onTransitionEnd,
   renderPage,
@@ -13,11 +14,31 @@ export function SwipePages<Item>({
 }: SwipePagesProps<Item>) {
   if (items[activeIndex] === undefined) return null
 
+  const hasTargetIndex =
+    targetIndex !== undefined &&
+    Number.isInteger(targetIndex) &&
+    targetIndex >= 0 &&
+    targetIndex < items.length &&
+    targetIndex !== activeIndex
+  const previousIndex =
+    hasTargetIndex && targetIndex < activeIndex
+      ? targetIndex
+      : activeIndex - 1
+  const nextIndex =
+    hasTargetIndex && targetIndex > activeIndex
+      ? targetIndex
+      : activeIndex + 1
+  const pageIndexes = [
+    previousIndex >= 0 ? previousIndex : null,
+    activeIndex,
+    nextIndex < items.length ? nextIndex : null
+  ].filter((index): index is number => index !== null)
   const isSwipeActive = Boolean(pageStyle.transition)
 
   return (
     <div className="swipe-pages" data-interaction-state={interactionState}>
-      {items.map((item, index) => {
+      {pageIndexes.map((index) => {
+        const item = items[index]
         const isCurrent = index === activeIndex
         const position = isCurrent
           ? 'current'

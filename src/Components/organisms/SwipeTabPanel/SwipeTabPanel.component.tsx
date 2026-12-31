@@ -42,6 +42,11 @@ export function SwipeTabPanel<Value extends string>({
       <SwipePages
         items={tabValues}
         activeIndex={tabValues.indexOf(activeTab)}
+        targetIndex={
+          swipe.navigationTarget === null
+            ? undefined
+            : tabValues.indexOf(swipe.navigationTarget)
+        }
         pageStyle={swipe.pageStyle}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => renderPage(tab, swipe.handleBoundarySwipe)}

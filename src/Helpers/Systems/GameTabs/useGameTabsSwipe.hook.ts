@@ -13,7 +13,7 @@ export function useGameTabsSwipe<T extends string>({
     onNavigate,
     onBoundarySwipe,
     getViewport: (surface) =>
-      surface.querySelector<HTMLElement>('.game-swipe-pages') ?? surface,
+      surface.querySelector<HTMLElement>('.swipe-pages') ?? surface,
     canStart: (event) =>
       !(event.target instanceof Element) ||
       event.target.closest('[data-game-tabs-swipe]') === event.currentTarget
@@ -29,6 +29,7 @@ export function useGameTabsSwipe<T extends string>({
 
       swipe.navigateTo(target, targetIndex > activeIndex ? 1 : -1, steps)
     },
+    navigationTarget: swipe.navigationTarget,
     handlePointerDown: swipe.handlePointerDown,
     handlePointerMove: swipe.handlePointerMove,
     handlePointerUp: swipe.handlePointerUp,

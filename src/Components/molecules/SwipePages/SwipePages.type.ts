@@ -6,6 +6,7 @@ import type { SwipePagePosition } from '@/Components/molecules/SwipePages/SwipeP
 export type SwipePagesProps<Item> = {
   items: readonly Item[]
   activeIndex: number
+  targetIndex?: number
   pageStyle: CSSProperties
   onTransitionEnd: TransitionEventHandler<HTMLDivElement>
   renderPage: (item: Item, position: SwipePagePosition) => ReactNode
