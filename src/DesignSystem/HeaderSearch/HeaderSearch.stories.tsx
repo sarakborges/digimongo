@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { HeaderSearch } from './HeaderSearch.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
+
 const meta = {
-  title: 'DesignSystem/HeaderSearch/HeaderSearch',
+  title: 'DesignSystem/HeaderSearch',
   component: HeaderSearch,
   tags: ['autodocs']
 } satisfies Meta<typeof HeaderSearch>
@@ -19,5 +18,5 @@ export const Default: Story = {
     value: '',
     clearLabel: 'Clear search',
     onChange: () => undefined
-  } as unknown as ComponentProps<typeof HeaderSearch>
+  }
 }
