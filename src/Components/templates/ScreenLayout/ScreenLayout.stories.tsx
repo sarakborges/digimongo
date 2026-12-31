@@ -4,7 +4,7 @@ import { ScreenLayout } from './ScreenLayout.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/ScreenLayout',
+  title: 'Components/templates/ScreenLayout',
   component: ScreenLayout,
   tags: ['autodocs']
 } satisfies Meta<typeof ScreenLayout>

@@ -1,7 +1,7 @@
-import '@/Components/Main/Game/ScreenLayout/ScreenLayout.style.css'
-import type { ScreenLayoutProps } from '@/Components/Main/Game/ScreenLayout/ScreenLayout.type'
-import '@/Components/Main/Game/ScreenLayout/ScreenLayoutMotion.style.css'
-import '@/Components/Main/Game/ScreenLayout/ScreenLayoutVariants.style.css'
+import '@/Components/templates/ScreenLayout/ScreenLayout.style.css'
+import type { ScreenLayoutProps } from '@/Components/templates/ScreenLayout/ScreenLayout.type'
+import '@/Components/templates/ScreenLayout/ScreenLayoutMotion.style.css'
+import '@/Components/templates/ScreenLayout/ScreenLayoutVariants.style.css'
 import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop'
 
 export function ScreenLayout({
