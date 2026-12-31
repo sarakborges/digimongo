@@ -2,16 +2,17 @@ import { useState } from 'react'
 import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
+import { useAppAuthenticationStore } from '@/stores/AppAuthentication.Store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { LogoutConfirmationModal } from '@/Components/organisms/LogoutConfirmationModal'
-import type { MainMenuScreenProps } from '@/Components/pages/MainMenuScreen/MainMenuScreen.type'
 import { MenuOptions } from '@/Components/organisms/MenuOptions'
 
-export const MainMenuScreen: FC<MainMenuScreenProps> = ({ onLogout }) => {
+export function MainMenuScreen() {
   const [logoutConfirmationOpen, setLogoutConfirmationOpen] = useState(false)
+  const clearSession = useAppAuthenticationStore((state) => state.clearSession)
   const handleReturnToMap = useGameNavigationStore(
     (state) => state.handleReturnToMap
   )
@@ -35,7 +36,7 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({ onLogout }) => {
       <LogoutConfirmationModal
         open={logoutConfirmationOpen}
         onCancel={() => setLogoutConfirmationOpen(false)}
-        onConfirm={onLogout}
+        onConfirm={clearSession}
       />
     </ScreenLayout>
   )

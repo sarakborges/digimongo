@@ -16,7 +16,7 @@ export const MenuLayer: FC<MenuLayerProps> = ({ onLogout }) => {
   )
   return (
     <>
-      {activeGameScreen === 'menu' && <MainMenuScreen onLogout={onLogout} />}
+      {activeGameScreen === 'menu' && <MainMenuScreen />}
       {activeGameScreen === 'inventory' && <InventoryScreen />}
       {activeGameScreen === 'encyclopedia' && (
         <DigitalEncyclopediaScreen />
