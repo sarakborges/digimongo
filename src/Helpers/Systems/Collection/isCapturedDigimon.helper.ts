@@ -1,6 +1,6 @@
 import type { StoredCapturedDigimon } from './StoredCapturedDigimon.Type'
 import { isDigimonIVs } from './IsDigimonIVs.Helper'
-import { isStoredAttackReference } from './isStoredAttackReference.helper'
+import { isStoredAttackReference } from './IsStoredAttackReference.Helper'
 
 export function isCapturedDigimon(
   value: unknown
