@@ -11,7 +11,7 @@ import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
 import type { DigimonCollectionDigimonPageProps } from '@/Components/Main/Game/DigimonCollectionDigimonPage/DigimonCollectionDigimonPage.type'
 import { GameDataView } from '@/Components/Main/Game/GameDataView'
-import { EmptyState } from '@/Components/Main/Game/EmptyState'
+import { EmptyState } from '@/Components/molecules/EmptyState'
 
 export function DigimonCollectionDigimonPage({
   collectionCount,
