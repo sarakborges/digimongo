@@ -17,12 +17,12 @@ import type { DigitalEncyclopediaListProps } from '@/Components/organisms/Digita
 
 export function DigitalEncyclopediaList({
   allSpeciesList,
-  sortMethod,
   viewFormat
 }: DigitalEncyclopediaListProps) {
   const selectSpecies = useDigitalEncyclopediaStore(
     (state) => state.selectSpecies
   )
+  const sortMethod = useDigitalEncyclopediaStore((state) => state.sortMethod)
   const [searchTerm, setSearchTerm] = useState('')
   const locale = getTextLocale()
   const normalizedSearch = searchTerm.trim().toLocaleLowerCase(locale)

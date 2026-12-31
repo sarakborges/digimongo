@@ -22,12 +22,14 @@ export function useDigitalEncyclopedia() {
   const selectSpecies = useDigitalEncyclopediaStore(
     (state) => state.selectSpecies
   )
+  const sortMethod = useDigitalEncyclopediaStore((state) => state.sortMethod)
+  const setSortMethod = useDigitalEncyclopediaStore(
+    (state) => state.setSortMethod
+  )
   const reset = useDigitalEncyclopediaStore((state) => state.reset)
   const [viewFormat, setViewFormat] = usePersistentDisplayFormat(
     'digimongo.encyclopedia.display-format'
   )
-  const [sortMethod, setSortMethod] =
-    useState<DigitalEncyclopediaSortMethod>('name')
   const [sortDirection, setSortDirection] = useState<SortDirection>('ascending')
 
   useEffect(() => () => reset(), [reset])
@@ -75,7 +77,7 @@ export function useDigitalEncyclopedia() {
       )
       setSortMethod(method)
     },
-    [sortMethod]
+    [setSortMethod, sortMethod]
   )
 
   return {

@@ -73,7 +73,6 @@ export function DigitalEncyclopediaScreen() {
     >
       <DigitalEncyclopediaScreenContent
         allSpeciesList={screen.allSpeciesList}
-        sortMethod={screen.sortMethod}
         viewFormat={screen.viewFormat}
       />
       {showIntroduction && (

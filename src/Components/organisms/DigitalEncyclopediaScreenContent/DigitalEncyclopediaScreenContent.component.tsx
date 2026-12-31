@@ -12,7 +12,6 @@ import { SwipePages } from '@/Components/molecules/SwipePages'
 
 export function DigitalEncyclopediaScreenContent({
   allSpeciesList,
-  sortMethod,
   viewFormat
 }: DigitalEncyclopediaScreenContentProps) {
   const selectedSpeciesId = useDigitalEncyclopediaStore(
@@ -42,7 +41,6 @@ export function DigitalEncyclopediaScreenContent({
       <div hidden={Boolean(selectedSpecies)}>
         <DigitalEncyclopediaList
           allSpeciesList={allSpeciesList}
-          sortMethod={sortMethod}
           viewFormat={viewFormat}
         />
       </div>

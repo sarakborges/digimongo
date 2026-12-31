@@ -1,10 +1,6 @@
-import type {
-  DigimonSpecies,
-  DigitalEncyclopediaSortMethod
-} from '@/Types'
+import type { DigimonSpecies } from '@/Types'
 
 export type DigitalEncyclopediaListProps = {
   allSpeciesList: DigimonSpecies[]
-  sortMethod: DigitalEncyclopediaSortMethod
   viewFormat: 'table' | 'list'
 }
