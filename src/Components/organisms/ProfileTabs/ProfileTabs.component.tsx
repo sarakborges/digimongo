@@ -13,16 +13,15 @@ import { ProfileOverview } from '@/Components/organisms/ProfileOverview'
 export function ProfileTabs() {
   const [activeTab, setActiveTab] = useState<'me' | 'friends'>('me')
   const [friendsListResetKey, setFriendsListResetKey] = useState(0)
-  const selectedFriend = usePlayerProfileScreenStore(
-    (state) => state.selectedFriend
+  const selectedFriendId = usePlayerProfileScreenStore(
+    (state) => state.selectedFriendId
   )
   const selectFriend = usePlayerProfileScreenStore(
     (state) => state.selectFriend
   )
   const friends = usePlayerFriends()
-  const friend = selectedFriend
-    ? friends?.friends.find(({ id }) => id === selectedFriend.id) ??
-      selectedFriend
+  const friend = selectedFriendId
+    ? friends?.friends.find(({ id }) => id === selectedFriendId) ?? null
     : null
   const tabs: TabOption<'me' | 'friends'>[] = [
     { value: 'me', label: getTexts('GAME_PLAYER_PROFILE_TAB_ME') },

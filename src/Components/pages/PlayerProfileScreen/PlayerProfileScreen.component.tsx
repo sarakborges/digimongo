@@ -13,8 +13,8 @@ export function PlayerProfileScreen() {
     (state) => state.handleReturnToMap
   )
   const handleClose = () => {
-    if (screen.selectedFriend) {
-      screen.setSelectedFriend(null)
+    if (screen.selectedFriendId) {
+      screen.setSelectedFriendId(null)
       return
     }
 
@@ -28,7 +28,7 @@ export function PlayerProfileScreen() {
       closeButton={
         <ScreenCloseButton
           ariaLabel={
-            screen.selectedFriend
+            screen.selectedFriendId
               ? getTexts('GAME_FRIENDS_PROFILE_BACK_LABEL')
               : getTexts('GAME_CLOSE_MENU')
           }
@@ -36,7 +36,7 @@ export function PlayerProfileScreen() {
         />
       }
       controls={
-        screen.friendSortControlVisible && !screen.selectedFriend ? (
+        screen.friendSortControlVisible && !screen.selectedFriendId ? (
           <FriendSortButton />
         ) : null
       }

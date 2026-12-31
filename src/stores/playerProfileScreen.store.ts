@@ -1,11 +1,11 @@
 import { create } from 'zustand'
 
-import type { PlayerFriend, PlayerFriendSortMethod } from '@/Types'
+import type { PlayerFriendSortMethod } from '@/Types'
 
 import type { PlayerProfileScreenStoreState } from '@/stores/PlayerProfileScreenStore.type'
 
 const initialState = {
-  selectedFriend: null as PlayerFriend | null,
+  selectedFriendId: null as string | null,
   friendSortMethod: 'name' as PlayerFriendSortMethod,
   friendSortDirection: 'ascending' as const,
   friendSortControlVisible: false
@@ -14,10 +14,10 @@ const initialState = {
 export const usePlayerProfileScreenStore =
   create<PlayerProfileScreenStoreState>((set) => ({
     ...initialState,
-    selectFriend: (friend) =>
+    selectFriend: (friendId) =>
       set((state) => ({
-        selectedFriend: friend,
-        friendSortControlVisible: friend
+        selectedFriendId: friendId,
+        friendSortControlVisible: friendId
           ? false
           : state.friendSortControlVisible
       })),

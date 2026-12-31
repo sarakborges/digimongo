@@ -74,7 +74,7 @@ export function FriendList() {
                   key={friend.id}
                   name={friend.name}
                   friendCode={friend.friendCode}
-                  onClick={() => selectFriend(friend)}
+                  onClick={() => selectFriend(friend.id)}
                   status={
                     <FriendGiftStatus
                       receivedAt={friend.pendingGiftReceivedAt}

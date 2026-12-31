@@ -3,8 +3,8 @@ import { useEffect } from 'react'
 import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 
 export function usePlayerProfileScreenState() {
-  const selectedFriend = usePlayerProfileScreenStore(
-    (state) => state.selectedFriend
+  const selectedFriendId = usePlayerProfileScreenStore(
+    (state) => state.selectedFriendId
   )
   const friendSortControlVisible = usePlayerProfileScreenStore(
     (state) => state.friendSortControlVisible
@@ -20,8 +20,8 @@ export function usePlayerProfileScreenState() {
   useEffect(() => () => reset(), [reset])
 
   return {
-    selectedFriend,
-    setSelectedFriend: selectFriend,
+    selectedFriendId,
+    setSelectedFriendId: selectFriend,
     friendSortControlVisible,
     setFriendSortControlVisible
   }
