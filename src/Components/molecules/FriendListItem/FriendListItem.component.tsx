@@ -1,4 +1,4 @@
-import { formatFriendCode } from '@/Helpers/Systems/Friends'
+import { formatFriendCode } from '@/Helpers/Systems/Friends/Index'
 
 import { ListItem } from '@/DesignSystem/ListItem'
 

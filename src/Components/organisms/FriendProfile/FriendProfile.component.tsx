@@ -1,5 +1,5 @@
 import { getTexts } from '@/Helpers/Language'
-import { usePlayerFriendProfile } from '@/Helpers/Systems/Friends'
+import { usePlayerFriendProfile } from '@/Helpers/Systems/Friends/Index'
 
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'

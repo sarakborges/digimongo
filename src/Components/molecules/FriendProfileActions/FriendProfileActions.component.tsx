@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { FaGift, FaUserMinus } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
-import { usePlayerFriendActions } from '@/Helpers/Systems/Friends'
+import { usePlayerFriendActions } from '@/Helpers/Systems/Friends/Index'
 import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 
 import { Button } from '@/DesignSystem/Button'

@@ -1,5 +1,5 @@
 import { getTexts } from '@/Helpers/Language'
-import { usePlayerFriends } from '@/Helpers/Systems/Friends'
+import { usePlayerFriends } from '@/Helpers/Systems/Friends/Index'
 
 import { EmptyState } from '@/Components/molecules/EmptyState'
 import { FriendRequestItem } from '@/Components/molecules/FriendRequestItem'

@@ -7,7 +7,7 @@ import {
   getGroupedVisibleFriends,
   getVisibleFriends,
   usePlayerFriends
-} from '@/Helpers/Systems/Friends'
+} from '@/Helpers/Systems/Friends/Index'
 import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 
 import { EmptyState } from '@/Components/molecules/EmptyState'

@@ -7,7 +7,7 @@ import {
   formatFriendCode,
   usePlayerFriendActions,
   usePlayerFriends
-} from '@/Helpers/Systems/Friends'
+} from '@/Helpers/Systems/Friends/Index'
 import { usePlayerFriendAddSubmit } from '@/Helpers/Systems/Friends/UsePlayerFriendAddSubmit.Hook'
 import { usePlayerFriendCodeCopy } from '@/Helpers/Systems/Friends/UsePlayerFriendCodeCopy.Hook'
 

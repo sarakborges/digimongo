@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
-import { usePlayerFriends } from '@/Helpers/Systems/Friends'
+import { usePlayerFriends } from '@/Helpers/Systems/Friends/Index'
 import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 
 import { SwipeTabPanel } from '@/Components/organisms/SwipeTabPanel'

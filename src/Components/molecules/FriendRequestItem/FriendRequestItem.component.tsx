@@ -1,7 +1,7 @@
 import { FaCheck, FaTrash, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
-import { usePlayerFriendActions } from '@/Helpers/Systems/Friends'
+import { usePlayerFriendActions } from '@/Helpers/Systems/Friends/Index'
 
 import { Button } from '@/DesignSystem/Button'
 
