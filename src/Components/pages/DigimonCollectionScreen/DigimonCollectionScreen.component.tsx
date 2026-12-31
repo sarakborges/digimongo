@@ -1,4 +1,5 @@
 import type { FC } from 'react'
+import { FaArrowDownAZ, FaBolt, FaClock, FaLayerGroup } from 'react-icons/fa6'
 
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 
@@ -15,12 +16,15 @@ import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { DigimonCollectionSearch } from '@/Components/molecules/DigimonCollectionSearch'
 import { DigimonCollectionTabs } from '@/Components/molecules/DigimonCollectionTabs'
+import { ListViewControls } from '@/Components/molecules/ListViewControls'
+import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { SwipePages } from '@/Components/molecules/SwipePages'
+import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 import { DigimonCollectionDigimonPage } from '@/Components/organisms/DigimonCollectionDigimonPage'
-import { DigimonCollectionScreenControls } from '@/Components/organisms/DigimonCollectionScreenControls'
 import { DigitamaCollectionList } from '@/Components/organisms/DigitamaCollectionList'
 import type { DigimonCollectionScreenProps } from '@/Components/pages/DigimonCollectionScreen/DigimonCollectionScreen.type'
+import type { DigimonCollectionSortMethod } from '@/Types'
 
 export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   hidden = false
@@ -31,6 +35,28 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
     (state) => state.selectDigimon
   )
   const navigation = useGameNavigation()
+  const sortOptions: ListSortOption<DigimonCollectionSortMethod>[] = [
+    {
+      value: 'recent',
+      label: getTexts('GAME_COLLECTION_SORT_RECENT'),
+      icon: <FaClock aria-hidden="true" />
+    },
+    {
+      value: 'name',
+      label: getTexts('GAME_COLLECTION_SORT_NAME'),
+      icon: <FaArrowDownAZ aria-hidden="true" />
+    },
+    {
+      value: 'stage',
+      label: getTexts('GAME_COLLECTION_SORT_STAGE'),
+      icon: <FaLayerGroup aria-hidden="true" />
+    },
+    {
+      value: 'cp',
+      label: getTexts('GAME_COLLECTION_SORT_CP'),
+      icon: <FaBolt aria-hidden="true" />
+    }
+  ]
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
     tabValues: DIGIMON_COLLECTION_TAB_VALUES,
@@ -58,13 +84,18 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       }
       controls={
         screen.activeTab === 'digimons' ? (
-          <DigimonCollectionScreenControls
+          <ListViewControls
             format={screen.displayFormat}
-            sortMethod={screen.sortMethod}
-            sortDirection={screen.sortDirection}
             onFormatChange={screen.setDisplayFormat}
-            onSortChange={screen.handleSortMethodChange}
-          />
+          >
+            <ListSortScreen
+              sortValue={screen.sortMethod}
+              sortDirection={screen.sortDirection}
+              sortOptions={sortOptions}
+              sortMenuLabel={getTexts('GAME_COLLECTION_SORT_MENU_LABEL')}
+              onSortChange={screen.handleSortMethodChange}
+            />
+          </ListViewControls>
         ) : null
       }
       touchAction="pan-y"

@@ -1,7 +1,10 @@
+import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
+
 import { getTexts } from '@/Helpers/Language'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 import {
   type InventoryScreenTab,
+  type InventorySortMethod,
   useInventoryScreen
 } from '@/Helpers/Systems/Inventory'
 
@@ -11,8 +14,10 @@ import { SwipePages } from '@/Components/molecules/SwipePages'
 import { TabBar } from '@/Components/molecules/TabBar'
 import type { TabOption } from '@/Components/molecules/TabBar'
 import { InventoryScreenStatus } from '@/Components/molecules/InventoryScreenStatus'
+import { ListViewControls } from '@/Components/molecules/ListViewControls'
+import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
+import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
 import type { InventoryScreenProps } from '@/Components/pages/InventoryScreen/InventoryScreen.type'
-import { InventoryScreenControls } from '@/Components/organisms/InventoryScreenControls'
 import { InventoryScreenTabPage } from '@/Components/organisms/InventoryScreenTabPage'
 
 const inventoryTabValues: readonly InventoryScreenTab[] = ['items', 'resources']
@@ -22,6 +27,18 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
   const tabs: TabOption<InventoryScreenTab>[] = [
     { value: 'items', label: getTexts('GAME_INVENTORY_TAB_ITEMS') },
     { value: 'resources', label: getTexts('GAME_INVENTORY_TAB_RESOURCES') }
+  ]
+  const sortOptions: ListSortOption<InventorySortMethod>[] = [
+    {
+      value: 'name',
+      label: getTexts('GAME_INVENTORY_SORT_NAME'),
+      icon: <FaArrowDownAZ aria-hidden="true" />
+    },
+    {
+      value: 'quantity',
+      label: getTexts('GAME_INVENTORY_SORT_QUANTITY'),
+      icon: <FaArrowDownWideShort aria-hidden="true" />
+    }
   ]
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
@@ -48,13 +65,18 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
       }
       controls={
         screen.status === 'ready' ? (
-          <InventoryScreenControls
+          <ListViewControls
             format={screen.displayFormat}
-            sortMethod={screen.sortMethod}
-            sortDirection={screen.sortDirection}
             onFormatChange={screen.setDisplayFormat}
-            onSortChange={screen.handleSortChange}
-          />
+          >
+            <ListSortScreen
+              sortValue={screen.sortMethod}
+              sortDirection={screen.sortDirection}
+              sortOptions={sortOptions}
+              sortMenuLabel={getTexts('GAME_INVENTORY_SORT_MENU_LABEL')}
+              onSortChange={screen.handleSortChange}
+            />
+          </ListViewControls>
         ) : null
       }
       data-touch-action="pan-y"
