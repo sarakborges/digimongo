@@ -10,7 +10,7 @@ import {
 import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
 import type { DigimonCollectionDigimonPageProps } from '@/Components/Main/Game/DigimonCollectionDigimonPage/DigimonCollectionDigimonPage.type'
 import { GameDataView } from '@/Components/Main/Game/GameDataView'
-import { GameEmptyState } from '@/Components/Main/Game/GameEmptyState'
+import { EmptyState } from '@/Components/Main/Game/EmptyState'
 
 export function DigimonCollectionDigimonPage({
   collectionCount,
@@ -20,7 +20,7 @@ export function DigimonCollectionDigimonPage({
   onSelect
 }: DigimonCollectionDigimonPageProps) {
   if (visibleDigimons.length === 0) {
-    return <GameEmptyState {...getDigimonCollectionEmptyState(collectionCount)} />
+    return <EmptyState {...getDigimonCollectionEmptyState(collectionCount)} />
   }
 
   return (
