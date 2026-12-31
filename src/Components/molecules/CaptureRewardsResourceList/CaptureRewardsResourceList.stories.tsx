@@ -17,6 +17,13 @@ export const Default: Story = {
   }
 }
 
+export const Compact: Story = {
+  args: {
+    density: 'compact',
+    entries: [{ label: 'Experience earned', value: '1,250 EXP' }]
+  }
+}
+
 export const WithPattern: Story = {
   args: {
     patternName: 'Agumon evolution',

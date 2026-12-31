@@ -6,4 +6,5 @@ export type CaptureRewardsResourceEntry = {
 export type CaptureRewardsResourceListProps = {
   entries: CaptureRewardsResourceEntry[]
   patternName?: string
+  density?: 'compact' | 'standard'
 }

@@ -4,6 +4,10 @@
   gap: var(--space-2);
 }
 
+.capture-rewards-list-resources[data-density='compact'] {
+  gap: var(--space-1);
+}
+
 .capture-rewards-list-resource {
   display: flex;
   align-items: center;
@@ -11,6 +15,14 @@
   gap: var(--space-2);
   min-width: 0;
   text-align: left;
+}
+
+.capture-rewards-list-resource[data-density='compact'] [data-slot='resource-label'] {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .capture-rewards-list-resource [data-slot='resource-label'] {

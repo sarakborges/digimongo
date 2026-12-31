@@ -5,14 +5,18 @@ import type { CaptureRewardsResourceListProps } from '@/Components/molecules/Cap
 
 export function CaptureRewardsResourceList({
   entries,
-  patternName
+  patternName,
+  density = 'standard'
 }: CaptureRewardsResourceListProps) {
   if (entries.length === 0 && !patternName) return null
 
   return (
     <>
       {entries.length > 0 && (
-        <div className="capture-rewards-list-resources">
+        <div
+          className="capture-rewards-list-resources"
+          data-density={density}
+        >
           {entries.map((entry) => (
             <div className="capture-rewards-list-resource" key={entry.label}>
               <span data-slot="resource-label">{entry.label}</span>

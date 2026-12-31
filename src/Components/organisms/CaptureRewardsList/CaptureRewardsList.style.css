@@ -6,39 +6,6 @@
   text-transform: uppercase;
 }
 
-.capture-rewards-list-experience {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.capture-rewards-list-entry {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  min-width: 0;
-}
-
-.capture-rewards-list-entry [data-slot='entry-label'] {
-  min-width: 0;
-  overflow: hidden;
-  color: color-mix(in srgb, var(--palette-white) 82%, transparent);
-  font-size: var(--font-size-xs);
-  font-weight: 750;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.capture-rewards-list-entry [data-slot='entry-value'] {
-  flex: 0 0 auto;
-  color: var(--palette-cyan);
-  font-size: var(--font-size-sm);
-  font-weight: 850;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
 .capture-rewards-list-total {
   display: flex;
   align-items: center;

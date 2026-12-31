@@ -54,16 +54,10 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
       aria-label={getTexts('GAME_CAPTURE_REWARDS_LABEL')}
       role="status"
     >
-      {experienceEntries.length > 0 && (
-        <div className="capture-rewards-list-experience">
-          {experienceEntries.map((entry) => (
-            <div className="capture-rewards-list-entry" key={entry.label}>
-              <span data-slot="entry-label">{entry.label}</span>
-              <strong data-slot="entry-value">{entry.value}</strong>
-            </div>
-          ))}
-        </div>
-      )}
+      <CaptureRewardsResourceList
+        entries={experienceEntries}
+        density="compact"
+      />
       {totalExperience > 0 && (
         <div className="capture-rewards-list-total">
           <span data-slot="total-label">
