@@ -1,11 +1,11 @@
-import { PlayerFriendRequestItem } from './PlayerFriendRequestItem.component'
+import { FriendRequestItem } from './FriendRequestItem.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/PlayerFriendRequestItem/PlayerFriendRequestItem',
-  component: PlayerFriendRequestItem,
+  title: 'Components/molecules/FriendRequestItem/FriendRequestItem',
+  component: FriendRequestItem,
   tags: ['autodocs']
-} satisfies Meta<typeof PlayerFriendRequestItem>
+} satisfies Meta<typeof FriendRequestItem>
 
 export default meta
 type Story = StoryObj<typeof meta>

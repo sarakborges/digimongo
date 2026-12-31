@@ -6,12 +6,12 @@ import { usePlayerFriendActions } from '@/Helpers/Systems/Friends'
 import { Button } from '@/DesignSystem/Button'
 
 import { PlayerFriendListItem } from '@/Components/Main/Game/PlayerFriendListItem'
-import type { PlayerFriendRequestItemProps } from '@/Components/Main/Game/PlayerFriendRequestItem/PlayerFriendRequestItem.type'
+import type { FriendRequestItemProps } from '@/Components/molecules/FriendRequestItem/FriendRequestItem.type'
 
-export function PlayerFriendRequestItem({
+export function FriendRequestItem({
   request,
   mode
-}: PlayerFriendRequestItemProps) {
+}: FriendRequestItemProps) {
   const actions = usePlayerFriendActions()
   const disabled = actions.isBusy
   const requestActions =

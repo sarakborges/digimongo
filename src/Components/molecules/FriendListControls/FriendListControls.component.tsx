@@ -2,12 +2,12 @@ import { getTexts } from '@/Helpers/Language'
 
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 
-import type { PlayerFriendsListControlsProps } from '@/Components/Main/Game/PlayerFriendsListControls/PlayerFriendsListControls.type'
+import type { FriendListControlsProps } from '@/Components/molecules/FriendListControls/FriendListControls.type'
 
-export function PlayerFriendsListControls({
+export function FriendListControls({
   searchTerm,
   onSearchChange
-}: PlayerFriendsListControlsProps) {
+}: FriendListControlsProps) {
   return (
     <HeaderSearch
       label={getTexts('GAME_FRIENDS_LIST_SEARCH_LABEL')}

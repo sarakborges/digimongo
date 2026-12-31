@@ -4,13 +4,13 @@ import { getTexts } from '@/Helpers/Language'
 import { getSortDirectionLabel } from '@/Helpers/Systems/Sorting'
 
 import { GameListSortScreen } from '@/Components/Main/Game/GameListSortScreen'
-import type { PlayerFriendsSortButtonProps } from '@/Components/Main/Game/PlayerFriendsSortButton/PlayerFriendsSortButton.type'
+import type { FriendSortButtonProps } from '@/Components/atoms/FriendSortButton/FriendSortButton.type'
 
-export function PlayerFriendsSortButton({
+export function FriendSortButton({
   sortMethod,
   sortDirection,
   onSortChange
-}: PlayerFriendsSortButtonProps) {
+}: FriendSortButtonProps) {
   const directionLabel = getSortDirectionLabel(sortDirection)
   const methodLabel = getTexts(
     sortMethod === 'friendCode'

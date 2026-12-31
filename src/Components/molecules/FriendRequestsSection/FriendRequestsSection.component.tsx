@@ -2,7 +2,7 @@ import { getTexts } from '@/Helpers/Language'
 import { usePlayerFriends } from '@/Helpers/Systems/Friends'
 
 import { EmptyState } from '@/Components/Main/Game/EmptyState'
-import { PlayerFriendRequestItem } from '@/Components/Main/Game/PlayerFriendRequestItem'
+import { FriendRequestItem } from '@/Components/molecules/FriendRequestItem'
 import type { FriendRequestsSectionProps } from '@/Components/molecules/FriendRequestsSection/FriendRequestsSection.type'
 import '@/Components/molecules/FriendRequestsSection/FriendRequestsSection.style.css'
 
@@ -40,7 +40,7 @@ export function FriendRequestsSection({
           </div>
         ) : (
           requests.map((request) => (
-            <PlayerFriendRequestItem
+            <FriendRequestItem
               key={request.id}
               request={request}
               mode={mode}
