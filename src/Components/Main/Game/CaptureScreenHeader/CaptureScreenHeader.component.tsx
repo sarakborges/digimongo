@@ -6,7 +6,7 @@ import { Button } from '@/DesignSystem/Button'
 
 import '@/Components/Main/Game/CaptureScreenHeader/CaptureScreenHeader.style.css'
 import type { CaptureScreenHeaderProps } from '@/Components/Main/Game/CaptureScreenHeader/CaptureScreenHeader.type'
-import { GameCp } from '@/Components/Main/Game/GameCp'
+import { CpValue } from '@/Components/atoms/CpValue'
 
 export function CaptureScreenHeader({
   name,
@@ -32,7 +32,7 @@ export function CaptureScreenHeader({
       <header className="capture-screen-header">
         <div className="capture-screen-identity">
           <h1 className="capture-screen-name">{name}</h1>
-          <GameCp value={cp} />
+          <CpValue value={cp} />
         </div>
       </header>
     </>
