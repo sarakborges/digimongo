@@ -1,19 +1,13 @@
-import { useCallback } from 'react'
-
-import type { DigimonDetailsAction } from '@/Types'
-
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import { getDigimonDisplayName } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
-import { useGameCollection } from '@/Helpers/Systems/Collection'
 import {
   useDigimonDetailsCarousel,
   useDigimonDetailsPages,
-  useDigimonDetailsScreenDialogs
+  useDigimonDetailsScreenDialogs,
+  useDigimonDetailsAction
 } from '@/Helpers/Systems/DigimonDetails'
-
-import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/dispatchDigimonDetailsAction.helper'
 
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
@@ -25,23 +19,7 @@ import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
 export function DigimonDetailsScreen() {
-  const {
-    handleTrain,
-    handleEvolve,
-    handleRename,
-    handleDecompose
-  } = useGameCollection()
-  const handleAction = useCallback(
-    (action: DigimonDetailsAction) =>
-      dispatchDigimonDetailsAction(
-        action,
-        handleTrain,
-        handleEvolve,
-        handleRename,
-        handleDecompose
-      ),
-    [handleTrain, handleEvolve, handleRename, handleDecompose]
-  )
+  const handleAction = useDigimonDetailsAction()
   const { pages, activeIndex } = useDigimonDetailsPages()
   const digimon = pages[activeIndex]
 
