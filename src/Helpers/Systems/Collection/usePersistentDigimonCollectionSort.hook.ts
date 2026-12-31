@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import type { DigimonCollectionSort } from '../../../Types'
-import { readDigimonCollectionSortPreference } from './readDigimonCollectionSortPreference.helper'
+import { readDigimonCollectionSortPreference } from './ReadDigimonCollectionSortPreference.Helper'
 
 const STORAGE_KEY = 'digimongo.collection.sort-preferences'
 
