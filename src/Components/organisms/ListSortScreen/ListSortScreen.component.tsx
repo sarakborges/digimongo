@@ -8,7 +8,7 @@ import { Button } from '@/DesignSystem/Button'
 import '@/Components/organisms/ListSortScreen/ListSortScreen.style.css'
 import type { ListSortScreenProps } from '@/Components/organisms/ListSortScreen/ListSortScreen.type'
 import { ListSortScreenOption } from '@/Components/molecules/ListSortOption'
-import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
+import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop'
 
 export function ListSortScreen<Value extends string>({
@@ -82,7 +82,7 @@ export function ListSortScreen<Value extends string>({
               />
             ))}
           </div>
-          <GameScreenBackButton
+          <ScreenCloseButton
             ariaLabel={getTexts('UI_BACK_TO_MENU')}
             onClick={() => setOpen(false)}
           />
