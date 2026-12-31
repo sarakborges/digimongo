@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 
-import { formatCooldownRemaining } from '@/Helpers/Systems/PointOfInterest/formatCooldownRemaining.helper'
+import { formatCooldownRemaining } from '@/Helpers/Systems/PointOfInterest/FormatCooldownRemaining.Helper'
 import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'

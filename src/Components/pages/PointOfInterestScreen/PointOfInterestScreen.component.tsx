@@ -3,7 +3,7 @@ import type { FC } from 'react'
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
-import { usePointOfInterestScreen } from '@/Helpers/Systems/PointOfInterest'
+import { usePointOfInterestScreen } from '@/Helpers/Systems/PointOfInterest/Index'
 
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 

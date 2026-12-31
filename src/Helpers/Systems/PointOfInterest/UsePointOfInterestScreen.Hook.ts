@@ -4,14 +4,12 @@ import { useMutation } from '@tanstack/react-query'
 
 import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 
-import { collectPointOfInterestReward } from './collectPointOfInterestReward.helper'
+import { collectPointOfInterestReward } from './CollectPointOfInterestReward.Helper'
 
 import type { PointOfInterest } from '../../../Types'
 import { getTexts } from '../../Language'
 
-type UsePointOfInterestScreenProps = {
-  point: PointOfInterest | null
-}
+import type { UsePointOfInterestScreenProps } from './UsePointOfInterestScreen.Type'
 
 export function usePointOfInterestScreen({ point }: UsePointOfInterestScreenProps) {
   const [now, setNow] = useState(() => Date.now())
