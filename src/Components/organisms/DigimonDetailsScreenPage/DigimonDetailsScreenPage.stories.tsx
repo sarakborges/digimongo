@@ -1,11 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { DigimonDetailsScreenPage } from './DigimonDetailsScreenPage.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { DigimonDetailsScreenPage } from '@/Components/organisms/DigimonDetailsScreenPage'
+
 const meta = {
-  title:
-    'Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage',
+  title: 'Components/organisms/DigimonDetailsScreenPage',
   component: DigimonDetailsScreenPage,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonDetailsScreenPage>
@@ -19,8 +17,8 @@ export const Default: Story = {
       id: 'sample-id',
       speciesId: 'agumon',
       name: 'Agumon',
-      capturedAt: '2026-01-01T12:00:00.000Z'
+      capturedAt: 1767268800000
     },
     onTrain: async () => true
-  } as unknown as ComponentProps<typeof DigimonDetailsScreenPage>
+  }
 }

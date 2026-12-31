@@ -1,7 +1,7 @@
 import type {
   CapturedDigimon,
   DigimonEvolutionSelection
-} from '../../../../Types'
+} from '@/Types'
 
 export type DigimonDetailsScreenPageProps = {
   digimon: CapturedDigimon

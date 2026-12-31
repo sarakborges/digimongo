@@ -9,8 +9,8 @@ import { DigimonAttacksSection } from '@/Components/organisms/DigimonAttacksSect
 import { CapturedAt } from '@/Components/molecules/CapturedAt'
 import { DigimonEvaluation } from '@/Components/organisms/DigimonEvaluation'
 import { DigimonHero } from '@/Components/organisms/DigimonHero'
-import '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.style.css'
-import type { DigimonDetailsScreenPageProps } from '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.type'
+import '@/Components/organisms/DigimonDetailsScreenPage/DigimonDetailsScreenPage.style.css'
+import type { DigimonDetailsScreenPageProps } from '@/Components/organisms/DigimonDetailsScreenPage/DigimonDetailsScreenPage.type'
 import { DigimonEvolutionCard } from '@/Components/organisms/DigimonEvolutionCard'
 import { DigimonTrainingPanel } from '@/Components/Main/Game/DigimonTrainingPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
@@ -50,10 +50,7 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
           <div className="digimon-details-screen-attack-details">
             <DigimonAttacksSection attacks={attacks} />
           </div>
-          <CapturedAt
-            capturedAt={digimon.capturedAt}
-            city={digimon.city}
-          />
+          <CapturedAt capturedAt={digimon.capturedAt} city={digimon.city} />
         </div>
       </div>
     </ScrollArea>
