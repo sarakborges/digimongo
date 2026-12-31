@@ -7,7 +7,7 @@ import { usePointOfInterestScreen } from '@/Helpers/Systems/PointOfInterest'
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
 import { PointOfInterestRewardControls } from '@/Components/Main/Game/PointOfInterestRewardControls'
-import { WorldPointScreen } from '@/Components/Main/Game/WorldPointScreen'
+import { WorldPointDetails } from '@/Components/organisms/WorldPointDetails'
 import type { PointOfInterestScreenProps } from '@/Components/pages/PointOfInterestScreen/PointOfInterestScreen.type'
 
 export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
@@ -20,7 +20,7 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
   const screen = usePointOfInterestScreen({ point, isSaving, onCollectReward })
 
   return (
-    <WorldPointScreen
+    <WorldPointDetails
       variant="access-point"
       point={{ ...point, available: screen.isAvailable }}
       closeButton={
@@ -48,6 +48,6 @@ export const PointOfInterestScreen: FC<PointOfInterestScreenProps> = ({
           onContinue={markPoiIntroductionSeen}
         />
       )}
-    </WorldPointScreen>
+    </WorldPointDetails>
   )
 }

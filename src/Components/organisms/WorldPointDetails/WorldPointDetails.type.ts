@@ -2,10 +2,10 @@ import type { ReactNode } from 'react'
 
 import type { PointOfInterest } from '../../../../Types'
 
-export type WorldPointScreenVariant = 'access-point' | 'dungeon'
+export type WorldPointDetailsVariant = 'access-point' | 'dungeon'
 
-export type WorldPointScreenProps = {
-  variant: WorldPointScreenVariant
+export type WorldPointDetailsProps = {
+  variant: WorldPointDetailsVariant
   point: PointOfInterest
   children?: ReactNode
   closeButton?: ReactNode

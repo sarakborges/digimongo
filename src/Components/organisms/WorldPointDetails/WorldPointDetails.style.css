@@ -1,4 +1,4 @@
-.game-screen-layout[data-world-point-screen] {
+.game-screen-layout[data-world-point-details] {
   align-items: center;
   padding: var(--space-8) 0;
 }

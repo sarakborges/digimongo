@@ -5,11 +5,11 @@ import { getTexts } from '@/Helpers/Language'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
-import '@/Components/Main/Game/WorldPointScreen/WorldPointScreen.style.css'
-import type { WorldPointScreenProps } from '@/Components/Main/Game/WorldPointScreen/WorldPointScreen.type'
-import { WorldPointScreenHeader } from '@/Components/Main/Game/WorldPointScreenHeader'
+import '@/Components/organisms/WorldPointDetails/WorldPointDetails.style.css'
+import type { WorldPointDetailsProps } from '@/Components/organisms/WorldPointDetails/WorldPointDetails.type'
+import { WorldPointDetailsHeader } from '@/Components/organisms/WorldPointDetailsHeader'
 
-export const WorldPointScreen: FC<WorldPointScreenProps> = ({
+export const WorldPointDetails: FC<WorldPointDetailsProps> = ({
   variant,
   point,
   children,
@@ -28,7 +28,7 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
   return (
     <ScreenLayout
       data-layer="overlay"
-      data-world-point-screen
+      data-world-point-details
       data-enter-animation="slide-up"
       aria-label={ariaLabel}
       closeButton={closeButton}
@@ -36,7 +36,7 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
     >
       <ContentPanel>
         <ScrollArea>
-          <WorldPointScreenHeader
+          <WorldPointDetailsHeader
             accent={accent}
             name={point.name}
             imageUrl={point.imageUrl}

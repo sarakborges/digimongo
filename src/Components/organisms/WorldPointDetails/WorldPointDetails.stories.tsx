@@ -1,13 +1,13 @@
 import type { ComponentProps } from 'react'
 
-import { WorldPointScreen } from './WorldPointScreen.component'
+import { WorldPointDetails } from './WorldPointDetails.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/WorldPointScreen/WorldPointScreen',
-  component: WorldPointScreen,
+  title: 'Components/organisms/WorldPointDetails/WorldPointDetails',
+  component: WorldPointDetails,
   tags: ['autodocs']
-} satisfies Meta<typeof WorldPointScreen>
+} satisfies Meta<typeof WorldPointDetails>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -26,5 +26,5 @@ export const Default: Story = {
       longitude: 1,
       tags: {}
     }
-  } as unknown as ComponentProps<typeof WorldPointScreen>
+  } as unknown as ComponentProps<typeof WorldPointDetails>
 }
