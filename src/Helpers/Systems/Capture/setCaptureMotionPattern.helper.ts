@@ -5,7 +5,7 @@ import type {
 import type {
   CaptureMotionState,
   CaptureMovementBoundary
-} from './captureMotion.type'
+} from './CaptureMotion.type'
 import { getRandomBetween } from './getRandomBetween.helper'
 
 const DIAGONAL_COMPONENT = Math.SQRT1_2

@@ -2,7 +2,7 @@ import type { DigimonMovementTrajectory } from '../../../Types'
 import type {
   CaptureMotionState,
   CaptureMovementBoundary
-} from './captureMotion.type'
+} from './CaptureMotion.type'
 import { setCaptureMovementWaypoint } from './setCaptureMovementWaypoint.helper'
 
 export function moveUnpredictableCaptureTarget(

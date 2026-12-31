@@ -1,5 +1,5 @@
 import { useSwipeGesture } from '../Swipe'
-import type { UseDigimonDetailsCarouselProps } from './useDigimonDetailsCarousel.type'
+import type { UseDigimonDetailsCarouselProps } from './UseDigimonDetailsCarousel.type'
 
 export function useDigimonDetailsCarousel({
   canNavigatePrevious,

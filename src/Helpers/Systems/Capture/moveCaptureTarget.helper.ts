@@ -5,7 +5,7 @@ import type {
 import type {
   CaptureMotionState,
   CaptureMovementBoundary
-} from './captureMotion.type'
+} from './CaptureMotion.type'
 import { moveCurvedCaptureTarget } from './moveCurvedCaptureTarget.helper'
 import { moveUnpredictableCaptureTarget } from './moveUnpredictableCaptureTarget.helper'
 import { reflectCaptureMotionAtBoundaries } from './reflectCaptureMotionAtBoundaries.helper'

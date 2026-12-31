@@ -1,5 +1,5 @@
 import type { DigimonCaptureSettings } from '../../../Types'
-import type { CaptureMotionState } from './captureMotion.type'
+import type { CaptureMotionState } from './CaptureMotion.type'
 
 export function createCaptureMotionState(
   settings: DigimonCaptureSettings

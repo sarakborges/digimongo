@@ -1,5 +1,5 @@
 import type { DigimonMovementPattern } from '../../../Types'
-import type { CaptureMotionState } from './captureMotion.type'
+import type { CaptureMotionState } from './CaptureMotion.type'
 import { getRandomBetween } from './getRandomBetween.helper'
 
 export function setCaptureMovementWaypoint(

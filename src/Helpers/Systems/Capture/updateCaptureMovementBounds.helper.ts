@@ -1,5 +1,5 @@
 import type { DigimonCaptureSettings } from '../../../Types'
-import type { CaptureMotionState } from './captureMotion.type'
+import type { CaptureMotionState } from './CaptureMotion.type'
 import { getRandomCaptureMovementPattern } from './getRandomCaptureMovementPattern.helper'
 import { setCaptureMotionPattern } from './setCaptureMotionPattern.helper'
 import { setCaptureMovementWaypoint } from './setCaptureMovementWaypoint.helper'

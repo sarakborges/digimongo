@@ -2,7 +2,7 @@ import type { DigimonCaptureSettings } from '../../../Types'
 import type {
   CaptureMotionState,
   CaptureMovementBoundary
-} from './captureMotion.type'
+} from './CaptureMotion.type'
 import { getRandomBetween } from './getRandomBetween.helper'
 import { getRandomCaptureMovementPattern } from './getRandomCaptureMovementPattern.helper'
 import { setCaptureMotionPattern } from './setCaptureMotionPattern.helper'

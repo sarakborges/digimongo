@@ -1,7 +1,7 @@
 import { type RefObject, useEffect } from 'react'
 
 import type { DigimonCaptureSettings } from '../../../Types'
-import type { CaptureStatus } from './captureMotion.type'
+import type { CaptureStatus } from './CaptureMotion.type'
 import { createCaptureMotionState } from './createCaptureMotionState.helper'
 import { getMovementFrequency } from './getMovementFrequency.helper'
 import { moveCaptureTarget } from './moveCaptureTarget.helper'

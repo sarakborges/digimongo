@@ -18,7 +18,7 @@ import type {
   SwipeGestureContext,
   SwipeGestureState,
   UseSwipeGestureProps
-} from './useSwipeGesture.type'
+} from './UseSwipeGesture.type'
 
 export function useSwipeGesture<Target>({
   getNavigationTarget,

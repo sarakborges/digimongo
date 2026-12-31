@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 import { getPlayerExperienceProgress } from '@/Helpers/Progression/getPlayerExperienceProgress.helper'
 import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 
-import type { UseGameNotificationsProps } from './useGameNotifications.type'
+import type { UseGameNotificationsProps } from './UseGameNotifications.type'
 import { useGameNotificationEventListeners } from './useGameNotificationEventListeners.hook'
 
 export function useGameNotifications({ profile }: UseGameNotificationsProps) {
