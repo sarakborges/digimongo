@@ -8,5 +8,4 @@ export type DigimonCollectionDigimonPageProps = {
   displayFormat: 'table' | 'list'
   visibleDigimons: CapturedDigimon[]
   sortMethod: DigimonCollectionSortMethod
-  onSelect: (digimon: CapturedDigimon) => void
 }

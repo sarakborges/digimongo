@@ -1,3 +1,6 @@
+import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
+
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import { getTextLocale } from '@/Helpers/Language'
@@ -17,9 +20,10 @@ export function DigimonCollectionDigimonPage({
   collectionCount,
   displayFormat,
   visibleDigimons,
-  sortMethod,
-  onSelect
+  sortMethod
 }: DigimonCollectionDigimonPageProps) {
+  const selectDigimon = useDigimonCollectionStore((state) => state.selectDigimon)
+  const openDetails = useGameNavigationStore((state) => state.openDetails)
   if (visibleDigimons.length === 0) {
     return <EmptyState {...getDigimonCollectionEmptyState(collectionCount)} />
   }
@@ -54,7 +58,10 @@ export function DigimonCollectionDigimonPage({
           )
         }
       }}
-      onSelect={onSelect}
+      onSelect={(digimon) => {
+        selectDigimon(digimon.id)
+        openDetails('collection')
+      }}
     />
   )
 }

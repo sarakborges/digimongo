@@ -1,7 +1,6 @@
 import type { FC } from 'react'
 import { FaArrowDownAZ, FaBolt, FaClock, FaLayerGroup } from 'react-icons/fa6'
 
-import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { DIGIMON_COLLECTION_TAB_VALUES } from '@/Constants/DigimonCollection.constants'
@@ -31,13 +30,9 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
 }) => {
   const { digitamas } = usePlayerDigitamas()
   const screen = useDigimonCollectionScreen()
-  const selectDigimon = useDigimonCollectionStore(
-    (state) => state.selectDigimon
-  )
   const handleBackToMenu = useGameNavigationStore(
     (state) => state.handleBackToMenu
   )
-  const openDetails = useGameNavigationStore((state) => state.openDetails)
   const sortOptions: ListSortOption<DigimonCollectionSortMethod>[] = [
     {
       value: 'recent',
@@ -129,10 +124,6 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
                   displayFormat={screen.displayFormat}
                   visibleDigimons={screen.visibleDigimons}
                   sortMethod={screen.sortMethod}
-                  onSelect={(digimon) => {
-                    selectDigimon(digimon.id)
-                    openDetails('collection')
-                  }}
                 />
               ) : (
                 <DigitamaCollectionList digitamas={digitamas} />

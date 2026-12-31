@@ -1,11 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
+
 import { DigimonCollectionDigimonPage } from '@/Components/organisms/DigimonCollectionDigimonPage'
 
 const meta = {
   title: 'Components/organisms/DigimonCollectionDigimonPage',
   component: DigimonCollectionDigimonPage,
-  tags: ['autodocs']
+  tags: ['autodocs'],
+  beforeEach: () => {
+    useDigimonCollectionStore.getState().reset()
+    useGameNavigationStore.getState().reset()
+    return () => {
+      useDigimonCollectionStore.getState().reset()
+      useGameNavigationStore.getState().reset()
+    }
+  }
 } satisfies Meta<typeof DigimonCollectionDigimonPage>
 
 export default meta
@@ -24,7 +35,6 @@ export const Default: Story = {
       }
     ],
     sortMethod: 'recent',
-    onSelect: () => undefined
   }
 }
 
@@ -34,6 +44,5 @@ export const Empty: Story = {
     displayFormat: 'table',
     visibleDigimons: [],
     sortMethod: 'recent',
-    onSelect: () => undefined
   }
 }
