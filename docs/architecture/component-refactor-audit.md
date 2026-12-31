@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**Snapshot de código revisado:** `d69e02adbda60213d9311b2b0d230f503238de36`.
+**Snapshot de código revisado:** `6ef39961aad6c8ffc1fa32966439738c30867eda`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -70,18 +70,25 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Swipe de abas:** `useGameTabsSwipe` deixou de espalhar todo o retorno de `useSwipeGesture` e agora expõe apenas callbacks de ponteiro/navegação, `pageStyle` e `handleTransitionEnd`. `targetIndex` e `interactionState` não eram usados; `GameSwipeTabPanel` também deixou de passar props não declaradas por `GameSwipePages`.
 - **Rótulo das abas:** `GameTabs` deriva `aria-label` dos rótulos das opções quando não recebe um rótulo específico. `GameSwipeTabPanel` deixou de repetir essa derivação; o inventário mantém seu rótulo acessível contextual.
 - **Rótulos de ordenação:** `GameListSortScreen` permite omitir `sortMenuLabel` e usa o rótulo do botão como fallback. `PlayerFriendsSortButton` deixou de passar duas vezes o mesmo texto; o inventário preserva seu rótulo específico.
-- **Componente P0 antigo:** `GameCollectionLayer.component.tsx`, citado na seção 2, não existe mais na árvore atual. O bloqueio específico daquele caminho está obsoleto; isso não comprova que o build atual esteja correto.
+- **Enciclopédia — estado de ordenação:** `sortMethod` passou a pertencer ao `useDigitalEncyclopediaStore`. A página, o conteúdo e a lista deixaram de encaminhar essa propriedade entre níveis; `DigitalEncyclopediaList` consulta o store diretamente. `sortDirection` permanece local à tela.
+- **Coleção — retorno do hook:** removidos `sortLabel` e `sortDirectionLabel`, que não tinham consumidores. O helper exclusivo `getDigimonCollectionSortLabel` também foi excluído.
+- **Inventário — composição das abas:** `InventoryScreen` seleciona a lista de categorias correspondente à aba ativa. `InventoryScreenTabPage` recebe agora somente `categories` e `displayFormat`, em vez de quatro props.
+- **Inventário — status:** `InventoryScreenStatus` só aceita `loading` ou `error`; a página não monta o componente quando o estado é `ready`. O ramo que retornava `null` foi removido.
+- **DataView:** corrigido o tipo `SortedItemGroup` para importar de `SortedItemGroup.Type`; o caminho anterior `groupSortedItems.helper` não existia. Componente, tipo, story, stylesheet e barrel foram padronizados para PascalCase; os três consumidores agora importam por `DataView/Index`.
+- **Nomenclatura:** nomes de arquivos dos diretórios da Enciclopédia, Inventário e `DataView` foram migrados para os sufixos PascalCase. Barrels diretamente envolvidos passaram a `Index.ts` e as referências foram atualizadas.
+- **Verificação estática:** os caminhos antigos de `DataView` e `InventoryScreenStatus` não existem mais; os novos arquivos e imports foram conferidos no HEAD. Os helpers `requireRecord` e `requireString` de Spawns seguem pendentes: não são exportados pelo barrel nem aparecem nos fluxos revisados, mas a busca global do GitHub foi incompleta, então não foram removidos.
 
 ### Inventário estrutural do HEAD atual
 
 | Medida | Resultado |
 | --- | ---: |
-| Componentes em `src/Components` | 141 |
-| Componentes em `src/DesignSystem` | 8 |
-| Arquivos `.type.ts` em `src/Components` | 134 |
-| Arquivos `.type.ts` em `src/DesignSystem` | 8 |
-| Arquivos TSX, incluindo stories | 278 |
-| Folhas `.style.css` | 120 |
+| Componentes em `src/Components` | 128 |
+| Componentes em `src/DesignSystem` | 9 |
+| Arquivos `.Type.ts` / `.type.ts` em `src/Components` | 106 |
+| Arquivos `.Type.ts` / `.type.ts` em `src/DesignSystem` | 9 |
+| Arquivos TSX, incluindo stories | 277 |
+| Folhas `.Style.css` / `.style.css` | 118 |
+| Stories `.Stories.tsx` / `.stories.tsx` | 137 |
 
 Essas contagens descrevem arquivos, não contratos efetivos de props. O inventário inicial baseado na Compiler API e a classificação dos 25 maiores contratos pertencem ao snapshot antigo; não usar essa tabela como ranking atual sem nova análise.
 
@@ -93,7 +100,7 @@ O único Context de React que permanece na árvore atual é `ModalPortalTarget.c
 
 ### Validação pendente
 
-Os checks do GitHub e as execuções de workflow consultadas para o HEAD atual não retornaram verificações publicadas. `npm run format:check` e `npm run build` não foram executados: este ambiente não possui checkout local nem as dependências do repositório. A revisão estática confirmou os arquivos, contratos, referências e remoção dos stylesheets de variantes, mas não substitui build, formatação, testes ou validação visual. Não declarar esses itens como validados até que sejam executados.
+Os checks do GitHub consultados para o HEAD atual não retornaram verificações publicadas. `npm run format:check` e `npm run build` não foram executados: este ambiente não possui checkout local nem as dependências do repositório. A revisão estática confirmou os arquivos, contratos, referências dos renomes, remoção dos retornos não consumidos e estreitamento dos contratos de Inventário; isso não substitui build, formatação, testes ou validação visual. Não declarar esses itens como validados até que sejam executados.
 
 ---
 
