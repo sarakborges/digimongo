@@ -1,9 +1,9 @@
 import { type FC, useEffect } from 'react'
 
-import '@/Components/Main/Game/GameToastItem/GameToastItem.style.css'
-import type { GameToastItemProps } from '@/Components/Main/Game/GameToastItem/GameToastItem.type'
+import '@/Components/molecules/ToastItem/ToastItem.style.css'
+import type { ToastItemProps } from '@/Components/molecules/ToastItem/ToastItem.type'
 
-export const GameToastItem: FC<GameToastItemProps> = ({ toast, onDismiss }) => {
+export const ToastItem: FC<ToastItemProps> = ({ toast, onDismiss }) => {
   useEffect(() => {
     const timeout = window.setTimeout(() => onDismiss(toast.id), 3600)
 

@@ -3,10 +3,10 @@ import type { FC } from 'react'
 import { getTexts } from '@/Helpers/Language'
 
 import { GameToastItem } from '@/Components/Main/Game/GameToastItem'
-import '@/Components/Main/Game/GameToastStack/GameToastStack.style.css'
-import type { GameToastStackProps } from '@/Components/Main/Game/GameToastStack/GameToastStack.type'
+import '@/Components/organisms/ToastStack/ToastStack.style.css'
+import type { ToastStackProps } from '@/Components/organisms/ToastStack/ToastStack.type'
 
-export const GameToastStack: FC<GameToastStackProps> = ({
+export const ToastStack: FC<ToastStackProps> = ({
   toasts,
   onDismiss
 }) => (

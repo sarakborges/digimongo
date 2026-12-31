@@ -1,6 +1,6 @@
 import type { GameToast } from '../../../../Types'
 
-export type GameToastStackProps = {
+export type ToastStackProps = {
   toasts: GameToast[]
   onDismiss: (toastId: number) => void
 }

@@ -1,6 +1,6 @@
 import { memo } from 'react'
 
-import { GameToastStack } from '@/Components/Main/Game/GameToastStack'
+import { ToastStack } from '@/Components/organisms/ToastStack'
 import type { WorldOverlayProps } from '@/Components/organisms/WorldOverlay/WorldOverlay.type'
 import { Joystick } from '@/Components/atoms/Joystick'
 import { MapAttribution } from '@/Components/atoms/MapAttribution'
@@ -20,7 +20,7 @@ export const WorldOverlay = memo(function WorldOverlay({
       {isMapActive && <Joystick onInputChange={onJoystickInput} />}
 
       <MapAttribution visible={isMapActive}>
-        <GameToastStack toasts={toasts} onDismiss={onDismissToast} />
+        <ToastStack toasts={toasts} onDismiss={onDismissToast} />
       </MapAttribution>
 
       {isMapActive && <MainMenuButton onClick={() => onNavigate('menu')} />}
