@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**Snapshot de código revisado:** `4acc9cc1808bc7c8826f43dc1032c83ef88db69d`.
+**Snapshot de código revisado:** `d9990f14432406549f011ca20e82ab94bcc8c1c5`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -77,6 +77,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Textos do inventário:** `GetInventoryItemTexts.Helper.ts` foi removido por ter um único consumidor e tratar somente o item `gift`. A tradução de `gift` foi incorporada a `getInventoryItemCategories`; demais itens preservam os textos declarados no catálogo.
 - **DataView:** corrigido o tipo `SortedItemGroup` para importar de `SortedItemGroup.Type`; o caminho anterior `groupSortedItems.helper` não existia. Componente, tipo, story, stylesheet e barrel foram padronizados para PascalCase; os três consumidores agora importam por `DataView/Index`.
 - **Nomenclatura:** nomes de arquivos dos diretórios da Enciclopédia, Inventário e `DataView` foram migrados para os sufixos PascalCase. Barrels diretamente envolvidos passaram a `Index.ts` e as referências foram atualizadas.
+- **Friends — nomenclatura:** hooks, helpers, tipo de ações e barrel foram migrados para PascalCase com sufixos `.Hook`, `.Helper`, `.Type` e `Index.ts`. As importações internas foram atualizadas e nove consumidores passaram a importar explicitamente por `Helpers/Systems/Friends/Index`. A árvore completa do Git confirma que os 14 arquivos do diretório estão em PascalCase; os nomes antigos não permanecem.
 - **Verificação estática:** os caminhos antigos de `DataView` e `InventoryScreenStatus` não existem mais; os novos arquivos e imports foram conferidos no HEAD. Os helpers `requireRecord` e `requireString` de Spawns seguem pendentes: não são exportados pelo barrel nem aparecem nos fluxos revisados, mas a busca global do GitHub foi incompleta, então não foram removidos.
 
 ### Inventário estrutural do HEAD atual
