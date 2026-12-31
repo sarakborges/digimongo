@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-import { getGameNotificationToastMessages } from '@/Helpers/Systems/Notifications/getGameNotificationToastMessages.helper'
+import { getGameNotificationToastMessages } from '@/Helpers/Systems/Notifications/GetGameNotificationToastMessages.Helper'
 import type { GameNotificationsStoreState } from '@/stores/GameNotificationsStore.type'
 
 const initialState = {
