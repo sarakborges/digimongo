@@ -7,38 +7,49 @@ import {
 } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
-import { useGameNavigation } from '@/Helpers/Systems/Navigation'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { MenuOption } from '@/Components/molecules/MenuOption'
 import '@/Components/organisms/MenuOptions/MenuOptions.style.css'
 import type { MenuOptionsProps } from '@/Components/organisms/MenuOptions/MenuOptions.type'
 
 export function MenuOptions({ onOpenLogout }: MenuOptionsProps) {
-  const navigation = useGameNavigation()
+  const handleOpenCollection = useGameNavigationStore(
+    (state) => state.handleOpenCollection
+  )
+  const handleOpenInventory = useGameNavigationStore(
+    (state) => state.handleOpenInventory
+  )
+  const handleOpenEncyclopedia = useGameNavigationStore(
+    (state) => state.handleOpenEncyclopedia
+  )
+  const handleOpenResearch = useGameNavigationStore(
+    (state) => state.handleOpenResearch
+  )
   const options = [
     {
       title: getTexts('GAME_MENU_DIGIMONS_TITLE'),
       description: getTexts('GAME_MENU_DIGIMONS_DESCRIPTION'),
       icon: <FaLayerGroup aria-hidden="true" />,
-      onClick: navigation.handleOpenCollection
+      onClick: handleOpenCollection
     },
     {
       title: getTexts('GAME_MENU_INVENTORY_TITLE'),
       description: getTexts('GAME_MENU_INVENTORY_DESCRIPTION'),
       icon: <FaBoxOpen aria-hidden="true" />,
-      onClick: navigation.handleOpenInventory
+      onClick: handleOpenInventory
     },
     {
       title: getTexts('GAME_MENU_ENCYCLOPEDIA_TITLE'),
       description: getTexts('GAME_MENU_ENCYCLOPEDIA_DESCRIPTION'),
       icon: <FaBookOpen aria-hidden="true" />,
-      onClick: navigation.handleOpenEncyclopedia
+      onClick: handleOpenEncyclopedia
     },
     {
       title: getTexts('GAME_MENU_RESEARCH_TITLE'),
       description: getTexts('GAME_MENU_RESEARCH_DESCRIPTION'),
       icon: <FaFlask aria-hidden="true" />,
-      onClick: navigation.handleOpenResearch
+      onClick: handleOpenResearch
     }
   ]
 
