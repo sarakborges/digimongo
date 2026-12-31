@@ -7,7 +7,7 @@ import { GameDataTable } from '@/DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 
 import type { DigitamaCollectionListProps } from '@/Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList.type'
-import { EmptyState } from '@/Components/Main/Game/EmptyState'
+import { EmptyState } from '@/Components/molecules/EmptyState'
 import '@/Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList.style.css'
 
 export function DigitamaCollectionList({

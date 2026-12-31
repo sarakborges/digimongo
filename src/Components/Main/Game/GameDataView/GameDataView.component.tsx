@@ -4,7 +4,7 @@ import { GameListItem } from '@/DesignSystem/GameListItem'
 
 import '@/Components/Main/Game/GameDataView/GameDataView.style.css'
 import type { GameDataViewProps } from '@/Components/Main/Game/GameDataView/GameDataView.type'
-import { GroupedList } from '@/Components/Main/Game/GroupedList'
+import { GroupedList } from '@/Components/molecules/GroupedList'
 
 export function GameDataView<Item extends { id: string | number }>({
   groups,
