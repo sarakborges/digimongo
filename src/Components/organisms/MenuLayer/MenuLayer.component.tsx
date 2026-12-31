@@ -1,6 +1,7 @@
 import type { FC } from 'react'
 
-import { useGameNavigation } from '@/Helpers/Systems/Navigation'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
+
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { DigitalEncyclopediaScreen } from '@/Components/pages/DigitalEncyclopediaScreen'
@@ -12,21 +13,15 @@ import { QuestsScreen } from '@/Components/pages/QuestsScreen'
 import { ResearchScreen } from '@/Components/pages/ResearchScreen'
 
 export const MenuLayer: FC<MenuLayerProps> = ({ onLogout }) => {
+  const activeGameScreen = useGameNavigationStore(
+    (state) => state.activeGameScreen
+  )
   const { profile, markPageSeen } = usePlayerProfile()
-  const navigation = useGameNavigation()
-  const { activeGameScreen } = navigation
 
   return (
     <>
-      {activeGameScreen === 'menu' && (
-        <MainMenuScreen
-          onNavigate={navigation.transitionTo}
-          onLogout={onLogout}
-        />
-      )}
-      {activeGameScreen === 'inventory' && (
-        <InventoryScreen />
-      )}
+      {activeGameScreen === 'menu' && <MainMenuScreen onLogout={onLogout} />}
+      {activeGameScreen === 'inventory' && <InventoryScreen />}
       {activeGameScreen === 'encyclopedia' && (
         <DigitalEncyclopediaScreen
           showIntroduction={!profile?.seenPages.includes('encyclopedia')}

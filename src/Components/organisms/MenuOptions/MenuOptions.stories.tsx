@@ -1,5 +1,6 @@
-import { MenuOptions } from './MenuOptions.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { MenuOptions } from './MenuOptions.component'
 
 const meta = {
   title: 'Components/organisms/MenuOptions',
@@ -12,10 +13,6 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    onOpenDigimons: () => undefined,
-    onOpenInventory: () => undefined,
-    onOpenEncyclopedia: () => undefined,
-    onOpenResearch: () => undefined,
     onOpenLogout: () => undefined
   }
 }

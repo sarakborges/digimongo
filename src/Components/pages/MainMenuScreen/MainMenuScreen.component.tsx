@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
+import { useGameNavigation } from '@/Helpers/Systems/Navigation'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
@@ -9,11 +10,9 @@ import { LogoutConfirmationModal } from '@/Components/organisms/LogoutConfirmati
 import type { MainMenuScreenProps } from '@/Components/pages/MainMenuScreen/MainMenuScreen.type'
 import { MenuOptions } from '@/Components/organisms/MenuOptions'
 
-export const MainMenuScreen: FC<MainMenuScreenProps> = ({
-  onNavigate,
-  onLogout
-}) => {
+export const MainMenuScreen: FC<MainMenuScreenProps> = ({ onLogout }) => {
   const [logoutConfirmationOpen, setLogoutConfirmationOpen] = useState(false)
+  const navigation = useGameNavigation()
 
   return (
     <ScreenLayout
@@ -24,15 +23,11 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({
         <ScreenCloseButton
           ariaLabel={getTexts('GAME_CLOSE_MENU_RETURN_TO_MAP')}
           title={getTexts('GAME_CLOSE_MENU')}
-          onClick={() => onNavigate('map')}
+          onClick={navigation.handleReturnToMap}
         />
       }
     >
       <MenuOptions
-        onOpenDigimons={() => onNavigate('collection')}
-        onOpenInventory={() => onNavigate('inventory')}
-        onOpenEncyclopedia={() => onNavigate('encyclopedia')}
-        onOpenResearch={() => onNavigate('research')}
         onOpenLogout={() => setLogoutConfirmationOpen(true)}
       />
       <LogoutConfirmationModal

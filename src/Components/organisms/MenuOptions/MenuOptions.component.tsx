@@ -7,42 +7,38 @@ import {
 } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
+import { useGameNavigation } from '@/Helpers/Systems/Navigation'
 
 import { MenuOption } from '@/Components/molecules/MenuOption'
 import '@/Components/organisms/MenuOptions/MenuOptions.style.css'
 import type { MenuOptionsProps } from '@/Components/organisms/MenuOptions/MenuOptions.type'
 
-export function MenuOptions({
-  onOpenDigimons,
-  onOpenInventory,
-  onOpenEncyclopedia,
-  onOpenResearch,
-  onOpenLogout
-}: MenuOptionsProps) {
+export function MenuOptions({ onOpenLogout }: MenuOptionsProps) {
+  const navigation = useGameNavigation()
   const options = [
     {
       title: getTexts('GAME_MENU_DIGIMONS_TITLE'),
       description: getTexts('GAME_MENU_DIGIMONS_DESCRIPTION'),
       icon: <FaLayerGroup aria-hidden="true" />,
-      onClick: onOpenDigimons
+      onClick: navigation.handleOpenCollection
     },
     {
       title: getTexts('GAME_MENU_INVENTORY_TITLE'),
       description: getTexts('GAME_MENU_INVENTORY_DESCRIPTION'),
       icon: <FaBoxOpen aria-hidden="true" />,
-      onClick: onOpenInventory
+      onClick: navigation.handleOpenInventory
     },
     {
       title: getTexts('GAME_MENU_ENCYCLOPEDIA_TITLE'),
       description: getTexts('GAME_MENU_ENCYCLOPEDIA_DESCRIPTION'),
       icon: <FaBookOpen aria-hidden="true" />,
-      onClick: onOpenEncyclopedia
+      onClick: navigation.handleOpenEncyclopedia
     },
     {
       title: getTexts('GAME_MENU_RESEARCH_TITLE'),
       description: getTexts('GAME_MENU_RESEARCH_DESCRIPTION'),
       icon: <FaFlask aria-hidden="true" />,
-      onClick: onOpenResearch
+      onClick: navigation.handleOpenResearch
     }
   ]
 

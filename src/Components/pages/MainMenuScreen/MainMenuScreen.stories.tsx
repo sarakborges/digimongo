@@ -13,7 +13,6 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    onNavigate: () => undefined,
     onLogout: () => undefined
   }
 }
