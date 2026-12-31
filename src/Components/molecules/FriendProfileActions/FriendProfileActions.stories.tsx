@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { PlayerFriendProfileActions } from '@/Components/Main/Game/PlayerFriendProfileActions'
-import type { PlayerFriendProfileActionsProps } from '@/Components/Main/Game/PlayerFriendProfileActions/PlayerFriendProfileActions.type'
+import { FriendProfileActions } from '@/Components/Main/Game/FriendProfileActions'
+import type { FriendProfileActionsProps } from '@/Components/Main/Game/FriendProfileActions/FriendProfileActions.type'
 
 const actionsProps = {
   friend: {
@@ -29,14 +29,14 @@ const actionsProps = {
     sendGift: async () => ({}),
     openGift: async () => ({})
   }
-} as unknown as PlayerFriendProfileActionsProps
+} as unknown as FriendProfileActionsProps
 
 const meta = {
   title:
-    'Components/Main/Game/PlayerFriendProfileActions/PlayerFriendProfileActions',
-  component: PlayerFriendProfileActions,
+    'Components/Main/Game/FriendProfileActions/FriendProfileActions',
+  component: FriendProfileActions,
   tags: ['autodocs']
-} satisfies Meta<typeof PlayerFriendProfileActions>
+} satisfies Meta<typeof FriendProfileActions>
 
 export default meta
 type Story = StoryObj<typeof meta>

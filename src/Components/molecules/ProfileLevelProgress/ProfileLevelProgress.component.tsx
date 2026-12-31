@@ -1,13 +1,13 @@
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 import { getPlayerExperienceProgress } from '@/Helpers/Progression/getPlayerExperienceProgress.helper'
 
-import '@/Components/Main/Game/PlayerProfileLevelProgress/PlayerProfileLevelProgress.style.css'
-import type { PlayerProfileLevelProgressProps } from '@/Components/Main/Game/PlayerProfileLevelProgress/PlayerProfileLevelProgress.type'
+import '@/Components/Main/Game/ProfileLevelProgress/ProfileLevelProgress.style.css'
+import type { ProfileLevelProgressProps } from '@/Components/Main/Game/ProfileLevelProgress/ProfileLevelProgress.type'
 
-export function PlayerProfileLevelProgress({
+export function ProfileLevelProgress({
   experience,
   showProgress = true
-}: PlayerProfileLevelProgressProps) {
+}: ProfileLevelProgressProps) {
   const progress = getPlayerExperienceProgress(experience)
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
   const experienceProgressLabel =

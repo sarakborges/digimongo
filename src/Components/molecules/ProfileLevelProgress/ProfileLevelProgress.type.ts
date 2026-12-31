@@ -1,4 +1,4 @@
-export type PlayerProfileLevelProgressProps = {
+export type ProfileLevelProgressProps = {
   experience: number
   showProgress?: boolean
 }

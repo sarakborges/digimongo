@@ -2,11 +2,11 @@ import type { FC } from 'react'
 
 import { FaUser } from 'react-icons/fa6'
 
-import '@/Components/Main/Game/PlayerProfileIdentity/PlayerProfileIdentity.style.css'
-import type { PlayerProfileIdentityProps } from '@/Components/Main/Game/PlayerProfileIdentity/PlayerProfileIdentity.type'
+import '@/Components/Main/Game/ProfileIdentity/ProfileIdentity.style.css'
+import type { ProfileIdentityProps } from '@/Components/Main/Game/ProfileIdentity/ProfileIdentity.type'
 import { PlayerProfileRenameControl } from '@/Components/Main/Game/PlayerProfileRenameControl'
 
-export const PlayerProfileIdentity: FC<PlayerProfileIdentityProps> = ({
+export const ProfileIdentity: FC<ProfileIdentityProps> = ({
   name,
   onRename,
   readOnly = false

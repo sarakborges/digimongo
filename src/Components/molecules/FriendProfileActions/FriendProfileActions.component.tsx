@@ -7,14 +7,14 @@ import { usePlayerFriendActions } from '@/Helpers/Systems/Friends'
 
 import { Button } from '@/DesignSystem/Button'
 
-import type { PlayerFriendProfileActionsProps } from '@/Components/Main/Game/PlayerFriendProfileActions/PlayerFriendProfileActions.type'
-import '@/Components/Main/Game/PlayerFriendProfileActions/PlayerFriendProfileActions.style.css'
+import type { FriendProfileActionsProps } from '@/Components/Main/Game/FriendProfileActions/FriendProfileActions.type'
+import '@/Components/Main/Game/FriendProfileActions/FriendProfileActions.style.css'
 
-export function PlayerFriendProfileActions({
+export function FriendProfileActions({
   friend,
   onBack,
   profileState
-}: PlayerFriendProfileActionsProps) {
+}: FriendProfileActionsProps) {
   const [feedback, setFeedback] = useState('')
   const actions = usePlayerFriendActions()
   const { profile, isBusy: isGiftBusy, sendGift, openGift } = profileState

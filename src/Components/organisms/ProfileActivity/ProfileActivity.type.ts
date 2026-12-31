@@ -1,4 +1,4 @@
-export type PlayerProfileActivityProps = {
+export type ProfileActivityProps = {
   showProgress?: boolean
   showMetrics?: boolean
 }

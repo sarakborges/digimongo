@@ -2,13 +2,13 @@ import type { FC } from 'react'
 
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
-import '@/Components/Main/Game/PlayerProfileActivity/PlayerProfileActivity.style.css'
-import type { PlayerProfileActivityProps } from '@/Components/Main/Game/PlayerProfileActivity/PlayerProfileActivity.type'
+import '@/Components/Main/Game/ProfileActivity/ProfileActivity.style.css'
+import type { ProfileActivityProps } from '@/Components/Main/Game/ProfileActivity/ProfileActivity.type'
 import { PlayerProfileLevelProgress } from '@/Components/Main/Game/PlayerProfileLevelProgress'
 import { PlayerProfileMetricsList } from '@/Components/Main/Game/PlayerProfileMetricsList'
 import { PlayerProfileStreaks } from '@/Components/Main/Game/PlayerProfileStreaks'
 
-export const PlayerProfileActivity: FC<PlayerProfileActivityProps> = ({
+export const ProfileActivity: FC<ProfileActivityProps> = ({
   showProgress = true,
   showMetrics = true
 }) => {

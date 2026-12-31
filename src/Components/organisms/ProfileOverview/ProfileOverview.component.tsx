@@ -2,8 +2,8 @@ import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
-import { PlayerProfileActivity } from '@/Components/Main/Game/PlayerProfileActivity'
-import { PlayerProfileIdentity } from '@/Components/Main/Game/PlayerProfileIdentity'
+import { ProfileActivity } from '@/Components/organisms/ProfileActivity'
+import { ProfileIdentity } from '@/Components/molecules/ProfileIdentity'
 
 export function ProfileOverview() {
   const { profile, renamePlayerName } = usePlayerProfile()
@@ -12,11 +12,11 @@ export function ProfileOverview() {
   return (
     <ContentPanel role="tabpanel">
       <ScrollArea>
-        <PlayerProfileIdentity
+        <ProfileIdentity
           name={profile.name}
           onRename={renamePlayerName}
         />
-        <PlayerProfileActivity />
+        <ProfileActivity />
       </ScrollArea>
     </ContentPanel>
   )
