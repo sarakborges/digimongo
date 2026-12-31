@@ -1,2 +1,2 @@
-export { PlayerProfileButton } from './PlayerProfileButton.component'
-export type { PlayerProfileButtonProps } from './PlayerProfileButton.type'
+export { PlayerProfileButton } from './PlayerProfileButton.Component'
+export type { PlayerProfileButtonProps } from './PlayerProfileButton.Type'
