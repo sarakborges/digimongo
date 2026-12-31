@@ -1,6 +1,6 @@
 import type { WorldSnapshot } from '../../../Types'
 import { useGameCaptureFlow } from '../Capture'
-import type { usePlayerLocation } from '../Player'
+import type { usePlayerLocation } from '../Player/UsePlayerLocation.Hook'
 import { useGameWorld, useGameWorldInteractions } from '../World'
 
 type UseGameWorldSessionProps = {

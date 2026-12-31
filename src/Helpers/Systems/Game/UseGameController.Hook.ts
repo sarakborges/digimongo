@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
-import { usePlayerLocation } from '../Player'
+import { usePlayerLocation } from '../Player/Index'
 import { usePlayerCloudSession } from '../PlayerCloud'
 import { useGamePlayerSession } from './UseGamePlayerSession.Hook'
 import { useGameWorldSession } from './UseGameWorldSession.Hook'

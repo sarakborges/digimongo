@@ -1,23 +1,9 @@
-import {
-  type Dispatch,
-  type MutableRefObject,
-  type SetStateAction,
-  useEffect
-} from 'react'
+import { useEffect } from 'react'
 
-import type { Coordinates } from '../../../Types'
 import { offsetCoordinates } from '../../Geo'
-import type { Map as MapLibreMap } from 'maplibre-gl'
+import type { UsePlayerMovementProps } from './UsePlayerMovement.Type'
 
 import { PLAYER_MOVE_SPEED_METERS_PER_SECOND } from '../../../Constants/Game.constants'
-
-type UsePlayerMovementProps = {
-  mapRef: MutableRefObject<MapLibreMap | null>
-  mapReady: boolean
-  positionRef: MutableRefObject<Coordinates | null>
-  setPosition: Dispatch<SetStateAction<Coordinates | null>>
-  joystickInputRef: MutableRefObject<{ x: number; y: number }>
-}
 
 export function usePlayerMovement({
   mapRef,

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 
 import type { DigimonEncounter } from '../../../Types'
 import { useGameMap, usePlayerMapPosition, useSpawnTokenMap } from '../Map'
-import { usePlayerMovement } from '../Player'
+import { usePlayerMovement } from '../Player/Index'
 import { usePlayerProfile } from '../Profile'
 import { useSpawnTokens } from '../Spawns/Index'
 import { useWorldRealtime } from '../WorldRealtime'
