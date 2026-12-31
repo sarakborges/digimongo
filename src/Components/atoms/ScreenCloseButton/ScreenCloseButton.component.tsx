@@ -1,7 +1,7 @@
 import { FaXmark } from 'react-icons/fa6'
 
 import { BottomScreenControl } from '@/Components/Main/Game/BottomScreenControl'
-import type { ScreenCloseButtonProps } from '@/Components/Main/Game/ScreenCloseButton/ScreenCloseButton.type'
+import type { ScreenCloseButtonProps } from '@/Components/atoms/ScreenCloseButton/ScreenCloseButton.type'
 
 export function ScreenCloseButton({
   ariaLabel,

@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
 import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
-import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
+import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { SwipePages } from '@/Components/Main/Game/SwipePages'

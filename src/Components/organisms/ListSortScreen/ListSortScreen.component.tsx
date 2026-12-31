@@ -8,7 +8,7 @@ import { Button } from '@/DesignSystem/Button'
 import '@/Components/organisms/ListSortScreen/ListSortScreen.style.css'
 import type { ListSortScreenProps } from '@/Components/organisms/ListSortScreen/ListSortScreen.type'
 import { ListSortOption } from '@/Components/molecules/ListSortOption'
-import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
+import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop'
 
 export function ListSortScreen<Value extends string>({

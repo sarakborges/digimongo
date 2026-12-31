@@ -2,7 +2,7 @@ import { ScreenCloseButton } from './ScreenCloseButton.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/ScreenCloseButton',
+  title: 'Components/atoms/ScreenCloseButton',
   component: ScreenCloseButton,
   tags: ['autodocs']
 } satisfies Meta<typeof ScreenCloseButton>

@@ -3,7 +3,7 @@ import type { FC } from 'react'
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile'
 
-import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
+import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { PlayerFriendsSortButton } from '@/Components/Main/Game/PlayerFriendsSortButton'
 import type { PlayerProfileScreenProps } from '@/Components/pages/PlayerProfileScreen/PlayerProfileScreen.type'

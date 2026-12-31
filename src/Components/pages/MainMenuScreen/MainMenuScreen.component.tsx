@@ -3,7 +3,7 @@ import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
 
-import { ScreenCloseButton } from '@/Components/Main/Game/ScreenCloseButton'
+import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { LogoutConfirmationModal } from '@/Components/Main/Game/LogoutConfirmationModal'
 import type { MainMenuScreenProps } from '@/Components/pages/MainMenuScreen/MainMenuScreen.type'
