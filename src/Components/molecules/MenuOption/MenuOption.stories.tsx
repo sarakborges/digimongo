@@ -1,7 +1,6 @@
-import type { ComponentProps } from 'react'
-
-import { MenuOption } from './MenuOption.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { MenuOption } from '@/Components/molecules/MenuOption'
 
 const meta = {
   title: 'Components/molecules/MenuOption',
@@ -18,5 +17,5 @@ export const Default: Story = {
     description: 'A small reptilian Digimon with a brave personality.',
     icon: 'Sample content',
     onClick: () => undefined
-  } as unknown as ComponentProps<typeof MenuOption>
+  }
 }

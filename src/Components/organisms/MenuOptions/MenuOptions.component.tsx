@@ -8,9 +8,9 @@ import {
 
 import { getTexts } from '@/Helpers/Language'
 
-import { MainMenuScreenOption } from '@/Components/Main/Game/MainMenuScreenOption'
-import '@/Components/Main/Game/MenuOptions/MenuOptions.style.css'
-import type { MenuOptionsProps } from '@/Components/Main/Game/MenuOptions/MenuOptions.type'
+import { MenuOption } from '@/Components/molecules/MenuOption'
+import '@/Components/organisms/MenuOptions/MenuOptions.style.css'
+import type { MenuOptionsProps } from '@/Components/organisms/MenuOptions/MenuOptions.type'
 
 export function MenuOptions({
   onOpenDigimons,
@@ -50,11 +50,11 @@ export function MenuOptions({
     <div className="main-menu-screen-options">
       <div className="main-menu-screen-options-links">
         {options.map((option) => (
-          <MainMenuScreenOption key={option.title} {...option} />
+          <MenuOption key={option.title} {...option} />
         ))}
       </div>
       <div className="main-menu-screen-options-footer">
-        <MainMenuScreenOption
+        <MenuOption
           title={getTexts('GAME_MENU_LOGOUT_TITLE')}
           description={getTexts('GAME_MENU_LOGOUT_DESCRIPTION')}
           icon={<FaRightFromBracket aria-hidden="true" />}
