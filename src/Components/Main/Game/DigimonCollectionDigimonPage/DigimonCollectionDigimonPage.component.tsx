@@ -10,7 +10,7 @@ import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
 import type { DigimonCollectionDigimonPageProps } from '@/Components/Main/Game/DigimonCollectionDigimonPage/DigimonCollectionDigimonPage.type'
-import { GameDataView } from '@/Components/Main/Game/GameDataView'
+import { DataView } from '@/Components/organisms/DataView'
 import { EmptyState } from '@/Components/molecules/EmptyState'
 
 export function DigimonCollectionDigimonPage({
@@ -35,7 +35,7 @@ export function DigimonCollectionDigimonPage({
   )
 
   return (
-    <GameDataView
+    <DataView
       groups={groups}
       displayFormat={displayFormat}
       getPresentation={(digimon) => {

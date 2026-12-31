@@ -2,16 +2,16 @@ import type { ReactNode } from 'react'
 
 import type { SortedItemGroup } from '@/Helpers/Systems/Sorting/groupSortedItems.helper'
 
-export type GameDataViewItemPresentation = {
+export type DataViewItemPresentation = {
   visual: ReactNode
   title: ReactNode
   meta?: ReactNode
   description?: ReactNode
 }
 
-export type GameDataViewProps<Item extends { id: string | number }> = {
+export type DataViewProps<Item extends { id: string | number }> = {
   groups: readonly SortedItemGroup<Item>[]
   displayFormat: 'table' | 'list'
-  getPresentation: (item: Item) => GameDataViewItemPresentation
+  getPresentation: (item: Item) => DataViewItemPresentation
   onSelect: (item: Item) => void
 }

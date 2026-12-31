@@ -9,7 +9,7 @@ import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
 import '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.style.css'
 import type { DigitalEncyclopediaListProps } from '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.type'
-import { GameDataView } from '@/Components/Main/Game/GameDataView'
+import { DataView } from '@/Components/organisms/DataView'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
 
@@ -56,7 +56,7 @@ export function DigitalEncyclopediaList({
 
       {speciesList.length > 0 ? (
         <GameScreenScrollArea>
-          <GameDataView
+          <DataView
             groups={groups}
             displayFormat={viewFormat}
             getPresentation={(species) => ({

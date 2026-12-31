@@ -2,16 +2,16 @@ import { GameDataTable } from '@/DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 import { GameListItem } from '@/DesignSystem/GameListItem'
 
-import '@/Components/Main/Game/GameDataView/GameDataView.style.css'
-import type { GameDataViewProps } from '@/Components/Main/Game/GameDataView/GameDataView.type'
+import '@/Components/organisms/DataView/DataView.style.css'
+import type { DataViewProps } from '@/Components/organisms/DataView/DataView.type'
 import { GroupedList } from '@/Components/molecules/GroupedList'
 
-export function GameDataView<Item extends { id: string | number }>({
+export function DataView<Item extends { id: string | number }>({
   groups,
   displayFormat,
   getPresentation,
   onSelect
-}: GameDataViewProps<Item>) {
+}: DataViewProps<Item>) {
   return (
     <div
       className="game-data-view"
