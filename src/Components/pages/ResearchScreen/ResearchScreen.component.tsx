@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
-import { useGameNavigation } from '@/Helpers/Systems/Navigation'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
@@ -16,7 +16,9 @@ import { WorkInProgress } from '@/Components/atoms/WorkInProgress'
 import type { ResearchTab } from '@/Components/pages/ResearchScreen/ResearchScreen.type'
 
 export function ResearchScreen() {
-  const navigation = useGameNavigation()
+  const handleOpenMenu = useGameNavigationStore(
+    (state) => state.handleOpenMenu
+  )
   const { profile, markPageSeen } = usePlayerProfile()
   const showIntroduction = !profile?.seenPages.includes('research')
   const [activeTab, setActiveTab] = useState<ResearchTab>('compose')
@@ -46,7 +48,7 @@ export function ResearchScreen() {
       closeButton={
         <ScreenCloseButton
           ariaLabel={getTexts('GAME_CLOSE_MENU')}
-          onClick={navigation.handleOpenMenu}
+          onClick={handleOpenMenu}
         />
       }
       data-touch-action="pan-y"
