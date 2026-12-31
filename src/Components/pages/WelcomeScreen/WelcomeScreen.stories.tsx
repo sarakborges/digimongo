@@ -4,7 +4,7 @@ import { WelcomeScreen } from './WelcomeScreen.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Onboarding/WelcomeScreen/WelcomeScreen',
+  title: 'Components/pages/WelcomeScreen/WelcomeScreen',
   component: WelcomeScreen,
   tags: ['autodocs']
 } satisfies Meta<typeof WelcomeScreen>

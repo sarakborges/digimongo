@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
   title:
-    'Components/Main/Onboarding/IntroductionDialogEnvironment/IntroductionDialogEnvironment',
+    'Components/atoms/IntroductionDialogEnvironment/IntroductionDialogEnvironment',
   component: IntroductionDialogEnvironment,
   tags: ['autodocs']
 } satisfies Meta<typeof IntroductionDialogEnvironment>

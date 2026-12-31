@@ -4,7 +4,7 @@ import { IntroductionDialog } from './IntroductionDialog.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Onboarding/IntroductionDialog/IntroductionDialog',
+  title: 'Components/organisms/IntroductionDialog/IntroductionDialog',
   component: IntroductionDialog,
   tags: ['autodocs']
 } satisfies Meta<typeof IntroductionDialog>

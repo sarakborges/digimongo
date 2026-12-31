@@ -4,7 +4,7 @@ import { Onboarding } from './Onboarding.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Onboarding/Onboarding',
+  title: 'Components/pages/Onboarding',
   component: Onboarding,
   tags: ['autodocs']
 } satisfies Meta<typeof Onboarding>

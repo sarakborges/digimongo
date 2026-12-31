@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
   title:
-    'Components/Main/Onboarding/PreAuthenticationOnboarding/PreAuthenticationOnboarding',
+    'Components/pages/PreAuthenticationOnboarding/PreAuthenticationOnboarding',
   component: PreAuthenticationOnboarding,
   tags: ['autodocs']
 } satisfies Meta<typeof PreAuthenticationOnboarding>

@@ -4,7 +4,7 @@ import { OnboardingFrame } from './OnboardingFrame.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Onboarding/OnboardingFrame/OnboardingFrame',
+  title: 'Components/templates/OnboardingFrame/OnboardingFrame',
   component: OnboardingFrame,
   tags: ['autodocs']
 } satisfies Meta<typeof OnboardingFrame>

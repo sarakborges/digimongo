@@ -4,7 +4,7 @@ import { PlayerNameModal } from './PlayerNameModal.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Onboarding/PlayerNameModal/PlayerNameModal',
+  title: 'Components/organisms/PlayerNameModal/PlayerNameModal',
   component: PlayerNameModal,
   tags: ['autodocs']
 } satisfies Meta<typeof PlayerNameModal>
