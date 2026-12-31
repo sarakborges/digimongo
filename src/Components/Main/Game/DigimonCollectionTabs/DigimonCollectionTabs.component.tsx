@@ -1,7 +1,7 @@
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 
-import type { TabOption } from '@/Components/Main/Game/TabBar'
-import { TabBar } from '@/Components/Main/Game/TabBar'
+import type { TabOption } from '@/Components/molecules/TabBar'
+import { TabBar } from '@/Components/molecules/TabBar'
 import type {
   CollectionTab,
   DigimonCollectionTabsProps

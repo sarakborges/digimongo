@@ -2,8 +2,8 @@ import { Fragment } from 'react'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/Main/Game/TabBar/TabBar.style.css'
-import type { TabBarProps } from '@/Components/Main/Game/TabBar/TabBar.type'
+import '@/Components/molecules/TabBar/TabBar.style.css'
+import type { TabBarProps } from '@/Components/molecules/TabBar/TabBar.type'
 
 export function TabBar<Value extends string>({
   activeTab,
