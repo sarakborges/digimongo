@@ -6,7 +6,6 @@ import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
 import type { CollectPointOfInterestRewardVariables } from './GameWorldInteractions.type'
 import { collectPointOfInterestReward } from './collectPointOfInterestReward.helper'
-import { useClearWorldInteractionSelection } from './useClearWorldInteractionSelection.hook'
 import { useCollectPointOfInterestReward } from './useCollectPointOfInterestReward.hook'
 import { useSelectWorldEncounter } from './useSelectWorldEncounter.hook'
 import { useWorldInteractionSelection } from './useWorldInteractionSelection.hook'
@@ -47,8 +46,6 @@ export function useGameWorldInteractions() {
     setSelectedEncounter,
     onTransition
   )
-  const handleClearEncounter =
-    useClearWorldInteractionSelection(setSelectedEncounter)
   const handleCollectPointOfInterestReward = useCollectPointOfInterestReward(
     selectedPointOfInterest,
     collectReward,
@@ -59,7 +56,6 @@ export function useGameWorldInteractions() {
     handlePointOfInterestSelect,
     handleDungeonSelect,
     handleEncounterSelect,
-    handleClearEncounter,
     handleCollectPointOfInterestReward
   }
 }

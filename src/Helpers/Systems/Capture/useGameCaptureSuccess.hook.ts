@@ -8,6 +8,8 @@ import type {
 import { getTexts } from '../../Language'
 import { readPlayerCollection } from '../Collection/readPlayerCollection.helper'
 import { performPlayerCaptureAction } from '../PlayerCloud'
+import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
+
 import { useMutation } from '@tanstack/react-query'
 
 const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
@@ -28,13 +30,10 @@ type SaveCaptureVariables = {
   noErrors: boolean
 }
 
-type UseGameCaptureSuccessProps = {
-  onClearEncounter: () => void
-}
-
-export function useGameCaptureSuccess({
-  onClearEncounter
-}: UseGameCaptureSuccessProps) {
+export function useGameCaptureSuccess() {
+  const setSelectedEncounter = useWorldInteractionStore(
+    (state) => state.setSelectedEncounter
+  )
   const [lastCapturedDigimon, setLastCapturedDigimon] =
     useState<CapturedDigimon | null>(null)
   const [pendingSpeciesId, setPendingSpeciesId] = useState<string | null>(null)
@@ -119,9 +118,9 @@ export function useGameCaptureSuccess({
   }, [])
 
   const handleCaptureFlashEnd = useCallback(() => {
-    onClearEncounter()
+    setSelectedEncounter(null)
     setCaptureFlashVisible(false)
-  }, [onClearEncounter])
+  }, [setSelectedEncounter])
 
   return {
     lastCapturedDigimon,

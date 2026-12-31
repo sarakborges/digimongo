@@ -24,8 +24,7 @@ export function useGameWorldSession({
     onDungeonSelect: interactions.handleDungeonSelect
   })
   const capture = useGameCaptureFlow({
-    removeEncounter: map.removeEncounter,
-    onClearEncounter: interactions.handleClearEncounter,
+    removeEncounter: map.removeEncounter
   })
 
   return {
