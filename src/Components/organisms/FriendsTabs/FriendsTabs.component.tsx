@@ -5,7 +5,7 @@ import { usePlayerFriends } from '@/Helpers/Systems/Friends'
 
 import { SwipeTabPanel } from '@/Components/Main/Game/SwipeTabPanel'
 import type { TabOption } from '@/Components/Main/Game/TabBar'
-import { PlayerFriendAdd } from '@/Components/Main/Game/PlayerFriendAdd'
+import { FriendAdd } from '@/Components/organisms/FriendAdd'
 import { FriendRequestsPanel } from '@/Components/organisms/FriendRequestsPanel'
 import { FriendList } from '@/Components/organisms/FriendList'
 import type {
@@ -50,7 +50,7 @@ export function FriendsTabs(props: FriendsTabsProps) {
           return <FriendRequestsPanel />
         }
 
-        return <PlayerFriendAdd />
+        return <FriendAdd />
       }}
     />
   )

@@ -8,21 +8,21 @@ import {
   usePlayerFriendActions,
   usePlayerFriends
 } from '@/Helpers/Systems/Friends'
-import { usePlayerFriendAddSubmit } from '@/Helpers/Systems/Friends/usePlayerFriendAddSubmit.hook'
+import { useFriendAddSubmit } from '@/Helpers/Systems/Friends/useFriendAddSubmit.hook'
 import { usePlayerFriendCodeCopy } from '@/Helpers/Systems/Friends/usePlayerFriendCodeCopy.hook'
 
 import { Button } from '@/DesignSystem/Button'
 import { Input } from '@/DesignSystem/Input'
 
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
-import '@/Components/Main/Game/PlayerFriendAdd/PlayerFriendAdd.style.css'
+import '@/Components/organisms/FriendAdd/FriendAdd.style.css'
 
-export function PlayerFriendAdd() {
+export function FriendAdd() {
   const [draft, setDraft] = useState('')
   const actions = usePlayerFriendActions()
   const friends = usePlayerFriends()
   const friendCode = friends?.friendCode ?? ''
-  const handleSubmit = usePlayerFriendAddSubmit(
+  const handleSubmit = useFriendAddSubmit(
     draft,
     setDraft,
     actions.isBusy,
