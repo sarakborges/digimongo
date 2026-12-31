@@ -1,2 +1,2 @@
-export { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback/AsyncOperationFeedback.component'
-export type { AsyncOperationFeedbackProps } from '@/Components/molecules/AsyncOperationFeedback/AsyncOperationFeedback.type'
+export { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback/AsyncOperationFeedback.Component'
+export type { AsyncOperationFeedbackProps } from '@/Components/molecules/AsyncOperationFeedback/AsyncOperationFeedback.Type'

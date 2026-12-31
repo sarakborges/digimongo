@@ -4,8 +4,8 @@ import { FaRotate } from 'react-icons/fa6'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/molecules/AsyncOperationFeedback/AsyncOperationFeedback.style.css'
-import type { AsyncOperationFeedbackProps } from '@/Components/molecules/AsyncOperationFeedback/AsyncOperationFeedback.type'
+import '@/Components/molecules/AsyncOperationFeedback/AsyncOperationFeedback.Style.css'
+import type { AsyncOperationFeedbackProps } from '@/Components/molecules/AsyncOperationFeedback/AsyncOperationFeedback.Type'
 
 export const AsyncOperationFeedback: FC<AsyncOperationFeedbackProps> = ({
   isSaving,
