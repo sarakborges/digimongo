@@ -1,8 +1,6 @@
-import type { ComponentProps } from 'react'
-
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CaptureHeader } from '@/Components/molecules/CaptureHeader/CaptureHeader.component'
+import { CaptureHeader } from '@/Components/molecules/CaptureHeader'
 
 const meta = {
   title: 'Components/molecules/CaptureHeader',
@@ -19,5 +17,5 @@ export const Default: Story = {
     cp: 125,
     showExit: true,
     onExit: () => undefined
-  } as unknown as ComponentProps<typeof CaptureHeader>
+  }
 }

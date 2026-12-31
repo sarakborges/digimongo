@@ -1,12 +1,9 @@
-import type { ComponentProps } from 'react'
-
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CaptureFailureResult } from '@/Components/organisms/CaptureFailureResult/CaptureFailureResult.component'
+import { CaptureFailureResult } from '@/Components/organisms/CaptureFailureResult'
 
 const meta = {
-  title:
-    'Components/organisms/CaptureFailureResult/CaptureFailureResult',
+  title: 'Components/organisms/CaptureFailureResult',
   component: CaptureFailureResult,
   tags: ['autodocs']
 } satisfies Meta<typeof CaptureFailureResult>
@@ -19,5 +16,5 @@ export const Default: Story = {
     status: 'saving',
     onRetryDismissal: () => undefined,
     onExit: () => undefined
-  } as unknown as ComponentProps<typeof CaptureFailureResult>
+  }
 }

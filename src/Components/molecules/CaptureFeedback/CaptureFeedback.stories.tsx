@@ -1,8 +1,6 @@
-import type { ComponentProps } from 'react'
-
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CaptureFeedback } from '@/Components/molecules/CaptureFeedback/CaptureFeedback.component'
+import { CaptureFeedback } from '@/Components/molecules/CaptureFeedback'
 
 const meta = {
   title: 'Components/molecules/CaptureFeedback',
@@ -15,7 +13,7 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    id: 'sample-id',
+    id: 1,
     type: 'success'
-  } as unknown as ComponentProps<typeof CaptureFeedback>
+  }
 }
