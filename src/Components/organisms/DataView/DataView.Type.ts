@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import type { SortedItemGroup } from '@/Helpers/Systems/Sorting/groupSortedItems.helper'
+import type { SortedItemGroup } from '@/Helpers/Systems/Sorting/SortedItemGroup.Type'
 
 export type DataViewItemPresentation = {
   visual: ReactNode

@@ -9,7 +9,7 @@ import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
-import { DataView } from '@/Components/organisms/DataView'
+import { DataView } from '@/Components/organisms/DataView/Index'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import '@/Components/organisms/DigitalEncyclopediaList/DigitalEncyclopediaList.Style.css'

@@ -2,7 +2,7 @@ import { AGUMON_SPECIES } from '@/GameData/Digimon'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DataView } from '@/Components/organisms/DataView'
+import { DataView } from '@/Components/organisms/DataView/Index'
 
 const meta = {
   title: 'Components/organisms/DataView',

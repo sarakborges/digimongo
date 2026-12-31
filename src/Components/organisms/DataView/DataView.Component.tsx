@@ -2,8 +2,8 @@ import { DataGrid } from '@/DesignSystem/DataGrid'
 import { DataGridEntry } from '@/DesignSystem/DataGridEntry'
 import { ListItem } from '@/DesignSystem/ListItem'
 
-import '@/Components/organisms/DataView/DataView.style.css'
-import type { DataViewProps } from '@/Components/organisms/DataView/DataView.type'
+import '@/Components/organisms/DataView/DataView.Style.css'
+import type { DataViewProps } from '@/Components/organisms/DataView/DataView.Type'
 import { GroupedList } from '@/Components/molecules/GroupedList'
 
 export function DataView<Item extends { id: string | number }>({
