@@ -6,5 +6,5 @@ export { getDigimonCollectionSortGroupLabel } from './GetDigimonCollectionSortGr
 export { getDigimonStageIndex } from './getDigimonStageIndex.helper'
 export { usePersistentDigimonCollectionSort } from './usePersistentDigimonCollectionSort.hook'
 
-export { getDigimonCollectionEmptyState } from './getDigimonCollectionEmptyState.helper'
+export { getDigimonCollectionEmptyState } from './GetDigimonCollectionEmptyState.Helper'
 export { getDigimonCollectionViewPresentation } from './GetDigimonCollectionViewPresentation.Helper'
