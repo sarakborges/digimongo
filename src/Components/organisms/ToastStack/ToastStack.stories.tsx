@@ -4,7 +4,7 @@ import { ToastStack } from './ToastStack.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/organisms/ToastStack/ToastStack',
+  title: 'Components/organisms/ToastStack',
   component: ToastStack,
   tags: ['autodocs']
 } satisfies Meta<typeof ToastStack>

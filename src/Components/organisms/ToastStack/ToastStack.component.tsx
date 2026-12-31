@@ -2,7 +2,7 @@ import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
 
-import { GameToastItem } from '@/Components/Main/Game/GameToastItem'
+import { ToastItem } from '@/Components/molecules/ToastItem'
 import '@/Components/organisms/ToastStack/ToastStack.style.css'
 import type { ToastStackProps } from '@/Components/organisms/ToastStack/ToastStack.type'
 
@@ -17,7 +17,7 @@ export const ToastStack: FC<ToastStackProps> = ({
     aria-relevant="additions"
   >
     {toasts.map((toast) => (
-      <GameToastItem key={toast.id} toast={toast} onDismiss={onDismiss} />
+      <ToastItem key={toast.id} toast={toast} onDismiss={onDismiss} />
     ))}
   </div>
 )
