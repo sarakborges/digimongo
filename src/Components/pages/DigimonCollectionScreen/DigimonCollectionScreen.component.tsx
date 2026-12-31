@@ -1,5 +1,6 @@
 import type { FC } from 'react'
 
+import { DIGIMON_COLLECTION_TAB_VALUES } from '@/Constants/DigimonCollection.constants'
 import { getTexts } from '@/Helpers/Language'
 import { useDigimonCollectionScreen } from '@/Helpers/Systems/Collection'
 import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas'
@@ -10,10 +11,10 @@ import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { DigimonCollectionDigimonPage } from '@/Components/Main/Game/DigimonCollectionDigimonPage'
 import { DigimonCollectionSearch } from '@/Components/Main/Game/DigimonCollectionSearch'
 import { DigimonCollectionScreenControls } from '@/Components/Main/Game/DigimonCollectionScreenControls'
-import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
-import * as CollectionTabs from '@/Components/Main/Game/DigimonCollectionTabs'
 import { DigitamaCollectionList } from '@/Components/Main/Game/DigitamaCollectionList'
+import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
+import { DigimonCollectionTabs } from '@/Components/molecules/DigimonCollectionTabs'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { SwipePages } from '@/Components/molecules/SwipePages'
 import type { DigimonCollectionScreenProps } from '@/Components/pages/DigimonCollectionScreen/DigimonCollectionScreen.type'
@@ -28,7 +29,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
   const screen = useDigimonCollectionScreen({ onVisibleDigimonIdsChange })
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
-    tabValues: CollectionTabs.DIGIMON_COLLECTION_TAB_VALUES,
+    tabValues: DIGIMON_COLLECTION_TAB_VALUES,
     onNavigate: screen.setActiveTab
   })
 
@@ -44,7 +45,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         />
       }
       tabs={
-        <CollectionTabs.DigimonCollectionTabs
+        <DigimonCollectionTabs
           activeTab={screen.activeTab}
           collectionCount={screen.collectionCount}
           digitamaCount={digitamas.length}
@@ -71,10 +72,8 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       aria-label={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
     >
       <SwipePages
-        items={CollectionTabs.DIGIMON_COLLECTION_TAB_VALUES}
-        activeIndex={CollectionTabs.DIGIMON_COLLECTION_TAB_VALUES.indexOf(
-          screen.activeTab
-        )}
+        items={DIGIMON_COLLECTION_TAB_VALUES}
+        activeIndex={DIGIMON_COLLECTION_TAB_VALUES.indexOf(screen.activeTab)}
         pageStyle={swipe.pageStyle}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => (

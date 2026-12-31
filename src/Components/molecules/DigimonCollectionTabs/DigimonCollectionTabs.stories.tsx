@@ -1,11 +1,9 @@
-import type { ComponentProps } from 'react'
-
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DigimonCollectionTabs } from '@/Components/Main/Game/DigimonCollectionTabs/DigimonCollectionTabs.component'
+import { DigimonCollectionTabs } from '@/Components/molecules/DigimonCollectionTabs'
 
 const meta = {
-  title: 'Components/Main/Game/DigimonCollectionTabs/DigimonCollectionTabs',
+  title: 'Components/molecules/DigimonCollectionTabs',
   component: DigimonCollectionTabs,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonCollectionTabs>
@@ -19,5 +17,5 @@ export const Default: Story = {
     collectionCount: 1,
     digitamaCount: 1,
     onChange: () => undefined
-  } as unknown as ComponentProps<typeof DigimonCollectionTabs>
+  }
 }

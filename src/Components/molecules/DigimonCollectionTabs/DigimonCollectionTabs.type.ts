@@ -1,4 +1,4 @@
-import type { DIGIMON_COLLECTION_TAB_VALUES } from '@/Components/Main/Game/DigimonCollectionTabs/DigimonCollectionTabs.constants'
+import type { DIGIMON_COLLECTION_TAB_VALUES } from '@/Constants/DigimonCollection.constants'
 
 export type CollectionTab = (typeof DIGIMON_COLLECTION_TAB_VALUES)[number]
 

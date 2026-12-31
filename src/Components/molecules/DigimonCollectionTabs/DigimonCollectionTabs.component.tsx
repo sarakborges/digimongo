@@ -5,7 +5,7 @@ import { TabBar } from '@/Components/molecules/TabBar'
 import type {
   CollectionTab,
   DigimonCollectionTabsProps
-} from '@/Components/Main/Game/DigimonCollectionTabs/DigimonCollectionTabs.type'
+} from '@/Components/molecules/DigimonCollectionTabs/DigimonCollectionTabs.type'
 
 export function DigimonCollectionTabs({
   activeTab,
