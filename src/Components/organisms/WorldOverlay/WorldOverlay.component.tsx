@@ -1,5 +1,7 @@
 import { memo } from 'react'
 
+import { useGameNavigation } from '@/Helpers/Systems/Navigation'
+
 import { ToastStack } from '@/Components/organisms/ToastStack'
 import type { WorldOverlayProps } from '@/Components/organisms/WorldOverlay/WorldOverlay.type'
 import { Joystick } from '@/Components/atoms/Joystick'
@@ -12,9 +14,10 @@ export const WorldOverlay = memo(function WorldOverlay({
   isMapActive,
   toasts,
   onJoystickInput,
-  onDismissToast,
-  onNavigate
+  onDismissToast
 }: WorldOverlayProps) {
+  const navigation = useGameNavigation()
+
   return (
     <>
       {isMapActive && <Joystick onInputChange={onJoystickInput} />}
@@ -23,11 +26,15 @@ export const WorldOverlay = memo(function WorldOverlay({
         <ToastStack toasts={toasts} onDismiss={onDismissToast} />
       </MapAttribution>
 
-      {isMapActive && <MainMenuButton onClick={() => onNavigate('menu')} />}
-      {isMapActive && <QuestsButton onClick={() => onNavigate('quests')} />}
+      {isMapActive && (
+        <MainMenuButton onClick={navigation.handleOpenMenu} />
+      )}
+      {isMapActive && (
+        <QuestsButton onClick={navigation.handleOpenQuests} />
+      )}
 
       {isMapActive && (
-        <PlayerProfileButton onClick={() => onNavigate('profile')} />
+        <PlayerProfileButton onClick={navigation.handleOpenProfile} />
       )}
     </>
   )

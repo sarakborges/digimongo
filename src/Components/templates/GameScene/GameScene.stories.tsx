@@ -1,6 +1,6 @@
 import type { GameSceneController } from '@/Components/templates/GameScene/GameScene.type'
 
-import { GameScene } from '@/Components/templates/GameScene/GameScene.component'
+import { GameScene } from '@/Components/templates/GameScene'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const controller = {
@@ -13,14 +13,6 @@ const controller = {
     isReady: false,
     hasError: true
   },
-  navigation: {
-    activeGameScreen: 'menu',
-    screenTransitionKey: 0,
-    completeTransition: () => undefined,
-    transitionTo: () => undefined,
-    handleBackToMenu: () => undefined,
-    returnFromDetails: () => undefined
-  },
   player: {
     profile: {
       profile: null,
@@ -31,7 +23,6 @@ const controller = {
       selectedDigimon: undefined,
       previousDigimon: undefined,
       nextDigimon: undefined,
-      handleVisibleIdsChange: () => undefined,
       handleOpenFromCollection: () => undefined,
       handleNavigate: () => undefined,
       handleTrain: async () => true,

@@ -1,16 +1,5 @@
-import type { useGameNavigation } from '@/Helpers/Systems/Navigation/useGameNavigation.hook'
 import type { useGamePlayerSession } from '@/Helpers/Systems/Game/useGamePlayerSession.hook'
 import type { useGameWorldSession } from '@/Helpers/Systems/Game/useGameWorldSession.hook'
-
-type ScreenNavigation = Pick<
-  ReturnType<typeof useGameNavigation>,
-  | 'activeGameScreen'
-  | 'screenTransitionKey'
-  | 'completeTransition'
-  | 'transitionTo'
-  | 'handleBackToMenu'
-  | 'returnFromDetails'
->
 
 type ScreenCollection = Pick<
   ReturnType<typeof useGamePlayerSession>['collection'],
@@ -31,7 +20,6 @@ type ScreenCapture = Pick<
 >
 
 export type SceneScreenLayersProps = {
-  navigation: ScreenNavigation
   collection: ScreenCollection
   capture: ScreenCapture
   onLogout: () => void

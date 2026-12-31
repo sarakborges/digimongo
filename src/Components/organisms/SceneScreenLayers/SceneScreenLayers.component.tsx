@@ -1,3 +1,4 @@
+import { useGameNavigation } from '@/Helpers/Systems/Navigation'
 import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/dispatchDigimonDetailsAction.helper'
 
 import { ScreenTransition } from '@/Components/templates/ScreenTransition'
@@ -9,29 +10,16 @@ import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenL
 import '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.style.css'
 
 export function SceneScreenLayers({
-  navigation,
   collection,
   capture,
   onLogout
 }: SceneScreenLayersProps) {
+  const navigation = useGameNavigation()
   const { activeGameScreen } = navigation
-  const menuScreen =
-    activeGameScreen === 'menu' ||
-    activeGameScreen === 'profile' ||
-    activeGameScreen === 'inventory' ||
-    activeGameScreen === 'encyclopedia' ||
-    activeGameScreen === 'research' ||
-    activeGameScreen === 'quests'
-      ? activeGameScreen
-      : null
 
   return (
     <>
-      <MenuLayer
-        screen={menuScreen}
-        onNavigate={navigation.transitionTo}
-        onLogout={onLogout}
-      />
+      <MenuLayer onLogout={onLogout} />
       {(activeGameScreen === 'collection' || activeGameScreen === 'details') && (
         <DigimonCollectionScreen
           hidden={activeGameScreen === 'details'}

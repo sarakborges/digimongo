@@ -1,6 +1,7 @@
 import type { FC } from 'react'
 
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
+import { useGameNavigation } from '@/Helpers/Systems/Navigation'
 
 import { DigitalEncyclopediaScreen } from '@/Components/pages/DigitalEncyclopediaScreen'
 import type { MenuLayerProps } from '@/Components/organisms/MenuLayer/MenuLayer.type'
@@ -10,44 +11,45 @@ import { PlayerProfileScreen } from '@/Components/pages/PlayerProfileScreen'
 import { QuestsScreen } from '@/Components/pages/QuestsScreen'
 import { ResearchScreen } from '@/Components/pages/ResearchScreen'
 
-export const MenuLayer: FC<MenuLayerProps> = ({
-  screen,
-  onNavigate,
-  onLogout
-}) => {
+export const MenuLayer: FC<MenuLayerProps> = ({ onLogout }) => {
   const { profile, markPageSeen } = usePlayerProfile()
+  const navigation = useGameNavigation()
+  const { activeGameScreen } = navigation
 
   return (
     <>
-      {screen === 'menu' && (
-        <MainMenuScreen onNavigate={onNavigate} onLogout={onLogout} />
+      {activeGameScreen === 'menu' && (
+        <MainMenuScreen
+          onNavigate={navigation.transitionTo}
+          onLogout={onLogout}
+        />
       )}
-      {screen === 'inventory' && (
-        <InventoryScreen onBack={() => onNavigate('menu')} />
+      {activeGameScreen === 'inventory' && (
+        <InventoryScreen onBack={navigation.handleOpenMenu} />
       )}
-      {screen === 'encyclopedia' && (
+      {activeGameScreen === 'encyclopedia' && (
         <DigitalEncyclopediaScreen
           showIntroduction={!profile?.seenPages.includes('encyclopedia')}
           onDismissIntroduction={() => markPageSeen('encyclopedia')}
-          onBack={() => onNavigate('menu')}
+          onBack={navigation.handleOpenMenu}
         />
       )}
-      {screen === 'research' && (
+      {activeGameScreen === 'research' && (
         <ResearchScreen
           showIntroduction={!profile?.seenPages.includes('research')}
           onDismissIntroduction={() => markPageSeen('research')}
-          onBack={() => onNavigate('menu')}
+          onBack={navigation.handleOpenMenu}
         />
       )}
-      {screen === 'quests' && (
+      {activeGameScreen === 'quests' && (
         <QuestsScreen
           showIntroduction={!profile?.seenPages.includes('quests')}
           onDismissIntroduction={() => markPageSeen('quests')}
-          onClose={() => onNavigate('map')}
+          onClose={navigation.handleReturnToMap}
         />
       )}
-      {screen === 'profile' && profile && (
-        <PlayerProfileScreen onClose={() => onNavigate('map')} />
+      {activeGameScreen === 'profile' && profile && (
+        <PlayerProfileScreen onClose={navigation.handleReturnToMap} />
       )}
     </>
   )

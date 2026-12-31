@@ -1,17 +1,10 @@
-import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.type'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
+import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.type'
 import { SceneScreenLayers } from '@/Components/organisms/SceneScreenLayers'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const args: SceneScreenLayersProps = {
-  navigation: {
-    activeGameScreen: 'menu',
-    screenTransitionKey: 0,
-    completeTransition: () => undefined,
-    transitionTo: () => undefined,
-    handleBackToMenu: () => undefined,
-    returnFromDetails: () => undefined
-  },
   collection: {
     selectedDigimon: null,
     previousDigimon: null,
@@ -34,7 +27,14 @@ const args: SceneScreenLayersProps = {
 const meta = {
   title: 'Components/organisms/SceneScreenLayers',
   component: SceneScreenLayers,
-  tags: ['autodocs']
+  tags: ['autodocs'],
+  beforeEach: () => {
+    useGameNavigationStore.setState({
+      activeGameScreen: 'menu',
+      screenTransitionKey: 0
+    })
+    return () => useGameNavigationStore.getState().reset()
+  }
 } satisfies Meta<typeof SceneScreenLayers>
 
 export default meta

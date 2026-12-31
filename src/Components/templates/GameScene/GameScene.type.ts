@@ -14,7 +14,6 @@ export type GameSceneController = {
     ReturnType<typeof usePlayerCloudSession>,
     'isReady' | 'hasError'
   >
-  navigation: SceneScreenLayersProps['navigation']
   player: {
     profile: Pick<
       ReturnType<typeof useGamePlayerSession>['profile'],

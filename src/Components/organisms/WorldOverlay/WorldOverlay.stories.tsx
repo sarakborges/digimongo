@@ -16,7 +16,6 @@ export const Default: Story = {
     isMapActive: true,
     toasts: [{ id: 1, message: 'Sample message' }],
     onJoystickInput: () => undefined,
-    onDismissToast: () => undefined,
-    onNavigate: () => undefined
+    onDismissToast: () => undefined
   }
 }

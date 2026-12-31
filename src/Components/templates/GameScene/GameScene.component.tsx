@@ -80,14 +80,12 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
                 toasts={player.notifications.gameToasts}
                 onJoystickInput={world.map.handleJoystickInput}
                 onDismissToast={player.notifications.dismissGameToast}
-                onNavigate={controller.navigation.transitionTo}
               />
               <SceneWorldLayers
                 interactions={world.interactions}
                 capture={world.capture}
               />
               <SceneScreenLayers
-                navigation={controller.navigation}
                 collection={player.collection}
                 capture={world.capture}
                 onLogout={onLogout}
