@@ -7,14 +7,16 @@ export function SwipePages<Item>({
   activeIndex,
   pageStyle,
   onTransitionEnd,
-  renderPage
+  renderPage,
+  getKey,
+  interactionState
 }: SwipePagesProps<Item>) {
   if (items[activeIndex] === undefined) return null
 
   const isSwipeActive = Boolean(pageStyle.transition)
 
   return (
-    <div className="swipe-pages">
+    <div className="swipe-pages" data-interaction-state={interactionState}>
       {items.map((item, index) => {
         const isCurrent = index === activeIndex
         const position = isCurrent
@@ -25,7 +27,7 @@ export function SwipePages<Item>({
 
         return (
           <div
-            key={getSwipePageKey(item, index)}
+            key={getKey?.(item, index) ?? getSwipePageKey(item, index)}
             className="swipe-page"
             data-position={position}
             style={{

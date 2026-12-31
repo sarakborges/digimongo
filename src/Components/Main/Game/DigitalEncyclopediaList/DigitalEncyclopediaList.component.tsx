@@ -10,8 +10,8 @@ import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
 import '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.style.css'
 import type { DigitalEncyclopediaListProps } from '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.type'
 import { DataView } from '@/Components/organisms/DataView'
-import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
-import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import { ContentPanel } from '@/Components/molecules/ContentPanel'
+import { ScrollArea } from '@/Components/atoms/ScrollArea'
 
 export function DigitalEncyclopediaList({
   allSpeciesList,
@@ -46,7 +46,7 @@ export function DigitalEncyclopediaList({
   )
 
   return (
-    <GameScreenContentPanel enterAnimation="slide-in-from-left">
+    <ContentPanel enterAnimation="slide-in-from-left">
       <HeaderSearch
         label={getTexts('GAME_ENCYCLOPEDIA_SEARCH_LABEL')}
         placeholder={getTexts('GAME_ENCYCLOPEDIA_SEARCH_PLACEHOLDER')}
@@ -55,7 +55,7 @@ export function DigitalEncyclopediaList({
       />
 
       {speciesList.length > 0 ? (
-        <GameScreenScrollArea>
+        <ScrollArea>
           <DataView
             groups={groups}
             displayFormat={viewFormat}
@@ -75,7 +75,7 @@ export function DigitalEncyclopediaList({
             })}
             onSelect={(species) => onSelectSpecies(species.id)}
           />
-        </GameScreenScrollArea>
+        </ScrollArea>
       ) : (
         <div className="digital-encyclopedia-screen-empty">
           <h2 data-slot="title">
@@ -86,6 +86,6 @@ export function DigitalEncyclopediaList({
           </p>
         </div>
       )}
-    </GameScreenContentPanel>
+    </ContentPanel>
   )
 }

@@ -13,7 +13,7 @@ import '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage
 import type { DigimonDetailsScreenPageProps } from '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.type'
 import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
 import { DigimonTrainingPanel } from '@/Components/Main/Game/DigimonTrainingPanel'
-import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
 
 export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
@@ -31,7 +31,7 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   ]
 
   return (
-    <GameScreenScrollArea>
+    <ScrollArea>
       <MainScreenBackdrop />
       <div className="digimon-details-screen-page-content">
         <div className="digimon-details-screen-overview">
@@ -56,6 +56,6 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
           />
         </div>
       </div>
-    </GameScreenScrollArea>
+    </ScrollArea>
   )
 }
