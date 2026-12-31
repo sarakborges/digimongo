@@ -1,5 +1,5 @@
 import type { DigimonAttack } from '../../../../Types'
 
-export type DigimonDetailsAttacksProps = {
+export type DigimonAttacksSectionProps = {
   attacks: { label: string; attack?: DigimonAttack }[]
 }

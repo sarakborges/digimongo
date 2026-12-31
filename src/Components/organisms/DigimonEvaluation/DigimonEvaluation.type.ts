@@ -1,5 +1,5 @@
 import type { DigimonIVs } from '../../../../Types'
 
-export type DigimonDetailsEvaluationProps = {
+export type DigimonEvaluationProps = {
   ivs?: DigimonIVs
 }

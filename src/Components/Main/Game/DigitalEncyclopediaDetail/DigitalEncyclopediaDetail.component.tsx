@@ -1,7 +1,7 @@
 import { getDigimonAttacks } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 
-import { DigimonDetailsAttacks } from '@/Components/Main/Game/DigimonDetailsAttacks'
+import { DigimonAttacksSection } from '@/Components/organisms/DigimonAttacksSection'
 import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
 import '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.style.css'
 import type { DigitalEncyclopediaDetailProps } from '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.type'
@@ -38,7 +38,7 @@ export function DigitalEncyclopediaDetail({
               attacks={species.referenceAttacks}
             />
           ) : (
-            <DigimonDetailsAttacks attacks={attacks} />
+            <DigimonAttacksSection attacks={attacks} />
           )}
         </div>
       </div>

@@ -1,10 +1,10 @@
 import { getTexts } from '@/Helpers/Language'
 
 import { DigimonAttackTable } from '@/Components/organisms/DigimonAttackTable'
-import '@/Components/Main/Game/DigimonDetailsAttacks/DigimonDetailsAttacks.style.css'
-import type { DigimonDetailsAttacksProps } from '@/Components/Main/Game/DigimonDetailsAttacks/DigimonDetailsAttacks.type'
+import '@/Components/organisms/DigimonAttacksSection/DigimonAttacksSection.style.css'
+import type { DigimonAttacksSectionProps } from '@/Components/organisms/DigimonAttacksSection/DigimonAttacksSection.type'
 
-export function DigimonDetailsAttacks({ attacks }: DigimonDetailsAttacksProps) {
+export function DigimonAttacksSection({ attacks }: DigimonAttacksSectionProps) {
   const rows = attacks.map(({ label, attack }) => ({
     id: label,
     name: attack?.name ?? getTexts('DIGIMON_ATTACK_UNAVAILABLE'),

@@ -6,13 +6,13 @@ import { FaStar } from 'react-icons/fa6'
 import { getDigimonAppraisalStars } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/Main/Game/DigimonDetailsEvaluation/DigimonDetailsEvaluation.style.css'
-import type { DigimonDetailsEvaluationProps } from '@/Components/Main/Game/DigimonDetailsEvaluation/DigimonDetailsEvaluation.type'
-import '@/Components/Main/Game/DigimonDetailsEvaluation/DigimonDetailsEvaluationBars.style.css'
+import '@/Components/organisms/DigimonEvaluation/DigimonEvaluation.style.css'
+import type { DigimonEvaluationProps } from '@/Components/organisms/DigimonEvaluation/DigimonEvaluation.type'
+import '@/Components/organisms/DigimonEvaluation/DigimonEvaluationBars.style.css'
 
-export function DigimonDetailsEvaluation({
+export function DigimonEvaluation({
   ivs
-}: DigimonDetailsEvaluationProps) {
+}: DigimonEvaluationProps) {
   const titleId = useId()
   const appraisalStars = getDigimonAppraisalStars(ivs)
   const stats = [

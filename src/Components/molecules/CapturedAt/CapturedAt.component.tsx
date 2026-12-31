@@ -1,12 +1,12 @@
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 
-import '@/Components/Main/Game/DigimonDetailsCapturedAt/DigimonDetailsCapturedAt.style.css'
-import type { DigimonDetailsCapturedAtProps } from '@/Components/Main/Game/DigimonDetailsCapturedAt/DigimonDetailsCapturedAt.type'
+import '@/Components/molecules/CapturedAt/CapturedAt.style.css'
+import type { CapturedAtProps } from '@/Components/molecules/CapturedAt/CapturedAt.type'
 
-export function DigimonDetailsCapturedAt({
+export function CapturedAt({
   capturedAt,
   city
-}: DigimonDetailsCapturedAtProps) {
+}: CapturedAtProps) {
   const capturedTime = new Date(capturedAt).toLocaleString(getTextLocale(), {
     year: 'numeric',
     month: 'long',

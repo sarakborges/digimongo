@@ -5,9 +5,9 @@ import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 
-import { DigimonDetailsAttacks } from '@/Components/Main/Game/DigimonDetailsAttacks'
-import { DigimonDetailsCapturedAt } from '@/Components/Main/Game/DigimonDetailsCapturedAt'
-import { DigimonDetailsEvaluation } from '@/Components/Main/Game/DigimonDetailsEvaluation'
+import { DigimonAttacksSection } from '@/Components/organisms/DigimonAttacksSection'
+import { CapturedAt } from '@/Components/molecules/CapturedAt'
+import { DigimonEvaluation } from '@/Components/organisms/DigimonEvaluation'
 import { DigimonHero } from '@/Components/organisms/DigimonHero'
 import '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.style.css'
 import type { DigimonDetailsScreenPageProps } from '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.type'
@@ -42,15 +42,15 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
             species={species}
             onRequestRename={onRequestRename}
           />
-          <DigimonDetailsEvaluation ivs={digimon.ivs} />
+          <DigimonEvaluation ivs={digimon.ivs} />
         </div>
         <DigimonTrainingPanel digimon={digimon} onTrain={onTrain} />
         <div className="digimon-details-screen-evolution-details">
           <DigimonEvolutionCard species={species} onEvolve={onEvolve} />
           <div className="digimon-details-screen-attack-details">
-            <DigimonDetailsAttacks attacks={attacks} />
+            <DigimonAttacksSection attacks={attacks} />
           </div>
-          <DigimonDetailsCapturedAt
+          <CapturedAt
             capturedAt={digimon.capturedAt}
             city={digimon.city}
           />
