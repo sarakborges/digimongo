@@ -6,6 +6,7 @@ import {
   getDigimonCollectionSortGroupLabel,
   getDigimonCollectionViewPresentation
 } from '@/Helpers/Systems/Collection'
+import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 
 import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
 import type { DigimonCollectionDigimonPageProps } from '@/Components/Main/Game/DigimonCollectionDigimonPage/DigimonCollectionDigimonPage.type'
@@ -23,19 +24,20 @@ export function DigimonCollectionDigimonPage({
     return <EmptyState {...getDigimonCollectionEmptyState(collectionCount)} />
   }
 
+  const locale = getTextLocale()
+  const groups = groupSortedItems(visibleDigimons, (digimon) =>
+    getDigimonCollectionSortGroupLabel(
+      digimon,
+      DIGIMON_SPECIES[digimon.speciesId],
+      sortMethod,
+      locale
+    )
+  )
+
   return (
     <GameDataView
-      items={visibleDigimons}
+      groups={groups}
       displayFormat={displayFormat}
-      getGroupLabel={(digimon) =>
-        getDigimonCollectionSortGroupLabel(
-          digimon,
-          DIGIMON_SPECIES[digimon.speciesId],
-          sortMethod,
-          getTextLocale()
-        )
-      }
-      getKey={(digimon) => digimon.id}
       getPresentation={(digimon) => {
         const species = DIGIMON_SPECIES[digimon.speciesId]
 
@@ -53,7 +55,6 @@ export function DigimonCollectionDigimonPage({
         }
       }}
       onSelect={onSelect}
-      fill={displayFormat === 'list'}
     />
   )
 }
