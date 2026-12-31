@@ -5,8 +5,8 @@ import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { usePlayerLocation } from '../Player'
 import { usePlayerCloudSession } from '../PlayerCloud'
-import { useGamePlayerSession } from './useGamePlayerSession.hook'
-import { useGameWorldSession } from './useGameWorldSession.hook'
+import { useGamePlayerSession } from './UseGamePlayerSession.Hook'
+import { useGameWorldSession } from './UseGameWorldSession.Hook'
 
 export function useGameController() {
   const [loadingFinished, setLoadingFinished] = useState(false)

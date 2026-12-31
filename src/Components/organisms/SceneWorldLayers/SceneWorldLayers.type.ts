@@ -1,4 +1,4 @@
-import type { useGameWorldSession } from '@/Helpers/Systems/Game/useGameWorldSession.hook'
+import type { useGameWorldSession } from '@/Helpers/Systems/Game/UseGameWorldSession.Hook'
 
 type WorldCapture = Pick<
   ReturnType<typeof useGameWorldSession>['capture'],
