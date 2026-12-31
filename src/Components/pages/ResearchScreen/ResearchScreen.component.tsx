@@ -19,8 +19,7 @@ import type {
 
 export const ResearchScreen: FC<ResearchScreenProps> = ({
   showIntroduction,
-  onDismissIntroduction,
-  onBack
+  onDismissIntroduction
 }) => {
   const navigation = useGameNavigation()
   const [activeTab, setActiveTab] = useState<ResearchTab>('compose')
