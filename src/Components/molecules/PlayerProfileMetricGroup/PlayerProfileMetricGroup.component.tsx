@@ -1,5 +1,5 @@
-import '@/Components/Main/Game/PlayerProfileMetricGroup/PlayerProfileMetricGroup.style.css'
-import type { PlayerProfileMetricGroupProps } from '@/Components/Main/Game/PlayerProfileMetricGroup/PlayerProfileMetricGroup.type'
+import '@/Components/molecules/PlayerProfileMetricGroup/PlayerProfileMetricGroup.style.css'
+import type { PlayerProfileMetricGroupProps } from '@/Components/molecules/PlayerProfileMetricGroup/PlayerProfileMetricGroup.type'
 
 export function PlayerProfileMetricGroup({
   title,

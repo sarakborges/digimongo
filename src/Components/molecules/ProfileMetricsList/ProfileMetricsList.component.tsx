@@ -5,7 +5,7 @@ import { FaCircleQuestion } from 'react-icons/fa6'
 import { getTextLocale } from '@/Helpers/Language'
 import { getPlayerProfileMetricGroups } from '@/Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper'
 
-import { PlayerProfileMetricGroup } from '@/Components/Main/Game/PlayerProfileMetricGroup'
+import { PlayerProfileMetricGroup } from '@/Components/molecules/PlayerProfileMetricGroup'
 import '@/Components/molecules/ProfileMetricsList/ProfileMetricsList.style.css'
 import type { ProfileMetricsListProps } from '@/Components/molecules/ProfileMetricsList/ProfileMetricsList.type'
 
