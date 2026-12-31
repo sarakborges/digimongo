@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 import type { CapturedDigimon } from '../../../Types'
-import { useAsyncOperation } from '../AsyncOperation'
+import { useAsyncOperation } from '../AsyncOperation/Index'
 
 type UseDigimonDetailsScreenDialogsProps = {
   digimon: CapturedDigimon
