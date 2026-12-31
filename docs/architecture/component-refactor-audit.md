@@ -9,11 +9,15 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**Snapshot de código revisado:** `599a67b45323ce3801ae7b80e114a58f1c0ea315`.
+**Snapshot de código revisado:** `04e7bc8f0eca7f77ddb1fa31b8cc9316045f79f9`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
 ### Alterações aplicadas desde o snapshot
+
+- **Nomenclatura de catálogos:** os registros de ataques, ataques de referência, Fields, Digitamas, itens e Evolution Patterns passaram a nomes de arquivo PascalCase com sufixos semânticos (`.Attack.ts`, `.ReferenceAttack.ts`, `.Field.ts`, `.Digitama.ts`, `.Item.ts`, `.ItemCategory.ts` e `.Pattern.ts`). Os imports e exports dos respectivos barrels foram atualizados sem alterar IDs ou conteúdo dos registros.
+- **GameViewport:** os arquivos do componente, story, stylesheet, tipo e barrel foram padronizados para PascalCase. O cálculo de escala foi extraído para `GetGameViewportScale.Helper.ts`; o comportamento de escala e os listeners foram preservados. O Storybook agora reconhece stories PascalCase e as stories ainda não migradas.
+- **Métricas do perfil:** `PlayerProfileMetricGroup` foi removido por não possuir comportamento próprio e ter apenas um consumidor. `ProfileMetricsList` compõe diretamente as seções semânticas, mantendo títulos e nomes acessíveis; componente, tipo, story, stylesheet e barrel exclusivos foram removidos.
 
 - **Controller:** `useGameController` não achata mais os retornos dos hooks por spread. Expõe os grupos `location`, `cloudSession`, `player` e `world`, além do estado de loading e de mapa ativo. A navegação é consumida internamente pelo store Zustand e não faz mais parte do retorno do controller. `useGamePlayerSession` agrupa perfil e coleção; `DigimonCollectionScreen` consulta Digitamas diretamente pelo hook proprietário e não retorna mais um objeto de notificações; coleção e interações de mundo emitem eventos diretamente para o store global. `GameSceneController` foi removido: `GameScene` cria a única instância de `useGameController` e `Game` não repassa mais um objeto agregador. `useGameWorld` resolve o perfil diretamente pelo hook proprietário; o objeto completo deixou de atravessar `useGameController` e `useGameWorldSession`.
 - **Notificações globais:** `useGameNotifications` mantém somente os listeners e a detecção de level-up. `usePlayerCollection` e `useGameWorldInteractions` consultam `useGameNotificationsStore` diretamente, removendo o callback `notifyGameEvent` dos contratos de coleção, sessão do mundo e controller.
