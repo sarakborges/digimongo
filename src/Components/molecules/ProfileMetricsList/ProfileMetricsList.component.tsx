@@ -3,7 +3,7 @@ import type { FC } from 'react'
 import { FaCircleQuestion } from 'react-icons/fa6'
 
 import { getTextLocale } from '@/Helpers/Language'
-import { getPlayerProfileMetricGroups } from '@/Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper'
+import { getPlayerProfileMetricGroups } from '@/Helpers/Systems/Profile/GetPlayerProfileMetricGroups.Helper'
 
 import '@/Components/molecules/ProfileMetricsList/ProfileMetricsList.style.css'
 import type { ProfileMetricsListProps } from '@/Components/molecules/ProfileMetricsList/ProfileMetricsList.type'
