@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 import { usePlayerFriends } from '@/Helpers/Systems/Friends'
 
 import { SwipeTabPanel } from '@/Components/Main/Game/SwipeTabPanel'
-import type { TabOption } from '@/Components/Main/Game/TabBar'
+import type { TabOption } from '@/Components/molecules/TabBar'
 import { FriendProfile } from '@/Components/organisms/FriendProfile'
 import { FriendsTabs } from '@/Components/organisms/FriendsTabs'
 import { ProfileOverview } from '@/Components/organisms/ProfileOverview'

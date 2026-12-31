@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 import type { SwipeDirection } from '@/Types'
 
-import type { TabOption } from '@/Components/Main/Game/TabBar'
+import type { TabOption } from '@/Components/molecules/TabBar'
 
 export type SwipeTabPanelProps<Value extends string> = {
   activeTab: Value
