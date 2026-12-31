@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import type { DigimonEncounter } from '../../../Types'
 import { useGameMap, usePlayerMapPosition, useSpawnTokenMap } from '../Map'
 import { usePlayerMovement } from '../Player'
+import { usePlayerProfile } from '../Profile'
 import { useSpawnTokens } from '../Spawns'
 import { useWorldRealtime } from '../WorldRealtime'
 import type { JoystickInput } from './JoystickInput.type'
@@ -13,7 +14,6 @@ import { usePointOfInterestCooldowns } from './usePointOfInterestCooldowns.hook'
 import { useWorldSnapshotHandler } from './useWorldSnapshotHandler.hook'
 
 export function useGameWorld({
-  profile,
   location,
   initialWorldSnapshot,
   onEncounterSelect,
@@ -23,6 +23,7 @@ export function useGameWorld({
   const tokensRef = useRef<DigimonEncounter[]>([])
   const joystickInputRef = useRef<JoystickInput>({ x: 0, y: 0 })
   const canInteractWithWorld = useCanInteractWithWorld(joystickInputRef)
+  const { profile } = usePlayerProfile()
 
   const { position, setPosition, positionRef, error, retryLocation } = location
 

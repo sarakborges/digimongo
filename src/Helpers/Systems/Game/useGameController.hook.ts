@@ -18,9 +18,8 @@ export function useGameController() {
   )
   const player = useGamePlayerSession()
   const world = useGameWorldSession({
-    profile: cloudSession.isReady ? player.profile.profile : null,
     location,
-    initialWorldSnapshot: cloudSession.initialWorldSnapshot,
+    initialWorldSnapshot: cloudSession.initialWorldSnapshot
   })
   const hasActiveWorldInteraction = useWorldInteractionStore(
     (state) =>
