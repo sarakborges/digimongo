@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
-import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import '@/Components/Main/Game/WorldPointScreen/WorldPointScreen.style.css'
 import type { WorldPointScreenProps } from '@/Components/Main/Game/WorldPointScreen/WorldPointScreen.type'
 import { WorldPointScreenHeader } from '@/Components/Main/Game/WorldPointScreenHeader'
@@ -35,14 +35,14 @@ export const WorldPointScreen: FC<WorldPointScreenProps> = ({
       controls={controls}
     >
       <ContentPanel>
-        <GameScreenScrollArea>
+        <ScrollArea>
           <WorldPointScreenHeader
             accent={accent}
             name={point.name}
             imageUrl={point.imageUrl}
           />
           {children}
-        </GameScreenScrollArea>
+        </ScrollArea>
       </ContentPanel>
     </ScreenLayout>
   )

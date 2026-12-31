@@ -1,4 +1,4 @@
-.game-screen-scroll-area {
+.scroll-area {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -14,22 +14,22 @@
   scrollbar-width: auto;
 }
 
-.game-screen-scroll-area::-webkit-scrollbar {
+.scroll-area::-webkit-scrollbar {
   width: var(--space-2);
   height: var(--space-2);
 }
 
-.game-screen-scroll-area::-webkit-scrollbar-track {
+.scroll-area::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.game-screen-scroll-area::-webkit-scrollbar-thumb {
+.scroll-area::-webkit-scrollbar-thumb {
   border: var(--border-width) solid transparent;
   border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--palette-cyan) 56%, transparent);
   background-clip: padding-box;
 }
 
-.game-screen-scroll-area::-webkit-scrollbar-corner {
+.scroll-area::-webkit-scrollbar-corner {
   background: transparent;
 }
