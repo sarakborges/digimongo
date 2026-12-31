@@ -1,5 +1,5 @@
-import '@/Components/molecules/CaptureFeedback/CaptureFeedback.style.css'
-import type { CaptureFeedbackProps } from '@/Components/molecules/CaptureFeedback/CaptureFeedback.type'
+import '@/Components/molecules/CaptureFeedback/CaptureFeedback.Style.css'
+import type { CaptureFeedbackProps } from '@/Components/molecules/CaptureFeedback/CaptureFeedback.Type'
 
 export function CaptureFeedback({
   id,
