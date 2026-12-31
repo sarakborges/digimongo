@@ -92,6 +92,12 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
                 capture={world.capture}
                 onLogout={onLogout}
               />
+              {isMapActive && player.notifications.levelUpLevel !== null && (
+                <LevelUpModal
+                  level={player.notifications.levelUpLevel}
+                  onClose={player.notifications.dismissLevelUp}
+                />
+              )}
             </>
           )}
         </div>
