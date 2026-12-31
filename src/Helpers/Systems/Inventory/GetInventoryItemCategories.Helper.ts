@@ -41,21 +41,18 @@ export function getInventoryItemCategories(
           item.categoryId === category.id &&
           (quantities.get(item.id) ?? 0) > 0
       )
-        .map((item) => {
-          const localizedTexts =
+        .map((item) => ({
+          ...item,
+          name:
             item.id === 'gift'
-              ? {
-                  name: getTexts('GAME_INVENTORY_ITEM_GIFT_NAME'),
-                  description: getTexts('GAME_INVENTORY_ITEM_GIFT_DESCRIPTION')
-                }
-              : {}
-
-          return {
-            ...item,
-            ...localizedTexts,
-            quantity: quantities.get(item.id) ?? 0
-          }
-        })
+              ? getTexts('GAME_INVENTORY_ITEM_GIFT_NAME')
+              : item.name,
+          description:
+            item.id === 'gift'
+              ? getTexts('GAME_INVENTORY_ITEM_GIFT_DESCRIPTION')
+              : item.description,
+          quantity: quantities.get(item.id) ?? 0
+        }))
         .sort(sortItems)
 
       return {
