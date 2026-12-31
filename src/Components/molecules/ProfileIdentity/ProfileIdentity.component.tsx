@@ -4,7 +4,7 @@ import { FaUser } from 'react-icons/fa6'
 
 import '@/Components/molecules/ProfileIdentity/ProfileIdentity.style.css'
 import type { ProfileIdentityProps } from '@/Components/molecules/ProfileIdentity/ProfileIdentity.type'
-import { PlayerProfileRenameControl } from '@/Components/Main/Game/PlayerProfileRenameControl'
+import { ProfileRenameControl } from '@/Components/molecules/ProfileRenameControl'
 
 export const ProfileIdentity: FC<ProfileIdentityProps> = ({
   name,
@@ -20,7 +20,7 @@ export const ProfileIdentity: FC<ProfileIdentityProps> = ({
         <span data-slot="name-label">{name}</span>
       </h1>
       {!readOnly && onRename && (
-        <PlayerProfileRenameControl name={name} onRename={onRename} />
+        <ProfileRenameControl name={name} onRename={onRename} />
       )}
     </div>
   </section>

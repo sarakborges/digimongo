@@ -5,8 +5,8 @@ import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 import '@/Components/organisms/ProfileActivity/ProfileActivity.style.css'
 import type { ProfileActivityProps } from '@/Components/organisms/ProfileActivity/ProfileActivity.type'
 import { ProfileLevelProgress } from '@/Components/molecules/ProfileLevelProgress'
-import { PlayerProfileMetricsList } from '@/Components/Main/Game/PlayerProfileMetricsList'
-import { PlayerProfileStreaks } from '@/Components/Main/Game/PlayerProfileStreaks'
+import { ProfileMetricsList } from '@/Components/molecules/ProfileMetricsList'
+import { ProfileStreaks } from '@/Components/molecules/ProfileStreaks'
 
 export const ProfileActivity: FC<ProfileActivityProps> = ({
   showProgress = true,
@@ -26,10 +26,10 @@ export const ProfileActivity: FC<ProfileActivityProps> = ({
         {showProgress && (
           <ProfileLevelProgress experience={profile.experience} />
         )}
-        <PlayerProfileStreaks dailyStreaks={dailyStreaks} />
+        <ProfileStreaks dailyStreaks={dailyStreaks} />
       </div>
       {showMetrics && (
-        <PlayerProfileMetricsList profile={profile} />
+        <ProfileMetricsList profile={profile} />
       )}
     </section>
   )

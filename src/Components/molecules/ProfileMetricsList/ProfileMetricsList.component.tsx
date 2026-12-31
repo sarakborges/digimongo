@@ -6,10 +6,10 @@ import { getTextLocale } from '@/Helpers/Language'
 import { getPlayerProfileMetricGroups } from '@/Helpers/Systems/Profile/getPlayerProfileMetricGroups.helper'
 
 import { PlayerProfileMetricGroup } from '@/Components/Main/Game/PlayerProfileMetricGroup'
-import '@/Components/Main/Game/PlayerProfileMetricsList/PlayerProfileMetricsList.style.css'
-import type { PlayerProfileMetricsListProps } from '@/Components/Main/Game/PlayerProfileMetricsList/PlayerProfileMetricsList.type'
+import '@/Components/molecules/ProfileMetricsList/ProfileMetricsList.style.css'
+import type { ProfileMetricsListProps } from '@/Components/molecules/ProfileMetricsList/ProfileMetricsList.type'
 
-export const PlayerProfileMetricsList: FC<PlayerProfileMetricsListProps> = ({
+export const ProfileMetricsList: FC<ProfileMetricsListProps> = ({
   profile
 }) => {
   const numberFormatter = new Intl.NumberFormat(getTextLocale())

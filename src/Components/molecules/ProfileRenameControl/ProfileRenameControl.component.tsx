@@ -11,13 +11,13 @@ import { Button } from '@/DesignSystem/Button'
 
 import { ConfirmationButtons } from '@/Components/Main/Game/ConfirmationButtons'
 import { NameEditModal } from '@/Components/Main/Game/NameEditModal'
-import '@/Components/Main/Game/PlayerProfileRenameControl/PlayerProfileRenameControl.style.css'
-import type { PlayerProfileRenameControlProps } from '@/Components/Main/Game/PlayerProfileRenameControl/PlayerProfileRenameControl.type'
+import '@/Components/molecules/ProfileRenameControl/ProfileRenameControl.style.css'
+import type { ProfileRenameControlProps } from '@/Components/molecules/ProfileRenameControl/ProfileRenameControl.type'
 
-export function PlayerProfileRenameControl({
+export function ProfileRenameControl({
   name,
   onRename
-}: PlayerProfileRenameControlProps) {
+}: ProfileRenameControlProps) {
   const inputId = useId()
   const [open, setOpen] = useState(false)
   const [draft, setDraft] = useState(name)

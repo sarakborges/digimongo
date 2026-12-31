@@ -2,12 +2,12 @@ import { FaCircle } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/Main/Game/PlayerProfileStreaks/PlayerProfileStreaks.style.css'
-import type { PlayerProfileStreaksProps } from '@/Components/Main/Game/PlayerProfileStreaks/PlayerProfileStreaks.type'
+import '@/Components/molecules/ProfileStreaks/ProfileStreaks.style.css'
+import type { ProfileStreaksProps } from '@/Components/molecules/ProfileStreaks/ProfileStreaks.type'
 
-export function PlayerProfileStreaks({
+export function ProfileStreaks({
   dailyStreaks
-}: PlayerProfileStreaksProps) {
+}: ProfileStreaksProps) {
   const streaks = [
     {
       label: getTexts('GAME_PLAYER_PROFILE_CAPTURE_STREAK'),

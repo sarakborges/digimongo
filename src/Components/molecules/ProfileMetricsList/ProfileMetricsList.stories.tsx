@@ -1,12 +1,12 @@
-import { PlayerProfileMetricsList } from './PlayerProfileMetricsList.component'
+import { ProfileMetricsList } from './ProfileMetricsList.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
   title:
-    'Components/Main/Game/PlayerProfileMetricsList/PlayerProfileMetricsList',
-  component: PlayerProfileMetricsList,
+    'Components/molecules/ProfileMetricsList/ProfileMetricsList',
+  component: ProfileMetricsList,
   tags: ['autodocs']
-} satisfies Meta<typeof PlayerProfileMetricsList>
+} satisfies Meta<typeof ProfileMetricsList>
 
 export default meta
 type Story = StoryObj<typeof meta>
