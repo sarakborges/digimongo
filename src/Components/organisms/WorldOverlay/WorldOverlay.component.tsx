@@ -4,7 +4,7 @@ import { FaExclamation } from 'react-icons/fa'
 import { FaBars } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
-import { useGameNavigation } from '@/Helpers/Systems/Navigation'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 
 import { ToastStack } from '@/Components/organisms/ToastStack'
@@ -18,7 +18,15 @@ export const WorldOverlay = memo(function WorldOverlay({
   isMapActive,
   onJoystickInput
 }: WorldOverlayProps) {
-  const navigation = useGameNavigation()
+  const handleOpenMenu = useGameNavigationStore(
+    (state) => state.handleOpenMenu
+  )
+  const handleOpenQuests = useGameNavigationStore(
+    (state) => state.handleOpenQuests
+  )
+  const handleOpenProfile = useGameNavigationStore(
+    (state) => state.handleOpenProfile
+  )
   const toasts = useGameNotificationsStore((state) => state.gameToasts)
   const dismissGameToast = useGameNotificationsStore(
     (state) => state.dismissGameToast
@@ -37,7 +45,7 @@ export const WorldOverlay = memo(function WorldOverlay({
           icon={<FaBars aria-hidden="true" />}
           label={getTexts('GAME_OPEN_MAIN_MENU')}
           position="center"
-          onClick={navigation.handleOpenMenu}
+          onClick={handleOpenMenu}
         />
       )}
       {isMapActive && (
@@ -45,12 +53,12 @@ export const WorldOverlay = memo(function WorldOverlay({
           icon={<FaExclamation aria-hidden="true" />}
           label={getTexts('GAME_OPEN_QUESTS')}
           position="right"
-          onClick={navigation.handleOpenQuests}
+          onClick={handleOpenQuests}
           stopPropagation
         />
       )}
       {isMapActive && (
-        <PlayerProfileButton onClick={navigation.handleOpenProfile} />
+        <PlayerProfileButton onClick={handleOpenProfile} />
       )}
     </>
   )
