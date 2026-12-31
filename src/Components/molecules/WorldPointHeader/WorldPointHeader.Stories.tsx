@@ -1,4 +1,4 @@
-import { WorldPointHeader } from './WorldPointHeader.component'
+import { WorldPointHeader } from './WorldPointHeader.Component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
