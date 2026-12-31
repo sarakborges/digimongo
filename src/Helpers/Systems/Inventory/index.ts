@@ -1,5 +1,5 @@
 export { usePlayerInventory } from './UsePlayerInventory.Hook'
-export { useInventoryScreen } from './useInventoryScreen.hook'
+export { useInventoryScreen } from './UseInventoryScreen.Hook'
 export type {
   InventoryCategoryGroup,
   InventoryScreenTab,
