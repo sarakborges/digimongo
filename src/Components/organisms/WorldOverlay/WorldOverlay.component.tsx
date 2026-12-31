@@ -2,9 +2,9 @@ import { memo } from 'react'
 
 import { GameToastStack } from '@/Components/Main/Game/GameToastStack'
 import type { WorldOverlayProps } from '@/Components/organisms/WorldOverlay/WorldOverlay.type'
-import { Joystick } from '@/Components/Main/Game/Joystick'
+import { Joystick } from '@/Components/atoms/Joystick'
+import { MapAttribution } from '@/Components/atoms/MapAttribution'
 import { MainMenuButton } from '@/Components/Main/Game/MainMenuButton'
-import { MapAttribution } from '@/Components/Main/Game/MapAttribution'
 import { PlayerProfileButton } from '@/Components/Main/Game/PlayerProfileButton'
 import { QuestsButton } from '@/Components/Main/Game/QuestsButton'
 
