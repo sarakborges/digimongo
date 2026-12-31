@@ -2,8 +2,8 @@ import { FaCircle } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/molecules/ProfileStreaks/ProfileStreaks.style.css'
-import type { ProfileStreaksProps } from '@/Components/molecules/ProfileStreaks/ProfileStreaks.type'
+import '@/Components/molecules/ProfileStreaks/ProfileStreaks.Style.css'
+import type { ProfileStreaksProps } from '@/Components/molecules/ProfileStreaks/ProfileStreaks.Type'
 
 export function ProfileStreaks({
   dailyStreaks

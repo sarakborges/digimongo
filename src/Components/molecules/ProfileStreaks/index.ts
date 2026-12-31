@@ -1,2 +1,2 @@
-export { ProfileStreaks } from './ProfileStreaks.component'
-export type { ProfileStreaksProps } from './ProfileStreaks.type'
+export { ProfileStreaks } from './ProfileStreaks.Component'
+export type { ProfileStreaksProps } from './ProfileStreaks.Type'
