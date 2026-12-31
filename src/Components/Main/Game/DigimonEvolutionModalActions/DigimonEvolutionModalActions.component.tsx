@@ -2,7 +2,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/Main/Game/DigimonEvolutionModalActions/DigimonEvolutionModalActions.style.css'
 import type { DigimonEvolutionModalActionsProps } from '@/Components/Main/Game/DigimonEvolutionModalActions/DigimonEvolutionModalActions.type'
-import { GameConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
+import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
 
 export function DigimonEvolutionModalActions({
   canConfirm,
