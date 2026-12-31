@@ -1,2 +1,2 @@
 export { useDigitalEncyclopedia } from './useDigitalEncyclopedia.hook'
-export { getDigitalEncyclopediaSortGroupLabel } from './getDigitalEncyclopediaSortGroupLabel.helper'
+export { getDigitalEncyclopediaSortGroupLabel } from './GetDigitalEncyclopediaSortGroupLabel.Helper'
