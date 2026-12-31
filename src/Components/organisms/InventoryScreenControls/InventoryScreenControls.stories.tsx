@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { InventoryScreenControls } from './InventoryScreenControls.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { InventoryScreenControls } from '@/Components/organisms/InventoryScreenControls'
+
 const meta = {
-  title: 'Components/Main/Game/InventoryScreenControls/InventoryScreenControls',
+  title: 'Components/organisms/InventoryScreenControls',
   component: InventoryScreenControls,
   tags: ['autodocs']
 } satisfies Meta<typeof InventoryScreenControls>
@@ -15,9 +14,9 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     format: 'table',
-    sortMethod: 'Sample value',
+    sortMethod: 'name',
     sortDirection: 'ascending',
     onFormatChange: () => undefined,
     onSortChange: () => undefined
-  } as unknown as ComponentProps<typeof InventoryScreenControls>
+  }
 }

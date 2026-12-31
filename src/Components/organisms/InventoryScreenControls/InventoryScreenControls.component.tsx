@@ -5,7 +5,7 @@ import { getTexts } from '@/Helpers/Language'
 import { ListViewControls } from '@/Components/molecules/ListViewControls'
 import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
-import type { InventoryScreenControlsProps } from '@/Components/Main/Game/InventoryScreenControls/InventoryScreenControls.type'
+import type { InventoryScreenControlsProps } from '@/Components/organisms/InventoryScreenControls/InventoryScreenControls.type'
 
 export function InventoryScreenControls({
   format,

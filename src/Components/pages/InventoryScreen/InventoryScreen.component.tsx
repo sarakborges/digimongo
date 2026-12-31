@@ -11,7 +11,7 @@ import { SwipePages } from '@/Components/molecules/SwipePages'
 import { TabBar } from '@/Components/molecules/TabBar'
 import type { TabOption } from '@/Components/molecules/TabBar'
 import type { InventoryScreenProps } from '@/Components/pages/InventoryScreen/InventoryScreen.type'
-import { InventoryScreenControls } from '@/Components/Main/Game/InventoryScreenControls'
+import { InventoryScreenControls } from '@/Components/organisms/InventoryScreenControls'
 import { InventoryScreenStatus } from '@/Components/Main/Game/InventoryScreenStatus'
 import { InventoryScreenTabPage } from '@/Components/Main/Game/InventoryScreenTabPage'
 
