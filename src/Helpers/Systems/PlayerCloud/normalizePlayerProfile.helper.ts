@@ -1,5 +1,5 @@
 import { isRecord } from '../../Validation/isRecord.helper'
-import { createEmptyPlayerProfileStatistics } from '../Profile/createEmptyPlayerProfileStatistics.helper'
+import { createEmptyPlayerProfileStatistics } from '../Profile/CreateEmptyPlayerProfileStatistics.Helper'
 import type { StoredPlayerProfile } from '../Profile/isPlayerProfile.helper'
 import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
 import { normalizeDailyActivityStreak } from '../Profile/normalizeDailyActivityStreak.helper'

@@ -5,7 +5,7 @@ import {
   updatePlayerCloudProfile,
   usePlayerCloudState
 } from '../PlayerCloud'
-import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
+import { createEmptyPlayerProfileStatistics } from './CreateEmptyPlayerProfileStatistics.Helper'
 import { readPlayerProfile } from './ReadPlayerProfile.Helper'
 import { writePlayerProfile } from './writePlayerProfile.helper'
 

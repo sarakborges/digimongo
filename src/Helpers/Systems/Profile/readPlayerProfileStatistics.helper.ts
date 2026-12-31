@@ -1,6 +1,6 @@
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import type { DigimonAttribute, PlayerProfileStatistics } from '../../../Types'
-import { createEmptyPlayerProfileStatistics } from './createEmptyPlayerProfileStatistics.helper'
+import { createEmptyPlayerProfileStatistics } from './CreateEmptyPlayerProfileStatistics.Helper'
 
 export function readPlayerProfileStatistics(
   storedStatistics?: Partial<PlayerProfileStatistics>
