@@ -9,7 +9,7 @@ import {
   usePlayerFriends
 } from '@/Helpers/Systems/Friends'
 import { usePlayerFriendAddSubmit } from '@/Helpers/Systems/Friends/UsePlayerFriendAddSubmit.Hook'
-import { usePlayerFriendCodeCopy } from '@/Helpers/Systems/Friends/usePlayerFriendCodeCopy.hook'
+import { usePlayerFriendCodeCopy } from '@/Helpers/Systems/Friends/UsePlayerFriendCodeCopy.Hook'
 
 import { Button } from '@/DesignSystem/Button'
 import { Input } from '@/DesignSystem/Input'
