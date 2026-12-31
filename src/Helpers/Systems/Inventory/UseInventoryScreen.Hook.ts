@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 
-import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
+import { usePersistentDisplayFormat } from '../DisplayPreferences/UsePersistentDisplayFormat.Hook'
 import { usePlayerProfile } from '../Profile/usePlayerProfile.hook'
 import { getNextSortDirection } from '../Sorting/Index'
 import type {
