@@ -2,7 +2,7 @@ import type { GameNotification } from '../../../Types'
 import { getTexts } from '../../Language'
 import { getAccessPointRewardToastMessages } from './GetAccessPointRewardToastMessages.Helper'
 import { getDigimonDecomposeRewardToastMessages } from './GetDigimonDecomposeRewardToastMessages.Helper'
-import { getFriendGiftRewardToastMessages } from './getFriendGiftRewardToastMessages.helper'
+import { getFriendGiftRewardToastMessages } from './GetFriendGiftRewardToastMessages.Helper'
 
 export function getGameNotificationToastMessages(
   notification: GameNotification
