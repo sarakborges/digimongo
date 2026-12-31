@@ -45,9 +45,7 @@ export const MenuLayer: FC<MenuLayerProps> = ({ onLogout }) => {
           onDismissIntroduction={() => markPageSeen('quests')}
         />
       )}
-      {activeGameScreen === 'profile' && profile && (
-        <PlayerProfileScreen onClose={navigation.handleReturnToMap} />
-      )}
+      {activeGameScreen === 'profile' && profile && <PlayerProfileScreen />}
     </>
   )
 }

@@ -1,7 +1,6 @@
-import type { ComponentProps } from 'react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { PlayerProfileScreen } from './PlayerProfileScreen.component'
-import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
   title: 'Components/pages/PlayerProfileScreen/PlayerProfileScreen',
@@ -12,9 +11,4 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
-  args: {
-    notifyGameEvent: () => undefined,
-    onClose: () => undefined
-  } as ComponentProps<typeof PlayerProfileScreen>
-}
+export const Default: Story = {}

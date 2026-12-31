@@ -1,25 +1,22 @@
-import type { FC } from 'react'
-
 import { getTexts } from '@/Helpers/Language'
+import { useGameNavigation } from '@/Helpers/Systems/Navigation'
 import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
-import type { PlayerProfileScreenProps } from '@/Components/pages/PlayerProfileScreen/PlayerProfileScreen.type'
 import { FriendSortButton } from '@/Components/organisms/FriendSortButton'
 import { ProfileTabs } from '@/Components/organisms/ProfileTabs'
 
-export const PlayerProfileScreen: FC<PlayerProfileScreenProps> = ({
-  onClose
-}) => {
+export function PlayerProfileScreen() {
   const screen = usePlayerProfileScreenState()
+  const navigation = useGameNavigation()
   const handleClose = () => {
     if (screen.selectedFriend) {
       screen.setSelectedFriend(null)
       return
     }
 
-    onClose()
+    navigation.handleReturnToMap()
   }
 
   return (
