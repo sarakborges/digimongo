@@ -1,7 +1,7 @@
 import { FaUser } from 'react-icons/fa6'
 
-import '@/Components/molecules/IntroductionDialogSpeaker/IntroductionDialogSpeaker.style.css'
-import type { IntroductionDialogSpeakerProps } from '@/Components/molecules/IntroductionDialogSpeaker/IntroductionDialogSpeaker.type'
+import '@/Components/organisms/IntroductionDialogSpeaker/IntroductionDialogSpeaker.style.css'
+import type { IntroductionDialogSpeakerProps } from '@/Components/organisms/IntroductionDialogSpeaker/IntroductionDialogSpeaker.type'
 
 export function IntroductionDialogSpeaker({
   name,

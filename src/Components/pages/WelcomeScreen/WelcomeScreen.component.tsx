@@ -7,7 +7,7 @@ import { Button } from '@/DesignSystem/Button'
 import { MainScreenBackdrop } from '@/Components/Main/MainScreenBackdrop'
 import '@/Components/pages/WelcomeScreen/WelcomeScreen.style.css'
 import type { WelcomeScreenProps } from '@/Components/pages/WelcomeScreen/WelcomeScreen.type'
-import { WelcomeScreenAtmosphere } from '@/Components/Main/Onboarding/WelcomeScreenAtmosphere'
+import { WelcomeScreenAtmosphere } from '@/Components/pages/WelcomeScreenAtmosphere'
 
 export const WelcomeScreen: FC<WelcomeScreenProps> = ({
   onCreateAccount,
