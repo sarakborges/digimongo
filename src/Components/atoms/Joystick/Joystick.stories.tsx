@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { Joystick } from './Joystick.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { Joystick } from '@/Components/atoms/Joystick'
+
 const meta = {
-  title: 'Components/Main/Game/Joystick/Joystick',
+  title: 'Components/atoms/Joystick',
   component: Joystick,
   tags: ['autodocs']
 } satisfies Meta<typeof Joystick>
@@ -15,5 +14,5 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     onInputChange: () => undefined
-  } as unknown as ComponentProps<typeof Joystick>
+  }
 }
