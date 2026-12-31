@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Game } from '@/Components/pages/Game/Game.component'
+import { Game } from '@/Components/pages/Game/Game.Component'
 
 const meta = {
   title: 'Components/pages/Game',
