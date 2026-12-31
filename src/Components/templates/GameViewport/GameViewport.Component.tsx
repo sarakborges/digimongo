@@ -1,19 +1,10 @@
 import { useEffect, useState } from 'react'
 
+import { getGameViewportScale } from '@/Helpers/Systems/Viewport/GetGameViewportScale.Helper'
 import { ModalPortalTargetContext } from '@/DesignSystem/Modal/ModalPortalTarget.context'
 
-import '@/Components/templates/GameViewport/GameViewport.style.css'
-import type { GameViewportProps } from '@/Components/templates/GameViewport/GameViewport.type'
-
-const GAME_VIEWPORT_WIDTH = 360
-const GAME_VIEWPORT_HEIGHT = 640
-
-function getGameViewportScale() {
-  return Math.min(
-    window.innerWidth / GAME_VIEWPORT_WIDTH,
-    window.innerHeight / GAME_VIEWPORT_HEIGHT
-  )
-}
+import '@/Components/templates/GameViewport/GameViewport.Style.css'
+import type { GameViewportProps } from '@/Components/templates/GameViewport/GameViewport.Type'
 
 export function GameViewport({ children }: GameViewportProps) {
   const [scale, setScale] = useState(getGameViewportScale)
