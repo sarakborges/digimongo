@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `3610ab07399aa4432b6398e9e87f883e6c591c32`.
+**HEAD atualizado:** `87d9b720836ef99141b18dccc17ca6cb3aef908e`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -28,6 +28,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Digitamas:** a apresentação local de cada Digitama é calculada diretamente no `renderItem` de `DigitamaCollectionList`; foi removida a função auxiliar de uso único.
 - **Camada do mundo:** `selectedSpecies` e `capturedSpecies` deixaram de ser calculados/retornados por `useGameWorldSession` e passados separadamente para `GameSceneWorldLayers`; a camada resolve o catálogo usando os IDs de encontro e captura que já possui. A camada de captura recebe apenas `pendingSpeciesId` para a tela de sucesso; o registro completo `lastCapturedDigimon` permanece encapsulado no hook, que o usa para abrir os detalhes do Digimon.
 - **Navegação do overlay:** `GameSceneWorldLayers` recebe `onNavigate` restrito aos destinos `menu`, `profile` e `quests`, conforme o contrato de `GameWorldOverlay`; não depende mais do tipo genérico do hook de navegação.
+- **GameScreenLayout:** o contrato foi reduzido de 10 para 4 props explícitas (`children`, `tabs`, `controls`, `closeButton`). Camada, animações, estado de saída e gesto agora são atributos `data-*` repassados diretamente ao elemento; os 10 consumidores revisados foram migrados e não mantêm chamadas com a API antiga.
 - **Ordenação:** `GameListSortScreenOption` deixou de receber `directionLabel`, pois o texto é derivável de `sortDirection`. A opção resolve o rótulo localmente e ganhou stories para os estados ativo/ascendente e inativo/descendente.
 - **Confirmação:** `GameConfirmationButtons` usa a presença de `onConfirm` para mostrar o botão; os modos redundantes `confirmType` e `showConfirm` foram removidos. O componente ganhou stories para os estados com confirmação e somente cancelamento.
 - **Camada do mundo:** `GameSceneWorldLayers` recebe somente os sete membros de `interactions` que consome. A story agora declara explicitamente esses callbacks em vez de usar `Proxy` para criar valores padrão implícitos. A story de `GameSceneScreenLayers` também substitui `Proxy` por fixtures explícitas e remove o `notifyGameEvent` obsoleto. `GameSceneWorldLayers` também passou a declarar explicitamente os campos de captura, sem fallback dinâmico. A story de `GameScene` agora usa um controller mínimo válido e demonstra o estado de erro de sessão; o fixture anterior `{ current: null }` quebrava durante o render.
