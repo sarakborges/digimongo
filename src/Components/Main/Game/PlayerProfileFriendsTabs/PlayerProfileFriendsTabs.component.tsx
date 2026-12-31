@@ -6,7 +6,7 @@ import { usePlayerFriends } from '@/Helpers/Systems/Friends'
 import { SwipeTabPanel } from '@/Components/Main/Game/SwipeTabPanel'
 import type { TabOption } from '@/Components/Main/Game/TabBar'
 import { PlayerFriendAdd } from '@/Components/Main/Game/PlayerFriendAdd'
-import { PlayerFriendRequests } from '@/Components/Main/Game/PlayerFriendRequests'
+import { FriendRequestsPanel } from '@/Components/organisms/FriendRequestsPanel'
 import { PlayerFriendsList } from '@/Components/Main/Game/PlayerFriendsList'
 import type {
   PlayerFriendsTab,
@@ -47,7 +47,7 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
         }
 
         if (tab === 'requests') {
-          return <PlayerFriendRequests />
+          return <FriendRequestsPanel />
         }
 
         return <PlayerFriendAdd />

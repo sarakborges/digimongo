@@ -3,12 +3,12 @@ import { usePlayerFriends } from '@/Helpers/Systems/Friends'
 
 import { EmptyState } from '@/Components/Main/Game/EmptyState'
 import { PlayerFriendRequestItem } from '@/Components/Main/Game/PlayerFriendRequestItem'
-import type { PlayerFriendRequestsPageProps } from '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage.type'
-import '@/Components/Main/Game/PlayerFriendRequestsPage/PlayerFriendRequestsPage.style.css'
+import type { FriendRequestsSectionProps } from '@/Components/molecules/FriendRequestsSection/FriendRequestsSection.type'
+import '@/Components/molecules/FriendRequestsSection/FriendRequestsSection.style.css'
 
-export function PlayerFriendRequestsPage({
+export function FriendRequestsSection({
   mode
-}: PlayerFriendRequestsPageProps) {
+}: FriendRequestsSectionProps) {
   const friends = usePlayerFriends()
   const requests =
     mode === 'sent'

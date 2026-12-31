@@ -1,14 +1,14 @@
 import { PlayerFriendsContext } from '@/Helpers/Systems/Friends'
 import type { PlayerFriendsContextValue } from '@/Helpers/Systems/Friends'
 
-import { PlayerFriendRequests } from './PlayerFriendRequests.component'
+import { FriendRequestsPanel } from './FriendRequestsPanel.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/PlayerFriendRequests/PlayerFriendRequests',
-  component: PlayerFriendRequests,
+  title: 'Components/Main/Game/FriendRequestsPanel/FriendRequestsPanel',
+  component: FriendRequestsPanel,
   tags: ['autodocs']
-} satisfies Meta<typeof PlayerFriendRequests>
+} satisfies Meta<typeof FriendRequestsPanel>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -47,7 +47,7 @@ const contextValue: PlayerFriendsContextValue = {
 export const Default: Story = {
   render: () => (
     <PlayerFriendsContext.Provider value={contextValue}>
-      <PlayerFriendRequests />
+      <FriendRequestsPanel />
     </PlayerFriendsContext.Provider>
   )
 }
