@@ -7,7 +7,7 @@ import {
   type InventoryScreenTab,
   type InventorySortMethod,
   useInventoryScreen
-} from '@/Helpers/Systems/Inventory'
+} from '@/Helpers/Systems/Inventory/Index'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
