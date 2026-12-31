@@ -4,7 +4,7 @@ import { isCapturedDigimon } from '../Collection/IsCapturedDigimon.Helper'
 import type { PlayerCloudState } from './PlayerCloudState.type'
 import { isPlayerDigitama } from './isPlayerDigitama.helper'
 import { normalizePlayerFriendsState } from './normalizePlayerFriendsState.helper'
-import { normalizePlayerProfile } from './normalizePlayerProfile.helper'
+import { normalizePlayerProfile } from './NormalizePlayerProfile.Helper'
 
 export function normalizePlayerCloudState(value: unknown): PlayerCloudState {
   const response = isRecord(value) ? value : {}
