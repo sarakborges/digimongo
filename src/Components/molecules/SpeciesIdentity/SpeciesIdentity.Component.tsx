@@ -7,8 +7,8 @@ import { Button } from '@/DesignSystem/Button'
 
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
 import { DigimonClassification } from '@/Components/molecules/DigimonClassification'
-import '@/Components/molecules/SpeciesIdentity/SpeciesIdentity.style.css'
-import type { SpeciesIdentityProps } from '@/Components/molecules/SpeciesIdentity/SpeciesIdentity.type'
+import '@/Components/molecules/SpeciesIdentity/SpeciesIdentity.Style.css'
+import type { SpeciesIdentityProps } from '@/Components/molecules/SpeciesIdentity/SpeciesIdentity.Type'
 
 export function SpeciesIdentity({
   displayName,
