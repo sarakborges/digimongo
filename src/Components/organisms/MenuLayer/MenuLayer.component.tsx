@@ -1,16 +1,13 @@
-import type { FC } from 'react'
-
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { DigitalEncyclopediaScreen } from '@/Components/pages/DigitalEncyclopediaScreen'
-import type { MenuLayerProps } from '@/Components/organisms/MenuLayer/MenuLayer.type'
 import { InventoryScreen } from '@/Components/pages/InventoryScreen'
 import { MainMenuScreen } from '@/Components/pages/MainMenuScreen'
 import { PlayerProfileScreen } from '@/Components/pages/PlayerProfileScreen'
 import { QuestsScreen } from '@/Components/pages/QuestsScreen'
 import { ResearchScreen } from '@/Components/pages/ResearchScreen'
 
-export const MenuLayer: FC<MenuLayerProps> = ({ onLogout }) => {
+export function MenuLayer() {
   const activeGameScreen = useGameNavigationStore(
     (state) => state.activeGameScreen
   )
