@@ -4,9 +4,9 @@ import { getTexts } from '@/Helpers/Language'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 import { usePointOfInterestScreen } from '@/Helpers/Systems/PointOfInterest'
 
-import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIntroductionModal'
+import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
-import { PointOfInterestRewardControls } from '@/Components/Main/Game/PointOfInterestRewardControls'
+import { PointOfInterestRewardControls } from '@/Components/molecules/PointOfInterestRewardControls'
 import { WorldPointDetails } from '@/Components/organisms/WorldPointDetails'
 import type { PointOfInterestScreenProps } from '@/Components/pages/PointOfInterestScreen/PointOfInterestScreen.type'
 

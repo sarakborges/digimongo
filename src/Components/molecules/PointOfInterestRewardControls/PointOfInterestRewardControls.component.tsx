@@ -6,8 +6,8 @@ import { getTexts } from '@/Helpers/Language'
 import { Button } from '@/DesignSystem/Button'
 
 import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback'
-import '@/Components/Main/Game/PointOfInterestRewardControls/PointOfInterestRewardControls.style.css'
-import type { PointOfInterestRewardControlsProps } from '@/Components/Main/Game/PointOfInterestRewardControls/PointOfInterestRewardControls.type'
+import '@/Components/molecules/PointOfInterestRewardControls/PointOfInterestRewardControls.style.css'
+import type { PointOfInterestRewardControlsProps } from '@/Components/molecules/PointOfInterestRewardControls/PointOfInterestRewardControls.type'
 
 export const PointOfInterestRewardControls: FC<
   PointOfInterestRewardControlsProps
