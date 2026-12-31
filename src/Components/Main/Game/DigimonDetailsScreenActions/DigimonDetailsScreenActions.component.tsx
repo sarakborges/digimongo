@@ -5,7 +5,7 @@ import { getTexts } from '@/Helpers/Language'
 import { Button } from '@/DesignSystem/Button'
 
 import type { DigimonDetailsScreenActionsProps } from '@/Components/Main/Game/DigimonDetailsScreenActions/DigimonDetailsScreenActions.type'
-import { DigimonDetailsScreenDialogs } from '@/Components/Main/Game/DigimonDetailsScreenDialogs'
+import { DigimonDetailsScreenDialogs } from '@/Components/organisms/DigimonDetailsScreenDialogs'
 
 export function DigimonDetailsScreenActions({
   displayName,
@@ -27,10 +27,7 @@ export function DigimonDetailsScreenActions({
       >
         <FaTrashCan aria-hidden="true" />
       </Button>
-      <DigimonDetailsScreenDialogs
-        displayName={displayName}
-        dialogs={dialogs}
-      />
+      <DigimonDetailsScreenDialogs displayName={displayName} dialogs={dialogs} />
     </>
   )
 }
