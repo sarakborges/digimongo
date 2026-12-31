@@ -2,15 +2,15 @@ import type { CSSProperties } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/Main/Game/DigimonDetailsHero/DigimonDetailsHero.style.css'
-import type { DigimonDetailsHeroProps } from '@/Components/Main/Game/DigimonDetailsHero/DigimonDetailsHero.type'
+import '@/Components/organisms/DigimonHero/DigimonHero.style.css'
+import type { DigimonHeroProps } from '@/Components/organisms/DigimonHero/DigimonHero.type'
 import { SpeciesIdentity } from '@/Components/molecules/SpeciesIdentity'
 
-export function DigimonDetailsHero({
+export function DigimonHero({
   cp,
   levelProgress,
   ...identity
-}: DigimonDetailsHeroProps) {
+}: DigimonHeroProps) {
   return (
     <section className="digimon-details-screen-hero">
       <span className="digimon-details-screen-cp">

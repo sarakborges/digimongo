@@ -6,9 +6,9 @@ import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCar
 import '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.style.css'
 import type { DigitalEncyclopediaDetailProps } from '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.type'
 import { DigitalEncyclopediaDetailFacts } from '@/Components/Main/Game/DigitalEncyclopediaDetailFacts'
-import { DigitalEncyclopediaDetailHeader } from '@/Components/Main/Game/DigitalEncyclopediaDetailHeader'
+import { EncyclopediaDetailHeader } from '@/Components/organisms/EncyclopediaDetailHeader'
 import { DigitalEncyclopediaReferenceAttacks } from '@/Components/Main/Game/DigitalEncyclopediaReferenceAttacks'
-import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
+import { ScrollArea } from '@/Components/atoms/ScrollArea'
 
 export function DigitalEncyclopediaDetail({
   species,
@@ -22,10 +22,10 @@ export function DigitalEncyclopediaDetail({
   }))
 
   return (
-    <GameScreenScrollArea>
+    <ScrollArea>
       <div className="digital-encyclopedia-detail-content">
         <div className="digital-encyclopedia-detail-overview">
-          <DigitalEncyclopediaDetailHeader species={species} />
+          <EncyclopediaDetailHeader species={species} />
           <DigitalEncyclopediaDetailFacts species={species} />
         </div>
         <div className="digital-encyclopedia-detail-progression">
@@ -42,6 +42,6 @@ export function DigitalEncyclopediaDetail({
           )}
         </div>
       </div>
-    </GameScreenScrollArea>
+    </ScrollArea>
   )
 }

@@ -1,12 +1,12 @@
 import { getDigimonAttributePresentation } from '@/Helpers/Digimon'
 
 import { SpeciesIdentity } from '@/Components/molecules/SpeciesIdentity'
-import '@/Components/Main/Game/DigitalEncyclopediaDetailHeader/DigitalEncyclopediaDetailHeader.style.css'
-import type { DigitalEncyclopediaDetailHeaderProps } from '@/Components/Main/Game/DigitalEncyclopediaDetailHeader/DigitalEncyclopediaDetailHeader.type'
+import '@/Components/organisms/EncyclopediaDetailHeader/EncyclopediaDetailHeader.style.css'
+import type { EncyclopediaDetailHeaderProps } from '@/Components/organisms/EncyclopediaDetailHeader/EncyclopediaDetailHeader.type'
 
-export function DigitalEncyclopediaDetailHeader({
+export function EncyclopediaDetailHeader({
   species
-}: DigitalEncyclopediaDetailHeaderProps) {
+}: EncyclopediaDetailHeaderProps) {
   const { attribute, attributeImage } = getDigimonAttributePresentation(
     species.attribute
   )

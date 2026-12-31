@@ -1,14 +1,14 @@
 import type { ComponentProps } from 'react'
 
-import { DigitalEncyclopediaDetailHeader } from './DigitalEncyclopediaDetailHeader.component'
+import { EncyclopediaDetailHeader } from './EncyclopediaDetailHeader.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
   title:
-    'Components/Main/Game/DigitalEncyclopediaDetailHeader/DigitalEncyclopediaDetailHeader',
-  component: DigitalEncyclopediaDetailHeader,
+    'Components/organisms/EncyclopediaDetailHeader/EncyclopediaDetailHeader',
+  component: EncyclopediaDetailHeader,
   tags: ['autodocs']
-} satisfies Meta<typeof DigitalEncyclopediaDetailHeader>
+} satisfies Meta<typeof EncyclopediaDetailHeader>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -38,5 +38,5 @@ export const Default: Story = {
         hitboxHeight: 1
       }
     }
-  } as unknown as ComponentProps<typeof DigitalEncyclopediaDetailHeader>
+  } as unknown as ComponentProps<typeof EncyclopediaDetailHeader>
 }

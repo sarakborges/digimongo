@@ -8,7 +8,7 @@ import { getTexts } from '@/Helpers/Language'
 import { DigimonDetailsAttacks } from '@/Components/Main/Game/DigimonDetailsAttacks'
 import { DigimonDetailsCapturedAt } from '@/Components/Main/Game/DigimonDetailsCapturedAt'
 import { DigimonDetailsEvaluation } from '@/Components/Main/Game/DigimonDetailsEvaluation'
-import { DigimonDetailsHero } from '@/Components/Main/Game/DigimonDetailsHero'
+import { DigimonHero } from '@/Components/organisms/DigimonHero'
 import '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.style.css'
 import type { DigimonDetailsScreenPageProps } from '@/Components/Main/Game/DigimonDetailsScreenPage/DigimonDetailsScreenPage.type'
 import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
@@ -35,7 +35,7 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
       <ScreenBackdrop />
       <div className="digimon-details-screen-page-content">
         <div className="digimon-details-screen-overview">
-          <DigimonDetailsHero
+          <DigimonHero
             displayName={displayName}
             cp={getDigimonCp(species, digimon)}
             levelProgress={levelProgress}

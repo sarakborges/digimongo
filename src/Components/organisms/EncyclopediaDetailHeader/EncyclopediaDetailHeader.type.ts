@@ -1,5 +1,5 @@
 import type { DigimonSpecies } from '../../../../Types'
 
-export type DigitalEncyclopediaDetailHeaderProps = {
+export type EncyclopediaDetailHeaderProps = {
   species: DigimonSpecies
 }
