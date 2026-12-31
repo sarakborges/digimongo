@@ -1,32 +1,20 @@
 import { useCallback, useEffect, useMemo } from 'react'
 
-import type { CapturedDigimon, DigimonEvolutionSelection } from '../../../Types'
+import type { DigimonEvolutionSelection } from '../../../Types'
 
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
-type UseGameCollectionProps = {
-  collection: CapturedDigimon[]
-  powerUpDigimon: (digimonId: string) => Promise<boolean>
-  updateDigimonNickname: (
-    digimonId: string,
-    nickname: string
-  ) => Promise<boolean>
-  decomposeDigimon: (digimonId: string) => Promise<boolean>
-  evolveDigimon: (
-    digimonId: string,
-    patternId: string,
-    composition: DigimonEvolutionSelection[]
-  ) => Promise<boolean>
-}
+import { usePlayerCollection } from './usePlayerCollection.hook'
 
-export function useGameCollection({
-  collection,
-  powerUpDigimon,
-  updateDigimonNickname,
-  decomposeDigimon,
-  evolveDigimon
-}: UseGameCollectionProps) {
+export function useGameCollection() {
+  const {
+    collection,
+    powerUpDigimon,
+    updateDigimonNickname,
+    decomposeDigimon,
+    evolveDigimon
+  } = usePlayerCollection()
   const selectedDigimonId = useDigimonCollectionStore(
     (state) => state.selectedDigimonId
   )
