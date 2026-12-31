@@ -3,7 +3,7 @@ import { getPlayerCloudAccessToken } from './getPlayerCloudAccessToken.helper'
 import { getPlayerCloudApiBaseUrl } from './getPlayerCloudApiBaseUrl.helper'
 import { getPlayerCloudState } from './getPlayerCloudState.helper'
 import { hasPlayerCloudPendingChanges } from './hasPlayerCloudPendingChanges.helper'
-import { playerCloudSessionState } from './playerCloudSessionState'
+import { playerCloudSessionState } from './playerCloudSession.state'
 import { requestPlayerCloud } from './requestPlayerCloud.helper'
 import { waitForPlayerCloudSave } from './waitForPlayerCloudSave.helper'
 

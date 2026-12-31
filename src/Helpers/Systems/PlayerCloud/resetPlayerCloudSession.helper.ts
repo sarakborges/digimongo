@@ -1,7 +1,7 @@
 import { queryClient } from '../Query/queryClient.helper'
 import { PLAYER_CLOUD_STATE_QUERY_KEY } from './PlayerCloud.constants'
 import { handlePlayerCloudOnline } from './handlePlayerCloudOnline.helper'
-import { playerCloudSessionState } from './playerCloudSessionState'
+import { playerCloudSessionState } from './playerCloudSession.state'
 import { resetPlayerCloudPersistence } from './resetPlayerCloudPersistence.helper'
 
 export function resetPlayerCloudSession(): void {

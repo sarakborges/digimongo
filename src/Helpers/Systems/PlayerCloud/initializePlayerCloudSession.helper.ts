@@ -1,7 +1,7 @@
 import type { Coordinates, WorldSnapshot } from '../../../Types'
 import { bootstrapPlayerCloudSession } from './bootstrapPlayerCloudSession.helper'
 import { getPlayerCloudState } from './getPlayerCloudState.helper'
-import { playerCloudSessionState } from './playerCloudSessionState'
+import { playerCloudSessionState } from './playerCloudSession.state'
 
 export async function initializePlayerCloudSession(
   position: Coordinates

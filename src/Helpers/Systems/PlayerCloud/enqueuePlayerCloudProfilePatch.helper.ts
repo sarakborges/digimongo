@@ -1,5 +1,5 @@
 import type { EditablePlayerProfile } from './PlayerCloudPersistence.type'
-import { playerCloudPersistenceState } from './playerCloudPersistenceState'
+import { playerCloudPersistenceState } from './playerCloudPersistence.state'
 
 export function enqueuePlayerCloudProfilePatch(
   profile: EditablePlayerProfile

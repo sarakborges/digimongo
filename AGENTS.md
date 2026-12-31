@@ -153,6 +153,9 @@ public/
 - Arquivos de componente: `ComponentName.component.tsx`.
 - Arquivos de hook: `useFeatureName.hook.ts`.
 - Arquivos de estilo: `ComponentName.style.css`.
+- Arquivos de tipos: `TypeName.type.ts`, em PascalCase.
+- Classes de erro: `ErrorName.error.ts`, em PascalCase.
+- Módulos de estado mutável: `stateName.state.ts`, em camelCase.
 - Classes CSS: nomes semânticos, em kebab-case e escopados pelo componente.
 
 Seguir o padrão de classes usado no Into the Digital World: nomes planos, semânticos e em kebab-case, com o nome do componente como prefixo. O projeto não utiliza a sintaxe BEM.

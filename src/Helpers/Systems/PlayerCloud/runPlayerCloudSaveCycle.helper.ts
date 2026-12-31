@@ -1,6 +1,6 @@
-import { PlayerCloudRequestError } from './PlayerCloudRequestError.helper'
+import { PlayerCloudRequestError } from './PlayerCloudRequestError.error'
 import { persistPlayerCloudPatch } from './persistPlayerCloudPatch.helper'
-import { playerCloudPersistenceState } from './playerCloudPersistenceState'
+import { playerCloudPersistenceState } from './playerCloudPersistence.state'
 import { schedulePlayerCloudPersistenceRetry } from './schedulePlayerCloudPersistenceRetry.helper'
 
 export async function runPlayerCloudSaveCycle(version: number): Promise<void> {
