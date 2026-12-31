@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { LevelUpModal } from './LevelUpModal.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { LevelUpModal } from '@/Components/organisms/LevelUpModal'
+
 const meta = {
-  title: 'Components/Main/Game/LevelUpModal/LevelUpModal',
+  title: 'Components/organisms/LevelUpModal',
   component: LevelUpModal,
   tags: ['autodocs']
 } satisfies Meta<typeof LevelUpModal>
@@ -16,5 +15,5 @@ export const Default: Story = {
   args: {
     level: 3,
     onClose: () => undefined
-  } as unknown as ComponentProps<typeof LevelUpModal>
+  }
 }
