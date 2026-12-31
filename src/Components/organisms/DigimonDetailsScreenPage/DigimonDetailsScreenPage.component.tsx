@@ -12,7 +12,7 @@ import { DigimonHero } from '@/Components/organisms/DigimonHero'
 import '@/Components/organisms/DigimonDetailsScreenPage/DigimonDetailsScreenPage.style.css'
 import type { DigimonDetailsScreenPageProps } from '@/Components/organisms/DigimonDetailsScreenPage/DigimonDetailsScreenPage.type'
 import { DigimonEvolutionCard } from '@/Components/organisms/DigimonEvolutionCard'
-import { DigimonTrainingPanel } from '@/Components/Main/Game/DigimonTrainingPanel'
+import { DigimonTrainingPanel } from '@/Components/organisms/DigimonTrainingPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop'
 

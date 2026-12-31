@@ -4,7 +4,7 @@ import { DigimonTrainingPanel } from './DigimonTrainingPanel.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/DigimonTrainingPanel/DigimonTrainingPanel',
+  title: 'Components/organisms/DigimonTrainingPanel/DigimonTrainingPanel',
   component: DigimonTrainingPanel,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonTrainingPanel>
