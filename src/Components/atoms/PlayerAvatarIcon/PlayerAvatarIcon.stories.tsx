@@ -2,7 +2,7 @@ import { PlayerAvatarIcon } from './PlayerAvatarIcon.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/PlayerAvatarIcon',
+  title: 'Components/atoms/PlayerAvatarIcon',
   component: PlayerAvatarIcon,
   tags: ['autodocs']
 } satisfies Meta<typeof PlayerAvatarIcon>

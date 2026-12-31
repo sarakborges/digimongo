@@ -2,7 +2,7 @@ import { formatFriendCode } from '@/Helpers/Systems/Friends'
 
 import { GameListItem } from '@/DesignSystem/GameListItem'
 
-import { PlayerAvatarIcon } from '@/Components/Main/Game/PlayerAvatarIcon'
+import { PlayerAvatarIcon } from '@/Components/atoms/PlayerAvatarIcon'
 import type { FriendListItemProps } from '@/Components/molecules/FriendListItem/FriendListItem.type'
 
 export function FriendListItem({
