@@ -1,10 +1,11 @@
 import { Input } from '@/DesignSystem/Input'
 
-import { NameEditModal } from './NameEditModal.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { NameEditModal } from '@/Components/organisms/NameEditModal'
+
 const meta = {
-  title: 'Components/Main/Game/NameEditModal/NameEditModal',
+  title: 'Components/organisms/NameEditModal',
   component: NameEditModal,
   tags: ['autodocs']
 } satisfies Meta<typeof NameEditModal>

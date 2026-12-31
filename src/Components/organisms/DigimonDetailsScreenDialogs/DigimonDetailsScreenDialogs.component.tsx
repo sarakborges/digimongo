@@ -8,7 +8,7 @@ import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFee
 import { DigimonDecomposeModal } from '@/Components/organisms/DigimonDecomposeModal'
 import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
 import type { DigimonDetailsScreenDialogsProps } from '@/Components/organisms/DigimonDetailsScreenDialogs/DigimonDetailsScreenDialogs.type'
-import { NameEditModal } from '@/Components/Main/Game/NameEditModal'
+import { NameEditModal } from '@/Components/organisms/NameEditModal'
 
 export function DigimonDetailsScreenDialogs({
   displayName,

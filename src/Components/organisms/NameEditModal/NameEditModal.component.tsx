@@ -1,7 +1,7 @@
 import { Modal } from '@/DesignSystem/Modal'
 
-import '@/Components/Main/Game/NameEditModal/NameEditModal.style.css'
-import type { NameEditModalProps } from '@/Components/Main/Game/NameEditModal/NameEditModal.type'
+import '@/Components/organisms/NameEditModal/NameEditModal.style.css'
+import type { NameEditModalProps } from '@/Components/organisms/NameEditModal/NameEditModal.type'
 
 export function NameEditModal({
   title,
