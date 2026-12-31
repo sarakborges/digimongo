@@ -1,0 +1,37 @@
+.digimon-evolution-card {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: var(--space-2);
+}
+
+.digimon-evolution-card-title {
+  margin: 0;
+  color: var(--palette-white);
+  font-size: var(--font-size-sm);
+  font-weight: 900;
+  letter-spacing: var(--letter-spacing-wider);
+}
+
+.digimon-evolution-card-targets {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: var(--space-3);
+}
+
+.digimon-evolution-card-targets > .button {
+  display: grid;
+  grid-template-columns: var(--list-item-icon-size) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-1);
+  text-align: start;
+}
+
+.digimon-evolution-card-targets > .button:focus-visible {
+  outline: var(--border-width-strong) solid var(--palette-cyan);
+  outline-offset: var(--space-1);
+}
