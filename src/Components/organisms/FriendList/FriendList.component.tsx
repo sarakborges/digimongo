@@ -11,15 +11,15 @@ import { GroupedList } from '@/Components/Main/Game/GroupedList'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { PlayerFriendGiftStatus } from '@/Components/Main/Game/PlayerFriendGiftStatus'
 import { PlayerFriendListItem } from '@/Components/Main/Game/PlayerFriendListItem'
-import type { PlayerFriendsListProps } from '@/Components/Main/Game/PlayerFriendsList/PlayerFriendsList.type'
-import { PlayerFriendsListControls } from '@/Components/Main/Game/PlayerFriendsListControls'
+import type { FriendListProps } from '@/Components/organisms/FriendList/FriendList.type'
+import { FriendListControls } from '@/Components/organisms/FriendListControls'
 
-export function PlayerFriendsList({
+export function FriendList({
   friends,
   sortDirection,
   sortMethod,
   onSelect
-}: PlayerFriendsListProps) {
+}: FriendListProps) {
   const [searchTerm, setSearchTerm] = useState('')
   const locale = getTextLocale()
   const visibleFriends = useMemo(
@@ -49,7 +49,7 @@ export function PlayerFriendsList({
 
   return (
     <>
-      <PlayerFriendsListControls
+      <FriendListControls
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
       />

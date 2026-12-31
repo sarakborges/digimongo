@@ -5,7 +5,7 @@ import { FriendRequestsPanel } from './FriendRequestsPanel.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/FriendRequestsPanel/FriendRequestsPanel',
+  title: 'Components/organisms/FriendRequestsPanel/FriendRequestsPanel',
   component: FriendRequestsPanel,
   tags: ['autodocs']
 } satisfies Meta<typeof FriendRequestsPanel>

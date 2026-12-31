@@ -7,7 +7,7 @@ import { SwipeTabPanel } from '@/Components/Main/Game/SwipeTabPanel'
 import type { TabOption } from '@/Components/Main/Game/TabBar'
 import { PlayerFriendAdd } from '@/Components/Main/Game/PlayerFriendAdd'
 import { FriendRequestsPanel } from '@/Components/organisms/FriendRequestsPanel'
-import { PlayerFriendsList } from '@/Components/Main/Game/PlayerFriendsList'
+import { FriendList } from '@/Components/organisms/FriendList'
 import type {
   PlayerFriendsTab,
   PlayerProfileFriendsTabsProps
@@ -37,7 +37,7 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
       renderPage={(tab) => {
         if (tab === 'list') {
           return (
-            <PlayerFriendsList
+            <FriendList
               friends={friends}
               sortDirection={props.friendSortDirection}
               sortMethod={props.friendSortMethod}

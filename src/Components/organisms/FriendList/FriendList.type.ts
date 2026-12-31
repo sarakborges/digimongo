@@ -1,6 +1,6 @@
-import type { PlayerFriend, PlayerFriendSortMethod } from '../../../../Types'
+import type { PlayerFriend, PlayerFriendSortMethod } from '@/Types'
 
-export type PlayerFriendsListProps = {
+export type FriendListProps = {
   friends: PlayerFriend[]
   sortDirection: 'ascending' | 'descending'
   sortMethod: PlayerFriendSortMethod

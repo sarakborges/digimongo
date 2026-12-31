@@ -1,13 +1,13 @@
 import type { ComponentProps } from 'react'
 
-import { PlayerFriendsList } from './PlayerFriendsList.component'
+import { FriendList } from './FriendList.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/PlayerFriendsList/PlayerFriendsList',
-  component: PlayerFriendsList,
+  title: 'Components/organisms/FriendList/FriendList',
+  component: FriendList,
   tags: ['autodocs']
-} satisfies Meta<typeof PlayerFriendsList>
+} satisfies Meta<typeof FriendList>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -25,5 +25,5 @@ export const Default: Story = {
       }
     ],
     onSelect: () => undefined
-  } as unknown as ComponentProps<typeof PlayerFriendsList>
+  } as unknown as ComponentProps<typeof FriendList>
 }
