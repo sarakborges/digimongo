@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 
-import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 import { useGameNavigation } from '@/Helpers/Systems/Navigation'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { DigitalEncyclopediaScreen } from '@/Components/pages/DigitalEncyclopediaScreen'
 import type { MenuLayerProps } from '@/Components/organisms/MenuLayer/MenuLayer.type'

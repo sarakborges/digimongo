@@ -44,7 +44,6 @@ export function useGameController() {
   return {
     location,
     cloudSession,
-    navigation,
     player,
     world,
     loadingFinished,

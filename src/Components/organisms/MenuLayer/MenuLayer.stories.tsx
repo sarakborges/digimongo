@@ -1,7 +1,8 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { MenuLayer } from '@/Components/organisms/MenuLayer'
-import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
   title: 'Components/organisms/MenuLayer',

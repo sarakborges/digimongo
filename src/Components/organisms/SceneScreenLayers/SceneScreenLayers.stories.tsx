@@ -1,8 +1,9 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.type'
 import { SceneScreenLayers } from '@/Components/organisms/SceneScreenLayers'
-import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const args: SceneScreenLayersProps = {
   collection: {

@@ -1,7 +1,7 @@
-import type { GameSceneController } from '@/Components/templates/GameScene/GameScene.type'
-
-import { GameScene } from '@/Components/templates/GameScene'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import type { GameSceneController } from '@/Components/templates/GameScene/GameScene.type'
+import { GameScene } from '@/Components/templates/GameScene'
 
 const controller = {
   location: {

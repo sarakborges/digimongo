@@ -1,5 +1,5 @@
-import { useGameNavigation } from '@/Helpers/Systems/Navigation'
 import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/dispatchDigimonDetailsAction.helper'
+import { useGameNavigation } from '@/Helpers/Systems/Navigation'
 
 import { ScreenTransition } from '@/Components/templates/ScreenTransition'
 import { DigimonCollectionScreen } from '@/Components/pages/DigimonCollectionScreen'
