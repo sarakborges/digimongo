@@ -1,4 +1,4 @@
-.game-tabs {
+.tab-bar {
   display: flex;
   flex: 0 1 auto;
   align-self: center;
@@ -13,7 +13,7 @@
   padding-inline: var(--space-4);
 }
 
-.game-tab-title {
+.tab-bar-title {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -27,11 +27,11 @@
   text-align: center;
 }
 
-.game-tabs[data-size='small'] .game-tab-title {
+.tab-bar[data-size='small'] .tab-bar-title {
   font-size: var(--font-size-xs);
 }
 
-.game-tab-subtitle {
+.tab-bar-subtitle {
   color: color-mix(in srgb, var(--palette-white) 62%, transparent);
   max-width: 100%;
   font-size: var(--font-size-xs);
@@ -40,7 +40,7 @@
   overflow-wrap: anywhere;
 }
 
-.game-tabs-separator {
+.tab-bar-separator {
   align-self: center;
   flex: 0 0 var(--border-width);
   width: var(--border-width);

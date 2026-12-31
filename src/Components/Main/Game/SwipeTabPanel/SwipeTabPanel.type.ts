@@ -2,11 +2,11 @@ import type { ReactNode } from 'react'
 
 import type { SwipeDirection } from '@/Types'
 
-import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
+import type { TabOption } from '@/Components/Main/Game/TabBar'
 
-export type GameSwipeTabPanelProps<Value extends string> = {
+export type SwipeTabPanelProps<Value extends string> = {
   activeTab: Value
-  tabs: GameTabOption<Value>[]
+  tabs: TabOption<Value>[]
   onChange: (tab: Value) => void
   onBoundarySwipe?: (direction: SwipeDirection) => boolean
   renderPage: (

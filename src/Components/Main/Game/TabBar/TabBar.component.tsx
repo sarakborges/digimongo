@@ -2,22 +2,22 @@ import { Fragment } from 'react'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/Main/Game/GameTabs/GameTabs.style.css'
-import type { GameTabsProps } from '@/Components/Main/Game/GameTabs/GameTabs.type'
+import '@/Components/Main/Game/TabBar/TabBar.style.css'
+import type { TabBarProps } from '@/Components/Main/Game/TabBar/TabBar.type'
 
-export function GameTabs<Value extends string>({
+export function TabBar<Value extends string>({
   activeTab,
   tabs,
   ariaLabel,
   size = 'default',
   onChange
-}: GameTabsProps<Value>) {
+}: TabBarProps<Value>) {
   const accessibleLabel =
     ariaLabel ?? tabs.map(({ label }) => label).join(', ')
 
   return (
     <nav
-      className="game-tabs"
+      className="tab-bar"
       role="tablist"
       aria-label={accessibleLabel}
       data-size={size}
@@ -35,13 +35,13 @@ export function GameTabs<Value extends string>({
               tab.onSelect?.(tab.value)
             }}
           >
-            <span className="game-tab-title">{tab.label}</span>
+            <span className="tab-bar-title">{tab.label}</span>
             {tab.subtitle && (
-              <span className="game-tab-subtitle">{tab.subtitle}</span>
+              <span className="tab-bar-subtitle">{tab.subtitle}</span>
             )}
           </Button>
           {index < tabs.length - 1 && (
-            <span className="game-tabs-separator" aria-hidden="true" />
+            <span className="tab-bar-separator" aria-hidden="true" />
           )}
         </Fragment>
       ))}

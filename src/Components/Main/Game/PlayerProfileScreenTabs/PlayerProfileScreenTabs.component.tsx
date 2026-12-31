@@ -3,8 +3,8 @@ import { useState } from 'react'
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerFriends } from '@/Helpers/Systems/Friends'
 
-import { GameSwipeTabPanel } from '@/Components/Main/Game/GameSwipeTabPanel'
-import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
+import { SwipeTabPanel } from '@/Components/Main/Game/SwipeTabPanel'
+import type { TabOption } from '@/Components/Main/Game/TabBar'
 import { PlayerFriendProfileScreen } from '@/Components/Main/Game/PlayerFriendProfileScreen'
 import { PlayerProfileFriendsTabs } from '@/Components/Main/Game/PlayerProfileFriendsTabs'
 import { PlayerProfileMeTab } from '@/Components/Main/Game/PlayerProfileMeTab'
@@ -24,7 +24,7 @@ export function PlayerProfileScreenTabs({
     ? friends?.friends.find(({ id }) => id === selectedFriend.id) ??
       selectedFriend
     : null
-  const tabs: GameTabOption<'me' | 'friends'>[] = [
+  const tabs: TabOption<'me' | 'friends'>[] = [
     { value: 'me', label: getTexts('GAME_PLAYER_PROFILE_TAB_ME') },
     {
       value: 'friends',
@@ -37,7 +37,7 @@ export function PlayerProfileScreenTabs({
   ]
 
   return (
-    <GameSwipeTabPanel
+    <SwipeTabPanel
       activeTab={activeTab}
       tabs={tabs}
       onChange={setActiveTab}

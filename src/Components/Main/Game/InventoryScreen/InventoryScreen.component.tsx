@@ -7,9 +7,9 @@ import {
 
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
-import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
-import { GameTabs } from '@/Components/Main/Game/GameTabs'
-import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
+import { SwipePages } from '@/Components/Main/Game/SwipePages'
+import { TabBar } from '@/Components/Main/Game/TabBar'
+import type { TabOption } from '@/Components/Main/Game/TabBar'
 import type { InventoryScreenProps } from '@/Components/Main/Game/InventoryScreen/InventoryScreen.type'
 import { InventoryScreenControls } from '@/Components/Main/Game/InventoryScreenControls'
 import { InventoryScreenStatus } from '@/Components/Main/Game/InventoryScreenStatus'
@@ -19,7 +19,7 @@ const inventoryTabValues: readonly InventoryScreenTab[] = ['items', 'resources']
 
 export function InventoryScreen({ onBack }: InventoryScreenProps) {
   const screen = useInventoryScreen()
-  const tabs: GameTabOption<InventoryScreenTab>[] = [
+  const tabs: TabOption<InventoryScreenTab>[] = [
     { value: 'items', label: getTexts('GAME_INVENTORY_TAB_ITEMS') },
     { value: 'resources', label: getTexts('GAME_INVENTORY_TAB_RESOURCES') }
   ]
@@ -39,7 +39,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
         />
       }
       tabs={
-        <GameTabs
+        <TabBar
           activeTab={screen.activeTab}
           tabs={tabs}
           ariaLabel={getTexts('GAME_INVENTORY_TABS_LABEL')}
@@ -67,7 +67,7 @@ export function InventoryScreen({ onBack }: InventoryScreenProps) {
     >
       <InventoryScreenStatus status={screen.status} />
       {screen.status === 'ready' && (
-        <GameSwipePages
+        <SwipePages
           items={inventoryTabValues}
           activeIndex={inventoryTabValues.indexOf(screen.activeTab)}
           pageStyle={swipe.pageStyle}

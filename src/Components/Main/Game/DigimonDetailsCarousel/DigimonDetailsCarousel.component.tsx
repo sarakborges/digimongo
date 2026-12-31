@@ -1,6 +1,6 @@
 import type { DigimonDetailsCarouselProps } from '@/Components/Main/Game/DigimonDetailsCarousel/DigimonDetailsCarousel.type'
 import { DigimonDetailsScreenPage } from '@/Components/Main/Game/DigimonDetailsScreenPage'
-import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
+import { SwipePages } from '@/Components/Main/Game/SwipePages'
 
 export function DigimonDetailsCarousel({
   pages,
@@ -10,8 +10,8 @@ export function DigimonDetailsCarousel({
   onAction
 }: DigimonDetailsCarouselProps) {
   return (
-    <div data-game-swipe-variant="details">
-      <GameSwipePages
+    <div data-swipe-variant="details">
+      <SwipePages
         items={pages}
         activeIndex={activeIndex}
         pageStyle={pageStyle}

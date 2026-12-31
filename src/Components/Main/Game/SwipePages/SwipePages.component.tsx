@@ -1,20 +1,20 @@
-import { getSwipePageKey } from '@/Components/Main/Game/GameSwipePages/getSwipePageKey.helper'
-import type { GameSwipePagesProps } from '@/Components/Main/Game/GameSwipePages/GameSwipePages.type'
-import '@/Components/Main/Game/GameSwipePages/GameSwipePages.style.css'
+import { getSwipePageKey } from '@/Components/Main/Game/SwipePages/getSwipePageKey.helper'
+import type { SwipePagesProps } from '@/Components/Main/Game/SwipePages/SwipePages.type'
+import '@/Components/Main/Game/SwipePages/SwipePages.style.css'
 
-export function GameSwipePages<Item>({
+export function SwipePages<Item>({
   items,
   activeIndex,
   pageStyle,
   onTransitionEnd,
   renderPage
-}: GameSwipePagesProps<Item>) {
+}: SwipePagesProps<Item>) {
   if (items[activeIndex] === undefined) return null
 
   const isSwipeActive = Boolean(pageStyle.transition)
 
   return (
-    <div className="game-swipe-pages">
+    <div className="swipe-pages">
       {items.map((item, index) => {
         const isCurrent = index === activeIndex
         const position = isCurrent
@@ -26,7 +26,7 @@ export function GameSwipePages<Item>({
         return (
           <div
             key={getSwipePageKey(item, index)}
-            className="game-swipe-page"
+            className="swipe-page"
             data-position={position}
             style={{
               ...pageStyle,

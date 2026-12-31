@@ -7,9 +7,9 @@ import { FirstVisitIntroductionModal } from '@/Components/Main/Game/FirstVisitIn
 import { GameScreenBackButton } from '@/Components/Main/Game/GameScreenBackButton'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenLayout } from '@/Components/Main/Game/GameScreenLayout'
-import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
-import { GameTabs } from '@/Components/Main/Game/GameTabs'
-import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
+import { SwipePages } from '@/Components/Main/Game/SwipePages'
+import { TabBar } from '@/Components/Main/Game/TabBar'
+import type { TabOption } from '@/Components/Main/Game/TabBar'
 import { GameWorkInProgress } from '@/Components/Main/Game/GameWorkInProgress'
 import type {
   ResearchScreenProps,
@@ -22,7 +22,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
   onBack
 }) => {
   const [activeTab, setActiveTab] = useState<ResearchTab>('compose')
-  const tabs: GameTabOption<ResearchTab>[] = [
+  const tabs: TabOption<ResearchTab>[] = [
     { value: 'compose', label: getTexts('GAME_RESEARCH_COMPOSE') },
     { value: 'patterns', label: getTexts('GAME_RESEARCH_PATTERNS') }
   ]
@@ -38,7 +38,7 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
       data-layer="background"
       data-enter-animation="fade"
       tabs={
-        <GameTabs
+        <TabBar
           activeTab={activeTab}
           tabs={tabs}
           ariaLabel={getTexts('GAME_RESEARCH_TABS_LABEL')}
@@ -59,13 +59,10 @@ export const ResearchScreen: FC<ResearchScreenProps> = ({
       onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_RESEARCH_TITLE')}
     >
-      <GameSwipePages
+      <SwipePages
         items={tabValues}
         activeIndex={tabValues.indexOf(activeTab)}
-        getKey={(item) => item}
         pageStyle={swipe.pageStyle}
-        interactionState={swipe.interactionState}
-        targetIndex={swipe.targetIndex}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => (
           <GameScreenContentPanel

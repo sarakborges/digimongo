@@ -15,7 +15,7 @@ import * as CollectionTabs from '@/Components/Main/Game/DigimonCollectionTabs'
 import { DigitamaCollectionList } from '@/Components/Main/Game/DigitamaCollectionList'
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
 import { GameScreenScrollArea } from '@/Components/Main/Game/GameScreenScrollArea'
-import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
+import { SwipePages } from '@/Components/Main/Game/SwipePages'
 import type { DigimonCollectionScreenProps } from '@/Components/Main/Game/DigimonCollectionScreen/DigimonCollectionScreen.type'
 
 export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
@@ -70,7 +70,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
       onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
     >
-      <GameSwipePages
+      <SwipePages
         items={CollectionTabs.DIGIMON_COLLECTION_TAB_VALUES}
         activeIndex={CollectionTabs.DIGIMON_COLLECTION_TAB_VALUES.indexOf(
           screen.activeTab

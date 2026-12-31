@@ -1,13 +1,13 @@
-export type GameTabOption<Value extends string> = {
+export type TabOption<Value extends string> = {
   value: Value
   label: string
   subtitle?: string
   onSelect?: (tab: Value) => void
 }
 
-export type GameTabsProps<Value extends string> = {
+export type TabBarProps<Value extends string> = {
   activeTab: Value
-  tabs: GameTabOption<Value>[]
+  tabs: TabOption<Value>[]
   ariaLabel?: string
   size?: 'default' | 'small'
   onChange: (tab: Value) => void

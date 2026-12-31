@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react'
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerFriends } from '@/Helpers/Systems/Friends'
 
-import { GameSwipeTabPanel } from '@/Components/Main/Game/GameSwipeTabPanel'
-import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
+import { SwipeTabPanel } from '@/Components/Main/Game/SwipeTabPanel'
+import type { TabOption } from '@/Components/Main/Game/TabBar'
 import { PlayerFriendAdd } from '@/Components/Main/Game/PlayerFriendAdd'
 import { PlayerFriendRequests } from '@/Components/Main/Game/PlayerFriendRequests'
 import { PlayerFriendsList } from '@/Components/Main/Game/PlayerFriendsList'
@@ -17,7 +17,7 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
   const friendsState = usePlayerFriends()
   const friends = friendsState?.friends ?? []
-  const tabs: GameTabOption<PlayerFriendsTab>[] = [
+  const tabs: TabOption<PlayerFriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
     { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },
     { value: 'add', label: getTexts('GAME_FRIENDS_TAB_ADD') }
@@ -29,7 +29,7 @@ export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
   }, [props.onSortControlVisibilityChange, shouldShowSortControl])
 
   return (
-    <GameSwipeTabPanel
+    <SwipeTabPanel
       activeTab={activeTab}
       tabs={tabs}
       onChange={setActiveTab}

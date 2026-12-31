@@ -1,5 +1,5 @@
-.game-swipe-pages {
-  --game-swipe-transition-duration: 260ms;
+.swipe-pages {
+  --swipe-transition-duration: 260ms;
 
   position: relative;
   display: flex;
@@ -11,7 +11,7 @@
   overflow-clip-margin: var(--space-6);
 }
 
-.game-swipe-page {
+.swipe-page {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -28,24 +28,24 @@
   visibility: hidden;
 }
 
-.game-swipe-page[data-position='previous'] {
+.swipe-page[data-position='previous'] {
   left: -100%;
   z-index: 1;
 }
 
-.game-swipe-page[data-position='current'] {
+.swipe-page[data-position='current'] {
   left: 0;
   z-index: 2;
   pointer-events: auto;
   visibility: visible;
 }
 
-.game-swipe-page[data-position='next'] {
+.swipe-page[data-position='next'] {
   left: 100%;
   z-index: 1;
 }
 
-[data-game-swipe-variant='details'] {
+[data-swipe-variant='details'] {
   position: relative;
   display: flex;
   flex: 1 1 auto;
@@ -56,12 +56,12 @@
   isolation: isolate;
 }
 
-[data-game-swipe-variant='details'] .game-swipe-pages,
-[data-game-swipe-variant='details'] .game-swipe-page {
+[data-swipe-variant='details'] .swipe-pages,
+[data-swipe-variant='details'] .swipe-page {
   overflow: hidden;
 }
 
-[data-game-swipe-variant='details'] .game-swipe-page {
+[data-swipe-variant='details'] .swipe-page {
   gap: 0;
   visibility: visible;
 }

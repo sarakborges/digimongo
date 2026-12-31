@@ -1,11 +1,11 @@
-import { GameTabs } from './GameTabs.component'
+import { SwipeTabPanel } from './SwipeTabPanel.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/GameTabs',
-  component: GameTabs,
+  title: 'Components/Main/Game/SwipeTabPanel',
+  component: SwipeTabPanel,
   tags: ['autodocs']
-} satisfies Meta<typeof GameTabs>
+} satisfies Meta<typeof SwipeTabPanel>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -17,6 +17,7 @@ export const Default: Story = {
       { value: 'first', label: 'First' },
       { value: 'second', label: 'Second' }
     ],
-    onChange: () => undefined
+    onChange: () => undefined,
+    renderPage: (tab) => <div>{tab}</div>
   }
 }

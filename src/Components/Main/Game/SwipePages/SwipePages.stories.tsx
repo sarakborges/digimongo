@@ -1,13 +1,11 @@
-import type { ComponentProps } from 'react'
-
-import { GameSwipePages } from './GameSwipePages.component'
+import { SwipePages } from './SwipePages.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/GameSwipePages',
-  component: GameSwipePages,
+  title: 'Components/Main/Game/SwipePages',
+  component: SwipePages,
   tags: ['autodocs']
-} satisfies Meta<typeof GameSwipePages>
+} satisfies Meta<typeof SwipePages>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -20,6 +18,6 @@ export const Default: Story = {
       transform: 'translate3d(0, 0, 0)'
     },
     onTransitionEnd: () => undefined,
-    renderPage: (item: unknown) => <div>{String(item)}</div>
-  } as unknown as ComponentProps<typeof GameSwipePages>
+    renderPage: (item) => <div>{String(item)}</div>
+  }
 }

@@ -1,17 +1,17 @@
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
 import { GameScreenContentPanel } from '@/Components/Main/Game/GameScreenContentPanel'
-import { GameSwipePages } from '@/Components/Main/Game/GameSwipePages'
-import type { GameSwipeTabPanelProps } from '@/Components/Main/Game/GameSwipeTabPanel/GameSwipeTabPanel.type'
-import { GameTabs } from '@/Components/Main/Game/GameTabs'
+import { SwipePages } from '@/Components/Main/Game/SwipePages'
+import type { SwipeTabPanelProps } from '@/Components/Main/Game/SwipeTabPanel/SwipeTabPanel.type'
+import { TabBar } from '@/Components/Main/Game/TabBar'
 
-export function GameSwipeTabPanel<Value extends string>({
+export function SwipeTabPanel<Value extends string>({
   activeTab,
   tabs,
   onChange,
   onBoundarySwipe,
   renderPage
-}: GameSwipeTabPanelProps<Value>) {
+}: SwipeTabPanelProps<Value>) {
   const tabValues = tabs.map(({ value }) => value)
   const compact = tabs.length > 2
   const swipe = useGameTabsSwipe({
@@ -33,13 +33,13 @@ export function GameSwipeTabPanel<Value extends string>({
       role="tabpanel"
       variant="subtabs"
     >
-      <GameTabs
+      <TabBar
         activeTab={activeTab}
         tabs={tabs}
         size={compact ? 'small' : 'default'}
         onChange={swipe.navigateTo}
       />
-      <GameSwipePages
+      <SwipePages
         items={tabValues}
         activeIndex={tabValues.indexOf(activeTab)}
         pageStyle={swipe.pageStyle}
