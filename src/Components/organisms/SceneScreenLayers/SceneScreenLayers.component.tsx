@@ -1,5 +1,3 @@
-import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/dispatchDigimonDetailsAction.helper'
-
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
@@ -11,11 +9,7 @@ import { RequestOverlay } from '@/Components/organisms/RequestOverlay'
 import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.type'
 import '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.style.css'
 
-export function SceneScreenLayers({
-  collection,
-  capture,
-  onLogout
-}: SceneScreenLayersProps) {
+export function SceneScreenLayers({ capture, onLogout }: SceneScreenLayersProps) {
   const activeGameScreen = useGameNavigationStore(
     (state) => state.activeGameScreen
   )
@@ -36,17 +30,7 @@ export function SceneScreenLayers({
         <DigimonCollectionScreen />
       )}
       {activeGameScreen === 'details' && selectedDigimonId && (
-        <DigimonDetailsScreen
-          onAction={(action) =>
-            dispatchDigimonDetailsAction(
-              action,
-              collection.handleTrain,
-              collection.handleEvolve,
-              collection.handleRename,
-              collection.handleDecompose
-            )
-          }
-        />
+        <DigimonDetailsScreen />
       )}
       {capture.captureFlashVisible && (
         <div

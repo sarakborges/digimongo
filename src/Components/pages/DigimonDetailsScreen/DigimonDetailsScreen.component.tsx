@@ -1,16 +1,19 @@
-import type { FC } from 'react'
+import { useCallback } from 'react'
 
-import type { DigimonDetailsScreenProps } from '@/Types'
+import type { DigimonDetailsAction } from '@/Types'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
 import { getDigimonDisplayName } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
+import { useGameCollection } from '@/Helpers/Systems/Collection'
 import {
   useDigimonDetailsCarousel,
   useDigimonDetailsPages,
   useDigimonDetailsScreenDialogs
 } from '@/Helpers/Systems/DigimonDetails'
+
+import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/dispatchDigimonDetailsAction.helper'
 
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
@@ -21,9 +24,24 @@ import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
-export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
-  onAction
-}) => {
+export function DigimonDetailsScreen() {
+  const {
+    handleTrain,
+    handleEvolve,
+    handleRename,
+    handleDecompose
+  } = useGameCollection()
+  const handleAction = useCallback(
+    (action: DigimonDetailsAction) =>
+      dispatchDigimonDetailsAction(
+        action,
+        handleTrain,
+        handleEvolve,
+        handleRename,
+        handleDecompose
+      ),
+    [handleTrain, handleEvolve, handleRename, handleDecompose]
+  )
   const { pages, activeIndex } = useDigimonDetailsPages()
   const digimon = pages[activeIndex]
 
@@ -41,8 +59,8 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
   const dialogs = useDigimonDetailsScreenDialogs({
     digimon,
     onRename: (digimonId, nickname) =>
-      onAction({ type: 'rename', digimonId, nickname }),
-    onDecompose: () => onAction({ type: 'decompose' })
+      handleAction({ type: 'rename', digimonId, nickname }),
+    onDecompose: () => handleAction({ type: 'decompose' })
   })
   const displayName = getDigimonDisplayName(digimon, species)
   const carousel = useDigimonDetailsCarousel({
@@ -88,7 +106,7 @@ export const DigimonDetailsScreen: FC<DigimonDetailsScreenProps> = ({
           onAction={(action) =>
             action.type === 'request-rename'
               ? Promise.resolve(dialogs.openNickname()).then(() => true)
-              : onAction(action)
+              : handleAction(action)
           }
         />
       </ContentPanel>

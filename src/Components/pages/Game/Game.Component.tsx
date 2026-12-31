@@ -83,7 +83,6 @@ export function Game({ onLogout }: GameProps) {
               />
               <SceneWorldLayers capture={world.capture} />
               <SceneScreenLayers
-                collection={player.collection}
                 capture={world.capture}
                 onLogout={onLogout}
               />

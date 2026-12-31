@@ -1,10 +1,4 @@
-import type { useGamePlayerSession } from '@/Helpers/Systems/Game/useGamePlayerSession.hook'
 import type { useGameWorldSession } from '@/Helpers/Systems/Game/useGameWorldSession.hook'
-
-type ScreenCollection = Pick<
-  ReturnType<typeof useGamePlayerSession>['collection'],
-  'handleTrain' | 'handleEvolve' | 'handleRename' | 'handleDecompose'
->
 
 type ScreenCapture = Pick<
   ReturnType<typeof useGameWorldSession>['capture'],
@@ -12,7 +6,6 @@ type ScreenCapture = Pick<
 >
 
 export type SceneScreenLayersProps = {
-  collection: ScreenCollection
   capture: ScreenCapture
   onLogout: () => void
 }
