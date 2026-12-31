@@ -5,6 +5,7 @@ import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { DIGIMON_COLLECTION_TAB_VALUES } from '@/Constants/DigimonCollection.constants'
 import { getTexts } from '@/Helpers/Language'
+import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 import { useDigimonCollectionScreen } from '@/Helpers/Systems/Collection'
 import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
@@ -13,7 +14,6 @@ import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
-import { DigimonCollectionSearch } from '@/Components/molecules/DigimonCollectionSearch'
 import { DigimonCollectionTabs } from '@/Components/molecules/DigimonCollectionTabs'
 import { ListViewControls } from '@/Components/molecules/ListViewControls'
 import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
@@ -112,8 +112,12 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
         renderPage={(tab) => (
           <ContentPanel role="tabpanel">
             {tab === 'digimons' && (
-              <DigimonCollectionSearch
+              <HeaderSearch
+                id="digimon-collection-search"
+                label={getTexts('GAME_COLLECTION_SEARCH_LABEL')}
+                placeholder={getTexts('GAME_COLLECTION_SEARCH_PLACEHOLDER')}
                 value={screen.searchTerm}
+                clearLabel={getTexts('GAME_COLLECTION_CLEAR_SEARCH_LABEL')}
                 onChange={screen.setSearchTerm}
               />
             )}
