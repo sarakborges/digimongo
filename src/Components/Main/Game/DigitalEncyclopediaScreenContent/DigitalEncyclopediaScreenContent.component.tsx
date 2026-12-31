@@ -3,8 +3,8 @@ import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 import { useDigimonDetailsCarousel } from '@/Helpers/Systems/DigimonDetails'
 
 import { DigitalEncyclopediaDetail } from '@/Components/Main/Game/DigitalEncyclopediaDetail'
-import { DigitalEncyclopediaList } from '@/Components/Main/Game/DigitalEncyclopediaList'
 import type { DigitalEncyclopediaScreenContentProps } from '@/Components/Main/Game/DigitalEncyclopediaScreenContent/DigitalEncyclopediaScreenContent.type'
+import { DigitalEncyclopediaList } from '@/Components/organisms/DigitalEncyclopediaList'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { SwipePages } from '@/Components/molecules/SwipePages'
 

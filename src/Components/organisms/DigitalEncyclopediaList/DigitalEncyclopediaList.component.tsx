@@ -7,11 +7,11 @@ import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
-import '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.style.css'
-import type { DigitalEncyclopediaListProps } from '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.type'
 import { DataView } from '@/Components/organisms/DataView'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
+import '@/Components/organisms/DigitalEncyclopediaList/DigitalEncyclopediaList.style.css'
+import type { DigitalEncyclopediaListProps } from '@/Components/organisms/DigitalEncyclopediaList/DigitalEncyclopediaList.type'
 
 export function DigitalEncyclopediaList({
   allSpeciesList,
