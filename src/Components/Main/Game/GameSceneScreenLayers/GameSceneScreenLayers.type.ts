@@ -26,11 +26,6 @@ type ScreenCollection = Pick<
   | 'handleDecompose'
 >
 
-type ScreenNotifications = Pick<
-  ReturnType<typeof useGamePlayerSession>['notifications'],
-  'levelUpLevel' | 'dismissLevelUp'
->
-
 type ScreenCapture = Pick<
   ReturnType<typeof useGameWorldSession>['capture'],
   'captureFlashVisible' | 'isSavingCapture' | 'handleCaptureFlashEnd'
@@ -39,8 +34,6 @@ type ScreenCapture = Pick<
 export type GameSceneScreenLayersProps = {
   navigation: ScreenNavigation
   collection: ScreenCollection
-  notifications: ScreenNotifications
   capture: ScreenCapture
-  isMapActive: boolean
   onLogout: () => void
 }

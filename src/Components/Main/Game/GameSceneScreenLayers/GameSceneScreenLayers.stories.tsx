@@ -24,16 +24,11 @@ const args = {
     handleRename: async () => true,
     handleDecompose: async () => true
   },
-  notifications: {
-    levelUpLevel: null,
-    dismissLevelUp: () => undefined
-  },
   capture: {
     captureFlashVisible: false,
     isSavingCapture: false,
     handleCaptureFlashEnd: () => undefined
   },
-  isMapActive: true,
   onLogout: () => undefined
 } as unknown as GameSceneScreenLayersProps
 

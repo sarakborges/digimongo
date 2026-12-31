@@ -4,6 +4,7 @@ import '@/Components/Main/Game/GameScene/GameScene.style.css'
 import type { GameSceneProps } from '@/Components/Main/Game/GameScene/GameScene.type'
 import { GameSceneScreenLayers } from '@/Components/Main/Game/GameSceneScreenLayers'
 import { GameSceneWorldLayers } from '@/Components/Main/Game/GameSceneWorldLayers'
+import { LevelUpModal } from '@/Components/Main/Game/LevelUpModal'
 import { GameWorldOverlay } from '@/Components/Main/Game/GameWorldOverlay'
 import { LoadingScreen } from '@/Components/Main/Game/LoadingScreen'
 import { Onboarding } from '@/Components/Main/Onboarding'
@@ -88,9 +89,7 @@ export function GameScene({ controller, onLogout }: GameSceneProps) {
               <GameSceneScreenLayers
                 navigation={controller.navigation}
                 collection={player.collection}
-                notifications={player.notifications}
                 capture={world.capture}
-                isMapActive={isMapActive}
                 onLogout={onLogout}
               />
             </>

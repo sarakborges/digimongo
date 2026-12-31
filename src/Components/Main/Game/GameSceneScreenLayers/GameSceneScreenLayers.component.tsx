@@ -6,15 +6,12 @@ import { DigimonDetailsScreen } from '@/Components/Main/Game/DigimonDetailsScree
 import { GameMenuLayer } from '@/Components/Main/Game/GameMenuLayer'
 import { GameRequestOverlay } from '@/Components/Main/Game/GameRequestOverlay'
 import type { GameSceneScreenLayersProps } from '@/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.type'
-import { LevelUpModal } from '@/Components/Main/Game/LevelUpModal'
 import '@/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.style.css'
 
 export function GameSceneScreenLayers({
   navigation,
   collection,
-  notifications,
   capture,
-  isMapActive,
   onLogout
 }: GameSceneScreenLayersProps) {
   const { activeGameScreen } = navigation
@@ -79,12 +76,6 @@ export function GameSceneScreenLayers({
         onTransitionEnd={navigation.completeTransition}
       />
       <GameRequestOverlay forceVisible={capture.isSavingCapture} />
-      {isMapActive && notifications.levelUpLevel !== null && (
-        <LevelUpModal
-          level={notifications.levelUpLevel}
-          onClose={notifications.dismissLevelUp}
-        />
-      )}
     </>
   )
 }
