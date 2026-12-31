@@ -5,7 +5,7 @@ import { DigimonAttacksSection } from '@/Components/organisms/DigimonAttacksSect
 import { DigimonEvolutionCard } from '@/Components/Main/Game/DigimonEvolutionCard'
 import '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.style.css'
 import type { DigitalEncyclopediaDetailProps } from '@/Components/Main/Game/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.type'
-import { DigitalEncyclopediaDetailFacts } from '@/Components/Main/Game/DigitalEncyclopediaDetailFacts'
+import { DigitalEncyclopediaDetailFacts } from '@/Components/molecules/DigitalEncyclopediaDetailFacts'
 import { EncyclopediaDetailHeader } from '@/Components/organisms/EncyclopediaDetailHeader'
 import { DigitalEncyclopediaReferenceAttacks } from '@/Components/Main/Game/DigitalEncyclopediaReferenceAttacks'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
