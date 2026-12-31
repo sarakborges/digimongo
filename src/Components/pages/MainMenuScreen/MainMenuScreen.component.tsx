@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
-import { useGameNavigation } from '@/Helpers/Systems/Navigation'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
@@ -12,7 +12,9 @@ import { MenuOptions } from '@/Components/organisms/MenuOptions'
 
 export const MainMenuScreen: FC<MainMenuScreenProps> = ({ onLogout }) => {
   const [logoutConfirmationOpen, setLogoutConfirmationOpen] = useState(false)
-  const navigation = useGameNavigation()
+  const handleReturnToMap = useGameNavigationStore(
+    (state) => state.handleReturnToMap
+  )
 
   return (
     <ScreenLayout
@@ -23,7 +25,7 @@ export const MainMenuScreen: FC<MainMenuScreenProps> = ({ onLogout }) => {
         <ScreenCloseButton
           ariaLabel={getTexts('GAME_CLOSE_MENU_RETURN_TO_MAP')}
           title={getTexts('GAME_CLOSE_MENU')}
-          onClick={navigation.handleReturnToMap}
+          onClick={handleReturnToMap}
         />
       }
     >
