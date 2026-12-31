@@ -6,9 +6,9 @@ import { getTexts } from '@/Helpers/Language'
 import { GameDataTable } from '@/DesignSystem/GameDataTable'
 import { GameDataTableEntry } from '@/DesignSystem/GameDataTableEntry'
 
-import type { DigitamaCollectionListProps } from '@/Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList.type'
+import type { DigitamaCollectionListProps } from '@/Components/organisms/DigitamaCollectionList/DigitamaCollectionList.type'
 import { EmptyState } from '@/Components/molecules/EmptyState'
-import '@/Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList.style.css'
+import '@/Components/organisms/DigitamaCollectionList/DigitamaCollectionList.style.css'
 
 export function DigitamaCollectionList({
   digitamas

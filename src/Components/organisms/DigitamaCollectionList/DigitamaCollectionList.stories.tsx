@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { DigitamaCollectionList } from './DigitamaCollectionList.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { DigitamaCollectionList } from '@/Components/organisms/DigitamaCollectionList'
+
 const meta = {
-  title: 'Components/Main/Game/DigitamaCollectionList/DigitamaCollectionList',
+  title: 'Components/organisms/DigitamaCollectionList',
   component: DigitamaCollectionList,
   tags: ['autodocs']
 } satisfies Meta<typeof DigitamaCollectionList>
@@ -15,5 +14,5 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     digitamas: [{ id: 'sample-id', digitamaId: 'digitama-da', foundAt: 1 }]
-  } as unknown as ComponentProps<typeof DigitamaCollectionList>
+  }
 }
