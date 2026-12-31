@@ -45,7 +45,7 @@ export function getInventoryItemCategories(
         .map((item) => ({
           ...item,
           ...getInventoryItemTexts(item.id),
-          quantity: quantities.get(item.id) ?? 0,
+          quantity: quantities.get(item.id) ?? 0
         }))
         .sort(sortItems)
 
