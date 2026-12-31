@@ -278,13 +278,19 @@ O PR #193 permanece aberto. Esta documentação não autoriza merge ou deploy ne
 
 ### Atomic Design
 
-A estrutura definitiva de componentes de aplicação é `src/Components/{atoms,molecules,organisms,templates,pages}`. Cada componente deve existir diretamente dentro de uma única camada, sem pastas intermediárias por área/domínio. `Global`, `Main` e `Main/Game` são estruturas legadas a eliminar progressivamente. Não aninhar diretórios de componentes.
+A estrutura definitiva de componentes de aplicação é `src/Components/{Atoms,Molecules,Organisms,Templates,Pages}`. Todos os nomes de diretórios são PascalCase, inclusive as cinco camadas. Cada componente existe diretamente dentro de uma única camada, sem pastas intermediárias por área/domínio. `Global`, `Main` e `Main/Game` são estruturas legadas a eliminar progressivamente. Não aninhar diretórios de componentes.
 
-O `DesignSystem` continua independente de gameplay e reservado a primitivos compartilhados, conceitualmente átomos; não duplicar seus componentes dentro de `Components/atoms`. Elementos HTML isolados não justificam um componente por si só.
+O `DesignSystem` continua independente de gameplay e reservado a primitivos compartilhados, conceitualmente átomos; não duplicar seus componentes dentro de `Components/Atoms`. Elementos HTML isolados não justificam um componente por si só.
 
-### Nomenclatura
+### Nomenclatura de arquivos e diretórios
 
-Evitar o prefixo `Game` usado apenas como namespace da antiga pasta `Main/Game`. Manter o prefixo somente quando fizer parte do conceito de domínio ou distinguir responsabilidades. Não renomear mecanicamente: avaliar o significado, os consumidores, as stories e os imports em cada família.
+Todos os diretórios e todos os nomes-base de arquivos do código da aplicação usam PascalCase. Isso inclui nomes de camadas, componentes, hooks, helpers, stores, tipos, entidades de `GameData`, stories, estilos e barrels. Os sufixos semânticos também usam PascalCase (`.Component.tsx`, `.Hook.ts`, `.Helper.ts`, `.Store.ts`, `.Type.ts`, `.Item.ts`). Somente as extensões técnicas permanecem minúsculas. Barrels usam `Index.ts`, não `index.ts`.
+
+Exemplos: `Components/Organisms/DataView/DataView.Component.tsx`, `Helpers/Systems/PlayerCloud/BootstrapPlayerCloudSession.Helper.ts`, `Stores/GameNavigation.Store.ts`, `GameData/Digimon/Agumon.Digimon.ts`, `GameData/Items/DigimentalCourage.Item.ts`.
+
+Os nomes de arquivos seguem PascalCase independentemente dos IDs e valores do catálogo. Preservar no conteúdo os identificadores, nomes oficiais, valores e exports; renomear o arquivo não altera os dados.
+
+Arquivos e diretórios com nomes literais obrigatórios por ferramentas/runtimes externas (por exemplo `package.json`, `tsconfig.json`, `.gitignore`, `.github` e a raiz técnica `src`) são exceções; essa exceção não autoriza novos nomes fora de PascalCase no código da aplicação.
 
 ### Zustand
 
@@ -296,6 +302,6 @@ Para interpolações de JavaScript, usar template literals com `${content}`, em 
 
 ### GameData
 
-Cada entidade de catálogo deve ser um arquivo `.ts` individual no diretório do domínio e ser exportada pelo `index.ts` desse domínio. O nome-base preserva o identificador canônico: Digimons mantêm a grafia oficial em PascalCase (`Digimon/Agumon.digimon.ts`), catálogos com IDs normalizados usam kebab-case (`Items/digimental-courage.item.ts`, `Attacks/san-no-awa-fast.attack.ts`, `Patterns/baumon-to-loogamon.pattern.ts`) e `ReferenceAttacks` preserva seus identificadores estáveis em minúsculas (`ReferenceAttacks/drillhornspecial.reference-attack.ts`). Não reformatar nomes próprios nem inventar separadores para identificadores existentes. Não manter arquivos intermediários de simples reexportação nem `catalog-manifest`. `Catalogs` fica reservado a catálogos coletivos do mundo, como wild Digimon pools e nests. Não reintroduzir pools no frontend.
+Cada entidade de catálogo fica em arquivo `.ts` próprio no diretório PascalCase de seu domínio e usa nome-base PascalCase com sufixo semântico PascalCase: `Digimon/Agumon.Digimon.ts`, `Items/DigimentalCourage.Item.ts`, `Attacks/SanNoAwaFast.Attack.ts`, `Patterns/BaumonToLoogamon.Pattern.ts` e `ReferenceAttacks/Drillhornspecial.ReferenceAttack.ts`. Preservar no conteúdo os IDs canônicos e os nomes oficiais. Cada domínio exporta suas entidades por `Index.ts`. Não manter arquivos intermediários de simples reexportação nem `catalog-manifest`. `Catalogs` fica reservado a catálogos coletivos do mundo, como wild Digimon pools e nests. Não reintroduzir pools no frontend.
 
 Essas regras complementam as etapas pequenas e verificáveis descritas acima; não autorizam uma migração massiva em um único commit.
