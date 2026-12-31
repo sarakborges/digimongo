@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-import { runPlayerFriendsStoreAction } from '@/Helpers/Systems/Friends/runPlayerFriendsStoreAction.helper'
+import { runPlayerFriendsStoreAction } from '@/Helpers/Systems/Friends/RunPlayerFriendsStoreAction.Helper'
 import type { PlayerFriendsStoreState } from '@/stores/PlayerFriendsStore.type'
 
 export const usePlayerFriendsStore = create<PlayerFriendsStoreState>(
