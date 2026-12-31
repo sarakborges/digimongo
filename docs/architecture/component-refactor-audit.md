@@ -9,7 +9,7 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**HEAD atualizado:** `09cae35a15e8c3df08b3d6ac86e0c4585d3fecff`.
+**HEAD atualizado:** `da8a135936f119728378158df9c8688e0f72a917`.
 
 As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
 
@@ -175,6 +175,8 @@ Renderizar esses ramos diretamente no proprietário de cada `renderPage` elimina
 `GameMenuLayer` e `GameCaptureLayer` também fazem roteamento, mas têm responsabilidade de composição real. Seus contratos devem ser revisados por ramo; não devem receber um controller global.
 
 ## 6. Classificação dos 25 maiores contratos (snapshot inicial; não representa o HEAD atual)
+
+**Revalidação no HEAD atual:** dos caminhos de tipo dessa tabela que continuam presentes, os 15 contratos encontrados declaram no máximo cinco props. Dez caminhos do snapshot não existem mais sob os nomes antigos e devem ser avaliados pelo componente sucessor, não tratados como violações atuais. As três camadas recentemente ajustadas declaram: `GameScreenLayout` (4), `GameSceneWorldLayers` (2) e `GameSceneScreenLayers` (4).
 
 | Componente                         | Props | Diagnóstico                                                     |
 | ---------------------------------- | ----: | --------------------------------------------------------------- |
