@@ -25,7 +25,9 @@ export function SwipeTabPanel<Value extends string>({
   const targetIndex =
     navigationTarget === null ? -1 : tabValues.indexOf(navigationTarget)
   const isNavigating =
-    targetIndex >= 0 && targetIndex !== activeIndex
+    navigationTarget !== null &&
+    targetIndex >= 0 &&
+    targetIndex !== activeIndex
   const pageItems = isNavigating
     ? targetIndex > activeIndex
       ? [activeTab, navigationTarget]
