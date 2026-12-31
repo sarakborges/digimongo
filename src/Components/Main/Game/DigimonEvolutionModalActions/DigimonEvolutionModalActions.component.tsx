@@ -2,7 +2,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/Main/Game/DigimonEvolutionModalActions/DigimonEvolutionModalActions.style.css'
 import type { DigimonEvolutionModalActionsProps } from '@/Components/Main/Game/DigimonEvolutionModalActions/DigimonEvolutionModalActions.type'
-import { GameConfirmationButtons } from '@/Components/Main/Game/GameConfirmationButtons'
+import { GameConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
 
 export function DigimonEvolutionModalActions({
   canConfirm,
@@ -27,7 +27,7 @@ export function DigimonEvolutionModalActions({
             {getTexts('DIGIMON_EVOLUTION_REQUIRES_100')}
           </p>
         )}
-        <GameConfirmationButtons
+        <ConfirmationButtons
           cancelLabel={cancelLabel}
           confirmLabel={confirmLabel}
           onCancel={onCancel}

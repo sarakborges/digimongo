@@ -4,7 +4,7 @@ import { Modal } from '@/DesignSystem/Modal'
 
 import '@/Components/Main/Game/DigimonDecomposeModal/DigimonDecomposeModal.style.css'
 import type { DigimonDecomposeModalProps } from '@/Components/Main/Game/DigimonDecomposeModal/DigimonDecomposeModal.type'
-import { ConfirmationButtons } from '@/Components/Main/Game/ConfirmationButtons'
+import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
 
 export function DigimonDecomposeModal({
   displayName,
