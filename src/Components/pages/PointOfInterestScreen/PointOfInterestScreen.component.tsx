@@ -2,7 +2,7 @@ import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
-import { useGameNavigation } from '@/Helpers/Systems/Navigation'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { usePointOfInterestScreen } from '@/Helpers/Systems/PointOfInterest'
 
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
@@ -20,7 +20,9 @@ export const PointOfInterestScreen: FC = () => {
   const setSelectedPointOfInterest = useWorldInteractionStore(
     (state) => state.setSelectedPointOfInterest
   )
-  const navigation = useGameNavigation()
+  const triggerTransition = useGameNavigationStore(
+    (state) => state.triggerTransition
+  )
   const point = pointSelection
     ? {
         ...pointSelection,
@@ -41,7 +43,7 @@ export const PointOfInterestScreen: FC = () => {
             ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
             onClick={() => {
               setSelectedPointOfInterest(null)
-              navigation.triggerTransition()
+              triggerTransition()
             }}
           />
         ) : null

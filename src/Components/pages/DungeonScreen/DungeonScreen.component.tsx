@@ -1,6 +1,6 @@
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
-import { useGameNavigation } from '@/Helpers/Systems/Navigation'
+import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
@@ -14,7 +14,9 @@ export function DungeonScreen() {
   const setSelectedDungeon = useWorldInteractionStore(
     (state) => state.setSelectedDungeon
   )
-  const navigation = useGameNavigation()
+  const triggerTransition = useGameNavigationStore(
+    (state) => state.triggerTransition
+  )
 
   if (!point) return null
 
@@ -27,7 +29,7 @@ export function DungeonScreen() {
           ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
           onClick={() => {
             setSelectedDungeon(null)
-            navigation.triggerTransition()
+            triggerTransition()
           }}
         />
       }
