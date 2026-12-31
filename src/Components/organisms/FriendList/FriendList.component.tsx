@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 
 import { getTextLocale, getTexts } from '@/Helpers/Language'
+
+import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 import {
   getGroupedVisibleFriends,
   getVisibleFriends,
@@ -13,7 +15,6 @@ import { GroupedList } from '@/Components/molecules/GroupedList'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { FriendGiftStatus } from '@/Components/molecules/FriendGiftStatus'
 import { FriendListItem } from '@/Components/molecules/FriendListItem'
-import { FriendListControls } from '@/Components/molecules/FriendListControls'
 
 export function FriendList() {
   const [searchTerm, setSearchTerm] = useState('')
@@ -56,9 +57,12 @@ export function FriendList() {
 
   return (
     <>
-      <FriendListControls
-        searchTerm={searchTerm}
-        onSearchChange={setSearchTerm}
+      <HeaderSearch
+        label={getTexts('GAME_FRIENDS_LIST_SEARCH_LABEL')}
+        placeholder={getTexts('GAME_FRIENDS_LIST_SEARCH_PLACEHOLDER')}
+        value={searchTerm}
+        clearLabel={getTexts('GAME_FRIENDS_LIST_CLEAR_SEARCH_LABEL')}
+        onChange={setSearchTerm}
       />
       {visibleFriends.length > 0 ? (
         <ScrollArea role="list">
