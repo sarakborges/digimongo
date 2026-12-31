@@ -56,7 +56,7 @@ export function useSwipeGesture<Target>({
   }
 
   return {
-    navigateTo: (target: Target, direction: SwipeDirection, steps = 1) => {
+    navigateTo: (target: Target, direction: SwipeDirection) => {
       if (swipeState !== null) return
 
       const surface = surfaceRef.current
@@ -64,7 +64,7 @@ export function useSwipeGesture<Target>({
       const width = viewport?.getBoundingClientRect().width ?? 360
 
       setSwipeState({
-        offsetX: getSwipeSettleOffset(direction, width * steps),
+        offsetX: getSwipeSettleOffset(direction, width),
         target,
         status: 'settling'
       })

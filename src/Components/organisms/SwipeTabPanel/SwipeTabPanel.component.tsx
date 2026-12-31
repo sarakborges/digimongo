@@ -20,6 +20,22 @@ export function SwipeTabPanel<Value extends string>({
     onNavigate: onChange,
     onBoundarySwipe
   })
+  const activeIndex = tabValues.indexOf(activeTab)
+  const navigationTarget = swipe.navigationTarget
+  const targetIndex =
+    navigationTarget === null ? -1 : tabValues.indexOf(navigationTarget)
+  const isNavigating =
+    targetIndex >= 0 && targetIndex !== activeIndex
+  const pageItems = isNavigating
+    ? targetIndex > activeIndex
+      ? [activeTab, navigationTarget]
+      : [navigationTarget, activeTab]
+    : tabValues
+  const pageActiveIndex = isNavigating
+    ? targetIndex > activeIndex
+      ? 0
+      : 1
+    : activeIndex
 
   return (
     <ContentPanel
@@ -40,13 +56,8 @@ export function SwipeTabPanel<Value extends string>({
         onChange={swipe.navigateTo}
       />
       <SwipePages
-        items={tabValues}
-        activeIndex={tabValues.indexOf(activeTab)}
-        targetIndex={
-          swipe.navigationTarget === null
-            ? undefined
-            : tabValues.indexOf(swipe.navigationTarget)
-        }
+        items={pageItems}
+        activeIndex={pageActiveIndex}
         pageStyle={swipe.pageStyle}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => renderPage(tab, swipe.handleBoundarySwipe)}

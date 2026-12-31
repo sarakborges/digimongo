@@ -51,9 +51,7 @@ export function DigitalEncyclopediaScreenContent({
           <SwipePages
             items={tabValues}
             activeIndex={selectedIndex}
-            getKey={(item) => item}
             pageStyle={carousel.pageStyle}
-            interactionState={carousel.interactionState}
             onTransitionEnd={carousel.handleTransitionEnd}
             renderPage={(speciesId) => (
               <DigitalEncyclopediaDetail

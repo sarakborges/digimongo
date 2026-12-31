@@ -5,38 +5,21 @@ import '@/Components/molecules/SwipePages/SwipePages.style.css'
 export function SwipePages<Item>({
   items,
   activeIndex,
-  targetIndex,
   pageStyle,
   onTransitionEnd,
-  renderPage,
-  getKey,
-  interactionState
+  renderPage
 }: SwipePagesProps<Item>) {
   if (items[activeIndex] === undefined) return null
 
-  const hasTargetIndex =
-    targetIndex !== undefined &&
-    Number.isInteger(targetIndex) &&
-    targetIndex >= 0 &&
-    targetIndex < items.length &&
-    targetIndex !== activeIndex
-  const previousIndex =
-    hasTargetIndex && targetIndex < activeIndex
-      ? targetIndex
-      : activeIndex - 1
-  const nextIndex =
-    hasTargetIndex && targetIndex > activeIndex
-      ? targetIndex
-      : activeIndex + 1
   const pageIndexes = [
-    previousIndex >= 0 ? previousIndex : null,
+    activeIndex > 0 ? activeIndex - 1 : null,
     activeIndex,
-    nextIndex < items.length ? nextIndex : null
+    activeIndex < items.length - 1 ? activeIndex + 1 : null
   ].filter((index): index is number => index !== null)
   const isSwipeActive = Boolean(pageStyle.transition)
 
   return (
-    <div className="swipe-pages" data-interaction-state={interactionState}>
+    <div className="swipe-pages">
       {pageIndexes.map((index) => {
         const item = items[index]
         const isCurrent = index === activeIndex
@@ -48,7 +31,7 @@ export function SwipePages<Item>({
 
         return (
           <div
-            key={getKey?.(item, index) ?? getSwipePageKey(item, index)}
+            key={getSwipePageKey(item, index)}
             className="swipe-page"
             data-position={position}
             style={{

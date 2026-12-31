@@ -23,11 +23,10 @@ export function useGameTabsSwipe<T extends string>({
     navigateTo: (target: T) => {
       const activeIndex = tabValues.indexOf(activeTab)
       const targetIndex = tabValues.indexOf(target)
-      const steps = Math.abs(targetIndex - activeIndex)
 
-      if (steps === 0) return
+      if (targetIndex === activeIndex || targetIndex < 0) return
 
-      swipe.navigateTo(target, targetIndex > activeIndex ? 1 : -1, steps)
+      swipe.navigateTo(target, targetIndex > activeIndex ? 1 : -1)
     },
     navigationTarget: swipe.navigationTarget,
     handlePointerDown: swipe.handlePointerDown,
