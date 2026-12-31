@@ -6,7 +6,7 @@ import type {
   InventorySortComparator,
   OwnedCatalogItem
 } from './Inventory.type'
-import { getInventoryCodeCategories } from './getInventoryCodeCategories.helper'
+import { getInventoryCodeCategories } from './GetInventoryCodeCategories.Helper'
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
 import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
