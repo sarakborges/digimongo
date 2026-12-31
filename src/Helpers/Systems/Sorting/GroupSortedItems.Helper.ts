@@ -1,7 +1,4 @@
-export type SortedItemGroup<Value> = {
-  label: string
-  items: Value[]
-}
+import type { SortedItemGroup } from './SortedItemGroup.Type'
 
 export function groupSortedItems<Value>(
   items: readonly Value[],

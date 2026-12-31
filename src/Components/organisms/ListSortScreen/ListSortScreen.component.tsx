@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
-import { getSortDirectionLabel } from '@/Helpers/Systems/Sorting'
+import { getSortDirectionLabel } from '@/Helpers/Systems/Sorting/Index'
 
 import { Button } from '@/DesignSystem/Button'
 

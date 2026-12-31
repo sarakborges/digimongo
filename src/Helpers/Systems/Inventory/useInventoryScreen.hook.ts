@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 
 import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
 import { usePlayerProfile } from '../Profile/usePlayerProfile.hook'
-import { getNextSortDirection } from '../Sorting'
+import { getNextSortDirection } from '../Sorting/Index'
 import type {
   InventoryScreenTab,
   InventorySortDirection,
