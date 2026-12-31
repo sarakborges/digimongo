@@ -1,4 +1,5 @@
 import { getTexts } from '@/Helpers/Language'
+import { useGameController } from '@/Helpers/Systems/Game'
 
 import '@/Components/templates/GameScene/GameScene.style.css'
 import type { GameSceneProps } from '@/Components/templates/GameScene/GameScene.type'
@@ -9,7 +10,8 @@ import { WorldOverlay } from '@/Components/organisms/WorldOverlay'
 import { LoadingScreen } from '@/Components/organisms/LoadingScreen'
 import { Onboarding } from '@/Components/pages/Onboarding'
 
-export function GameScene({ controller, onLogout }: GameSceneProps) {
+export function GameScene({ onLogout }: GameSceneProps) {
+  const controller = useGameController()
   const {
     location,
     cloudSession,
