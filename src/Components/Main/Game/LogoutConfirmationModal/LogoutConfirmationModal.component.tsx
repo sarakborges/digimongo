@@ -2,7 +2,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Modal } from '@/DesignSystem/Modal'
 
-import { GameConfirmationButtons } from '@/Components/Main/Game/GameConfirmationButtons'
+import { ConfirmationButtons } from '@/Components/Main/Game/ConfirmationButtons'
 import '@/Components/Main/Game/LogoutConfirmationModal/LogoutConfirmationModal.style.css'
 import type { LogoutConfirmationModalProps } from '@/Components/Main/Game/LogoutConfirmationModal/LogoutConfirmationModal.type'
 
@@ -28,7 +28,7 @@ export function LogoutConfirmationModal({
         >
           {getTexts('GAME_MENU_LOGOUT_CONFIRMATION_DESCRIPTION')}
         </p>
-        <GameConfirmationButtons
+        <ConfirmationButtons
           cancelLabel={getTexts('GAME_MENU_LOGOUT_CANCEL_LABEL')}
           confirmLabel={getTexts('GAME_MENU_LOGOUT_CONFIRM_LABEL')}
           onCancel={onCancel}

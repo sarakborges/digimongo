@@ -1,11 +1,11 @@
-import { GameConfirmationButtons } from './GameConfirmationButtons.component'
+import { ConfirmationButtons } from './ConfirmationButtons.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Game/GameConfirmationButtons',
-  component: GameConfirmationButtons,
+  title: 'Components/Main/Game/ConfirmationButtons',
+  component: ConfirmationButtons,
   tags: ['autodocs']
-} satisfies Meta<typeof GameConfirmationButtons>
+} satisfies Meta<typeof ConfirmationButtons>
 
 export default meta
 type Story = StoryObj<typeof meta>

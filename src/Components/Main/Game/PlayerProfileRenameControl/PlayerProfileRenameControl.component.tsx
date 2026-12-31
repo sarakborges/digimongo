@@ -9,7 +9,7 @@ import { isPlayerCloudConflictError } from '@/Helpers/Systems/PlayerCloud'
 
 import { Button } from '@/DesignSystem/Button'
 
-import { GameConfirmationButtons } from '@/Components/Main/Game/GameConfirmationButtons'
+import { ConfirmationButtons } from '@/Components/Main/Game/ConfirmationButtons'
 import { NameEditModal } from '@/Components/Main/Game/NameEditModal'
 import '@/Components/Main/Game/PlayerProfileRenameControl/PlayerProfileRenameControl.style.css'
 import type { PlayerProfileRenameControlProps } from '@/Components/Main/Game/PlayerProfileRenameControl/PlayerProfileRenameControl.type'
@@ -79,7 +79,7 @@ export function PlayerProfileRenameControl({
               {error}
             </p>
           ) : null}
-          <GameConfirmationButtons
+          <ConfirmationButtons
             cancelLabel={getTexts('GAME_PLAYER_PROFILE_CANCEL_NAME_LABEL')}
             confirmLabel={getTexts('GAME_PLAYER_PROFILE_SAVE_NAME_LABEL')}
             onCancel={() => {

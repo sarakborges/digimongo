@@ -2,19 +2,19 @@ import { FaCheck, FaXmark } from 'react-icons/fa6'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/Main/Game/GameConfirmationButtons/GameConfirmationButtons.style.css'
-import type { GameConfirmationButtonsProps } from '@/Components/Main/Game/GameConfirmationButtons/GameConfirmationButtons.type'
+import '@/Components/Main/Game/ConfirmationButtons/ConfirmationButtons.style.css'
+import type { ConfirmationButtonsProps } from '@/Components/Main/Game/ConfirmationButtons/ConfirmationButtons.type'
 
-export function GameConfirmationButtons({
+export function ConfirmationButtons({
   cancelLabel,
   confirmLabel,
   onCancel,
   onConfirm,
   cancelDisabled = false,
   confirmDisabled = false
-}: GameConfirmationButtonsProps) {
+}: ConfirmationButtonsProps) {
   return (
-    <div className="game-confirmation-buttons">
+    <div className="confirmation-buttons">
       <Button
         type="button"
         variant="secondary"

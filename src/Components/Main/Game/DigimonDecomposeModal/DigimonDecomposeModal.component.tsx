@@ -4,7 +4,7 @@ import { Modal } from '@/DesignSystem/Modal'
 
 import '@/Components/Main/Game/DigimonDecomposeModal/DigimonDecomposeModal.style.css'
 import type { DigimonDecomposeModalProps } from '@/Components/Main/Game/DigimonDecomposeModal/DigimonDecomposeModal.type'
-import { GameConfirmationButtons } from '@/Components/Main/Game/GameConfirmationButtons'
+import { ConfirmationButtons } from '@/Components/Main/Game/ConfirmationButtons'
 
 export function DigimonDecomposeModal({
   displayName,
@@ -41,7 +41,7 @@ export function DigimonDecomposeModal({
           {getTexts('GAME_DETAILS_DECOMPOSE_CONFIRMATION_DESCRIPTION')}
         </p>
         {operationFeedback}
-        <GameConfirmationButtons
+        <ConfirmationButtons
           cancelLabel={cancelLabel}
           confirmLabel={confirmLabel}
           onCancel={onCancel}

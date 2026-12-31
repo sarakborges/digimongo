@@ -6,7 +6,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import { AsyncOperationFeedback } from '@/Components/Global/AsyncOperationFeedback'
 import { DigimonDecomposeModal } from '@/Components/Main/Game/DigimonDecomposeModal'
-import { GameConfirmationButtons } from '@/Components/Main/Game/GameConfirmationButtons'
+import { ConfirmationButtons } from '@/Components/Main/Game/ConfirmationButtons'
 import type { DigimonDetailsScreenDialogsProps } from '@/Components/Main/Game/DigimonDetailsScreenDialogs/DigimonDetailsScreenDialogs.type'
 import { NameEditModal } from '@/Components/Main/Game/NameEditModal'
 
@@ -62,7 +62,7 @@ export function DigimonDetailsScreenDialogs({
             retryLabel={getTexts('GAME_DETAILS_ACTION_RETRY')}
             onRetry={async () => onRetryNicknameSave()}
           />
-          <GameConfirmationButtons
+          <ConfirmationButtons
             cancelLabel={getTexts('GAME_DETAILS_CANCEL_NICKNAME_LABEL')}
             confirmLabel={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
             onCancel={onNicknameCancel}

@@ -1,4 +1,4 @@
-export type GameConfirmationButtonsProps = {
+export type ConfirmationButtonsProps = {
   cancelLabel: string
   confirmLabel: string
   onCancel: () => void

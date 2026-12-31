@@ -5,7 +5,7 @@ import { Modal } from '@/DesignSystem/Modal'
 import '@/Components/Main/Game/DigimonTrainingConfirmationModal/DigimonTrainingConfirmationModal.style.css'
 import type { DigimonTrainingConfirmationModalProps } from '@/Components/Main/Game/DigimonTrainingConfirmationModal/DigimonTrainingConfirmationModal.type'
 import { DigimonTrainingPanelResources } from '@/Components/Main/Game/DigimonTrainingPanelResources'
-import { GameConfirmationButtons } from '@/Components/Main/Game/GameConfirmationButtons'
+import { ConfirmationButtons } from '@/Components/Main/Game/ConfirmationButtons'
 
 export function DigimonTrainingConfirmationModal({
   digimon,
@@ -26,7 +26,7 @@ export function DigimonTrainingConfirmationModal({
         <div className="digimon-training-confirmation-modal-summary">
           <DigimonTrainingPanelResources digimon={digimon} />
         </div>
-        <GameConfirmationButtons
+        <ConfirmationButtons
           cancelLabel={getTexts('GAME_TRAINING_CANCEL_LABEL')}
           confirmLabel={getTexts('GAME_TRAINING_CONFIRM_LABEL')}
           onCancel={onCancel}
