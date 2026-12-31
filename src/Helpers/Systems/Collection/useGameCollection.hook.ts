@@ -19,7 +19,6 @@ export function useGameCollection() {
     (state) => state.selectedDigimonId
   )
   const selectDigimon = useDigimonCollectionStore((state) => state.selectDigimon)
-  const openDetails = useGameNavigationStore((state) => state.openDetails)
   const returnFromDetails = useGameNavigationStore(
     (state) => state.returnFromDetails
   )
@@ -30,14 +29,6 @@ export function useGameCollection() {
   const selectedDigimon = useMemo(
     () => collection.find((digimon) => digimon.id === selectedDigimonId),
     [collection, selectedDigimonId]
-  )
-
-  const handleOpenFromMap = useCallback(
-    (digimonId: string) => {
-      selectDigimon(digimonId)
-      openDetails('map')
-    },
-    [openDetails, selectDigimon]
   )
 
   const handleRename = useCallback(
@@ -72,7 +63,6 @@ export function useGameCollection() {
   }, [decomposeDigimon, returnFromDetails, selectDigimon, selectedDigimon])
 
   return {
-    handleOpenFromMap,
     handleRename,
     handleTrain,
     handleEvolve,
