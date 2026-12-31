@@ -2,8 +2,8 @@ import type { FC } from 'react'
 
 import { FaUser } from 'react-icons/fa6'
 
-import '@/Components/molecules/ProfileIdentity/ProfileIdentity.style.css'
-import type { ProfileIdentityProps } from '@/Components/molecules/ProfileIdentity/ProfileIdentity.type'
+import '@/Components/molecules/ProfileIdentity/ProfileIdentity.Style.css'
+import type { ProfileIdentityProps } from '@/Components/molecules/ProfileIdentity/ProfileIdentity.Type'
 import { ProfileRenameControl } from '@/Components/molecules/ProfileRenameControl'
 
 export const ProfileIdentity: FC<ProfileIdentityProps> = ({

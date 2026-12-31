@@ -1,2 +1,2 @@
-export { ProfileIdentity } from './ProfileIdentity.component'
-export type { ProfileIdentityProps } from './ProfileIdentity.type'
+export { ProfileIdentity } from './ProfileIdentity.Component'
+export type { ProfileIdentityProps } from './ProfileIdentity.Type'
