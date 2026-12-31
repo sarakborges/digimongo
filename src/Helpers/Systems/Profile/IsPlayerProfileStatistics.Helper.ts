@@ -1,6 +1,6 @@
 import type { PlayerProfileStatistics } from '../../../Types'
 import { isIntegerRecord } from '../../Validation/isIntegerRecord.helper'
-import { isSupportedProfileAttribute } from './isSupportedProfileAttribute.helper'
+import { isSupportedProfileAttribute } from './IsSupportedProfileAttribute.Helper'
 
 export function isPlayerProfileStatistics(
   value: unknown
