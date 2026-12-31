@@ -1,5 +1,5 @@
 import type { DailyActivityStreak } from '../../../Types'
-import { getLocalActivityDateKey } from './getLocalActivityDateKey.helper'
+import { getLocalActivityDateKey } from './GetLocalActivityDateKey.Helper'
 
 export function getDailyActivityProgress(
   previous: DailyActivityStreak | undefined,
