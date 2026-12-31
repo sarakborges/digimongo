@@ -1,10 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { DigimonTrainingPanel } from './DigimonTrainingPanel.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { DigimonTrainingPanel } from '@/Components/organisms/DigimonTrainingPanel'
+
 const meta = {
-  title: 'Components/organisms/DigimonTrainingPanel/DigimonTrainingPanel',
+  title: 'Components/organisms/DigimonTrainingPanel',
   component: DigimonTrainingPanel,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonTrainingPanel>
@@ -18,10 +17,8 @@ export const Default: Story = {
       id: 'sample-id',
       speciesId: 'agumon',
       name: 'Agumon',
-      capturedAt: '2026-01-01T12:00:00.000Z'
+      capturedAt: 1767268800000
     },
-    digitalEnergy: 1,
-    speciesCodeCount: 2,
     onTrain: async () => true
-  } as unknown as ComponentProps<typeof DigimonTrainingPanel>
+  }
 }

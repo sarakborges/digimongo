@@ -1,11 +1,9 @@
-import type { ComponentProps } from 'react'
-
-import { DigimonTrainingPanelAction } from './DigimonTrainingPanelAction.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { DigimonTrainingPanelAction } from '@/Components/organisms/DigimonTrainingPanelAction'
+
 const meta = {
-  title:
-    'Components/organisms/DigimonTrainingPanelAction/DigimonTrainingPanelAction',
+  title: 'Components/organisms/DigimonTrainingPanelAction',
   component: DigimonTrainingPanelAction,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonTrainingPanelAction>
@@ -13,23 +11,30 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const ReadyToTrain: Story = {
   args: {
-    canTrain: true,
-    buttonLabel: 'Sample value',
-    confirmationDetails: {
-      speciesName: 'Sample value',
-      currentCp: 1,
-      nextCp: 1,
-      energyValue: 'Sample value',
-      energyRequired: 'Sample value',
-      energyAriaLabel: 'Sample value',
-      energyInsufficient: true,
-      speciesCodeValue: 'Sample value',
-      speciesCodeRequired: 'Sample value',
-      speciesCodeAriaLabel: 'Sample value',
-      speciesCodeInsufficient: true
+    digimon: {
+      id: 'sample-id',
+      speciesId: 'agumon',
+      name: 'Agumon',
+      capturedAt: 1767268800000
     },
+    canTrain: true,
+    buttonLabel: 'Train',
     onTrain: async () => true
-  } as unknown as ComponentProps<typeof DigimonTrainingPanelAction>
+  }
+}
+
+export const InsufficientResources: Story = {
+  args: {
+    digimon: {
+      id: 'sample-id',
+      speciesId: 'agumon',
+      name: 'Agumon',
+      capturedAt: 1767268800000
+    },
+    canTrain: false,
+    buttonLabel: 'Not enough resources',
+    onTrain: async () => true
+  }
 }
