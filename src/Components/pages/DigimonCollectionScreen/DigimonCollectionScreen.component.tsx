@@ -23,14 +23,14 @@ import { SwipePages } from '@/Components/molecules/SwipePages'
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 import { DigimonCollectionDigimonPage } from '@/Components/organisms/DigimonCollectionDigimonPage'
 import { DigitamaCollectionList } from '@/Components/organisms/DigitamaCollectionList'
-import type { DigimonCollectionScreenProps } from '@/Components/pages/DigimonCollectionScreen/DigimonCollectionScreen.type'
 import type { DigimonCollectionSortMethod } from '@/Types'
 
-export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
-  hidden = false
-}) => {
+export const DigimonCollectionScreen: FC = () => {
   const { digitamas } = usePlayerDigitamas()
   const screen = useDigimonCollectionScreen()
+  const activeGameScreen = useGameNavigationStore(
+    (state) => state.activeGameScreen
+  )
   const handleBackToMenu = useGameNavigationStore(
     (state) => state.handleBackToMenu
   )
@@ -78,7 +78,7 @@ export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({
     onNavigate: screen.setActiveTab
   })
 
-  if (hidden) return null
+  if (activeGameScreen === 'details') return null
 
   return (
     <ScreenLayout

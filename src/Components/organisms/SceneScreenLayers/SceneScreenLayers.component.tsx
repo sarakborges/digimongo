@@ -33,7 +33,7 @@ export function SceneScreenLayers({
     <>
       <MenuLayer onLogout={onLogout} />
       {(activeGameScreen === 'collection' || activeGameScreen === 'details') && (
-        <DigimonCollectionScreen hidden={activeGameScreen === 'details'} />
+        <DigimonCollectionScreen />
       )}
       {activeGameScreen === 'details' && selectedDigimonId && (
         <DigimonDetailsScreen
