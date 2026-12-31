@@ -6,7 +6,7 @@ import type {
   InventorySortComparator,
   OwnedCatalogItem
 } from './Inventory.type'
-import { getInventoryItemTexts } from './getInventoryItemTexts.helper'
+import { getInventoryItemTexts } from './GetInventoryItemTexts.Helper'
 
 const inventoryCategoryTextKeys: Partial<
   Record<string, Parameters<typeof getTexts>[0]>
