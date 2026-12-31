@@ -4,14 +4,7 @@ import { FriendProfileActions } from '@/Components/molecules/FriendProfileAction
 import type { FriendProfileActionsProps } from '@/Components/molecules/FriendProfileActions/FriendProfileActions.type'
 
 const actionsProps = {
-  friend: {
-    id: 'friend-id',
-    friendshipId: 'friendship-id',
-    name: 'Agumon',
-    friendCode: '123456789012',
-    pendingGiftReceivedAt: null,
-    pendingGiftSentAt: null
-  },
+  friendshipId: 'friendship-id',
   profileState: {
     profile: {
       id: 'friend-id',

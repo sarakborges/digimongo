@@ -12,7 +12,7 @@ import type { FriendProfileActionsProps } from '@/Components/molecules/FriendPro
 import '@/Components/molecules/FriendProfileActions/FriendProfileActions.style.css'
 
 export function FriendProfileActions({
-  friend,
+  friendshipId,
   profileState
 }: FriendProfileActionsProps) {
   const [feedback, setFeedback] = useState('')
@@ -55,7 +55,7 @@ export function FriendProfileActions({
   }
 
   async function handleRemoveFriend() {
-    if (await actions.removeFriend(friend.friendshipId)) selectFriend(null)
+    if (await actions.removeFriend(friendshipId)) selectFriend(null)
   }
 
   return (

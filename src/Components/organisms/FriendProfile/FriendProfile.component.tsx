@@ -17,7 +17,7 @@ export function FriendProfile({ friend }: FriendProfileProps) {
       controlsPlacement="overlay"
       controls={
         <FriendProfileActions
-          friend={friend}
+          friendshipId={friend.friendshipId}
           profileState={profileState}
         />
       }
