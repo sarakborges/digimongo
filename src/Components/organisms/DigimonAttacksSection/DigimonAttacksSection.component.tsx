@@ -1,11 +1,42 @@
+import { getDigimonReferenceAttacks } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 
 import { DigimonAttackTable } from '@/Components/organisms/DigimonAttackTable'
 import '@/Components/organisms/DigimonAttacksSection/DigimonAttacksSection.style.css'
 import type { DigimonAttacksSectionProps } from '@/Components/organisms/DigimonAttacksSection/DigimonAttacksSection.type'
 
-export function DigimonAttacksSection({ attacks }: DigimonAttacksSectionProps) {
-  const rows = attacks.map(({ label, attack }) => ({
+export function DigimonAttacksSection(props: DigimonAttacksSectionProps) {
+  if (props.variant === 'reference') {
+    const rows = getDigimonReferenceAttacks(props.attacks).map((attack) => ({
+      id: attack.name,
+      name: attack.name,
+      element: attack.element,
+      damage: String(attack.damage),
+      cooldown: getTexts('DIGIMON_ATTACK_COOLDOWN_VALUE', {
+        '{{VALUE}}': String(attack.cooldown)
+      }),
+      ariaLabel: [
+        attack.name,
+        attack.element,
+        getTexts('DIGIMON_ATTACK_DAMAGE', {
+          '{{VALUE}}': String(attack.damage)
+        }),
+        getTexts('DIGIMON_ATTACK_COOLDOWN', {
+          '{{VALUE}}': String(attack.cooldown)
+        })
+      ].join(', ')
+    }))
+
+    return (
+      <DigimonAttackTable
+        rows={rows}
+        ariaLabel={getTexts('DIGIMON_ATTACKS_LABEL')}
+        title={getTexts('DIGIMON_ATTACKS_LABEL')}
+      />
+    )
+  }
+
+  const rows = props.attacks.map(({ label, attack }) => ({
     id: label,
     name: attack?.name ?? getTexts('DIGIMON_ATTACK_UNAVAILABLE'),
     element: attack?.element ?? '—',
@@ -33,7 +64,7 @@ export function DigimonAttacksSection({ attacks }: DigimonAttacksSectionProps) {
   return (
     <div className="digimon-details-attacks">
       {rows.map((row, index) => {
-        const title = attacks[index].label
+        const title = props.attacks[index].label
 
         return (
           <DigimonAttackTable

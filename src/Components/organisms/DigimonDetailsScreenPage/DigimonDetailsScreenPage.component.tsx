@@ -48,7 +48,7 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
         <div className="digimon-details-screen-evolution-details">
           <DigimonEvolutionCard species={species} onEvolve={onEvolve} />
           <div className="digimon-details-screen-attack-details">
-            <DigimonAttacksSection attacks={attacks} />
+            <DigimonAttacksSection variant="equipped" attacks={attacks} />
           </div>
           <CapturedAt capturedAt={digimon.capturedAt} city={digimon.city} />
         </div>

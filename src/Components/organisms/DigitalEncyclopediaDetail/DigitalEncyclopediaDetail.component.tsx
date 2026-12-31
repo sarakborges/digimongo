@@ -6,7 +6,6 @@ import { DigimonEvolutionCard } from '@/Components/organisms/DigimonEvolutionCar
 import '@/Components/organisms/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.style.css'
 import type { DigitalEncyclopediaDetailProps } from '@/Components/organisms/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.type'
 import { DigitalEncyclopediaDetailFacts } from '@/Components/molecules/DigitalEncyclopediaDetailFacts'
-import { DigitalEncyclopediaReferenceAttacks } from '@/Components/organisms/DigitalEncyclopediaReferenceAttacks'
 import { SpeciesIdentity } from '@/Components/molecules/SpeciesIdentity'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 
@@ -36,11 +35,12 @@ export function DigitalEncyclopediaDetail({
             onSelectSpecies={onSelectSpecies}
           />
           {species.referenceAttacks?.length ? (
-            <DigitalEncyclopediaReferenceAttacks
+            <DigimonAttacksSection
+              variant="reference"
               attacks={species.referenceAttacks}
             />
           ) : (
-            <DigimonAttacksSection attacks={attacks} />
+            <DigimonAttacksSection variant="equipped" attacks={attacks} />
           )}
         </div>
       </div>

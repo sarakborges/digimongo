@@ -11,8 +11,16 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const EquippedAttacks: Story = {
   args: {
+    variant: 'equipped',
     attacks: [{ label: 'Fast attack' }]
+  }
+}
+
+export const ReferenceAttacks: Story = {
+  args: {
+    variant: 'reference',
+    attacks: ['Spitfire', 'Cross Fight', 'Sharp Nail']
   }
 }

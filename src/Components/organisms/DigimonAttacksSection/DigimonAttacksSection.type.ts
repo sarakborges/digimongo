@@ -1,5 +1,15 @@
-import type { DigimonAttack } from '../../../../Types'
+import type { DigimonAttack } from '@/Types'
 
-export type DigimonAttacksSectionProps = {
+type EquippedAttacks = {
+  variant: 'equipped'
   attacks: { label: string; attack?: DigimonAttack }[]
 }
+
+type ReferenceAttacks = {
+  variant: 'reference'
+  attacks: string[]
+}
+
+export type DigimonAttacksSectionProps =
+  | EquippedAttacks
+  | ReferenceAttacks
