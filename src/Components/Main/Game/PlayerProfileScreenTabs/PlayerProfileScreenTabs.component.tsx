@@ -6,7 +6,7 @@ import { usePlayerFriends } from '@/Helpers/Systems/Friends'
 import { SwipeTabPanel } from '@/Components/Main/Game/SwipeTabPanel'
 import type { TabOption } from '@/Components/Main/Game/TabBar'
 import { FriendProfile } from '@/Components/organisms/FriendProfile'
-import { PlayerProfileFriendsTabs } from '@/Components/Main/Game/PlayerProfileFriendsTabs'
+import { FriendsTabs } from '@/Components/organisms/FriendsTabs'
 import { PlayerProfileMeTab } from '@/Components/Main/Game/PlayerProfileMeTab'
 import type { PlayerProfileScreenTabsProps } from '@/Components/Main/Game/PlayerProfileScreenTabs/PlayerProfileScreenTabs.type'
 
@@ -50,7 +50,7 @@ export function PlayerProfileScreenTabs({
             onBack={() => onSelectFriend(null)}
           />
         ) : (
-          <PlayerProfileFriendsTabs
+          <FriendsTabs
             key={friendsListResetKey}
             onSelectFriend={onSelectFriend}
             onBoundarySwipe={onBoundarySwipe}

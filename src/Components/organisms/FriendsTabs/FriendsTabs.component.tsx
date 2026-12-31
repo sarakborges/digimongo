@@ -9,15 +9,15 @@ import { PlayerFriendAdd } from '@/Components/Main/Game/PlayerFriendAdd'
 import { FriendRequestsPanel } from '@/Components/organisms/FriendRequestsPanel'
 import { FriendList } from '@/Components/organisms/FriendList'
 import type {
-  PlayerFriendsTab,
-  PlayerProfileFriendsTabsProps
-} from '@/Components/Main/Game/PlayerProfileFriendsTabs/PlayerProfileFriendsTabs.type'
+  FriendsTab,
+  FriendsTabsProps
+} from '@/Components/organisms/FriendsTabs/FriendsTabs.type'
 
-export function PlayerProfileFriendsTabs(props: PlayerProfileFriendsTabsProps) {
-  const [activeTab, setActiveTab] = useState<PlayerFriendsTab>('list')
+export function FriendsTabs(props: FriendsTabsProps) {
+  const [activeTab, setActiveTab] = useState<FriendsTab>('list')
   const friendsState = usePlayerFriends()
   const friends = friendsState?.friends ?? []
-  const tabs: TabOption<PlayerFriendsTab>[] = [
+  const tabs: TabOption<FriendsTab>[] = [
     { value: 'list', label: getTexts('GAME_FRIENDS_TAB_LIST') },
     { value: 'requests', label: getTexts('GAME_FRIENDS_TAB_REQUESTS') },
     { value: 'add', label: getTexts('GAME_FRIENDS_TAB_ADD') }

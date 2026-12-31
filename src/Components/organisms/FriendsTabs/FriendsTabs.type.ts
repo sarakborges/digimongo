@@ -2,11 +2,11 @@ import type {
   PlayerFriend,
   PlayerFriendSortMethod,
   SwipeDirection
-} from '../../../../Types'
+} from '@/Types'
 
-export type PlayerFriendsTab = 'list' | 'requests' | 'add'
+export type FriendsTab = 'list' | 'requests' | 'add'
 
-export type PlayerProfileFriendsTabsProps = {
+export type FriendsTabsProps = {
   onSelectFriend: (friend: PlayerFriend) => void
   onBoundarySwipe: (direction: SwipeDirection) => boolean
   friendSortMethod: PlayerFriendSortMethod
