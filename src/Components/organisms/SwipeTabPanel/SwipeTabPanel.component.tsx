@@ -1,4 +1,4 @@
-import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
+import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs/Index'
 
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { SwipePages } from '@/Components/molecules/SwipePages'
