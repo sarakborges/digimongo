@@ -9,7 +9,10 @@ import { RequestOverlay } from '@/Components/organisms/RequestOverlay'
 import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.type'
 import '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.style.css'
 
-export function SceneScreenLayers({ capture, onLogout }: SceneScreenLayersProps) {
+export function SceneScreenLayers({
+  capture,
+  onLogout
+}: SceneScreenLayersProps) {
   const activeGameScreen = useGameNavigationStore(
     (state) => state.activeGameScreen
   )

@@ -3,10 +3,10 @@ import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 import { getDigimonDisplayName } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 import {
+  useDigimonDetailsAction,
   useDigimonDetailsCarousel,
   useDigimonDetailsPages,
-  useDigimonDetailsScreenDialogs,
-  useDigimonDetailsAction
+  useDigimonDetailsScreenDialogs
 } from '@/Helpers/Systems/DigimonDetails'
 
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
