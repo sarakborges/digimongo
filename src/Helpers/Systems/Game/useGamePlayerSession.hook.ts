@@ -14,12 +14,8 @@ export function useGamePlayerSession({
 }: UseGamePlayerSessionProps) {
   const profile = usePlayerProfile()
   const digitamas = usePlayerDigitamas()
-  const notifications = useGameNotifications({
-    profile: profile.profile
-  })
-  const collectionState = usePlayerCollection({
-    notifyGameEvent: notifications.notifyGameEvent
-  })
+  useGameNotifications({ profile: profile.profile })
+  const collectionState = usePlayerCollection()
   const collectionActions = useGameCollection({
     collection: collectionState.collection,
     powerUpDigimon: collectionState.powerUpDigimon,
@@ -36,7 +32,6 @@ export function useGamePlayerSession({
     collection: {
       ...collectionState,
       ...collectionActions
-    },
-    notifications
+    }
   }
 }

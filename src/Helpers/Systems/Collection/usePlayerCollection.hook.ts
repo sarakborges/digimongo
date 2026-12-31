@@ -1,20 +1,16 @@
 import { useCallback, useMemo, useRef } from 'react'
 
-import type {
-  DigimonEvolutionSelection,
-  GameNotification
-} from '../../../Types'
+import type { DigimonEvolutionSelection } from '../../../Types'
+import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
+
 import { performPlayerCloudAction, usePlayerCloudState } from '../PlayerCloud'
 import { isDigimonDecomposeActionResult } from './isDigimonDecomposeActionResult.helper'
 import { readPlayerCollection } from './readPlayerCollection.helper'
 
-type UsePlayerCollectionProps = {
-  notifyGameEvent: (notification: GameNotification) => void
-}
-
-export function usePlayerCollection({
-  notifyGameEvent
-}: UsePlayerCollectionProps) {
+export function usePlayerCollection() {
+  const notifyGameEvent = useGameNotificationsStore(
+    (state) => state.notifyGameEvent
+  )
   const { data: storedCollection } = usePlayerCloudState(
     (state) => state.collection
   )

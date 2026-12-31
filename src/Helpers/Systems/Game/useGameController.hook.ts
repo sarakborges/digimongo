@@ -24,8 +24,7 @@ export function useGameController() {
     initialWorldSnapshot: cloudSession.initialWorldSnapshot,
     onTransition: navigation.triggerTransition,
     onReturnToMap: navigation.handleReturnToMap,
-    onViewCapturedDigimon: player.collection.handleOpenFromMap,
-    notifyGameEvent: player.notifications.notifyGameEvent
+    onViewCapturedDigimon: player.collection.handleOpenFromMap
   })
   const hasActiveWorldInteraction = useWorldInteractionStore(
     (state) =>

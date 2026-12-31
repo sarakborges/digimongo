@@ -1,5 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 
+import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
 import type {
@@ -13,11 +14,13 @@ import { useSelectWorldEncounter } from './useSelectWorldEncounter.hook'
 import { useWorldInteractionSelection } from './useWorldInteractionSelection.hook'
 
 export function useGameWorldInteractions({
-  onTransition,
-  notifyGameEvent
+  onTransition
 }: UseGameWorldInteractionsProps) {
   const selectedPointOfInterest = useWorldInteractionStore(
     (state) => state.selectedPointOfInterest
+  )
+  const notifyGameEvent = useGameNotificationsStore(
+    (state) => state.notifyGameEvent
   )
   const setSelectedEncounter = useWorldInteractionStore(
     (state) => state.setSelectedEncounter

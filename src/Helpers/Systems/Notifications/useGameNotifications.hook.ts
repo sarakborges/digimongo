@@ -8,19 +8,8 @@ import { useGameNotificationEventListeners } from './useGameNotificationEventLis
 
 export function useGameNotifications({ profile }: UseGameNotificationsProps) {
   const previousPlayerLevelRef = useRef<number | null>(null)
-  const gameToasts = useGameNotificationsStore((state) => state.gameToasts)
-  const dismissGameToast = useGameNotificationsStore(
-    (state) => state.dismissGameToast
-  )
-  const levelUpLevel = useGameNotificationsStore((state) => state.levelUpLevel)
-  const dismissLevelUp = useGameNotificationsStore(
-    (state) => state.dismissLevelUp
-  )
   const setLevelUpLevel = useGameNotificationsStore(
     (state) => state.setLevelUpLevel
-  )
-  const notifyGameEvent = useGameNotificationsStore(
-    (state) => state.notifyGameEvent
   )
   const reset = useGameNotificationsStore((state) => state.reset)
 
@@ -44,11 +33,4 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
     previousPlayerLevelRef.current = currentLevel
   }, [profile?.experience, setLevelUpLevel])
 
-  return {
-    gameToasts,
-    dismissGameToast,
-    levelUpLevel,
-    dismissLevelUp,
-    notifyGameEvent
-  }
 }
