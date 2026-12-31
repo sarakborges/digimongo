@@ -1,6 +1,6 @@
 export { readPlayerCollection } from './ReadPlayerCollection.Helper'
 export { usePlayerCollection } from './UsePlayerCollection.Hook'
-export { useGameCollection } from './useGameCollection.hook'
+export { useGameCollection } from './UseGameCollection.Hook'
 export { useDigimonCollectionScreen } from './UseDigimonCollectionScreen.Hook'
 export { getDigimonCollectionSortGroupLabel } from './GetDigimonCollectionSortGroupLabel.Helper'
 export { getDigimonStageIndex } from './GetDigimonStageIndex.Helper'
