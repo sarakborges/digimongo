@@ -1,13 +1,11 @@
 import { create } from 'zustand'
 
-import type { PlayerFriendsStoreState } from './PlayerFriendsStore.type'
 import { runPlayerFriendsStoreAction } from '@/Helpers/Systems/Friends/runPlayerFriendsStoreAction.helper'
+import type { PlayerFriendsStoreState } from '@/stores/PlayerFriendsStore.type'
 
 export const usePlayerFriendsStore = create<PlayerFriendsStoreState>(
   (set, get) => ({
     isBusy: false,
-    notifyGameEvent: () => undefined,
-    setNotifyGameEvent: (notifyGameEvent) => set({ notifyGameEvent }),
     sendFriendRequest: (friendCode) =>
       runPlayerFriendsStoreAction(
         get().isBusy,

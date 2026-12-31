@@ -1,37 +1,32 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
-import type { GameToast } from '../../../Types'
-import { getPlayerExperienceProgress } from '../../Progression/getPlayerExperienceProgress.helper'
-import { usePlayerFriendsStore } from '@/stores/playerFriends.store'
-import { useDismissGameToast } from './useDismissGameToast.hook'
-import { useDismissLevelUp } from './useDismissLevelUp.hook'
-import { useEnqueueGameToast } from './useEnqueueGameToast.hook'
-import { useGameNotificationEventListeners } from './useGameNotificationEventListeners.hook'
+import { getPlayerExperienceProgress } from '@/Helpers/Progression/getPlayerExperienceProgress.helper'
+import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
+
 import type { UseGameNotificationsProps } from './useGameNotifications.type'
-import { useNotifyGameEvent } from './useNotifyGameEvent.hook'
+import { useGameNotificationEventListeners } from './useGameNotificationEventListeners.hook'
 
 export function useGameNotifications({ profile }: UseGameNotificationsProps) {
   const previousPlayerLevelRef = useRef<number | null>(null)
-  const gameToastIdRef = useRef(0)
-
-  const [levelUpLevel, setLevelUpLevel] = useState<number | null>(null)
-  const [gameToasts, setGameToasts] = useState<GameToast[]>([])
-
-  const enqueueGameToast = useEnqueueGameToast(gameToastIdRef, setGameToasts)
-  const notifyGameEvent = useNotifyGameEvent(enqueueGameToast)
-  const setFriendNotificationHandler = usePlayerFriendsStore(
-    (state) => state.setNotifyGameEvent
+  const gameToasts = useGameNotificationsStore((state) => state.gameToasts)
+  const dismissGameToast = useGameNotificationsStore(
+    (state) => state.dismissGameToast
   )
-  const dismissGameToast = useDismissGameToast(setGameToasts)
-  const dismissLevelUp = useDismissLevelUp(setLevelUpLevel)
+  const levelUpLevel = useGameNotificationsStore((state) => state.levelUpLevel)
+  const dismissLevelUp = useGameNotificationsStore(
+    (state) => state.dismissLevelUp
+  )
+  const setLevelUpLevel = useGameNotificationsStore(
+    (state) => state.setLevelUpLevel
+  )
+  const notifyGameEvent = useGameNotificationsStore(
+    (state) => state.notifyGameEvent
+  )
+  const reset = useGameNotificationsStore((state) => state.reset)
 
   useGameNotificationEventListeners(notifyGameEvent)
 
-  useEffect(() => {
-    setFriendNotificationHandler(notifyGameEvent)
-
-    return () => setFriendNotificationHandler(() => undefined)
-  }, [notifyGameEvent, setFriendNotificationHandler])
+  useEffect(() => () => reset(), [reset])
 
   useEffect(() => {
     if (!profile) {
@@ -47,7 +42,7 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
     }
 
     previousPlayerLevelRef.current = currentLevel
-  }, [profile?.experience])
+  }, [profile?.experience, setLevelUpLevel])
 
   return {
     gameToasts,
