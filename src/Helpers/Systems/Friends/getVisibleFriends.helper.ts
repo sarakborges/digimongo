@@ -1,5 +1,5 @@
 import type { PlayerFriend, PlayerFriendSortMethod } from '../../../Types'
-import { formatFriendCode } from './formatFriendCode.helper'
+import { formatFriendCode } from './FormatFriendCode.Helper'
 
 type GetVisibleFriendsProps = {
   friends: PlayerFriend[]
