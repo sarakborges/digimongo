@@ -1,8 +1,8 @@
 import { dispatchDigimonDetailsAction } from '@/Helpers/Systems/DigimonDetails/dispatchDigimonDetailsAction.helper'
 
 import { ScreenTransition } from '@/Components/templates/ScreenTransition'
-import { DigimonCollectionScreen } from '@/Components/Main/Game/DigimonCollectionScreen'
-import { DigimonDetailsScreen } from '@/Components/Main/Game/DigimonDetailsScreen'
+import { DigimonCollectionScreen } from '@/Components/pages/DigimonCollectionScreen'
+import { DigimonDetailsScreen } from '@/Components/pages/DigimonDetailsScreen'
 import { GameMenuLayer } from '@/Components/Main/Game/GameMenuLayer'
 import { GameRequestOverlay } from '@/Components/Main/Game/GameRequestOverlay'
 import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.type'

@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
   title:
-    'Components/Main/Game/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen',
+    'Components/pages/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen',
   component: DigitalEncyclopediaScreen,
   tags: ['autodocs']
 } satisfies Meta<typeof DigitalEncyclopediaScreen>

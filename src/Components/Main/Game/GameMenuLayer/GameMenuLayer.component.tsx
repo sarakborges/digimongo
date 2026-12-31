@@ -2,7 +2,7 @@ import type { FC } from 'react'
 
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
-import { DigitalEncyclopediaScreen } from '@/Components/Main/Game/DigitalEncyclopediaScreen'
+import { DigitalEncyclopediaScreen } from '@/Components/pages/DigitalEncyclopediaScreen'
 import type { GameMenuLayerProps } from '@/Components/Main/Game/GameMenuLayer/GameMenuLayer.type'
 import { InventoryScreen } from '@/Components/Main/Game/InventoryScreen'
 import { MainMenuScreen } from '@/Components/Main/Game/MainMenuScreen'
