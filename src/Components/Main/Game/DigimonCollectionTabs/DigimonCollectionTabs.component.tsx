@@ -1,11 +1,11 @@
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 
+import type { TabOption } from '@/Components/Main/Game/TabBar'
+import { TabBar } from '@/Components/Main/Game/TabBar'
 import type {
   CollectionTab,
   DigimonCollectionTabsProps
 } from '@/Components/Main/Game/DigimonCollectionTabs/DigimonCollectionTabs.type'
-import { GameTabs } from '@/Components/Main/Game/GameTabs'
-import type { GameTabOption } from '@/Components/Main/Game/GameTabs'
 
 export function DigimonCollectionTabs({
   activeTab,
@@ -13,7 +13,7 @@ export function DigimonCollectionTabs({
   digitamaCount,
   onChange
 }: DigimonCollectionTabsProps) {
-  const tabs: GameTabOption<CollectionTab>[] = [
+  const tabs: TabOption<CollectionTab>[] = [
     {
       value: 'digimons',
       label: getTexts('GAME_COLLECTION_TITLE'),
@@ -31,7 +31,7 @@ export function DigimonCollectionTabs({
   ]
 
   return (
-    <GameTabs
+    <TabBar
       activeTab={activeTab}
       tabs={tabs}
       ariaLabel={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
