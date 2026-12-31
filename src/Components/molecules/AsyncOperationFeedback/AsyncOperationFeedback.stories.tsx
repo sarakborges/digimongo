@@ -1,11 +1,9 @@
-import type { ComponentProps } from 'react'
-
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback/AsyncOperationFeedback.component'
+import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback'
 
 const meta = {
-  title: 'Components/molecules/AsyncOperationFeedback/AsyncOperationFeedback',
+  title: 'Components/molecules/AsyncOperationFeedback',
   component: AsyncOperationFeedback,
   tags: ['autodocs']
 } satisfies Meta<typeof AsyncOperationFeedback>
@@ -17,7 +15,25 @@ export const Default: Story = {
   args: {
     isSaving: false,
     errorMessage: null,
-    retryLabel: 'Sample value',
+    retryLabel: 'Retry',
     onRetry: async () => undefined
-  } as unknown as ComponentProps<typeof AsyncOperationFeedback>
+  }
+}
+
+export const Saving: Story = {
+  args: {
+    isSaving: true,
+    errorMessage: null,
+    retryLabel: 'Retry',
+    onRetry: async () => undefined
+  }
+}
+
+export const Error: Story = {
+  args: {
+    isSaving: false,
+    errorMessage: 'Unable to save.',
+    retryLabel: 'Retry',
+    onRetry: async () => undefined
+  }
 }
