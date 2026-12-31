@@ -2,7 +2,7 @@ import { type FC, useState } from 'react'
 
 import { DIGIMON_FALLBACK_ARTWORK } from '@/Constants/Digimon.constants'
 
-import type { DigimonArtworkProps } from '@/Components/Main/Game/DigimonArtwork/DigimonArtwork.type'
+import type { DigimonArtworkProps } from '@/Components/atoms/DigimonArtwork/DigimonArtwork.type'
 
 const DigimonArtworkImage: FC<DigimonArtworkProps> = ({
   src,

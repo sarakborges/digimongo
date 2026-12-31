@@ -2,10 +2,10 @@ import type { ComponentProps } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork/DigimonArtwork.component'
+import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork/DigimonArtwork.component'
 
 const meta = {
-  title: 'Components/Main/Game/DigimonArtwork/DigimonArtwork',
+  title: 'Components/atoms/DigimonArtwork/DigimonArtwork',
   component: DigimonArtwork,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonArtwork>

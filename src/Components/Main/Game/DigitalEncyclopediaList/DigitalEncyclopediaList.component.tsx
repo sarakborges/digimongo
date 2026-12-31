@@ -6,7 +6,7 @@ import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 
-import { DigimonArtwork } from '@/Components/Main/Game/DigimonArtwork'
+import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
 import '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.style.css'
 import type { DigitalEncyclopediaListProps } from '@/Components/Main/Game/DigitalEncyclopediaList/DigitalEncyclopediaList.type'
 import { GameDataView } from '@/Components/Main/Game/GameDataView'
