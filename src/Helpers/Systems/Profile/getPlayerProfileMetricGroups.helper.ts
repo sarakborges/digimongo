@@ -1,19 +1,9 @@
 import type { PlayerProfile } from '../../../Types'
 import { getTexts } from '../../Language'
-import {
-  type PlayerProfileCategoryMetricGroup,
-  getPlayerProfileCategoryMetrics
-} from './getPlayerProfileCategoryMetrics.helper'
+import { getPlayerProfileCategoryMetrics } from './getPlayerProfileCategoryMetrics.helper'
 
-export type PlayerProfileMetricGroup = {
-  title: string
-  metrics: [string, number][]
-}
-
-export type PlayerProfileMetricGroups = {
-  metricGroups: PlayerProfileMetricGroup[]
-  categoryGroups: PlayerProfileCategoryMetricGroup[]
-}
+import type { PlayerProfileMetricGroup } from './PlayerProfileMetricGroup.Type'
+import type { PlayerProfileMetricGroups } from './PlayerProfileMetricGroups.Type'
 
 export function getPlayerProfileMetricGroups(
   profile: PlayerProfile

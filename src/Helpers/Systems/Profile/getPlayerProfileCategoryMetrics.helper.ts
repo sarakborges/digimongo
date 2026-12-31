@@ -2,16 +2,8 @@ import type { DigimonAttribute, PlayerProfileStatistics } from '../../../Types'
 import { getDigimonAttributePresentation } from '../../Digimon/getDigimonAttributePresentation.helper'
 import { getTexts } from '../../Language'
 
-export type PlayerProfileCategoryMetric = {
-  label: string
-  value: number
-  imagePath?: string
-}
-
-export type PlayerProfileCategoryMetricGroup = {
-  title: string
-  metrics: PlayerProfileCategoryMetric[]
-}
+import type { PlayerProfileCategoryMetric } from './PlayerProfileCategoryMetric.Type'
+import type { PlayerProfileCategoryMetricGroup } from './PlayerProfileCategoryMetricGroup.Type'
 
 const fieldImagePaths: Record<string, string> = {
   'Dark Area': '/fields/da.png',
