@@ -1,10 +1,10 @@
 import type { CatalogItem, ItemCategory } from '@/Types'
 
-import { GIFT_ITEM } from './gift.item'
-import { GIFTS_ITEM_CATEGORY } from './gifts.item-category'
+import { GIFT_ITEM } from './Gift.Item'
+import { GIFTS_ITEM_CATEGORY } from './Gifts.ItemCategory-category'
 
-export { GIFT_ITEM } from './gift.item'
-export { GIFTS_ITEM_CATEGORY } from './gifts.item-category'
+export { GIFT_ITEM } from './Gift.Item'
+export { GIFTS_ITEM_CATEGORY } from './Gifts.ItemCategory-category'
 
 export const ITEM_CATEGORIES: ItemCategory[] = [GIFTS_ITEM_CATEGORY]
 
