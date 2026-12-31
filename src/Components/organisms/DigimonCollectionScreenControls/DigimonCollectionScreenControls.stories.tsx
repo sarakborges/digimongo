@@ -1,12 +1,9 @@
-import type { ComponentProps } from 'react'
-
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DigimonCollectionScreenControls } from '@/Components/Main/Game/DigimonCollectionScreenControls/DigimonCollectionScreenControls.component'
+import { DigimonCollectionScreenControls } from '@/Components/organisms/DigimonCollectionScreenControls'
 
 const meta = {
-  title:
-    'Components/Main/Game/DigimonCollectionScreenControls/DigimonCollectionScreenControls',
+  title: 'Components/organisms/DigimonCollectionScreenControls',
   component: DigimonCollectionScreenControls,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonCollectionScreenControls>
@@ -21,5 +18,5 @@ export const Default: Story = {
     sortDirection: 'ascending',
     onFormatChange: () => undefined,
     onSortChange: () => undefined
-  } as unknown as ComponentProps<typeof DigimonCollectionScreenControls>
+  }
 }

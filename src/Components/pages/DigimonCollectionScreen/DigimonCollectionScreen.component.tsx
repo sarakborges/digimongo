@@ -10,13 +10,13 @@ import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
 import { DigimonCollectionDigimonPage } from '@/Components/Main/Game/DigimonCollectionDigimonPage'
 import { DigimonCollectionSearch } from '@/Components/Main/Game/DigimonCollectionSearch'
-import { DigimonCollectionScreenControls } from '@/Components/Main/Game/DigimonCollectionScreenControls'
 import { DigitamaCollectionList } from '@/Components/Main/Game/DigitamaCollectionList'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { DigimonCollectionTabs } from '@/Components/molecules/DigimonCollectionTabs'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { SwipePages } from '@/Components/molecules/SwipePages'
+import { DigimonCollectionScreenControls } from '@/Components/organisms/DigimonCollectionScreenControls'
 import type { DigimonCollectionScreenProps } from '@/Components/pages/DigimonCollectionScreen/DigimonCollectionScreen.type'
 
 export const DigimonCollectionScreen: FC<DigimonCollectionScreenProps> = ({

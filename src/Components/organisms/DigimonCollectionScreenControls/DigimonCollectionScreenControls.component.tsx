@@ -6,7 +6,7 @@ import { getTexts } from '@/Helpers/Language'
 import { ListViewControls } from '@/Components/molecules/ListViewControls'
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
-import type { DigimonCollectionScreenControlsProps } from '@/Components/Main/Game/DigimonCollectionScreenControls/DigimonCollectionScreenControls.type'
+import type { DigimonCollectionScreenControlsProps } from '@/Components/organisms/DigimonCollectionScreenControls/DigimonCollectionScreenControls.type'
 
 export function DigimonCollectionScreenControls({
   format,
