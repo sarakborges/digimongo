@@ -7,7 +7,7 @@ import type {
   InventoryScreenTab,
   InventorySortDirection,
   InventorySortMethod
-} from './Inventory.type'
+} from './Inventory.Type'
 import { getInventoryItemCategories } from './GetInventoryItemCategories.Helper'
 import { getInventoryResourceCategories } from './GetInventoryResourceCategories.Helper'
 import { getInventorySortComparator } from './GetInventorySortComparator.Helper'

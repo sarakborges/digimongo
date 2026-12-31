@@ -5,7 +5,7 @@ import type {
   InventoryCategoryGroup,
   InventorySortComparator,
   OwnedCatalogItem
-} from './Inventory.type'
+} from './Inventory.Type'
 import { getInventoryCodeCategories } from './GetInventoryCodeCategories.Helper'
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 

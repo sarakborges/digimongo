@@ -3,7 +3,7 @@ import type {
   InventorySortDirection,
   InventorySortMethod,
   OwnedCatalogItem
-} from './Inventory.type'
+} from './Inventory.Type'
 
 export function getInventorySortComparator(
   method: InventorySortMethod,

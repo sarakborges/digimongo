@@ -5,7 +5,7 @@ import type {
   InventoryCategoryGroup,
   InventorySortComparator,
   OwnedCatalogItem
-} from './Inventory.type'
+} from './Inventory.Type'
 import { getInventoryItemTexts } from './GetInventoryItemTexts.Helper'
 
 const inventoryCategoryTextKeys: Partial<
