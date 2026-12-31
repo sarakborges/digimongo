@@ -1,7 +1,7 @@
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/molecules/CaptureRewardsResourceList/CaptureRewardsResourceList.style.css'
-import type { CaptureRewardsResourceListProps } from '@/Components/molecules/CaptureRewardsResourceList/CaptureRewardsResourceList.type'
+import '@/Components/molecules/CaptureRewardsResourceList/CaptureRewardsResourceList.Style.css'
+import type { CaptureRewardsResourceListProps } from '@/Components/molecules/CaptureRewardsResourceList/CaptureRewardsResourceList.Type'
 
 export function CaptureRewardsResourceList({
   entries,
