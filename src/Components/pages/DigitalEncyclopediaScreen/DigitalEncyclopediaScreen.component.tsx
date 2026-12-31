@@ -2,23 +2,23 @@ import { FaArrowDownAZ, FaLayerGroup, FaShieldHalved } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 import { useDigitalEncyclopedia } from '@/Helpers/Systems/Encyclopedia'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { ListViewControls } from '@/Components/molecules/ListViewControls'
 import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 import '@/Components/pages/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.style.css'
-import type { DigitalEncyclopediaScreenProps } from '@/Components/pages/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.type'
 import { DigitalEncyclopediaScreenContent } from '@/Components/organisms/DigitalEncyclopediaScreenContent'
 import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import type { DigitalEncyclopediaSortMethod } from '@/Types'
 
-export function DigitalEncyclopediaScreen({
-  showIntroduction,
-  onDismissIntroduction
-}: DigitalEncyclopediaScreenProps) {
+export function DigitalEncyclopediaScreen() {
   const screen = useDigitalEncyclopedia()
+  const { profile, markPageSeen } = usePlayerProfile()
+  const showIntroduction =
+    !profile?.seenPages.includes('encyclopedia')
   const sortOptions: ListSortOption<DigitalEncyclopediaSortMethod>[] = [
     {
       value: 'name',
@@ -82,7 +82,9 @@ export function DigitalEncyclopediaScreen({
         <FirstVisitIntroductionModal
           title={getTexts('GAME_ENCYCLOPEDIA_INTRODUCTION_TITLE')}
           description={getTexts('GAME_ENCYCLOPEDIA_INTRODUCTION_DESCRIPTION')}
-          onContinue={onDismissIntroduction}
+          onContinue={() => {
+            void markPageSeen('encyclopedia')
+          }}
         />
       )}
     </ScreenLayout>
