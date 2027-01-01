@@ -1,5 +1,4 @@
 import { useSelectWorldEncounter } from './UseSelectWorldEncounter.Hook'
-import { useWorldInteractionSelection } from './UseWorldInteractionSelection.Hook'
 import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 
@@ -16,17 +15,14 @@ export function useGameWorldInteractions() {
   const setSelectedDungeon = useWorldInteractionStore(
     (state) => state.setSelectedDungeon
   )
-  const handlePointOfInterestSelect = useWorldInteractionSelection(
-    setSelectedPointOfInterest
-  )
-  const handleDungeonSelect = useWorldInteractionSelection(setSelectedDungeon)
   const handleEncounterSelect = useSelectWorldEncounter(
     setSelectedEncounter,
     onTransition
   )
+
   return {
-    handlePointOfInterestSelect,
-    handleDungeonSelect,
+    handlePointOfInterestSelect: setSelectedPointOfInterest,
+    handleDungeonSelect: setSelectedDungeon,
     handleEncounterSelect
   }
 }
