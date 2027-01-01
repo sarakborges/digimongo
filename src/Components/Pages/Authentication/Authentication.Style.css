@@ -10,7 +10,7 @@
   color: var(--palette-white);
   isolation: isolate;
 
-  animation: authentication-screen-enter var(--game-screen-enter-duration)
+  animation: authentication-screen-enter var(--ui-transition-duration)
     ease-out both;
 }
 @keyframes authentication-screen-enter {

@@ -5,7 +5,7 @@
   background: var(--palette-white);
   opacity: 1;
   pointer-events: none;
-  animation: game-capture-flash var(--game-capture-flash-duration) ease-out
+  animation: game-capture-flash 760ms ease-out
     forwards;
 }
 

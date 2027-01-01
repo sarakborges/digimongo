@@ -39,7 +39,7 @@
   overflow: auto;
   pointer-events: auto;
   isolation: isolate;
-  animation: game-list-sort-screen-enter var(--ui-dialog-enter-duration)
+  animation: game-list-sort-screen-enter var(--ui-transition-duration)
     ease-out both;
 }
 
