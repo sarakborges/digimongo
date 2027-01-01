@@ -25,6 +25,8 @@ export async function collectPointOfInterestReward(
   if (
     !isNonNegativeSafeInteger(result.cooldownUntil) ||
     result.cooldownUntil === 0 ||
+    !isNonNegativeSafeInteger(result.serverTime) ||
+    result.serverTime === 0 ||
     !isRecord(rewards)
   ) {
     throw new Error('The server returned invalid Access Point rewards.')
@@ -76,6 +78,7 @@ export async function collectPointOfInterestReward(
 
   return {
     cooldownUntil: result.cooldownUntil,
+    serverTime: result.serverTime,
     rewards: {
       experience: rewards.experience,
       dailyBonus: rewards.dailyBonus,

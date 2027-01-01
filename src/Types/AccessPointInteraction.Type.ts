@@ -16,5 +16,6 @@ export type AccessPointRewards = {
 
 export type AccessPointInteractionResult = {
   cooldownUntil: number
+  serverTime: number
   rewards: AccessPointRewards
 }
