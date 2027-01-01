@@ -7,10 +7,10 @@ import { useAsyncOperation } from '@/Helpers/Systems/AsyncOperation'
 
 import { Button } from '@/DesignSystem/Button'
 
-import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback'
+import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback/Index'
 import { DigimonTrainingConfirmationModal } from '@/Components/organisms/DigimonTrainingConfirmationModal'
-import '@/Components/organisms/DigimonTrainingPanelAction/DigimonTrainingPanelAction.style.css'
-import type { DigimonTrainingPanelActionProps } from '@/Components/organisms/DigimonTrainingPanelAction/DigimonTrainingPanelAction.type'
+import '@/Components/organisms/DigimonTrainingPanelAction/DigimonTrainingPanelAction.Style.css'
+import type { DigimonTrainingPanelActionProps } from '@/Components/organisms/DigimonTrainingPanelAction/DigimonTrainingPanelAction.Type'
 
 export function DigimonTrainingPanelAction({
   digimon,
