@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+
 import type { SpeciesIdentityProps } from './SpeciesIdentity.Type'
 import { FaPencil } from 'react-icons/fa6'
 
@@ -14,7 +16,8 @@ import './SpeciesIdentity.Style.css'
 export function SpeciesIdentity({
   displayName,
   species,
-  onRequestRename
+  onRequestRename,
+  visualProgress
 }: SpeciesIdentityProps) {
   const { attribute, attributeImage } = getDigimonAttributePresentation(
     species?.attribute
@@ -22,13 +25,24 @@ export function SpeciesIdentity({
 
   return (
     <div className="digimon-species-identity">
-      <div className="digimon-species-identity-visual">
-        <DigimonArtwork
-          className="digimon-species-identity-artwork"
-          src={species?.image}
-          alt={species?.name ?? ''}
-          draggable={false}
-        />
+      <div
+        className="digimon-species-identity-progress-ring"
+        data-progress={visualProgress !== undefined}
+        style={
+          visualProgress === undefined
+            ? undefined
+            : ({ '--level-progress': visualProgress + '%' } as CSSProperties)
+        }
+      >
+        <div className="digimon-species-identity-progress-ring-background" />
+        <div className="digimon-species-identity-visual">
+          <DigimonArtwork
+            className="digimon-species-identity-artwork"
+            src={species?.image}
+            alt={species?.name ?? ''}
+            draggable={false}
+          />
+        </div>
       </div>
       <div className="digimon-species-identity-details">
         <div className="digimon-species-identity-name-row">

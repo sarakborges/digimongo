@@ -85,11 +85,7 @@
   --capture-screen-arena-min-height: 250px;
   --digimon-details-classification-divider-height: 22px;
   --digimon-details-appraisal-star-size: 13px;
-  --digimon-details-cp-arc-size: 212px;
-  --digimon-details-cp-arc-left: 74px;
   --digimon-evolution-requirement-quantity-min-width: 18px;
-  --digimon-species-identity-visual-size: 204px;
-  --digimon-species-identity-artwork-size: 167px;
   --world-point-screen-image-frame-size: 224px;
 
   /* Shared component dimensions */
