@@ -18,7 +18,7 @@ import { InventoryScreenStatus } from '@/Components/molecules/InventoryScreenSta
 import { ListViewControls } from '@/Components/molecules/ListViewControls/Index'
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen/Index'
 import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.Type'
-import { InventoryScreenTabPage } from '@/Components/organisms/InventoryScreenTabPage'
+import { InventoryScreenTabPage } from '@/Components/organisms/InventoryScreenTabPage/Index'
 
 const inventoryTabValues: readonly InventoryScreenTab[] = ['items', 'resources']
 

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { useInventoryDisplayFormatStore } from '@/stores/InventoryDisplayFormat.Store'
 
-import { InventoryScreenTabPage } from '@/Components/organisms/InventoryScreenTabPage'
+import { InventoryScreenTabPage } from '@/Components/organisms/InventoryScreenTabPage/Index'
 
 const itemCategories = [
   {
