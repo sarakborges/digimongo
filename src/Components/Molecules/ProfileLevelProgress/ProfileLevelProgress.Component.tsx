@@ -1,5 +1,7 @@
 import type { ProfileLevelProgressProps } from './ProfileLevelProgress.Type'
 
+import { PLAYER_MAX_LEVEL } from '@/Constants/PlayerProgression.Constants'
+
 import { getTextLocale, getTexts } from '@/Helpers/Language/Index'
 import { getPlayerExperienceProgress } from '@/Helpers/Progression/GetPlayerExperienceProgress.Helper'
 
@@ -14,7 +16,7 @@ export function ProfileLevelProgress({
   const progress = getPlayerExperienceProgress(experience)
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
   const experienceProgressLabel =
-    progress.level >= 50
+    progress.level >= PLAYER_MAX_LEVEL
       ? getTexts('GAME_PLAYER_PROFILE_MAX_LEVEL')
       : getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_PROGRESS_VALUE', {
           '{{CURRENT}}': numberFormatter.format(progress.currentLevelXp),
