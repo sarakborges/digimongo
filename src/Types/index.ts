@@ -79,7 +79,7 @@ export type { DigimonTrainingCost } from './DigimonTraining.type'
 export type { TestToken } from './TestToken.type'
 export type {
   DigimonDetailsScreenSwipeDirection
-} from './DigimonDetailsScreen.type'
+} from './DigimonDetailsScreen.Type'
 export type { CatalogItem, ItemCategory } from './ItemCatalog.type'
 export type { PlayerInventoryItem } from './PlayerInventory.type'
 
