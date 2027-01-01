@@ -1,9 +1,9 @@
-import { ProfileMetricsList } from './ProfileMetricsList.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { ProfileMetricsList } from '@/Components/molecules/ProfileMetricsList/Index'
+
 const meta = {
-  title:
-    'Components/molecules/ProfileMetricsList/ProfileMetricsList',
+  title: 'Components/molecules/ProfileMetricsList',
   component: ProfileMetricsList,
   tags: ['autodocs']
 } satisfies Meta<typeof ProfileMetricsList>
