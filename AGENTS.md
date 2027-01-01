@@ -92,7 +92,8 @@ Um elemento nativo isolado, como um `span`, não justifica por si só um compone
 - Cada entidade individual deve ter um arquivo `.ts` próprio no diretório do domínio, com sufixo semântico. O nome-base preserva o identificador canônico do catálogo: Digimons mantêm a grafia oficial em PascalCase (`Agumon.digimon.ts`, `DORUmon.digimon.ts`); catálogos com identificadores normalizados usam kebab-case (`san-no-awa-fast.attack.ts`, `digimental-courage.item.ts`, `baumon-to-loogamon.pattern.ts`); `ReferenceAttacks` preserva os identificadores estáveis em minúsculas (`drillhornspecial.reference-attack.ts`). Não alterar a grafia de nomes oficiais nem inventar separadores para IDs que não os possuem.
 - O `index.ts` do domínio exporta explicitamente as entidades desse diretório. Não criar arquivos que apenas reexportem módulos intermediários sem agregar uma API útil.
 - Não manter catálogos de entidades como grandes arrays JSON quando cada entrada pode ser um arquivo tipado individual.
-- Reservar `src/GameData/Catalogs` para conjuntos de dados do mundo e composições que sejam catálogos de fato, como wild Digimon pools, nests e configurações equivalentes.
+- Pools, perfis, modificadores, pontos e áreas de spawn são dados de domínio exclusivos do backend. Não manter cópias desses dados no frontend.
+- O frontend recebe instâncias já resolvidas em `WorldSnapshot.spawns` pelo `world.snapshot`; não seleciona espécies, aplica pesos/modificadores nem gera encontros naturais.
 - Não usar `catalog-manifest`; a lista de entidades é determinada pelos exports do diretório do domínio.
 
 ### Sistemas, helpers e domínio
