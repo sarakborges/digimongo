@@ -1,4 +1,4 @@
-import { DigimonAttackTable } from './DigimonAttackTable.component'
+import { DigimonAttackTable } from '@/Components/organisms/DigimonAttackTable/Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const rows = [

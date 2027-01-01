@@ -1,7 +1,7 @@
 import { getDigimonReferenceAttacks } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 
-import { DigimonAttackTable } from '@/Components/organisms/DigimonAttackTable'
+import { DigimonAttackTable } from '@/Components/organisms/DigimonAttackTable/Index'
 import '@/Components/organisms/DigimonAttacksSection/DigimonAttacksSection.Style.css'
 import type { DigimonAttacksSectionProps } from '@/Components/organisms/DigimonAttacksSection/DigimonAttacksSection.Type'
 

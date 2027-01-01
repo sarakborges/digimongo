@@ -1,7 +1,7 @@
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/organisms/DigimonAttackTable/DigimonAttackTable.style.css'
-import type { DigimonAttackTableProps } from '@/Components/organisms/DigimonAttackTable/DigimonAttackTable.type'
+import '@/Components/organisms/DigimonAttackTable/DigimonAttackTable.Style.css'
+import type { DigimonAttackTableProps } from '@/Components/organisms/DigimonAttackTable/DigimonAttackTable.Type'
 
 export function DigimonAttackTable({
   rows,
