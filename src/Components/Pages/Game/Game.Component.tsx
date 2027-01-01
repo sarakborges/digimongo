@@ -6,15 +6,11 @@ import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 import { LevelUpModal } from '@/Components/Organisms/LevelUpModal/Index'
 import { LoadingScreen } from '@/Components/Organisms/LoadingScreen/Index'
 import { RequestOverlay } from '@/Components/Organisms/RequestOverlay/Index'
-import {
-  SceneScreenLayers
-} from '@/Components/Organisms/SceneScreenLayers/Index'
+import { SceneScreenLayers } from '@/Components/Organisms/SceneScreenLayers/Index'
 import { SceneWorldLayers } from '@/Components/Organisms/SceneWorldLayers/Index'
 import { WorldOverlay } from '@/Components/Organisms/WorldOverlay/Index'
 import { CaptureScreen } from '@/Components/Pages/CaptureScreen/Index'
-import {
-  CaptureSuccessScreen
-} from '@/Components/Pages/CaptureSuccessScreen/Index'
+import { CaptureSuccessScreen } from '@/Components/Pages/CaptureSuccessScreen/Index'
 import { Onboarding } from '@/Components/Pages/Onboarding/Index'
 
 import './Game.Style.css'
