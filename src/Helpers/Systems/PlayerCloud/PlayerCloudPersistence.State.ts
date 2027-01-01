@@ -1,4 +1,4 @@
-import type { PlayerCloudPersistenceState } from './PlayerCloudPersistence.type'
+import type { PlayerCloudPersistenceState } from './PlayerCloudPersistence.Type'
 
 export const playerCloudPersistenceState: PlayerCloudPersistenceState = {
   pendingPatch: {},
