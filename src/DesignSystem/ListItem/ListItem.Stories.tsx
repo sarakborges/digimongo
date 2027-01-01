@@ -1,11 +1,9 @@
-import type { ComponentProps } from 'react'
-
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { ListItem } from '@/DesignSystem/ListItem'
+import { ListItem } from '@/DesignSystem/ListItem/Index'
 
 const meta = {
-  title: 'Design System/ListItem/ListItem',
+  title: 'Design System/ListItem',
   component: ListItem,
   tags: ['autodocs']
 } satisfies Meta<typeof ListItem>
@@ -23,5 +21,22 @@ export const Default: Story = {
       </>
     ),
     trailing: 'Meta'
-  } as unknown as ComponentProps<typeof ListItem>
+  }
+}
+
+export const Compact: Story = {
+  args: {
+    density: 'compact',
+    leading: 'Icon',
+    content: <strong data-slot="title">Digital energy</strong>,
+    trailing: '100'
+  }
+}
+
+export const Interactive: Story = {
+  args: {
+    leading: 'Icon',
+    content: <strong data-slot="title">Agumon</strong>,
+    onClick: () => undefined
+  }
 }

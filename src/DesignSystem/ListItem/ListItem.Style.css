@@ -31,10 +31,14 @@
   height: var(--list-item-icon-size);
 }
 
-.list-item[data-leading-size='artwork'] [data-slot='leading'] {
+.list-item [data-slot='leading']:has(> [data-leading-size='artwork']) {
   flex-basis: var(--list-item-artwork-size);
   width: var(--list-item-artwork-size);
   height: var(--list-item-artwork-size);
+}
+
+.list-item [data-slot='leading'] > [data-leading-size] {
+  display: contents;
 }
 
 .list-item [data-slot='copy'] {

@@ -1,10 +1,9 @@
 import { Button } from '@/DesignSystem/Button'
-import type { ListItemProps } from '@/DesignSystem/ListItem/ListItem.type'
-import '@/DesignSystem/ListItem/ListItem.style.css'
+import type { ListItemProps } from '@/DesignSystem/ListItem/ListItem.Type'
+import '@/DesignSystem/ListItem/ListItem.Style.css'
 
 export function ListItem({
   leading,
-  leadingSize,
   density,
   content,
   trailing,
@@ -19,12 +18,7 @@ export function ListItem({
   )
 
   return (
-    <div
-      className="list-item"
-      data-density={density}
-      data-leading-size={leadingSize}
-      role="listitem"
-    >
+    <div className="list-item" data-density={density} role="listitem">
       {onClick ? (
         <Button
           type="button"

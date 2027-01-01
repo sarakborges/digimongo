@@ -7,7 +7,7 @@ import {
 } from '@/Helpers/Systems/Friends/Index'
 
 import { Button } from '@/DesignSystem/Button'
-import { ListItem } from '@/DesignSystem/ListItem'
+import { ListItem } from '@/DesignSystem/ListItem/Index'
 
 import { PlayerAvatarIcon } from '@/Components/atoms/PlayerAvatarIcon'
 import type { FriendRequestItemProps } from '@/Components/molecules/FriendRequestItem/FriendRequestItem.Type'

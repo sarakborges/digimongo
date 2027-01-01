@@ -1,6 +1,6 @@
 import { DataGrid } from '@/DesignSystem/DataGrid/Index'
 import { DataGridEntry } from '@/DesignSystem/DataGridEntry/Index'
-import { ListItem } from '@/DesignSystem/ListItem'
+import { ListItem } from '@/DesignSystem/ListItem/Index'
 
 import '@/Components/organisms/DataView/DataView.Style.css'
 import type { DataViewProps } from '@/Components/organisms/DataView/DataView.Type'
@@ -59,8 +59,11 @@ export function DataView<Item extends { id: string | number }>({
               return (
                 <ListItem
                   key={item.id}
-                  leading={presentation.visual}
-                  leadingSize={presentation.leadingSize}
+                  leading={
+                    <span data-leading-size={presentation.leadingSize}>
+                      {presentation.visual}
+                    </span>
+                  }
                   content={
                     <>
                       <strong data-slot="title">{presentation.title}</strong>
