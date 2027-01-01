@@ -112,7 +112,7 @@ export type {
   WorldSnapshot,
   DungeonFeatureCollection,
   DungeonMapFeatureProperties
-} from './WorldSnapshot.type'
+} from './WorldSnapshot.Type'
 export type { DigimonDecomposeActionResult } from './DigimonDecomposeActionResult.Type'
 export type { GameNotification } from './GameNotification.type'
 export type { DigimonTrainingConfirmationDetails } from './DigimonTrainingConfirmationDetails.Type'

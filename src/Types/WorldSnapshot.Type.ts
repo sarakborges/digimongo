@@ -1,4 +1,4 @@
-import type { AccessPointFeatureCollection } from './AccessPointFeature.type'
+import type { AccessPointFeatureCollection } from './AccessPointFeature.Type'
 import type { SpawnInstance } from './SpawnInstance.type'
 import type { FeatureCollection, Point } from 'geojson'
 
