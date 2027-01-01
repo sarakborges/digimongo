@@ -30,7 +30,7 @@ export type {
   DigimonPattern,
   DigimonPatternRequirement,
   DigimonPatternRequirementType
-} from './DigimonPattern.type'
+} from './DigimonPattern.Type'
 export type { GameToast } from './GameToast.type'
 export type {
   GameScreen,
