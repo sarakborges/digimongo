@@ -1,4 +1,4 @@
-import type { DigimonEvolutionSelection } from './DigimonPattern.type'
+import type { DigimonEvolutionSelection } from './DigimonPattern.Type'
 
 export type DigimonDetailsCarouselAction =
   | { type: 'train' }
