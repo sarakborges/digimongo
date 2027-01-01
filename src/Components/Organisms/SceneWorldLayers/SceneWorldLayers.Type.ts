@@ -1,7 +1,7 @@
-import type { useGameWorldSession } from '@/Helpers/Systems/Game/UseGameWorldSession.Hook'
+import type { useGameCaptureFlow } from '@/Helpers/Systems/Capture/Index'
 
 type WorldCapture = Pick<
-  ReturnType<typeof useGameWorldSession>['capture'],
+  ReturnType<typeof useGameCaptureFlow>,
   | 'lastCaptureRewards'
   | 'pendingSpeciesId'
   | 'isSavingCapture'
