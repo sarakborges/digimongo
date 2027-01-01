@@ -193,7 +193,7 @@ const htmlFile = path.join(root, 'index.html')
 if (existsSync(htmlFile)) {
   const content = readFileSync(htmlFile, 'utf8')
   let count = 0
-  const updated = content.replace(/\\b(src|href)\\s*=\\s*(["'])(.*?)\\2/gi, (match, attribute, quote, specifier) => {
+  const updated = content.replace(/\b(src|href)\s*=\s*(["'])(.*?)\2/gi, (match, attribute, quote, specifier) => {
     const next = resolveTarget(htmlFile, specifier)
     if (!next || next === specifier) return match
     count += 1
