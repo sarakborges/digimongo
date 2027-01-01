@@ -117,10 +117,13 @@ for (const [, destination] of renameMap) {
 
 function resolveTarget(importer, specifier) {
   const alias = specifier.startsWith('@/')
-  if (!alias && !specifier.startsWith('.')) return null
+  const rootRelative = specifier.startsWith('/') && !specifier.startsWith('//')
+  if (!alias && !rootRelative && !specifier.startsWith('.')) return null
   const base = alias
     ? path.join(sourceRoot, specifier.slice(2))
-    : path.resolve(path.dirname(importer), specifier)
+    : rootRelative
+      ? path.join(root, specifier.slice(1))
+      : path.resolve(path.dirname(importer), specifier)
   const candidates = [base]
   if (!path.extname(base)) {
     for (const extension of extensions) candidates.push(base + extension)
@@ -136,6 +139,8 @@ function resolveTarget(importer, specifier) {
   let next
   if (alias) {
     next = '@/' + path.relative(sourceRoot, newTargetAbsolute).split(path.sep).join('/')
+  } else if (rootRelative) {
+    next = '/' + path.relative(root, newTargetAbsolute).split(path.sep).join('/')
   } else {
     next = path.relative(path.dirname(path.join(root, newImporter)), newTargetAbsolute).split(path.sep).join('/')
     if (!next.startsWith('.')) next = './' + next
@@ -183,13 +188,27 @@ for (const file of files.filter(item => /\.(?:[cm]?[jt]sx?|css|scss|json)$/i.tes
   if (updated !== content) updates.push({ file, content: updated, count: edits.length })
 }
 
+// Keep HTML entry points and asset links in sync with renamed files under src.
+const htmlFile = path.join(root, 'index.html')
+if (existsSync(htmlFile)) {
+  const content = readFileSync(htmlFile, 'utf8')
+  let count = 0
+  const updated = content.replace(/\\b(src|href)\\s*=\\s*(["'])(.*?)\\2/gi, (match, attribute, quote, specifier) => {
+    const next = resolveTarget(htmlFile, specifier)
+    if (!next || next === specifier) return match
+    count += 1
+    return attribute + '=' + quote + next + quote
+  })
+  if (updated !== content) updates.push({ file: htmlFile, content: updated, count })
+}
+
 const moves = [...renameMap].filter(([source, destination]) => source !== destination)
 console.log('Renomeações:', moves.length)
-console.log('Imports/exports atualizados:', updates.reduce((sum, item) => sum + item.count, 0))
+console.log('Imports/exports e referências HTML atualizados:', updates.reduce((sum, item) => sum + item.count, 0))
 for (const [source, destination] of moves) console.log(source + ' -> ' + destination)
 
 if (!write) {
-  console.log('\nSimulação. Para aplicar: npm run standardize:names -- --write')
+  console.log('\nSimulação. Para aplicar: node scripts/StandardizeNames.mjs --write')
   process.exit(0)
 }
 
