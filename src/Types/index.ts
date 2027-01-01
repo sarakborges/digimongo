@@ -64,7 +64,7 @@ export type {
 } from './Swipe.type'
 export type { Coordinates } from './Coordinates.Type'
 export type { PlayerFriendSortMethod } from './PlayerFriendSortMethod.Type'
-export type { PlayerProfile } from './PlayerProfile.type'
+export type { PlayerProfile } from './PlayerProfile.Type'
 export type {
   PlayerFriend,
   PlayerFriendGiftActionResult,

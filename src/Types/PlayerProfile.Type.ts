@@ -1,5 +1,5 @@
-import type { PlayerDailyStreaks } from './DailyActivityStreak.type'
-import type { DigimonCollectionSort } from './DigimonCollectionSort.type'
+import type { PlayerDailyStreaks } from './DailyActivityStreak.Type'
+import type { DigimonCollectionSort } from './DigimonCollectionSort.Type'
 import type { PlayerProfileStatistics } from './PlayerProfileStatistics.type'
 
 export type PlayerProfile = {
