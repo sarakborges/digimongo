@@ -6,8 +6,8 @@ import { getTexts } from '@/Helpers/Language'
 import { Button } from '@/DesignSystem/Button'
 import { Input } from '@/DesignSystem/Input'
 
-import '@/Components/organisms/AuthenticationForm/AuthenticationForm.style.css'
-import type { AuthenticationFormProps } from '@/Components/organisms/AuthenticationForm/AuthenticationForm.type'
+import '@/Components/organisms/AuthenticationForm/AuthenticationForm.Style.css'
+import type { AuthenticationFormProps } from '@/Components/organisms/AuthenticationForm/AuthenticationForm.Type'
 
 export function AuthenticationForm({
   mode,

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { AuthenticationForm } from '@/Components/organisms/AuthenticationForm'
+import { AuthenticationForm } from '@/Components/organisms/AuthenticationForm/Index'
 
 const meta = {
   title: 'Components/organisms/AuthenticationForm',
