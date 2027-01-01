@@ -5,7 +5,7 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import ReactDOM from 'react-dom/client'
 
 import { getTextLanguage, getTexts } from './Helpers/Language'
-import { queryClient } from './Helpers/Systems/Query/queryClient.helper'
+import { queryClient } from './Helpers/Systems/Query/QueryClient.Helper'
 
 import './Assets/Main.css'
 import 'maplibre-gl/dist/maplibre-gl.css'
