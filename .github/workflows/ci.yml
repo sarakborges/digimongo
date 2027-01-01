@@ -18,6 +18,36 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  merge-preview:
+    name: Preview main conflict resolution
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Preview merge preferring feature architecture in conflicts
+        shell: bash
+        run: |
+          git fetch origin main
+          set +e
+          git merge --no-commit --no-ff -X ours origin/main
+          merge_status=$?
+          set -e
+          echo "MERGE_EXIT=$merge_status"
+          git status --short
+          git diff --name-status --diff-filter=U
+          unmerged="$(git diff --name-only --diff-filter=U | wc -l)"
+          echo "UNMERGED_COUNT=$unmerged"
+          echo "STAGED_CHANGE_SUMMARY"
+          git diff --cached --stat
+          if [ "$unmerged" -gt 0 ]; then
+            exit 1
+          fi
+
   merge-conflict-check:
     name: Merge conflict check against main
     runs-on: ubuntu-latest
