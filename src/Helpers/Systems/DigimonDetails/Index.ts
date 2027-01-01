@@ -3,5 +3,5 @@ export { useDigimonDetailsScreenDialogs } from './UseDigimonDetailsScreenDialogs
 export { useDigimonDetailsAction } from './UseDigimonDetailsAction.Hook'
 export { useDigimonTrainingPanelData } from './UseDigimonTrainingPanelData.Hook'
 export type { UseDigimonDetailsCarouselProps } from './UseDigimonDetailsCarousel.Type'
-export type { DigimonDetailsScreenDialogsState } from './useDigimonDetailsScreenDialogs.hook'
+export type { DigimonDetailsScreenDialogsState } from './UseDigimonDetailsScreenDialogs.Hook'
 export { useDigimonDetailsPages } from './UseDigimonDetailsPages.Hook'
