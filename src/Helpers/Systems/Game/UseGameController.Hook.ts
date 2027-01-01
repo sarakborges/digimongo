@@ -46,7 +46,7 @@ export function useGameController() {
     loadingFinished &&
     activeGameScreen === 'map' &&
     !hasActiveWorldInteraction &&
-    !world.capture.lastCapturedDigimon
+    !world.capture.hasCaptureResult
 
   return {
     location,
