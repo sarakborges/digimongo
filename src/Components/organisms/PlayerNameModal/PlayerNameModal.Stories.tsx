@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { PlayerNameModal } from '@/Components/organisms/PlayerNameModal'
+import { PlayerNameModal } from '@/Components/organisms/PlayerNameModal/Index'
 
 const meta = {
   title: 'Components/organisms/PlayerNameModal',

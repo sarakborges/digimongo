@@ -6,8 +6,8 @@ import { Button } from '@/DesignSystem/Button'
 import { Input } from '@/DesignSystem/Input'
 import { Modal } from '@/DesignSystem/Modal/Index'
 
-import '@/Components/organisms/PlayerNameModal/PlayerNameModal.style.css'
-import type { PlayerNameModalProps } from '@/Components/organisms/PlayerNameModal/PlayerNameModal.type'
+import '@/Components/organisms/PlayerNameModal/PlayerNameModal.Style.css'
+import type { PlayerNameModalProps } from '@/Components/organisms/PlayerNameModal/PlayerNameModal.Type'
 
 export const PlayerNameModal: FC<PlayerNameModalProps> = ({
   error,

@@ -6,7 +6,7 @@ import { ScreenTransition } from '@/Components/templates/ScreenTransition'
 import { IntroductionDialog } from '@/Components/organisms/IntroductionDialog/Index'
 import type { OnboardingProps } from '@/Components/pages/Onboarding/Onboarding.type'
 import { OnboardingFrame } from '@/Components/templates/OnboardingFrame'
-import { PlayerNameModal } from '@/Components/organisms/PlayerNameModal'
+import { PlayerNameModal } from '@/Components/organisms/PlayerNameModal/Index'
 
 export const Onboarding: FC<OnboardingProps> = ({ onProfileCreated }) => {
   const flow = useOnboardingFlow({ onProfileCreated })
