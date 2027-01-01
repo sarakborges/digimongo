@@ -13,6 +13,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Basic: Story = {
+  args: { children: null },
   render: () => (
     <div style={{ position: 'relative', height: '640px' }}>
       <ScreenLayout data-layer="background" data-enter-animation="fade">
@@ -26,6 +27,7 @@ export const Basic: Story = {
 }
 
 export const TabsAndOverlayControls: Story = {
+  args: { children: null },
   render: () => (
     <div style={{ position: 'relative', height: '640px' }}>
       <ScreenLayout
@@ -46,6 +48,7 @@ export const TabsAndOverlayControls: Story = {
 }
 
 export const Exiting: Story = {
+  args: { children: null },
   render: () => (
     <div style={{ position: 'relative', height: '640px' }}>
       <ScreenLayout data-exit-animation="fade" data-exiting="true">

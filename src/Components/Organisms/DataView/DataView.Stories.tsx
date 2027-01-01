@@ -12,6 +12,15 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Table: Story = {
+  args: {
+    groups: [{ label: 'Rookie', items: [AGUMON_SPECIES] }],
+    displayFormat: 'table',
+    getPresentation: (item) => ({
+      visual: String(item.id),
+      title: String(item.id)
+    }),
+    onSelect: () => undefined
+  },
   render: () => (
     <DataView
       groups={[{ label: 'Rookie', items: [AGUMON_SPECIES] }]}
@@ -27,6 +36,14 @@ export const Table: Story = {
 }
 
 export const ReadOnlyTable: Story = {
+  args: {
+    groups: [{ label: 'Rookie', items: [AGUMON_SPECIES] }],
+    displayFormat: 'table',
+    getPresentation: (item) => ({
+      visual: String(item.id),
+      title: String(item.id)
+    })
+  },
   render: () => (
     <DataView
       groups={[{ label: 'Rookie', items: [AGUMON_SPECIES] }]}
@@ -41,6 +58,15 @@ export const ReadOnlyTable: Story = {
 }
 
 export const List: Story = {
+  args: {
+    groups: [{ label: 'Rookie', items: [AGUMON_SPECIES] }],
+    displayFormat: 'list',
+    getPresentation: (item) => ({
+      visual: String(item.id),
+      title: String(item.id)
+    }),
+    onSelect: () => undefined
+  },
   render: () => (
     <DataView
       groups={[{ label: 'Rookie', items: [AGUMON_SPECIES] }]}

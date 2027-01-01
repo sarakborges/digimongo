@@ -14,6 +14,13 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
+  args: {
+    targetRef: createRef<HTMLDivElement>(),
+    width: 164,
+    height: 164,
+    movementPatterns: [],
+    image: AGUMON_SPECIES.image
+  },
   render: () => (
     <div
       style={{
@@ -35,6 +42,13 @@ export const Default: Story = {
 }
 
 export const Echoing: Story = {
+  args: {
+    targetRef: createRef<HTMLDivElement>(),
+    width: 164,
+    height: 164,
+    movementPatterns: ['echoing'],
+    image: AGUMON_SPECIES.image
+  },
   render: () => (
     <div
       style={{

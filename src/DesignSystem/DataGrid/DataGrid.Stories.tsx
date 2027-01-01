@@ -17,16 +17,18 @@ const items = [
 ]
 
 export const Default: Story = {
-  render: () => (
-    <DataGrid
-      items={items}
-      getKey={(item) => item.id}
-      renderItem={(item) => (
+  args: {
+    items,
+    getKey: (item) => String((item as { id: string }).id),
+    renderItem: (item) => {
+      const digimon = item as (typeof items)[number]
+
+      return (
         <div>
-          <strong>{item.name}</strong>
-          <span>{item.stage}</span>
+          <strong>{digimon.name}</strong>
+          <span>{digimon.stage}</span>
         </div>
-      )}
-    />
-  )
+      )
+    }
+  }
 }
