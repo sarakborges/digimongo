@@ -1,7 +1,7 @@
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/molecules/DigitalEncyclopediaDetailFacts/DigitalEncyclopediaDetailFacts.style.css'
-import type { DigitalEncyclopediaDetailFactsProps } from '@/Components/molecules/DigitalEncyclopediaDetailFacts/DigitalEncyclopediaDetailFacts.type'
+import '@/Components/molecules/DigitalEncyclopediaDetailFacts/DigitalEncyclopediaDetailFacts.Style.css'
+import type { DigitalEncyclopediaDetailFactsProps } from '@/Components/molecules/DigitalEncyclopediaDetailFacts/DigitalEncyclopediaDetailFacts.Type'
 
 export function DigitalEncyclopediaDetailFacts({
   species
