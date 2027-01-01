@@ -43,6 +43,10 @@ jobs:
             cat "merge-tree-$limit.txt"
           done
 
+          base="$(git merge-base HEAD FETCH_HEAD)"
+          echo "RENAME_CANDIDATES_FROM_BASE=$base"
+          git diff --name-status --find-renames=20% -l10000 "$base" HEAD | awk '$1 ~ /^R/ { print }'
+
   format:
     name: Prettier check
     runs-on: ubuntu-latest
