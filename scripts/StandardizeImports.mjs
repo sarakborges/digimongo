@@ -112,32 +112,37 @@ function findExactTarget(basePath) {
 }
 
 function findTargetByName(basePath) {
-  const requestedFileName = path.basename(stripKnownExtension(basePath))
-  const requestedName = stripSemanticSuffix(requestedFileName).toLowerCase()
-  const referencedDirectory = path.dirname(basePath)
+  const requestedName = path.basename(stripKnownExtension(basePath)).toLowerCase()
+  const referencedDirectory = path.dirname(basePath).toLowerCase()
   const sameReferencedDirectory =
-    filesByDirectory.get(referencedDirectory.toLowerCase()) ?? []
+    filesByDirectory.get(referencedDirectory) ?? []
 
-  // Recover semantic suffix changes only inside the directory named by the import.
-  const referencedMatches = sameReferencedDirectory.filter(file => {
-    const fileName = path.basename(stripKnownExtension(file))
-    return stripSemanticSuffix(fileName).toLowerCase() === requestedName
+  // Match the complete filename first, retaining semantic suffix and asset extension.
+  const sameDirectoryExact = sameReferencedDirectory.filter(file =>
+    path.basename(stripKnownExtension(file)).toLowerCase() === requestedName
+  )
+  if (sameDirectoryExact.length === 1) return { target: sameDirectoryExact[0] }
+  if (sameDirectoryExact.length > 1) return { ambiguous: true }
+
+  const globalExact = allFiles.filter(file =>
+    path.basename(stripKnownExtension(file)).toLowerCase() === requestedName
+  )
+  if (globalExact.length === 1) return { target: globalExact[0] }
+  if (globalExact.length > 1) return { ambiguous: true }
+
+  // Only then allow a semantic suffix mismatch, and only within the referenced directory.
+  const requestedStem = stripSemanticSuffix(requestedName).toLowerCase()
+  const sameDirectorySemantic = sameReferencedDirectory.filter(file => {
+    const candidateName = path.basename(stripKnownExtension(file)).toLowerCase()
+    return stripSemanticSuffix(candidateName).toLowerCase() === requestedStem
   })
+  if (sameDirectorySemantic.length === 1) {
+    return { target: sameDirectorySemantic[0] }
+  }
+  if (sameDirectorySemantic.length > 1) return { ambiguous: true }
 
-  if (referencedMatches.length === 1) return { target: referencedMatches[0] }
-  if (referencedMatches.length > 1) return { ambiguous: true }
-
-  // If the original directory changed, accept a global filename match only when unique.
-  const globalMatches = allFiles.filter(file => {
-    const fileName = path.basename(stripKnownExtension(file))
-    return stripSemanticSuffix(fileName).toLowerCase() === requestedName
-  })
-
-  if (globalMatches.length === 1) return { target: globalMatches[0] }
-  if (globalMatches.length > 1) return { ambiguous: true }
   return { target: null }
 }
-
 function resolveTarget(importer, specifier) {
   const suffixIndex = specifier.search(/[?#]/)
   const modulePath = suffixIndex < 0 ? specifier : specifier.slice(0, suffixIndex)
