@@ -58,7 +58,7 @@
     0deg,
     transparent 0 calc(36px - var(--border-width)),
     color-mix(in srgb, var(--palette-blue) 7%, transparent)
-      var(--capture-arena-grid-step)
+      36px
   );
   pointer-events: none;
 }
