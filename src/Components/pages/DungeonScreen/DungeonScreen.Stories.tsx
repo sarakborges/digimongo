@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
-import { DungeonScreen } from '@/Components/pages/DungeonScreen'
+import { DungeonScreen } from '@/Components/pages/DungeonScreen/Index'
 
 const meta = {
   title: 'Components/pages/DungeonScreen',

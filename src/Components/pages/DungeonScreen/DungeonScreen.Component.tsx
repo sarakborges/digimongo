@@ -4,7 +4,7 @@ import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
-import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
+import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal/Index'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
 import { WorldPointDetails } from '@/Components/organisms/WorldPointDetails/Index'
 
