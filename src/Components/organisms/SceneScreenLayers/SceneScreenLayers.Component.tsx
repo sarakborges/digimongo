@@ -2,7 +2,7 @@ import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { ScreenTransition } from '@/Components/templates/ScreenTransition'
-import { DigimonCollectionScreen } from '@/Components/pages/DigimonCollectionScreen'
+import { DigimonCollectionScreen } from '@/Components/pages/DigimonCollectionScreen/Index'
 import { DigimonDetailsScreen } from '@/Components/pages/DigimonDetailsScreen/Index'
 import { MenuLayer } from '@/Components/organisms/MenuLayer/Index'
 import { RequestOverlay } from '@/Components/organisms/RequestOverlay/Index'
