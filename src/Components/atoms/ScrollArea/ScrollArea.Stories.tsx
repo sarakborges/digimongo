@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { ScrollArea } from '@/Components/atoms/ScrollArea'
+import { ScrollArea } from '@/Components/atoms/ScrollArea/Index'
 
 const meta = {
   title: 'Components/atoms/ScrollArea',

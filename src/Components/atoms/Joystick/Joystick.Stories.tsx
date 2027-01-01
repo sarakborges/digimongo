@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Joystick } from '@/Components/atoms/Joystick'
+import { Joystick } from '@/Components/atoms/Joystick/Index'
 
 const meta = {
   title: 'Components/atoms/Joystick',

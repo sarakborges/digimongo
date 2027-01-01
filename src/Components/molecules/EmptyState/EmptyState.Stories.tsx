@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { EmptyState } from '@/Components/molecules/EmptyState'
+import { EmptyState } from '@/Components/molecules/EmptyState/Index'
 
 const meta = {
   title: 'Components/molecules/EmptyState',

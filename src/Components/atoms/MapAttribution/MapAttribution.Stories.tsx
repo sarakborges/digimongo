@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { MapAttribution } from '@/Components/atoms/MapAttribution'
+import { MapAttribution } from '@/Components/atoms/MapAttribution/Index'
 
 const meta = {
   title: 'Components/atoms/MapAttribution',

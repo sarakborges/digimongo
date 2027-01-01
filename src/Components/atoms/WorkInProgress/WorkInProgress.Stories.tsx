@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { WorkInProgress } from '@/Components/atoms/WorkInProgress'
+import { WorkInProgress } from '@/Components/atoms/WorkInProgress/Index'
 
 const meta = {
   title: 'Components/atoms/WorkInProgress',

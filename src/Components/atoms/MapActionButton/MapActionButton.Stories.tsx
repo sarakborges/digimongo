@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FaExclamation } from 'react-icons/fa'
 import { FaBars } from 'react-icons/fa6'
 
-import { MapActionButton } from '@/Components/atoms/MapActionButton'
+import { MapActionButton } from '@/Components/atoms/MapActionButton/Index'
 
 const meta = {
   title: 'Components/atoms/MapActionButton',
