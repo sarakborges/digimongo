@@ -2,15 +2,14 @@ import { FaCheck, FaXmark } from 'react-icons/fa6'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/molecules/ConfirmationButtons/ConfirmationButtons.style.css'
-import type { ConfirmationButtonsProps } from '@/Components/molecules/ConfirmationButtons/ConfirmationButtons.type'
+import '@/Components/molecules/ConfirmationButtons/ConfirmationButtons.Style.css'
+import type { ConfirmationButtonsProps } from '@/Components/molecules/ConfirmationButtons/ConfirmationButtons.Type'
 
 export function ConfirmationButtons({
   cancelLabel,
   confirmLabel,
   onCancel,
   onConfirm,
-  cancelDisabled = false,
   confirmDisabled = false
 }: ConfirmationButtonsProps) {
   return (
@@ -22,7 +21,7 @@ export function ConfirmationButtons({
         aria-label={cancelLabel}
         title={cancelLabel}
         onClick={onCancel}
-        disabled={cancelDisabled}
+        disabled={!onCancel}
       >
         <FaXmark aria-hidden="true" />
       </Button>

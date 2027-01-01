@@ -6,7 +6,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback/Index'
 import { DigimonDecomposeModal } from '@/Components/organisms/DigimonDecomposeModal/Index'
-import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
+import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons/Index'
 import type { DigimonDetailsScreenDialogsProps } from '@/Components/organisms/DigimonDetailsScreenDialogs/DigimonDetailsScreenDialogs.Type'
 import { NameEditModal } from '@/Components/organisms/NameEditModal/Index'
 
@@ -65,9 +65,8 @@ export function DigimonDetailsScreenDialogs({
           <ConfirmationButtons
             cancelLabel={getTexts('GAME_DETAILS_CANCEL_NICKNAME_LABEL')}
             confirmLabel={getTexts('GAME_DETAILS_SAVE_NICKNAME_LABEL')}
-            onCancel={onNicknameCancel}
-            confirmType="submit"
-            cancelDisabled={nicknameIsSaving}
+            onCancel={nicknameIsSaving ? undefined : onNicknameCancel}
+            onConfirm={onNicknameSave}
             confirmDisabled={nicknameIsSaving}
           />
         </NameEditModal>

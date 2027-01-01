@@ -1,4 +1,4 @@
-import { ConfirmationButtons } from './ConfirmationButtons.component'
+import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons/Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
@@ -24,5 +24,14 @@ export const CancelOnly: Story = {
     cancelLabel: 'Close',
     confirmLabel: 'Confirm',
     onCancel: () => undefined
+  }
+}
+
+export const Saving: Story = {
+  args: {
+    cancelLabel: 'Cancel',
+    confirmLabel: 'Confirm',
+    confirmDisabled: true,
+    onConfirm: () => undefined
   }
 }

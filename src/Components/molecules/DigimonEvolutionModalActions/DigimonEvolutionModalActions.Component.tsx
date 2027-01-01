@@ -2,7 +2,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/molecules/DigimonEvolutionModalActions/DigimonEvolutionModalActions.Style.css'
 import type { DigimonEvolutionModalActionsProps } from '@/Components/molecules/DigimonEvolutionModalActions/DigimonEvolutionModalActions.Type'
-import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
+import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons/Index'
 
 export function DigimonEvolutionModalActions({
   canConfirm,
@@ -30,9 +30,8 @@ export function DigimonEvolutionModalActions({
         <ConfirmationButtons
           cancelLabel={cancelLabel}
           confirmLabel={confirmLabel}
-          onCancel={onCancel}
+          onCancel={isSaving ? undefined : onCancel}
           onConfirm={onConfirm}
-          cancelDisabled={isSaving}
           confirmDisabled={isSaving || !canConfirm}
         />
       </div>

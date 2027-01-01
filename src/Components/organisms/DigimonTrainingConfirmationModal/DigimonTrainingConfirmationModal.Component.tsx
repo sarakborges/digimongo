@@ -5,7 +5,7 @@ import { Modal } from '@/DesignSystem/Modal'
 import '@/Components/organisms/DigimonTrainingConfirmationModal/DigimonTrainingConfirmationModal.Style.css'
 import type { DigimonTrainingConfirmationModalProps } from '@/Components/organisms/DigimonTrainingConfirmationModal/DigimonTrainingConfirmationModal.Type'
 import { DigimonTrainingPanelResources } from '@/Components/molecules/DigimonTrainingPanelResources/Index'
-import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
+import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons/Index'
 
 export function DigimonTrainingConfirmationModal({
   digimon,

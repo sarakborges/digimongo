@@ -4,7 +4,7 @@ import { Modal } from '@/DesignSystem/Modal'
 
 import '@/Components/organisms/DigimonDecomposeModal/DigimonDecomposeModal.Style.css'
 import type { DigimonDecomposeModalProps } from '@/Components/organisms/DigimonDecomposeModal/DigimonDecomposeModal.Type'
-import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
+import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons/Index'
 
 export function DigimonDecomposeModal({
   displayName,
@@ -44,9 +44,8 @@ export function DigimonDecomposeModal({
         <ConfirmationButtons
           cancelLabel={cancelLabel}
           confirmLabel={confirmLabel}
-          onCancel={onCancel}
+          onCancel={isSaving ? undefined : onCancel}
           onConfirm={hasError ? undefined : onConfirm}
-          cancelDisabled={isSaving}
           confirmDisabled={isSaving}
         />
       </div>
