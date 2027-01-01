@@ -1,6 +1,12 @@
-import type { usePlayerFriendProfile } from '@/Helpers/Systems/Friends/UsePlayerFriendProfile.Hook'
+import type {
+  PlayerFriendGiftActionResult,
+  PlayerFriendProfile
+} from '@/Types'
 
 export type FriendProfileActionsProps = {
   friendshipId: string
-  profileState: ReturnType<typeof usePlayerFriendProfile>
+  profile: PlayerFriendProfile | null
+  isGiftBusy: boolean
+  sendGift: () => Promise<PlayerFriendGiftActionResult>
+  openGift: () => Promise<PlayerFriendGiftActionResult>
 }

@@ -14,7 +14,10 @@ import '@/Components/molecules/FriendProfileActions/FriendProfileActions.style.c
 
 export function FriendProfileActions({
   friendshipId,
-  profileState
+  profile,
+  isGiftBusy,
+  sendGift,
+  openGift
 }: FriendProfileActionsProps) {
   const [feedback, setFeedback] = useState('')
   const actions = usePlayerFriendActions()
@@ -24,7 +27,6 @@ export function FriendProfileActions({
   const selectFriend = usePlayerProfileScreenStore(
     (state) => state.selectFriend
   )
-  const { profile, isBusy: isGiftBusy, sendGift, openGift } = profileState
   const giftReceived = profile?.giftStatus === 'received'
   const giftSent = profile?.giftStatus === 'sent'
   const giftSentToday = profile?.giftStatus === 'sent-today'

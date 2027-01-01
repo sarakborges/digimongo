@@ -1,27 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import type { PlayerFriendProfile } from '@/Types'
 import { FriendProfileActions } from '@/Components/molecules/FriendProfileActions'
-import type { FriendProfileActionsProps } from '@/Components/molecules/FriendProfileActions/FriendProfileActions.type'
 
-const actionsProps = {
-  friendshipId: 'friendship-id',
-  profileState: {
-    profile: {
-      id: 'friend-id',
-      name: 'Agumon',
-      experience: 1,
-      dailyStreaks: {
-        captures: { lastDate: '2026-12-31', days: 1 },
-        accessPoints: { lastDate: '2026-12-31', days: 1 }
-      },
-      availableGifts: 1,
-      giftStatus: 'none'
-    },
-    isBusy: false,
-    sendGift: async () => ({}),
-    openGift: async () => ({})
-  }
-} satisfies FriendProfileActionsProps
+const profile: PlayerFriendProfile = {
+  id: 'friend-id',
+  name: 'Agumon',
+  experience: 1,
+  dailyStreaks: {
+    captures: { lastDate: '2026-12-31', days: 1 },
+    accessPoints: { lastDate: '2026-12-31', days: 1 }
+  },
+  availableGifts: 1,
+  giftStatus: 'none'
+}
 
 const meta = {
   title: 'Components/molecules/FriendProfileActions',
@@ -32,4 +24,12 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = { args: actionsProps }
+export const Default: Story = {
+  args: {
+    friendshipId: 'friendship-id',
+    profile,
+    isGiftBusy: false,
+    sendGift: async () => ({}),
+    openGift: async () => ({})
+  }
+}

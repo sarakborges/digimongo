@@ -10,6 +10,7 @@ import { ProfileLevelProgress } from '@/Components/molecules/ProfileLevelProgres
 
 export function FriendProfile({ friend }: FriendProfileProps) {
   const profileState = usePlayerFriendProfile(friend.id)
+  const { profile } = profileState
 
   return (
     <ContentPanel
@@ -18,7 +19,10 @@ export function FriendProfile({ friend }: FriendProfileProps) {
       controls={
         <FriendProfileActions
           friendshipId={friend.friendshipId}
-          profileState={profileState}
+          profile={profile}
+          isGiftBusy={profileState.isBusy}
+          sendGift={profileState.sendGift}
+          openGift={profileState.openGift}
         />
       }
       aria-label={getTexts('GAME_FRIENDS_PROFILE_LABEL')}
@@ -26,12 +30,12 @@ export function FriendProfile({ friend }: FriendProfileProps) {
     >
       <ScrollArea>
         <ProfileIdentity
-          name={profileState.profile?.name ?? friend.name}
+          name={profile?.name ?? friend.name}
           readOnly
         />
-        {profileState.profile && (
+        {profile && (
           <ProfileLevelProgress
-            experience={profileState.profile.experience}
+            experience={profile.experience}
             showProgress={false}
           />
         )}
