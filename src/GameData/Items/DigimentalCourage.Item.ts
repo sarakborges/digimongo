@@ -5,7 +5,7 @@ export const DIGIMENTAL_COURAGE_ITEM: CatalogItem = {
   categoryId: 'evolution-materials',
   name: 'Digimental of Courage',
   description:
-    'A Digimental that grants V-mon the power to evolve into Fladramon.',
+    'A Digimental that grants V-mon the power to Armor Evolve into Fladramon.',
   actionEnabled: false,
   sortOrder: 1,
   enabled: true,
