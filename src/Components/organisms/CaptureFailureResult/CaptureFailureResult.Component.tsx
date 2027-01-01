@@ -6,8 +6,8 @@ import { getTexts } from '@/Helpers/Language'
 import { Button } from '@/DesignSystem/Button'
 
 import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback/Index'
-import '@/Components/organisms/CaptureFailureResult/CaptureFailureResult.style.css'
-import type { CaptureFailureResultProps } from '@/Components/organisms/CaptureFailureResult/CaptureFailureResult.type'
+import '@/Components/organisms/CaptureFailureResult/CaptureFailureResult.Style.css'
+import type { CaptureFailureResultProps } from '@/Components/organisms/CaptureFailureResult/CaptureFailureResult.Type'
 
 export function CaptureFailureResult({
   status,

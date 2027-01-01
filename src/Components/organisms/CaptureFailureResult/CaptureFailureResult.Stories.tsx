@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CaptureFailureResult } from '@/Components/organisms/CaptureFailureResult'
+import { CaptureFailureResult } from '@/Components/organisms/CaptureFailureResult/Index'
 
 const meta = {
   title: 'Components/organisms/CaptureFailureResult',
