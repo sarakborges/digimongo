@@ -59,6 +59,10 @@ function stripKnownExtension(filePath) {
   return extension ? filePath.slice(0, -extension.length) : filePath
 }
 
+function normalizeComparableName(fileName) {
+  return fileName.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g, '')
+}
+
 function stripSemanticSuffix(fileName) {
   const match = fileName.match(/\.([^.]+)$/)
   if (!match || !semanticSuffixes.has(match[1].toLowerCase())) return fileName
@@ -124,11 +128,27 @@ function findTargetByName(basePath) {
   if (sameDirectoryExact.length === 1) return { target: sameDirectoryExact[0] }
   if (sameDirectoryExact.length > 1) return { ambiguous: true }
 
+  // Ignore punctuation/case only for lookup; always emit the real filename afterward.
+  const normalizedRequestedName = normalizeComparableName(requestedName)
+  const sameDirectoryNormalized = sameReferencedDirectory.filter(file =>
+    normalizeComparableName(path.basename(stripKnownExtension(file))) === normalizedRequestedName
+  )
+  if (sameDirectoryNormalized.length === 1) {
+    return { target: sameDirectoryNormalized[0] }
+  }
+  if (sameDirectoryNormalized.length > 1) return { ambiguous: true }
+
   const globalExact = allFiles.filter(file =>
     path.basename(stripKnownExtension(file)).toLowerCase() === requestedName
   )
   if (globalExact.length === 1) return { target: globalExact[0] }
   if (globalExact.length > 1) return { ambiguous: true }
+
+  const globalNormalized = allFiles.filter(file =>
+    normalizeComparableName(path.basename(stripKnownExtension(file))) === normalizedRequestedName
+  )
+  if (globalNormalized.length === 1) return { target: globalNormalized[0] }
+  if (globalNormalized.length > 1) return { ambiguous: true }
 
   // Only then allow a semantic suffix mismatch, and only within the referenced directory.
   const requestedStem = stripSemanticSuffix(requestedName).toLowerCase()
