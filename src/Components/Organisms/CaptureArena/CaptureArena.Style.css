@@ -57,8 +57,7 @@
   background: repeating-linear-gradient(
     0deg,
     transparent 0 calc(36px - var(--border-width)),
-    color-mix(in srgb, var(--palette-blue) 7%, transparent)
-      36px
+    color-mix(in srgb, var(--palette-blue) 7%, transparent) 36px
   );
   pointer-events: none;
 }
