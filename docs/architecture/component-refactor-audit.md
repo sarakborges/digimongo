@@ -9,11 +9,27 @@ Esta auditoria acompanha `component-refactor-guidelines.md`. Contagem de props �
 
 ## 0. Estado atual da refatoração
 
-**Snapshot de código revisado:** `b0d8df9d74f666b44e8c01f57c781e8c487390b8`.
+**Snapshot de código revisado:** `7ba44bf3b622a208ed456541c66d4e3ae13da803`.
 
-As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. Os números, componentes e problemas listados nelas são históricos, exceto quando explicitamente reconfirmados abaixo.
+As seções seguintes preservam o diagnóstico original em `b0cc38425de38253a2072341121bc829f2b91aeb`. A subseção **Atualizações recentes do HEAD** é a referência autoritativa para as refatorações mais novas; bullets posteriores que descrevam versões anteriores devem ser tratados como histórico.
 
 ### Alterações aplicadas desde o snapshot
+
+### Atualizações recentes do HEAD
+
+**HEAD revisado:** `7ba44bf3b622a208ed456541c66d4e3ae13da803`.
+
+As mudanças abaixo atualizam observações anteriores desta auditoria e prevalecem quando houver divergência:
+
+- **Preferências de visualização:** o formato da Enciclopédia pertence a `useDigitalEncyclopediaStore`; o da Coleção pertence a `useDigimonCollectionStore`; o do Inventário pertence a `useInventoryDisplayFormatStore`. As preferências da Enciclopédia e do Inventário preservam suas chaves existentes no `localStorage`. A Coleção mantém o formato na store e o preserva durante `reset`.
+- **DataView:** é a composição compartilhada para Coleção, Enciclopédia, Digitamas, categorias do Inventário e lista de amigos. `onSelect` é opcional. A apresentação aceita `visual`, `title`, `meta`, `description`, `trailing` e `leadingSize`; `meta` alimenta a célula secundária da grade e funciona como fallback de descrição na lista quando `description` não é especificada. `description: null` suprime o texto secundário e `trailing: null` suprime a seta automática.
+- **Agrupamento:** a composição de grupos foi incorporada diretamente em `DataView`; o wrapper `GroupedList` e seus arquivos foram removidos. `CollapsibleListGroup` permanece porque mantém estado de expansão e semântica acessível. `groupSortedItems` usa `Map`, preservando a ordem da primeira ocorrência das chaves e a ordem dos itens; `GetGroupedVisibleFriends.Helper.ts` foi removido e a lista de amigos usa o agrupador compartilhado.
+- **Inventário:** `InventoryCategory` usa `DataView` para os formatos de grade e lista. `InventoryItem` e seus arquivos exclusivos foram removidos. `InventoryScreenTabPage` recebe apenas `categories`; `InventoryCategory` lê o formato diretamente da store, sem repasse por props.
+- **Digitamas:** `DigitamaCollectionList` usa `DataView` em modo somente leitura, preservando a grade, o espaço vertical e o estado vazio.
+- **Amizades:** `FriendList` usa `DataView` e o hook `useFriendList`, que concentra busca, ordenação, agrupamento e seleção. `FriendListItem` foi removido; `FriendRequestItem` usa `ListItem` diretamente. `formatGiftSentAt` agora vive em `FormatGiftSentAt.Helper.ts`. `FriendProfileActions` recebe cinco campos explícitos (`friendshipId`, `profile`, `isGiftBusy`, `sendGift`, `openGift`), em vez de um objeto `profileState`; notificações são emitidas diretamente por `useGameNotificationsStore`.
+- **Ficha do Digimon:** `DigimonDetailsScreenActions` deixou de encaminhar o objeto `dialogs`. A página monta `DigimonDetailsScreenDialogs` diretamente; o componente de ações recebe apenas `displayName` e `onDecompose`.
+- **Perfil:** `ProfileActivity` deixou de expor as flags sem consumidores `showProgress` e `showMetrics`; seu tipo exclusivo foi removido. O componente continua lendo o perfil pelo hook proprietário e compondo progresso, streaks e métricas.
+- **Validação destas mudanças:** a árvore e os diffs dos commits foram conferidos estaticamente. O GitHub não publicou `check_runs` para os HEADs consultados; build, Prettier, testes e validação visual não foram executados nesta sessão.
 
 - **Nomenclatura de catálogos:** os registros de ataques, ataques de referência, Fields, Digitamas, itens e Evolution Patterns passaram a nomes de arquivo PascalCase com sufixos semânticos (`.Attack.ts`, `.ReferenceAttack.ts`, `.Field.ts`, `.Digitama.ts`, `.Item.ts`, `.ItemCategory.ts` e `.Pattern.ts`). Os imports e exports dos respectivos barrels foram atualizados sem alterar IDs ou conteúdo dos registros.
 - **GameViewport:** os arquivos do componente, story, stylesheet, tipo e barrel foram padronizados para PascalCase. O cálculo de escala foi extraído para `GetGameViewportScale.Helper.ts`; o comportamento de escala e os listeners foram preservados. O Storybook agora reconhece stories PascalCase e as stories ainda não migradas.
@@ -86,7 +102,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 - **Ordenação alfabética:** `getSortGroupInitialLabel` foi adicionado a `Systems/Sorting` para concentrar a regra localizada de inicial/fallback usada tanto pela Coleção quanto pela Enciclopédia.
 - **Verificação estática:** os caminhos antigos de `DataView` e `InventoryScreenStatus` não existem mais; os novos arquivos e imports foram conferidos no HEAD. Os helpers `requireRecord` e `requireString` de Spawns seguem pendentes: não são exportados pelo barrel nem aparecem nos fluxos revisados, mas a busca global do GitHub foi incompleta, então não foram removidos.
 
-### Inventário estrutural do HEAD atual
+### Inventário estrutural do snapshot histórico
 
 | Medida | Resultado |
 | --- | ---: |
@@ -98,7 +114,7 @@ As seções seguintes documentam o diagnóstico original em `b0cc38425de38253a20
 | Folhas `.Style.css` / `.style.css` | 118 |
 | Stories `.Stories.tsx` / `.stories.tsx` | 137 |
 
-Essas contagens descrevem arquivos, não contratos efetivos de props. O inventário inicial baseado na Compiler API e a classificação dos 25 maiores contratos pertencem ao snapshot antigo; não usar essa tabela como ranking atual sem nova análise.
+Essas contagens descrevem o snapshot da auditoria inicial, não o HEAD revisado nesta atualização. Descrevem arquivos, não contratos efetivos de props. Não usar essa tabela como inventário ou ranking atual sem nova análise.
 
 ### Contexto e estado global
 
