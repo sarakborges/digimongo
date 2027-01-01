@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 
-import { LevelUpModal } from '@/Components/organisms/LevelUpModal'
+import { LevelUpModal } from '@/Components/organisms/LevelUpModal/Index'
 
 const meta = {
   title: 'Components/organisms/LevelUpModal',

@@ -6,7 +6,7 @@ import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 import { Button } from '@/DesignSystem/Button'
 import { Modal } from '@/DesignSystem/Modal/Index'
 
-import '@/Components/organisms/LevelUpModal/LevelUpModal.style.css'
+import '@/Components/organisms/LevelUpModal/LevelUpModal.Style.css'
 
 export function LevelUpModal() {
   const level = useGameNotificationsStore((state) => state.levelUpLevel)
