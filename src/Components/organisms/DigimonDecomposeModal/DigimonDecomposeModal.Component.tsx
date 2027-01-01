@@ -1,6 +1,6 @@
 import { getTexts } from '@/Helpers/Language'
 
-import { Modal } from '@/DesignSystem/Modal'
+import { Modal } from '@/DesignSystem/Modal/Index'
 
 import '@/Components/organisms/DigimonDecomposeModal/DigimonDecomposeModal.Style.css'
 import type { DigimonDecomposeModalProps } from '@/Components/organisms/DigimonDecomposeModal/DigimonDecomposeModal.Type'

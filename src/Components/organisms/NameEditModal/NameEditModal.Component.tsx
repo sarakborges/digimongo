@@ -1,4 +1,4 @@
-import { Modal } from '@/DesignSystem/Modal'
+import { Modal } from '@/DesignSystem/Modal/Index'
 
 import '@/Components/organisms/NameEditModal/NameEditModal.Style.css'
 import type { NameEditModalProps } from '@/Components/organisms/NameEditModal/NameEditModal.Type'

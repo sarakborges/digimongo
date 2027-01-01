@@ -1,11 +1,8 @@
-import type { ComponentProps } from 'react'
-
+import { Modal } from '@/DesignSystem/Modal/Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Modal } from '@/DesignSystem/Modal/Modal.component'
-
 const meta = {
-  title: 'Design System/Modal/Modal',
+  title: 'Design System/Modal',
   component: Modal,
   tags: ['autodocs']
 } satisfies Meta<typeof Modal>
@@ -17,5 +14,13 @@ export const Default: Story = {
   args: {
     label: 'Sample label',
     children: 'Sample content'
-  } as unknown as ComponentProps<typeof Modal>
+  }
+}
+
+export const LevelUp: Story = {
+  args: {
+    label: 'Level up',
+    variant: 'level-up',
+    children: 'Level 10'
+  }
 }

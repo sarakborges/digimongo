@@ -1,6 +1,6 @@
 import { getTexts } from '@/Helpers/Language'
 
-import { Modal } from '@/DesignSystem/Modal'
+import { Modal } from '@/DesignSystem/Modal/Index'
 
 import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
 import '@/Components/organisms/LogoutConfirmationModal/LogoutConfirmationModal.style.css'

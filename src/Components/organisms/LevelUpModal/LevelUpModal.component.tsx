@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 
 import { Button } from '@/DesignSystem/Button'
-import { Modal } from '@/DesignSystem/Modal'
+import { Modal } from '@/DesignSystem/Modal/Index'
 
 import '@/Components/organisms/LevelUpModal/LevelUpModal.style.css'
 

@@ -3,7 +3,7 @@ import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 import { useDigimonEvolutionComposition } from '@/Helpers/DigimonEvolution'
 import { getTexts } from '@/Helpers/Language'
 
-import { Modal } from '@/DesignSystem/Modal'
+import { Modal } from '@/DesignSystem/Modal/Index'
 
 import '@/Components/organisms/DigimonEvolutionModal/DigimonEvolutionModal.Style.css'
 import type { DigimonEvolutionModalProps } from '@/Components/organisms/DigimonEvolutionModal/DigimonEvolutionModal.Type'

@@ -1,6 +1,6 @@
 import { getTexts } from '@/Helpers/Language'
 
-import { Modal } from '@/DesignSystem/Modal'
+import { Modal } from '@/DesignSystem/Modal/Index'
 
 import '@/Components/organisms/DigimonTrainingConfirmationModal/DigimonTrainingConfirmationModal.Style.css'
 import type { DigimonTrainingConfirmationModalProps } from '@/Components/organisms/DigimonTrainingConfirmationModal/DigimonTrainingConfirmationModal.Type'
