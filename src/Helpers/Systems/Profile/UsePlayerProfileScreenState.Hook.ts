@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect } from 'react'
 
+import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 import { usePlayerProfileScreenStore } from '@/Stores/PlayerProfileScreen.Store'
 
 export function usePlayerProfileScreenState() {
@@ -13,12 +14,23 @@ export function usePlayerProfileScreenState() {
     (state) => state.selectFriend
   )
   const reset = usePlayerProfileScreenStore((state) => state.reset)
+  const handleReturnToMap = useGameNavigationStore(
+    (state) => state.handleReturnToMap
+  )
+  const handleClose = useCallback(() => {
+    if (selectedFriendId) {
+      selectFriend(null)
+      return
+    }
+
+    handleReturnToMap()
+  }, [handleReturnToMap, selectFriend, selectedFriendId])
 
   useEffect(() => () => reset(), [reset])
 
   return {
     selectedFriendId,
-    setSelectedFriendId: selectFriend,
-    friendSortControlVisible
+    friendSortControlVisible,
+    handleClose
   }
 }

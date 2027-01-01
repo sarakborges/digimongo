@@ -1,5 +1,3 @@
-import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
-
 import { getTexts } from '@/Helpers/Language/Index'
 import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile/Index'
 
@@ -10,17 +8,6 @@ import { ScreenLayout } from '@/Components/Templates/ScreenLayout/Index'
 
 export function PlayerProfileScreen() {
   const screen = usePlayerProfileScreenState()
-  const handleReturnToMap = useGameNavigationStore(
-    (state) => state.handleReturnToMap
-  )
-  const handleClose = () => {
-    if (screen.selectedFriendId) {
-      screen.setSelectedFriendId(null)
-      return
-    }
-
-    handleReturnToMap()
-  }
 
   return (
     <ScreenLayout
@@ -33,7 +20,7 @@ export function PlayerProfileScreen() {
               ? getTexts('GAME_FRIENDS_PROFILE_BACK_LABEL')
               : getTexts('GAME_CLOSE_MENU')
           }
-          onClick={handleClose}
+          onClick={screen.handleClose}
         />
       }
       controls={
