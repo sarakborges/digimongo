@@ -21,7 +21,7 @@ import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListS
 import { ScrollArea } from '@/Components/atoms/ScrollArea/Index'
 import { SwipePages } from '@/Components/molecules/SwipePages/Index'
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
-import { DigimonCollectionDigimonPage } from '@/Components/organisms/DigimonCollectionDigimonPage'
+import { DigimonCollectionDigimonPage } from '@/Components/organisms/DigimonCollectionDigimonPage/Index'
 import { DigitamaCollectionList } from '@/Components/organisms/DigitamaCollectionList'
 import type { DigimonCollectionSortMethod } from '@/Types'
 

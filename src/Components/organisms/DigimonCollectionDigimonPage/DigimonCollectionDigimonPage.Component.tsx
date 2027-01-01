@@ -12,7 +12,7 @@ import {
 import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork/Index'
-import type { DigimonCollectionDigimonPageProps } from '@/Components/organisms/DigimonCollectionDigimonPage/DigimonCollectionDigimonPage.type'
+import type { DigimonCollectionDigimonPageProps } from '@/Components/organisms/DigimonCollectionDigimonPage/DigimonCollectionDigimonPage.Type'
 import { DataView } from '@/Components/organisms/DataView/Index'
 import { EmptyState } from '@/Components/molecules/EmptyState/Index'
 

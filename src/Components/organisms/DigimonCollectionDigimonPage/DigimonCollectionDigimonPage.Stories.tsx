@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
-import { DigimonCollectionDigimonPage } from '@/Components/organisms/DigimonCollectionDigimonPage'
+import { DigimonCollectionDigimonPage } from '@/Components/organisms/DigimonCollectionDigimonPage/Index'
 
 const meta = {
   title: 'Components/organisms/DigimonCollectionDigimonPage',
