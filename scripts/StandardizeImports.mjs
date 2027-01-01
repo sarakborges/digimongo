@@ -40,7 +40,7 @@ function toPosix(filePath) {
 
 function isInsideSource(filePath) {
   const relative = path.relative(sourceRoot, filePath)
-  return relative !== '' && !relative.startsWith('..') && !path.isAbsolute(relative)
+  return relative === '' || (!relative.startsWith('..') && !path.isAbsolute(relative))
 }
 
 function collectFiles(directory) {
@@ -67,6 +67,9 @@ function stripSemanticSuffix(fileName) {
 }
 
 const allFiles = collectFiles(sourceRoot)
+const filesByPath = new Map(
+  allFiles.map(file => [path.resolve(file).toLowerCase(), file])
+)
 const sourceFiles = allFiles.filter(file =>
   sourceExtensions.some(extension => file.toLowerCase().endsWith(extension))
 )
@@ -98,7 +101,10 @@ function findExistingFile(basePath) {
   const match = direct.find(candidate =>
     existsSync(candidate) && statSync(candidate).isFile()
   )
-  if (match) return { file: match, ambiguous: false }
+  if (match) {
+    const canonicalPath = filesByPath.get(path.resolve(match).toLowerCase()) ?? match
+    return { file: canonicalPath, ambiguous: false }
+  }
 
   if (hasKnownExtension) return { file: null, ambiguous: false }
 
@@ -136,9 +142,7 @@ function resolveModule(importer, specifier) {
       ? path.join(root, modulePath.slice(1))
       : path.resolve(path.dirname(importer), modulePath)
 
-  if (!isInsideSource(basePath) && !existsSync(basePath)) {
-    return { ignored: true }
-  }
+  if (!isInsideSource(basePath)) return { ignored: true }
 
   const result = findExistingFile(basePath)
   if (!result.file) {
