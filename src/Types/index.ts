@@ -11,7 +11,7 @@ export type {
   AttributeCodeReward,
   CaptureRewards,
   FieldCodeReward
-} from './CaptureRewards.type'
+} from './CaptureRewards.Type'
 export type {
   DailyActivityStreak,
   PlayerDailyStreaks
