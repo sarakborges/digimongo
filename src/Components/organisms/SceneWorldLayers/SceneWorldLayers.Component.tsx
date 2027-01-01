@@ -5,7 +5,7 @@ import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 import { CaptureScreen } from '@/Components/pages/CaptureScreen'
 import { CaptureSuccessScreen } from '@/Components/pages/CaptureSuccessScreen'
 import { DungeonScreen } from '@/Components/pages/DungeonScreen/Index'
-import { PointOfInterestScreen } from '@/Components/pages/PointOfInterestScreen'
+import { PointOfInterestScreen } from '@/Components/pages/PointOfInterestScreen/Index'
 import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.Type'
 
 export function SceneWorldLayers({ capture }: SceneWorldLayersProps) {

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
-import { PointOfInterestScreen } from '@/Components/pages/PointOfInterestScreen'
+import { PointOfInterestScreen } from '@/Components/pages/PointOfInterestScreen/Index'
 
 const meta = {
   title: 'Components/pages/PointOfInterestScreen',

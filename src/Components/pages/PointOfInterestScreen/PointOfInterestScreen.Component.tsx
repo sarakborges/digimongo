@@ -7,7 +7,7 @@ import { usePointOfInterestScreen } from '@/Helpers/Systems/PointOfInterest/Inde
 
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
-import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
+import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal/Index'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
 import { PointOfInterestRewardControls } from '@/Components/molecules/PointOfInterestRewardControls/Index'
 import { WorldPointDetails } from '@/Components/organisms/WorldPointDetails/Index'
