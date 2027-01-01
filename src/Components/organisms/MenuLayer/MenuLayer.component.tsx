@@ -3,7 +3,7 @@ import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { DigitalEncyclopediaScreen } from '@/Components/pages/DigitalEncyclopediaScreen'
 import { InventoryScreen } from '@/Components/pages/InventoryScreen'
 import { MainMenuScreen } from '@/Components/pages/MainMenuScreen'
-import { PlayerProfileScreen } from '@/Components/pages/PlayerProfileScreen'
+import { PlayerProfileScreen } from '@/Components/pages/PlayerProfileScreen/Index'
 import { QuestsScreen } from '@/Components/pages/QuestsScreen'
 import { ResearchScreen } from '@/Components/pages/ResearchScreen'
 

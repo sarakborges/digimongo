@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { PlayerProfileScreen } from './PlayerProfileScreen.component'
+import { PlayerProfileScreen } from '@/Components/pages/PlayerProfileScreen/Index'
 
 const meta = {
-  title: 'Components/pages/PlayerProfileScreen/PlayerProfileScreen',
+  title: 'Components/pages/PlayerProfileScreen',
   component: PlayerProfileScreen,
   tags: ['autodocs']
 } satisfies Meta<typeof PlayerProfileScreen>
