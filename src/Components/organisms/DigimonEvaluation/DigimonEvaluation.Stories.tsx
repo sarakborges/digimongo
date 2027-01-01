@@ -1,9 +1,8 @@
-import { DigimonEvaluation } from './DigimonEvaluation.component'
+import { DigimonEvaluation } from '@/Components/organisms/DigimonEvaluation/Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title:
-    'Components/organisms/DigimonEvaluation/DigimonEvaluation',
+  title: 'Components/organisms/DigimonEvaluation',
   component: DigimonEvaluation,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonEvaluation>

@@ -7,7 +7,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import { DigimonAttacksSection } from '@/Components/organisms/DigimonAttacksSection'
 import { CapturedAt } from '@/Components/molecules/CapturedAt/Index'
-import { DigimonEvaluation } from '@/Components/organisms/DigimonEvaluation'
+import { DigimonEvaluation } from '@/Components/organisms/DigimonEvaluation/Index'
 import { DigimonHero } from '@/Components/organisms/DigimonHero/Index'
 import '@/Components/organisms/DigimonDetailsScreenPage/DigimonDetailsScreenPage.Style.css'
 import type { DigimonDetailsScreenPageProps } from '@/Components/organisms/DigimonDetailsScreenPage/DigimonDetailsScreenPage.Type'

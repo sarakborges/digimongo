@@ -6,9 +6,9 @@ import { FaStar } from 'react-icons/fa6'
 import { getDigimonAppraisalStars } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/organisms/DigimonEvaluation/DigimonEvaluation.style.css'
-import type { DigimonEvaluationProps } from '@/Components/organisms/DigimonEvaluation/DigimonEvaluation.type'
-import '@/Components/organisms/DigimonEvaluation/DigimonEvaluationBars.style.css'
+import '@/Components/organisms/DigimonEvaluation/DigimonEvaluation.Style.css'
+import type { DigimonEvaluationProps } from '@/Components/organisms/DigimonEvaluation/DigimonEvaluation.Type'
+import '@/Components/organisms/DigimonEvaluation/DigimonEvaluationBars.Style.css'
 
 export function DigimonEvaluation({
   ivs
