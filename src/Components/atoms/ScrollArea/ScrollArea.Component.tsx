@@ -1,5 +1,5 @@
-import '@/Components/atoms/ScrollArea/ScrollArea.style.css'
-import type { ScrollAreaProps } from '@/Components/atoms/ScrollArea/ScrollArea.type'
+import '@/Components/atoms/ScrollArea/ScrollArea.Style.css'
+import type { ScrollAreaProps } from '@/Components/atoms/ScrollArea/ScrollArea.Type'
 
 export function ScrollArea({
   children,
