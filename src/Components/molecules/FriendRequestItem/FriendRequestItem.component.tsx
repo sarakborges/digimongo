@@ -1,11 +1,15 @@
 import { FaCheck, FaTrash, FaXmark } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
-import { usePlayerFriendActions } from '@/Helpers/Systems/Friends/Index'
+import {
+  formatFriendCode,
+  usePlayerFriendActions
+} from '@/Helpers/Systems/Friends/Index'
 
 import { Button } from '@/DesignSystem/Button'
+import { ListItem } from '@/DesignSystem/ListItem'
 
-import { FriendListItem } from '@/Components/molecules/FriendListItem'
+import { PlayerAvatarIcon } from '@/Components/atoms/PlayerAvatarIcon'
 import type { FriendRequestItemProps } from '@/Components/molecules/FriendRequestItem/FriendRequestItem.type'
 
 export function FriendRequestItem({
@@ -54,10 +58,17 @@ export function FriendRequestItem({
     )
 
   return (
-    <FriendListItem
-      name={request.name}
-      friendCode={request.friendCode}
-      actions={requestActions}
+    <ListItem
+      leading={<PlayerAvatarIcon />}
+      content={
+        <>
+          <strong data-slot="title">{request.name}</strong>
+          <span data-slot="description">
+            {formatFriendCode(request.friendCode)}
+          </span>
+        </>
+      }
+      trailing={requestActions}
     />
   )
 }
