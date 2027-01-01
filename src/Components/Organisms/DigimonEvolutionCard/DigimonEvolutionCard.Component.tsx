@@ -8,6 +8,7 @@ import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 
 import { getDigimonEvolutionPatterns } from '@/Helpers/DigimonEvolution/Index'
 import { getTexts } from '@/Helpers/Language/Index'
+import { usePlayerInventory } from '@/Helpers/Systems/Inventory/Index'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
 
 import { EvolutionTarget } from '@/Components/Molecules/EvolutionTarget/Index'
@@ -21,11 +22,15 @@ export function DigimonEvolutionCard({
   onEvolve
 }: DigimonEvolutionCardProps) {
   const { profile } = usePlayerProfile()
+  const { items } = usePlayerInventory()
   const resources: DigimonEvolutionResources = {
     digitalEnergy: profile?.digitalEnergy ?? 0,
     speciesCodes: profile?.speciesCodes ?? {},
     fieldCodes: profile?.fieldCodes ?? {},
-    attributeCodes: profile?.attributeCodes ?? {}
+    attributeCodes: profile?.attributeCodes ?? {},
+    items: Object.fromEntries(
+      items.map(({ itemId, quantity }) => [itemId, quantity])
+    )
   }
   const title = getTexts('DIGIMON_EVOLUTION_TITLE')
   const patterns = getDigimonEvolutionPatterns(species)
