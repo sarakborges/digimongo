@@ -5,7 +5,7 @@ import { getCaptureRewardCategories } from '@/Helpers/Systems/Capture/getCapture
 
 import '@/Components/organisms/CaptureRewardsList/CaptureRewardsList.Style.css'
 import type { CaptureRewardsListProps } from '@/Components/organisms/CaptureRewardsList/CaptureRewardsList.Type'
-import { CaptureRewardsResourceList } from '@/Components/molecules/CaptureRewardsResourceList'
+import { CaptureRewardsResourceList } from '@/Components/molecules/CaptureRewardsResourceList/Index'
 
 export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
   rewards,
