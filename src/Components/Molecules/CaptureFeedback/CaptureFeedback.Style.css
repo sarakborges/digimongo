@@ -3,8 +3,7 @@
   z-index: 2;
   inset: 0;
   pointer-events: none;
-  animation: capture-screen-feedback-flash 460ms
-    ease-in-out both;
+  animation: capture-screen-feedback-flash 460ms ease-in-out both;
 }
 
 .capture-screen-feedback[data-type='success'] {

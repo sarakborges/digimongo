@@ -1,6 +1,5 @@
 .screen-layout[data-enter-animation='fade'] {
-  animation: screen-layout-fade-in var(--ui-transition-duration) ease-out
-    both;
+  animation: screen-layout-fade-in var(--ui-transition-duration) ease-out both;
 }
 
 @keyframes screen-layout-fade-in {
@@ -14,8 +13,7 @@
 }
 
 .screen-layout[data-enter-animation='slide-up'] {
-  animation: screen-layout-slide-up var(--ui-transition-duration) ease-out
-    both;
+  animation: screen-layout-slide-up var(--ui-transition-duration) ease-out both;
 }
 
 @keyframes screen-layout-slide-up {

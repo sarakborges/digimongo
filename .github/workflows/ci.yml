@@ -39,30 +39,6 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
-      - name: Capture Prettier output for motion styles
-        if: always()
-        run: |
-          npx prettier --write \
-            src/Components/Molecules/CaptureFeedback/CaptureFeedback.Style.css \
-            src/Components/Molecules/CaptureTarget/CaptureTarget.Style.css \
-            src/Components/Organisms/IntroductionDialog/IntroductionDialog.Style.css \
-            src/Components/Organisms/ListSortScreen/ListSortScreen.Style.css \
-            src/Components/Organisms/RequestOverlay/RequestOverlay.Style.css \
-            src/Components/Organisms/SceneScreenLayers/SceneScreenLayers.Style.css \
-            src/Components/Pages/Authentication/Authentication.Style.css \
-            src/Components/Templates/ScreenLayout/ScreenLayoutMotion.Style.css \
-            src/Components/Templates/ScreenTransition/ScreenTransition.Style.css
-          git diff --unified=3 -- \
-            src/Components/Molecules/CaptureFeedback/CaptureFeedback.Style.css \
-            src/Components/Molecules/CaptureTarget/CaptureTarget.Style.css \
-            src/Components/Organisms/IntroductionDialog/IntroductionDialog.Style.css \
-            src/Components/Organisms/ListSortScreen/ListSortScreen.Style.css \
-            src/Components/Organisms/RequestOverlay/RequestOverlay.Style.css \
-            src/Components/Organisms/SceneScreenLayers/SceneScreenLayers.Style.css \
-            src/Components/Pages/Authentication/Authentication.Style.css \
-            src/Components/Templates/ScreenLayout/ScreenLayoutMotion.Style.css \
-            src/Components/Templates/ScreenTransition/ScreenTransition.Style.css
-
   build:
     name: Production build
     runs-on: ubuntu-latest
