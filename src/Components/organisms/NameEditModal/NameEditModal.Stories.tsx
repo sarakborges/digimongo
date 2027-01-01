@@ -2,7 +2,7 @@ import { Input } from '@/DesignSystem/Input'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { NameEditModal } from '@/Components/organisms/NameEditModal'
+import { NameEditModal } from '@/Components/organisms/NameEditModal/Index'
 
 const meta = {
   title: 'Components/organisms/NameEditModal',
