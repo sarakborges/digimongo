@@ -5,8 +5,8 @@ import { useDigimonTrainingPanelData } from '@/Helpers/Systems/DigimonDetails/In
 
 import { GameListItem } from '@/DesignSystem/GameListItem'
 
-import type { DigimonTrainingPanelResourcesProps } from '@/Components/molecules/DigimonTrainingPanelResources/DigimonTrainingPanelResources.type'
-import '@/Components/molecules/DigimonTrainingPanelResources/DigimonTrainingPanelResources.style.css'
+import type { DigimonTrainingPanelResourcesProps } from '@/Components/molecules/DigimonTrainingPanelResources/DigimonTrainingPanelResources.Type'
+import '@/Components/molecules/DigimonTrainingPanelResources/DigimonTrainingPanelResources.Style.css'
 
 export function DigimonTrainingPanelResources({
   digimon
