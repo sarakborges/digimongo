@@ -1,19 +1,16 @@
 import { useState } from 'react'
 
-import type { CapturedDigimon } from '../../../Types'
 import { useAsyncOperation } from '../AsyncOperation/Index'
-
-type UseDigimonDetailsScreenDialogsProps = {
-  digimon: CapturedDigimon
-  onRename: (digimonId: string, nickname: string) => Promise<boolean>
-  onDecompose: () => Promise<boolean>
-}
+import type {
+  DigimonDetailsScreenDialogsState,
+  UseDigimonDetailsScreenDialogsProps
+} from './UseDigimonDetailsScreenDialogs.Type'
 
 export function useDigimonDetailsScreenDialogs({
   digimon,
   onRename,
   onDecompose
-}: UseDigimonDetailsScreenDialogsProps) {
+}: UseDigimonDetailsScreenDialogsProps): DigimonDetailsScreenDialogsState {
   const [nicknameOpen, setNicknameOpen] = useState(false)
   const [decomposeOpen, setDecomposeOpen] = useState(false)
   const [nickname, setNickname] = useState(digimon.nickname ?? '')
@@ -92,7 +89,3 @@ export function useDigimonDetailsScreenDialogs({
     decomposeHasError: decomposeOperation.hasError
   }
 }
-
-export type DigimonDetailsScreenDialogsState = ReturnType<
-  typeof useDigimonDetailsScreenDialogs
->
