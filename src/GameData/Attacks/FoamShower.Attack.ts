@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_FOAM_SHOWER: DigimonAttack = {
-  "id": "foam-shower",
-  "name": "Foam Shower",
-  "type": "charged",
-  "element": "Water",
-  "damage": 31,
-  "cooldown": 7.5
+  id: 'foam-shower',
+  name: 'Foam Shower',
+  type: 'charged',
+  element: 'Water',
+  damage: 31,
+  cooldown: 7.5
 }

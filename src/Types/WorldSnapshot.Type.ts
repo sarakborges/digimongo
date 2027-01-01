@@ -1,5 +1,5 @@
 import type { AccessPointFeatureCollection } from './AccessPointFeature.Type'
-import type { SpawnInstance } from './SpawnInstance.type'
+import type { SpawnInstance } from './SpawnInstance.Type'
 import type { FeatureCollection, Point } from 'geojson'
 
 export type DungeonMapFeatureProperties = {

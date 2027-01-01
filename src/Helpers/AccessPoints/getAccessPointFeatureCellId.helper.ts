@@ -1,8 +1,8 @@
 import { S2CellId, S2LatLng } from 'nodes2ts'
 
-import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
+import type { AccessPointFeature } from '@/Types/AccessPointFeature.Type'
 
-import { ACCESS_POINT_S2_LEVEL } from '../../Constants/AccessPoints.constants'
+import { ACCESS_POINT_S2_LEVEL } from '@/Constants/AccessPoints.Constants'
 
 export function getAccessPointFeatureCellId(
   feature: AccessPointFeature

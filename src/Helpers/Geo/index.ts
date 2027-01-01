@@ -1,6 +1,6 @@
-export { createPointCollection } from './createPointCollection.helper'
-export { createRadiusPolygon } from './createRadiusPolygon.helper'
-export { getDistanceInMeters } from './getDistanceInMeters.helper'
-export { offsetCoordinates } from './offsetCoordinates.helper'
+export { createPointCollection } from './CreatePointCollection.Helper'
+export { createRadiusPolygon } from './CreateRadiusPolygon.Helper'
+export { getDistanceInMeters } from './GetDistanceInMeters.Helper'
+export { offsetCoordinates } from './OffsetCoordinates.Helper'
 
-export { reverseGeocodeCity } from './reverseGeocodeCity.helper'
+export { reverseGeocodeCity } from './ReverseGeocodeCity.Helper'

@@ -1,4 +1,4 @@
-import type { CapturedDigimon, DigimonSpecies } from '../../Types'
+import type { CapturedDigimon, DigimonSpecies } from '@/Types/Index'
 
 export function getDigimonDisplayName(
   digimon: Pick<CapturedDigimon, 'name' | 'nickname'>,

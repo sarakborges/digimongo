@@ -1,6 +1,8 @@
-import type { CaptureRewards, DigimonSpecies } from '../../../Types'
-import { getTexts } from '../../Language'
-import { getCaptureRewardCodeEntries } from './getCaptureRewardCodeEntries.helper'
+import { getCaptureRewardCodeEntries } from './GetCaptureRewardCodeEntries.Helper'
+
+import type { CaptureRewards, DigimonSpecies } from '@/Types/Index'
+
+import { getTexts } from '@/Helpers/Language/Index'
 
 export type CaptureRewardCategory = {
   label: string

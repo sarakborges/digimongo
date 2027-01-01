@@ -1,6 +1,5 @@
+import { createZoomRadiusExpression } from './CreateZoomRadiusExpression.Helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
-
-import { createZoomRadiusExpression } from './createZoomRadiusExpression.helper'
 
 export function addSpawnTokenLayers(
   map: MapLibreMap,

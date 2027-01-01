@@ -1,8 +1,10 @@
 import { type MutableRefObject, useEffect, useRef } from 'react'
 
-import type { DigimonEncounter } from '../../../Types'
-import { createPointCollection } from '../../Geo'
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+
+import type { DigimonEncounter } from '@/Types/Index'
+
+import { createPointCollection } from '@/Helpers/Geo/Index'
 
 const SPAWN_TOKEN_VISIBILITY_TRANSITION_MS = 200
 

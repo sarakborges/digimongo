@@ -1,4 +1,4 @@
-import { isRecord } from '../../Validation/isRecord.helper'
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export type PlayerCloudActionResponse = Record<string, unknown> & {
   state: Record<string, unknown>

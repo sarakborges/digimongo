@@ -1,7 +1,7 @@
 import type { TransitionEvent } from 'react'
 
-import { isSwipeTransitionEnd } from './isSwipeTransitionEnd.helper'
-import type { SwipeGestureContext } from './useSwipeGesture.type'
+import { isSwipeTransitionEnd } from './IsSwipeTransitionEnd.Helper'
+import type { SwipeGestureContext } from './UseSwipeGesture.Type'
 
 export function handleSwipeTransitionEnd<Target>(
   event: TransitionEvent<HTMLDivElement>,

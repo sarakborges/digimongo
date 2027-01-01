@@ -1,6 +1,7 @@
-import type { NotifyGameEvent } from '../Notifications/UseGameNotifications.Type'
-import { performPlayerCloudAction } from '../PlayerCloud/Index'
 import { isDigimonDecomposeActionResult } from './IsDigimonDecomposeActionResult.Helper'
+
+import type { NotifyGameEvent } from '@/Helpers/Systems/Notifications/UseGameNotifications.Type'
+import { performPlayerCloudAction } from '@/Helpers/Systems/PlayerCloud/Index'
 
 export async function runPlayerCollectionAction(
   action: 'decompose' | 'power-up' | 'evolve',

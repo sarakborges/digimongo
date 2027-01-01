@@ -1,4 +1,4 @@
-import type { PlayerCloudSessionState } from './PlayerCloudSessionState.type'
+import type { PlayerCloudSessionState } from './PlayerCloudSessionState.Type'
 
 export const playerCloudSessionState: PlayerCloudSessionState = {
   initializationPromise: null,

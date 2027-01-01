@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useMemo } from 'react'
 
-import type { DigimonEvolutionSelection } from '../../../Types'
-
-import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
-import { useGameNavigationStore } from '@/stores/gameNavigation.store'
-
 import { usePlayerCollection } from './UsePlayerCollection.Hook'
+import { useDigimonCollectionStore } from '@/Stores/DigimonCollection.Store'
+import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
+
+import type { DigimonEvolutionSelection } from '@/Types/Index'
 
 export function useGameCollection() {
   const {
@@ -18,7 +17,9 @@ export function useGameCollection() {
   const selectedDigimonId = useDigimonCollectionStore(
     (state) => state.selectedDigimonId
   )
-  const selectDigimon = useDigimonCollectionStore((state) => state.selectDigimon)
+  const selectDigimon = useDigimonCollectionStore(
+    (state) => state.selectDigimon
+  )
   const returnFromDetails = useGameNavigationStore(
     (state) => state.returnFromDetails
   )

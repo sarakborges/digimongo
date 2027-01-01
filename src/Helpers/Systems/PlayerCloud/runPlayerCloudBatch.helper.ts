@@ -1,4 +1,4 @@
-import { flushPlayerCloudPersistence } from './flushPlayerCloudPersistence.helper'
+import { flushPlayerCloudPersistence } from './FlushPlayerCloudPersistence.Helper'
 import { playerCloudPersistenceState } from './PlayerCloudPersistence.State'
 
 export async function runPlayerCloudBatch<Result>(

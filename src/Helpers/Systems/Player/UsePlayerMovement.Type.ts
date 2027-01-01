@@ -1,11 +1,8 @@
-import type {
-  Dispatch,
-  MutableRefObject,
-  SetStateAction
-} from 'react'
+import type { Dispatch, MutableRefObject, SetStateAction } from 'react'
 
-import type { Coordinates } from '../../../Types'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import type { Coordinates } from '@/Types/Index'
 
 export type UsePlayerMovementProps = {
   mapRef: MutableRefObject<MapLibreMap | null>

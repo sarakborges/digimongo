@@ -1,14 +1,14 @@
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react'
 
+import type { WorldSnapshotHandler } from './GameMapSessionState.Type'
+import type { Map as MapLibreMap } from 'maplibre-gl'
+
 import type {
   Coordinates,
   DigimonEncounter,
   PointOfInterest
-} from '../../../Types'
-import type { WorldSnapshotHandler } from './GameMapSessionState.type'
-import type { Map as MapLibreMap } from 'maplibre-gl'
-
-import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
+} from '@/Types/Index'
+import type { WorldSnapshot } from '@/Types/WorldSnapshot.Type'
 
 export type GameMapSessionInitializationOptions = {
   mapContainer: HTMLDivElement

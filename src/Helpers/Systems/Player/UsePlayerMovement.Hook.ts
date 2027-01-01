@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
 
-import { offsetCoordinates } from '../../Geo'
 import type { UsePlayerMovementProps } from './UsePlayerMovement.Type'
 
-import { PLAYER_MOVE_SPEED_METERS_PER_SECOND } from '../../../Constants/Game.constants'
+import { PLAYER_MOVE_SPEED_METERS_PER_SECOND } from '@/Constants/Game.Constants'
+
+import { offsetCoordinates } from '@/Helpers/Geo/Index'
 
 export function usePlayerMovement({
   mapRef,

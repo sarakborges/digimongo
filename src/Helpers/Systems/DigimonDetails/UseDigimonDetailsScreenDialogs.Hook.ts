@@ -1,10 +1,11 @@
 import { useState } from 'react'
 
-import { useAsyncOperation } from '../AsyncOperation/Index'
 import type {
   DigimonDetailsScreenDialogsState,
   UseDigimonDetailsScreenDialogsProps
 } from './UseDigimonDetailsScreenDialogs.Type'
+
+import { useAsyncOperation } from '@/Helpers/Systems/AsyncOperation/Index'
 
 export function useDigimonDetailsScreenDialogs({
   digimon,

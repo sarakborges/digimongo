@@ -1,4 +1,4 @@
-import type { WorldRealtimeSession } from './WorldRealtimeSession.type'
+import type { WorldRealtimeSession } from './WorldRealtimeSession.Type'
 
 export function sendWorldRealtimePosition(session: WorldRealtimeSession) {
   const currentSocket = session.socket

@@ -1,8 +1,9 @@
-import type { CapturedDigimon } from '../../../Types'
-import { getDigimonTrainingPanelData } from '../../Digimon/getDigimonTrainingPanelData.helper'
-import { usePlayerCloudState } from '../PlayerCloud'
+import type { CapturedDigimon } from '@/Types/Index'
 
-import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
+
+import { getDigimonTrainingPanelData } from '@/Helpers/Digimon/GetDigimonTrainingPanelData.Helper'
+import { usePlayerCloudState } from '@/Helpers/Systems/PlayerCloud/Index'
 
 export function useDigimonTrainingPanelData(digimon: CapturedDigimon) {
   const { data: profile } = usePlayerCloudState((state) => state.profile)

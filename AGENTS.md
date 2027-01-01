@@ -62,8 +62,6 @@ Regras:
   componente quando tiverem responsabilidade ou ciclo de vida próprios; devem
   ter módulo independente.
 
-
-
 ### Atomic Design — obrigatório
 
 Todos os componentes de aplicação devem ser organizados diretamente em uma destas categorias:
@@ -162,23 +160,23 @@ Todos os nomes de diretórios e todos os nomes-base de arquivos do código da ap
 
 Todo o nome-base do arquivo, incluindo o segmento que identifica sua responsabilidade, usa PascalCase. Somente a extensão real do formato permanece minúscula.
 
-| Responsabilidade | Padrão | Exemplo |
-| --- | --- | --- |
-| Componente | `ComponentName.Component.tsx` | `DataView.Component.tsx` |
-| Estilo do componente | `ComponentName.Style.css` | `DataView.Style.css` |
-| Story do componente | `ComponentName.Stories.tsx` | `DataView.Stories.tsx` |
-| Tipo local do componente | `ComponentName.Type.ts` | `DataView.Type.ts` |
-| Hook React | `UseFeatureName.Hook.ts` | `UsePlayerProfile.Hook.ts` |
-| Função helper | `FunctionName.Helper.ts` | `GetPlayerLevel.Helper.ts` |
-| Store Zustand | `StoreName.Store.ts` | `GameNavigation.Store.ts` |
-| Módulo de estado | `StateName.State.ts` | `PlayerCloudSession.State.ts` |
-| Classe de erro | `ErrorName.Error.ts` | `PlayerCloudRequestError.Error.ts` |
-| Tipo compartilhado | `TypeName.Type.ts` | `DigimonField.Type.ts` |
-| Entidade Digimon | `SpeciesName.Digimon.ts` | `Agumon.Digimon.ts`, `DoruMon.Digimon.ts` |
-| Entidade de catálogo | `EntityName.EntityType.ts` | `DigimentalCourage.Item.ts`, `SanNoAwaFast.Attack.ts` |
-| Ataque de referência | `AttackName.ReferenceAttack.ts` | `Drillhornspecial.ReferenceAttack.ts` |
-| Textos de interface | `DomainName.Texts.ts` | `Authentication.Texts.ts` |
-| Barrel | `Index.ts` | `Components/Organisms/DataView/Index.ts` |
+| Responsabilidade         | Padrão                          | Exemplo                                               |
+| ------------------------ | ------------------------------- | ----------------------------------------------------- |
+| Componente               | `ComponentName.Component.tsx`   | `DataView.Component.tsx`                              |
+| Estilo do componente     | `ComponentName.Style.css`       | `DataView.Style.css`                                  |
+| Story do componente      | `ComponentName.Stories.tsx`     | `DataView.Stories.tsx`                                |
+| Tipo local do componente | `ComponentName.Type.ts`         | `DataView.Type.ts`                                    |
+| Hook React               | `UseFeatureName.Hook.ts`        | `UsePlayerProfile.Hook.ts`                            |
+| Função helper            | `FunctionName.Helper.ts`        | `GetPlayerLevel.Helper.ts`                            |
+| Store Zustand            | `StoreName.Store.ts`            | `GameNavigation.Store.ts`                             |
+| Módulo de estado         | `StateName.State.ts`            | `PlayerCloudSession.State.ts`                         |
+| Classe de erro           | `ErrorName.Error.ts`            | `PlayerCloudRequestError.Error.ts`                    |
+| Tipo compartilhado       | `TypeName.Type.ts`              | `DigimonField.Type.ts`                                |
+| Entidade Digimon         | `SpeciesName.Digimon.ts`        | `Agumon.Digimon.ts`, `DoruMon.Digimon.ts`             |
+| Entidade de catálogo     | `EntityName.EntityType.ts`      | `DigimentalCourage.Item.ts`, `SanNoAwaFast.Attack.ts` |
+| Ataque de referência     | `AttackName.ReferenceAttack.ts` | `Drillhornspecial.ReferenceAttack.ts`                 |
+| Textos de interface      | `DomainName.Texts.ts`           | `Authentication.Texts.ts`                             |
+| Barrel                   | `Index.ts`                      | `Components/Organisms/DataView/Index.ts`              |
 
 Regras complementares:
 
@@ -194,6 +192,7 @@ Regras complementares:
 Classes CSS não são nomes de arquivos nem diretórios. Elas continuam em kebab-case, sem BEM, sem classes condicionais empilhadas e com estados expressos por atributos `data-*`.
 
 Cada elemento do DOM deve ter no máximo uma classe CSS. Manter classes semânticas, estáveis e escopadas pelo componente. Variantes compartilhadas devem ser expressas por props semânticas e atributos `data-*`
+
 ## 3. Formatação e organização do código
 
 Prettier é obrigatório. A configuração do Digimongo deve seguir o estilo utilizado no Into the Digital World:

@@ -1,5 +1,6 @@
-import { performPlayerFriendsAction } from '../PlayerCloud'
 import type { PlayerFriendsMutationVariables } from './PlayerFriendsAction.Type'
+
+import { performPlayerFriendsAction } from '@/Helpers/Systems/PlayerCloud/Index'
 
 export async function runPlayerFriendsStoreAction(
   isBusy: boolean,

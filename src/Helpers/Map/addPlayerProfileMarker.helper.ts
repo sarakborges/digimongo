@@ -4,7 +4,7 @@ import {
   GAME_ZOOM,
   MAP_MAX_ZOOM,
   MAP_MIN_ZOOM
-} from '../../Constants/Game.constants'
+} from '@/Constants/Game.Constants'
 
 const PLAYER_MARKER_SIZE = 116
 const PLAYER_MARKER_RADIUS = 38

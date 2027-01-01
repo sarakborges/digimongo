@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_PARALYZE_BREATH: DigimonAttack = {
-  "id": "paralyze-breath",
-  "name": "Paralyze Breath",
-  "type": "charged",
-  "element": "Dark",
-  "damage": 39,
-  "cooldown": 8
+  id: 'paralyze-breath',
+  name: 'Paralyze Breath',
+  type: 'charged',
+  element: 'Dark',
+  damage: 39,
+  cooldown: 8
 }

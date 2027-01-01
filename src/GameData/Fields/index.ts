@@ -1,16 +1,16 @@
-import type { DigimonFieldDefinition } from '@/Types'
-
 import { DARK_AREA_FIELD } from './DarkArea.Field'
-import { DRAGON_S_ROAR_FIELD } from './DragonSRoar.Field'
 import { DEEP_SAVERS_FIELD } from './DeepSavers.Field'
+import { DRAGON_S_ROAR_FIELD } from './DragonSRoar.Field'
 import { JUNGLE_TROOPERS_FIELD } from './JungleTroopers.Field'
 import { METAL_EMPIRE_FIELD } from './MetalEmpire.Field'
-import { NIGHTMARE_SOLDIERS_FIELD } from './NightmareSoldiers.Field'
 import { NATURE_SPIRITS_FIELD } from './NatureSpirits.Field'
+import { NIGHTMARE_SOLDIERS_FIELD } from './NightmareSoldiers.Field'
 import { VIRUS_BUSTERS_FIELD } from './VirusBusters.Field'
 import { WIND_GUARDIANS_FIELD } from './WindGuardians.Field'
 
-export type { DigimonFieldDefinition } from '@/Types'
+import type { DigimonFieldDefinition } from '@/Types/Index'
+
+export type { DigimonFieldDefinition } from '@/Types/Index'
 export { DARK_AREA_FIELD } from './DarkArea.Field'
 export { DRAGON_S_ROAR_FIELD } from './DragonSRoar.Field'
 export { DEEP_SAVERS_FIELD } from './DeepSavers.Field'

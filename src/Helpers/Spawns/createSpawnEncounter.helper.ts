@@ -1,6 +1,6 @@
-import type { DigimonEncounter, SpawnInstance } from '../../Types'
+import type { DigimonEncounter, SpawnInstance } from '@/Types/Index'
 
-import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 
 export function createSpawnEncounter(
   instance: SpawnInstance

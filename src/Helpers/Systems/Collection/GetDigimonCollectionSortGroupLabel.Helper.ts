@@ -2,10 +2,11 @@ import type {
   CapturedDigimon,
   DigimonCollectionSortMethod,
   DigimonSpecies
-} from '../../../Types'
-import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
-import { getTexts } from '../../Language'
-import { getSortGroupInitialLabel } from '../Sorting/Index'
+} from '@/Types/Index'
+
+import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon/Index'
+import { getTexts } from '@/Helpers/Language/Index'
+import { getSortGroupInitialLabel } from '@/Helpers/Systems/Sorting/Index'
 
 export function getDigimonCollectionSortGroupLabel(
   digimon: CapturedDigimon,

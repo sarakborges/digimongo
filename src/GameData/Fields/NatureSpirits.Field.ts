@@ -1,9 +1,9 @@
-import type { DigimonFieldDefinition } from '@/Types'
+import type { DigimonFieldDefinition } from '@/Types/Index'
 
 export const NATURE_SPIRITS_FIELD: DigimonFieldDefinition = {
-  "id": "nsp",
-  "name": "Nature Spirits",
-  "code": "NSP",
-  "image": "/fields/nsp.png",
-  "sortOrder": 7
+  id: 'nsp',
+  name: 'Nature Spirits',
+  code: 'NSP',
+  image: '/fields/nsp.png',
+  sortOrder: 7
 }

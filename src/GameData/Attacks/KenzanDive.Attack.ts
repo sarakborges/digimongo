@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_KENZAN_DIVE: DigimonAttack = {
-  "id": "kenzan-dive",
-  "name": "Kenzan Dive",
-  "type": "charged",
-  "element": "Null",
-  "damage": 40,
-  "cooldown": 8
+  id: 'kenzan-dive',
+  name: 'Kenzan Dive',
+  type: 'charged',
+  element: 'Null',
+  damage: 40,
+  cooldown: 8
 }

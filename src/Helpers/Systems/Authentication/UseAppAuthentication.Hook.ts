@@ -1,9 +1,9 @@
 import { useCallback, useEffect } from 'react'
 
-import { refreshStoredPlayerSessionIfExpiring } from '../../Authentication/refreshStoredPlayerSessionIfExpiring.helper'
-import { restorePlayerSession } from '../../Authentication/restorePlayerSession.helper'
+import { useAppAuthenticationStore } from '@/Stores/AppAuthentication.Store'
 
-import { useAppAuthenticationStore } from '@/stores/AppAuthentication.Store'
+import { refreshStoredPlayerSessionIfExpiring } from '@/Helpers/Authentication/RefreshStoredPlayerSessionIfExpiring.Helper'
+import { restorePlayerSession } from '@/Helpers/Authentication/RestorePlayerSession.Helper'
 
 export function useAppAuthentication() {
   const isAuthenticated = useAppAuthenticationStore(

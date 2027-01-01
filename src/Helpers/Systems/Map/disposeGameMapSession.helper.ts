@@ -1,5 +1,5 @@
-import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.type'
-import type { GameMapSessionResources } from './GameMapSessionResources.type'
+import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.Type'
+import type { GameMapSessionResources } from './GameMapSessionResources.Type'
 
 export function disposeGameMapSession(
   options: GameMapSessionInitializationOptions & GameMapSessionResources

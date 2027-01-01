@@ -1,5 +1,6 @@
-import type { SpawnAreaGeometry } from '../../../Types'
-import { getPolygons } from './getPolygons.helper'
+import { getPolygons } from './GetPolygons.Helper'
+
+import type { SpawnAreaGeometry } from '@/Types/Index'
 
 export function getGeometryBoundsArea(geometry: SpawnAreaGeometry): number {
   let west = Number.POSITIVE_INFINITY

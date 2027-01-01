@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
-import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
-import type { WorldSnapshotHandler } from './GameMapSessionState.type'
-import type { UseGameMapProps } from './UseGameMapProps.type'
-import { useApplyWorldSnapshot } from './useApplyWorldSnapshot.hook'
-import { useGameMapCallbackRefs } from './useGameMapCallbackRefs.hook'
-import { useGameMapSession } from './useGameMapSession.hook'
+import type { WorldSnapshot } from '@/Types/WorldSnapshot.Type'
+import type { WorldSnapshotHandler } from './GameMapSessionState.Type'
+import type { UseGameMapProps } from './UseGameMapProps.Type'
+import { useApplyWorldSnapshot } from './UseApplyWorldSnapshot.Hook'
+import { useGameMapCallbackRefs } from './UseGameMapCallbackRefs.Hook'
+import { useGameMapSession } from './UseGameMapSession.Hook'
 
 export function useGameMap({
   initialPosition,

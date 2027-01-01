@@ -1,4 +1,4 @@
-import type { NotifyGameEvent } from './useGameNotifications.type'
+import type { NotifyGameEvent } from './UseGameNotifications.Type'
 
 export function handleFriendRequestStatusEvent(
   notifyGameEvent: NotifyGameEvent,

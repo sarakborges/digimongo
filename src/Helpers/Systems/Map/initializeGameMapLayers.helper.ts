@@ -1,4 +1,8 @@
-import type { Coordinates } from '../../../Types'
+import { resolveMapColorToken } from './ResolveMapColorToken.Helper'
+import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import type { Coordinates } from '@/Types/Index'
+
 import {
   addDungeonLayers,
   addGameMapSources,
@@ -8,9 +12,7 @@ import {
   addPointOfInterestLayers,
   addSpawnTokenLayers,
   applyMapPalette
-} from '../../Map'
-import { resolveMapColorToken } from './resolveMapColorToken.helper'
-import type { Map as MapLibreMap } from 'maplibre-gl'
+} from '@/Helpers/Map/Index'
 
 export function initializeGameMapLayers(
   map: MapLibreMap,

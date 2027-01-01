@@ -1,5 +1,5 @@
-import { getNominatimCity } from './getNominatimCity.helper'
-import { getPhotonCity } from './getPhotonCity.helper'
+import { getNominatimCity } from './GetNominatimCity.Helper'
+import { getPhotonCity } from './GetPhotonCity.Helper'
 
 const CITY_LOOKUP_CACHE = new Map<string, Promise<string | undefined>>()
 

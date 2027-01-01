@@ -1,9 +1,11 @@
-import type { PlayerFriendsState } from '../../../Types'
-import type { PlayerFriendsRealtimeAction } from '../WorldRealtime/playerFriendsRealtime.helper'
-import { performPlayerFriendsRealtimeAction } from '../WorldRealtime/playerFriendsRealtime.helper'
-import { normalizePlayerFriendsState } from './normalizePlayerFriendsState.helper'
-import { requirePlayerCloudState } from './requirePlayerCloudState.helper'
-import { setPlayerCloudState } from './setPlayerCloudState.helper'
+import { normalizePlayerFriendsState } from './NormalizePlayerFriendsState.Helper'
+import { requirePlayerCloudState } from './RequirePlayerCloudState.Helper'
+import { setPlayerCloudState } from './SetPlayerCloudState.Helper'
+
+import type { PlayerFriendsState } from '@/Types/Index'
+
+import type { PlayerFriendsRealtimeAction } from '@/Helpers/Systems/WorldRealtime/PlayerFriendsRealtime.Helper'
+import { performPlayerFriendsRealtimeAction } from '@/Helpers/Systems/WorldRealtime/PlayerFriendsRealtime.Helper'
 
 export async function performPlayerFriendsAction(
   action: PlayerFriendsRealtimeAction,

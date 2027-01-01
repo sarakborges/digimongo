@@ -1,5 +1,6 @@
-import type { DigimonIVs } from '../../Types'
-import { normalizeDigimonIV } from './normalizeDigimonIV.helper'
+import { normalizeDigimonIV } from './NormalizeDigimonIV.Helper'
+
+import type { DigimonIVs } from '@/Types/Index'
 
 export function getDigimonAppraisalStars(ivs: DigimonIVs | undefined): number {
   const totalIVs =

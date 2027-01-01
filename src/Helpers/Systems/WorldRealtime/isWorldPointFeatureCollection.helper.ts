@@ -1,4 +1,4 @@
-import { isRecord } from '../../Validation/isRecord.helper'
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function isWorldPointFeatureCollection(value: unknown): value is {
   type: 'FeatureCollection'

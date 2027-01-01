@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_PUPPY_HOWLING: DigimonAttack = {
-  "id": "puppy-howling",
-  "name": "Puppy Howling",
-  "type": "charged",
-  "element": "Light",
-  "damage": 39,
-  "cooldown": 8
+  id: 'puppy-howling',
+  name: 'Puppy Howling',
+  type: 'charged',
+  element: 'Light',
+  damage: 39,
+  cooldown: 8
 }

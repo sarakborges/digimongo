@@ -1,5 +1,6 @@
-import type { DigimonAttackId, DigimonAttackSelection } from '../../Types'
-import { getDigimonAttacks } from './getDigimonAttacks.helper'
+import { getDigimonAttacks } from './GetDigimonAttacks.Helper'
+
+import type { DigimonAttackId, DigimonAttackSelection } from '@/Types/Index'
 
 export function getRandomDigimonAttacks(
   attackIds: DigimonAttackId[]

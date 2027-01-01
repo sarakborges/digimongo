@@ -1,4 +1,4 @@
-import type { WorldSnapshot } from '../../../Types'
+import type { WorldSnapshot } from '@/Types/Index'
 
 export type PlayerCloudSessionState = {
   initializationPromise: Promise<WorldSnapshot> | null

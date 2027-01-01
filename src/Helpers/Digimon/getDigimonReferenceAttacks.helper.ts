@@ -1,7 +1,8 @@
-import { DIGIMON_ATTACKS } from '../../GameData/Attacks'
-import { DIGIMON_REFERENCE_ATTACKS } from '../../GameData/ReferenceAttacks'
-import type { DigimonAttack } from '../../Types'
-import { normalizeDigimonAttackName } from './normalizeDigimonAttackName.helper'
+import { normalizeDigimonAttackName } from './NormalizeDigimonAttackName.Helper'
+import { DIGIMON_ATTACKS } from '@/GameData/Attacks/Index'
+import { DIGIMON_REFERENCE_ATTACKS } from '@/GameData/ReferenceAttacks/Index'
+
+import type { DigimonAttack } from '@/Types/Index'
 
 const combatAttacksByName = new Map<string, DigimonAttack>()
 
@@ -16,7 +17,8 @@ Object.values(DIGIMON_ATTACKS).forEach((attack) => {
 export function getDigimonReferenceAttacks(names: string[]) {
   return names.map((name) => {
     const key = normalizeDigimonAttackName(name)
-    const metadata = combatAttacksByName.get(key) ?? DIGIMON_REFERENCE_ATTACKS[key]
+    const metadata =
+      combatAttacksByName.get(key) ?? DIGIMON_REFERENCE_ATTACKS[key]
 
     if (!metadata) {
       throw new Error(`Missing metadata for reference attack: ${name}`)

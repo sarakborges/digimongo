@@ -1,7 +1,8 @@
 import { useCallback } from 'react'
 
-import type { DigimonEncounter } from '../../../Types'
-import type { InteractionSelectionSetter } from './GameWorldInteractions.type'
+import type { InteractionSelectionSetter } from './GameWorldInteractions.Type'
+
+import type { DigimonEncounter } from '@/Types/Index'
 
 export function useSelectWorldEncounter(
   setSelectedEncounter: InteractionSelectionSetter<DigimonEncounter>,

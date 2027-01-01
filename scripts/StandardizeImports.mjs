@@ -1,7 +1,7 @@
 import {
   existsSync,
-  readdirSync,
   readFileSync,
+  readdirSync,
   statSync,
   writeFileSync
 } from 'node:fs'
@@ -13,20 +13,58 @@ const sourceRoot = path.join(root, 'src')
 const write = process.argv.includes('--write')
 const ignoredDirectories = new Set(['node_modules', 'dist', 'coverage', '.git'])
 const sourceExtensions = [
-  '.d.ts', '.d.mts', '.d.cts',
-  '.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs'
+  '.d.ts',
+  '.d.mts',
+  '.d.cts',
+  '.ts',
+  '.tsx',
+  '.mts',
+  '.cts',
+  '.js',
+  '.jsx',
+  '.mjs',
+  '.cjs'
 ]
 const assetExtensions = [
-  '.css', '.scss', '.sass', '.less', '.json',
-  '.svg', '.png', '.webp', '.jpg', '.jpeg', '.gif',
-  '.woff', '.woff2', '.ttf', '.otf'
+  '.css',
+  '.scss',
+  '.sass',
+  '.less',
+  '.json',
+  '.svg',
+  '.png',
+  '.webp',
+  '.jpg',
+  '.jpeg',
+  '.gif',
+  '.woff',
+  '.woff2',
+  '.ttf',
+  '.otf'
 ]
 const knownExtensions = [...sourceExtensions, ...assetExtensions]
 const semanticSuffixes = new Set([
-  'component', 'type', 'hook', 'helper', 'stories', 'style',
-  'state', 'error', 'store', 'attack', 'item', 'itemcategory', 'pattern',
-  'digimon', 'digitama', 'referenceattack', 'reference-attack',
-  'texts', 'constants', 'context', 'motion'
+  'component',
+  'type',
+  'hook',
+  'helper',
+  'stories',
+  'style',
+  'state',
+  'error',
+  'store',
+  'attack',
+  'item',
+  'itemcategory',
+  'pattern',
+  'digimon',
+  'digitama',
+  'referenceattack',
+  'reference-attack',
+  'texts',
+  'constants',
+  'context',
+  'motion'
 ])
 
 if (!existsSync(sourceRoot)) {
@@ -43,7 +81,7 @@ function toPosix(filePath) {
 }
 
 function collectFiles(directory) {
-  return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const absolute = path.join(directory, entry.name)
     if (entry.isDirectory()) {
       return ignoredDirectories.has(entry.name) ? [] : collectFiles(absolute)
@@ -53,14 +91,17 @@ function collectFiles(directory) {
 }
 
 function stripKnownExtension(filePath) {
-  const extension = knownExtensions.find(item =>
+  const extension = knownExtensions.find((item) =>
     filePath.toLowerCase().endsWith(item)
   )
   return extension ? filePath.slice(0, -extension.length) : filePath
 }
 
 function normalizeComparableName(fileName) {
-  return fileName.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g, '')
+  return fileName
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
 }
 
 function stripSemanticSuffix(fileName) {
@@ -70,7 +111,7 @@ function stripSemanticSuffix(fileName) {
 }
 
 const allFiles = collectFiles(sourceRoot)
-const filesByPath = new Map(allFiles.map(file => [pathKey(file), file]))
+const filesByPath = new Map(allFiles.map((file) => [pathKey(file), file]))
 const filesByDirectory = new Map()
 
 for (const file of allFiles) {
@@ -95,12 +136,13 @@ function getBasePath(importer, modulePath) {
 
 function findExactTarget(basePath) {
   const candidates = [basePath]
-  const hasKnownExtension = knownExtensions.some(extension =>
+  const hasKnownExtension = knownExtensions.some((extension) =>
     basePath.toLowerCase().endsWith(extension)
   )
 
   if (!hasKnownExtension) {
-    for (const extension of knownExtensions) candidates.push(basePath + extension)
+    for (const extension of knownExtensions)
+      candidates.push(basePath + extension)
     for (const extension of sourceExtensions) {
       candidates.push(path.join(basePath, 'Index' + extension))
       candidates.push(path.join(basePath, 'index' + extension))
@@ -116,43 +158,51 @@ function findExactTarget(basePath) {
 }
 
 function findTargetByName(basePath) {
-  const requestedName = path.basename(stripKnownExtension(basePath)).toLowerCase()
+  const requestedName = path
+    .basename(stripKnownExtension(basePath))
+    .toLowerCase()
   const referencedDirectory = path.dirname(basePath).toLowerCase()
   const sameReferencedDirectory =
     filesByDirectory.get(referencedDirectory) ?? []
 
   // Match the complete filename first, retaining semantic suffix and asset extension.
-  const sameDirectoryExact = sameReferencedDirectory.filter(file =>
-    path.basename(stripKnownExtension(file)).toLowerCase() === requestedName
+  const sameDirectoryExact = sameReferencedDirectory.filter(
+    (file) =>
+      path.basename(stripKnownExtension(file)).toLowerCase() === requestedName
   )
   if (sameDirectoryExact.length === 1) return { target: sameDirectoryExact[0] }
   if (sameDirectoryExact.length > 1) return { ambiguous: true }
 
   // Ignore punctuation/case only for lookup; always emit the real filename afterward.
   const normalizedRequestedName = normalizeComparableName(requestedName)
-  const sameDirectoryNormalized = sameReferencedDirectory.filter(file =>
-    normalizeComparableName(path.basename(stripKnownExtension(file))) === normalizedRequestedName
+  const sameDirectoryNormalized = sameReferencedDirectory.filter(
+    (file) =>
+      normalizeComparableName(path.basename(stripKnownExtension(file))) ===
+      normalizedRequestedName
   )
   if (sameDirectoryNormalized.length === 1) {
     return { target: sameDirectoryNormalized[0] }
   }
   if (sameDirectoryNormalized.length > 1) return { ambiguous: true }
 
-  const globalExact = allFiles.filter(file =>
-    path.basename(stripKnownExtension(file)).toLowerCase() === requestedName
+  const globalExact = allFiles.filter(
+    (file) =>
+      path.basename(stripKnownExtension(file)).toLowerCase() === requestedName
   )
   if (globalExact.length === 1) return { target: globalExact[0] }
   if (globalExact.length > 1) return { ambiguous: true }
 
-  const globalNormalized = allFiles.filter(file =>
-    normalizeComparableName(path.basename(stripKnownExtension(file))) === normalizedRequestedName
+  const globalNormalized = allFiles.filter(
+    (file) =>
+      normalizeComparableName(path.basename(stripKnownExtension(file))) ===
+      normalizedRequestedName
   )
   if (globalNormalized.length === 1) return { target: globalNormalized[0] }
   if (globalNormalized.length > 1) return { ambiguous: true }
 
   // Only then allow a semantic suffix mismatch, and only within the referenced directory.
   const requestedStem = stripSemanticSuffix(requestedName).toLowerCase()
-  const sameDirectorySemantic = sameReferencedDirectory.filter(file => {
+  const sameDirectorySemantic = sameReferencedDirectory.filter((file) => {
     const candidateName = path.basename(stripKnownExtension(file)).toLowerCase()
     return stripSemanticSuffix(candidateName).toLowerCase() === requestedStem
   })
@@ -165,7 +215,8 @@ function findTargetByName(basePath) {
 }
 function resolveTarget(importer, specifier) {
   const suffixIndex = specifier.search(/[?#]/)
-  const modulePath = suffixIndex < 0 ? specifier : specifier.slice(0, suffixIndex)
+  const modulePath =
+    suffixIndex < 0 ? specifier : specifier.slice(0, suffixIndex)
   const querySuffix = suffixIndex < 0 ? '' : specifier.slice(suffixIndex)
   const basePath = getBasePath(importer, modulePath)
 
@@ -186,7 +237,7 @@ function resolveTarget(importer, specifier) {
 }
 
 function createModuleSpecifier(importer, target, querySuffix) {
-  const isAsset = assetExtensions.some(extension =>
+  const isAsset = assetExtensions.some((extension) =>
     target.toLowerCase().endsWith(extension)
   )
   const targetPath = isAsset ? target : stripKnownExtension(target)
@@ -212,10 +263,8 @@ function getImportLiteral(node) {
     ts.isCallExpression(node) &&
     node.arguments.length === 1 &&
     ts.isStringLiteral(node.arguments[0]) &&
-    (
-      node.expression.kind === ts.SyntaxKind.ImportKeyword ||
-      (ts.isIdentifier(node.expression) && node.expression.text === 'require')
-    )
+    (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
+      (ts.isIdentifier(node.expression) && node.expression.text === 'require'))
   ) {
     return node.arguments[0]
   }
@@ -244,8 +293,8 @@ function getImportLiteral(node) {
   return null
 }
 
-const sourceFiles = allFiles.filter(file =>
-  sourceExtensions.some(extension => file.toLowerCase().endsWith(extension))
+const sourceFiles = allFiles.filter((file) =>
+  sourceExtensions.some((extension) => file.toLowerCase().endsWith(extension))
 )
 const updates = []
 const unresolved = []
@@ -253,7 +302,12 @@ let inspectedImports = 0
 
 for (const file of sourceFiles) {
   const content = readFileSync(file, 'utf8')
-  const source = ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true)
+  const source = ts.createSourceFile(
+    file,
+    content,
+    ts.ScriptTarget.Latest,
+    true
+  )
   const edits = []
 
   function visit(node) {
@@ -292,7 +346,8 @@ for (const file of sourceFiles) {
 
   let updated = content
   for (const edit of edits.sort((a, b) => b.start - a.start)) {
-    updated = updated.slice(0, edit.start) + edit.value + updated.slice(edit.end)
+    updated =
+      updated.slice(0, edit.start) + edit.value + updated.slice(edit.end)
   }
 
   if (updated !== content) updates.push({ file, content: updated, edits })
@@ -301,7 +356,10 @@ for (const file of sourceFiles) {
 console.log('Arquivos src analisados:', sourceFiles.length)
 console.log('Imports/referências analisados:', inspectedImports)
 console.log('Arquivos com imports atualizados:', updates.length)
-console.log('Imports alterados:', updates.reduce((sum, item) => sum + item.edits.length, 0))
+console.log(
+  'Imports alterados:',
+  updates.reduce((sum, item) => sum + item.edits.length, 0)
+)
 
 for (const update of updates) {
   console.log(toPosix(path.relative(root, update.file)))
@@ -311,18 +369,24 @@ for (const update of updates) {
 }
 
 if (unresolved.length) {
-  console.error('\nImports locais não resolvidos ou ambíguos; nenhuma alteração será aplicada:')
+  console.error(
+    '\nImports locais não resolvidos ou ambíguos; nenhuma alteração será aplicada:'
+  )
   for (const item of unresolved) {
     console.error(
-      item.importer + ' -> ' + item.specifier +
-      (item.ambiguous ? ' (nome de arquivo ambíguo)' : '')
+      item.importer +
+        ' -> ' +
+        item.specifier +
+        (item.ambiguous ? ' (nome de arquivo ambíguo)' : '')
     )
   }
   process.exit(1)
 }
 
 if (!write) {
-  console.log('\nSimulação concluída. Para aplicar: node scripts/StandardizeImports.mjs --write')
+  console.log(
+    '\nSimulação concluída. Para aplicar: node scripts/StandardizeImports.mjs --write'
+  )
   process.exit(0)
 }
 

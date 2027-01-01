@@ -1,5 +1,6 @@
-import { DIGITAMA_BY_ID } from '../../../GameData/Digitamas'
-import type { PlayerDigitama } from '../../../Types'
+import { DIGITAMA_BY_ID } from '@/GameData/Digitamas/Index'
+
+import type { PlayerDigitama } from '@/Types/Index'
 
 export function isPlayerDigitama(value: unknown): value is PlayerDigitama {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {

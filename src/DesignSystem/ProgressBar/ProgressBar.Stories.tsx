@@ -1,6 +1,5 @@
+import { ProgressBar } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-
-import { ProgressBar } from '@/DesignSystem/ProgressBar/Index'
 
 const meta = {
   title: 'DesignSystem/ProgressBar',

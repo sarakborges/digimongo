@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 
-import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
+import { useDigimonCollectionStore } from '@/Stores/DigimonCollection.Store'
 
-import { usePlayerCollectionData } from '../Collection/Index'
+import { usePlayerCollectionData } from '@/Helpers/Systems/Collection/Index'
 
 export function useDigimonDetailsPages() {
   const selectedDigimonId = useDigimonCollectionStore(

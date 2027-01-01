@@ -1,14 +1,16 @@
 import { createElement } from 'react'
 
+import type { InventoryCategoryGroup, OwnedCatalogItem } from './Inventory.Type'
 import {
   DIGIMON_FIELD_BY_ID,
   DIGIMON_FIELD_BY_NAME
-} from '../../../GameData/Fields'
-import type { DigimonAttribute } from '../../../Types'
-import { getDigimonAttributePresentation } from '../../Digimon'
-import { getTexts } from '../../Language'
-import type { InventoryCategoryGroup, OwnedCatalogItem } from './Inventory.Type'
+} from '@/GameData/Fields/Index'
 import { FaMicrochip } from 'react-icons/fa6'
+
+import type { DigimonAttribute } from '@/Types/Index'
+
+import { getDigimonAttributePresentation } from '@/Helpers/Digimon/Index'
+import { getTexts } from '@/Helpers/Language/Index'
 
 export function getInventoryCodeCategories(
   fieldCodes: Record<string, number>,

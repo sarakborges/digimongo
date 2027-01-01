@@ -1,7 +1,8 @@
-import type { SpawnContext, SpawnModifier, SpawnPool } from '../../Types'
-import { applySpawnModifiers } from './applySpawnModifiers.helper'
-import { getApplicableSpawnModifiers } from './getApplicableSpawnModifiers.helper'
-import { selectWeightedSpawnSpecies } from './selectWeightedSpawnSpecies.helper'
+import { applySpawnModifiers } from './ApplySpawnModifiers.Helper'
+import { getApplicableSpawnModifiers } from './GetApplicableSpawnModifiers.Helper'
+import { selectWeightedSpawnSpecies } from './SelectWeightedSpawnSpecies.Helper'
+
+import type { SpawnContext, SpawnModifier, SpawnPool } from '@/Types/Index'
 
 const NEST_RESIDENT_SPAWN_CHANCE = 0.25
 

@@ -1,9 +1,10 @@
 import { useRef } from 'react'
 
-import type { DigimonCaptureSettings } from '../../../Types'
-import type { CaptureStatus } from './captureMotion.type'
-import { useCaptureMinigameInteraction } from './useCaptureMinigameInteraction.hook'
-import { useCaptureTargetMovement } from './useCaptureTargetMovement.hook'
+import type { CaptureStatus } from './CaptureMotion.Type'
+import { useCaptureMinigameInteraction } from './UseCaptureMinigameInteraction.Hook'
+import { useCaptureTargetMovement } from './UseCaptureTargetMovement.Hook'
+
+import type { DigimonCaptureSettings } from '@/Types/Index'
 
 export function useCaptureMinigame(settings: DigimonCaptureSettings) {
   const arenaRef = useRef<HTMLDivElement | null>(null)

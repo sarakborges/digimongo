@@ -1,6 +1,5 @@
+import { HeaderSearch } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-
-import { HeaderSearch } from '@/DesignSystem/HeaderSearch/Index'
 
 const meta = {
   title: 'Design System/HeaderSearch',

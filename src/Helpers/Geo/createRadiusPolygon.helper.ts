@@ -1,6 +1,6 @@
-import type { Coordinates } from '../../Types'
+import type { Coordinates } from '@/Types/Index'
 
-import { EARTH_RADIUS_METERS } from '../../Constants/Geo.constants'
+import { EARTH_RADIUS_METERS } from '@/Constants/Geo.Constants'
 
 export function createRadiusPolygon(center: Coordinates, radius: number) {
   const angularDistance = radius / EARTH_RADIUS_METERS

@@ -1,5 +1,5 @@
-import type { PlayerCloudState } from './PlayerCloudState.type'
-import { getPlayerCloudStateQueryOptions } from './playerCloudStore.helper'
+import type { PlayerCloudState } from './PlayerCloudState.Type'
+import { getPlayerCloudStateQueryOptions } from './PlayerCloudStore.Helper'
 import { useQuery } from '@tanstack/react-query'
 
 export function usePlayerCloudState<Select = PlayerCloudState>(

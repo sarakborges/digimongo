@@ -1,7 +1,9 @@
-import { DIGITAMA_BY_ID } from '../../../GameData/Digitamas'
-import type { AccessPointInteractionResult } from '../../../Types'
-import { getTextLocale, getTexts } from '../../Language'
-import { getInventoryItemTexts } from '../Inventory/GetInventoryItemTexts.Helper'
+import { DIGITAMA_BY_ID } from '@/GameData/Digitamas/Index'
+
+import type { AccessPointInteractionResult } from '@/Types/Index'
+
+import { getTextLocale, getTexts } from '@/Helpers/Language/Index'
+import { getInventoryItemTexts } from '@/Helpers/Systems/Inventory/GetInventoryItemTexts.Helper'
 
 export function getAccessPointRewardToastMessages(
   result: AccessPointInteractionResult

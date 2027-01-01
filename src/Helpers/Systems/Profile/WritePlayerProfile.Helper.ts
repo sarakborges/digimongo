@@ -1,6 +1,7 @@
-import type { PlayerProfile } from '../../../Types'
 import { isPlayerProfileStatistics } from './IsPlayerProfileStatistics.Helper'
 import { normalizePlayerCountRecord } from './NormalizePlayerCountRecord.Helper'
+
+import type { PlayerProfile } from '@/Types/Index'
 
 export function writePlayerProfile(profile: PlayerProfile): PlayerProfile {
   const normalizedName = profile.name.trim()

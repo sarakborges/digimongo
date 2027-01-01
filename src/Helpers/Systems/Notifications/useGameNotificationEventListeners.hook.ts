@@ -1,15 +1,16 @@
 import { useEffect } from 'react'
 
-import { PLAYER_CLOUD_REQUEST_FAILED_EVENT } from '../PlayerCloud/requestPlayerCloud.helper'
 import { handleFriendRequestReceivedEvent } from './HandleFriendRequestReceivedEvent.Helper'
 import { handleFriendRequestStatusEvent } from './HandleFriendRequestStatusEvent.Helper'
-import { handlePlayerCloudRequestFailedEvent } from './handlePlayerCloudRequestFailedEvent.helper'
+import { handlePlayerCloudRequestFailedEvent } from './HandlePlayerCloudRequestFailedEvent.Helper'
 import type { NotifyGameEvent } from './UseGameNotifications.Type'
 
 import {
   FRIEND_REQUEST_RECEIVED_EVENT,
   FRIEND_REQUEST_STATUS_EVENT
-} from '../../../Constants/Friends.constants'
+} from '@/Constants/Friends.Constants'
+
+import { PLAYER_CLOUD_REQUEST_FAILED_EVENT } from '@/Helpers/Systems/PlayerCloud/RequestPlayerCloud.Helper'
 
 export function useGameNotificationEventListeners(
   notifyGameEvent: NotifyGameEvent

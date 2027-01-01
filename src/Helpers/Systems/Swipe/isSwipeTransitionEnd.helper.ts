@@ -1,6 +1,6 @@
 import type { TransitionEvent } from 'react'
 
-import type { SwipeInteractionState } from '../../../Types'
+import type { SwipeInteractionState } from '@/Types/Index'
 
 export function isSwipeTransitionEnd(
   event: TransitionEvent<HTMLDivElement>,

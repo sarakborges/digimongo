@@ -1,6 +1,6 @@
-import type { Coordinates } from '../../Types'
+import type { Coordinates } from '@/Types/Index'
 
-import { EARTH_RADIUS_METERS } from '../../Constants/Geo.constants'
+import { EARTH_RADIUS_METERS } from '@/Constants/Geo.Constants'
 
 export function offsetCoordinates(
   origin: Coordinates,

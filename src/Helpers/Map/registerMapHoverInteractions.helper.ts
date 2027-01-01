@@ -1,11 +1,13 @@
 import type { MutableRefObject } from 'react'
 
-import type { Coordinates, DigimonEncounter } from '../../Types'
-import { getDistanceInMeters } from '../Geo'
-import { getMarkerHit } from './getMarkerHit.helper'
+import { getMarkerHit } from './GetMarkerHit.Helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
-import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
+import type { Coordinates, DigimonEncounter } from '@/Types/Index'
+
+import { SPAWN_RADIUS_METERS } from '@/Constants/Game.Constants'
+
+import { getDistanceInMeters } from '@/Helpers/Geo/Index'
 
 type RegisterMapHoverInteractionsOptions = {
   map: MapLibreMap

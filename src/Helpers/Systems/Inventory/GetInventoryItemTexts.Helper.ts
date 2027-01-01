@@ -1,5 +1,6 @@
-import { ITEM_CATALOG } from '@/GameData/Items'
-import { getTexts } from '@/Helpers/Language'
+import { ITEM_CATALOG } from '@/GameData/Items/Index'
+
+import { getTexts } from '@/Helpers/Language/Index'
 
 export function getInventoryItemTexts(itemId: string) {
   const item = ITEM_CATALOG.find((catalogItem) => catalogItem.id === itemId)

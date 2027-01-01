@@ -1,13 +1,15 @@
 import type { MutableRefObject } from 'react'
 
-import type { Coordinates, PointOfInterest } from '../../Types'
-import { getDistanceInMeters } from '../Geo'
-import { createPointOfInterestMap } from './createPointOfInterestMap.helper'
-import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
-import { normalizePointTags } from './normalizePointTags.helper'
+import { createPointOfInterestMap } from './CreatePointOfInterestMap.Helper'
+import { normalizePointCoordinates } from './NormalizePointCoordinates.Helper'
+import { normalizePointTags } from './NormalizePointTags.Helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
-import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
+import type { Coordinates, PointOfInterest } from '@/Types/Index'
+
+import { SPAWN_RADIUS_METERS } from '@/Constants/Game.Constants'
+
+import { getDistanceInMeters } from '@/Helpers/Geo/Index'
 
 type RegisterMapDungeonClickOptions = {
   map: MapLibreMap

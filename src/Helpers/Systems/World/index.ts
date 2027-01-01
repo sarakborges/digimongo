@@ -1,2 +1,2 @@
-export { useGameWorld } from './useGameWorld.hook'
-export { useGameWorldInteractions } from './useGameWorldInteractions.hook'
+export { useGameWorld } from './UseGameWorld.Hook'
+export { useGameWorldInteractions } from './UseGameWorldInteractions.Hook'

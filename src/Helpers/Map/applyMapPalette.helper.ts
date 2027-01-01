@@ -1,7 +1,7 @@
-import { mixHexColors } from './mixHexColors.helper'
+import { mixHexColors } from './MixHexColors.Helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
-import { MAP_PAINT_OVERRIDES } from '../../Constants/MapPalette.constants'
+import { MAP_PAINT_OVERRIDES } from '@/Constants/MapPalette.Constants'
 
 type ResolveColorToken = (token: string) => string
 

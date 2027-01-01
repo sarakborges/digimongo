@@ -1,7 +1,7 @@
 import type {
   CaptureMotionState,
   CaptureMovementBoundary
-} from './CaptureMotion.type'
+} from './CaptureMotion.Type'
 
 export function reflectCaptureMotionAtBoundaries(
   motion: CaptureMotionState

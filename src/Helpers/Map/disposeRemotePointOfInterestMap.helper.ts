@@ -1,4 +1,4 @@
-import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.type'
+import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.Type'
 
 export function disposeRemotePointOfInterestMap(
   state: RemotePointOfInterestMapState

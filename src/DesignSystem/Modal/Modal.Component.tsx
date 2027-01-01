@@ -1,18 +1,13 @@
 import { useContext } from 'react'
 
+import type { ModalProps } from './Modal.Type'
+import { ModalPortalTargetContext } from './ModalPortalTarget.Context'
 import { createPortal } from 'react-dom'
 
-import '@/DesignSystem/Modal/Modal.Motion.css'
-import '@/DesignSystem/Modal/Modal.Style.css'
-import type { ModalProps } from '@/DesignSystem/Modal/Modal.Type'
-import { ModalPortalTargetContext } from '@/DesignSystem/Modal/ModalPortalTarget.Context'
+import './Modal.Motion.css'
+import './Modal.Style.css'
 
-export function Modal({
-  label,
-  children,
-  variant,
-  descriptionId
-}: ModalProps) {
+export function Modal({ label, children, variant, descriptionId }: ModalProps) {
   const portalTarget = useContext(ModalPortalTargetContext)
 
   if (portalTarget === null) return null

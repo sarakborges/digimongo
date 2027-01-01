@@ -77,21 +77,19 @@ export type { PlayerProfileStatistics } from './PlayerProfileStatistics.Type'
 export type { PointOfInterest } from './PointOfInterest.Type'
 export type { DigimonTrainingCost } from './DigimonTraining.Type'
 export type { TestToken } from './TestToken.Type'
-export type {
-  DigimonDetailsScreenSwipeDirection
-} from './DigimonDetailsScreen.Type'
+export type { DigimonDetailsScreenSwipeDirection } from './DigimonDetailsScreen.Type'
 export type { CatalogItem, ItemCategory } from './ItemCatalog.Type'
 export type { PlayerInventoryItem } from './PlayerInventory.Type'
 
-export type { SpawnContext, SpawnPeriod } from './SpawnContext.type'
-export type { SpawnInstance } from './SpawnInstance.type'
-export type { SpawnModifier } from './SpawnModifier.type'
-export type { SpawnPoint } from './SpawnPoint.type'
-export type { SpawnPool } from './SpawnPool.type'
-export type { SpawnPoolEntry } from './SpawnPoolEntry.type'
-export type { SpawnProfile } from './SpawnProfile.type'
-export type { SpawnSource } from './SpawnSource.type'
-export type { SpawnCycleWindow } from './SpawnCycleWindow.type'
+export type { SpawnContext, SpawnPeriod } from './SpawnContext.Type'
+export type { SpawnInstance } from './SpawnInstance.Type'
+export type { SpawnModifier } from './SpawnModifier.Type'
+export type { SpawnPoint } from './SpawnPoint.Type'
+export type { SpawnPool } from './SpawnPool.Type'
+export type { SpawnPoolEntry } from './SpawnPoolEntry.Type'
+export type { SpawnProfile } from './SpawnProfile.Type'
+export type { SpawnSource } from './SpawnSource.Type'
+export type { SpawnCycleWindow } from './SpawnCycleWindow.Type'
 export type {
   SpawnAreaFeatureCollection,
   SpawnAreaGeometry,
@@ -101,7 +99,7 @@ export type {
   SpawnPlayerState,
   SpawnPointFeatureCollection,
   SpawnPosition
-} from './SpawnDataset.type'
+} from './SpawnDataset.Type'
 
 export type {
   DigitamaDefinition,

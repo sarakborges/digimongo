@@ -1,4 +1,4 @@
-import { playerFriendsRealtimeState } from './playerFriendsRealtime.state'
+import { playerFriendsRealtimeState } from './PlayerFriendsRealtime.State'
 
 export function getAuthenticatedPlayerFriendsRealtimeSocket() {
   const { socket, isAuthenticated } = playerFriendsRealtimeState

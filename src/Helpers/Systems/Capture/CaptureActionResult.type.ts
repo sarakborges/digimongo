@@ -1,6 +1,7 @@
-import type { CaptureRewards } from '../../../Types'
-import type { StoredCapturedDigimon } from '../Collection/StoredCapturedDigimon.type'
-import type { StoredPlayerProfile } from '../Profile/StoredPlayerProfile.type'
+import type { CaptureRewards } from '@/Types/Index'
+
+import type { StoredCapturedDigimon } from '@/Helpers/Systems/Collection/StoredCapturedDigimon.Type'
+import type { StoredPlayerProfile } from '@/Helpers/Systems/Profile/StoredPlayerProfile.Type'
 
 export type CaptureActionResult = {
   digimon: StoredCapturedDigimon

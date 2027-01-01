@@ -1,11 +1,13 @@
 import type { MutableRefObject } from 'react'
 
-import type { Coordinates, DigimonEncounter } from '../../Types'
-import { getDistanceInMeters } from '../Geo'
-import { isInsideCircle } from './isInsideCircle.helper'
+import { isInsideCircle } from './IsInsideCircle.Helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
-import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
+import type { Coordinates, DigimonEncounter } from '@/Types/Index'
+
+import { SPAWN_RADIUS_METERS } from '@/Constants/Game.Constants'
+
+import { getDistanceInMeters } from '@/Helpers/Geo/Index'
 
 type RegisterSpawnTokenSelectionOptions = {
   map: MapLibreMap

@@ -1,4 +1,4 @@
-import type { Coordinates } from '../../Types'
+import type { Coordinates } from '@/Types/Index'
 
 export async function getPhotonCity(
   coordinates: Pick<Coordinates, 'latitude' | 'longitude'>,

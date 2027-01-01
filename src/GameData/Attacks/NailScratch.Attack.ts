@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_NAIL_SCRATCH: DigimonAttack = {
-  "id": "nail-scratch",
-  "name": "Nail Scratch",
-  "type": "charged",
-  "element": "Dark",
-  "damage": 34,
-  "cooldown": 8
+  id: 'nail-scratch',
+  name: 'Nail Scratch',
+  type: 'charged',
+  element: 'Dark',
+  damage: 34,
+  cooldown: 8
 }

@@ -1,4 +1,4 @@
-import type { PlayerProfile } from '../../../Types'
+import type { PlayerProfile } from '@/Types/Index'
 
 export type EditablePlayerProfile = Partial<
   Pick<PlayerProfile, 'name' | 'seenPages' | 'digimonCollectionSort'>

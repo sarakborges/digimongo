@@ -1,8 +1,9 @@
-import type { PlayerDigitama } from '../../../Types'
-import { isPlayerDigitama } from '../PlayerCloud/isPlayerDigitama.helper'
-import { getPlayerCloudState } from '../PlayerCloud/playerCloudStore.helper'
+import type { PlayerDigitama } from '@/Types/Index'
 
-import { PLAYER_DIGITAMAS_STORAGE_KEY } from '../../../Constants/Digitama.constants'
+import { PLAYER_DIGITAMAS_STORAGE_KEY } from '@/Constants/Digitama.Constants'
+
+import { isPlayerDigitama } from '@/Helpers/Systems/PlayerCloud/IsPlayerDigitama.Helper'
+import { getPlayerCloudState } from '@/Helpers/Systems/PlayerCloud/PlayerCloudStore.Helper'
 
 export function readPlayerDigitamas(
   digitamas = getPlayerCloudState()?.digitamas

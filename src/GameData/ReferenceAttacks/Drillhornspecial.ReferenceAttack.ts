@@ -1,7 +1,7 @@
-import type { DigimonReferenceAttack } from '@/Types'
+import type { DigimonReferenceAttack } from '@/Types/Index'
 
 export const REFERENCE_ATTACK_DRILLHORNSPECIAL: DigimonReferenceAttack = {
-  "element": "Steel",
-  "damage": 38,
-  "cooldown": 8
+  element: 'Steel',
+  damage: 38,
+  cooldown: 8
 }

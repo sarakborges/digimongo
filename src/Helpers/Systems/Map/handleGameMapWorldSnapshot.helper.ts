@@ -1,8 +1,8 @@
-import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.type'
-import type { GameMapSessionResources } from './GameMapSessionResources.type'
-import { startGameMapRangeAnimation } from './startGameMapRangeAnimation.helper'
+import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.Type'
+import type { GameMapSessionResources } from './GameMapSessionResources.Type'
+import { startGameMapRangeAnimation } from './StartGameMapRangeAnimation.Helper'
 
-import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
+import type { WorldSnapshot } from '@/Types/WorldSnapshot.Type'
 
 export async function handleGameMapWorldSnapshot(
   snapshot: WorldSnapshot,

@@ -1,4 +1,4 @@
-import type { DigimonMovementPattern } from '../../../Types'
+import type { DigimonMovementPattern } from '@/Types/Index'
 
 export type CaptureStatus = 'active' | 'success' | 'failed'
 export type CaptureFeedback = { id: number; type: 'success' | 'error' }

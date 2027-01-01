@@ -1,12 +1,13 @@
 import type {
-  DigimonMovementPattern,
-  DigimonMovementTrajectory
-} from '../../../Types'
-import type {
   CaptureMotionState,
   CaptureMovementBoundary
-} from './CaptureMotion.type'
-import { getRandomBetween } from './getRandomBetween.helper'
+} from './CaptureMotion.Type'
+import { getRandomBetween } from './GetRandomBetween.Helper'
+
+import type {
+  DigimonMovementPattern,
+  DigimonMovementTrajectory
+} from '@/Types/Index'
 
 const DIAGONAL_COMPONENT = Math.SQRT1_2
 

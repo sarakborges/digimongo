@@ -9,7 +9,7 @@ import type {
   SwipeDirection,
   SwipeDragStart,
   SwipeInteractionState
-} from '../../../Types'
+} from '@/Types/Index'
 
 export type SwipeGestureState<Target> = {
   offsetX: number

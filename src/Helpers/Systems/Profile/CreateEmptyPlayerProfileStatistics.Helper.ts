@@ -1,4 +1,4 @@
-import type { PlayerProfileStatistics } from '../../../Types'
+import type { PlayerProfileStatistics } from '@/Types/Index'
 
 export function createEmptyPlayerProfileStatistics(): PlayerProfileStatistics {
   return {

@@ -1,5 +1,3 @@
-import type { DigitamaDefinition } from '@/Types'
-
 import { DIGITAMA_DA } from './DigitamaDA.Digitama'
 import { DIGITAMA_DR } from './DigitamaDR.Digitama'
 import { DIGITAMA_DS } from './DigitamaDS.Digitama'
@@ -9,6 +7,8 @@ import { DIGITAMA_NSO } from './DigitamaNSO.Digitama'
 import { DIGITAMA_NSP } from './DigitamaNSP.Digitama'
 import { DIGITAMA_VB } from './DigitamaVB.Digitama'
 import { DIGITAMA_WG } from './DigitamaWG.Digitama'
+
+import type { DigitamaDefinition } from '@/Types/Index'
 
 export { DIGITAMA_DA } from './DigitamaDA.Digitama'
 export { DIGITAMA_DR } from './DigitamaDR.Digitama'

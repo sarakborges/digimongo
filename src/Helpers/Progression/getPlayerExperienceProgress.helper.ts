@@ -1,7 +1,7 @@
 import {
   PLAYER_LEVEL_TOTAL_XP,
   PLAYER_MAX_LEVEL
-} from '../../Constants/PlayerProgression.constants'
+} from '@/Constants/PlayerProgression.Constants'
 
 export type PlayerExperienceProgress = {
   level: number

@@ -1,4 +1,4 @@
-import type { AccessPointRepositoryState } from './AccessPointRepositoryState.type'
+import type { AccessPointRepositoryState } from './AccessPointRepositoryState.Type'
 
 export const accessPointRepositoryState: AccessPointRepositoryState = {
   memoryCache: new Map(),

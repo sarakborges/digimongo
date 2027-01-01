@@ -1,7 +1,7 @@
 import {
   ACCESS_POINT_CACHE_CELLS_STORE,
   ACCESS_POINT_CACHE_METADATA_STORE
-} from '../../Constants/AccessPoints.constants'
+} from '@/Constants/AccessPoints.Constants'
 
 export function synchronizeAccessPointCacheVersion(
   database: IDBDatabase,

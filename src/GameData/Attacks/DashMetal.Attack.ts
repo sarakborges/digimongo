@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_DASH_METAL: DigimonAttack = {
-  "id": "dash-metal",
-  "name": "Dash Metal",
-  "type": "fast",
-  "element": "Steel",
-  "damage": 8,
-  "cooldown": 1.6
+  id: 'dash-metal',
+  name: 'Dash Metal',
+  type: 'fast',
+  element: 'Steel',
+  damage: 8,
+  cooldown: 1.6
 }

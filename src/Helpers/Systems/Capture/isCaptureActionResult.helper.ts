@@ -1,8 +1,9 @@
-import type { CaptureActionResult } from './CaptureActionResult.type'
-import { isRecord } from '../../Validation/isRecord.helper'
-import { isCapturedDigimon } from '../Collection/isCapturedDigimon.helper'
-import { isPlayerProfile } from '../Profile/isPlayerProfile.helper'
-import { isCaptureRewards } from './isCaptureRewards.helper'
+import type { CaptureActionResult } from './CaptureActionResult.Type'
+import { isCaptureRewards } from './IsCaptureRewards.Helper'
+
+import { isCapturedDigimon } from '@/Helpers/Systems/Collection/IsCapturedDigimon.Helper'
+import { isPlayerProfile } from '@/Helpers/Systems/Profile/IsPlayerProfile.Helper'
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export type { CaptureActionResult }
 

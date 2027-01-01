@@ -1,6 +1,8 @@
-import type { CaptureRewards } from '../../../Types'
-import { isRecord } from '../../Validation/isRecord.helper'
-import { isCaptureCodeReward } from './isCaptureCodeReward.helper'
+import { isCaptureCodeReward } from './IsCaptureCodeReward.Helper'
+
+import type { CaptureRewards } from '@/Types/Index'
+
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function isCaptureRewards(value: unknown): value is CaptureRewards {
   if (!isRecord(value)) return false

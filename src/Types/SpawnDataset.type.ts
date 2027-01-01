@@ -1,8 +1,8 @@
-import type { DigimonEncounter } from './DigimonEncounter.type'
-import type { SpawnModifier } from './SpawnModifier.type'
-import type { SpawnPoint } from './SpawnPoint.type'
-import type { SpawnPool } from './SpawnPool.type'
-import type { SpawnProfile } from './SpawnProfile.type'
+import type { DigimonEncounter } from './DigimonEncounter.Type'
+import type { SpawnModifier } from './SpawnModifier.Type'
+import type { SpawnPoint } from './SpawnPoint.Type'
+import type { SpawnPool } from './SpawnPool.Type'
+import type { SpawnProfile } from './SpawnProfile.Type'
 
 export type SpawnDataManifest = {
   schemaVersion: number

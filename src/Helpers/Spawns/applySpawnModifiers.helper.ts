@@ -1,4 +1,4 @@
-import type { SpawnModifier, SpawnPoolEntry } from '../../Types'
+import type { SpawnModifier, SpawnPoolEntry } from '@/Types/Index'
 
 export function applySpawnModifiers(
   entries: readonly SpawnPoolEntry[],

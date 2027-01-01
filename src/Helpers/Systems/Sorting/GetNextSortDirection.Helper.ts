@@ -1,4 +1,4 @@
-import type { SortDirection } from '../../../Types'
+import type { SortDirection } from '@/Types/Index'
 
 export function getNextSortDirection<Value extends string>(
   currentMethod: Value,

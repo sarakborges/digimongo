@@ -1,1 +1,1 @@
-export { useGameNavigation } from './useGameNavigation.hook'
+export { useGameNavigation } from './UseGameNavigation.Hook'

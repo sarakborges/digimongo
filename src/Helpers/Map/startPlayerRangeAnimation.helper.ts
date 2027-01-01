@@ -1,9 +1,9 @@
 import {
   type PlayerRangeAnimationState,
   type StartPlayerRangeAnimationOptions
-} from './PlayerRangeAnimation.type'
-import { startPlayerRangeAnimationFrame } from './startPlayerRangeAnimationFrame.helper'
-import { stopPlayerRangeAnimation } from './stopPlayerRangeAnimation.helper'
+} from './PlayerRangeAnimation.Type'
+import { startPlayerRangeAnimationFrame } from './StartPlayerRangeAnimationFrame.Helper'
+import { stopPlayerRangeAnimation } from './StopPlayerRangeAnimation.Helper'
 
 export function startPlayerRangeAnimation({
   map,

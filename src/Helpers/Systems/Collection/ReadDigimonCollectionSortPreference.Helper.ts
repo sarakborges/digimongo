@@ -1,5 +1,6 @@
-import type { DigimonCollectionSort } from '../../../Types'
-import { isDigimonCollectionSort } from '../Profile/isDigimonCollectionSort.helper'
+import type { DigimonCollectionSort } from '@/Types/Index'
+
+import { isDigimonCollectionSort } from '@/Helpers/Systems/Profile/IsDigimonCollectionSort.Helper'
 
 const STORAGE_KEY = 'digimongo.collection.sort-preferences'
 

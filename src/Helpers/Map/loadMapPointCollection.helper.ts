@@ -1,9 +1,9 @@
 import type {
   MapPointCollection,
   MapPointCollectionState
-} from './MapPointCollection.type'
-import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
-import { updateMapPointCollection } from './updateMapPointCollection.helper'
+} from './MapPointCollection.Type'
+import { normalizePointCoordinates } from './NormalizePointCoordinates.Helper'
+import { updateMapPointCollection } from './UpdateMapPointCollection.Helper'
 import type { GeoJSONSource } from 'maplibre-gl'
 
 export async function loadMapPointCollection(

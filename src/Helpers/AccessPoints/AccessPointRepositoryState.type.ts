@@ -1,4 +1,4 @@
-import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
+import type { AccessPointFeature } from '@/Types/AccessPointFeature.Type'
 
 export type AccessPointRepositoryState = {
   memoryCache: Map<string, AccessPointFeature[]>

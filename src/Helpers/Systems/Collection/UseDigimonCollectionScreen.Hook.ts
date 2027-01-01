@@ -1,18 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import type { DigimonCollectionSortMethod } from '../../../Types'
-
-import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
-
-import { getDigimonCp, getDigimonDisplayName } from '../../Digimon'
-import { getTextLocale } from '../../Language'
-import { getDigimonCollectionSortDefaultDirection } from '../Profile/GetDigimonCollectionSortDefaultDirection.Helper'
-import { usePlayerProfile } from '../Profile'
-import { getNextSortDirection } from '../Sorting/Index'
-import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { getDigimonStageIndex } from './GetDigimonStageIndex.Helper'
-import { usePlayerCollectionData } from './UsePlayerCollectionData.Hook'
 import { usePersistentDigimonCollectionSort } from './UsePersistentDigimonCollectionSort.Hook'
+import { usePlayerCollectionData } from './UsePlayerCollectionData.Hook'
+import { useDigimonCollectionStore } from '@/Stores/DigimonCollection.Store'
+
+import type { DigimonCollectionSortMethod } from '@/Types/Index'
+
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
+
+import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon/Index'
+import { getTextLocale } from '@/Helpers/Language/Index'
+import { getDigimonCollectionSortDefaultDirection } from '@/Helpers/Systems/Profile/GetDigimonCollectionSortDefaultDirection.Helper'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
+import { getNextSortDirection } from '@/Helpers/Systems/Sorting/Index'
 
 export function useDigimonCollectionScreen() {
   const collection = usePlayerCollectionData()
@@ -78,10 +79,7 @@ export function useDigimonCollectionScreen() {
               getDigimonStageIndex(DIGIMON_SPECIES[right.speciesId]?.stage)
             break
           case 'cp': {
-            const leftCp = getDigimonCp(
-              DIGIMON_SPECIES[left.speciesId],
-              left
-            )
+            const leftCp = getDigimonCp(DIGIMON_SPECIES[left.speciesId], left)
             const rightCp = getDigimonCp(
               DIGIMON_SPECIES[right.speciesId],
               right

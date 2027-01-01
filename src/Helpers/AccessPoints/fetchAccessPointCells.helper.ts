@@ -1,4 +1,4 @@
-import type { AccessPointFeatureCollection } from '../../Types/AccessPointFeature.type'
+import type { AccessPointFeatureCollection } from '@/Types/AccessPointFeature.Type'
 
 export async function fetchAccessPointCells(
   apiBaseUrl: string,

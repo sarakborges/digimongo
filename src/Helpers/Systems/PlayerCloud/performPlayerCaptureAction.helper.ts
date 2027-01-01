@@ -1,8 +1,9 @@
-import type { CaptureActionResult } from '../Capture/isCaptureActionResult.helper'
-import { isCaptureActionResult } from '../Capture/isCaptureActionResult.helper'
-import { requestPlayerCloudAction } from './requestPlayerCloudAction.helper'
-import { requirePlayerCloudState } from './requirePlayerCloudState.helper'
-import { setPlayerCloudState } from './setPlayerCloudState.helper'
+import { requestPlayerCloudAction } from './RequestPlayerCloudAction.Helper'
+import { requirePlayerCloudState } from './RequirePlayerCloudState.Helper'
+import { setPlayerCloudState } from './SetPlayerCloudState.Helper'
+
+import type { CaptureActionResult } from '@/Helpers/Systems/Capture/IsCaptureActionResult.Helper'
+import { isCaptureActionResult } from '@/Helpers/Systems/Capture/IsCaptureActionResult.Helper'
 
 export async function performPlayerCaptureAction(
   spawnId: string,

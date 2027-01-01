@@ -1,8 +1,9 @@
-import type { attachMapBearingRotation } from '../../Map/attachMapBearingRotation.helper'
-import type { createDungeonMap } from '../../Map/createDungeonMap.helper'
-import type { createPointOfInterestMap } from '../../Map/createPointOfInterestMap.helper'
-import type { GameMapSessionState } from './GameMapSessionState.type'
+import type { GameMapSessionState } from './GameMapSessionState.Type'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import type { attachMapBearingRotation } from '@/Helpers/Map/AttachMapBearingRotation.Helper'
+import type { createDungeonMap } from '@/Helpers/Map/CreateDungeonMap.Helper'
+import type { createPointOfInterestMap } from '@/Helpers/Map/CreatePointOfInterestMap.Helper'
 
 export type GameMapSessionResources = {
   map: MapLibreMap

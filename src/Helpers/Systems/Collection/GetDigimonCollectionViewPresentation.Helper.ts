@@ -1,7 +1,7 @@
-import type { CapturedDigimon, DigimonSpecies } from '@/Types'
+import type { CapturedDigimon, DigimonSpecies } from '@/Types/Index'
 
-import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon'
-import { getTexts } from '@/Helpers/Language'
+import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon/Index'
+import { getTexts } from '@/Helpers/Language/Index'
 
 export function getDigimonCollectionViewPresentation(
   digimon: CapturedDigimon,

@@ -1,7 +1,7 @@
 import type {
   DigimonDetailsAction,
   DigimonEvolutionSelection
-} from '../../../Types'
+} from '@/Types/Index'
 
 export function dispatchDigimonDetailsAction(
   action: DigimonDetailsAction,

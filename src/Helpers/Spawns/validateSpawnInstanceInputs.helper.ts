@@ -3,7 +3,7 @@ import type {
   SpawnPoint,
   SpawnPool,
   SpawnProfile
-} from '../../Types'
+} from '@/Types/Index'
 
 type ValidateSpawnInstanceInputsOptions = {
   spawnPoint: SpawnPoint

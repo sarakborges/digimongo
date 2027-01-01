@@ -1,7 +1,7 @@
-import type { DigimonReferenceAttack } from '@/Types'
+import type { DigimonReferenceAttack } from '@/Types/Index'
 
 export const REFERENCE_ATTACK_SLIDINGSEAL: DigimonReferenceAttack = {
-  "element": "Null",
-  "damage": 20,
-  "cooldown": 6.5
+  element: 'Null',
+  damage: 20,
+  cooldown: 6.5
 }

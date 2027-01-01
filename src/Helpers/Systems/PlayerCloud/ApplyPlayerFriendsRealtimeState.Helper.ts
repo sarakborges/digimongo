@@ -1,6 +1,6 @@
 import { getPlayerCloudState } from './GetPlayerCloudState.Helper'
-import { normalizePlayerFriendsState } from './normalizePlayerFriendsState.helper'
-import { setPlayerCloudState } from './setPlayerCloudState.helper'
+import { normalizePlayerFriendsState } from './NormalizePlayerFriendsState.Helper'
+import { setPlayerCloudState } from './SetPlayerCloudState.Helper'
 
 export function applyPlayerFriendsRealtimeState(value: unknown): void {
   const currentState = getPlayerCloudState()

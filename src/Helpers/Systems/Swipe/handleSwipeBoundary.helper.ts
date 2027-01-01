@@ -1,7 +1,8 @@
-import type { SwipeDirection } from '../../../Types'
-import { getSwipeSettleOffset } from './getSwipeSettleOffset.helper'
-import { getSwipeViewport } from './getSwipeViewport.helper'
-import type { SwipeGestureContext } from './useSwipeGesture.type'
+import { getSwipeSettleOffset } from './GetSwipeSettleOffset.Helper'
+import { getSwipeViewport } from './GetSwipeViewport.Helper'
+import type { SwipeGestureContext } from './UseSwipeGesture.Type'
+
+import type { SwipeDirection } from '@/Types/Index'
 
 export function handleSwipeBoundary<Target>(
   direction: SwipeDirection,

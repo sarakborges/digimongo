@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_IAIJIN: DigimonAttack = {
-  "id": "iaijin",
-  "name": "Iaijin",
-  "type": "charged",
-  "element": "Steel",
-  "damage": 41,
-  "cooldown": 8
+  id: 'iaijin',
+  name: 'Iaijin',
+  type: 'charged',
+  element: 'Steel',
+  damage: 41,
+  cooldown: 8
 }

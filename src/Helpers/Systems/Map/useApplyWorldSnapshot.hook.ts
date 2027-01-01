@@ -1,10 +1,10 @@
 import { useCallback } from 'react'
 import type { MutableRefObject } from 'react'
 
-import type { WorldSnapshotHandler } from './GameMapSessionState.type'
-import { applyWorldSnapshotToMap } from './applyWorldSnapshotToMap.helper'
+import { applyWorldSnapshotToMap } from './ApplyWorldSnapshotToMap.Helper'
+import type { WorldSnapshotHandler } from './GameMapSessionState.Type'
 
-import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
+import type { WorldSnapshot } from '@/Types/WorldSnapshot.Type'
 
 export function useApplyWorldSnapshot(
   handlerRef: MutableRefObject<WorldSnapshotHandler | null>,

@@ -1,4 +1,4 @@
-import { Modal } from '@/DesignSystem/Modal/Index'
+import { Modal } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {

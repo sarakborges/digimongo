@@ -1,4 +1,4 @@
-import type { PlayerInventoryItem } from '../../../Types'
+import type { PlayerInventoryItem } from '@/Types/Index'
 
 export type InventoryStatus = 'loading' | 'ready' | 'error'
 

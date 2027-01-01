@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_DOUBLE_LARIAT: DigimonAttack = {
-  "id": "double-lariat",
-  "name": "Double Lariat",
-  "type": "fast",
-  "element": "Null",
-  "damage": 8,
-  "cooldown": 1.5
+  id: 'double-lariat',
+  name: 'Double Lariat',
+  type: 'fast',
+  element: 'Null',
+  damage: 8,
+  cooldown: 1.5
 }

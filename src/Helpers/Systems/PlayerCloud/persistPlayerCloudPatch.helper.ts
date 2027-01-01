@@ -1,7 +1,7 @@
-import type { PendingPlayerCloudPatch } from './PlayerCloudPersistence.type'
-import { getPlayerCloudAccessToken } from './getPlayerCloudAccessToken.helper'
-import { getPlayerCloudApiBaseUrl } from './getPlayerCloudApiBaseUrl.helper'
-import { requestPlayerCloud } from './requestPlayerCloud.helper'
+import { getPlayerCloudAccessToken } from './GetPlayerCloudAccessToken.Helper'
+import { getPlayerCloudApiBaseUrl } from './GetPlayerCloudApiBaseUrl.Helper'
+import type { PendingPlayerCloudPatch } from './PlayerCloudPersistence.Type'
+import { requestPlayerCloud } from './RequestPlayerCloud.Helper'
 
 export async function persistPlayerCloudPatch(
   patch: PendingPlayerCloudPatch

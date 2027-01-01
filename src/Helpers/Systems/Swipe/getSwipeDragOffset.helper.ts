@@ -1,4 +1,4 @@
-import { SWIPE_EDGE_RESISTANCE } from '../../../Constants/Swipe.constants'
+import { SWIPE_EDGE_RESISTANCE } from '@/Constants/Swipe.Constants'
 
 export function getSwipeDragOffset(
   deltaX: number,

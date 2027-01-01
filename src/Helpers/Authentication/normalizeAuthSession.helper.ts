@@ -1,6 +1,6 @@
-import type { AuthSession } from './authenticate.helper'
-import { getAccessTokenExpiresAt } from './getAccessTokenExpiresAt.helper'
-import { isAuthSession } from './isAuthSession.helper'
+import type { AuthSession } from './Authenticate.Helper'
+import { getAccessTokenExpiresAt } from './GetAccessTokenExpiresAt.Helper'
+import { isAuthSession } from './IsAuthSession.Helper'
 
 export function normalizeAuthSession(value: unknown): AuthSession | null {
   if (!isAuthSession(value)) return null

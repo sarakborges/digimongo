@@ -1,5 +1,6 @@
-import type { PlayerInventoryItem } from '../../../Types'
-import { isRecord } from '../../Validation/isRecord.helper'
+import type { PlayerInventoryItem } from '@/Types/Index'
+
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function readPlayerInventoryItems(
   value: unknown

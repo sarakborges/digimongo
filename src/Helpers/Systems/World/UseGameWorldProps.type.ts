@@ -2,8 +2,9 @@ import type {
   DigimonEncounter,
   PointOfInterest,
   WorldSnapshot
-} from '../../../Types'
-import type { usePlayerLocation } from '../Player'
+} from '@/Types/Index'
+
+import type { usePlayerLocation } from '@/Helpers/Systems/Player/Index'
 
 export type UseGameWorldProps = {
   location: ReturnType<typeof usePlayerLocation>

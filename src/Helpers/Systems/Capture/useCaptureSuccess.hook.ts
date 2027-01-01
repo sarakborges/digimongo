@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-import type { DigimonEncounter } from '../../../Types'
+import type { DigimonEncounter } from '@/Types/Index'
 
 type UseCaptureSuccessProps = {
   encounter: DigimonEncounter

@@ -1,4 +1,4 @@
-import type { DigimonCollectionSortMethod } from '../../../Types'
+import type { DigimonCollectionSortMethod } from '@/Types/Index'
 
 export function getDigimonCollectionSortDefaultDirection(
   method: DigimonCollectionSortMethod

@@ -1,9 +1,9 @@
-import type { DigimonFieldDefinition } from '@/Types'
+import type { DigimonFieldDefinition } from '@/Types/Index'
 
 export const DRAGON_S_ROAR_FIELD: DigimonFieldDefinition = {
-  "id": "dr",
-  "name": "Dragon's Roar",
-  "code": "DR",
-  "image": "/fields/dr.png",
-  "sortOrder": 2
+  id: 'dr',
+  name: "Dragon's Roar",
+  code: 'DR',
+  image: '/fields/dr.png',
+  sortOrder: 2
 }

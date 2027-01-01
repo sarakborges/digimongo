@@ -1,6 +1,6 @@
-import type { WorldRealtimeSession } from './WorldRealtimeSession.type'
-import { clearWorldRealtimePositionInterval } from './clearWorldRealtimePositionInterval.helper'
-import { clearWorldRealtimeConnection } from './playerFriendsRealtime.helper'
+import { clearWorldRealtimePositionInterval } from './ClearWorldRealtimePositionInterval.Helper'
+import { clearWorldRealtimeConnection } from './PlayerFriendsRealtime.Helper'
+import type { WorldRealtimeSession } from './WorldRealtimeSession.Type'
 
 export function cleanupWorldRealtimeSession(session: WorldRealtimeSession) {
   session.active = false

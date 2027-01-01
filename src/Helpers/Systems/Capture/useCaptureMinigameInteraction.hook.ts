@@ -7,9 +7,10 @@ import {
   useState
 } from 'react'
 
-import type { DigimonMovementPattern } from '../../../Types'
-import type { CaptureFeedback, CaptureStatus } from './captureMotion.type'
-import { handleCaptureArenaClick } from './handleCaptureArenaClick.helper'
+import type { CaptureFeedback, CaptureStatus } from './CaptureMotion.Type'
+import { handleCaptureArenaClick } from './HandleCaptureArenaClick.Helper'
+
+import type { DigimonMovementPattern } from '@/Types/Index'
 
 type UseCaptureMinigameInteractionProps = {
   targetRef: RefObject<HTMLDivElement | null>

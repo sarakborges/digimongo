@@ -1,4 +1,4 @@
-import type { GameNotification } from '../../../Types'
+import type { GameNotification } from '@/Types/Index'
 
 export type PlayerFriendActionNotifier = (
   notification: GameNotification
@@ -23,4 +23,3 @@ export type PlayerFriendsMutationVariables = {
   action: 'send' | 'accept' | 'reject' | 'cancel' | 'remove'
   body: Record<string, string>
 }
-

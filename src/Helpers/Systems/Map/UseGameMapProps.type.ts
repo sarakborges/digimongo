@@ -4,7 +4,7 @@ import type {
   Coordinates,
   DigimonEncounter,
   PointOfInterest
-} from '../../../Types'
+} from '@/Types/Index'
 
 export type UseGameMapProps = {
   initialPosition: Coordinates | null

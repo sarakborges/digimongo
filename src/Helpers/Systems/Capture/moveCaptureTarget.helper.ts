@@ -1,14 +1,15 @@
 import type {
-  DigimonCaptureSettings,
-  DigimonMovementTrajectory
-} from '../../../Types'
-import type {
   CaptureMotionState,
   CaptureMovementBoundary
-} from './CaptureMotion.type'
-import { moveCurvedCaptureTarget } from './moveCurvedCaptureTarget.helper'
-import { moveUnpredictableCaptureTarget } from './moveUnpredictableCaptureTarget.helper'
-import { reflectCaptureMotionAtBoundaries } from './reflectCaptureMotionAtBoundaries.helper'
+} from './CaptureMotion.Type'
+import { moveCurvedCaptureTarget } from './MoveCurvedCaptureTarget.Helper'
+import { moveUnpredictableCaptureTarget } from './MoveUnpredictableCaptureTarget.Helper'
+import { reflectCaptureMotionAtBoundaries } from './ReflectCaptureMotionAtBoundaries.Helper'
+
+import type {
+  DigimonCaptureSettings,
+  DigimonMovementTrajectory
+} from '@/Types/Index'
 
 export function moveCaptureTarget(
   motion: CaptureMotionState,

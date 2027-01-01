@@ -1,6 +1,5 @@
+import { ListItem } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-
-import { ListItem } from '@/DesignSystem/ListItem/Index'
 
 const meta = {
   title: 'Design System/ListItem',

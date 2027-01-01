@@ -1,5 +1,5 @@
 import { playerCloudPersistenceState } from './PlayerCloudPersistence.State'
-import { retryPlayerCloudPersistence } from './retryPlayerCloudPersistence.helper'
+import { retryPlayerCloudPersistence } from './RetryPlayerCloudPersistence.Helper'
 
 export function schedulePlayerCloudPersistenceRetry(version: number): void {
   const state = playerCloudPersistenceState

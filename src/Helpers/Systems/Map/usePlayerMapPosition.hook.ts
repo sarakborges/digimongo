@@ -1,8 +1,10 @@
 import { type MutableRefObject, useEffect } from 'react'
 
-import type { Coordinates } from '../../../Types'
-import { createPointCollection } from '../../Geo'
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+
+import type { Coordinates } from '@/Types/Index'
+
+import { createPointCollection } from '@/Helpers/Geo/Index'
 
 type UsePlayerMapPositionProps = {
   positionRef: MutableRefObject<Coordinates | null>

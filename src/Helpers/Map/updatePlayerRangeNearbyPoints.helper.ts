@@ -1,6 +1,7 @@
-import type { Coordinates } from '../../Types'
-import type { PlayerRangeAnimationState } from './PlayerRangeAnimation.type'
-import { setWorldMarkerVisibility } from './setWorldMarkerVisibility.helper'
+import type { PlayerRangeAnimationState } from './PlayerRangeAnimation.Type'
+import { setWorldMarkerVisibility } from './SetWorldMarkerVisibility.Helper'
+
+import type { Coordinates } from '@/Types/Index'
 
 export function updatePlayerRangeNearbyPoints(
   state: PlayerRangeAnimationState,

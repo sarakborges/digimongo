@@ -93,8 +93,7 @@ export const GAME_POI_STATUS_UNAVAILABLE = 'UNAVAILABLE'
 export const GAME_POI_ADDRESS_LABEL = 'ADDRESS'
 export const GAME_POI_BACK_LABEL = 'Back to map'
 export const GAME_POI_REWARD_EXPERIENCE = `+{{COUNT}} EXP`
-export const GAME_POI_REWARD_DAILY_BONUS =
-  `DAILY ACCESS POINT STREAK BONUS +{{COUNT}} EXP`
+export const GAME_POI_REWARD_DAILY_BONUS = `DAILY ACCESS POINT STREAK BONUS +{{COUNT}} EXP`
 export const GAME_POI_REWARD_DIGITAL_ENERGY = `+{{COUNT}} DIGITAL ENERGY`
 export const GAME_POI_REWARD_ITEM = `+{{COUNT}} {{NAME}}`
 export const GAME_POI_REWARD_DIGITAMA = `+{{COUNT}} {{NAME}}`
@@ -129,14 +128,11 @@ export const GAME_INVENTORY_ITEM_GIFT_DESCRIPTION =
   'A gift that you can send to your friends so they get rewards.'
 export const GAME_INVENTORY_SHARED_RESOURCES_TITLE = 'Shared resources'
 export const GAME_INVENTORY_SPECIES_CODE_TITLE = 'Species code'
-export const GAME_INVENTORY_SPECIES_CODE_DESCRIPTION =
-  `Species Code used to power up {{NAME}}.`
+export const GAME_INVENTORY_SPECIES_CODE_DESCRIPTION = `Species Code used to power up {{NAME}}.`
 export const GAME_INVENTORY_FIELD_CODE_TITLE = 'Field code'
-export const GAME_INVENTORY_FIELD_CODE_DESCRIPTION =
-  `Code earned by capturing Digimon associated with the {{NAME}} field.`
+export const GAME_INVENTORY_FIELD_CODE_DESCRIPTION = `Code earned by capturing Digimon associated with the {{NAME}} field.`
 export const GAME_INVENTORY_ATTRIBUTE_CODE_TITLE = 'Attribute code'
-export const GAME_INVENTORY_ATTRIBUTE_CODE_DESCRIPTION =
-  `Code earned by capturing Digimon with the {{NAME}} attribute.`
+export const GAME_INVENTORY_ATTRIBUTE_CODE_DESCRIPTION = `Code earned by capturing Digimon with the {{NAME}} attribute.`
 export const GAME_INVENTORY_SORT_MENU_LABEL = 'Sort inventory items'
 export const GAME_INVENTORY_SORT_NAME = 'Name'
 export const GAME_INVENTORY_SORT_QUANTITY = 'Quantity'
@@ -152,8 +148,7 @@ export const GAME_COLLECTION_NO_RESULTS_TITLE = 'NO RESULTS'
 export const GAME_COLLECTION_NO_RESULTS_DESCRIPTION =
   'No captured Digimon matches this search.'
 export const GAME_COLLECTION_ENTRY_CP_LABEL = `{{NAME}}, CP {{CP}}`
-export const GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL =
-  `{{NAME}}, CP unavailable`
+export const GAME_COLLECTION_ENTRY_CP_UNAVAILABLE_LABEL = `{{NAME}}, CP unavailable`
 export const GAME_COLLECTION_SORT_MENU_LABEL = 'Sort Digimon collection'
 export const GAME_COLLECTION_SORT_RECENT = 'Recent'
 export const GAME_COLLECTION_SORT_NAME = 'Name'
@@ -161,8 +156,7 @@ export const GAME_COLLECTION_SORT_STAGE = 'Stage'
 export const GAME_COLLECTION_SORT_CP = 'CP'
 export const GAME_COLLECTION_SORT_ASCENDING = 'Ascending'
 export const GAME_COLLECTION_SORT_DESCENDING = 'Descending'
-export const GAME_COLLECTION_SORT_BUTTON_LABEL =
-  `Open sorting options. Current method: {{METHOD}}. {{DIRECTION}}`
+export const GAME_COLLECTION_SORT_BUTTON_LABEL = `Open sorting options. Current method: {{METHOD}}. {{DIRECTION}}`
 export const GAME_COLLECTION_SORT_BUTTON_TITLE = `Sort by {{METHOD}}`
 export const GAME_COLLECTION_VIEW_LIST = 'List'
 export const GAME_COLLECTION_VIEW_TABLE = 'Table'
@@ -183,12 +177,10 @@ export const GAME_FRIENDS_GIFT_EXP_REWARD_TOAST = `+{{COUNT}} EXP`
 export const GAME_FRIENDS_GIFT_ENERGY_REWARD_TOAST = `+{{COUNT}} DIGITAL ENERGY`
 export const GAME_FRIENDS_GIFT_DIGITAMA_REWARD_TOAST = `+{{COUNT}} DIGITAMA`
 export const GAME_FRIENDS_GIFT_TO_OPEN_LABEL = `GIFT TO OPEN · SENT {{DATE}}`
-export const GAME_FRIENDS_GIFT_SENT_WAITING_LABEL =
-  `GIFT SENT · {{DATE}} · WAITING FOR OPENING`
+export const GAME_FRIENDS_GIFT_SENT_WAITING_LABEL = `GIFT SENT · {{DATE}} · WAITING FOR OPENING`
 export const GAME_FRIENDS_GIFT_ACTION_ERROR =
   'Could not process this gift. Try again.'
-export const GAME_FRIENDS_GIFT_REWARDS_RECEIVED =
-  `Received: +{{EXP}} EXP · +{{ENERGY}} DIGITAL ENERGY · +{{DIGITAMAS}} DIGITAMAS`
+export const GAME_FRIENDS_GIFT_REWARDS_RECEIVED = `Received: +{{EXP}} EXP · +{{ENERGY}} DIGITAL ENERGY · +{{DIGITAMAS}} DIGITAMAS`
 
 // Digimon details
 export const GAME_DETAILS_SCREEN_LABEL = `{{NAME}} details`
@@ -220,8 +212,7 @@ export const GAME_DETAILS_DECOMPOSE_CONFIRMATION_DESCRIPTION =
   'Confirming will permanently remove this Digimon from your collection and grant +1 Species Code for its species.'
 export const GAME_DETAILS_CANCEL_DECOMPOSE_LABEL = `Keep {{NAME}}`
 export const GAME_DETAILS_CONFIRM_DECOMPOSE_LABEL = `Confirm decompose {{NAME}}`
-export const GAME_DETAILS_IV_APPRAISAL_LABEL =
-  `IV appraisal: {{COUNT}} of 3 stars`
+export const GAME_DETAILS_IV_APPRAISAL_LABEL = `IV appraisal: {{COUNT}} of 3 stars`
 export const GAME_DETAILS_IV_ARIA_LABEL = `{{STAT}} IV`
 
 export const GAME_CAPTURE_REWARDS_LABEL = 'Capture rewards'
@@ -249,8 +240,7 @@ export const GAME_PLAYER_PROFILE_TOTAL_CODE_FRAGMENTS_LABEL =
   'COLLECTED CODE FRAGMENTS'
 export const GAME_PLAYER_PROFILE_LEVEL_LABEL = 'LEVEL'
 export const GAME_PLAYER_PROFILE_MAX_LEVEL = 'MAX LEVEL'
-export const GAME_PLAYER_PROFILE_EXPERIENCE_PROGRESS_VALUE =
-  `{{CURRENT}} / {{NEXT}} EXP`
+export const GAME_PLAYER_PROFILE_EXPERIENCE_PROGRESS_VALUE = `{{CURRENT}} / {{NEXT}} EXP`
 export const GAME_PLAYER_PROFILE_FRIENDS_EMPTY = 'WORK IN PROGRESS'
 export const GAME_PLAYER_PROFILE_RENAME_NAME_LABEL = 'Change player name'
 export const GAME_PLAYER_PROFILE_RENAME_NAME_TITLE = 'Change your player name'
@@ -413,8 +403,7 @@ export const GAME_FRIENDS_LIST_SEARCH_LABEL = 'Search friends'
 export const GAME_FRIENDS_LIST_SEARCH_PLACEHOLDER =
   'Search friends or Friend Codes'
 export const GAME_FRIENDS_LIST_CLEAR_SEARCH_LABEL = 'Clear friends search'
-export const GAME_FRIENDS_SORT_BUTTON_LABEL =
-  `Sort friends by {{METHOD}}, {{DIRECTION}}`
+export const GAME_FRIENDS_SORT_BUTTON_LABEL = `Sort friends by {{METHOD}}, {{DIRECTION}}`
 export const GAME_FRIENDS_LIST_NO_RESULTS_TITLE = 'NO FRIENDS MATCH'
 export const GAME_FRIENDS_LIST_NO_RESULTS_DESCRIPTION =
   'Try another name or Friend Code.'
@@ -446,8 +435,7 @@ export const GAME_FRIENDS_REQUEST_REMOVED_TOAST = 'Friend request removed'
 export const GAME_FRIENDS_FRIEND_REMOVED_TOAST = 'Friend removed'
 export const GAME_FRIENDS_REMOVE_FRIEND_LABEL = `Remove {{NAME}} from friends`
 
-export const GAME_FRIENDS_NEW_REQUEST_TOAST =
-  `{{NAME}} sent you a friend request`
+export const GAME_FRIENDS_NEW_REQUEST_TOAST = `{{NAME}} sent you a friend request`
 
 export const GAME_FRIENDS_REQUEST_ACCEPTED_NOTIFICATION =
   'Your friend request was accepted'

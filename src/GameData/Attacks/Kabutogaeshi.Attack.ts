@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_KABUTOGAESHI: DigimonAttack = {
-  "id": "kabutogaeshi",
-  "name": "Kabutogaeshi",
-  "type": "fast",
-  "element": "Null",
-  "damage": 8,
-  "cooldown": 1.5
+  id: 'kabutogaeshi',
+  name: 'Kabutogaeshi',
+  type: 'fast',
+  element: 'Null',
+  damage: 8,
+  cooldown: 1.5
 }

@@ -1,4 +1,4 @@
-import { flushPlayerCloudPersistence } from './flushPlayerCloudPersistence.helper'
+import { flushPlayerCloudPersistence } from './FlushPlayerCloudPersistence.Helper'
 
 export function handlePlayerCloudOnline(): void {
   void flushPlayerCloudPersistence().catch((error) => {

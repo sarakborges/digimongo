@@ -1,3 +1,6 @@
+import { getSpawnPointsInRadius } from './GetSpawnPointsInRadius.Helper'
+import { resolveSpawnInstances } from './ResolveSpawnInstances.Helper'
+
 import type {
   SpawnAreaFeatureCollection,
   SpawnContext,
@@ -6,9 +9,7 @@ import type {
   SpawnPoint,
   SpawnPool,
   SpawnProfile
-} from '../../Types'
-import { getSpawnPointsInRadius } from './getSpawnPointsInRadius.helper'
-import { resolveSpawnInstances } from './resolveSpawnInstances.helper'
+} from '@/Types/Index'
 
 type ResolveSpawnInstancesInRadiusOptions = {
   spawnPoints: readonly SpawnPoint[]

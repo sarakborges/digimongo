@@ -1,8 +1,7 @@
-import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
-import { usePlayerFriendsStore } from '@/stores/playerFriends.store'
-
 import { executePlayerFriendAction } from './ExecutePlayerFriendAction.Helper'
 import type { PlayerFriendOperation } from './PlayerFriendsAction.Type'
+import { useGameNotificationsStore } from '@/Stores/GameNotifications.Store'
+import { usePlayerFriendsStore } from '@/Stores/PlayerFriends.Store'
 
 export function usePlayerFriendActions() {
   const store = usePlayerFriendsStore()
@@ -14,8 +13,7 @@ export function usePlayerFriendActions() {
 
   return {
     isBusy: store.isBusy,
-    addFriend: (friendCode: string) =>
-      runAction({ type: 'add', friendCode }),
+    addFriend: (friendCode: string) => runAction({ type: 'add', friendCode }),
     acceptRequest: async (requestId: string) => {
       await runAction({ type: 'accept', requestId })
     },

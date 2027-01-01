@@ -1,9 +1,10 @@
-import type { SpawnInstance, SpawnPlayerState } from '../../Types'
 import {
   createSpawnEncounter,
   createStoredSpawnEncounter,
   pruneSpawnPlayerState
-} from './index'
+} from './Index'
+
+import type { SpawnInstance, SpawnPlayerState } from '@/Types/Index'
 
 export function mergeSpawnInstancesIntoPlayerState(
   state: SpawnPlayerState,

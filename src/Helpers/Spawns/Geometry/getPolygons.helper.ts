@@ -1,5 +1,6 @@
-import type { SpawnAreaGeometry } from '../../../Types'
-import type { SpawnPolygon } from './SpawnGeometry.type'
+import type { SpawnPolygon } from './SpawnGeometry.Type'
+
+import type { SpawnAreaGeometry } from '@/Types/Index'
 
 export function getPolygons(
   geometry: SpawnAreaGeometry

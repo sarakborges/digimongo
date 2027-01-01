@@ -1,4 +1,4 @@
-import type { WorldRealtimeSession } from './WorldRealtimeSession.type'
+import type { WorldRealtimeSession } from './WorldRealtimeSession.Type'
 
 export function handleWorldRealtimeOpen(
   session: WorldRealtimeSession,

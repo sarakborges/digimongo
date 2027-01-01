@@ -1,4 +1,4 @@
-import type { SpawnPlayerState } from '../../Types'
+import type { SpawnPlayerState } from '@/Types/Index'
 
 export function pruneSpawnPlayerState(
   state: SpawnPlayerState,

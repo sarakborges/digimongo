@@ -1,5 +1,6 @@
-import { DIGIMON_ATTACKS } from '../../GameData/Attacks'
-import type { DigimonAttackId, DigimonAttackType } from '../../Types'
+import { DIGIMON_ATTACKS } from '@/GameData/Attacks/Index'
+
+import type { DigimonAttackId, DigimonAttackType } from '@/Types/Index'
 
 export function normalizeDigimonAttackId(
   attackId: string,

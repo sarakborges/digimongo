@@ -1,5 +1,6 @@
-import type { DigimonAttribute } from '../../Types'
-import { type TextKey, getTexts } from '../Language'
+import type { DigimonAttribute } from '@/Types/Index'
+
+import { type TextKey, getTexts } from '@/Helpers/Language/Index'
 
 const attributeTextKeys: Record<DigimonAttribute, TextKey> = {
   Data: 'DIGIMON_ATTRIBUTE_DATA',

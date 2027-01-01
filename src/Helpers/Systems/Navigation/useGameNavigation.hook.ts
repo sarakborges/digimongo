@@ -1,4 +1,4 @@
-import { useGameNavigationStore } from '@/stores/gameNavigation.store'
+import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 
 export function useGameNavigation() {
   return useGameNavigationStore()

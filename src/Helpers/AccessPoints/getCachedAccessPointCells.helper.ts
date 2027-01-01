@@ -1,6 +1,6 @@
-import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
+import type { AccessPointFeature } from '@/Types/AccessPointFeature.Type'
 
-import { ACCESS_POINT_CACHE_CELLS_STORE } from '../../Constants/AccessPoints.constants'
+import { ACCESS_POINT_CACHE_CELLS_STORE } from '@/Constants/AccessPoints.Constants'
 
 type CachedAccessPointCell = {
   cellId: string

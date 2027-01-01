@@ -1,10 +1,11 @@
-import { createRadiusPolygon } from '../Geo'
-import type { PlayerRangeAnimationState } from './PlayerRangeAnimation.type'
-import { PLAYER_RANGE_ANIMATION_FRAME_INTERVAL_MS } from './playerRangeAnimation.constants'
-import { updatePlayerRangeNearbyPoints } from './updatePlayerRangeNearbyPoints.helper'
+import { PLAYER_RANGE_ANIMATION_FRAME_INTERVAL_MS } from './PlayerRangeAnimation.Constants'
+import type { PlayerRangeAnimationState } from './PlayerRangeAnimation.Type'
+import { updatePlayerRangeNearbyPoints } from './UpdatePlayerRangeNearbyPoints.Helper'
 import type { GeoJSONSource } from 'maplibre-gl'
 
-import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
+import { SPAWN_RADIUS_METERS } from '@/Constants/Game.Constants'
+
+import { createRadiusPolygon } from '@/Helpers/Geo/Index'
 
 export function updatePlayerRangeAnimationFrame(
   state: PlayerRangeAnimationState,

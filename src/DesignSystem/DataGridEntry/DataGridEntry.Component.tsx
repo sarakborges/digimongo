@@ -1,7 +1,8 @@
-import { Button } from '@/DesignSystem/Button'
+import type { DataGridEntryProps } from './DataGridEntry.Type'
 
-import type { DataGridEntryProps } from '@/DesignSystem/DataGridEntry/DataGridEntry.Type'
-import '@/DesignSystem/DataGridEntry/DataGridEntry.Style.css'
+import { Button } from '@/DesignSystem/Button/Index'
+
+import './DataGridEntry.Style.css'
 
 export function DataGridEntry({
   visual,
@@ -14,9 +15,7 @@ export function DataGridEntry({
       <span className="data-grid-entry-visual">{visual}</span>
       <span className="data-grid-entry-copy">
         <strong className="data-grid-entry-title">{title}</strong>
-        {meta != null && (
-          <span className="data-grid-entry-meta">{meta}</span>
-        )}
+        {meta != null && <span className="data-grid-entry-meta">{meta}</span>}
       </span>
     </>
   )

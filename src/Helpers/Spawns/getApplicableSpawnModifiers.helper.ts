@@ -1,5 +1,6 @@
-import type { SpawnContext, SpawnModifier } from '../../Types'
-import { matchesSpawnModifierContext } from './matchesSpawnModifierContext.helper'
+import { matchesSpawnModifierContext } from './MatchesSpawnModifierContext.Helper'
+
+import type { SpawnContext, SpawnModifier } from '@/Types/Index'
 
 export function getApplicableSpawnModifiers(
   modifiers: readonly SpawnModifier[],

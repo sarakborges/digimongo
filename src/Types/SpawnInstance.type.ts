@@ -1,7 +1,7 @@
-import type { DigimonAttack } from './DigimonAttack.type'
-import type { DigimonIVs } from './DigimonEncounter.type'
-import type { SpawnContext } from './SpawnContext.type'
-import type { SpawnSource } from './SpawnSource.type'
+import type { DigimonAttack } from './DigimonAttack.Type'
+import type { DigimonIVs } from './DigimonEncounter.Type'
+import type { SpawnContext } from './SpawnContext.Type'
+import type { SpawnSource } from './SpawnSource.Type'
 
 export type SpawnEncounterData = {
   level: number

@@ -1,7 +1,7 @@
 import type {
   MapPointCollection,
   MapPointCollectionState
-} from './MapPointCollection.type'
+} from './MapPointCollection.Type'
 
 export function getMapPointCollection(
   state: MapPointCollectionState

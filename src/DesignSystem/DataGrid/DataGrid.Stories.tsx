@@ -1,6 +1,5 @@
+import { DataGrid } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-
-import { DataGrid } from '@/DesignSystem/DataGrid/Index'
 
 const meta = {
   title: 'Design System/DataGrid',

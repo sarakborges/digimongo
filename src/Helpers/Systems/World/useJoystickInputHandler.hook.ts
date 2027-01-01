@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import type { MutableRefObject } from 'react'
 
-import type { JoystickInput } from './JoystickInput.type'
+import type { JoystickInput } from './JoystickInput.Type'
 
 export function useJoystickInputHandler(
   joystickInputRef: MutableRefObject<JoystickInput>

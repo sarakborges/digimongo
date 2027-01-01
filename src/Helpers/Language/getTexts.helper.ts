@@ -1,10 +1,10 @@
-import * as EnTexts from '../../GameData/Texts/En/Index'
+import type { TextKey } from './TextKey.Type'
+import * as EnTexts from '@/GameData/Texts/En/Index'
 
 import {
   DEFAULT_LANGUAGE,
   type SupportedLanguage
-} from '../../Constants/Language.constants'
-import type { TextKey } from './TextKey.type'
+} from '@/Constants/Language.Constants'
 
 const translations = {
   en: { ...EnTexts }

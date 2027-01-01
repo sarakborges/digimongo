@@ -1,9 +1,9 @@
 import type { MutableRefObject } from 'react'
 
-import type { Coordinates } from '../../../Types'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
-import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
+import type { Coordinates } from '@/Types/Index'
+import type { WorldSnapshot } from '@/Types/WorldSnapshot.Type'
 
 export type WorldSnapshotHandler = (snapshot: WorldSnapshot) => Promise<void>
 

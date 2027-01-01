@@ -1,7 +1,7 @@
-import type { DigimonReferenceAttack } from '@/Types'
+import type { DigimonReferenceAttack } from '@/Types/Index'
 
 export const REFERENCE_ATTACK_THORNTHRUST: DigimonReferenceAttack = {
-  "element": "Plant",
-  "damage": 7,
-  "cooldown": 1.5
+  element: 'Plant',
+  damage: 7,
+  cooldown: 1.5
 }

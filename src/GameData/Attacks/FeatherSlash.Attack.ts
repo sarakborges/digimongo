@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_FEATHER_SLASH: DigimonAttack = {
-  "id": "feather-slash",
-  "name": "Feather Slash",
-  "type": "charged",
-  "element": "Wind",
-  "damage": 39,
-  "cooldown": 8
+  id: 'feather-slash',
+  name: 'Feather Slash',
+  type: 'charged',
+  element: 'Wind',
+  damage: 39,
+  cooldown: 8
 }

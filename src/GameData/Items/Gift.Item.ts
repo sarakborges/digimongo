@@ -1,4 +1,4 @@
-import type { CatalogItem } from '@/Types'
+import type { CatalogItem } from '@/Types/Index'
 
 export const GIFT_ITEM: CatalogItem = {
   id: 'gift',

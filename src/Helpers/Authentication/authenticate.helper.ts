@@ -1,5 +1,6 @@
-import { getPlayerCloudApiBaseUrl } from '../Systems/PlayerCloud/playerCloudStore.helper'
-import { normalizeAuthSession } from './normalizeAuthSession.helper'
+import { normalizeAuthSession } from './NormalizeAuthSession.Helper'
+
+import { getPlayerCloudApiBaseUrl } from '@/Helpers/Systems/PlayerCloud/PlayerCloudStore.Helper'
 
 export type AuthSession = {
   access_token: string

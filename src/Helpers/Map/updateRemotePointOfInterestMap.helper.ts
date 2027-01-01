@@ -1,12 +1,17 @@
-import type { Coordinates } from '../../Types'
-import { getAccessPointCellIds, loadAccessPointCells } from '../AccessPoints'
-import { getDistanceInMeters } from '../Geo'
-import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.type'
-import { normalizePointCoordinates } from './normalizePointCoordinates.helper'
+import { normalizePointCoordinates } from './NormalizePointCoordinates.Helper'
+import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.Type'
 import type { GeoJSONSource } from 'maplibre-gl'
 
-import { ACCESS_POINTS_API_BASE_URL } from '../../Constants/AccessPoints.constants'
-import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
+import type { Coordinates } from '@/Types/Index'
+
+import { ACCESS_POINTS_API_BASE_URL } from '@/Constants/AccessPoints.Constants'
+import { SPAWN_RADIUS_METERS } from '@/Constants/Game.Constants'
+
+import {
+  getAccessPointCellIds,
+  loadAccessPointCells
+} from '@/Helpers/AccessPoints/Index'
+import { getDistanceInMeters } from '@/Helpers/Geo/Index'
 
 export async function updateRemotePointOfInterestMap(
   state: RemotePointOfInterestMapState,

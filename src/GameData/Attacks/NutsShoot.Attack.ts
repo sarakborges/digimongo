@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_NUTS_SHOOT: DigimonAttack = {
-  "id": "nuts-shoot",
-  "name": "Nuts Shoot",
-  "type": "fast",
-  "element": "Plant",
-  "damage": 7,
-  "cooldown": 1.5
+  id: 'nuts-shoot',
+  name: 'Nuts Shoot',
+  type: 'fast',
+  element: 'Plant',
+  damage: 7,
+  cooldown: 1.5
 }

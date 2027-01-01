@@ -1,14 +1,15 @@
 import type { FC } from 'react'
 
-import '@/DesignSystem/Button/Button.style.css'
-import type { ButtonProps } from '@/DesignSystem/Button/Button.type'
-import '@/DesignSystem/Button/ButtonDialogAction.style.css'
-import '@/DesignSystem/Button/ButtonMenuOption.style.css'
-import '@/DesignSystem/Button/ButtonNavy.style.css'
-import '@/DesignSystem/Button/ButtonSortOption.style.css'
-import '@/DesignSystem/Button/ButtonTab.style.css'
-import '@/DesignSystem/Button/ButtonTrainingAction.style.css'
-import '@/DesignSystem/Button/ButtonVariants.style.css'
+import type { ButtonProps } from './Button.Type'
+
+import './Button.Style.css'
+import './ButtonDialogAction.Style.css'
+import './ButtonMenuOption.Style.css'
+import './ButtonNavy.Style.css'
+import './ButtonSortOption.Style.css'
+import './ButtonTab.Style.css'
+import './ButtonTrainingAction.Style.css'
+import './ButtonVariants.Style.css'
 
 export const Button: FC<ButtonProps> = ({
   children,

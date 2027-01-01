@@ -1,11 +1,14 @@
 import { useMemo, useState } from 'react'
 
-import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
+import { getVisibleFriends } from './GetVisibleFriends.Helper'
+import { usePlayerFriends } from './UsePlayerFriends.Hook'
+import { usePlayerProfileScreenStore } from '@/Stores/PlayerProfileScreen.Store'
 
-import { getTextLocale } from '@/Helpers/Language'
-import { getSortGroupInitialLabel, groupSortedItems } from '@/Helpers/Systems/Sorting'
-import { getVisibleFriends } from '@/Helpers/Systems/Friends/GetVisibleFriends.Helper'
-import { usePlayerFriends } from '@/Helpers/Systems/Friends/UsePlayerFriends.Hook'
+import { getTextLocale } from '@/Helpers/Language/Index'
+import {
+  getSortGroupInitialLabel,
+  groupSortedItems
+} from '@/Helpers/Systems/Sorting/Index'
 
 export function useFriendList() {
   const [searchTerm, setSearchTerm] = useState('')
@@ -36,7 +39,7 @@ export function useFriendList() {
     () =>
       groupSortedItems(visibleFriends, (friend) =>
         sortMethod === 'friendCode'
-          ? friend.friendCode.match(/\d/)?.[0] ?? '#'
+          ? (friend.friendCode.match(/\d/)?.[0] ?? '#')
           : getSortGroupInitialLabel(friend.name, locale)
       ),
     [locale, sortMethod, visibleFriends]

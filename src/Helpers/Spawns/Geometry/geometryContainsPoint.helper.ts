@@ -1,6 +1,7 @@
-import type { SpawnAreaGeometry } from '../../../Types'
-import { getPolygons } from './getPolygons.helper'
-import { isPointInRing } from './isPointInRing.helper'
+import { getPolygons } from './GetPolygons.Helper'
+import { isPointInRing } from './IsPointInRing.Helper'
+
+import type { SpawnAreaGeometry } from '@/Types/Index'
 
 export function geometryContainsPoint(
   geometry: SpawnAreaGeometry,

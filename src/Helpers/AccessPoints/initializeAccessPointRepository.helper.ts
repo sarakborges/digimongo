@@ -1,5 +1,5 @@
-import { accessPointRepositoryState } from './accessPointRepository.state'
-import { initializeAccessPointCache } from './initializeAccessPointCache.helper'
+import { accessPointRepositoryState } from './AccessPointRepository.State'
+import { initializeAccessPointCache } from './InitializeAccessPointCache.Helper'
 
 export function initializeAccessPointRepository(apiBaseUrl: string) {
   if (!accessPointRepositoryState.initialization) {

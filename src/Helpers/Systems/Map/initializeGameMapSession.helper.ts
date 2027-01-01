@@ -1,10 +1,7 @@
-import { attachMapBearingRotation } from '../../Map/attachMapBearingRotation.helper'
-import { createDungeonMap } from '../../Map/createDungeonMap.helper'
-import { createPointOfInterestMap } from '../../Map/createPointOfInterestMap.helper'
-import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.type'
-import type { GameMapSessionResources } from './GameMapSessionResources.type'
-import { disposeGameMapSession } from './disposeGameMapSession.helper'
-import { initializeLoadedGameMap } from './initializeLoadedGameMap.helper'
+import { disposeGameMapSession } from './DisposeGameMapSession.Helper'
+import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.Type'
+import type { GameMapSessionResources } from './GameMapSessionResources.Type'
+import { initializeLoadedGameMap } from './InitializeLoadedGameMap.Helper'
 import { Map as MapLibreMap, setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
@@ -15,7 +12,11 @@ import {
   MAP_MIN_ZOOM,
   MAP_PITCH,
   MAP_STYLE_URL
-} from '../../../Constants/Game.constants'
+} from '@/Constants/Game.Constants'
+
+import { attachMapBearingRotation } from '@/Helpers/Map/AttachMapBearingRotation.Helper'
+import { createDungeonMap } from '@/Helpers/Map/CreateDungeonMap.Helper'
+import { createPointOfInterestMap } from '@/Helpers/Map/CreatePointOfInterestMap.Helper'
 
 setWorkerUrl(workerUrl)
 

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { RefObject } from 'react'
 
-import { useAsyncOperation } from '../AsyncOperation'
-import { animateDigimonEscape } from './animateDigimonEscape.helper'
+import { animateDigimonEscape } from './AnimateDigimonEscape.Helper'
+
+import { useAsyncOperation } from '@/Helpers/Systems/AsyncOperation/Index'
 
 type UseCaptureFailureFlowProps = {
   encounterId: string

@@ -1,8 +1,9 @@
-import type { DigimonCaptureSettings } from '../../../Types'
-import type { CaptureMotionState } from './CaptureMotion.type'
-import { getRandomCaptureMovementPattern } from './getRandomCaptureMovementPattern.helper'
-import { setCaptureMotionPattern } from './setCaptureMotionPattern.helper'
-import { setCaptureMovementWaypoint } from './setCaptureMovementWaypoint.helper'
+import type { CaptureMotionState } from './CaptureMotion.Type'
+import { getRandomCaptureMovementPattern } from './GetRandomCaptureMovementPattern.Helper'
+import { setCaptureMotionPattern } from './SetCaptureMotionPattern.Helper'
+import { setCaptureMovementWaypoint } from './SetCaptureMovementWaypoint.Helper'
+
+import type { DigimonCaptureSettings } from '@/Types/Index'
 
 type UpdateCaptureMovementBoundsProps = {
   motion: CaptureMotionState

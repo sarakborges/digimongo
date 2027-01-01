@@ -1,4 +1,4 @@
-import type { SpawnContext } from './SpawnContext.type'
+import type { SpawnContext } from './SpawnContext.Type'
 
 export type SpawnModifier = {
   id: string

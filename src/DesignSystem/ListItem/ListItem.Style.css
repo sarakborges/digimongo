@@ -79,8 +79,7 @@
 }
 
 .list-item[data-density='compact'] [data-slot='control'],
-.list-item[data-density='compact']
-  .button[data-control='list-item-control'] {
+.list-item[data-density='compact'] .button[data-control='list-item-control'] {
   min-height: 0;
   gap: var(--space-2);
   padding: 0;

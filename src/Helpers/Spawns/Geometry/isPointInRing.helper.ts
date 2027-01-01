@@ -1,4 +1,4 @@
-import type { SpawnRing } from './SpawnGeometry.type'
+import type { SpawnRing } from './SpawnGeometry.Type'
 
 export function isPointInRing(
   longitude: number,

@@ -1,7 +1,11 @@
-import type { DigimonEncounter, SpawnPlayerState } from '../../Types'
-import { getDigimonAttacks, normalizeDigimonAttackId } from '../Digimon'
+import type { DigimonEncounter, SpawnPlayerState } from '@/Types/Index'
 
-import { DIGIMON_SPECIES } from '../../Constants/Digimon.constants'
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
+
+import {
+  getDigimonAttacks,
+  normalizeDigimonAttackId
+} from '@/Helpers/Digimon/Index'
 
 export function getActiveEncounters(
   state: SpawnPlayerState,

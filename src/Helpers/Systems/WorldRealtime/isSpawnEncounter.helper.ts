@@ -1,4 +1,4 @@
-import { isRecord } from '../../Validation/isRecord.helper'
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function isSpawnEncounter(value: unknown): boolean {
   if (!isRecord(value) || !isRecord(value.ivs)) return false

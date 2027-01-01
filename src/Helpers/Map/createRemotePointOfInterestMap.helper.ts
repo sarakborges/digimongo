@@ -1,11 +1,12 @@
-import type { Coordinates } from '../../Types'
-import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.type'
-import { disposeRemotePointOfInterestMap } from './disposeRemotePointOfInterestMap.helper'
-import { getRemotePointOfInterestCollection } from './getRemotePointOfInterestCollection.helper'
-import { loadRemotePointOfInterestMap } from './loadRemotePointOfInterestMap.helper'
-import { shouldUpdateRemotePointOfInterestMap } from './shouldUpdateRemotePointOfInterestMap.helper'
-import { updateRemotePointOfInterestMap } from './updateRemotePointOfInterestMap.helper'
+import { disposeRemotePointOfInterestMap } from './DisposeRemotePointOfInterestMap.Helper'
+import { getRemotePointOfInterestCollection } from './GetRemotePointOfInterestCollection.Helper'
+import { loadRemotePointOfInterestMap } from './LoadRemotePointOfInterestMap.Helper'
+import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.Type'
+import { shouldUpdateRemotePointOfInterestMap } from './ShouldUpdateRemotePointOfInterestMap.Helper'
+import { updateRemotePointOfInterestMap } from './UpdateRemotePointOfInterestMap.Helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import type { Coordinates } from '@/Types/Index'
 
 export function createRemotePointOfInterestMap(
   map: MapLibreMap,

@@ -1,9 +1,9 @@
+import { performPlayerFriendAction } from './PerformPlayerFriendAction.Helper'
 import type {
   PlayerFriendActionNotifier,
   PlayerFriendOperation,
   PlayerFriendsActionMethods
 } from './PlayerFriendsAction.Type'
-import { performPlayerFriendAction } from './PerformPlayerFriendAction.Helper'
 
 export function executePlayerFriendAction(
   friends: PlayerFriendsActionMethods,

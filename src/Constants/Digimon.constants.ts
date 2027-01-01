@@ -9,4 +9,4 @@ export const DIGIMON_STAGE_ORDER = [
   'Mega'
 ] as const
 
-export * from '../GameData/Digimon'
+export * from '@/GameData/Digimon/Index'

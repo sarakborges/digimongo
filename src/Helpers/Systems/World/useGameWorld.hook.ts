@@ -1,17 +1,23 @@
 import { useEffect, useRef } from 'react'
 
-import type { DigimonEncounter } from '../../../Types'
-import { useGameMap, usePlayerMapPosition, useSpawnTokenMap } from '../Map'
-import { usePlayerMovement } from '../Player/Index'
-import { usePlayerProfile } from '../Profile'
-import { useSpawnTokens } from '../Spawns/Index'
-import { useWorldRealtime } from '../WorldRealtime'
-import type { JoystickInput } from './JoystickInput.type'
-import type { UseGameWorldProps } from './UseGameWorldProps.type'
-import { useCanInteractWithWorld } from './useCanInteractWithWorld.hook'
-import { useJoystickInputHandler } from './useJoystickInputHandler.hook'
-import { usePointOfInterestCooldowns } from './usePointOfInterestCooldowns.hook'
-import { useWorldSnapshotHandler } from './useWorldSnapshotHandler.hook'
+import type { JoystickInput } from './JoystickInput.Type'
+import { useCanInteractWithWorld } from './UseCanInteractWithWorld.Hook'
+import type { UseGameWorldProps } from './UseGameWorldProps.Type'
+import { useJoystickInputHandler } from './UseJoystickInputHandler.Hook'
+import { usePointOfInterestCooldowns } from './UsePointOfInterestCooldowns.Hook'
+import { useWorldSnapshotHandler } from './UseWorldSnapshotHandler.Hook'
+
+import type { DigimonEncounter } from '@/Types/Index'
+
+import {
+  useGameMap,
+  usePlayerMapPosition,
+  useSpawnTokenMap
+} from '@/Helpers/Systems/Map/Index'
+import { usePlayerMovement } from '@/Helpers/Systems/Player/Index'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
+import { useSpawnTokens } from '@/Helpers/Systems/Spawns/Index'
+import { useWorldRealtime } from '@/Helpers/Systems/WorldRealtime/Index'
 
 export function useGameWorld({
   location,

@@ -1,9 +1,11 @@
-import type { Coordinates } from '../../Types'
-import { getAccessPointCellIds } from '../AccessPoints'
-import { getDistanceInMeters } from '../Geo'
-import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.type'
+import type { RemotePointOfInterestMapState } from './RemotePointOfInterestMap.Type'
 
-import { ACCESS_POINT_VISIBILITY_REFRESH_METERS } from '../../Constants/AccessPoints.constants'
+import type { Coordinates } from '@/Types/Index'
+
+import { ACCESS_POINT_VISIBILITY_REFRESH_METERS } from '@/Constants/AccessPoints.Constants'
+
+import { getAccessPointCellIds } from '@/Helpers/AccessPoints/Index'
+import { getDistanceInMeters } from '@/Helpers/Geo/Index'
 
 export function shouldUpdateRemotePointOfInterestMap(
   state: RemotePointOfInterestMapState,

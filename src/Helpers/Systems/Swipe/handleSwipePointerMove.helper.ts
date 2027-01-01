@@ -1,14 +1,14 @@
 import type { PointerEvent as ReactPointerEvent } from 'react'
 
-import { getSwipeDirection } from './getSwipeDirection.helper'
-import { getSwipeDragOffset } from './getSwipeDragOffset.helper'
-import { isHorizontalSwipe } from './isHorizontalSwipe.helper'
-import type { SwipeGestureContext } from './useSwipeGesture.type'
+import { getSwipeDirection } from './GetSwipeDirection.Helper'
+import { getSwipeDragOffset } from './GetSwipeDragOffset.Helper'
+import { isHorizontalSwipe } from './IsHorizontalSwipe.Helper'
+import type { SwipeGestureContext } from './UseSwipeGesture.Type'
 
 import {
   SWIPE_DRAG_AXIS_RATIO,
   SWIPE_DRAG_THRESHOLD
-} from '../../../Constants/Swipe.constants'
+} from '@/Constants/Swipe.Constants'
 
 export function handleSwipePointerMove<Target>(
   event: ReactPointerEvent<HTMLElement>,

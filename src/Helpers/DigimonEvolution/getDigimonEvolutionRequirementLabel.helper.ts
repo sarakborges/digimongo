@@ -1,8 +1,10 @@
-import { DIGIMON_FIELDS } from '@/GameData/Fields'
-import type { DigimonPatternRequirement } from '@/Types'
-import { getTexts } from '@/Helpers/Language'
+import { DIGIMON_FIELDS } from '@/GameData/Fields/Index'
 
-import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
+import type { DigimonPatternRequirement } from '@/Types/Index'
+
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
+
+import { getTexts } from '@/Helpers/Language/Index'
 
 export function getDigimonEvolutionRequirementLabel(
   requirement: DigimonPatternRequirement

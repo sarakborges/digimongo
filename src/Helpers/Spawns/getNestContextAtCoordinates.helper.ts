@@ -1,12 +1,14 @@
+import { getNestMigrationWindow } from './GetNestMigrationWindow.Helper'
+import { resolveNestSpecies } from './ResolveNestSpecies.Helper'
+
 import type {
   SpawnAreaFeatureCollection,
   SpawnContext,
   SpawnPool
-} from '../../Types'
-import { geometryContainsPoint } from './Geometry/geometryContainsPoint.helper'
-import { getGeometryBoundsArea } from './Geometry/getGeometryBoundsArea.helper'
-import { getNestMigrationWindow } from './getNestMigrationWindow.helper'
-import { resolveNestSpecies } from './resolveNestSpecies.helper'
+} from '@/Types/Index'
+
+import { geometryContainsPoint } from '@/Helpers/Spawns/Geometry/GeometryContainsPoint.Helper'
+import { getGeometryBoundsArea } from '@/Helpers/Spawns/Geometry/GetGeometryBoundsArea.Helper'
 
 type Coordinates = {
   latitude: number

@@ -1,5 +1,6 @@
-import type { SortDirection } from '../../../Types'
-import { getTexts } from '../../Language'
+import type { SortDirection } from '@/Types/Index'
+
+import { getTexts } from '@/Helpers/Language/Index'
 
 export function getSortDirectionLabel(direction: SortDirection) {
   return getTexts(

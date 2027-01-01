@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
-import type { Coordinates } from '../../../Types'
-import { getTexts } from '../../Language'
+import type { Coordinates } from '@/Types/Index'
+
+import { getTexts } from '@/Helpers/Language/Index'
 
 export function usePlayerLocation(enabled = true) {
   const positionRef = useRef<Coordinates | null>(null)

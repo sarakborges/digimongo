@@ -1,5 +1,5 @@
-import type { WorldRealtimeSession } from './WorldRealtimeSession.type'
-import { connectWorldRealtime } from './connectWorldRealtime.helper'
+import { connectWorldRealtime } from './ConnectWorldRealtime.Helper'
+import type { WorldRealtimeSession } from './WorldRealtimeSession.Type'
 
 export function handleWorldRealtimeOnline(session: WorldRealtimeSession) {
   if (session.reconnectTimeout !== null) {

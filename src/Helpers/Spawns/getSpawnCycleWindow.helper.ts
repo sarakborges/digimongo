@@ -1,4 +1,4 @@
-import type { SpawnCycleWindow, SpawnPoint, SpawnProfile } from '../../Types'
+import type { SpawnCycleWindow, SpawnPoint, SpawnProfile } from '@/Types/Index'
 
 export function getSpawnCycleWindow(
   spawnPoint: Pick<SpawnPoint, 'scheduleOffsetSeconds'>,

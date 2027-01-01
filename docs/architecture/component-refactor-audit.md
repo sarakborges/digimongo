@@ -104,15 +104,15 @@ As mudanças abaixo atualizam observações anteriores desta auditoria e prevale
 
 ### Inventário estrutural do snapshot histórico
 
-| Medida | Resultado |
-| --- | ---: |
-| Componentes em `src/Components` | 128 |
-| Componentes em `src/DesignSystem` | 9 |
-| Arquivos `.Type.ts` / `.type.ts` em `src/Components` | 106 |
-| Arquivos `.Type.ts` / `.type.ts` em `src/DesignSystem` | 9 |
-| Arquivos TSX, incluindo stories | 277 |
-| Folhas `.Style.css` / `.style.css` | 118 |
-| Stories `.Stories.tsx` / `.stories.tsx` | 137 |
+| Medida                                                 | Resultado |
+| ------------------------------------------------------ | --------: |
+| Componentes em `src/Components`                        |       128 |
+| Componentes em `src/DesignSystem`                      |         9 |
+| Arquivos `.Type.ts` / `.type.ts` em `src/Components`   |       106 |
+| Arquivos `.Type.ts` / `.type.ts` em `src/DesignSystem` |         9 |
+| Arquivos TSX, incluindo stories                        |       277 |
+| Folhas `.Style.css` / `.style.css`                     |       118 |
+| Stories `.Stories.tsx` / `.stories.tsx`                |       137 |
 
 Essas contagens descrevem o snapshot da auditoria inicial, não o HEAD revisado nesta atualização. Descrevem arquivos, não contratos efetivos de props. Não usar essa tabela como inventário ou ranking atual sem nova análise.
 

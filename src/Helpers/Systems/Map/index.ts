@@ -1,3 +1,3 @@
-export { useGameMap } from './useGameMap.hook'
-export { usePlayerMapPosition } from './usePlayerMapPosition.hook'
-export { useSpawnTokenMap } from './useSpawnTokenMap.hook'
+export { useGameMap } from './UseGameMap.Hook'
+export { usePlayerMapPosition } from './UsePlayerMapPosition.Hook'
+export { useSpawnTokenMap } from './UseSpawnTokenMap.Hook'

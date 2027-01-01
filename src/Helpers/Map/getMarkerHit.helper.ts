@@ -1,6 +1,7 @@
-import type { Coordinates, DigimonEncounter } from '../../Types'
-import { isInsideCircle } from './isInsideCircle.helper'
+import { isInsideCircle } from './IsInsideCircle.Helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import type { Coordinates, DigimonEncounter } from '@/Types/Index'
 
 export function getMarkerHit(
   map: MapLibreMap,

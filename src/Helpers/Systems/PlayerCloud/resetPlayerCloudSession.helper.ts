@@ -1,8 +1,9 @@
-import { queryClient } from '../Query/queryClient.helper'
-import { PLAYER_CLOUD_STATE_QUERY_KEY } from './PlayerCloud.constants'
-import { handlePlayerCloudOnline } from './handlePlayerCloudOnline.helper'
-import { playerCloudSessionState } from './playerCloudSession.state'
-import { resetPlayerCloudPersistence } from './resetPlayerCloudPersistence.helper'
+import { handlePlayerCloudOnline } from './HandlePlayerCloudOnline.Helper'
+import { PLAYER_CLOUD_STATE_QUERY_KEY } from './PlayerCloud.Constants'
+import { playerCloudSessionState } from './PlayerCloudSession.State'
+import { resetPlayerCloudPersistence } from './ResetPlayerCloudPersistence.Helper'
+
+import { queryClient } from '@/Helpers/Systems/Query/QueryClient.Helper'
 
 export function resetPlayerCloudSession(): void {
   if (typeof window !== 'undefined') {

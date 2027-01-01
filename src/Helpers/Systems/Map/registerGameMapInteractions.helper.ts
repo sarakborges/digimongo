@@ -1,11 +1,12 @@
+import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.Type'
+import type { GameMapSessionResources } from './GameMapSessionResources.Type'
+
 import {
   loadDigimonTokenImages,
   registerMapDungeonClick,
   registerMapHoverInteractions,
   registerMapPointOfInterestClick
-} from '../../Map'
-import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.type'
-import type { GameMapSessionResources } from './GameMapSessionResources.type'
+} from '@/Helpers/Map/Index'
 
 export function registerGameMapInteractions(
   options: GameMapSessionInitializationOptions & GameMapSessionResources

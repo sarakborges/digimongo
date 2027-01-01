@@ -1,11 +1,13 @@
-import { ITEM_CATALOG, ITEM_CATEGORIES } from '../../../GameData/Items'
-import type { PlayerInventoryItem } from '../../../Types'
-import { getTexts } from '../../Language'
 import type {
   InventoryCategoryGroup,
   InventorySortComparator,
   OwnedCatalogItem
 } from './Inventory.Type'
+import { ITEM_CATALOG, ITEM_CATEGORIES } from '@/GameData/Items/Index'
+
+import type { PlayerInventoryItem } from '@/Types/Index'
+
+import { getTexts } from '@/Helpers/Language/Index'
 
 const inventoryCategoryTextKeys: Partial<
   Record<string, Parameters<typeof getTexts>[0]>

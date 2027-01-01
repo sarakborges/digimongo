@@ -1,6 +1,6 @@
 import { getPlayerCloudState } from './GetPlayerCloudState.Helper'
 import { playerCloudPersistenceState } from './PlayerCloudPersistence.State'
-import { runPlayerCloudSaveCycle } from './runPlayerCloudSaveCycle.helper'
+import { runPlayerCloudSaveCycle } from './RunPlayerCloudSaveCycle.Helper'
 
 export async function flushPlayerCloudPersistence(): Promise<void> {
   const state = playerCloudPersistenceState

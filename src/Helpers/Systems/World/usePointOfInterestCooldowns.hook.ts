@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import type { MutableRefObject } from 'react'
 
-import type { PointOfInterestCooldownState } from './PointOfInterestCooldownState.type'
-import { applyPointOfInterestCooldowns } from './applyPointOfInterestCooldowns.helper'
-import { handlePointOfInterestSourceData } from './handlePointOfInterestSourceData.helper'
+import { applyPointOfInterestCooldowns } from './ApplyPointOfInterestCooldowns.Helper'
+import { handlePointOfInterestSourceData } from './HandlePointOfInterestSourceData.Helper'
+import type { PointOfInterestCooldownState } from './PointOfInterestCooldownState.Type'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
 type UsePointOfInterestCooldownsProps = {

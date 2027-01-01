@@ -1,4 +1,4 @@
-import type { PendingPlayerFriendsRealtimeAction } from './PlayerFriendsRealtime.type'
+import type { PendingPlayerFriendsRealtimeAction } from './PlayerFriendsRealtime.Type'
 
 export const playerFriendsRealtimeState = {
   socket: null as WebSocket | null,

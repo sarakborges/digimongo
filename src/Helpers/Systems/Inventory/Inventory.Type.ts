@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import type { CatalogItem, ItemCategory, SortDirection } from '../../../Types'
+import type { CatalogItem, ItemCategory, SortDirection } from '@/Types/Index'
 
 export type InventoryScreenTab = 'items' | 'resources'
 export type InventorySortMethod = 'name' | 'quantity'

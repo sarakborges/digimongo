@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
+import { usePlayerProfileScreenStore } from '@/Stores/PlayerProfileScreen.Store'
 
 export function usePlayerProfileScreenState() {
   const selectedFriendId = usePlayerProfileScreenStore(
@@ -19,6 +19,6 @@ export function usePlayerProfileScreenState() {
   return {
     selectedFriendId,
     setSelectedFriendId: selectFriend,
-    friendSortControlVisible,
+    friendSortControlVisible
   }
 }

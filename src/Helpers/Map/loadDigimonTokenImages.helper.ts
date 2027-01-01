@@ -1,15 +1,16 @@
 import type { MutableRefObject } from 'react'
 
-import type { Coordinates, DigimonEncounter } from '../../Types'
-import { addDigimonTokenArtLayer } from './addDigimonTokenArtLayer.helper'
-import { loadMapImage } from './loadMapImage.helper'
-import { registerSpawnTokenSelection } from './registerSpawnTokenSelection.helper'
+import { addDigimonTokenArtLayer } from './AddDigimonTokenArtLayer.Helper'
+import { loadMapImage } from './LoadMapImage.Helper'
+import { registerSpawnTokenSelection } from './RegisterSpawnTokenSelection.Helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import type { Coordinates, DigimonEncounter } from '@/Types/Index'
 
 import {
   DIGIMON_FALLBACK_ARTWORK,
   DIGIMON_SPECIES
-} from '../../Constants/Digimon.constants'
+} from '@/Constants/Digimon.Constants'
 
 const DIGIMON_MAP_SPRITE_PIXEL_RATIO = 3
 

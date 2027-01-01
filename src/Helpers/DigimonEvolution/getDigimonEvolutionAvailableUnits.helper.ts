@@ -1,7 +1,7 @@
 import type {
   DigimonEvolutionResources,
   DigimonPatternRequirement
-} from '../../Types'
+} from '@/Types/Index'
 
 export function getDigimonEvolutionAvailableUnits(
   requirement: DigimonPatternRequirement,

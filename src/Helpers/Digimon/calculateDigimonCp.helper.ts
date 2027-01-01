@@ -1,5 +1,6 @@
-import type { DigimonIVs, DigimonSpecies } from '../../Types'
-import { getCombatPowerMultiplier } from './getCombatPowerMultiplier.helper'
+import { getCombatPowerMultiplier } from './GetCombatPowerMultiplier.Helper'
+
+import type { DigimonIVs, DigimonSpecies } from '@/Types/Index'
 
 export function calculateDigimonCp(
   species: DigimonSpecies,

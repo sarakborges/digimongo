@@ -1,6 +1,6 @@
 import { S2CellId } from 'nodes2ts'
 
-import { ACCESS_POINT_S2_LEVEL } from '../../Constants/AccessPoints.constants'
+import { ACCESS_POINT_S2_LEVEL } from '@/Constants/AccessPoints.Constants'
 
 export function addAccessPointCellAndNeighbors(
   nearbyCells: Map<string, S2CellId>,

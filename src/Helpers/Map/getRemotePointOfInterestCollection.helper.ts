@@ -1,7 +1,7 @@
 import type {
   RemotePointCollection,
   RemotePointOfInterestMapState
-} from './RemotePointOfInterestMap.type'
+} from './RemotePointOfInterestMap.Type'
 
 export function getRemotePointOfInterestCollection(
   state: RemotePointOfInterestMapState

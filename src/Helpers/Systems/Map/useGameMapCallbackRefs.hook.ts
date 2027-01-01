@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-import type { UseGameMapProps } from './UseGameMapProps.type'
+import type { UseGameMapProps } from './UseGameMapProps.Type'
 
 export function useGameMapCallbackRefs({
   onEncounterSelect,

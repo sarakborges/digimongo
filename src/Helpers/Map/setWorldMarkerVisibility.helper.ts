@@ -1,5 +1,5 @@
-import type { PlayerRangeAnimationState } from './PlayerRangeAnimation.type'
-import { WORLD_MARKER_LAYER_IDS } from './playerRangeAnimation.constants'
+import { WORLD_MARKER_LAYER_IDS } from './PlayerRangeAnimation.Constants'
+import type { PlayerRangeAnimationState } from './PlayerRangeAnimation.Type'
 
 export function setWorldMarkerVisibility(
   state: PlayerRangeAnimationState,

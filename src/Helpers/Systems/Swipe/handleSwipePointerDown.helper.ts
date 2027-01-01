@@ -1,9 +1,9 @@
 import type { PointerEvent as ReactPointerEvent } from 'react'
 
-import { getSwipeViewport } from './getSwipeViewport.helper'
-import type { SwipeGestureContext } from './useSwipeGesture.type'
+import { getSwipeViewport } from './GetSwipeViewport.Helper'
+import type { SwipeGestureContext } from './UseSwipeGesture.Type'
 
-import { SWIPE_INTERACTIVE_SELECTOR } from '../../../Constants/Swipe.constants'
+import { SWIPE_INTERACTIVE_SELECTOR } from '@/Constants/Swipe.Constants'
 
 export function handleSwipePointerDown<Target>(
   event: ReactPointerEvent<HTMLElement>,

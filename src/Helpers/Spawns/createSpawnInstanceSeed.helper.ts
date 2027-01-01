@@ -3,7 +3,7 @@ import type {
   SpawnModifier,
   SpawnPool,
   SpawnProfile
-} from '../../Types'
+} from '@/Types/Index'
 
 type CreateSpawnInstanceSeedOptions = {
   spawnPointId: string

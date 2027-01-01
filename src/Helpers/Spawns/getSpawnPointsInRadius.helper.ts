@@ -1,5 +1,6 @@
-import type { SpawnPoint } from '../../Types'
-import { getDistanceInMeters } from '../Geo'
+import type { SpawnPoint } from '@/Types/Index'
+
+import { getDistanceInMeters } from '@/Helpers/Geo/Index'
 
 type SpawnCoordinates = Pick<SpawnPoint, 'latitude' | 'longitude'>
 

@@ -1,18 +1,14 @@
 import { useCallback } from 'react'
 
-import type { DigimonDetailsAction } from '@/Types'
+import { dispatchDigimonDetailsAction } from './DispatchDigimonDetailsAction.Helper'
+
+import type { DigimonDetailsAction } from '@/Types/Index'
 
 import { useGameCollection } from '@/Helpers/Systems/Collection/Index'
 
-import { dispatchDigimonDetailsAction } from './DispatchDigimonDetailsAction.Helper'
-
 export function useDigimonDetailsAction() {
-  const {
-    handleTrain,
-    handleEvolve,
-    handleRename,
-    handleDecompose
-  } = useGameCollection()
+  const { handleTrain, handleEvolve, handleRename, handleDecompose } =
+    useGameCollection()
 
   return useCallback(
     (action: DigimonDetailsAction) =>

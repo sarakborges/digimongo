@@ -1,5 +1,6 @@
-import { useSwipeGesture } from '../Swipe'
 import type { UseGameTabsSwipeProps } from './UseGameTabsSwipe.Type'
+
+import { useSwipeGesture } from '@/Helpers/Systems/Swipe/Index'
 
 export function useGameTabsSwipe<T extends string>({
   activeTab,

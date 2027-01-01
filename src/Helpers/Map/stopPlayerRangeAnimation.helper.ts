@@ -1,4 +1,4 @@
-import type { PlayerRangeAnimationState } from './PlayerRangeAnimation.type'
+import type { PlayerRangeAnimationState } from './PlayerRangeAnimation.Type'
 
 export function stopPlayerRangeAnimation(state: PlayerRangeAnimationState) {
   state.visibilityObserver?.disconnect()

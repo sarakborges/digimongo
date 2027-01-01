@@ -1,7 +1,7 @@
-import type { WorldRealtimeSession } from './WorldRealtimeSession.type'
-import { clearWorldRealtimePositionInterval } from './clearWorldRealtimePositionInterval.helper'
-import { clearWorldRealtimeConnection } from './playerFriendsRealtime.helper'
-import { scheduleWorldRealtimeReconnect } from './scheduleWorldRealtimeReconnect.helper'
+import { clearWorldRealtimePositionInterval } from './ClearWorldRealtimePositionInterval.Helper'
+import { clearWorldRealtimeConnection } from './PlayerFriendsRealtime.Helper'
+import { scheduleWorldRealtimeReconnect } from './ScheduleWorldRealtimeReconnect.Helper'
+import type { WorldRealtimeSession } from './WorldRealtimeSession.Type'
 
 export function handleWorldRealtimeClose(
   session: WorldRealtimeSession,

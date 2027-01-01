@@ -1,8 +1,8 @@
 import type {
   CaptureMotionState,
   CaptureMovementBoundary
-} from './CaptureMotion.type'
-import { reflectCaptureMotionAtBoundaries } from './reflectCaptureMotionAtBoundaries.helper'
+} from './CaptureMotion.Type'
+import { reflectCaptureMotionAtBoundaries } from './ReflectCaptureMotionAtBoundaries.Helper'
 
 export function moveCurvedCaptureTarget(
   motion: CaptureMotionState,

@@ -1,8 +1,9 @@
-import type { AccessPointInteractionResult } from '../../../Types'
-import { isRecord } from '../../Validation/isRecord.helper'
-import { isPlayerDigitama } from '../PlayerCloud/isPlayerDigitama.helper'
-import { performPlayerCloudAction } from '../PlayerCloud/playerCloudStore.helper'
-import { isNonNegativeSafeInteger } from '../World/isNonNegativeSafeInteger.helper'
+import type { AccessPointInteractionResult } from '@/Types/Index'
+
+import { isPlayerDigitama } from '@/Helpers/Systems/PlayerCloud/IsPlayerDigitama.Helper'
+import { performPlayerCloudAction } from '@/Helpers/Systems/PlayerCloud/PlayerCloudStore.Helper'
+import { isNonNegativeSafeInteger } from '@/Helpers/Systems/World/IsNonNegativeSafeInteger.Helper'
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export async function collectPointOfInterestReward(
   pointId: string,

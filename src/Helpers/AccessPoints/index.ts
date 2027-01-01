@@ -1,3 +1,3 @@
-export { getAccessPointCellIds } from './getAccessPointCellIds.helper'
-export { initializeAccessPointRepository } from './initializeAccessPointRepository.helper'
-export { loadAccessPointCells } from './loadAccessPointCells.helper'
+export { getAccessPointCellIds } from './GetAccessPointCellIds.Helper'
+export { initializeAccessPointRepository } from './InitializeAccessPointRepository.Helper'
+export { loadAccessPointCells } from './LoadAccessPointCells.Helper'

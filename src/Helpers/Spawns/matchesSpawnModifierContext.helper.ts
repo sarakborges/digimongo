@@ -1,4 +1,4 @@
-import type { SpawnContext, SpawnModifier } from '../../Types'
+import type { SpawnContext, SpawnModifier } from '@/Types/Index'
 
 export function matchesSpawnModifierContext(
   modifier: SpawnModifier,

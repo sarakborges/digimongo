@@ -1,4 +1,4 @@
-import { PLAYER_CLOUD_TOKEN_STORAGE_KEY } from './PlayerCloud.constants'
+import { PLAYER_CLOUD_TOKEN_STORAGE_KEY } from './PlayerCloud.Constants'
 
 export function getPlayerCloudAccessToken(): string | null {
   if (typeof window === 'undefined') return null

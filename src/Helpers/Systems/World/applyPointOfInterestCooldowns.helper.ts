@@ -1,4 +1,4 @@
-import type { PointOfInterestCooldownState } from './PointOfInterestCooldownState.type'
+import type { PointOfInterestCooldownState } from './PointOfInterestCooldownState.Type'
 
 export function applyPointOfInterestCooldowns(
   state: PointOfInterestCooldownState

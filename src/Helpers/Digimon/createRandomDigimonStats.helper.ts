@@ -1,9 +1,9 @@
+import { getRandomDigimonIV } from './GetRandomDigimonIV.Helper'
+
 import {
   MAX_WILD_DIGIMON_LEVEL,
   MIN_WILD_DIGIMON_LEVEL
-} from '../../Constants/Game.constants'
-
-import { getRandomDigimonIV } from './getRandomDigimonIV.helper'
+} from '@/Constants/Game.Constants'
 
 export function createRandomDigimonStats() {
   const availableHalfLevels =

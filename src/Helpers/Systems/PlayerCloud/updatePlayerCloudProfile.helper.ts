@@ -1,11 +1,12 @@
-import type { PlayerProfile } from '../../../Types'
-import type { EditablePlayerProfile } from './PlayerCloudPersistence.type'
-import { PlayerCloudRequestError } from './PlayerCloudRequestError.helper'
-import { enqueuePlayerCloudProfilePatch } from './enqueuePlayerCloudProfilePatch.helper'
-import { flushPlayerCloudPersistence } from './flushPlayerCloudPersistence.helper'
-import { isPlayerCloudBatching } from './isPlayerCloudBatching.helper'
-import { requirePlayerCloudState } from './requirePlayerCloudState.helper'
-import { setPlayerCloudState } from './setPlayerCloudState.helper'
+import { enqueuePlayerCloudProfilePatch } from './EnqueuePlayerCloudProfilePatch.Helper'
+import { flushPlayerCloudPersistence } from './FlushPlayerCloudPersistence.Helper'
+import { isPlayerCloudBatching } from './IsPlayerCloudBatching.Helper'
+import type { EditablePlayerProfile } from './PlayerCloudPersistence.Type'
+import { PlayerCloudRequestError } from './PlayerCloudRequestError.Error'
+import { requirePlayerCloudState } from './RequirePlayerCloudState.Helper'
+import { setPlayerCloudState } from './SetPlayerCloudState.Helper'
+
+import type { PlayerProfile } from '@/Types/Index'
 
 export async function updatePlayerCloudProfile(
   profile: PlayerProfile

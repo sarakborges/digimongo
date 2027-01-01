@@ -1,5 +1,6 @@
-import type { DigimonIVs, DigimonSpecies } from '../../Types'
-import { calculateDigimonCp } from './calculateDigimonCp.helper'
+import { calculateDigimonCp } from './CalculateDigimonCp.Helper'
+
+import type { DigimonIVs, DigimonSpecies } from '@/Types/Index'
 
 export function getDigimonCp(
   species: DigimonSpecies | undefined,

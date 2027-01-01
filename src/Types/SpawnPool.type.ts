@@ -1,4 +1,4 @@
-import type { SpawnPoolEntry } from './SpawnPoolEntry.type'
+import type { SpawnPoolEntry } from './SpawnPoolEntry.Type'
 
 export type SpawnPool = {
   id: string

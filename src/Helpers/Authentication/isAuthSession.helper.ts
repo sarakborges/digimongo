@@ -1,4 +1,4 @@
-import type { AuthSession } from './authenticate.helper'
+import type { AuthSession } from './Authenticate.Helper'
 
 export function isAuthSession(value: unknown): value is AuthSession {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {

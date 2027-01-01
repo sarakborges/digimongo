@@ -1,5 +1,5 @@
-import type { WorldRealtimeSession } from './WorldRealtimeSession.type'
-import { sendWorldRealtimePosition } from './sendWorldRealtimePosition.helper'
+import { sendWorldRealtimePosition } from './SendWorldRealtimePosition.Helper'
+import type { WorldRealtimeSession } from './WorldRealtimeSession.Type'
 
 export function handleWorldRealtimeVisibilityChange(
   session: WorldRealtimeSession

@@ -1,4 +1,4 @@
-import type { ItemCategory } from '@/Types'
+import type { ItemCategory } from '@/Types/Index'
 
 export const GIFTS_ITEM_CATEGORY: ItemCategory = {
   id: 'gifts',

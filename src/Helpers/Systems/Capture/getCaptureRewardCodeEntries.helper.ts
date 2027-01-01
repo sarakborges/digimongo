@@ -1,6 +1,8 @@
-import { DIGIMON_FIELDS } from '../../../GameData/Fields'
-import type { CaptureRewards, DigimonSpecies } from '../../../Types'
-import { getTexts } from '../../Language'
+import { DIGIMON_FIELDS } from '@/GameData/Fields/Index'
+
+import type { CaptureRewards, DigimonSpecies } from '@/Types/Index'
+
+import { getTexts } from '@/Helpers/Language/Index'
 
 export function getCaptureRewardCodeEntries(
   rewards: CaptureRewards,

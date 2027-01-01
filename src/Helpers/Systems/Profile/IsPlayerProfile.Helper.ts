@@ -1,8 +1,9 @@
-import type { StoredPlayerProfile } from './StoredPlayerProfile.Type'
-import { isIntegerRecord } from '../../Validation/isIntegerRecord.helper'
 import { isDigimonCollectionSort } from './IsDigimonCollectionSort.Helper'
 import { isPlayerDailyStreaks } from './IsPlayerDailyStreaks.Helper'
 import { isPlayerProfileStatistics } from './IsPlayerProfileStatistics.Helper'
+import type { StoredPlayerProfile } from './StoredPlayerProfile.Type'
+
+import { isIntegerRecord } from '@/Helpers/Validation/IsIntegerRecord.Helper'
 
 export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
   if (typeof value !== 'object' || value === null || !('name' in value)) {
@@ -35,8 +36,7 @@ export function isPlayerProfile(value: unknown): value is StoredPlayerProfile {
           typeof speciesId === 'string' && speciesId.trim().length > 0
       ))
   const validSpeciesCodes =
-    profile.speciesCodes === undefined ||
-    isIntegerRecord(profile.speciesCodes)
+    profile.speciesCodes === undefined || isIntegerRecord(profile.speciesCodes)
   const validFieldCodes =
     profile.fieldCodes === undefined || isIntegerRecord(profile.fieldCodes)
   const validAttributeCodes =

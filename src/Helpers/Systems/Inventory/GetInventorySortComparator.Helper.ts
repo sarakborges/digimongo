@@ -1,9 +1,10 @@
-import { getTextLocale } from '../../Language'
 import type {
   InventorySortDirection,
   InventorySortMethod,
   OwnedCatalogItem
 } from './Inventory.Type'
+
+import { getTextLocale } from '@/Helpers/Language/Index'
 
 export function getInventorySortComparator(
   method: InventorySortMethod,

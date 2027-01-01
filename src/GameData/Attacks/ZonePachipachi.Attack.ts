@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_ZONE_PACHIPACHI: DigimonAttack = {
-  "id": "zone-pachipachi",
-  "name": "Zone Pachipachi",
-  "type": "charged",
-  "element": "Electricity",
-  "damage": 34,
-  "cooldown": 8
+  id: 'zone-pachipachi',
+  name: 'Zone Pachipachi',
+  type: 'charged',
+  element: 'Electricity',
+  damage: 34,
+  cooldown: 8
 }

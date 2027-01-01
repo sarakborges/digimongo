@@ -1,4 +1,4 @@
-import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner/Index'
+import { LoadingSpinner } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {

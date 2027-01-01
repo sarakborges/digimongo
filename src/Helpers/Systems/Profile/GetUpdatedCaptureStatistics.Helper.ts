@@ -1,4 +1,4 @@
-import type { DigimonAttribute, PlayerProfileStatistics } from '../../../Types'
+import type { DigimonAttribute, PlayerProfileStatistics } from '@/Types/Index'
 
 export function getUpdatedCaptureStatistics(
   statistics: PlayerProfileStatistics,

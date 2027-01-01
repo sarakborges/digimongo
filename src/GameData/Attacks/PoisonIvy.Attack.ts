@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_POISON_IVY: DigimonAttack = {
-  "id": "poison-ivy",
-  "name": "Poison Ivy",
-  "type": "charged",
-  "element": "Plant",
-  "damage": 39,
-  "cooldown": 8
+  id: 'poison-ivy',
+  name: 'Poison Ivy',
+  type: 'charged',
+  element: 'Plant',
+  damage: 39,
+  cooldown: 8
 }

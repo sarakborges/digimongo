@@ -1,17 +1,16 @@
 import { useCallback } from 'react'
 
-import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
-import { useGameNavigationStore } from '@/stores/gameNavigation.store'
-import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
-
-import { useGameCaptureSuccess } from './useGameCaptureSuccess.hook'
+import { useGameCaptureSuccess } from './UseGameCaptureSuccess.Hook'
+import { useDigimonCollectionStore } from '@/Stores/DigimonCollection.Store'
+import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
+import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 
 type UseGameCaptureFlowProps = {
   removeEncounter: (encounterId: string) => Promise<boolean>
 }
 
 export function useGameCaptureFlow({
-  removeEncounter,
+  removeEncounter
 }: UseGameCaptureFlowProps) {
   const handleReturnToMap = useGameNavigationStore(
     (state) => state.handleReturnToMap
@@ -19,7 +18,9 @@ export function useGameCaptureFlow({
   const triggerTransition = useGameNavigationStore(
     (state) => state.triggerTransition
   )
-  const selectDigimon = useDigimonCollectionStore((state) => state.selectDigimon)
+  const selectDigimon = useDigimonCollectionStore(
+    (state) => state.selectDigimon
+  )
   const openDetails = useGameNavigationStore((state) => state.openDetails)
   const setSelectedEncounter = useWorldInteractionStore(
     (state) => state.setSelectedEncounter

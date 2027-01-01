@@ -1,4 +1,4 @@
-import type { DigimonIVs } from '../../../Types'
+import type { DigimonIVs } from '@/Types/Index'
 
 export function isDigimonIVs(value: unknown): value is DigimonIVs {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {

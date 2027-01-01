@@ -1,5 +1,5 @@
-export { useWorldRealtime } from './useWorldRealtime.hook'
+export { useWorldRealtime } from './UseWorldRealtime.Hook'
 export {
   performPlayerFriendsRealtimeAction,
   type PlayerFriendsRealtimeAction
-} from './playerFriendsRealtime.helper'
+} from './PlayerFriendsRealtime.Helper'

@@ -1,15 +1,16 @@
 import { createElement } from 'react'
 
-import { getTexts } from '../../Language'
+import { getInventoryCodeCategories } from './GetInventoryCodeCategories.Helper'
 import type {
   InventoryCategoryGroup,
   InventorySortComparator,
   OwnedCatalogItem
 } from './Inventory.Type'
-import { getInventoryCodeCategories } from './GetInventoryCodeCategories.Helper'
 import { FaBolt, FaMicrochip } from 'react-icons/fa6'
 
-import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
+
+import { getTexts } from '@/Helpers/Language/Index'
 
 export function getInventoryResourceCategories(
   digitalEnergy: number,

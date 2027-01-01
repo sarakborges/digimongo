@@ -1,11 +1,12 @@
-import { getTexts } from '../../Language'
-import { getPlayerCloudAccessToken } from './getPlayerCloudAccessToken.helper'
-import { getPlayerCloudApiBaseUrl } from './getPlayerCloudApiBaseUrl.helper'
-import { getPlayerCloudState } from './getPlayerCloudState.helper'
-import { hasPlayerCloudPendingChanges } from './hasPlayerCloudPendingChanges.helper'
-import { playerCloudSessionState } from './playerCloudSession.state'
-import { requestPlayerCloud } from './requestPlayerCloud.helper'
-import { waitForPlayerCloudSave } from './waitForPlayerCloudSave.helper'
+import { getPlayerCloudAccessToken } from './GetPlayerCloudAccessToken.Helper'
+import { getPlayerCloudApiBaseUrl } from './GetPlayerCloudApiBaseUrl.Helper'
+import { getPlayerCloudState } from './GetPlayerCloudState.Helper'
+import { hasPlayerCloudPendingChanges } from './HasPlayerCloudPendingChanges.Helper'
+import { playerCloudSessionState } from './PlayerCloudSession.State'
+import { requestPlayerCloud } from './RequestPlayerCloud.Helper'
+import { waitForPlayerCloudSave } from './WaitForPlayerCloudSave.Helper'
+
+import { getTexts } from '@/Helpers/Language/Index'
 
 export async function requestPlayerCloudAction(
   path: string,

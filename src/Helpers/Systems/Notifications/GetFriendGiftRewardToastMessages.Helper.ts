@@ -1,5 +1,6 @@
-import type { PlayerFriendGiftRewards } from '../../../Types'
-import { getTexts } from '../../Language'
+import type { PlayerFriendGiftRewards } from '@/Types/Index'
+
+import { getTexts } from '@/Helpers/Language/Index'
 
 export function getFriendGiftRewardToastMessages(
   rewards: PlayerFriendGiftRewards

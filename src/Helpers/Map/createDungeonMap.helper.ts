@@ -1,12 +1,13 @@
-import type { Coordinates } from '../../Types'
-import type { MapPointCollection } from './MapPointCollection.type'
-import { createMapPointCollectionState } from './createMapPointCollectionState.helper'
-import { loadMapPointCollection } from './loadMapPointCollection.helper'
-import { shouldUpdateMapPointCollection } from './shouldUpdateMapPointCollection.helper'
-import { updateMapPointCollection } from './updateMapPointCollection.helper'
+import { createMapPointCollectionState } from './CreateMapPointCollectionState.Helper'
+import { loadMapPointCollection } from './LoadMapPointCollection.Helper'
+import type { MapPointCollection } from './MapPointCollection.Type'
+import { shouldUpdateMapPointCollection } from './ShouldUpdateMapPointCollection.Helper'
+import { updateMapPointCollection } from './UpdateMapPointCollection.Helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
-import { ACCESS_POINT_VISIBILITY_REFRESH_METERS } from '../../Constants/AccessPoints.constants'
+import type { Coordinates } from '@/Types/Index'
+
+import { ACCESS_POINT_VISIBILITY_REFRESH_METERS } from '@/Constants/AccessPoints.Constants'
 
 export function createDungeonMap(
   map: MapLibreMap,

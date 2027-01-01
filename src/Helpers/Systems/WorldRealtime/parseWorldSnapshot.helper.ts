@@ -1,8 +1,9 @@
-import { isRecord } from '../../Validation/isRecord.helper'
-import { isWorldPointFeatureCollection } from './isWorldPointFeatureCollection.helper'
-import { parseWorldSpawnSnapshot } from './parseWorldSpawnSnapshot.helper'
+import { isWorldPointFeatureCollection } from './IsWorldPointFeatureCollection.Helper'
+import { parseWorldSpawnSnapshot } from './ParseWorldSpawnSnapshot.Helper'
 
-import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
+import type { WorldSnapshot } from '@/Types/WorldSnapshot.Type'
+
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function parseWorldSnapshot(value: unknown): WorldSnapshot | null {
   if (

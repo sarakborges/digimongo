@@ -1,7 +1,9 @@
-import type { PlayerFriendProfile } from '../../../Types'
-import { isRecord } from '../../Validation/isRecord.helper'
-import { getPlayerCloudState } from './getPlayerCloudState.helper'
-import { setPlayerCloudState } from './setPlayerCloudState.helper'
+import { getPlayerCloudState } from './GetPlayerCloudState.Helper'
+import { setPlayerCloudState } from './SetPlayerCloudState.Helper'
+
+import type { PlayerFriendProfile } from '@/Types/Index'
+
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function updatePlayerFriendProfile(
   friendId: string,

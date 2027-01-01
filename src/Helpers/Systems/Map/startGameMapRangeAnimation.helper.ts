@@ -1,5 +1,6 @@
-import { startPlayerRangeAnimation } from '../../Map'
-import type { StartGameMapRangeAnimationOptions } from './GameMapSessionState.type'
+import type { StartGameMapRangeAnimationOptions } from './GameMapSessionState.Type'
+
+import { startPlayerRangeAnimation } from '@/Helpers/Map/Index'
 
 export function startGameMapRangeAnimation({
   state,

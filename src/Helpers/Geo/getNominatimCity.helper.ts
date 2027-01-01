@@ -1,4 +1,4 @@
-import type { Coordinates } from '../../Types'
+import type { Coordinates } from '@/Types/Index'
 
 export async function getNominatimCity(
   coordinates: Pick<Coordinates, 'latitude' | 'longitude'>,

@@ -1,4 +1,4 @@
-import type { SwipeDirection } from '../../../Types'
+import type { SwipeDirection } from '@/Types/Index'
 
 export type UseGameTabsSwipeProps<T extends string> = {
   activeTab: T

@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_METAL_STRAW: DigimonAttack = {
-  "id": "metal-straw",
-  "name": "Metal Straw",
-  "type": "charged",
-  "element": "Steel",
-  "damage": 33,
-  "cooldown": 8
+  id: 'metal-straw',
+  name: 'Metal Straw',
+  type: 'charged',
+  element: 'Steel',
+  damage: 33,
+  cooldown: 8
 }

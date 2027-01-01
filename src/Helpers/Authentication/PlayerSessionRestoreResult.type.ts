@@ -1,4 +1,4 @@
-import type { AuthSession } from './authenticate.helper'
+import type { AuthSession } from './Authenticate.Helper'
 
 export type PlayerSessionRestoreResult = {
   isAuthenticated: boolean

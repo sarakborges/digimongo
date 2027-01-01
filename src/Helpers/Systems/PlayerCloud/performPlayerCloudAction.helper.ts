@@ -1,10 +1,10 @@
 import type { PlayerCloudActionResponse } from './IsPlayerCloudActionResponse.Helper'
 import { isPlayerCloudActionResponse } from './IsPlayerCloudActionResponse.Helper'
-import { mergePlayerInventoryRewards } from './mergePlayerInventoryRewards.helper'
+import { mergePlayerInventoryRewards } from './MergePlayerInventoryRewards.Helper'
 import { normalizePlayerCloudState } from './NormalizePlayerCloudState.Helper'
-import { requestPlayerCloudAction } from './requestPlayerCloudAction.helper'
-import { requirePlayerCloudState } from './requirePlayerCloudState.helper'
-import { setPlayerCloudState } from './setPlayerCloudState.helper'
+import { requestPlayerCloudAction } from './RequestPlayerCloudAction.Helper'
+import { requirePlayerCloudState } from './RequirePlayerCloudState.Helper'
+import { setPlayerCloudState } from './SetPlayerCloudState.Helper'
 
 export async function performPlayerCloudAction(
   path: string,

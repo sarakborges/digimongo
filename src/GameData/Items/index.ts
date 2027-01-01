@@ -1,7 +1,7 @@
-import type { CatalogItem, ItemCategory } from '@/Types'
-
 import { GIFT_ITEM } from './Gift.Item'
 import { GIFTS_ITEM_CATEGORY } from './Gifts.ItemCategory'
+
+import type { CatalogItem, ItemCategory } from '@/Types/Index'
 
 export { GIFT_ITEM } from './Gift.Item'
 export { GIFTS_ITEM_CATEGORY } from './Gifts.ItemCategory'

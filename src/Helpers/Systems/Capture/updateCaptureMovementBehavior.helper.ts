@@ -1,12 +1,13 @@
-import type { DigimonCaptureSettings } from '../../../Types'
 import type {
   CaptureMotionState,
   CaptureMovementBoundary
-} from './CaptureMotion.type'
-import { getRandomBetween } from './getRandomBetween.helper'
-import { getRandomCaptureMovementPattern } from './getRandomCaptureMovementPattern.helper'
-import { setCaptureMotionPattern } from './setCaptureMotionPattern.helper'
-import { setCaptureMovementWaypoint } from './setCaptureMovementWaypoint.helper'
+} from './CaptureMotion.Type'
+import { getRandomBetween } from './GetRandomBetween.Helper'
+import { getRandomCaptureMovementPattern } from './GetRandomCaptureMovementPattern.Helper'
+import { setCaptureMotionPattern } from './SetCaptureMotionPattern.Helper'
+import { setCaptureMovementWaypoint } from './SetCaptureMovementWaypoint.Helper'
+
+import type { DigimonCaptureSettings } from '@/Types/Index'
 
 export function updateCaptureMovementBehavior(
   motion: CaptureMotionState,

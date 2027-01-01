@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from 'react'
 
-import type { SwipeGestureState } from './useSwipeGesture.type'
+import type { SwipeGestureState } from './UseSwipeGesture.Type'
 
 export function resetSwipeGesture<Target>(
   setSwipeState: Dispatch<SetStateAction<SwipeGestureState<Target> | null>>

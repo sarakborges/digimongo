@@ -1,0 +1,19 @@
+import { DigitalEncyclopediaList } from './Index'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
+
+const meta = {
+  title: 'Components/organisms/DigitalEncyclopediaList',
+  component: DigitalEncyclopediaList,
+  tags: ['autodocs']
+} satisfies Meta<typeof DigitalEncyclopediaList>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {
+  args: {
+    allSpeciesList: Object.values(DIGIMON_SPECIES)
+  }
+}

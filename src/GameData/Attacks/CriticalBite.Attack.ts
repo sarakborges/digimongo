@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_CRITICAL_BITE: DigimonAttack = {
-  "id": "critical-bite",
-  "name": "Critical Bite",
-  "type": "charged",
-  "element": "Null",
-  "damage": 40,
-  "cooldown": 8
+  id: 'critical-bite',
+  name: 'Critical Bite',
+  type: 'charged',
+  element: 'Null',
+  damage: 40,
+  cooldown: 8
 }

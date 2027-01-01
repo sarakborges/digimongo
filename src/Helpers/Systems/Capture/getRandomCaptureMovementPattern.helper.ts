@@ -1,4 +1,4 @@
-import type { DigimonMovementPattern } from '../../../Types'
+import type { DigimonMovementPattern } from '@/Types/Index'
 
 export function getRandomCaptureMovementPattern(
   patterns: DigimonMovementPattern[],

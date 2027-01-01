@@ -1,5 +1,6 @@
-import type { Coordinates } from '../../Types'
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+
+import type { Coordinates } from '@/Types/Index'
 
 export type MapPointCollection = Extract<
   Awaited<ReturnType<GeoJSONSource['getData']>>,

@@ -1,6 +1,7 @@
-import { DIGIMON_FIELD_BY_NAME } from '../../GameData/Fields'
-import type { DigimonCaptureSettings, DigimonSpecies } from '../../Types'
-import { getDigimonAttacks } from './getDigimonAttacks.helper'
+import { getDigimonAttacks } from './GetDigimonAttacks.Helper'
+import { DIGIMON_FIELD_BY_NAME } from '@/GameData/Fields/Index'
+
+import type { DigimonCaptureSettings, DigimonSpecies } from '@/Types/Index'
 
 const IN_TRAINING_CAPTURE_SETTINGS = {
   clicksRequired: 5,

@@ -1,9 +1,9 @@
-import type { DigimonFieldDefinition } from '@/Types'
+import type { DigimonFieldDefinition } from '@/Types/Index'
 
 export const METAL_EMPIRE_FIELD: DigimonFieldDefinition = {
-  "id": "me",
-  "name": "Metal Empire",
-  "code": "ME",
-  "image": "/fields/me.png",
-  "sortOrder": 5
+  id: 'me',
+  name: 'Metal Empire',
+  code: 'ME',
+  image: '/fields/me.png',
+  sortOrder: 5
 }

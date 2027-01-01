@@ -1,6 +1,8 @@
-import { Button } from '@/DesignSystem/Button'
-import type { ListItemProps } from '@/DesignSystem/ListItem/ListItem.Type'
-import '@/DesignSystem/ListItem/ListItem.Style.css'
+import type { ListItemProps } from './ListItem.Type'
+
+import { Button } from '@/DesignSystem/Button/Index'
+
+import './ListItem.Style.css'
 
 export function ListItem({
   leading,

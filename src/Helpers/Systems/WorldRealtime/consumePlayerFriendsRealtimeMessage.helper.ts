@@ -1,5 +1,5 @@
-import { playerFriendsRealtimeState } from './playerFriendsRealtime.state'
-import type { PlayerFriendsRealtimeMessage } from './PlayerFriendsRealtime.type'
+import { playerFriendsRealtimeState } from './PlayerFriendsRealtime.State'
+import type { PlayerFriendsRealtimeMessage } from './PlayerFriendsRealtime.Type'
 
 export function consumePlayerFriendsRealtimeMessage(
   message: PlayerFriendsRealtimeMessage

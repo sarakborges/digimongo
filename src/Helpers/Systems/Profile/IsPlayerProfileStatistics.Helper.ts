@@ -1,6 +1,8 @@
-import type { PlayerProfileStatistics } from '../../../Types'
-import { isIntegerRecord } from '../../Validation/isIntegerRecord.helper'
 import { isSupportedProfileAttribute } from './IsSupportedProfileAttribute.Helper'
+
+import type { PlayerProfileStatistics } from '@/Types/Index'
+
+import { isIntegerRecord } from '@/Helpers/Validation/IsIntegerRecord.Helper'
 
 export function isPlayerProfileStatistics(
   value: unknown
@@ -31,8 +33,7 @@ export function isPlayerProfileStatistics(
     Array.isArray(statistics.attributesCaught) &&
     statistics.attributesCaught.every(
       (attribute) =>
-        typeof attribute === 'string' &&
-        isSupportedProfileAttribute(attribute)
+        typeof attribute === 'string' && isSupportedProfileAttribute(attribute)
     ) &&
     (statistics.fieldCaptureCounts === undefined ||
       isIntegerRecord(statistics.fieldCaptureCounts)) &&

@@ -1,4 +1,4 @@
-import type { GameNotification, PlayerProfile } from '../../../Types'
+import type { GameNotification, PlayerProfile } from '@/Types/Index'
 
 export type UseGameNotificationsProps = {
   profile: PlayerProfile | null

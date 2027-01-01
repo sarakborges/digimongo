@@ -1,7 +1,7 @@
 import type {
   DigimonEvolutionSelection,
   DigimonPatternRequirement
-} from '../../Types'
+} from '@/Types/Index'
 
 export function getDigimonEvolutionComposition(
   requirements: DigimonPatternRequirement[],

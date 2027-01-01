@@ -1,8 +1,8 @@
-import { playerFriendsRealtimeState } from './playerFriendsRealtime.state'
-import type { PlayerFriendsRealtimeAction } from './PlayerFriendsRealtime.type'
-import { createPlayerFriendsRealtimeActionId } from './createPlayerFriendsRealtimeActionId.helper'
-import { getAuthenticatedPlayerFriendsRealtimeSocket } from './getAuthenticatedPlayerFriendsRealtimeSocket.helper'
-import { waitForAuthenticatedPlayerFriendsRealtimeSocket } from './waitForAuthenticatedPlayerFriendsRealtimeSocket.helper'
+import { createPlayerFriendsRealtimeActionId } from './CreatePlayerFriendsRealtimeActionId.Helper'
+import { getAuthenticatedPlayerFriendsRealtimeSocket } from './GetAuthenticatedPlayerFriendsRealtimeSocket.Helper'
+import { playerFriendsRealtimeState } from './PlayerFriendsRealtime.State'
+import type { PlayerFriendsRealtimeAction } from './PlayerFriendsRealtime.Type'
+import { waitForAuthenticatedPlayerFriendsRealtimeSocket } from './WaitForAuthenticatedPlayerFriendsRealtimeSocket.Helper'
 
 export async function performPlayerFriendsRealtimeAction(
   action: PlayerFriendsRealtimeAction,

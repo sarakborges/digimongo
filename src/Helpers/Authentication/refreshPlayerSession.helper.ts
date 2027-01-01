@@ -1,5 +1,5 @@
-import type { AuthSession } from './authenticate.helper'
-import { requestPlayerSessionRefresh } from './requestPlayerSessionRefresh.helper'
+import type { AuthSession } from './Authenticate.Helper'
+import { requestPlayerSessionRefresh } from './RequestPlayerSessionRefresh.Helper'
 
 let refreshPromise: {
   refreshToken: string

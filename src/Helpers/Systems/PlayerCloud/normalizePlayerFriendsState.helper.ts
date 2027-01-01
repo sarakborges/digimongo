@@ -1,5 +1,6 @@
-import type { PlayerFriendsState } from '../../../Types'
-import { isRecord } from '../../Validation/isRecord.helper'
+import type { PlayerFriendsState } from '@/Types/Index'
+
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function normalizePlayerFriendsState(
   value: unknown

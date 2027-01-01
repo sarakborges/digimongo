@@ -1,0 +1,51 @@
+import type { ProfileLevelProgressProps } from './ProfileLevelProgress.Type'
+
+import { getTextLocale, getTexts } from '@/Helpers/Language/Index'
+import { getPlayerExperienceProgress } from '@/Helpers/Progression/GetPlayerExperienceProgress.Helper'
+
+import { ProgressBar } from '@/DesignSystem/ProgressBar/Index'
+
+import './ProfileLevelProgress.Style.css'
+
+export function ProfileLevelProgress({
+  experience,
+  showProgress = true
+}: ProfileLevelProgressProps) {
+  const progress = getPlayerExperienceProgress(experience)
+  const numberFormatter = new Intl.NumberFormat(getTextLocale())
+  const experienceProgressLabel =
+    progress.level >= 50
+      ? getTexts('GAME_PLAYER_PROFILE_MAX_LEVEL')
+      : getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_PROGRESS_VALUE', {
+          '{{CURRENT}}': numberFormatter.format(progress.currentLevelXp),
+          '{{NEXT}}': numberFormatter.format(progress.nextLevelXp)
+        })
+
+  return (
+    <div className="player-profile-screen-level">
+      <div className="player-profile-screen-level-heading">
+        <span data-slot="level-label">
+          {getTexts('GAME_PLAYER_PROFILE_LEVEL_LABEL')}
+        </span>
+        <strong data-slot="level-value">{progress.level}</strong>
+      </div>
+      {showProgress && (
+        <>
+          <ProgressBar
+            className="player-profile-screen-experience"
+            label={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
+            value={progress.currentLevelXp}
+            max={Math.max(progress.nextLevelXp, 1)}
+            progress={progress.progress}
+          />
+          <span
+            className="player-profile-screen-experience-value"
+            data-slot="experience-value"
+          >
+            {experienceProgressLabel}
+          </span>
+        </>
+      )}
+    </div>
+  )
+}

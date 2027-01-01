@@ -1,4 +1,4 @@
-import { getTextLocale } from '@/Helpers/Language'
+import { getTextLocale } from '@/Helpers/Language/Index'
 
 export function formatGiftSentAt(value: string): string {
   const date = new Date(value)

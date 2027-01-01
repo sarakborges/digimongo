@@ -1,4 +1,4 @@
-import type { DigimonCollectionSort } from '../../../Types'
+import type { DigimonCollectionSort } from '@/Types/Index'
 
 export function isDigimonCollectionSort(
   value: unknown

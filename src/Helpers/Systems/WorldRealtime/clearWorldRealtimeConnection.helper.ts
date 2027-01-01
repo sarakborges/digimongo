@@ -1,6 +1,6 @@
-import { playerFriendsRealtimeState } from './PlayerFriendsRealtime.state'
-import { notifyPlayerFriendsRealtimeConnectionWaiters } from './notifyPlayerFriendsRealtimeConnectionWaiters.helper'
-import { rejectPendingPlayerFriendsRealtimeActions } from './rejectPendingPlayerFriendsRealtimeActions.helper'
+import { notifyPlayerFriendsRealtimeConnectionWaiters } from './NotifyPlayerFriendsRealtimeConnectionWaiters.Helper'
+import { playerFriendsRealtimeState } from './PlayerFriendsRealtime.State'
+import { rejectPendingPlayerFriendsRealtimeActions } from './RejectPendingPlayerFriendsRealtimeActions.Helper'
 
 export function clearWorldRealtimeConnection(connection: WebSocket) {
   if (playerFriendsRealtimeState.socket !== connection) return

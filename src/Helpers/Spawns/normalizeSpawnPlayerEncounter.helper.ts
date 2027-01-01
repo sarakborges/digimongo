@@ -1,7 +1,9 @@
-import type { SpawnPlayerEncounter } from '../../Types'
-import { isDigimonIVs } from '../Systems/Collection/isDigimonIVs.helper'
-import { isRecord } from '../Validation/isRecord.helper'
-import { getSpawnAttackId } from './getSpawnAttackId.helper'
+import { getSpawnAttackId } from './GetSpawnAttackId.Helper'
+
+import type { SpawnPlayerEncounter } from '@/Types/Index'
+
+import { isDigimonIVs } from '@/Helpers/Systems/Collection/IsDigimonIVs.Helper'
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function normalizeSpawnPlayerEncounter(
   value: unknown

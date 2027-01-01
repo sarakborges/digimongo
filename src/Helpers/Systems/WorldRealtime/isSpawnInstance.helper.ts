@@ -1,6 +1,8 @@
-import type { SpawnInstance } from '../../../Types'
-import { isRecord } from '../../Validation/isRecord.helper'
-import { isSpawnEncounter } from './isSpawnEncounter.helper'
+import { isSpawnEncounter } from './IsSpawnEncounter.Helper'
+
+import type { SpawnInstance } from '@/Types/Index'
+
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function isSpawnInstance(value: unknown): value is SpawnInstance {
   return (

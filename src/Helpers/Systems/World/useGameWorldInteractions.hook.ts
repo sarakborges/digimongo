@@ -1,8 +1,7 @@
-import { useGameNavigationStore } from '@/stores/gameNavigation.store'
-import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
-
-import { useSelectWorldEncounter } from './useSelectWorldEncounter.hook'
-import { useWorldInteractionSelection } from './useWorldInteractionSelection.hook'
+import { useSelectWorldEncounter } from './UseSelectWorldEncounter.Hook'
+import { useWorldInteractionSelection } from './UseWorldInteractionSelection.Hook'
+import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
+import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 
 export function useGameWorldInteractions() {
   const onTransition = useGameNavigationStore(
@@ -28,6 +27,6 @@ export function useGameWorldInteractions() {
   return {
     handlePointOfInterestSelect,
     handleDungeonSelect,
-    handleEncounterSelect,
+    handleEncounterSelect
   }
 }

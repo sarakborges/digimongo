@@ -2,10 +2,9 @@ import { useState } from 'react'
 
 import type { UseOnboardingFlowProps } from './UseOnboardingFlow.Type'
 
-import { useScreenTransition } from '../Navigation'
-import { isPlayerCloudConflictError } from '../PlayerCloud'
-
-import { getTexts } from '../../../Helpers/Language'
+import { getTexts } from '@/Helpers/Language/Index'
+import { useScreenTransition } from '@/Helpers/Systems/Navigation/Index'
+import { isPlayerCloudConflictError } from '@/Helpers/Systems/PlayerCloud/Index'
 
 export function useOnboardingFlow({
   onProfileCreated

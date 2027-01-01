@@ -1,4 +1,4 @@
-import type { DigimonEncounter, SpawnPlayerEncounter } from '../../Types'
+import type { DigimonEncounter, SpawnPlayerEncounter } from '@/Types/Index'
 
 export function createStoredSpawnEncounter(
   encounter: DigimonEncounter,

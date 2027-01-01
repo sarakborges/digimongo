@@ -1,4 +1,4 @@
-import type { DigimonEncounter } from '../../Types'
+import type { DigimonEncounter } from '@/Types/Index'
 
 export function createPointCollection(
   points: Array<

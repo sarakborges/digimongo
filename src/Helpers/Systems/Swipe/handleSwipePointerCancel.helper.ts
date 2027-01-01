@@ -1,5 +1,5 @@
-import { resetSwipeGesture } from './resetSwipeGesture.helper'
-import type { SwipeGestureContext } from './useSwipeGesture.type'
+import { resetSwipeGesture } from './ResetSwipeGesture.Helper'
+import type { SwipeGestureContext } from './UseSwipeGesture.Type'
 
 export function handleSwipePointerCancel<Target>(
   context: SwipeGestureContext<Target>

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
-import type { UseGameMapSessionProps } from './UseGameMapSessionProps.type'
-import { initializeGameMapSession } from './initializeGameMapSession.helper'
+import { initializeGameMapSession } from './InitializeGameMapSession.Helper'
+import type { UseGameMapSessionProps } from './UseGameMapSessionProps.Type'
 
 export function useGameMapSession({
   mapContainerRef,

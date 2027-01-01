@@ -1,4 +1,4 @@
-import type { DigimonAttribute } from '../../../Types'
+import type { DigimonAttribute } from '@/Types/Index'
 
 const DIGIMON_ATTRIBUTES: DigimonAttribute[] = [
   'Data',

@@ -1,11 +1,12 @@
-import type { CapturedDigimon, DigimonSpecies } from '../../Types'
-import type { DigimonTrainingConfirmationDetails } from '../../Types'
+import { getDigimonCp } from './GetDigimonCp.Helper'
+import { getDigimonTrainingCost } from './GetDigimonTrainingCost.Helper'
 
-import { DIGIMON_TRAINING_LEVEL_STEP } from '../../Constants/Progression.constants'
+import type { CapturedDigimon, DigimonSpecies } from '@/Types/Index'
+import type { DigimonTrainingConfirmationDetails } from '@/Types/Index'
 
-import { getDigimonCp } from './getDigimonCp.helper'
-import { getDigimonTrainingCost } from './getDigimonTrainingCost.helper'
-import { getTextLocale, getTexts } from '../Language'
+import { DIGIMON_TRAINING_LEVEL_STEP } from '@/Constants/Progression.Constants'
+
+import { getTextLocale, getTexts } from '@/Helpers/Language/Index'
 
 type GetDigimonTrainingPanelDataProps = {
   digimon: CapturedDigimon

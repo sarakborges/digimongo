@@ -1,20 +1,20 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import { useDigitalEncyclopediaStore } from '@/stores/digitalEncyclopedia.store'
-import { useGameNavigationStore } from '@/stores/gameNavigation.store'
+import { useDigitalEncyclopediaStore } from '@/Stores/DigitalEncyclopedia.Store'
+import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 
-import { DIGIMON_SPECIES } from '../../../Constants/Digimon.constants'
 import type {
   DigitalEncyclopediaSortMethod,
   SortDirection
-} from '../../../Types'
-import { getTextLocale } from '../../Language'
-import { getNextSortDirection } from '../Sorting'
+} from '@/Types/Index'
+
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
+
+import { getTextLocale } from '@/Helpers/Language/Index'
+import { getNextSortDirection } from '@/Helpers/Systems/Sorting/Index'
 
 export function useDigitalEncyclopedia() {
-  const handleOpenMenu = useGameNavigationStore(
-    (state) => state.handleOpenMenu
-  )
+  const handleOpenMenu = useGameNavigationStore((state) => state.handleOpenMenu)
   const selectedSpeciesId = useDigitalEncyclopediaStore(
     (state) => state.selectedSpeciesId
   )

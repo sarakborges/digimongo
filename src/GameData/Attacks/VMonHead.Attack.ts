@@ -1,10 +1,10 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export const ATTACK_V_MON_HEAD: DigimonAttack = {
-  "id": "v-mon-head",
-  "name": "V-mon Head",
-  "type": "charged",
-  "element": "Null",
-  "damage": 39,
-  "cooldown": 8
+  id: 'v-mon-head',
+  name: 'V-mon Head',
+  type: 'charged',
+  element: 'Null',
+  damage: 39,
+  cooldown: 8
 }

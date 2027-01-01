@@ -1,5 +1,5 @@
-import { accessPointRepositoryState } from './accessPointRepository.state'
-import { getCachedAccessPointCells } from './getCachedAccessPointCells.helper'
+import { accessPointRepositoryState } from './AccessPointRepository.State'
+import { getCachedAccessPointCells } from './GetCachedAccessPointCells.Helper'
 
 export async function readCachedAccessPointCellsIntoMemory(cellIds: string[]) {
   const { database, memoryCache } = accessPointRepositoryState

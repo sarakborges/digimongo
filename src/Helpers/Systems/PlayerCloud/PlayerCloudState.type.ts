@@ -3,9 +3,10 @@ import type {
   PlayerFriendsState,
   PlayerInventoryItem,
   SpawnPlayerState
-} from '../../../Types'
-import type { StoredCapturedDigimon } from '../Collection/StoredCapturedDigimon.Type'
-import type { StoredPlayerProfile } from '../Profile/StoredPlayerProfile.Type'
+} from '@/Types/Index'
+
+import type { StoredCapturedDigimon } from '@/Helpers/Systems/Collection/StoredCapturedDigimon.Type'
+import type { StoredPlayerProfile } from '@/Helpers/Systems/Profile/StoredPlayerProfile.Type'
 
 type PlayerInventoryStatus = 'loading' | 'ready' | 'error'
 

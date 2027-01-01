@@ -1,6 +1,8 @@
-import type { Coordinates } from '../../Types'
-import { getDistanceInMeters } from '../Geo'
-import type { MapPointCollectionState } from './MapPointCollection.type'
+import type { MapPointCollectionState } from './MapPointCollection.Type'
+
+import type { Coordinates } from '@/Types/Index'
+
+import { getDistanceInMeters } from '@/Helpers/Geo/Index'
 
 export function shouldUpdateMapPointCollection(
   state: MapPointCollectionState,

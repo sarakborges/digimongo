@@ -1,6 +1,7 @@
-import type { SpawnPool } from '../../Types'
-import { createSeededRandom } from './createSeededRandom.helper'
-import { selectWeightedSpawnSpecies } from './selectWeightedSpawnSpecies.helper'
+import { createSeededRandom } from './CreateSeededRandom.Helper'
+import { selectWeightedSpawnSpecies } from './SelectWeightedSpawnSpecies.Helper'
+
+import type { SpawnPool } from '@/Types/Index'
 
 type ResolveNestSpeciesOptions = {
   nestId: string

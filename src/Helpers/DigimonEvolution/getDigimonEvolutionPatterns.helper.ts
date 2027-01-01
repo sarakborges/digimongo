@@ -1,5 +1,6 @@
-import { DIGIMON_PATTERNS } from '../../GameData/Patterns'
-import type { DigimonPattern, DigimonSpecies } from '../../Types'
+import { DIGIMON_PATTERNS } from '@/GameData/Patterns/Index'
+
+import type { DigimonPattern, DigimonSpecies } from '@/Types/Index'
 
 const patterns: DigimonPattern[] = DIGIMON_PATTERNS
 

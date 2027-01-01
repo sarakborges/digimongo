@@ -1,7 +1,7 @@
 import type {
   CreateMapPointCollectionStateProps,
   MapPointCollectionState
-} from './MapPointCollection.type'
+} from './MapPointCollection.Type'
 
 export function createMapPointCollectionState(
   props: CreateMapPointCollectionStateProps

@@ -1,10 +1,12 @@
-import type { Coordinates } from '../../Types'
-import { getDistanceInMeters } from '../Geo'
-import type { MapPointCollectionState } from './MapPointCollection.type'
-import { findFirstPointAtLatitude } from './findFirstPointAtLatitude.helper'
+import { findFirstPointAtLatitude } from './FindFirstPointAtLatitude.Helper'
+import type { MapPointCollectionState } from './MapPointCollection.Type'
 import type { GeoJSONSource } from 'maplibre-gl'
 
-import { SPAWN_RADIUS_METERS } from '../../Constants/Game.constants'
+import type { Coordinates } from '@/Types/Index'
+
+import { SPAWN_RADIUS_METERS } from '@/Constants/Game.Constants'
+
+import { getDistanceInMeters } from '@/Helpers/Geo/Index'
 
 export function updateMapPointCollection(
   state: MapPointCollectionState,

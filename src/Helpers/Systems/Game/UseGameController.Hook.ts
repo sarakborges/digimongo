@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 
-import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
-
-import { useGameNavigationStore } from '@/stores/gameNavigation.store'
-import { usePlayerLocation } from '../Player/Index'
-import { usePlayerCloudSession } from '../PlayerCloud/Index'
 import { useGamePlayerSession } from './UseGamePlayerSession.Hook'
 import { useGameWorldSession } from './UseGameWorldSession.Hook'
+import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
+import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
+
+import { usePlayerLocation } from '@/Helpers/Systems/Player/Index'
+import { usePlayerCloudSession } from '@/Helpers/Systems/PlayerCloud/Index'
 
 export function useGameController() {
   const [loadingFinished, setLoadingFinished] = useState(false)
@@ -21,13 +21,12 @@ export function useGameController() {
     location,
     initialWorldSnapshot: cloudSession.initialWorldSnapshot
   })
-  const hasActiveWorldInteraction = useWorldInteractionStore(
-    (state) =>
-      Boolean(
-        state.selectedEncounter ||
-          state.selectedPointOfInterest ||
-          state.selectedDungeon
-      )
+  const hasActiveWorldInteraction = useWorldInteractionStore((state) =>
+    Boolean(
+      state.selectedEncounter ||
+      state.selectedPointOfInterest ||
+      state.selectedDungeon
+    )
   )
 
   useEffect(

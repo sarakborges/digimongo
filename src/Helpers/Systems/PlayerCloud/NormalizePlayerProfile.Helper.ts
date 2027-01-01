@@ -1,8 +1,8 @@
-import { isRecord } from '../../Validation/isRecord.helper'
-import { createEmptyPlayerProfileStatistics } from '../Profile/CreateEmptyPlayerProfileStatistics.Helper'
-import type { StoredPlayerProfile } from '../Profile/StoredPlayerProfile.Type'
-import { isPlayerProfile } from '../Profile/IsPlayerProfile.Helper'
-import { normalizeDailyActivityStreak } from '../Profile/NormalizeDailyActivityStreak.Helper'
+import { createEmptyPlayerProfileStatistics } from '@/Helpers/Systems/Profile/CreateEmptyPlayerProfileStatistics.Helper'
+import { isPlayerProfile } from '@/Helpers/Systems/Profile/IsPlayerProfile.Helper'
+import { normalizeDailyActivityStreak } from '@/Helpers/Systems/Profile/NormalizeDailyActivityStreak.Helper'
+import type { StoredPlayerProfile } from '@/Helpers/Systems/Profile/StoredPlayerProfile.Type'
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function normalizePlayerProfile(
   value: unknown

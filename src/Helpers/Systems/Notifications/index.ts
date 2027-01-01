@@ -1,1 +1,1 @@
-export { useGameNotifications } from './useGameNotifications.hook'
+export { useGameNotifications } from './UseGameNotifications.Hook'

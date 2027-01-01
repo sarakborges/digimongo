@@ -1,5 +1,6 @@
 import type { UsePlayerInventoryState } from './UsePlayerInventory.Type'
-import { usePlayerCloudState } from '../PlayerCloud'
+
+import { usePlayerCloudState } from '@/Helpers/Systems/PlayerCloud/Index'
 
 export function usePlayerInventory(): UsePlayerInventoryState {
   const { data: inventoryState } = usePlayerCloudState((state) => ({

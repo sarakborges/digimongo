@@ -1,6 +1,8 @@
-import type { SpawnPlayerState } from '../../Types'
-import { isRecord } from '../Validation/isRecord.helper'
-import { normalizeSpawnPlayerEncounter } from './normalizeSpawnPlayerEncounter.helper'
+import { normalizeSpawnPlayerEncounter } from './NormalizeSpawnPlayerEncounter.Helper'
+
+import type { SpawnPlayerState } from '@/Types/Index'
+
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function normalizeSpawnPlayerState(value: unknown): SpawnPlayerState {
   if (!isRecord(value)) {

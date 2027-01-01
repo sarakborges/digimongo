@@ -1,9 +1,10 @@
 import type {
   DigimonSpecies,
   DigitalEncyclopediaSortMethod
-} from '../../../Types'
-import { getTexts } from '../../Language'
-import { getSortGroupInitialLabel } from '../Sorting/Index'
+} from '@/Types/Index'
+
+import { getTexts } from '@/Helpers/Language/Index'
+import { getSortGroupInitialLabel } from '@/Helpers/Systems/Sorting/Index'
 
 export function getDigitalEncyclopediaSortGroupLabel(
   species: DigimonSpecies,

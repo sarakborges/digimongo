@@ -1,4 +1,4 @@
-import type { SwipeDirection } from '../../../Types'
+import type { SwipeDirection } from '@/Types/Index'
 
 export function getSwipeSettleOffset(
   direction: SwipeDirection,

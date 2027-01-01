@@ -1,21 +1,22 @@
-import { applyPlayerCloudRealtimeState } from '@/Helpers/Systems/PlayerCloud/ApplyPlayerCloudRealtimeState.Helper'
-import { applyPlayerFriendsRealtimeState } from '@/Helpers/Systems/PlayerCloud/ApplyPlayerFriendsRealtimeState.Helper'
-import { updatePlayerFriendProfile } from '../PlayerCloud/playerCloudStore.helper'
-import type { WorldRealtimeMessage } from './WorldRealtimeMessage.type'
-import type { WorldRealtimeSession } from './WorldRealtimeSession.type'
-import { clearWorldRealtimePositionInterval } from './clearWorldRealtimePositionInterval.helper'
-import { parseWorldSnapshot } from './parseWorldSnapshot.helper'
+import { clearWorldRealtimePositionInterval } from './ClearWorldRealtimePositionInterval.Helper'
+import { parseWorldSnapshot } from './ParseWorldSnapshot.Helper'
 import {
   consumePlayerFriendsRealtimeMessage,
   setWorldRealtimeConnection
-} from './playerFriendsRealtime.helper'
-import { sendWorldRealtimePosition } from './sendWorldRealtimePosition.helper'
-import { POSITION_SYNC_INTERVAL_MS } from './worldRealtime.constants'
+} from './PlayerFriendsRealtime.Helper'
+import { sendWorldRealtimePosition } from './SendWorldRealtimePosition.Helper'
+import { POSITION_SYNC_INTERVAL_MS } from './WorldRealtime.Constants'
+import type { WorldRealtimeMessage } from './WorldRealtimeMessage.Type'
+import type { WorldRealtimeSession } from './WorldRealtimeSession.Type'
 
 import {
   FRIEND_REQUEST_RECEIVED_EVENT,
   FRIEND_REQUEST_STATUS_EVENT
-} from '../../../Constants/Friends.constants'
+} from '@/Constants/Friends.Constants'
+
+import { applyPlayerCloudRealtimeState } from '@/Helpers/Systems/PlayerCloud/ApplyPlayerCloudRealtimeState.Helper'
+import { applyPlayerFriendsRealtimeState } from '@/Helpers/Systems/PlayerCloud/ApplyPlayerFriendsRealtimeState.Helper'
+import { updatePlayerFriendProfile } from '@/Helpers/Systems/PlayerCloud/PlayerCloudStore.Helper'
 
 export function handleWorldRealtimeMessage(
   session: WorldRealtimeSession,

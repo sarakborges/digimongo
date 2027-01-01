@@ -1,5 +1,5 @@
-import { playerFriendsRealtimeState } from './PlayerFriendsRealtime.state'
-import { notifyPlayerFriendsRealtimeConnectionWaiters } from './notifyPlayerFriendsRealtimeConnectionWaiters.helper'
+import { notifyPlayerFriendsRealtimeConnectionWaiters } from './NotifyPlayerFriendsRealtimeConnectionWaiters.Helper'
+import { playerFriendsRealtimeState } from './PlayerFriendsRealtime.State'
 
 export function setWorldRealtimeConnection(
   connection: WebSocket,

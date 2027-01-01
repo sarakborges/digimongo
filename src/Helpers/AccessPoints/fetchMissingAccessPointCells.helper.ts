@@ -1,7 +1,7 @@
-import { accessPointRepositoryState } from './AccessPointRepository.state'
-import { fetchAccessPointCells } from './fetchAccessPointCells.helper'
-import { groupAccessPointFeaturesByCell } from './groupAccessPointFeaturesByCell.helper'
-import { saveAccessPointCells } from './saveAccessPointCells.helper'
+import { accessPointRepositoryState } from './AccessPointRepository.State'
+import { fetchAccessPointCells } from './FetchAccessPointCells.Helper'
+import { groupAccessPointFeaturesByCell } from './GroupAccessPointFeaturesByCell.Helper'
+import { saveAccessPointCells } from './SaveAccessPointCells.Helper'
 
 export function fetchMissingAccessPointCells(
   apiBaseUrl: string,

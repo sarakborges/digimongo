@@ -1,9 +1,9 @@
-import { useAppAuthentication } from './Helpers/Systems/Authentication/Index'
+import { useAppAuthentication } from '@/Helpers/Systems/Authentication/Index'
 
-import { GameViewport } from './Components/templates/GameViewport/Index'
-import { Authentication } from './Components/pages/Authentication/Index'
-import { Game } from './Components/pages/Game/Index'
-import { PreAuthenticationOnboarding } from './Components/pages/PreAuthenticationOnboarding/Index'
+import { Authentication } from '@/Components/Pages/Authentication/Index'
+import { Game } from '@/Components/Pages/Game/Index'
+import { PreAuthenticationOnboarding } from '@/Components/Pages/PreAuthenticationOnboarding/Index'
+import { GameViewport } from '@/Components/Templates/GameViewport/Index'
 
 export function App() {
   const {

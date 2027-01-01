@@ -1,4 +1,4 @@
-import { isRecord } from './isRecord.helper'
+import { isRecord } from './IsRecord.Helper'
 
 export function isIntegerRecord(
   value: unknown,

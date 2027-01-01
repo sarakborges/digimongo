@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 
-import type { WorldSnapshot } from '../../../Types/WorldSnapshot.type'
+import type { WorldSnapshot } from '@/Types/WorldSnapshot.Type'
 
 export function useWorldSnapshotHandler(
   applyWorldSnapshot: (snapshot: WorldSnapshot) => void,

@@ -1,6 +1,8 @@
-import type { PlayerDailyStreaks } from '../../../Types'
-import { isRecord } from '../../Validation/isRecord.helper'
 import { isDailyActivityStreak } from './IsDailyActivityStreak.Helper'
+
+import type { PlayerDailyStreaks } from '@/Types/Index'
+
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function isPlayerDailyStreaks(
   value: unknown

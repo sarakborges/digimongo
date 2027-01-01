@@ -1,4 +1,4 @@
-import type { DigimonAttack, DigimonElement } from '../../../Types'
+import type { DigimonAttack, DigimonElement } from '@/Types/Index'
 
 const DIGIMON_ELEMENTS: DigimonElement[] = [
   'Fire',

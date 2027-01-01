@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 
-import type { InteractionSelectionSetter } from './GameWorldInteractions.type'
+import type { InteractionSelectionSetter } from './GameWorldInteractions.Type'
 
 export function useWorldInteractionSelection<Value>(
   setSelected: InteractionSelectionSetter<Value>

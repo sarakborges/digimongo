@@ -1,7 +1,11 @@
-import type { WorldSnapshot } from '../../../Types'
-import { useGameCaptureFlow } from '../Capture'
-import type { usePlayerLocation } from '../Player/UsePlayerLocation.Hook'
-import { useGameWorld, useGameWorldInteractions } from '../World'
+import type { WorldSnapshot } from '@/Types/Index'
+
+import { useGameCaptureFlow } from '@/Helpers/Systems/Capture/Index'
+import type { usePlayerLocation } from '@/Helpers/Systems/Player/UsePlayerLocation.Hook'
+import {
+  useGameWorld,
+  useGameWorldInteractions
+} from '@/Helpers/Systems/World/Index'
 
 type UseGameWorldSessionProps = {
   location: ReturnType<typeof usePlayerLocation>

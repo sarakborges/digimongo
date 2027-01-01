@@ -1,5 +1,5 @@
-import type { PlayerCloudState } from './PlayerCloudState.type'
-import { getPlayerCloudState } from './getPlayerCloudState.helper'
+import { getPlayerCloudState } from './GetPlayerCloudState.Helper'
+import type { PlayerCloudState } from './PlayerCloudState.Type'
 
 export function requirePlayerCloudState(): PlayerCloudState {
   const state = getPlayerCloudState()

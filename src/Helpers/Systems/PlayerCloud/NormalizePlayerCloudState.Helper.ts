@@ -1,10 +1,11 @@
-import { normalizeSpawnPlayerState } from '../../Spawns/normalizeSpawnPlayerState.helper'
-import { isRecord } from '../../Validation/isRecord.helper'
-import { isCapturedDigimon } from '../Collection/IsCapturedDigimon.Helper'
-import type { PlayerCloudState } from './PlayerCloudState.type'
-import { isPlayerDigitama } from './isPlayerDigitama.helper'
-import { normalizePlayerFriendsState } from './normalizePlayerFriendsState.helper'
+import { isPlayerDigitama } from './IsPlayerDigitama.Helper'
+import { normalizePlayerFriendsState } from './NormalizePlayerFriendsState.Helper'
 import { normalizePlayerProfile } from './NormalizePlayerProfile.Helper'
+import type { PlayerCloudState } from './PlayerCloudState.Type'
+
+import { normalizeSpawnPlayerState } from '@/Helpers/Spawns/NormalizeSpawnPlayerState.Helper'
+import { isCapturedDigimon } from '@/Helpers/Systems/Collection/IsCapturedDigimon.Helper'
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function normalizePlayerCloudState(value: unknown): PlayerCloudState {
   const response = isRecord(value) ? value : {}

@@ -1,4 +1,4 @@
-import type { CapturedDigimon } from '../../../Types'
+import type { CapturedDigimon } from '@/Types/Index'
 
 export type UseDigimonDetailsScreenDialogsProps = {
   digimon: CapturedDigimon

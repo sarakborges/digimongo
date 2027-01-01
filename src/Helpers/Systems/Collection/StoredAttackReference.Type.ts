@@ -1,3 +1,3 @@
-import type { DigimonAttack } from '@/Types'
+import type { DigimonAttack } from '@/Types/Index'
 
 export type StoredAttackReference = DigimonAttack | string

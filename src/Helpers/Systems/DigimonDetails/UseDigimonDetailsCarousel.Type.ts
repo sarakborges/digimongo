@@ -1,4 +1,4 @@
-import type { DigimonDetailsScreenSwipeDirection } from '../../../Types'
+import type { DigimonDetailsScreenSwipeDirection } from '@/Types/Index'
 
 export type UseDigimonDetailsCarouselProps = {
   canNavigatePrevious: boolean

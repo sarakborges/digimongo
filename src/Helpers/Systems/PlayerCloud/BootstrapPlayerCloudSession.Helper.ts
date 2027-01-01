@@ -1,16 +1,18 @@
-import type { Coordinates, WorldSnapshot } from '../../../Types'
-import { isRecord } from '../../Validation/isRecord.helper'
-import { parseWorldSnapshot } from '../WorldRealtime/parseWorldSnapshot.helper'
 import { clearLegacyPlayerStorage } from './ClearLegacyPlayerStorage.Helper'
-import { getPlayerCloudAccessToken } from './getPlayerCloudAccessToken.helper'
-import { getPlayerCloudApiBaseUrl } from './getPlayerCloudApiBaseUrl.helper'
-import { handlePlayerCloudOnline } from './handlePlayerCloudOnline.helper'
+import { getPlayerCloudAccessToken } from './GetPlayerCloudAccessToken.Helper'
+import { getPlayerCloudApiBaseUrl } from './GetPlayerCloudApiBaseUrl.Helper'
+import { handlePlayerCloudOnline } from './HandlePlayerCloudOnline.Helper'
 import { normalizePlayerCloudState } from './NormalizePlayerCloudState.Helper'
-import { normalizePlayerFriendsState } from './normalizePlayerFriendsState.helper'
-import { playerCloudSessionState } from './playerCloudSession.state'
-import { readPlayerInventoryItems } from './readPlayerInventoryItems.helper'
-import { requestPlayerCloud } from './requestPlayerCloud.helper'
-import { setPlayerCloudState } from './setPlayerCloudState.helper'
+import { normalizePlayerFriendsState } from './NormalizePlayerFriendsState.Helper'
+import { playerCloudSessionState } from './PlayerCloudSession.State'
+import { readPlayerInventoryItems } from './ReadPlayerInventoryItems.Helper'
+import { requestPlayerCloud } from './RequestPlayerCloud.Helper'
+import { setPlayerCloudState } from './SetPlayerCloudState.Helper'
+
+import type { Coordinates, WorldSnapshot } from '@/Types/Index'
+
+import { parseWorldSnapshot } from '@/Helpers/Systems/WorldRealtime/ParseWorldSnapshot.Helper'
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export async function bootstrapPlayerCloudSession(
   position: Coordinates

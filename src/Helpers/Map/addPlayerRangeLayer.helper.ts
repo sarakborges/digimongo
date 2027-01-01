@@ -1,6 +1,8 @@
-import type { Coordinates } from '../../Types'
-import { createRadiusPolygon } from '../Geo'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import type { Coordinates } from '@/Types/Index'
+
+import { createRadiusPolygon } from '@/Helpers/Geo/Index'
 
 export function addPlayerRangeLayer(
   map: MapLibreMap,

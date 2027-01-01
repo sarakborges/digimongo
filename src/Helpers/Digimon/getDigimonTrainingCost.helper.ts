@@ -1,10 +1,10 @@
-import type { DigimonTrainingCost } from '../../Types'
+import type { DigimonTrainingCost } from '@/Types/Index'
 
 import {
   DIGIMON_TRAINING_BASE_DIGITAL_ENERGY_COST,
   DIGIMON_TRAINING_BASE_SPECIES_CODE_COST,
   DIGIMON_TRAINING_LEVEL_TIER_SIZE
-} from '../../Constants/Progression.constants'
+} from '@/Constants/Progression.Constants'
 
 export function getDigimonTrainingCost(
   level: number

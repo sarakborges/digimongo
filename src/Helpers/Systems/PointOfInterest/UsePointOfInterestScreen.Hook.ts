@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { collectPointOfInterestReward } from './CollectPointOfInterestReward.Helper'
+import type { UsePointOfInterestScreenProps } from './UsePointOfInterestScreen.Type'
+import { useGameNotificationsStore } from '@/Stores/GameNotifications.Store'
 import { useMutation } from '@tanstack/react-query'
 
-import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
+import type { PointOfInterest } from '@/Types/Index'
 
-import { collectPointOfInterestReward } from './CollectPointOfInterestReward.Helper'
+import { getTexts } from '@/Helpers/Language/Index'
 
-import type { PointOfInterest } from '../../../Types'
-import { getTexts } from '../../Language'
-
-import type { UsePointOfInterestScreenProps } from './UsePointOfInterestScreen.Type'
-
-export function usePointOfInterestScreen({ point }: UsePointOfInterestScreenProps) {
+export function usePointOfInterestScreen({
+  point
+}: UsePointOfInterestScreenProps) {
   const [now, setNow] = useState(() => Date.now())
   const [saveError, setSaveError] = useState<string | null>(null)
   const [collectedCooldownUntil, setCollectedCooldownUntil] = useState(

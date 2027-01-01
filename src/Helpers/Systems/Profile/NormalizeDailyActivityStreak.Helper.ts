@@ -1,7 +1,9 @@
-import type { DailyActivityStreak } from '../../../Types'
-import { isRecord } from '../../Validation/isRecord.helper'
 import { getPlayerDateKey } from './GetPlayerDateKey.Helper'
 import { getPreviousPlayerDateKey } from './GetPreviousPlayerDateKey.Helper'
+
+import type { DailyActivityStreak } from '@/Types/Index'
+
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function normalizeDailyActivityStreak(
   value: unknown,

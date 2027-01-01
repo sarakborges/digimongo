@@ -1,6 +1,7 @@
-import { refreshStoredPlayerAccessToken } from '../../Authentication/refreshStoredPlayerAccessToken.helper'
-import { PlayerCloudRequestError } from './PlayerCloudRequestError.error'
 import { dispatchPlayerCloudRequestEvent } from './DispatchPlayerCloudRequestEvent.Helper'
+import { PlayerCloudRequestError } from './PlayerCloudRequestError.Error'
+
+import { refreshStoredPlayerAccessToken } from '@/Helpers/Authentication/RefreshStoredPlayerAccessToken.Helper'
 
 type PlayerCloudRequest = {
   baseUrl: string

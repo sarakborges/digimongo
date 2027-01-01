@@ -1,4 +1,3 @@
-import type { DigimonSpecies } from '../../Types'
 import { AGUMON_SPECIES } from './Agumon.Digimon'
 import { ANGORAMON_SPECIES } from './Angoramon.Digimon'
 import { ARMADIMON_SPECIES } from './Armadimon.Digimon'
@@ -11,8 +10,8 @@ import { CHAPPUMON_SPECIES } from './Chappumon.Digimon'
 import { CHIBIMON_SPECIES } from './Chibimon.Digimon'
 import { CHICCHIMON_SPECIES } from './Chicchimon.Digimon'
 import { CHOCOMON_SPECIES } from './Chocomon.Digimon'
-import { DORUMON_SPECIES } from './DoruMon.Digimon'
 import { DORIMON_SPECIES } from './Dorimon.Digimon'
+import { DORUMON_SPECIES } from './DoruMon.Digimon'
 import { FALCOMON_2006_SPECIES } from './Falcomon2006.Digimon'
 import { FURAFIMON_SPECIES } from './Furafimon.Digimon'
 import { FURIMON_SPECIES } from './Furimon.Digimon'
@@ -75,6 +74,8 @@ import { VMON_SPECIES } from './Vmon.Digimon'
 import { WANYAMON_SPECIES } from './Wanyamon.Digimon'
 import { WORMMON_SPECIES } from './Wormmon.Digimon'
 import { YARMON_SPECIES } from './Yarmon.Digimon'
+
+import type { DigimonSpecies } from '@/Types/Index'
 
 export {
   IMPMON_SPECIES,

@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
 
-import { getPlayerExperienceProgress } from '@/Helpers/Progression/getPlayerExperienceProgress.helper'
-import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
-
+import { useGameNotificationEventListeners } from './UseGameNotificationEventListeners.Hook'
 import type { UseGameNotificationsProps } from './UseGameNotifications.Type'
-import { useGameNotificationEventListeners } from './useGameNotificationEventListeners.hook'
+import { useGameNotificationsStore } from '@/Stores/GameNotifications.Store'
+
+import { getPlayerExperienceProgress } from '@/Helpers/Progression/GetPlayerExperienceProgress.Helper'
 
 export function useGameNotifications({ profile }: UseGameNotificationsProps) {
   const previousPlayerLevelRef = useRef<number | null>(null)
@@ -35,5 +35,4 @@ export function useGameNotifications({ profile }: UseGameNotificationsProps) {
 
     previousPlayerLevelRef.current = currentLevel
   }, [profile?.experience, setLevelUpLevel])
-
 }

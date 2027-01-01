@@ -1,4 +1,4 @@
-import { getTexts } from '@/Helpers/Language'
+import { getTexts } from '@/Helpers/Language/Index'
 
 export function getDigimonCollectionEmptyState(collectionCount: number) {
   const hasNoResults = collectionCount > 0

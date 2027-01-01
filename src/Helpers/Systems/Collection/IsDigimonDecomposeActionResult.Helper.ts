@@ -1,5 +1,6 @@
-import type { DigimonDecomposeActionResult } from '../../../Types'
-import { isRecord } from '../../Validation/isRecord.helper'
+import type { DigimonDecomposeActionResult } from '@/Types/Index'
+
+import { isRecord } from '@/Helpers/Validation/IsRecord.Helper'
 
 export function isDigimonDecomposeActionResult(
   value: unknown

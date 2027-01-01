@@ -1,18 +1,18 @@
 import { useMemo, useState } from 'react'
 
-import { useInventoryDisplayFormatStore } from '@/stores/InventoryDisplayFormat.Store'
-
-import { usePlayerProfile } from '../Profile/usePlayerProfile.hook'
-import { getNextSortDirection } from '../Sorting/Index'
+import { getInventoryItemCategories } from './GetInventoryItemCategories.Helper'
+import { getInventoryResourceCategories } from './GetInventoryResourceCategories.Helper'
+import { getInventorySortComparator } from './GetInventorySortComparator.Helper'
 import type {
   InventoryScreenTab,
   InventorySortDirection,
   InventorySortMethod
 } from './Inventory.Type'
-import { getInventoryItemCategories } from './GetInventoryItemCategories.Helper'
-import { getInventoryResourceCategories } from './GetInventoryResourceCategories.Helper'
-import { getInventorySortComparator } from './GetInventorySortComparator.Helper'
 import { usePlayerInventory } from './UsePlayerInventory.Hook'
+import { useInventoryDisplayFormatStore } from '@/Stores/InventoryDisplayFormat.Store'
+
+import { usePlayerProfile } from '@/Helpers/Systems/Profile/UsePlayerProfile.Hook'
+import { getNextSortDirection } from '@/Helpers/Systems/Sorting/Index'
 
 export function useInventoryScreen() {
   const { items: inventory, status } = usePlayerInventory()

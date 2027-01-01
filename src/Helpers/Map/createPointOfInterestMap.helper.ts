@@ -1,11 +1,12 @@
-import type { Coordinates } from '../../Types'
-import type { MapPointCollection } from './MapPointCollection.type'
-import { createMapPointCollectionState } from './createMapPointCollectionState.helper'
-import { getMapPointCollection } from './getMapPointCollection.helper'
-import { loadMapPointCollection } from './loadMapPointCollection.helper'
-import { shouldUpdateMapPointCollection } from './shouldUpdateMapPointCollection.helper'
-import { updateMapPointCollection } from './updateMapPointCollection.helper'
+import { createMapPointCollectionState } from './CreateMapPointCollectionState.Helper'
+import { getMapPointCollection } from './GetMapPointCollection.Helper'
+import { loadMapPointCollection } from './LoadMapPointCollection.Helper'
+import type { MapPointCollection } from './MapPointCollection.Type'
+import { shouldUpdateMapPointCollection } from './ShouldUpdateMapPointCollection.Helper'
+import { updateMapPointCollection } from './UpdateMapPointCollection.Helper'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import type { Coordinates } from '@/Types/Index'
 
 export function createPointOfInterestMap(
   map: MapLibreMap,

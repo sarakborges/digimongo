@@ -1,8 +1,8 @@
-import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.type'
-import type { GameMapSessionResources } from './GameMapSessionResources.type'
-import { handleGameMapWorldSnapshot } from './handleGameMapWorldSnapshot.helper'
-import { initializeGameMapLayers } from './initializeGameMapLayers.helper'
-import { registerGameMapInteractions } from './registerGameMapInteractions.helper'
+import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.Type'
+import type { GameMapSessionResources } from './GameMapSessionResources.Type'
+import { handleGameMapWorldSnapshot } from './HandleGameMapWorldSnapshot.Helper'
+import { initializeGameMapLayers } from './InitializeGameMapLayers.Helper'
+import { registerGameMapInteractions } from './RegisterGameMapInteractions.Helper'
 
 export function initializeLoadedGameMap(
   options: GameMapSessionInitializationOptions & GameMapSessionResources

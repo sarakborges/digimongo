@@ -18,4 +18,4 @@ export {
   performPlayerFriendsAction,
   flushPlayerCloudChanges,
   runPlayerCloudBatch
-} from './playerCloudStore.helper'
+} from './PlayerCloudStore.Helper'

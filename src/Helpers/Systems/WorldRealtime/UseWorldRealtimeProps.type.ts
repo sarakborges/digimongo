@@ -1,4 +1,4 @@
-import type { Coordinates, WorldSnapshot } from '../../../Types'
+import type { Coordinates, WorldSnapshot } from '@/Types/Index'
 
 export type UseWorldRealtimeProps = {
   enabled: boolean

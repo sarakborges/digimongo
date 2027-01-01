@@ -1,7 +1,8 @@
 import type { MutableRefObject } from 'react'
 
-import type { Coordinates } from '../../../Types'
-import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.type'
+import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.Type'
+
+import type { Coordinates } from '@/Types/Index'
 
 export type UseGameMapSessionProps = Omit<
   GameMapSessionInitializationOptions,
