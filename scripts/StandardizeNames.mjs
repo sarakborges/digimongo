@@ -40,16 +40,33 @@ function normalizeFileName(name) {
   return pascalCase(base) + (suffix ? '.' + pascalCase(suffix) : '') + extension
 }
 
-function walk(directory) {
+function findTemporaryArtifacts(directory) {
+  return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+    const absolute = path.join(directory, entry.name)
+    if (entry.name.endsWith('.standardize-tmp')) return [absolute]
+    if (entry.isDirectory() && !ignored.has(entry.name)) return findTemporaryArtifacts(absolute)
+    return []
+  })
+}
+
+const temporaryArtifacts = findTemporaryArtifacts(sourceRoot)
+if (temporaryArtifacts.length) {
+  console.error('Arquivos temporários de uma execução anterior foram encontrados:')
+  for (const artifact of temporaryArtifacts) console.error(rel(artifact))
+  console.error('Restaure esses caminhos antes de executar a padronização novamente.')
+  process.exit(1)
+}
+
+function walkFiles(directory) {
   const entries = readdirSync(directory, { withFileTypes: true })
   return entries.flatMap(entry => {
     const absolute = path.join(directory, entry.name)
-    if (entry.isDirectory()) return ignored.has(entry.name) ? [] : [absolute, ...walk(absolute)]
+    if (entry.isDirectory()) return ignored.has(entry.name) ? [] : walkFiles(absolute)
     return [absolute]
   })
 }
 
-const files = walk(sourceRoot).filter(file => !path.basename(file).startsWith('.'))
+const files = walkFiles(sourceRoot).filter(file => !path.basename(file).startsWith('.'))
 const directories = walkDirectories(sourceRoot)
 function walkDirectories(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
@@ -86,6 +103,16 @@ for (const [source, destination] of renameMap) {
     process.exit(1)
   }
   targetOwners.set(key, source)
+}
+
+const sourcePaths = new Set([...renameMap.keys()].map(item => item.toLocaleLowerCase('en-US')))
+for (const [, destination] of renameMap) {
+  const target = path.join(root, destination)
+  const key = destination.toLocaleLowerCase('en-US')
+  if (existsSync(target) && !sourcePaths.has(key)) {
+    console.error('O destino já existe e não será sobrescrito:', destination)
+    process.exit(1)
+  }
 }
 
 function resolveTarget(importer, specifier) {
@@ -168,8 +195,9 @@ if (!write) {
 
 for (const update of updates) writeFileSync(update.file, update.content, 'utf8')
 
-// Temporarily rename files before moving directories, avoiding case-only rename problems.
-const fileMoves = moves.filter(([source]) => files.some(file => rel(file) === source))
+// Stage files first, keeping directories out of the file move list.
+const filePaths = new Set(files.map(rel))
+const fileMoves = moves.filter(([source]) => filePaths.has(source))
 const temporaryFiles = new Map()
 for (const [source] of fileMoves) {
   const oldAbsolute = path.join(root, source)
@@ -178,14 +206,20 @@ for (const [source] of fileMoves) {
   temporaryFiles.set(source, path.basename(temporary))
 }
 
-// Rename directories from shallowest to deepest, resolving each source under its renamed parent.
-const directoryMoves = moves.filter(([source]) => directoryMap.has(source))
-for (const [source, destination] of directoryMoves.sort((a, b) => a[0].split('/').length - b[0].split('/').length)) {
+// Stage changed directories deepest-first so nested paths remain addressable.
+const directoryMoves = moves
+  .filter(([source]) => directoryMap.has(source))
+  .sort((a, b) => b[0].split('/').length - a[0].split('/').length)
+for (const [source] of directoryMoves) {
+  renameSync(path.join(root, source), path.join(root, source) + '.standardize-tmp')
+}
+
+// Restore directories shallowest-first under their final parents.
+for (const [source, destination] of [...directoryMoves].sort((a, b) => a[0].split('/').length - b[0].split('/').length)) {
   const oldParent = path.posix.dirname(source)
   const newParent = directoryMap.get(oldParent) ?? oldParent
-  const current = path.join(root, newParent, path.posix.basename(source))
-  const target = path.join(root, destination)
-  if (current !== target) renameSync(current, target)
+  const temporary = path.join(root, newParent, path.posix.basename(source) + '.standardize-tmp')
+  renameSync(temporary, path.join(root, destination))
 }
 
 // Restore staged files under their final parent and filename.
