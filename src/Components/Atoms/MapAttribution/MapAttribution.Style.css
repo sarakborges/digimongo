@@ -7,7 +7,7 @@
   flex-direction: column;
   align-items: flex-end;
   gap: var(--space-1);
-  width: 172px;
+  width: var(--map-attribution-width);
   pointer-events: none;
 }
 
