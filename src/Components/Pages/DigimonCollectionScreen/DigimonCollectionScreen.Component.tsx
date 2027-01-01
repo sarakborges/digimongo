@@ -1,14 +1,15 @@
 import type { FC } from 'react'
 
 import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
-import { FaArrowDownAZ, FaBolt, FaClock, FaLayerGroup } from 'react-icons/fa6'
-
-import type { DigimonCollectionSortMethod } from '@/Types/Index'
 
 import { DIGIMON_COLLECTION_TAB_VALUES } from '@/Constants/DigimonCollection.Constants'
 
-import { getTextLocale, getTexts } from '@/Helpers/Language/Index'
-import { useDigimonCollectionScreen } from '@/Helpers/Systems/Collection/Index'
+import { getTexts } from '@/Helpers/Language/Index'
+import {
+  getDigimonCollectionSortOptions,
+  getDigimonCollectionTabOptions,
+  useDigimonCollectionScreen
+} from '@/Helpers/Systems/Collection/Index'
 import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas/Index'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs/Index'
 
@@ -17,11 +18,9 @@ import { HeaderSearch } from '@/DesignSystem/HeaderSearch/Index'
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
 import { ScrollArea } from '@/Components/Atoms/ScrollArea/Index'
 import { ContentPanel } from '@/Components/Molecules/ContentPanel/Index'
-import type { ListSortOption } from '@/Components/Molecules/ListSortOption/ListSortOption.Type'
 import { ListViewControls } from '@/Components/Molecules/ListViewControls/Index'
 import { SwipePages } from '@/Components/Molecules/SwipePages/Index'
 import { TabBar } from '@/Components/Molecules/TabBar/Index'
-import type { TabOption } from '@/Components/Molecules/TabBar/Index'
 import { DigimonCollectionDigimonPage } from '@/Components/Organisms/DigimonCollectionDigimonPage/Index'
 import { DigitamaCollectionList } from '@/Components/Organisms/DigitamaCollectionList/Index'
 import { ListSortScreen } from '@/Components/Organisms/ListSortScreen/Index'
@@ -36,44 +35,11 @@ export const DigimonCollectionScreen: FC = () => {
   const handleBackToMenu = useGameNavigationStore(
     (state) => state.handleBackToMenu
   )
-  const tabs: TabOption<(typeof DIGIMON_COLLECTION_TAB_VALUES)[number]>[] = [
-    {
-      value: 'digimons',
-      label: getTexts('GAME_COLLECTION_TITLE'),
-      subtitle: getTexts('GAME_COLLECTION_CAPTURED_COUNT', {
-        '{{COUNT}}': screen.collectionCount.toLocaleString(getTextLocale())
-      })
-    },
-    {
-      value: 'digitamas',
-      label: getTexts('GAME_COLLECTION_DIGITAMAS_TITLE'),
-      subtitle: getTexts('GAME_COLLECTION_DIGITAMA_FOUND_COUNT', {
-        '{{COUNT}}': digitamas.length.toLocaleString(getTextLocale())
-      })
-    }
-  ]
-  const sortOptions: ListSortOption<DigimonCollectionSortMethod>[] = [
-    {
-      value: 'recent',
-      label: getTexts('GAME_COLLECTION_SORT_RECENT'),
-      icon: <FaClock aria-hidden="true" />
-    },
-    {
-      value: 'name',
-      label: getTexts('GAME_COLLECTION_SORT_NAME'),
-      icon: <FaArrowDownAZ aria-hidden="true" />
-    },
-    {
-      value: 'stage',
-      label: getTexts('GAME_COLLECTION_SORT_STAGE'),
-      icon: <FaLayerGroup aria-hidden="true" />
-    },
-    {
-      value: 'cp',
-      label: getTexts('GAME_COLLECTION_SORT_CP'),
-      icon: <FaBolt aria-hidden="true" />
-    }
-  ]
+  const tabs = getDigimonCollectionTabOptions(
+    screen.collectionCount,
+    digitamas.length
+  )
+  const sortOptions = getDigimonCollectionSortOptions()
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
     tabValues: DIGIMON_COLLECTION_TAB_VALUES,

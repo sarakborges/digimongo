@@ -9,3 +9,5 @@ export { usePersistentDigimonCollectionSort } from './UsePersistentDigimonCollec
 
 export { getDigimonCollectionEmptyState } from './GetDigimonCollectionEmptyState.Helper'
 export { getDigimonCollectionViewPresentation } from './GetDigimonCollectionViewPresentation.Helper'
+export { getDigimonCollectionSortOptions } from './GetDigimonCollectionSortOptions.Helper'
+export { getDigimonCollectionTabOptions } from './GetDigimonCollectionTabOptions.Helper'
