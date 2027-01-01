@@ -15,7 +15,7 @@ export type {
 export type {
   DailyActivityStreak,
   PlayerDailyStreaks
-} from './DailyActivityStreak.type'
+} from './DailyActivityStreak.Type'
 export type { DigimonAttribute } from './DigimonAttribute.type'
 export type {
   DigimonAttack,
