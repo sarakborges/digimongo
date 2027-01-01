@@ -1,5 +1,5 @@
-import '@/Components/molecules/EmptyState/EmptyState.style.css'
-import type { EmptyStateProps } from '@/Components/molecules/EmptyState/EmptyState.type'
+import '@/Components/molecules/EmptyState/EmptyState.Style.css'
+import type { EmptyStateProps } from '@/Components/molecules/EmptyState/EmptyState.Type'
 
 export function EmptyState({
   title,
