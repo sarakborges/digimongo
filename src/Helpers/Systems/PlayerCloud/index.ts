@@ -1,5 +1,5 @@
 export { PlayerCloudRequestError } from './PlayerCloudRequestError.error'
-export { isPlayerCloudConflictError } from './isPlayerCloudConflictError.helper'
+export { isPlayerCloudConflictError } from './IsPlayerCloudConflictError.Helper'
 export { usePlayerCloudSession } from './usePlayerCloudSession.hook'
 export { usePlayerCloudState } from './UsePlayerCloudState.Hook'
 export {
