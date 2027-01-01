@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { ProfileStreaks } from '@/Components/molecules/ProfileStreaks'
+import { ProfileStreaks } from '@/Components/molecules/ProfileStreaks/Index'
 
 const meta = {
   title: 'Components/molecules/ProfileStreaks',

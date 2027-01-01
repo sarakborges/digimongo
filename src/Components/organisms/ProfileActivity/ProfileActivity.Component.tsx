@@ -3,7 +3,7 @@ import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
 import '@/Components/organisms/ProfileActivity/ProfileActivity.Style.css'
 import { ProfileLevelProgress } from '@/Components/molecules/ProfileLevelProgress/Index'
 import { ProfileMetricsList } from '@/Components/molecules/ProfileMetricsList'
-import { ProfileStreaks } from '@/Components/molecules/ProfileStreaks'
+import { ProfileStreaks } from '@/Components/molecules/ProfileStreaks/Index'
 
 export function ProfileActivity() {
   const { profile } = usePlayerProfile()
