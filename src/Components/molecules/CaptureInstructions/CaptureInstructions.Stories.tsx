@@ -1,10 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CaptureInstructions } from '@/Components/molecules/CaptureInstructions/CaptureInstructions.component'
+import { CaptureInstructions } from '@/Components/molecules/CaptureInstructions/Index'
 
 const meta = {
-  title:
-    'Components/molecules/CaptureInstructions/CaptureInstructions',
+  title: 'Components/molecules/CaptureInstructions',
   component: CaptureInstructions,
   tags: ['autodocs']
 } satisfies Meta<typeof CaptureInstructions>

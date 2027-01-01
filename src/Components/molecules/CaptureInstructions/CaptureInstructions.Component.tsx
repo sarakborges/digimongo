@@ -1,6 +1,6 @@
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/molecules/CaptureInstructions/CaptureInstructions.style.css'
+import '@/Components/molecules/CaptureInstructions/CaptureInstructions.Style.css'
 
 export function CaptureInstructions() {
   return (
