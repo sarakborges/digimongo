@@ -5,8 +5,8 @@ import { getSortDirectionLabel } from '@/Helpers/Systems/Sorting/Index'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/organisms/ListSortScreen/ListSortScreen.style.css'
-import type { ListSortScreenProps } from '@/Components/organisms/ListSortScreen/ListSortScreen.type'
+import '@/Components/organisms/ListSortScreen/ListSortScreen.Style.css'
+import type { ListSortScreenProps } from '@/Components/organisms/ListSortScreen/ListSortScreen.Type'
 import { ListSortOption } from '@/Components/molecules/ListSortOption/Index'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
 import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop/Index'

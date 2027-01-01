@@ -1,5 +1,5 @@
-import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
-import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
+import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.Type'
+import { ListSortScreen } from '@/Components/organisms/ListSortScreen/Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const sortOptions: ListSortOption<'name' | 'quantity'>[] = [

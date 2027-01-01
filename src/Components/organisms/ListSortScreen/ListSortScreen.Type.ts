@@ -1,4 +1,4 @@
-import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
+import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.Type'
 
 export type ListSortScreenProps<Value extends string = string> = {
   sortValue: Value
