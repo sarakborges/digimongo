@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode, TransitionEventHandler } from 'react'
 
-import type { SwipePagePosition } from '@/Components/molecules/SwipePages/SwipePagePosition.type'
+import type { SwipePagePosition } from '@/Components/molecules/SwipePages/SwipePagePosition.Type'
 
 export type SwipePagesProps<Item> = {
   items: readonly Item[]

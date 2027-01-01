@@ -1,6 +1,6 @@
-import { getSwipePageKey } from '@/Components/molecules/SwipePages/getSwipePageKey.helper'
-import type { SwipePagesProps } from '@/Components/molecules/SwipePages/SwipePages.type'
-import '@/Components/molecules/SwipePages/SwipePages.style.css'
+import { getSwipePageKey } from '@/Components/molecules/SwipePages/GetSwipePageKey.Helper'
+import type { SwipePagesProps } from '@/Components/molecules/SwipePages/SwipePages.Type'
+import '@/Components/molecules/SwipePages/SwipePages.Style.css'
 
 export function SwipePages<Item>({
   items,
