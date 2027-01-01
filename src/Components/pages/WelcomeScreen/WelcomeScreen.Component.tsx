@@ -5,8 +5,8 @@ import { getTexts } from '@/Helpers/Language'
 import { Button } from '@/DesignSystem/Button'
 
 import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop/Index'
-import '@/Components/pages/WelcomeScreen/WelcomeScreen.style.css'
-import type { WelcomeScreenProps } from '@/Components/pages/WelcomeScreen/WelcomeScreen.type'
+import '@/Components/pages/WelcomeScreen/WelcomeScreen.Style.css'
+import type { WelcomeScreenProps } from '@/Components/pages/WelcomeScreen/WelcomeScreen.Type'
 import { WelcomeScreenAtmosphere } from '@/Components/atoms/WelcomeScreenAtmosphere/Index'
 
 export const WelcomeScreen: FC<WelcomeScreenProps> = ({

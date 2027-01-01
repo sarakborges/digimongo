@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { WelcomeScreen } from '@/Components/pages/WelcomeScreen/WelcomeScreen.component'
+import { WelcomeScreen } from '@/Components/pages/WelcomeScreen/WelcomeScreen.Component'
 
 const meta = {
   title: 'Components/pages/WelcomeScreen',
