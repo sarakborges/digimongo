@@ -19,6 +19,15 @@ export function getInventoryItemTexts(itemId: string) {
     }
   }
 
+  if (item.id === 'digimental-of-courage') {
+    return {
+      name: getTexts('GAME_INVENTORY_ITEM_DIGIMENTAL_OF_COURAGE_NAME'),
+      description: getTexts(
+        'GAME_INVENTORY_ITEM_DIGIMENTAL_OF_COURAGE_DESCRIPTION'
+      )
+    }
+  }
+
   return {
     name: item.name,
     description: item.description
