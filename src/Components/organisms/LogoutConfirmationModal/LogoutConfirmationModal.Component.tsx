@@ -3,8 +3,8 @@ import { getTexts } from '@/Helpers/Language'
 import { Modal } from '@/DesignSystem/Modal/Index'
 
 import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
-import '@/Components/organisms/LogoutConfirmationModal/LogoutConfirmationModal.style.css'
-import type { LogoutConfirmationModalProps } from '@/Components/organisms/LogoutConfirmationModal/LogoutConfirmationModal.type'
+import '@/Components/organisms/LogoutConfirmationModal/LogoutConfirmationModal.Style.css'
+import type { LogoutConfirmationModalProps } from '@/Components/organisms/LogoutConfirmationModal/LogoutConfirmationModal.Type'
 
 export function LogoutConfirmationModal({
   open,

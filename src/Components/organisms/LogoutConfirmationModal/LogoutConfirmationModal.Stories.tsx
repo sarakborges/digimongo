@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { LogoutConfirmationModal } from '@/Components/organisms/LogoutConfirmationModal'
+import { LogoutConfirmationModal } from '@/Components/organisms/LogoutConfirmationModal/Index'
 
 const meta = {
   title: 'Components/organisms/LogoutConfirmationModal',
