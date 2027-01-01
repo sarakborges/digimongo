@@ -1,6 +1,6 @@
 import { Button } from '@/DesignSystem/Button'
 
-import { ContentPanel } from './ContentPanel.component'
+import { ContentPanel } from './ContentPanel.Component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
