@@ -5,8 +5,8 @@ import {
   updatePlayerCloudProfile,
   usePlayerCloudState
 } from '@/Helpers/Systems/PlayerCloud/Index'
-import { createEmptyPlayerProfileStatistics } from './CreateEmptyPlayerProfileStatistics.Helper'
 import { readPlayerProfile } from './ReadPlayerProfile.Helper'
+import { savePlayerProfile } from './SavePlayerProfile.Helper'
 import { writePlayerProfile } from './WritePlayerProfile.Helper'
 
 export function usePlayerProfile() {
@@ -18,26 +18,6 @@ export function usePlayerProfile() {
     () => readPlayerProfile(storedProfile),
     [storedProfile]
   )
-
-  async function saveProfile(name: string): Promise<void> {
-    const savedProfile = writePlayerProfile({
-      name,
-      experience: 0,
-      digitalEnergy: 0,
-      availableGifts: 0,
-      speciesCodes: {},
-      codeFragments: 0,
-      discoveredPatterns: [],
-      statistics: createEmptyPlayerProfileStatistics(),
-      seenPages: [],
-      dailyStreaks: {
-        captures: { lastDate: '', days: 0 },
-        accessPoints: { lastDate: '', days: 0 }
-      }
-    })
-
-    await updatePlayerCloudProfile(savedProfile)
-  }
 
   async function renamePlayerName(name: string): Promise<boolean> {
     const normalizedName = name.trim()
@@ -73,7 +53,7 @@ export function usePlayerProfile() {
 
   return {
     profile,
-    saveProfile,
+    saveProfile: savePlayerProfile,
     renamePlayerName,
     markPoiIntroductionSeen: () => markPageSeen('poi'),
     markDungeonIntroductionSeen: () => markPageSeen('dungeon'),
