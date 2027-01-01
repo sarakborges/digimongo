@@ -1,4 +1,4 @@
-import { WelcomeScreenAtmosphere } from './WelcomeScreenAtmosphere.component'
+import { WelcomeScreenAtmosphere } from './WelcomeScreenAtmosphere.Component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
