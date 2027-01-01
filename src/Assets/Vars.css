@@ -76,6 +76,13 @@
   --game-content-width-medium: 280px;
   --game-content-width-large: 320px;
   --game-content-width-expanded: 340px;
+  --capture-feedback-glow-blur: 120px;
+  --capture-feedback-duration: 460ms;
+  --capture-target-echo-duration: 2.4s;
+  --capture-arena-grid-step: 36px;
+  --capture-screen-arena-ring-outer-size: 184px;
+  --capture-screen-arena-ring-inner-size: 124px;
+  --capture-screen-arena-min-height: 250px;
   --game-toast-stack-min-height: 92px;
   --player-profile-identity-min-height: 220px;
   --digimon-details-classification-divider-height: 22px;
