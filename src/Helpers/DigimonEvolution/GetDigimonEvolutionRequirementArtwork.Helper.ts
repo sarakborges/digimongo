@@ -1,4 +1,7 @@
-import { DIGIMON_FIELDS } from '@/GameData/Fields/Index'
+import {
+  DIGIMON_FIELD_BY_ID,
+  DIGIMON_FIELD_BY_NAME
+} from '@/GameData/Fields/Index'
 import { ITEM_CATALOG } from '@/GameData/Items/Index'
 
 import type { DigimonAttribute, DigimonPatternRequirement } from '@/Types/Index'
@@ -12,9 +15,10 @@ export function getDigimonEvolutionRequirementArtwork(
 ): string | undefined {
   switch (requirement.type) {
     case 'fieldCode':
-      return DIGIMON_FIELDS.find(
-        (field) => field.name === requirement.resourceId
-      )?.image
+      return (
+        DIGIMON_FIELD_BY_NAME[requirement.resourceId]?.image ??
+        DIGIMON_FIELD_BY_ID[requirement.resourceId]?.image
+      )
     case 'speciesCode':
       return DIGIMON_SPECIES[requirement.resourceId]?.image
     case 'attributeCode':
