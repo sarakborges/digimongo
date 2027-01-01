@@ -4,8 +4,8 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/molecules/ListViewControls/ListViewControls.style.css'
-import type { ListViewControlsProps } from '@/Components/molecules/ListViewControls/ListViewControls.type'
+import '@/Components/molecules/ListViewControls/ListViewControls.Style.css'
+import type { ListViewControlsProps } from '@/Components/molecules/ListViewControls/ListViewControls.Type'
 
 export function ListViewControls({
   format,

@@ -1,6 +1,6 @@
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 
-import { ListViewControls } from './ListViewControls.component'
+import { ListViewControls } from './ListViewControls.Component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
