@@ -45,7 +45,7 @@ jobs:
 
           base="$(git merge-base HEAD FETCH_HEAD)"
           echo "RENAME_CANDIDATES_FROM_BASE=$base"
-          git diff --name-status --find-renames=50% -l10000 "$base" HEAD > renames.txt
+          git diff --name-status --find-renames=20% -l10000 "$base" HEAD > renames.txt
           python3 - <<'PY'
           from pathlib import Path
 
