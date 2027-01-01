@@ -1,5 +1,5 @@
-import { applyPlayerCloudRealtimeState } from '../PlayerCloud/applyPlayerCloudRealtimeState.helper'
-import { applyPlayerFriendsRealtimeState } from '../PlayerCloud/applyPlayerFriendsRealtimeState.helper'
+import { applyPlayerCloudRealtimeState } from '@/Helpers/Systems/PlayerCloud/ApplyPlayerCloudRealtimeState.Helper'
+import { applyPlayerFriendsRealtimeState } from '@/Helpers/Systems/PlayerCloud/ApplyPlayerFriendsRealtimeState.Helper'
 import { updatePlayerFriendProfile } from '../PlayerCloud/playerCloudStore.helper'
 import type { WorldRealtimeMessage } from './WorldRealtimeMessage.type'
 import type { WorldRealtimeSession } from './WorldRealtimeSession.type'
