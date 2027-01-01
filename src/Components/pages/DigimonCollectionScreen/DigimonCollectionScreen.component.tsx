@@ -142,7 +142,6 @@ export const DigimonCollectionScreen: FC = () => {
               {tab === 'digimons' ? (
                 <DigimonCollectionDigimonPage
                   collectionCount={screen.collectionCount}
-                  displayFormat={screen.displayFormat}
                   visibleDigimons={screen.visibleDigimons}
                   sortMethod={screen.sortMethod}
                 />
