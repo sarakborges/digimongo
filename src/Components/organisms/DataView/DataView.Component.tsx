@@ -4,7 +4,7 @@ import { ListItem } from '@/DesignSystem/ListItem'
 
 import '@/Components/organisms/DataView/DataView.Style.css'
 import type { DataViewProps } from '@/Components/organisms/DataView/DataView.Type'
-import { CollapsibleListGroup } from '@/Components/molecules/CollapsibleListGroup'
+import { CollapsibleListGroup } from '@/Components/molecules/CollapsibleListGroup/Index'
 
 export function DataView<Item extends { id: string | number }>({
   groups,

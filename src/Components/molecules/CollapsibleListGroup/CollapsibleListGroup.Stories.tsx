@@ -1,4 +1,4 @@
-import { CollapsibleListGroup } from './CollapsibleListGroup.component'
+import { CollapsibleListGroup } from '@/Components/molecules/CollapsibleListGroup/Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
