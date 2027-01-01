@@ -1,6 +1,6 @@
 import { AGUMON_SPECIES } from '@/GameData/Digimon'
 
-import { DigimonHero } from './DigimonHero.component'
+import { DigimonHero } from '@/Components/organisms/DigimonHero/Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
