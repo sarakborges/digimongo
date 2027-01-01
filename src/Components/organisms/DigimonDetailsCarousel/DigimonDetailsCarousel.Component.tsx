@@ -1,5 +1,5 @@
 import type { DigimonDetailsCarouselProps } from '@/Components/organisms/DigimonDetailsCarousel/DigimonDetailsCarousel.Type'
-import { DigimonDetailsScreenPage } from '@/Components/organisms/DigimonDetailsScreenPage'
+import { DigimonDetailsScreenPage } from '@/Components/organisms/DigimonDetailsScreenPage/Index'
 import { SwipePages } from '@/Components/molecules/SwipePages'
 
 export function DigimonDetailsCarousel({

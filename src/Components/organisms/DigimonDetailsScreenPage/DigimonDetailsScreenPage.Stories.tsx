@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DigimonDetailsScreenPage } from '@/Components/organisms/DigimonDetailsScreenPage'
+import { DigimonDetailsScreenPage } from '@/Components/organisms/DigimonDetailsScreenPage/Index'
 
 const meta = {
   title: 'Components/organisms/DigimonDetailsScreenPage',
