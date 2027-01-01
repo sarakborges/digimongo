@@ -1,4 +1,4 @@
-import { playerCloudPersistenceState } from './playerCloudPersistence.state'
+import { playerCloudPersistenceState } from './PlayerCloudPersistence.State'
 
 export function hasPlayerCloudPendingChanges(): boolean {
   const { batchDepth, pendingPatch } = playerCloudPersistenceState

@@ -1,5 +1,5 @@
 import { flushPlayerCloudPersistence } from './flushPlayerCloudPersistence.helper'
-import { playerCloudPersistenceState } from './playerCloudPersistence.state'
+import { playerCloudPersistenceState } from './PlayerCloudPersistence.State'
 
 export function retryPlayerCloudPersistence(): void {
   const state = playerCloudPersistenceState

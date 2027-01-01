@@ -1,4 +1,4 @@
-import { playerCloudPersistenceState } from './playerCloudPersistence.state'
+import { playerCloudPersistenceState } from './PlayerCloudPersistence.State'
 
 export async function waitForPlayerCloudSave(): Promise<void> {
   const currentSave = playerCloudPersistenceState.savePromise
