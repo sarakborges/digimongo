@@ -3,10 +3,10 @@ import { DIGIMON_FIELD_BY_ID } from '@/GameData/Fields'
 
 import { getTexts } from '@/Helpers/Language'
 
-import type { DigitamaCollectionListProps } from '@/Components/organisms/DigitamaCollectionList/DigitamaCollectionList.type'
+import type { DigitamaCollectionListProps } from '@/Components/organisms/DigitamaCollectionList/DigitamaCollectionList.Type'
 import { DataView } from '@/Components/organisms/DataView/Index'
 import { EmptyState } from '@/Components/molecules/EmptyState/Index'
-import '@/Components/organisms/DigitamaCollectionList/DigitamaCollectionList.style.css'
+import '@/Components/organisms/DigitamaCollectionList/DigitamaCollectionList.Style.css'
 
 export function DigitamaCollectionList({
   digitamas

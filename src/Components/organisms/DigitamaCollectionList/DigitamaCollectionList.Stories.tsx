@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DigitamaCollectionList } from '@/Components/organisms/DigitamaCollectionList'
+import { DigitamaCollectionList } from '@/Components/organisms/DigitamaCollectionList/Index'
 
 const meta = {
   title: 'Components/organisms/DigitamaCollectionList',

@@ -22,7 +22,7 @@ import { ScrollArea } from '@/Components/atoms/ScrollArea/Index'
 import { SwipePages } from '@/Components/molecules/SwipePages/Index'
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 import { DigimonCollectionDigimonPage } from '@/Components/organisms/DigimonCollectionDigimonPage/Index'
-import { DigitamaCollectionList } from '@/Components/organisms/DigitamaCollectionList'
+import { DigitamaCollectionList } from '@/Components/organisms/DigitamaCollectionList/Index'
 import type { DigimonCollectionSortMethod } from '@/Types'
 
 export const DigimonCollectionScreen: FC = () => {
