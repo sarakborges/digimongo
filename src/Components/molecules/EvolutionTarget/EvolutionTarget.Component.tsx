@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 import { Button } from '@/DesignSystem/Button'
 
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
-import { DigimonClassification } from '@/Components/molecules/DigimonClassification'
+import { DigimonClassification } from '@/Components/molecules/DigimonClassification/Index'
 import '@/Components/molecules/EvolutionTarget/EvolutionTarget.Style.css'
 import type { EvolutionTargetProps } from '@/Components/molecules/EvolutionTarget/EvolutionTarget.Type'
 

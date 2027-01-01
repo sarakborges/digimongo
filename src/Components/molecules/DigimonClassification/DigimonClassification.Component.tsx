@@ -1,7 +1,7 @@
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/molecules/DigimonClassification/DigimonClassification.style.css'
-import type { DigimonClassificationProps } from '@/Components/molecules/DigimonClassification/DigimonClassification.type'
+import '@/Components/molecules/DigimonClassification/DigimonClassification.Style.css'
+import type { DigimonClassificationProps } from '@/Components/molecules/DigimonClassification/DigimonClassification.Type'
 
 const fieldImagePaths: Record<string, string> = {
   'Dark Area': '/fields/da.png',
