@@ -9,8 +9,8 @@ import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 
 import { Button } from '@/DesignSystem/Button'
 
-import type { FriendProfileActionsProps } from '@/Components/molecules/FriendProfileActions/FriendProfileActions.type'
-import '@/Components/molecules/FriendProfileActions/FriendProfileActions.style.css'
+import type { FriendProfileActionsProps } from '@/Components/molecules/FriendProfileActions/FriendProfileActions.Type'
+import '@/Components/molecules/FriendProfileActions/FriendProfileActions.Style.css'
 
 export function FriendProfileActions({
   friendshipId,

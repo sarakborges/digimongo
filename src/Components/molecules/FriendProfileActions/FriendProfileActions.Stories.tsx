@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import type { PlayerFriendProfile } from '@/Types'
-import { FriendProfileActions } from '@/Components/molecules/FriendProfileActions'
+import { FriendProfileActions } from '@/Components/molecules/FriendProfileActions/Index'
 
 const profile: PlayerFriendProfile = {
   id: 'friend-id',

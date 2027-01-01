@@ -3,7 +3,7 @@ import { usePlayerFriendProfile } from '@/Helpers/Systems/Friends/Index'
 
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
-import { FriendProfileActions } from '@/Components/molecules/FriendProfileActions'
+import { FriendProfileActions } from '@/Components/molecules/FriendProfileActions/Index'
 import type { FriendProfileProps } from '@/Components/organisms/FriendProfile/FriendProfile.type'
 import { ProfileIdentity } from '@/Components/molecules/ProfileIdentity'
 import { ProfileLevelProgress } from '@/Components/molecules/ProfileLevelProgress'
