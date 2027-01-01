@@ -90,6 +90,7 @@
   --capture-feedback-glow-blur: 120px;
   --capture-feedback-duration: 460ms;
   --capture-target-echo-duration: 2.4s;
+  --game-capture-flash-duration: 760ms;
   --capture-arena-grid-step: 36px;
   --capture-screen-arena-ring-outer-size: 184px;
   --capture-screen-arena-ring-inner-size: 124px;
