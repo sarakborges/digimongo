@@ -81,7 +81,7 @@ export type {
   DigimonDetailsScreenSwipeDirection
 } from './DigimonDetailsScreen.Type'
 export type { CatalogItem, ItemCategory } from './ItemCatalog.Type'
-export type { PlayerInventoryItem } from './PlayerInventory.type'
+export type { PlayerInventoryItem } from './PlayerInventory.Type'
 
 export type { SpawnContext, SpawnPeriod } from './SpawnContext.type'
 export type { SpawnInstance } from './SpawnInstance.type'
