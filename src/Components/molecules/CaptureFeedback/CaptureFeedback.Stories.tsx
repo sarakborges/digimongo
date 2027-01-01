@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CaptureFeedback } from '@/Components/molecules/CaptureFeedback'
+import { CaptureFeedback } from '@/Components/molecules/CaptureFeedback/Index'
 
 const meta = {
   title: 'Components/molecules/CaptureFeedback',

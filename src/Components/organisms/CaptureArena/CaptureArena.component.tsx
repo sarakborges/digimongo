@@ -2,7 +2,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/organisms/CaptureArena/CaptureArena.style.css'
 import type { CaptureArenaProps } from '@/Components/organisms/CaptureArena/CaptureArena.type'
-import { CaptureFeedback } from '@/Components/molecules/CaptureFeedback'
+import { CaptureFeedback } from '@/Components/molecules/CaptureFeedback/Index'
 import { CaptureTarget } from '@/Components/molecules/CaptureTarget/Index'
 
 export function CaptureArena({
