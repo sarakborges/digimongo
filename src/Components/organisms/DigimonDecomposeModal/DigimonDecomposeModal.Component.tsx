@@ -2,8 +2,8 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Modal } from '@/DesignSystem/Modal'
 
-import '@/Components/organisms/DigimonDecomposeModal/DigimonDecomposeModal.style.css'
-import type { DigimonDecomposeModalProps } from '@/Components/organisms/DigimonDecomposeModal/DigimonDecomposeModal.type'
+import '@/Components/organisms/DigimonDecomposeModal/DigimonDecomposeModal.Style.css'
+import type { DigimonDecomposeModalProps } from '@/Components/organisms/DigimonDecomposeModal/DigimonDecomposeModal.Type'
 import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
 
 export function DigimonDecomposeModal({

@@ -5,7 +5,7 @@ import { Input } from '@/DesignSystem/Input'
 import { getTexts } from '@/Helpers/Language'
 
 import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback/Index'
-import { DigimonDecomposeModal } from '@/Components/organisms/DigimonDecomposeModal'
+import { DigimonDecomposeModal } from '@/Components/organisms/DigimonDecomposeModal/Index'
 import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
 import type { DigimonDetailsScreenDialogsProps } from '@/Components/organisms/DigimonDetailsScreenDialogs/DigimonDetailsScreenDialogs.Type'
 import { NameEditModal } from '@/Components/organisms/NameEditModal'
