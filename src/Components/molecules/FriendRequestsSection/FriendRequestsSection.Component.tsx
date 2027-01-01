@@ -3,8 +3,8 @@ import { usePlayerFriends } from '@/Helpers/Systems/Friends/Index'
 
 import { EmptyState } from '@/Components/molecules/EmptyState'
 import { FriendRequestItem } from '@/Components/molecules/FriendRequestItem/Index'
-import type { FriendRequestsSectionProps } from '@/Components/molecules/FriendRequestsSection/FriendRequestsSection.type'
-import '@/Components/molecules/FriendRequestsSection/FriendRequestsSection.style.css'
+import type { FriendRequestsSectionProps } from '@/Components/molecules/FriendRequestsSection/FriendRequestsSection.Type'
+import '@/Components/molecules/FriendRequestsSection/FriendRequestsSection.Style.css'
 
 export function FriendRequestsSection({
   mode

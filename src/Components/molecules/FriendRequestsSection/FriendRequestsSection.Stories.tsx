@@ -1,9 +1,9 @@
-import { FriendRequestsSection } from './FriendRequestsSection.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { FriendRequestsSection } from '@/Components/molecules/FriendRequestsSection/Index'
+
 const meta = {
-  title:
-    'Components/molecules/FriendRequestsSection/FriendRequestsSection',
+  title: 'Components/molecules/FriendRequestsSection',
   component: FriendRequestsSection,
   tags: ['autodocs']
 } satisfies Meta<typeof FriendRequestsSection>
