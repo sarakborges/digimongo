@@ -52,7 +52,6 @@ export function useGameCaptureFlow({
   }, [clearLastCapture, handleReturnToMap])
 
   return {
-    lastCapturedDigimon,
     pendingSpeciesId: captureSuccess.pendingSpeciesId,
     lastCaptureRewards: captureSuccess.lastCaptureRewards,
     captureFlashVisible: captureSuccess.captureFlashVisible,
