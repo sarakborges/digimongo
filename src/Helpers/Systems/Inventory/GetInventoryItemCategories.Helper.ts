@@ -8,11 +8,13 @@ import { ITEM_CATALOG, ITEM_CATEGORIES } from '@/GameData/Items/Index'
 import type { PlayerInventoryItem } from '@/Types/Index'
 
 import { getTexts } from '@/Helpers/Language/Index'
+import { getInventoryItemTexts } from './GetInventoryItemTexts.Helper'
 
 const inventoryCategoryTextKeys: Partial<
   Record<string, Parameters<typeof getTexts>[0]>
 > = {
-  gifts: 'GAME_INVENTORY_CATEGORY_GIFTS'
+  gifts: 'GAME_INVENTORY_CATEGORY_GIFTS',
+  'evolution-materials': 'GAME_INVENTORY_CATEGORY_EVOLUTION_MATERIALS'
 }
 
 export function getInventoryItemCategories(
@@ -45,14 +47,7 @@ export function getInventoryItemCategories(
       )
         .map((item) => ({
           ...item,
-          name:
-            item.id === 'gift'
-              ? getTexts('GAME_INVENTORY_ITEM_GIFT_NAME')
-              : item.name,
-          description:
-            item.id === 'gift'
-              ? getTexts('GAME_INVENTORY_ITEM_GIFT_DESCRIPTION')
-              : item.description,
+          ...getInventoryItemTexts(item.id),
           quantity: quantities.get(item.id) ?? 0
         }))
         .sort(sortItems)
