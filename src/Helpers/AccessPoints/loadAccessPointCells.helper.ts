@@ -3,7 +3,7 @@ import { fetchMissingAccessPointCells } from './fetchMissingAccessPointCells.hel
 import { initializeAccessPointRepository } from './initializeAccessPointRepository.helper'
 import { readCachedAccessPointCellsIntoMemory } from './readCachedAccessPointCellsIntoMemory.helper'
 
-import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
+import type { AccessPointFeature } from '../../Types/AccessPointFeature.Type'
 
 export async function loadAccessPointCells(
   apiBaseUrl: string,

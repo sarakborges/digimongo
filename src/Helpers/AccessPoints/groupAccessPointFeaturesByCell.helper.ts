@@ -1,6 +1,6 @@
 import { getAccessPointFeatureCellId } from './getAccessPointFeatureCellId.helper'
 
-import type { AccessPointFeature } from '../../Types/AccessPointFeature.type'
+import type { AccessPointFeature } from '../../Types/AccessPointFeature.Type'
 
 export function groupAccessPointFeaturesByCell(
   features: AccessPointFeature[],
