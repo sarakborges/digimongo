@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
-import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.type'
-import { SceneWorldLayers } from '@/Components/organisms/SceneWorldLayers'
+import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.Type'
+import { SceneWorldLayers } from '@/Components/organisms/SceneWorldLayers/Index'
 
 const args = {
   capture: {

@@ -6,7 +6,7 @@ import { CaptureScreen } from '@/Components/pages/CaptureScreen'
 import { CaptureSuccessScreen } from '@/Components/pages/CaptureSuccessScreen'
 import { DungeonScreen } from '@/Components/pages/DungeonScreen'
 import { PointOfInterestScreen } from '@/Components/pages/PointOfInterestScreen'
-import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.type'
+import type { SceneWorldLayersProps } from '@/Components/organisms/SceneWorldLayers/SceneWorldLayers.Type'
 
 export function SceneWorldLayers({ capture }: SceneWorldLayersProps) {
   const encounter = useWorldInteractionStore((state) => state.selectedEncounter)
