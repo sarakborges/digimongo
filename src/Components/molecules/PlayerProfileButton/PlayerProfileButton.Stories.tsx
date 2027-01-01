@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { PlayerProfileButton } from '@/Components/molecules/PlayerProfileButton'
+import { PlayerProfileButton } from '@/Components/molecules/PlayerProfileButton/Index'
 
 const meta = {
   title: 'Components/molecules/PlayerProfileButton',

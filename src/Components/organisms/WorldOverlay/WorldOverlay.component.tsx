@@ -12,7 +12,7 @@ import type { WorldOverlayProps } from '@/Components/organisms/WorldOverlay/Worl
 import { Joystick } from '@/Components/atoms/Joystick/Index'
 import { MapActionButton } from '@/Components/atoms/MapActionButton/Index'
 import { MapAttribution } from '@/Components/atoms/MapAttribution/Index'
-import { PlayerProfileButton } from '@/Components/molecules/PlayerProfileButton'
+import { PlayerProfileButton } from '@/Components/molecules/PlayerProfileButton/Index'
 
 export const WorldOverlay = memo(function WorldOverlay({
   isMapActive,
