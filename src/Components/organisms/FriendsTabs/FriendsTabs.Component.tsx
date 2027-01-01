@@ -12,7 +12,7 @@ import { FriendList } from '@/Components/organisms/FriendList'
 import type {
   FriendsTab,
   FriendsTabsProps
-} from '@/Components/organisms/FriendsTabs/FriendsTabs.type'
+} from '@/Components/organisms/FriendsTabs/FriendsTabs.Type'
 
 export function FriendsTabs({ onBoundarySwipe }: FriendsTabsProps) {
   const [activeTab, setActiveTab] = useState<FriendsTab>('list')
