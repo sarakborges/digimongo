@@ -5,7 +5,7 @@ import '@/Components/pages/Game/Game.Style.css'
 import { SceneScreenLayers } from '@/Components/organisms/SceneScreenLayers/Index'
 import { SceneWorldLayers } from '@/Components/organisms/SceneWorldLayers/Index'
 import { LevelUpModal } from '@/Components/organisms/LevelUpModal/Index'
-import { WorldOverlay } from '@/Components/organisms/WorldOverlay'
+import { WorldOverlay } from '@/Components/organisms/WorldOverlay/Index'
 import { LoadingScreen } from '@/Components/organisms/LoadingScreen/Index'
 import { Onboarding } from '@/Components/pages/Onboarding'
 

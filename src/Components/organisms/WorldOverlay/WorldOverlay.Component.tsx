@@ -8,7 +8,7 @@ import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 
 import { ToastStack } from '@/Components/organisms/ToastStack/Index'
-import type { WorldOverlayProps } from '@/Components/organisms/WorldOverlay/WorldOverlay.type'
+import type { WorldOverlayProps } from '@/Components/organisms/WorldOverlay/WorldOverlay.Type'
 import { Joystick } from '@/Components/atoms/Joystick/Index'
 import { MapActionButton } from '@/Components/atoms/MapActionButton/Index'
 import { MapAttribution } from '@/Components/atoms/MapAttribution/Index'

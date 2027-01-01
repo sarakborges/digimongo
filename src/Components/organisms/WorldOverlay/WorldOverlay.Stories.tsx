@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 
-import { WorldOverlay } from '@/Components/organisms/WorldOverlay'
+import { WorldOverlay } from '@/Components/organisms/WorldOverlay/Index'
 
 const meta = {
   title: 'Components/organisms/WorldOverlay',
