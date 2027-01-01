@@ -1,4 +1,4 @@
-import { IntroductionDialogEnvironment } from './IntroductionDialogEnvironment.component'
+import { IntroductionDialogEnvironment } from './IntroductionDialogEnvironment.Component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
