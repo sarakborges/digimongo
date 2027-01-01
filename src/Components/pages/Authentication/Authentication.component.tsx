@@ -9,7 +9,7 @@ import { getTexts } from '@/Helpers/Language'
 import '@/Components/pages/Authentication/Authentication.style.css'
 import type { AuthenticationProps } from '@/Components/pages/Authentication/Authentication.type'
 import { AuthenticationForm } from '@/Components/organisms/AuthenticationForm'
-import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop'
+import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop/Index'
 
 export function Authentication({
   initialMode = 'login',

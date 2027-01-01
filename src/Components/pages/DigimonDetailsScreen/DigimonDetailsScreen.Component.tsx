@@ -15,8 +15,8 @@ import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { DigimonDetailsCarousel } from '@/Components/organisms/DigimonDetailsCarousel/Index'
 import { DigimonDetailsScreenActions } from '@/Components/organisms/DigimonDetailsScreenActions/Index'
 import { DigimonDetailsScreenDialogs } from '@/Components/organisms/DigimonDetailsScreenDialogs/Index'
-import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
-import { ContentPanel } from '@/Components/molecules/ContentPanel'
+import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
+import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
 export function DigimonDetailsScreen() {

@@ -5,7 +5,7 @@ import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
 import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
-import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
+import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
 import { WorldPointDetails } from '@/Components/organisms/WorldPointDetails'
 
 export function DungeonScreen() {

@@ -2,9 +2,9 @@ import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
 
-import { ContentPanel } from '@/Components/molecules/ContentPanel'
+import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
-import { ScrollArea } from '@/Components/atoms/ScrollArea'
+import { ScrollArea } from '@/Components/atoms/ScrollArea/Index'
 import '@/Components/organisms/WorldPointDetails/WorldPointDetails.style.css'
 import type { WorldPointDetailsProps } from '@/Components/organisms/WorldPointDetails/WorldPointDetails.type'
 import { WorldPointHeader } from '@/Components/molecules/WorldPointHeader'

@@ -9,13 +9,13 @@ import {
   useInventoryScreen
 } from '@/Helpers/Systems/Inventory/Index'
 
-import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
+import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
-import { SwipePages } from '@/Components/molecules/SwipePages'
-import { TabBar } from '@/Components/molecules/TabBar'
-import type { TabOption } from '@/Components/molecules/TabBar'
+import { SwipePages } from '@/Components/molecules/SwipePages/Index'
+import { TabBar } from '@/Components/molecules/TabBar/Index'
+import type { TabOption } from '@/Components/molecules/TabBar/Index'
 import { InventoryScreenStatus } from '@/Components/molecules/InventoryScreenStatus/Index'
-import { ListViewControls } from '@/Components/molecules/ListViewControls'
+import { ListViewControls } from '@/Components/molecules/ListViewControls/Index'
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListSortOption.type'
 import { InventoryScreenTabPage } from '@/Components/organisms/InventoryScreenTabPage'
