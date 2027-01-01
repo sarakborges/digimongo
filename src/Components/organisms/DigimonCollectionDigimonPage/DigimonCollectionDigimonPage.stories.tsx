@@ -25,7 +25,6 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     collectionCount: 1,
-    displayFormat: 'table',
     visibleDigimons: [
       {
         id: 'sample-id',
@@ -34,15 +33,14 @@ export const Default: Story = {
         capturedAt: 1767268800000
       }
     ],
-    sortMethod: 'recent',
+    sortMethod: 'recent'
   }
 }
 
 export const Empty: Story = {
   args: {
     collectionCount: 0,
-    displayFormat: 'table',
     visibleDigimons: [],
-    sortMethod: 'recent',
+    sortMethod: 'recent'
   }
 }

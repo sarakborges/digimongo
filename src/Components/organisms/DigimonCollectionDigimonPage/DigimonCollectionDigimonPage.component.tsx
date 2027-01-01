@@ -18,11 +18,13 @@ import { EmptyState } from '@/Components/molecules/EmptyState'
 
 export function DigimonCollectionDigimonPage({
   collectionCount,
-  displayFormat,
   visibleDigimons,
   sortMethod
 }: DigimonCollectionDigimonPageProps) {
   const selectDigimon = useDigimonCollectionStore((state) => state.selectDigimon)
+  const displayFormat = useDigimonCollectionStore(
+    (state) => state.displayFormat
+  )
   const openDetails = useGameNavigationStore((state) => state.openDetails)
   if (visibleDigimons.length === 0) {
     return <EmptyState {...getDigimonCollectionEmptyState(collectionCount)} />

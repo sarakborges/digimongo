@@ -20,8 +20,13 @@ export function useDigimonCollectionScreen() {
   const setVisibleDigimonIds = useDigimonCollectionStore(
     (state) => state.setVisibleDigimonIds
   )
+  const displayFormat = useDigimonCollectionStore(
+    (state) => state.displayFormat
+  )
+  const setDisplayFormat = useDigimonCollectionStore(
+    (state) => state.setDisplayFormat
+  )
   const [searchTerm, setSearchTerm] = useState('')
-  const [displayFormat, setDisplayFormat] = useState<'table' | 'list'>('table')
   const [activeTab, setActiveTab] = useState<'digimons' | 'digitamas'>(
     'digimons'
   )

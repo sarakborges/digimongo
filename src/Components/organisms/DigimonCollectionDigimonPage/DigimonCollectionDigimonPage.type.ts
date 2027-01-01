@@ -5,7 +5,6 @@ import type {
 
 export type DigimonCollectionDigimonPageProps = {
   collectionCount: number
-  displayFormat: 'table' | 'list'
   visibleDigimons: CapturedDigimon[]
   sortMethod: DigimonCollectionSortMethod
 }

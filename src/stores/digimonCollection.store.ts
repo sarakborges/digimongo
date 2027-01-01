@@ -4,7 +4,8 @@ import type { DigimonCollectionStoreState } from '@/stores/DigimonCollectionStor
 
 const initialState = {
   selectedDigimonId: null,
-  visibleDigimonIds: []
+  visibleDigimonIds: [],
+  displayFormat: 'table' as const
 }
 
 export const useDigimonCollectionStore =
@@ -20,6 +21,7 @@ export const useDigimonCollectionStore =
           ? state
           : { visibleDigimonIds }
       ),
+    setDisplayFormat: (displayFormat) => set({ displayFormat }),
     navigateSelectedDigimon: (direction) =>
       set((state) => {
         const selectedIndex = state.visibleDigimonIds.indexOf(
@@ -31,5 +33,9 @@ export const useDigimonCollectionStore =
           ? { selectedDigimonId: nextDigimonId }
           : state
       }),
-    reset: () => set(initialState)
+    reset: () =>
+      set((state) => ({
+        ...initialState,
+        displayFormat: state.displayFormat
+      }))
   }))
