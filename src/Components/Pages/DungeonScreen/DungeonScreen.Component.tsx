@@ -1,8 +1,8 @@
-import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 
 import { getTexts } from '@/Helpers/Language/Index'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
+import { useWorldInteractionExit } from '@/Helpers/Systems/World/Index'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
 import { FirstVisitIntroductionModal } from '@/Components/Organisms/FirstVisitIntroductionModal/Index'
@@ -14,9 +14,7 @@ export function DungeonScreen() {
   const setSelectedDungeon = useWorldInteractionStore(
     (state) => state.setSelectedDungeon
   )
-  const triggerTransition = useGameNavigationStore(
-    (state) => state.triggerTransition
-  )
+  const handleExit = useWorldInteractionExit(setSelectedDungeon)
 
   if (!point) return null
 
@@ -27,10 +25,7 @@ export function DungeonScreen() {
       closeButton={
         <ScreenCloseButton
           ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
-          onClick={() => {
-            setSelectedDungeon(null)
-            triggerTransition()
-          }}
+          onClick={handleExit}
         />
       }
     >

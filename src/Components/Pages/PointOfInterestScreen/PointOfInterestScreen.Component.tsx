@@ -1,11 +1,11 @@
 import type { FC } from 'react'
 
-import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 
 import { getTexts } from '@/Helpers/Language/Index'
 import { usePointOfInterestScreen } from '@/Helpers/Systems/PointOfInterest/Index'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
+import { useWorldInteractionExit } from '@/Helpers/Systems/World/Index'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
 import { PointOfInterestRewardControls } from '@/Components/Molecules/PointOfInterestRewardControls/Index'
@@ -20,9 +20,7 @@ export const PointOfInterestScreen: FC = () => {
   const setSelectedPointOfInterest = useWorldInteractionStore(
     (state) => state.setSelectedPointOfInterest
   )
-  const triggerTransition = useGameNavigationStore(
-    (state) => state.triggerTransition
-  )
+  const handleExit = useWorldInteractionExit(setSelectedPointOfInterest)
   const point = pointSelection
     ? {
         ...pointSelection,
@@ -41,10 +39,7 @@ export const PointOfInterestScreen: FC = () => {
         !screen.saveError ? (
           <ScreenCloseButton
             ariaLabel={getTexts('GAME_POI_BACK_LABEL')}
-            onClick={() => {
-              setSelectedPointOfInterest(null)
-              triggerTransition()
-            }}
+            onClick={handleExit}
           />
         ) : null
       }
