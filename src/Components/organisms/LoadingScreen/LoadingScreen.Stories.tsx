@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { LoadingScreen } from '@/Components/organisms/LoadingScreen'
+import { LoadingScreen } from '@/Components/organisms/LoadingScreen/Index'
 
 const meta = {
   title: 'Components/organisms/LoadingScreen',

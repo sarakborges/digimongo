@@ -7,8 +7,8 @@ import { Button } from '@/DesignSystem/Button'
 import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner/Index'
 
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
-import '@/Components/organisms/LoadingScreen/LoadingScreen.style.css'
-import type { LoadingScreenProps } from '@/Components/organisms/LoadingScreen/LoadingScreen.type'
+import '@/Components/organisms/LoadingScreen/LoadingScreen.Style.css'
+import type { LoadingScreenProps } from '@/Components/organisms/LoadingScreen/LoadingScreen.Type'
 
 export const LoadingScreen: FC<LoadingScreenProps> = ({
   error,
