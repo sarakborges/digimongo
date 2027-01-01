@@ -7,6 +7,7 @@ const sourceRoot = path.join(root, 'src')
 const write = process.argv.includes('--write')
 const ignored = new Set(['node_modules', 'dist', 'coverage', '.git'])
 const extensions = ['.ts', '.tsx', '.js', '.jsx', '.css', '.scss', '.json', '.svg', '.png', '.webp']
+const rel = file => path.relative(root, file).split(path.sep).join('/')
 
 if (!existsSync(sourceRoot)) {
   console.error('Diretório src não encontrado. Execute na raiz do repositório.')
@@ -76,7 +77,6 @@ function walkDirectories(directory) {
   })
 }
 
-const rel = file => path.relative(root, file).split(path.sep).join('/')
 const directoryMap = new Map()
 for (const directory of directories.sort((a, b) => a.split(path.sep).length - b.split(path.sep).length)) {
   const oldPath = rel(directory)
