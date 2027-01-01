@@ -1,4 +1,4 @@
-import { OnboardingFrame } from '@/Components/templates/OnboardingFrame'
+import { OnboardingFrame } from '@/Components/templates/OnboardingFrame/Index'
 import type { PreAuthenticationOnboardingProps } from '@/Components/pages/PreAuthenticationOnboarding/PreAuthenticationOnboarding.Type'
 import { WelcomeScreen } from '@/Components/pages/WelcomeScreen/Index'
 
