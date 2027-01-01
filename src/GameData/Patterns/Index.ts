@@ -34,6 +34,7 @@ import { TOKOMON_TO_PATAMON_PATTERN } from './TokomonToPatamon.Pattern'
 import { TSUMEMON_TO_KERAMON_PATTERN } from './TsumemonToKeramon.Pattern'
 import { TUNOMON_TO_GABUMON_PATTERN } from './TunomonToGabumon.Pattern'
 import { UPAMON_TO_ARMADIMON_PATTERN } from './UpamonToArmadimon.Pattern'
+import { V_MON_TO_FLADRAMON_PATTERN } from './VMonToFladramon.Pattern'
 import { WANYAMON_TO_GAOMON_PATTERN } from './WanyamonToGaomon.Pattern'
 import { YARMON_TO_IMPMON_PATTERN } from './YarmonToImpmon.Pattern'
 
@@ -47,6 +48,7 @@ export { CHOCOMON_TO_LOPMON_PATTERN } from './ChocomonToLopmon.Pattern'
 export { GUMMYMON_TO_TERRIERMON_PATTERN } from './GummymonToTerriermon.Pattern'
 export { POROMON_TO_HAWKMON_PATTERN } from './PoromonToHawkmon.Pattern'
 export { UPAMON_TO_ARMADIMON_PATTERN } from './UpamonToArmadimon.Pattern'
+export { V_MON_TO_FLADRAMON_PATTERN } from './VMonToFladramon.Pattern'
 export { TOKOMON_TO_PATAMON_PATTERN } from './TokomonToPatamon.Pattern'
 export { NYAROMON_TO_PLOTMON_PATTERN } from './NyaromonToPlotmon.Pattern'
 export { MINOMON_TO_WORMMON_PATTERN } from './MinomonToWormmon.Pattern'
@@ -87,6 +89,7 @@ export const DIGIMON_PATTERNS: DigimonPattern[] = [
   GUMMYMON_TO_TERRIERMON_PATTERN,
   POROMON_TO_HAWKMON_PATTERN,
   UPAMON_TO_ARMADIMON_PATTERN,
+  V_MON_TO_FLADRAMON_PATTERN,
   TOKOMON_TO_PATAMON_PATTERN,
   NYAROMON_TO_PLOTMON_PATTERN,
   MINOMON_TO_WORMMON_PATTERN,
