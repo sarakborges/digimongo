@@ -61,7 +61,7 @@ export type {
   SwipeDirection,
   SwipeDragStart,
   SwipeInteractionState
-} from './Swipe.type'
+} from './Swipe.Type'
 export type { Coordinates } from './Coordinates.Type'
 export type { PlayerFriendSortMethod } from './PlayerFriendSortMethod.Type'
 export type { PlayerProfile } from './PlayerProfile.Type'
