@@ -5,7 +5,7 @@ import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 
-import { DigimonAttacksSection } from '@/Components/organisms/DigimonAttacksSection'
+import { DigimonAttacksSection } from '@/Components/organisms/DigimonAttacksSection/Index'
 import { CapturedAt } from '@/Components/molecules/CapturedAt/Index'
 import { DigimonEvaluation } from '@/Components/organisms/DigimonEvaluation/Index'
 import { DigimonHero } from '@/Components/organisms/DigimonHero/Index'

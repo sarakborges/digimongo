@@ -2,8 +2,8 @@ import { getDigimonReferenceAttacks } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 
 import { DigimonAttackTable } from '@/Components/organisms/DigimonAttackTable'
-import '@/Components/organisms/DigimonAttacksSection/DigimonAttacksSection.style.css'
-import type { DigimonAttacksSectionProps } from '@/Components/organisms/DigimonAttacksSection/DigimonAttacksSection.type'
+import '@/Components/organisms/DigimonAttacksSection/DigimonAttacksSection.Style.css'
+import type { DigimonAttacksSectionProps } from '@/Components/organisms/DigimonAttacksSection/DigimonAttacksSection.Type'
 
 export function DigimonAttacksSection(props: DigimonAttacksSectionProps) {
   if (props.variant === 'reference') {
