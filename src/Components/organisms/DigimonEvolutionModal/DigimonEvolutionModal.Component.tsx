@@ -5,8 +5,8 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Modal } from '@/DesignSystem/Modal'
 
-import '@/Components/organisms/DigimonEvolutionModal/DigimonEvolutionModal.style.css'
-import type { DigimonEvolutionModalProps } from '@/Components/organisms/DigimonEvolutionModal/DigimonEvolutionModal.type'
+import '@/Components/organisms/DigimonEvolutionModal/DigimonEvolutionModal.Style.css'
+import type { DigimonEvolutionModalProps } from '@/Components/organisms/DigimonEvolutionModal/DigimonEvolutionModal.Type'
 import { DigimonEvolutionModalActions } from '@/Components/molecules/DigimonEvolutionModalActions'
 import { DigimonEvolutionProgress } from '@/Components/molecules/DigimonEvolutionProgress'
 import { DigimonEvolutionRequirementsList } from '@/Components/organisms/DigimonEvolutionRequirementsList'
