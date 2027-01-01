@@ -2,7 +2,7 @@ import { getTexts } from '@/Helpers/Language'
 import { useGameController } from '@/Helpers/Systems/Game/Index'
 
 import '@/Components/pages/Game/Game.Style.css'
-import { SceneScreenLayers } from '@/Components/organisms/SceneScreenLayers'
+import { SceneScreenLayers } from '@/Components/organisms/SceneScreenLayers/Index'
 import { SceneWorldLayers } from '@/Components/organisms/SceneWorldLayers'
 import { LevelUpModal } from '@/Components/organisms/LevelUpModal/Index'
 import { WorldOverlay } from '@/Components/organisms/WorldOverlay'

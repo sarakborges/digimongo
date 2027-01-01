@@ -2,16 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
-import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.type'
-import { SceneScreenLayers } from '@/Components/organisms/SceneScreenLayers'
+import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.Type'
+import { SceneScreenLayers } from '@/Components/organisms/SceneScreenLayers/Index'
 
 const args: SceneScreenLayersProps = {
-  collection: {
-    handleTrain: async () => true,
-    handleEvolve: async () => true,
-    handleRename: async () => true,
-    handleDecompose: async () => true
-  },
   capture: {
     captureFlashVisible: false,
     isSavingCapture: false,

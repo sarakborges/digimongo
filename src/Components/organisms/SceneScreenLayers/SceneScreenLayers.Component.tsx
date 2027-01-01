@@ -6,8 +6,8 @@ import { DigimonCollectionScreen } from '@/Components/pages/DigimonCollectionScr
 import { DigimonDetailsScreen } from '@/Components/pages/DigimonDetailsScreen/Index'
 import { MenuLayer } from '@/Components/organisms/MenuLayer/Index'
 import { RequestOverlay } from '@/Components/organisms/RequestOverlay/Index'
-import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.type'
-import '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.style.css'
+import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.Type'
+import '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.Style.css'
 
 export function SceneScreenLayers({
   capture
