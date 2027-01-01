@@ -1,6 +1,6 @@
 .player-profile-identity {
   display: grid;
-  flex: 0 0 var(--game-content-width-narrow);
+  flex: 0 0 var(--game-content-width-small);
   justify-items: center;
   align-content: center;
   gap: var(--space-4);

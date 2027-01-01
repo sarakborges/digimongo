@@ -1,7 +1,7 @@
 .authentication-form {
   display: grid;
   gap: var(--space-6);
-  width: min(100%, var(--game-viewport-width));
+  width: min(100%, var(--game-content-width-expanded));
 }
 
 .authentication-form [data-slot='title'] {

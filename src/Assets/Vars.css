@@ -72,18 +72,10 @@
   /* Shared game and content dimensions */
   --game-viewport-width: 360px;
   --game-viewport-height: 640px;
-  --game-viewport-center-x: 180px;
-  --game-viewport-center-y: 320px;
-  --game-viewport-center-offset: -180px -320px;
-  --game-content-width-compact: 240px;
-  --game-content-width-narrow: 250px;
-  --game-content-width-medium: 260px;
-  --game-content-width-wide: 280px;
-  --game-screen-content-width: 320px;
+  --game-content-width-small: 240px;
+  --game-content-width-medium: 280px;
+  --game-content-width-large: 320px;
   --game-content-width-expanded: 340px;
-  --game-content-width-extra-wide: 380px;
-  --game-sort-menu-width: 300px;
-  --modal-dialog-width: 290px;
   --capture-feedback-glow-blur: 120px;
   --capture-arena-grid-step: 36px;
   --capture-screen-arena-ring-outer-size: 184px;
