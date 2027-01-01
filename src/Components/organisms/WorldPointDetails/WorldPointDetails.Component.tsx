@@ -3,7 +3,7 @@ import type { FC } from 'react'
 import { getTexts } from '@/Helpers/Language'
 
 import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
-import { ScreenLayout } from '@/Components/templates/ScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout/Index'
 import { ScrollArea } from '@/Components/atoms/ScrollArea/Index'
 import '@/Components/organisms/WorldPointDetails/WorldPointDetails.Style.css'
 import type { WorldPointDetailsProps } from '@/Components/organisms/WorldPointDetails/WorldPointDetails.Type'

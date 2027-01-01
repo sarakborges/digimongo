@@ -3,7 +3,7 @@ import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile/Index'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
-import { ScreenLayout } from '@/Components/templates/ScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout/Index'
 import { FriendSortButton } from '@/Components/organisms/FriendSortButton/Index'
 import { ProfileTabs } from '@/Components/organisms/ProfileTabs/Index'
 

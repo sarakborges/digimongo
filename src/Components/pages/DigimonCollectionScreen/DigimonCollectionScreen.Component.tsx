@@ -12,7 +12,7 @@ import { useDigimonCollectionScreen } from '@/Helpers/Systems/Collection/Index'
 import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas/Index'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
 
-import { ScreenLayout } from '@/Components/templates/ScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout/Index'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
 import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'

@@ -6,7 +6,7 @@ import { useAppAuthenticationStore } from '@/stores/AppAuthentication.Store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
-import { ScreenLayout } from '@/Components/templates/ScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout/Index'
 import { LogoutConfirmationModal } from '@/Components/organisms/LogoutConfirmationModal/Index'
 import { MenuOptions } from '@/Components/organisms/MenuOptions/Index'
 

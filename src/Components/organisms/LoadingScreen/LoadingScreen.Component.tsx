@@ -6,7 +6,7 @@ import { useLoadingScreenCompletion } from '@/Helpers/Systems/Loading/Index'
 import { Button } from '@/DesignSystem/Button'
 import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner/Index'
 
-import { ScreenLayout } from '@/Components/templates/ScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout/Index'
 import '@/Components/organisms/LoadingScreen/LoadingScreen.Style.css'
 import type { LoadingScreenProps } from '@/Components/organisms/LoadingScreen/LoadingScreen.Type'
 

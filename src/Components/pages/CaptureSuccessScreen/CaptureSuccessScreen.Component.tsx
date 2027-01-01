@@ -8,7 +8,7 @@ import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFee
 import { CaptureRewardsList } from '@/Components/organisms/CaptureRewardsList/Index'
 import '@/Components/pages/CaptureSuccessScreen/CaptureSuccessScreen.Style.css'
 import type { CaptureSuccessScreenProps } from '@/Components/pages/CaptureSuccessScreen/CaptureSuccessScreen.Type'
-import { ScreenLayout } from '@/Components/templates/ScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout/Index'
 
 export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
   species,

@@ -11,7 +11,7 @@ import '@/Components/pages/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.S
 import { DigitalEncyclopediaScreenContent } from '@/Components/organisms/DigitalEncyclopediaScreenContent/Index'
 import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal/Index'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
-import { ScreenLayout } from '@/Components/templates/ScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout/Index'
 import type { DigitalEncyclopediaSortMethod } from '@/Types'
 
 export function DigitalEncyclopediaScreen() {

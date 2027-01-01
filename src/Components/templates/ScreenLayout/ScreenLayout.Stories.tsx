@@ -1,6 +1,6 @@
 import { Button } from '@/DesignSystem/Button'
 
-import { ScreenLayout } from './ScreenLayout.component'
+import { ScreenLayout } from './ScreenLayout.Component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {

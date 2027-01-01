@@ -5,7 +5,7 @@ import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal/Index'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
 import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
-import { ScreenLayout } from '@/Components/templates/ScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout/Index'
 import { WorkInProgress } from '@/Components/atoms/WorkInProgress/Index'
 
 export function QuestsScreen() {

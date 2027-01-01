@@ -10,7 +10,7 @@ import {
 } from '@/Helpers/Systems/Inventory/Index'
 
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
-import { ScreenLayout } from '@/Components/templates/ScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout/Index'
 import { SwipePages } from '@/Components/molecules/SwipePages/Index'
 import { TabBar } from '@/Components/molecules/TabBar/Index'
 import type { TabOption } from '@/Components/molecules/TabBar/Index'

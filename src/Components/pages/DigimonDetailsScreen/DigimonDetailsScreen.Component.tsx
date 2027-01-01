@@ -17,7 +17,7 @@ import { DigimonDetailsScreenActions } from '@/Components/organisms/DigimonDetai
 import { DigimonDetailsScreenDialogs } from '@/Components/organisms/DigimonDetailsScreenDialogs/Index'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
 import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
-import { ScreenLayout } from '@/Components/templates/ScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout/Index'
 
 export function DigimonDetailsScreen() {
   const handleAction = useDigimonDetailsAction()

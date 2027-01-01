@@ -16,7 +16,7 @@ import { CaptureArena } from '@/Components/organisms/CaptureArena/Index'
 import { CaptureFailureResult } from '@/Components/organisms/CaptureFailureResult/Index'
 import { CaptureHeader } from '@/Components/molecules/CaptureHeader/Index'
 import { CaptureInstructions } from '@/Components/molecules/CaptureInstructions/Index'
-import { ScreenLayout } from '@/Components/templates/ScreenLayout'
+import { ScreenLayout } from '@/Components/templates/ScreenLayout/Index'
 
 export const CaptureScreen: FC<CaptureScreenProps> = ({
   encounter,
