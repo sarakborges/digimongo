@@ -9,7 +9,6 @@ import type {
   SortDirection
 } from '../../../Types'
 import { getTextLocale } from '../../Language'
-import { usePersistentDisplayFormat } from '../DisplayPreferences/usePersistentDisplayFormat.hook'
 import { getNextSortDirection } from '../Sorting'
 
 export function useDigitalEncyclopedia() {
@@ -27,8 +26,9 @@ export function useDigitalEncyclopedia() {
     (state) => state.setSortMethod
   )
   const reset = useDigitalEncyclopediaStore((state) => state.reset)
-  const [viewFormat, setViewFormat] = usePersistentDisplayFormat(
-    'digimongo.encyclopedia.display-format'
+  const viewFormat = useDigitalEncyclopediaStore((state) => state.viewFormat)
+  const setViewFormat = useDigitalEncyclopediaStore(
+    (state) => state.setViewFormat
   )
   const [sortDirection, setSortDirection] = useState<SortDirection>('ascending')
 

@@ -11,8 +11,7 @@ import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { SwipePages } from '@/Components/molecules/SwipePages'
 
 export function DigitalEncyclopediaScreenContent({
-  allSpeciesList,
-  viewFormat
+  allSpeciesList
 }: DigitalEncyclopediaScreenContentProps) {
   const selectedSpeciesId = useDigitalEncyclopediaStore(
     (state) => state.selectedSpeciesId
@@ -39,10 +38,7 @@ export function DigitalEncyclopediaScreenContent({
   return (
     <>
       <div hidden={Boolean(selectedSpecies)}>
-        <DigitalEncyclopediaList
-          allSpeciesList={allSpeciesList}
-          viewFormat={viewFormat}
-        />
+        <DigitalEncyclopediaList allSpeciesList={allSpeciesList} />
       </div>
       {selectedSpecies && (
         <ContentPanel

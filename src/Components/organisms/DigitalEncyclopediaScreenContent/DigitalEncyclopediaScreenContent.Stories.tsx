@@ -16,7 +16,6 @@ type Story = StoryObj<typeof meta>
 
 export const SpeciesList: Story = {
   args: {
-    allSpeciesList: [species],
-    viewFormat: 'table'
+    allSpeciesList: [species]
   }
 }
