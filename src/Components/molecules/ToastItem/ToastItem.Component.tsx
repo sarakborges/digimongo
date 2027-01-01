@@ -1,7 +1,7 @@
 import { type FC, useEffect } from 'react'
 
-import '@/Components/molecules/ToastItem/ToastItem.style.css'
-import type { ToastItemProps } from '@/Components/molecules/ToastItem/ToastItem.type'
+import '@/Components/molecules/ToastItem/ToastItem.Style.css'
+import type { ToastItemProps } from '@/Components/molecules/ToastItem/ToastItem.Type'
 
 export const ToastItem: FC<ToastItemProps> = ({ toast, onDismiss }) => {
   useEffect(() => {
