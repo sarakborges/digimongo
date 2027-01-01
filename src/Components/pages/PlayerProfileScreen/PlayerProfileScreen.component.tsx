@@ -5,7 +5,7 @@ import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile/Index'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { FriendSortButton } from '@/Components/organisms/FriendSortButton'
-import { ProfileTabs } from '@/Components/organisms/ProfileTabs'
+import { ProfileTabs } from '@/Components/organisms/ProfileTabs/Index'
 
 export function PlayerProfileScreen() {
   const screen = usePlayerProfileScreenState()

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { ProfileTabs } from '@/Components/organisms/ProfileTabs'
+import { ProfileTabs } from '@/Components/organisms/ProfileTabs/Index'
 
 const meta = {
   title: 'Components/organisms/ProfileTabs',
