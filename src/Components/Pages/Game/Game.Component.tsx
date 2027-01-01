@@ -1,9 +1,9 @@
 import { getTexts } from '@/Helpers/Language/Index'
 import { useGameController } from '@/Helpers/Systems/Game/Index'
 
+import { LoadingScreen } from '@/Components/Organisms/LoadingScreen/Index'
 import { LevelUpModal } from '@/Components/Organisms/LevelUpModal/Index'
 import { RequestOverlay } from '@/Components/Organisms/RequestOverlay/Index'
-import { LoadingScreen } from '@/Components/Organisms/LoadingScreen/Index'
 import { SceneScreenLayers } from '@/Components/Organisms/SceneScreenLayers/Index'
 import { SceneWorldLayers } from '@/Components/Organisms/SceneWorldLayers/Index'
 import { WorldOverlay } from '@/Components/Organisms/WorldOverlay/Index'

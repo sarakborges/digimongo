@@ -6,7 +6,6 @@ import { DigimonCollectionScreen } from '@/Components/Pages/DigimonCollectionScr
 import { DigimonDetailsScreen } from '@/Components/Pages/DigimonDetailsScreen/Index'
 import { ScreenTransition } from '@/Components/Templates/ScreenTransition/Index'
 
-
 export function SceneScreenLayers() {
   const activeGameScreen = useGameNavigationStore(
     (state) => state.activeGameScreen
