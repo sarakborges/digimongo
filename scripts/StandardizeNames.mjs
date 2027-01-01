@@ -125,7 +125,8 @@ function resolveTarget(importer, specifier) {
       ? path.join(root, specifier.slice(1))
       : path.resolve(path.dirname(importer), specifier)
   const candidates = [base]
-  if (!path.extname(base)) {
+  const hasKnownExtension = extensions.some(extension => base.toLowerCase().endsWith(extension))
+  if (!hasKnownExtension) {
     for (const extension of extensions) candidates.push(base + extension)
     for (const extension of extensions) candidates.push(path.join(base, 'index' + extension))
   }
