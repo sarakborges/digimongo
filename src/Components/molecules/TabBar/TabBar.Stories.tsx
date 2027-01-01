@@ -1,4 +1,4 @@
-import { TabBar } from './TabBar.component'
+import { TabBar } from './TabBar.Component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
