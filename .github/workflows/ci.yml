@@ -36,6 +36,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Inspect Prettier formatting for capture styles
+        run: |
+          npx prettier --write \\
+            src/Components/Organisms/CaptureArena/CaptureArena.Style.css \\
+            src/Components/Molecules/CaptureFeedback/CaptureFeedback.Style.css \\
+            src/Components/Molecules/CaptureTarget/CaptureTarget.Style.css
+          git diff -- \\
+            src/Components/Organisms/CaptureArena/CaptureArena.Style.css \\
+            src/Components/Molecules/CaptureFeedback/CaptureFeedback.Style.css \\
+            src/Components/Molecules/CaptureTarget/CaptureTarget.Style.css
+
       - name: Check formatting
         run: npm run format:check
 
