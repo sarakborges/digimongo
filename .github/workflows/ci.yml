@@ -39,18 +39,6 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
-      - name: Capture Prettier diff for token migration
-        if: always()
-        run: |
-          npx prettier --write \
-            src/Components/Organisms/DigimonAttackTable/DigimonAttackTable.Style.css \
-            src/Components/Organisms/DigimonHero/DigimonHero.Style.css \
-            src/Components/Pages/WelcomeScreen/WelcomeScreen.Style.css
-          git diff --unified=3 -- \
-            src/Components/Organisms/DigimonAttackTable/DigimonAttackTable.Style.css \
-            src/Components/Organisms/DigimonHero/DigimonHero.Style.css \
-            src/Components/Pages/WelcomeScreen/WelcomeScreen.Style.css
-
   build:
     name: Production build
     runs-on: ubuntu-latest
