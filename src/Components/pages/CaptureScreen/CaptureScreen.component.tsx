@@ -14,7 +14,7 @@ import '@/Components/pages/CaptureScreen/CaptureScreen.style.css'
 import type { CaptureScreenProps } from '@/Components/pages/CaptureScreen/CaptureScreen.type'
 import { CaptureArena } from '@/Components/organisms/CaptureArena'
 import { CaptureFailureResult } from '@/Components/organisms/CaptureFailureResult'
-import { CaptureHeader } from '@/Components/molecules/CaptureHeader'
+import { CaptureHeader } from '@/Components/molecules/CaptureHeader/Index'
 import { CaptureInstructions } from '@/Components/molecules/CaptureInstructions/Index'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 
