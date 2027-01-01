@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { FriendProfile } from '@/Components/organisms/FriendProfile'
+import { FriendProfile } from '@/Components/organisms/FriendProfile/Index'
 
 const meta = {
   title: 'Components/organisms/FriendProfile',
@@ -20,6 +20,6 @@ export const Default: Story = {
       friendCode: '123456789012',
       pendingGiftReceivedAt: null,
       pendingGiftSentAt: null
-    },
+    }
   }
 }
