@@ -11,7 +11,7 @@ import { DigimonEvaluation } from '@/Components/organisms/DigimonEvaluation/Inde
 import { DigimonHero } from '@/Components/organisms/DigimonHero/Index'
 import '@/Components/organisms/DigimonDetailsScreenPage/DigimonDetailsScreenPage.Style.css'
 import type { DigimonDetailsScreenPageProps } from '@/Components/organisms/DigimonDetailsScreenPage/DigimonDetailsScreenPage.Type'
-import { DigimonEvolutionCard } from '@/Components/organisms/DigimonEvolutionCard'
+import { DigimonEvolutionCard } from '@/Components/organisms/DigimonEvolutionCard/Index'
 import { DigimonTrainingPanel } from '@/Components/organisms/DigimonTrainingPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop'

@@ -2,7 +2,7 @@ import { KOROMON_SPECIES } from '@/GameData/Digimon'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DigimonEvolutionCard } from '@/Components/organisms/DigimonEvolutionCard'
+import { DigimonEvolutionCard } from '@/Components/organisms/DigimonEvolutionCard/Index'
 
 const meta = {
   title: 'Components/organisms/DigimonEvolutionCard',
