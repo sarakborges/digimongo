@@ -1,105 +1,90 @@
-import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import ts from 'typescript'
 
 const root = process.cwd()
 const sourceRoot = path.join(root, 'src')
-const applyChanges = process.argv.includes('--write')
-const ignoredDirectories = new Set(['node_modules', 'dist', 'coverage', '.git'])
+const write = process.argv.includes('--write')
+const ignored = new Set(['node_modules', 'dist', 'coverage', '.git'])
 const extensions = ['.ts', '.tsx', '.js', '.jsx', '.css', '.scss', '.json', '.svg', '.png', '.webp']
 
 if (!existsSync(sourceRoot)) {
-  console.error('Diretório src não encontrado. Execute o comando na raiz do repositório.')
+  console.error('Diretório src não encontrado. Execute na raiz do repositório.')
   process.exit(1)
 }
 
-function toPascalCase(value) {
+function pascalCase(value) {
   return value
     .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
     .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean)
-    .map(part => part.charAt(0).toLocaleUpperCase('en-US') + part.slice(1))
+    .map(part => part[0].toLocaleUpperCase('en-US') + part.slice(1))
     .join('')
 }
 
-function normalizeFileName(fileName) {
-  const extension = path.extname(fileName)
-  const stem = fileName.slice(0, -extension.length)
+function normalizeFileName(name) {
+  const extension = path.extname(name)
+  const stem = name.slice(0, -extension.length)
   const suffixes = ['component', 'type', 'hook', 'helper', 'stories', 'style', 'state', 'error']
   const suffix = suffixes.find(item => stem.toLowerCase().endsWith('.' + item))
   const base = suffix ? stem.slice(0, -(suffix.length + 1)) : stem
-  const normalizedBase = toPascalCase(base)
-  const normalizedSuffix = suffix ? '.' + toPascalCase(suffix) : ''
-  return normalizedBase + normalizedSuffix + extension
+  return pascalCase(base) + (suffix ? '.' + pascalCase(suffix) : '') + extension
 }
 
-function collectFiles(directory) {
-  return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
-    const absolutePath = path.join(directory, entry.name)
-    if (entry.isDirectory()) {
-      if (ignoredDirectories.has(entry.name)) return []
-      return collectFiles(absolutePath)
-    }
-    return [absolutePath]
+function walk(directory) {
+  const entries = readdirSync(directory, { withFileTypes: true })
+  return entries.flatMap(entry => {
+    const absolute = path.join(directory, entry.name)
+    if (entry.isDirectory()) return ignored.has(entry.name) ? [] : [absolute, ...walk(absolute)]
+    return [absolute]
   })
 }
 
-function collectDirectories(directory) {
+const files = walk(sourceRoot).filter(file => !path.basename(file).startsWith('.'))
+const directories = walkDirectories(sourceRoot)
+function walkDirectories(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
-    if (!entry.isDirectory() || ignoredDirectories.has(entry.name)) return []
-    const absolutePath = path.join(directory, entry.name)
-    return [absolutePath, ...collectDirectories(absolutePath)]
+    if (!entry.isDirectory() || ignored.has(entry.name)) return []
+    const child = path.join(directory, entry.name)
+    return [child, ...walkDirectories(child)]
   })
 }
 
-const files = collectFiles(sourceRoot)
-const directories = collectDirectories(sourceRoot)
-const relative = absolutePath => path.relative(root, absolutePath).split(path.sep).join('/')
+const rel = file => path.relative(root, file).split(path.sep).join('/')
+const directoryMap = new Map()
+for (const directory of directories.sort((a, b) => a.split(path.sep).length - b.split(path.sep).length)) {
+  const oldPath = rel(directory)
+  const oldParent = rel(path.dirname(directory))
+  const newParent = directoryMap.get(oldParent) ?? oldParent
+  directoryMap.set(oldPath, path.posix.join(newParent, pascalCase(path.basename(directory))))
+}
+
 const renameMap = new Map()
-
-for (const directory of directories) {
-  const parent = path.dirname(directory)
-  const nextName = toPascalCase(path.basename(directory))
-  renameMap.set(relative(directory), relative(path.join(parent, nextName)))
-}
-
 for (const file of files) {
-  const oldPath = relative(file)
-  const segments = oldPath.split('/')
-  segments[segments.length - 1] = normalizeFileName(segments.at(-1))
-  for (let index = 1; index < segments.length; index += 1) {
-    const oldDirectory = segments.slice(0, index).join('/')
-    const renamedDirectory = renameMap.get(oldDirectory)
-    if (renamedDirectory) segments.splice(0, index, ...renamedDirectory.split('/'))
-  }
-  renameMap.set(oldPath, segments.join('/'))
+  const oldPath = rel(file)
+  const oldParent = rel(path.dirname(file))
+  const newParent = directoryMap.get(oldParent) ?? oldParent
+  renameMap.set(oldPath, path.posix.join(newParent, normalizeFileName(path.basename(file))))
 }
+for (const [source, destination] of directoryMap) renameMap.set(source, destination)
 
-const destinations = new Map()
+const targetOwners = new Map()
 for (const [source, destination] of renameMap) {
   const key = destination.toLocaleLowerCase('en-US')
-  const previous = destinations.get(key)
+  const previous = targetOwners.get(key)
   if (previous && previous !== source) {
     console.error('Conflito de nomes:', previous, 'e', source, '=>', destination)
-    process.exitCode = 1
+    process.exit(1)
   }
-  destinations.set(key, source)
+  targetOwners.set(key, source)
 }
-if (process.exitCode) process.exit(process.exitCode)
 
-function resolveImport(importer, specifier) {
-  let base
-  let alias = false
-  if (specifier.startsWith('@/')) {
-    base = path.join(root, 'src', specifier.slice(2))
-    alias = true
-  } else if (specifier.startsWith('.')) {
-    base = path.resolve(path.dirname(importer), specifier)
-  } else {
-    return null
-  }
-
+function resolveTarget(importer, specifier) {
+  const alias = specifier.startsWith('@/')
+  if (!alias && !specifier.startsWith('.')) return null
+  const base = alias
+    ? path.join(sourceRoot, specifier.slice(2))
+    : path.resolve(path.dirname(importer), specifier)
   const candidates = [base]
   if (!path.extname(base)) {
     for (const extension of extensions) candidates.push(base + extension)
@@ -108,107 +93,98 @@ function resolveImport(importer, specifier) {
   const match = candidates.find(candidate => existsSync(candidate) && statSync(candidate).isFile())
   if (!match) return null
 
-  const oldTarget = relative(match)
+  const oldTarget = rel(match)
   const newTarget = renameMap.get(oldTarget) ?? oldTarget
-  const newImporter = renameMap.get(relative(importer)) ?? relative(importer)
-  const targetAbsolute = path.join(root, newTarget)
-  let nextSpecifier
-
+  const newImporter = renameMap.get(rel(importer)) ?? rel(importer)
+  const newTargetAbsolute = path.join(root, newTarget)
+  let next
   if (alias) {
-    nextSpecifier = '@/' + path.relative(path.join(root, 'src'), targetAbsolute).split(path.sep).join('/')
+    next = '@/' + path.relative(sourceRoot, newTargetAbsolute).split(path.sep).join('/')
   } else {
-    const importerAbsolute = path.join(root, newImporter)
-    nextSpecifier = path.relative(path.dirname(importerAbsolute), targetAbsolute).split(path.sep).join('/')
-    if (!nextSpecifier.startsWith('.')) nextSpecifier = './' + nextSpecifier
+    next = path.relative(path.dirname(path.join(root, newImporter)), newTargetAbsolute).split(path.sep).join('/')
+    if (!next.startsWith('.')) next = './' + next
   }
 
-  const hadExtension = Boolean(path.extname(specifier))
-  if (!hadExtension) {
-    const targetExtension = path.extname(nextSpecifier)
-    if (targetExtension) nextSpecifier = nextSpecifier.slice(0, -targetExtension.length)
+  // Directory imports become explicit Index imports when the barrel file is renamed.
+  const wasDirectoryImport = match === base || match.startsWith(base + path.sep)
+  if (wasDirectoryImport && path.basename(match).toLowerCase().startsWith('index.')) {
+    next = next.replace(/\/Index\.(?:[cm]?[jt]sx?)$/i, '/Index')
+  } else if (!path.extname(specifier)) {
+    next = next.replace(/\.(?:[cm]?[jt]sx?|css|scss|json)$/i, '')
   }
-  return nextSpecifier
+  return next
 }
 
-const textFiles = files.filter(file => /\.(?:[cm]?[jt]sx?|css|scss|json)$/.test(file))
-const contentUpdates = []
-for (const file of textFiles) {
+const updates = []
+for (const file of files.filter(item => /\.(?:[cm]?[jt]sx?|css|scss|json)$/i.test(item))) {
   const content = readFileSync(file, 'utf8')
-  const sourceFile = ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true)
+  const source = ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true)
   const edits = []
   function visit(node) {
-    if (
+    const literal = (
       (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-      node.moduleSpecifier &&
-      ts.isStringLiteral(node.moduleSpecifier)
-    ) {
-      const current = node.moduleSpecifier.text
-      const next = resolveImport(file, current)
-      if (next && next !== current) {
-        edits.push({ start: node.moduleSpecifier.getStart(sourceFile) + 1, end: node.moduleSpecifier.getEnd() - 1, value: next })
-      }
-    } else if (
+      node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)
+    ) ? node.moduleSpecifier : (
       ts.isCallExpression(node) &&
       node.expression.kind === ts.SyntaxKind.ImportKeyword &&
       node.arguments.length === 1 &&
-      ts.isStringLiteral(node.arguments[0])
-    ) {
-      const current = node.arguments[0].text
-      const next = resolveImport(file, current)
-      if (next && next !== current) {
-        edits.push({ start: node.arguments[0].getStart(sourceFile) + 1, end: node.arguments[0].getEnd() - 1, value: next })
+      ts.isStringLiteral(node.arguments[0]) ? node.arguments[0] : null
+    )
+    if (literal) {
+      const next = resolveTarget(file, literal.text)
+      if (next && next !== literal.text) {
+        edits.push({ start: literal.getStart(source) + 1, end: literal.getEnd() - 1, value: next })
       }
     }
     ts.forEachChild(node, visit)
   }
-  visit(sourceFile)
+  visit(source)
 
   let updated = content
   for (const edit of edits.sort((a, b) => b.start - a.start)) {
     updated = updated.slice(0, edit.start) + edit.value + updated.slice(edit.end)
   }
-  if (updated !== content) contentUpdates.push({ file, content: updated, count: edits.length })
+  if (updated !== content) updates.push({ file, content: updated, count: edits.length })
 }
 
-const changes = [...renameMap].filter(([source, destination]) => source !== destination)
-console.log(`Arquivos/diretórios a renomear: ${changes.length}`)
-console.log(`Imports a atualizar: ${contentUpdates.reduce((total, item) => total + item.count, 0)}`)
-for (const [source, destination] of changes) console.log(`  ${source} -> ${destination}`)
+const moves = [...renameMap].filter(([source, destination]) => source !== destination)
+console.log('Renomeações:', moves.length)
+console.log('Imports/exports atualizados:', updates.reduce((sum, item) => sum + item.count, 0))
+for (const [source, destination] of moves) console.log(source + ' -> ' + destination)
 
-if (!applyChanges) {
-  console.log('\nSimulação concluída. Para aplicar, execute: npm run standardize:names -- --write')
+if (!write) {
+  console.log('\nSimulação. Para aplicar: npm run standardize:names -- --write')
   process.exit(0)
 }
 
-for (const update of contentUpdates) writeFileSync(update.file, update.content, 'utf8')
+for (const update of updates) writeFileSync(update.file, update.content, 'utf8')
 
-// Stage file moves through unique temporary names to support case-only renames.
-const fileMoves = changes.filter(([source]) => files.some(file => relative(file) === source))
-const stagedFiles = []
+// Temporarily rename files before moving directories, avoiding case-only rename problems.
+const fileMoves = moves.filter(([source]) => files.some(file => rel(file) === source))
+const temporaryFiles = new Map()
+for (const [source] of fileMoves) {
+  const oldAbsolute = path.join(root, source)
+  const temporary = oldAbsolute + '.standardize-tmp'
+  renameSync(oldAbsolute, temporary)
+  temporaryFiles.set(source, path.basename(temporary))
+}
+
+// Rename directories from shallowest to deepest, resolving each source under its renamed parent.
+const directoryMoves = moves.filter(([source]) => directoryMap.has(source))
+for (const [source, destination] of directoryMoves.sort((a, b) => a[0].split('/').length - b[0].split('/').length)) {
+  const oldParent = path.posix.dirname(source)
+  const newParent = directoryMap.get(oldParent) ?? oldParent
+  const current = path.join(root, newParent, path.posix.basename(source))
+  const target = path.join(root, destination)
+  if (current !== target) renameSync(current, target)
+}
+
+// Restore staged files under their final parent and filename.
 for (const [source, destination] of fileMoves) {
-  const sourcePath = path.join(root, source)
-  const temporaryPath = sourcePath + '.standardize-tmp'
-  renameSync(sourcePath, temporaryPath)
-  stagedFiles.push({ temporaryPath, destination })
+  const oldParent = path.posix.dirname(source)
+  const newParent = directoryMap.get(oldParent) ?? oldParent
+  const temporary = path.join(root, newParent, temporaryFiles.get(source))
+  renameSync(temporary, path.join(root, destination))
 }
 
-// Move directories deepest-first to temporary paths, then into their final names.
-const directoryMoves = changes.filter(([source]) => directories.some(directory => relative(directory) === source))
-const stagedDirectories = []
-for (const [source, destination] of directoryMoves.sort((a, b) => b[0].length - a[0].length)) {
-  const sourcePath = path.join(root, source)
-  if (!existsSync(sourcePath)) continue
-  const temporaryPath = sourcePath + '.standardize-tmp'
-  renameSync(sourcePath, temporaryPath)
-  stagedDirectories.push({ temporaryPath, destination })
-}
-for (const item of stagedDirectories.sort((a, b) => a.destination.split('/').length - b.destination.split('/').length)) {
-  const destinationPath = path.join(root, item.destination)
-  renameSync(item.temporaryPath, destinationPath)
-}
-for (const item of stagedFiles) {
-  const destinationPath = path.join(root, item.destination)
-  renameSync(item.temporaryPath, destinationPath)
-}
-
-console.log('\nPadronização aplicada. Execute npm run build e npm run format:check para validar.')
+console.log('Padronização aplicada. Valide com npm run build e npm run format:check.')
