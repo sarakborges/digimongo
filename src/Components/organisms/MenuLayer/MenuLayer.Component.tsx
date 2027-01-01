@@ -4,7 +4,7 @@ import { DigitalEncyclopediaScreen } from '@/Components/pages/DigitalEncyclopedi
 import { InventoryScreen } from '@/Components/pages/InventoryScreen/Index'
 import { MainMenuScreen } from '@/Components/pages/MainMenuScreen/Index'
 import { PlayerProfileScreen } from '@/Components/pages/PlayerProfileScreen/Index'
-import { QuestsScreen } from '@/Components/pages/QuestsScreen'
+import { QuestsScreen } from '@/Components/pages/QuestsScreen/Index'
 import { ResearchScreen } from '@/Components/pages/ResearchScreen'
 
 export function MenuLayer() {

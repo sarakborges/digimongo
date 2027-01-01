@@ -2,7 +2,7 @@ import { getTexts } from '@/Helpers/Language'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
-import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
+import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal/Index'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
 import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
