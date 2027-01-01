@@ -45,7 +45,16 @@ jobs:
 
           base="$(git merge-base HEAD FETCH_HEAD)"
           echo "RENAME_CANDIDATES_FROM_BASE=$base"
-          git diff --name-status --find-renames=20% -l10000 "$base" HEAD | awk '$1 ~ /^R/ { print }'
+          git diff --name-status --find-renames=50% -l10000 "$base" HEAD > renames.txt
+          python3 - <<'PY'
+          from pathlib import Path
+
+          conflicts = set(Path("merge-tree-10000.txt").read_text().splitlines()[1:])
+          for line in Path("renames.txt").read_text().splitlines():
+              parts = line.split("\\t")
+              if len(parts) == 3 and parts[0].startswith("R") and parts[1] in conflicts:
+                  print(f"{parts[1]} -> {parts[2]} ({parts[0]})")
+          PY
 
   format:
     name: Prettier check
