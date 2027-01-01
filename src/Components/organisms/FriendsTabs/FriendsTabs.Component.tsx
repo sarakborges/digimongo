@@ -8,7 +8,7 @@ import { SwipeTabPanel } from '@/Components/organisms/SwipeTabPanel'
 import type { TabOption } from '@/Components/molecules/TabBar'
 import { FriendAdd } from '@/Components/organisms/FriendAdd'
 import { FriendRequestsPanel } from '@/Components/organisms/FriendRequestsPanel/Index'
-import { FriendList } from '@/Components/organisms/FriendList'
+import { FriendList } from '@/Components/organisms/FriendList/Index'
 import type {
   FriendsTab,
   FriendsTabsProps
