@@ -1,19 +1,10 @@
 import { FaGift } from 'react-icons/fa6'
 
-import { getTextLocale, getTexts } from '@/Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
+import { formatGiftSentAt } from '@/Helpers/Systems/Friends/Index'
 
 import '@/Components/molecules/FriendGiftStatus/FriendGiftStatus.style.css'
 import type { FriendGiftStatusProps } from '@/Components/molecules/FriendGiftStatus/FriendGiftStatus.type'
-
-function formatGiftSentAt(value: string) {
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return ''
-
-  return new Intl.DateTimeFormat(getTextLocale(), {
-    dateStyle: 'short',
-    timeStyle: 'short'
-  }).format(date)
-}
 
 export function FriendGiftStatus({
   receivedAt,
