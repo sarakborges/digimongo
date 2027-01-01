@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { MainMenuScreen } from '@/Components/pages/MainMenuScreen/MainMenuScreen.component'
+import { MainMenuScreen } from '@/Components/pages/MainMenuScreen/MainMenuScreen.Component'
 
 const meta = {
   title: 'Components/pages/MainMenuScreen',
