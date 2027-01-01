@@ -3,7 +3,7 @@ import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { ProfileActivity } from '@/Components/organisms/ProfileActivity/Index'
-import { ProfileIdentity } from '@/Components/molecules/ProfileIdentity'
+import { ProfileIdentity } from '@/Components/molecules/ProfileIdentity/Index'
 
 export function ProfileOverview() {
   const { profile, renamePlayerName } = usePlayerProfile()

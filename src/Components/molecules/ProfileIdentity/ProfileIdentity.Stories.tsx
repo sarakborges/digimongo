@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { ProfileIdentity } from '@/Components/molecules/ProfileIdentity'
+import { ProfileIdentity } from '@/Components/molecules/ProfileIdentity/Index'
 
 const meta = {
   title: 'Components/molecules/ProfileIdentity',

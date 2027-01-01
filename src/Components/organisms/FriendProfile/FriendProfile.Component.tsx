@@ -5,7 +5,7 @@ import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { FriendProfileActions } from '@/Components/molecules/FriendProfileActions/Index'
 import type { FriendProfileProps } from '@/Components/organisms/FriendProfile/FriendProfile.Type'
-import { ProfileIdentity } from '@/Components/molecules/ProfileIdentity'
+import { ProfileIdentity } from '@/Components/molecules/ProfileIdentity/Index'
 import { ProfileLevelProgress } from '@/Components/molecules/ProfileLevelProgress'
 
 export function FriendProfile({ friend }: FriendProfileProps) {
