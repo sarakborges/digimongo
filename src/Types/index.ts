@@ -31,7 +31,7 @@ export type {
   DigimonPatternRequirement,
   DigimonPatternRequirementType
 } from './DigimonPattern.Type'
-export type { GameToast } from './GameToast.type'
+export type { GameToast } from './GameToast.Type'
 export type {
   GameScreen,
   GameMenuNavigationTarget
