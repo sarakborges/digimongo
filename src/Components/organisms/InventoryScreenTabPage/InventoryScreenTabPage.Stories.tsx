@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { useInventoryDisplayFormatStore } from '@/stores/InventoryDisplayFormat.Store'
+
 import { InventoryScreenTabPage } from '@/Components/organisms/InventoryScreenTabPage'
 
 const itemCategories = [
@@ -20,7 +22,14 @@ const itemCategories = [
 const meta = {
   title: 'Components/organisms/InventoryScreenTabPage',
   component: InventoryScreenTabPage,
-  tags: ['autodocs']
+  tags: ['autodocs'],
+  beforeEach: () => {
+    const store = useInventoryDisplayFormatStore.getState()
+    const previousFormat = store.displayFormat
+    store.setDisplayFormat('table')
+
+    return () => store.setDisplayFormat(previousFormat)
+  }
 } satisfies Meta<typeof InventoryScreenTabPage>
 
 export default meta
@@ -28,14 +37,12 @@ type Story = StoryObj<typeof meta>
 
 export const Items: Story = {
   args: {
-    categories: itemCategories,
-    displayFormat: 'table'
+    categories: itemCategories
   }
 }
 
 export const EmptyResources: Story = {
   args: {
-    categories: [],
-    displayFormat: 'list'
+    categories: []
   }
 }

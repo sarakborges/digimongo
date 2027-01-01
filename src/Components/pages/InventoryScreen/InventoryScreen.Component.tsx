@@ -106,7 +106,6 @@ export function InventoryScreen() {
                   ? screen.itemCategories
                   : screen.resourceCategories
               }
-              displayFormat={screen.displayFormat}
             />
           )}
         />

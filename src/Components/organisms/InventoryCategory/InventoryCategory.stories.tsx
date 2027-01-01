@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { useInventoryDisplayFormatStore } from '@/stores/InventoryDisplayFormat.Store'
+
 import { InventoryCategory } from '@/Components/organisms/InventoryCategory'
 
 const items = [
@@ -11,6 +13,7 @@ const items = [
     quantity: 2
   }
 ]
+const category = { id: 'consumables', name: 'Consumables' }
 
 const meta = {
   title: 'Components/organisms/InventoryCategory',
@@ -22,17 +25,29 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Table: Story = {
+  beforeEach: () => {
+    const store = useInventoryDisplayFormatStore.getState()
+    const previousFormat = store.displayFormat
+    store.setDisplayFormat('table')
+
+    return () => store.setDisplayFormat(previousFormat)
+  },
   args: {
-    category: { id: 'consumables', name: 'Consumables' },
-    items,
-    displayFormat: 'table'
+    category,
+    items
   }
 }
 
 export const List: Story = {
+  beforeEach: () => {
+    const store = useInventoryDisplayFormatStore.getState()
+    const previousFormat = store.displayFormat
+    store.setDisplayFormat('list')
+
+    return () => store.setDisplayFormat(previousFormat)
+  },
   args: {
-    category: { id: 'consumables', name: 'Consumables' },
-    items,
-    displayFormat: 'list'
+    category,
+    items
   }
 }

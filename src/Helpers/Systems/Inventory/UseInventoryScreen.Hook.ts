@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 
-import { usePersistentDisplayFormat } from '../DisplayPreferences/UsePersistentDisplayFormat.Hook'
+import { useInventoryDisplayFormatStore } from '@/stores/InventoryDisplayFormat.Store'
+
 import { usePlayerProfile } from '../Profile/usePlayerProfile.hook'
 import { getNextSortDirection } from '../Sorting/Index'
 import type {
@@ -23,8 +24,11 @@ export function useInventoryScreen() {
   const fieldCodes = profile?.fieldCodes ?? {}
   const attributeCodes = profile?.attributeCodes ?? {}
   const [activeTab, setActiveTab] = useState<InventoryScreenTab>('items')
-  const [displayFormat, setDisplayFormat] = usePersistentDisplayFormat(
-    'digimongo.items.display-format'
+  const displayFormat = useInventoryDisplayFormatStore(
+    (state) => state.displayFormat
+  )
+  const setDisplayFormat = useInventoryDisplayFormatStore(
+    (state) => state.setDisplayFormat
   )
   const [sortMethod, setSortMethod] = useState<InventorySortMethod>('name')
   const [sortDirection, setSortDirection] =

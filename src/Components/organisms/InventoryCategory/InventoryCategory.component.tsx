@@ -1,3 +1,5 @@
+import { useInventoryDisplayFormatStore } from '@/stores/InventoryDisplayFormat.Store'
+
 import { DataGrid } from '@/DesignSystem/DataGrid'
 
 import { CollapsibleListGroup } from '@/Components/molecules/CollapsibleListGroup'
@@ -7,9 +9,12 @@ import type { InventoryCategoryProps } from '@/Components/organisms/InventoryCat
 
 export function InventoryCategory({
   category,
-  items,
-  displayFormat
+  items
 }: InventoryCategoryProps) {
+  const displayFormat = useInventoryDisplayFormatStore(
+    (state) => state.displayFormat
+  )
+
   return (
     <CollapsibleListGroup label={category.name}>
       {displayFormat === 'table' ? (

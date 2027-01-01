@@ -8,8 +8,7 @@ import '@/Components/organisms/InventoryScreenTabPage/InventoryScreenTabPage.Sty
 import type { InventoryScreenTabPageProps } from '@/Components/organisms/InventoryScreenTabPage/InventoryScreenTabPage.Type'
 
 export function InventoryScreenTabPage({
-  categories,
-  displayFormat
+  categories
 }: InventoryScreenTabPageProps) {
   return (
     <ContentPanel role="tabpanel">
@@ -21,7 +20,6 @@ export function InventoryScreenTabPage({
                 key={category.id}
                 category={category}
                 items={items}
-                displayFormat={displayFormat}
               />
             ))
           ) : (
