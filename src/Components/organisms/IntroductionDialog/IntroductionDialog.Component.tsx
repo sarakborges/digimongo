@@ -5,8 +5,8 @@ import { getTexts } from '@/Helpers/Language'
 import { Button } from '@/DesignSystem/Button'
 
 import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop/Index'
-import '@/Components/organisms/IntroductionDialog/IntroductionDialog.style.css'
-import type { IntroductionDialogProps } from '@/Components/organisms/IntroductionDialog/IntroductionDialog.type'
+import '@/Components/organisms/IntroductionDialog/IntroductionDialog.Style.css'
+import type { IntroductionDialogProps } from '@/Components/organisms/IntroductionDialog/IntroductionDialog.Type'
 import { IntroductionDialogEnvironment } from '@/Components/atoms/IntroductionDialogEnvironment/Index'
 import { IntroductionDialogSpeaker } from '@/Components/molecules/IntroductionDialogSpeaker/Index'
 
