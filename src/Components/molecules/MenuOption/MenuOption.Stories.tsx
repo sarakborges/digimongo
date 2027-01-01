@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { MenuOption } from '@/Components/molecules/MenuOption'
+import { MenuOption } from '@/Components/molecules/MenuOption/Index'
 
 const meta = {
   title: 'Components/molecules/MenuOption',

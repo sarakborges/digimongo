@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { PointOfInterestRewardControls } from '@/Components/molecules/PointOfInterestRewardControls'
+import { PointOfInterestRewardControls } from '@/Components/molecules/PointOfInterestRewardControls/Index'
 
 const meta = {
   title: 'Components/molecules/PointOfInterestRewardControls',

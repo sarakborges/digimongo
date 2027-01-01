@@ -1,7 +1,7 @@
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerFriends } from '@/Helpers/Systems/Friends/Index'
 
-import { EmptyState } from '@/Components/molecules/EmptyState'
+import { EmptyState } from '@/Components/molecules/EmptyState/Index'
 import { FriendRequestItem } from '@/Components/molecules/FriendRequestItem/Index'
 import type { FriendRequestsSectionProps } from '@/Components/molecules/FriendRequestsSection/FriendRequestsSection.Type'
 import '@/Components/molecules/FriendRequestsSection/FriendRequestsSection.Style.css'

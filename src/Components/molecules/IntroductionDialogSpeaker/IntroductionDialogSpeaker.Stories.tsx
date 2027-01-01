@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { IntroductionDialogSpeaker } from '@/Components/molecules/IntroductionDialogSpeaker'
+import { IntroductionDialogSpeaker } from '@/Components/molecules/IntroductionDialogSpeaker/Index'
 
 const meta = {
   title: 'Components/molecules/IntroductionDialogSpeaker',
