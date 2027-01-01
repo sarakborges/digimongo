@@ -25,7 +25,7 @@ const knownExtensions = [...sourceExtensions, ...assetExtensions]
 const semanticSuffixes = new Set([
   'component', 'type', 'hook', 'helper', 'stories', 'style',
   'state', 'error', 'store', 'attack', 'item', 'pattern',
-  'digimon', 'digitama', 'field', 'referenceattack', 'reference-attack',
+  'digimon', 'digitama', 'referenceattack', 'reference-attack',
   'texts', 'constants', 'context', 'motion'
 ])
 

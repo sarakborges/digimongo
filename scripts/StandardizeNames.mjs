@@ -31,14 +31,34 @@ function getFileExtension(name) {
 function normalizeFileName(name) {
   const extension = getFileExtension(name)
   const stem = name.slice(0, -extension.length)
-  const suffixes = [
-    'component', 'type', 'hook', 'helper', 'stories', 'style', 'state', 'error',
-    'store', 'attack', 'item', 'pattern', 'digimon', 'digitama', 'field', 'referenceattack', 'reference-attack',
-    'texts', 'constants', 'context', 'motion'
-  ]
-  const suffix = suffixes.find(item => stem.toLowerCase().endsWith('.' + item))
+  const suffixes = new Map([
+    ['component', 'Component'],
+    ['type', 'Type'],
+    ['hook', 'Hook'],
+    ['helper', 'Helper'],
+    ['stories', 'Stories'],
+    ['style', 'Style'],
+    ['state', 'State'],
+    ['error', 'Error'],
+    ['store', 'Store'],
+    ['attack', 'Attack'],
+    ['item', 'Item'],
+    ['pattern', 'Pattern'],
+    ['digimon', 'Digimon'],
+    ['digitama', 'Digitama'],
+    ['field', 'Field'],
+    ['referenceattack', 'ReferenceAttack'],
+    ['reference-attack', 'ReferenceAttack'],
+    ['texts', 'Texts'],
+    ['constants', 'Constants'],
+    ['context', 'Context'],
+    ['motion', 'Motion']
+  ])
+  const suffix = [...suffixes.keys()].find(item =>
+    stem.toLowerCase().endsWith('.' + item)
+  )
   const base = suffix ? stem.slice(0, -(suffix.length + 1)) : stem
-  return pascalCase(base) + (suffix ? '.' + pascalCase(suffix) : '') + extension
+  return pascalCase(base) + (suffix ? '.' + suffixes.get(suffix) : '') + extension
 }
 
 function findTemporaryArtifacts(directory) {
