@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { PreAuthenticationOnboarding } from '@/Components/pages/PreAuthenticationOnboarding/PreAuthenticationOnboarding.component'
+import { PreAuthenticationOnboarding } from '@/Components/pages/PreAuthenticationOnboarding/PreAuthenticationOnboarding.Component'
 
 const meta = {
   title: 'Components/pages/PreAuthenticationOnboarding',

@@ -1,5 +1,5 @@
 import { OnboardingFrame } from '@/Components/templates/OnboardingFrame'
-import type { PreAuthenticationOnboardingProps } from '@/Components/pages/PreAuthenticationOnboarding/PreAuthenticationOnboarding.type'
+import type { PreAuthenticationOnboardingProps } from '@/Components/pages/PreAuthenticationOnboarding/PreAuthenticationOnboarding.Type'
 import { WelcomeScreen } from '@/Components/pages/WelcomeScreen'
 
 export function PreAuthenticationOnboarding({
