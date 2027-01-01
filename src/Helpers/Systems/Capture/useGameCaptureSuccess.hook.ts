@@ -7,7 +7,7 @@ import type {
 } from '../../../Types'
 import { getTexts } from '../../Language'
 import { readPlayerCollection } from '../Collection/ReadPlayerCollection.Helper'
-import { performPlayerCaptureAction } from '../PlayerCloud'
+import { performPlayerCaptureAction } from '../PlayerCloud/Index'
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
 import { useMutation } from '@tanstack/react-query'

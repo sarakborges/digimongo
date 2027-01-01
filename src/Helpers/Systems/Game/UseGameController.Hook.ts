@@ -4,7 +4,7 @@ import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { usePlayerLocation } from '../Player/Index'
-import { usePlayerCloudSession } from '../PlayerCloud'
+import { usePlayerCloudSession } from '../PlayerCloud/Index'
 import { useGamePlayerSession } from './UseGamePlayerSession.Hook'
 import { useGameWorldSession } from './UseGameWorldSession.Hook'
 
