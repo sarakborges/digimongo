@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { FriendSortButton } from '@/Components/organisms/FriendSortButton'
+import { FriendSortButton } from '@/Components/organisms/FriendSortButton/Index'
 
 const meta = {
   title: 'Components/organisms/FriendSortButton',
