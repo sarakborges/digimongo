@@ -11,8 +11,6 @@
   border-radius: var(--radius-pill);
   box-shadow:
     0 0 0 var(--space-6) color-mix(in srgb, var(--palette-cyan) 3%, transparent),
-    0 0 0 52px
-      color-mix(in srgb, var(--palette-cyan) 2%, transparent),
-    inset 0 0 48px
-      color-mix(in srgb, var(--palette-blue) 12%, transparent);
+    0 0 0 52px color-mix(in srgb, var(--palette-cyan) 2%, transparent),
+    inset 0 0 48px color-mix(in srgb, var(--palette-blue) 12%, transparent);
 }
