@@ -1,4 +1,4 @@
-import { ScreenBackdrop } from './ScreenBackdrop.component'
+import { ScreenBackdrop } from './ScreenBackdrop.Component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
