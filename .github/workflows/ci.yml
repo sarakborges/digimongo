@@ -33,11 +33,16 @@ jobs:
         shell: bash
         run: |
           git fetch origin main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           set +e
           git merge --no-commit --no-ff -X ours origin/main
           merge_status=$?
           set -e
           echo "MERGE_EXIT=$merge_status"
+          if [ "$merge_status" -gt 1 ]; then
+            exit "$merge_status"
+          fi
           git status --short
           git diff --name-status --diff-filter=U
           unmerged="$(git diff --name-only --diff-filter=U | wc -l)"
