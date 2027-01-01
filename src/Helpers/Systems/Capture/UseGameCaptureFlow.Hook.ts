@@ -30,11 +30,6 @@ export function useGameCaptureFlow({
   const captureSuccess = useGameCaptureSuccess()
   const { lastCapturedDigimon, clearLastCapture } = captureSuccess
 
-  const handleCaptureFlee = useCallback(
-    (encounterId: string) => removeEncounter(encounterId),
-    [removeEncounter]
-  )
-
   const handleCaptureExit = useCallback(() => {
     setSelectedEncounter(null)
     triggerTransition()
@@ -72,7 +67,7 @@ export function useGameCaptureFlow({
     captureSaveError: captureSuccess.captureSaveError,
     retryCaptureSave: captureSuccess.retryCaptureSave,
     handleCaptureSuccess: captureSuccess.handleCaptureSuccess,
-    handleCaptureFlee,
+    handleCaptureFlee: removeEncounter,
     handleCaptureExit,
     handleCaptureSuccessAction,
     handleCaptureFlashEnd: captureSuccess.handleCaptureFlashEnd
