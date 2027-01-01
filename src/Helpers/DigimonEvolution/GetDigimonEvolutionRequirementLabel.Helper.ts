@@ -5,6 +5,7 @@ import type { DigimonPatternRequirement } from '@/Types/Index'
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 
 import { getTexts } from '@/Helpers/Language/Index'
+import { getInventoryItemTexts } from '@/Helpers/Systems/Inventory/GetInventoryItemTexts.Helper'
 
 export function getDigimonEvolutionRequirementLabel(
   requirement: DigimonPatternRequirement
@@ -30,5 +31,7 @@ export function getDigimonEvolutionRequirementLabel(
       return getTexts('DIGIMON_EVOLUTION_ATTRIBUTE_CODE', {
         '{{NAME}}': requirement.resourceId
       })
+    case 'item':
+      return getInventoryItemTexts(requirement.resourceId).name
   }
 }
