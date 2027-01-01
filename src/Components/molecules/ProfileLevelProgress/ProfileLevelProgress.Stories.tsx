@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { ProfileLevelProgress } from '@/Components/molecules/ProfileLevelProgress'
+import { ProfileLevelProgress } from '@/Components/molecules/ProfileLevelProgress/Index'
 
 const meta = {
   title: 'Components/molecules/ProfileLevelProgress',

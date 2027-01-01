@@ -6,7 +6,7 @@ import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { FriendProfileActions } from '@/Components/molecules/FriendProfileActions/Index'
 import type { FriendProfileProps } from '@/Components/organisms/FriendProfile/FriendProfile.Type'
 import { ProfileIdentity } from '@/Components/molecules/ProfileIdentity/Index'
-import { ProfileLevelProgress } from '@/Components/molecules/ProfileLevelProgress'
+import { ProfileLevelProgress } from '@/Components/molecules/ProfileLevelProgress/Index'
 
 export function FriendProfile({ friend }: FriendProfileProps) {
   const profileState = usePlayerFriendProfile(friend.id)
