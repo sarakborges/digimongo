@@ -5,7 +5,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import type { DigitamaCollectionListProps } from '@/Components/organisms/DigitamaCollectionList/DigitamaCollectionList.type'
 import { DataView } from '@/Components/organisms/DataView/Index'
-import { EmptyState } from '@/Components/molecules/EmptyState'
+import { EmptyState } from '@/Components/molecules/EmptyState/Index'
 import '@/Components/organisms/DigitamaCollectionList/DigitamaCollectionList.style.css'
 
 export function DigitamaCollectionList({

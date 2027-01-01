@@ -7,8 +7,8 @@ import { useDigimonDetailsCarousel } from '@/Helpers/Systems/DigimonDetails'
 import { DigitalEncyclopediaDetail } from '@/Components/organisms/DigitalEncyclopediaDetail'
 import type { DigitalEncyclopediaScreenContentProps } from '@/Components/organisms/DigitalEncyclopediaScreenContent/DigitalEncyclopediaScreenContent.Type'
 import { DigitalEncyclopediaList } from '@/Components/organisms/DigitalEncyclopediaList'
-import { ContentPanel } from '@/Components/molecules/ContentPanel'
-import { SwipePages } from '@/Components/molecules/SwipePages'
+import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
+import { SwipePages } from '@/Components/molecules/SwipePages/Index'
 
 export function DigitalEncyclopediaScreenContent({
   allSpeciesList

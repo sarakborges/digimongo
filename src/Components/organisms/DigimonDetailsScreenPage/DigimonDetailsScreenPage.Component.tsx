@@ -13,8 +13,8 @@ import '@/Components/organisms/DigimonDetailsScreenPage/DigimonDetailsScreenPage
 import type { DigimonDetailsScreenPageProps } from '@/Components/organisms/DigimonDetailsScreenPage/DigimonDetailsScreenPage.Type'
 import { DigimonEvolutionCard } from '@/Components/organisms/DigimonEvolutionCard/Index'
 import { DigimonTrainingPanel } from '@/Components/organisms/DigimonTrainingPanel/Index'
-import { ScrollArea } from '@/Components/atoms/ScrollArea'
-import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop'
+import { ScrollArea } from '@/Components/atoms/ScrollArea/Index'
+import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop/Index'
 
 export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   digimon,

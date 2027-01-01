@@ -7,9 +7,9 @@ import { DigimonAttacksSection } from '@/Components/organisms/DigimonAttacksSect
 import { DigimonEvolutionCard } from '@/Components/organisms/DigimonEvolutionCard'
 import '@/Components/organisms/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.style.css'
 import type { DigitalEncyclopediaDetailProps } from '@/Components/organisms/DigitalEncyclopediaDetail/DigitalEncyclopediaDetail.type'
-import { DigitalEncyclopediaDetailFacts } from '@/Components/molecules/DigitalEncyclopediaDetailFacts'
+import { DigitalEncyclopediaDetailFacts } from '@/Components/molecules/DigitalEncyclopediaDetailFacts/Index'
 import { SpeciesIdentity } from '@/Components/molecules/SpeciesIdentity'
-import { ScrollArea } from '@/Components/atoms/ScrollArea'
+import { ScrollArea } from '@/Components/atoms/ScrollArea/Index'
 
 export function DigitalEncyclopediaDetail({
   species

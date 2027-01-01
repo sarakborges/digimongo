@@ -10,8 +10,8 @@ import { HeaderSearch } from '@/DesignSystem/HeaderSearch/Index'
 
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
 import { DataView } from '@/Components/organisms/DataView/Index'
-import { ContentPanel } from '@/Components/molecules/ContentPanel'
-import { ScrollArea } from '@/Components/atoms/ScrollArea'
+import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
+import { ScrollArea } from '@/Components/atoms/ScrollArea/Index'
 import '@/Components/organisms/DigitalEncyclopediaList/DigitalEncyclopediaList.Style.css'
 import type { DigitalEncyclopediaListProps } from '@/Components/organisms/DigitalEncyclopediaList/DigitalEncyclopediaList.Type'
 
