@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
 
-import type { DigimonDetailsScreenActionsProps } from '@/Components/organisms/DigimonDetailsScreenActions/DigimonDetailsScreenActions.type'
+import type { DigimonDetailsScreenActionsProps } from '@/Components/organisms/DigimonDetailsScreenActions/DigimonDetailsScreenActions.Type'
 
 export function DigimonDetailsScreenActions({
   displayName,

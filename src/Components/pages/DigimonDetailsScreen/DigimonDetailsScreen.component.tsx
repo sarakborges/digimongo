@@ -13,7 +13,7 @@ import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { DigimonDetailsCarousel } from '@/Components/organisms/DigimonDetailsCarousel'
-import { DigimonDetailsScreenActions } from '@/Components/organisms/DigimonDetailsScreenActions'
+import { DigimonDetailsScreenActions } from '@/Components/organisms/DigimonDetailsScreenActions/Index'
 import { DigimonDetailsScreenDialogs } from '@/Components/organisms/DigimonDetailsScreenDialogs'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
