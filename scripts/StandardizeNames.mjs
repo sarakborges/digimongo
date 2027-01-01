@@ -33,7 +33,7 @@ function normalizeFileName(name) {
   const stem = name.slice(0, -extension.length)
   const suffixes = [
     'component', 'type', 'hook', 'helper', 'stories', 'style', 'state', 'error',
-    'store', 'attack', 'item', 'pattern', 'digimon', 'reference-attack',
+    'store', 'attack', 'item', 'pattern', 'digimon', 'digitama', 'field', 'referenceattack', 'reference-attack',
     'texts', 'constants', 'context', 'motion'
   ]
   const suffix = suffixes.find(item => stem.toLowerCase().endsWith('.' + item))
