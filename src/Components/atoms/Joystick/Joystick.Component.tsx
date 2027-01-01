@@ -7,8 +7,8 @@ import {
 
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/atoms/Joystick/Joystick.style.css'
-import type { JoystickProps } from '@/Components/atoms/Joystick/Joystick.type'
+import '@/Components/atoms/Joystick/Joystick.Style.css'
+import type { JoystickProps } from '@/Components/atoms/Joystick/Joystick.Type'
 
 const JOYSTICK_MAX_OFFSET = 17
 
