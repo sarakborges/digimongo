@@ -1,3 +1,5 @@
+import { getDigimonStageIndex } from './GetDigimonStageIndex.Helper'
+
 import type {
   CapturedDigimon,
   DigimonCollectionSortMethod,
@@ -7,7 +9,6 @@ import type {
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 
 import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon/Index'
-import { getDigimonStageIndex } from './GetDigimonStageIndex.Helper'
 
 export function getVisibleDigimons(
   collection: CapturedDigimon[],
