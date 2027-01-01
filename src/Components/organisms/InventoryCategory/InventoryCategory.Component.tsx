@@ -5,8 +5,8 @@ import { getTexts } from '@/Helpers/Language'
 import { useInventoryDisplayFormatStore } from '@/stores/InventoryDisplayFormat.Store'
 
 import { DataView } from '@/Components/organisms/DataView/Index'
-import '@/Components/organisms/InventoryCategory/InventoryCategory.style.css'
-import type { InventoryCategoryProps } from '@/Components/organisms/InventoryCategory/InventoryCategory.type'
+import '@/Components/organisms/InventoryCategory/InventoryCategory.Style.css'
+import type { InventoryCategoryProps } from '@/Components/organisms/InventoryCategory/InventoryCategory.Type'
 
 export function InventoryCategory({
   category,
