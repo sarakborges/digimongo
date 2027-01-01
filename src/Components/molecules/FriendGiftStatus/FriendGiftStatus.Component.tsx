@@ -3,8 +3,8 @@ import { FaGift } from 'react-icons/fa6'
 import { getTexts } from '@/Helpers/Language'
 import { formatGiftSentAt } from '@/Helpers/Systems/Friends/Index'
 
-import '@/Components/molecules/FriendGiftStatus/FriendGiftStatus.style.css'
-import type { FriendGiftStatusProps } from '@/Components/molecules/FriendGiftStatus/FriendGiftStatus.type'
+import '@/Components/molecules/FriendGiftStatus/FriendGiftStatus.Style.css'
+import type { FriendGiftStatusProps } from '@/Components/molecules/FriendGiftStatus/FriendGiftStatus.Type'
 
 export function FriendGiftStatus({
   receivedAt,

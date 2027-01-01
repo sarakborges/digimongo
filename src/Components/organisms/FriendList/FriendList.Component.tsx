@@ -7,7 +7,7 @@ import {
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 
 import { EmptyState } from '@/Components/molecules/EmptyState'
-import { FriendGiftStatus } from '@/Components/molecules/FriendGiftStatus'
+import { FriendGiftStatus } from '@/Components/molecules/FriendGiftStatus/Index'
 import { PlayerAvatarIcon } from '@/Components/atoms/PlayerAvatarIcon'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { DataView } from '@/Components/organisms/DataView/Index'

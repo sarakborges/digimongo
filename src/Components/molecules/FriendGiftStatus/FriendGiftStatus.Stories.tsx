@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { FriendGiftStatus } from '@/Components/molecules/FriendGiftStatus'
+import { FriendGiftStatus } from '@/Components/molecules/FriendGiftStatus/Index'
 
 const meta = {
   title: 'Components/molecules/FriendGiftStatus',
