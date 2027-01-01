@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DigimonDetailsCarousel } from '@/Components/organisms/DigimonDetailsCarousel'
+import { DigimonDetailsCarousel } from '@/Components/organisms/DigimonDetailsCarousel/Index'
 
 const meta = {
   title: 'Components/organisms/DigimonDetailsCarousel',
