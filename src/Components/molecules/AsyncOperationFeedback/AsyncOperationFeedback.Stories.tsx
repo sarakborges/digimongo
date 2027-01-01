@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback'
+import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback/Index'
 
 const meta = {
   title: 'Components/molecules/AsyncOperationFeedback',
