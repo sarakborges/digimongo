@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Authentication } from '@/Components/pages/Authentication/Authentication.component'
+import { Authentication } from '@/Components/pages/Authentication/Authentication.Component'
 
 const meta = {
   title: 'Components/pages/Authentication/Authentication',

@@ -6,8 +6,8 @@ import {
 } from '@/Helpers/Authentication/authenticate.helper'
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/pages/Authentication/Authentication.style.css'
-import type { AuthenticationProps } from '@/Components/pages/Authentication/Authentication.type'
+import '@/Components/pages/Authentication/Authentication.Style.css'
+import type { AuthenticationProps } from '@/Components/pages/Authentication/Authentication.Type'
 import { AuthenticationForm } from '@/Components/organisms/AuthenticationForm/Index'
 import { ScreenBackdrop } from '@/Components/atoms/ScreenBackdrop/Index'
 
