@@ -43,6 +43,7 @@ function normalizeFileName(name) {
     ['store', 'Store'],
     ['attack', 'Attack'],
     ['item', 'Item'],
+    ['itemcategory', 'ItemCategory'],
     ['pattern', 'Pattern'],
     ['digimon', 'Digimon'],
     ['digitama', 'Digitama'],
