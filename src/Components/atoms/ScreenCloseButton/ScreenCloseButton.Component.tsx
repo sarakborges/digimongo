@@ -1,8 +1,8 @@
 import { FaXmark } from 'react-icons/fa6'
 
 import { Button } from '@/DesignSystem/Button'
-import type { ScreenCloseButtonProps } from '@/Components/atoms/ScreenCloseButton/ScreenCloseButton.type'
-import '@/Components/atoms/ScreenCloseButton/ScreenCloseButton.style.css'
+import type { ScreenCloseButtonProps } from '@/Components/atoms/ScreenCloseButton/ScreenCloseButton.Type'
+import '@/Components/atoms/ScreenCloseButton/ScreenCloseButton.Style.css'
 
 export function ScreenCloseButton({
   ariaLabel,

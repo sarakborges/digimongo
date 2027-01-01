@@ -1,4 +1,4 @@
-import { ScreenCloseButton } from './ScreenCloseButton.component'
+import { ScreenCloseButton } from './ScreenCloseButton.Component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
