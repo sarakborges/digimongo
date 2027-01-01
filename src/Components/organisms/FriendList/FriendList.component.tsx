@@ -1,61 +1,28 @@
-import { useMemo, useState } from 'react'
-
-import { getTextLocale, getTexts } from '@/Helpers/Language'
+import { getTexts } from '@/Helpers/Language'
 import {
   formatFriendCode,
-  getVisibleFriends,
-  usePlayerFriends
+  useFriendList
 } from '@/Helpers/Systems/Friends/Index'
-import {
-  getSortGroupInitialLabel,
-  groupSortedItems
-} from '@/Helpers/Systems/Sorting'
-import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 
-import { PlayerAvatarIcon } from '@/Components/atoms/PlayerAvatarIcon'
 import { EmptyState } from '@/Components/molecules/EmptyState'
 import { FriendGiftStatus } from '@/Components/molecules/FriendGiftStatus'
+import { PlayerAvatarIcon } from '@/Components/atoms/PlayerAvatarIcon'
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { DataView } from '@/Components/organisms/DataView/Index'
 
 export function FriendList() {
-  const [searchTerm, setSearchTerm] = useState('')
-  const friendsState = usePlayerFriends()
-  const friends = friendsState?.friends ?? []
-  const sortDirection = usePlayerProfileScreenStore(
-    (state) => state.friendSortDirection
-  )
-  const sortMethod = usePlayerProfileScreenStore(
-    (state) => state.friendSortMethod
-  )
-  const selectFriend = usePlayerProfileScreenStore(
-    (state) => state.selectFriend
-  )
-  const locale = getTextLocale()
-  const visibleFriends = useMemo(
-    () =>
-      getVisibleFriends({
-        friends,
-        searchTerm,
-        locale,
-        sortDirection,
-        sortMethod
-      }),
-    [friends, locale, searchTerm, sortDirection, sortMethod]
-  )
-  const groupedFriends = useMemo(
-    () =>
-      groupSortedItems(visibleFriends, (friend) =>
-        sortMethod === 'friendCode'
-          ? friend.friendCode.match(/\d/)?.[0] ?? '#'
-          : getSortGroupInitialLabel(friend.name, locale)
-      ),
-    [locale, sortMethod, visibleFriends]
-  )
+  const {
+    hasFriends,
+    searchTerm,
+    setSearchTerm,
+    visibleFriends,
+    groups,
+    selectFriend
+  } = useFriendList()
 
-  if (friends.length === 0) {
+  if (!hasFriends) {
     return (
       <EmptyState
         title={getTexts('GAME_FRIENDS_LIST_EMPTY_TITLE')}
@@ -76,7 +43,7 @@ export function FriendList() {
       {visibleFriends.length > 0 ? (
         <ScrollArea>
           <DataView
-            groups={groupedFriends}
+            groups={groups}
             displayFormat="list"
             getPresentation={(friend) => ({
               visual: <PlayerAvatarIcon />,
