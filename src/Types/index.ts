@@ -80,7 +80,7 @@ export type { TestToken } from './TestToken.Type'
 export type {
   DigimonDetailsScreenSwipeDirection
 } from './DigimonDetailsScreen.Type'
-export type { CatalogItem, ItemCategory } from './ItemCatalog.type'
+export type { CatalogItem, ItemCategory } from './ItemCatalog.Type'
 export type { PlayerInventoryItem } from './PlayerInventory.type'
 
 export type { SpawnContext, SpawnPeriod } from './SpawnContext.type'
