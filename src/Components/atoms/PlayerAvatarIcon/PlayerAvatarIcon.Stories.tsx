@@ -1,4 +1,4 @@
-import { PlayerAvatarIcon } from './PlayerAvatarIcon.component'
+import { PlayerAvatarIcon } from './PlayerAvatarIcon.Component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
