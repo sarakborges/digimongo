@@ -1,8 +1,9 @@
-import { FriendAdd } from './FriendAdd.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { FriendAdd } from '@/Components/organisms/FriendAdd/Index'
+
 const meta = {
-  title: 'Components/organisms/FriendAdd/FriendAdd',
+  title: 'Components/organisms/FriendAdd',
   component: FriendAdd,
   tags: ['autodocs']
 } satisfies Meta<typeof FriendAdd>

@@ -10,17 +10,21 @@ import {
 } from '@/Helpers/Systems/Friends/Index'
 import { usePlayerFriendAddSubmit } from '@/Helpers/Systems/Friends/UsePlayerFriendAddSubmit.Hook'
 import { usePlayerFriendCodeCopy } from '@/Helpers/Systems/Friends/UsePlayerFriendCodeCopy.Hook'
+import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 
 import { Button } from '@/DesignSystem/Button'
 import { Input } from '@/DesignSystem/Input'
 
 import { ScrollArea } from '@/Components/atoms/ScrollArea'
-import '@/Components/organisms/FriendAdd/FriendAdd.style.css'
+import '@/Components/organisms/FriendAdd/FriendAdd.Style.css'
 
 export function FriendAdd() {
   const [draft, setDraft] = useState('')
   const actions = usePlayerFriendActions()
   const friends = usePlayerFriends()
+  const notifyGameEvent = useGameNotificationsStore(
+    (state) => state.notifyGameEvent
+  )
   const friendCode = friends?.friendCode ?? ''
   const handleSubmit = usePlayerFriendAddSubmit(
     draft,
@@ -30,7 +34,7 @@ export function FriendAdd() {
   )
   const handleCopyFriendCode = usePlayerFriendCodeCopy(
     friendCode,
-    actions.notifyGameEvent
+    notifyGameEvent
   )
 
   return (
