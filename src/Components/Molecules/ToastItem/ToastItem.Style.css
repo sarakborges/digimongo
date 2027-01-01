@@ -19,7 +19,7 @@
 @keyframes game-toast-enter {
   from {
     opacity: 0;
-    transform: translateX(var(--space-1-5));
+    transform: translateX(var(--space-1));
   }
 
   to {
