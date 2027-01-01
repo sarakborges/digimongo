@@ -1,7 +1,7 @@
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { DigitalEncyclopediaScreen } from '@/Components/pages/DigitalEncyclopediaScreen/Index'
-import { InventoryScreen } from '@/Components/pages/InventoryScreen'
+import { InventoryScreen } from '@/Components/pages/InventoryScreen/Index'
 import { MainMenuScreen } from '@/Components/pages/MainMenuScreen'
 import { PlayerProfileScreen } from '@/Components/pages/PlayerProfileScreen/Index'
 import { QuestsScreen } from '@/Components/pages/QuestsScreen'
