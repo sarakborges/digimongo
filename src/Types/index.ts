@@ -49,7 +49,7 @@ export type {
   DigimonRewardRange,
   DigimonSpecies,
   DigimonStage
-} from './DigimonEncounter.type'
+} from './DigimonEncounter.Type'
 export type {
   DigimonCollectionSort,
   DigimonCollectionSortDirection,

@@ -2,8 +2,8 @@ import type {
   DigimonAttack,
   DigimonAttackId,
   DigimonAttackSelection
-} from './DigimonAttack.type'
-import type { DigimonAttribute } from './DigimonAttribute.type'
+} from './DigimonAttack.Type'
+import type { DigimonAttribute } from './DigimonAttribute.Type'
 
 export type DigimonMovementPattern =
   'horizontal' | 'vertical' | 'diagonal' | 'echoing'
