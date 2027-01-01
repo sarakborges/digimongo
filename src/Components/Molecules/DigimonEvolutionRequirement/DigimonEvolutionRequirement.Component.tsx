@@ -1,4 +1,6 @@
-import type { DigimonEvolutionRequirementProps } from './DigimonEvolutionRequirement.Type'
+import type {
+  DigimonEvolutionRequirementProps
+} from './DigimonEvolutionRequirement.Type'
 import { FaBolt, FaMinus, FaPlus } from 'react-icons/fa6'
 
 import {
@@ -30,7 +32,10 @@ export function DigimonEvolutionRequirement({
     <div className="digimon-evolution-modal-requirement">
       <div className="digimon-evolution-modal-requirement-info">
         <div className="digimon-evolution-modal-requirement-label">
-          <span data-slot="artwork" data-size={requirement.type === 'item' ? 'small' : undefined}>
+          <span
+            data-slot="artwork"
+            data-size={requirement.type === 'item' ? 'small' : undefined}
+          >
             {requirement.type === 'digitalEnergy' ? (
               <FaBolt aria-hidden="true" />
             ) : artwork ? (

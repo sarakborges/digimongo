@@ -1,3 +1,4 @@
+import { getInventoryItemTexts } from './GetInventoryItemTexts.Helper'
 import type {
   InventoryCategoryGroup,
   InventorySortComparator,
@@ -8,7 +9,6 @@ import { ITEM_CATALOG, ITEM_CATEGORIES } from '@/GameData/Items/Index'
 import type { PlayerInventoryItem } from '@/Types/Index'
 
 import { getTexts } from '@/Helpers/Language/Index'
-import { getInventoryItemTexts } from './GetInventoryItemTexts.Helper'
 
 const inventoryCategoryTextKeys: Partial<
   Record<string, Parameters<typeof getTexts>[0]>

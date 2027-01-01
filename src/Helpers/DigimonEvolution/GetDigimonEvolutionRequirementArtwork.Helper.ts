@@ -1,10 +1,7 @@
 import { DIGIMON_FIELDS } from '@/GameData/Fields/Index'
 import { ITEM_CATALOG } from '@/GameData/Items/Index'
 
-import type {
-  DigimonAttribute,
-  DigimonPatternRequirement
-} from '@/Types/Index'
+import type { DigimonAttribute, DigimonPatternRequirement } from '@/Types/Index'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 
