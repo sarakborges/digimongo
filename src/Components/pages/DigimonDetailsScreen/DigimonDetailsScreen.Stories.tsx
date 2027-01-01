@@ -5,7 +5,7 @@ import { getPlayerCloudStateQueryOptions } from '@/Helpers/Systems/PlayerCloud'
 import type { PlayerCloudState } from '@/Helpers/Systems/PlayerCloud/PlayerCloudState.type'
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 
-import { DigimonDetailsScreen } from '@/Components/pages/DigimonDetailsScreen/DigimonDetailsScreen.component'
+import { DigimonDetailsScreen } from '@/Components/pages/DigimonDetailsScreen/Index'
 
 const playerCloudState: PlayerCloudState = {
   profile: null,

@@ -3,7 +3,7 @@ import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { ScreenTransition } from '@/Components/templates/ScreenTransition'
 import { DigimonCollectionScreen } from '@/Components/pages/DigimonCollectionScreen'
-import { DigimonDetailsScreen } from '@/Components/pages/DigimonDetailsScreen'
+import { DigimonDetailsScreen } from '@/Components/pages/DigimonDetailsScreen/Index'
 import { MenuLayer } from '@/Components/organisms/MenuLayer'
 import { RequestOverlay } from '@/Components/organisms/RequestOverlay'
 import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.type'
