@@ -10,8 +10,8 @@ import { getTexts } from '@/Helpers/Language'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { MenuOption } from '@/Components/molecules/MenuOption/Index'
-import '@/Components/organisms/MenuOptions/MenuOptions.style.css'
-import type { MenuOptionsProps } from '@/Components/organisms/MenuOptions/MenuOptions.type'
+import '@/Components/organisms/MenuOptions/MenuOptions.Style.css'
+import type { MenuOptionsProps } from '@/Components/organisms/MenuOptions/MenuOptions.Type'
 
 export function MenuOptions({ onOpenLogout }: MenuOptionsProps) {
   const handleOpenCollection = useGameNavigationStore(

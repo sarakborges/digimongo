@@ -8,7 +8,7 @@ import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import { LogoutConfirmationModal } from '@/Components/organisms/LogoutConfirmationModal/Index'
-import { MenuOptions } from '@/Components/organisms/MenuOptions'
+import { MenuOptions } from '@/Components/organisms/MenuOptions/Index'
 
 export function MainMenuScreen() {
   const [logoutConfirmationOpen, setLogoutConfirmationOpen] = useState(false)
