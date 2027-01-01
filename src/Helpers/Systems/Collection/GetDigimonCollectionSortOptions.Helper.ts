@@ -1,4 +1,5 @@
 import { createElement } from 'react'
+
 import { FaArrowDownAZ, FaBolt, FaClock, FaLayerGroup } from 'react-icons/fa6'
 
 import type { DigimonCollectionSortMethod } from '@/Types/Index'
