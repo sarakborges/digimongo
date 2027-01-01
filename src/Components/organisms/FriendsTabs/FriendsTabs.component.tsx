@@ -7,7 +7,7 @@ import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 import { SwipeTabPanel } from '@/Components/organisms/SwipeTabPanel'
 import type { TabOption } from '@/Components/molecules/TabBar'
 import { FriendAdd } from '@/Components/organisms/FriendAdd'
-import { FriendRequestsPanel } from '@/Components/organisms/FriendRequestsPanel'
+import { FriendRequestsPanel } from '@/Components/organisms/FriendRequestsPanel/Index'
 import { FriendList } from '@/Components/organisms/FriendList'
 import type {
   FriendsTab,
