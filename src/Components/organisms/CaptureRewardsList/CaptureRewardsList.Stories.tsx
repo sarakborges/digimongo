@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
-import { CaptureRewardsList } from '@/Components/organisms/CaptureRewardsList/CaptureRewardsList.Component'
+import { CaptureRewardsList } from '@/Components/organisms/CaptureRewardsList/Index'
 
 const species = Object.values(DIGIMON_SPECIES)[0]
 
