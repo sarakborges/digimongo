@@ -2,6 +2,7 @@ import { getTexts } from '@/Helpers/Language/Index'
 import { useGameController } from '@/Helpers/Systems/Game/Index'
 
 import { LevelUpModal } from '@/Components/Organisms/LevelUpModal/Index'
+import { RequestOverlay } from '@/Components/Organisms/RequestOverlay/Index'
 import { LoadingScreen } from '@/Components/Organisms/LoadingScreen/Index'
 import { SceneScreenLayers } from '@/Components/Organisms/SceneScreenLayers/Index'
 import { SceneWorldLayers } from '@/Components/Organisms/SceneWorldLayers/Index'
@@ -82,7 +83,15 @@ export function Game() {
                 onJoystickInput={world.map.handleJoystickInput}
               />
               <SceneWorldLayers capture={world.capture} />
-              <SceneScreenLayers capture={world.capture} />
+              {world.capture.captureFlashVisible && (
+                <div
+                  className="game-capture-transition"
+                  aria-hidden="true"
+                  onAnimationEnd={world.capture.handleCaptureFlashEnd}
+                />
+              )}
+              <SceneScreenLayers />
+              <RequestOverlay forceVisible={world.capture.isSavingCapture} />
               {isMapActive && <LevelUpModal />}
             </>
           )}
