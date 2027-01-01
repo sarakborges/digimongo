@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import '@/Components/organisms/DigimonHero/DigimonHero.Style.css'
 import type { DigimonHeroProps } from '@/Components/organisms/DigimonHero/DigimonHero.Type'
-import { SpeciesIdentity } from '@/Components/molecules/SpeciesIdentity'
+import { SpeciesIdentity } from '@/Components/molecules/SpeciesIdentity/Index'
 
 export function DigimonHero({
   cp,
