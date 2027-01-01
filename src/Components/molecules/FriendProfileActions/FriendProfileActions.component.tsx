@@ -4,6 +4,7 @@ import { FaGift, FaUserMinus } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerFriendActions } from '@/Helpers/Systems/Friends/Index'
+import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 
 import { Button } from '@/DesignSystem/Button'
@@ -17,6 +18,9 @@ export function FriendProfileActions({
 }: FriendProfileActionsProps) {
   const [feedback, setFeedback] = useState('')
   const actions = usePlayerFriendActions()
+  const notifyGameEvent = useGameNotificationsStore(
+    (state) => state.notifyGameEvent
+  )
   const selectFriend = usePlayerProfileScreenStore(
     (state) => state.selectFriend
   )
@@ -42,12 +46,12 @@ export function FriendProfileActions({
     try {
       const result = await (giftReceived ? openGift() : sendGift())
       if (giftReceived && result.rewards) {
-        actions.notifyGameEvent({
+        notifyGameEvent({
           type: 'friend-gift-opened',
           rewards: result.rewards
         })
       } else if (!giftReceived) {
-        actions.notifyGameEvent({ type: 'friend-gift-sent' })
+        notifyGameEvent({ type: 'friend-gift-sent' })
       }
     } catch {
       setFeedback(getTexts('GAME_FRIENDS_GIFT_ACTION_ERROR'))
