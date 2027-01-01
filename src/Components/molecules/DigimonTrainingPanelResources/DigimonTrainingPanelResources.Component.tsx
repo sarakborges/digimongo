@@ -3,7 +3,7 @@ import { FaBolt, FaGaugeHigh, FaMicrochip } from 'react-icons/fa6'
 import { getTexts } from '@/Helpers/Language'
 import { useDigimonTrainingPanelData } from '@/Helpers/Systems/DigimonDetails/Index'
 
-import { GameListItem } from '@/DesignSystem/GameListItem'
+import { ListItem } from '@/DesignSystem/ListItem/Index'
 
 import type { DigimonTrainingPanelResourcesProps } from '@/Components/molecules/DigimonTrainingPanelResources/DigimonTrainingPanelResources.Type'
 import '@/Components/molecules/DigimonTrainingPanelResources/DigimonTrainingPanelResources.Style.css'
@@ -29,7 +29,7 @@ export function DigimonTrainingPanelResources({
   return (
     <div className="digimon-training-panel-resources" role="list">
       {currentCp != null && (
-        <GameListItem
+        <ListItem
           density="compact"
           leading={<FaGaugeHigh aria-hidden="true" />}
           content={
@@ -47,7 +47,7 @@ export function DigimonTrainingPanelResources({
           }
         />
       )}
-      <GameListItem
+      <ListItem
         density="compact"
         leading={<FaBolt aria-hidden="true" />}
         content={
@@ -68,7 +68,7 @@ export function DigimonTrainingPanelResources({
           </strong>
         }
       />
-      <GameListItem
+      <ListItem
         density="compact"
         leading={<FaMicrochip aria-hidden="true" />}
         content={
