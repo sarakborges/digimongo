@@ -305,7 +305,7 @@ for (const update of updates) {
 }
 
 if (unresolved.length) {
-  console.error('\\nImports locais não resolvidos ou ambíguos; nenhuma alteração será aplicada:')
+  console.error('\nImports locais não resolvidos ou ambíguos; nenhuma alteração será aplicada:')
   for (const item of unresolved) {
     console.error(
       item.importer + ' -> ' + item.specifier +
@@ -316,7 +316,7 @@ if (unresolved.length) {
 }
 
 if (!write) {
-  console.log('\\nSimulação concluída. Para aplicar: node scripts/StandardizeImports.mjs --write')
+  console.log('\nSimulação concluída. Para aplicar: node scripts/StandardizeImports.mjs --write')
   process.exit(0)
 }
 
