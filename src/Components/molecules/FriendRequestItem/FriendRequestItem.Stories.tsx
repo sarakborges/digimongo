@@ -1,8 +1,9 @@
-import { FriendRequestItem } from './FriendRequestItem.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { FriendRequestItem } from '@/Components/molecules/FriendRequestItem/Index'
+
 const meta = {
-  title: 'Components/molecules/FriendRequestItem/FriendRequestItem',
+  title: 'Components/molecules/FriendRequestItem',
   component: FriendRequestItem,
   tags: ['autodocs']
 } satisfies Meta<typeof FriendRequestItem>

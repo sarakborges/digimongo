@@ -10,7 +10,7 @@ import { Button } from '@/DesignSystem/Button'
 import { ListItem } from '@/DesignSystem/ListItem'
 
 import { PlayerAvatarIcon } from '@/Components/atoms/PlayerAvatarIcon'
-import type { FriendRequestItemProps } from '@/Components/molecules/FriendRequestItem/FriendRequestItem.type'
+import type { FriendRequestItemProps } from '@/Components/molecules/FriendRequestItem/FriendRequestItem.Type'
 
 export function FriendRequestItem({
   request,
