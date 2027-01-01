@@ -3,10 +3,13 @@ import { useMemo, useState } from 'react'
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 import {
   formatFriendCode,
-  getGroupedVisibleFriends,
   getVisibleFriends,
   usePlayerFriends
 } from '@/Helpers/Systems/Friends/Index'
+import {
+  getSortGroupInitialLabel,
+  groupSortedItems
+} from '@/Helpers/Systems/Sorting'
 import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
@@ -43,7 +46,12 @@ export function FriendList() {
     [friends, locale, searchTerm, sortDirection, sortMethod]
   )
   const groupedFriends = useMemo(
-    () => getGroupedVisibleFriends(visibleFriends, sortMethod, locale),
+    () =>
+      groupSortedItems(visibleFriends, (friend) =>
+        sortMethod === 'friendCode'
+          ? friend.friendCode.match(/\d/)?.[0] ?? '#'
+          : getSortGroupInitialLabel(friend.name, locale)
+      ),
     [locale, sortMethod, visibleFriends]
   )
 

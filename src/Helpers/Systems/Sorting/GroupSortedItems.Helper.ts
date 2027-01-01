@@ -4,19 +4,15 @@ export function groupSortedItems<Value>(
   items: readonly Value[],
   getLabel: (item: Value) => string
 ): SortedItemGroup<Value>[] {
-  const groups: SortedItemGroup<Value>[] = []
+  const groups = new Map<string, Value[]>()
 
   for (const item of items) {
     const label = getLabel(item)
-    const currentGroup = groups[groups.length - 1]
+    const group = groups.get(label) ?? []
 
-    if (currentGroup?.label === label) {
-      currentGroup.items.push(item)
-      continue
-    }
-
-    groups.push({ label, items: [item] })
+    group.push(item)
+    groups.set(label, group)
   }
 
-  return groups
+  return [...groups].map(([label, items]) => ({ label, items }))
 }
