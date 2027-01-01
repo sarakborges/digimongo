@@ -1,12 +1,11 @@
 import { useCallback, useRef } from 'react'
 
 import { runPlayerCollectionAction } from './RunPlayerCollectionAction.Helper'
+import { updateDigimonNickname } from './UpdateDigimonNickname.Helper'
 import { usePlayerCollectionData } from './UsePlayerCollectionData.Hook'
 import { useGameNotificationsStore } from '@/Stores/GameNotifications.Store'
 
 import type { DigimonEvolutionSelection } from '@/Types/Index'
-
-import { performPlayerCloudAction } from '@/Helpers/Systems/PlayerCloud/Index'
 
 export function usePlayerCollection() {
   const notifyGameEvent = useGameNotificationsStore(
@@ -60,22 +59,6 @@ export function usePlayerCollection() {
         notifyGameEvent
       ),
     [notifyGameEvent]
-  )
-
-  const updateDigimonNickname = useCallback(
-    async (digimonId: string, nickname: string): Promise<boolean> => {
-      try {
-        await performPlayerCloudAction('/api/players/digimons/nickname', {
-          digimonId,
-          nickname
-        })
-        return true
-      } catch (error) {
-        console.error('Could not update Digimon nickname.', error)
-        return false
-      }
-    },
-    []
   )
 
   return {
