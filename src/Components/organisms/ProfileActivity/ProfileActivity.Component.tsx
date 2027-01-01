@@ -1,6 +1,6 @@
 import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
 
-import '@/Components/organisms/ProfileActivity/ProfileActivity.style.css'
+import '@/Components/organisms/ProfileActivity/ProfileActivity.Style.css'
 import { ProfileLevelProgress } from '@/Components/molecules/ProfileLevelProgress'
 import { ProfileMetricsList } from '@/Components/molecules/ProfileMetricsList'
 import { ProfileStreaks } from '@/Components/molecules/ProfileStreaks'

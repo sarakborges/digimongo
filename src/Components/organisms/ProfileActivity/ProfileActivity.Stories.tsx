@@ -1,8 +1,9 @@
-import { ProfileActivity } from '@/Components/organisms/ProfileActivity'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { ProfileActivity } from '@/Components/organisms/ProfileActivity/Index'
+
 const meta = {
-  title: 'Components/organisms/ProfileActivity/ProfileActivity',
+  title: 'Components/organisms/ProfileActivity',
   component: ProfileActivity,
   tags: ['autodocs']
 } satisfies Meta<typeof ProfileActivity>
