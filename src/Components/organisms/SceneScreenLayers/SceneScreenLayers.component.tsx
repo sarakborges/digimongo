@@ -5,7 +5,7 @@ import { ScreenTransition } from '@/Components/templates/ScreenTransition'
 import { DigimonCollectionScreen } from '@/Components/pages/DigimonCollectionScreen'
 import { DigimonDetailsScreen } from '@/Components/pages/DigimonDetailsScreen/Index'
 import { MenuLayer } from '@/Components/organisms/MenuLayer/Index'
-import { RequestOverlay } from '@/Components/organisms/RequestOverlay'
+import { RequestOverlay } from '@/Components/organisms/RequestOverlay/Index'
 import type { SceneScreenLayersProps } from '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.type'
 import '@/Components/organisms/SceneScreenLayers/SceneScreenLayers.style.css'
 

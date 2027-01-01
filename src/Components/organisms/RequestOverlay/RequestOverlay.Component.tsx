@@ -12,9 +12,9 @@ import type {
   GameRequestEvent,
   RequestOverlayPhase,
   RequestOverlayProps
-} from '@/Components/organisms/RequestOverlay/RequestOverlay.type'
+} from '@/Components/organisms/RequestOverlay/RequestOverlay.Type'
 
-import '@/Components/organisms/RequestOverlay/RequestOverlay.style.css'
+import '@/Components/organisms/RequestOverlay/RequestOverlay.Style.css'
 
 export function RequestOverlay({
   forceVisible = false
