@@ -1,4 +1,4 @@
-export type { DigimonReferenceAttack } from './DigimonReferenceAttack.type'
+export type { DigimonReferenceAttack } from './DigimonReferenceAttack.Type'
 export type { DigimonFieldDefinition } from './DigimonField.type'
 export type { DigimonDetailsCarouselAction } from './DigimonDetailsCarouselAction.type'
 export type { DigimonDetailsAction } from './DigimonDetailsAction.type'

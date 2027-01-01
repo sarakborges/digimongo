@@ -1,4 +1,4 @@
-import type { DigimonAttack } from './DigimonAttack.type'
+import type { DigimonAttack } from './DigimonAttack.Type'
 
 export type DigimonReferenceAttack = Pick<
   DigimonAttack,
