@@ -75,7 +75,7 @@ export type {
 } from './PlayerFriends.type'
 export type { PlayerProfileStatistics } from './PlayerProfileStatistics.type'
 export type { PointOfInterest } from './PointOfInterest.type'
-export type { DigimonTrainingCost } from './DigimonTraining.type'
+export type { DigimonTrainingCost } from './DigimonTraining.Type'
 export type { TestToken } from './TestToken.type'
 export type {
   DigimonDetailsScreenSwipeDirection
