@@ -1,8 +1,9 @@
-import { SwipeTabPanel } from './SwipeTabPanel.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { SwipeTabPanel } from '@/Components/organisms/SwipeTabPanel/Index'
+
 const meta = {
-  title: 'Components/Main/Game/SwipeTabPanel',
+  title: 'Components/organisms/SwipeTabPanel',
   component: SwipeTabPanel,
   tags: ['autodocs']
 } satisfies Meta<typeof SwipeTabPanel>
