@@ -1,7 +1,9 @@
+import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
+
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
+
 import { getTexts } from '@/Helpers/Language/Index'
 import { useGameController } from '@/Helpers/Systems/Game/Index'
-import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 
 import { LevelUpModal } from '@/Components/Organisms/LevelUpModal/Index'
 import { LoadingScreen } from '@/Components/Organisms/LoadingScreen/Index'
