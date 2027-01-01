@@ -72,7 +72,7 @@ export type {
   PlayerFriendProfile,
   PlayerFriendRequest,
   PlayerFriendsState
-} from './PlayerFriends.type'
+} from './PlayerFriends.Type'
 export type { PlayerProfileStatistics } from './PlayerProfileStatistics.type'
 export type { PointOfInterest } from './PointOfInterest.type'
 export type { DigimonTrainingCost } from './DigimonTraining.Type'

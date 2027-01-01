@@ -1,4 +1,4 @@
-import type { PlayerDailyStreaks } from './DailyActivityStreak.type'
+import type { PlayerDailyStreaks } from './DailyActivityStreak.Type'
 
 export type PlayerFriend = {
   id: string
