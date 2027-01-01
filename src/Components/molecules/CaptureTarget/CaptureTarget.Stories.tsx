@@ -2,7 +2,7 @@ import { createRef } from 'react'
 
 import { AGUMON_SPECIES } from '@/GameData/Digimon'
 
-import { CaptureTarget } from './CaptureTarget.component'
+import { CaptureTarget } from '@/Components/molecules/CaptureTarget/Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
