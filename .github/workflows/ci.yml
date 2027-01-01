@@ -39,6 +39,20 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
+      - name: Capture Prettier formatting diff
+        if: always()
+        run: |
+          npx prettier --write \
+            src/Components/Molecules/DigimonEvolutionRequirement/DigimonEvolutionRequirement.Component.tsx \
+            src/GameData/Attacks/Index.ts \
+            src/GameData/Items/Index.ts \
+            src/Helpers/DigimonEvolution/GetDigimonEvolutionRequirementArtwork.Helper.ts
+          git diff --unified=3 -- \
+            src/Components/Molecules/DigimonEvolutionRequirement/DigimonEvolutionRequirement.Component.tsx \
+            src/GameData/Attacks/Index.ts \
+            src/GameData/Items/Index.ts \
+            src/Helpers/DigimonEvolution/GetDigimonEvolutionRequirementArtwork.Helper.ts
+
   build:
     name: Production build
     runs-on: ubuntu-latest
