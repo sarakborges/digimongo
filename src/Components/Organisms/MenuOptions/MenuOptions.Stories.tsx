@@ -1,5 +1,4 @@
 import { MenuOptions } from './MenuOptions.Component'
-import type { MenuOptionsProps } from './MenuOptions.Type'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {

@@ -5,8 +5,6 @@ import type { UsePointOfInterestScreenProps } from './UsePointOfInterestScreen.T
 import { useGameNotificationsStore } from '@/Stores/GameNotifications.Store'
 import { useMutation } from '@tanstack/react-query'
 
-import type { PointOfInterest } from '@/Types/Index'
-
 import { getTexts } from '@/Helpers/Language/Index'
 
 export function usePointOfInterestScreen({

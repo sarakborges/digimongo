@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import type { FC } from 'react'
 
 import { useAppAuthenticationStore } from '@/Stores/AppAuthentication.Store'
 import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'

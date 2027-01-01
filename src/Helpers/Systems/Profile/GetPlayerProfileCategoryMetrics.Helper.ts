@@ -1,4 +1,3 @@
-import type { PlayerProfileCategoryMetric } from './PlayerProfileCategoryMetric.Type'
 import type { PlayerProfileCategoryMetricGroup } from './PlayerProfileCategoryMetricGroup.Type'
 
 import type { DigimonAttribute, PlayerProfileStatistics } from '@/Types/Index'

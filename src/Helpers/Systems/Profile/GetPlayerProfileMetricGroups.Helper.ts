@@ -1,5 +1,4 @@
 import { getPlayerProfileCategoryMetrics } from './GetPlayerProfileCategoryMetrics.Helper'
-import type { PlayerProfileMetricGroup } from './PlayerProfileMetricGroup.Type'
 import type { PlayerProfileMetricGroups } from './PlayerProfileMetricGroups.Type'
 
 import type { PlayerProfile } from '@/Types/Index'
