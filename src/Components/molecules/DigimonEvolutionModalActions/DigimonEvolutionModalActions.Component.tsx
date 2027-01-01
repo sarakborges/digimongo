@@ -1,7 +1,7 @@
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/molecules/DigimonEvolutionModalActions/DigimonEvolutionModalActions.style.css'
-import type { DigimonEvolutionModalActionsProps } from '@/Components/molecules/DigimonEvolutionModalActions/DigimonEvolutionModalActions.type'
+import '@/Components/molecules/DigimonEvolutionModalActions/DigimonEvolutionModalActions.Style.css'
+import type { DigimonEvolutionModalActionsProps } from '@/Components/molecules/DigimonEvolutionModalActions/DigimonEvolutionModalActions.Type'
 import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
 
 export function DigimonEvolutionModalActions({
