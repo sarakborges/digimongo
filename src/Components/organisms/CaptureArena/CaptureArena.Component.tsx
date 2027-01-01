@@ -1,7 +1,7 @@
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/organisms/CaptureArena/CaptureArena.style.css'
-import type { CaptureArenaProps } from '@/Components/organisms/CaptureArena/CaptureArena.type'
+import '@/Components/organisms/CaptureArena/CaptureArena.Style.css'
+import type { CaptureArenaProps } from '@/Components/organisms/CaptureArena/CaptureArena.Type'
 import { CaptureFeedback } from '@/Components/molecules/CaptureFeedback/Index'
 import { CaptureTarget } from '@/Components/molecules/CaptureTarget/Index'
 

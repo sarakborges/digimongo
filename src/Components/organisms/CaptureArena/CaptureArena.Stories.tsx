@@ -2,7 +2,7 @@ import { AGUMON_SPECIES } from '@/GameData/Digimon'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CaptureArena } from '@/Components/organisms/CaptureArena'
+import { CaptureArena } from '@/Components/organisms/CaptureArena/Index'
 
 const meta = {
   title: 'Components/organisms/CaptureArena',
