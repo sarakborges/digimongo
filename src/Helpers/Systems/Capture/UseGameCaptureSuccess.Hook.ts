@@ -1,5 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 
+import type { SaveCaptureVariables } from './SaveCaptureVariables.Type'
+
 import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 import { useMutation } from '@tanstack/react-query'
 
@@ -26,10 +28,6 @@ const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   noErrorsBonus: 0
 }
 
-type SaveCaptureVariables = {
-  spawnId: string
-  noErrors: boolean
-}
 
 export function useGameCaptureSuccess() {
   const setSelectedEncounter = useWorldInteractionStore(
