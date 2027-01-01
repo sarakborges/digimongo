@@ -9,7 +9,7 @@ import '@/Components/organisms/DigimonEvolutionModal/DigimonEvolutionModal.Style
 import type { DigimonEvolutionModalProps } from '@/Components/organisms/DigimonEvolutionModal/DigimonEvolutionModal.Type'
 import { DigimonEvolutionModalActions } from '@/Components/molecules/DigimonEvolutionModalActions'
 import { DigimonEvolutionProgress } from '@/Components/molecules/DigimonEvolutionProgress'
-import { DigimonEvolutionRequirementsList } from '@/Components/organisms/DigimonEvolutionRequirementsList'
+import { DigimonEvolutionRequirementsList } from '@/Components/organisms/DigimonEvolutionRequirementsList/Index'
 
 export function DigimonEvolutionModal({
   open,

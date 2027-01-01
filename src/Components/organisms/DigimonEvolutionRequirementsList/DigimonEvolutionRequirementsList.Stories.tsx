@@ -3,7 +3,7 @@ import { getDigimonEvolutionPatterns } from '@/Helpers/DigimonEvolution'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DigimonEvolutionRequirementsList } from '@/Components/organisms/DigimonEvolutionRequirementsList'
+import { DigimonEvolutionRequirementsList } from '@/Components/organisms/DigimonEvolutionRequirementsList/Index'
 
 const pattern = getDigimonEvolutionPatterns(KOROMON_SPECIES).find(
   ({ id }) => id === 'koromon-to-agumon'
