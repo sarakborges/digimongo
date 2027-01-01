@@ -2,10 +2,10 @@ import { useState } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
-import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs'
-import { usePlayerProfile } from '@/Helpers/Systems/Profile'
+import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs/Index'
+import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
 
-import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
+import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal/Index'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
 import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
@@ -13,7 +13,7 @@ import { SwipePages } from '@/Components/molecules/SwipePages/Index'
 import { TabBar } from '@/Components/molecules/TabBar/Index'
 import type { TabOption } from '@/Components/molecules/TabBar/Index'
 import { WorkInProgress } from '@/Components/atoms/WorkInProgress/Index'
-import type { ResearchTab } from '@/Components/pages/ResearchScreen/ResearchScreen.type'
+import type { ResearchTab } from '@/Components/pages/ResearchScreen/ResearchScreen.Type'
 
 export function ResearchScreen() {
   const handleOpenMenu = useGameNavigationStore(

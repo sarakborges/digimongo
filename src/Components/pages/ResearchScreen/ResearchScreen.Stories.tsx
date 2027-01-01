@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { ResearchScreen } from '@/Components/pages/ResearchScreen/ResearchScreen.component'
+import { ResearchScreen } from '@/Components/pages/ResearchScreen/ResearchScreen.Component'
 
 const meta = {
   title: 'Components/pages/ResearchScreen',
