@@ -1,7 +1,7 @@
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/molecules/DigimonEvolutionProgress/DigimonEvolutionProgress.style.css'
-import type { DigimonEvolutionProgressProps } from '@/Components/molecules/DigimonEvolutionProgress/DigimonEvolutionProgress.type'
+import '@/Components/molecules/DigimonEvolutionProgress/DigimonEvolutionProgress.Style.css'
+import type { DigimonEvolutionProgressProps } from '@/Components/molecules/DigimonEvolutionProgress/DigimonEvolutionProgress.Type'
 
 export function DigimonEvolutionProgress({
   progress
