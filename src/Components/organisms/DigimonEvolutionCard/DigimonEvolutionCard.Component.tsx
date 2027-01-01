@@ -11,7 +11,7 @@ import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
 import '@/Components/organisms/DigimonEvolutionCard/DigimonEvolutionCard.Style.css'
 import type { DigimonEvolutionCardProps } from '@/Components/organisms/DigimonEvolutionCard/DigimonEvolutionCard.Type'
 import { DigimonEvolutionModal } from '@/Components/organisms/DigimonEvolutionModal/Index'
-import { EvolutionTarget } from '@/Components/molecules/EvolutionTarget'
+import { EvolutionTarget } from '@/Components/molecules/EvolutionTarget/Index'
 
 export function DigimonEvolutionCard({
   species,

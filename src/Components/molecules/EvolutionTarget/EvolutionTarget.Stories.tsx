@@ -1,6 +1,6 @@
 import { AGUMON_SPECIES } from '@/GameData/Digimon'
 
-import { EvolutionTarget } from './EvolutionTarget.component'
+import { EvolutionTarget } from '@/Components/molecules/EvolutionTarget/Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
