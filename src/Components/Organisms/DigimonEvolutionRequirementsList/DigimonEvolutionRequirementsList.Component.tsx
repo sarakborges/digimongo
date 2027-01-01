@@ -41,7 +41,9 @@ export function DigimonEvolutionRequirementsList({
                 resources
               )
               const canDecrease =
-                Boolean(onQuantityChange) && !requirement.mandatory && quantity > 0
+                Boolean(onQuantityChange) &&
+                !requirement.mandatory &&
+                quantity > 0
               const canIncrease =
                 Boolean(onQuantityChange) &&
                 !requirement.mandatory &&
