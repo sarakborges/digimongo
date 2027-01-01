@@ -6,7 +6,7 @@ import { useDigimonTrainingPanelData } from '@/Helpers/Systems/DigimonDetails/In
 import '@/Components/organisms/DigimonTrainingPanel/DigimonTrainingPanel.Style.css'
 import type { DigimonTrainingPanelProps } from '@/Components/organisms/DigimonTrainingPanel/DigimonTrainingPanel.Type'
 import { DigimonTrainingPanelAction } from '@/Components/organisms/DigimonTrainingPanelAction'
-import { DigimonTrainingPanelHeader } from '@/Components/molecules/DigimonTrainingPanelHeader'
+import { DigimonTrainingPanelHeader } from '@/Components/molecules/DigimonTrainingPanelHeader/Index'
 import { DigimonTrainingPanelResources } from '@/Components/molecules/DigimonTrainingPanelResources'
 
 export const DigimonTrainingPanel: FC<DigimonTrainingPanelProps> = ({

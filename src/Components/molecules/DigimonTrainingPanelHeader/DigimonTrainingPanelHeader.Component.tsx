@@ -2,8 +2,8 @@ import { FaArrowRight } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language'
 
-import '@/Components/molecules/DigimonTrainingPanelHeader/DigimonTrainingPanelHeader.style.css'
-import type { DigimonTrainingPanelHeaderProps } from '@/Components/molecules/DigimonTrainingPanelHeader/DigimonTrainingPanelHeader.type'
+import '@/Components/molecules/DigimonTrainingPanelHeader/DigimonTrainingPanelHeader.Style.css'
+import type { DigimonTrainingPanelHeaderProps } from '@/Components/molecules/DigimonTrainingPanelHeader/DigimonTrainingPanelHeader.Type'
 
 export function DigimonTrainingPanelHeader({
   currentCp,
