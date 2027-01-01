@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DigimonTrainingConfirmationModal } from '@/Components/organisms/DigimonTrainingConfirmationModal'
+import { DigimonTrainingConfirmationModal } from '@/Components/organisms/DigimonTrainingConfirmationModal/Index'
 
 const meta = {
   title: 'Components/organisms/DigimonTrainingConfirmationModal',

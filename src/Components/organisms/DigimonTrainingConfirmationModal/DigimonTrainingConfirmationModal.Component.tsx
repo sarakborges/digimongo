@@ -2,9 +2,9 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Modal } from '@/DesignSystem/Modal'
 
-import '@/Components/organisms/DigimonTrainingConfirmationModal/DigimonTrainingConfirmationModal.style.css'
-import type { DigimonTrainingConfirmationModalProps } from '@/Components/organisms/DigimonTrainingConfirmationModal/DigimonTrainingConfirmationModal.type'
-import { DigimonTrainingPanelResources } from '@/Components/molecules/DigimonTrainingPanelResources'
+import '@/Components/organisms/DigimonTrainingConfirmationModal/DigimonTrainingConfirmationModal.Style.css'
+import type { DigimonTrainingConfirmationModalProps } from '@/Components/organisms/DigimonTrainingConfirmationModal/DigimonTrainingConfirmationModal.Type'
+import { DigimonTrainingPanelResources } from '@/Components/molecules/DigimonTrainingPanelResources/Index'
 import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
 
 export function DigimonTrainingConfirmationModal({

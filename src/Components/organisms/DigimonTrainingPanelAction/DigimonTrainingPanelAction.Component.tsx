@@ -8,7 +8,7 @@ import { useAsyncOperation } from '@/Helpers/Systems/AsyncOperation'
 import { Button } from '@/DesignSystem/Button'
 
 import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback/Index'
-import { DigimonTrainingConfirmationModal } from '@/Components/organisms/DigimonTrainingConfirmationModal'
+import { DigimonTrainingConfirmationModal } from '@/Components/organisms/DigimonTrainingConfirmationModal/Index'
 import '@/Components/organisms/DigimonTrainingPanelAction/DigimonTrainingPanelAction.Style.css'
 import type { DigimonTrainingPanelActionProps } from '@/Components/organisms/DigimonTrainingPanelAction/DigimonTrainingPanelAction.Type'
 
