@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { ProfileRenameControl } from '@/Components/molecules/ProfileRenameControl'
+import { ProfileRenameControl } from '@/Components/molecules/ProfileRenameControl/Index'
 
 const meta = {
   title: 'Components/molecules/ProfileRenameControl',
