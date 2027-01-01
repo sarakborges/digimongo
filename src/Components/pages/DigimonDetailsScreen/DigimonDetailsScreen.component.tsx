@@ -14,6 +14,7 @@ import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
 import { DigimonDetailsCarousel } from '@/Components/organisms/DigimonDetailsCarousel'
 import { DigimonDetailsScreenActions } from '@/Components/organisms/DigimonDetailsScreenActions'
+import { DigimonDetailsScreenDialogs } from '@/Components/organisms/DigimonDetailsScreenDialogs'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
 import { ContentPanel } from '@/Components/molecules/ContentPanel'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
@@ -61,11 +62,16 @@ export function DigimonDetailsScreen() {
         />
       }
       controls={
-        <DigimonDetailsScreenActions
-          displayName={displayName}
-          onDecompose={dialogs.openDecompose}
-          dialogs={dialogs}
-        />
+        <>
+          <DigimonDetailsScreenActions
+            displayName={displayName}
+            onDecompose={dialogs.openDecompose}
+          />
+          <DigimonDetailsScreenDialogs
+            displayName={displayName}
+            dialogs={dialogs}
+          />
+        </>
       }
       onPointerDown={carousel.handlePointerDown}
       onPointerMove={carousel.handlePointerMove}
