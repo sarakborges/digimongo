@@ -1,4 +1,4 @@
-import { getPlayerCloudState } from './getPlayerCloudState.helper'
+import { getPlayerCloudState } from './GetPlayerCloudState.Helper'
 import { normalizePlayerFriendsState } from './normalizePlayerFriendsState.helper'
 import { setPlayerCloudState } from './setPlayerCloudState.helper'
 
