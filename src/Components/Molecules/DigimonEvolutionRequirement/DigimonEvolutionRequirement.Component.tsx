@@ -30,7 +30,7 @@ export function DigimonEvolutionRequirement({
     <div className="digimon-evolution-modal-requirement">
       <div className="digimon-evolution-modal-requirement-info">
         <div className="digimon-evolution-modal-requirement-label">
-          <span data-slot="artwork">
+          <span data-slot="artwork" data-size={requirement.type === 'item' ? 'small' : undefined}>
             {requirement.type === 'digitalEnergy' ? (
               <FaBolt aria-hidden="true" />
             ) : artwork ? (
