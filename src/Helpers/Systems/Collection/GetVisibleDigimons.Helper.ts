@@ -56,10 +56,7 @@ export function getVisibleDigimons(
           break
         case 'cp': {
           const leftCp = getDigimonCp(DIGIMON_SPECIES[left.speciesId], left)
-          const rightCp = getDigimonCp(
-            DIGIMON_SPECIES[right.speciesId],
-            right
-          )
+          const rightCp = getDigimonCp(DIGIMON_SPECIES[right.speciesId], right)
 
           if ((leftCp === null) !== (rightCp === null)) {
             return leftCp === null ? 1 : -1
