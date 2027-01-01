@@ -56,8 +56,10 @@
   opacity: 0.08;
   background: repeating-linear-gradient(
     0deg,
-    transparent 0 calc(var(--capture-arena-grid-step) - var(--border-width)),
-    color-mix(in srgb, var(--palette-blue) 7%, transparent) var(--capture-arena-grid-step)
+    transparent 0
+      calc(var(--capture-arena-grid-step) - var(--border-width)),
+    color-mix(in srgb, var(--palette-blue) 7%, transparent)
+      var(--capture-arena-grid-step)
   );
   pointer-events: none;
 }
