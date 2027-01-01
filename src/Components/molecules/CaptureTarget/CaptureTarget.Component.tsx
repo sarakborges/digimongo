@@ -1,6 +1,6 @@
 import '@/Components/molecules/CaptureTarget/CaptureTarget.Style.css'
 import type { CaptureTargetProps } from '@/Components/molecules/CaptureTarget/CaptureTarget.Type'
-import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
+import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork/Index'
 
 export function CaptureTarget({
   targetRef,

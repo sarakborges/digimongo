@@ -8,7 +8,7 @@ import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch/Index'
 
-import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
+import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork/Index'
 import { DataView } from '@/Components/organisms/DataView/Index'
 import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
 import { ScrollArea } from '@/Components/atoms/ScrollArea/Index'

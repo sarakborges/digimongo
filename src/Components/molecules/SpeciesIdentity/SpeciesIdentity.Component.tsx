@@ -5,7 +5,7 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
 
-import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
+import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork/Index'
 import { DigimonClassification } from '@/Components/molecules/DigimonClassification/Index'
 import '@/Components/molecules/SpeciesIdentity/SpeciesIdentity.Style.css'
 import type { SpeciesIdentityProps } from '@/Components/molecules/SpeciesIdentity/SpeciesIdentity.Type'
