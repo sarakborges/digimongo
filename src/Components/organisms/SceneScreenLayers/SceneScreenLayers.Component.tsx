@@ -1,7 +1,7 @@
 import { useDigimonCollectionStore } from '@/stores/digimonCollection.store'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 
-import { ScreenTransition } from '@/Components/templates/ScreenTransition'
+import { ScreenTransition } from '@/Components/templates/ScreenTransition/Index'
 import { DigimonCollectionScreen } from '@/Components/pages/DigimonCollectionScreen/Index'
 import { DigimonDetailsScreen } from '@/Components/pages/DigimonDetailsScreen/Index'
 import { MenuLayer } from '@/Components/organisms/MenuLayer/Index'

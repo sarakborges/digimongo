@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { ScreenTransition } from '@/Components/templates/ScreenTransition/ScreenTransition.component'
+import { ScreenTransition } from '@/Components/templates/ScreenTransition/ScreenTransition.Component'
 
 const meta = {
   title: 'Components/templates/ScreenTransition',
