@@ -1,7 +1,7 @@
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/molecules/MenuOption/MenuOption.style.css'
-import type { MenuOptionProps } from '@/Components/molecules/MenuOption/MenuOption.type'
+import '@/Components/molecules/MenuOption/MenuOption.Style.css'
+import type { MenuOptionProps } from '@/Components/molecules/MenuOption/MenuOption.Type'
 
 export function MenuOption({
   title,
