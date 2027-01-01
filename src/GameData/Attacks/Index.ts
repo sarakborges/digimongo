@@ -1,3 +1,4 @@
+import type { DigimonAttack, DigimonAttackId } from '@/Types/Index'
 import { ATTACK_AIR_SHOT } from './AirShot.Attack'
 import { ATTACK_AWA } from './Awa.Attack'
 import { ATTACK_BABY_FLAME } from './BabyFlame.Attack'
@@ -120,7 +121,6 @@ import { ATTACK_WILD_SCRATCH } from './WildScratch.Attack'
 import { ATTACK_WIND_SLICER } from './WindSlicer.Attack'
 import { ATTACK_ZONE_PACHIPACHI } from './ZonePachipachi.Attack'
 
-import type { DigimonAttack, DigimonAttackId } from '@/Types/Index'
 
 export { ATTACK_CHARGE } from './Charge.Attack'
 export { ATTACK_SAN_NO_AWA_FAST } from './SanNoAwaFast.Attack'
