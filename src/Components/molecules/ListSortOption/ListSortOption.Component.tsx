@@ -2,8 +2,8 @@ import { getSortDirectionLabel } from '@/Helpers/Systems/Sorting/Index'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/molecules/ListSortOption/ListSortOption.style.css'
-import type { ListSortOptionProps } from '@/Components/molecules/ListSortOption/ListSortOption.type'
+import '@/Components/molecules/ListSortOption/ListSortOption.Style.css'
+import type { ListSortOptionProps } from '@/Components/molecules/ListSortOption/ListSortOption.Type'
 
 export function ListSortOption<Value extends string>({
   option,

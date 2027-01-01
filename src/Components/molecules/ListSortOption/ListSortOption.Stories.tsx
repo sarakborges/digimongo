@@ -1,8 +1,8 @@
-import { ListSortOption } from './ListSortOption.component'
-import type { ListSortOption } from '../GameListSortScreen/GameListSortScreen.type'
+import { ListSortOption } from './ListSortOption.Component'
+import type { ListSortOption as ListSortOptionType } from '../GameListSortScreen/GameListSortScreen.Type'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-const option: ListSortOption<'name'> = {
+const option: ListSortOptionType<'name'> = {
   value: 'name',
   label: 'Name',
   icon: 'A–Z'
