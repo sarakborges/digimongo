@@ -1,7 +1,7 @@
 import { Button } from '@/DesignSystem/Button'
 
-import type { DataGridEntryProps } from '@/DesignSystem/DataGridEntry/DataGridEntry.type'
-import '@/DesignSystem/DataGridEntry/DataGridEntry.style.css'
+import type { DataGridEntryProps } from '@/DesignSystem/DataGridEntry/DataGridEntry.Type'
+import '@/DesignSystem/DataGridEntry/DataGridEntry.Style.css'
 
 export function DataGridEntry({
   visual,

@@ -1,11 +1,8 @@
-import type { ComponentProps } from 'react'
-
+import { DataGridEntry } from '@/DesignSystem/DataGridEntry/Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DataGridEntry } from '@/DesignSystem/DataGridEntry'
-
 const meta = {
-  title: 'Design System/DataGridEntry/DataGridEntry',
+  title: 'Design System/DataGridEntry',
   component: DataGridEntry,
   tags: ['autodocs']
 } satisfies Meta<typeof DataGridEntry>
@@ -19,5 +16,13 @@ export const Default: Story = {
     title: 'Agumon',
     meta: 'Rookie',
     onClick: () => undefined
-  } as unknown as ComponentProps<typeof DataGridEntry>
+  }
+}
+
+export const ReadOnly: Story = {
+  args: {
+    visual: 'Icon',
+    title: 'Agumon',
+    meta: 'Rookie'
+  }
 }

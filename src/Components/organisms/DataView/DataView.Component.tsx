@@ -1,5 +1,5 @@
 import { DataGrid } from '@/DesignSystem/DataGrid'
-import { DataGridEntry } from '@/DesignSystem/DataGridEntry'
+import { DataGridEntry } from '@/DesignSystem/DataGridEntry/Index'
 import { ListItem } from '@/DesignSystem/ListItem'
 
 import '@/Components/organisms/DataView/DataView.Style.css'
