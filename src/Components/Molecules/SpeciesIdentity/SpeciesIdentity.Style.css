@@ -24,7 +24,7 @@
 .digimon-species-identity-progress-ring[data-progress='true'] {
   display: grid;
   place-items: center;
-  width: 212px;
+  width: var(--digimon-species-identity-progress-ring-size);
   aspect-ratio: 1;
   border-radius: var(--radius-pill);
   background: conic-gradient(
@@ -43,7 +43,7 @@
   .digimon-species-identity-progress-ring-background {
   display: block;
   grid-area: 1 / 1;
-  width: 196px;
+  width: var(--digimon-species-identity-progress-ring-inner-size);
   aspect-ratio: 1;
   border-radius: var(--radius-pill);
   background: var(--palette-navy);
@@ -59,7 +59,7 @@
   display: grid;
   flex: 0 0 auto;
   place-items: center;
-  width: 204px;
+  width: var(--digimon-species-identity-visual-size);
   aspect-ratio: 1;
   border: 0;
   border-radius: var(--radius-pill);
@@ -81,8 +81,8 @@
   z-index: 1;
   grid-area: 1 / 1;
   display: block;
-  width: 167px;
-  height: 167px;
+  width: var(--digimon-species-identity-artwork-size);
+  height: var(--digimon-species-identity-artwork-size);
   object-fit: contain;
   filter: drop-shadow(
     0 0 var(--space-4) color-mix(in srgb, var(--palette-cyan) 40%, transparent)

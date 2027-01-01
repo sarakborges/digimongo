@@ -103,6 +103,10 @@
   --map-attribution-width: 172px;
   --backdrop-grid-size: 28px;
   --backdrop-scanline-step: 6px;
+  --digimon-species-identity-progress-ring-size: 212px;
+  --digimon-species-identity-progress-ring-inner-size: 196px;
+  --digimon-species-identity-visual-size: 204px;
+  --digimon-species-identity-artwork-size: 167px;
 
   /* Shared component dimensions */
   --control-height-small: 32px;
