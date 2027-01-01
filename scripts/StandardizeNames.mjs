@@ -22,10 +22,19 @@ function pascalCase(value) {
     .join('')
 }
 
+function getFileExtension(name) {
+  const declarationExtensions = ['.d.ts', '.d.mts', '.d.cts']
+  return declarationExtensions.find(extension => name.toLowerCase().endsWith(extension)) ?? path.extname(name)
+}
+
 function normalizeFileName(name) {
-  const extension = path.extname(name)
+  const extension = getFileExtension(name)
   const stem = name.slice(0, -extension.length)
-  const suffixes = ['component', 'type', 'hook', 'helper', 'stories', 'style', 'state', 'error']
+  const suffixes = [
+    'component', 'type', 'hook', 'helper', 'stories', 'style', 'state', 'error',
+    'store', 'attack', 'item', 'pattern', 'digimon', 'reference-attack',
+    'texts', 'constants', 'context', 'motion'
+  ]
   const suffix = suffixes.find(item => stem.toLowerCase().endsWith('.' + item))
   const base = suffix ? stem.slice(0, -(suffix.length + 1)) : stem
   return pascalCase(base) + (suffix ? '.' + pascalCase(suffix) : '') + extension
