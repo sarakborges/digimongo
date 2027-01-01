@@ -49,8 +49,15 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
 
-          conflicts = set(Path("merge-tree-10000.txt").read_text().splitlines()[1:])
-          for line in Path("renames.txt").read_text().splitlines():
+          conflict_lines = Path("merge-tree-10000.txt").read_text().splitlines()
+          conflicts = set(conflict_lines[1:])
+          renames = Path("renames.txt").read_text().splitlines()
+          print(f"CONFLICT_PATHS={len(conflicts)} RENAME_LINES={len(renames)}")
+          print("RENAME_SAMPLE:")
+          for line in renames[:20]:
+              print(line)
+          print("CONFLICT_RENAME_MATCHES:")
+          for line in renames:
               parts = line.split("\t")
               if len(parts) == 3 and parts[0].startswith("R") and parts[1] in conflicts:
                   print(f"{parts[1]} -> {parts[2]} ({parts[0]})")
