@@ -7,7 +7,7 @@ import { SceneWorldLayers } from '@/Components/organisms/SceneWorldLayers/Index'
 import { LevelUpModal } from '@/Components/organisms/LevelUpModal/Index'
 import { WorldOverlay } from '@/Components/organisms/WorldOverlay/Index'
 import { LoadingScreen } from '@/Components/organisms/LoadingScreen/Index'
-import { Onboarding } from '@/Components/pages/Onboarding'
+import { Onboarding } from '@/Components/pages/Onboarding/Index'
 
 export function Game() {
   const controller = useGameController()
