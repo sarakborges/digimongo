@@ -27,3 +27,17 @@ export const Table: Story = {
     />
   )
 }
+
+export const ReadOnlyTable: Story = {
+  render: () => (
+    <DataView
+      groups={[{ label: 'Rookie', items: [AGUMON_SPECIES] }]}
+      displayFormat="table"
+      getPresentation={(species) => ({
+        visual: <span>{species.name}</span>,
+        title: species.name,
+        meta: species.stage
+      })}
+    />
+  )
+}

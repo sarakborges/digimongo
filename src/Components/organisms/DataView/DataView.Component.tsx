@@ -33,7 +33,7 @@ export function DataView<Item extends { id: string | number }>({
                     visual={presentation.visual}
                     title={presentation.title}
                     meta={presentation.meta}
-                    onClick={() => onSelect(item)}
+                    onClick={onSelect ? () => onSelect(item) : undefined}
                   />
                 )
               }}
@@ -55,14 +55,16 @@ export function DataView<Item extends { id: string | number }>({
                     </>
                   }
                   trailing={
-                    <span
-                      className="data-view-entry-arrow"
-                      aria-hidden="true"
-                    >
-                      ›
-                    </span>
+                    onSelect ? (
+                      <span
+                        className="data-view-entry-arrow"
+                        aria-hidden="true"
+                      >
+                        ›
+                      </span>
+                    ) : null
                   }
-                  onClick={() => onSelect(item)}
+                  onClick={onSelect ? () => onSelect(item) : undefined}
                 />
               )
             })

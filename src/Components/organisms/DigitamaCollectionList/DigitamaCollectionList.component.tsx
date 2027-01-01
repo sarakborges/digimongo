@@ -3,10 +3,8 @@ import { DIGIMON_FIELD_BY_ID } from '@/GameData/Fields'
 
 import { getTexts } from '@/Helpers/Language'
 
-import { DataGrid } from '@/DesignSystem/DataGrid'
-import { DataGridEntry } from '@/DesignSystem/DataGridEntry'
-
 import type { DigitamaCollectionListProps } from '@/Components/organisms/DigitamaCollectionList/DigitamaCollectionList.type'
+import { DataView } from '@/Components/organisms/DataView/Index'
 import { EmptyState } from '@/Components/molecules/EmptyState'
 import '@/Components/organisms/DigitamaCollectionList/DigitamaCollectionList.style.css'
 
@@ -24,27 +22,23 @@ export function DigitamaCollectionList({
 
   return (
     <div className="digimon-collection-screen-digitama-list">
-      <DataGrid
-        items={digitamas}
-        getKey={(digitama) => digitama.id}
-        renderItem={(digitama) => {
+      <DataView
+        groups={[{ label: '', items: digitamas }]}
+        displayFormat="table"
+        getPresentation={(digitama) => {
           const fieldId = DIGITAMA_BY_ID[digitama.digitamaId ?? '']?.fieldId
           const field = DIGIMON_FIELD_BY_ID[fieldId ?? '']
 
-          return (
-            <DataGridEntry
-              visual={
-                field ? (
-                  <img
-                    className="digitama-collection-list-artwork"
-                    src={`/digitamas/${field.id}.png`}
-                    alt=""
-                  />
-                ) : null
-              }
-              title={field?.name ?? getTexts('DIGIMON_FIELD_UNKNOWN')}
-            />
-          )
+          return {
+            visual: field ? (
+              <img
+                className="data-view-entry-artwork"
+                src={`/digitamas/${field.id}.png`}
+                alt=""
+              />
+            ) : null,
+            title: field?.name ?? getTexts('DIGIMON_FIELD_UNKNOWN')
+          }
         }}
       />
     </div>

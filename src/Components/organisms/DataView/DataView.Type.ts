@@ -12,5 +12,5 @@ export type DataViewProps<Item extends { id: string | number }> = {
   groups: readonly SortedItemGroup<Item>[]
   displayFormat: 'table' | 'list'
   getPresentation: (item: Item) => DataViewItemPresentation
-  onSelect: (item: Item) => void
+  onSelect?: (item: Item) => void
 }
