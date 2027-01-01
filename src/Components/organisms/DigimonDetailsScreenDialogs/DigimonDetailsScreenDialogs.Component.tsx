@@ -7,7 +7,7 @@ import { getTexts } from '@/Helpers/Language'
 import { AsyncOperationFeedback } from '@/Components/molecules/AsyncOperationFeedback/Index'
 import { DigimonDecomposeModal } from '@/Components/organisms/DigimonDecomposeModal'
 import { ConfirmationButtons } from '@/Components/molecules/ConfirmationButtons'
-import type { DigimonDetailsScreenDialogsProps } from '@/Components/organisms/DigimonDetailsScreenDialogs/DigimonDetailsScreenDialogs.type'
+import type { DigimonDetailsScreenDialogsProps } from '@/Components/organisms/DigimonDetailsScreenDialogs/DigimonDetailsScreenDialogs.Type'
 import { NameEditModal } from '@/Components/organisms/NameEditModal'
 
 export function DigimonDetailsScreenDialogs({

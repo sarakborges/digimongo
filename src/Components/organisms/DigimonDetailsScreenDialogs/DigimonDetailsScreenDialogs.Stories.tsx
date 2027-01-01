@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DigimonDetailsScreenDialogs } from '@/Components/organisms/DigimonDetailsScreenDialogs'
+import { DigimonDetailsScreenDialogs } from '@/Components/organisms/DigimonDetailsScreenDialogs/Index'
 
 const dialogs = {
   nicknameOpen: true,
