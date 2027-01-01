@@ -25,13 +25,17 @@ const knownExtensions = [...sourceExtensions, ...assetExtensions]
 const semanticSuffixes = new Set([
   'component', 'type', 'hook', 'helper', 'stories', 'style',
   'state', 'error', 'store', 'attack', 'item', 'pattern',
-  'digimon', 'reference-attack', 'texts', 'constants',
-  'context', 'motion'
+  'digimon', 'digitama', 'referenceattack', 'reference-attack',
+  'texts', 'constants', 'context', 'motion'
 ])
 
 if (!existsSync(sourceRoot)) {
   console.error('Diretório src não encontrado. Execute na raiz do repositório.')
   process.exit(1)
+}
+
+function pathKey(filePath) {
+  return path.resolve(filePath).toLowerCase()
 }
 
 function toPosix(filePath) {
@@ -61,31 +65,31 @@ function stripSemanticSuffix(fileName) {
   return fileName.slice(0, -(match[1].length + 1))
 }
 
-function fileKey(filePath) {
-  return path.resolve(filePath).toLowerCase()
-}
-
 const allFiles = collectFiles(sourceRoot)
-const filesByPath = new Map(allFiles.map(file => [fileKey(file), file]))
-const sourceFiles = allFiles.filter(file =>
-  sourceExtensions.some(extension => file.toLowerCase().endsWith(extension))
-)
+const filesByPath = new Map(allFiles.map(file => [pathKey(file), file]))
 const filesByDirectory = new Map()
-const filesByName = new Map()
 
 for (const file of allFiles) {
   const directoryKey = path.dirname(file).toLowerCase()
   const siblings = filesByDirectory.get(directoryKey) ?? []
   siblings.push(file)
   filesByDirectory.set(directoryKey, siblings)
-
-  const stem = stripKnownExtension(path.basename(file)).toLowerCase()
-  const names = filesByName.get(stem) ?? []
-  names.push(file)
-  filesByName.set(stem, names)
 }
 
-function getExactPathCandidates(basePath) {
+function getBasePath(importer, modulePath) {
+  if (modulePath.startsWith('@/')) {
+    return path.join(sourceRoot, modulePath.slice(2))
+  }
+  if (modulePath.startsWith('/src/')) {
+    return path.join(root, modulePath.slice(1))
+  }
+  if (modulePath.startsWith('.')) {
+    return path.resolve(path.dirname(importer), modulePath)
+  }
+  return null
+}
+
+function findExactTarget(basePath) {
   const candidates = [basePath]
   const hasKnownExtension = knownExtensions.some(extension =>
     basePath.toLowerCase().endsWith(extension)
@@ -99,91 +103,64 @@ function getExactPathCandidates(basePath) {
     }
   }
 
-  return candidates
-    .map(candidate => filesByPath.get(fileKey(candidate)))
-    .filter(Boolean)
-}
-
-function resolveOriginalPath(importer, specifier) {
-  const modulePath = specifier.split(/[?#]/, 1)[0]
-  const isAlias = modulePath.startsWith('@/') 
-  const isRootRelative = modulePath.startsWith('/src/')
-  const isRelative = modulePath.startsWith('.')
-  if (!isAlias && !isRootRelative && !isRelative) return null
-
-  const basePath = isAlias
-    ? path.join(sourceRoot, modulePath.slice(2))
-    : isRootRelative
-      ? path.join(root, modulePath.slice(1))
-      : path.resolve(path.dirname(importer), modulePath)
-
-  return getExactPathCandidates(basePath)[0] ?? null
-}
-
-function findByImportFileName(importer, specifier) {
-  const pathWithoutQuery = specifier.split(/[?#]/, 1)[0]
-  const requestedName = path.basename(pathWithoutQuery)
-  const exactStem = stripKnownExtension(requestedName).toLowerCase()
-  const semanticStem = stripSemanticSuffix(exactStem).toLowerCase()
-  const importerDirectory = path.dirname(importer).toLowerCase()
-  const siblings = filesByDirectory.get(importerDirectory) ?? []
-
-  // First check whether the imported filename exists beside the importer.
-  const sameDirectoryExact = siblings.filter(file =>
-    stripKnownExtension(path.basename(file)).toLowerCase() === exactStem
-  )
-  if (sameDirectoryExact.length === 1) return { target: sameDirectoryExact[0] }
-  if (sameDirectoryExact.length > 1) return { ambiguous: true }
-
-  const sameDirectorySemantic = siblings.filter(file =>
-    stripSemanticSuffix(stripKnownExtension(path.basename(file))).toLowerCase() === semanticStem
-  )
-  if (sameDirectorySemantic.length === 1) return { target: sameDirectorySemantic[0] }
-  if (sameDirectorySemantic.length > 1) return { ambiguous: true }
-
-  // Otherwise find the referenced filename anywhere under src.
-  const globalExact = filesByName.get(exactStem) ?? []
-  if (globalExact.length === 1) return { target: globalExact[0] }
-  if (globalExact.length > 1) {
-    const pathMatch = resolveOriginalPath(importer, specifier)
-    return pathMatch && globalExact.includes(pathMatch)
-      ? { target: pathMatch }
-      : { ambiguous: true }
+  for (const candidate of candidates) {
+    const actualFile = filesByPath.get(pathKey(candidate))
+    if (actualFile && statSync(actualFile).isFile()) return actualFile
   }
 
-  const globalSemantic = allFiles.filter(file =>
-    stripSemanticSuffix(stripKnownExtension(path.basename(file))).toLowerCase() === semanticStem
-  )
-  if (globalSemantic.length === 1) return { target: globalSemantic[0] }
-  if (globalSemantic.length > 1) {
-    const pathMatch = resolveOriginalPath(importer, specifier)
-    return pathMatch && globalSemantic.includes(pathMatch)
-      ? { target: pathMatch }
-      : { ambiguous: true }
-  }
+  return null
+}
 
+function findTargetByName(basePath) {
+  const requestedFileName = path.basename(stripKnownExtension(basePath))
+  const requestedName = stripSemanticSuffix(requestedFileName).toLowerCase()
+  const referencedDirectory = path.dirname(basePath)
+  const sameReferencedDirectory =
+    filesByDirectory.get(referencedDirectory.toLowerCase()) ?? []
+
+  // Recover semantic suffix changes only inside the directory named by the import.
+  const referencedMatches = sameReferencedDirectory.filter(file => {
+    const fileName = path.basename(stripKnownExtension(file))
+    return stripSemanticSuffix(fileName).toLowerCase() === requestedName
+  })
+
+  if (referencedMatches.length === 1) return { target: referencedMatches[0] }
+  if (referencedMatches.length > 1) return { ambiguous: true }
+
+  // If the original directory changed, accept a global filename match only when unique.
+  const globalMatches = allFiles.filter(file => {
+    const fileName = path.basename(stripKnownExtension(file))
+    return stripSemanticSuffix(fileName).toLowerCase() === requestedName
+  })
+
+  if (globalMatches.length === 1) return { target: globalMatches[0] }
+  if (globalMatches.length > 1) return { ambiguous: true }
   return { target: null }
 }
 
 function resolveTarget(importer, specifier) {
-  const modulePath = specifier.split(/[?#]/, 1)[0]
-  const isLocal = modulePath.startsWith('@/') ||
-    modulePath.startsWith('/src/') ||
-    modulePath.startsWith('.')
-  if (!isLocal) return { ignored: true }
+  const suffixIndex = specifier.search(/[?#]/)
+  const modulePath = suffixIndex < 0 ? specifier : specifier.slice(0, suffixIndex)
+  const querySuffix = suffixIndex < 0 ? '' : specifier.slice(suffixIndex)
+  const basePath = getBasePath(importer, modulePath)
 
-  // Determine locality from the matched file's real directory, not ../ depth.
-  const match = findByImportFileName(importer, specifier)
-  if (match.ambiguous) return { unresolved: true, ambiguous: true, specifier }
+  if (!basePath) return { ignored: true }
+  if (!basePath.startsWith(sourceRoot + path.sep)) return { ignored: true }
 
-  // Directory-barrel imports may resolve to an Index file.
-  const target = match.target ?? resolveOriginalPath(importer, specifier)
-  if (!target) return { unresolved: true, specifier }
-  return { target, specifier }
+  // Resolve the full path first. The basename alone must never override a valid path.
+  const exactTarget = findExactTarget(basePath)
+  if (exactTarget) return { target: exactTarget, querySuffix }
+
+  const fallback = findTargetByName(basePath)
+  if (fallback.target) return { target: fallback.target, querySuffix }
+  return {
+    unresolved: true,
+    ambiguous: fallback.ambiguous ?? false,
+    specifier
+  }
 }
 
-function createModuleSpecifier(importer, target, originalSpecifier) {
-  const querySuffix = originalSpecifier.match(/[?#].*$/)?.[0] ?? ''
+function createModuleSpecifier(importer, target, querySuffix) {
   const isAsset = assetExtensions.some(extension =>
     target.toLowerCase().endsWith(extension)
   )
@@ -191,6 +168,7 @@ function createModuleSpecifier(importer, target, originalSpecifier) {
   const sameDirectory =
     path.dirname(importer).toLowerCase() === path.dirname(target).toLowerCase()
 
+  // Locality is determined from the resolved target file's actual directory.
   const modulePath = sameDirectory
     ? './' + path.basename(targetPath)
     : '@/' + toPosix(path.relative(sourceRoot, targetPath))
@@ -230,21 +208,20 @@ function getImportLiteral(node) {
     ts.isIdentifier(node.expression) &&
     node.expression.text === 'URL' &&
     node.arguments?.length === 2 &&
-    ts.isStringLiteral(node.arguments[0])
+    ts.isStringLiteral(node.arguments[0]) &&
+    ts.isPropertyAccessExpression(node.arguments[1]) &&
+    node.arguments[1].name.text === 'url' &&
+    node.arguments[1].expression.kind === ts.SyntaxKind.MetaProperty
   ) {
-    const secondArgument = node.arguments[1]
-    if (
-      ts.isPropertyAccessExpression(secondArgument) &&
-      secondArgument.name.text === 'url' &&
-      secondArgument.expression.kind === ts.SyntaxKind.MetaProperty
-    ) {
-      return node.arguments[0]
-    }
+    return node.arguments[0]
   }
 
   return null
 }
 
+const sourceFiles = allFiles.filter(file =>
+  sourceExtensions.some(extension => file.toLowerCase().endsWith(extension))
+)
 const updates = []
 const unresolved = []
 let inspectedImports = 0
@@ -267,7 +244,11 @@ for (const file of sourceFiles) {
           ambiguous: resolved.ambiguous
         })
       } else if (!resolved.ignored) {
-        const next = createModuleSpecifier(file, resolved.target, literal.text)
+        const next = createModuleSpecifier(
+          file,
+          resolved.target,
+          resolved.querySuffix
+        )
         if (next !== literal.text) {
           edits.push({
             start: literal.getStart(source) + 1,
@@ -324,4 +305,4 @@ for (const update of updates) {
   writeFileSync(update.file, update.content, 'utf8')
 }
 
-console.log('\\nImports padronizados. Valide com npm run build.')
+console.log('\nImports padronizados. Valide com npm run build.')
