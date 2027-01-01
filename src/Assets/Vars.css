@@ -78,6 +78,15 @@
   --game-content-width-large: 320px;
   --game-content-width-expanded: 340px;
   --welcome-screen-atmosphere-top: 115px;
+  --introduction-dialog-environment-inset: 64px 29px 192px;
+  --introduction-dialog-environment-orbit-outer-size: 330px;
+  --introduction-dialog-environment-orbit-inner-size: 250px;
+  --introduction-dialog-signal-size: 7px;
+  --introduction-dialog-signal-size-small: 4px;
+  --introduction-dialog-signal-size-medium: 5px;
+  --introduction-dialog-signal-first-offset: -110px -54px;
+  --introduction-dialog-signal-second-offset: 92px 38px;
+  --introduction-dialog-signal-third-offset: 12px -126px;
   --capture-feedback-glow-blur: 120px;
   --capture-feedback-duration: 460ms;
   --capture-target-echo-duration: 2.4s;
