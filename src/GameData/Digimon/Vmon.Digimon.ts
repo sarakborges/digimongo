@@ -57,5 +57,6 @@ export const VMON_SPECIES: DigimonSpecies = {
     'Full Power Kick',
     'Heel Kick',
     'Kyoku Bunbun Punch'
-  ]
+  ],
+  patternIds: ['v-mon-to-fladramon']
 }
