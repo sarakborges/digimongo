@@ -10,7 +10,7 @@ import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
 import { PointOfInterestRewardControls } from '@/Components/molecules/PointOfInterestRewardControls/Index'
-import { WorldPointDetails } from '@/Components/organisms/WorldPointDetails'
+import { WorldPointDetails } from '@/Components/organisms/WorldPointDetails/Index'
 
 export const PointOfInterestScreen: FC = () => {
   const { profile, markPoiIntroductionSeen } = usePlayerProfile()

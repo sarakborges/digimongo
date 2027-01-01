@@ -6,7 +6,7 @@ import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
 import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
-import { WorldPointDetails } from '@/Components/organisms/WorldPointDetails'
+import { WorldPointDetails } from '@/Components/organisms/WorldPointDetails/Index'
 
 export function DungeonScreen() {
   const { profile, markDungeonIntroductionSeen } = usePlayerProfile()
