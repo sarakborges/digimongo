@@ -21,7 +21,7 @@ jobs:
   merge-conflict-check:
     name: Merge conflict check against main
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -29,21 +29,19 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: List conflicted paths
+      - name: Compare default and expanded rename detection
         shell: bash
         run: |
           git fetch origin main
-          set +e
-          git merge-tree --write-tree --name-only --no-messages HEAD FETCH_HEAD > merge-tree-output.txt 2>&1
-          status=$?
-          set -e
-          echo "MERGE_TREE_EXIT=$status"
-          cat merge-tree-output.txt
-          if [ "$status" -eq 0 ]; then
-            echo "RESULT=clean"
-          else
-            echo "RESULT=conflicts"
-          fi
+          for limit in 1000 10000; do
+            set +e
+            git -c merge.renameLimit="$limit" -c diff.renameLimit="$limit" merge-tree --write-tree --name-only --no-messages HEAD FETCH_HEAD > "merge-tree-$limit.txt" 2>&1
+            status=$?
+            set -e
+            echo "RENAME_LIMIT=$limit"
+            echo "MERGE_TREE_EXIT=$status"
+            cat "merge-tree-$limit.txt"
+          done
 
   format:
     name: Prettier check
