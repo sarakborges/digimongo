@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
+import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal/Index'
 
 const meta = {
   title: 'Components/organisms/FirstVisitIntroductionModal',

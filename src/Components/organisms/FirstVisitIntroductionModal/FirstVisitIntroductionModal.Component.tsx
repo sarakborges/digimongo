@@ -5,8 +5,8 @@ import { getTexts } from '@/Helpers/Language'
 import { Button } from '@/DesignSystem/Button'
 import { Modal } from '@/DesignSystem/Modal/Index'
 
-import '@/Components/organisms/FirstVisitIntroductionModal/FirstVisitIntroductionModal.style.css'
-import type { FirstVisitIntroductionModalProps } from '@/Components/organisms/FirstVisitIntroductionModal/FirstVisitIntroductionModal.type'
+import '@/Components/organisms/FirstVisitIntroductionModal/FirstVisitIntroductionModal.Style.css'
+import type { FirstVisitIntroductionModalProps } from '@/Components/organisms/FirstVisitIntroductionModal/FirstVisitIntroductionModal.Type'
 
 export const FirstVisitIntroductionModal: FC<
   FirstVisitIntroductionModalProps

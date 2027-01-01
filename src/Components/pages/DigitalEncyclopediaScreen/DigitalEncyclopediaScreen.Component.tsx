@@ -9,7 +9,7 @@ import type { ListSortOption } from '@/Components/molecules/ListSortOption/ListS
 import { ListSortScreen } from '@/Components/organisms/ListSortScreen'
 import '@/Components/pages/DigitalEncyclopediaScreen/DigitalEncyclopediaScreen.Style.css'
 import { DigitalEncyclopediaScreenContent } from '@/Components/organisms/DigitalEncyclopediaScreenContent'
-import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
+import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal/Index'
 import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import type { DigitalEncyclopediaSortMethod } from '@/Types'
