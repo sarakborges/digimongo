@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
+import { HeaderSearch } from '@/DesignSystem/HeaderSearch/Index'
 
 const meta = {
-  title: 'DesignSystem/HeaderSearch',
+  title: 'Design System/HeaderSearch',
   component: HeaderSearch,
   tags: ['autodocs']
 } satisfies Meta<typeof HeaderSearch>

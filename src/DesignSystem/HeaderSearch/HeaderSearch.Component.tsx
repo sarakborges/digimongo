@@ -2,8 +2,8 @@ import { useId } from 'react'
 import { FaMagnifyingGlass, FaXmark } from 'react-icons/fa6'
 
 import { Button } from '@/DesignSystem/Button'
-import '@/DesignSystem/HeaderSearch/HeaderSearch.style.css'
-import type { HeaderSearchProps } from '@/DesignSystem/HeaderSearch/HeaderSearch.type'
+import '@/DesignSystem/HeaderSearch/HeaderSearch.Style.css'
+import type { HeaderSearchProps } from '@/DesignSystem/HeaderSearch/HeaderSearch.Type'
 import { Input } from '@/DesignSystem/Input'
 
 export function HeaderSearch({

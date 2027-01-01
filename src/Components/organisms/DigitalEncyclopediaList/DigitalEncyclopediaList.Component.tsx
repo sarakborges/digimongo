@@ -6,7 +6,7 @@ import { getTextLocale, getTexts } from '@/Helpers/Language'
 import { getDigitalEncyclopediaSortGroupLabel } from '@/Helpers/Systems/Encyclopedia/Index'
 import { groupSortedItems } from '@/Helpers/Systems/Sorting'
 
-import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
+import { HeaderSearch } from '@/DesignSystem/HeaderSearch/Index'
 
 import { DigimonArtwork } from '@/Components/atoms/DigimonArtwork'
 import { DataView } from '@/Components/organisms/DataView/Index'

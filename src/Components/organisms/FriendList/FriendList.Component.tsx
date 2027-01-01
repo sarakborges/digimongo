@@ -4,7 +4,7 @@ import {
   useFriendList
 } from '@/Helpers/Systems/Friends/Index'
 
-import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
+import { HeaderSearch } from '@/DesignSystem/HeaderSearch/Index'
 
 import { EmptyState } from '@/Components/molecules/EmptyState'
 import { FriendGiftStatus } from '@/Components/molecules/FriendGiftStatus/Index'
