@@ -9,9 +9,9 @@ import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 
 import { ToastStack } from '@/Components/organisms/ToastStack'
 import type { WorldOverlayProps } from '@/Components/organisms/WorldOverlay/WorldOverlay.type'
-import { Joystick } from '@/Components/atoms/Joystick'
-import { MapActionButton } from '@/Components/atoms/MapActionButton'
-import { MapAttribution } from '@/Components/atoms/MapAttribution'
+import { Joystick } from '@/Components/atoms/Joystick/Index'
+import { MapActionButton } from '@/Components/atoms/MapActionButton/Index'
+import { MapAttribution } from '@/Components/atoms/MapAttribution/Index'
 import { PlayerProfileButton } from '@/Components/molecules/PlayerProfileButton'
 
 export const WorldOverlay = memo(function WorldOverlay({

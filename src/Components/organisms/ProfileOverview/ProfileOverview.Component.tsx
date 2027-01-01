@@ -1,7 +1,7 @@
 import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
 
-import { ContentPanel } from '@/Components/molecules/ContentPanel'
-import { ScrollArea } from '@/Components/atoms/ScrollArea'
+import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
+import { ScrollArea } from '@/Components/atoms/ScrollArea/Index'
 import { ProfileActivity } from '@/Components/organisms/ProfileActivity/Index'
 import { ProfileIdentity } from '@/Components/molecules/ProfileIdentity/Index'
 

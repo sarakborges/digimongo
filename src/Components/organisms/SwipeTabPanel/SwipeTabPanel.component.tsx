@@ -1,9 +1,9 @@
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs/Index'
 
-import { ContentPanel } from '@/Components/molecules/ContentPanel'
-import { SwipePages } from '@/Components/molecules/SwipePages'
+import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
+import { SwipePages } from '@/Components/molecules/SwipePages/Index'
 import type { SwipeTabPanelProps } from '@/Components/organisms/SwipeTabPanel/SwipeTabPanel.type'
-import { TabBar } from '@/Components/molecules/TabBar'
+import { TabBar } from '@/Components/molecules/TabBar/Index'
 
 export function SwipeTabPanel<Value extends string>({
   activeTab,

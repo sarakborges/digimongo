@@ -2,7 +2,7 @@ import type { FC } from 'react'
 
 import { getTexts } from '@/Helpers/Language'
 
-import { ToastItem } from '@/Components/molecules/ToastItem'
+import { ToastItem } from '@/Components/molecules/ToastItem/Index'
 import '@/Components/organisms/ToastStack/ToastStack.style.css'
 import type { ToastStackProps } from '@/Components/organisms/ToastStack/ToastStack.type'
 
