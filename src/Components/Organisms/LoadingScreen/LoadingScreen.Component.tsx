@@ -22,11 +22,11 @@ export const LoadingScreen: FC<LoadingScreenProps> = ({
 
   return (
     <ScreenLayout
-      layer="background"
+      data-layer="background"
       data-loading-screen
-      enterAnimation={isReady ? undefined : 'slide-up'}
-      exitAnimation="fade"
-      isExiting={isReady}
+      data-enter-animation={isReady ? undefined : 'slide-up'}
+      data-exit-animation="fade"
+      data-exiting={isReady}
       role="status"
       aria-live="polite"
       aria-busy={!isReady && !error}

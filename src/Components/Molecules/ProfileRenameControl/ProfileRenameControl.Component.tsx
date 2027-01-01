@@ -82,12 +82,12 @@ export function ProfileRenameControl({
           <ConfirmationButtons
             cancelLabel={getTexts('GAME_PLAYER_PROFILE_CANCEL_NAME_LABEL')}
             confirmLabel={getTexts('GAME_PLAYER_PROFILE_SAVE_NAME_LABEL')}
+            onConfirm={save}
             onCancel={() => {
               setDraft(name)
               setError('')
               setOpen(false)
             }}
-            confirmType="submit"
           />
         </NameEditModal>
       )}

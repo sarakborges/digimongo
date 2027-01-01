@@ -84,7 +84,7 @@ export const DigimonCollectionScreen: FC = () => {
 
   return (
     <ScreenLayout
-      enterAnimation="slide-up"
+      data-enter-animation="slide-up"
       closeButton={
         <ScreenCloseButton
           ariaLabel={getTexts('UI_BACK_TO_MENU')}
@@ -115,7 +115,7 @@ export const DigimonCollectionScreen: FC = () => {
           </ListViewControls>
         ) : null
       }
-      touchAction="pan-y"
+      data-touch-action="pan-y"
       data-game-tabs-swipe
       onPointerDown={swipe.handlePointerDown}
       onPointerMove={swipe.handlePointerMove}
@@ -132,7 +132,6 @@ export const DigimonCollectionScreen: FC = () => {
           <ContentPanel role="tabpanel">
             {tab === 'digimons' && (
               <HeaderSearch
-                id="digimon-collection-search"
                 label={getTexts('GAME_COLLECTION_SEARCH_LABEL')}
                 placeholder={getTexts('GAME_COLLECTION_SEARCH_PLACEHOLDER')}
                 value={screen.searchTerm}
