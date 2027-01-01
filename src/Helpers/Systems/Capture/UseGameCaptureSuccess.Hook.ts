@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState } from 'react'
 
 import type { SaveCaptureVariables } from './SaveCaptureVariables.Type'
-
 import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 import { useMutation } from '@tanstack/react-query'
 
