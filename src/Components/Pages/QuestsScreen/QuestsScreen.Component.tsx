@@ -1,7 +1,7 @@
 import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 
 import { getTexts } from '@/Helpers/Language/Index'
-import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
+import { useFirstVisitIntroduction } from '@/Helpers/Systems/Profile/Index'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
 import { WorkInProgress } from '@/Components/Atoms/WorkInProgress/Index'
@@ -13,8 +13,8 @@ export function QuestsScreen() {
   const handleReturnToMap = useGameNavigationStore(
     (state) => state.handleReturnToMap
   )
-  const { profile, markPageSeen } = usePlayerProfile()
-  const showIntroduction = !profile?.seenPages.includes('quests')
+  const { showIntroduction, handleContinue } =
+    useFirstVisitIntroduction('quests')
 
   return (
     <ScreenLayout
@@ -36,9 +36,7 @@ export function QuestsScreen() {
         <FirstVisitIntroductionModal
           title={getTexts('GAME_QUESTS_INTRODUCTION_TITLE')}
           description={getTexts('GAME_QUESTS_INTRODUCTION_DESCRIPTION')}
-          onContinue={() => {
-            void markPageSeen('quests')
-          }}
+          onContinue={handleContinue}
         />
       )}
     </ScreenLayout>

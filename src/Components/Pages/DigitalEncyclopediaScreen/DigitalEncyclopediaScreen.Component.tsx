@@ -4,7 +4,7 @@ import type { DigitalEncyclopediaSortMethod } from '@/Types/Index'
 
 import { getTexts } from '@/Helpers/Language/Index'
 import { useDigitalEncyclopedia } from '@/Helpers/Systems/Encyclopedia/Index'
-import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
+import { useFirstVisitIntroduction } from '@/Helpers/Systems/Profile/Index'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
 import type { ListSortOption } from '@/Components/Molecules/ListSortOption/ListSortOption.Type'
@@ -18,8 +18,8 @@ import './DigitalEncyclopediaScreen.Style.css'
 
 export function DigitalEncyclopediaScreen() {
   const screen = useDigitalEncyclopedia()
-  const { profile, markPageSeen } = usePlayerProfile()
-  const showIntroduction = !profile?.seenPages.includes('encyclopedia')
+  const { showIntroduction, handleContinue } =
+    useFirstVisitIntroduction('encyclopedia')
   const sortOptions: ListSortOption<DigitalEncyclopediaSortMethod>[] = [
     {
       value: 'name',
@@ -79,9 +79,7 @@ export function DigitalEncyclopediaScreen() {
         <FirstVisitIntroductionModal
           title={getTexts('GAME_ENCYCLOPEDIA_INTRODUCTION_TITLE')}
           description={getTexts('GAME_ENCYCLOPEDIA_INTRODUCTION_DESCRIPTION')}
-          onContinue={() => {
-            void markPageSeen('encyclopedia')
-          }}
+          onContinue={handleContinue}
         />
       )}
     </ScreenLayout>

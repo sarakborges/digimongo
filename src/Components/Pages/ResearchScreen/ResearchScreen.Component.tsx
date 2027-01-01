@@ -5,7 +5,7 @@ import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 
 import { getTexts } from '@/Helpers/Language/Index'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs/Index'
-import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
+import { useFirstVisitIntroduction } from '@/Helpers/Systems/Profile/Index'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
 import { WorkInProgress } from '@/Components/Atoms/WorkInProgress/Index'
@@ -18,8 +18,8 @@ import { ScreenLayout } from '@/Components/Templates/ScreenLayout/Index'
 
 export function ResearchScreen() {
   const handleOpenMenu = useGameNavigationStore((state) => state.handleOpenMenu)
-  const { profile, markPageSeen } = usePlayerProfile()
-  const showIntroduction = !profile?.seenPages.includes('research')
+  const { showIntroduction, handleContinue } =
+    useFirstVisitIntroduction('research')
   const [activeTab, setActiveTab] = useState<ResearchTab>('compose')
   const tabs: TabOption<ResearchTab>[] = [
     { value: 'compose', label: getTexts('GAME_RESEARCH_COMPOSE') },
@@ -80,9 +80,7 @@ export function ResearchScreen() {
         <FirstVisitIntroductionModal
           title={getTexts('GAME_RESEARCH_INTRODUCTION_TITLE')}
           description={getTexts('GAME_RESEARCH_INTRODUCTION_DESCRIPTION')}
-          onContinue={() => {
-            void markPageSeen('research')
-          }}
+          onContinue={handleContinue}
         />
       )}
     </ScreenLayout>
