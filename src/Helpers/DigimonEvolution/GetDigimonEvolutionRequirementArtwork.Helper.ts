@@ -5,8 +5,8 @@ import type {
   DigimonAttribute,
   DigimonPatternRequirement
 } from '@/Types/Index'
-
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
+
 import { getDigimonAttributePresentation } from '@/Helpers/Digimon/Index'
 
 export function getDigimonEvolutionRequirementArtwork(
