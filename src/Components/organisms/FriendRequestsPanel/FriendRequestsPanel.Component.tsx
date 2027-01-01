@@ -1,4 +1,4 @@
-import { ScrollArea } from '@/Components/atoms/ScrollArea'
+import { ScrollArea } from '@/Components/atoms/ScrollArea/Index'
 import '@/Components/organisms/FriendRequestsPanel/FriendRequestsPanel.Style.css'
 import { FriendRequestsSection } from '@/Components/molecules/FriendRequestsSection/Index'
 

@@ -1,8 +1,8 @@
 import { getTexts } from '@/Helpers/Language'
 
-import { EmptyState } from '@/Components/molecules/EmptyState'
-import { ContentPanel } from '@/Components/molecules/ContentPanel'
-import { ScrollArea } from '@/Components/atoms/ScrollArea'
+import { EmptyState } from '@/Components/molecules/EmptyState/Index'
+import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
+import { ScrollArea } from '@/Components/atoms/ScrollArea/Index'
 import { InventoryCategory } from '@/Components/organisms/InventoryCategory'
 import '@/Components/organisms/InventoryScreenTabPage/InventoryScreenTabPage.Style.css'
 import type { InventoryScreenTabPageProps } from '@/Components/organisms/InventoryScreenTabPage/InventoryScreenTabPage.Type'

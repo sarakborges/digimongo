@@ -1,8 +1,8 @@
 import { getTexts } from '@/Helpers/Language'
 import { usePlayerFriendProfile } from '@/Helpers/Systems/Friends/Index'
 
-import { ContentPanel } from '@/Components/molecules/ContentPanel'
-import { ScrollArea } from '@/Components/atoms/ScrollArea'
+import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
+import { ScrollArea } from '@/Components/atoms/ScrollArea/Index'
 import { FriendProfileActions } from '@/Components/molecules/FriendProfileActions/Index'
 import type { FriendProfileProps } from '@/Components/organisms/FriendProfile/FriendProfile.Type'
 import { ProfileIdentity } from '@/Components/molecules/ProfileIdentity/Index'

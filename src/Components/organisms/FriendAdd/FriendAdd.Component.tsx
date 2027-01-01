@@ -15,7 +15,7 @@ import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 import { Button } from '@/DesignSystem/Button'
 import { Input } from '@/DesignSystem/Input'
 
-import { ScrollArea } from '@/Components/atoms/ScrollArea'
+import { ScrollArea } from '@/Components/atoms/ScrollArea/Index'
 import '@/Components/organisms/FriendAdd/FriendAdd.Style.css'
 
 export function FriendAdd() {
