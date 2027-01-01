@@ -8,7 +8,9 @@ export function useScreenTransition() {
   }, [])
 
   const completeTransition = useCallback((completedKey: number) => {
-    setTransitionKey((current) => current === completedKey ? 0 : current)
+    setTransitionKey((current) =>
+      current === completedKey ? 0 : current
+    )
   }, [])
 
   return {
