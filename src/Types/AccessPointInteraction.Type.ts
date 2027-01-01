@@ -1,4 +1,4 @@
-import type { PlayerDigitama } from './Digitama.type'
+import type { PlayerDigitama } from './Digitama.Type'
 
 export type AccessPointItemReward = {
   itemId: string

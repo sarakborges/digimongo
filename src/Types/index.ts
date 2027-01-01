@@ -107,7 +107,7 @@ export type {
   DigitamaDefinition,
   DigitamaHatchingChance,
   PlayerDigitama
-} from './Digitama.type'
+} from './Digitama.Type'
 export type {
   WorldSnapshot,
   DungeonFeatureCollection,
