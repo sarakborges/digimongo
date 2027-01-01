@@ -1,5 +1,5 @@
-import type { PlayerCloudActionResponse } from './isPlayerCloudActionResponse.helper'
-import { isPlayerCloudActionResponse } from './isPlayerCloudActionResponse.helper'
+import type { PlayerCloudActionResponse } from './IsPlayerCloudActionResponse.Helper'
+import { isPlayerCloudActionResponse } from './IsPlayerCloudActionResponse.Helper'
 import { mergePlayerInventoryRewards } from './mergePlayerInventoryRewards.helper'
 import { normalizePlayerCloudState } from './NormalizePlayerCloudState.Helper'
 import { requestPlayerCloudAction } from './requestPlayerCloudAction.helper'
