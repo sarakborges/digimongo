@@ -55,7 +55,7 @@ export type {
   DigimonCollectionSortDirection,
   DigimonCollectionSortMethod
 } from './DigimonCollectionSort.Type'
-export type { DigitalEncyclopediaSortMethod } from './DigitalEncyclopediaSort.type'
+export type { DigitalEncyclopediaSortMethod } from './DigitalEncyclopediaSort.Type'
 export type { SortDirection } from './Sort.type'
 export type {
   SwipeDirection,
