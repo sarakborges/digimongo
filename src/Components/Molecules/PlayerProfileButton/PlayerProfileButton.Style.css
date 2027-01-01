@@ -46,7 +46,7 @@
 
 .player-profile-button-level {
   position: absolute;
-  left: calc(-1 * var(--space-1-25));
+  left: calc(-1 * var(--space-1));
   bottom: calc(-1 * var(--space-1));
   display: grid;
   place-items: center;
