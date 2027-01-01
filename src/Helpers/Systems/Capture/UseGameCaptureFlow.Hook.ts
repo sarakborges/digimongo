@@ -7,6 +7,8 @@ import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 
 import type { CaptureSuccessAction } from '@/Types/Index'
 
+import { useWorldInteractionExit } from '@/Helpers/Systems/World/Index'
+
 type UseGameCaptureFlowProps = {
   removeEncounter: (encounterId: string) => Promise<boolean>
 }
@@ -16,9 +18,6 @@ export function useGameCaptureFlow({
 }: UseGameCaptureFlowProps) {
   const handleReturnToMap = useGameNavigationStore(
     (state) => state.handleReturnToMap
-  )
-  const triggerTransition = useGameNavigationStore(
-    (state) => state.triggerTransition
   )
   const selectDigimon = useDigimonCollectionStore(
     (state) => state.selectDigimon
@@ -30,10 +29,7 @@ export function useGameCaptureFlow({
   const captureSuccess = useGameCaptureSuccess()
   const { lastCapturedDigimon, clearLastCapture } = captureSuccess
 
-  const handleCaptureExit = useCallback(() => {
-    setSelectedEncounter(null)
-    triggerTransition()
-  }, [setSelectedEncounter, triggerTransition])
+  const handleCaptureExit = useWorldInteractionExit(setSelectedEncounter)
 
   const handleCaptureSuccessAction = useCallback(
     (action: CaptureSuccessAction) => {
