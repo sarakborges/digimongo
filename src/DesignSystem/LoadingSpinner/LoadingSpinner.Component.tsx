@@ -1,5 +1,5 @@
-import '@/DesignSystem/LoadingSpinner/LoadingSpinner.style.css'
-import type { LoadingSpinnerProps } from '@/DesignSystem/LoadingSpinner/LoadingSpinner.type'
+import '@/DesignSystem/LoadingSpinner/LoadingSpinner.Style.css'
+import type { LoadingSpinnerProps } from '@/DesignSystem/LoadingSpinner/LoadingSpinner.Type'
 
 export function LoadingSpinner({
   size = 'small',

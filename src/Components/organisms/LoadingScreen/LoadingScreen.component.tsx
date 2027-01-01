@@ -4,7 +4,7 @@ import { getTexts } from '@/Helpers/Language'
 import { useLoadingScreenCompletion } from '@/Helpers/Systems/Loading/Index'
 
 import { Button } from '@/DesignSystem/Button'
-import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner'
+import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner/Index'
 
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
 import '@/Components/organisms/LoadingScreen/LoadingScreen.style.css'

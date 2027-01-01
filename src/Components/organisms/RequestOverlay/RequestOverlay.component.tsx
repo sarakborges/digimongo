@@ -6,7 +6,7 @@ import {
   PLAYER_CLOUD_REQUEST_STARTED_EVENT
 } from '@/Helpers/Systems/PlayerCloud/requestPlayerCloud.helper'
 
-import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner'
+import { LoadingSpinner } from '@/DesignSystem/LoadingSpinner/Index'
 
 import type {
   GameRequestEvent,
