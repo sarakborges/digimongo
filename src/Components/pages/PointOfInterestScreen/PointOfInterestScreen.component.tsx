@@ -8,8 +8,8 @@ import { usePointOfInterestScreen } from '@/Helpers/Systems/PointOfInterest/Inde
 import { useWorldInteractionStore } from '@/stores/worldInteraction.store'
 
 import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
-import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
-import { PointOfInterestRewardControls } from '@/Components/molecules/PointOfInterestRewardControls'
+import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
+import { PointOfInterestRewardControls } from '@/Components/molecules/PointOfInterestRewardControls/Index'
 import { WorldPointDetails } from '@/Components/organisms/WorldPointDetails'
 
 export const PointOfInterestScreen: FC = () => {

@@ -3,10 +3,10 @@ import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile'
 
 import { FirstVisitIntroductionModal } from '@/Components/organisms/FirstVisitIntroductionModal'
-import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton'
-import { ContentPanel } from '@/Components/molecules/ContentPanel'
+import { ScreenCloseButton } from '@/Components/atoms/ScreenCloseButton/Index'
+import { ContentPanel } from '@/Components/molecules/ContentPanel/Index'
 import { ScreenLayout } from '@/Components/templates/ScreenLayout'
-import { WorkInProgress } from '@/Components/atoms/WorkInProgress'
+import { WorkInProgress } from '@/Components/atoms/WorkInProgress/Index'
 
 export function QuestsScreen() {
   const handleReturnToMap = useGameNavigationStore(
