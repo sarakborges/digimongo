@@ -1,4 +1,4 @@
-import type { DigimonAttribute } from './DigimonAttribute.type'
+import type { DigimonAttribute } from './DigimonAttribute.Type'
 
 export type PlayerProfileStatistics = {
   totalDigimonsCaught: number
