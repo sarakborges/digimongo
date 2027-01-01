@@ -101,6 +101,8 @@
   --digimon-evolution-requirement-quantity-min-width: 18px;
   --world-point-screen-image-frame-size: 224px;
   --map-attribution-width: 172px;
+  --backdrop-grid-size: 28px;
+  --backdrop-scanline-step: 6px;
 
   /* Shared component dimensions */
   --control-height-small: 32px;
