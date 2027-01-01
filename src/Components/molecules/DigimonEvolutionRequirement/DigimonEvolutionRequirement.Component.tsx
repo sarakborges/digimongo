@@ -5,8 +5,8 @@ import { getTexts } from '@/Helpers/Language'
 
 import { Button } from '@/DesignSystem/Button'
 
-import '@/Components/molecules/DigimonEvolutionRequirement/DigimonEvolutionRequirement.style.css'
-import type { DigimonEvolutionRequirementProps } from '@/Components/molecules/DigimonEvolutionRequirement/DigimonEvolutionRequirement.type'
+import '@/Components/molecules/DigimonEvolutionRequirement/DigimonEvolutionRequirement.Style.css'
+import type { DigimonEvolutionRequirementProps } from '@/Components/molecules/DigimonEvolutionRequirement/DigimonEvolutionRequirement.Type'
 
 export function DigimonEvolutionRequirement({
   requirement,

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DigimonEvolutionRequirement } from '@/Components/molecules/DigimonEvolutionRequirement'
+import { DigimonEvolutionRequirement } from '@/Components/molecules/DigimonEvolutionRequirement/Index'
 
 const meta = {
   title: 'Components/molecules/DigimonEvolutionRequirement',
