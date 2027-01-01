@@ -1,4 +1,4 @@
-import type { DigimonElement } from './DigimonElement.type'
+import type { DigimonElement } from './DigimonElement.Type'
 
 export type DigimonAttackId =
   | 'charge'

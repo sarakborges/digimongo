@@ -23,7 +23,7 @@ export type {
   DigimonAttackSelection,
   DigimonAttackType
 } from './DigimonAttack.Type'
-export type { DigimonElement } from './DigimonElement.type'
+export type { DigimonElement } from './DigimonElement.Type'
 export type {
   DigimonEvolutionResources,
   DigimonEvolutionSelection,
