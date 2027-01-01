@@ -64,6 +64,7 @@
   --shadow-blur-md: 18px;
   --shadow-blur-lg: 28px;
   --shadow-blur-xl: 36px;
+  --shadow-blur-2xl: 48px;
   --backdrop-blur-sm: 8px;
   --backdrop-blur-md: 12px;
   --shadow-surface: 0 0 28px
@@ -76,6 +77,7 @@
   --game-content-width-medium: 280px;
   --game-content-width-large: 320px;
   --game-content-width-expanded: 340px;
+  --welcome-screen-atmosphere-top: 115px;
   --capture-feedback-glow-blur: 120px;
   --capture-feedback-duration: 460ms;
   --capture-target-echo-duration: 2.4s;
