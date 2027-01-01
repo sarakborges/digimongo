@@ -28,7 +28,6 @@ const EMPTY_CAPTURE_REWARDS: CaptureRewards = {
   noErrorsBonus: 0
 }
 
-
 export function useGameCaptureSuccess() {
   const setSelectedEncounter = useWorldInteractionStore(
     (state) => state.setSelectedEncounter
