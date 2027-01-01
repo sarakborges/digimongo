@@ -22,9 +22,8 @@ export function getDigimonEvolutionRequirementArtwork(
         requirement.resourceId as DigimonAttribute
       ).attributeImage
     case 'item':
-      return ITEM_CATALOG.find(
-        (item) => item.id === requirement.resourceId
-      )?.artwork
+      return ITEM_CATALOG.find((item) => item.id === requirement.resourceId)
+        ?.artwork
     case 'digitalEnergy':
       return undefined
   }

@@ -1,6 +1,4 @@
-import type {
-  DigimonEvolutionRequirementProps
-} from './DigimonEvolutionRequirement.Type'
+import type { DigimonEvolutionRequirementProps } from './DigimonEvolutionRequirement.Type'
 import { FaBolt, FaMinus, FaPlus } from 'react-icons/fa6'
 
 import {

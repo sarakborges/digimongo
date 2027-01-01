@@ -15,7 +15,4 @@ export const ITEM_CATEGORIES: ItemCategory[] = [
   GIFTS_ITEM_CATEGORY
 ]
 
-export const ITEM_CATALOG: CatalogItem[] = [
-  DIGIMENTAL_COURAGE_ITEM,
-  GIFT_ITEM
-]
+export const ITEM_CATALOG: CatalogItem[] = [DIGIMENTAL_COURAGE_ITEM, GIFT_ITEM]
