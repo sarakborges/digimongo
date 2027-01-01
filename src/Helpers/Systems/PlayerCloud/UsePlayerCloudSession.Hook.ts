@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 import type { Coordinates, WorldSnapshot } from '../../../Types'
 import { initializePlayerCloudSession } from './playerCloudStore.helper'
-import { usePlayerCloudState } from './usePlayerCloudState.hook'
+import { usePlayerCloudState } from './UsePlayerCloudState.Hook'
 
 export function usePlayerCloudSession(position: Coordinates | null) {
   const [hasError, setHasError] = useState(false)
