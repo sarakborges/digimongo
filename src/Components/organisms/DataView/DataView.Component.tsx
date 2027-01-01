@@ -4,7 +4,7 @@ import { ListItem } from '@/DesignSystem/ListItem'
 
 import '@/Components/organisms/DataView/DataView.Style.css'
 import type { DataViewProps } from '@/Components/organisms/DataView/DataView.Type'
-import { GroupedList } from '@/Components/molecules/GroupedList'
+import { CollapsibleListGroup } from '@/Components/molecules/CollapsibleListGroup'
 
 export function DataView<Item extends { id: string | number }>({
   groups,
@@ -18,12 +18,11 @@ export function DataView<Item extends { id: string | number }>({
       data-format={displayFormat}
       role={displayFormat === 'list' ? 'list' : undefined}
     >
-      <GroupedList
-        groups={groups}
-        renderItems={(groupItems) =>
-          displayFormat === 'table' ? (
+      {groups.map(({ label, items }) => (
+        <CollapsibleListGroup key={label} label={label || undefined}>
+          {displayFormat === 'table' ? (
             <DataGrid
-              items={groupItems}
+              items={items}
               getKey={(item) => item.id}
               renderItem={(item) => {
                 const presentation = getPresentation(item)
@@ -39,15 +38,16 @@ export function DataView<Item extends { id: string | number }>({
               }}
             />
           ) : (
-            groupItems.map((item) => {
+            items.map((item) => {
               const presentation = getPresentation(item)
               const description =
                 presentation.description === undefined
                   ? presentation.meta
                   : presentation.description
               const trailing =
-                presentation.trailing === undefined
-                  ? onSelect ? (
+                presentation.trailing !== undefined
+                  ? presentation.trailing
+                  : onSelect ? (
                       <span
                         className="data-view-entry-arrow"
                         aria-hidden="true"
@@ -55,7 +55,6 @@ export function DataView<Item extends { id: string | number }>({
                         ›
                       </span>
                     ) : null
-                  : presentation.trailing
 
               return (
                 <ListItem
@@ -75,9 +74,9 @@ export function DataView<Item extends { id: string | number }>({
                 />
               )
             })
-          )
-        }
-      />
+          )}
+        </CollapsibleListGroup>
+      ))}
     </div>
   )
 }
