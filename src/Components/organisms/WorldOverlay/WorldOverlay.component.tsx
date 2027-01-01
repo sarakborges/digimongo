@@ -7,7 +7,7 @@ import { getTexts } from '@/Helpers/Language'
 import { useGameNavigationStore } from '@/stores/gameNavigation.store'
 import { useGameNotificationsStore } from '@/stores/gameNotifications.store'
 
-import { ToastStack } from '@/Components/organisms/ToastStack'
+import { ToastStack } from '@/Components/organisms/ToastStack/Index'
 import type { WorldOverlayProps } from '@/Components/organisms/WorldOverlay/WorldOverlay.type'
 import { Joystick } from '@/Components/atoms/Joystick/Index'
 import { MapActionButton } from '@/Components/atoms/MapActionButton/Index'

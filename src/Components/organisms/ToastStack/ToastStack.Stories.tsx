@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { ToastStack } from '@/Components/organisms/ToastStack'
+import { ToastStack } from '@/Components/organisms/ToastStack/Index'
 
 const meta = {
   title: 'Components/organisms/ToastStack',
