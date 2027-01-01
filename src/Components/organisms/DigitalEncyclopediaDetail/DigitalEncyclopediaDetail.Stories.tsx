@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
-import { DigitalEncyclopediaDetail } from '@/Components/organisms/DigitalEncyclopediaDetail'
+import { DigitalEncyclopediaDetail } from '@/Components/organisms/DigitalEncyclopediaDetail/Index'
 
 const meta = {
   title: 'Components/organisms/DigitalEncyclopediaDetail',
