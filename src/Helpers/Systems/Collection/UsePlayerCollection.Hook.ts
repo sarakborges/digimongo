@@ -2,6 +2,7 @@ import { useCallback, useRef } from 'react'
 
 import { runPlayerCollectionAction } from './RunPlayerCollectionAction.Helper'
 import { updateDigimonNickname } from './UpdateDigimonNickname.Helper'
+import { useDecomposePlayerDigimon } from './UseDecomposePlayerDigimon.Hook'
 import { usePlayerCollectionData } from './UsePlayerCollectionData.Hook'
 import { useGameNotificationsStore } from '@/Stores/GameNotifications.Store'
 
@@ -14,20 +15,7 @@ export function usePlayerCollection() {
   const collection = usePlayerCollectionData()
   const pendingActionKeys = useRef(new Map<string, string>())
   const inFlightActions = useRef(new Set<string>())
-
-  const decomposeDigimon = useCallback(
-    (digimonId: string) =>
-      runPlayerCollectionAction(
-        'decompose',
-        '/api/players/digimons/decompose',
-        digimonId,
-        { digimonId },
-        pendingActionKeys.current,
-        inFlightActions.current,
-        notifyGameEvent
-      ),
-    [notifyGameEvent]
-  )
+  const decomposeDigimon = useDecomposePlayerDigimon()
 
   const powerUpDigimon = useCallback(
     (digimonId: string) =>

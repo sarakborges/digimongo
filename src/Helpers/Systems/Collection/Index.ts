@@ -6,6 +6,7 @@ export { useDigimonCollectionScreen } from './UseDigimonCollectionScreen.Hook'
 export { getDigimonCollectionSortGroupLabel } from './GetDigimonCollectionSortGroupLabel.Helper'
 export { getDigimonStageIndex } from './GetDigimonStageIndex.Helper'
 export { usePersistentDigimonCollectionSort } from './UsePersistentDigimonCollectionSort.Hook'
+export { useDecomposePlayerDigimon } from './UseDecomposePlayerDigimon.Hook'
 
 export { getDigimonCollectionEmptyState } from './GetDigimonCollectionEmptyState.Helper'
 export { getDigimonCollectionViewPresentation } from './GetDigimonCollectionViewPresentation.Helper'
