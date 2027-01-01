@@ -1,4 +1,4 @@
-import { DataGrid } from '@/DesignSystem/DataGrid'
+import { DataGrid } from '@/DesignSystem/DataGrid/Index'
 import { DataGridEntry } from '@/DesignSystem/DataGridEntry/Index'
 import { ListItem } from '@/DesignSystem/ListItem'
 

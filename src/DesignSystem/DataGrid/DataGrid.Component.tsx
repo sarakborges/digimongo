@@ -1,5 +1,5 @@
-import '@/DesignSystem/DataGrid/DataGrid.style.css'
-import type { DataGridProps } from '@/DesignSystem/DataGrid/DataGrid.type'
+import '@/DesignSystem/DataGrid/DataGrid.Style.css'
+import type { DataGridProps } from '@/DesignSystem/DataGrid/DataGrid.Type'
 
 export function DataGrid<Item>({
   items,
