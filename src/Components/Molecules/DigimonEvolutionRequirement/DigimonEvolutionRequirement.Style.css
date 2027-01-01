@@ -19,14 +19,18 @@
 }
 
 .digimon-evolution-modal-requirement-label [data-slot='artwork'] {
-  display: flex;
-  flex: 0 0 var(--list-item-artwork-size);
-  align-items: center;
-  justify-content: center;
-  width: var(--list-item-artwork-size);
-  height: var(--list-item-artwork-size);
+  display: grid;
+  flex: 0 0 var(--control-height-mini);
+  place-items: center;
+  width: var(--control-height-mini);
+  height: var(--control-height-mini);
 }
 
+.digimon-evolution-modal-requirement-label [data-slot='artwork'][data-size='small'] {
+  flex-basis: var(--space-4);
+  width: var(--space-4);
+  height: var(--space-4);
+}
 .digimon-evolution-modal-requirement-label [data-slot='artwork'] img {
   width: 100%;
   height: 100%;
@@ -44,6 +48,7 @@
   color: var(--palette-cyan);
   font-size: var(--font-size-xs);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .digimon-evolution-modal-requirement-controls {
