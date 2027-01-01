@@ -1,6 +1,7 @@
-import { updatePlayerCloudProfile } from '@/Helpers/Systems/PlayerCloud/Index'
 import { createEmptyPlayerProfileStatistics } from './CreateEmptyPlayerProfileStatistics.Helper'
 import { writePlayerProfile } from './WritePlayerProfile.Helper'
+
+import { updatePlayerCloudProfile } from '@/Helpers/Systems/PlayerCloud/Index'
 
 export async function savePlayerProfile(name: string): Promise<void> {
   const savedProfile = writePlayerProfile({
