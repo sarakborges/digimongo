@@ -1,6 +1,8 @@
-import type { CaptureRewards, DigimonSpecies } from '@/Types/Index'
-
-export type CaptureSuccessAction = 'view-digimon' | 'return-to-map'
+import type {
+  CaptureRewards,
+  CaptureSuccessAction,
+  DigimonSpecies
+} from '@/Types/Index'
 
 export type CaptureSuccessScreenProps = {
   species: DigimonSpecies

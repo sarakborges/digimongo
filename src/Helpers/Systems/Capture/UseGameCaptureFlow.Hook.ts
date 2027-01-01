@@ -5,6 +5,8 @@ import { useDigimonCollectionStore } from '@/Stores/DigimonCollection.Store'
 import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 
+import type { CaptureSuccessAction } from '@/Types/Index'
+
 type UseGameCaptureFlowProps = {
   removeEncounter: (encounterId: string) => Promise<boolean>
 }
@@ -38,18 +40,28 @@ export function useGameCaptureFlow({
     triggerTransition()
   }, [setSelectedEncounter, triggerTransition])
 
-  const handleViewCapturedDigimon = useCallback(() => {
-    if (!lastCapturedDigimon) return
+  const handleCaptureSuccessAction = useCallback(
+    (action: CaptureSuccessAction) => {
+      if (action === 'return-to-map') {
+        clearLastCapture()
+        handleReturnToMap()
+        return
+      }
 
-    selectDigimon(lastCapturedDigimon.id)
-    openDetails('map')
-    clearLastCapture()
-  }, [clearLastCapture, lastCapturedDigimon, openDetails, selectDigimon])
+      if (!lastCapturedDigimon) return
 
-  const handleSuccessReturn = useCallback(() => {
-    clearLastCapture()
-    handleReturnToMap()
-  }, [clearLastCapture, handleReturnToMap])
+      selectDigimon(lastCapturedDigimon.id)
+      openDetails('map')
+      clearLastCapture()
+    },
+    [
+      clearLastCapture,
+      handleReturnToMap,
+      lastCapturedDigimon,
+      openDetails,
+      selectDigimon
+    ]
+  )
 
   return {
     hasCaptureResult: Boolean(lastCapturedDigimon),
@@ -62,8 +74,7 @@ export function useGameCaptureFlow({
     handleCaptureSuccess: captureSuccess.handleCaptureSuccess,
     handleCaptureFlee,
     handleCaptureExit,
-    handleViewCapturedDigimon,
-    handleSuccessReturn,
+    handleCaptureSuccessAction,
     handleCaptureFlashEnd: captureSuccess.handleCaptureFlashEnd
   }
 }

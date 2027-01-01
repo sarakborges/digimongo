@@ -111,11 +111,7 @@ export function Game() {
                   rewards={world.capture.lastCaptureRewards}
                   saveError={world.capture.captureSaveError}
                   onRetry={world.capture.retryCaptureSave}
-                  onAction={(action) =>
-                    action === 'view-digimon'
-                      ? world.capture.handleViewCapturedDigimon()
-                      : world.capture.handleSuccessReturn()
-                  }
+                  onAction={world.capture.handleCaptureSuccessAction}
                 />
               )}
               {world.capture.captureFlashVisible && (

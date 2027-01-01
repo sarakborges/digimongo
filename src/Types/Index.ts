@@ -7,6 +7,7 @@ export type {
   AccessPointItemReward,
   AccessPointRewards
 } from './AccessPointInteraction.Type'
+export type { CaptureSuccessAction } from './CaptureSuccessAction.Type'
 export type {
   AttributeCodeReward,
   CaptureRewards,
