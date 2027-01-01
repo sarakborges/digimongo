@@ -10,8 +10,8 @@ import {
   useCaptureSuccess
 } from '@/Helpers/Systems/Capture'
 
-import '@/Components/pages/CaptureScreen/CaptureScreen.style.css'
-import type { CaptureScreenProps } from '@/Components/pages/CaptureScreen/CaptureScreen.type'
+import '@/Components/pages/CaptureScreen/CaptureScreen.Style.css'
+import type { CaptureScreenProps } from '@/Components/pages/CaptureScreen/CaptureScreen.Type'
 import { CaptureArena } from '@/Components/organisms/CaptureArena/Index'
 import { CaptureFailureResult } from '@/Components/organisms/CaptureFailureResult/Index'
 import { CaptureHeader } from '@/Components/molecules/CaptureHeader/Index'

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.constants'
 
-import { CaptureScreen } from '@/Components/pages/CaptureScreen/CaptureScreen.component'
+import { CaptureScreen } from '@/Components/pages/CaptureScreen/Index'
 
 const species = Object.values(DIGIMON_SPECIES)[0]
 const encounter: DigimonEncounter = {
