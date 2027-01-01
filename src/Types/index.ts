@@ -115,4 +115,4 @@ export type {
 } from './WorldSnapshot.type'
 export type { DigimonDecomposeActionResult } from './DigimonDecomposeActionResult.Type'
 export type { GameNotification } from './GameNotification.type'
-export type { DigimonTrainingConfirmationDetails } from './DigimonTrainingConfirmationDetails.type'
+export type { DigimonTrainingConfirmationDetails } from './DigimonTrainingConfirmationDetails.Type'
