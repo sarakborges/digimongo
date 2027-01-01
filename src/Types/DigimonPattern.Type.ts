@@ -1,9 +1,4 @@
-export type DigimonPatternRequirementType =
-  | 'digitalEnergy'
-  | 'fieldCode'
-  | 'attributeCode'
-  | 'speciesCode'
-  | 'item'
+export type DigimonPatternRequirementType = 'digitalEnergy' | 'fieldCode' | 'attributeCode' | 'speciesCode' | 'item'
 
 export type DigimonPatternRequirement = {
   type: DigimonPatternRequirementType
