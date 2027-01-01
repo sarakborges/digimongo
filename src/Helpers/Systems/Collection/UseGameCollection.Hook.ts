@@ -32,12 +32,6 @@ export function useGameCollection() {
     [collection, selectedDigimonId]
   )
 
-  const handleRename = useCallback(
-    (digimonId: string, nickname: string) =>
-      updateDigimonNickname(digimonId, nickname),
-    [updateDigimonNickname]
-  )
-
   const handleTrain = useCallback(async (): Promise<boolean> => {
     if (!selectedDigimon) return false
 
@@ -64,7 +58,7 @@ export function useGameCollection() {
   }, [decomposeDigimon, returnFromDetails, selectDigimon, selectedDigimon])
 
   return {
-    handleRename,
+    handleRename: updateDigimonNickname,
     handleTrain,
     handleEvolve,
     handleDecompose
