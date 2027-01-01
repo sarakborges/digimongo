@@ -16,6 +16,6 @@ export function useScreenTransition() {
   return {
     transitionKey,
     triggerTransition,
-    completeTransition
+    completeTransition,
   }
 }
