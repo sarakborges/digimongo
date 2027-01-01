@@ -1,20 +1,21 @@
 import { useMemo, useState } from 'react'
 
 import { getTextLocale, getTexts } from '@/Helpers/Language'
-
-import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
 import {
+  formatFriendCode,
   getGroupedVisibleFriends,
   getVisibleFriends,
   usePlayerFriends
 } from '@/Helpers/Systems/Friends/Index'
 import { usePlayerProfileScreenStore } from '@/stores/playerProfileScreen.store'
 
+import { HeaderSearch } from '@/DesignSystem/HeaderSearch'
+
+import { PlayerAvatarIcon } from '@/Components/atoms/PlayerAvatarIcon'
 import { EmptyState } from '@/Components/molecules/EmptyState'
-import { GroupedList } from '@/Components/molecules/GroupedList'
-import { ScrollArea } from '@/Components/atoms/ScrollArea'
 import { FriendGiftStatus } from '@/Components/molecules/FriendGiftStatus'
-import { FriendListItem } from '@/Components/molecules/FriendListItem'
+import { ScrollArea } from '@/Components/atoms/ScrollArea'
+import { DataView } from '@/Components/organisms/DataView/Index'
 
 export function FriendList() {
   const [searchTerm, setSearchTerm] = useState('')
@@ -65,25 +66,25 @@ export function FriendList() {
         onChange={setSearchTerm}
       />
       {visibleFriends.length > 0 ? (
-        <ScrollArea role="list">
-          <GroupedList
+        <ScrollArea>
+          <DataView
             groups={groupedFriends}
-            renderItems={(items) =>
-              items.map((friend) => (
-                <FriendListItem
-                  key={friend.id}
-                  name={friend.name}
-                  friendCode={friend.friendCode}
-                  onClick={() => selectFriend(friend.id)}
-                  status={
-                    <FriendGiftStatus
-                      receivedAt={friend.pendingGiftReceivedAt}
-                      sentAt={friend.pendingGiftSentAt}
-                    />
-                  }
-                />
-              ))
-            }
+            displayFormat="list"
+            getPresentation={(friend) => ({
+              visual: <PlayerAvatarIcon />,
+              title: friend.name,
+              description: (
+                <>
+                  <span>{formatFriendCode(friend.friendCode)}</span>
+                  <FriendGiftStatus
+                    receivedAt={friend.pendingGiftReceivedAt}
+                    sentAt={friend.pendingGiftSentAt}
+                  />
+                </>
+              ),
+              trailing: null
+            })}
+            onSelect={(friend) => selectFriend(friend.id)}
           />
         </ScrollArea>
       ) : (
