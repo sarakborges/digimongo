@@ -1,5 +1,6 @@
-import { CapturedAt } from './CapturedAt.component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { CapturedAt } from '@/Components/molecules/CapturedAt/Index'
 
 const meta = {
   title: 'Components/molecules/CapturedAt',

@@ -1,7 +1,7 @@
 import { getTextLocale, getTexts } from '@/Helpers/Language'
 
-import '@/Components/molecules/CapturedAt/CapturedAt.style.css'
-import type { CapturedAtProps } from '@/Components/molecules/CapturedAt/CapturedAt.type'
+import '@/Components/molecules/CapturedAt/CapturedAt.Style.css'
+import type { CapturedAtProps } from '@/Components/molecules/CapturedAt/CapturedAt.Type'
 
 export function CapturedAt({
   capturedAt,

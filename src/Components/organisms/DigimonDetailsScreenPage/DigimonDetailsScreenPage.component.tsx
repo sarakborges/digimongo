@@ -6,7 +6,7 @@ import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon'
 import { getTexts } from '@/Helpers/Language'
 
 import { DigimonAttacksSection } from '@/Components/organisms/DigimonAttacksSection'
-import { CapturedAt } from '@/Components/molecules/CapturedAt'
+import { CapturedAt } from '@/Components/molecules/CapturedAt/Index'
 import { DigimonEvaluation } from '@/Components/organisms/DigimonEvaluation'
 import { DigimonHero } from '@/Components/organisms/DigimonHero'
 import '@/Components/organisms/DigimonDetailsScreenPage/DigimonDetailsScreenPage.style.css'
