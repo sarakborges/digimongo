@@ -41,21 +41,13 @@ export function DataView<Item extends { id: string | number }>({
           ) : (
             groupItems.map((item) => {
               const presentation = getPresentation(item)
-
-              return (
-                <ListItem
-                  key={item.id}
-                  leading={presentation.visual}
-                  content={
-                    <>
-                      <strong data-slot="title">{presentation.title}</strong>
-                      {presentation.meta != null && (
-                        <span data-slot="description">{presentation.meta}</span>
-                      )}
-                    </>
-                  }
-                  trailing={
-                    onSelect ? (
+              const description =
+                presentation.description === undefined
+                  ? presentation.meta
+                  : presentation.description
+              const trailing =
+                presentation.trailing === undefined
+                  ? onSelect ? (
                       <span
                         className="data-view-entry-arrow"
                         aria-hidden="true"
@@ -63,7 +55,22 @@ export function DataView<Item extends { id: string | number }>({
                         ›
                       </span>
                     ) : null
+                  : presentation.trailing
+
+              return (
+                <ListItem
+                  key={item.id}
+                  leading={presentation.visual}
+                  leadingSize={presentation.leadingSize}
+                  content={
+                    <>
+                      <strong data-slot="title">{presentation.title}</strong>
+                      {description != null && (
+                        <span data-slot="description">{description}</span>
+                      )}
+                    </>
                   }
+                  trailing={trailing}
                   onClick={onSelect ? () => onSelect(item) : undefined}
                 />
               )

@@ -6,6 +6,9 @@ export type DataViewItemPresentation = {
   visual: ReactNode
   title: ReactNode
   meta?: ReactNode
+  description?: ReactNode | null
+  trailing?: ReactNode | null
+  leadingSize?: 'artwork'
 }
 
 export type DataViewProps<Item extends { id: string | number }> = {
