@@ -76,9 +76,7 @@ export function DigimonTrainingPanelResources({
           trailing={
             <strong
               className="digimon-training-panel-resource-value"
-              data-insufficient={
-                resource.insufficient ? 'true' : undefined
-              }
+              data-insufficient={resource.insufficient ? 'true' : undefined}
               aria-label={resource.ariaLabel}
             >
               {resource.value}
