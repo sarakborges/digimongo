@@ -1,6 +1,6 @@
 import type {
   RewardResourceListProps
-} from '@/Components/Molecules/RewardResourceList/RewardResourceList.Type'
+} from '@/Components/Molecules/RewardResourceList/Index'
 import '@/Components/Molecules/RewardResourceList/RewardResourceList.Style.css'
 
 export function RewardResourceList({
