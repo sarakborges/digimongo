@@ -17,10 +17,3 @@ export const Default: Story = {
     onSelect: () => undefined
   }
 }
-
-export const Selectable: Story = {
-  args: {
-    species: AGUMON_SPECIES,
-    onSelect: () => undefined
-  }
-}
