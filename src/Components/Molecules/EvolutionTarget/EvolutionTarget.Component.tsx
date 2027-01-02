@@ -1,6 +1,5 @@
 import type { EvolutionTargetProps } from './EvolutionTarget.Type'
 
-import { getDigimonAttributePresentation } from '@/Helpers/Digimon/Index'
 import { getTexts } from '@/Helpers/Language/Index'
 
 import { Button } from '@/DesignSystem/Button/Index'
@@ -11,10 +10,6 @@ import { DigimonClassification } from '@/Components/Molecules/DigimonClassificat
 import './EvolutionTarget.Style.css'
 
 export function EvolutionTarget({ species, onSelect }: EvolutionTargetProps) {
-  const { attribute, attributeImage } = getDigimonAttributePresentation(
-    species.attribute
-  )
-
   return (
     <Button
       variant="navy"
@@ -33,11 +28,7 @@ export function EvolutionTarget({ species, onSelect }: EvolutionTargetProps) {
       </span>
       <span className="digimon-evolution-card-target-info">
         <strong data-slot="name">{species.name}</strong>
-        <DigimonClassification
-          attribute={attribute}
-          attributeImage={attributeImage}
-          fields={species.fields ?? []}
-        />
+        <DigimonClassification species={species} />
         <span className="button" data-slot="evolve-button">
           {getTexts('DIGIMON_EVOLUTION_BUTTON')}
         </span>
