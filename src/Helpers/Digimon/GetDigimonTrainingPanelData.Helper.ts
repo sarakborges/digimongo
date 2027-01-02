@@ -1,7 +1,6 @@
 import { getDigimonCp } from './GetDigimonCp.Helper'
 import { getDigimonTrainingCost } from './GetDigimonTrainingCost.Helper'
 
-import type { CapturedDigimon, DigimonSpecies } from '@/Types/Index'
 import type {
   DigimonTrainingConfirmationDetails,
   GetDigimonTrainingPanelDataProps
