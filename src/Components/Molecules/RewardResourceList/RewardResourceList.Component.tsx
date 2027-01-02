@@ -1,5 +1,4 @@
 import type { Props } from '@/Components/Molecules/RewardResourceList/Index'
-
 import '@/Components/Molecules/RewardResourceList/RewardResourceList.Style.css'
 
 export function RewardResourceList({
