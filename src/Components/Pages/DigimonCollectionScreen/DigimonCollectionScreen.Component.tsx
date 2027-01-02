@@ -1,17 +1,10 @@
-import { useDigimonCollectionStore } from '@/Stores/DigimonCollection.Store'
-import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 
 import { DIGIMON_COLLECTION_TAB_VALUES } from '@/Constants/DigimonCollection.Constants'
 
 import { getTexts } from '@/Helpers/Language/Index'
 import {
-  getDigimonCollectionEmptyState,
-  getDigimonCollectionSortOptions,
-  getDigimonCollectionTabOptions,
-  getDigimonCollectionViewPresentation,
   useDigimonCollectionScreen
 } from '@/Helpers/Systems/Collection/Index'
-import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas/Index'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs/Index'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
@@ -25,13 +18,7 @@ import { ListSortScreen } from '@/Components/Organisms/ListSortScreen/Index'
 import { ScreenLayout } from '@/Components/Templates/ScreenLayout/Index'
 
 export function DigimonCollectionScreen() {
-  const { digitamas } = usePlayerDigitamas()
   const screen = useDigimonCollectionScreen()
-  const tabs = getDigimonCollectionTabOptions(
-    screen.collectionCount,
-    digitamas.length
-  )
-  const sortOptions = getDigimonCollectionSortOptions()
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
     tabValues: DIGIMON_COLLECTION_TAB_VALUES,
@@ -52,7 +39,7 @@ export function DigimonCollectionScreen() {
       tabs={
         <TabBar
           activeTab={screen.activeTab}
-          tabs={tabs}
+          tabs={screen.tabs}
           ariaLabel={getTexts('GAME_COLLECTION_SCREEN_LABEL')}
           onChange={swipe.navigateTo}
         />
@@ -66,7 +53,7 @@ export function DigimonCollectionScreen() {
             <ListSortScreen
               sortValue={screen.sortMethod}
               sortDirection={screen.sortDirection}
-              sortOptions={sortOptions}
+              sortOptions={screen.sortOptions}
               sortMenuLabel={getTexts('GAME_COLLECTION_SORT_MENU_LABEL')}
               onSortChange={screen.handleSortMethodChange}
             />
@@ -97,7 +84,7 @@ export function DigimonCollectionScreen() {
                 onSearchChange={screen.setSearchTerm}
               />
             ) : (
-              <DigitamaCollectionList digitamas={digitamas} />
+              <DigitamaCollectionList digitamas={screen.digitamas} />
             )}
           </ContentPanel>
         )}

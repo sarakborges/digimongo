@@ -4,6 +4,8 @@ import { getVisibleDigimons } from './GetVisibleDigimons.Helper'
 import { getDigimonCollectionSortGroupLabel } from './GetDigimonCollectionSortGroupLabel.Helper'
 import { usePersistentDigimonCollectionSort } from './UsePersistentDigimonCollectionSort.Hook'
 import { usePlayerCollectionData } from './UsePlayerCollectionData.Hook'
+import { getDigimonCollectionSortOptions } from './GetDigimonCollectionSortOptions.Helper'
+import { getDigimonCollectionTabOptions } from './GetDigimonCollectionTabOptions.Helper'
 import { useDigimonCollectionStore } from '@/Stores/DigimonCollection.Store'
 import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 
@@ -14,10 +16,12 @@ import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 import { getTextLocale } from '@/Helpers/Language/Index'
 import { getDigimonCollectionSortDefaultDirection } from '@/Helpers/Systems/Profile/GetDigimonCollectionSortDefaultDirection.Helper'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
+import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas/Index'
 import { getNextSortDirection, groupSortedItems } from '@/Helpers/Systems/Sorting/Index'
 
 export function useDigimonCollectionScreen() {
   const collection = usePlayerCollectionData()
+  const { digitamas } = usePlayerDigitamas()
   const { profile } = usePlayerProfile()
   const activeGameScreen = useGameNavigationStore(
     (state) => state.activeGameScreen
@@ -45,6 +49,8 @@ export function useDigimonCollectionScreen() {
     }
   )
   const { method: sortMethod, direction: sortDirection } = sort
+  const tabs = getDigimonCollectionTabOptions(collection.length, digitamas.length)
+  const sortOptions = getDigimonCollectionSortOptions()
   const locale = getTextLocale()
 
   const visibleDigimons = useMemo(
@@ -95,6 +101,9 @@ export function useDigimonCollectionScreen() {
     isVisible: activeGameScreen !== 'details',
     handleBackToMenu,
     collectionCount: collection.length,
+    digitamas,
+    tabs,
+    sortOptions,
     searchTerm,
     setSearchTerm,
     displayFormat,
