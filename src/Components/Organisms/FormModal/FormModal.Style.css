@@ -1,0 +1,21 @@
+.form-modal {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.form-modal-title {
+  margin: 0;
+  color: var(--palette-white);
+  font-size: var(--font-size-xl);
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.form-modal-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  width: 100%;
+}

@@ -61,7 +61,40 @@ Regras:
 - Componentes auxiliares não devem ser declarados dentro do módulo de outro
   componente quando tiverem responsabilidade ou ciclo de vida próprios; devem
   ter módulo independente.
-- Exceção técnica atualmente revisada: `src/Components/Main/Game/GameSceneScreenLayers/GameSceneScreenLayers.component.tsx` permanece acima de 100 linhas porque é exclusivamente a raiz de composição que conecta o controller às três camadas de tela já separadas. Dividi-la em wrappers de repasse acrescentaria indireção sem responsabilidade própria; passar o controller inteiro às camadas aumentaria o acoplamento. Reavaliar quando os contratos dessas camadas mudarem.
+
+### Atomic Design — obrigatório
+
+Todos os componentes de aplicação devem ser organizados diretamente em uma destas categorias:
+
+```text
+src/Components/
+  atoms/
+  molecules/
+  organisms/
+  templates/
+  pages/
+```
+
+- **Atoms:** unidades visuais fundamentais, sem composição de outras partes da aplicação.
+- **Molecules:** combinações coesas de átomos que executam uma função de interface.
+- **Organisms:** seções completas da interface, compostas por átomos e moléculas.
+- **Templates:** estruturas de página e layouts reutilizáveis, sem conteúdo de uma tela específica.
+- **Pages:** telas concretas, conectadas aos dados e aos sistemas da aplicação.
+
+Cada componente deve estar em exatamente uma camada. Classificar pela responsabilidade real, não pelo tamanho, nome atual ou consumidor. Não manter diretórios adicionais por área ou domínio abaixo dessas camadas.
+
+O `DesignSystem`, mantido diretamente em `src/` e independente de gameplay, fica restrito a primitivos compartilhados, conceitualmente pertencentes à camada de atoms. Não duplicar um primitivo no `DesignSystem` e em `Components/atoms`.
+
+Um elemento nativo isolado, como um `span`, não justifica por si só um componente. Criar um átomo somente quando houver semântica, apresentação, comportamento, acessibilidade ou reutilização próprios.
+
+### GameData e catálogos
+
+- Cada entidade individual deve ter um arquivo `.ts` próprio no diretório do domínio, com sufixo semântico. O nome-base preserva o identificador canônico do catálogo: Digimons mantêm a grafia oficial em PascalCase (`Agumon.digimon.ts`, `DORUmon.digimon.ts`); catálogos com identificadores normalizados usam kebab-case (`san-no-awa-fast.attack.ts`, `digimental-courage.item.ts`, `baumon-to-loogamon.pattern.ts`); `ReferenceAttacks` preserva os identificadores estáveis em minúsculas (`drillhornspecial.reference-attack.ts`). Não alterar a grafia de nomes oficiais nem inventar separadores para IDs que não os possuem.
+- O `index.ts` do domínio exporta explicitamente as entidades desse diretório. Não criar arquivos que apenas reexportem módulos intermediários sem agregar uma API útil.
+- Não manter catálogos de entidades como grandes arrays JSON quando cada entrada pode ser um arquivo tipado individual.
+- Pools, perfis, modificadores, pontos e áreas de spawn são dados de domínio exclusivos do backend. Não manter cópias desses dados no frontend.
+- O frontend recebe instâncias já resolvidas em `WorldSnapshot.spawns` pelo `world.snapshot`; não seleciona espécies, aplica pesos/modificadores nem gera encontros naturais.
+- Não usar `catalog-manifest`; a lista de entidades é determinada pelos exports do diretório do domínio.
 
 ### Sistemas, helpers e domínio
 
@@ -74,13 +107,13 @@ src/
     reset.css
     vars.css
   Components/
-    Global/
-    Main/
-      Game/
-      Onboarding/
+    atoms/
+    molecules/
+    organisms/
+    templates/
+    pages/
   DesignSystem/
-    Button/
-    Input/
+  stores/
   Helpers/
     Systems/
       SystemName/
@@ -97,8 +130,8 @@ public/
 ```
 
 - `DesignSystem` fica diretamente em `src/DesignSystem`, fora de `Components`.
-- `Components/Global` é reservado exclusivamente a componentes de interface realmente compartilhados por áreas distintas. Não é uma pasta genérica para componentes que não se encaixam em outro lugar.
-- Componentes de uma área ficam agrupados no contexto correspondente, como `Components/Main/Game` e `Components/Main/Onboarding`. Componentes auxiliares de uma área ficam dentro dela.
+- Os componentes de aplicação ficam exclusivamente nas cinco camadas de Atomic Design; não manter agrupamentos paralelos por área (`Global`, `Main`, `Game`) ou diretórios de contexto que recriem hierarquias arbitrárias.
+- Os diretórios de cada componente ficam como irmãos dentro da camada correspondente. Nunca aninhar um componente no diretório de outro.
 - CSS global e tokens ficam em `src/Assets`; estilos específicos permanecem ao lado dos componentes.
 - Imagens estáticas servidas sem import ficam em `public/<categoria>`, organizadas por finalidade, como `public/digimons`.
 - Hooks de React ficam em `Helpers/Systems/<System>` e seguem o padrão `use<Name>.hook.ts`.
@@ -109,51 +142,57 @@ public/
 - Não colocar regras de gameplay dentro de componentes de apresentação.
 - Não acessar APIs externas, armazenamento ou DOM em helpers que deveriam ser funções puras.
 - Manter uma única fonte de verdade para cada estado. Não duplicar estado derivável.
+- Stores Zustand ficam em `src/stores`, separados dos hooks de integração e dos helpers. Um store representa somente estado/ações realmente compartilhados; dados remotos permanecem no TanStack Query.
 
 ## 2. Convenções de nomenclatura
 
-- Componentes e tipos: `PascalCase`.
-- Funções, variáveis, props e hooks: `camelCase`.
-- Constantes globais: `SCREAMING_SNAKE_CASE`.
-- Arquivos de componente: `ComponentName.component.tsx`.
-- Arquivos de hook: `useFeatureName.hook.ts`.
-- Arquivos de estilo: `ComponentName.style.css`.
-- Classes CSS: nomes semânticos, em kebab-case e escopados pelo componente.
+Todos os nomes de diretórios e todos os nomes-base de arquivos do código da aplicação usam **PascalCase**. Não misturar camelCase, kebab-case ou snake_case em nomes de arquivos ou diretórios. As extensões técnicas (`.ts`, `.tsx`, `.css`, `.json`, `.md`, `.png` etc.) permanecem em minúsculas.
 
-Seguir o padrão de classes usado no Into the Digital World: nomes planos, semânticos e em kebab-case, com o nome do componente como prefixo. O projeto não utiliza a sintaxe BEM.
+### Diretórios
 
-Exemplos do padrão real:
+- Todas as camadas de Atomic Design usam PascalCase: `Atoms`, `Molecules`, `Organisms`, `Templates` e `Pages`.
+- Cada diretório de componente usa PascalCase e fica diretamente dentro de sua camada: `Components/Organisms/DataView`. Não criar subdiretórios por domínio dentro das camadas nem aninhar um componente no diretório de outro.
+- Diretórios de componentes do `DesignSystem` usam PascalCase: `DesignSystem/DataGrid`.
+- Diretórios de domínio e sistema usam PascalCase: `Helpers/Systems/PlayerCloud`, `Helpers/DigimonEvolution`, `GameData/ReferenceAttacks` e `Stores`.
+- Novos diretórios dentro de `src` sempre usam PascalCase, inclusive diretórios de stores, assets, helpers, tipos e dados.
+- Diretórios exigidos com grafia fixa por ferramentas ou runtimes (por exemplo, `src`, `.github` e diretórios de dependências) preservam o nome exigido. Essa exceção não se aplica a diretórios criados pela aplicação.
 
-```css
-.dialog {
-}
-.dialog-speaker {
-}
-.dialog-text {
-}
-.dialog-internal-text {
-}
-.dialog-hidden {
-}
-.start-screen-options {
-}
-.insert-player-name {
-}
-```
+### Arquivos
 
-Regras para classes:
+Todo o nome-base do arquivo, incluindo o segmento que identifica sua responsabilidade, usa PascalCase. Somente a extensão real do formato permanece minúscula.
 
-- Cada elemento do DOM deve ter **no máximo uma classe CSS**. Não empilhar a classe-base com classes de estado, layout ou aparência; não montar arrays de classes, usar `join` ou alternar `className` condicionalmente.
-- Usar uma única classe semântica e estável para identificar o elemento/componente. Estados, posições e diferenças de apresentação devem ser expressos por atributos `data-*`.
-- Variantes dos componentes de `DesignSystem` devem ser declaradas por props semânticas, como `variant` e `size`, e refletidas em atributos `data-*`. Não usar `className` arbitrário para personalizar esses componentes.
-- Primitivos compartilhados do design system, como `Button`, `Input` e `Modal`, não devem expor passagem livre de `className`; adicionar uma variante/prop explícita quando uma necessidade de apresentação for realmente compartilhada.
-- Não usar delimitadores BEM `__` ou `--` em novas classes.
-- Manter os nomes semânticos e específicos do componente; não usar nomes vagos como `.wrapper`, `.container`, `.content` ou `.active` sem contexto.
-- Usar nesting dos estilos quando isso melhorar a leitura; no CSS atual, manter seletores explícitos e próximos ao componente.
-- Não depender de seletores globais para estilizar componentes.
-- Não usar IDs como mecanismo de estilização.
-- Não criar classes para elementos que não precisem de estilo ou identificação própria.
-- Ao alterar código legado, preservar classes existentes que não façam parte do escopo; renomeá-las apenas quando a migração estiver incluída na tarefa.
+| Responsabilidade         | Padrão                          | Exemplo                                               |
+| ------------------------ | ------------------------------- | ----------------------------------------------------- |
+| Componente               | `ComponentName.Component.tsx`   | `DataView.Component.tsx`                              |
+| Estilo do componente     | `ComponentName.Style.css`       | `DataView.Style.css`                                  |
+| Story do componente      | `ComponentName.Stories.tsx`     | `DataView.Stories.tsx`                                |
+| Tipo local do componente | `ComponentName.Type.ts`         | `DataView.Type.ts`                                    |
+| Hook React               | `UseFeatureName.Hook.ts`        | `UsePlayerProfile.Hook.ts`                            |
+| Função helper            | `FunctionName.Helper.ts`        | `GetPlayerLevel.Helper.ts`                            |
+| Store Zustand            | `StoreName.Store.ts`            | `GameNavigation.Store.ts`                             |
+| Módulo de estado         | `StateName.State.ts`            | `PlayerCloudSession.State.ts`                         |
+| Classe de erro           | `ErrorName.Error.ts`            | `PlayerCloudRequestError.Error.ts`                    |
+| Tipo compartilhado       | `TypeName.Type.ts`              | `DigimonField.Type.ts`                                |
+| Entidade Digimon         | `SpeciesName.Digimon.ts`        | `Agumon.Digimon.ts`, `DoruMon.Digimon.ts`             |
+| Entidade de catálogo     | `EntityName.EntityType.ts`      | `DigimentalCourage.Item.ts`, `SanNoAwaFast.Attack.ts` |
+| Ataque de referência     | `AttackName.ReferenceAttack.ts` | `Drillhornspecial.ReferenceAttack.ts`                 |
+| Textos de interface      | `DomainName.Texts.ts`           | `Authentication.Texts.ts`                             |
+| Barrel                   | `Index.ts`                      | `Components/Organisms/DataView/Index.ts`              |
+
+Regras complementares:
+
+- Componentes, diretórios, arquivos, tipos, hooks, helpers, stores e entidades nomeados em arquivos seguem PascalCase. Identificadores dentro do código continuam seguindo suas regras próprias de linguagem: variáveis/funções em camelCase e constantes em SCREAMING_SNAKE_CASE.
+- Os sufixos semânticos (`Component`, `Style`, `Stories`, `Type`, `Hook`, `Helper`, `Store`, `State`, `Error`, `Item`, `Attack`, `Pattern`, `Digimon`, `ReferenceAttack`, `Texts`) também usam PascalCase.
+- Não usar `index.ts`; barrels públicos chamam-se `Index.ts`.
+- Preservar no conteúdo os IDs, valores, nomes oficiais e chaves de domínio. A conversão do nome do arquivo para PascalCase não altera dados, IDs, exports nem nomes de espécies.
+- Ao renomear arquivos ou diretórios, atualizar todos os imports, exports, referências dinâmicas, configurações, stories, scripts e caminhos de assets afetados no mesmo conjunto de mudança.
+- Arquivos que ferramentas externas exigem com nome literal (por exemplo, `package.json`, `tsconfig.json`, `.gitignore` e workflows em `.github`) são exceções técnicas; não criar novos arquivos da aplicação usando essas convenções.
+
+### Classes CSS
+
+Classes CSS não são nomes de arquivos nem diretórios. Elas continuam em kebab-case, sem BEM, sem classes condicionais empilhadas e com estados expressos por atributos `data-*`.
+
+Cada elemento do DOM deve ter no máximo uma classe CSS. Manter classes semânticas, estáveis e escopadas pelo componente. Variantes compartilhadas devem ser expressas por props semânticas e atributos `data-*`
 
 ## 3. Formatação e organização do código
 
@@ -199,10 +238,10 @@ Os imports devem manter os grupos visualmente separados por uma linha em branco.
 - Manter estilos globais, reset e variáveis em `src/Assets`.
 - Manter imagens estáticas em `public`, separadas por categoria; não deixar arquivos de imagem soltos dentro de `src`.
 - Reutilizar tokens e variáveis CSS existentes antes de criar valores duplicados.
-- Valores compartilhados de espaçamento, tipografia, ícones, controles, bordas, raios e transições devem reutilizar tokens globais existentes. Não criar tokens globais para valores exclusivos de um componente.
-- A interface usa um único tempo padrão de transição (`--ui-transition-duration`). Tempos de animações cíclicas ou efeitos específicos, quando realmente diferentes por comportamento, permanecem locais ao stylesheet que os implementa.
-- Tokens globais de dimensão devem representar escalas realmente compartilhadas, não medidas exclusivas de um componente. Larguras de conteúdo devem usar no máximo quatro níveis compartilhados (`small`, `medium`, `large` e `expanded`), além das dimensões-base da viewport do jogo.
-- Medidas fixas específicas de um único componente devem permanecer diretamente no stylesheet do próprio componente, em `px`; não criar variáveis globais ou tokens locais apenas para esconder um único literal. Reutilizar tokens globais existentes quando houver equivalência semântica real.
+- Valores fixos de espaçamento, tipografia, ícones, controles, bordas, raios, dimensões e tempos de transição/animação devem ser definidos como tokens em `src/Assets/Vars.css` e consumidos por `var()`. Não deixar literais dimensionais (`px`) ou temporais (`ms`/`s`) nos stylesheets, inclusive para medidas exclusivas de um componente ou ilustração.
+- Reutilizar tokens globais existentes sempre que houver equivalência semântica. Quando um valor se repetir em componentes diferentes e ainda não houver token equivalente, criar um token compartilhado nomeado pela finalidade comum.
+- A interface usa `--ui-transition-duration` como tempo padrão de transição. Durações específicas de comportamento, como efeitos de captura ou ciclos de animação, também devem usar tokens semânticos globais; não inserir durações literais nos stylesheets.
+- Reduzir tokens removendo somente definições sem consumidores, consolidando tokens duplicados ou equivalentes e reutilizando escalas compartilhadas. Não reduzir a contagem transferindo valores fixos para literais CSS. Larguras de conteúdo devem continuar limitadas aos quatro níveis (`small`, `medium`, `large` e `expanded`), além das dimensões-base da viewport do jogo.
 - Unidades de viewport (`vw`, `vh`, `dvw`, `dvh` e equivalentes) são permitidas como exceção quando a medida acompanha diretamente os limites ou o cálculo de escala da viewport, como a superfície que ocupa a janela. Não usá-las para dimensionar componentes fixos dentro do viewport do jogo; esses valores continuam em `px` por meio de tokens. Percentuais permanecem permitidos apenas para preenchimento fluido, proporções relativas ao contêiner e alinhamentos dependentes do tamanho do contêiner. `rem` e `em` não devem definir medidas dimensionais. Tempos de animação usam `ms`/`s` em tokens, não `px`.
 - Não introduzir props/atributos `variant`, `gutter`, `spacing`, `contentSpacing` ou equivalentes sem diferença real de comportamento ou semântica. Variações que só alteram um gap/padding de um único consumidor pertencem ao CSS do componente dono.
 - As telas do jogo devem compartilhar o contrato único de `GameScreenLayout`; não duplicar props de espaçamento nem criar variantes paralelas da mesma área rolável.
@@ -214,31 +253,15 @@ Os imports devem manter os grupos visualmente separados por uma linha em branco.
 - Valores dinâmicos de apresentação podem usar CSS custom properties; não espalhar estilos inline estáticos.
 - Não adicionar dependências visuais ou bibliotecas sem necessidade demonstrável.
 
-## 4.1 Catálogos de gameplay
-
-- Os catálogos-fonte de gameplay em `src/GameData/Catalogs` devem ser módulos
-  TypeScript (`.ts`) com os dados declarados diretamente no próprio arquivo.
-- Cada catálogo deve exportar seus dados com tipos de domínio explícitos,
-  preferencialmente usando `satisfies` ou anotações de tipo; não importar JSON
-  apenas para aplicar casts ou reexportar seu conteúdo.
-- Não criar arquivos adaptadores cuja única responsabilidade seja importar um
-  catálogo JSON e expô-lo como TypeScript. Consumidores devem importar o módulo
-  TypeScript que contém os dados.
-- Manter os registros de espécies em módulos TypeScript individuais dentro de
-  `src/GameData/Catalogs/digimons`; o agregador de espécies pode importar esses
-  módulos para preservar a API pública do catálogo.
-- Pools, perfis, modificadores, pontos e áreas de spawn são dados de domínio
-  exclusivos do backend. Não manter cópias desses dados em `public` no frontend.
-- O frontend recebe instâncias já resolvidas em `WorldSnapshot.spawns` pelo
-  `world.snapshot`; não seleciona espécies, aplica pesos/modificadores ou gera
-  encontros naturais.
-
-## 4.2 Localização de textos
+## 4.1 Localização de textos
 
 - Todo texto visível ao jogador deve ficar em catálogos de idioma dentro de `src/GameData/Texts/<Language>`, seguindo a organização do Into the Digital World.
 - Componentes e hooks devem obter textos com `getTexts`, de `src/Helpers/Language`; não inserir cópias literais em JSX, atributos acessíveis, títulos, placeholders, mensagens de erro ou notificações.
 - Textos compartilhados ficam agrupados por domínio em arquivos `*.texts.ts`, exportados pelo `index.ts` do idioma.
 - Use chaves explícitas e parâmetros nomeados no formato `{{NAME}}` para valores dinâmicos. Não concatenar frases localizadas em componentes.
+- Strings com interpolação JavaScript devem usar template literals (crases) e interpolação real, como `Hello ${content}`; não escrever `{content}` como placeholder literal dentro de uma string entre aspas simples.
+- Para textos localizados em `*.texts.ts` com tokens substituídos por `getTexts` (ex.: `{{NAME}}`), usar template literals com crases, preservando os tokens; não trocar esses marcadores por `${NAME}` nem alterar o contrato do helper.
+- Não manter `General` como diretório intermediário quando for a única subdivisão do idioma; os arquivos `*.texts.ts` ficam diretamente em `src/GameData/Texts/<Language>`, com o `index.ts` do idioma exportando-os.
 - `getTextLocale` fornece a localidade para datas e formatação dependente do idioma.
 - Nomes próprios, nomes de espécies e dados fornecidos pelo jogador não são textos de interface e não devem ser traduzidos automaticamente.
 - Ao adicionar um idioma, criar seu catálogo completo, registrá-lo em `src/Constants/Language.constants.ts` e incluí-lo no mapa de traduções de `getTexts`.

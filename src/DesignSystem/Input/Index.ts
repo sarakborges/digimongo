@@ -1,0 +1,2 @@
+export { Input } from './Input.Component'
+export type { InputProps } from './Input.Type'

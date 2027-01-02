@@ -1,0 +1,12 @@
+.work-in-progress {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 58%, transparent);
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  letter-spacing: var(--letter-spacing-wider);
+}

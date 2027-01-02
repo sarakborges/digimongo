@@ -1,0 +1,26 @@
+.modal:has(.first-visit-introduction-modal-content) {
+  z-index: 1400;
+}
+
+.first-visit-introduction-modal-content {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  text-align: center;
+}
+
+.first-visit-introduction-modal-content [data-slot='title'] {
+  margin: 0;
+  color: var(--palette-cyan);
+  font-size: var(--font-size-lg);
+  font-weight: 850;
+  letter-spacing: var(--letter-spacing-wider);
+}
+
+.first-visit-introduction-modal-content [data-slot='description'] {
+  margin: 0;
+  color: color-mix(in srgb, var(--palette-white) 82%, transparent);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}

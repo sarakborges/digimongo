@@ -1,0 +1,25 @@
+.player-name-modal {
+  display: grid;
+  gap: var(--space-6);
+  width: 100%;
+}
+
+.player-name-modal .form-modal-title {
+  font-weight: 750;
+}
+
+.player-name-modal .form-modal-controls {
+  gap: var(--space-6);
+}
+
+.player-name-modal-field {
+  display: grid;
+  gap: calc(var(--space-6) - var(--space-2));
+}
+
+.player-name-modal-error {
+  margin: 0;
+  color: var(--palette-red);
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+}

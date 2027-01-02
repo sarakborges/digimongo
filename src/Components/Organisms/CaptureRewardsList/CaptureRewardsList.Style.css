@@ -1,0 +1,47 @@
+.capture-rewards-list {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.capture-rewards-list-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: var(--border-width) solid
+    color-mix(in srgb, var(--palette-white) 24%, transparent);
+  border-bottom: var(--border-width) solid
+    color-mix(in srgb, var(--palette-white) 24%, transparent);
+  text-align: left;
+}
+
+.capture-rewards-list-total [data-slot='total-label'] {
+  color: var(--palette-white);
+  font-size: var(--font-size-sm);
+  font-weight: 850;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.capture-rewards-list-total [data-slot='total-value'] {
+  color: var(--palette-cyan);
+  font-size: var(--font-size-xl);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.capture-rewards-list-pattern {
+  padding-top: var(--space-2);
+  border-top: var(--border-width) solid
+    color-mix(in srgb, var(--palette-white) 24%, transparent);
+  color: var(--palette-cyan);
+  font-size: var(--font-size-sm);
+  font-weight: 850;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+}

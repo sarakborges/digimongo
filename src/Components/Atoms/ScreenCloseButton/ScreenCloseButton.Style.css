@@ -1,0 +1,8 @@
+.screen-close-button {
+  position: absolute;
+  z-index: 40;
+  bottom: var(--space-4);
+  left: 50%;
+  pointer-events: auto;
+  transform: translateX(-50%);
+}

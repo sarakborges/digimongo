@@ -1,0 +1,529 @@
+import { REFERENCE_ATTACK_AERIALCLAWRUSH } from './Aerialclawrush.ReferenceAttack'
+import { REFERENCE_ATTACK_AEROSLASH } from './Aeroslash.ReferenceAttack'
+import { REFERENCE_ATTACK_AGUMONDIVE } from './Agumondive.ReferenceAttack'
+import { REFERENCE_ATTACK_AIRGUST } from './Airgust.ReferenceAttack'
+import { REFERENCE_ATTACK_AIRSLAM } from './Airslam.ReferenceAttack'
+import { REFERENCE_ATTACK_BABYBURNER } from './Babyburner.ReferenceAttack'
+import { REFERENCE_ATTACK_BATTLEHAWK } from './Battlehawk.ReferenceAttack'
+import { REFERENCE_ATTACK_BEASTATTACK } from './Beastattack.ReferenceAttack'
+import { REFERENCE_ATTACK_BLUECYCLONE } from './Bluecyclone.ReferenceAttack'
+import { REFERENCE_ATTACK_BOOBYPIT } from './Boobypit.ReferenceAttack'
+import { REFERENCE_ATTACK_BUBBLEBARRIER } from './Bubblebarrier.ReferenceAttack'
+import { REFERENCE_ATTACK_CHARMINGTWEETY } from './Charmingtweety.ReferenceAttack'
+import { REFERENCE_ATTACK_CLAWATTACK } from './Clawattack.ReferenceAttack'
+import { REFERENCE_ATTACK_CLAWRUSH } from './Clawrush.ReferenceAttack'
+import { REFERENCE_ATTACK_CRASHDEVICE } from './Crashdevice.ReferenceAttack'
+import { REFERENCE_ATTACK_CROSSFIGHT } from './Crossfight.ReferenceAttack'
+import { REFERENCE_ATTACK_CRUSHNAIL } from './Crushnail.ReferenceAttack'
+import { REFERENCE_ATTACK_DASHNIGHTOFFIRE } from './Dashnightoffire.ReferenceAttack'
+import { REFERENCE_ATTACK_DASHTSUIBAMI } from './Dashtsuibami.ReferenceAttack'
+import { REFERENCE_ATTACK_DASHTWISTER } from './Dashtwister.ReferenceAttack'
+import { REFERENCE_ATTACK_DINOTOOTH } from './Dinotooth.ReferenceAttack'
+import { REFERENCE_ATTACK_DOUBLEFIRE } from './Doublefire.ReferenceAttack'
+import { REFERENCE_ATTACK_DOUBLETYPHOON } from './Doubletyphoon.ReferenceAttack'
+import { REFERENCE_ATTACK_DRILLHORN } from './Drillhorn.ReferenceAttack'
+import { REFERENCE_ATTACK_DRILLHORNSPECIAL } from './Drillhornspecial.ReferenceAttack'
+import { REFERENCE_ATTACK_DYNAMICTHREADUPPERCUT } from './Dynamicthreaduppercut.ReferenceAttack'
+import { REFERENCE_ATTACK_DYNAMITEKICK } from './Dynamitekick.ReferenceAttack'
+import { REFERENCE_ATTACK_DYNAMOSPIN } from './Dynamospin.ReferenceAttack'
+import { REFERENCE_ATTACK_ELECTRICALDISCHARGE } from './Electricaldischarge.ReferenceAttack'
+import { REFERENCE_ATTACK_FALCORUSH } from './Falcorush.ReferenceAttack'
+import { REFERENCE_ATTACK_FINALCLAW } from './Finalclaw.ReferenceAttack'
+import { REFERENCE_ATTACK_FIREENBUKEN } from './Fireenbuken.ReferenceAttack'
+import { REFERENCE_ATTACK_FIREMITT } from './Firemitt.ReferenceAttack'
+import { REFERENCE_ATTACK_FIREROCKBREAKER } from './Firerockbreaker.ReferenceAttack'
+import { REFERENCE_ATTACK_FOOLOUT } from './Foolout.ReferenceAttack'
+import { REFERENCE_ATTACK_FULLPOWERKICK } from './Fullpowerkick.ReferenceAttack'
+import { REFERENCE_ATTACK_FUUJINNOJUTSU } from './Fuujinnojutsu.ReferenceAttack'
+import { REFERENCE_ATTACK_GABUMONSHOT } from './Gabumonshot.ReferenceAttack'
+import { REFERENCE_ATTACK_GEIGEKIAIRSHOT } from './Geigekiairshot.ReferenceAttack'
+import { REFERENCE_ATTACK_GENWAKUNOJUTSU } from './Genwakunojutsu.ReferenceAttack'
+import { REFERENCE_ATTACK_GIANTWATERCURRENT } from './Giantwatercurrent.ReferenceAttack'
+import { REFERENCE_ATTACK_GIANTWATERCURRENTSTRIKE } from './Giantwatercurrentstrike.ReferenceAttack'
+import { REFERENCE_ATTACK_GLIDE } from './Glide.ReferenceAttack'
+import { REFERENCE_ATTACK_GUILSHOT } from './Guilshot.ReferenceAttack'
+import { REFERENCE_ATTACK_GURUGURUSLAP } from './Guruguruslap.ReferenceAttack'
+import { REFERENCE_ATTACK_HAGURUATTACK } from './Haguruattack.ReferenceAttack'
+import { REFERENCE_ATTACK_HANDSTANDKICK } from './Handstandkick.ReferenceAttack'
+import { REFERENCE_ATTACK_HAPPYPAW } from './Happypaw.ReferenceAttack'
+import { REFERENCE_ATTACK_HEELKICK } from './Heelkick.ReferenceAttack'
+import { REFERENCE_ATTACK_HIDDENKNOCK } from './Hiddenknock.ReferenceAttack'
+import { REFERENCE_ATTACK_HOPPINGKICK } from './Hoppingkick.ReferenceAttack'
+import { REFERENCE_ATTACK_HORNATTACK } from './Hornattack.ReferenceAttack'
+import { REFERENCE_ATTACK_HYPERDASHMETAL } from './Hyperdashmetal.ReferenceAttack'
+import { REFERENCE_ATTACK_JAB } from './Jab.ReferenceAttack'
+import { REFERENCE_ATTACK_KATAIKUCHIBASHI } from './Kataikuchibashi.ReferenceAttack'
+import { REFERENCE_ATTACK_KATAITSUME } from './Kataitsume.ReferenceAttack'
+import { REFERENCE_ATTACK_KIAITAME } from './Kiaitame.ReferenceAttack'
+import { REFERENCE_ATTACK_KOKAISHU } from './Kokaishu.ReferenceAttack'
+import { REFERENCE_ATTACK_KORENKYAKU } from './Korenkyaku.ReferenceAttack'
+import { REFERENCE_ATTACK_KOURAATTACK } from './Kouraattack.ReferenceAttack'
+import { REFERENCE_ATTACK_KOURAGUARD } from './Kouraguard.ReferenceAttack'
+import { REFERENCE_ATTACK_KUCHIBASHIATTACK } from './Kuchibashiattack.ReferenceAttack'
+import { REFERENCE_ATTACK_KUCHUAIRSHOT } from './Kuchuairshot.ReferenceAttack'
+import { REFERENCE_ATTACK_KUCHUBABYFLAME } from './Kuchubabyflame.ReferenceAttack'
+import { REFERENCE_ATTACK_KUCHUBLAZINGICE } from './Kuchublazingice.ReferenceAttack'
+import { REFERENCE_ATTACK_KUCHUFIREBALL } from './Kuchufireball.ReferenceAttack'
+import { REFERENCE_ATTACK_KUCHUKOYOSETSU } from './Kuchukoyosetsu.ReferenceAttack'
+import { REFERENCE_ATTACK_KUCHUPETITTWISTER } from './Kuchupetittwister.ReferenceAttack'
+import { REFERENCE_ATTACK_KUCHUPETITTWISTERSHOT } from './Kuchupetittwistershot.ReferenceAttack'
+import { REFERENCE_ATTACK_KUCHUTAIATARIBOMB } from './Kuchutaiataribomb.ReferenceAttack'
+import { REFERENCE_ATTACK_KUCHUVMONHEAD } from './Kuchuvmonhead.ReferenceAttack'
+import { REFERENCE_ATTACK_KURENAIMARU } from './Kurenaimaru.ReferenceAttack'
+import { REFERENCE_ATTACK_KUSAINIOI } from './Kusainioi.ReferenceAttack'
+import { REFERENCE_ATTACK_KYOKUBUNBUNPUNCH } from './Kyokubunbunpunch.ReferenceAttack'
+import { REFERENCE_ATTACK_LOOPTHEHAWK } from './Loopthehawk.ReferenceAttack'
+import { REFERENCE_ATTACK_LOPBALLOON } from './Lopballoon.ReferenceAttack'
+import { REFERENCE_ATTACK_LOPEARRIPPLE } from './Lopearripple.ReferenceAttack'
+import { REFERENCE_ATTACK_LOPPUNCH } from './Loppunch.ReferenceAttack'
+import { REFERENCE_ATTACK_LOPRUSH } from './Loprush.ReferenceAttack'
+import { REFERENCE_ATTACK_MACHINEGUNJAB } from './Machinegunjab.ReferenceAttack'
+import { REFERENCE_ATTACK_MACHJAB } from './Machjab.ReferenceAttack'
+import { REFERENCE_ATTACK_MACHJABCOMBO } from './Machjabcombo.ReferenceAttack'
+import { REFERENCE_ATTACK_MAKIKOMI } from './Makikomi.ReferenceAttack'
+import { REFERENCE_ATTACK_METALSHOOT } from './Metalshoot.ReferenceAttack'
+import { REFERENCE_ATTACK_NANOMACHINEBREAK } from './Nanomachinebreak.ReferenceAttack'
+import { REFERENCE_ATTACK_NEBANEBANETKAI } from './Nebanebanetkai.ReferenceAttack'
+import { REFERENCE_ATTACK_NECKSTRETCHER } from './Neckstretcher.ReferenceAttack'
+import { REFERENCE_ATTACK_NIOIKOUGEKI } from './Nioikougeki.ReferenceAttack'
+import { REFERENCE_ATTACK_NUTSBAZOOKA } from './Nutsbazooka.ReferenceAttack'
+import { REFERENCE_ATTACK_NUTSEXPLOSION } from './Nutsexplosion.ReferenceAttack'
+import { REFERENCE_ATTACK_NUTSGUN } from './Nutsgun.ReferenceAttack'
+import { REFERENCE_ATTACK_PATAPATAHOVER } from './Patapatahover.ReferenceAttack'
+import { REFERENCE_ATTACK_PETITFIREHOOK } from './Petitfirehook.ReferenceAttack'
+import { REFERENCE_ATTACK_PETITTACKLE } from './Petittackle.ReferenceAttack'
+import { REFERENCE_ATTACK_PITFALL } from './Pitfall.ReferenceAttack'
+import { REFERENCE_ATTACK_PIYOCCHOBALL } from './Piyocchoball.ReferenceAttack'
+import { REFERENCE_ATTACK_PIYOCCHOHURRICANE } from './Piyocchohurricane.ReferenceAttack'
+import { REFERENCE_ATTACK_PIYORINATTACK } from './Piyorinattack.ReferenceAttack'
+import { REFERENCE_ATTACK_PLANTSHOCK } from './Plantshock.ReferenceAttack'
+import { REFERENCE_ATTACK_POISONPOWDER } from './Poisonpowder.ReferenceAttack'
+import { REFERENCE_ATTACK_PYONDUMP } from './Pyondump.ReferenceAttack'
+import { REFERENCE_ATTACK_RANDOMROLL } from './Randomroll.ReferenceAttack'
+import { REFERENCE_ATTACK_REPEATEDKICK } from './Repeatedkick.ReferenceAttack'
+import { REFERENCE_ATTACK_REPEATEDSTOMPINGATTACK } from './Repeatedstompingattack.ReferenceAttack'
+import { REFERENCE_ATTACK_RHINOSPIN } from './Rhinospin.ReferenceAttack'
+import { REFERENCE_ATTACK_RIGIDBLOCK } from './Rigidblock.ReferenceAttack'
+import { REFERENCE_ATTACK_ROCKBREAKER } from './Rockbreaker.ReferenceAttack'
+import { REFERENCE_ATTACK_ROLLINGGUARD } from './Rollingguard.ReferenceAttack'
+import { REFERENCE_ATTACK_ROLLINGWHIP } from './Rollingwhip.ReferenceAttack'
+import { REFERENCE_ATTACK_ROUNDHOUSEKICK } from './Roundhousekick.ReferenceAttack'
+import { REFERENCE_ATTACK_SHARPEDGE } from './Sharpedge.ReferenceAttack'
+import { REFERENCE_ATTACK_SHARPNAIL } from './Sharpnail.ReferenceAttack'
+import { REFERENCE_ATTACK_SHOCKJAW } from './Shockjaw.ReferenceAttack'
+import { REFERENCE_ATTACK_SHODA } from './Shoda.ReferenceAttack'
+import { REFERENCE_ATTACK_SILKTHREADATTACK } from './Silkthreadattack.ReferenceAttack'
+import { REFERENCE_ATTACK_SILKTHREADGATHER } from './Silkthreadgather.ReferenceAttack'
+import { REFERENCE_ATTACK_SINGASONG } from './Singasong.ReferenceAttack'
+import { REFERENCE_ATTACK_SKULLCRACKER } from './Skullcracker.ReferenceAttack'
+import { REFERENCE_ATTACK_SLEDGEDASH } from './Sledgedash.ReferenceAttack'
+import { REFERENCE_ATTACK_SLEEPSPORE } from './Sleepspore.ReferenceAttack'
+import { REFERENCE_ATTACK_SLIDINGSEAL } from './Slidingseal.ReferenceAttack'
+import { REFERENCE_ATTACK_SOZAN } from './Sozan.ReferenceAttack'
+import { REFERENCE_ATTACK_SPARKINGAIRSHOT } from './Sparkingairshot.ReferenceAttack'
+import { REFERENCE_ATTACK_SPIKEDSMASH } from './Spikedsmash.ReferenceAttack'
+import { REFERENCE_ATTACK_SPINKICK } from './Spinkick.ReferenceAttack'
+import { REFERENCE_ATTACK_SPINSTING } from './Spinsting.ReferenceAttack'
+import { REFERENCE_ATTACK_SPIRALKICK } from './Spiralkick.ReferenceAttack'
+import { REFERENCE_ATTACK_SPIRALWING } from './Spiralwing.ReferenceAttack'
+import { REFERENCE_ATTACK_SPITFIRE } from './Spitfire.ReferenceAttack'
+import { REFERENCE_ATTACK_SPLASHKICK } from './Splashkick.ReferenceAttack'
+import { REFERENCE_ATTACK_STUMBLINGATTACK } from './Stumblingattack.ReferenceAttack'
+import { REFERENCE_ATTACK_SURFERDIVE } from './Surferdive.ReferenceAttack'
+import { REFERENCE_ATTACK_TAIATARI } from './Taiatari.ReferenceAttack'
+import { REFERENCE_ATTACK_TAIATARIBOMB } from './Taiataribomb.ReferenceAttack'
+import { REFERENCE_ATTACK_TAILSLAP } from './Tailslap.ReferenceAttack'
+import { REFERENCE_ATTACK_TERABURST } from './Teraburst.ReferenceAttack'
+import { REFERENCE_ATTACK_TERRIERPUNCH } from './Terrierpunch.ReferenceAttack'
+import { REFERENCE_ATTACK_THORNTHROW } from './Thornthrow.ReferenceAttack'
+import { REFERENCE_ATTACK_THORNTHRUST } from './Thornthrust.ReferenceAttack'
+import { REFERENCE_ATTACK_THOUSANDWING } from './Thousandwing.ReferenceAttack'
+import { REFERENCE_ATTACK_THREADCLUMPDROP } from './Threadclumpdrop.ReferenceAttack'
+import { REFERENCE_ATTACK_THREADPUNCH } from './Threadpunch.ReferenceAttack'
+import { REFERENCE_ATTACK_THRUST } from './Thrust.ReferenceAttack'
+import { REFERENCE_ATTACK_TOBNIGONGGYEOG } from './Tobnigonggyeog.ReferenceAttack'
+import { REFERENCE_ATTACK_TOHAKKEN } from './Tohakken.ReferenceAttack'
+import { REFERENCE_ATTACK_TOTEMOKUSAINIOI } from './Totemokusainioi.ReferenceAttack'
+import { REFERENCE_ATTACK_TRIPLEBABYFLAME } from './Triplebabyflame.ReferenceAttack'
+import { REFERENCE_ATTACK_TSUIBAMIATTACK } from './Tsuibamiattack.ReferenceAttack'
+import { REFERENCE_ATTACK_TSUNOKOUGEKI } from './Tsunokougeki.ReferenceAttack'
+import { REFERENCE_ATTACK_TWICEARM } from './Twicearm.ReferenceAttack'
+import { REFERENCE_ATTACK_UCHITAKEOTOSHI } from './Uchitakeotoshi.ReferenceAttack'
+import { REFERENCE_ATTACK_UPPERCLAW } from './Upperclaw.ReferenceAttack'
+import { REFERENCE_ATTACK_UPPERCUT } from './Uppercut.ReferenceAttack'
+import { REFERENCE_ATTACK_VICTORYRUSH } from './Victoryrush.ReferenceAttack'
+import { REFERENCE_ATTACK_VMONCLUSTERHEAD } from './Vmonclusterhead.ReferenceAttack'
+import { REFERENCE_ATTACK_VMONHEADDROP } from './Vmonheaddrop.ReferenceAttack'
+import { REFERENCE_ATTACK_VMONKNOCKOUT } from './Vmonknockout.ReferenceAttack'
+import { REFERENCE_ATTACK_VMONPUNCH } from './Vmonpunch.ReferenceAttack'
+import { REFERENCE_ATTACK_VOLLEYKICK } from './Volleykick.ReferenceAttack'
+import { REFERENCE_ATTACK_VSHOT } from './Vshot.ReferenceAttack'
+import { REFERENCE_ATTACK_WATERCURRENTBALL } from './Watercurrentball.ReferenceAttack'
+import { REFERENCE_ATTACK_WATERCURRENTTHROW } from './Watercurrentthrow.ReferenceAttack'
+import { REFERENCE_ATTACK_WATERSHOT } from './Watershot.ReferenceAttack'
+import { REFERENCE_ATTACK_WHITEWINGS } from './Whitewings.ReferenceAttack'
+import { REFERENCE_ATTACK_WILDBARK } from './Wildbark.ReferenceAttack'
+import { REFERENCE_ATTACK_WILDECHO } from './Wildecho.ReferenceAttack'
+import { REFERENCE_ATTACK_WILDHOWLING } from './Wildhowling.ReferenceAttack'
+import { REFERENCE_ATTACK_WILDWHIP } from './Wildwhip.ReferenceAttack'
+import { REFERENCE_ATTACK_WORMDRILLCRASH } from './Wormdrillcrash.ReferenceAttack'
+import { REFERENCE_ATTACK_WORMHANG } from './Wormhang.ReferenceAttack'
+import { REFERENCE_ATTACK_WORMSCRATCH } from './Wormscratch.ReferenceAttack'
+import { REFERENCE_ATTACK_WORMTAIL } from './Wormtail.ReferenceAttack'
+import { REFERENCE_ATTACK_WORMWHEEL } from './Wormwheel.ReferenceAttack'
+import { REFERENCE_ATTACK_ZUTSUKIKOUGEKI } from './Zutsukikougeki.ReferenceAttack'
+
+import type { DigimonReferenceAttack } from '@/Types/Index'
+
+export { REFERENCE_ATTACK_SPITFIRE } from './Spitfire.ReferenceAttack'
+export { REFERENCE_ATTACK_CROSSFIGHT } from './Crossfight.ReferenceAttack'
+export { REFERENCE_ATTACK_SHARPNAIL } from './Sharpnail.ReferenceAttack'
+export { REFERENCE_ATTACK_BABYBURNER } from './Babyburner.ReferenceAttack'
+export { REFERENCE_ATTACK_TRIPLEBABYFLAME } from './Triplebabyflame.ReferenceAttack'
+export { REFERENCE_ATTACK_BATTLEHAWK } from './Battlehawk.ReferenceAttack'
+export { REFERENCE_ATTACK_KUCHUBABYFLAME } from './Kuchubabyflame.ReferenceAttack'
+export { REFERENCE_ATTACK_MACHJAB } from './Machjab.ReferenceAttack'
+export { REFERENCE_ATTACK_MACHJABCOMBO } from './Machjabcombo.ReferenceAttack'
+export { REFERENCE_ATTACK_DYNAMITEKICK } from './Dynamitekick.ReferenceAttack'
+export { REFERENCE_ATTACK_UPPERCUT } from './Uppercut.ReferenceAttack'
+export { REFERENCE_ATTACK_AGUMONDIVE } from './Agumondive.ReferenceAttack'
+export { REFERENCE_ATTACK_WILDWHIP } from './Wildwhip.ReferenceAttack'
+export { REFERENCE_ATTACK_FINALCLAW } from './Finalclaw.ReferenceAttack'
+export { REFERENCE_ATTACK_SPLASHKICK } from './Splashkick.ReferenceAttack'
+export { REFERENCE_ATTACK_PYONDUMP } from './Pyondump.ReferenceAttack'
+export { REFERENCE_ATTACK_RIGIDBLOCK } from './Rigidblock.ReferenceAttack'
+export { REFERENCE_ATTACK_HYPERDASHMETAL } from './Hyperdashmetal.ReferenceAttack'
+export { REFERENCE_ATTACK_METALSHOOT } from './Metalshoot.ReferenceAttack'
+export { REFERENCE_ATTACK_DINOTOOTH } from './Dinotooth.ReferenceAttack'
+export { REFERENCE_ATTACK_UCHITAKEOTOSHI } from './Uchitakeotoshi.ReferenceAttack'
+export { REFERENCE_ATTACK_FUUJINNOJUTSU } from './Fuujinnojutsu.ReferenceAttack'
+export { REFERENCE_ATTACK_FALCORUSH } from './Falcorush.ReferenceAttack'
+export { REFERENCE_ATTACK_GENWAKUNOJUTSU } from './Genwakunojutsu.ReferenceAttack'
+export { REFERENCE_ATTACK_HIDDENKNOCK } from './Hiddenknock.ReferenceAttack'
+export { REFERENCE_ATTACK_TSUNOKOUGEKI } from './Tsunokougeki.ReferenceAttack'
+export { REFERENCE_ATTACK_MACHINEGUNJAB } from './Machinegunjab.ReferenceAttack'
+export { REFERENCE_ATTACK_DRILLHORN } from './Drillhorn.ReferenceAttack'
+export { REFERENCE_ATTACK_DRILLHORNSPECIAL } from './Drillhornspecial.ReferenceAttack'
+export { REFERENCE_ATTACK_CRUSHNAIL } from './Crushnail.ReferenceAttack'
+export { REFERENCE_ATTACK_FIREENBUKEN } from './Fireenbuken.ReferenceAttack'
+export { REFERENCE_ATTACK_HORNATTACK } from './Hornattack.ReferenceAttack'
+export { REFERENCE_ATTACK_GABUMONSHOT } from './Gabumonshot.ReferenceAttack'
+export { REFERENCE_ATTACK_BEASTATTACK } from './Beastattack.ReferenceAttack'
+export { REFERENCE_ATTACK_PETITFIREHOOK } from './Petitfirehook.ReferenceAttack'
+export { REFERENCE_ATTACK_SKULLCRACKER } from './Skullcracker.ReferenceAttack'
+export { REFERENCE_ATTACK_BLUECYCLONE } from './Bluecyclone.ReferenceAttack'
+export { REFERENCE_ATTACK_CLAWATTACK } from './Clawattack.ReferenceAttack'
+export { REFERENCE_ATTACK_UPPERCLAW } from './Upperclaw.ReferenceAttack'
+export { REFERENCE_ATTACK_WILDECHO } from './Wildecho.ReferenceAttack'
+export { REFERENCE_ATTACK_WILDBARK } from './Wildbark.ReferenceAttack'
+export { REFERENCE_ATTACK_WILDHOWLING } from './Wildhowling.ReferenceAttack'
+export { REFERENCE_ATTACK_PITFALL } from './Pitfall.ReferenceAttack'
+export { REFERENCE_ATTACK_BOOBYPIT } from './Boobypit.ReferenceAttack'
+export { REFERENCE_ATTACK_SHARPEDGE } from './Sharpedge.ReferenceAttack'
+export { REFERENCE_ATTACK_SURFERDIVE } from './Surferdive.ReferenceAttack'
+export { REFERENCE_ATTACK_TAILSLAP } from './Tailslap.ReferenceAttack'
+export { REFERENCE_ATTACK_BUBBLEBARRIER } from './Bubblebarrier.ReferenceAttack'
+export { REFERENCE_ATTACK_SLIDINGSEAL } from './Slidingseal.ReferenceAttack'
+export { REFERENCE_ATTACK_WATERSHOT } from './Watershot.ReferenceAttack'
+export { REFERENCE_ATTACK_WATERCURRENTBALL } from './Watercurrentball.ReferenceAttack'
+export { REFERENCE_ATTACK_WATERCURRENTTHROW } from './Watercurrentthrow.ReferenceAttack'
+export { REFERENCE_ATTACK_GIANTWATERCURRENT } from './Giantwatercurrent.ReferenceAttack'
+export { REFERENCE_ATTACK_GIANTWATERCURRENTSTRIKE } from './Giantwatercurrentstrike.ReferenceAttack'
+export { REFERENCE_ATTACK_ROCKBREAKER } from './Rockbreaker.ReferenceAttack'
+export { REFERENCE_ATTACK_KUCHUFIREBALL } from './Kuchufireball.ReferenceAttack'
+export { REFERENCE_ATTACK_FIREROCKBREAKER } from './Firerockbreaker.ReferenceAttack'
+export { REFERENCE_ATTACK_KIAITAME } from './Kiaitame.ReferenceAttack'
+export { REFERENCE_ATTACK_KURENAIMARU } from './Kurenaimaru.ReferenceAttack'
+export { REFERENCE_ATTACK_NECKSTRETCHER } from './Neckstretcher.ReferenceAttack'
+export { REFERENCE_ATTACK_THRUST } from './Thrust.ReferenceAttack'
+export { REFERENCE_ATTACK_FIREMITT } from './Firemitt.ReferenceAttack'
+export { REFERENCE_ATTACK_GUILSHOT } from './Guilshot.ReferenceAttack'
+export { REFERENCE_ATTACK_WHITEWINGS } from './Whitewings.ReferenceAttack'
+export { REFERENCE_ATTACK_MAKIKOMI } from './Makikomi.ReferenceAttack'
+export { REFERENCE_ATTACK_HAGURUATTACK } from './Haguruattack.ReferenceAttack'
+export { REFERENCE_ATTACK_CRASHDEVICE } from './Crashdevice.ReferenceAttack'
+export { REFERENCE_ATTACK_TOBNIGONGGYEOG } from './Tobnigonggyeog.ReferenceAttack'
+export { REFERENCE_ATTACK_LOOPTHEHAWK } from './Loopthehawk.ReferenceAttack'
+export { REFERENCE_ATTACK_DASHNIGHTOFFIRE } from './Dashnightoffire.ReferenceAttack'
+export { REFERENCE_ATTACK_SPIRALKICK } from './Spiralkick.ReferenceAttack'
+export { REFERENCE_ATTACK_KOURAGUARD } from './Kouraguard.ReferenceAttack'
+export { REFERENCE_ATTACK_KOURAATTACK } from './Kouraattack.ReferenceAttack'
+export { REFERENCE_ATTACK_FOOLOUT } from './Foolout.ReferenceAttack'
+export { REFERENCE_ATTACK_SINGASONG } from './Singasong.ReferenceAttack'
+export { REFERENCE_ATTACK_NUTSGUN } from './Nutsgun.ReferenceAttack'
+export { REFERENCE_ATTACK_NUTSBAZOOKA } from './Nutsbazooka.ReferenceAttack'
+export { REFERENCE_ATTACK_NUTSEXPLOSION } from './Nutsexplosion.ReferenceAttack'
+export { REFERENCE_ATTACK_DOUBLETYPHOON } from './Doubletyphoon.ReferenceAttack'
+export { REFERENCE_ATTACK_KUCHUBLAZINGICE } from './Kuchublazingice.ReferenceAttack'
+export { REFERENCE_ATTACK_LOPPUNCH } from './Loppunch.ReferenceAttack'
+export { REFERENCE_ATTACK_LOPRUSH } from './Loprush.ReferenceAttack'
+export { REFERENCE_ATTACK_GURUGURUSLAP } from './Guruguruslap.ReferenceAttack'
+export { REFERENCE_ATTACK_LOPBALLOON } from './Lopballoon.ReferenceAttack'
+export { REFERENCE_ATTACK_DASHTWISTER } from './Dashtwister.ReferenceAttack'
+export { REFERENCE_ATTACK_LOPEARRIPPLE } from './Lopearripple.ReferenceAttack'
+export { REFERENCE_ATTACK_PLANTSHOCK } from './Plantshock.ReferenceAttack'
+export { REFERENCE_ATTACK_KUSAINIOI } from './Kusainioi.ReferenceAttack'
+export { REFERENCE_ATTACK_TOTEMOKUSAINIOI } from './Totemokusainioi.ReferenceAttack'
+export { REFERENCE_ATTACK_THORNTHROW } from './Thornthrow.ReferenceAttack'
+export { REFERENCE_ATTACK_SLEEPSPORE } from './Sleepspore.ReferenceAttack'
+export { REFERENCE_ATTACK_THORNTHRUST } from './Thornthrust.ReferenceAttack'
+export { REFERENCE_ATTACK_NIOIKOUGEKI } from './Nioikougeki.ReferenceAttack'
+export { REFERENCE_ATTACK_POISONPOWDER } from './Poisonpowder.ReferenceAttack'
+export { REFERENCE_ATTACK_KUCHUAIRSHOT } from './Kuchuairshot.ReferenceAttack'
+export { REFERENCE_ATTACK_TAIATARI } from './Taiatari.ReferenceAttack'
+export { REFERENCE_ATTACK_PATAPATAHOVER } from './Patapatahover.ReferenceAttack'
+export { REFERENCE_ATTACK_AIRSLAM } from './Airslam.ReferenceAttack'
+export { REFERENCE_ATTACK_THOUSANDWING } from './Thousandwing.ReferenceAttack'
+export { REFERENCE_ATTACK_SPARKINGAIRSHOT } from './Sparkingairshot.ReferenceAttack'
+export { REFERENCE_ATTACK_AIRGUST } from './Airgust.ReferenceAttack'
+export { REFERENCE_ATTACK_AEROSLASH } from './Aeroslash.ReferenceAttack'
+export { REFERENCE_ATTACK_SPINKICK } from './Spinkick.ReferenceAttack'
+export { REFERENCE_ATTACK_GLIDE } from './Glide.ReferenceAttack'
+export { REFERENCE_ATTACK_PETITTACKLE } from './Petittackle.ReferenceAttack'
+export { REFERENCE_ATTACK_TAIATARIBOMB } from './Taiataribomb.ReferenceAttack'
+export { REFERENCE_ATTACK_KUCHUTAIATARIBOMB } from './Kuchutaiataribomb.ReferenceAttack'
+export { REFERENCE_ATTACK_GEIGEKIAIRSHOT } from './Geigekiairshot.ReferenceAttack'
+export { REFERENCE_ATTACK_PIYORINATTACK } from './Piyorinattack.ReferenceAttack'
+export { REFERENCE_ATTACK_DASHTSUIBAMI } from './Dashtsuibami.ReferenceAttack'
+export { REFERENCE_ATTACK_KATAIKUCHIBASHI } from './Kataikuchibashi.ReferenceAttack'
+export { REFERENCE_ATTACK_TSUIBAMIATTACK } from './Tsuibamiattack.ReferenceAttack'
+export { REFERENCE_ATTACK_PIYOCCHOBALL } from './Piyocchoball.ReferenceAttack'
+export { REFERENCE_ATTACK_CHARMINGTWEETY } from './Charmingtweety.ReferenceAttack'
+export { REFERENCE_ATTACK_PIYOCCHOHURRICANE } from './Piyocchohurricane.ReferenceAttack'
+export { REFERENCE_ATTACK_SPIRALWING } from './Spiralwing.ReferenceAttack'
+export { REFERENCE_ATTACK_KUCHIBASHIATTACK } from './Kuchibashiattack.ReferenceAttack'
+export { REFERENCE_ATTACK_DOUBLEFIRE } from './Doublefire.ReferenceAttack'
+export { REFERENCE_ATTACK_HAPPYPAW } from './Happypaw.ReferenceAttack'
+export { REFERENCE_ATTACK_SLEDGEDASH } from './Sledgedash.ReferenceAttack'
+export { REFERENCE_ATTACK_TOHAKKEN } from './Tohakken.ReferenceAttack'
+export { REFERENCE_ATTACK_SHODA } from './Shoda.ReferenceAttack'
+export { REFERENCE_ATTACK_SOZAN } from './Sozan.ReferenceAttack'
+export { REFERENCE_ATTACK_KOKAISHU } from './Kokaishu.ReferenceAttack'
+export { REFERENCE_ATTACK_KUCHUKOYOSETSU } from './Kuchukoyosetsu.ReferenceAttack'
+export { REFERENCE_ATTACK_KORENKYAKU } from './Korenkyaku.ReferenceAttack'
+export { REFERENCE_ATTACK_TERABURST } from './Teraburst.ReferenceAttack'
+export { REFERENCE_ATTACK_TWICEARM } from './Twicearm.ReferenceAttack'
+export { REFERENCE_ATTACK_ROLLINGGUARD } from './Rollingguard.ReferenceAttack'
+export { REFERENCE_ATTACK_KATAITSUME } from './Kataitsume.ReferenceAttack'
+export { REFERENCE_ATTACK_RHINOSPIN } from './Rhinospin.ReferenceAttack'
+export { REFERENCE_ATTACK_DYNAMOSPIN } from './Dynamospin.ReferenceAttack'
+export { REFERENCE_ATTACK_SHOCKJAW } from './Shockjaw.ReferenceAttack'
+export { REFERENCE_ATTACK_ROLLINGWHIP } from './Rollingwhip.ReferenceAttack'
+export { REFERENCE_ATTACK_STUMBLINGATTACK } from './Stumblingattack.ReferenceAttack'
+export { REFERENCE_ATTACK_ELECTRICALDISCHARGE } from './Electricaldischarge.ReferenceAttack'
+export { REFERENCE_ATTACK_CLAWRUSH } from './Clawrush.ReferenceAttack'
+export { REFERENCE_ATTACK_AERIALCLAWRUSH } from './Aerialclawrush.ReferenceAttack'
+export { REFERENCE_ATTACK_NANOMACHINEBREAK } from './Nanomachinebreak.ReferenceAttack'
+export { REFERENCE_ATTACK_KUCHUPETITTWISTERSHOT } from './Kuchupetittwistershot.ReferenceAttack'
+export { REFERENCE_ATTACK_KUCHUPETITTWISTER } from './Kuchupetittwister.ReferenceAttack'
+export { REFERENCE_ATTACK_TERRIERPUNCH } from './Terrierpunch.ReferenceAttack'
+export { REFERENCE_ATTACK_HOPPINGKICK } from './Hoppingkick.ReferenceAttack'
+export { REFERENCE_ATTACK_ZUTSUKIKOUGEKI } from './Zutsukikougeki.ReferenceAttack'
+export { REFERENCE_ATTACK_KUCHUVMONHEAD } from './Kuchuvmonhead.ReferenceAttack'
+export { REFERENCE_ATTACK_VOLLEYKICK } from './Volleykick.ReferenceAttack'
+export { REFERENCE_ATTACK_VMONPUNCH } from './Vmonpunch.ReferenceAttack'
+export { REFERENCE_ATTACK_VICTORYRUSH } from './Victoryrush.ReferenceAttack'
+export { REFERENCE_ATTACK_VMONHEADDROP } from './Vmonheaddrop.ReferenceAttack'
+export { REFERENCE_ATTACK_VMONKNOCKOUT } from './Vmonknockout.ReferenceAttack'
+export { REFERENCE_ATTACK_VSHOT } from './Vshot.ReferenceAttack'
+export { REFERENCE_ATTACK_VMONCLUSTERHEAD } from './Vmonclusterhead.ReferenceAttack'
+export { REFERENCE_ATTACK_JAB } from './Jab.ReferenceAttack'
+export { REFERENCE_ATTACK_HANDSTANDKICK } from './Handstandkick.ReferenceAttack'
+export { REFERENCE_ATTACK_ROUNDHOUSEKICK } from './Roundhousekick.ReferenceAttack'
+export { REFERENCE_ATTACK_REPEATEDSTOMPINGATTACK } from './Repeatedstompingattack.ReferenceAttack'
+export { REFERENCE_ATTACK_REPEATEDKICK } from './Repeatedkick.ReferenceAttack'
+export { REFERENCE_ATTACK_FULLPOWERKICK } from './Fullpowerkick.ReferenceAttack'
+export { REFERENCE_ATTACK_HEELKICK } from './Heelkick.ReferenceAttack'
+export { REFERENCE_ATTACK_KYOKUBUNBUNPUNCH } from './Kyokubunbunpunch.ReferenceAttack'
+export { REFERENCE_ATTACK_RANDOMROLL } from './Randomroll.ReferenceAttack'
+export { REFERENCE_ATTACK_SILKTHREADATTACK } from './Silkthreadattack.ReferenceAttack'
+export { REFERENCE_ATTACK_SILKTHREADGATHER } from './Silkthreadgather.ReferenceAttack'
+export { REFERENCE_ATTACK_WORMTAIL } from './Wormtail.ReferenceAttack'
+export { REFERENCE_ATTACK_WORMWHEEL } from './Wormwheel.ReferenceAttack'
+export { REFERENCE_ATTACK_WORMSCRATCH } from './Wormscratch.ReferenceAttack'
+export { REFERENCE_ATTACK_WORMHANG } from './Wormhang.ReferenceAttack'
+export { REFERENCE_ATTACK_THREADPUNCH } from './Threadpunch.ReferenceAttack'
+export { REFERENCE_ATTACK_SPINSTING } from './Spinsting.ReferenceAttack'
+export { REFERENCE_ATTACK_THREADCLUMPDROP } from './Threadclumpdrop.ReferenceAttack'
+export { REFERENCE_ATTACK_SPIKEDSMASH } from './Spikedsmash.ReferenceAttack'
+export { REFERENCE_ATTACK_WORMDRILLCRASH } from './Wormdrillcrash.ReferenceAttack'
+export { REFERENCE_ATTACK_DYNAMICTHREADUPPERCUT } from './Dynamicthreaduppercut.ReferenceAttack'
+export { REFERENCE_ATTACK_NEBANEBANETKAI } from './Nebanebanetkai.ReferenceAttack'
+
+export const DIGIMON_REFERENCE_ATTACKS: Record<string, DigimonReferenceAttack> =
+  {
+    spitfire: REFERENCE_ATTACK_SPITFIRE,
+    crossfight: REFERENCE_ATTACK_CROSSFIGHT,
+    sharpnail: REFERENCE_ATTACK_SHARPNAIL,
+    babyburner: REFERENCE_ATTACK_BABYBURNER,
+    triplebabyflame: REFERENCE_ATTACK_TRIPLEBABYFLAME,
+    battlehawk: REFERENCE_ATTACK_BATTLEHAWK,
+    kuchubabyflame: REFERENCE_ATTACK_KUCHUBABYFLAME,
+    machjab: REFERENCE_ATTACK_MACHJAB,
+    machjabcombo: REFERENCE_ATTACK_MACHJABCOMBO,
+    dynamitekick: REFERENCE_ATTACK_DYNAMITEKICK,
+    uppercut: REFERENCE_ATTACK_UPPERCUT,
+    agumondive: REFERENCE_ATTACK_AGUMONDIVE,
+    wildwhip: REFERENCE_ATTACK_WILDWHIP,
+    finalclaw: REFERENCE_ATTACK_FINALCLAW,
+    splashkick: REFERENCE_ATTACK_SPLASHKICK,
+    pyondump: REFERENCE_ATTACK_PYONDUMP,
+    rigidblock: REFERENCE_ATTACK_RIGIDBLOCK,
+    hyperdashmetal: REFERENCE_ATTACK_HYPERDASHMETAL,
+    metalshoot: REFERENCE_ATTACK_METALSHOOT,
+    dinotooth: REFERENCE_ATTACK_DINOTOOTH,
+    uchitakeotoshi: REFERENCE_ATTACK_UCHITAKEOTOSHI,
+    fuujinnojutsu: REFERENCE_ATTACK_FUUJINNOJUTSU,
+    falcorush: REFERENCE_ATTACK_FALCORUSH,
+    genwakunojutsu: REFERENCE_ATTACK_GENWAKUNOJUTSU,
+    hiddenknock: REFERENCE_ATTACK_HIDDENKNOCK,
+    tsunokougeki: REFERENCE_ATTACK_TSUNOKOUGEKI,
+    machinegunjab: REFERENCE_ATTACK_MACHINEGUNJAB,
+    drillhorn: REFERENCE_ATTACK_DRILLHORN,
+    drillhornspecial: REFERENCE_ATTACK_DRILLHORNSPECIAL,
+    crushnail: REFERENCE_ATTACK_CRUSHNAIL,
+    fireenbuken: REFERENCE_ATTACK_FIREENBUKEN,
+    hornattack: REFERENCE_ATTACK_HORNATTACK,
+    gabumonshot: REFERENCE_ATTACK_GABUMONSHOT,
+    beastattack: REFERENCE_ATTACK_BEASTATTACK,
+    petitfirehook: REFERENCE_ATTACK_PETITFIREHOOK,
+    skullcracker: REFERENCE_ATTACK_SKULLCRACKER,
+    bluecyclone: REFERENCE_ATTACK_BLUECYCLONE,
+    clawattack: REFERENCE_ATTACK_CLAWATTACK,
+    upperclaw: REFERENCE_ATTACK_UPPERCLAW,
+    wildecho: REFERENCE_ATTACK_WILDECHO,
+    wildbark: REFERENCE_ATTACK_WILDBARK,
+    wildhowling: REFERENCE_ATTACK_WILDHOWLING,
+    pitfall: REFERENCE_ATTACK_PITFALL,
+    boobypit: REFERENCE_ATTACK_BOOBYPIT,
+    sharpedge: REFERENCE_ATTACK_SHARPEDGE,
+    surferdive: REFERENCE_ATTACK_SURFERDIVE,
+    tailslap: REFERENCE_ATTACK_TAILSLAP,
+    bubblebarrier: REFERENCE_ATTACK_BUBBLEBARRIER,
+    slidingseal: REFERENCE_ATTACK_SLIDINGSEAL,
+    watershot: REFERENCE_ATTACK_WATERSHOT,
+    watercurrentball: REFERENCE_ATTACK_WATERCURRENTBALL,
+    watercurrentthrow: REFERENCE_ATTACK_WATERCURRENTTHROW,
+    giantwatercurrent: REFERENCE_ATTACK_GIANTWATERCURRENT,
+    giantwatercurrentstrike: REFERENCE_ATTACK_GIANTWATERCURRENTSTRIKE,
+    rockbreaker: REFERENCE_ATTACK_ROCKBREAKER,
+    kuchufireball: REFERENCE_ATTACK_KUCHUFIREBALL,
+    firerockbreaker: REFERENCE_ATTACK_FIREROCKBREAKER,
+    kiaitame: REFERENCE_ATTACK_KIAITAME,
+    kurenaimaru: REFERENCE_ATTACK_KURENAIMARU,
+    neckstretcher: REFERENCE_ATTACK_NECKSTRETCHER,
+    thrust: REFERENCE_ATTACK_THRUST,
+    firemitt: REFERENCE_ATTACK_FIREMITT,
+    guilshot: REFERENCE_ATTACK_GUILSHOT,
+    whitewings: REFERENCE_ATTACK_WHITEWINGS,
+    makikomi: REFERENCE_ATTACK_MAKIKOMI,
+    haguruattack: REFERENCE_ATTACK_HAGURUATTACK,
+    crashdevice: REFERENCE_ATTACK_CRASHDEVICE,
+    tobnigonggyeog: REFERENCE_ATTACK_TOBNIGONGGYEOG,
+    loopthehawk: REFERENCE_ATTACK_LOOPTHEHAWK,
+    dashnightoffire: REFERENCE_ATTACK_DASHNIGHTOFFIRE,
+    spiralkick: REFERENCE_ATTACK_SPIRALKICK,
+    kouraguard: REFERENCE_ATTACK_KOURAGUARD,
+    kouraattack: REFERENCE_ATTACK_KOURAATTACK,
+    foolout: REFERENCE_ATTACK_FOOLOUT,
+    singasong: REFERENCE_ATTACK_SINGASONG,
+    nutsgun: REFERENCE_ATTACK_NUTSGUN,
+    nutsbazooka: REFERENCE_ATTACK_NUTSBAZOOKA,
+    nutsexplosion: REFERENCE_ATTACK_NUTSEXPLOSION,
+    doubletyphoon: REFERENCE_ATTACK_DOUBLETYPHOON,
+    kuchublazingice: REFERENCE_ATTACK_KUCHUBLAZINGICE,
+    loppunch: REFERENCE_ATTACK_LOPPUNCH,
+    loprush: REFERENCE_ATTACK_LOPRUSH,
+    guruguruslap: REFERENCE_ATTACK_GURUGURUSLAP,
+    lopballoon: REFERENCE_ATTACK_LOPBALLOON,
+    dashtwister: REFERENCE_ATTACK_DASHTWISTER,
+    lopearripple: REFERENCE_ATTACK_LOPEARRIPPLE,
+    plantshock: REFERENCE_ATTACK_PLANTSHOCK,
+    kusainioi: REFERENCE_ATTACK_KUSAINIOI,
+    totemokusainioi: REFERENCE_ATTACK_TOTEMOKUSAINIOI,
+    thornthrow: REFERENCE_ATTACK_THORNTHROW,
+    sleepspore: REFERENCE_ATTACK_SLEEPSPORE,
+    thornthrust: REFERENCE_ATTACK_THORNTHRUST,
+    nioikougeki: REFERENCE_ATTACK_NIOIKOUGEKI,
+    poisonpowder: REFERENCE_ATTACK_POISONPOWDER,
+    kuchuairshot: REFERENCE_ATTACK_KUCHUAIRSHOT,
+    taiatari: REFERENCE_ATTACK_TAIATARI,
+    patapatahover: REFERENCE_ATTACK_PATAPATAHOVER,
+    airslam: REFERENCE_ATTACK_AIRSLAM,
+    thousandwing: REFERENCE_ATTACK_THOUSANDWING,
+    sparkingairshot: REFERENCE_ATTACK_SPARKINGAIRSHOT,
+    airgust: REFERENCE_ATTACK_AIRGUST,
+    aeroslash: REFERENCE_ATTACK_AEROSLASH,
+    spinkick: REFERENCE_ATTACK_SPINKICK,
+    glide: REFERENCE_ATTACK_GLIDE,
+    petittackle: REFERENCE_ATTACK_PETITTACKLE,
+    taiataribomb: REFERENCE_ATTACK_TAIATARIBOMB,
+    kuchutaiataribomb: REFERENCE_ATTACK_KUCHUTAIATARIBOMB,
+    geigekiairshot: REFERENCE_ATTACK_GEIGEKIAIRSHOT,
+    piyorinattack: REFERENCE_ATTACK_PIYORINATTACK,
+    dashtsuibami: REFERENCE_ATTACK_DASHTSUIBAMI,
+    kataikuchibashi: REFERENCE_ATTACK_KATAIKUCHIBASHI,
+    tsuibamiattack: REFERENCE_ATTACK_TSUIBAMIATTACK,
+    piyocchoball: REFERENCE_ATTACK_PIYOCCHOBALL,
+    charmingtweety: REFERENCE_ATTACK_CHARMINGTWEETY,
+    piyocchohurricane: REFERENCE_ATTACK_PIYOCCHOHURRICANE,
+    spiralwing: REFERENCE_ATTACK_SPIRALWING,
+    kuchibashiattack: REFERENCE_ATTACK_KUCHIBASHIATTACK,
+    doublefire: REFERENCE_ATTACK_DOUBLEFIRE,
+    happypaw: REFERENCE_ATTACK_HAPPYPAW,
+    sledgedash: REFERENCE_ATTACK_SLEDGEDASH,
+    tohakken: REFERENCE_ATTACK_TOHAKKEN,
+    shoda: REFERENCE_ATTACK_SHODA,
+    sozan: REFERENCE_ATTACK_SOZAN,
+    kokaishu: REFERENCE_ATTACK_KOKAISHU,
+    kuchukoyosetsu: REFERENCE_ATTACK_KUCHUKOYOSETSU,
+    korenkyaku: REFERENCE_ATTACK_KORENKYAKU,
+    teraburst: REFERENCE_ATTACK_TERABURST,
+    twicearm: REFERENCE_ATTACK_TWICEARM,
+    rollingguard: REFERENCE_ATTACK_ROLLINGGUARD,
+    kataitsume: REFERENCE_ATTACK_KATAITSUME,
+    rhinospin: REFERENCE_ATTACK_RHINOSPIN,
+    dynamospin: REFERENCE_ATTACK_DYNAMOSPIN,
+    shockjaw: REFERENCE_ATTACK_SHOCKJAW,
+    rollingwhip: REFERENCE_ATTACK_ROLLINGWHIP,
+    stumblingattack: REFERENCE_ATTACK_STUMBLINGATTACK,
+    electricaldischarge: REFERENCE_ATTACK_ELECTRICALDISCHARGE,
+    clawrush: REFERENCE_ATTACK_CLAWRUSH,
+    aerialclawrush: REFERENCE_ATTACK_AERIALCLAWRUSH,
+    nanomachinebreak: REFERENCE_ATTACK_NANOMACHINEBREAK,
+    kuchupetittwistershot: REFERENCE_ATTACK_KUCHUPETITTWISTERSHOT,
+    kuchupetittwister: REFERENCE_ATTACK_KUCHUPETITTWISTER,
+    terrierpunch: REFERENCE_ATTACK_TERRIERPUNCH,
+    hoppingkick: REFERENCE_ATTACK_HOPPINGKICK,
+    zutsukikougeki: REFERENCE_ATTACK_ZUTSUKIKOUGEKI,
+    kuchuvmonhead: REFERENCE_ATTACK_KUCHUVMONHEAD,
+    volleykick: REFERENCE_ATTACK_VOLLEYKICK,
+    vmonpunch: REFERENCE_ATTACK_VMONPUNCH,
+    victoryrush: REFERENCE_ATTACK_VICTORYRUSH,
+    vmonheaddrop: REFERENCE_ATTACK_VMONHEADDROP,
+    vmonknockout: REFERENCE_ATTACK_VMONKNOCKOUT,
+    vshot: REFERENCE_ATTACK_VSHOT,
+    vmonclusterhead: REFERENCE_ATTACK_VMONCLUSTERHEAD,
+    jab: REFERENCE_ATTACK_JAB,
+    handstandkick: REFERENCE_ATTACK_HANDSTANDKICK,
+    roundhousekick: REFERENCE_ATTACK_ROUNDHOUSEKICK,
+    repeatedstompingattack: REFERENCE_ATTACK_REPEATEDSTOMPINGATTACK,
+    repeatedkick: REFERENCE_ATTACK_REPEATEDKICK,
+    fullpowerkick: REFERENCE_ATTACK_FULLPOWERKICK,
+    heelkick: REFERENCE_ATTACK_HEELKICK,
+    kyokubunbunpunch: REFERENCE_ATTACK_KYOKUBUNBUNPUNCH,
+    randomroll: REFERENCE_ATTACK_RANDOMROLL,
+    silkthreadattack: REFERENCE_ATTACK_SILKTHREADATTACK,
+    silkthreadgather: REFERENCE_ATTACK_SILKTHREADGATHER,
+    wormtail: REFERENCE_ATTACK_WORMTAIL,
+    wormwheel: REFERENCE_ATTACK_WORMWHEEL,
+    wormscratch: REFERENCE_ATTACK_WORMSCRATCH,
+    wormhang: REFERENCE_ATTACK_WORMHANG,
+    threadpunch: REFERENCE_ATTACK_THREADPUNCH,
+    spinsting: REFERENCE_ATTACK_SPINSTING,
+    threadclumpdrop: REFERENCE_ATTACK_THREADCLUMPDROP,
+    spikedsmash: REFERENCE_ATTACK_SPIKEDSMASH,
+    wormdrillcrash: REFERENCE_ATTACK_WORMDRILLCRASH,
+    dynamicthreaduppercut: REFERENCE_ATTACK_DYNAMICTHREADUPPERCUT,
+    nebanebanetkai: REFERENCE_ATTACK_NEBANEBANETKAI
+  }

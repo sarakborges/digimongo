@@ -7,14 +7,101 @@ on:
   push:
     branches:
       - main
+      - 'refactor/**'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  merge-preview:
+    name: Preview main conflict resolution
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Preview merge preferring feature architecture in conflicts
+        shell: bash
+        run: |
+          git fetch origin main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set +e
+          git merge --no-commit --no-ff -X ours origin/main
+          merge_status=$?
+          set -e
+          echo "MERGE_EXIT=$merge_status"
+          if [ "$merge_status" -gt 1 ]; then
+            exit "$merge_status"
+          fi
+          git status --short
+          git diff --name-status --diff-filter=U
+          unmerged="$(git diff --name-only --diff-filter=U | wc -l)"
+          echo "UNMERGED_COUNT=$unmerged"
+          echo "STAGED_CHANGE_SUMMARY"
+          git diff --cached --stat
+          if [ "$unmerged" -gt 0 ]; then
+            exit 1
+          fi
+
+  merge-conflict-check:
+    name: Merge conflict check against main
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compare default and expanded rename detection
+        shell: bash
+        run: |
+          git fetch origin main
+          for limit in 1000 10000; do
+            set +e
+            git -c merge.renameLimit="$limit" -c diff.renameLimit="$limit" merge-tree --write-tree --name-only --no-messages HEAD FETCH_HEAD > "merge-tree-$limit.txt" 2>&1
+            status=$?
+            set -e
+            echo "RENAME_LIMIT=$limit"
+            echo "MERGE_TREE_EXIT=$status"
+            cat "merge-tree-$limit.txt"
+          done
+
+          base="$(git merge-base HEAD FETCH_HEAD)"
+          echo "RENAME_CANDIDATES_FROM_BASE=$base"
+          git diff --name-status --find-renames=20% -l10000 "$base" HEAD > renames.txt
+          python3 - <<'PY'
+          from pathlib import Path
+
+          conflict_lines = Path("merge-tree-10000.txt").read_text().splitlines()
+          conflicts = set(conflict_lines[1:])
+          renames = Path("renames.txt").read_text().splitlines()
+          print(f"CONFLICT_PATHS={len(conflicts)} RENAME_LINES={len(renames)}")
+          print("RENAME_SAMPLE:")
+          for line in renames[:20]:
+              print(line)
+          print("CONFLICT_RENAME_MATCHES:")
+          for line in renames:
+              parts = line.split("\t")
+              if len(parts) == 3 and parts[0].startswith("R") and parts[1] in conflicts:
+                  print(f"{parts[1]} -> {parts[2]} ({parts[0]})")
+          PY
+
   format:
     name: Prettier check
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -24,16 +111,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Check formatting
         run: npm run format:check
 
-  build:
-    name: Production build
+  storybook:
+    name: Storybook build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -43,9 +132,31 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Build Storybook
+        run: npm run build-storybook
+
+  build:
+    name: Production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Build
         run: npm run build

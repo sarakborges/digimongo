@@ -4,7 +4,9 @@ The Digimongo UI uses the same text-catalog approach as Into the Digital World.
 
 ## Structure
 
-- `src/GameData/Texts/En/General/*.texts.ts` stores interface copy grouped by domain.
+The language directory contains the domain text modules directly; do not add a `General` directory when it is the only grouping.
+
+- `src/GameData/Texts/En/*.texts.ts` stores interface copy grouped by domain.
 - `src/GameData/Texts/En/index.ts` exports the English catalog.
 - `src/Helpers/Language/getTexts.helper.ts` resolves keys and replaces named placeholders.
 - `src/Constants/Language.constants.ts` declares supported languages, the default language and date locales.

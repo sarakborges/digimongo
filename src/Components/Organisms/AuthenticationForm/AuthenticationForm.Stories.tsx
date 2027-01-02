@@ -1,0 +1,21 @@
+import { AuthenticationForm } from './Index'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+
+const meta = {
+  title: 'Components/organisms/AuthenticationForm',
+  component: AuthenticationForm,
+  tags: ['autodocs']
+} satisfies Meta<typeof AuthenticationForm>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {
+  args: {
+    mode: 'login',
+    message: '',
+    isLoading: false,
+    onSubmit: () => undefined,
+    onToggleMode: () => undefined
+  }
+}

@@ -1,0 +1,65 @@
+.swipe-pages {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+  overflow-clip-margin: var(--space-6);
+}
+
+.swipe-page {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;
+  isolation: isolate;
+  gap: var(--space-3);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.swipe-page[data-position='previous'] {
+  left: -100%;
+  z-index: 1;
+}
+
+.swipe-page[data-position='current'] {
+  left: 0;
+  z-index: 2;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.swipe-page[data-position='next'] {
+  left: 100%;
+  z-index: 1;
+}
+
+[data-swipe-variant='details'] {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+[data-swipe-variant='details'] .swipe-pages,
+[data-swipe-variant='details'] .swipe-page {
+  overflow: hidden;
+}
+
+[data-swipe-variant='details'] .swipe-page {
+  gap: 0;
+  visibility: visible;
+}

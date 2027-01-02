@@ -1,0 +1,27 @@
+import { ProgressBar } from './Index'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+
+const meta = {
+  title: 'DesignSystem/ProgressBar',
+  component: ProgressBar,
+  tags: ['autodocs']
+} satisfies Meta<typeof ProgressBar>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {
+  args: {
+    label: 'Experience',
+    value: 25,
+    max: 100
+  }
+}
+
+export const Complete: Story = {
+  args: {
+    label: 'Experience',
+    value: 100,
+    max: 100
+  }
+}

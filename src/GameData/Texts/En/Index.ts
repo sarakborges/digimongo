@@ -1,0 +1,5 @@
+export * from './UI.Texts'
+export * from './Onboarding.Texts'
+export * from './Authentication.Texts'
+export * from './Game.Texts'
+export * from './Digimon.Texts'

@@ -1,0 +1,42 @@
+.modal:has(.level-up-modal-content) {
+  z-index: 1600;
+}
+
+.modal:has(.level-up-modal-content) .modal-dialog {
+  display: grid;
+  justify-items: center;
+  width: min(100%, var(--game-content-width-large));
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.level-up-modal-content {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-6);
+  width: 100%;
+}
+
+.level-up-modal-summary {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+
+.level-up-modal-title {
+  margin: 0;
+  color: var(--palette-cyan);
+  font-size: var(--font-size-xl);
+  font-weight: 900;
+  letter-spacing: var(--letter-spacing-wider);
+  text-shadow: 0 0 var(--shadow-blur-md) var(--palette-cyan);
+}
+
+.level-up-modal-level {
+  color: var(--palette-white);
+  font-size: var(--font-size-display-lg);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-shadow: 0 0 var(--shadow-blur-lg) var(--palette-cyan);
+}

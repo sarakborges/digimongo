@@ -1,0 +1,28 @@
+.digimon-evolution-modal-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.digimon-evolution-modal-progress [data-slot='progress-label'] {
+  color: var(--palette-cyan);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.digimon-evolution-modal-progress-track {
+  height: var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--palette-white) 14%, transparent);
+}
+
+.digimon-evolution-modal-progress-track [data-slot='progress-fill'] {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--palette-cyan);
+  transform-origin: left center;
+  transition: transform var(--ui-transition-duration) ease;
+}

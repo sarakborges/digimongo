@@ -1,8 +1,0 @@
-.digimon-details-screen-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-6);
-  padding: var(--space-2) 0 var(--space-4);
-  text-align: center;
-}

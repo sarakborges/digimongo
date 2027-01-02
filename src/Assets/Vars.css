@@ -1,0 +1,137 @@
+:root {
+  /* Shared application palette */
+  --palette-navy: #081a35;
+  --palette-blue: #0875c9;
+  --palette-cyan: #36dce9;
+  --palette-cyan-dark: #2fbfce;
+  --palette-yellow: #dfa620;
+  --palette-orange: #f05424;
+  --palette-violet: #44346f;
+  --palette-lilac: #b99cff;
+  --palette-green: #0c765f;
+  --palette-magenta: #e66bff;
+  --palette-white: #fff;
+  --palette-red: #ef4444;
+
+  /* Shared spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-15: 60px;
+  --space-20: 80px;
+
+  /* Shared typography scale */
+  --font-size-xxs: 6px;
+  --font-size-xs: 10px;
+  --font-size-sm: 12px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-display-sm: 42px;
+  --font-size-display-md: 46px;
+  --font-size-display-lg: 88px;
+
+  /* Shared icon scale */
+  --icon-size-xs: 12px;
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+
+  /* Shared shape and type rhythm */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --border-width-strong: 2px;
+  --border-width-emphasis: 3px;
+  --indicator-size-small: 10px;
+  --letter-spacing-wide: 1px;
+  --letter-spacing-wider: 2px;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.4;
+  --shadow-offset-xs: 2px;
+  --shadow-offset-sm: 5px;
+  --shadow-offset-md: 7px;
+  --shadow-blur-xs: 8px;
+  --shadow-blur-sm: 14px;
+  --shadow-blur-md: 18px;
+  --shadow-blur-lg: 28px;
+  --shadow-blur-xl: 36px;
+  --shadow-blur-2xl: 48px;
+  --backdrop-blur-sm: 8px;
+  --backdrop-blur-md: 12px;
+  --shadow-surface: 0 0 28px
+    color-mix(in srgb, var(--palette-cyan) 12%, transparent);
+
+  /* Shared game and content dimensions */
+  --game-viewport-width: 360px;
+  --game-viewport-height: 640px;
+  --game-content-width-small: 240px;
+  --game-content-width-medium: 280px;
+  --game-content-width-large: 320px;
+  --game-content-width-expanded: 340px;
+  --introduction-dialog-environment-inset: 64px 29px 192px;
+  --introduction-dialog-environment-orbit-outer-size: 330px;
+  --introduction-dialog-environment-orbit-inner-size: 250px;
+  --introduction-dialog-signal-size: 7px;
+  --introduction-dialog-signal-size-small: 4px;
+  --introduction-dialog-signal-size-medium: 5px;
+  --introduction-dialog-signal-first-offset: -110px -54px;
+  --introduction-dialog-signal-second-offset: 92px 38px;
+  --introduction-dialog-signal-third-offset: 12px -126px;
+  --capture-feedback-glow-blur: 120px;
+  --capture-feedback-duration: 460ms;
+  --capture-target-echo-duration: 2.4s;
+  --game-capture-flash-duration: 760ms;
+  --capture-arena-grid-step: 36px;
+  --capture-screen-arena-ring-outer-size: 184px;
+  --capture-screen-arena-ring-inner-size: 124px;
+  --capture-screen-arena-min-height: 250px;
+  --game-toast-stack-min-height: 92px;
+  --player-profile-identity-min-height: 220px;
+  --digimon-details-classification-divider-height: 22px;
+  --digimon-details-appraisal-star-size: 13px;
+  --digimon-evolution-requirement-quantity-min-width: 18px;
+  --world-point-screen-image-frame-size: 224px;
+  --map-attribution-width: 172px;
+  --backdrop-grid-size: 28px;
+  --backdrop-scanline-step: 6px;
+  --digimon-portrait-progress-ring-size: 212px;
+  --digimon-portrait-progress-ring-inner-size: 196px;
+  --digimon-portrait-visual-size: 204px;
+  --digimon-portrait-artwork-size: 167px;
+
+  /* Shared component dimensions */
+  --control-height-small: 32px;
+  --control-height: 40px;
+  --control-height-large: 48px;
+  --control-height-mini: 28px;
+  --input-height: 56px;
+  --list-item-height: 64px;
+  --list-item-icon-size: 48px;
+  --list-item-artwork-size: 40px;
+  --avatar-size-large: 64px;
+  --avatar-size-profile: 112px;
+  --avatar-icon-size-profile: 42px;
+  --profile-button-size: 88px;
+  --joystick-size: 56px;
+  --joystick-stick-size: 21px;
+  --spinner-size-small: 34px;
+  --spinner-border-width: 4px;
+
+  /* Shared screen motion timing */
+  --content-panel-slide-distance: 14px;
+  --loading-spinner-fast-duration: 600ms;
+  --loading-spinner-normal-duration: 800ms;
+  --game-swipe-transition-duration: 260ms;
+  --ui-transition-duration: 180ms;
+
+  --font-family: 'Asap', sans-serif;
+}

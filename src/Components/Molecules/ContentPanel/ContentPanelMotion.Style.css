@@ -1,0 +1,33 @@
+.game-screen-content-panel[data-enter-animation='slide-in-from-left'] {
+  animation: game-screen-content-panel-slide-in-from-left
+    var(--ui-transition-duration) ease-out both;
+}
+
+@keyframes game-screen-content-panel-slide-in-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--content-panel-slide-distance)));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.game-screen-content-panel[data-enter-animation='slide-in-from-right'] {
+  animation: game-screen-content-panel-slide-in-from-right
+    var(--ui-transition-duration) ease-out both;
+}
+
+@keyframes game-screen-content-panel-slide-in-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(var(--content-panel-slide-distance));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

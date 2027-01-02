@@ -1,0 +1,65 @@
+import type { InventoryCategoryProps } from './InventoryCategory.Type'
+import { useInventoryDisplayFormatStore } from '@/Stores/InventoryDisplayFormat.Store'
+import { FaBoxOpen, FaGift } from 'react-icons/fa6'
+
+import { getTexts } from '@/Helpers/Language/Index'
+
+import { DataView } from '@/Components/Organisms/DataView/Index'
+
+import './InventoryCategory.Style.css'
+
+export function InventoryCategory({ category, items }: InventoryCategoryProps) {
+  const displayFormat = useInventoryDisplayFormatStore(
+    (state) => state.displayFormat
+  )
+
+  return (
+    <div className="inventory-category" data-format={displayFormat}>
+      <DataView
+        groups={[{ label: category.name, items }]}
+        displayFormat={displayFormat}
+        getPresentation={(item) => {
+          const icon =
+            item.icon ??
+            (item.id === 'gift' ? (
+              <FaGift aria-hidden="true" />
+            ) : (
+              <FaBoxOpen aria-hidden="true" />
+            ))
+          const quantityLabel = getTexts('GAME_INVENTORY_ITEM_QUANTITY_LABEL', {
+            '{{COUNT}}': String(item.quantity)
+          })
+          const quantity = (
+            <span
+              className="inventory-item-quantity"
+              aria-label={quantityLabel}
+            >
+              x{item.quantity}
+            </span>
+          )
+
+          return {
+            visual: (
+              <span className="inventory-item-visual">
+                {item.artwork ? (
+                  <img src={item.artwork} alt="" draggable={false} />
+                ) : (
+                  icon
+                )}
+              </span>
+            ),
+            leadingSize: 'artwork',
+            title: <span className="inventory-item-title">{item.name}</span>,
+            description: item.description ? (
+              <span className="inventory-item-description">
+                {item.description}
+              </span>
+            ) : null,
+            meta: quantity,
+            trailing: quantity
+          }
+        }}
+      />
+    </div>
+  )
+}

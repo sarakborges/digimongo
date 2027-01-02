@@ -1,0 +1,82 @@
+import type { MutableRefObject } from 'react'
+
+import { addDigimonTokenArtLayer } from './AddDigimonTokenArtLayer.Helper'
+import { loadMapImage } from './LoadMapImage.Helper'
+import { registerSpawnTokenSelection } from './RegisterSpawnTokenSelection.Helper'
+import type { Map as MapLibreMap } from 'maplibre-gl'
+
+import type { Coordinates, DigimonEncounter } from '@/Types/Index'
+
+import {
+  DIGIMON_FALLBACK_ARTWORK,
+  DIGIMON_SPECIES
+} from '@/Constants/Digimon.Constants'
+
+const DIGIMON_MAP_SPRITE_PIXEL_RATIO = 3
+
+type LoadDigimonTokenImagesOptions = {
+  map: MapLibreMap
+  positionRef: MutableRefObject<Coordinates | null>
+  tokensRef: MutableRefObject<DigimonEncounter[]>
+  isDisposed: () => boolean
+  isClickSuppressed: () => boolean
+  canInteract: () => boolean
+  onEncounterSelect: (encounter: DigimonEncounter) => void
+}
+
+export async function loadDigimonTokenImages({
+  map,
+  positionRef,
+  tokensRef,
+  isDisposed,
+  isClickSuppressed,
+  canInteract,
+  onEncounterSelect
+}: LoadDigimonTokenImagesOptions) {
+  const fallbackImage = await loadMapImage(DIGIMON_FALLBACK_ARTWORK, true)
+
+  if (isDisposed() || !fallbackImage) {
+    return false
+  }
+
+  map.addImage('digimon-token-fallback', fallbackImage, {
+    pixelRatio: DIGIMON_MAP_SPRITE_PIXEL_RATIO
+  })
+
+  const speciesImages = await Promise.all(
+    Object.values(DIGIMON_SPECIES).map(async (species) => ({
+      speciesId: species.id,
+      image: species.image ? await loadMapImage(species.image, true) : null
+    }))
+  )
+
+  if (isDisposed()) {
+    return false
+  }
+
+  speciesImages.forEach(({ speciesId, image }) => {
+    map.addImage('digimon-token-' + speciesId, image ?? fallbackImage, {
+      pixelRatio: DIGIMON_MAP_SPRITE_PIXEL_RATIO
+    })
+  })
+
+  addDigimonTokenArtLayer(map)
+  registerSpawnTokenSelection({
+    map,
+    positionRef,
+    tokensRef,
+    isClickSuppressed,
+    canInteract,
+    onSelect: onEncounterSelect
+  })
+
+  for (const layerId of [
+    'spawn-token-fallback-outline',
+    'spawn-token-fallback-body',
+    'spawn-token-fallback-core'
+  ]) {
+    map.setLayoutProperty(layerId, 'visibility', 'none')
+  }
+
+  return true
+}

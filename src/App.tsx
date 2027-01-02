@@ -1,9 +1,9 @@
-import { useAppAuthentication } from './Helpers/Systems/Authentication'
+import { useAppAuthentication } from '@/Helpers/Systems/Authentication/Index'
 
-import { GameViewport } from './Components/Global/GameViewport'
-import { Authentication } from './Components/Main/Authentication'
-import { Game } from './Components/Main/Game'
-import { PreAuthenticationOnboarding } from './Components/Main/Onboarding'
+import { Authentication } from '@/Components/Pages/Authentication/Index'
+import { Game } from '@/Components/Pages/Game/Index'
+import { PreAuthenticationOnboarding } from '@/Components/Pages/PreAuthenticationOnboarding/Index'
+import { GameViewport } from '@/Components/Templates/GameViewport/Index'
 
 export function App() {
   const {
@@ -12,8 +12,7 @@ export function App() {
     isAuthenticationVisible,
     initialAuthenticationMode,
     beginAuthentication,
-    storeSession,
-    clearSession
+    storeSession
   } = useAppAuthentication()
 
   if (isCheckingSession) return null
@@ -30,7 +29,7 @@ export function App() {
           <PreAuthenticationOnboarding onComplete={beginAuthentication} />
         )
       ) : (
-        <Game onLogout={clearSession} />
+        <Game />
       )}
     </GameViewport>
   )

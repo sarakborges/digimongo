@@ -1,0 +1,17 @@
+import { IntroductionDialogSpeaker } from './Index'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+
+const meta = {
+  title: 'Components/molecules/IntroductionDialogSpeaker',
+  component: IntroductionDialogSpeaker,
+  tags: ['autodocs']
+} satisfies Meta<typeof IntroductionDialogSpeaker>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {
+  args: {
+    name: 'Agumon'
+  }
+}
