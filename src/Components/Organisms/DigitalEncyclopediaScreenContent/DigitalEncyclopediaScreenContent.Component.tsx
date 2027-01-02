@@ -1,3 +1,4 @@
+import type { DigitalEncyclopediaScreenContentProps } from './DigitalEncyclopediaScreenContent.Type'
 import { useMemo, useState } from 'react'
 
 import { useDigitalEncyclopediaStore } from '@/Stores/DigitalEncyclopedia.Store'
@@ -13,15 +14,13 @@ import { groupSortedItems } from '@/Helpers/Systems/Sorting/Index'
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch/Index'
 
 import { DigimonArtwork } from '@/Components/Atoms/DigimonArtwork/Index'
-import { ContentPanel } from '@/Components/Molecules/ContentPanel/Index'
 import { ScrollArea } from '@/Components/Atoms/ScrollArea/Index'
+import { ContentPanel } from '@/Components/Molecules/ContentPanel/Index'
 import { SwipePages } from '@/Components/Molecules/SwipePages/Index'
 import { DataView } from '@/Components/Organisms/DataView/Index'
 import { DigitalEncyclopediaDetail } from '@/Components/Organisms/DigitalEncyclopediaDetail/Index'
 
 import './DigitalEncyclopediaScreenContent.Style.css'
-
-import type { DigitalEncyclopediaScreenContentProps } from './DigitalEncyclopediaScreenContent.Type'
 
 export function DigitalEncyclopediaScreenContent({
   allSpeciesList

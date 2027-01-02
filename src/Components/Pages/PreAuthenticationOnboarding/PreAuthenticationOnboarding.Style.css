@@ -1,5 +1,7 @@
 .pre-authentication-onboarding {
-  animation: pre-authentication-onboarding-enter var(--ui-transition-duration) ease-out both;
+  animation:
+    pre-authentication-onboarding-enter var(--ui-transition-duration) ease-out
+    both;
   position: absolute;
   inset: 0;
   display: grid;
@@ -22,7 +24,8 @@
     color-mix(in srgb, var(--palette-cyan) 18%, transparent);
   border-radius: var(--radius-pill);
   box-shadow:
-    0 0 0 var(--space-6) color-mix(in srgb, var(--palette-cyan) 3%, transparent),
+    0 0 0 var(--space-6)
+      color-mix(in srgb, var(--palette-cyan) 3%, transparent),
     0 0 0 calc(var(--space-10) + var(--space-3))
       color-mix(in srgb, var(--palette-cyan) 2%, transparent),
     inset 0 0 var(--shadow-blur-2xl)

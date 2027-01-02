@@ -9,9 +9,7 @@ export function useFirstVisitIntroduction(pageId: string) {
   }, [markPageSeen, pageId])
 
   return {
-    showIntroduction: Boolean(
-      profile && !profile.seenPages.includes(pageId)
-    ),
+    showIntroduction: Boolean(profile && !profile.seenPages.includes(pageId)),
     handleContinue
   }
 }
