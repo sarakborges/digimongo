@@ -1,7 +1,5 @@
 import type { FC } from 'react'
 
-import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
-
 import { DIGIMON_COLLECTION_TAB_VALUES } from '@/Constants/DigimonCollection.Constants'
 
 import { getTexts } from '@/Helpers/Language/Index'
@@ -29,12 +27,6 @@ import { ScreenLayout } from '@/Components/Templates/ScreenLayout/Index'
 export const DigimonCollectionScreen: FC = () => {
   const { digitamas } = usePlayerDigitamas()
   const screen = useDigimonCollectionScreen()
-  const activeGameScreen = useGameNavigationStore(
-    (state) => state.activeGameScreen
-  )
-  const handleBackToMenu = useGameNavigationStore(
-    (state) => state.handleBackToMenu
-  )
   const tabs = getDigimonCollectionTabOptions(
     screen.collectionCount,
     digitamas.length
@@ -46,7 +38,7 @@ export const DigimonCollectionScreen: FC = () => {
     onNavigate: screen.setActiveTab
   })
 
-  if (activeGameScreen === 'details') return null
+  if (!screen.isVisible) return null
 
   return (
     <ScreenLayout
@@ -54,7 +46,7 @@ export const DigimonCollectionScreen: FC = () => {
       closeButton={
         <ScreenCloseButton
           ariaLabel={getTexts('UI_BACK_TO_MENU')}
-          onClick={handleBackToMenu}
+          onClick={screen.handleBackToMenu}
         />
       }
       tabs={

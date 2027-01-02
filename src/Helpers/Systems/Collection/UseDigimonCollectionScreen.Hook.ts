@@ -4,6 +4,7 @@ import { getVisibleDigimons } from './GetVisibleDigimons.Helper'
 import { usePersistentDigimonCollectionSort } from './UsePersistentDigimonCollectionSort.Hook'
 import { usePlayerCollectionData } from './UsePlayerCollectionData.Hook'
 import { useDigimonCollectionStore } from '@/Stores/DigimonCollection.Store'
+import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 
 import type { DigimonCollectionSortMethod } from '@/Types/Index'
 
@@ -15,6 +16,12 @@ import { getNextSortDirection } from '@/Helpers/Systems/Sorting/Index'
 export function useDigimonCollectionScreen() {
   const collection = usePlayerCollectionData()
   const { profile } = usePlayerProfile()
+  const activeGameScreen = useGameNavigationStore(
+    (state) => state.activeGameScreen
+  )
+  const handleBackToMenu = useGameNavigationStore(
+    (state) => state.handleBackToMenu
+  )
   const setVisibleDigimonIds = useDigimonCollectionStore(
     (state) => state.setVisibleDigimonIds
   )
@@ -68,6 +75,8 @@ export function useDigimonCollectionScreen() {
   )
 
   return {
+    isVisible: activeGameScreen !== 'details',
+    handleBackToMenu,
     collectionCount: collection.length,
     searchTerm,
     setSearchTerm,
