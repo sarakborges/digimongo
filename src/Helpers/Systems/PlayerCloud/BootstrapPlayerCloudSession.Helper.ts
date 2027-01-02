@@ -40,7 +40,11 @@ export async function bootstrapPlayerCloudSession(
     }
   })
 
-  if (!isRecord(response) || !isRecord(response.state) || !isRecord(response.world)) {
+  if (
+    !isRecord(response) ||
+    !isRecord(response.state) ||
+    !isRecord(response.world)
+  ) {
     throw new Error('The player bootstrap response is incomplete.')
   }
 
