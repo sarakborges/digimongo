@@ -12,10 +12,7 @@ import './FirstVisitIntroductionModal.Style.css'
 export const FirstVisitIntroductionModal: FC<
   FirstVisitIntroductionModalProps
 > = ({ title, description, onContinue }) => (
-  <Modal
-    label={title}
-    descriptionId="first-visit-introduction-description"
-  >
+  <Modal label={title} descriptionId="first-visit-introduction-description">
     <div className="first-visit-introduction-modal-content">
       <h2 data-slot="title" data-modal-slot="title">
         {title}
