@@ -8,7 +8,7 @@ import type {
 import type { StoredCapturedDigimon } from '@/Helpers/Systems/Collection/StoredCapturedDigimon.Type'
 import type { StoredPlayerProfile } from '@/Helpers/Systems/Profile/StoredPlayerProfile.Type'
 
-type PlayerInventoryStatus = 'loading' | 'ready' | 'error'
+export type PlayerInventoryStatus = 'ready' | 'error'
 
 export type PlayerCloudState = {
   profile: StoredPlayerProfile | null

@@ -15,7 +15,7 @@ import { usePlayerProfile } from '@/Helpers/Systems/Profile/UsePlayerProfile.Hoo
 import { getNextSortDirection } from '@/Helpers/Systems/Sorting/Index'
 
 export function useInventoryScreen() {
-  const { items: inventory } = usePlayerInventory()
+  const { items: inventory, status } = usePlayerInventory()
   const { profile } = usePlayerProfile()
   const availableGifts = profile?.availableGifts ?? 0
   const digitalEnergy = profile?.digitalEnergy ?? 0
@@ -72,6 +72,7 @@ export function useInventoryScreen() {
   }
 
   return {
+    status,
     activeTab,
     setActiveTab,
     itemCategories,
