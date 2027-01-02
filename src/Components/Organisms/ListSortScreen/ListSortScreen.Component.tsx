@@ -27,7 +27,7 @@ export function ListSortScreen<Value extends string>({
   )
   const sortLabel = selectedOption?.label ?? sortOptions[0]?.label ?? ''
   const directionLabel = getSortDirectionLabel(sortDirection)
-  const sortButtonLabel = getTexts('GAME_COLLECTION_SORT_BUTTON_LABEL', {
+  const sortButtonLabel = getTexts('UI_SORT_BUTTON_LABEL', {
     '{{METHOD}}': sortLabel,
     '{{DIRECTION}}': directionLabel
   })

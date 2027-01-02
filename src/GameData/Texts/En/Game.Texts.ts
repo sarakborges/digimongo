@@ -159,9 +159,6 @@ export const GAME_COLLECTION_SORT_RECENT = 'Recent'
 export const GAME_COLLECTION_SORT_NAME = 'Name'
 export const GAME_COLLECTION_SORT_STAGE = 'Stage'
 export const GAME_COLLECTION_SORT_CP = 'CP'
-export const GAME_COLLECTION_SORT_ASCENDING = 'Ascending'
-export const GAME_COLLECTION_SORT_DESCENDING = 'Descending'
-export const GAME_COLLECTION_SORT_BUTTON_LABEL = `Open sorting options. Current method: {{METHOD}}. {{DIRECTION}}`
 export const GAME_COLLECTION_SORT_BUTTON_TITLE = `Sort by {{METHOD}}`
 
 // Friend profiles and gifts

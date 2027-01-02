@@ -8,6 +8,9 @@ export const UI_BACK_TO_COLLECTION = 'Back to collection'
 export const UI_VIEW_FORMAT_LIST = 'List'
 export const UI_VIEW_FORMAT_TABLE = 'Table'
 export const UI_SWITCH_VIEW_FORMAT_LABEL = `Switch to {{FORMAT}} view`
+export const UI_SORT_DIRECTION_ASCENDING = 'Ascending'
+export const UI_SORT_DIRECTION_DESCENDING = 'Descending'
+export const UI_SORT_BUTTON_LABEL = `Open sorting options. Current method: {{METHOD}}. {{DIRECTION}}`
 
 // Map attribution
 export const MAP_ATTRIBUTION_LABEL = 'Map attribution'
