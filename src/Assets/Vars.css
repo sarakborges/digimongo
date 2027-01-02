@@ -130,6 +130,8 @@
 
   /* Shared screen motion timing */
   --content-panel-slide-distance: 14px;
+  --loading-spinner-fast-duration: 600ms;
+  --loading-spinner-normal-duration: 800ms;
   --swipe-transition-duration: 260ms;
   --ui-transition-duration: 180ms;
 

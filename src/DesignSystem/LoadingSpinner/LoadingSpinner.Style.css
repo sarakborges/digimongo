@@ -26,11 +26,11 @@
 }
 
 .loading-spinner[data-speed='fast'] {
-  animation-duration: 600ms;
+  animation-duration: var(--loading-spinner-fast-duration);
 }
 
 .loading-spinner[data-speed='normal'] {
-  animation-duration: 800ms;
+  animation-duration: var(--loading-spinner-normal-duration);
 }
 
 @keyframes loading-spinner-rotation {
