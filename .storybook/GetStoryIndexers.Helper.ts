@@ -1,5 +1,5 @@
 import type { Indexer } from 'storybook/internal/types'
-import { isCsfStoryIndexer from './IsCsfStoryIndexer.Helper'
+import { isCsfStoryIndexer } from './IsCsfStoryIndexer.Helper'
 
 export async function getStoryIndexers(
   existingIndexers: Indexer[]
