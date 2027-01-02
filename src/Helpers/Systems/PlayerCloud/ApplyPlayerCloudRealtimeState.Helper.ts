@@ -24,7 +24,6 @@ export function applyPlayerCloudRealtimeState(value: unknown): void {
   setPlayerCloudState({
     ...nextState,
     inventory,
-    inventoryStatus: 'ready',
     friends: currentState.friends
   })
 }

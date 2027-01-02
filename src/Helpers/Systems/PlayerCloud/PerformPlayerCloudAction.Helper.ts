@@ -29,11 +29,7 @@ export async function performPlayerCloudAction(
   setPlayerCloudState({
     ...updatedState,
     friends: updatedState.friends ?? currentFriends,
-    inventory: updatedInventory,
-    inventoryStatus:
-      updatedInventory === currentInventory
-        ? currentState.inventoryStatus
-        : 'ready'
+    inventory: updatedInventory
   })
 
   return result

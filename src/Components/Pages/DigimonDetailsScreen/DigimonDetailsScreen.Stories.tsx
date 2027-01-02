@@ -30,7 +30,6 @@ const playerCloudState: PlayerCloudState = {
   ],
   digitamas: [],
   inventory: [],
-  inventoryStatus: 'ready',
   spawnState: {
     encounters: {},
     dismissed: {}

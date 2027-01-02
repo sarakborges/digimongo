@@ -37,7 +37,6 @@ const profileStoryState: PlayerCloudState = {
   collection: [],
   digitamas: [],
   inventory: [],
-  inventoryStatus: 'ready',
   spawnState: {
     encounters: {},
     dismissed: {}
