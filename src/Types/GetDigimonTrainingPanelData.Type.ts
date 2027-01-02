@@ -1,4 +1,4 @@
-import type { CapturedDigimon, DigimonSpecies } from './Index'
+import type { CapturedDigimon, DigimonSpecies } from './DigimonEncounter.Type'
 
 export type GetDigimonTrainingPanelDataProps = {
   digimon: CapturedDigimon
