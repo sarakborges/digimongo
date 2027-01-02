@@ -48,7 +48,7 @@ export const GAME_LOCATION_GENERIC_ERROR =
   'An error occurred while retrieving your location.'
 export const GAME_PLAYER_SESSION_ERROR_TITLE = 'Player data unavailable'
 export const GAME_PLAYER_SESSION_ERROR_DESCRIPTION =
-  'The game could not connect to your player data. Check your connection and reload the game.'
+  'The game could not connect to your player data. Check your connection and try again.'
 
 // Capture flow
 export const GAME_CAPTURE_SCREEN_LABEL = `Capture {{NAME}}`
@@ -115,9 +115,6 @@ export const GAME_INVENTORY_TAB_RESOURCES = 'RESOURCES'
 export const GAME_INVENTORY_TITLE = 'ITEMS'
 export const GAME_INVENTORY_BACK_LABEL = 'Back to main menu'
 export const GAME_INVENTORY_LOADING = 'LOADING INVENTORY...'
-export const GAME_INVENTORY_ERROR_TITLE = 'INVENTORY UNAVAILABLE'
-export const GAME_INVENTORY_ERROR_DESCRIPTION =
-  'Could not load your items. Check your connection and try again.'
 export const GAME_INVENTORY_NO_ITEMS_TITLE = 'NO ITEMS YET'
 export const GAME_INVENTORY_NO_ITEMS_DESCRIPTION =
   'Collect rewards from Access Points to fill your inventory.'

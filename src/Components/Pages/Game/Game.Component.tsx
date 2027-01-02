@@ -50,7 +50,7 @@ export function Game() {
           <GameStartupLayer
             status={startupStatus}
             locationError={error || null}
-            onRetry={retryLocation}
+            onRetry={cloudSession.hasError ? cloudSession.retry : retryLocation}
             onFinished={handleLoadingFinished}
           />
           {startupStatus === 'complete' &&

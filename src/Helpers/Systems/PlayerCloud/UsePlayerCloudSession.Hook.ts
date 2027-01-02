@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 import { initializePlayerCloudSession } from './PlayerCloudStore.Helper'
 import { usePlayerCloudState } from './UsePlayerCloudState.Hook'
@@ -10,6 +10,7 @@ export function usePlayerCloudSession(position: Coordinates | null) {
   const [initialWorldSnapshot, setInitialWorldSnapshot] =
     useState<WorldSnapshot | null>(null)
   const { data: hasCloudState } = usePlayerCloudState(() => true)
+  const retry = useCallback(() => setHasError(false), [])
 
   useEffect(() => {
     if (!position || hasError) return
@@ -42,6 +43,7 @@ export function usePlayerCloudSession(position: Coordinates | null) {
   return {
     isReady: hasCloudState === true,
     hasError,
-    initialWorldSnapshot
+    initialWorldSnapshot,
+    retry
   }
 }

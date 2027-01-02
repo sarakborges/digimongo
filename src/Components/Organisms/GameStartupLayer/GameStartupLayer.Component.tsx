@@ -2,6 +2,8 @@ import type { GameStartupLayerProps } from './GameStartupLayer.Type'
 
 import { getTexts } from '@/Helpers/Language/Index'
 
+import { Button } from '@/DesignSystem/Button/Index'
+
 import { LoadingScreen } from '@/Components/Organisms/LoadingScreen/Index'
 
 import './GameStartupLayer.Style.css'
@@ -19,6 +21,9 @@ export function GameStartupLayer({
         <p data-slot="description">
           {getTexts('GAME_PLAYER_SESSION_ERROR_DESCRIPTION')}
         </p>
+        <Button size="large" onClick={onRetry}>
+          {getTexts('GAME_LOCATION_TRY_AGAIN')}
+        </Button>
       </div>
     )
   }
