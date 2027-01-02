@@ -3,7 +3,6 @@ import { useDigitalEncyclopediaStore } from '@/Stores/DigitalEncyclopedia.Store'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 
-import { getTexts } from '@/Helpers/Language/Index'
 import { useDigimonDetailsCarousel } from '@/Helpers/Systems/DigimonDetails/Index'
 
 import { ContentPanel } from '@/Components/Molecules/ContentPanel/Index'
