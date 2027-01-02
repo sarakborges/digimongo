@@ -38,7 +38,7 @@ export function SpeciesIdentity({
               <Button
                 type="button"
                 size="compact"
-        iconOnly
+                iconOnly
                 aria-label={getTexts('GAME_DETAILS_RENAME_LABEL', {
                   '{{NAME}}': displayName
                 })}
