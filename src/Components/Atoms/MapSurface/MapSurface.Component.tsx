@@ -1,7 +1,4 @@
-import type {
-  MapSurfaceProps
-} from '@/Components/Atoms/MapSurface/MapSurface.Type'
-
+import type { MapSurfaceProps } from '@/Components/Atoms/MapSurface/Index'
 import '@/Components/Atoms/MapSurface/MapSurface.Style.css'
 
 export function MapSurface({
