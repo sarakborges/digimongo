@@ -1,17 +1,15 @@
 import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
-import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language/Index'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs/Index'
 import {
+  getInventorySortOptions,
   type InventoryScreenTab,
-  type InventorySortMethod,
   useInventoryScreen
 } from '@/Helpers/Systems/Inventory/Index'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
 import { InventoryScreenStatus } from '@/Components/Molecules/InventoryScreenStatus/Index'
-import type { ListSortOption } from '@/Components/Molecules/ListSortOption/ListSortOption.Type'
 import { ListViewControls } from '@/Components/Molecules/ListViewControls/Index'
 import { SwipePages } from '@/Components/Molecules/SwipePages/Index'
 import { TabBar } from '@/Components/Molecules/TabBar/Index'
@@ -29,18 +27,7 @@ export function InventoryScreen() {
     { value: 'items', label: getTexts('GAME_INVENTORY_TAB_ITEMS') },
     { value: 'resources', label: getTexts('GAME_INVENTORY_TAB_RESOURCES') }
   ]
-  const sortOptions: ListSortOption<InventorySortMethod>[] = [
-    {
-      value: 'name',
-      label: getTexts('GAME_INVENTORY_SORT_NAME'),
-      icon: <FaArrowDownAZ aria-hidden="true" />
-    },
-    {
-      value: 'quantity',
-      label: getTexts('GAME_INVENTORY_SORT_QUANTITY'),
-      icon: <FaArrowDownWideShort aria-hidden="true" />
-    }
-  ]
+  const sortOptions = getInventorySortOptions()
   const swipe = useGameTabsSwipe({
     activeTab: screen.activeTab,
     tabValues: inventoryTabValues,
