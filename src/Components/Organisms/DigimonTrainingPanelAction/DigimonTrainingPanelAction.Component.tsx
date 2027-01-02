@@ -33,9 +33,10 @@ export function DigimonTrainingPanelAction({
   if (operation.isRunning || operation.hasError) {
     return (
       <AsyncOperationFeedback
-        isSaving={operation.isRunning}
         errorMessage={
-          operation.hasError ? getTexts('GAME_DETAILS_ACTION_SAVE_ERROR') : null
+          operation.isRunning
+            ? null
+            : getTexts('GAME_DETAILS_ACTION_SAVE_ERROR')
         }
         retryLabel={getTexts('GAME_DETAILS_ACTION_RETRY')}
         onRetry={handleRetry}

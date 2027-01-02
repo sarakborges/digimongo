@@ -54,11 +54,10 @@ export function DigimonDetailsScreenDialogs({
             onChange={(event) => onNicknameChange(event.target.value)}
           />
           <AsyncOperationFeedback
-            isSaving={nicknameIsSaving}
             errorMessage={
-              nicknameHasError
-                ? getTexts('GAME_DETAILS_ACTION_SAVE_ERROR')
-                : null
+              nicknameIsSaving || !nicknameHasError
+                ? null
+                : getTexts('GAME_DETAILS_ACTION_SAVE_ERROR')
             }
             retryLabel={getTexts('GAME_DETAILS_ACTION_RETRY')}
             onRetry={async () => onRetryNicknameSave()}
@@ -82,11 +81,10 @@ export function DigimonDetailsScreenDialogs({
           }
           operationFeedback={
             <AsyncOperationFeedback
-              isSaving={decomposeIsSaving}
               errorMessage={
-                decomposeHasError
-                  ? getTexts('GAME_DETAILS_ACTION_SAVE_ERROR')
-                  : null
+                decomposeIsSaving || !decomposeHasError
+                  ? null
+                  : getTexts('GAME_DETAILS_ACTION_SAVE_ERROR')
               }
               retryLabel={getTexts('GAME_DETAILS_ACTION_RETRY')}
               onRetry={onRetryDecompose}

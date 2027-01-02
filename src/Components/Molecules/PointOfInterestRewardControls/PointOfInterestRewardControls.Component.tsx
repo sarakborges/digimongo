@@ -25,8 +25,7 @@ export const PointOfInterestRewardControls: FC<
   return (
     <div className="point-of-interest-screen-reward">
       <AsyncOperationFeedback
-        isSaving={isSaving}
-        errorMessage={saveError}
+        errorMessage={isSaving ? null : saveError}
         retryLabel={getTexts('GAME_POI_RETRY')}
         onRetry={handleCollectReward}
       />
