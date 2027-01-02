@@ -1,5 +1,6 @@
-import { SwipePages } from './SwipePages.Component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { SwipePages } from '@/Components/Molecules/SwipePages/Index'
 
 const meta = {
   title: 'Components/molecules/SwipePages',
