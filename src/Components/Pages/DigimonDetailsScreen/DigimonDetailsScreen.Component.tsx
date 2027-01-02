@@ -1,5 +1,6 @@
 import { useDigimonCollectionStore } from '@/Stores/DigimonCollection.Store'
 import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
+import { FaTrashCan } from 'react-icons/fa6'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 
@@ -12,10 +13,11 @@ import {
   useDigimonDetailsScreenDialogs
 } from '@/Helpers/Systems/DigimonDetails/Index'
 
+import { Button } from '@/DesignSystem/Button/Index'
+
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
 import { ContentPanel } from '@/Components/Molecules/ContentPanel/Index'
 import { DigimonDetailsCarousel } from '@/Components/Organisms/DigimonDetailsCarousel/Index'
-import { DigimonDetailsScreenActions } from '@/Components/Organisms/DigimonDetailsScreenActions/Index'
 import { DigimonDetailsScreenDialogs } from '@/Components/Organisms/DigimonDetailsScreenDialogs/Index'
 import { ScreenLayout } from '@/Components/Templates/ScreenLayout/Index'
 
@@ -63,10 +65,19 @@ export function DigimonDetailsScreen() {
       }
       controls={
         <>
-          <DigimonDetailsScreenActions
-            displayName={displayName}
-            onDecompose={dialogs.openDecompose}
-          />
+          <Button
+            type="button"
+            size="control"
+            variant="danger"
+            data-control="decompose"
+            aria-label={getTexts('GAME_DETAILS_DECOMPOSE_LABEL', {
+              '{{NAME}}': displayName
+            })}
+            title={getTexts('GAME_DETAILS_DECOMPOSE_TITLE')}
+            onClick={dialogs.openDecompose}
+          >
+            <FaTrashCan aria-hidden="true" />
+          </Button>
           <DigimonDetailsScreenDialogs
             displayName={displayName}
             dialogs={dialogs}
