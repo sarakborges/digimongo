@@ -116,11 +116,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Print formatter output for player name modal
-        run: |
-          npx prettier --write src/Components/Organisms/PlayerNameModal/PlayerNameModal.Component.tsx
-          git diff -- src/Components/Organisms/PlayerNameModal/PlayerNameModal.Component.tsx
-
       - name: Check formatting
         run: npm run format:check
 
