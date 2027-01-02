@@ -1,5 +1,5 @@
+import type { DigimonSpecies } from '@/Types/Index'
+
 export type DigimonClassificationProps = {
-  attribute: string
-  attributeImage?: string
-  fields: string[]
+  species?: DigimonSpecies
 }

@@ -1,17 +1,18 @@
 import type { DigimonClassificationProps } from './DigimonClassification.Type'
 import { DIGIMON_FIELD_BY_NAME } from '@/GameData/Fields/Index'
 
+import { getDigimonAttributePresentation } from '@/Helpers/Digimon/Index'
 import { getTexts } from '@/Helpers/Language/Index'
 
 import './DigimonClassification.Style.css'
 
-export function DigimonClassification({
-  attribute,
-  attributeImage,
-  fields
-}: DigimonClassificationProps) {
+export function DigimonClassification({ species }: DigimonClassificationProps) {
+  const { attribute, attributeImage } = getDigimonAttributePresentation(
+    species?.attribute
+  )
+  const fields = species?.fields ?? []
   const label = [
-    attribute && getTexts('GAME_DETAILS_ATTRIBUTE_LABEL') + ': ' + attribute,
+    getTexts('GAME_DETAILS_ATTRIBUTE_LABEL') + ': ' + attribute,
     ...fields.map((field) => getTexts('DIGIMON_FIELDS_LABEL') + ': ' + field)
   ].join('; ')
 

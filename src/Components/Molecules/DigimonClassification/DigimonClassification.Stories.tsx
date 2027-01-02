@@ -1,4 +1,5 @@
 import { DigimonClassification } from './Index'
+import { AGUMON_SPECIES } from '@/GameData/Digimon/Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
@@ -12,7 +13,6 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    attribute: 'Vaccine',
-    fields: ['Nature Spirits']
+    species: AGUMON_SPECIES
   }
 }
