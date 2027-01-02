@@ -1,5 +1,5 @@
 import type { DigimonSpecies } from '@/Types/Index'
 
-export type DigitalEncyclopediaScreenContentProps = {
+export type DigitalEncyclopediaContentProps = {
   allSpeciesList: DigimonSpecies[]
 }

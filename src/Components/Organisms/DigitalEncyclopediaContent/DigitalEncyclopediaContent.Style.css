@@ -1,4 +1,4 @@
-.digital-encyclopedia-screen-empty {
+.digital-encyclopedia-content-empty {
   display: grid;
   flex: 1;
   align-content: center;
@@ -7,14 +7,14 @@
   text-align: center;
 }
 
-.digital-encyclopedia-screen-empty [data-slot='title'] {
+.digital-encyclopedia-content-empty [data-slot='title'] {
   margin: 0;
   font-size: var(--font-size-md);
   font-weight: 850;
   letter-spacing: var(--letter-spacing-wider);
 }
 
-.digital-encyclopedia-screen-empty [data-slot='description'] {
+.digital-encyclopedia-content-empty [data-slot='description'] {
   max-width: var(--game-content-width-small);
   margin: 0;
   color: color-mix(in srgb, var(--palette-white) 64%, transparent);

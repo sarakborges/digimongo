@@ -1,4 +1,4 @@
-import type { DigitalEncyclopediaScreenContentProps } from './DigitalEncyclopediaScreenContent.Type'
+import type { DigitalEncyclopediaContentProps } from './DigitalEncyclopediaContent.Type'
 import { useDigitalEncyclopediaStore } from '@/Stores/DigitalEncyclopedia.Store'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
@@ -16,11 +16,11 @@ import { SwipePages } from '@/Components/Molecules/SwipePages/Index'
 import { DataView } from '@/Components/Organisms/DataView/Index'
 import { DigitalEncyclopediaDetail } from '@/Components/Organisms/DigitalEncyclopediaDetail/Index'
 
-import './DigitalEncyclopediaScreenContent.Style.css'
+import './DigitalEncyclopediaContent.Style.css'
 
-export function DigitalEncyclopediaScreenContent({
+export function DigitalEncyclopediaContent({
   allSpeciesList
-}: DigitalEncyclopediaScreenContentProps) {
+}: DigitalEncyclopediaContentProps) {
   const selectedSpeciesId = useDigitalEncyclopediaStore(
     (state) => state.selectedSpeciesId
   )
@@ -78,7 +78,7 @@ export function DigitalEncyclopediaScreenContent({
               />
             </ScrollArea>
           ) : (
-            <div className="digital-encyclopedia-screen-empty">
+            <div className="digital-encyclopedia-content-empty">
               <h2 data-slot="title">
                 {getTexts('GAME_ENCYCLOPEDIA_NO_RESULTS_TITLE')}
               </h2>

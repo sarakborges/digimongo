@@ -7,7 +7,7 @@ import { useFirstVisitIntroduction } from '@/Helpers/Systems/Profile/Index'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
 import { ListViewControls } from '@/Components/Molecules/ListViewControls/Index'
-import { DigitalEncyclopediaScreenContent } from '@/Components/Organisms/DigitalEncyclopediaScreenContent/Index'
+import { DigitalEncyclopediaContent } from '@/Components/Organisms/DigitalEncyclopediaContent/Index'
 import { FirstVisitIntroductionModal } from '@/Components/Organisms/FirstVisitIntroductionModal/Index'
 import { ListSortScreen } from '@/Components/Organisms/ListSortScreen/Index'
 import { ScreenLayout } from '@/Components/Templates/ScreenLayout/Index'
@@ -54,7 +54,7 @@ export function DigitalEncyclopediaScreen() {
         ) : null
       }
     >
-      <DigitalEncyclopediaScreenContent
+      <DigitalEncyclopediaContent
         allSpeciesList={screen.allSpeciesList}
       />
       {showIntroduction && (
