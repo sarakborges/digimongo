@@ -1,8 +1,8 @@
-import { getDigimonAttacks } from './GetDigimonAttacks.Helper'
 import type {
   InTrainingMovementSettings,
   InTrainingSpeciesDefinition
 } from './CreateInTrainingSpecies.Type'
+import { getDigimonAttacks } from './GetDigimonAttacks.Helper'
 
 import { DIGIMON_FIELD_BY_NAME } from '@/GameData/Fields/Index'
 
