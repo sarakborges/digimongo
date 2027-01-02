@@ -9,7 +9,7 @@ import { getTextLocale } from '@/Helpers/Language/Index'
 import { matchesSearchTerm } from '@/Helpers/Search/MatchesSearchTerm.Helper'
 import { groupSortedItems } from '@/Helpers/Systems/Sorting/Index'
 
-export function useDigitalEncyclopediaContent(
+export function useDigitalEncyclopediaSpeciesList(
   allSpeciesList: DigimonSpecies[]
 ) {
   const sortMethod = useDigitalEncyclopediaStore((state) => state.sortMethod)
