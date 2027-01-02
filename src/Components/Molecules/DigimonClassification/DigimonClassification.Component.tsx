@@ -1,20 +1,10 @@
 import type { DigimonClassificationProps } from './DigimonClassification.Type'
 
+import { DIGIMON_FIELD_BY_NAME } from '@/GameData/Fields/Index'
+
 import { getTexts } from '@/Helpers/Language/Index'
 
 import './DigimonClassification.Style.css'
-
-const fieldImagePaths: Record<string, string> = {
-  'Dark Area': '/fields/da.png',
-  "Dragon's Roar": '/fields/dr.png',
-  'Deep Savers': '/fields/ds.png',
-  'Jungle Troopers': '/fields/jt.png',
-  'Metal Empire': '/fields/me.png',
-  'Nightmare Soldiers': '/fields/nso.png',
-  'Nature Spirits': '/fields/nsp.png',
-  'Virus Busters': '/fields/vb.png',
-  'Wind Guardians': '/fields/wg.png'
-}
 
 export function DigimonClassification({
   attribute,
@@ -49,7 +39,7 @@ export function DigimonClassification({
       )}
       <div className="digimon-details-screen-fields">
         {fields.map((field) => {
-          const image = fieldImagePaths[field]
+          const image = DIGIMON_FIELD_BY_NAME[field]?.image
           return image ? (
             <img
               key={field}
