@@ -4,7 +4,10 @@ import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 
 import { getTexts } from '@/Helpers/Language/Index'
 import { usePointOfInterestScreen } from '@/Helpers/Systems/PointOfInterest/Index'
-import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
+import {
+  useFirstVisitIntroduction,
+  usePlayerProfile
+} from '@/Helpers/Systems/Profile/Index'
 import { useWorldInteractionExit } from '@/Helpers/Systems/World/Index'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
@@ -13,7 +16,8 @@ import { FirstVisitIntroductionModal } from '@/Components/Organisms/FirstVisitIn
 import { WorldPointDetails } from '@/Components/Organisms/WorldPointDetails/Index'
 
 export const PointOfInterestScreen: FC = () => {
-  const { profile, markPageSeen } = usePlayerProfile()
+  const { profile } = usePlayerProfile()
+  const { showIntroduction, handleContinue } = useFirstVisitIntroduction('poi')
   const pointSelection = useWorldInteractionStore(
     (state) => state.selectedPointOfInterest
   )
@@ -53,11 +57,11 @@ export const PointOfInterestScreen: FC = () => {
         />
       }
     >
-      {!profile?.seenPages.includes('poi') && (
+      {showIntroduction && (
         <FirstVisitIntroductionModal
           title={getTexts('GAME_POI_INTRODUCTION_TITLE')}
           description={getTexts('GAME_POI_INTRODUCTION_DESCRIPTION')}
-          onContinue={() => markPageSeen('poi')}
+          onContinue={handleContinue}
         />
       )}
     </WorldPointDetails>

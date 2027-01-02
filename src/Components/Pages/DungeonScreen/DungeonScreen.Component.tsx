@@ -1,7 +1,7 @@
 import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 
 import { getTexts } from '@/Helpers/Language/Index'
-import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
+import { useFirstVisitIntroduction } from '@/Helpers/Systems/Profile/Index'
 import { useWorldInteractionExit } from '@/Helpers/Systems/World/Index'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
@@ -9,7 +9,8 @@ import { FirstVisitIntroductionModal } from '@/Components/Organisms/FirstVisitIn
 import { WorldPointDetails } from '@/Components/Organisms/WorldPointDetails/Index'
 
 export function DungeonScreen() {
-  const { profile, markPageSeen } = usePlayerProfile()
+  const { showIntroduction, handleContinue } =
+    useFirstVisitIntroduction('dungeon')
   const point = useWorldInteractionStore((state) => state.selectedDungeon)
   const setSelectedDungeon = useWorldInteractionStore(
     (state) => state.setSelectedDungeon
@@ -29,11 +30,11 @@ export function DungeonScreen() {
         />
       }
     >
-      {!profile?.seenPages.includes('dungeon') && (
+      {showIntroduction && (
         <FirstVisitIntroductionModal
           title={getTexts('GAME_DUNGEON_INTRODUCTION_TITLE')}
           description={getTexts('GAME_DUNGEON_INTRODUCTION_DESCRIPTION')}
-          onContinue={() => markPageSeen('dungeon')}
+          onContinue={handleContinue}
         />
       )}
     </WorldPointDetails>
