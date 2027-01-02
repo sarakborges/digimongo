@@ -4,14 +4,10 @@ import { runPlayerCollectionAction } from './RunPlayerCollectionAction.Helper'
 import { updateDigimonNickname } from './UpdateDigimonNickname.Helper'
 import { useDecomposePlayerDigimon } from './UseDecomposePlayerDigimon.Hook'
 import { usePlayerCollectionData } from './UsePlayerCollectionData.Hook'
-import { useGameNotificationsStore } from '@/Stores/GameNotifications.Store'
 
 import type { DigimonEvolutionSelection } from '@/Types/Index'
 
 export function usePlayerCollection() {
-  const notifyGameEvent = useGameNotificationsStore(
-    (state) => state.notifyGameEvent
-  )
   const collection = usePlayerCollectionData()
   const pendingActionKeys = useRef(new Map<string, string>())
   const inFlightActions = useRef(new Set<string>())
@@ -25,10 +21,9 @@ export function usePlayerCollection() {
         digimonId,
         { digimonId },
         pendingActionKeys.current,
-        inFlightActions.current,
-        notifyGameEvent
+        inFlightActions.current
       ),
-    [notifyGameEvent]
+    []
   )
 
   const evolveDigimon = useCallback(
@@ -43,10 +38,9 @@ export function usePlayerCollection() {
         digimonId + ':' + patternId,
         { digimonId, patternId, composition: JSON.stringify(composition) },
         pendingActionKeys.current,
-        inFlightActions.current,
-        notifyGameEvent
+        inFlightActions.current
       ),
-    [notifyGameEvent]
+    []
   )
 
   return {

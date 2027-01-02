@@ -10,7 +10,7 @@ export async function runPlayerCollectionAction(
   body: Record<string, string | number | boolean>,
   pendingActionKeys: Map<string, string>,
   inFlightActions: Set<string>,
-  notifyGameEvent: NotifyGameEvent
+  notifyGameEvent?: NotifyGameEvent
 ): Promise<boolean> {
   const actionKey = action + ':' + targetId
   if (inFlightActions.has(actionKey)) return false
@@ -24,7 +24,7 @@ export async function runPlayerCollectionAction(
     const result = await performPlayerCloudAction(path, body, idempotencyKey)
 
     if (action === 'decompose') {
-      if (!isDigimonDecomposeActionResult(result)) {
+      if (!isDigimonDecomposeActionResult(result) || !notifyGameEvent) {
         throw new Error('Invalid Digimon decompose reward response.')
       }
 
