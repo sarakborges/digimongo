@@ -14,7 +14,6 @@ export type ButtonProps = Omit<
     | 'tab'
     | 'menu-option'
     | 'sort-option'
-    | 'training-action'
     | 'dialog-action'
   size?:
     | 'default'

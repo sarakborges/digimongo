@@ -8,7 +8,6 @@ import './ButtonMenuOption.Style.css'
 import './ButtonNavy.Style.css'
 import './ButtonSortOption.Style.css'
 import './ButtonTab.Style.css'
-import './ButtonTrainingAction.Style.css'
 import './ButtonVariants.Style.css'
 
 export const Button: FC<ButtonProps> = ({

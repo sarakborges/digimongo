@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 
 import { Button } from './Button.Component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { FaArrowUp, FaPencil } from 'react-icons/fa6'
+import { FaPencil } from 'react-icons/fa6'
 
 const meta = {
   title: 'Design System/Button/Button',
@@ -34,18 +34,6 @@ export const SortOption: Story = {
     variant: 'sort-option',
     children: 'Sort option',
     role: 'menuitemradio'
-  }
-}
-
-export const TrainingAction: Story = {
-  args: {
-    variant: 'training-action',
-    children: (
-      <>
-        <FaArrowUp />
-        <span>Train</span>
-      </>
-    )
   }
 }
 
