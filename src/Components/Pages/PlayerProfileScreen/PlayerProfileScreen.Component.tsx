@@ -8,8 +8,8 @@ import { usePlayerProfileScreenState } from '@/Helpers/Systems/Profile/Index'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
 import type { ListSortOption } from '@/Components/Molecules/ListSortOption/ListSortOption.Type'
-import { ProfileTabs } from '@/Components/Organisms/ProfileTabs/Index'
 import { ListSortScreen } from '@/Components/Organisms/ListSortScreen/Index'
+import { ProfileTabs } from '@/Components/Organisms/ProfileTabs/Index'
 import { ScreenLayout } from '@/Components/Templates/ScreenLayout/Index'
 
 export function PlayerProfileScreen() {
