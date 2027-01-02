@@ -26,7 +26,7 @@ export const DigimonDetailsContent: FC<DigimonDetailsContentProps> = ({
 }) => {
   const species = DIGIMON_SPECIES[digimon.speciesId]
   const displayName = getDigimonDisplayName(digimon, species)
-  const levelProgress = Math.max(0, Math.min(digimon.level ?? 0, 50)) * 2
+  const visualProgress = Math.max(0, Math.min(digimon.level ?? 0, 50)) * 2
   const attacks = [
     { label: getTexts('DIGIMON_ATTACK_FAST'), attack: digimon.fastAttack },
     { label: getTexts('DIGIMON_ATTACK_CHARGED'), attack: digimon.chargedAttack }
@@ -40,7 +40,7 @@ export const DigimonDetailsContent: FC<DigimonDetailsContentProps> = ({
           <DigimonHero
             displayName={displayName}
             cp={getDigimonCp(species, digimon)}
-            levelProgress={levelProgress}
+            visualProgress={visualProgress}
             species={species}
             onRequestRename={onRequestRename}
           />

@@ -8,15 +8,22 @@ import './DigimonHero.Style.css'
 
 export function DigimonHero({
   cp,
-  levelProgress,
-  ...identity
+  displayName,
+  species,
+  onRequestRename,
+  visualProgress
 }: DigimonHeroProps) {
   return (
     <section className="digimon-details-screen-hero">
       <span className="digimon-details-screen-cp">
         {getTexts('DIGIMON_CP_LABEL')} {cp ?? '—'}
       </span>
-      <SpeciesIdentity {...identity} visualProgress={levelProgress} />
+      <SpeciesIdentity
+        displayName={displayName}
+        species={species}
+        onRequestRename={onRequestRename}
+        visualProgress={visualProgress}
+      />
     </section>
   )
 }

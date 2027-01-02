@@ -16,6 +16,6 @@ export const Default: Story = {
     displayName: 'Agumon',
     species: AGUMON_SPECIES,
     cp: 125,
-    levelProgress: 1
+    visualProgress: 1
   }
 }

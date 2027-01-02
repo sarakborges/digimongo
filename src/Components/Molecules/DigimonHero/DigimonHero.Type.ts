@@ -1,6 +1,9 @@
-import type { SpeciesIdentityProps } from '@/Components/Molecules/SpeciesIdentity/Index'
+import type { DigimonSpecies } from '@/Types/Index'
 
-export type DigimonHeroProps = SpeciesIdentityProps & {
+export type DigimonHeroProps = {
+  displayName: string
+  species?: DigimonSpecies
+  onRequestRename?: () => void
+  visualProgress?: number
   cp: number | null
-  levelProgress: number
 }
