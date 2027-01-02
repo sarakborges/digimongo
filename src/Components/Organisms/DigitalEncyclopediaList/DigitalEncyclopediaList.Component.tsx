@@ -4,8 +4,8 @@ import type { DigitalEncyclopediaListProps } from './DigitalEncyclopediaList.Typ
 import { useDigitalEncyclopediaStore } from '@/Stores/DigitalEncyclopedia.Store'
 
 import { getTextLocale, getTexts } from '@/Helpers/Language/Index'
-import { getDigitalEncyclopediaSortGroupLabel } from '@/Helpers/Systems/Encyclopedia/Index'
 import { matchesSearchTerm } from '@/Helpers/Search/MatchesSearchTerm.Helper'
+import { getDigitalEncyclopediaSortGroupLabel } from '@/Helpers/Systems/Encyclopedia/Index'
 import { groupSortedItems } from '@/Helpers/Systems/Sorting/Index'
 
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch/Index'
