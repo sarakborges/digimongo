@@ -1,4 +1,5 @@
 import type { CapturedDigimon } from '@/Types/Index'
+
 import type { SortedItemGroup } from '@/Helpers/Systems/Sorting/SortedItemGroup.Type'
 
 export type CapturedDigimonListProps = {

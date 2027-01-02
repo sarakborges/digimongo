@@ -1,10 +1,7 @@
-
 import { DIGIMON_COLLECTION_TAB_VALUES } from '@/Constants/DigimonCollection.Constants'
 
 import { getTexts } from '@/Helpers/Language/Index'
-import {
-  useDigimonCollectionScreen
-} from '@/Helpers/Systems/Collection/Index'
+import { useDigimonCollectionScreen } from '@/Helpers/Systems/Collection/Index'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs/Index'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'

@@ -1,5 +1,4 @@
 import type { CapturedDigimonListProps } from './CapturedDigimonList.Type'
-
 import { useDigimonCollectionStore } from '@/Stores/DigimonCollection.Store'
 import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 
