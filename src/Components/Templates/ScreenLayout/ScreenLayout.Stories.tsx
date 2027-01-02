@@ -34,9 +34,9 @@ export const TabsAndOverlayControls: Story = {
         data-layer="foreground"
         data-touch-action="pan-y"
         tabs={<Button variant="tab">Overview</Button>}
-        controls={<Button size="control">+</Button>}
+        controls={<Button iconOnly>+</Button>}
         data-controls-placement="overlay"
-        closeButton={<Button size="control">×</Button>}
+        closeButton={<Button iconOnly>×</Button>}
       >
         <div style={{ padding: '24px' }}>
           <h1>Tabbed screen</h1>

@@ -40,7 +40,7 @@ export const OverlayControls: Story = {
   args: {
     controlsPlacement: 'overlay',
     touchAction: 'pan-y',
-    controls: <Button size="control">+</Button>,
+    controls: <Button iconOnly>+</Button>,
     children: (
       <>
         <h2>Content with overlay controls</h2>
