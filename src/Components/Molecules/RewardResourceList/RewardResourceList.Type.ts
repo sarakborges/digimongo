@@ -1,9 +1,7 @@
-export type RewardResourceEntry = {
-  label: string
-  value: string
-}
-
-export type RewardResourceListProps = {
-  entries: RewardResourceEntry[]
+export type Props = {
+  entries: {
+    label: string
+    value: string
+  }[]
   density?: 'compact' | 'standard'
 }

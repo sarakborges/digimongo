@@ -1,5 +1,2 @@
 export { RewardResourceList } from './RewardResourceList.Component'
-export type {
-  RewardResourceEntry,
-  RewardResourceListProps
-} from './RewardResourceList.Type'
+export type { Props } from './RewardResourceList.Type'

@@ -1,13 +1,11 @@
-import type {
-  RewardResourceListProps
-} from '@/Components/Molecules/RewardResourceList/Index'
+import type { Props } from '@/Components/Molecules/RewardResourceList/Index'
 
 import '@/Components/Molecules/RewardResourceList/RewardResourceList.Style.css'
 
 export function RewardResourceList({
   entries,
   density = 'standard'
-}: RewardResourceListProps) {
+}: Props) {
   if (entries.length === 0) return null
 
   return (
