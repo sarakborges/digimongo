@@ -4,7 +4,6 @@ import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 
 import { CaptureFlash } from '@/Components/Atoms/CaptureFlash/Index'
-
 import { LevelUpModal } from '@/Components/Organisms/LevelUpModal/Index'
 import { RequestOverlay } from '@/Components/Organisms/RequestOverlay/Index'
 import { SceneScreenLayers } from '@/Components/Organisms/SceneScreenLayers/Index'
