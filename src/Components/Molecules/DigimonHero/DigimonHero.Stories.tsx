@@ -3,7 +3,7 @@ import { AGUMON_SPECIES } from '@/GameData/Digimon/Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/organisms/DigimonHero',
+  title: 'Components/molecules/DigimonHero',
   component: DigimonHero,
   tags: ['autodocs']
 } satisfies Meta<typeof DigimonHero>

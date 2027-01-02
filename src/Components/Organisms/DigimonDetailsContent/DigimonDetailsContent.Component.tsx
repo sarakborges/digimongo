@@ -13,7 +13,7 @@ import { CapturedAt } from '@/Components/Molecules/CapturedAt/Index'
 import { DigimonAttacksSection } from '@/Components/Organisms/DigimonAttacksSection/Index'
 import { DigimonEvaluation } from '@/Components/Organisms/DigimonEvaluation/Index'
 import { DigimonEvolutionCard } from '@/Components/Organisms/DigimonEvolutionCard/Index'
-import { DigimonHero } from '@/Components/Organisms/DigimonHero/Index'
+import { DigimonHero } from '@/Components/Molecules/DigimonHero/Index'
 import { DigimonTrainingPanel } from '@/Components/Organisms/DigimonTrainingPanel/Index'
 
 import './DigimonDetailsContent.Style.css'
