@@ -3,6 +3,7 @@ import type { FC } from 'react'
 import type { ButtonProps } from './Button.Type'
 
 import './Button.Style.css'
+import './ButtonSizes.Style.css'
 import './ButtonDialogAction.Style.css'
 import './ButtonMenuOption.Style.css'
 import './ButtonNavy.Style.css'
