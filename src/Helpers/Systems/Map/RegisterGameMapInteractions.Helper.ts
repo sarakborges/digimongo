@@ -1,6 +1,9 @@
 import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.Type'
 import type { GameMapSessionResources } from './GameMapSessionResources.Type'
 
+import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
+import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
+
 import {
   loadDigimonTokenImages,
   registerMapDungeonClick,
@@ -25,7 +28,8 @@ export function registerGameMapInteractions(
     positionRef: options.positionRef,
     isClickSuppressed: mapBearingRotation.isClickSuppressed,
     canInteract: options.canInteractWithWorld,
-    onSelect: (point) => options.onPointOfInterestSelectRef.current(point)
+    onSelect: (point) =>
+      useWorldInteractionStore.getState().setSelectedPointOfInterest(point)
   })
 
   registerMapDungeonClick({
@@ -35,7 +39,8 @@ export function registerGameMapInteractions(
     isDisposed: () => sessionState.isDisposed,
     positionRef: options.positionRef,
     canInteract: options.canInteractWithWorld,
-    onSelect: (dungeon) => options.onDungeonSelectRef.current(dungeon)
+    onSelect: (dungeon) =>
+      useWorldInteractionStore.getState().setSelectedDungeon(dungeon)
   })
 
   void loadDigimonTokenImages({
@@ -45,8 +50,10 @@ export function registerGameMapInteractions(
     isDisposed: () => sessionState.isDisposed,
     isClickSuppressed: mapBearingRotation.isClickSuppressed,
     canInteract: options.canInteractWithWorld,
-    onEncounterSelect: (encounter) =>
-      options.onEncounterSelectRef.current(encounter)
+    onEncounterSelect: (encounter) => {
+      useWorldInteractionStore.getState().setSelectedEncounter(encounter)
+      useGameNavigationStore.getState().triggerTransition()
+    }
   })
     .then(() => {
       if (!sessionState.isDisposed) options.setMapReady(true)

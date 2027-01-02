@@ -5,17 +5,13 @@ import type { WorldSnapshot } from '@/Types/WorldSnapshot.Type'
 import type { WorldSnapshotHandler } from './GameMapSessionState.Type'
 import type { UseGameMapProps } from './UseGameMapProps.Type'
 import { useApplyWorldSnapshot } from './UseApplyWorldSnapshot.Hook'
-import { useGameMapCallbackRefs } from './UseGameMapCallbackRefs.Hook'
 import { useGameMapSession } from './UseGameMapSession.Hook'
 
 export function useGameMap({
   initialPosition,
   positionRef,
   tokensRef,
-  canInteractWithWorld,
-  onEncounterSelect,
-  onPointOfInterestSelect,
-  onDungeonSelect
+  canInteractWithWorld
 }: UseGameMapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
@@ -24,11 +20,6 @@ export function useGameMap({
   const [mapReady, setMapReady] = useState(false)
   const [pointsOfInterestReady, setPointsOfInterestReady] = useState(false)
 
-  const callbackRefs = useGameMapCallbackRefs({
-    onEncounterSelect,
-    onPointOfInterestSelect,
-    onDungeonSelect
-  })
   const applyWorldSnapshot = useApplyWorldSnapshot(
     worldSnapshotHandlerRef,
     pendingWorldSnapshotRef
@@ -41,7 +32,6 @@ export function useGameMap({
     positionRef,
     tokensRef,
     canInteractWithWorld,
-    ...callbackRefs,
     mapRef,
     worldSnapshotHandlerRef,
     pendingWorldSnapshotRef,

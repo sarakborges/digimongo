@@ -5,10 +5,7 @@ import { useCanInteractWithWorld } from './UseCanInteractWithWorld.Hook'
 import type { UseGameWorldProps } from './UseGameWorldProps.Type'
 import { useJoystickInputHandler } from './UseJoystickInputHandler.Hook'
 import { usePointOfInterestCooldowns } from './UsePointOfInterestCooldowns.Hook'
-import { useSelectWorldEncounter } from './UseSelectWorldEncounter.Hook'
 import { useWorldSnapshotHandler } from './UseWorldSnapshotHandler.Hook'
-import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
-import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 
 import type { DigimonEncounter } from '@/Types/Index'
 
@@ -30,22 +27,6 @@ export function useGameWorld({
   const joystickInputRef = useRef<JoystickInput>({ x: 0, y: 0 })
   const canInteractWithWorld = useCanInteractWithWorld(joystickInputRef)
   const { profile } = usePlayerProfile()
-  const onTransition = useGameNavigationStore(
-    (state) => state.triggerTransition
-  )
-  const setSelectedEncounter = useWorldInteractionStore(
-    (state) => state.setSelectedEncounter
-  )
-  const setSelectedPointOfInterest = useWorldInteractionStore(
-    (state) => state.setSelectedPointOfInterest
-  )
-  const setSelectedDungeon = useWorldInteractionStore(
-    (state) => state.setSelectedDungeon
-  )
-  const handleEncounterSelect = useSelectWorldEncounter(
-    setSelectedEncounter,
-    onTransition
-  )
 
   const { position, setPosition, positionRef, error, retryLocation } = location
 
@@ -59,10 +40,7 @@ export function useGameWorld({
     initialPosition: position,
     positionRef,
     tokensRef,
-    canInteractWithWorld,
-    onEncounterSelect: handleEncounterSelect,
-    onPointOfInterestSelect: setSelectedPointOfInterest,
-    onDungeonSelect: setSelectedDungeon
+    canInteractWithWorld
   })
 
   const pointOfInterestCooldowns = profile?.pointOfInterestCooldowns ?? {}

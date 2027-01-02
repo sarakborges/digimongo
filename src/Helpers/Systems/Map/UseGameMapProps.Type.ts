@@ -1,17 +1,10 @@
 import type { MutableRefObject } from 'react'
 
-import type {
-  Coordinates,
-  DigimonEncounter,
-  PointOfInterest
-} from '@/Types/Index'
+import type { Coordinates, DigimonEncounter } from '@/Types/Index'
 
 export type UseGameMapProps = {
   initialPosition: Coordinates | null
   positionRef: MutableRefObject<Coordinates | null>
   tokensRef: MutableRefObject<DigimonEncounter[]>
   canInteractWithWorld: () => boolean
-  onEncounterSelect: (encounter: DigimonEncounter) => void
-  onPointOfInterestSelect: (point: PointOfInterest) => void
-  onDungeonSelect: (dungeon: PointOfInterest) => void
 }
