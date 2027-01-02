@@ -116,11 +116,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Print formatter output for ProgressBar
-        run: |
-          npx prettier --write src/DesignSystem/ProgressBar/ProgressBar.Component.tsx
-          git diff -- src/DesignSystem/ProgressBar/ProgressBar.Component.tsx
-
       - name: Check formatting
         run: npm run format:check
 

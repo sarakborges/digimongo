@@ -8,10 +8,7 @@ export function ProgressBar({
   max,
   className
 }: ProgressBarProps) {
-  const normalizedProgress =
-    max > 0
-      ? Math.min(1, Math.max(0, value / max))
-      : 0
+  const normalizedProgress = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0
 
   return (
     <div
