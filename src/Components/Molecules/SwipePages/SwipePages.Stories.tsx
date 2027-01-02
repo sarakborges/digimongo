@@ -2,7 +2,7 @@ import { SwipePages } from './SwipePages.Component'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/Main/Game/SwipePages',
+  title: 'Components/molecules/SwipePages',
   component: SwipePages,
   tags: ['autodocs']
 } satisfies Meta<typeof SwipePages>
