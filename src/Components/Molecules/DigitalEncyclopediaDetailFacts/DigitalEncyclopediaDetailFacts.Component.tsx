@@ -7,6 +7,21 @@ import './DigitalEncyclopediaDetailFacts.Style.css'
 export function DigitalEncyclopediaDetailFacts({
   species
 }: DigitalEncyclopediaDetailFactsProps) {
+  const baseStats = [
+    {
+      label: getTexts('DIGIMON_STAT_ATTACK'),
+      value: species.baseStats.attack
+    },
+    {
+      label: getTexts('DIGIMON_STAT_DEFENSE'),
+      value: species.baseStats.defense
+    },
+    {
+      label: getTexts('DIGIMON_STAT_STAMINA'),
+      value: species.baseStats.stamina
+    }
+  ]
+
   return (
     <div className="digital-encyclopedia-detail-facts">
       <section className="digital-encyclopedia-screen-section">
@@ -40,36 +55,18 @@ export function DigitalEncyclopediaDetailFacts({
           {getTexts('GAME_ENCYCLOPEDIA_BASE_STATS_LABEL')}
         </h2>
         <div className="digital-encyclopedia-screen-stats">
-          <div data-slot="stat">
-            <span
-              className="digital-encyclopedia-detail-facts-heading"
-              data-variant="digimon-details-card-title"
-              data-slot="stat-label"
-            >
-              {getTexts('DIGIMON_STAT_ATTACK')}
-            </span>
-            <strong data-slot="stat-value">{species.baseStats.attack}</strong>
-          </div>
-          <div data-slot="stat">
-            <span
-              className="digital-encyclopedia-detail-facts-heading"
-              data-variant="digimon-details-card-title"
-              data-slot="stat-label"
-            >
-              {getTexts('DIGIMON_STAT_DEFENSE')}
-            </span>
-            <strong data-slot="stat-value">{species.baseStats.defense}</strong>
-          </div>
-          <div data-slot="stat">
-            <span
-              className="digital-encyclopedia-detail-facts-heading"
-              data-variant="digimon-details-card-title"
-              data-slot="stat-label"
-            >
-              {getTexts('DIGIMON_STAT_STAMINA')}
-            </span>
-            <strong data-slot="stat-value">{species.baseStats.stamina}</strong>
-          </div>
+          {baseStats.map((stat) => (
+            <div data-slot="stat" key={stat.label}>
+              <span
+                className="digital-encyclopedia-detail-facts-heading"
+                data-variant="digimon-details-card-title"
+                data-slot="stat-label"
+              >
+                {stat.label}
+              </span>
+              <strong data-slot="stat-value">{stat.value}</strong>
+            </div>
+          ))}
         </div>
       </section>
     </div>
