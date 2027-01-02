@@ -3,6 +3,7 @@ import type { ListItemProps } from './ListItem.Type'
 import { Button } from '@/DesignSystem/Button/Index'
 
 import './ListItem.Style.css'
+import './ListItemCompact.Style.css'
 
 export function ListItem({
   leading,
