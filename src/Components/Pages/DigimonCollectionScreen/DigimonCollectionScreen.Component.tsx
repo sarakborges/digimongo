@@ -1,25 +1,36 @@
 import type { FC } from 'react'
 
+import { useDigimonCollectionStore } from '@/Stores/DigimonCollection.Store'
+import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
+
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 import { DIGIMON_COLLECTION_TAB_VALUES } from '@/Constants/DigimonCollection.Constants'
 
-import { getTexts } from '@/Helpers/Language/Index'
+import { getTextLocale, getTexts } from '@/Helpers/Language/Index'
 import {
+  getDigimonCollectionEmptyState,
+  getDigimonCollectionSortGroupLabel,
   getDigimonCollectionSortOptions,
   getDigimonCollectionTabOptions,
+  getDigimonCollectionViewPresentation,
   useDigimonCollectionScreen
 } from '@/Helpers/Systems/Collection/Index'
 import { usePlayerDigitamas } from '@/Helpers/Systems/Digitamas/Index'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs/Index'
+import { groupSortedItems } from '@/Helpers/Systems/Sorting/Index'
 
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch/Index'
 
+import { DigimonArtwork } from '@/Components/Atoms/DigimonArtwork/Index'
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
 import { ScrollArea } from '@/Components/Atoms/ScrollArea/Index'
 import { ContentPanel } from '@/Components/Molecules/ContentPanel/Index'
+import { EmptyState } from '@/Components/Molecules/EmptyState/Index'
 import { ListViewControls } from '@/Components/Molecules/ListViewControls/Index'
 import { SwipePages } from '@/Components/Molecules/SwipePages/Index'
 import { TabBar } from '@/Components/Molecules/TabBar/Index'
-import { DigimonCollectionDigimonPage } from '@/Components/Organisms/DigimonCollectionDigimonPage/Index'
+import type { TabOption } from '@/Components/Molecules/TabBar/Index'
+import { DataView } from '@/Components/Organisms/DataView/Index'
 import { DigitamaCollectionList } from '@/Components/Organisms/DigitamaCollectionList/Index'
 import { ListSortScreen } from '@/Components/Organisms/ListSortScreen/Index'
 import { ScreenLayout } from '@/Components/Templates/ScreenLayout/Index'
@@ -27,6 +38,10 @@ import { ScreenLayout } from '@/Components/Templates/ScreenLayout/Index'
 export const DigimonCollectionScreen: FC = () => {
   const { digitamas } = usePlayerDigitamas()
   const screen = useDigimonCollectionScreen()
+  const selectDigimon = useDigimonCollectionStore(
+    (state) => state.selectDigimon
+  )
+  const openDetails = useGameNavigationStore((state) => state.openDetails)
   const tabs = getDigimonCollectionTabOptions(
     screen.collectionCount,
     digitamas.length
@@ -39,6 +54,15 @@ export const DigimonCollectionScreen: FC = () => {
   })
 
   if (!screen.isVisible) return null
+
+  const groups = groupSortedItems(screen.visibleDigimons, (digimon) =>
+    getDigimonCollectionSortGroupLabel(
+      digimon,
+      DIGIMON_SPECIES[digimon.speciesId],
+      screen.sortMethod,
+      getTextLocale()
+    )
+  )
 
   return (
     <ScreenLayout
@@ -99,11 +123,39 @@ export const DigimonCollectionScreen: FC = () => {
             )}
             <ScrollArea>
               {tab === 'digimons' ? (
-                <DigimonCollectionDigimonPage
-                  collectionCount={screen.collectionCount}
-                  visibleDigimons={screen.visibleDigimons}
-                  sortMethod={screen.sortMethod}
-                />
+                screen.visibleDigimons.length > 0 ? (
+                  <DataView
+                    groups={groups}
+                    displayFormat={screen.displayFormat}
+                    getPresentation={(digimon) => {
+                      const species = DIGIMON_SPECIES[digimon.speciesId]
+
+                      return {
+                        ...getDigimonCollectionViewPresentation(
+                          digimon,
+                          species
+                        ),
+                        visual: (
+                          <DigimonArtwork
+                            className="data-view-entry-artwork"
+                            src={species?.image}
+                            alt=""
+                            loading="lazy"
+                            draggable={false}
+                          />
+                        )
+                      }
+                    }}
+                    onSelect={(digimon) => {
+                      selectDigimon(digimon.id)
+                      openDetails('collection')
+                    }}
+                  />
+                ) : (
+                  <EmptyState
+                    {...getDigimonCollectionEmptyState(screen.collectionCount)}
+                  />
+                )
               ) : (
                 <DigitamaCollectionList digitamas={digitamas} />
               )}
