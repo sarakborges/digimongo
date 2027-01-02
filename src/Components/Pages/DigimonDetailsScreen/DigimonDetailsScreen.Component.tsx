@@ -2,9 +2,6 @@ import { useDigimonCollectionStore } from '@/Stores/DigimonCollection.Store'
 import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 import { FaTrashCan } from 'react-icons/fa6'
 
-import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
-
-import { getDigimonDisplayName } from '@/Helpers/Digimon/Index'
 import { getTexts } from '@/Helpers/Language/Index'
 import {
   useDigimonDetailsAction,
@@ -23,14 +20,7 @@ import { ScreenLayout } from '@/Components/Templates/ScreenLayout/Index'
 
 export function DigimonDetailsScreen() {
   const handleAction = useDigimonDetailsAction()
-  const { pages, activeIndex } = useDigimonDetailsPages()
-  const digimon = pages[activeIndex]
-
-  if (!digimon) {
-    throw new Error('DigimonDetailsScreen requires an active Digimon page')
-  }
-
-  const species = DIGIMON_SPECIES[digimon.speciesId]
+  const { digimon, displayName, pages, activeIndex } = useDigimonDetailsPages()
   const returnFromDetails = useGameNavigationStore(
     (state) => state.returnFromDetails
   )
@@ -43,7 +33,6 @@ export function DigimonDetailsScreen() {
       handleAction({ type: 'rename', digimonId, nickname }),
     onDecompose: () => handleAction({ type: 'decompose' })
   })
-  const displayName = getDigimonDisplayName(digimon, species)
   const carousel = useDigimonDetailsCarousel({
     canNavigatePrevious: activeIndex > 0,
     canNavigateNext: activeIndex < pages.length - 1,

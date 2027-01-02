@@ -2,6 +2,9 @@ import { useMemo } from 'react'
 
 import { useDigimonCollectionStore } from '@/Stores/DigimonCollection.Store'
 
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
+
+import { getDigimonDisplayName } from '@/Helpers/Digimon/Index'
 import { usePlayerCollectionData } from '@/Helpers/Systems/Collection/Index'
 
 export function useDigimonDetailsPages() {
@@ -38,7 +41,16 @@ export function useDigimonDetailsPages() {
     [nextDigimon, previousDigimon, selectedDigimon]
   )
 
+  if (!selectedDigimon) {
+    throw new Error('DigimonDetailsScreen requires an active Digimon page')
+  }
+
   return {
+    digimon: selectedDigimon,
+    displayName: getDigimonDisplayName(
+      selectedDigimon,
+      DIGIMON_SPECIES[selectedDigimon.speciesId]
+    ),
     pages,
     activeIndex: previousDigimon ? 1 : 0
   }
