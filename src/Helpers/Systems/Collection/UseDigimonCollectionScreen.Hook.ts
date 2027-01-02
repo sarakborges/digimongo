@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { getVisibleDigimons } from './GetVisibleDigimons.Helper'
+import { getDigimonCollectionSortGroupLabel } from './GetDigimonCollectionSortGroupLabel.Helper'
 import { usePersistentDigimonCollectionSort } from './UsePersistentDigimonCollectionSort.Hook'
 import { usePlayerCollectionData } from './UsePlayerCollectionData.Hook'
 import { useDigimonCollectionStore } from '@/Stores/DigimonCollection.Store'
@@ -8,10 +9,12 @@ import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 
 import type { DigimonCollectionSortMethod } from '@/Types/Index'
 
+import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
+
 import { getTextLocale } from '@/Helpers/Language/Index'
 import { getDigimonCollectionSortDefaultDirection } from '@/Helpers/Systems/Profile/GetDigimonCollectionSortDefaultDirection.Helper'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
-import { getNextSortDirection } from '@/Helpers/Systems/Sorting/Index'
+import { getNextSortDirection, groupSortedItems } from '@/Helpers/Systems/Sorting/Index'
 
 export function useDigimonCollectionScreen() {
   const collection = usePlayerCollectionData()
@@ -60,6 +63,20 @@ export function useDigimonCollectionScreen() {
     setVisibleDigimonIds(visibleDigimons.map((digimon) => digimon.id))
   }, [setVisibleDigimonIds, visibleDigimons])
 
+  const groups = useMemo(
+    () =>
+      groupSortedItems(visibleDigimons, (digimon) =>
+        getDigimonCollectionSortGroupLabel(
+          digimon,
+          DIGIMON_SPECIES[digimon.speciesId],
+          sortMethod,
+          locale
+        )
+      ),
+    [locale, sortMethod, visibleDigimons]
+  )
+
+
   const handleSortMethodChange = useCallback(
     (method: DigimonCollectionSortMethod) => {
       const direction = getNextSortDirection(
@@ -86,7 +103,7 @@ export function useDigimonCollectionScreen() {
     setActiveTab,
     sortMethod,
     sortDirection,
-    visibleDigimons,
+    groups,
     handleSortMethodChange
   }
 }
