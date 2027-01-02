@@ -10,7 +10,7 @@ import {
 import { Button } from '@/DesignSystem/Button/Index'
 import { ListItem } from '@/DesignSystem/ListItem/Index'
 
-import { PlayerAvatarIcon } from '@/Components/Atoms/PlayerAvatarIcon/Index'
+import { UserAvatar } from '@/Components/Atoms/UserAvatar/Index'
 
 export function FriendRequestItem({ request, mode }: FriendRequestItemProps) {
   const actions = usePlayerFriendActions()
@@ -56,7 +56,7 @@ export function FriendRequestItem({ request, mode }: FriendRequestItemProps) {
 
   return (
     <ListItem
-      leading={<PlayerAvatarIcon />}
+      leading={<UserAvatar />}
       content={
         <>
           <strong data-slot="title">{request.name}</strong>

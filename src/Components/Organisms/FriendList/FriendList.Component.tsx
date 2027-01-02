@@ -6,8 +6,8 @@ import {
 
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch/Index'
 
-import { PlayerAvatarIcon } from '@/Components/Atoms/PlayerAvatarIcon/Index'
 import { ScrollArea } from '@/Components/Atoms/ScrollArea/Index'
+import { UserAvatar } from '@/Components/Atoms/UserAvatar/Index'
 import { EmptyState } from '@/Components/Molecules/EmptyState/Index'
 import { FriendGiftStatus } from '@/Components/Molecules/FriendGiftStatus/Index'
 import { DataView } from '@/Components/Organisms/DataView/Index'
@@ -46,7 +46,7 @@ export function FriendList() {
             groups={groups}
             displayFormat="list"
             getPresentation={(friend) => ({
-              visual: <PlayerAvatarIcon />,
+              visual: <UserAvatar />,
               title: friend.name,
               description: (
                 <>

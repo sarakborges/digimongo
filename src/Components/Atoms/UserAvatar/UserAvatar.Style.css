@@ -1,0 +1,31 @@
+.user-avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: var(--radius-pill);
+}
+
+.user-avatar[data-variant='subtle'] {
+  width: 100%;
+  height: 100%;
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--palette-cyan) 42%, transparent);
+  color: var(--palette-cyan);
+  background: color-mix(in srgb, var(--palette-blue) 12%, transparent);
+  font-size: var(--font-size-xl);
+}
+
+.user-avatar[data-variant='prominent'] {
+  width: var(--avatar-size-profile);
+  height: var(--avatar-size-profile);
+  border: 0;
+  color: var(--palette-white);
+  background: var(--palette-blue);
+  box-shadow: 0 0 var(--shadow-blur-lg)
+    color-mix(in srgb, var(--palette-blue) 24%, transparent);
+}
+
+.user-avatar[data-variant='prominent'] svg {
+  width: var(--avatar-icon-size-profile);
+  height: var(--avatar-icon-size-profile);
+}
