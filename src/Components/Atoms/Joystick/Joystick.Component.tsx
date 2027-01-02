@@ -5,11 +5,10 @@ import {
   useState
 } from 'react'
 
-import type { JoystickProps } from './Joystick.Type'
-
 import { getTexts } from '@/Helpers/Language/Index'
 
-import './Joystick.Style.css'
+import '@/Components/Atoms/Joystick/Joystick.Style.css'
+import type { JoystickProps } from '@/Components/Atoms/Joystick/Joystick.Type'
 
 const JOYSTICK_MAX_OFFSET = 17
 
