@@ -54,9 +54,7 @@ export function DigitalEncyclopediaScreen() {
         ) : null
       }
     >
-      <DigitalEncyclopediaContent
-        allSpeciesList={screen.allSpeciesList}
-      />
+      <DigitalEncyclopediaContent allSpeciesList={screen.allSpeciesList} />
       {showIntroduction && (
         <FirstVisitIntroductionModal
           title={getTexts('GAME_ENCYCLOPEDIA_INTRODUCTION_TITLE')}

@@ -10,7 +10,7 @@ import { Button } from '@/DesignSystem/Button/Index'
 import { Input } from '@/DesignSystem/Input/Index'
 
 import { ConfirmationButtons } from '@/Components/Molecules/ConfirmationButtons/Index'
-import { NameEditModal } from '@/Components/Organisms/NameEditModal/Index'
+import { FormModal } from '@/Components/Organisms/FormModal/Index'
 
 import './ProfileRenameControl.Style.css'
 
@@ -58,7 +58,7 @@ export function ProfileRenameControl({
         <FaPencil aria-hidden="true" />
       </Button>
       {open && (
-        <NameEditModal
+        <FormModal
           title={getTexts('GAME_PLAYER_PROFILE_RENAME_NAME_TITLE')}
           onSave={save}
         >
@@ -89,7 +89,7 @@ export function ProfileRenameControl({
               setOpen(false)
             }}
           />
-        </NameEditModal>
+        </FormModal>
       )}
     </>
   )
