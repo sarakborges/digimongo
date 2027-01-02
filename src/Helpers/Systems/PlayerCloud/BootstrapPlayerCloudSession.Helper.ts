@@ -60,7 +60,6 @@ export async function bootstrapPlayerCloudSession(
   setPlayerCloudState({
     ...nextState,
     inventory,
-    inventoryStatus: response.inventoryStatus === 'error' ? 'error' : 'ready',
     friends
   })
   playerCloudSessionState.initialWorldSnapshot = worldSnapshot

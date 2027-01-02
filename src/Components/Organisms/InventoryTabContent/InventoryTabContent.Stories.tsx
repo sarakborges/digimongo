@@ -44,10 +44,3 @@ export const EmptyResources: Story = {
     categories: []
   }
 }
-
-export const Unavailable: Story = {
-  args: {
-    categories: [],
-    isUnavailable: true
-  }
-}

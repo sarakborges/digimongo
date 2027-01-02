@@ -51,20 +51,18 @@ export function InventoryScreen() {
         />
       }
       controls={
-        screen.status === 'error' ? null : (
-          <ListViewControls
-            format={screen.displayFormat}
-            onFormatChange={screen.setDisplayFormat}
-          >
-            <ListSortScreen
-              sortValue={screen.sortMethod}
-              sortDirection={screen.sortDirection}
-              sortOptions={sortOptions}
-              sortMenuLabel={getTexts('GAME_INVENTORY_SORT_MENU_LABEL')}
-              onSortChange={screen.handleSortChange}
-            />
-          </ListViewControls>
-        )
+        <ListViewControls
+          format={screen.displayFormat}
+          onFormatChange={screen.setDisplayFormat}
+        >
+          <ListSortScreen
+            sortValue={screen.sortMethod}
+            sortDirection={screen.sortDirection}
+            sortOptions={sortOptions}
+            sortMenuLabel={getTexts('GAME_INVENTORY_SORT_MENU_LABEL')}
+            onSortChange={screen.handleSortChange}
+          />
+        </ListViewControls>
       }
       data-touch-action="pan-y"
       data-game-tabs-swipe
@@ -86,7 +84,6 @@ export function InventoryScreen() {
                 ? screen.itemCategories
                 : screen.resourceCategories
             }
-            isUnavailable={tab === 'items' && screen.status === 'error'}
           />
         )}
       />

@@ -20,7 +20,6 @@ export function normalizePlayerCloudState(value: unknown): PlayerCloudState {
       ? storedState.digitamas.filter(isPlayerDigitama)
       : [],
     inventory: [],
-    inventoryStatus: 'ready',
     spawnState: normalizeSpawnPlayerState(storedState.spawnState),
     friends: normalizePlayerFriendsState(
       response.friends ?? storedState.friends
