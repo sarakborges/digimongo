@@ -52,7 +52,7 @@
 .digimon-species-identity-progress-ring[data-progress='true']
   .digimon-species-identity-visual {
   grid-area: 1 / 1;
-  width: 196px;
+  width: var(--digimon-species-identity-progress-ring-inner-size);
 }
 
 .digimon-species-identity-visual {
