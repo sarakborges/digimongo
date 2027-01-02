@@ -9,7 +9,6 @@ import {
 import type { InventoryScreenTab } from '@/Helpers/Systems/Inventory/Inventory.Type'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
-import { EmptyState } from '@/Components/Molecules/EmptyState/Index'
 import { ListViewControls } from '@/Components/Molecules/ListViewControls/Index'
 import { SwipePages } from '@/Components/Molecules/SwipePages/Index'
 import { TabBar } from '@/Components/Molecules/TabBar/Index'
@@ -80,22 +79,16 @@ export function InventoryScreen() {
         activeIndex={inventoryTabValues.indexOf(screen.activeTab)}
         pageStyle={swipe.pageStyle}
         onTransitionEnd={swipe.handleTransitionEnd}
-        renderPage={(tab) =>
-          tab === 'items' && screen.status === 'error' ? (
-            <EmptyState
-              title={getTexts('GAME_INVENTORY_ERROR_TITLE')}
-              description={getTexts('GAME_INVENTORY_ERROR_DESCRIPTION')}
-            />
-          ) : (
-            <InventoryTabContent
-              categories={
-                tab === 'items'
-                  ? screen.itemCategories
-                  : screen.resourceCategories
-              }
-            />
-          )
-        }
+        renderPage={(tab) => (
+          <InventoryTabContent
+            categories={
+              tab === 'items'
+                ? screen.itemCategories
+                : screen.resourceCategories
+            }
+            isUnavailable={tab === 'items' && screen.status === 'error'}
+          />
+        )}
       />
     </ScreenLayout>
   )

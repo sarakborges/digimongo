@@ -9,7 +9,19 @@ import { InventoryCategory } from '@/Components/Organisms/InventoryCategory/Inde
 
 import './InventoryTabContent.Style.css'
 
-export function InventoryTabContent({ categories }: InventoryTabContentProps) {
+export function InventoryTabContent({
+  categories,
+  isUnavailable = false
+}: InventoryTabContentProps) {
+  if (isUnavailable) {
+    return (
+      <EmptyState
+        title={getTexts('GAME_INVENTORY_ERROR_TITLE')}
+        description={getTexts('GAME_INVENTORY_ERROR_DESCRIPTION')}
+      />
+    )
+  }
+
   return (
     <ContentPanel role="tabpanel">
       <ScrollArea>
