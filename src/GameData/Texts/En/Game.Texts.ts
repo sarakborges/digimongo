@@ -48,7 +48,7 @@ export const GAME_LOCATION_GENERIC_ERROR =
   'An error occurred while retrieving your location.'
 export const GAME_PLAYER_SESSION_ERROR_TITLE = 'Player data unavailable'
 export const GAME_PLAYER_SESSION_ERROR_DESCRIPTION =
-  'The game could not connect to your player data. Check your connection and try again.'
+  'Player data could not be loaded. Check your connection and try again.'
 
 // Capture flow
 export const GAME_CAPTURE_SCREEN_LABEL = `Capture {{NAME}}`
