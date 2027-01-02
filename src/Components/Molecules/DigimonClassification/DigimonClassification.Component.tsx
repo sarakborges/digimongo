@@ -1,5 +1,4 @@
 import type { DigimonClassificationProps } from './DigimonClassification.Type'
-
 import { DIGIMON_FIELD_BY_NAME } from '@/GameData/Fields/Index'
 
 import { getTexts } from '@/Helpers/Language/Index'
