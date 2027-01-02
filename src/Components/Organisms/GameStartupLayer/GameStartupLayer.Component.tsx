@@ -15,9 +15,7 @@ export function GameStartupLayer({
   if (status === 'session-error') {
     return (
       <div className="game-session-error" role="alert">
-        <h1 data-slot="title">
-          {getTexts('GAME_PLAYER_SESSION_ERROR_TITLE')}
-        </h1>
+        <h1 data-slot="title">{getTexts('GAME_PLAYER_SESSION_ERROR_TITLE')}</h1>
         <p data-slot="description">
           {getTexts('GAME_PLAYER_SESSION_ERROR_DESCRIPTION')}
         </p>

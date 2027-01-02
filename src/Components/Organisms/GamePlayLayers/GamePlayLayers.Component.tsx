@@ -3,6 +3,8 @@ import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 
+import { CaptureFlash } from '@/Components/Atoms/CaptureFlash/Index'
+
 import { LevelUpModal } from '@/Components/Organisms/LevelUpModal/Index'
 import { RequestOverlay } from '@/Components/Organisms/RequestOverlay/Index'
 import { SceneScreenLayers } from '@/Components/Organisms/SceneScreenLayers/Index'
@@ -10,8 +12,6 @@ import { SceneWorldLayers } from '@/Components/Organisms/SceneWorldLayers/Index'
 import { WorldOverlay } from '@/Components/Organisms/WorldOverlay/Index'
 import { CaptureScreen } from '@/Components/Pages/CaptureScreen/Index'
 import { CaptureSuccessScreen } from '@/Components/Pages/CaptureSuccessScreen/Index'
-
-import { CaptureFlash } from '@/Components/Atoms/CaptureFlash/Index'
 
 export function GamePlayLayers({ world, isMapActive }: GamePlayLayersProps) {
   const encounter = useWorldInteractionStore((state) => state.selectedEncounter)
@@ -48,9 +48,7 @@ export function GamePlayLayers({ world, isMapActive }: GamePlayLayersProps) {
         />
       )}
       {world.capture.captureFlashVisible && (
-        <CaptureFlash
-          onAnimationEnd={world.capture.handleCaptureFlashEnd}
-        />
+        <CaptureFlash onAnimationEnd={world.capture.handleCaptureFlashEnd} />
       )}
       <SceneScreenLayers />
       <RequestOverlay forceVisible={world.capture.isSavingCapture} />

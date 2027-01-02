@@ -1,8 +1,5 @@
 export type GameStartupStatus =
-  | 'session-error'
-  | 'loading'
-  | 'transitioning'
-  | 'complete'
+  'session-error' | 'loading' | 'transitioning' | 'complete'
 
 export type GameStartupLayerProps = {
   status: GameStartupStatus
