@@ -22,6 +22,6 @@ export const Complete: Story = {
   args: {
     label: 'Experience',
     value: 100,
-    max: 100,
+    max: 100
   }
 }
