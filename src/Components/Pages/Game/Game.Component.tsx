@@ -1,20 +1,9 @@
-import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
-
-import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
-
 import { getTexts } from '@/Helpers/Language/Index'
 import { useGameController } from '@/Helpers/Systems/Game/Index'
 
-import { CaptureFlash } from '@/Components/Atoms/CaptureFlash/Index'
 import { GameMapSurface } from '@/Components/Atoms/GameMapSurface/Index'
-import { LevelUpModal } from '@/Components/Organisms/LevelUpModal/Index'
+import { GamePlayLayers } from '@/Components/Organisms/GamePlayLayers/Index'
 import { GameStartupLayer } from '@/Components/Organisms/GameStartupLayer/Index'
-import { RequestOverlay } from '@/Components/Organisms/RequestOverlay/Index'
-import { SceneScreenLayers } from '@/Components/Organisms/SceneScreenLayers/Index'
-import { SceneWorldLayers } from '@/Components/Organisms/SceneWorldLayers/Index'
-import { WorldOverlay } from '@/Components/Organisms/WorldOverlay/Index'
-import { CaptureScreen } from '@/Components/Pages/CaptureScreen/Index'
-import { CaptureSuccessScreen } from '@/Components/Pages/CaptureSuccessScreen/Index'
 import { Onboarding } from '@/Components/Pages/Onboarding/Index'
 
 import './Game.Style.css'
@@ -33,13 +22,6 @@ export function Game() {
   } = controller
   const { position, error, retryLocation } = location
   const { mapContainerRef, mapReady, pointsOfInterestReady } = world.map
-  const encounter = useWorldInteractionStore((state) => state.selectedEncounter)
-  const selectedSpecies = encounter
-    ? DIGIMON_SPECIES[encounter.speciesId]
-    : null
-  const capturedSpecies = world.capture.pendingSpeciesId
-    ? DIGIMON_SPECIES[world.capture.pendingSpeciesId]
-    : null
   const isReady =
     position !== null &&
     cloudSession.isReady &&
