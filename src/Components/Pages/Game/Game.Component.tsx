@@ -22,13 +22,14 @@ export function Game() {
   const {
     location,
     cloudSession,
-    player,
+    profile,
+    saveProfile,
+    renamePlayerName,
     world,
     loadingFinished,
     handleLoadingFinished,
     isMapActive
   } = controller
-  const { profile, saveProfile, renamePlayerName } = player.profile
   const { position, error, retryLocation } = location
   const { mapContainerRef, mapReady, pointsOfInterestReady } = world.map
   const encounter = useWorldInteractionStore((state) => state.selectedEncounter)
