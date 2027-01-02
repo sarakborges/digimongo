@@ -1,16 +1,12 @@
-import { useMemo, useState } from 'react'
-
 import type { DigitalEncyclopediaScreenContentProps } from './DigitalEncyclopediaScreenContent.Type'
 
 import { useDigitalEncyclopediaStore } from '@/Stores/DigitalEncyclopedia.Store'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 
-import { getTextLocale, getTexts } from '@/Helpers/Language/Index'
-import { matchesSearchTerm } from '@/Helpers/Search/MatchesSearchTerm.Helper'
+import { getTexts } from '@/Helpers/Language/Index'
 import { useDigimonDetailsCarousel } from '@/Helpers/Systems/DigimonDetails/Index'
-import { getDigitalEncyclopediaSortGroupLabel } from '@/Helpers/Systems/Encyclopedia/Index'
-import { groupSortedItems } from '@/Helpers/Systems/Sorting/Index'
+import { useDigitalEncyclopediaContent } from '@/Helpers/Systems/Encyclopedia/Index'
 
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch/Index'
 
@@ -32,46 +28,18 @@ export function DigitalEncyclopediaScreenContent({
   const selectSpecies = useDigitalEncyclopediaStore(
     (state) => state.selectSpecies
   )
-  const sortMethod = useDigitalEncyclopediaStore((state) => state.sortMethod)
-  const viewFormat = useDigitalEncyclopediaStore((state) => state.viewFormat)
-  const [searchTerm, setSearchTerm] = useState('')
-  const locale = getTextLocale()
-  const normalizedSearch = searchTerm.trim().toLocaleLowerCase(locale)
+  const { searchTerm, setSearchTerm, speciesList, groups, viewFormat } =
+    useDigitalEncyclopediaContent(allSpeciesList)
   const selectedSpecies = selectedSpeciesId
     ? DIGIMON_SPECIES[selectedSpeciesId]
     : undefined
-  const speciesList = useMemo(() => {
-    if (!normalizedSearch) return allSpeciesList
-
-    return allSpeciesList.filter((species) =>
-      matchesSearchTerm(
-        [
-          species.name,
-          species.japaneseName,
-          species.stage,
-          species.attribute,
-          ...species.fields
-        ],
-        normalizedSearch,
-        locale
-      )
-    )
-  }, [allSpeciesList, locale, normalizedSearch])
-  const groups = useMemo(
-    () =>
-      groupSortedItems(speciesList, (species) =>
-        getDigitalEncyclopediaSortGroupLabel(species, sortMethod, locale)
-      ),
-    [locale, sortMethod, speciesList]
-  )
   const tabValues = allSpeciesList.map(({ id }) => id)
   const selectedIndex = selectedSpeciesId
     ? tabValues.indexOf(selectedSpeciesId)
     : -1
   const carousel = useDigimonDetailsCarousel({
     canNavigatePrevious: selectedIndex > 0,
-    canNavigateNext:
-      selectedIndex >= 0 && selectedIndex < tabValues.length - 1,
+    canNavigateNext: selectedIndex >= 0 && selectedIndex < tabValues.length - 1,
     onNavigate: (direction) => {
       const speciesId = tabValues[selectedIndex + direction]
       if (speciesId) selectSpecies(speciesId)
