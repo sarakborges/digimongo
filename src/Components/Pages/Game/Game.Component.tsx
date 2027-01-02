@@ -58,38 +58,7 @@ export function Game() {
               <Onboarding onProfileCreated={handleProfileCreated} />
             ) : (
               <>
-                <WorldOverlay
-                  isMapActive={isMapActive}
-                  onJoystickInput={world.map.handleJoystickInput}
-                />
-                <SceneWorldLayers />
-                {encounter && selectedSpecies && (
-                  <CaptureScreen
-                    encounter={encounter}
-                    species={selectedSpecies}
-                    onSuccess={world.capture.handleCaptureSuccess}
-                    onFlee={world.capture.handleCaptureFlee}
-                    onExit={world.capture.handleCaptureExit}
-                  />
-                )}
-                {capturedSpecies && !world.capture.isSavingCapture && (
-                  <CaptureSuccessScreen
-                    species={capturedSpecies}
-                    rewards={world.capture.lastCaptureRewards}
-                    saveError={world.capture.captureSaveError}
-                    onRetry={world.capture.retryCaptureSave}
-                    onAction={world.capture.handleCaptureSuccessAction}
-                  />
-                )}
-                {world.capture.captureFlashVisible && (
-                  <CaptureFlash
-                    onAnimationEnd={world.capture.handleCaptureFlashEnd}
-                  />
-                )}
-                <SceneScreenLayers />
-                <RequestOverlay forceVisible={world.capture.isSavingCapture} />
-                {isMapActive && <LevelUpModal />}
-              </>
+                <GamePlayLayers world={world} isMapActive={isMapActive} />
             ))}
         </div>
       </div>

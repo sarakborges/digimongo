@@ -2,6 +2,7 @@ import { GamePlayLayers } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const noop = () => undefined
+const asyncNoop = async () => undefined
 
 const meta = {
   title: 'Components/organisms/GamePlayLayers',
@@ -32,9 +33,9 @@ export const Default: Story = {
           noErrorsBonus: 0
         },
         captureSaveError: null,
-        retryCaptureSave: noop,
+        retryCaptureSave: asyncNoop,
         isSavingCapture: false,
-        handleCaptureSuccess: noop,
+        handleCaptureSuccess: asyncNoop,
         handleCaptureFlee: async () => true,
         handleCaptureExit: noop,
         handleCaptureSuccessAction: noop,
