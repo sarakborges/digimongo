@@ -5,6 +5,8 @@ import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 import { getTexts } from '@/Helpers/Language/Index'
 import { useGameController } from '@/Helpers/Systems/Game/Index'
 
+import { CaptureFlash } from '@/Components/Atoms/CaptureFlash/Index'
+import { GameMapSurface } from '@/Components/Atoms/GameMapSurface/Index'
 import { LevelUpModal } from '@/Components/Organisms/LevelUpModal/Index'
 import { GameStartupLayer } from '@/Components/Organisms/GameStartupLayer/Index'
 import { RequestOverlay } from '@/Components/Organisms/RequestOverlay/Index'
@@ -54,11 +56,10 @@ export function Game() {
   return (
     <main className="game">
       {position && (
-        <div
-          ref={mapContainerRef}
-          className="game-map"
-          data-visible={isMapActive}
-          aria-label={getTexts('GAME_PLAYER_MAP_LABEL')}
+        <GameMapSurface
+          containerRef={mapContainerRef}
+          isVisible={isMapActive}
+          label={getTexts('GAME_PLAYER_MAP_LABEL')}
         />
       )}
 
@@ -99,9 +100,7 @@ export function Game() {
                   />
                 )}
                 {world.capture.captureFlashVisible && (
-                  <div
-                    className="game-capture-transition"
-                    aria-hidden="true"
+                  <CaptureFlash
                     onAnimationEnd={world.capture.handleCaptureFlashEnd}
                   />
                 )}
