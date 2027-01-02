@@ -57,8 +57,7 @@ export function Game() {
             (!profile?.name?.trim() ? (
               <Onboarding onProfileCreated={handleProfileCreated} />
             ) : (
-              <>
-                <GamePlayLayers world={world} isMapActive={isMapActive} />
+              <GamePlayLayers world={world} isMapActive={isMapActive} />
             ))}
         </div>
       </div>
