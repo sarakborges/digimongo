@@ -1,6 +1,5 @@
 import type { GameMapSessionInitializationOptions } from './GameMapSessionInitializationOptions.Type'
 import type { GameMapSessionResources } from './GameMapSessionResources.Type'
-
 import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 
