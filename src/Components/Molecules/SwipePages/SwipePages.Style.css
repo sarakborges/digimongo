@@ -1,6 +1,4 @@
 .swipe-pages {
-  --swipe-transition-duration: 260ms;
-
   position: relative;
   display: flex;
   flex: 1 1 auto;

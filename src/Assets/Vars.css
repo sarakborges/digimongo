@@ -130,6 +130,7 @@
 
   /* Shared screen motion timing */
   --content-panel-slide-distance: 14px;
+  --swipe-transition-duration: 260ms;
   --ui-transition-duration: 180ms;
 
   --font-family: 'Asap', sans-serif;
