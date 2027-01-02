@@ -1,15 +1,15 @@
-import type { NameEditModalProps } from './NameEditModal.Type'
+import type { FormModalProps } from './FormModal.Type'
 
 import { Modal } from '@/DesignSystem/Modal/Index'
 
-import './NameEditModal.Style.css'
+import './FormModal.Style.css'
 
-export function NameEditModal({
+export function FormModal({
   title,
   children,
   onSave,
-  className = 'name-edit-modal'
-}: NameEditModalProps) {
+  className = 'form-modal'
+}: FormModalProps) {
   return (
     <Modal label={title}>
       <form
@@ -19,10 +19,10 @@ export function NameEditModal({
           onSave()
         }}
       >
-        <h2 className="name-edit-modal-title" data-modal-slot="title">
+        <h2 className="form-modal-title" data-modal-slot="title">
           {title}
         </h2>
-        <div className="name-edit-modal-controls">{children}</div>
+        <div className="form-modal-controls">{children}</div>
       </form>
     </Modal>
   )

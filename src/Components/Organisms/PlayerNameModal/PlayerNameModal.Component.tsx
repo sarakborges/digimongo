@@ -7,7 +7,7 @@ import { getTexts } from '@/Helpers/Language/Index'
 import { Button } from '@/DesignSystem/Button/Index'
 import { Input } from '@/DesignSystem/Input/Index'
 
-import { NameEditModal } from '@/Components/Organisms/NameEditModal/Index'
+import { FormModal } from '@/Components/Organisms/FormModal/Index'
 
 import './PlayerNameModal.Style.css'
 
@@ -20,7 +20,7 @@ export function PlayerNameModal({ error, onSubmit }: PlayerNameModalProps) {
   }
 
   return (
-    <NameEditModal
+    <FormModal
       title={getTexts('ONBOARDING_PLAYER_NAME_QUESTION')}
       className="player-name-modal"
       onSave={handleSave}
@@ -49,6 +49,6 @@ export function PlayerNameModal({ error, onSubmit }: PlayerNameModalProps) {
       <Button type="submit" size="action" fullWidth disabled={!normalizedName}>
         {getTexts('ONBOARDING_CONTINUE')}
       </Button>
-    </NameEditModal>
+    </FormModal>
   )
 }

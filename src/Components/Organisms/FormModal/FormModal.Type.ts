@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type NameEditModalProps = {
+export type FormModalProps = {
   title: string
   children: ReactNode
   onSave: () => void

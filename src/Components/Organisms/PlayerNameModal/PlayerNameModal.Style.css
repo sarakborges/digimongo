@@ -4,11 +4,11 @@
   width: 100%;
 }
 
-.player-name-modal .name-edit-modal-title {
+.player-name-modal .form-modal-title {
   font-weight: 750;
 }
 
-.player-name-modal .name-edit-modal-controls {
+.player-name-modal .form-modal-controls {
   gap: var(--space-6);
 }
 

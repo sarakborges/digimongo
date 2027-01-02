@@ -1,14 +1,14 @@
-import { NameEditModal } from './Index'
+import { FormModal } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Button } from '@/DesignSystem/Button/Index'
 import { Input } from '@/DesignSystem/Input/Index'
 
 const meta = {
-  title: 'Components/organisms/NameEditModal',
-  component: NameEditModal,
+  title: 'Components/organisms/FormModal',
+  component: FormModal,
   tags: ['autodocs']
-} satisfies Meta<typeof NameEditModal>
+} satisfies Meta<typeof FormModal>
 
 export default meta
 type Story = StoryObj<typeof meta>

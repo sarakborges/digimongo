@@ -9,7 +9,7 @@ import { Input } from '@/DesignSystem/Input/Index'
 import { AsyncOperationFeedback } from '@/Components/Molecules/AsyncOperationFeedback/Index'
 import { ConfirmationButtons } from '@/Components/Molecules/ConfirmationButtons/Index'
 import { DigimonDecomposeModal } from '@/Components/Organisms/DigimonDecomposeModal/Index'
-import { NameEditModal } from '@/Components/Organisms/NameEditModal/Index'
+import { FormModal } from '@/Components/Organisms/FormModal/Index'
 
 export function DigimonDetailsDialogs({
   displayName,
@@ -36,7 +36,7 @@ export function DigimonDetailsDialogs({
   return (
     <>
       {nicknameOpen && (
-        <NameEditModal
+        <FormModal
           title={getTexts('GAME_DETAILS_RENAME_LABEL', {
             '{{NAME}}': displayName
           })}
@@ -69,7 +69,7 @@ export function DigimonDetailsDialogs({
             onConfirm={onNicknameSave}
             confirmDisabled={nicknameIsSaving}
           />
-        </NameEditModal>
+        </FormModal>
       )}
       {decomposeOpen && (
         <DigimonDecomposeModal
