@@ -1,15 +1,17 @@
 import { useMemo, useState } from 'react'
 
+import { getDigitalEncyclopediaSortGroupLabel } from './GetDigitalEncyclopediaSortGroupLabel.Helper'
 import { useDigitalEncyclopediaStore } from '@/Stores/DigitalEncyclopedia.Store'
 
 import type { DigimonSpecies } from '@/Types/Index'
 
 import { getTextLocale } from '@/Helpers/Language/Index'
 import { matchesSearchTerm } from '@/Helpers/Search/MatchesSearchTerm.Helper'
-import { getDigitalEncyclopediaSortGroupLabel } from './GetDigitalEncyclopediaSortGroupLabel.Helper'
 import { groupSortedItems } from '@/Helpers/Systems/Sorting/Index'
 
-export function useDigitalEncyclopediaContent(allSpeciesList: DigimonSpecies[]) {
+export function useDigitalEncyclopediaContent(
+  allSpeciesList: DigimonSpecies[]
+) {
   const sortMethod = useDigitalEncyclopediaStore((state) => state.sortMethod)
   const viewFormat = useDigitalEncyclopediaStore((state) => state.viewFormat)
   const [searchTerm, setSearchTerm] = useState('')

@@ -1,5 +1,4 @@
 import type { DigitalEncyclopediaScreenContentProps } from './DigitalEncyclopediaScreenContent.Type'
-
 import { useDigitalEncyclopediaStore } from '@/Stores/DigitalEncyclopedia.Store'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
