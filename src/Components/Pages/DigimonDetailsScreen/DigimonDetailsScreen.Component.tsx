@@ -37,7 +37,7 @@ export function DigimonDetailsScreen() {
   const navigateSelectedDigimon = useDigimonCollectionStore(
     (state) => state.navigateSelectedDigimon
   )
-  const dialogs = useDigimonDetailsDialogs({
+  const dialogs = useDigimonDetailsScreenDialogs({
     digimon,
     onRename: (digimonId, nickname) =>
       handleAction({ type: 'rename', digimonId, nickname }),
@@ -78,10 +78,7 @@ export function DigimonDetailsScreen() {
           >
             <FaTrashCan aria-hidden="true" />
           </Button>
-          <DigimonDetailsDialogs
-            displayName={displayName}
-            dialogs={dialogs}
-          />
+          <DigimonDetailsDialogs displayName={displayName} dialogs={dialogs} />
         </>
       }
       onPointerDown={carousel.handlePointerDown}

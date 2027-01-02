@@ -116,11 +116,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Print formatter output for Digimon details screen
-        run: |
-          npx prettier --write src/Components/Pages/DigimonDetailsScreen/DigimonDetailsScreen.Component.tsx
-          git diff -- src/Components/Pages/DigimonDetailsScreen/DigimonDetailsScreen.Component.tsx
-
       - name: Check formatting
         run: npm run format:check
 
