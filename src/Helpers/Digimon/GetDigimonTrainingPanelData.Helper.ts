@@ -2,18 +2,14 @@ import { getDigimonCp } from './GetDigimonCp.Helper'
 import { getDigimonTrainingCost } from './GetDigimonTrainingCost.Helper'
 
 import type { CapturedDigimon, DigimonSpecies } from '@/Types/Index'
-import type { DigimonTrainingConfirmationDetails } from '@/Types/Index'
+import type {
+  DigimonTrainingConfirmationDetails,
+  GetDigimonTrainingPanelDataProps
+} from '@/Types/Index'
 
 import { DIGIMON_TRAINING_LEVEL_STEP } from '@/Constants/Progression.Constants'
 
 import { getTextLocale, getTexts } from '@/Helpers/Language/Index'
-
-type GetDigimonTrainingPanelDataProps = {
-  digimon: CapturedDigimon
-  species?: DigimonSpecies
-  digitalEnergy: number
-  speciesCodeCount: number
-}
 
 export function getDigimonTrainingPanelData({
   digimon,

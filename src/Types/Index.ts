@@ -101,3 +101,4 @@ export type {
 export type { DigimonDecomposeActionResult } from './DigimonDecomposeActionResult.Type'
 export type { GameNotification } from './GameNotification.Type'
 export type { DigimonTrainingConfirmationDetails } from './DigimonTrainingConfirmationDetails.Type'
+export type { GetDigimonTrainingPanelDataProps } from './GetDigimonTrainingPanelData.Type'
