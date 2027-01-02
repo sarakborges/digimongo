@@ -1,10 +1,9 @@
 import type { FC } from 'react'
 
-import type { MapActionButtonProps } from './MapActionButton.Type'
-
 import { Button } from '@/DesignSystem/Button/Index'
 
-import './MapActionButton.Style.css'
+import '@/Components/Atoms/MapActionButton/MapActionButton.Style.css'
+import type { MapActionButtonProps } from '@/Components/Atoms/MapActionButton/MapActionButton.Type'
 
 export const MapActionButton: FC<MapActionButtonProps> = ({
   icon,
