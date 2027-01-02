@@ -10,7 +10,7 @@ import {
   useDigimonDetailsAction,
   useDigimonDetailsCarousel,
   useDigimonDetailsPages,
-  useDigimonDetailsScreenDialogs
+  useDigimonDetailsDialogs
 } from '@/Helpers/Systems/DigimonDetails/Index'
 
 import { Button } from '@/DesignSystem/Button/Index'
@@ -18,7 +18,7 @@ import { Button } from '@/DesignSystem/Button/Index'
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
 import { ContentPanel } from '@/Components/Molecules/ContentPanel/Index'
 import { DigimonDetailsCarousel } from '@/Components/Organisms/DigimonDetailsCarousel/Index'
-import { DigimonDetailsScreenDialogs } from '@/Components/Organisms/DigimonDetailsScreenDialogs/Index'
+import { DigimonDetailsDialogs } from '@/Components/Organisms/DigimonDetailsDialogs/Index'
 import { ScreenLayout } from '@/Components/Templates/ScreenLayout/Index'
 
 export function DigimonDetailsScreen() {
@@ -37,7 +37,7 @@ export function DigimonDetailsScreen() {
   const navigateSelectedDigimon = useDigimonCollectionStore(
     (state) => state.navigateSelectedDigimon
   )
-  const dialogs = useDigimonDetailsScreenDialogs({
+  const dialogs = useDigimonDetailsDialogs({
     digimon,
     onRename: (digimonId, nickname) =>
       handleAction({ type: 'rename', digimonId, nickname }),
@@ -78,7 +78,7 @@ export function DigimonDetailsScreen() {
           >
             <FaTrashCan aria-hidden="true" />
           </Button>
-          <DigimonDetailsScreenDialogs
+          <DigimonDetailsDialogs
             displayName={displayName}
             dialogs={dialogs}
           />

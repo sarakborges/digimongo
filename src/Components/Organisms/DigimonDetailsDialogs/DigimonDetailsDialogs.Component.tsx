@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-import type { DigimonDetailsScreenDialogsProps } from './DigimonDetailsScreenDialogs.Type'
+import type { DigimonDetailsDialogsProps } from './DigimonDetailsDialogs.Type'
 
 import { getTexts } from '@/Helpers/Language/Index'
 
@@ -11,10 +11,10 @@ import { ConfirmationButtons } from '@/Components/Molecules/ConfirmationButtons/
 import { DigimonDecomposeModal } from '@/Components/Organisms/DigimonDecomposeModal/Index'
 import { NameEditModal } from '@/Components/Organisms/NameEditModal/Index'
 
-export function DigimonDetailsScreenDialogs({
+export function DigimonDetailsDialogs({
   displayName,
   dialogs
-}: DigimonDetailsScreenDialogsProps) {
+}: DigimonDetailsDialogsProps) {
   const inputId = useId()
   const {
     nicknameOpen,
