@@ -4,6 +4,7 @@ import { useGameWorldSession } from './UseGameWorldSession.Hook'
 import { useGameNavigationStore } from '@/Stores/GameNavigation.Store'
 import { useWorldInteractionStore } from '@/Stores/WorldInteraction.Store'
 
+import { getTexts } from '@/Helpers/Language/Index'
 import { useGameNotifications } from '@/Helpers/Systems/Notifications/Index'
 import { usePlayerLocation } from '@/Helpers/Systems/Player/Index'
 import { usePlayerCloudSession } from '@/Helpers/Systems/PlayerCloud/Index'
@@ -43,6 +44,20 @@ export function useGameController() {
     setLoadingFinished(true)
   }, [])
 
+  const handleProfileCreated = useCallback(
+    async (name: string) => {
+      if (profile) {
+        if (!(await renamePlayerName(name))) {
+          throw new Error(getTexts('GAME_PLAYER_PROFILE_NAME_SAVE_ERROR'))
+        }
+        return
+      }
+
+      await saveProfile(name)
+    },
+    [profile, renamePlayerName, saveProfile]
+  )
+
   const isMapActive =
     world.map.mapReady &&
     loadingFinished &&
@@ -54,11 +69,10 @@ export function useGameController() {
     location,
     cloudSession,
     profile,
-    saveProfile,
-    renamePlayerName,
     world,
     loadingFinished,
     handleLoadingFinished,
+    handleProfileCreated,
     isMapActive
   }
 }

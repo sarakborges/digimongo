@@ -23,11 +23,10 @@ export function Game() {
     location,
     cloudSession,
     profile,
-    saveProfile,
-    renamePlayerName,
     world,
     loadingFinished,
     handleLoadingFinished,
+    handleProfileCreated,
     isMapActive
   } = controller
   const { position, error, retryLocation } = location
@@ -76,20 +75,7 @@ export function Game() {
               onFinished={handleLoadingFinished}
             />
           ) : !profile?.name?.trim() ? (
-            <Onboarding
-              onProfileCreated={async (name) => {
-                if (profile) {
-                  if (!(await renamePlayerName(name))) {
-                    throw new Error(
-                      getTexts('GAME_PLAYER_PROFILE_NAME_SAVE_ERROR')
-                    )
-                  }
-                  return
-                }
-
-                await saveProfile(name)
-              }}
-            />
+            <Onboarding onProfileCreated={handleProfileCreated} />
           ) : (
             <>
               <WorldOverlay
