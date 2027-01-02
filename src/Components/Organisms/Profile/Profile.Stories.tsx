@@ -1,7 +1,6 @@
+import { PlayerProfileStoryProvider } from '../../../../.storybook/PlayerProfileStoryProvider'
 import { Profile } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-
-import { PlayerProfileStoryProvider } from '../../../../.storybook/PlayerProfileStoryProvider'
 
 const meta = {
   title: 'Components/organisms/Profile',
