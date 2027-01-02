@@ -1,6 +1,4 @@
-import type {
-  RewardResourceListProps
-} from '@/Components/Molecules/RewardResourceList/RewardResourceList.Type'
+import type { RewardResourceListProps } from '@/Components/Molecules/RewardResourceList/RewardResourceList.Type'
 
 export function RewardResourceList({
   entries,

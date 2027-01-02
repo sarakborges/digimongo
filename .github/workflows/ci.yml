@@ -117,10 +117,7 @@ jobs:
         run: npm ci
 
       - name: Check formatting
-        run: |
-          npx prettier --write src/Components/Molecules/RewardResourceList/RewardResourceList.Component.tsx
-          git diff -- src/Components/Molecules/RewardResourceList/RewardResourceList.Component.tsx
-          npm run format:check
+        run: npm run format:check
 
   storybook:
     name: Storybook build
