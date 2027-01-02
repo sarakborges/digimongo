@@ -1,4 +1,4 @@
-import { getStoryIndexers } from './GetStoryIndexers.Helper'
+import { getStoryIndexers } from './GetStoryIndexers.Helper.ts'
 import type { StorybookConfig } from '@storybook/react-vite'
 
 const config: StorybookConfig = {
