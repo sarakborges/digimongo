@@ -1,6 +1,6 @@
-import type { CapturedDigimon } from '@/Types/Index'
-
 import type { DigimonDecomposeDialogState } from './UseDigimonDecomposeDialog.Type'
+
+import type { CapturedDigimon } from '@/Types/Index'
 
 export type UseDigimonDetailsScreenDialogsProps = {
   digimon: CapturedDigimon

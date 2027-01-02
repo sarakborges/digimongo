@@ -1,10 +1,10 @@
 import { useState } from 'react'
 
+import { useDigimonDecomposeDialog } from './UseDigimonDecomposeDialog.Hook'
 import type {
   DigimonDetailsScreenDialogsState,
   UseDigimonDetailsScreenDialogsProps
 } from './UseDigimonDetailsScreenDialogs.Type'
-import { useDigimonDecomposeDialog } from './UseDigimonDecomposeDialog.Hook'
 
 import { useAsyncOperation } from '@/Helpers/Systems/AsyncOperation/Index'
 
