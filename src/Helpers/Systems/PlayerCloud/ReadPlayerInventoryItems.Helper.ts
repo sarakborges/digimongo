@@ -9,7 +9,7 @@ export function readPlayerInventoryItems(
     throw new Error('The player inventory response is invalid.')
   }
 
-  return value.items.flatMap((item) => {
+  return value.items.map((item) => {
     if (
       !isRecord(item) ||
       typeof item.itemId !== 'string' ||
@@ -18,9 +18,9 @@ export function readPlayerInventoryItems(
       !Number.isSafeInteger(item.quantity) ||
       item.quantity <= 0
     ) {
-      return []
+      throw new Error('The player inventory contains an invalid item.')
     }
 
-    return [{ itemId: item.itemId, quantity: item.quantity }]
+    return { itemId: item.itemId, quantity: item.quantity }
   })
 }

@@ -40,8 +40,8 @@ export async function bootstrapPlayerCloudSession(
     }
   })
 
-  if (!isRecord(response)) {
-    throw new Error('The player bootstrap response is invalid.')
+  if (!isRecord(response) || !isRecord(response.state) || !isRecord(response.world)) {
+    throw new Error('The player bootstrap response is incomplete.')
   }
 
   const nextState = normalizePlayerCloudState(response)
@@ -49,8 +49,16 @@ export async function bootstrapPlayerCloudSession(
   const friends = normalizePlayerFriendsState(response.friends)
   const worldSnapshot = parseWorldSnapshot(response.world)
 
-  if (!worldSnapshot) {
-    throw new Error('The player bootstrap response is incomplete.')
+  if (!friends) {
+    throw new Error('The player bootstrap friends data is incomplete.')
+  }
+
+  if (
+    !worldSnapshot ||
+    !Array.isArray(response.world.spawns) ||
+    worldSnapshot.spawns.length !== response.world.spawns.length
+  ) {
+    throw new Error('The player bootstrap world data is incomplete.')
   }
 
   if (sessionVersion !== playerCloudSessionState.sessionVersion) {
