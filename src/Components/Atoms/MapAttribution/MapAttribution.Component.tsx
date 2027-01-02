@@ -1,10 +1,9 @@
 import type { FC } from 'react'
 
-import type { MapAttributionProps } from './MapAttribution.Type'
-
 import { getTexts } from '@/Helpers/Language/Index'
 
-import './MapAttribution.Style.css'
+import '@/Components/Atoms/MapAttribution/MapAttribution.Style.css'
+import type { MapAttributionProps } from '@/Components/Atoms/MapAttribution/MapAttribution.Type'
 
 export const MapAttribution: FC<MapAttributionProps> = ({
   visible,
