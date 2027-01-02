@@ -1,3 +1,4 @@
+import { PlayerProfileStoryProvider } from '../../../../.storybook/PlayerProfileStoryProvider'
 import { FriendsTabs } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -10,8 +11,21 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Empty: Story = {
   args: {
     onBoundarySwipe: () => false
   }
+}
+
+export const WithFriends: Story = {
+  args: {
+    onBoundarySwipe: () => false
+  },
+  decorators: [
+    (Story) => (
+      <PlayerProfileStoryProvider>
+        <Story />
+      </PlayerProfileStoryProvider>
+    )
+  ]
 }
