@@ -1,18 +1,16 @@
-import type { FC } from 'react'
-
 import type { CaptureRewardsListProps } from './CaptureRewardsList.Type'
 
 import { getTextLocale, getTexts } from '@/Helpers/Language/Index'
 import { getCaptureRewardCategories } from '@/Helpers/Systems/Capture/GetCaptureRewardCategories.Helper'
 
-import { CaptureRewardsResourceList } from '@/Components/Molecules/CaptureRewardsResourceList/Index'
+import { RewardResourceList } from '@/Components/Molecules/RewardResourceList/Index'
 
 import './CaptureRewardsList.Style.css'
 
-export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
+export function CaptureRewardsList({
   rewards,
   species
-}) => {
+}: CaptureRewardsListProps) {
   const categories = getCaptureRewardCategories(
     rewards,
     species,
@@ -56,10 +54,7 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
       aria-label={getTexts('GAME_CAPTURE_REWARDS_LABEL')}
       role="status"
     >
-      <CaptureRewardsResourceList
-        entries={experienceEntries}
-        density="compact"
-      />
+      <RewardResourceList entries={experienceEntries} density="compact" />
       {totalExperience > 0 && (
         <div className="capture-rewards-list-total">
           <span data-slot="total-label">
@@ -74,16 +69,20 @@ export const CaptureRewardsList: FC<CaptureRewardsListProps> = ({
           </strong>
         </div>
       )}
-      <CaptureRewardsResourceList
+      <RewardResourceList
         entries={[
           ...remainingCodeEntries,
           ...(codeFragmentEntry ? [codeFragmentEntry] : [])
         ]}
       />
-      <CaptureRewardsResourceList
-        entries={resourceEntries}
-        patternName={rewards.patternDiscovered ? species.name : undefined}
-      />
+      <RewardResourceList entries={resourceEntries} />
+      {rewards.patternDiscovered && (
+        <div className="capture-rewards-list-pattern">
+          {getTexts('GAME_CAPTURE_PATTERN_ACQUIRED', {
+            '{{NAME}}': species.name
+          })}
+        </div>
+      )}
     </div>
   )
 }

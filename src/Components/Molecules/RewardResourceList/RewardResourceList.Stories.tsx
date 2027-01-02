@@ -1,11 +1,11 @@
-import { CaptureRewardsResourceList } from './Index'
+import { RewardResourceList } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/molecules/CaptureRewardsResourceList',
-  component: CaptureRewardsResourceList,
+  title: 'Components/molecules/RewardResourceList',
+  component: RewardResourceList,
   tags: ['autodocs']
-} satisfies Meta<typeof CaptureRewardsResourceList>
+} satisfies Meta<typeof RewardResourceList>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -20,12 +20,5 @@ export const Compact: Story = {
   args: {
     density: 'compact',
     entries: [{ label: 'Experience earned', value: '1,250 EXP' }]
-  }
-}
-
-export const WithPattern: Story = {
-  args: {
-    patternName: 'Agumon evolution',
-    entries: [{ label: 'Species code', value: '2' }]
   }
 }
