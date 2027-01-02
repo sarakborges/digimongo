@@ -1,4 +1,4 @@
-import type { Props } from '@/Components/Molecules/RewardResourceList/Index'
+import type { Props } from '@/Components/Molecules/RewardResourceList/RewardResourceList.Type'
 
 export function RewardResourceList({
   entries,
