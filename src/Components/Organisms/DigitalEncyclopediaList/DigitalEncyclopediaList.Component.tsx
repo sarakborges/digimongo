@@ -5,6 +5,7 @@ import { useDigitalEncyclopediaStore } from '@/Stores/DigitalEncyclopedia.Store'
 
 import { getTextLocale, getTexts } from '@/Helpers/Language/Index'
 import { getDigitalEncyclopediaSortGroupLabel } from '@/Helpers/Systems/Encyclopedia/Index'
+import { matchesSearchTerm } from '@/Helpers/Search/MatchesSearchTerm.Helper'
 import { groupSortedItems } from '@/Helpers/Systems/Sorting/Index'
 
 import { HeaderSearch } from '@/DesignSystem/HeaderSearch/Index'
@@ -31,14 +32,16 @@ export function DigitalEncyclopediaList({
     if (!normalizedSearch) return allSpeciesList
 
     return allSpeciesList.filter((species) =>
-      [
-        species.name,
-        species.japaneseName,
-        species.stage,
-        species.attribute,
-        ...species.fields
-      ].some((value) =>
-        value.toLocaleLowerCase(locale).includes(normalizedSearch)
+      matchesSearchTerm(
+        [
+          species.name,
+          species.japaneseName,
+          species.stage,
+          species.attribute,
+          ...species.fields
+        ],
+        normalizedSearch,
+        locale
       )
     )
   }, [allSpeciesList, locale, normalizedSearch])

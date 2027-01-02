@@ -9,6 +9,7 @@ import type {
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 
 import { getDigimonCp, getDigimonDisplayName } from '@/Helpers/Digimon/Index'
+import { matchesSearchTerm } from '@/Helpers/Search/MatchesSearchTerm.Helper'
 
 export function getVisibleDigimons(
   collection: CapturedDigimon[],
@@ -21,15 +22,14 @@ export function getVisibleDigimons(
 
   return collection
     .filter((digimon) => {
-      if (!normalizedSearch) return true
-
       const species = DIGIMON_SPECIES[digimon.speciesId]
       const displayName = getDigimonDisplayName(digimon, species)
       const speciesName = species?.name ?? digimon.name
 
-      return (
-        displayName.toLocaleLowerCase(locale).includes(normalizedSearch) ||
-        speciesName.toLocaleLowerCase(locale).includes(normalizedSearch)
+      return matchesSearchTerm(
+        [displayName, speciesName],
+        normalizedSearch,
+        locale
       )
     })
     .sort((left, right) => {
