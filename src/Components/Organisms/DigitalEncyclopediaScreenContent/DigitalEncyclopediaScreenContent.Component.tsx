@@ -1,6 +1,6 @@
-import type { DigitalEncyclopediaScreenContentProps } from './DigitalEncyclopediaScreenContent.Type'
 import { useMemo, useState } from 'react'
 
+import type { DigitalEncyclopediaScreenContentProps } from './DigitalEncyclopediaScreenContent.Type'
 import { useDigitalEncyclopediaStore } from '@/Stores/DigitalEncyclopedia.Store'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
@@ -69,7 +69,8 @@ export function DigitalEncyclopediaScreenContent({
     : -1
   const carousel = useDigimonDetailsCarousel({
     canNavigatePrevious: selectedIndex > 0,
-    canNavigateNext: selectedIndex >= 0 && selectedIndex < tabValues.length - 1,
+    canNavigateNext:
+      selectedIndex >= 0 && selectedIndex < tabValues.length - 1,
     onNavigate: (direction) => {
       const speciesId = tabValues[selectedIndex + direction]
       if (speciesId) selectSpecies(speciesId)

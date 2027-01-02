@@ -1,7 +1,4 @@
 .pre-authentication-onboarding {
-  animation:
-    pre-authentication-onboarding-enter var(--ui-transition-duration) ease-out
-    both;
   position: absolute;
   inset: 0;
   display: grid;
@@ -10,28 +7,6 @@
   overflow: hidden;
   color: var(--palette-white);
   isolation: isolate;
-}
-
-.pre-authentication-onboarding::before {
-  position: absolute;
-  top: 18%;
-  right: 0;
-  left: 0;
-  width: var(--game-viewport-width);
-  margin-inline: auto;
-  aspect-ratio: 1;
-  border: var(--border-width) solid
-    color-mix(in srgb, var(--palette-cyan) 18%, transparent);
-  border-radius: var(--radius-pill);
-  box-shadow:
-    0 0 0 var(--space-6)
-      color-mix(in srgb, var(--palette-cyan) 3%, transparent),
-    0 0 0 calc(var(--space-10) + var(--space-3))
-      color-mix(in srgb, var(--palette-cyan) 2%, transparent),
-    inset 0 0 var(--shadow-blur-2xl)
-      color-mix(in srgb, var(--palette-blue) 12%, transparent);
-  content: '';
-  pointer-events: none;
 }
 
 .pre-authentication-onboarding-content {
@@ -61,16 +36,4 @@
   display: grid;
   gap: var(--space-3);
   width: var(--game-content-width-medium);
-}
-
-@keyframes pre-authentication-onboarding-enter {
-  from {
-    opacity: 0;
-    transform: translateY(var(--space-2));
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
