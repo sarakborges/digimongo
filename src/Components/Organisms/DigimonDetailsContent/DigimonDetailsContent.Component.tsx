@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 
-import type { DigimonDetailsScreenPageProps } from './DigimonDetailsScreenPage.Type'
+import type { DigimonDetailsContentProps } from './DigimonDetailsContent.Type'
 
 import { DIGIMON_SPECIES } from '@/Constants/Digimon.Constants'
 
@@ -16,9 +16,9 @@ import { DigimonEvolutionCard } from '@/Components/Organisms/DigimonEvolutionCar
 import { DigimonHero } from '@/Components/Organisms/DigimonHero/Index'
 import { DigimonTrainingPanel } from '@/Components/Organisms/DigimonTrainingPanel/Index'
 
-import './DigimonDetailsScreenPage.Style.css'
+import './DigimonDetailsContent.Style.css'
 
-export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
+export const DigimonDetailsContent: FC<DigimonDetailsContentProps> = ({
   digimon,
   onTrain,
   onEvolve,
@@ -35,7 +35,7 @@ export const DigimonDetailsScreenPage: FC<DigimonDetailsScreenPageProps> = ({
   return (
     <ScrollArea>
       <ScreenBackdrop />
-      <div className="digimon-details-screen-page-content">
+      <div className="digimon-details-content">
         <div className="digimon-details-screen-overview">
           <DigimonHero
             displayName={displayName}

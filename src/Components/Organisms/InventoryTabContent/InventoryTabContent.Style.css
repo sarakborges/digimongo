@@ -1,4 +1,4 @@
-.inventory-screen-categories {
+.inventory-tab-categories {
   display: grid;
   gap: var(--space-6);
 }

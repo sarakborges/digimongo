@@ -1,7 +1,7 @@
 import type { DigimonDetailsCarouselProps } from './DigimonDetailsCarousel.Type'
 
 import { SwipePages } from '@/Components/Molecules/SwipePages/Index'
-import { DigimonDetailsScreenPage } from '@/Components/Organisms/DigimonDetailsScreenPage/Index'
+import { DigimonDetailsContent } from '@/Components/Organisms/DigimonDetailsContent/Index'
 
 export function DigimonDetailsCarousel({
   pages,
@@ -18,7 +18,7 @@ export function DigimonDetailsCarousel({
         pageStyle={pageStyle}
         onTransitionEnd={onTransitionEnd}
         renderPage={(page, position) => (
-          <DigimonDetailsScreenPage
+          <DigimonDetailsContent
             digimon={page}
             onEvolve={
               position === 'current'

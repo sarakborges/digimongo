@@ -1,4 +1,4 @@
-import type { InventoryScreenTabPageProps } from './InventoryScreenTabPage.Type'
+import type { InventoryTabContentProps } from './InventoryTabContent.Type'
 
 import { getTexts } from '@/Helpers/Language/Index'
 
@@ -7,15 +7,13 @@ import { ContentPanel } from '@/Components/Molecules/ContentPanel/Index'
 import { EmptyState } from '@/Components/Molecules/EmptyState/Index'
 import { InventoryCategory } from '@/Components/Organisms/InventoryCategory/Index'
 
-import './InventoryScreenTabPage.Style.css'
+import './InventoryTabContent.Style.css'
 
-export function InventoryScreenTabPage({
-  categories
-}: InventoryScreenTabPageProps) {
+export function InventoryTabContent({ categories }: InventoryTabContentProps) {
   return (
     <ContentPanel role="tabpanel">
       <ScrollArea>
-        <div className="inventory-screen-categories">
+        <div className="inventory-tab-categories">
           {categories.length > 0 ? (
             categories.map(({ category, items }) => (
               <InventoryCategory

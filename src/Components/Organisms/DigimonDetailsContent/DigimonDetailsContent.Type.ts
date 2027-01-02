@@ -1,6 +1,6 @@
 import type { CapturedDigimon, DigimonEvolutionSelection } from '@/Types/Index'
 
-export type DigimonDetailsScreenPageProps = {
+export type DigimonDetailsContentProps = {
   digimon: CapturedDigimon
   onEvolve?: (
     patternId: string,

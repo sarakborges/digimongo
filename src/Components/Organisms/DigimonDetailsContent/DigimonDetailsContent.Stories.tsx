@@ -1,11 +1,11 @@
-import { DigimonDetailsScreenPage } from './Index'
+import { DigimonDetailsContent } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/organisms/DigimonDetailsScreenPage',
-  component: DigimonDetailsScreenPage,
+  title: 'Components/organisms/DigimonDetailsContent',
+  component: DigimonDetailsContent,
   tags: ['autodocs']
-} satisfies Meta<typeof DigimonDetailsScreenPage>
+} satisfies Meta<typeof DigimonDetailsContent>
 
 export default meta
 type Story = StoryObj<typeof meta>

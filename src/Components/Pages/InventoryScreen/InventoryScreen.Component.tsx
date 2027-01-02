@@ -13,7 +13,7 @@ import { ListViewControls } from '@/Components/Molecules/ListViewControls/Index'
 import { SwipePages } from '@/Components/Molecules/SwipePages/Index'
 import { TabBar } from '@/Components/Molecules/TabBar/Index'
 import type { TabOption } from '@/Components/Molecules/TabBar/Index'
-import { InventoryScreenTabPage } from '@/Components/Organisms/InventoryScreenTabPage/Index'
+import { InventoryTabContent } from '@/Components/Organisms/InventoryTabContent/Index'
 import { ListSortScreen } from '@/Components/Organisms/ListSortScreen/Index'
 import { ScreenLayout } from '@/Components/Templates/ScreenLayout/Index'
 
@@ -78,7 +78,7 @@ export function InventoryScreen() {
         pageStyle={swipe.pageStyle}
         onTransitionEnd={swipe.handleTransitionEnd}
         renderPage={(tab) => (
-          <InventoryScreenTabPage
+          <InventoryTabContent
             categories={
               tab === 'items'
                 ? screen.itemCategories
