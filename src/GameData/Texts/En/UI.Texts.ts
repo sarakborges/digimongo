@@ -5,6 +5,9 @@ export const UI_VIEW_DIGIMON = 'VIEW DIGIMON'
 export const UI_RETURN_TO_MAP = 'RETURN TO MAP'
 export const UI_BACK_TO_MENU = 'Back to menu'
 export const UI_BACK_TO_COLLECTION = 'Back to collection'
+export const UI_VIEW_FORMAT_LIST = 'List'
+export const UI_VIEW_FORMAT_TABLE = 'Table'
+export const UI_SWITCH_VIEW_FORMAT_LABEL = `Switch to {{FORMAT}} view`
 
 // Map attribution
 export const MAP_ATTRIBUTION_LABEL = 'Map attribution'

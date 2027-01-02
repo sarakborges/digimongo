@@ -12,11 +12,9 @@ export function ListViewControls({
   onFormatChange,
   children
 }: ListViewControlsProps) {
-  const viewButtonLabel = getTexts('GAME_COLLECTION_VIEW_BUTTON_LABEL', {
+  const viewButtonLabel = getTexts('UI_SWITCH_VIEW_FORMAT_LABEL', {
     '{{FORMAT}}': getTexts(
-      format === 'table'
-        ? 'GAME_COLLECTION_VIEW_LIST'
-        : 'GAME_COLLECTION_VIEW_TABLE'
+      format === 'table' ? 'UI_VIEW_FORMAT_LIST' : 'UI_VIEW_FORMAT_TABLE'
     )
   })
 
