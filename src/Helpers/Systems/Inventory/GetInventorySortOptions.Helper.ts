@@ -1,8 +1,8 @@
 import { createElement } from 'react'
 
-import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
-
 import type { InventorySortMethod } from './Inventory.Type'
+
+import { FaArrowDownAZ, FaArrowDownWideShort } from 'react-icons/fa6'
 
 import { getTexts } from '@/Helpers/Language/Index'
 

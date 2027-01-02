@@ -4,9 +4,9 @@ import { getTexts } from '@/Helpers/Language/Index'
 import { useGameTabsSwipe } from '@/Helpers/Systems/GameTabs/Index'
 import {
   getInventorySortOptions,
-  type InventoryScreenTab,
   useInventoryScreen
 } from '@/Helpers/Systems/Inventory/Index'
+import type { InventoryScreenTab } from '@/Helpers/Systems/Inventory/Inventory.Type'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
 import { InventoryScreenStatus } from '@/Components/Molecules/InventoryScreenStatus/Index'
