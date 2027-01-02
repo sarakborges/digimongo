@@ -1,4 +1,4 @@
-import './IntroductionDialogEnvironment.Style.css'
+import '@/Components/Atoms/IntroductionDialogEnvironment/IntroductionDialogEnvironment.Style.css'
 
 export function IntroductionDialogEnvironment() {
   return (
