@@ -1,7 +1,12 @@
 import { getDigimonAttacks } from './GetDigimonAttacks.Helper'
+import type {
+  InTrainingMovementSettings,
+  InTrainingSpeciesDefinition
+} from './CreateInTrainingSpecies.Type'
+
 import { DIGIMON_FIELD_BY_NAME } from '@/GameData/Fields/Index'
 
-import type { DigimonCaptureSettings, DigimonSpecies } from '@/Types/Index'
+import type { DigimonSpecies } from '@/Types/Index'
 
 const IN_TRAINING_CAPTURE_SETTINGS = {
   clicksRequired: 5,
@@ -13,25 +18,6 @@ const IN_TRAINING_CAPTURE_SETTINGS = {
 }
 
 const DEFAULT_PATTERN_DROP_CHANCE = 0.05
-
-type InTrainingSpeciesDefinition = Omit<
-  DigimonSpecies,
-  'stage' | 'attribute' | 'capture' | 'patternDropChance'
-> & {
-  patternDropChance?: number
-}
-
-type InTrainingMovementSettings = Partial<
-  Pick<
-    DigimonCaptureSettings,
-    | 'movementPatterns'
-    | 'movementBehavior'
-    | 'movementSpeed'
-    | 'movementSpeedRange'
-    | 'movementFrequency'
-    | 'movementPauseDuration'
-  >
->
 
 export function createInTrainingSpecies(
   definition: InTrainingSpeciesDefinition,
