@@ -1,6 +1,5 @@
-import type { ScreenBackdropProps } from './ScreenBackdrop.Type'
-
-import './ScreenBackdrop.Style.css'
+import '@/Components/Atoms/ScreenBackdrop/ScreenBackdrop.Style.css'
+import type { ScreenBackdropProps } from '@/Components/Atoms/ScreenBackdrop/ScreenBackdrop.Type'
 
 export function ScreenBackdrop({ pattern = 'grid' }: ScreenBackdropProps) {
   return (
