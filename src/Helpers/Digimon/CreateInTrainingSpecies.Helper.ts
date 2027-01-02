@@ -3,7 +3,6 @@ import type {
   InTrainingSpeciesDefinition
 } from './CreateInTrainingSpecies.Type'
 import { getDigimonAttacks } from './GetDigimonAttacks.Helper'
-
 import { DIGIMON_FIELD_BY_NAME } from '@/GameData/Fields/Index'
 
 import type { DigimonSpecies } from '@/Types/Index'
