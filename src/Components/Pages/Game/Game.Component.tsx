@@ -1,7 +1,7 @@
 import { getTexts } from '@/Helpers/Language/Index'
 import { useGameController } from '@/Helpers/Systems/Game/Index'
 
-import { GameMapSurface } from '@/Components/Atoms/GameMapSurface/Index'
+import { MapSurface } from '@/Components/Atoms/MapSurface/Index'
 import { GamePlayLayers } from '@/Components/Organisms/GamePlayLayers/Index'
 import { GameStartupLayer } from '@/Components/Organisms/GameStartupLayer/Index'
 import { Onboarding } from '@/Components/Pages/Onboarding/Index'
@@ -38,7 +38,7 @@ export function Game() {
   return (
     <main className="game">
       {position && (
-        <GameMapSurface
+        <MapSurface
           containerRef={mapContainerRef}
           isVisible={isMapActive}
           label={getTexts('GAME_PLAYER_MAP_LABEL')}

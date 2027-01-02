@@ -1,11 +1,11 @@
-import { GameMapSurface } from './Index'
+import { MapSurface } from '@/Components/Atoms/MapSurface/Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/atoms/GameMapSurface',
-  component: GameMapSurface,
+  title: 'Components/atoms/MapSurface',
+  component: MapSurface,
   tags: ['autodocs']
-} satisfies Meta<typeof GameMapSurface>
+} satisfies Meta<typeof MapSurface>
 
 export default meta
 type Story = StoryObj<typeof meta>
