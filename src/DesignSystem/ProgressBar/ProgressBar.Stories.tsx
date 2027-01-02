@@ -14,8 +14,7 @@ export const Default: Story = {
   args: {
     label: 'Experience',
     value: 25,
-    max: 100,
-    progress: 0.25
+    max: 100
   }
 }
 
@@ -24,6 +23,5 @@ export const Complete: Story = {
     label: 'Experience',
     value: 100,
     max: 100,
-    progress: 1
   }
 }

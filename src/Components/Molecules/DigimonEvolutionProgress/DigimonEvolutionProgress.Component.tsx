@@ -21,7 +21,6 @@ export function DigimonEvolutionProgress({
         label={label}
         value={progressValue}
         max={100}
-        progress={progressValue / 100}
       />
       <strong data-slot="progress-label">{label}</strong>
     </div>

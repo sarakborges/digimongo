@@ -6,10 +6,10 @@ export function ProgressBar({
   label,
   value,
   max,
-  progress,
   className
 }: ProgressBarProps) {
-  const normalizedProgress = Math.min(1, Math.max(0, progress))
+  const normalizedProgress =
+    max > 0 ? Math.min(1, Math.max(0, value / max)) : 0
 
   return (
     <div

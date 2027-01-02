@@ -15,8 +15,9 @@ export function ProfileLevelProgress({
 }: ProfileLevelProgressProps) {
   const progress = getPlayerExperienceProgress(experience)
   const numberFormatter = new Intl.NumberFormat(getTextLocale())
+  const isMaxLevel = progress.level >= PLAYER_MAX_LEVEL
   const experienceProgressLabel =
-    progress.level >= PLAYER_MAX_LEVEL
+    isMaxLevel
       ? getTexts('GAME_PLAYER_PROFILE_MAX_LEVEL')
       : getTexts('GAME_PLAYER_PROFILE_EXPERIENCE_PROGRESS_VALUE', {
           '{{CURRENT}}': numberFormatter.format(progress.currentLevelXp),
@@ -36,9 +37,8 @@ export function ProfileLevelProgress({
           <ProgressBar
             className="player-profile-screen-experience"
             label={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
-            value={progress.currentLevelXp}
-            max={Math.max(progress.nextLevelXp, 1)}
-            progress={progress.progress}
+            value={isMaxLevel ? 1 : progress.currentLevelXp}
+            max={isMaxLevel ? 1 : Math.max(progress.nextLevelXp, 1)}
           />
           <span
             className="player-profile-screen-experience-value"
