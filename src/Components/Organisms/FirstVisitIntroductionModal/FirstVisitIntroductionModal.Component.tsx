@@ -15,7 +15,6 @@ export const FirstVisitIntroductionModal: FC<
   <Modal
     label={title}
     descriptionId="first-visit-introduction-description"
-    variant="first-visit"
   >
     <div className="first-visit-introduction-modal-content">
       <h2 data-slot="title" data-modal-slot="title">

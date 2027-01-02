@@ -7,13 +7,13 @@ import { createPortal } from 'react-dom'
 import './Modal.Motion.css'
 import './Modal.Style.css'
 
-export function Modal({ label, children, variant, descriptionId }: ModalProps) {
+export function Modal({ label, children, descriptionId }: ModalProps) {
   const portalTarget = useContext(ModalPortalTargetContext)
 
   if (portalTarget === null) return null
 
   return createPortal(
-    <div className="modal" data-variant={variant} role="presentation">
+    <div className="modal" role="presentation">
       <section
         className="modal-dialog"
         role="dialog"

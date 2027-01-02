@@ -16,11 +16,3 @@ export const Default: Story = {
     children: 'Sample content'
   }
 }
-
-export const LevelUp: Story = {
-  args: {
-    label: 'Level up',
-    variant: 'level-up',
-    children: 'Level 10'
-  }
-}

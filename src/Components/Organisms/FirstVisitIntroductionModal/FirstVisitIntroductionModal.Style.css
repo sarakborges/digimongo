@@ -1,3 +1,7 @@
+.modal:has(.first-visit-introduction-modal-content) {
+  z-index: 1400;
+}
+
 .first-visit-introduction-modal-content {
   display: grid;
   justify-items: center;

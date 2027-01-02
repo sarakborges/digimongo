@@ -17,7 +17,7 @@ export function LevelUpModal() {
   if (level === null) return null
 
   return (
-    <Modal variant="level-up" label={getTexts('GAME_LEVEL_UP_TITLE')}>
+    <Modal label={getTexts('GAME_LEVEL_UP_TITLE')}>
       <div className="level-up-modal-content">
         <div className="level-up-modal-summary">
           <h1 className="level-up-modal-title" data-modal-slot="title">

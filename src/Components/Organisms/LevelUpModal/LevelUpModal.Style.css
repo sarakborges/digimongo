@@ -1,3 +1,15 @@
+.modal:has(.level-up-modal-content) {
+  z-index: 1600;
+}
+
+.modal:has(.level-up-modal-content) .modal-dialog {
+  display: grid;
+  justify-items: center;
+  width: min(100%, var(--game-content-width-large));
+  padding: var(--space-4);
+  text-align: center;
+}
+
 .level-up-modal-content {
   display: grid;
   justify-items: center;
