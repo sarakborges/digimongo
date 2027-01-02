@@ -41,7 +41,6 @@ export const CaptureSuccessScreen: FC<CaptureSuccessScreenProps> = ({
       )}
       <div className="capture-success-screen-footer">
         <AsyncOperationFeedback
-          isSaving={false}
           errorMessage={saveError}
           retryLabel={getTexts('GAME_CAPTURE_RETRY')}
           onRetry={onRetry}

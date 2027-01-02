@@ -12,16 +12,6 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
-    isSaving: false,
-    errorMessage: null,
-    retryLabel: 'Retry',
-    onRetry: async () => undefined
-  }
-}
-
-export const Saving: Story = {
-  args: {
-    isSaving: true,
     errorMessage: null,
     retryLabel: 'Retry',
     onRetry: async () => undefined
@@ -30,7 +20,6 @@ export const Saving: Story = {
 
 export const Error: Story = {
   args: {
-    isSaving: false,
     errorMessage: 'Unable to save.',
     retryLabel: 'Retry',
     onRetry: async () => undefined

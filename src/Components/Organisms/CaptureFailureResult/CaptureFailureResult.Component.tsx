@@ -48,7 +48,6 @@ export function CaptureFailureResult({
       </div>
       <div ref={actionRef}>
         <AsyncOperationFeedback
-          isSaving={isSavingDismissal}
           errorMessage={
             dismissSaveError
               ? getTexts('GAME_CAPTURE_DISMISS_SAVE_ERROR')

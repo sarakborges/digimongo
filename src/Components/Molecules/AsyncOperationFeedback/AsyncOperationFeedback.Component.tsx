@@ -8,12 +8,11 @@ import { Button } from '@/DesignSystem/Button/Index'
 import './AsyncOperationFeedback.Style.css'
 
 export const AsyncOperationFeedback: FC<AsyncOperationFeedbackProps> = ({
-  isSaving,
   errorMessage,
   retryLabel,
   onRetry
 }) => {
-  if (isSaving || !errorMessage) return null
+  if (!errorMessage) return null
 
   return (
     <div className="async-operation-feedback" role="alert">
