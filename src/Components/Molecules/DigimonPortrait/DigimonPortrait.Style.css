@@ -1,0 +1,75 @@
+.digimon-portrait-progress-ring:not([data-progress='true']) {
+  display: contents;
+}
+
+.digimon-portrait-progress-ring-background {
+  display: none;
+}
+
+.digimon-portrait-progress-ring[data-progress='true'] {
+  display: grid;
+  place-items: center;
+  width: var(--digimon-portrait-progress-ring-size);
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  background: conic-gradient(
+    from 0deg,
+    var(--palette-cyan) 0 var(--level-progress),
+    color-mix(in srgb, var(--palette-cyan) 18%, transparent)
+      var(--level-progress) 100%
+  );
+  filter: drop-shadow(
+    0 0 var(--shadow-blur-xs)
+      color-mix(in srgb, var(--palette-blue) 22%, transparent)
+  );
+}
+
+.digimon-portrait-progress-ring[data-progress='true']
+  .digimon-portrait-progress-ring-background {
+  display: block;
+  grid-area: 1 / 1;
+  width: var(--digimon-portrait-progress-ring-inner-size);
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  background: var(--palette-navy);
+}
+
+.digimon-portrait-progress-ring[data-progress='true'] .digimon-portrait-visual {
+  grid-area: 1 / 1;
+  width: var(--digimon-portrait-progress-ring-inner-size);
+}
+
+.digimon-portrait-visual {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: var(--digimon-portrait-visual-size);
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--palette-blue) 22%, transparent),
+      transparent 68%
+    ),
+    color-mix(in srgb, var(--palette-navy) 18%, transparent);
+  box-shadow:
+    0 0 var(--shadow-blur-lg)
+      color-mix(in srgb, var(--palette-blue) 14%, transparent),
+    inset 0 0 var(--space-6)
+      color-mix(in srgb, var(--palette-cyan) 6%, transparent);
+}
+
+.digimon-portrait-artwork {
+  z-index: 1;
+  grid-area: 1 / 1;
+  display: block;
+  width: var(--digimon-portrait-artwork-size);
+  height: var(--digimon-portrait-artwork-size);
+  object-fit: contain;
+  filter: drop-shadow(
+    0 0 var(--space-4) color-mix(in srgb, var(--palette-cyan) 40%, transparent)
+  );
+  user-select: none;
+}
