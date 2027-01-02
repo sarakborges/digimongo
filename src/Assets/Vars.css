@@ -129,6 +129,7 @@
   --spinner-border-width: 4px;
 
   /* Shared screen motion timing */
+  --content-panel-slide-distance: 14px;
   --ui-transition-duration: 180ms;
 
   --font-family: 'Asap', sans-serif;
