@@ -3,7 +3,7 @@ import { type ReactNode, useState } from 'react'
 import type { Preview } from '@storybook/react-vite'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
-import '../src/Assets/main.css'
+import '../src/Assets/Main.css'
 import 'maplibre-gl/dist/maplibre-gl.css'
 
 function StoryQueryProvider({ children }: { children: ReactNode }) {
