@@ -1,4 +1,4 @@
-import { MapSurface } from '@/Components/Atoms/MapSurface/Index'
+import { MapSurface } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
