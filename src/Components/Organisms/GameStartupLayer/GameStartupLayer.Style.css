@@ -1,0 +1,24 @@
+.game-session-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-6);
+  color: var(--palette-cyan);
+  text-align: center;
+}
+
+.game-session-error [data-slot='title'] {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.game-session-error [data-slot='description'] {
+  max-width: var(--game-content-width-medium);
+  margin: 0;
+  color: var(--palette-white);
+  font-size: var(--font-size-md);
+}
