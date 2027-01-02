@@ -9,7 +9,6 @@ import {
 import type { InventoryScreenTab } from '@/Helpers/Systems/Inventory/Inventory.Type'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
-import { InventoryScreenStatus } from '@/Components/Molecules/InventoryScreenStatus/Index'
 import { ListViewControls } from '@/Components/Molecules/ListViewControls/Index'
 import { SwipePages } from '@/Components/Molecules/SwipePages/Index'
 import { TabBar } from '@/Components/Molecules/TabBar/Index'
@@ -52,20 +51,18 @@ export function InventoryScreen() {
         />
       }
       controls={
-        screen.status === 'ready' ? (
-          <ListViewControls
-            format={screen.displayFormat}
-            onFormatChange={screen.setDisplayFormat}
-          >
-            <ListSortScreen
-              sortValue={screen.sortMethod}
-              sortDirection={screen.sortDirection}
-              sortOptions={sortOptions}
-              sortMenuLabel={getTexts('GAME_INVENTORY_SORT_MENU_LABEL')}
-              onSortChange={screen.handleSortChange}
-            />
-          </ListViewControls>
-        ) : null
+        <ListViewControls
+          format={screen.displayFormat}
+          onFormatChange={screen.setDisplayFormat}
+        >
+          <ListSortScreen
+            sortValue={screen.sortMethod}
+            sortDirection={screen.sortDirection}
+            sortOptions={sortOptions}
+            sortMenuLabel={getTexts('GAME_INVENTORY_SORT_MENU_LABEL')}
+            onSortChange={screen.handleSortChange}
+          />
+        </ListViewControls>
       }
       data-touch-action="pan-y"
       data-game-tabs-swipe
@@ -75,26 +72,21 @@ export function InventoryScreen() {
       onPointerCancel={swipe.handlePointerCancel}
       aria-label={getTexts('GAME_INVENTORY_SCREEN_LABEL')}
     >
-      {screen.status !== 'ready' && (
-        <InventoryScreenStatus status={screen.status} />
-      )}
-      {screen.status === 'ready' && (
-        <SwipePages
-          items={inventoryTabValues}
-          activeIndex={inventoryTabValues.indexOf(screen.activeTab)}
-          pageStyle={swipe.pageStyle}
-          onTransitionEnd={swipe.handleTransitionEnd}
-          renderPage={(tab) => (
-            <InventoryScreenTabPage
-              categories={
-                tab === 'items'
-                  ? screen.itemCategories
-                  : screen.resourceCategories
-              }
-            />
-          )}
-        />
-      )}
+      <SwipePages
+        items={inventoryTabValues}
+        activeIndex={inventoryTabValues.indexOf(screen.activeTab)}
+        pageStyle={swipe.pageStyle}
+        onTransitionEnd={swipe.handleTransitionEnd}
+        renderPage={(tab) => (
+          <InventoryScreenTabPage
+            categories={
+              tab === 'items'
+                ? screen.itemCategories
+                : screen.resourceCategories
+            }
+          />
+        )}
+      />
     </ScreenLayout>
   )
 }
