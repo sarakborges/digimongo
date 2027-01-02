@@ -1,16 +1,18 @@
-import { FriendProfile } from './Index'
+import { Profile } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta = {
-  title: 'Components/organisms/FriendProfile',
-  component: FriendProfile,
+  title: 'Components/organisms/Profile',
+  component: Profile,
   tags: ['autodocs']
-} satisfies Meta<typeof FriendProfile>
+} satisfies Meta<typeof Profile>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const CurrentPlayer: Story = {}
+
+export const Friend: Story = {
   args: {
     friend: {
       id: 'sample-id',

@@ -6,9 +6,8 @@ import { getTexts } from '@/Helpers/Language/Index'
 import { usePlayerFriends } from '@/Helpers/Systems/Friends/Index'
 
 import type { TabOption } from '@/Components/Molecules/TabBar/Index'
-import { FriendProfile } from '@/Components/Organisms/FriendProfile/Index'
 import { FriendsTabs } from '@/Components/Organisms/FriendsTabs/Index'
-import { ProfileOverview } from '@/Components/Organisms/ProfileOverview/Index'
+import { Profile } from '@/Components/Organisms/Profile/Index'
 import { SwipeTabPanel } from '@/Components/Organisms/SwipeTabPanel/Index'
 
 export function ProfileTabs() {
@@ -43,9 +42,9 @@ export function ProfileTabs() {
       onChange={setActiveTab}
       renderPage={(tab, onBoundarySwipe) =>
         tab === 'me' ? (
-          <ProfileOverview />
+          <Profile />
         ) : friend ? (
-          <FriendProfile friend={friend} />
+          <Profile friend={friend} />
         ) : (
           <FriendsTabs
             key={friendsListResetKey}
