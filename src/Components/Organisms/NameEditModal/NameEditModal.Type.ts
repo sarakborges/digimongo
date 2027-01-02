@@ -4,4 +4,5 @@ export type NameEditModalProps = {
   title: string
   children: ReactNode
   onSave: () => void
+  className?: string
 }

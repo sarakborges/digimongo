@@ -1,6 +1,7 @@
 import { NameEditModal } from './Index'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { Button } from '@/DesignSystem/Button/Index'
 import { Input } from '@/DesignSystem/Input/Index'
 
 const meta = {
@@ -16,6 +17,11 @@ export const Default: Story = {
   args: {
     title: 'Edit name',
     onSave: () => undefined,
-    children: <Input id="name-edit-sample" label="Name" defaultValue="Agumon" />
+    children: (
+      <>
+        <Input id="name-edit-sample" label="Name" defaultValue="Agumon" />
+        <Button type="submit">Save</Button>
+      </>
+    )
   }
 }

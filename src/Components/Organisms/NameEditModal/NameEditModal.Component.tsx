@@ -4,11 +4,16 @@ import { Modal } from '@/DesignSystem/Modal/Index'
 
 import './NameEditModal.Style.css'
 
-export function NameEditModal({ title, children, onSave }: NameEditModalProps) {
+export function NameEditModal({
+  title,
+  children,
+  onSave,
+  className = 'name-edit-modal'
+}: NameEditModalProps) {
   return (
     <Modal label={title}>
       <form
-        className="name-edit-modal"
+        className={className}
         onSubmit={(event) => {
           event.preventDefault()
           onSave()
