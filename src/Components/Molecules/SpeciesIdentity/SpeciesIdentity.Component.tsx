@@ -6,8 +6,8 @@ import { getTexts } from '@/Helpers/Language/Index'
 
 import { Button } from '@/DesignSystem/Button/Index'
 
-import { DigimonPortrait } from '@/Components/Molecules/DigimonPortrait/Index'
 import { DigimonClassification } from '@/Components/Molecules/DigimonClassification/Index'
+import { DigimonPortrait } from '@/Components/Molecules/DigimonPortrait/Index'
 
 import './SpeciesIdentity.Style.css'
 

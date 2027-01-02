@@ -6,7 +6,11 @@ import { DigimonArtwork } from '@/Components/Atoms/DigimonArtwork/Index'
 
 import './DigimonPortrait.Style.css'
 
-export function DigimonPortrait({ image, alt, progress }: DigimonPortraitProps) {
+export function DigimonPortrait({
+  image,
+  alt,
+  progress
+}: DigimonPortraitProps) {
   const style =
     progress === undefined
       ? undefined
