@@ -31,7 +31,7 @@ export function HeaderSearch({
           value && clearLabel ? (
             <Button
               type="button"
-              size="control"
+              iconOnly
               variant="ghost"
               aria-label={clearLabel}
               title={clearLabel}

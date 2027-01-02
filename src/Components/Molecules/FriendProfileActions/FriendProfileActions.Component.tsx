@@ -73,7 +73,7 @@ export function FriendProfileActions({
       )}
       <Button
         type="button"
-        size="control"
+        iconOnly
         aria-label={getTexts(giftLabel)}
         title={getTexts(giftLabel)}
         disabled={giftDisabled}
@@ -83,7 +83,7 @@ export function FriendProfileActions({
       </Button>
       <Button
         type="button"
-        size="control"
+        iconOnly
         variant="danger"
         data-control="friend-remove"
         aria-label={getTexts('GAME_FRIENDS_REMOVE_FRIEND_LABEL')}

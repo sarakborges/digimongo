@@ -23,7 +23,7 @@ export function ListViewControls({
       <div className="list-view-control">
         <Button
           type="button"
-          size="control"
+          iconOnly
           aria-label={viewButtonLabel}
           title={viewButtonLabel}
           onClick={() => onFormatChange(format === 'table' ? 'list' : 'table')}

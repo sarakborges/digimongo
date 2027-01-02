@@ -27,7 +27,7 @@ export function LevelUpModal() {
         </div>
         <Button
           type="button"
-          size="control"
+          iconOnly
           aria-label={getTexts('GAME_LEVEL_UP_CLOSE')}
           title={getTexts('GAME_LEVEL_UP_CLOSE')}
           onClick={dismissLevelUp}

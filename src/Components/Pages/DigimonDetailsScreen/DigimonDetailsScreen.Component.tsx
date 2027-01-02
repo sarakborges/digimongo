@@ -56,7 +56,7 @@ export function DigimonDetailsScreen() {
         <>
           <Button
             type="button"
-            size="control"
+            iconOnly
             variant="danger"
             data-control="decompose"
             aria-label={getTexts('GAME_DETAILS_DECOMPOSE_LABEL', {

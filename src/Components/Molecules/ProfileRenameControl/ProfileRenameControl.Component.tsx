@@ -46,7 +46,7 @@ export function ProfileRenameControl({
     <>
       <Button
         type="button"
-        size="control-mini"
+        size="compact" iconOnly
         aria-label={getTexts('GAME_PLAYER_PROFILE_RENAME_NAME_LABEL')}
         title={getTexts('GAME_PLAYER_PROFILE_RENAME_NAME_LABEL')}
         onClick={() => {

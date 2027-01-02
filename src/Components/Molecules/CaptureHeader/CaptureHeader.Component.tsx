@@ -19,7 +19,7 @@ export function CaptureHeader({
         <div className="capture-screen-abandon">
           <Button
             type="button"
-            size="control"
+            iconOnly
             aria-label={getTexts('GAME_CAPTURE_ABANDON_LABEL')}
             title={getTexts('GAME_CAPTURE_ABANDON_TITLE')}
             onClick={onExit}

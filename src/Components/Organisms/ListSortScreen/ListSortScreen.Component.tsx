@@ -48,7 +48,7 @@ export function ListSortScreen<Value extends string>({
       <div className="game-list-sort-screen-trigger">
         <Button
           type="button"
-          size="control"
+          iconOnly
           aria-label={sortButtonLabel}
           title={sortButtonLabel}
           aria-haspopup="menu"

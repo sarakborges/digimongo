@@ -14,7 +14,7 @@ export function ScreenCloseButton({
     <div className="screen-close-button">
       <Button
         type="button"
-        size="control"
+        iconOnly
         aria-label={ariaLabel}
         title={title}
         onClick={onClick}

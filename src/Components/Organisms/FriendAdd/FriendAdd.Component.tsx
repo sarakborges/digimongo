@@ -61,7 +61,7 @@ export function FriendAdd() {
           </div>
           <Button
             type="submit"
-            size="control"
+            iconOnly
             aria-label={getTexts('GAME_FRIENDS_ADD_BUTTON')}
             title={getTexts('GAME_FRIENDS_ADD_BUTTON')}
             disabled={actions.isBusy || draft.length !== 12}

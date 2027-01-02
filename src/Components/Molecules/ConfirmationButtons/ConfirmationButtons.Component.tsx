@@ -17,7 +17,7 @@ export function ConfirmationButtons({
       <Button
         type="button"
         variant="secondary"
-        size="control"
+        iconOnly
         aria-label={cancelLabel}
         title={cancelLabel}
         onClick={onCancel}
@@ -28,7 +28,7 @@ export function ConfirmationButtons({
       {onConfirm && (
         <Button
           type="button"
-          size="control"
+          iconOnly
           aria-label={confirmLabel}
           title={confirmLabel}
           onClick={onConfirm}

@@ -15,13 +15,7 @@ export type ButtonProps = Omit<
     | 'menu-option'
     | 'sort-option'
     | 'dialog-action'
-  size?:
-    | 'default'
-    | 'control'
-    | 'control-large'
-    | 'control-mini'
-    | 'action'
-    | 'action-large'
-  small?: boolean
+  size?: 'compact' | 'default' | 'large'
+  iconOnly?: boolean
   fullWidth?: boolean
 }

@@ -46,17 +46,17 @@ export const FullWidth: Story = {
 }
 
 export const Action: Story = {
-  args: { size: 'action', fullWidth: true, children: 'Submit' }
+  args: { size: 'large', fullWidth: true, children: 'Submit' }
 }
 
-export const LargeAction: Story = {
-  args: { size: 'action-large', fullWidth: true, children: 'Continue' }
+export const CompactControl: Story = {
+  args: { size: 'compact', iconOnly: true, children: <FaPencil /> }
+}
+
+export const DefaultControl: Story = {
+  args: { iconOnly: true, children: <FaPencil /> }
 }
 
 export const LargeControl: Story = {
-  args: { size: 'control-large', children: 'Retry' }
-}
-
-export const MiniControl: Story = {
-  args: { size: 'control-mini', children: <FaPencil /> }
+  args: { size: 'large', iconOnly: true, children: 'Retry' }
 }

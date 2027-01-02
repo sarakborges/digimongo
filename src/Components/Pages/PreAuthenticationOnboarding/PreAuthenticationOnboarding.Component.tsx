@@ -25,7 +25,7 @@ export function PreAuthenticationOnboarding({
           <div className="pre-authentication-onboarding-actions">
             <Button
               type="button"
-              size="action-large"
+              size="large"
               fullWidth
               onClick={() => onComplete('login')}
             >
@@ -33,7 +33,7 @@ export function PreAuthenticationOnboarding({
             </Button>
             <Button
               type="button"
-              size="action-large"
+              size="large"
               fullWidth
               variant="secondary"
               onClick={() => onComplete('register')}

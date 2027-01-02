@@ -1,57 +1,35 @@
-.button[data-button-size='control'] {
+.button {
+  --button-height: var(--control-height);
+  --button-icon-size: var(--icon-size-sm);
+}
+
+.button[data-button-size='compact'] {
+  --button-height: var(--control-height-small);
+  --button-icon-size: var(--icon-size-xs);
+  min-height: var(--button-height);
+}
+
+.button[data-button-size='large'] {
+  --button-height: var(--control-height-large);
+  --button-icon-size: var(--font-size-lg);
+  min-height: var(--button-height);
+}
+
+.button[data-button-icon-only='true'] {
   display: grid;
   place-items: center;
-  flex: 0 0 var(--control-height);
-  width: var(--control-height);
-  height: var(--control-height);
-  min-height: var(--control-height);
+  flex: 0 0 var(--button-height);
+  width: var(--button-height);
+  height: var(--button-height);
+  min-height: var(--button-height);
   padding: 0;
   border-radius: var(--radius-pill);
-  font-size: var(--icon-size-sm);
+  font-size: var(--button-icon-size);
 }
 
-.button[data-button-size='control'][data-button-small='true'] {
-  flex-basis: var(--control-height-small);
-  width: var(--control-height-small);
-  height: var(--control-height-small);
-  min-height: var(--control-height-small);
-  font-size: var(--icon-size-xs);
-}
-
-.button[data-button-size='control-mini'] {
-  display: grid;
-  place-items: center;
-  flex: 0 0 var(--control-height-mini);
-  width: var(--control-height-mini);
-  height: var(--control-height-mini);
-  min-height: var(--control-height-mini);
-  padding: 0;
-  border-radius: var(--radius-pill);
-  font-size: var(--font-size-xs);
-}
-
-.button[data-button-size='action'] {
-  min-height: var(--control-height-large);
+.button[data-button-size='large']:not([data-button-icon-only='true']) {
   border-radius: var(--radius-md);
   letter-spacing: var(--letter-spacing-wide);
-}
-
-.button[data-button-size='action-large'] {
-  min-height: var(--control-height-xl);
-  border-radius: var(--radius-md);
-  letter-spacing: var(--letter-spacing-wide);
-}
-
-.button[data-button-size='control-large'] {
-  display: grid;
-  place-items: center;
-  flex: 0 0 var(--control-height-large);
-  width: var(--control-height-large);
-  height: var(--control-height-large);
-  min-height: var(--control-height-large);
-  padding: 0;
-  border-radius: var(--radius-pill);
-  font-size: var(--font-size-lg);
 }
 
 .button[data-button-full-width='true'] {

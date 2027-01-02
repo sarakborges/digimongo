@@ -46,7 +46,7 @@ export function PlayerNameModal({ error, onSubmit }: PlayerNameModalProps) {
         )}
       </div>
 
-      <Button type="submit" size="action" fullWidth disabled={!normalizedName}>
+      <Button type="submit" size="large" fullWidth disabled={!normalizedName}>
         {getTexts('ONBOARDING_CONTINUE')}
       </Button>
     </FormModal>

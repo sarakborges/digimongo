@@ -20,7 +20,7 @@ export const MapActionButton: FC<MapActionButtonProps> = ({
   >
     <Button
       type="button"
-      size="control"
+      iconOnly
       aria-label={label}
       title={label}
       onClick={(event) => {

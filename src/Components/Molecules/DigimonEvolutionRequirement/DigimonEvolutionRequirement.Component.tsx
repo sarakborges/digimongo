@@ -49,8 +49,8 @@ export function DigimonEvolutionRequirement({
           <Button
             type="button"
             variant="secondary"
-            size="control"
-            small
+            size="compact"
+            iconOnly
             aria-label={getTexts('GAME_EVOLUTION_DECREASE_LABEL', {
               '{{NAME}}': label
             })}
@@ -75,8 +75,8 @@ export function DigimonEvolutionRequirement({
         {!requirement.mandatory && (
           <Button
             type="button"
-            size="control"
-            small
+            size="compact"
+            iconOnly
             aria-label={getTexts('GAME_EVOLUTION_INCREASE_LABEL', {
               '{{NAME}}': label
             })}

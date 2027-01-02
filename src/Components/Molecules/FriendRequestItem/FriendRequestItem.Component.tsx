@@ -20,7 +20,7 @@ export function FriendRequestItem({ request, mode }: FriendRequestItemProps) {
       <>
         <Button
           type="button"
-          size="control"
+          iconOnly
           aria-label={getTexts('GAME_FRIENDS_ACCEPT_REQUEST_LABEL')}
           title={getTexts('GAME_FRIENDS_ACCEPT_REQUEST_LABEL')}
           disabled={disabled}
@@ -30,7 +30,7 @@ export function FriendRequestItem({ request, mode }: FriendRequestItemProps) {
         </Button>
         <Button
           type="button"
-          size="control"
+          iconOnly
           variant="secondary"
           aria-label={getTexts('GAME_FRIENDS_REJECT_REQUEST_LABEL')}
           title={getTexts('GAME_FRIENDS_REJECT_REQUEST_LABEL')}
@@ -43,7 +43,7 @@ export function FriendRequestItem({ request, mode }: FriendRequestItemProps) {
     ) : (
       <Button
         type="button"
-        size="control"
+        iconOnly
         variant="secondary"
         aria-label={getTexts('GAME_FRIENDS_REMOVE_REQUEST_LABEL')}
         title={getTexts('GAME_FRIENDS_REMOVE_REQUEST_LABEL')}
