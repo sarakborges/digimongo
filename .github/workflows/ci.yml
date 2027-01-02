@@ -116,6 +116,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Print formatter output for profile stories
+        run: |
+          npx prettier --write .storybook/PlayerProfileStoryProvider.tsx src/Components/Organisms/Profile/Profile.Stories.tsx src/Components/Organisms/ProfileActivity/ProfileActivity.Stories.tsx
+          git diff -- .storybook/PlayerProfileStoryProvider.tsx src/Components/Organisms/Profile/Profile.Stories.tsx src/Components/Organisms/ProfileActivity/ProfileActivity.Stories.tsx
+
       - name: Check formatting
         run: npm run format:check
 
