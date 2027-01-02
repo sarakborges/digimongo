@@ -3,6 +3,8 @@ import type { FC } from 'react'
 import type { PlayerProfileButtonProps } from './PlayerProfileButton.Type'
 import { FaUser } from 'react-icons/fa6'
 
+import { PLAYER_MAX_LEVEL } from '@/Constants/PlayerProgression.Constants'
+
 import { getTexts } from '@/Helpers/Language/Index'
 import { getPlayerExperienceProgress } from '@/Helpers/Progression/GetPlayerExperienceProgress.Helper'
 import { usePlayerProfile } from '@/Helpers/Systems/Profile/Index'
@@ -17,6 +19,7 @@ export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
 }) => {
   const { profile } = usePlayerProfile()
   const progress = getPlayerExperienceProgress(profile?.experience ?? 0)
+  const isMaxLevel = progress.level >= PLAYER_MAX_LEVEL
 
   return (
     <section className="player-profile-button">
@@ -38,9 +41,8 @@ export const PlayerProfileButton: FC<PlayerProfileButtonProps> = ({
         <ProgressBar
           className="player-profile-button-progress"
           label={getTexts('GAME_PLAYER_EXPERIENCE_LABEL')}
-          value={progress.currentLevelXp}
-          max={progress.nextLevelXp || 1}
-          progress={progress.progress}
+          value={isMaxLevel ? 1 : progress.currentLevelXp}
+          max={isMaxLevel ? 1 : Math.max(progress.nextLevelXp, 1)}
         />
         <span className="player-profile-button-name">
           {profile?.name ?? ''}
