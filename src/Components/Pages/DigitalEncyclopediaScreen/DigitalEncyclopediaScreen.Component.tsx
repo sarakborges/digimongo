@@ -1,13 +1,11 @@
-import { FaArrowDownAZ, FaLayerGroup, FaShieldHalved } from 'react-icons/fa6'
-
-import type { DigitalEncyclopediaSortMethod } from '@/Types/Index'
-
 import { getTexts } from '@/Helpers/Language/Index'
-import { useDigitalEncyclopedia } from '@/Helpers/Systems/Encyclopedia/Index'
+import {
+  getDigitalEncyclopediaSortOptions,
+  useDigitalEncyclopedia
+} from '@/Helpers/Systems/Encyclopedia/Index'
 import { useFirstVisitIntroduction } from '@/Helpers/Systems/Profile/Index'
 
 import { ScreenCloseButton } from '@/Components/Atoms/ScreenCloseButton/Index'
-import type { ListSortOption } from '@/Components/Molecules/ListSortOption/ListSortOption.Type'
 import { ListViewControls } from '@/Components/Molecules/ListViewControls/Index'
 import { DigitalEncyclopediaScreenContent } from '@/Components/Organisms/DigitalEncyclopediaScreenContent/Index'
 import { FirstVisitIntroductionModal } from '@/Components/Organisms/FirstVisitIntroductionModal/Index'
@@ -20,23 +18,7 @@ export function DigitalEncyclopediaScreen() {
   const screen = useDigitalEncyclopedia()
   const { showIntroduction, handleContinue } =
     useFirstVisitIntroduction('encyclopedia')
-  const sortOptions: ListSortOption<DigitalEncyclopediaSortMethod>[] = [
-    {
-      value: 'name',
-      label: getTexts('GAME_ENCYCLOPEDIA_SORT_NAME'),
-      icon: <FaArrowDownAZ aria-hidden="true" />
-    },
-    {
-      value: 'stage',
-      label: getTexts('GAME_ENCYCLOPEDIA_SORT_STAGE'),
-      icon: <FaLayerGroup aria-hidden="true" />
-    },
-    {
-      value: 'attribute',
-      label: getTexts('GAME_ENCYCLOPEDIA_SORT_ATTRIBUTE'),
-      icon: <FaShieldHalved aria-hidden="true" />
-    }
-  ]
+  const sortOptions = getDigitalEncyclopediaSortOptions()
 
   return (
     <ScreenLayout
