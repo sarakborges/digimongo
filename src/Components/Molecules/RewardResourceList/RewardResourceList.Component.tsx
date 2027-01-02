@@ -1,9 +1,11 @@
-import type { Props } from '@/Components/Molecules/RewardResourceList/RewardResourceList.Type'
+import type {
+  RewardResourceListProps
+} from '@/Components/Molecules/RewardResourceList/RewardResourceList.Type'
 
 export function RewardResourceList({
   entries,
   density = 'standard'
-}: Props) {
+}: RewardResourceListProps) {
   if (entries.length === 0) return null
 
   return (
