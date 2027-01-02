@@ -10,7 +10,7 @@ import {
   useDigimonDetailsAction,
   useDigimonDetailsCarousel,
   useDigimonDetailsPages,
-  useDigimonDetailsDialogs
+  useDigimonDetailsScreenDialogs
 } from '@/Helpers/Systems/DigimonDetails/Index'
 
 import { Button } from '@/DesignSystem/Button/Index'
