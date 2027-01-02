@@ -4,6 +4,7 @@ import type {
   DigimonDetailsScreenDialogsState,
   UseDigimonDetailsScreenDialogsProps
 } from './UseDigimonDetailsScreenDialogs.Type'
+import { useDigimonDecomposeDialog } from './UseDigimonDecomposeDialog.Hook'
 
 import { useAsyncOperation } from '@/Helpers/Systems/AsyncOperation/Index'
 
@@ -13,10 +14,9 @@ export function useDigimonDetailsScreenDialogs({
   onDecompose
 }: UseDigimonDetailsScreenDialogsProps): DigimonDetailsScreenDialogsState {
   const [nicknameOpen, setNicknameOpen] = useState(false)
-  const [decomposeOpen, setDecomposeOpen] = useState(false)
   const [nickname, setNickname] = useState(digimon.nickname ?? '')
   const nicknameOperation = useAsyncOperation()
-  const decomposeOperation = useAsyncOperation()
+  const decompose = useDigimonDecomposeDialog(onDecompose)
 
   const openNickname = () => {
     nicknameOperation.reset()
@@ -49,31 +49,8 @@ export function useDigimonDetailsScreenDialogs({
     if (succeeded) setNicknameOpen(false)
   }
 
-  const openDecompose = () => {
-    decomposeOperation.reset()
-    setDecomposeOpen(true)
-  }
-
-  const cancelDecompose = () => {
-    decomposeOperation.reset()
-    setDecomposeOpen(false)
-  }
-
-  const confirmDecompose = async () => {
-    const succeeded = await decomposeOperation.run(onDecompose)
-
-    if (succeeded) setDecomposeOpen(false)
-  }
-
-  const retryDecompose = async () => {
-    const succeeded = await decomposeOperation.retry()
-
-    if (succeeded) setDecomposeOpen(false)
-  }
-
   return {
     nicknameOpen,
-    decomposeOpen,
     nickname,
     setNickname: handleNicknameChange,
     openNickname,
@@ -82,11 +59,6 @@ export function useDigimonDetailsScreenDialogs({
     retryNicknameSave,
     nicknameIsSaving: nicknameOperation.isRunning,
     nicknameHasError: nicknameOperation.hasError,
-    openDecompose,
-    cancelDecompose,
-    confirmDecompose,
-    retryDecompose,
-    decomposeIsSaving: decomposeOperation.isRunning,
-    decomposeHasError: decomposeOperation.hasError
+    ...decompose
   }
 }

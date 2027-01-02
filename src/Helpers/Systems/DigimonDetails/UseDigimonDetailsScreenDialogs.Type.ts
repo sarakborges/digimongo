@@ -1,5 +1,7 @@
 import type { CapturedDigimon } from '@/Types/Index'
 
+import type { DigimonDecomposeDialogState } from './UseDigimonDecomposeDialog.Type'
+
 export type UseDigimonDetailsScreenDialogsProps = {
   digimon: CapturedDigimon
   onRename: (digimonId: string, nickname: string) => Promise<boolean>
@@ -8,7 +10,6 @@ export type UseDigimonDetailsScreenDialogsProps = {
 
 export type DigimonDetailsScreenDialogsState = {
   nicknameOpen: boolean
-  decomposeOpen: boolean
   nickname: string
   setNickname: (value: string) => void
   openNickname: () => void
@@ -17,10 +18,4 @@ export type DigimonDetailsScreenDialogsState = {
   retryNicknameSave: () => Promise<void>
   nicknameIsSaving: boolean
   nicknameHasError: boolean
-  openDecompose: () => void
-  cancelDecompose: () => void
-  confirmDecompose: () => Promise<void>
-  retryDecompose: () => Promise<void>
-  decomposeIsSaving: boolean
-  decomposeHasError: boolean
-}
+} & DigimonDecomposeDialogState
