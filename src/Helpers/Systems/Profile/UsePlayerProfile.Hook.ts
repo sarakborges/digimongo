@@ -20,8 +20,6 @@ export function usePlayerProfile() {
     profile,
     saveProfile: savePlayerProfile,
     renamePlayerName: (name: string) => renamePlayerProfile(profile, name),
-    markPoiIntroductionSeen: () => markPlayerPageSeen(profile, 'poi'),
-    markDungeonIntroductionSeen: () => markPlayerPageSeen(profile, 'dungeon'),
     markPageSeen: (pageId: string) => markPlayerPageSeen(profile, pageId)
   }
 }

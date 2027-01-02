@@ -13,7 +13,7 @@ import { FirstVisitIntroductionModal } from '@/Components/Organisms/FirstVisitIn
 import { WorldPointDetails } from '@/Components/Organisms/WorldPointDetails/Index'
 
 export const PointOfInterestScreen: FC = () => {
-  const { profile, markPoiIntroductionSeen } = usePlayerProfile()
+  const { profile, markPageSeen } = usePlayerProfile()
   const pointSelection = useWorldInteractionStore(
     (state) => state.selectedPointOfInterest
   )
@@ -57,7 +57,7 @@ export const PointOfInterestScreen: FC = () => {
         <FirstVisitIntroductionModal
           title={getTexts('GAME_POI_INTRODUCTION_TITLE')}
           description={getTexts('GAME_POI_INTRODUCTION_DESCRIPTION')}
-          onContinue={markPoiIntroductionSeen}
+          onContinue={() => markPageSeen('poi')}
         />
       )}
     </WorldPointDetails>

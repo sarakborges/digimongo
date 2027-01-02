@@ -9,7 +9,7 @@ import { FirstVisitIntroductionModal } from '@/Components/Organisms/FirstVisitIn
 import { WorldPointDetails } from '@/Components/Organisms/WorldPointDetails/Index'
 
 export function DungeonScreen() {
-  const { profile, markDungeonIntroductionSeen } = usePlayerProfile()
+  const { profile, markPageSeen } = usePlayerProfile()
   const point = useWorldInteractionStore((state) => state.selectedDungeon)
   const setSelectedDungeon = useWorldInteractionStore(
     (state) => state.setSelectedDungeon
@@ -33,7 +33,7 @@ export function DungeonScreen() {
         <FirstVisitIntroductionModal
           title={getTexts('GAME_DUNGEON_INTRODUCTION_TITLE')}
           description={getTexts('GAME_DUNGEON_INTRODUCTION_DESCRIPTION')}
-          onContinue={markDungeonIntroductionSeen}
+          onContinue={() => markPageSeen('dungeon')}
         />
       )}
     </WorldPointDetails>
